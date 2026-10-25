@@ -10,6 +10,17 @@ test('toolkit and five resource contracts', () => {
   assert.throws(() => readCardinalResource('cardinal://floor/101/context-snapshot'));
   assert.equal(CardinalMcpToolkit.validateNarrativeAndScript(1, '{bogus}').valid, false);
 });
+test('soul coefficient resources and baked packages reject stale or mismatched souls', async () => {
+  const { CardinalMonsterAndSoulGenerator, CardinalSoulRules, TIER1_STORIES } = await import('@necromance/cardinal-engine');
+  const resource = readCardinalResource('cardinal://catalog/skeletons-and-rules') as { soulRules: { version: string; effects: object } };
+  assert.equal(resource.soulRules.version, CardinalSoulRules.version); assert.equal(Object.keys(resource.soulRules.effects).length, 14);
+  const baked = CardinalMcpToolkit.bakeFloorPackage(1, TIER1_STORIES[0], 42);
+  assert.equal(baked.soulRulesetVersion, '1.0.0');
+  for (const mutate of [(s: any) => { delete s.rulesetVersion; }, (s: any) => { s.burst.damageMult++; }, (s: any) => { s.grade = 'COMMON_SOUL'; }, (s: any) => { s.skeleton = 'SKEL_UNKNOWN'; }]) {
+    const ecosystem = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1, 42); mutate(ecosystem.souls[7]);
+    assert.throws(() => CardinalMcpToolkit.bakeFloorPackage(1, TIER1_STORIES[0], 42, undefined, { ecosystem }), /soul/);
+  }
+});
 test('MCP stdio initialize, tools, resource and errors are valid JSON-RPC without log noise', () => {
   const requests = [ { method: 'initialize', params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'integration-test', version: '1' } } }, { method: 'tools/list' }, { method: 'resources/read', params: { uri: 'cardinal://floor/1/context-snapshot' } }, { method: 'tools/call', params: { name: 'cardinal_compute_floor_scaling', arguments: { floorStart: 1, floorEnd: 100 } } }, { method: 'tools/call', params: { name: 'unknown' } } ];
   const child = spawnSync(process.execPath, [new URL('../index.js', import.meta.url).pathname], { input: requests.map((r, i) => JSON.stringify({ jsonrpc: '2.0', id: i, ...r })).join('\n') + '\n', encoding: 'utf8' });

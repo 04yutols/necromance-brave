@@ -1,7 +1,8 @@
 {
   "schemaVersion": "2.1.0",
   "scalingRulesetVersion": "2.1.0",
-  "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
+  "soulRulesetVersion": "1.0.0",
+  "masterDataDigest": "2cfad04592b3f1d4fbd0acab20729fda4878403645917705affd5be9713048e4",
   "floor": 9,
   "masterSeed": 42,
   "ecosystem": {
@@ -134,10 +135,13 @@
           "passive": "HP_DRAIN_AND_MAX_SP",
           "effectMultiplier": 1,
           "craftCategory": "ABYSS_IMPRINT",
+          "skeleton": "SKEL_WRAITH",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.4899999999999998,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.12
@@ -212,10 +216,13 @@
           "passive": "TURN_HP_SP_REGEN",
           "effectMultiplier": 1,
           "craftCategory": "ABYSS_IMPRINT",
+          "skeleton": "SKEL_PLANT",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.4899999999999998,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.12
@@ -289,10 +296,13 @@
           "passive": "STR_DEX_BALANCED",
           "effectMultiplier": 1,
           "craftCategory": "GALE_IMPRINT",
+          "skeleton": "SKEL_KOBOLD",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.4899999999999998,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.12
@@ -366,10 +376,13 @@
           "passive": "SKILL_MULT_AND_SP_SAVER",
           "effectMultiplier": 1,
           "craftCategory": "OVERLORD_IMPRINT",
+          "skeleton": "SKEL_DEMON",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.4899999999999998,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.12
@@ -444,10 +457,13 @@
           "passive": "AILMENT_RESIST_AND_HP",
           "effectMultiplier": 1,
           "craftCategory": "ABYSS_IMPRINT",
+          "skeleton": "SKEL_SLIME",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.4899999999999998,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.35
@@ -521,10 +537,13 @@
           "passive": "STR_DEX_BALANCED",
           "effectMultiplier": 1,
           "craftCategory": "GALE_IMPRINT",
+          "skeleton": "SKEL_KOBOLD",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.4899999999999998,
-            "element": "ICE"
+            "element": "ICE",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.35
@@ -598,10 +617,13 @@
           "passive": "STR_DEX_BALANCED",
           "effectMultiplier": 1,
           "craftCategory": "GALE_IMPRINT",
+          "skeleton": "SKEL_KOBOLD",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.4899999999999998,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 1
@@ -695,7 +717,7 @@
         "soul": {
           "id": "SOUL_ENEMY_F009_7",
           "monsterId": "ENEMY_F009_7",
-          "name": "蒼煌の晶竜・アズール・ドレイクの魂",
+          "name": "蒼煌晶竜の魂",
           "floor": 9,
           "rank": 1,
           "grade": "BOSS_UNIQUE_SOUL",
@@ -703,9 +725,14 @@
           "passive": "CRIT_DMG_AND_DEF_IGNORE",
           "effectMultiplier": 1,
           "craftCategory": "SIEGE_IMPRINT",
+          "skeleton": "SKEL_SKELETON",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
-            "damageMult": 2.4899999999999998,
+            "breakDamage": 40,
+            "damageMult": 3.4,
+            "ailment": "AIL_05_FREEZE",
+            "guaranteedAilment": true,
             "element": "DARK"
           }
         },
@@ -724,10 +751,13 @@
         "passive": "HP_DRAIN_AND_MAX_SP",
         "effectMultiplier": 1,
         "craftCategory": "ABYSS_IMPRINT",
+        "skeleton": "SKEL_WRAITH",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.4899999999999998,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -741,10 +771,13 @@
         "passive": "TURN_HP_SP_REGEN",
         "effectMultiplier": 1,
         "craftCategory": "ABYSS_IMPRINT",
+        "skeleton": "SKEL_PLANT",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.4899999999999998,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -758,10 +791,13 @@
         "passive": "STR_DEX_BALANCED",
         "effectMultiplier": 1,
         "craftCategory": "GALE_IMPRINT",
+        "skeleton": "SKEL_KOBOLD",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.4899999999999998,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -775,10 +811,13 @@
         "passive": "SKILL_MULT_AND_SP_SAVER",
         "effectMultiplier": 1,
         "craftCategory": "OVERLORD_IMPRINT",
+        "skeleton": "SKEL_DEMON",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.4899999999999998,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -792,10 +831,13 @@
         "passive": "AILMENT_RESIST_AND_HP",
         "effectMultiplier": 1,
         "craftCategory": "ABYSS_IMPRINT",
+        "skeleton": "SKEL_SLIME",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.4899999999999998,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -809,10 +851,13 @@
         "passive": "STR_DEX_BALANCED",
         "effectMultiplier": 1,
         "craftCategory": "GALE_IMPRINT",
+        "skeleton": "SKEL_KOBOLD",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.4899999999999998,
-          "element": "ICE"
+          "element": "ICE",
+          "breakDamage": 40
         }
       },
       {
@@ -826,16 +871,19 @@
         "passive": "STR_DEX_BALANCED",
         "effectMultiplier": 1,
         "craftCategory": "GALE_IMPRINT",
+        "skeleton": "SKEL_KOBOLD",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.4899999999999998,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
         "id": "SOUL_ENEMY_F009_7",
         "monsterId": "ENEMY_F009_7",
-        "name": "蒼煌の晶竜・アズール・ドレイクの魂",
+        "name": "蒼煌晶竜の魂",
         "floor": 9,
         "rank": 1,
         "grade": "BOSS_UNIQUE_SOUL",
@@ -843,9 +891,14 @@
         "passive": "CRIT_DMG_AND_DEF_IGNORE",
         "effectMultiplier": 1,
         "craftCategory": "SIEGE_IMPRINT",
+        "skeleton": "SKEL_SKELETON",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
-          "damageMult": 2.4899999999999998,
+          "breakDamage": 40,
+          "damageMult": 3.4,
+          "ailment": "AIL_05_FREEZE",
+          "guaranteedAilment": true,
           "element": "DARK"
         }
       }

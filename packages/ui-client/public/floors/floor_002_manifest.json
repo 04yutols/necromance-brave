@@ -1,7 +1,8 @@
 {
   "schemaVersion": "2.1.0",
   "scalingRulesetVersion": "2.1.0",
-  "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
+  "soulRulesetVersion": "1.0.0",
+  "masterDataDigest": "2cfad04592b3f1d4fbd0acab20729fda4878403645917705affd5be9713048e4",
   "floor": 2,
   "masterSeed": 42,
   "ecosystem": {
@@ -133,10 +134,13 @@
           "passive": "VIT_AND_DEF_UP",
           "effectMultiplier": 1,
           "craftCategory": "SIEGE_IMPRINT",
+          "skeleton": "SKEL_GOLEM",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.42,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.12
@@ -210,10 +214,13 @@
           "passive": "VIT_AND_DEF_UP",
           "effectMultiplier": 1,
           "craftCategory": "SIEGE_IMPRINT",
+          "skeleton": "SKEL_GOLEM",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.42,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.12
@@ -288,10 +295,13 @@
           "passive": "AILMENT_RESIST_AND_HP",
           "effectMultiplier": 1,
           "craftCategory": "ABYSS_IMPRINT",
+          "skeleton": "SKEL_SLIME",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.42,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.12
@@ -366,10 +376,13 @@
           "passive": "AILMENT_INFLICT_UP",
           "effectMultiplier": 1,
           "craftCategory": "ABYSS_IMPRINT",
+          "skeleton": "SKEL_INSECT",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.42,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.12
@@ -443,10 +456,13 @@
           "passive": "ELEMENT_ATK_AND_BREAK",
           "effectMultiplier": 1,
           "craftCategory": "OVERLORD_IMPRINT",
+          "skeleton": "SKEL_LIZARD",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.42,
-            "element": "FIRE"
+            "element": "FIRE",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.35
@@ -520,10 +536,13 @@
           "passive": "ELEMENT_ATK_AND_BREAK",
           "effectMultiplier": 1,
           "craftCategory": "OVERLORD_IMPRINT",
+          "skeleton": "SKEL_LIZARD",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.42,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.35
@@ -597,10 +616,13 @@
           "passive": "SKILL_MULT_AND_SP_SAVER",
           "effectMultiplier": 1,
           "craftCategory": "OVERLORD_IMPRINT",
+          "skeleton": "SKEL_DEMON",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.42,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 1
@@ -689,7 +711,7 @@
         "soul": {
           "id": "SOUL_ENEMY_F002_7",
           "monsterId": "ENEMY_F002_7",
-          "name": "アステリオス・ザ・タウロスキングの魂",
+          "name": "牛頭王の魂",
           "floor": 2,
           "rank": 1,
           "grade": "BOSS_UNIQUE_SOUL",
@@ -697,9 +719,13 @@
           "passive": "CRIT_RATE_AND_BLEED",
           "effectMultiplier": 1,
           "craftCategory": "GALE_IMPRINT",
+          "skeleton": "SKEL_ASSASSIN",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
-            "damageMult": 2.42,
+            "breakDamage": 40,
+            "damageMult": 3,
+            "defIgnoreBps": 2500,
             "element": "DARK"
           }
         },
@@ -718,10 +744,13 @@
         "passive": "VIT_AND_DEF_UP",
         "effectMultiplier": 1,
         "craftCategory": "SIEGE_IMPRINT",
+        "skeleton": "SKEL_GOLEM",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.42,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -735,10 +764,13 @@
         "passive": "VIT_AND_DEF_UP",
         "effectMultiplier": 1,
         "craftCategory": "SIEGE_IMPRINT",
+        "skeleton": "SKEL_GOLEM",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.42,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -752,10 +784,13 @@
         "passive": "AILMENT_RESIST_AND_HP",
         "effectMultiplier": 1,
         "craftCategory": "ABYSS_IMPRINT",
+        "skeleton": "SKEL_SLIME",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.42,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -769,10 +804,13 @@
         "passive": "AILMENT_INFLICT_UP",
         "effectMultiplier": 1,
         "craftCategory": "ABYSS_IMPRINT",
+        "skeleton": "SKEL_INSECT",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.42,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -786,10 +824,13 @@
         "passive": "ELEMENT_ATK_AND_BREAK",
         "effectMultiplier": 1,
         "craftCategory": "OVERLORD_IMPRINT",
+        "skeleton": "SKEL_LIZARD",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.42,
-          "element": "FIRE"
+          "element": "FIRE",
+          "breakDamage": 40
         }
       },
       {
@@ -803,10 +844,13 @@
         "passive": "ELEMENT_ATK_AND_BREAK",
         "effectMultiplier": 1,
         "craftCategory": "OVERLORD_IMPRINT",
+        "skeleton": "SKEL_LIZARD",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.42,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -820,16 +864,19 @@
         "passive": "SKILL_MULT_AND_SP_SAVER",
         "effectMultiplier": 1,
         "craftCategory": "OVERLORD_IMPRINT",
+        "skeleton": "SKEL_DEMON",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.42,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
         "id": "SOUL_ENEMY_F002_7",
         "monsterId": "ENEMY_F002_7",
-        "name": "アステリオス・ザ・タウロスキングの魂",
+        "name": "牛頭王の魂",
         "floor": 2,
         "rank": 1,
         "grade": "BOSS_UNIQUE_SOUL",
@@ -837,9 +884,13 @@
         "passive": "CRIT_RATE_AND_BLEED",
         "effectMultiplier": 1,
         "craftCategory": "GALE_IMPRINT",
+        "skeleton": "SKEL_ASSASSIN",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
-          "damageMult": 2.42,
+          "breakDamage": 40,
+          "damageMult": 3,
+          "defIgnoreBps": 2500,
           "element": "DARK"
         }
       }

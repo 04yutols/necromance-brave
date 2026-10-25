@@ -11,6 +11,7 @@ export * from "./ai/AllyCombatAIEngine.js";
 export * from "./ai/CardinalEnemyAIEngine.js";
 export * from "./store/GameSaveStore.js";
 export * from "./town/BlacksmithAndSoulLabEngine.js";
+export * from "./combat/SoulEquipmentResolver.js";
 export * from "./town/AllyTownBatchProcessor.js";
 export * from "./loot/CardinalLootResolver.js";
 export * from "./dungeon/FloorProgressionAndReconManager.js";

@@ -1,7 +1,8 @@
 {
   "schemaVersion": "2.1.0",
   "scalingRulesetVersion": "2.1.0",
-  "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
+  "soulRulesetVersion": "1.0.0",
+  "masterDataDigest": "2cfad04592b3f1d4fbd0acab20729fda4878403645917705affd5be9713048e4",
   "floor": 6,
   "masterSeed": 42,
   "ecosystem": {
@@ -133,10 +134,13 @@
           "passive": "VIT_AND_DEF_UP",
           "effectMultiplier": 1,
           "craftCategory": "SIEGE_IMPRINT",
+          "skeleton": "SKEL_GOLEM",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.46,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.12
@@ -210,10 +214,13 @@
           "passive": "EVA_AND_SWITCH_DMG",
           "effectMultiplier": 1,
           "craftCategory": "GALE_IMPRINT",
+          "skeleton": "SKEL_WYVERN",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.46,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.12
@@ -287,10 +294,13 @@
           "passive": "VIT_AND_DEF_UP",
           "effectMultiplier": 1,
           "craftCategory": "SIEGE_IMPRINT",
+          "skeleton": "SKEL_GOLEM",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.46,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.12
@@ -364,10 +374,13 @@
           "passive": "AGI_AND_POST_DELAY_REDUCTION",
           "effectMultiplier": 1,
           "craftCategory": "GALE_IMPRINT",
+          "skeleton": "SKEL_WOLF",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.46,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.12
@@ -441,10 +454,13 @@
           "passive": "EVA_AND_SWITCH_DMG",
           "effectMultiplier": 1,
           "craftCategory": "GALE_IMPRINT",
+          "skeleton": "SKEL_WYVERN",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.46,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.35
@@ -518,10 +534,13 @@
           "passive": "CRIT_DMG_AND_DEF_IGNORE",
           "effectMultiplier": 1,
           "craftCategory": "SIEGE_IMPRINT",
+          "skeleton": "SKEL_SKELETON",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.46,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.35
@@ -595,10 +614,13 @@
           "passive": "AGI_AND_POST_DELAY_REDUCTION",
           "effectMultiplier": 1,
           "craftCategory": "GALE_IMPRINT",
+          "skeleton": "SKEL_WOLF",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.46,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 1
@@ -687,7 +709,7 @@
         "soul": {
           "id": "SOUL_ENEMY_F006_7",
           "monsterId": "ENEMY_F006_7",
-          "name": "双牙の暗殺王・シャドウファングの魂",
+          "name": "暗殺王の魂",
           "floor": 6,
           "rank": 1,
           "grade": "BOSS_UNIQUE_SOUL",
@@ -695,9 +717,13 @@
           "passive": "PARRY_BREAK_AND_GUARD",
           "effectMultiplier": 1,
           "craftCategory": "SIEGE_IMPRINT",
+          "skeleton": "SKEL_ARMOR",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
-            "damageMult": 2.46,
+            "breakDamage": 40,
+            "damageMult": 2.9,
+            "enemyWait": 6,
             "element": "DARK"
           }
         },
@@ -716,10 +742,13 @@
         "passive": "VIT_AND_DEF_UP",
         "effectMultiplier": 1,
         "craftCategory": "SIEGE_IMPRINT",
+        "skeleton": "SKEL_GOLEM",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.46,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -733,10 +762,13 @@
         "passive": "EVA_AND_SWITCH_DMG",
         "effectMultiplier": 1,
         "craftCategory": "GALE_IMPRINT",
+        "skeleton": "SKEL_WYVERN",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.46,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -750,10 +782,13 @@
         "passive": "VIT_AND_DEF_UP",
         "effectMultiplier": 1,
         "craftCategory": "SIEGE_IMPRINT",
+        "skeleton": "SKEL_GOLEM",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.46,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -767,10 +802,13 @@
         "passive": "AGI_AND_POST_DELAY_REDUCTION",
         "effectMultiplier": 1,
         "craftCategory": "GALE_IMPRINT",
+        "skeleton": "SKEL_WOLF",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.46,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -784,10 +822,13 @@
         "passive": "EVA_AND_SWITCH_DMG",
         "effectMultiplier": 1,
         "craftCategory": "GALE_IMPRINT",
+        "skeleton": "SKEL_WYVERN",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.46,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -801,10 +842,13 @@
         "passive": "CRIT_DMG_AND_DEF_IGNORE",
         "effectMultiplier": 1,
         "craftCategory": "SIEGE_IMPRINT",
+        "skeleton": "SKEL_SKELETON",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.46,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -818,16 +862,19 @@
         "passive": "AGI_AND_POST_DELAY_REDUCTION",
         "effectMultiplier": 1,
         "craftCategory": "GALE_IMPRINT",
+        "skeleton": "SKEL_WOLF",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.46,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
         "id": "SOUL_ENEMY_F006_7",
         "monsterId": "ENEMY_F006_7",
-        "name": "双牙の暗殺王・シャドウファングの魂",
+        "name": "暗殺王の魂",
         "floor": 6,
         "rank": 1,
         "grade": "BOSS_UNIQUE_SOUL",
@@ -835,9 +882,13 @@
         "passive": "PARRY_BREAK_AND_GUARD",
         "effectMultiplier": 1,
         "craftCategory": "SIEGE_IMPRINT",
+        "skeleton": "SKEL_ARMOR",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
-          "damageMult": 2.46,
+          "breakDamage": 40,
+          "damageMult": 2.9,
+          "enemyWait": 6,
           "element": "DARK"
         }
       }

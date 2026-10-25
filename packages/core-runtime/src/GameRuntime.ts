@@ -10,6 +10,7 @@ import { BlacksmithAndSoulLabEngine as Forge } from './town/BlacksmithAndSoulLab
 import { FloorProgressionAndReconManager } from './dungeon/FloorProgressionAndReconManager.js';
 import { CardinalLootResolver, CardinalOreDropResolver, DropSource, uniqueWeaponItem } from './loot/CardinalLootResolver.js';
 import { CombatActor, deriveStats, TacticsStance } from './combat/types.js';
+import { SoulEquipmentResolver } from './combat/SoulEquipmentResolver.js';
 export class GameRuntime {
   public readonly events = new GlobalEventBus();
   public readonly progression: FloorProgressionAndReconManager;
@@ -32,13 +33,20 @@ export class GameRuntime {
       this.rng = this.combat.rng;
       save.inventory.player = this.combat.party.find(a => a.role === 'PLAYER')!;
       save.inventory.allies.forEach(a => a.actor = this.combat!.party.find(p => p.role === a.actor.role)!);
-    }
+    } else if (this.party.some(a => a.soulRulesetVersion) || [save.inventory.playerEquippedWeapon, ...save.inventory.allies.map(a => a.equippedWeapon)].some(w => w.sockets.some(Boolean))) this.refreshEquipment();
   }
   public get random() { return this.rng; }
   public get party() { return [this.save.inventory.player, ...this.save.inventory.allies.map(a => a.actor)]; }
   public get floor() { return this.save.profile.currentActiveFloor; }
   public get state() { return this.progression.state; }
   public get atTown() { return this.save.run.activeSpotId === SPOTS[0]; }
+  public refreshEquipment() {
+    if (this.combat && !this.combat.finished) throw new Error('Cannot change equipment during combat');
+    const inv = this.save.inventory;
+    SoulEquipmentResolver.apply(inv.player, inv.playerEquippedWeapon, inv.playerSoulInventory);
+    inv.player.proficiency = this.save.profile.proficiencyMap[inv.playerEquippedWeapon.weaponType] ?? 0;
+    for (const ally of inv.allies) SoulEquipmentResolver.apply(ally.actor, ally.equippedWeapon, ally.souls);
+  }
   public async persist(checkpoint?: 'ON_TOWN_ENTER' | 'ON_FLOOR_BOSS_VICTORY') {
     this.save.run.combatSnapshot = this.combat?.snapshot();
     this.save.run.randomState = this.rng.getState();
@@ -56,12 +64,7 @@ export class GameRuntime {
   }
   private encounter(definition: MonsterDef, rule?: CombatRule) {
     for (const actor of this.party) { actor.damageTaken = 0; actor.waitCount = 0; actor.activePostDelay = 0; actor.parryRemaining = 0; actor.provokeRemaining = 0; actor.guardRemaining = 0; actor.buffs = []; actor.resistance = {}; }
-    const player = this.save.inventory.player, w = this.save.inventory.playerEquippedWeapon;
-    player.atk = Math.floor(player.stats.STR * 2.5) + w.atk; player.weaponType = w.weaponType; player.totalWT = w.weightWT + 4.5;
-    player.physicalAttr = WEAPON_ROTATION_TABLE.find(meta => meta.code === w.weaponType)!.physicalAttr;
-    player.signature = w.rarity === 'FLOOR_UNIQUE' ? CardinalUniqueGenerator.getFloorUniqueManifest(w.floor).passiveArchetype : undefined;
-    player.proficiency = this.save.profile.proficiencyMap[w.weaponType] ?? 0;
-    const soul = this.save.inventory.playerSoulInventory.find(s => s.id === w.sockets[0]); player.element = soul?.element ?? (w.rarity === 'FLOOR_UNIQUE' ? CardinalUniqueGenerator.getFloorUniqueManifest(w.floor).elementAttribute : 'NONE'); player.soulBurst = soul?.burst;
+    this.refreshEquipment();
     this.combat = new CombatSession(this.party, definition, this.state.milestoneFlags, this.rng, this.events, rule);
     this.combat.formation.setStance(this.save.profile.currentTacticsStance);
   }
@@ -177,15 +180,21 @@ export class GameRuntime {
     for (const actor of this.party) if (actor.level < cap) {
       const gains = actor.role === 'DPS' ? [3, 1, 2, 1] : actor.role === 'TANK' ? [2, 4, 0, 1] : actor.role === 'HEAL' ? [0, 2, 3, 2] : [1, 1, 1, 1];
       actor.level++;
-      (['STR', 'VIT', 'AGI', 'DEX'] as const).forEach((key, i) => actor.stats[key] += gains[i]);
-      const derived = deriveStats(actor.level, actor.stats); const delta = derived.maxHp - actor.maxHp; actor.maxHp = derived.maxHp; actor.hp = Math.min(actor.maxHp, actor.hp + delta); actor.def = derived.charDef;
-      if (actor.role === 'PLAYER') { this.save.profile.playerLevel = actor.level; this.save.profile.playerBaseStats = actor.stats; this.save.profile.unallocatedStatPoints += 3; }
+      const base = actor.baseStats ?? actor.stats;
+      (['STR', 'VIT', 'AGI', 'DEX'] as const).forEach((key, i) => base[key] += gains[i]);
+      if (actor.role === 'PLAYER') { this.save.profile.playerLevel = actor.level; this.save.profile.playerBaseStats = { ...base }; this.save.profile.unallocatedStatPoints += 3; }
+      const previousMax = actor.maxHp;
+      const ally = this.save.inventory.allies.find(a => a.actor === actor);
+      SoulEquipmentResolver.apply(actor, ally?.equippedWeapon ?? this.save.inventory.playerEquippedWeapon, ally?.souls ?? this.save.inventory.playerSoulInventory);
+      if (actor.hp > 0) actor.hp = Math.min(actor.maxHp, actor.hp + Math.max(0, actor.maxHp - previousMax));
     }
   }
   public allocateStat(stat: 'STR' | 'VIT' | 'AGI' | 'DEX') {
     if (this.save.profile.unallocatedStatPoints <= 0 || this.combat) throw new Error('No available stat points');
-    this.save.profile.unallocatedStatPoints--; this.save.inventory.player.stats[stat]++; this.save.profile.playerBaseStats = this.save.inventory.player.stats;
-    const p = this.save.inventory.player, d = deriveStats(p.level, p.stats); p.maxHp = d.maxHp; p.def = d.charDef;
+    const player = this.save.inventory.player;
+    (player.baseStats ?? player.stats)[stat]++; this.save.profile.unallocatedStatPoints--;
+    this.save.profile.playerBaseStats = { ...(player.baseStats ?? player.stats) };
+    this.refreshEquipment();
   }
   public returnToTown() {
     if (this.combat && !this.combat.finished) throw new Error('Cannot return during battle');
@@ -211,6 +220,7 @@ export class GameRuntime {
     if (!this.atTown) throw new Error('Equip weapons in town');
     const index = this.save.inventory.playerWeaponArsenal.findIndex(w => w.id === id); if (index < 0) throw new Error('Weapon unavailable');
     const previous = this.save.inventory.playerEquippedWeapon; this.save.inventory.playerEquippedWeapon = this.save.inventory.playerWeaponArsenal[index]; this.save.inventory.playerWeaponArsenal[index] = previous;
+    this.refreshEquipment();
   }
   public textContext(): TextContextVariables { return CardinalTextContextBuilder.buildSnapshot(this.save); }
 }

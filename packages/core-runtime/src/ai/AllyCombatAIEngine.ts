@@ -19,6 +19,7 @@ export class AllyCombatAIEngine {
     }
     if (actor.role === 'HEAL' && actor.sp >= 20 && !party.some(a => a.buffs.some(b => b.groupId === 'GRP_ATK_UP'))) return { kind: 'BUFF' };
     const usable = actor.sp - reserve[actor.role][['FOCUS_ASSAULT', 'HATE_DIVERT', 'DEFENSE_HEAL', 'ACTIVE_SWITCH'].indexOf(stance)];
+    if (actor.soulBurst && stance !== 'DEFENSE_HEAL' && usable >= 40 && enemy.breakRemaining > 0) return { kind: 'SOUL' };
     if (stance !== 'DEFENSE_HEAL' && actor.sp >= 55 && (enemy.breakRemaining > 0 || enemy.ailments.AIL_05_FREEZE || usable >= 55)) return { kind: 'HEAVY' };
     if (stance !== 'DEFENSE_HEAL' && usable >= 35) return { kind: 'MID' };
     if (usable >= 20) return { kind: 'LIGHT' };

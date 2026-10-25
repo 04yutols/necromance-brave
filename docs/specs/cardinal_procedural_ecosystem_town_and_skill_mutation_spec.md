@@ -82,6 +82,8 @@ $$\text{FinalATK}(F, S_{\text{id}}, T_{\text{rank}}) = \Big\lfloor \text{EnemyAT
   * `SUB_BOSS`（サブダンジョン中ボス）：$M_{\text{hp}} = \text{BossHP}(F) \times 0.45, \ M_{\text{atk}} = 1.60, \ \text{MaxBreak} = 130$
 
 ### 2.4 ソウル結晶（`SoulItem`）の完全プロシージャル合成式
+全14骨格の係数・単位・グレード別の効果枠、固定ボス魂の優先関係と実行オペコードは [SPEC-02確定追補](spec02_soul_effects_spec.md) に従う。係数の正本は生成設定JSONの `soulRules` とし、現在階層ではなく入手階層を式へ渡す。
+
 モンスターが討伐された際、別テーブルを参照するのではなく、**討伐したモンスターの `(Floor, Tier, SpeciesSkeleton, EnemyRank)` から直接ソウル結晶オブジェクトを生成** する：
 
 $$\text{SoulStatBonus}(F, S_{\text{id}}, \text{Star}) = \Big\lfloor \big(\text{BaseBonus}(S_{\text{id}}) + F \times \text{FloorGrowth}(S_{\text{id}})\big) \times \big(1 + 0.25 \times (\text{Star} - 1)\big) \Big\rfloor$$

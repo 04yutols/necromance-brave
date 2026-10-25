@@ -1,4 +1,4 @@
-import { PrimaryStatKey, WeaponCategory, MonsterDef, BehaviorNode } from '@necromance/cardinal-engine';
+import { PrimaryStatKey, WeaponCategory, MonsterDef, BehaviorNode, SoulEffects, SoulBurst } from '@necromance/cardinal-engine';
 export type Stats = Record<PrimaryStatKey, number>;
 export type Role = 'PLAYER' | 'DPS' | 'TANK' | 'HEAL';
 export type TacticsStance = 'FOCUS_ASSAULT' | 'HATE_DIVERT' | 'DEFENSE_HEAL' | 'ACTIVE_SWITCH';
@@ -12,7 +12,8 @@ export interface CombatActor {
   castDamageTakenMultiplier?: number;
   signatureCharge?: boolean;
   signature?: 'COUNTER_BREAKER' | 'GALE_CHAIN' | 'TECTONIC_CRUSH';
-  soulBurst?: { damageMult: number; element: string };
+  soulBurst?: SoulBurst;
+  baseStats?: Stats; soulEffects?: SoulEffects; soulRulesetVersion?: string;
   weaponType: WeaponCategory; physicalAttr: string; element: string; proficiency: number; totalWT: number;
   waitCount: number; activePostDelay: number; hate: number; parryRemaining: number; provokeRemaining: number;
   guardRemaining: number; buffs: Buff[]; ailments: Partial<Record<AilmentType, Ailment>>;

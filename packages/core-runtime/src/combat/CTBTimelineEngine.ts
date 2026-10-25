@@ -1,3 +1,4 @@
+import { config } from '@necromance/cardinal-engine';
 import { CombatActor, deriveStats } from './types.js';
 import { GlobalEventBus } from '../events/GlobalEventBus.js';
 export class CTBTimelineEngine {
@@ -10,7 +11,8 @@ export class CTBTimelineEngine {
   public static actionWait(actor: CombatActor, baseDelay: number, postDelay: number, options: { affixDelayRed?: number; flatPostRed?: number; uniqueWaitRed?: number; combo?: boolean } = {}) {
     const speed = deriveStats(actor.level, actor.stats).speedFactor * this.weightMultiplier(actor);
     const paralysis = actor.ailments.AIL_04_PARALYSIS ? 1.35 : 1;
-    const post = Math.max(0, Math.floor(postDelay * speed * (1 - (options.affixDelayRed ?? 0)) * (options.combo ? 0.85 : 1) * paralysis) - (options.flatPostRed ?? 0));
+    const delayRed = Math.min(config.soulRules.caps.postDelayReductionBps / 10000, (options.affixDelayRed ?? 0) + (actor.soulEffects?.postDelayReductionBps ?? 0) / 10000);
+    const post = Math.max(0, Math.floor(postDelay * speed * (1 - delayRed) * (options.combo ? 0.85 : 1) * paralysis) - (options.flatPostRed ?? 0));
     return { postDelay: post, waitCount: Math.max(1, Math.floor(baseDelay * speed * (1 - (options.uniqueWaitRed ?? 0)) * (options.combo ? 0.8 : 1)) + post) };
   }
   public schedule(actor: CombatActor, baseDelay: number, postDelay: number, combo = false): void {

@@ -1,7 +1,8 @@
 {
   "schemaVersion": "2.1.0",
   "scalingRulesetVersion": "2.1.0",
-  "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
+  "soulRulesetVersion": "1.0.0",
+  "masterDataDigest": "2cfad04592b3f1d4fbd0acab20729fda4878403645917705affd5be9713048e4",
   "floor": 4,
   "masterSeed": 42,
   "ecosystem": {
@@ -133,10 +134,13 @@
           "passive": "STR_DEX_BALANCED",
           "effectMultiplier": 1,
           "craftCategory": "GALE_IMPRINT",
+          "skeleton": "SKEL_KOBOLD",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.44,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.12
@@ -211,10 +215,13 @@
           "passive": "AILMENT_RESIST_AND_HP",
           "effectMultiplier": 1,
           "craftCategory": "ABYSS_IMPRINT",
+          "skeleton": "SKEL_SLIME",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.44,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.12
@@ -288,10 +295,13 @@
           "passive": "ELEMENT_ATK_AND_BREAK",
           "effectMultiplier": 1,
           "craftCategory": "OVERLORD_IMPRINT",
+          "skeleton": "SKEL_LIZARD",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.44,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.12
@@ -365,10 +375,13 @@
           "passive": "ELEMENT_ATK_AND_BREAK",
           "effectMultiplier": 1,
           "craftCategory": "OVERLORD_IMPRINT",
+          "skeleton": "SKEL_LIZARD",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.44,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.12
@@ -442,10 +455,13 @@
           "passive": "CRIT_RATE_AND_BLEED",
           "effectMultiplier": 1,
           "craftCategory": "GALE_IMPRINT",
+          "skeleton": "SKEL_ASSASSIN",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.44,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.35
@@ -519,10 +535,13 @@
           "passive": "CRIT_RATE_AND_BLEED",
           "effectMultiplier": 1,
           "craftCategory": "GALE_IMPRINT",
+          "skeleton": "SKEL_ASSASSIN",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.44,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 0.35
@@ -596,10 +615,13 @@
           "passive": "ELEMENT_ATK_AND_BREAK",
           "effectMultiplier": 1,
           "craftCategory": "OVERLORD_IMPRINT",
+          "skeleton": "SKEL_LIZARD",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
             "damageMult": 2.44,
-            "element": "DARK"
+            "element": "DARK",
+            "breakDamage": 40
           }
         },
         "soulDropRate": 1
@@ -689,7 +711,7 @@
         "soul": {
           "id": "SOUL_ENEMY_F004_7",
           "monsterId": "ENEMY_F004_7",
-          "name": "断頭処刑機・マグナ・ゴーレムの魂",
+          "name": "処刑巨兵の魂",
           "floor": 4,
           "rank": 1,
           "grade": "BOSS_UNIQUE_SOUL",
@@ -697,9 +719,12 @@
           "passive": "AILMENT_RESIST_AND_HP",
           "effectMultiplier": 1,
           "craftCategory": "ABYSS_IMPRINT",
+          "skeleton": "SKEL_SLIME",
+          "rulesetVersion": "1.0.0",
           "burst": {
             "spCost": 40,
-            "damageMult": 2.44,
+            "breakDamage": 50,
+            "damageMult": 3.2,
             "element": "DARK"
           }
         },
@@ -718,10 +743,13 @@
         "passive": "STR_DEX_BALANCED",
         "effectMultiplier": 1,
         "craftCategory": "GALE_IMPRINT",
+        "skeleton": "SKEL_KOBOLD",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.44,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -735,10 +763,13 @@
         "passive": "AILMENT_RESIST_AND_HP",
         "effectMultiplier": 1,
         "craftCategory": "ABYSS_IMPRINT",
+        "skeleton": "SKEL_SLIME",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.44,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -752,10 +783,13 @@
         "passive": "ELEMENT_ATK_AND_BREAK",
         "effectMultiplier": 1,
         "craftCategory": "OVERLORD_IMPRINT",
+        "skeleton": "SKEL_LIZARD",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.44,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -769,10 +803,13 @@
         "passive": "ELEMENT_ATK_AND_BREAK",
         "effectMultiplier": 1,
         "craftCategory": "OVERLORD_IMPRINT",
+        "skeleton": "SKEL_LIZARD",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.44,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -786,10 +823,13 @@
         "passive": "CRIT_RATE_AND_BLEED",
         "effectMultiplier": 1,
         "craftCategory": "GALE_IMPRINT",
+        "skeleton": "SKEL_ASSASSIN",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.44,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -803,10 +843,13 @@
         "passive": "CRIT_RATE_AND_BLEED",
         "effectMultiplier": 1,
         "craftCategory": "GALE_IMPRINT",
+        "skeleton": "SKEL_ASSASSIN",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.44,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
@@ -820,16 +863,19 @@
         "passive": "ELEMENT_ATK_AND_BREAK",
         "effectMultiplier": 1,
         "craftCategory": "OVERLORD_IMPRINT",
+        "skeleton": "SKEL_LIZARD",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
           "damageMult": 2.44,
-          "element": "DARK"
+          "element": "DARK",
+          "breakDamage": 40
         }
       },
       {
         "id": "SOUL_ENEMY_F004_7",
         "monsterId": "ENEMY_F004_7",
-        "name": "断頭処刑機・マグナ・ゴーレムの魂",
+        "name": "処刑巨兵の魂",
         "floor": 4,
         "rank": 1,
         "grade": "BOSS_UNIQUE_SOUL",
@@ -837,9 +883,12 @@
         "passive": "AILMENT_RESIST_AND_HP",
         "effectMultiplier": 1,
         "craftCategory": "ABYSS_IMPRINT",
+        "skeleton": "SKEL_SLIME",
+        "rulesetVersion": "1.0.0",
         "burst": {
           "spCost": 40,
-          "damageMult": 2.44,
+          "breakDamage": 50,
+          "damageMult": 3.2,
           "element": "DARK"
         }
       }

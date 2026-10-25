@@ -58,6 +58,33 @@ test('mobile fixed zones fit short and tall viewports and preserve 6/80/14 ratio
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: 'test-results/registration-mobile.png', fullPage: true });
 });
+test('soul lab displays real effects and socket, rank and extraction survive IndexedDB reload without stacking', async ({ page }) => {
+  const save = createGameSave(33);
+  const soul = structuredClone(CardinalMonsterAndSoulGenerator.generateFloorEcosystem(6, 42).souls[7]);
+  save.inventory.playerSoulInventory.push(soul); save.inventory.playerWallet.col = 1e6; save.inventory.playerWallet.soulDust = 2000;
+  await page.goto('/');
+  await page.evaluate(async save => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => { const r = indexedDB.open('necromance-brave', 1); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); });
+    await new Promise<void>((resolve, reject) => { const t = db.transaction('save', 'readwrite'); t.objectStore('save').put(save, 'current'); t.oncomplete = () => resolve(); t.onerror = () => reject(t.error); }); db.close();
+  }, save);
+  const read = () => page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>(resolve => { const r = indexedDB.open('necromance-brave', 1); r.onsuccess = () => resolve(r.result); });
+    try { return await new Promise<any>(resolve => { const r = db.transaction('save').objectStore('save').get('current'); r.onsuccess = () => resolve(r.result); }); } finally { db.close(); }
+  });
+  await page.reload(); await page.getByRole('button', { name: 'ソウル', exact: true }).click();
+  await expect(page.getByText('敏捷 +15 / スイッチ威力 +18%', { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: '憑依', exact: true }).click();
+  await expect(page.getByRole('button', { name: '抽出', exact: true })).toBeEnabled();
+  expect((await read()).inventory.player.stats.AGI).toBe(23);
+  await page.getByRole('button', { name: '限界突破', exact: true }).click();
+  await expect(page.getByText('敏捷 +18 / スイッチ威力 +22.5%', { exact: false })).toBeVisible();
+  expect((await read()).inventory.player.stats.AGI).toBe(26);
+  await page.reload(); expect((await read()).inventory.player.stats.AGI).toBe(26);
+  await page.getByRole('button', { name: 'ソウル', exact: true }).click();
+  await page.getByRole('button', { name: '抽出', exact: true }).click();
+  await expect(page.getByRole('button', { name: '憑依', exact: true })).toBeEnabled();
+  const final = await read(); expect(final.inventory.player.stats.AGI).toBe(8); expect(final.inventory.player.baseStats.AGI).toBe(8); expect(final.inventory.player.soulBurst).toBeUndefined();
+});
 
 test('saved counter window accepts out-of-turn parry during BREAK resistance and survives reload', async ({ page }) => {
   const game = new GameRuntime(createGameSave(10));

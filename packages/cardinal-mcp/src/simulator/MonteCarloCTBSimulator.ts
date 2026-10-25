@@ -1,4 +1,4 @@
-import { CardinalFloorScaler, CardinalMonsterAndSoulGenerator, SeededPRNG, MonsterDef, MASTER_PROVENANCE } from '@necromance/cardinal-engine';
+import { CardinalFloorScaler, CardinalMonsterAndSoulGenerator, SeededPRNG, MonsterDef, MASTER_PROVENANCE, CardinalSoulRules } from '@necromance/cardinal-engine';
 import { CombatSession, createActor, CombatActor } from '@necromance/core-runtime';
 export class MonteCarloCTBSimulator {
   public static expectedParty(floor: number): CombatActor[] {
@@ -46,7 +46,7 @@ export class MonteCarloCTBSimulator {
       return { trials, wins, winRate: wins / trials, averageActions: actions / trials, averageCounts: counts / trials, averageTurnsToBreak: countedBreaks ? breaks / countedBreaks : 0, errors: failures };
     });
     const winRateGimmickUnsealed = cases[0].winRate, winRateGimmickSealed = cases[1].winRate;
-    return { scalingRulesetVersion: CardinalFloorScaler.version, masterDataDigest: MASTER_PROVENANCE.masterDataDigest, floor, trials, seed: masterSeed, winRateGimmickUnsealed, winRateGimmickSealed, averageTurnsToBreak: cases[1].averageTurnsToBreak, oneShotRiskDetected, errors,
+    return { scalingRulesetVersion: CardinalFloorScaler.version, soulRulesetVersion: CardinalSoulRules.version, equipmentProfile: 'BASELINE_NO_SOULS', masterDataDigest: MASTER_PROVENANCE.masterDataDigest, floor, trials, seed: masterSeed, winRateGimmickUnsealed, winRateGimmickSealed, averageTurnsToBreak: cases[1].averageTurnsToBreak, oneShotRiskDetected, errors,
       balancePassed: errors === 0 && !oneShotRiskDetected && winRateGimmickUnsealed >= 0.15 && winRateGimmickUnsealed <= 0.3 && winRateGimmickSealed >= 0.75 && winRateGimmickSealed <= 0.9,
       unsealed: cases[0], sealed: cases[1] };
   }

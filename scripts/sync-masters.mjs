@@ -21,10 +21,11 @@ for (const name of MASTER_FILES) {
   }
 }
 const scalerSourceSha256 = digest(await readFile(new URL('packages/cardinal-engine/src/scaling/CardinalFloorScaler.ts', root)));
+const soulRulesSourceSha256 = digest(await readFile(new URL('packages/cardinal-engine/src/ecosystem/CardinalSoulRules.ts', root)));
 const provenance = {
   source: 'docs/specs/', files,
-  scalerSourceSha256,
-  masterDataDigest: digest(JSON.stringify({ files, scalerSourceSha256 }))
+  scalerSourceSha256, soulRulesSourceSha256,
+  masterDataDigest: digest(JSON.stringify({ files, scalerSourceSha256, soulRulesSourceSha256 }))
 };
 const content = JSON.stringify(provenance, null, 2) + '\n';
 if (check) {

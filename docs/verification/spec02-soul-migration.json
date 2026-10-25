@@ -1,0 +1,511 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-10-25",
+  "baselineCommit": "809bc31",
+  "soulRulesetVersion": "1.0.0",
+  "masterDataDigest": "2cfad04592b3f1d4fbd0acab20729fda4878403645917705affd5be9713048e4",
+  "decisions": {
+    "coefficientAuthority": "docs/specs/cardinal_procedural_generators_config.json#soulRules",
+    "fixedBossAuthority": "docs/specs/tier1_floor1_to_10_master_data.json#floors[].floorBoss.bossUniqueSoul",
+    "coefficientsNewlyDesigned": true,
+    "units": "integer points or basis points (100 = 1%)",
+    "rounding": "integer hundredths, rank numerator (rank+3), divide by 400 then floor",
+    "commonSlots": 1,
+    "eliteSlots": 2,
+    "fixedBossOverride": true,
+    "gradeMultiplier": false,
+    "rankAffectsBurst": false,
+    "firstSocketOnlyBurst": true,
+    "currentFloorRescalesOldSouls": false,
+    "overkillLeech": false,
+    "resocketHeals": false,
+    "unknownVersionOrSkeleton": "reject",
+    "oldCombatSnapshots": "preserve until combat completion; recalculate at next equipment update or encounter",
+    "existingInventoryAndWallets": "preserve"
+  },
+  "coefficients": {
+    "SKEL_WOLF": [
+      {
+        "stat": "AGI",
+        "base": 3,
+        "growth": 0.2
+      },
+      {
+        "stat": "postDelayReductionBps",
+        "base": 300,
+        "growth": 2
+      }
+    ],
+    "SKEL_KOBOLD": [
+      {
+        "stat": "STR",
+        "base": 3,
+        "growth": 0.15
+      },
+      {
+        "stat": "DEX",
+        "base": 2,
+        "growth": 0.1
+      }
+    ],
+    "SKEL_SLIME": [
+      {
+        "stat": "maxHpBps",
+        "base": 400,
+        "growth": 4
+      },
+      {
+        "stat": "ailmentResistBps",
+        "base": 400,
+        "growth": 4
+      }
+    ],
+    "SKEL_SKELETON": [
+      {
+        "stat": "critDamageBps",
+        "base": 500,
+        "growth": 5
+      },
+      {
+        "stat": "defIgnoreBps",
+        "base": 300,
+        "growth": 3
+      }
+    ],
+    "SKEL_INSECT": [
+      {
+        "stat": "ailmentChanceBps",
+        "base": 500,
+        "growth": 5
+      },
+      {
+        "stat": "DEX",
+        "base": 2,
+        "growth": 0.1
+      }
+    ],
+    "SKEL_WYVERN": [
+      {
+        "stat": "evadeBps",
+        "base": 200,
+        "growth": 2
+      },
+      {
+        "stat": "switchDamageBps",
+        "base": 500,
+        "growth": 5
+      }
+    ],
+    "SKEL_GOLEM": [
+      {
+        "stat": "VIT",
+        "base": 4,
+        "growth": 0.2
+      },
+      {
+        "stat": "defBps",
+        "base": 400,
+        "growth": 4
+      }
+    ],
+    "SKEL_WRAITH": [
+      {
+        "stat": "lifeStealBps",
+        "base": 100,
+        "growth": 1
+      },
+      {
+        "stat": "maxSp",
+        "base": 3,
+        "growth": 0.05
+      }
+    ],
+    "SKEL_LIZARD": [
+      {
+        "stat": "elementDamageBps",
+        "base": 500,
+        "growth": 5
+      },
+      {
+        "stat": "breakDamageBps",
+        "base": 500,
+        "growth": 5
+      }
+    ],
+    "SKEL_PLANT": [
+      {
+        "stat": "turnHpRegenBps",
+        "base": 50,
+        "growth": 0.5
+      },
+      {
+        "stat": "turnSpRegen",
+        "base": 1,
+        "growth": 0.02
+      }
+    ],
+    "SKEL_ARMOR": [
+      {
+        "stat": "parryBreakFlat",
+        "base": 5,
+        "growth": 0.1
+      },
+      {
+        "stat": "guardReductionBps",
+        "base": 300,
+        "growth": 3
+      }
+    ],
+    "SKEL_ASSASSIN": [
+      {
+        "stat": "critRateBps",
+        "base": 300,
+        "growth": 3
+      },
+      {
+        "stat": "bleedChanceBps",
+        "base": 500,
+        "growth": 5
+      }
+    ],
+    "SKEL_DRAKE": [
+      {
+        "stat": "allStatsBps",
+        "base": 200,
+        "growth": 2
+      },
+      {
+        "stat": "maxHpBps",
+        "base": 400,
+        "growth": 4
+      }
+    ],
+    "SKEL_DEMON": [
+      {
+        "stat": "skillDamageBps",
+        "base": 500,
+        "growth": 5
+      },
+      {
+        "stat": "skillSpReductionBps",
+        "base": 300,
+        "growth": 3
+      }
+    ]
+  },
+  "fixedBossSouls": [
+    {
+      "floor": 1,
+      "id": "SOUL_BOSS_F001",
+      "effects": [
+        {
+          "stat": "weaponAtkBps",
+          "base": 1500,
+          "growth": 0
+        },
+        {
+          "stat": "parryBreakFlat",
+          "base": 20,
+          "growth": 0
+        }
+      ],
+      "burst": {
+        "spCost": 40,
+        "breakDamage": 45,
+        "damageMult": 2.8
+      }
+    },
+    {
+      "floor": 2,
+      "id": "SOUL_BOSS_F002",
+      "effects": [
+        {
+          "stat": "breakDamageBps",
+          "base": 2000,
+          "growth": 0
+        },
+        {
+          "stat": "maxHpBps",
+          "base": 1200,
+          "growth": 0
+        }
+      ],
+      "burst": {
+        "spCost": 40,
+        "breakDamage": 40,
+        "damageMult": 3,
+        "defIgnoreBps": 2500
+      }
+    },
+    {
+      "floor": 3,
+      "id": "SOUL_BOSS_F003",
+      "effects": [
+        {
+          "stat": "ailmentChanceBps",
+          "base": 1500,
+          "growth": 0
+        },
+        {
+          "stat": "afflictedDamageBps",
+          "base": 1500,
+          "growth": 0
+        }
+      ],
+      "burst": {
+        "spCost": 40,
+        "breakDamage": 40,
+        "damageMult": 2.6,
+        "ailment": "AIL_01_POISON",
+        "guaranteedAilment": true
+      }
+    },
+    {
+      "floor": 4,
+      "id": "SOUL_BOSS_F004",
+      "effects": [
+        {
+          "stat": "defBps",
+          "base": 2000,
+          "growth": 0
+        },
+        {
+          "stat": "castReductionBps",
+          "base": 1500,
+          "growth": 0
+        }
+      ],
+      "burst": {
+        "spCost": 40,
+        "breakDamage": 50,
+        "damageMult": 3.2
+      }
+    },
+    {
+      "floor": 5,
+      "id": "SOUL_BOSS_F005",
+      "effects": [
+        {
+          "stat": "critRateBps",
+          "base": 1000,
+          "growth": 0
+        },
+        {
+          "stat": "postDelayReductionBps",
+          "base": 1200,
+          "growth": 0
+        }
+      ],
+      "burst": {
+        "spCost": 40,
+        "breakDamage": 40,
+        "damageMult": 3.4,
+        "guaranteedCrit": true
+      }
+    },
+    {
+      "floor": 6,
+      "id": "SOUL_BOSS_F006",
+      "effects": [
+        {
+          "stat": "AGI",
+          "base": 15,
+          "growth": 0
+        },
+        {
+          "stat": "switchDamageBps",
+          "base": 1800,
+          "growth": 0
+        }
+      ],
+      "burst": {
+        "spCost": 40,
+        "breakDamage": 40,
+        "damageMult": 2.9,
+        "enemyWait": 6
+      }
+    },
+    {
+      "floor": 7,
+      "id": "SOUL_BOSS_F007",
+      "effects": [
+        {
+          "stat": "STR",
+          "base": 18,
+          "growth": 0
+        },
+        {
+          "stat": "fireOrStrikeDamageBps",
+          "base": 1600,
+          "growth": 0
+        }
+      ],
+      "burst": {
+        "spCost": 40,
+        "breakDamage": 40,
+        "damageMult": 3.5,
+        "ailment": "AIL_02_BURN",
+        "guaranteedAilment": true
+      }
+    },
+    {
+      "floor": 8,
+      "id": "SOUL_BOSS_F008",
+      "effects": [
+        {
+          "stat": "lifeStealBps",
+          "base": 400,
+          "growth": 0
+        },
+        {
+          "stat": "maxSp",
+          "base": 15,
+          "growth": 0
+        }
+      ],
+      "burst": {
+        "spCost": 40,
+        "breakDamage": 40,
+        "damageMult": 3.1,
+        "lifeStealBps": 400
+      }
+    },
+    {
+      "floor": 9,
+      "id": "SOUL_BOSS_F009",
+      "effects": [
+        {
+          "stat": "allStatsBps",
+          "base": 800,
+          "growth": 0
+        },
+        {
+          "stat": "shatterDamageBps",
+          "base": 2500,
+          "growth": 0
+        }
+      ],
+      "burst": {
+        "spCost": 40,
+        "breakDamage": 40,
+        "damageMult": 3.4,
+        "ailment": "AIL_05_FREEZE",
+        "guaranteedAilment": true
+      }
+    },
+    {
+      "floor": 10,
+      "id": "SOUL_BOSS_F010",
+      "effects": [
+        {
+          "stat": "weaponAtkBps",
+          "base": 2000,
+          "growth": 0
+        },
+        {
+          "stat": "tripleSwitchDamageBps",
+          "base": 2500,
+          "growth": 0
+        }
+      ],
+      "burst": {
+        "spCost": 40,
+        "breakDamage": 65,
+        "damageMult": 4
+      }
+    }
+  ],
+  "verification": {
+    "tests": {
+      "uniquePassed": 63,
+      "engine": 17,
+      "mcp": 8,
+      "runtime": 33,
+      "browser": 5,
+      "commands": [
+        "npm run verify (62 tests before final table guard)",
+        "npm run test -w @necromance/cardinal-engine (17 tests including final table guard)",
+        "npm run test -w @necromance/core-runtime (33 tests after caps shared with canonical config)"
+      ]
+    },
+    "strictAudit": {
+      "floors": 100,
+      "errors": 0,
+      "drift": 0,
+      "passed": true
+    },
+    "baselineCombat": {
+      "battles": 400000,
+      "scenarios": 200,
+      "originalResultsPreserved": true,
+      "passed": true,
+      "errors": 0
+    },
+    "soulCombat": {
+      "trials": 1000,
+      "restoredReplays": 100,
+      "skeletons": 14,
+      "fixedBossSouls": 10,
+      "passed": true,
+      "errors": 0
+    },
+    "bakedManifests": [
+      {
+        "floor": 1,
+        "soulRulesetVersion": "1.0.0",
+        "validated": true
+      },
+      {
+        "floor": 2,
+        "soulRulesetVersion": "1.0.0",
+        "validated": true
+      },
+      {
+        "floor": 3,
+        "soulRulesetVersion": "1.0.0",
+        "validated": true
+      },
+      {
+        "floor": 4,
+        "soulRulesetVersion": "1.0.0",
+        "validated": true
+      },
+      {
+        "floor": 5,
+        "soulRulesetVersion": "1.0.0",
+        "validated": true
+      },
+      {
+        "floor": 6,
+        "soulRulesetVersion": "1.0.0",
+        "validated": true
+      },
+      {
+        "floor": 7,
+        "soulRulesetVersion": "1.0.0",
+        "validated": true
+      },
+      {
+        "floor": 8,
+        "soulRulesetVersion": "1.0.0",
+        "validated": true
+      },
+      {
+        "floor": 9,
+        "soulRulesetVersion": "1.0.0",
+        "validated": true
+      },
+      {
+        "floor": 10,
+        "soulRulesetVersion": "1.0.0",
+        "validated": true
+      }
+    ]
+  },
+  "remaining": [
+    "SPEC-05: fusion and economy rules",
+    "IMPL-01: remaining imprint and random affix combat effects",
+    "VAL-01: difficulty across all loadouts and tactics",
+    "VAL-03: generic save corruption recovery and concurrent writers"
+  ]
+}

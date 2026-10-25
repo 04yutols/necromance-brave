@@ -1,6 +1,7 @@
 import { CardinalFloorScaler, SeededPRNG, WeaponItem, weaponAttack, WEAPON_ROTATION_TABLE } from '@necromance/cardinal-engine';
 import { AllyState, GameSave } from '../store/GameSaveStore.js';
 import { BlacksmithAndSoulLabEngine as Forge } from './BlacksmithAndSoulLabEngine.js';
+import { SoulEquipmentResolver } from '../combat/SoulEquipmentResolver.js';
 export class AllyHeuristicEngine {
   public static evaluateItemScore(item: WeaponItem, role: 'DPS' | 'TANK' | 'HEAL'): number {
     const primary = { DPS: ['RAPIER', 'SWORD_1H'], TANK: ['KATANA', 'MACE_2H'], HEAL: ['DAGGER', 'RAPIER'] };
@@ -61,10 +62,7 @@ export class AllyTownBatchProcessor {
       }
       for (const soul of [...ally.souls]) if (!best.sockets.includes(soul.id) && soul.grade !== 'BOSS_UNIQUE_SOUL') Forge.salvage(soul, ally.souls, ally.wallet, [best]);
       if (before !== best || best.plusLevel > previousPlus) records.push({ priority: best.rarity === 'FLOOR_UNIQUE' ? 0 : 2, text: `${ally.actor.name}が${best.name} +${best.plusLevel}を装備` });
-      ally.actor.atk = Math.floor(ally.actor.stats.STR * 2.5) + best.atk;
-      ally.actor.weaponType = best.weaponType;
-      ally.actor.physicalAttr = WEAPON_ROTATION_TABLE.find(w => w.code === best.weaponType)!.physicalAttr;
-      ally.actor.totalWT = best.weightWT + (ally.actor.role === 'TANK' ? 8 : 2);
+      SoulEquipmentResolver.apply(ally.actor, best, ally.souls);
       ally.actor.hp = ally.actor.maxHp; ally.actor.sp = ally.actor.maxSp; ally.actor.ailments = {}; ally.actor.waitCount = 0; ally.actor.activePostDelay = 0;
     }
     records.sort((a, b) => a.priority - b.priority);
@@ -80,7 +78,9 @@ export class AllyTownBatchProcessor {
     save.run.collectedCol = 0; save.run.collectedOres = { lowOre: 0, midOre: 0, highOre: 0 };
     const result = this.executeOnTownEnter(save.inventory.allies, save.profile.currentActiveFloor, rng);
     save.journal.push(...result.journal); save.journal = save.journal.slice(-300);
-    const player = save.inventory.player; player.hp = player.maxHp; player.sp = player.maxSp; player.ailments = {}; player.waitCount = 0; player.activePostDelay = 0;
+    const player = save.inventory.player;
+    SoulEquipmentResolver.apply(player, save.inventory.playerEquippedWeapon, save.inventory.playerSoulInventory);
+    player.hp = player.maxHp; player.sp = player.maxSp; player.ailments = {}; player.waitCount = 0; player.activePostDelay = 0;
     save.run.activeSpotId = 'SPOT_01_TOWN'; save.run.currentDepth = 1;
     return result;
   }

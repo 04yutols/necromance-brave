@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { renderMasterTables } from './lib/master-tables.mjs';
-import { CardinalFloorScaler as Scale, CardinalUniqueGenerator as Unique } from '../packages/cardinal-engine/dist/index.js';
+import { renderSoulTables } from './lib/soul-tables.mjs';
+import { CardinalFloorScaler as Scale, CardinalUniqueGenerator as Unique, config } from '../packages/cardinal-engine/dist/index.js';
 
 const root = new URL('../docs/specs/', import.meta.url);
 const path = new URL('tier1_floor1_to_10_master_data.json', root);
@@ -33,4 +34,12 @@ for (const [name, lines] of Object.entries(renderMasterTables(data, Scale, Uniqu
   spec = spec.replace(pattern, block);
 }
 await writeFile(specPath, spec);
+const soulPath = new URL('spec02_soul_effects_spec.md', root);
+let soulSpec = await readFile(soulPath, 'utf8');
+for (const [name, lines] of Object.entries(renderSoulTables(config, data))) {
+  const pattern = new RegExp(`<!-- BEGIN CARDINAL SOUL ${name} -->[\\s\\S]*?<!-- END CARDINAL SOUL ${name} -->`);
+  if (!pattern.test(soulSpec)) throw new Error(`Missing soul table markers: ${name}`);
+  soulSpec = soulSpec.replace(pattern, `<!-- BEGIN CARDINAL SOUL ${name} -->\n${lines.join('\n')}\n<!-- END CARDINAL SOUL ${name} -->`);
+}
+await writeFile(soulPath, soulSpec);
 console.log(`Updated Tier 1 materialized values and reference tables using scaling ${Scale.version}`);

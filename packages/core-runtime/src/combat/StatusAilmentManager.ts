@@ -1,11 +1,11 @@
-import { SeededPRNG } from '@necromance/cardinal-engine';
+import { SeededPRNG, config } from '@necromance/cardinal-engine';
 import { AilmentType, CombatActor } from './types.js';
 const durations: Record<AilmentType, number> = { AIL_01_POISON: 3, AIL_02_BURN: 30, AIL_03_BLEED: 35, AIL_04_PARALYSIS: 25, AIL_05_FREEZE: 20, AIL_06_CURSE: 35 };
 export class StatusAilmentManager {
   constructor(private readonly rng: SeededPRNG) {}
   public tryInflictAilment(attacker: CombatActor, target: CombatActor, type: AilmentType, baseChance: number, guaranteed = false): boolean {
     const resist = target.resistance[type]?.bonus ?? 0;
-    const chance = Math.max(0.05, Math.min(0.95, baseChance * (1 + attacker.stats.DEX * 0.002) - resist));
+    const chance = Math.max(0.05, Math.min(config.soulRules.caps.ailmentChanceBps / 10000, baseChance * (1 + attacker.stats.DEX * 0.002) + (attacker.soulEffects?.ailmentChanceBps ?? 0) / 10000 - resist - (target.soulEffects?.ailmentResistBps ?? 0) / 10000));
     if (!guaranteed && this.rng.nextFloat() >= chance) return false;
     const max = type === 'AIL_03_BLEED' ? 5 : type === 'AIL_01_POISON' || type === 'AIL_02_BURN' ? 3 : 1;
     const stacks = Math.min(max, (target.ailments[type]?.stacks ?? 0) + 1);

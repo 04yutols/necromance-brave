@@ -1,4 +1,4 @@
-import { CardinalFloorScaler, SeededPRNG, WeaponItem, weaponAttack, SoulItem, CardinalTownEconomyGenerator } from '@necromance/cardinal-engine';
+import { CardinalFloorScaler, SeededPRNG, WeaponItem, weaponAttack, SoulItem, CardinalTownEconomyGenerator, CardinalSoulRules } from '@necromance/cardinal-engine';
 import { Wallet } from '../store/GameSaveStore.js';
 const rates = [1, 1, 1, 1, 1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.35, 0.3, 0.25, 0.2];
 const costs = [1, 1.2, 1.4, 1.7, 2, 2.5, 3.2, 4, 5, 6.5, 8.5, 11, 14.5, 19, 25];
@@ -26,10 +26,12 @@ export class BlacksmithAndSoulLabEngine {
     if (!Number.isInteger(fromTier) || !Number.isInteger(toTier) || fromTier < 1 || toTier > 10 || fromTier > toTier) throw new RangeError('Invalid tier transition');
     for (const k of ['lowOre', 'midOre', 'highOre'] as const) wallet[k] = Math.floor(wallet[k] / 2 ** (toTier - fromTier));
   }
-  public static socket(weapon: WeaponItem, soul: SoulItem, inventory: SoulItem[], slot: number): void {
+  public static socket(weapon: WeaponItem, soul: SoulItem, inventory: SoulItem[], slot: number, ownedWeapons: WeaponItem[] = [weapon]): void {
     if (!Number.isInteger(slot) || slot < 0 || slot >= weapon.sockets.length) throw new Error('Invalid socket');
     if (weapon.sockets[slot]) throw new Error('Extract the occupied socket first');
-    if (!inventory.some(s => s.id === soul.id)) throw new Error('Soul is not in inventory');
+    if (inventory.find(s => s.id === soul.id) !== soul) throw new Error('Soul is not in inventory');
+    CardinalSoulRules.resolve(soul);
+    if (ownedWeapons.some(w => w.sockets.includes(soul.id))) throw new Error('Extract soul from its current weapon first');
     if (weapon.sockets.some(id => inventory.find(s => s.id === id)?.monsterId === soul.monsterId)) throw new Error('Duplicate monster soul');
     weapon.sockets[slot] = soul.id;
   }
@@ -44,16 +46,17 @@ export class BlacksmithAndSoulLabEngine {
     inventory.splice(index, 1); wallet.soulDust += soul.grade === 'COMMON_SOUL' ? 10 : 35;
   }
   public static limitBreak(soul: SoulItem, wallet: Wallet): void {
+    CardinalSoulRules.resolve(soul);
     if (soul.rank >= 5) throw new Error('Soul at rank cap');
     const dust = [80, 180, 400, 800][soul.rank - 1], col = CardinalFloorScaler.getBaseCol(soul.floor);
     if (wallet.soulDust < dust || wallet.col < col) throw new Error('Insufficient limit break resources');
     wallet.soulDust -= dust; wallet.col -= col; soul.rank++; soul.effectMultiplier = 1 + 0.25 * (soul.rank - 1);
   }
-  public static imprint(weapon: WeaponItem, recipe: ReturnType<typeof CardinalTownEconomyGenerator.generateTownMarketAndRecipes>['recipes'][number], souls: SoulItem[], wallet: Wallet): void {
+  public static imprint(weapon: WeaponItem, recipe: ReturnType<typeof CardinalTownEconomyGenerator.generateTownMarketAndRecipes>['recipes'][number], souls: SoulItem[], wallet: Wallet, ownedWeapons: WeaponItem[] = [weapon]): void {
     const soul = souls.find(s => s.id === recipe.soulId || s.id.startsWith(recipe.soulId + '_'));
     const ore = recipe.oreType === 'HIGH_ORE' ? 'highOre' : 'midOre';
     if (!soul || wallet.col < recipe.col || wallet[ore] < recipe.oreCount) throw new Error('Insufficient imprint resources');
-    if (weapon.sockets.includes(soul.id)) throw new Error('Extract the crafting soul first');
+    if (ownedWeapons.some(w => w.sockets.includes(soul.id))) throw new Error('Extract the crafting soul first');
     wallet.col -= recipe.col; wallet[ore] -= recipe.oreCount; souls.splice(souls.indexOf(soul), 1); weapon.imprintAffix = recipe.imprintAffix;
   }
   public static expandSocket(weapon: WeaponItem, wallet: Wallet): void {

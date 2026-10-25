@@ -1,10 +1,18 @@
 {
   "date": "2026-10-25",
   "scalingRulesetVersion": "2.1.0",
-  "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
+  "soulRulesetVersion": "1.0.0",
+  "masterDataDigest": "2cfad04592b3f1d4fbd0acab20729fda4878403645917705affd5be9713048e4",
   "masterDataIntegrity": {
     "passed": true,
     "scalingRulesetVersion": "2.1.0",
+    "soulRulesetVersion": "1.0.0",
+    "soulRules": {
+      "passed": true,
+      "errors": [],
+      "skeletons": 14,
+      "fixedBosses": 10
+    },
     "checkedFloors": 10,
     "checkedFields": 188,
     "drift": []
@@ -303,7 +311,9 @@
   "combat": [
     {
       "scalingRulesetVersion": "2.1.0",
-      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
+      "soulRulesetVersion": "1.0.0",
+      "equipmentProfile": "BASELINE_NO_SOULS",
+      "masterDataDigest": "2cfad04592b3f1d4fbd0acab20729fda4878403645917705affd5be9713048e4",
       "floor": 1,
       "trials": 1000,
       "seed": 42,
@@ -334,7 +344,9 @@
     },
     {
       "scalingRulesetVersion": "2.1.0",
-      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
+      "soulRulesetVersion": "1.0.0",
+      "equipmentProfile": "BASELINE_NO_SOULS",
+      "masterDataDigest": "2cfad04592b3f1d4fbd0acab20729fda4878403645917705affd5be9713048e4",
       "floor": 2,
       "trials": 1000,
       "seed": 42,
@@ -365,7 +377,9 @@
     },
     {
       "scalingRulesetVersion": "2.1.0",
-      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
+      "soulRulesetVersion": "1.0.0",
+      "equipmentProfile": "BASELINE_NO_SOULS",
+      "masterDataDigest": "2cfad04592b3f1d4fbd0acab20729fda4878403645917705affd5be9713048e4",
       "floor": 3,
       "trials": 1000,
       "seed": 42,
@@ -396,7 +410,9 @@
     },
     {
       "scalingRulesetVersion": "2.1.0",
-      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
+      "soulRulesetVersion": "1.0.0",
+      "equipmentProfile": "BASELINE_NO_SOULS",
+      "masterDataDigest": "2cfad04592b3f1d4fbd0acab20729fda4878403645917705affd5be9713048e4",
       "floor": 4,
       "trials": 1000,
       "seed": 42,
@@ -427,7 +443,9 @@
     },
     {
       "scalingRulesetVersion": "2.1.0",
-      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
+      "soulRulesetVersion": "1.0.0",
+      "equipmentProfile": "BASELINE_NO_SOULS",
+      "masterDataDigest": "2cfad04592b3f1d4fbd0acab20729fda4878403645917705affd5be9713048e4",
       "floor": 5,
       "trials": 1000,
       "seed": 42,
@@ -458,7 +476,9 @@
     },
     {
       "scalingRulesetVersion": "2.1.0",
-      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
+      "soulRulesetVersion": "1.0.0",
+      "equipmentProfile": "BASELINE_NO_SOULS",
+      "masterDataDigest": "2cfad04592b3f1d4fbd0acab20729fda4878403645917705affd5be9713048e4",
       "floor": 6,
       "trials": 1000,
       "seed": 42,
@@ -489,7 +509,9 @@
     },
     {
       "scalingRulesetVersion": "2.1.0",
-      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
+      "soulRulesetVersion": "1.0.0",
+      "equipmentProfile": "BASELINE_NO_SOULS",
+      "masterDataDigest": "2cfad04592b3f1d4fbd0acab20729fda4878403645917705affd5be9713048e4",
       "floor": 7,
       "trials": 1000,
       "seed": 42,
@@ -520,7 +542,9 @@
     },
     {
       "scalingRulesetVersion": "2.1.0",
-      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
+      "soulRulesetVersion": "1.0.0",
+      "equipmentProfile": "BASELINE_NO_SOULS",
+      "masterDataDigest": "2cfad04592b3f1d4fbd0acab20729fda4878403645917705affd5be9713048e4",
       "floor": 8,
       "trials": 1000,
       "seed": 42,
@@ -551,7 +575,9 @@
     },
     {
       "scalingRulesetVersion": "2.1.0",
-      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
+      "soulRulesetVersion": "1.0.0",
+      "equipmentProfile": "BASELINE_NO_SOULS",
+      "masterDataDigest": "2cfad04592b3f1d4fbd0acab20729fda4878403645917705affd5be9713048e4",
       "floor": 9,
       "trials": 1000,
       "seed": 42,
@@ -582,7 +608,9 @@
     },
     {
       "scalingRulesetVersion": "2.1.0",
-      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
+      "soulRulesetVersion": "1.0.0",
+      "equipmentProfile": "BASELINE_NO_SOULS",
+      "masterDataDigest": "2cfad04592b3f1d4fbd0acab20729fda4878403645917705affd5be9713048e4",
       "floor": 10,
       "trials": 1000,
       "seed": 42,

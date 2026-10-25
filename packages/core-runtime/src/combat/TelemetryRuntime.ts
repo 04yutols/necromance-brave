@@ -6,7 +6,7 @@ export class TelemetryRuntime {
   public static record(save: GameSave, trigger: string, amount = 1): TelemetryUnique[] {
     save.profile.combatTelemetry[trigger] = (save.profile.combatTelemetry[trigger] ?? 0) + amount;
     const known = save.profile.synthesizedTier1Skills;
-    const added = CardinalTelemetrySynthesizer.evaluate(save.profile.combatTelemetry, save.inventory.player.stats, known.map(s => s.skillUid));
+    const added = CardinalTelemetrySynthesizer.evaluate(save.profile.combatTelemetry, save.inventory.player.baseStats ?? save.inventory.player.stats, known.map(s => s.skillUid));
     known.push(...added); return added;
   }
   public static trigger(save: GameSave, hook: string, actor: CombatActor): void {

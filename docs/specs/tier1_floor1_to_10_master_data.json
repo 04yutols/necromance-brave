@@ -62,7 +62,24 @@
           "name": "コボルド王の魂",
           "passiveLv1": "物理ATK+15%, パリィ体幹削り+20",
           "passiveLv5": "物理ATK+30%, パリィ体幹削り+40",
-          "burstSkill": "王の咆哮斬(倍率2.8x・体幹+45)"
+          "burstSkill": "王の咆哮斬(倍率2.8x・体幹+45)",
+          "effects": [
+            {
+              "stat": "weaponAtkBps",
+              "base": 1500,
+              "growth": 0
+            },
+            {
+              "stat": "parryBreakFlat",
+              "base": 20,
+              "growth": 0
+            }
+          ],
+          "burstSpec": {
+            "spCost": 40,
+            "breakDamage": 45,
+            "damageMult": 2.8
+          }
         },
         "attackScale": {
           "numerator": 35,
@@ -148,7 +165,25 @@
           "name": "牛頭王の魂",
           "passiveLv1": "体幹削り力+20%, 最大HP+12%",
           "passiveLv5": "体幹削り力+40%, 最大HP+24%",
-          "burstSkill": "大地粉砕撃(倍率3.0x・防御25%無視)"
+          "burstSkill": "大地粉砕撃(倍率3.0x・防御25%無視)",
+          "effects": [
+            {
+              "stat": "breakDamageBps",
+              "base": 2000,
+              "growth": 0
+            },
+            {
+              "stat": "maxHpBps",
+              "base": 1200,
+              "growth": 0
+            }
+          ],
+          "burstSpec": {
+            "spCost": 40,
+            "breakDamage": 40,
+            "damageMult": 3,
+            "defIgnoreBps": 2500
+          }
         },
         "attackScale": {
           "numerator": 105,
@@ -234,7 +269,26 @@
           "name": "腐海女皇の魂",
           "passiveLv1": "状態異常付与率+15%, 毒・出血対象へ与ダメ+15%",
           "passiveLv5": "状態異常付与率+30%, 毒・出血対象へ与ダメ+30%",
-          "burstSkill": "劇毒の縛糸(倍率2.6x・確定蝕毒)"
+          "burstSkill": "劇毒の縛糸(倍率2.6x・確定蝕毒)",
+          "effects": [
+            {
+              "stat": "ailmentChanceBps",
+              "base": 1500,
+              "growth": 0
+            },
+            {
+              "stat": "afflictedDamageBps",
+              "base": 1500,
+              "growth": 0
+            }
+          ],
+          "burstSpec": {
+            "spCost": 40,
+            "breakDamage": 40,
+            "damageMult": 2.6,
+            "ailment": "AIL_01_POISON",
+            "guaranteedAilment": true
+          }
         },
         "attackScale": {
           "numerator": 235,
@@ -320,7 +374,24 @@
           "name": "処刑巨兵の魂",
           "passiveLv1": "物理DEF+20%, 硬直中の被ダメージ-15%",
           "passiveLv5": "物理DEF+40%, 硬直中の被ダメージ-30%",
-          "burstSkill": "機神の鉄槌(倍率3.2x・体幹+50)"
+          "burstSkill": "機神の鉄槌(倍率3.2x・体幹+50)",
+          "effects": [
+            {
+              "stat": "defBps",
+              "base": 2000,
+              "growth": 0
+            },
+            {
+              "stat": "castReductionBps",
+              "base": 1500,
+              "growth": 0
+            }
+          ],
+          "burstSpec": {
+            "spCost": 40,
+            "breakDamage": 50,
+            "damageMult": 3.2
+          }
         },
         "attackScale": {
           "numerator": 30,
@@ -406,7 +477,25 @@
           "name": "無首剣聖の魂",
           "passiveLv1": "会心率+10%, 技後硬直(PostDelay)-12%",
           "passiveLv5": "会心率+20%, 技後硬直(PostDelay)-24%",
-          "burstSkill": "冥府の居合斬(倍率3.4x・確定会心)"
+          "burstSkill": "冥府の居合斬(倍率3.4x・確定会心)",
+          "effects": [
+            {
+              "stat": "critRateBps",
+              "base": 1000,
+              "growth": 0
+            },
+            {
+              "stat": "postDelayReductionBps",
+              "base": 1200,
+              "growth": 0
+            }
+          ],
+          "burstSpec": {
+            "spCost": 40,
+            "breakDamage": 40,
+            "damageMult": 3.4,
+            "guaranteedCrit": true
+          }
         },
         "attackScale": {
           "numerator": 305,
@@ -492,7 +581,25 @@
           "name": "暗殺王の魂",
           "passiveLv1": "AGI+15, スイッチ突進ダメージ+18%",
           "passiveLv5": "AGI+30, スイッチ突進ダメージ+36%",
-          "burstSkill": "影縫いの双牙(倍率2.9x・敵待機+6c)"
+          "burstSkill": "影縫いの双牙(倍率2.9x・敵待機+6c)",
+          "effects": [
+            {
+              "stat": "AGI",
+              "base": 15,
+              "growth": 0
+            },
+            {
+              "stat": "switchDamageBps",
+              "base": 1800,
+              "growth": 0
+            }
+          ],
+          "burstSpec": {
+            "spCost": 40,
+            "breakDamage": 40,
+            "damageMult": 2.9,
+            "enemyWait": 6
+          }
         },
         "attackScale": {
           "numerator": 340,
@@ -578,7 +685,26 @@
           "name": "熔鉄巨神の魂",
           "passiveLv1": "STR+18, 火属性・打撃属性ダメージ+16%",
           "passiveLv5": "STR+36, 火属性・打撃属性ダメージ+32%",
-          "burstSkill": "神鍛の爆砕槌(倍率3.5x・確定火傷)"
+          "burstSkill": "神鍛の爆砕槌(倍率3.5x・確定火傷)",
+          "effects": [
+            {
+              "stat": "STR",
+              "base": 18,
+              "growth": 0
+            },
+            {
+              "stat": "fireOrStrikeDamageBps",
+              "base": 1600,
+              "growth": 0
+            }
+          ],
+          "burstSpec": {
+            "spCost": 40,
+            "breakDamage": 40,
+            "damageMult": 3.5,
+            "ailment": "AIL_02_BURN",
+            "guaranteedAilment": true
+          }
         },
         "attackScale": {
           "numerator": 380,
@@ -664,7 +790,25 @@
           "name": "血鐘審問官の魂",
           "passiveLv1": "攻撃命中時与ダメの4%HP吸収, 最大SP+15",
           "passiveLv5": "攻撃命中時与ダメの8%HP吸収, 最大SP+30",
-          "burstSkill": "鮮血の贖罪鎌(倍率3.1x・HP吸収)"
+          "burstSkill": "鮮血の贖罪鎌(倍率3.1x・HP吸収)",
+          "effects": [
+            {
+              "stat": "lifeStealBps",
+              "base": 400,
+              "growth": 0
+            },
+            {
+              "stat": "maxSp",
+              "base": 15,
+              "growth": 0
+            }
+          ],
+          "burstSpec": {
+            "spCost": 40,
+            "breakDamage": 40,
+            "damageMult": 3.1,
+            "lifeStealBps": 400
+          }
         },
         "attackScale": {
           "numerator": 83,
@@ -750,7 +894,26 @@
           "name": "蒼煌晶竜の魂",
           "passiveLv1": "全基礎ステータス+8%, 氷砕き追撃ダメージ+25%",
           "passiveLv5": "全基礎ステータス+16%, 氷砕き追撃ダメージ+50%",
-          "burstSkill": "蒼竜の結晶槍(倍率3.4x・確定凍結)"
+          "burstSkill": "蒼竜の結晶槍(倍率3.4x・確定凍結)",
+          "effects": [
+            {
+              "stat": "allStatsBps",
+              "base": 800,
+              "growth": 0
+            },
+            {
+              "stat": "shatterDamageBps",
+              "base": 2500,
+              "growth": 0
+            }
+          ],
+          "burstSpec": {
+            "spCost": 40,
+            "breakDamage": 40,
+            "damageMult": 3.4,
+            "ailment": "AIL_05_FREEZE",
+            "guaranteedAilment": true
+          }
         },
         "attackScale": {
           "numerator": 455,
@@ -836,7 +999,24 @@
           "name": "黒鉄覇王の魂",
           "passiveLv1": "物理ATK+20%, 3段チェインスイッチ威力+25%",
           "passiveLv5": "物理ATK+40%, 3段チェインスイッチ威力+50%",
-          "burstSkill": "覇王の黒鉄断(倍率4.0x・体幹+65)"
+          "burstSkill": "覇王の黒鉄断(倍率4.0x・体幹+65)",
+          "effects": [
+            {
+              "stat": "weaponAtkBps",
+              "base": 2000,
+              "growth": 0
+            },
+            {
+              "stat": "tripleSwitchDamageBps",
+              "base": 2500,
+              "growth": 0
+            }
+          ],
+          "burstSpec": {
+            "spCost": 40,
+            "breakDamage": 65,
+            "damageMult": 4
+          }
         },
         "attackScale": {
           "numerator": 250,

@@ -8,6 +8,7 @@ export * from "./data/masters.js";
 export * from './data/CardinalMasterDataValidator.js';
 export * from "./ecosystem/BiomeCatalog.js";
 export * from "./ecosystem/CardinalMonsterAndSoulGenerator.js";
+export * from "./ecosystem/CardinalSoulRules.js";
 export * from "./quests/CardinalQuestAndTrialGenerator.js";
 export * from "./economy/CardinalTownEconomyGenerator.js";
 export * from "./dungeon/CardinalDungeonDAGGenerator.js";

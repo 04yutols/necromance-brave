@@ -3,6 +3,7 @@ import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
 import { config, tier1 } from '../data/masters.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 import { getFloorContext } from './BiomeCatalog.js';
+import { CardinalSoulRules, SoulBurst } from './CardinalSoulRules.js';
 export type EnemyRank = 'NORMAL' | 'ELITE' | 'SUB_BOSS' | 'FLOOR_BOSS';
 export type CombatRule = 'RULE_A_SEAL_CORE' | 'RULE_B_PART_BREAK' | 'RULE_C_VIP_RESCUE' | 'RULE_D_TREASURE_HUNT' | 'RULE_E_MIRROR_DUEL';
 export const COMBAT_RULES: readonly CombatRule[] = ['RULE_A_SEAL_CORE', 'RULE_B_PART_BREAK', 'RULE_C_VIP_RESCUE', 'RULE_D_TREASURE_HUNT', 'RULE_E_MIRROR_DUEL'];
@@ -15,7 +16,8 @@ export interface SoulItem {
   id: string; monsterId: string; name: string; floor: number; rank: number;
   grade: 'COMMON_SOUL' | 'ELITE_SOUL' | 'BOSS_UNIQUE_SOUL'; element: 'FIRE' | 'ICE' | 'BOLT' | 'DARK';
   passive: string; effectMultiplier: number; craftCategory: string;
-  burst: { spCost: number; damageMult: number; element: string };
+  skeleton?: string; rulesetVersion?: string;
+  burst: SoulBurst;
 }
 export interface MonsterDef {
   id: string; name: string; floor: number; rank: EnemyRank; skeleton: string; ai: string;
@@ -54,8 +56,10 @@ export class CardinalMonsterAndSoulGenerator {
       const scaling = context.scaling;
       const soul: SoulItem = { id: `SOUL_${id}`, monsterId: id, name: `${name}の魂`, floor, rank: 1,
         grade: isBoss ? 'BOSS_UNIQUE_SOUL' : rank === 'NORMAL' ? 'COMMON_SOUL' : 'ELITE_SOUL', element,
-        passive: skeleton.soulPassive, effectMultiplier: 1, craftCategory: skeleton.craftCategory,
+        passive: skeleton.soulPassive, effectMultiplier: 1, craftCategory: skeleton.craftCategory, skeleton: skeleton.code, rulesetVersion: CardinalSoulRules.version,
         burst: { spCost: 40, damageMult: 2.4 + 0.01 * floor, element } };
+      if (fixed && isBoss) soul.name = fixed.floorBoss.bossUniqueSoul.name;
+      soul.burst = CardinalSoulRules.resolve(soul).burst;
       return { id, name, floor, rank, skeleton: skeleton.code, ai: rank === 'SUB_BOSS' || isBoss ? 'AI_04_GUARDIAN' : skeleton.ai,
         hp: isBoss ? scaling.floorBossHp : rank === 'SUB_BOSS' ? scaling.subBossHp : Math.floor(scaling.enemyBaseHp * skeleton.hpMod * (rank === 'ELITE' ? 2.4 : 1) * (1 + (mods?.hpBonus ?? 0))),
         atk: CardinalFloorScaler.getEnemyAtk(floor, rank, skeleton.atkMod, mods?.atkBonus ?? 0, isBoss ? fixed?.floorBoss.attackScale : undefined),

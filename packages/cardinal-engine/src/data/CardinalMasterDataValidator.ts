@@ -1,6 +1,7 @@
 import { config, tier1 } from './masters.js';
 import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
 import { CardinalUniqueGenerator } from '../weapons/CardinalUniqueGenerator.js';
+import { CardinalSoulRules } from '../ecosystem/CardinalSoulRules.js';
 
 export interface MasterDataDrift { floor: number; field: string; originalMaster: unknown; scaler: unknown }
 
@@ -37,5 +38,7 @@ export function validateCardinalMasters(master = tier1) {
     for (const [field, value] of Object.entries({ id: weapon.uniqueItemId, weaponType: weapon.weaponType, physicalAttr: weapon.physicalAttribute, weightWT: weapon.weightWT, sockets: weapon.socketCount, maxPlusLevel: weapon.maxPlusLevel, baseAtk: weapon.baseAtk, maxAtk: weapon.maxPlus10Atk })) compare(row.floor, `uniqueWeapon.${field}`, row.uniqueWeapon[field as keyof typeof row.uniqueWeapon], value);
   }
   for (let floor = 1; floor <= 10; floor++) if (!seen.has(floor)) drift.push({ floor, field: 'floor', originalMaster: undefined, scaler: 'required floor' });
-  return { passed: drift.length === 0, scalingRulesetVersion: CardinalFloorScaler.version, checkedFloors: seen.size, checkedFields, drift };
+  const soulRules = CardinalSoulRules.validate(master);
+  for (const error of soulRules.errors) drift.push({ floor: 0, field: 'soulRules', originalMaster: error, scaler: 'valid complete soul rules' });
+  return { passed: drift.length === 0, scalingRulesetVersion: CardinalFloorScaler.version, soulRulesetVersion: CardinalSoulRules.version, soulRules, checkedFloors: seen.size, checkedFields, drift };
 }

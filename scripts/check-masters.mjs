@@ -1,8 +1,9 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readFile, access } from 'node:fs/promises';
-import { validateCardinalMasters, MASTER_PROVENANCE, tier1, CardinalFloorScaler, CardinalUniqueGenerator } from '../packages/cardinal-engine/dist/index.js';
+import { validateCardinalMasters, MASTER_PROVENANCE, tier1, config, CardinalFloorScaler, CardinalUniqueGenerator } from '../packages/cardinal-engine/dist/index.js';
 import { assertMasterTables } from './lib/master-tables.mjs';
+import { assertSoulTables } from './lib/soul-tables.mjs';
 
 const sync = spawnSync(process.execPath, [fileURLToPath(new URL('./sync-masters.mjs', import.meta.url)), '--check'], { encoding: 'utf8' });
 if (sync.status !== 0) throw new Error(sync.stderr || 'Generated masters are missing or stale');
@@ -15,6 +16,7 @@ for (const directory of ['data', 'src/data', 'dist/data']) for (const name of Ob
 }
 const spec = await readFile(new URL('../docs/specs/tier1_floor1_to_10_master_data_spec.md', import.meta.url), 'utf8');
 assertMasterTables(spec, tier1, CardinalFloorScaler, CardinalUniqueGenerator);
+assertSoulTables(await readFile(new URL('../docs/specs/spec02_soul_effects_spec.md', import.meta.url), 'utf8'), config, tier1);
 const result = validateCardinalMasters();
 console.log(JSON.stringify(result, null, 2));
 if (!result.passed) process.exitCode = 1;
