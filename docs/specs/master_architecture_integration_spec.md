@@ -3,6 +3,7 @@
 
 数式・マスタの正本、端数処理、固定遭遇、生成経路は [SPEC-01追補](spec01_master_data_authority_spec.md) を参照する。参照表の旧値と競合する場合も同追補に従う。
 ソウルの係数・効果・重複・再計算・保存互換性は [SPEC-02追補](spec02_soul_effects_spec.md) に従い、`CardinalSoulRules` を共用する。
+経験値・能力成長・敵DEF/AGI基準は [SPEC-03追補](spec03_progression_and_enemy_stats_spec.md) に従う。
 
 ## 1. 本書の目的：コーディングエージェントによる完全自律実装の実現
 

@@ -21,7 +21,8 @@
     "audit:souls": "node scripts/audit-souls.mjs",
     "sync:masters": "node scripts/sync-masters.mjs",
     "check:masters": "node scripts/check-masters.mjs",
-    "update:masters": "npm run compile -w @necromance/cardinal-engine && node scripts/update-master-tables.mjs && npm run build -w @necromance/cardinal-engine"
+    "update:masters": "npm run compile -w @necromance/cardinal-engine && node scripts/update-master-tables.mjs && npm run build -w @necromance/cardinal-engine",
+    "audit:progression": "node scripts/audit-progression.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

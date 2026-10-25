@@ -646,5 +646,62 @@
         }
       ]
     }
+  },
+  "progressionRules": {
+    "version": "1.0.0",
+    "maxLevel": 1000,
+    "xpPerLevel": 100,
+    "normalXpPerFloor": 250,
+    "enemyXpMultipliers": {
+      "NORMAL": 1,
+      "ELITE": 2,
+      "SUB_BOSS": 4,
+      "FLOOR_BOSS": 8
+    },
+    "initialStats": {
+      "STR": 8,
+      "VIT": 8,
+      "AGI": 8,
+      "DEX": 8
+    },
+    "levelGains": {
+      "PLAYER": {
+        "STR": 1,
+        "VIT": 1,
+        "AGI": 1,
+        "DEX": 1
+      },
+      "DPS": {
+        "STR": 3,
+        "VIT": 1,
+        "AGI": 2,
+        "DEX": 1
+      },
+      "TANK": {
+        "STR": 2,
+        "VIT": 4,
+        "AGI": 0,
+        "DEX": 1
+      },
+      "HEAL": {
+        "STR": 0,
+        "VIT": 2,
+        "AGI": 3,
+        "DEX": 2
+      }
+    },
+    "playerPointsPerLevel": 3,
+    "auditPlayerAllocation": {
+      "STR": 1,
+      "VIT": 1,
+      "AGI": 1,
+      "DEX": 0
+    },
+    "enemyBaseline": {
+      "initialStat": 8,
+      "statPerFloor": 7,
+      "defPerStat": 1.8
+    },
+    "planningSecondsPerVictory": 30
   }
 }

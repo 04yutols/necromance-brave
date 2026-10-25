@@ -1,7 +1,8 @@
 {
+  "progressionRulesetVersion": "1.0.0",
   "soulRulesetVersion": "1.0.0",
-  "scalingRulesetVersion": "2.1.0",
-  "masterDataDigest": "2cfad04592b3f1d4fbd0acab20729fda4878403645917705affd5be9713048e4",
+  "scalingRulesetVersion": "2.2.0",
+  "masterDataDigest": "a08abc917880c666fc18f9a30472c22412a3985b5bc69ffdd8494bbc21412b56",
   "equipmentProfile": "THREE_SOULS_RANK_1_TO_5_COMMON_WEAPONS",
   "trials": 1000,
   "restoredReplays": 100,

@@ -17,3 +17,5 @@ export * from "./text/HybridCardinalTextProvider.js";
 export * from './skills/CardinalTelemetrySynthesizer.js';
 export * from "./data/stories.js";
 export * from './ecosystem/CardinalCombatBalance.js';
+
+export * from "./scaling/CardinalProgressionRules.js";

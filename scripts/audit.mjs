@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { requireMasterIntegrity } from './lib/require-master-integrity.mjs';
-import { CardinalFloorScaler, TIER1_STORIES, validateNarrative, validateCardinalMasters, MASTER_PROVENANCE, CardinalSoulRules } from '../packages/cardinal-engine/dist/index.js';
+import { CardinalFloorScaler, TIER1_STORIES, validateNarrative, validateCardinalMasters, MASTER_PROVENANCE, CardinalSoulRules, CardinalProgressionRules } from '../packages/cardinal-engine/dist/index.js';
 import { callCardinalTool } from '../packages/cardinal-mcp/dist/index.js';
 const strict = process.argv.includes('--strict');
 const floors = process.argv.includes('--all-floors') ? 100 : 10;
@@ -12,7 +12,7 @@ for (let floor = 1; floor <= floors; floor++) {
   const result = await callCardinalTool('cardinal_audit_combat_simulation', { floor, trials: 1000, masterSeed: 42 }); combat.push(result);
   console.log(`Floor ${floor}: unsealed=${result.winRateGimmickUnsealed.toFixed(3)} sealed=${result.winRateGimmickSealed.toFixed(3)} errors=${result.errors} balance=${result.balancePassed ? 'PASS' : 'FAIL'}`);
 }
-const report = { date: new Date().toISOString().slice(0, 10), scalingRulesetVersion: CardinalFloorScaler.version, soulRulesetVersion: CardinalSoulRules.version, masterDataDigest: MASTER_PROVENANCE.masterDataDigest, masterDataIntegrity: integrity, trialsPerScenario: 1000, errors: combat.reduce((sum, r) => sum + r.errors, 0), balancePassed: combat.every(r => r.balancePassed), crossover: CardinalFloorScaler.verifyCrossoverInequalities(100), narrative: TIER1_STORIES.map(pack => ({ floor: pack.floor, ...validateNarrative(pack.floor, pack, true) })), masterDataDrift: drift, combat };
+const report = { progressionRulesetVersion: CardinalProgressionRules.version, date: new Date().toISOString().slice(0, 10), scalingRulesetVersion: CardinalFloorScaler.version, soulRulesetVersion: CardinalSoulRules.version, masterDataDigest: MASTER_PROVENANCE.masterDataDigest, masterDataIntegrity: integrity, trialsPerScenario: 1000, errors: combat.reduce((sum, r) => sum + r.errors, 0), balancePassed: combat.every(r => r.balancePassed), crossover: CardinalFloorScaler.verifyCrossoverInequalities(100), narrative: TIER1_STORIES.map(pack => ({ floor: pack.floor, ...validateNarrative(pack.floor, pack, true) })), masterDataDrift: drift, combat };
 await writeFile(floors === 100 ? 'docs/verification/audit.json' : 'docs/verification/audit-tier1.json', JSON.stringify(report, null, 2) + '\n');
 if (floors === 100) {
   const tier1Combat = combat.filter(r => r.floor <= 10);

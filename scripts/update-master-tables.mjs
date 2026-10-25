@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { renderMasterTables } from './lib/master-tables.mjs';
+import { renderMasterTables, renderProgressionTables } from './lib/master-tables.mjs';
 import { renderSoulTables } from './lib/soul-tables.mjs';
-import { CardinalFloorScaler as Scale, CardinalUniqueGenerator as Unique, config } from '../packages/cardinal-engine/dist/index.js';
+import { CardinalFloorScaler as Scale, CardinalUniqueGenerator as Unique, CardinalProgressionRules, config } from '../packages/cardinal-engine/dist/index.js';
 
 const root = new URL('../docs/specs/', import.meta.url);
 const path = new URL('tier1_floor1_to_10_master_data.json', root);
@@ -43,3 +43,12 @@ for (const [name, lines] of Object.entries(renderSoulTables(config, data))) {
 }
 await writeFile(soulPath, soulSpec);
 console.log(`Updated Tier 1 materialized values and reference tables using scaling ${Scale.version}`);
+
+const progressPath = new URL('spec03_progression_and_enemy_stats_spec.md', root);
+let progressSpec = await readFile(progressPath, 'utf8');
+for (const [name, lines] of Object.entries(renderProgressionTables(CardinalProgressionRules, Scale))) {
+  const pattern = new RegExp(`<!-- BEGIN CARDINAL PROGRESSION ${name} -->[\\s\\S]*?<!-- END CARDINAL PROGRESSION ${name} -->`);
+  if (!pattern.test(progressSpec)) throw new Error(`Missing progression table markers: ${name}`);
+  progressSpec = progressSpec.replace(pattern, `<!-- BEGIN CARDINAL PROGRESSION ${name} -->\n${lines.join('\n')}\n<!-- END CARDINAL PROGRESSION ${name} -->`);
+}
+await writeFile(progressPath, progressSpec);

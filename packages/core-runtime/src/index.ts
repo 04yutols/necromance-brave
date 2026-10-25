@@ -22,3 +22,5 @@ export * from './combat/TelemetryRuntime.js';
 export * from './store/CardinalTextContextBuilder.js';
 export * from './combat/EnvironmentalAuraResolver.js';
 export * from './combat/BreakRecoveryManager.js';
+
+export * from "./combat/ExperienceProgressionManager.js";

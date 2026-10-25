@@ -1,4 +1,4 @@
-import { CardinalFloorScaler, CardinalTownEconomyGenerator, SeededPRNG, SyllableNameGenerator, WeaponItem, SoulItem, SPOTS, SpotType, WEAPON_ROTATION_TABLE, TelemetryUnique } from '@necromance/cardinal-engine';
+import { CardinalFloorScaler, CardinalTownEconomyGenerator, SeededPRNG, SyllableNameGenerator, WeaponItem, SoulItem, SPOTS, SpotType, WEAPON_ROTATION_TABLE, TelemetryUnique, CardinalProgressionRules } from '@necromance/cardinal-engine';
 import type { CombatSession } from '../combat/CombatSession.js';
 import type { DungeonNode } from '@necromance/cardinal-engine';
 import { CombatActor, createActor, Stats, TacticsStance } from '../combat/types.js';
@@ -14,7 +14,7 @@ export interface GameSave {
   profile: { accountId: number; masterSeed: number; playerName: string; playerLevel: number; playerBaseStats: Stats; unallocatedStatPoints: number; highestFloorReached: number; currentActiveFloor: number; currentTacticsStance: TacticsStance; proficiencyMap: Record<string, number>; unlockedSkillIds: string[]; combatTelemetry: Record<string, number>; synthesizedTier1Skills: TelemetryUnique[]; recentTextRingBuffer: string[] };
   inventory: { oreTier: number; playerWallet: Wallet; player: CombatActor; playerEquippedWeapon: WeaponItem; playerWeaponArsenal: WeaponItem[]; playerSoulInventory: SoulItem[]; allies: AllyState[] };
   floors: FloorProgress[];
-  run: { activeSpotId: SpotType; currentDepth: number; randomState?: number; formationSlots: string[]; isAntiCrystalLocked: boolean; antiCrystalWaves: number; activeCampMealBuff?: string; unappraisedLoot: WeaponItem[]; collectedOres: { lowOre: number; midOre: number; highOre: number }; collectedCol: number; safeLootCount: number; pendingNode?: DungeonNode; combatSnapshot?: ReturnType<CombatSession['snapshot']> };
+  run: { combatSerial?: number; lastSettledCombatSerial?: number; activeSpotId: SpotType; currentDepth: number; randomState?: number; formationSlots: string[]; isAntiCrystalLocked: boolean; antiCrystalWaves: number; activeCampMealBuff?: string; unappraisedLoot: WeaponItem[]; collectedOres: { lowOre: number; midOre: number; highOre: number }; collectedCol: number; safeLootCount: number; pendingNode?: DungeonNode; combatSnapshot?: ReturnType<CombatSession['snapshot']> };
   journal: string[];
 }
 export function emptyWallet(): Wallet { return { col: 0, lowOre: 0, midOre: 0, highOre: 0, soulDust: 0 }; }
@@ -25,12 +25,14 @@ export function createGameSave(accountId: number, inputName?: string): GameSave 
   const name = inputName?.trim() || SyllableNameGenerator.generateCharacterName(rng); names.push(name);
   const stock = CardinalTownEconomyGenerator.generateTownMarketAndRecipes(1, 0, masterSeed).stock;
   const weapon = structuredClone(stock[0]);
-  const stats = { STR: 8, VIT: 8, AGI: 8, DEX: 8 };
+  const stats = { ...CardinalProgressionRules.rules.initialStats };
   const player = createActor('PLAYER', 'PLAYER', 1, stats, weapon.atk, name);
+  player.experience = 0; player.progressionRulesetVersion = CardinalProgressionRules.version;
   const allies = (['DPS', 'TANK', 'HEAL'] as const).map(role => {
     const allyName = SyllableNameGenerator.generateCharacterName(rng, role, names); names.push(allyName);
     const w = structuredClone(stock.find(w => w.weaponType === (role === 'DPS' ? 'RAPIER' : role === 'TANK' ? 'KATANA' : 'DAGGER') && w.rarity === 'COMMON')!);
     const actor = createActor(role, role, 1, stats, w.atk, allyName); actor.weaponType = w.weaponType; actor.totalWT = w.weightWT + (role === 'TANK' ? 8 : 2); actor.physicalAttr = WEAPON_ROTATION_TABLE.find(meta => meta.code === w.weaponType)!.physicalAttr;
+    actor.experience = 0; actor.progressionRulesetVersion = CardinalProgressionRules.version;
     return { actor, equippedWeapon: w, wallet: emptyWallet(), pendingLoot: [], souls: [], actionDigestLog: [] };
   });
   return { version: 2, profile: { accountId, masterSeed, playerName: name, playerLevel: 1, playerBaseStats: stats, unallocatedStatPoints: 0, highestFloorReached: 1, currentActiveFloor: 1, currentTacticsStance: 'HATE_DIVERT', proficiencyMap: Object.fromEntries(WEAPON_ROTATION_TABLE.map(w => [w.code, 0])), unlockedSkillIds: [], combatTelemetry: {}, synthesizedTier1Skills: [], recentTextRingBuffer: [] },

@@ -23,3 +23,17 @@ export function assertMasterTables(spec, data, Scale, Unique) {
     if (!spec.includes(block) || spec.split(`<!-- BEGIN CARDINAL ${name} -->`).length !== 2 || spec.split(`<!-- END CARDINAL ${name} -->`).length !== 2) throw new Error(`Tier 1 reference table is stale: ${name}`);
   }
 }
+
+export function renderProgressionTables(R, S) {
+  return {
+    growth: ['| ロール | STR / VIT / AGI / DEX 自動加算（1Lv） | 自由ポイント |', '| --- | --- | --- |', ...Object.entries(R.rules.levelGains).map(([role, gains]) => `| ${role} | ${['STR','VIT','AGI','DEX'].map(k => gains[k]).join(' / ')} | ${role === 'PLAYER' ? R.rules.playerPointsPerLevel : 0} |`)],
+    levels: ['| Lv | 次Lv必要XP | 累積必要XP |', '| --- | --- | --- |', ...[1, 8, 10, 100, 750, 1000].map(l => `| ${l} | ${R.requiredXp(l)} | ${R.cumulativeXp(l)} |`)],
+    floors: ['| 層 | 初期 / 解放Lv上限 | 熟練度上限 | 敵基準DEF / AGI | 通常 / 精鋭 / 中ボス / 主XP |', '| --- | --- | --- | --- | --- |', ...[1, 10, 25, 50, 75, 76, 100].map(f => { const s=S.computeFloorSnapshot(f); return `| ${f} | ${s.levelCapInitial} / ${s.levelCapMax} | ${s.proficiencyCap} | ${s.enemyBaseDef} / ${s.enemyBaseAgi} | ${['NORMAL','ELITE','SUB_BOSS','FLOOR_BOSS'].map(r=>R.enemyXp(f,r)).join(' / ')} |`; })]
+  };
+}
+export function assertProgressionTables(spec, R, S) {
+  for (const [name, lines] of Object.entries(renderProgressionTables(R,S))) {
+    const block=`<!-- BEGIN CARDINAL PROGRESSION ${name} -->\n${lines.join('\n')}\n<!-- END CARDINAL PROGRESSION ${name} -->`;
+    if (!spec.includes(block) || spec.split(`<!-- BEGIN CARDINAL PROGRESSION ${name} -->`).length !== 2 || spec.split(`<!-- END CARDINAL PROGRESSION ${name} -->`).length !== 2) throw new Error(`Progression reference table is stale: ${name}`);
+  }
+}

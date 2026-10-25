@@ -85,6 +85,16 @@ test('soul lab displays real effects and socket, rank and extraction survive Ind
   await expect(page.getByRole('button', { name: '憑依', exact: true })).toBeEnabled();
   const final = await read(); expect(final.inventory.player.stats.AGI).toBe(8); expect(final.inventory.player.baseStats.AGI).toBe(8); expect(final.inventory.player.soulBurst).toBeUndefined();
 });
+test('earned XP and its floor cap are visible and survive IndexedDB reload', async ({ page }) => {
+  const save = createGameSave(304); save.inventory.player.experience = 75;
+  await page.goto('/');
+  await page.evaluate(async save => {
+    const db = await new Promise<IDBDatabase>(resolve => { const r = indexedDB.open('necromance-brave', 1); r.onsuccess = () => resolve(r.result); });
+    await new Promise<void>((resolve, reject) => { const t = db.transaction('save', 'readwrite'); t.objectStore('save').put(save, 'current'); t.oncomplete = () => resolve(); t.onerror = () => reject(t.error); }); db.close();
+  }, save);
+  await page.reload(); await expect(page.locator('.experience')).toHaveText('XP 75 / 100 ・ Lv上限 8');
+  await page.reload(); await expect(page.locator('.experience')).toHaveText('XP 75 / 100 ・ Lv上限 8');
+});
 
 test('saved counter window accepts out-of-turn parry during BREAK resistance and survives reload', async ({ page }) => {
   const game = new GameRuntime(createGameSave(10));

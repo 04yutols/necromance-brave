@@ -1,0 +1,758 @@
+{
+  "schemaVersion": "1.0.0",
+  "progressionRulesetVersion": "1.0.0",
+  "scalingRulesetVersion": "2.2.0",
+  "masterDataDigest": "a08abc917880c666fc18f9a30472c22412a3985b5bc69ffdd8494bbc21412b56",
+  "model": "VICTORIES_AS_INPUT_NOT_FULL_GAMEPLAY",
+  "assumptions": [
+    "All requested victories are supplied to the runtime XP settlement",
+    "One repeatable normal enemy, one sub-boss and one floor boss per floor; M02 reward is included",
+    "Only earned player Col funds one common weapon per floor and three training weapons at floor 76",
+    "Training records sustainable SP action budgets via canonical mastery gains; complete CTB training is outside this model"
+  ],
+  "totalVictories": 3347,
+  "assumedSecondsPerVictory": 30,
+  "plannedVictoryHours": 27.891666666666666,
+  "excludesFromTime": [
+    "travel",
+    "defeats",
+    "menus",
+    "additional proficiency training"
+  ],
+  "gate": {
+    "floor": 76,
+    "level": 760,
+    "baseStats": {
+      "STR": 1526,
+      "VIT": 1526,
+      "AGI": 1526,
+      "DEX": 767
+    },
+    "freePointsGrantedSinceLevel1": 2277,
+    "training": [
+      {
+        "weapon": "SWORD_1H",
+        "target": 800,
+        "proficiency": 800.1,
+        "actions": 3794
+      },
+      {
+        "weapon": "RAPIER",
+        "target": 600,
+        "proficiency": 600,
+        "actions": 2798
+      },
+      {
+        "weapon": "DAGGER",
+        "target": 400,
+        "proficiency": 400.05,
+        "actions": 1832
+      }
+    ],
+    "numericalGateReached": true
+  },
+  "finalLevel": 1000,
+  "passed": true,
+  "rows": [
+    {
+      "floor": 1,
+      "level": 10,
+      "xp": 999,
+      "victories": 16,
+      "walletCol": 2628
+    },
+    {
+      "floor": 2,
+      "level": 20,
+      "xp": 1999,
+      "victories": 26,
+      "walletCol": 6177
+    },
+    {
+      "floor": 3,
+      "level": 30,
+      "xp": 2999,
+      "victories": 29,
+      "walletCol": 10507
+    },
+    {
+      "floor": 4,
+      "level": 40,
+      "xp": 3999,
+      "victories": 30,
+      "walletCol": 15510
+    },
+    {
+      "floor": 5,
+      "level": 50,
+      "xp": 4999,
+      "victories": 31,
+      "walletCol": 21350
+    },
+    {
+      "floor": 6,
+      "level": 60,
+      "xp": 5999,
+      "victories": 32,
+      "walletCol": 28051
+    },
+    {
+      "floor": 7,
+      "level": 70,
+      "xp": 6999,
+      "victories": 32,
+      "walletCol": 35503
+    },
+    {
+      "floor": 8,
+      "level": 80,
+      "xp": 7999,
+      "victories": 32,
+      "walletCol": 44020
+    },
+    {
+      "floor": 9,
+      "level": 90,
+      "xp": 8999,
+      "victories": 33,
+      "walletCol": 53221
+    },
+    {
+      "floor": 10,
+      "level": 100,
+      "xp": 9999,
+      "victories": 33,
+      "walletCol": 63506
+    },
+    {
+      "floor": 11,
+      "level": 110,
+      "xp": 10999,
+      "victories": 33,
+      "walletCol": 74804
+    },
+    {
+      "floor": 12,
+      "level": 120,
+      "xp": 11999,
+      "victories": 33,
+      "walletCol": 87512
+    },
+    {
+      "floor": 13,
+      "level": 130,
+      "xp": 12999,
+      "victories": 33,
+      "walletCol": 101145
+    },
+    {
+      "floor": 14,
+      "level": 140,
+      "xp": 13999,
+      "victories": 33,
+      "walletCol": 115635
+    },
+    {
+      "floor": 15,
+      "level": 150,
+      "xp": 14999,
+      "victories": 33,
+      "walletCol": 131233
+    },
+    {
+      "floor": 16,
+      "level": 160,
+      "xp": 15999,
+      "victories": 33,
+      "walletCol": 148538
+    },
+    {
+      "floor": 17,
+      "level": 170,
+      "xp": 16999,
+      "victories": 33,
+      "walletCol": 167088
+    },
+    {
+      "floor": 18,
+      "level": 180,
+      "xp": 17999,
+      "victories": 34,
+      "walletCol": 187667
+    },
+    {
+      "floor": 19,
+      "level": 190,
+      "xp": 18999,
+      "victories": 34,
+      "walletCol": 209979
+    },
+    {
+      "floor": 20,
+      "level": 200,
+      "xp": 19999,
+      "victories": 34,
+      "walletCol": 234281
+    },
+    {
+      "floor": 21,
+      "level": 210,
+      "xp": 20999,
+      "victories": 34,
+      "walletCol": 259799
+    },
+    {
+      "floor": 22,
+      "level": 220,
+      "xp": 21999,
+      "victories": 34,
+      "walletCol": 287426
+    },
+    {
+      "floor": 23,
+      "level": 230,
+      "xp": 22999,
+      "victories": 34,
+      "walletCol": 316855
+    },
+    {
+      "floor": 24,
+      "level": 240,
+      "xp": 23999,
+      "victories": 34,
+      "walletCol": 349448
+    },
+    {
+      "floor": 25,
+      "level": 250,
+      "xp": 24999,
+      "victories": 34,
+      "walletCol": 384131
+    },
+    {
+      "floor": 26,
+      "level": 260,
+      "xp": 25999,
+      "victories": 34,
+      "walletCol": 421137
+    },
+    {
+      "floor": 27,
+      "level": 270,
+      "xp": 26999,
+      "victories": 34,
+      "walletCol": 461715
+    },
+    {
+      "floor": 28,
+      "level": 280,
+      "xp": 27999,
+      "victories": 34,
+      "walletCol": 505468
+    },
+    {
+      "floor": 29,
+      "level": 290,
+      "xp": 28999,
+      "victories": 34,
+      "walletCol": 552206
+    },
+    {
+      "floor": 30,
+      "level": 300,
+      "xp": 29999,
+      "victories": 34,
+      "walletCol": 602229
+    },
+    {
+      "floor": 31,
+      "level": 310,
+      "xp": 30999,
+      "victories": 34,
+      "walletCol": 656040
+    },
+    {
+      "floor": 32,
+      "level": 320,
+      "xp": 31999,
+      "victories": 34,
+      "walletCol": 715322
+    },
+    {
+      "floor": 33,
+      "level": 330,
+      "xp": 32999,
+      "victories": 34,
+      "walletCol": 778229
+    },
+    {
+      "floor": 34,
+      "level": 340,
+      "xp": 33999,
+      "victories": 34,
+      "walletCol": 847919
+    },
+    {
+      "floor": 35,
+      "level": 350,
+      "xp": 34999,
+      "victories": 34,
+      "walletCol": 922233
+    },
+    {
+      "floor": 36,
+      "level": 360,
+      "xp": 35999,
+      "victories": 34,
+      "walletCol": 1002200
+    },
+    {
+      "floor": 37,
+      "level": 370,
+      "xp": 36999,
+      "victories": 34,
+      "walletCol": 1087704
+    },
+    {
+      "floor": 38,
+      "level": 380,
+      "xp": 37999,
+      "victories": 34,
+      "walletCol": 1181736
+    },
+    {
+      "floor": 39,
+      "level": 390,
+      "xp": 38999,
+      "victories": 34,
+      "walletCol": 1282473
+    },
+    {
+      "floor": 40,
+      "level": 400,
+      "xp": 39999,
+      "victories": 34,
+      "walletCol": 1391006
+    },
+    {
+      "floor": 41,
+      "level": 410,
+      "xp": 40999,
+      "victories": 34,
+      "walletCol": 1508493
+    },
+    {
+      "floor": 42,
+      "level": 420,
+      "xp": 41999,
+      "victories": 34,
+      "walletCol": 1636509
+    },
+    {
+      "floor": 43,
+      "level": 430,
+      "xp": 42999,
+      "victories": 34,
+      "walletCol": 1774186
+    },
+    {
+      "floor": 44,
+      "level": 440,
+      "xp": 43999,
+      "victories": 34,
+      "walletCol": 1926136
+    },
+    {
+      "floor": 45,
+      "level": 450,
+      "xp": 44999,
+      "victories": 34,
+      "walletCol": 2089914
+    },
+    {
+      "floor": 46,
+      "level": 460,
+      "xp": 45999,
+      "victories": 34,
+      "walletCol": 2267641
+    },
+    {
+      "floor": 47,
+      "level": 470,
+      "xp": 46999,
+      "victories": 34,
+      "walletCol": 2458621
+    },
+    {
+      "floor": 48,
+      "level": 480,
+      "xp": 47999,
+      "victories": 34,
+      "walletCol": 2667284
+    },
+    {
+      "floor": 49,
+      "level": 490,
+      "xp": 48999,
+      "victories": 34,
+      "walletCol": 2896860
+    },
+    {
+      "floor": 50,
+      "level": 500,
+      "xp": 49999,
+      "victories": 34,
+      "walletCol": 3145418
+    },
+    {
+      "floor": 51,
+      "level": 510,
+      "xp": 50999,
+      "victories": 34,
+      "walletCol": 3419721
+    },
+    {
+      "floor": 52,
+      "level": 520,
+      "xp": 51999,
+      "victories": 34,
+      "walletCol": 3723808
+    },
+    {
+      "floor": 53,
+      "level": 530,
+      "xp": 52999,
+      "victories": 34,
+      "walletCol": 4042264
+    },
+    {
+      "floor": 54,
+      "level": 540,
+      "xp": 53999,
+      "victories": 34,
+      "walletCol": 4393425
+    },
+    {
+      "floor": 55,
+      "level": 550,
+      "xp": 54999,
+      "victories": 34,
+      "walletCol": 4775022
+    },
+    {
+      "floor": 56,
+      "level": 560,
+      "xp": 55999,
+      "victories": 34,
+      "walletCol": 5195809
+    },
+    {
+      "floor": 57,
+      "level": 570,
+      "xp": 56999,
+      "victories": 34,
+      "walletCol": 5645546
+    },
+    {
+      "floor": 58,
+      "level": 580,
+      "xp": 57999,
+      "victories": 34,
+      "walletCol": 6136043
+    },
+    {
+      "floor": 59,
+      "level": 590,
+      "xp": 58999,
+      "victories": 34,
+      "walletCol": 6675229
+    },
+    {
+      "floor": 60,
+      "level": 600,
+      "xp": 59999,
+      "victories": 34,
+      "walletCol": 7266190
+    },
+    {
+      "floor": 61,
+      "level": 610,
+      "xp": 60999,
+      "victories": 34,
+      "walletCol": 7911584
+    },
+    {
+      "floor": 62,
+      "level": 620,
+      "xp": 61999,
+      "victories": 34,
+      "walletCol": 8614637
+    },
+    {
+      "floor": 63,
+      "level": 630,
+      "xp": 62999,
+      "victories": 34,
+      "walletCol": 9381605
+    },
+    {
+      "floor": 64,
+      "level": 640,
+      "xp": 63999,
+      "victories": 34,
+      "walletCol": 10214545
+    },
+    {
+      "floor": 65,
+      "level": 650,
+      "xp": 64999,
+      "victories": 34,
+      "walletCol": 11131989
+    },
+    {
+      "floor": 66,
+      "level": 660,
+      "xp": 65999,
+      "victories": 34,
+      "walletCol": 12131080
+    },
+    {
+      "floor": 67,
+      "level": 670,
+      "xp": 66999,
+      "victories": 34,
+      "walletCol": 13206362
+    },
+    {
+      "floor": 68,
+      "level": 680,
+      "xp": 67999,
+      "victories": 34,
+      "walletCol": 14381275
+    },
+    {
+      "floor": 69,
+      "level": 690,
+      "xp": 68999,
+      "victories": 34,
+      "walletCol": 15687311
+    },
+    {
+      "floor": 70,
+      "level": 700,
+      "xp": 69999,
+      "victories": 34,
+      "walletCol": 17134610
+    },
+    {
+      "floor": 71,
+      "level": 710,
+      "xp": 70999,
+      "victories": 34,
+      "walletCol": 18699083
+    },
+    {
+      "floor": 72,
+      "level": 720,
+      "xp": 71999,
+      "victories": 34,
+      "walletCol": 20401109
+    },
+    {
+      "floor": 73,
+      "level": 730,
+      "xp": 72999,
+      "victories": 34,
+      "walletCol": 22245225
+    },
+    {
+      "floor": 74,
+      "level": 740,
+      "xp": 73999,
+      "victories": 34,
+      "walletCol": 24269939
+    },
+    {
+      "floor": 75,
+      "level": 750,
+      "xp": 74999,
+      "victories": 34,
+      "walletCol": 26446544
+    },
+    {
+      "floor": 76,
+      "level": 760,
+      "xp": 75999,
+      "victories": 34,
+      "walletCol": 28340427
+    },
+    {
+      "floor": 77,
+      "level": 770,
+      "xp": 76999,
+      "victories": 34,
+      "walletCol": 30976949
+    },
+    {
+      "floor": 78,
+      "level": 780,
+      "xp": 77999,
+      "victories": 34,
+      "walletCol": 33861015
+    },
+    {
+      "floor": 79,
+      "level": 790,
+      "xp": 78999,
+      "victories": 34,
+      "walletCol": 37038558
+    },
+    {
+      "floor": 80,
+      "level": 800,
+      "xp": 79999,
+      "victories": 34,
+      "walletCol": 40504777
+    },
+    {
+      "floor": 81,
+      "level": 810,
+      "xp": 80999,
+      "victories": 34,
+      "walletCol": 44298253
+    },
+    {
+      "floor": 82,
+      "level": 820,
+      "xp": 81999,
+      "victories": 34,
+      "walletCol": 48492897
+    },
+    {
+      "floor": 83,
+      "level": 830,
+      "xp": 82999,
+      "victories": 34,
+      "walletCol": 53147419
+    },
+    {
+      "floor": 84,
+      "level": 840,
+      "xp": 83999,
+      "victories": 34,
+      "walletCol": 58200335
+    },
+    {
+      "floor": 85,
+      "level": 850,
+      "xp": 84999,
+      "victories": 34,
+      "walletCol": 63646133
+    },
+    {
+      "floor": 86,
+      "level": 860,
+      "xp": 85999,
+      "victories": 34,
+      "walletCol": 69689681
+    },
+    {
+      "floor": 87,
+      "level": 870,
+      "xp": 86999,
+      "victories": 34,
+      "walletCol": 76126069
+    },
+    {
+      "floor": 88,
+      "level": 880,
+      "xp": 87999,
+      "victories": 34,
+      "walletCol": 83320558
+    },
+    {
+      "floor": 89,
+      "level": 890,
+      "xp": 88999,
+      "victories": 34,
+      "walletCol": 91227254
+    },
+    {
+      "floor": 90,
+      "level": 900,
+      "xp": 89999,
+      "victories": 34,
+      "walletCol": 99718036
+    },
+    {
+      "floor": 91,
+      "level": 910,
+      "xp": 90999,
+      "victories": 34,
+      "walletCol": 109049603
+    },
+    {
+      "floor": 92,
+      "level": 920,
+      "xp": 91999,
+      "victories": 34,
+      "walletCol": 119234288
+    },
+    {
+      "floor": 93,
+      "level": 930,
+      "xp": 92999,
+      "victories": 34,
+      "walletCol": 130627216
+    },
+    {
+      "floor": 94,
+      "level": 940,
+      "xp": 93999,
+      "victories": 34,
+      "walletCol": 142950866
+    },
+    {
+      "floor": 95,
+      "level": 950,
+      "xp": 94999,
+      "victories": 34,
+      "walletCol": 156666583
+    },
+    {
+      "floor": 96,
+      "level": 960,
+      "xp": 95999,
+      "victories": 34,
+      "walletCol": 171278307
+    },
+    {
+      "floor": 97,
+      "level": 970,
+      "xp": 96999,
+      "victories": 34,
+      "walletCol": 187646860
+    },
+    {
+      "floor": 98,
+      "level": 980,
+      "xp": 97999,
+      "victories": 34,
+      "walletCol": 205517323
+    },
+    {
+      "floor": 99,
+      "level": 990,
+      "xp": 98999,
+      "victories": 34,
+      "walletCol": 224806846
+    },
+    {
+      "floor": 100,
+      "level": 1000,
+      "xp": 0,
+      "victories": 34,
+      "walletCol": 246130989
+    }
+  ]
+}

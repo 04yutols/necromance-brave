@@ -1,4 +1,4 @@
-import { CardinalFloorScaler, CardinalUniqueGenerator, CardinalMonsterAndSoulGenerator, CardinalQuestAndTrialGenerator, CardinalTownEconomyGenerator, CardinalDungeonDAGGenerator, getFloorContext, validateNarrative, FloorNarrativeBundle, SkeletonSelection, CombatRule, COMBAT_RULES, FloorEcosystemBundle, forbiddenMatches, containsEmoji, config, tier1, MASTER_PROVENANCE, CardinalSoulRules } from '@necromance/cardinal-engine';
+import { CardinalFloorScaler, CardinalUniqueGenerator, CardinalMonsterAndSoulGenerator, CardinalQuestAndTrialGenerator, CardinalTownEconomyGenerator, CardinalDungeonDAGGenerator, getFloorContext, validateNarrative, FloorNarrativeBundle, SkeletonSelection, CombatRule, COMBAT_RULES, FloorEcosystemBundle, forbiddenMatches, containsEmoji, config, tier1, MASTER_PROVENANCE, CardinalSoulRules, CardinalProgressionRules } from '@necromance/cardinal-engine';
 export interface SemanticFloorIntent { floor: number; masterSeed?: number; storyThemeTitle: string; spotNames: string[]; selectedSkeletons: SkeletonSelection; subDungeonCombatRule: CombatRule; bossPhase2Concept: string }
 export class CardinalMcpToolkit {
   public static computeFloorScaling(floorStart: number, floorEnd: number) {
@@ -37,13 +37,19 @@ export class CardinalMcpToolkit {
     if (ecosystem.monsters[6].hp !== CardinalFloorScaler.getSubBossHp(floor) || ecosystem.monsters[7].hp !== CardinalFloorScaler.getBossHp(floor)) throw new Error('Compiled boss HP differs from CardinalFloorScaler');
     const boss = ecosystem.monsters[7], skeleton = config.monsterAndSoulGenerator.speciesSkeletons.find(s => s.code === boss.skeleton);
     if (!skeleton || boss.atk !== CardinalFloorScaler.getEnemyAtk(floor, 'FLOOR_BOSS', skeleton.atkMod, 0, tier1.floors.find(f => f.floor === floor)?.floorBoss.attackScale)) throw new Error('Compiled boss ATK differs from CardinalFloorScaler');
+    for (const monster of ecosystem.monsters) {
+      if (monster.progressionRulesetVersion !== CardinalProgressionRules.version || monster.xpReward !== CardinalProgressionRules.enemyXp(floor, monster.rank)) throw new Error('Compiled enemy XP data is stale');
+      const species = config.monsterAndSoulGenerator.speciesSkeletons.find(s => s.code === monster.skeleton);
+      const mutation = config.monsterAndSoulGenerator.eliteMutationPrefixes.find(m => m.prefixId === monster.mutationId) as { defBonus?: number; agiBonus?: number } | undefined;
+      if (!species || monster.rank === 'ELITE' && !mutation || monster.rank !== 'ELITE' && monster.mutationId !== undefined || monster.def !== CardinalFloorScaler.getEnemyDef(floor, monster.rank, species.defMod, mutation?.defBonus ?? 0, monster.rank === 'FLOOR_BOSS' ? tier1.floors.find(f => f.floor === floor)?.floorBoss.def : undefined) || monster.agi !== CardinalFloorScaler.getEnemyAgi(floor, species.agiMod, mutation?.agiBonus ?? 0)) throw new Error('Compiled enemy DEF/AGI data is stale');
+    }
     for (let i = 0; i < 8; i++) {
       const monster = ecosystem.monsters[i], soul = ecosystem.souls[i];
       const species = config.monsterAndSoulGenerator.speciesSkeletons.find(s => s.code === monster.skeleton);
       const grade = monster.rank === 'FLOOR_BOSS' ? 'BOSS_UNIQUE_SOUL' : monster.rank === 'NORMAL' ? 'COMMON_SOUL' : 'ELITE_SOUL';
       if (!soul || !species || soul.monsterId !== monster.id || soul.floor !== floor || soul.skeleton !== monster.skeleton || soul.grade !== grade || soul.passive !== species.soulPassive || soul.rank !== 1 || soul.element !== monster.element || soul.rulesetVersion !== CardinalSoulRules.version || JSON.stringify(soul) !== JSON.stringify(monster.soul) || JSON.stringify(CardinalSoulRules.resolve(soul).burst) !== JSON.stringify(soul.burst)) throw new Error('Compiled soul data is stale or mismatched');
     }
-    return { schemaVersion: '2.1.0', scalingRulesetVersion: CardinalFloorScaler.version, soulRulesetVersion: CardinalSoulRules.version, masterDataDigest: MASTER_PROVENANCE.masterDataDigest, floor, masterSeed, ecosystem, milestones: CardinalQuestAndTrialGenerator.generateFloorMilestones(floor, ecosystem), economy: CardinalTownEconomyGenerator.generateTownMarketAndRecipes(floor, 0, masterSeed, ecosystem), uniqueWeapon: this.generateUniqueWeapon(floor), narrative: narrativeBundle };
+    return { schemaVersion: '2.2.0', progressionRulesetVersion: CardinalProgressionRules.version, scalingRulesetVersion: CardinalFloorScaler.version, soulRulesetVersion: CardinalSoulRules.version, masterDataDigest: MASTER_PROVENANCE.masterDataDigest, floor, masterSeed, ecosystem, milestones: CardinalQuestAndTrialGenerator.generateFloorMilestones(floor, ecosystem), economy: CardinalTownEconomyGenerator.generateTownMarketAndRecipes(floor, 0, masterSeed, ecosystem), uniqueWeapon: this.generateUniqueWeapon(floor), narrative: narrativeBundle };
   }
 }
 

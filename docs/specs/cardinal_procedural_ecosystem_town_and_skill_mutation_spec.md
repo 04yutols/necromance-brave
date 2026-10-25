@@ -38,6 +38,7 @@
 ```
 
 ## 2. モンスター生態系・ドロップ・ソウル結晶の自動生成アルゴリズム（`CardinalMonsterAndSoulGenerator`）
+汎用DEF/AGIの基準・固定例外・精鋭変異の適用と討伐XPは [SPEC-03追補](spec03_progression_and_enemy_stats_spec.md) に従い、ScalerとProgressionRulesで計算する。
 
 手作業で何百体ものモンスターとソウル結晶を個別定義する代わりに、**「10層環境ブロック（Tier 1〜10）」「14種の種族骨格（Species Skeleton）」「8種の精鋭変異接辞（Elite Mutation Prefix）」** の直積演算によって、階層 $F$ の全エネミーとソウル結晶を決定論的に合成する。
 

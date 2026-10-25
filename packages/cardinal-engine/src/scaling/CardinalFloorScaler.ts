@@ -1,4 +1,5 @@
-export const CARDINAL_SCALING_VERSION = '2.1.0';
+import { config } from '../data/masters.js';
+export const CARDINAL_SCALING_VERSION = '2.2.0';
 export type WeaponRarity = 'COMMON' | 'MAGIC' | 'RARE' | 'EPIC' | 'FLOOR_UNIQUE';
 export type EnemyScalingRank = 'NORMAL' | 'ELITE' | 'SUB_BOSS' | 'FLOOR_BOSS';
 export interface BossAttackScale { numerator: number; denominator: number }
@@ -23,6 +24,8 @@ export interface FloorScalingSnapshot {
   totalMapRewardCol: number;
   enemyBaseHp: number;
   enemyBaseAtk: number;
+  enemyBaseDef: number;
+  enemyBaseAgi: number;
   subBossHp: number;
   floorBossHp: number;
   weaponBaseAtk: number;
@@ -84,6 +87,25 @@ export class CardinalFloorScaler {
     return Math.floor(base * skeletonAtkMod * multipliers[rank] * (1 + mutationBonus));
   }
 
+  public static getEnemyBaseStat(floor: number): number {
+    this.assertFloor(floor);
+    const rules = config.progressionRules.enemyBaseline;
+    return rules.initialStat + rules.statPerFloor * (floor - 1);
+  }
+  public static getEnemyDef(floor: number, rank: EnemyScalingRank, skeletonDefMod: number, mutationBonus = 0, authoredDef?: number): number {
+    const base = this.getEnemyBaseStat(floor);
+    if (!Object.hasOwn(this.enemyAtkMultipliers, rank) || !Number.isFinite(skeletonDefMod) || skeletonDefMod <= 0 || !Number.isFinite(mutationBonus) || mutationBonus < 0) throw new RangeError('Invalid enemy defense parameters');
+    if (authoredDef !== undefined) {
+      if (rank !== 'FLOOR_BOSS' || floor > 10 || !Number.isSafeInteger(authoredDef) || authoredDef < 0) throw new RangeError('Invalid authored boss DEF');
+      return authoredDef;
+    }
+    return Math.floor(base * config.progressionRules.enemyBaseline.defPerStat * skeletonDefMod * (1 + mutationBonus));
+  }
+  public static getEnemyAgi(floor: number, skeletonAgiMod: number, mutationBonus = 0): number {
+    if (!Number.isFinite(skeletonAgiMod) || skeletonAgiMod <= 0 || !Number.isFinite(mutationBonus) || mutationBonus < 0) throw new RangeError('Invalid enemy agility parameters');
+    return Math.floor(this.getEnemyBaseStat(floor) * skeletonAgiMod * (1 + mutationBonus));
+  }
+
   public static getProficiencyCap(floor: number): number {
     this.assertFloor(floor);
     return Math.min(1000.0, Number((200.0 + 8.08 * (floor - 1)).toFixed(1)));
@@ -138,6 +160,8 @@ export class CardinalFloorScaler {
       totalMapRewardCol: this.getMapSaleRewards(floor).reduce((sum, stage) => sum + stage.rewardCol, 0),
       enemyBaseHp: this.getEnemyBaseHp(floor),
       enemyBaseAtk: this.getEnemyBaseAtk(floor),
+      enemyBaseDef: this.getEnemyDef(floor, 'NORMAL', 1),
+      enemyBaseAgi: this.getEnemyBaseStat(floor),
       subBossHp: this.getSubBossHp(floor),
       floorBossHp: this.getBossHp(floor),
       weaponBaseAtk: this.getWeaponBaseAtk(floor),

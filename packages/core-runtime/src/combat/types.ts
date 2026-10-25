@@ -1,4 +1,4 @@
-import { PrimaryStatKey, WeaponCategory, MonsterDef, BehaviorNode, SoulEffects, SoulBurst } from '@necromance/cardinal-engine';
+import { PrimaryStatKey, WeaponCategory, MonsterDef, BehaviorNode, SoulEffects, SoulBurst, CardinalFloorScaler } from '@necromance/cardinal-engine';
 export type Stats = Record<PrimaryStatKey, number>;
 export type Role = 'PLAYER' | 'DPS' | 'TANK' | 'HEAL';
 export type TacticsStance = 'FOCUS_ASSAULT' | 'HATE_DIVERT' | 'DEFENSE_HEAL' | 'ACTIVE_SWITCH';
@@ -13,6 +13,7 @@ export interface CombatActor {
   signatureCharge?: boolean;
   signature?: 'COUNTER_BREAKER' | 'GALE_CHAIN' | 'TECTONIC_CRUSH';
   soulBurst?: SoulBurst;
+  experience?: number; progressionRulesetVersion?: string;
   baseStats?: Stats; soulEffects?: SoulEffects; soulRulesetVersion?: string;
   weaponType: WeaponCategory; physicalAttr: string; element: string; proficiency: number; totalWT: number;
   waitCount: number; activePostDelay: number; hate: number; parryRemaining: number; provokeRemaining: number;
@@ -35,7 +36,7 @@ export function createActor(id: string, role: Role, level: number, stats: Stats,
     buffs: [], ailments: {}, resistance: {}, potions: { hp: role === 'DPS' ? 3 : role === 'TANK' ? 4 : 6, cleanse: role === 'DPS' || role === 'TANK' ? 2 : 4 }, damageTaken: 0 };
 }
 export function createEnemy(definition: MonsterDef): RuntimeEnemy {
-  const stats = { STR: 8 + 7 * (definition.floor - 1), VIT: 8 + 7 * (definition.floor - 1), AGI: definition.agi, DEX: 8 + 7 * (definition.floor - 1) };
+  const stats = { STR: CardinalFloorScaler.getEnemyBaseStat(definition.floor), VIT: CardinalFloorScaler.getEnemyBaseStat(definition.floor), AGI: definition.agi, DEX: CardinalFloorScaler.getEnemyBaseStat(definition.floor) };
   return { ...createActor(definition.id, 'PLAYER', definition.floor * 10, stats, 0, definition.name), role: 'ENEMY',
     hp: definition.hp, maxHp: definition.hp, atk: definition.atk, def: definition.def, element: definition.element,
     definition: structuredClone(definition), maxBreak: definition.maxBreak, breakGauge: 0, breakRemaining: 0, breakRecoveryRemaining: 0, phase2: false, cooldowns: {}, turns: 0 };

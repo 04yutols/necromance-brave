@@ -1,13 +1,11 @@
-import { CardinalFloorScaler, CardinalMonsterAndSoulGenerator, SeededPRNG, MonsterDef, MASTER_PROVENANCE, CardinalSoulRules } from '@necromance/cardinal-engine';
+import { CardinalFloorScaler, CardinalMonsterAndSoulGenerator, SeededPRNG, MonsterDef, MASTER_PROVENANCE, CardinalSoulRules, CardinalProgressionRules } from '@necromance/cardinal-engine';
 import { CombatSession, createActor, CombatActor } from '@necromance/core-runtime';
 export class MonteCarloCTBSimulator {
   public static expectedParty(floor: number): CombatActor[] {
     const scale = CardinalFloorScaler.computeFloorSnapshot(floor);
     const level = scale.levelCapMax;
-    const gains = { PLAYER: { STR: 2, VIT: 2, AGI: 2, DEX: 1 }, DPS: { STR: 3, VIT: 1, AGI: 2, DEX: 1 }, TANK: { STR: 2, VIT: 4, AGI: 0, DEX: 1 }, HEAL: { STR: 0, VIT: 2, AGI: 3, DEX: 2 } };
     return (['PLAYER', 'DPS', 'TANK', 'HEAL'] as const).map(role => {
-      const g = gains[role];
-      const stats = { STR: 8 + (level - 1) * g.STR, VIT: 8 + (level - 1) * g.VIT, AGI: 8 + (level - 1) * g.AGI, DEX: 8 + (level - 1) * g.DEX };
+      const stats = CardinalProgressionRules.expectedStats(role, level);
       const actor = createActor(role, role, level, stats, CardinalFloorScaler.getWeaponAtk(floor, 'RARE', 10));
       actor.proficiency = scale.proficiencyCap;
       return actor;
@@ -46,7 +44,7 @@ export class MonteCarloCTBSimulator {
       return { trials, wins, winRate: wins / trials, averageActions: actions / trials, averageCounts: counts / trials, averageTurnsToBreak: countedBreaks ? breaks / countedBreaks : 0, errors: failures };
     });
     const winRateGimmickUnsealed = cases[0].winRate, winRateGimmickSealed = cases[1].winRate;
-    return { scalingRulesetVersion: CardinalFloorScaler.version, soulRulesetVersion: CardinalSoulRules.version, equipmentProfile: 'BASELINE_NO_SOULS', masterDataDigest: MASTER_PROVENANCE.masterDataDigest, floor, trials, seed: masterSeed, winRateGimmickUnsealed, winRateGimmickSealed, averageTurnsToBreak: cases[1].averageTurnsToBreak, oneShotRiskDetected, errors,
+    return { progressionRulesetVersion: CardinalProgressionRules.version, scalingRulesetVersion: CardinalFloorScaler.version, soulRulesetVersion: CardinalSoulRules.version, equipmentProfile: 'BASELINE_NO_SOULS', masterDataDigest: MASTER_PROVENANCE.masterDataDigest, floor, trials, seed: masterSeed, winRateGimmickUnsealed, winRateGimmickSealed, averageTurnsToBreak: cases[1].averageTurnsToBreak, oneShotRiskDetected, errors,
       balancePassed: errors === 0 && !oneShotRiskDetected && winRateGimmickUnsealed >= 0.15 && winRateGimmickUnsealed <= 0.3 && winRateGimmickSealed >= 0.75 && winRateGimmickSealed <= 0.9,
       unsealed: cases[0], sealed: cases[1] };
   }

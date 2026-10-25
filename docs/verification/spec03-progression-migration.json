@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-10-25",
+  "baselineCommit": "b3f8627",
+  "scalingRulesetVersion": "2.2.0",
+  "progressionRulesetVersion": "1.0.0",
+  "masterDataDigest": "a08abc917880c666fc18f9a30472c22412a3985b5bc69ffdd8494bbc21412b56",
+  "decisions": {
+    "rules": {
+      "version": "1.0.0",
+      "maxLevel": 1000,
+      "xpPerLevel": 100,
+      "normalXpPerFloor": 250,
+      "enemyXpMultipliers": {
+        "NORMAL": 1,
+        "ELITE": 2,
+        "SUB_BOSS": 4,
+        "FLOOR_BOSS": 8
+      },
+      "initialStats": {
+        "STR": 8,
+        "VIT": 8,
+        "AGI": 8,
+        "DEX": 8
+      },
+      "levelGains": {
+        "PLAYER": {
+          "STR": 1,
+          "VIT": 1,
+          "AGI": 1,
+          "DEX": 1
+        },
+        "DPS": {
+          "STR": 3,
+          "VIT": 1,
+          "AGI": 2,
+          "DEX": 1
+        },
+        "TANK": {
+          "STR": 2,
+          "VIT": 4,
+          "AGI": 0,
+          "DEX": 1
+        },
+        "HEAL": {
+          "STR": 0,
+          "VIT": 2,
+          "AGI": 3,
+          "DEX": 2
+        }
+      },
+      "playerPointsPerLevel": 3,
+      "auditPlayerAllocation": {
+        "STR": 1,
+        "VIT": 1,
+        "AGI": 1,
+        "DEX": 0
+      },
+      "enemyBaseline": {
+        "initialStat": 8,
+        "statPerFloor": 7,
+        "defPerStat": 1.8
+      },
+      "planningSecondsPerVictory": 30
+    },
+    "oldOneLevelPerVictoryRemoved": true,
+    "fullRewardPerActor": true,
+    "knockedOutAlliesReceiveXp": true,
+    "levelUpDoesNotRevive": true,
+    "capBank": "next level XP minus one; surplus discarded; level 1000 keeps zero",
+    "lowerFloorKeepsEarnedLevelsAndProficiency": true,
+    "legacyXpDefaultsToZeroWithoutRespec": true,
+    "settlementIdentity": "combatSerial / lastSettledCombatSerial",
+    "m02BeforeXp": true
+  },
+  "verification": {
+    "tests": {
+      "passed": 73,
+      "engine": 21,
+      "mcp": 9,
+      "runtime": 37,
+      "ui": 6,
+      "commands": [
+        "npm run verify",
+        "npm run test -w @necromance/cardinal-engine (after generated role table guard)"
+      ]
+    },
+    "enemyNumericPreservation": {
+      "definitions": 1600,
+      "fields": [
+        "hp",
+        "atk",
+        "def",
+        "agi",
+        "maxBreak"
+      ],
+      "baselineSha256": "4a4790ac522ac8e94b9ae7e1d487edd828d278ba54ed7fe67095ad3ff80c8c21",
+      "passed": true
+    },
+    "baselineCombat": {
+      "battles": 400000,
+      "scenarios": 200,
+      "originalResultsPreserved": true,
+      "passed": true,
+      "errors": 0
+    },
+    "strictAudit": {
+      "passed": true,
+      "errors": 0,
+      "masterDrift": 0
+    },
+    "soulRegression": {
+      "trials": 1000,
+      "restoredReplays": 100,
+      "passed": true
+    },
+    "numericalReachability": {
+      "model": "VICTORIES_AS_INPUT_NOT_FULL_GAMEPLAY",
+      "victories": 3347,
+      "plannedVictoryHours": 27.891666666666666,
+      "gate": {
+        "floor": 76,
+        "level": 760,
+        "baseStats": {
+          "STR": 1526,
+          "VIT": 1526,
+          "AGI": 1526,
+          "DEX": 767
+        },
+        "freePointsGrantedSinceLevel1": 2277,
+        "training": [
+          {
+            "weapon": "SWORD_1H",
+            "target": 800,
+            "proficiency": 800.1,
+            "actions": 3794
+          },
+          {
+            "weapon": "RAPIER",
+            "target": 600,
+            "proficiency": 600,
+            "actions": 2798
+          },
+          {
+            "weapon": "DAGGER",
+            "target": 400,
+            "proficiency": 400.05,
+            "actions": 1832
+          }
+        ],
+        "numericalGateReached": true
+      },
+      "finalLevel": 1000,
+      "passed": true
+    },
+    "bakedManifestFloors": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "remaining": [
+    "VAL-01: all loadouts and tactics",
+    "VAL-02: full 100-floor gameplay with actual victories",
+    "VAL-03: generic corruption recovery, rollback and concurrent save writers",
+    "IMPL-04: complete hidden-skill trials and powers"
+  ]
+}

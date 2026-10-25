@@ -10,6 +10,7 @@ import { BlacksmithAndSoulLabEngine as Forge } from './town/BlacksmithAndSoulLab
 import { FloorProgressionAndReconManager } from './dungeon/FloorProgressionAndReconManager.js';
 import { CardinalLootResolver, CardinalOreDropResolver, DropSource, uniqueWeaponItem } from './loot/CardinalLootResolver.js';
 import { CombatActor, deriveStats, TacticsStance } from './combat/types.js';
+import { ExperienceProgressionManager } from './combat/ExperienceProgressionManager.js';
 import { SoulEquipmentResolver } from './combat/SoulEquipmentResolver.js';
 export class GameRuntime {
   public readonly events = new GlobalEventBus();
@@ -31,6 +32,7 @@ export class GameRuntime {
     if (save.run.combatSnapshot) {
       this.combat = CombatSession.restore(save.run.combatSnapshot, this.events);
       this.rng = this.combat.rng;
+      save.run.combatSerial ??= (save.run.lastSettledCombatSerial ?? 0) + 1;
       save.inventory.player = this.combat.party.find(a => a.role === 'PLAYER')!;
       save.inventory.allies.forEach(a => a.actor = this.combat!.party.find(p => p.role === a.actor.role)!);
     } else if (this.party.some(a => a.soulRulesetVersion) || [save.inventory.playerEquippedWeapon, ...save.inventory.allies.map(a => a.equippedWeapon)].some(w => w.sockets.some(Boolean))) this.refreshEquipment();
@@ -65,6 +67,7 @@ export class GameRuntime {
   private encounter(definition: MonsterDef, rule?: CombatRule) {
     for (const actor of this.party) { actor.damageTaken = 0; actor.waitCount = 0; actor.activePostDelay = 0; actor.parryRemaining = 0; actor.provokeRemaining = 0; actor.guardRemaining = 0; actor.buffs = []; actor.resistance = {}; }
     this.refreshEquipment();
+    this.save.run.combatSerial = Math.max(this.save.run.combatSerial ?? 0, this.save.run.lastSettledCombatSerial ?? 0) + 1;
     this.combat = new CombatSession(this.party, definition, this.state.milestoneFlags, this.rng, this.events, rule);
     this.combat.formation.setStance(this.save.profile.currentTacticsStance);
   }
@@ -136,10 +139,10 @@ export class GameRuntime {
       if (combat.breaks) TelemetryRuntime.record(this.save, 'BREAK_CRUSHER', combat.breaks);
       if (player.damageTaken === 0) TelemetryRuntime.record(this.save, 'FLAWLESS_WIN');
       if (player.hp / player.maxHp <= 0.1) TelemetryRuntime.record(this.save, 'CLUTCH_HP10');
-      this.gainLevel();
+      if (enemy.rank === 'SUB_BOSS') this.progression.clearMilestone(1);
+      ExperienceProgressionManager.settleVictory(this.save, enemy);
       if (enemy.rank === 'FLOOR_BOSS') { this.progression.bossVictory(); this.message = '階層主を討伐。次層への門が開いた'; }
       else {
-        if (enemy.rank === 'SUB_BOSS') this.progression.clearMilestone(1);
         if (enemy.rank === 'ELITE') { const idx = this.save.run.activeSpotId === SPOTS[5] ? 4 : 3; this.state.counters[`elite${idx}`] = (this.state.counters[`elite${idx}`] ?? 0) + 1; if (this.state.counters[`elite${idx}`] >= 3) this.progression.clearMilestone(idx); }
         for (let i = 0; i < 4; i++) if (this.rng.nextFloat() < 0.2) this.addRandomWeapon(false, i);
         const run = this.save.run;
@@ -173,21 +176,6 @@ export class GameRuntime {
     const w = structuredClone(rare ? stock[stock.length - 1] : this.rng.pick(stock)); w.id += `_${this.rng.nextInt(0, 0xffffffff)}`;
     if (recipient === 0) this.save.run.unappraisedLoot.push(w);
     else this.save.inventory.allies[recipient - 1].pendingLoot.push(w);
-  }
-  private gainLevel() {
-    const cap = this.state.milestoneFlags & 2 ? CardinalFloorScaler.computeFloorSnapshot(this.floor).levelCapMax : CardinalFloorScaler.computeFloorSnapshot(this.floor).levelCapInitial;
-    // One completed combat grants one level until the floor cap; XP curve is unspecified.
-    for (const actor of this.party) if (actor.level < cap) {
-      const gains = actor.role === 'DPS' ? [3, 1, 2, 1] : actor.role === 'TANK' ? [2, 4, 0, 1] : actor.role === 'HEAL' ? [0, 2, 3, 2] : [1, 1, 1, 1];
-      actor.level++;
-      const base = actor.baseStats ?? actor.stats;
-      (['STR', 'VIT', 'AGI', 'DEX'] as const).forEach((key, i) => base[key] += gains[i]);
-      if (actor.role === 'PLAYER') { this.save.profile.playerLevel = actor.level; this.save.profile.playerBaseStats = { ...base }; this.save.profile.unallocatedStatPoints += 3; }
-      const previousMax = actor.maxHp;
-      const ally = this.save.inventory.allies.find(a => a.actor === actor);
-      SoulEquipmentResolver.apply(actor, ally?.equippedWeapon ?? this.save.inventory.playerEquippedWeapon, ally?.souls ?? this.save.inventory.playerSoulInventory);
-      if (actor.hp > 0) actor.hp = Math.min(actor.maxHp, actor.hp + Math.max(0, actor.maxHp - previousMax));
-    }
   }
   public allocateStat(stat: 'STR' | 'VIT' | 'AGI' | 'DEX') {
     if (this.save.profile.unallocatedStatPoints <= 0 || this.combat) throw new Error('No available stat points');

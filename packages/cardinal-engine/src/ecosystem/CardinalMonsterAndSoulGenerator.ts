@@ -2,6 +2,7 @@ import { applyBossBehaviorProfile } from './CardinalCombatBalance.js';
 import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
 import { config, tier1 } from '../data/masters.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
+import { CardinalProgressionRules } from '../scaling/CardinalProgressionRules.js';
 import { getFloorContext } from './BiomeCatalog.js';
 import { CardinalSoulRules, SoulBurst } from './CardinalSoulRules.js';
 export type EnemyRank = 'NORMAL' | 'ELITE' | 'SUB_BOSS' | 'FLOOR_BOSS';
@@ -21,6 +22,7 @@ export interface SoulItem {
 }
 export interface MonsterDef {
   id: string; name: string; floor: number; rank: EnemyRank; skeleton: string; ai: string;
+  mutationId?: string; xpReward?: number; progressionRulesetVersion?: string;
   hp: number; atk: number; def: number; agi: number; maxBreak: number; weakPhysical: string; resistPhysical: string;
   weakElement: string; element: SoulItem['element']; behaviorNodes: BehaviorNode[];
   environmentalAura?: { id: string; name: string; effect: string; sealMilestone: string };
@@ -60,12 +62,11 @@ export class CardinalMonsterAndSoulGenerator {
         burst: { spCost: 40, damageMult: 2.4 + 0.01 * floor, element } };
       if (fixed && isBoss) soul.name = fixed.floorBoss.bossUniqueSoul.name;
       soul.burst = CardinalSoulRules.resolve(soul).burst;
-      return { id, name, floor, rank, skeleton: skeleton.code, ai: rank === 'SUB_BOSS' || isBoss ? 'AI_04_GUARDIAN' : skeleton.ai,
+      return { id, name, floor, rank, mutationId: mutation?.prefixId, xpReward: CardinalProgressionRules.enemyXp(floor, rank), progressionRulesetVersion: CardinalProgressionRules.version, skeleton: skeleton.code, ai: rank === 'SUB_BOSS' || isBoss ? 'AI_04_GUARDIAN' : skeleton.ai,
         hp: isBoss ? scaling.floorBossHp : rank === 'SUB_BOSS' ? scaling.subBossHp : Math.floor(scaling.enemyBaseHp * skeleton.hpMod * (rank === 'ELITE' ? 2.4 : 1) * (1 + (mods?.hpBonus ?? 0))),
         atk: CardinalFloorScaler.getEnemyAtk(floor, rank, skeleton.atkMod, mods?.atkBonus ?? 0, isBoss ? fixed?.floorBoss.attackScale : undefined),
-        // DEF and AGI lack a generic numeric baseline in the specification; use explicit Tier 1 masters, otherwise the skeleton coefficients on the floor stat baseline.
-        def: isBoss && fixed ? fixed.floorBoss.def : Math.floor((8 + 7 * (floor - 1)) * 1.8 * skeleton.defMod * (1 + (mods?.defBonus ?? 0))),
-        agi: Math.floor((8 + 7 * (floor - 1)) * skeleton.agiMod * (1 + (mods?.agiBonus ?? 0))),
+        def: CardinalFloorScaler.getEnemyDef(floor, rank, skeleton.defMod, mods?.defBonus ?? 0, isBoss ? fixed?.floorBoss.def : undefined),
+        agi: CardinalFloorScaler.getEnemyAgi(floor, skeleton.agiMod, mods?.agiBonus ?? 0),
         maxBreak: isBoss ? fixed?.floorBoss.maxBreak ?? 130 : rank === 'SUB_BOSS' ? 130 : rank === 'ELITE' ? 100 : 60,
         weakPhysical: isBoss && fixed ? fixed.floorBoss.weakPhysical : skeleton.weakPhys, resistPhysical: skeleton.resistPhys,
         weakElement: isBoss && fixed ? fixed.floorBoss.weakElement : element === 'ICE' ? 'FIRE' : 'ICE', element,

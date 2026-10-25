@@ -21,6 +21,16 @@ test('soul coefficient resources and baked packages reject stale or mismatched s
     assert.throws(() => CardinalMcpToolkit.bakeFloorPackage(1, TIER1_STORIES[0], 42, undefined, { ecosystem }), /soul/);
   }
 });
+test('progression resources and baking reject stale XP, DEF and AGI definitions', async () => {
+  const { CardinalMonsterAndSoulGenerator, CardinalProgressionRules, TIER1_STORIES } = await import('@necromance/cardinal-engine');
+  const resource = readCardinalResource('cardinal://catalog/skeletons-and-rules') as { progressionRules: { version: string } };
+  assert.equal(resource.progressionRules.version, CardinalProgressionRules.version);
+  assert.equal(CardinalMcpToolkit.bakeFloorPackage(1, TIER1_STORIES[0], 42).progressionRulesetVersion, '1.0.0');
+  for (const field of ['xpReward', 'def', 'agi'] as const) {
+    const ecosystem = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1, 42); ecosystem.monsters[0][field]!++;
+    assert.throws(() => CardinalMcpToolkit.bakeFloorPackage(1, TIER1_STORIES[0], 42, undefined, { ecosystem }), /XP|DEF\/AGI/);
+  }
+});
 test('MCP stdio initialize, tools, resource and errors are valid JSON-RPC without log noise', () => {
   const requests = [ { method: 'initialize', params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'integration-test', version: '1' } } }, { method: 'tools/list' }, { method: 'resources/read', params: { uri: 'cardinal://floor/1/context-snapshot' } }, { method: 'tools/call', params: { name: 'cardinal_compute_floor_scaling', arguments: { floorStart: 1, floorEnd: 100 } } }, { method: 'tools/call', params: { name: 'unknown' } } ];
   const child = spawnSync(process.execPath, [new URL('../index.js', import.meta.url).pathname], { input: requests.map((r, i) => JSON.stringify({ jsonrpc: '2.0', id: i, ...r })).join('\n') + '\n', encoding: 'utf8' });
@@ -57,7 +67,7 @@ test('narrative validators reject malformed bundles and baking never accepts inv
   const badAtk = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1, 42); badAtk.monsters[7].atk++;
   assert.throws(() => CardinalMcpToolkit.bakeFloorPackage(1, good, 42, undefined, { ecosystem: badAtk }), /ATK/);
   const baked = CardinalMcpToolkit.bakeFloorPackage(1, good, 42);
-  assert.equal(baked.scalingRulesetVersion, '2.1.0'); assert.match(baked.masterDataDigest, /^[a-f0-9]{64}$/);
+  assert.equal(baked.scalingRulesetVersion, '2.2.0'); assert.match(baked.masterDataDigest, /^[a-f0-9]{64}$/);
   const stale = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1, 42); stale.context.scaling.totalMapRewardCol++;
   assert.throws(() => CardinalMcpToolkit.bakeFloorPackage(1, good, 42, undefined, { ecosystem: stale }), /scaling is stale/);
 });
