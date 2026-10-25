@@ -1,6 +1,7 @@
-import { CardinalFloorScaler, SeededPRNG, WeaponItem, weaponAttack, WEAPON_ROTATION_TABLE } from '@necromance/cardinal-engine';
+import { CardinalFloorScaler, SeededPRNG, WeaponItem, weaponAttack, WEAPON_ROTATION_TABLE, CardinalEconomyRules as Economy } from '@necromance/cardinal-engine';
 import { AllyState, GameSave } from '../store/GameSaveStore.js';
 import { BlacksmithAndSoulLabEngine as Forge } from './BlacksmithAndSoulLabEngine.js';
+import { AssetTransaction as Assets } from './AssetTransaction.js';
 import { TrapConditionManager } from '../combat/TrapConditionManager.js';
 import { SoulEquipmentResolver } from '../combat/SoulEquipmentResolver.js';
 export class AllyHeuristicEngine {
@@ -16,6 +17,12 @@ export class AllyHeuristicEngine {
 }
 export class AllyTownBatchProcessor {
   public static executeOnTownEnter(allies: AllyState[], floor: number, rng: SeededPRNG) {
+    const draft = structuredClone(allies), random = new SeededPRNG(rng.getState());
+    const result = this.processAllies(draft, floor, random);
+    allies.forEach((ally, i) => Object.assign(ally, draft[i])); rng.restoreState(random.getState()); return result;
+  }
+  private static processAllies(allies: AllyState[], floor: number, rng: SeededPRNG) {
+    CardinalFloorScaler.assertFloor(floor); allies.forEach(a => Assets.assertWallet(a.wallet));
     const records: { priority: number; text: string }[] = [];
     const score = (a: AllyState, w: WeaponItem) => AllyHeuristicEngine.evaluateItemScore(w, a.actor.role as 'DPS' | 'TANK' | 'HEAL');
     // Snapshot the loot pool before transfers so no item can be processed twice or lost.
@@ -31,29 +38,27 @@ export class AllyTownBatchProcessor {
       const candidates = [before, ...ally.pendingLoot];
       const best = candidates.reduce((best, w) => score(ally, w) > score(ally, best) ? w : best, before);
       ally.equippedWeapon = best;
-      for (const w of candidates) if (w !== best) ally.wallet.col += Math.floor(w.price * 0.3);
+      for (const w of candidates) if (w !== best) ally.wallet.col += Economy.sale(w);
       ally.pendingLoot = [];
       // Phase 3: refill from the ally's own wallet before discretionary upgrades.
       const col = CardinalFloorScaler.getBaseCol(floor);
-      for (const [key, max, rate] of [['hp', ally.actor.role === 'DPS' ? 3 : ally.actor.role === 'TANK' ? 4 : 6, 0.15], ['cleanse', ally.actor.role === 'HEAL' ? 4 : 2, 0.15]] as const) {
+      for (const [key, max, rate] of [['hp', ally.actor.role === 'DPS' ? 3 : ally.actor.role === 'TANK' ? 4 : 6, Economy.rules.potions.hp], ['cleanse', ally.actor.role === 'HEAL' ? 4 : 2, Economy.rules.potions.cleanse]] as const) {
         const price = Math.max(1, Math.floor(col * rate));
         while (ally.actor.potions[key] < max && ally.wallet.col >= price) { ally.wallet.col -= price; ally.actor.potions[key]++; }
       }
-      ally.actor.potions.hp = Math.max(2, ally.actor.potions.hp);
-      ally.actor.potions.cleanse = Math.max(1, ally.actor.potions.cleanse);
       // Phase 4: bounded by wallet and ores, with a three-attempt ceiling in risky bands.
       let risky = 0;
       while (best.plusLevel < best.maxPlusLevel) {
         const cost = Forge.getUpgradeRequirement(best.floor, best.plusLevel);
-        if (ally.wallet.col < cost.col * (best.plusLevel >= 5 ? 3 : 1) || ally.wallet[cost.oreType] < cost.oreCount || best.plusLevel >= 5 && risky >= 3) break;
+        if (ally.wallet.col < cost.col * Economy.rules.allyUpgradeReserves[Math.floor(best.plusLevel / 5)] || ally.wallet[cost.oreType] < cost.oreCount || best.plusLevel >= 5 && risky >= Economy.rules.allyRiskyAttemptCap) break;
         if (best.plusLevel >= 5) risky++;
         Forge.upgrade(best, ally.wallet, rng);
       }
       // Phase 5: preserve boss souls, merge duplicates and fill distinct monster sockets.
       for (const soul of [...ally.souls]) {
         if (!ally.souls.includes(soul)) continue;
-        const duplicate = ally.souls.find(s => s !== soul && s.monsterId === soul.monsterId && s.rank === soul.rank && s.rank < 5 && !best.sockets.includes(s.id));
-        if (duplicate && !best.sockets.includes(soul.id)) { soul.rank++; soul.effectMultiplier = 1 + 0.25 * (soul.rank - 1); ally.souls.splice(ally.souls.indexOf(duplicate), 1); }
+        const duplicate = ally.souls.find(s => soul.grade !== 'BOSS_UNIQUE_SOUL' && s !== soul && s.grade === soul.grade && s.monsterId === soul.monsterId && s.rank === soul.rank && s.rank < 5 && !best.sockets.includes(s.id));
+        if (duplicate && ally.wallet.col >= (Economy.soulUpgrade(soul).col ?? 0)) Forge.fuse(soul, duplicate, ally.souls, ally.wallet, [best]);
       }
       best.sockets = best.sockets.map(id => ally.souls.some(s => s.id === id) ? id : null);
       for (const soul of [...ally.souls].sort((a, b) => b.rank - a.rank)) {
@@ -63,6 +68,7 @@ export class AllyTownBatchProcessor {
       }
       for (const soul of [...ally.souls]) if (!best.sockets.includes(soul.id) && soul.grade !== 'BOSS_UNIQUE_SOUL') Forge.salvage(soul, ally.souls, ally.wallet, [best]);
       if (before !== best || best.plusLevel > previousPlus) records.push({ priority: best.rarity === 'FLOOR_UNIQUE' ? 0 : 2, text: `${ally.actor.name}が${best.name} +${best.plusLevel}を装備` });
+      delete ally.actor.mealGrade;
       SoulEquipmentResolver.apply(ally.actor, best, ally.souls);
       TrapConditionManager.clear(ally.actor);
       ally.actor.hp = ally.actor.maxHp; ally.actor.sp = ally.actor.maxSp; ally.actor.ailments = {}; ally.actor.waitCount = 0; ally.actor.activePostDelay = 0;
@@ -72,8 +78,13 @@ export class AllyTownBatchProcessor {
     return { banner: records.slice(0, 3).map(r => r.text), journal: records.map(r => r.text) };
   }
   public static returnToTown(save: GameSave, rng: SeededPRNG) {
+    const draft = structuredClone(save), random = new SeededPRNG(rng.getState());
+    const result = this.processReturn(draft, random);
+    Object.assign(save, draft); rng.restoreState(random.getState()); return result;
+  }
+  private static processReturn(save: GameSave, rng: SeededPRNG) {
     if (save.run.isAntiCrystalLocked) throw new Error('Return crystal is locked');
-    const wallet = save.inventory.playerWallet;
+    const wallet = save.inventory.playerWallet; Assets.assertWallet(wallet);
     wallet.col += save.run.collectedCol;
     for (const k of ['lowOre', 'midOre', 'highOre'] as const) wallet[k] += save.run.collectedOres[k];
     save.inventory.playerWeaponArsenal.push(...save.run.unappraisedLoot.splice(0));
@@ -81,6 +92,7 @@ export class AllyTownBatchProcessor {
     const result = this.executeOnTownEnter(save.inventory.allies, save.profile.currentActiveFloor, rng);
     save.journal.push(...result.journal); save.journal = save.journal.slice(-300);
     const player = save.inventory.player;
+    delete player.mealGrade; delete save.run.activeCampMealBuff; delete save.run.pendingCamp;
     SoulEquipmentResolver.apply(player, save.inventory.playerEquippedWeapon, save.inventory.playerSoulInventory);
     TrapConditionManager.clear(player);
     delete save.run.pendingTrapEffects; delete save.run.pendingChest; delete save.run.pendingNode;

@@ -1,0 +1,350 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-10-25",
+  "baselineCommit": "e23dfad",
+  "mergedIntoMainBeforeWork": "codex/spec04-traps",
+  "workingBranch": "codex/spec05-economy",
+  "economyRulesetVersion": "1.0.0",
+  "manifestSchemaVersion": "2.4.0",
+  "masterDataDigest": "9971eac337517c70d066fa10be6c4d4cf936742e8704af91ea65bde676c7f5b8",
+  "decisions": {
+    "rules": {
+      "version": "1.0.0",
+      "fusionColMultipliers": [
+        0.5,
+        1,
+        2,
+        4
+      ],
+      "bossDust": [
+        80,
+        180,
+        400,
+        800
+      ],
+      "bossColMultiplier": 1,
+      "salvageDust": {
+        "COMMON_SOUL": 10,
+        "ELITE_SOUL": 35
+      },
+      "socketExpansion": [
+        {
+          "soulDust": 100,
+          "midOre": 5
+        },
+        {
+          "soulDust": 300,
+          "highOre": 3
+        }
+      ],
+      "upgradeRates": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.9,
+        0.8,
+        0.7,
+        0.6,
+        0.5,
+        0.4,
+        0.35,
+        0.3,
+        0.25,
+        0.2
+      ],
+      "upgradeColMultipliers": [
+        1,
+        1.2,
+        1.4,
+        1.7,
+        2,
+        2.5,
+        3.2,
+        4,
+        5,
+        6.5,
+        8.5,
+        11,
+        14.5,
+        19,
+        25
+      ],
+      "oreRefineRatio": 5,
+      "potions": {
+        "hp": 0.15,
+        "cleanse": 0.15
+      },
+      "allyUpgradeReserves": [
+        1,
+        1.5,
+        3
+      ],
+      "allyRiskyAttemptCap": 3,
+      "sellRarityMultipliers": {
+        "COMMON": 0.75,
+        "MAGIC": 1.35,
+        "RARE": 3.6,
+        "EPIC": 4.5,
+        "FLOOR_UNIQUE": 3.6
+      },
+      "intel": [
+        {
+          "id": "SUB_ROUTE",
+          "flag": 1,
+          "colMultiplier": 2,
+          "name": "封印路の道標"
+        },
+        {
+          "id": "SHRINE_ROUTE",
+          "flag": 2,
+          "colMultiplier": 1.5,
+          "name": "祠への道標"
+        },
+        {
+          "id": "RECON",
+          "flag": 4,
+          "colMultiplier": 3,
+          "name": "探索索敵手記"
+        }
+      ],
+      "recovery": {
+        "baseColMultiplier": 0.5,
+        "perItemColMultiplier": 0.25
+      },
+      "rareRabbitNodeChance": 0.02,
+      "ingredientDrops": {
+        "NORMAL": {
+          "meat": [
+            0.25,
+            1,
+            1
+          ],
+          "herb": [
+            0.15,
+            1,
+            1
+          ],
+          "rabbit": [
+            0,
+            0,
+            0
+          ]
+        },
+        "ELITE": {
+          "meat": [
+            0.6,
+            1,
+            2
+          ],
+          "herb": [
+            0.35,
+            1,
+            1
+          ],
+          "rabbit": [
+            0,
+            0,
+            0
+          ]
+        },
+        "SUB_BOSS": {
+          "meat": [
+            1,
+            2,
+            2
+          ],
+          "herb": [
+            1,
+            1,
+            1
+          ],
+          "rabbit": [
+            0,
+            0,
+            0
+          ]
+        },
+        "FLOOR_BOSS": {
+          "meat": [
+            1,
+            3,
+            3
+          ],
+          "herb": [
+            1,
+            2,
+            2
+          ],
+          "rabbit": [
+            0,
+            0,
+            0
+          ]
+        },
+        "SAFE_GATHER": {
+          "meat": [
+            0,
+            0,
+            0
+          ],
+          "herb": [
+            0.5,
+            1,
+            1
+          ],
+          "rabbit": [
+            0,
+            0,
+            0
+          ]
+        },
+        "RARE_RABBIT": {
+          "meat": [
+            0,
+            0,
+            0
+          ],
+          "herb": [
+            0,
+            0,
+            0
+          ],
+          "rabbit": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "meals": {
+        "BASIC": {
+          "name": "野戦の黒パンと獣肉スープ",
+          "cost": {
+            "meat": 0,
+            "herb": 0,
+            "rabbit": 0
+          },
+          "healPct": 0.3,
+          "maxHpBps": 1000,
+          "defBps": 1000,
+          "atkBps": 0,
+          "allStatsBps": 0,
+          "critRateBps": 0,
+          "turnSpRegen": 0,
+          "environmentSlipMultiplier": 1,
+          "lootMultiplier": 1
+        },
+        "MID": {
+          "name": "深淵香草のローストミート",
+          "cost": {
+            "meat": 2,
+            "herb": 1,
+            "rabbit": 0
+          },
+          "healPct": 0.6,
+          "maxHpBps": 0,
+          "defBps": 0,
+          "atkBps": 1500,
+          "allStatsBps": 0,
+          "critRateBps": 0,
+          "turnSpRegen": 2,
+          "environmentSlipMultiplier": 0.5,
+          "lootMultiplier": 1
+        },
+        "PREMIUM": {
+          "name": "極上ラグー・シチュー",
+          "cost": {
+            "meat": 0,
+            "herb": 0,
+            "rabbit": 1
+          },
+          "healPct": 1,
+          "maxHpBps": 0,
+          "defBps": 0,
+          "atkBps": 0,
+          "allStatsBps": 1500,
+          "critRateBps": 1000,
+          "turnSpRegen": 0,
+          "environmentSlipMultiplier": 1,
+          "lootMultiplier": 1.25
+        }
+      }
+    },
+    "ordinarySoulFusion": "Same monster, floor, grade and rank; one real unmounted donor plus Col; equipped targets allowed",
+    "bossSoulGrowth": "Dust-only material and BaseCol per upgrade; no fusion, salvage or imprint consumption",
+    "mealOwnership": "Player ingredients fund one shared party meal; private ally wallets and ingredients are not pooled",
+    "campCheckpoint": "Selection saved before recovery or rewards; meal replaces prior buff; return or floor boss victory clears it",
+    "rareEncounter": "Two percent of normal field nodes; canonical normal enemy stats and existing Rule D; escape grants no XP/loot and does not lose equipment",
+    "recovery": "Indefinite whole parcel storage, original-floor BaseCol fee, no automatic spending or repeated recovery",
+    "transactionBoundary": "Forge validates before debit; camp restores whole save and RNG on failure; town commits a successful draft and RNG together; persistence uses one IndexedDB transaction",
+    "legacy": "Absent new inventories and parcels are empty; no retroactive fees or recovery of already-deleted historical equipment"
+  },
+  "verification": {
+    "commands": [
+      "npm run update:masters",
+      "npm run build",
+      "npm run bake:tier1",
+      "npm run verify",
+      "npm run audit:strict -- --all-floors",
+      "npm run audit:balance:all",
+      "npm run audit:souls",
+      "npm run audit:progression",
+      "npm run audit:traps",
+      "npm run audit:economy"
+    ],
+    "unitTests": {
+      "engine": 28,
+      "mcp": 10,
+      "runtime": 57,
+      "ui": 11,
+      "total": 106,
+      "passed": true
+    },
+    "finalAdditionalChecks": [
+      "Runtime build and all 57 runtime tests after the combat cooking guard and explicit legacy / real rare-route regression assertions",
+      "Production UI build and all 11 Chrome tests after the combat cooking guard"
+    ],
+    "originalMasterIntegrity": {
+      "passed": true,
+      "economyRulesetVersion": "1.0.0",
+      "scalingRulesetVersion": "2.2.0",
+      "trapRulesetVersion": "1.0.0",
+      "soulRulesetVersion": "1.0.0",
+      "progressionRulesetVersion": "1.0.0",
+      "soulRules": {
+        "passed": true,
+        "errors": [],
+        "skeletons": 14,
+        "fixedBosses": 10
+      },
+      "checkedFloors": 10,
+      "checkedFields": 188,
+      "drift": []
+    },
+    "baselineBattles": 400000,
+    "baselineBalancePassed": true,
+    "baselineErrors": 0,
+    "foodAndColProfiles": 200,
+    "minimumRemainingCol": 4774,
+    "minimumMidMeals": 30,
+    "ordinaryRankFiveAffordableProfiles": 195,
+    "rareRuleDBattles": 1000,
+    "rareMcpDefinitionBattles": 1000,
+    "rareRestoredReplays": 100,
+    "extraNormalVictoriesForBossDust": [
+      563,
+      1005
+    ],
+    "resourceShortageAndInterruption": "No partial resource debit, item grant or RNG mutation on rejection; equipped donor and forged quote protection, failed batch atomicity, duplicate settlement and whole-save write failure covered",
+    "economyAcceptance": "Conditional supply model; victories and a fifty-percent rare kill chance are inputs, not a complete gameplay or time guarantee",
+    "passed": true
+  },
+  "remaining": [
+    "IMPL-01: imprint and random affix combat effects",
+    "IMPL-06: other rare species, full mirror and part-specific mechanics",
+    "VAL-01: difficulty across all equipment, meals and tactics",
+    "VAL-03: multitab and cloud conflict handling"
+  ]
+}

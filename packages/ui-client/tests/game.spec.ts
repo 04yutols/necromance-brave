@@ -1,12 +1,14 @@
 import { test, expect, type Page } from '@playwright/test';
 import { createGameSave, GameRuntime, CombatSession, createActor } from '@necromance/core-runtime';
-import { CardinalMonsterAndSoulGenerator, CardinalDungeonDAGGenerator, CardinalProgressionRules, SeededPRNG } from '@necromance/cardinal-engine';
+import { CardinalMonsterAndSoulGenerator, CardinalDungeonDAGGenerator, CardinalProgressionRules, CardinalEconomyRules, SeededPRNG } from '@necromance/cardinal-engine';
 
 async function finishCombat(page: Page) {
   for (let turn = 0; turn < 100; turn++) {
     await expect(page.getByRole('main')).toHaveAttribute('aria-busy', 'false');
     const chest = page.getByRole('button', { name: '罠解除を試みる', exact: true });
     if (await chest.count()) { await chest.click(); continue; }
+    const cook = page.locator('[data-action="cook"][data-value="BASIC"]');
+    if (await cook.count()) { await cook.click(); continue; }
     const normal = page.locator('[data-action="act"][data-value="NORMAL"]');
     if (!await normal.count()) return;
     const parry = page.locator('[data-action="act"][data-value="PARRY"]');
@@ -189,4 +191,53 @@ test('production app reopens offline from its service worker cache', async ({ pa
   await expect(page.getByRole('heading', { name: '冥府へ、名を刻め。' })).toBeVisible();
   await page.getByRole('button', { name: 'この名前で登録する' }).click();
   await expect(page.getByRole('heading', { name: '道を拓く、四人。' })).toBeVisible();
+});
+
+async function installEconomySave(page: Page, save: ReturnType<typeof createGameSave>) {
+  await page.goto('/');
+  await page.evaluate(async save => {
+    const db = await new Promise<IDBDatabase>(resolve => { const r = indexedDB.open('necromance-brave', 1); r.onsuccess = () => resolve(r.result); });
+    try { await new Promise<void>((resolve, reject) => { const t = db.transaction('save', 'readwrite'); t.objectStore('save').put(save, 'current'); t.oncomplete = () => resolve(); t.onerror = () => reject(t.error); }); } finally { db.close(); }
+  }, save);
+  await page.reload();
+}
+async function readEconomySave(page: Page) {
+  return page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>(resolve => { const r = indexedDB.open('necromance-brave', 1); r.onsuccess = () => resolve(r.result); });
+    try { return await new Promise<ReturnType<typeof createGameSave>>(resolve => { const r = db.transaction('save').objectStore('save').get('current'); r.onsuccess = () => resolve(r.result); }); } finally { db.close(); }
+  });
+}
+test('paid intel, potion purchase and recovery settle once and persist their prices through the real town UI', async ({ page }) => {
+  const save = createGameSave(520); save.inventory.playerWallet.col = 10000;
+  const item = { ...structuredClone(save.inventory.playerEquippedWeapon), id: 'recovered_browser' };
+  save.inventory.recoveryParcels = [{ id: 'browser_parcel', floor: 1, items: [item] }];
+  await installEconomySave(page, save); await page.getByRole('button', { name: '情報屋', exact: true }).click();
+  const recon = page.locator('[data-action="buy-intel"][data-value="RECON"]'); await recon.click(); await expect(recon).toBeDisabled();
+  await page.getByRole('button', { name: '回収を依頼', exact: true }).click(); await expect(page.getByRole('button', { name: '回収を依頼', exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: '武具店', exact: true }).click(); await page.getByRole('button', { name: '回復薬を購入', exact: true }).click();
+  await expect(page.getByRole('main')).toHaveAttribute('aria-busy', 'false');
+  const loaded = await readEconomySave(page); expect(loaded.inventory.playerWallet.col).toBe(10000 - CardinalEconomyRules.intel(1, 'RECON').col - CardinalEconomyRules.recovery(1, 1) - CardinalEconomyRules.col(1, .15));
+  expect(loaded.inventory.playerWeaponArsenal.map(w => w.id)).toEqual([item.id]); expect(loaded.inventory.recoveryParcels).toEqual([]); expect(loaded.floors[0].purchasedIntelFlags).toBe(4);
+  await page.reload(); await page.getByRole('button', { name: '情報屋', exact: true }).click(); await expect(page.locator('[data-action="buy-intel"][data-value="RECON"]')).toBeDisabled();
+});
+test('camp meal choice resumes after reload, consumes exact ingredients, replaces the route and clears on return', async ({ page }) => {
+  let game: GameRuntime | undefined;
+  for (let seed = 0; seed < 500; seed++) {
+    const node = CardinalDungeonDAGGenerator.generate(1, 'SPOT_02_FIELD', seed)[0].find(n => n.type === 'NODE_05_SAFE_CAMP'); if (!node) continue;
+    const save = createGameSave(521); save.profile.masterSeed = seed; game = new GameRuntime(save); game.startSpot('SPOT_02_FIELD'); game.chooseNode(node.lane); break;
+  }
+  if (!game) throw new Error('No camp fixture'); game.save.inventory.playerIngredients = { meat: 2, herb: 1, rabbit: 0 }; game.party.forEach(a => a.hp = 1); await game.persist();
+  await installEconomySave(page, game.save); await expect(page.getByRole('heading', { name: '火を囲み、次の道へ' })).toBeVisible(); await expect(page.locator('[data-action="cook"][data-value="PREMIUM"]')).toBeDisabled();
+  await page.reload(); await page.locator('[data-action="cook"][data-value="MID"]').click(); await expect(page.locator('.route-card')).toHaveCount(3);
+  const cooked = await readEconomySave(page); expect(cooked.run.pendingCamp).toBeUndefined(); expect(cooked.run.activeCampMealBuff).toBe('MID'); expect(cooked.inventory.playerIngredients!.meat).toBe(0); expect(cooked.inventory.player.hp).toBeGreaterThan(1);
+  await page.reload(); expect((await readEconomySave(page)).inventory.player.hp).toBe(cooked.inventory.player.hp);
+  await page.getByRole('button', { name: '街へ帰還する', exact: true }).click(); await expect(page.getByRole('main')).toHaveAttribute('aria-busy', 'false'); expect((await readEconomySave(page)).run.activeCampMealBuff).toBeUndefined();
+});
+test('ordinary soul fusion charges Col and an unmounted duplicate through the soul lab and survives reload', async ({ page }) => {
+  const save = createGameSave(522), source = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1, 42).souls[0]; save.inventory.playerWallet.col = 10000;
+  save.inventory.playerSoulInventory = ['target_browser', 'donor_browser'].map(id => ({ ...structuredClone(source), id }));
+  save.inventory.playerEquippedWeapon.sockets[0] = 'target_browser'; await installEconomySave(page, save); await page.getByRole('button', { name: 'ソウル', exact: true }).click();
+  await page.locator('[data-action="limit"][data-value="target_browser"]').click(); await expect(page.getByText('RANK 2', { exact: true })).toBeVisible();
+  const result = await readEconomySave(page); expect(result.inventory.playerSoulInventory.length).toBe(1); expect(result.inventory.playerWallet.col).toBe(10000 - CardinalEconomyRules.col(1, .5));
+  await page.reload(); await page.getByRole('button', { name: 'ソウル', exact: true }).click(); await expect(page.getByText('RANK 2', { exact: true })).toBeVisible();
 });

@@ -1,5 +1,6 @@
+import { AssetTransaction as Assets } from './town/AssetTransaction.js';
 import { CardinalTextContextBuilder } from './store/CardinalTextContextBuilder.js';
-import { CardinalDungeonDAGGenerator, CardinalMonsterAndSoulGenerator, CardinalFloorScaler, CardinalTownEconomyGenerator, DungeonNode, FloorEcosystemBundle, SPOTS, SPOT_DEPTHS, SpotType, SeededPRNG, WeaponItem, WEAPON_ROTATION_TABLE, TextContextVariables, getFloorContext, CardinalUniqueGenerator, MonsterDef, CombatRule, skills, CardinalTrapRules as Traps, ChestChoice, TRAP_EFFECTS } from '@necromance/cardinal-engine';
+import { CardinalDungeonDAGGenerator, CardinalMonsterAndSoulGenerator, CardinalFloorScaler, CardinalTownEconomyGenerator, DungeonNode, FloorEcosystemBundle, SPOTS, SPOT_DEPTHS, SpotType, SeededPRNG, WeaponItem, WEAPON_ROTATION_TABLE, TextContextVariables, getFloorContext, CardinalUniqueGenerator, MonsterDef, CombatRule, skills, CardinalTrapRules as Traps, ChestChoice, TRAP_EFFECTS, CardinalEconomyRules as Economy, MealGrade, IngredientSource } from '@necromance/cardinal-engine';
 import { GameSave, GameSaveStore } from './store/GameSaveStore.js';
 import { GlobalEventBus } from './events/GlobalEventBus.js';
 import { TelemetryRuntime } from './combat/TelemetryRuntime.js';
@@ -23,6 +24,8 @@ export class GameRuntime {
   constructor(public readonly save: GameSave, private readonly store?: GameSaveStore) {
     this.progression = new FloorProgressionAndReconManager(save, this.events);
     this.validateTrapQueue();
+    if (save.run.pendingCamp) this.validateCamp();
+    if (save.run.activeCampMealBuff) Economy.meal(save.run.activeCampMealBuff);
     if (save.run.pendingTrapEffects && save.run.combatSnapshot) throw new Error('Pending traps must be consumed before combat is saved');
     if (save.run.pendingChest) {
       if (save.run.combatSnapshot) throw new Error('A chest choice cannot coexist with combat');
@@ -43,6 +46,67 @@ export class GameRuntime {
       save.inventory.player = this.combat.party.find(a => a.role === 'PLAYER')!;
       save.inventory.allies.forEach(a => a.actor = this.combat!.party.find(p => p.role === a.actor.role)!);
     } else if (this.party.some(a => a.soulRulesetVersion) || [save.inventory.playerEquippedWeapon, ...save.inventory.allies.map(a => a.equippedWeapon)].some(w => w.sockets.some(Boolean))) this.refreshEquipment();
+  }
+  private validateCamp() {
+    const c = this.save.run.pendingCamp, node = this.save.run.pendingNode;
+    if (!c || c.rulesetVersion !== Economy.version || this.save.run.pendingChest || this.save.run.combatSnapshot || !node || node.type !== 'NODE_05_SAFE_CAMP' || c.floor !== this.floor || c.spotId !== this.save.run.activeSpotId || c.depth !== this.save.run.currentDepth || c.nodeId !== node.id) throw new Error('Invalid camp checkpoint');
+    const canonical = CardinalDungeonDAGGenerator.generate(this.floor, c.spotId, this.save.profile.masterSeed)[c.depth - 1]?.find(n => n.id === c.nodeId);
+    if (!canonical || JSON.stringify(canonical) !== JSON.stringify(node)) throw new Error('Camp does not match the selected route');
+  }
+  public cook(grade: MealGrade) {
+    if (this.combat) throw new Error('Cannot cook during battle');
+    const snapshot = structuredClone(this.save), randomState = this.rng.getState();
+    try { this.prepareMeal(grade); } catch (error) { Object.assign(this.save, snapshot); this.rng.restoreState(randomState); throw error; }
+  }
+  private prepareMeal(grade: MealGrade) {
+    if (this.combat) throw new Error('Cannot cook during battle');
+    this.validateCamp();
+    Assets.assertWallet(this.save.inventory.playerWallet); this.save.inventory.allies.forEach(a => Assets.assertWallet(a.wallet));
+    const meal = Economy.meal(grade), inv = this.save.inventory, food = inv.playerIngredients ?? Economy.emptyIngredients();
+    for (const key of ['meat', 'herb', 'rabbit'] as const) if (!Number.isSafeInteger(food[key]) || food[key] < meal.cost[key]) throw new Error('Insufficient cooking ingredients');
+    // Prepare every equipment result before consuming ingredients or changing any actor.
+    const actors = this.party.map(a => structuredClone(a));
+    actors.forEach((actor, i) => {
+      actor.mealGrade = grade;
+      SoulEquipmentResolver.apply(actor, i ? inv.allies[i - 1].equippedWeapon : inv.playerEquippedWeapon, i ? inv.allies[i - 1].souls : inv.playerSoulInventory);
+      actor.hp = Math.min(actor.maxHp, actor.hp + Math.floor(actor.maxHp * meal.healPct));
+      actor.sp = Math.min(actor.maxSp, actor.sp + Math.floor(actor.maxSp * meal.healPct));
+    });
+    for (const key of ['meat', 'herb', 'rabbit'] as const) food[key] -= meal.cost[key];
+    inv.playerIngredients = food; this.party.forEach((a, i) => Object.assign(a, actors[i]));
+    this.save.run.activeCampMealBuff = grade; delete this.save.run.pendingCamp;
+    this.save.run.safeLootCount = this.save.run.unappraisedLoot.length;
+    this.materials('SAFE_GATHER'); this.awardIngredients('SAFE_GATHER'); this.resolvePending();
+    this.message = `${meal.name}で全員のHP/SPが${meal.healPct * 100}%回復した`;
+  }
+  private awardIngredients(source: IngredientSource) {
+    const inv = this.save.inventory;
+    for (let i = 0; i < 4; i++) {
+      const food = i ? (inv.allies[i - 1].ingredients ??= Economy.emptyIngredients()) : (inv.playerIngredients ??= Economy.emptyIngredients());
+      const drop = Economy.rollIngredients(source, this.rng);
+      for (const key of ['meat', 'herb', 'rabbit'] as const) food[key] += drop[key];
+    }
+  }
+  public purchaseIntel(id: string) {
+    if (!this.atTown || this.combat) throw new Error('Buy intel in town');
+    const quote = Economy.intel(this.floor, id);
+    if (this.state.purchasedIntelFlags & quote.flag) throw new Error('Intel already purchased on this floor');
+    Assets.spend(this.save.inventory.playerWallet, { col: quote.col }); this.state.purchasedIntelFlags |= quote.flag;
+  }
+  public purchasePotion(kind: 'hp' | 'cleanse') {
+    if (!this.atTown || this.combat || !['hp', 'cleanse'].includes(kind)) throw new Error('Potion shop unavailable');
+    const actor = this.save.inventory.player;
+    if (!Number.isSafeInteger(actor.potions[kind]) || actor.potions[kind] < 0 || actor.potions[kind] >= 99) throw new Error('Potion inventory cap');
+    Assets.spend(this.save.inventory.playerWallet, { col: Economy.col(this.floor, Economy.rules.potions[kind]) }); actor.potions[kind]++;
+  }
+  public recover(id: string) {
+    if (!this.atTown || this.combat) throw new Error('Recover equipment in town');
+    const inv = this.save.inventory, parcel = inv.recoveryParcels?.find(p => p.id === id);
+    if (!parcel) throw new Error('Recovery parcel unavailable');
+    const ids = parcel.items.map(w => w.id), owned = [inv.playerEquippedWeapon, ...inv.playerWeaponArsenal];
+    if (new Set(ids).size !== ids.length || owned.some(w => ids.includes(w.id))) throw new Error('Duplicate recovery item');
+    Assets.spend(inv.playerWallet, { col: Economy.recovery(parcel.floor, parcel.items.length) });
+    inv.playerWeaponArsenal.push(...parcel.items); inv.recoveryParcels!.splice(inv.recoveryParcels!.indexOf(parcel), 1);
   }
   private validateTrapQueue() {
     const queue = this.save.run.pendingTrapEffects;
@@ -104,7 +168,7 @@ export class GameRuntime {
   }
   public routeCards() {
     const run = this.save.run;
-    if (run.pendingChest) return [];
+    if (run.pendingChest || run.pendingCamp) return [];
     const rows = CardinalDungeonDAGGenerator.generate(this.floor, run.activeSpotId, this.save.profile.masterSeed);
     return (rows[run.currentDepth - 1] ?? []).map(node => ({ node, revealed: this.progression.scout(node, new SeededPRNG(SeededPRNG.computeDeterministicSeed(this.save.profile.masterSeed, this.floor, node.depth * 100 + node.lane))) }));
   }
@@ -127,7 +191,7 @@ export class GameRuntime {
     }
   }
   public chooseNode(lane: number) {
-    if (this.combat || this.save.run.pendingChest) throw new Error('Resolve the current encounter first');
+    if (this.combat || this.save.run.pendingChest || this.save.run.pendingCamp) throw new Error('Resolve the current encounter first');
     const card = this.routeCards().find(c => c.node.lane === lane);
     if (!card) throw new Error('Route card unavailable');
     const node = card.node, run = this.save.run;
@@ -135,9 +199,10 @@ export class GameRuntime {
     if (node.terminal && run.activeSpotId === SPOTS[3]) { this.encounter(this.ecosystem.monsters[6], 'RULE_B_PART_BREAK'); return; }
     if (node.terminal && run.activeSpotId === SPOTS[2]) { this.encounter(this.ecosystem.monsters[4]); return; }
     if (node.type === 'NODE_05_SAFE_CAMP') {
-      for (const actor of this.party) { actor.hp = Math.min(actor.maxHp, actor.hp + Math.floor(actor.maxHp * 0.3)); actor.sp = Math.min(actor.maxSp, actor.sp + 30); }
-      run.safeLootCount = run.unappraisedLoot.length; this.materials('SAFE_GATHER'); this.resolvePending(); this.message = '野営で全員のHP/SPが30%回復した'; return;
+      run.pendingCamp = { rulesetVersion: Economy.version, floor: this.floor, nodeId: node.id, spotId: run.activeSpotId, depth: run.currentDepth };
+      this.message = '野営で料理を選ぼう。無料の食事も用意できる'; return;
     }
+    if (node.type === 'NODE_01_NORMAL' && run.activeSpotId === SPOTS[1] && this.rng.nextFloat() < Economy.rules.rareRabbitNodeChance) { this.encounter(Economy.rareRabbit(this.floor, this.save.profile.masterSeed), 'RULE_D_TREASURE_HUNT'); return; }
     if (node.type === 'NODE_08_MONOLITH') { this.resolvePending(); this.message = '古代石碑を解読した。探索の記録に碑文を残す'; return; }
     if (node.type === 'NODE_04_ANTI_CRYSTAL') { run.isAntiCrystalLocked = true; run.antiCrystalWaves = 3; }
     if (node.type === 'NODE_03_TRAP_CHEST') {
@@ -156,7 +221,7 @@ export class GameRuntime {
     }
     delete this.save.run.pendingNode;
   }
-  public startBoss() { if (this.save.run.pendingChest) throw new Error('Resolve the chest first'); if (!this.atTown && this.save.run.activeSpotId !== SPOTS[5]) throw new Error('Boss route unavailable'); this.progression.beginBoss(); this.save.run.activeSpotId = SPOTS[5]; this.encounter(this.ecosystem.monsters[7]); }
+  public startBoss() { if (this.save.run.pendingCamp) throw new Error('Choose a camp meal first'); if (this.save.run.pendingChest) throw new Error('Resolve the chest first'); if (!this.atTown && this.save.run.activeSpotId !== SPOTS[5]) throw new Error('Boss route unavailable'); this.progression.beginBoss(); this.save.run.activeSpotId = SPOTS[5]; this.encounter(this.ecosystem.monsters[7]); }
   public changeStance(stance: TacticsStance) { this.save.profile.currentTacticsStance = stance; this.combat?.formation.setStance(stance); }
   public advance(action?: AllyAction) {
     if (!this.combat) return;
@@ -181,11 +246,15 @@ export class GameRuntime {
     const combat = this.combat!;
     const player = this.save.inventory.player;
     this.save.profile.proficiencyMap[player.weaponType] = player.proficiency;
+    if (combat.rules?.state.escaped && player.hp > 0) {
+      for (const actor of this.party) TrapConditionManager.clear(actor);
+      this.combat = undefined; delete this.save.run.combatSnapshot; this.resolvePending(); this.message = 'ラグー・ラビットは逃走した。探索を続けられる'; return;
+    }
     if (combat.won && player.hp > 0) {
       const enemy = combat.enemy.definition;
       const mimic = enemy.encounterKind === 'TRAP_MIMIC';
-      if (mimic) this.awardChest(true); else this.materials(enemy.rank);
-      const unique = mimic ? [false, false, false, false] : CardinalLootResolver.resolveEnemyDrop(this.state, enemy.rank, this.rng);
+      if (mimic) this.awardChest(true); else { this.materials(enemy.rank); this.awardIngredients(enemy.encounterKind === 'RARE_RABBIT' ? 'RARE_RABBIT' : enemy.rank); }
+      const unique = mimic ? [false, false, false, false] : CardinalLootResolver.resolveEnemyDrop(this.state, enemy.rank, this.rng, this.save.run.activeCampMealBuff ? Economy.meal(this.save.run.activeCampMealBuff).lootMultiplier : 1);
       unique.forEach((won, i) => { if (!won) return; const w = uniqueWeaponItem(this.floor, `${this.rng.nextInt(0, 0xffffffff)}_${i}`); if (i === 0) this.save.run.unappraisedLoot.push(w); else this.save.inventory.allies[i - 1].pendingLoot.push(w); });
       for (let i = 0; i < 4; i++) if (this.rng.nextFloat() < enemy.soulDropRate) {
         const soul = { ...structuredClone(enemy.soul), id: `${enemy.soul.id}_${this.rng.nextInt(0, 0xffffffff)}_${i}` };
@@ -196,7 +265,7 @@ export class GameRuntime {
       if (player.hp / player.maxHp <= 0.1) TelemetryRuntime.record(this.save, 'CLUTCH_HP10');
       if (enemy.rank === 'SUB_BOSS') this.progression.clearMilestone(1);
       ExperienceProgressionManager.settleVictory(this.save, enemy);
-      if (enemy.rank === 'FLOOR_BOSS') { this.progression.bossVictory(); this.message = '階層主を討伐。次層への門が開いた'; }
+      if (enemy.rank === 'FLOOR_BOSS') { delete this.save.run.activeCampMealBuff; for (const a of this.party) delete a.mealGrade; this.refreshEquipment(); this.progression.bossVictory(); this.message = '階層主を討伐。次層への門が開いた'; }
       else {
         if (enemy.rank === 'ELITE' && !mimic) { const idx = this.save.run.activeSpotId === SPOTS[5] ? 4 : 3; this.state.counters[`elite${idx}`] = (this.state.counters[`elite${idx}`] ?? 0) + 1; if (this.state.counters[`elite${idx}`] >= 3) this.progression.clearMilestone(idx); }
         for (let i = 0; !mimic && i < 4; i++) if (this.rng.nextFloat() < 0.2) this.addRandomWeapon(false, i);
@@ -208,7 +277,9 @@ export class GameRuntime {
       }
     } else {
       this.message = '緊急送還。鉱石とColを保持して街へ帰還した';
-      this.save.run.unappraisedLoot.splice(this.save.run.safeLootCount); this.save.run.isAntiCrystalLocked = false;
+      const lost = this.save.run.unappraisedLoot.splice(this.save.run.safeLootCount);
+      if (lost.length) (this.save.inventory.recoveryParcels ??= []).push({ id: `RECOVERY_F${this.floor}_B${this.save.run.combatSerial}`, floor: this.floor, items: lost });
+      this.save.run.isAntiCrystalLocked = false;
       this.combat = undefined; this.returnToTown(); return;
     }
     for (const actor of this.party) TrapConditionManager.clear(actor);
@@ -217,7 +288,7 @@ export class GameRuntime {
   }
   private materials(source: DropSource, multiplier = 1) {
     for (let i = 0; i < 4; i++) {
-      const drop = CardinalOreDropResolver.rollMaterialDrops(this.floor, source, this.rng);
+      const drop = CardinalOreDropResolver.rollMaterialDrops(this.floor, source, this.rng, this.save.run.activeCampMealBuff ? Economy.meal(this.save.run.activeCampMealBuff).lootMultiplier : 1);
       for (const key of ['col', 'lowOre', 'midOre', 'highOre'] as const) drop[key] *= multiplier;
       if (i === 0) { this.save.run.collectedCol += drop.col; for (const k of ['lowOre', 'midOre', 'highOre'] as const) this.save.run.collectedOres[k] += drop[k]; }
       else {
@@ -244,7 +315,7 @@ export class GameRuntime {
   public returnToTown() {
     if (this.combat && !this.combat.finished) throw new Error('Cannot return during battle');
     const result = AllyTownBatchProcessor.returnToTown(this.save, this.rng);
-    this.combat = undefined; delete this.save.run.combatSnapshot; delete this.save.run.pendingNode; delete this.save.run.pendingChest; delete this.save.run.pendingTrapEffects;
+    this.combat = undefined; delete this.save.run.combatSnapshot; delete this.save.run.pendingNode; delete this.save.run.pendingCamp; delete this.save.run.pendingChest; delete this.save.run.pendingTrapEffects;
     this.events.emit('ON_TOWN_ENTER', { floor: this.floor, returnReason: 'RETURN', digest: result.banner });
     return result;
   }
@@ -258,8 +329,13 @@ export class GameRuntime {
     this.events.emit('ON_FLOOR_UNLOCKED', { floor });
   }
   public purchase(weapon: WeaponItem) {
-    if (!this.atTown || this.save.inventory.playerWallet.col < weapon.price) throw new Error('Insufficient Col');
-    this.save.inventory.playerWallet.col -= weapon.price; this.save.inventory.playerWeaponArsenal.push({ ...structuredClone(weapon), id: `${weapon.id}_${this.rng.nextInt(0, 0xffffffff)}` });
+    if (!this.atTown || this.combat) throw new Error('Shop unavailable');
+    const quote = CardinalTownEconomyGenerator.generateTownMarketAndRecipes(this.floor, this.state.milestoneFlags, this.save.profile.masterSeed).stock.find(w => w.id === weapon.id);
+    if (!quote || JSON.stringify(quote) !== JSON.stringify(weapon)) throw new Error('Invalid shop quote');
+    const item = structuredClone(quote);
+    if (!Assets.afford(this.save.inventory.playerWallet, { col: quote.price })) throw new Error('Insufficient Col');
+    item.id += `_${this.rng.nextInt(0, 0xffffffff)}`;
+    Assets.spend(this.save.inventory.playerWallet, { col: quote.price }); this.save.inventory.playerWeaponArsenal.push(item);
   }
   public equip(id: string) {
     if (!this.atTown) throw new Error('Equip weapons in town');

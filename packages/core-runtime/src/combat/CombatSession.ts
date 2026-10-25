@@ -1,6 +1,6 @@
 import { BreakRecoveryManager, BREAK_RECOVERY_COUNTS } from './BreakRecoveryManager.js';
 import { EnvironmentalAuraResolver } from './EnvironmentalAuraResolver.js';
-import { MonsterDef, SeededPRNG, BehaviorNode, CombatRule, CardinalSkillMutationEngine, skills, SoulBurst, config } from '@necromance/cardinal-engine';
+import { MonsterDef, SeededPRNG, BehaviorNode, CombatRule, CardinalSkillMutationEngine, skills, SoulBurst, config, CardinalEconomyRules as Economy } from '@necromance/cardinal-engine';
 import { SpecialCombatRuleManager, SpecialRuleState } from './SpecialCombatRuleManager.js';
 import { GlobalEventBus } from '../events/GlobalEventBus.js';
 import { CombatActor, RuntimeEnemy, createEnemy, deriveStats, AilmentType } from './types.js';
@@ -76,7 +76,7 @@ export class CombatSession {
     this.status.onTurnStart(actor);
     if (actor.hp > 0) {
       actor.hp = Math.min(actor.maxHp, actor.hp + Math.floor(actor.maxHp * (actor.soulEffects?.turnHpRegenBps ?? 0) / 10000 * StatusAilmentManager.healingMultiplier(actor)));
-      actor.sp = Math.min(actor.maxSp, actor.sp + (actor.soulEffects?.turnSpRegen ?? 0));
+      actor.sp = Math.min(actor.maxSp, actor.sp + (actor.soulEffects?.turnSpRegen ?? 0) + (actor.mealGrade ? Economy.meal(actor.mealGrade).turnSpRegen : 0));
     }
     if (actor.hp <= 0) { this.formation.autoShift(); return actor; }
     if (actor.role === 'ENEMY') this.enemyTurn();
@@ -108,8 +108,8 @@ export class CombatSession {
     while (this.auraTicks >= period) {
       this.auraTicks -= period;
       for (const actor of this.party) {
-        if (aura.slipPct) this.status.damage(actor, actor.maxHp * aura.slipPct);
-        if (aura.burnSlip) this.status.damage(actor, this.enemy.atk * 0.35);
+        if (aura.slipPct) this.status.damage(actor, actor.maxHp * aura.slipPct * (actor.mealGrade ? Economy.meal(actor.mealGrade).environmentSlipMultiplier : 1));
+        if (aura.burnSlip) this.status.damage(actor, this.enemy.atk * 0.35 * (actor.mealGrade ? Economy.meal(actor.mealGrade).environmentSlipMultiplier : 1));
         if (aura.thunder && this.formation.isFront(actor)) { this.status.damage(actor, this.enemy.atk * 0.35); actor.waitCount += 3; }
       }
     }
@@ -192,7 +192,7 @@ export class CombatSession {
     const weak = e.definition.weakPhysical.includes(actor.physicalAttr) ? 1.3 : e.definition.resistPhysical.includes(actor.physicalAttr) ? 0.7 : 1;
     const element = actor.element === e.definition.weakElement ? 1.3 : 1;
     const attr = weak === 1.3 && element === 1.3 ? 1.6 : weak === 1.3 || element === 1.3 ? 1.3 : weak;
-    const crit = options.burst?.guaranteedCrit || actor.signature === 'GALE_CHAIN' && switchMult > 1 || this.rng.nextFloat() < Math.min(config.soulRules.caps.critRateBps / 10000, Math.max(0, d.critRate + (effects.critRateBps ?? 0) / 10000 - aura.critPenalty)) + (mutation?.critBonusPct ?? 0) / 100 ? 1.5 + (effects.critDamageBps ?? 0) / 10000 : 1;
+    const crit = options.burst?.guaranteedCrit || actor.signature === 'GALE_CHAIN' && switchMult > 1 || this.rng.nextFloat() < Math.min(config.soulRules.caps.critRateBps / 10000, Math.max(0, d.critRate + ((effects.critRateBps ?? 0) + (actor.mealGrade ? Economy.meal(actor.mealGrade).critRateBps : 0)) / 10000 - aura.critPenalty)) + (mutation?.critBonusPct ?? 0) / 100 ? 1.5 + (effects.critDamageBps ?? 0) / 10000 : 1;
     const shatter = this.status.shatter(e, actor.physicalAttr, actor.element);
     const damage = Math.max(1, Math.floor(BuffStackingResolver.effective(actor, 'ATK') * aura.statMultiplier * aura.incomingDamageMultiplier * (1 + bonus) * mult * 100 / (100 + BuffStackingResolver.effective(e, 'DEF') * (1 - ignore)) * attr * (1 + actor.proficiency / 1000 * 0.25) * crit * switchMult * (e.breakRemaining > 0 ? 2 : 1) * (1 + (shatter.damageMultiplier - 1) * (1 + (effects.shatterDamageBps ?? 0) / 10000)) * (actor.signatureCharge ? 1.3 : 1) * (actor.signature === 'TECTONIC_CRUSH' && (e.hp / e.maxHp <= 0.3 || e.breakRemaining > 0) ? 1.35 : 1) * (stance === 'FOCUS_ASSAULT' ? 1.1 : stance === 'DEFENSE_HEAL' ? 0.85 : 1) * (!this.formation.isFront(actor) && switchMult === 1 ? 0.85 : 1)));
     if (mutation?.hpLeechPct) actor.hp = Math.min(actor.maxHp, actor.hp + Math.floor(actor.maxHp * mutation.hpLeechPct / 100 * StatusAilmentManager.healingMultiplier(actor)));

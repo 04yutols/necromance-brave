@@ -1,5 +1,208 @@
 {
-  "schemaVersion": "2.3.0",
+  "schemaVersion": "2.4.0",
+  "economyRulesetVersion": "1.0.0",
+  "facilities": {
+    "intel": [
+      {
+        "id": "SUB_ROUTE",
+        "flag": 1,
+        "colMultiplier": 2,
+        "name": "封印路の道標",
+        "col": 692
+      },
+      {
+        "id": "SHRINE_ROUTE",
+        "flag": 2,
+        "colMultiplier": 1.5,
+        "name": "祠への道標",
+        "col": 519
+      },
+      {
+        "id": "RECON",
+        "flag": 4,
+        "colMultiplier": 3,
+        "name": "探索索敵手記",
+        "col": 1038
+      }
+    ],
+    "meals": {
+      "BASIC": {
+        "name": "野戦の黒パンと獣肉スープ",
+        "cost": {
+          "meat": 0,
+          "herb": 0,
+          "rabbit": 0
+        },
+        "healPct": 0.3,
+        "maxHpBps": 1000,
+        "defBps": 1000,
+        "atkBps": 0,
+        "allStatsBps": 0,
+        "critRateBps": 0,
+        "turnSpRegen": 0,
+        "environmentSlipMultiplier": 1,
+        "lootMultiplier": 1
+      },
+      "MID": {
+        "name": "深淵香草のローストミート",
+        "cost": {
+          "meat": 2,
+          "herb": 1,
+          "rabbit": 0
+        },
+        "healPct": 0.6,
+        "maxHpBps": 0,
+        "defBps": 0,
+        "atkBps": 1500,
+        "allStatsBps": 0,
+        "critRateBps": 0,
+        "turnSpRegen": 2,
+        "environmentSlipMultiplier": 0.5,
+        "lootMultiplier": 1
+      },
+      "PREMIUM": {
+        "name": "極上ラグー・シチュー",
+        "cost": {
+          "meat": 0,
+          "herb": 0,
+          "rabbit": 1
+        },
+        "healPct": 1,
+        "maxHpBps": 0,
+        "defBps": 0,
+        "atkBps": 0,
+        "allStatsBps": 1500,
+        "critRateBps": 1000,
+        "turnSpRegen": 0,
+        "environmentSlipMultiplier": 1,
+        "lootMultiplier": 1.25
+      }
+    },
+    "ingredientDrops": {
+      "NORMAL": {
+        "meat": [
+          0.25,
+          1,
+          1
+        ],
+        "herb": [
+          0.15,
+          1,
+          1
+        ],
+        "rabbit": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ELITE": {
+        "meat": [
+          0.6,
+          1,
+          2
+        ],
+        "herb": [
+          0.35,
+          1,
+          1
+        ],
+        "rabbit": [
+          0,
+          0,
+          0
+        ]
+      },
+      "SUB_BOSS": {
+        "meat": [
+          1,
+          2,
+          2
+        ],
+        "herb": [
+          1,
+          1,
+          1
+        ],
+        "rabbit": [
+          0,
+          0,
+          0
+        ]
+      },
+      "FLOOR_BOSS": {
+        "meat": [
+          1,
+          3,
+          3
+        ],
+        "herb": [
+          1,
+          2,
+          2
+        ],
+        "rabbit": [
+          0,
+          0,
+          0
+        ]
+      },
+      "SAFE_GATHER": {
+        "meat": [
+          0,
+          0,
+          0
+        ],
+        "herb": [
+          0.5,
+          1,
+          1
+        ],
+        "rabbit": [
+          0,
+          0,
+          0
+        ]
+      },
+      "RARE_RABBIT": {
+        "meat": [
+          0,
+          0,
+          0
+        ],
+        "herb": [
+          0,
+          0,
+          0
+        ],
+        "rabbit": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "recovery": {
+      "baseColMultiplier": 0.5,
+      "perItemColMultiplier": 0.25
+    },
+    "soulGrowth": {
+      "fusionColMultipliers": [
+        0.5,
+        1,
+        2,
+        4
+      ],
+      "bossDust": [
+        80,
+        180,
+        400,
+        800
+      ],
+      "bossCol": 346
+    },
+    "rareRabbitNodeChance": 0.02
+  },
   "trapRulesetVersion": "1.0.0",
   "trap": {
     "context": {
@@ -98,7 +301,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "7e70f783aacf76334f912bf7d676f3170b7996608482676d22bdf67d4f7854d3",
+  "masterDataDigest": "9971eac337517c70d066fa10be6c4d4cf936742e8704af91ea65bde676c7f5b8",
   "floor": 7,
   "masterSeed": 42,
   "ecosystem": {

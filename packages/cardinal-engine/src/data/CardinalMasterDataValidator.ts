@@ -1,3 +1,4 @@
+import { CardinalEconomyRules } from '../economy/CardinalEconomyRules.js';
 import { CardinalTrapRules } from '../dungeon/CardinalTrapRules.js';
 import { CardinalProgressionRules } from '../scaling/CardinalProgressionRules.js';
 import { config, tier1 } from './masters.js';
@@ -42,7 +43,8 @@ export function validateCardinalMasters(master = tier1) {
   for (let floor = 1; floor <= 10; floor++) if (!seen.has(floor)) drift.push({ floor, field: 'floor', originalMaster: undefined, scaler: 'required floor' });
   try { CardinalProgressionRules.validate(); } catch (error) { drift.push({ floor: 0, field: 'progressionRules', originalMaster: String(error), scaler: 'valid progression configuration' }); }
   try { CardinalTrapRules.validate(); } catch (error) { drift.push({ floor: 0, field: 'trapRules', originalMaster: String(error), scaler: 'valid trap configuration' }); }
+  try { CardinalEconomyRules.validate(); } catch (error) { drift.push({ floor: 0, field: 'economyRules', originalMaster: String(error), scaler: 'valid economy configuration' }); }
   const soulRules = CardinalSoulRules.validate(master);
   for (const error of soulRules.errors) drift.push({ floor: 0, field: 'soulRules', originalMaster: error, scaler: 'valid complete soul rules' });
-  return { passed: drift.length === 0, scalingRulesetVersion: CardinalFloorScaler.version, trapRulesetVersion: CardinalTrapRules.version, soulRulesetVersion: CardinalSoulRules.version, progressionRulesetVersion: CardinalProgressionRules.version, soulRules, checkedFloors: seen.size, checkedFields, drift };
+  return { passed: drift.length === 0, economyRulesetVersion: CardinalEconomyRules.version, scalingRulesetVersion: CardinalFloorScaler.version, trapRulesetVersion: CardinalTrapRules.version, soulRulesetVersion: CardinalSoulRules.version, progressionRulesetVersion: CardinalProgressionRules.version, soulRules, checkedFloors: seen.size, checkedFields, drift };
 }

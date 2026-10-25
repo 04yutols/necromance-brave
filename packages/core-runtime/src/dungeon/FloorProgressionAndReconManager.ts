@@ -7,7 +7,7 @@ export class FloorProgressionAndReconManager {
   public get state() { return this.save.floors[this.save.profile.currentActiveFloor - 1]; }
   public unlocked(spot: SpotType): boolean {
     const f = this.state;
-    return spot === SPOTS[0] || spot === SPOTS[1] || spot === SPOTS[2] && f.spotExplorePct[1] >= 50 || (spot === SPOTS[3] || spot === SPOTS[5]) && !!(f.milestoneFlags & 1) || spot === SPOTS[4] && (f.spotExplorePct[1] >= 80 || !!(f.purchasedIntelFlags & 4));
+    return spot === SPOTS[0] || spot === SPOTS[1] || spot === SPOTS[2] && f.spotExplorePct[1] >= 50 || spot === SPOTS[3] && !!((f.milestoneFlags & 1) || (f.purchasedIntelFlags & 1)) || spot === SPOTS[5] && !!(f.milestoneFlags & 1) || spot === SPOTS[4] && (f.spotExplorePct[1] >= 80 || !!(f.purchasedIntelFlags & 6));
   }
   public start(spot: SpotType, depth = 1): void {
     const max = SPOT_DEPTHS[SPOTS.indexOf(spot)];

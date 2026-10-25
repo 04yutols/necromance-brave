@@ -1,0 +1,7647 @@
+{
+  "schemaVersion": "1.0.0",
+  "economyRulesetVersion": "1.0.0",
+  "scalingRulesetVersion": "2.2.0",
+  "masterDataDigest": "9971eac337517c70d066fa10be6c4d4cf936742e8704af91ea65bde676c7f5b8",
+  "model": "VICTORIES_AND_RARE_KILL_CHANCE_AS_INPUT_NOT_COMPLETE_GAMEPLAY",
+  "seeds": [
+    42,
+    2026
+  ],
+  "workloadPerFloorPerOwner": {
+    "NORMAL": 200,
+    "ELITE": 20,
+    "SUB_BOSS": 5,
+    "FLOOR_BOSS": 1,
+    "SAFE_GATHER": 10
+  },
+  "rareCandidatesPerFloor": 200,
+  "assumedRareKillChance": 0.5,
+  "assumptions": [
+    "Repeatable requested victories are supplied; no travel or defeat time is inferred",
+    "One owner only; no pooling of ally resources, no map, quest, weapon sales or passive loot bonuses in income",
+    "One common +5 weapon, up to one same-monster rank-five fusion if sixteen souls are owned, all three intel products, thirty potions, three-item recovery and four boss Col fees per floor",
+    "Boss Col is reserved, not spent until dust is available; salvage dust excludes the sixteen fusion souls; boss souls are protected",
+    "Rare candidates and their assumed kills are separate from supplied normal victories; rare Col, XP, regular souls and ores are conservatively excluded",
+    "No cross-floor savings or ore carryover is needed by this per-floor budget"
+  ],
+  "suppliedVictoryProfiles": 200,
+  "mcpTerminationBattles": 1000,
+  "rareRuleDBattles": 1000,
+  "restoredRareReplays": 100,
+  "bossWinBandsApplicableToRare": false,
+  "rareCombatProfile": "EXPECTED_PARTY_NO_SOULS_NO_MEAL",
+  "midMealsMinimum": 30,
+  "remainingColMinimum": 4774,
+  "ordinaryRankFiveAvailableProfiles": 195,
+  "extraNormalVictoriesForBossDustRange": [
+    563,
+    1005
+  ],
+  "errors": [],
+  "passed": true,
+  "rows": [
+    {
+      "floor": 1,
+      "seed": 42,
+      "baseCol": 140,
+      "incomeCol": 10797,
+      "initialOres": {
+        "lowOre": 204,
+        "midOre": 44,
+        "highOre": 11
+      },
+      "commonWeaponAndPlus5Col": 1372,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 24,
+        "elite": 13
+      },
+      "fusionCol": 2240,
+      "intelCol": 910,
+      "potionCol": 630,
+      "recoveryCol": 175,
+      "bossColReserve": 560,
+      "remainingCol": 4910,
+      "ingredients": {
+        "meat": 75,
+        "herb": 58,
+        "rabbit": 1
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 5,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 535,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 771
+    },
+    {
+      "floor": 1,
+      "seed": 2026,
+      "baseCol": 140,
+      "incomeCol": 10661,
+      "initialOres": {
+        "lowOre": 221,
+        "midOre": 44,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 1372,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 12
+      },
+      "fusionCol": 2240,
+      "intelCol": 910,
+      "potionCol": 630,
+      "recoveryCol": 175,
+      "bossColReserve": 560,
+      "remainingCol": 4774,
+      "ingredients": {
+        "meat": 83,
+        "herb": 40,
+        "rabbit": 4
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 10,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 520,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 784
+    },
+    {
+      "floor": 2,
+      "seed": 42,
+      "baseCol": 171,
+      "incomeCol": 12891,
+      "initialOres": {
+        "lowOre": 205,
+        "midOre": 38,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 1674,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 28,
+        "elite": 10
+      },
+      "fusionCol": 2732,
+      "intelCol": 1111,
+      "potionCol": 750,
+      "recoveryCol": 213,
+      "bossColReserve": 684,
+      "remainingCol": 5727,
+      "ingredients": {
+        "meat": 89,
+        "herb": 49,
+        "rabbit": 0
+      },
+      "midMealsSupported": 44,
+      "rareAppearances": 3,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 470,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 825
+    },
+    {
+      "floor": 2,
+      "seed": 2026,
+      "baseCol": 171,
+      "incomeCol": 12883,
+      "initialOres": {
+        "lowOre": 183,
+        "midOre": 52,
+        "highOre": 16
+      },
+      "commonWeaponAndPlus5Col": 1674,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 14
+      },
+      "fusionCol": 2732,
+      "intelCol": 1111,
+      "potionCol": 750,
+      "recoveryCol": 213,
+      "bossColReserve": 684,
+      "remainingCol": 5719,
+      "ingredients": {
+        "meat": 99,
+        "herb": 49,
+        "rabbit": 1
+      },
+      "midMealsSupported": 49,
+      "rareAppearances": 3,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 560,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 750
+    },
+    {
+      "floor": 3,
+      "seed": 42,
+      "baseCol": 203,
+      "incomeCol": 15340,
+      "initialOres": {
+        "lowOre": 164,
+        "midOre": 43,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 1988,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 11
+      },
+      "fusionCol": 3244,
+      "intelCol": 1319,
+      "potionCol": 900,
+      "recoveryCol": 253,
+      "bossColReserve": 812,
+      "remainingCol": 6824,
+      "ingredients": {
+        "meat": 77,
+        "herb": 40,
+        "rabbit": 3
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 3,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 455,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 838
+    },
+    {
+      "floor": 3,
+      "seed": 2026,
+      "baseCol": 203,
+      "incomeCol": 15471,
+      "initialOres": {
+        "lowOre": 215,
+        "midOre": 53,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 1988,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 20,
+        "elite": 10
+      },
+      "fusionCol": 3244,
+      "intelCol": 1319,
+      "potionCol": 900,
+      "recoveryCol": 253,
+      "bossColReserve": 812,
+      "remainingCol": 6955,
+      "ingredients": {
+        "meat": 80,
+        "herb": 63,
+        "rabbit": 3
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 6,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 390,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 892
+    },
+    {
+      "floor": 4,
+      "seed": 42,
+      "baseCol": 237,
+      "incomeCol": 17684,
+      "initialOres": {
+        "lowOre": 209,
+        "midOre": 43,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 2320,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 24,
+        "elite": 9
+      },
+      "fusionCol": 3788,
+      "intelCol": 1540,
+      "potionCol": 1050,
+      "recoveryCol": 296,
+      "bossColReserve": 948,
+      "remainingCol": 7742,
+      "ingredients": {
+        "meat": 75,
+        "herb": 55,
+        "rabbit": 2
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 5,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 395,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 888
+    },
+    {
+      "floor": 4,
+      "seed": 2026,
+      "baseCol": 237,
+      "incomeCol": 17951,
+      "initialOres": {
+        "lowOre": 223,
+        "midOre": 49,
+        "highOre": 15
+      },
+      "commonWeaponAndPlus5Col": 2320,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 24,
+        "elite": 9
+      },
+      "fusionCol": 3788,
+      "intelCol": 1540,
+      "potionCol": 1050,
+      "recoveryCol": 296,
+      "bossColReserve": 948,
+      "remainingCol": 8009,
+      "ingredients": {
+        "meat": 87,
+        "herb": 55,
+        "rabbit": 1
+      },
+      "midMealsSupported": 43,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 395,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 888
+    },
+    {
+      "floor": 5,
+      "seed": 42,
+      "baseCol": 272,
+      "incomeCol": 20684,
+      "initialOres": {
+        "lowOre": 226,
+        "midOre": 40,
+        "highOre": 11
+      },
+      "commonWeaponAndPlus5Col": 2664,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 11
+      },
+      "fusionCol": 4352,
+      "intelCol": 1768,
+      "potionCol": 1200,
+      "recoveryCol": 340,
+      "bossColReserve": 1088,
+      "remainingCol": 9272,
+      "ingredients": {
+        "meat": 90,
+        "herb": 55,
+        "rabbit": 1
+      },
+      "midMealsSupported": 45,
+      "rareAppearances": 4,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 455,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 838
+    },
+    {
+      "floor": 5,
+      "seed": 2026,
+      "baseCol": 272,
+      "incomeCol": 20571,
+      "initialOres": {
+        "lowOre": 211,
+        "midOre": 44,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 2664,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 28,
+        "elite": 11
+      },
+      "fusionCol": 4352,
+      "intelCol": 1768,
+      "potionCol": 1200,
+      "recoveryCol": 340,
+      "bossColReserve": 1088,
+      "remainingCol": 9159,
+      "ingredients": {
+        "meat": 77,
+        "herb": 46,
+        "rabbit": 3
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 4,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 505,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 796
+    },
+    {
+      "floor": 6,
+      "seed": 42,
+      "baseCol": 308,
+      "incomeCol": 23504,
+      "initialOres": {
+        "lowOre": 226,
+        "midOre": 49,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 3017,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 22,
+        "elite": 10
+      },
+      "fusionCol": 4928,
+      "intelCol": 2002,
+      "potionCol": 1380,
+      "recoveryCol": 385,
+      "bossColReserve": 1232,
+      "remainingCol": 10560,
+      "ingredients": {
+        "meat": 93,
+        "herb": 52,
+        "rabbit": 1
+      },
+      "midMealsSupported": 46,
+      "rareAppearances": 6,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 410,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 875
+    },
+    {
+      "floor": 6,
+      "seed": 2026,
+      "baseCol": 308,
+      "incomeCol": 23411,
+      "initialOres": {
+        "lowOre": 223,
+        "midOre": 53,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 3017,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 15
+      },
+      "fusionCol": 4928,
+      "intelCol": 2002,
+      "potionCol": 1380,
+      "recoveryCol": 385,
+      "bossColReserve": 1232,
+      "remainingCol": 10467,
+      "ingredients": {
+        "meat": 85,
+        "herb": 52,
+        "rabbit": 3
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 4,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 625,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 696
+    },
+    {
+      "floor": 7,
+      "seed": 42,
+      "baseCol": 346,
+      "incomeCol": 26433,
+      "initialOres": {
+        "lowOre": 228,
+        "midOre": 42,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 3390,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 30,
+        "elite": 11
+      },
+      "fusionCol": 5536,
+      "intelCol": 2249,
+      "potionCol": 1530,
+      "recoveryCol": 432,
+      "bossColReserve": 1384,
+      "remainingCol": 11912,
+      "ingredients": {
+        "meat": 74,
+        "herb": 44,
+        "rabbit": 3
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 6,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 525,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 780
+    },
+    {
+      "floor": 7,
+      "seed": 2026,
+      "baseCol": 346,
+      "incomeCol": 26396,
+      "initialOres": {
+        "lowOre": 218,
+        "midOre": 42,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 3390,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 24,
+        "elite": 13
+      },
+      "fusionCol": 5536,
+      "intelCol": 2249,
+      "potionCol": 1530,
+      "recoveryCol": 432,
+      "bossColReserve": 1384,
+      "remainingCol": 11875,
+      "ingredients": {
+        "meat": 80,
+        "herb": 49,
+        "rabbit": 2
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 3,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 535,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 771
+    },
+    {
+      "floor": 8,
+      "seed": 42,
+      "baseCol": 386,
+      "incomeCol": 29564,
+      "initialOres": {
+        "lowOre": 228,
+        "midOre": 45,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 3782,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 18,
+        "elite": 10
+      },
+      "fusionCol": 6176,
+      "intelCol": 2509,
+      "potionCol": 1710,
+      "recoveryCol": 482,
+      "bossColReserve": 1544,
+      "remainingCol": 13361,
+      "ingredients": {
+        "meat": 81,
+        "herb": 44,
+        "rabbit": 1
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 4,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 370,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 909
+    },
+    {
+      "floor": 8,
+      "seed": 2026,
+      "baseCol": 386,
+      "incomeCol": 29399,
+      "initialOres": {
+        "lowOre": 214,
+        "midOre": 42,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 3782,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 24,
+        "elite": 10
+      },
+      "fusionCol": 6176,
+      "intelCol": 2509,
+      "potionCol": 1710,
+      "recoveryCol": 482,
+      "bossColReserve": 1544,
+      "remainingCol": 13196,
+      "ingredients": {
+        "meat": 81,
+        "herb": 47,
+        "rabbit": 2
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 6,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 430,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 859
+    },
+    {
+      "floor": 9,
+      "seed": 42,
+      "baseCol": 428,
+      "incomeCol": 32679,
+      "initialOres": {
+        "lowOre": 205,
+        "midOre": 41,
+        "highOre": 12
+      },
+      "commonWeaponAndPlus5Col": 4193,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 21,
+        "elite": 12
+      },
+      "fusionCol": 6848,
+      "intelCol": 2782,
+      "potionCol": 1920,
+      "recoveryCol": 535,
+      "bossColReserve": 1712,
+      "remainingCol": 14689,
+      "ingredients": {
+        "meat": 83,
+        "herb": 49,
+        "rabbit": 5
+      },
+      "midMealsSupported": 41,
+      "rareAppearances": 6,
+      "rareKills": 5,
+      "premiumMealsSupported": 5,
+      "usableDust": 470,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 825
+    },
+    {
+      "floor": 9,
+      "seed": 2026,
+      "baseCol": 428,
+      "incomeCol": 32652,
+      "initialOres": {
+        "lowOre": 220,
+        "midOre": 49,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 4193,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 24,
+        "elite": 13
+      },
+      "fusionCol": 6848,
+      "intelCol": 2782,
+      "potionCol": 1920,
+      "recoveryCol": 535,
+      "bossColReserve": 1712,
+      "remainingCol": 14662,
+      "ingredients": {
+        "meat": 70,
+        "herb": 44,
+        "rabbit": 3
+      },
+      "midMealsSupported": 35,
+      "rareAppearances": 3,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 535,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 771
+    },
+    {
+      "floor": 10,
+      "seed": 42,
+      "baseCol": 471,
+      "incomeCol": 35536,
+      "initialOres": {
+        "lowOre": 195,
+        "midOre": 45,
+        "highOre": 13
+      },
+      "commonWeaponAndPlus5Col": 4614,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 28,
+        "elite": 13
+      },
+      "fusionCol": 7532,
+      "intelCol": 3061,
+      "potionCol": 2100,
+      "recoveryCol": 588,
+      "bossColReserve": 1884,
+      "remainingCol": 15757,
+      "ingredients": {
+        "meat": 73,
+        "herb": 62,
+        "rabbit": 0
+      },
+      "midMealsSupported": 36,
+      "rareAppearances": 1,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 575,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 738
+    },
+    {
+      "floor": 10,
+      "seed": 2026,
+      "baseCol": 471,
+      "incomeCol": 35800,
+      "initialOres": {
+        "lowOre": 214,
+        "midOre": 44,
+        "highOre": 12
+      },
+      "commonWeaponAndPlus5Col": 4614,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 22,
+        "elite": 8
+      },
+      "fusionCol": 7532,
+      "intelCol": 3061,
+      "potionCol": 2100,
+      "recoveryCol": 588,
+      "bossColReserve": 1884,
+      "remainingCol": 16021,
+      "ingredients": {
+        "meat": 76,
+        "herb": 42,
+        "rabbit": 0
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 1,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 340,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 934
+    },
+    {
+      "floor": 11,
+      "seed": 42,
+      "baseCol": 517,
+      "incomeCol": 39420,
+      "initialOres": {
+        "lowOre": 215,
+        "midOre": 44,
+        "highOre": 6
+      },
+      "commonWeaponAndPlus5Col": 5064,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 24,
+        "elite": 13
+      },
+      "fusionCol": 8268,
+      "intelCol": 3360,
+      "potionCol": 2310,
+      "recoveryCol": 646,
+      "bossColReserve": 2068,
+      "remainingCol": 17704,
+      "ingredients": {
+        "meat": 76,
+        "herb": 50,
+        "rabbit": 3
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 5,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 535,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 771
+    },
+    {
+      "floor": 11,
+      "seed": 2026,
+      "baseCol": 517,
+      "incomeCol": 39252,
+      "initialOres": {
+        "lowOre": 238,
+        "midOre": 38,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 5064,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 27,
+        "elite": 11
+      },
+      "fusionCol": 8268,
+      "intelCol": 3360,
+      "potionCol": 2310,
+      "recoveryCol": 646,
+      "bossColReserve": 2068,
+      "remainingCol": 17536,
+      "ingredients": {
+        "meat": 82,
+        "herb": 60,
+        "rabbit": 2
+      },
+      "midMealsSupported": 41,
+      "rareAppearances": 3,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 495,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 805
+    },
+    {
+      "floor": 12,
+      "seed": 42,
+      "baseCol": 565,
+      "incomeCol": 43038,
+      "initialOres": {
+        "lowOre": 204,
+        "midOre": 44,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 5536,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 17,
+        "elite": 14
+      },
+      "fusionCol": 9036,
+      "intelCol": 3672,
+      "potionCol": 2520,
+      "recoveryCol": 706,
+      "bossColReserve": 2260,
+      "remainingCol": 19308,
+      "ingredients": {
+        "meat": 84,
+        "herb": 52,
+        "rabbit": 4
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 4,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 500,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 800
+    },
+    {
+      "floor": 12,
+      "seed": 2026,
+      "baseCol": 565,
+      "incomeCol": 42763,
+      "initialOres": {
+        "lowOre": 196,
+        "midOre": 49,
+        "highOre": 6
+      },
+      "commonWeaponAndPlus5Col": 5536,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 24,
+        "elite": 15
+      },
+      "fusionCol": 9036,
+      "intelCol": 3672,
+      "potionCol": 2520,
+      "recoveryCol": 706,
+      "bossColReserve": 2260,
+      "remainingCol": 19033,
+      "ingredients": {
+        "meat": 75,
+        "herb": 54,
+        "rabbit": 1
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 605,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 713
+    },
+    {
+      "floor": 13,
+      "seed": 42,
+      "baseCol": 616,
+      "incomeCol": 46877,
+      "initialOres": {
+        "lowOre": 194,
+        "midOre": 47,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 6036,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 14
+      },
+      "fusionCol": 9856,
+      "intelCol": 4004,
+      "potionCol": 2760,
+      "recoveryCol": 770,
+      "bossColReserve": 2464,
+      "remainingCol": 20987,
+      "ingredients": {
+        "meat": 83,
+        "herb": 53,
+        "rabbit": 2
+      },
+      "midMealsSupported": 41,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 590,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 725
+    },
+    {
+      "floor": 13,
+      "seed": 2026,
+      "baseCol": 616,
+      "incomeCol": 47369,
+      "initialOres": {
+        "lowOre": 215,
+        "midOre": 51,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 6036,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 25,
+        "elite": 10
+      },
+      "fusionCol": 9856,
+      "intelCol": 4004,
+      "potionCol": 2760,
+      "recoveryCol": 770,
+      "bossColReserve": 2464,
+      "remainingCol": 21479,
+      "ingredients": {
+        "meat": 74,
+        "herb": 57,
+        "rabbit": 5
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 8,
+      "rareKills": 5,
+      "premiumMealsSupported": 5,
+      "usableDust": 440,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 850
+    },
+    {
+      "floor": 14,
+      "seed": 42,
+      "baseCol": 670,
+      "incomeCol": 51304,
+      "initialOres": {
+        "lowOre": 193,
+        "midOre": 48,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 6565,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 31,
+        "elite": 11
+      },
+      "fusionCol": 10720,
+      "intelCol": 4355,
+      "potionCol": 3000,
+      "recoveryCol": 837,
+      "bossColReserve": 2680,
+      "remainingCol": 23147,
+      "ingredients": {
+        "meat": 81,
+        "herb": 42,
+        "rabbit": 3
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 5,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 535,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 771
+    },
+    {
+      "floor": 14,
+      "seed": 2026,
+      "baseCol": 670,
+      "incomeCol": 50086,
+      "initialOres": {
+        "lowOre": 232,
+        "midOre": 40,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 6565,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 14
+      },
+      "fusionCol": 10720,
+      "intelCol": 4355,
+      "potionCol": 3000,
+      "recoveryCol": 837,
+      "bossColReserve": 2680,
+      "remainingCol": 21929,
+      "ingredients": {
+        "meat": 81,
+        "herb": 41,
+        "rabbit": 1
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 3,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 560,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 750
+    },
+    {
+      "floor": 15,
+      "seed": 42,
+      "baseCol": 727,
+      "incomeCol": 55462,
+      "initialOres": {
+        "lowOre": 221,
+        "midOre": 35,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 7122,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 8
+      },
+      "fusionCol": 11628,
+      "intelCol": 4725,
+      "potionCol": 3270,
+      "recoveryCol": 908,
+      "bossColReserve": 2908,
+      "remainingCol": 24901,
+      "ingredients": {
+        "meat": 85,
+        "herb": 50,
+        "rabbit": 1
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 3,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 380,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 900
+    },
+    {
+      "floor": 15,
+      "seed": 2026,
+      "baseCol": 727,
+      "incomeCol": 55572,
+      "initialOres": {
+        "lowOre": 226,
+        "midOre": 47,
+        "highOre": 12
+      },
+      "commonWeaponAndPlus5Col": 7122,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 12
+      },
+      "fusionCol": 11628,
+      "intelCol": 4725,
+      "potionCol": 3270,
+      "recoveryCol": 908,
+      "bossColReserve": 2908,
+      "remainingCol": 25011,
+      "ingredients": {
+        "meat": 78,
+        "herb": 47,
+        "rabbit": 2
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 2,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 490,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 809
+    },
+    {
+      "floor": 16,
+      "seed": 42,
+      "baseCol": 788,
+      "incomeCol": 60634,
+      "initialOres": {
+        "lowOre": 210,
+        "midOre": 43,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 7721,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 32,
+        "elite": 13
+      },
+      "fusionCol": 12608,
+      "intelCol": 5122,
+      "potionCol": 3540,
+      "recoveryCol": 985,
+      "bossColReserve": 3152,
+      "remainingCol": 27506,
+      "ingredients": {
+        "meat": 93,
+        "herb": 51,
+        "rabbit": 2
+      },
+      "midMealsSupported": 46,
+      "rareAppearances": 5,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 615,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 705
+    },
+    {
+      "floor": 16,
+      "seed": 2026,
+      "baseCol": 788,
+      "incomeCol": 59894,
+      "initialOres": {
+        "lowOre": 210,
+        "midOre": 39,
+        "highOre": 12
+      },
+      "commonWeaponAndPlus5Col": 7721,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 16,
+        "elite": 12
+      },
+      "fusionCol": 12608,
+      "intelCol": 5122,
+      "potionCol": 3540,
+      "recoveryCol": 985,
+      "bossColReserve": 3152,
+      "remainingCol": 26766,
+      "ingredients": {
+        "meat": 87,
+        "herb": 45,
+        "rabbit": 0
+      },
+      "midMealsSupported": 43,
+      "rareAppearances": 4,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 420,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 867
+    },
+    {
+      "floor": 17,
+      "seed": 42,
+      "baseCol": 852,
+      "incomeCol": 64520,
+      "initialOres": {
+        "lowOre": 212,
+        "midOre": 57,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 8348,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 27,
+        "elite": 12
+      },
+      "fusionCol": 13632,
+      "intelCol": 5538,
+      "potionCol": 3810,
+      "recoveryCol": 1065,
+      "bossColReserve": 3408,
+      "remainingCol": 28719,
+      "ingredients": {
+        "meat": 79,
+        "herb": 47,
+        "rabbit": 2
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 3,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 530,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 775
+    },
+    {
+      "floor": 17,
+      "seed": 2026,
+      "baseCol": 852,
+      "incomeCol": 65063,
+      "initialOres": {
+        "lowOre": 232,
+        "midOre": 39,
+        "highOre": 12
+      },
+      "commonWeaponAndPlus5Col": 8348,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 21,
+        "elite": 13
+      },
+      "fusionCol": 13632,
+      "intelCol": 5538,
+      "potionCol": 3810,
+      "recoveryCol": 1065,
+      "bossColReserve": 3408,
+      "remainingCol": 29262,
+      "ingredients": {
+        "meat": 88,
+        "herb": 54,
+        "rabbit": 2
+      },
+      "midMealsSupported": 44,
+      "rareAppearances": 6,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 505,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 796
+    },
+    {
+      "floor": 18,
+      "seed": 42,
+      "baseCol": 921,
+      "incomeCol": 70517,
+      "initialOres": {
+        "lowOre": 223,
+        "midOre": 52,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 9024,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 32,
+        "elite": 10
+      },
+      "fusionCol": 14732,
+      "intelCol": 5986,
+      "potionCol": 4140,
+      "recoveryCol": 1151,
+      "bossColReserve": 3684,
+      "remainingCol": 31800,
+      "ingredients": {
+        "meat": 81,
+        "herb": 43,
+        "rabbit": 1
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 4,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 510,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 792
+    },
+    {
+      "floor": 18,
+      "seed": 2026,
+      "baseCol": 921,
+      "incomeCol": 69063,
+      "initialOres": {
+        "lowOre": 221,
+        "midOre": 45,
+        "highOre": 13
+      },
+      "commonWeaponAndPlus5Col": 9024,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 28,
+        "elite": 13
+      },
+      "fusionCol": 14732,
+      "intelCol": 5986,
+      "potionCol": 4140,
+      "recoveryCol": 1151,
+      "bossColReserve": 3684,
+      "remainingCol": 30346,
+      "ingredients": {
+        "meat": 69,
+        "herb": 51,
+        "rabbit": 0
+      },
+      "midMealsSupported": 34,
+      "rareAppearances": 3,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 575,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 738
+    },
+    {
+      "floor": 19,
+      "seed": 42,
+      "baseCol": 994,
+      "incomeCol": 75242,
+      "initialOres": {
+        "lowOre": 227,
+        "midOre": 53,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 9739,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 18,
+        "elite": 13
+      },
+      "fusionCol": 15904,
+      "intelCol": 6461,
+      "potionCol": 4470,
+      "recoveryCol": 1242,
+      "bossColReserve": 3976,
+      "remainingCol": 33450,
+      "ingredients": {
+        "meat": 80,
+        "herb": 43,
+        "rabbit": 5
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 7,
+      "rareKills": 5,
+      "premiumMealsSupported": 5,
+      "usableDust": 475,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 821
+    },
+    {
+      "floor": 19,
+      "seed": 2026,
+      "baseCol": 994,
+      "incomeCol": 75483,
+      "initialOres": {
+        "lowOre": 214,
+        "midOre": 51,
+        "highOre": 12
+      },
+      "commonWeaponAndPlus5Col": 9739,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 19,
+        "elite": 8
+      },
+      "fusionCol": 15904,
+      "intelCol": 6461,
+      "potionCol": 4470,
+      "recoveryCol": 1242,
+      "bossColReserve": 3976,
+      "remainingCol": 33691,
+      "ingredients": {
+        "meat": 76,
+        "herb": 44,
+        "rabbit": 2
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 310,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 959
+    },
+    {
+      "floor": 20,
+      "seed": 42,
+      "baseCol": 1073,
+      "incomeCol": 82643,
+      "initialOres": {
+        "lowOre": 236,
+        "midOre": 47,
+        "highOre": 13
+      },
+      "commonWeaponAndPlus5Col": 10514,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 20,
+        "elite": 9
+      },
+      "fusionCol": 17164,
+      "intelCol": 6974,
+      "potionCol": 4800,
+      "recoveryCol": 1341,
+      "bossColReserve": 4292,
+      "remainingCol": 37558,
+      "ingredients": {
+        "meat": 71,
+        "herb": 47,
+        "rabbit": 1
+      },
+      "midMealsSupported": 35,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 355,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 921
+    },
+    {
+      "floor": 20,
+      "seed": 2026,
+      "baseCol": 1073,
+      "incomeCol": 81264,
+      "initialOres": {
+        "lowOre": 237,
+        "midOre": 34,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 10514,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 32,
+        "elite": 11
+      },
+      "fusionCol": 17164,
+      "intelCol": 6974,
+      "potionCol": 4800,
+      "recoveryCol": 1341,
+      "bossColReserve": 4292,
+      "remainingCol": 36179,
+      "ingredients": {
+        "meat": 86,
+        "herb": 47,
+        "rabbit": 2
+      },
+      "midMealsSupported": 43,
+      "rareAppearances": 6,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 545,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 763
+    },
+    {
+      "floor": 21,
+      "seed": 42,
+      "baseCol": 1156,
+      "incomeCol": 88025,
+      "initialOres": {
+        "lowOre": 212,
+        "midOre": 47,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 11328,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 18,
+        "elite": 11
+      },
+      "fusionCol": 18496,
+      "intelCol": 7514,
+      "potionCol": 5190,
+      "recoveryCol": 1445,
+      "bossColReserve": 4624,
+      "remainingCol": 39428,
+      "ingredients": {
+        "meat": 78,
+        "herb": 53,
+        "rabbit": 4
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 6,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 405,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 880
+    },
+    {
+      "floor": 21,
+      "seed": 2026,
+      "baseCol": 1156,
+      "incomeCol": 88118,
+      "initialOres": {
+        "lowOre": 219,
+        "midOre": 42,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 11328,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 29,
+        "elite": 11
+      },
+      "fusionCol": 18496,
+      "intelCol": 7514,
+      "potionCol": 5190,
+      "recoveryCol": 1445,
+      "bossColReserve": 4624,
+      "remainingCol": 39521,
+      "ingredients": {
+        "meat": 87,
+        "herb": 59,
+        "rabbit": 5
+      },
+      "midMealsSupported": 43,
+      "rareAppearances": 12,
+      "rareKills": 5,
+      "premiumMealsSupported": 5,
+      "usableDust": 515,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 788
+    },
+    {
+      "floor": 22,
+      "seed": 42,
+      "baseCol": 1247,
+      "incomeCol": 94973,
+      "initialOres": {
+        "lowOre": 190,
+        "midOre": 47,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 12218,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 9
+      },
+      "fusionCol": 19948,
+      "intelCol": 8105,
+      "potionCol": 5610,
+      "recoveryCol": 1558,
+      "bossColReserve": 4988,
+      "remainingCol": 42546,
+      "ingredients": {
+        "meat": 84,
+        "herb": 57,
+        "rabbit": 1
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 5,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 415,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 871
+    },
+    {
+      "floor": 22,
+      "seed": 2026,
+      "baseCol": 1247,
+      "incomeCol": 95518,
+      "initialOres": {
+        "lowOre": 214,
+        "midOre": 40,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 12218,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 22,
+        "elite": 13
+      },
+      "fusionCol": 19948,
+      "intelCol": 8105,
+      "potionCol": 5610,
+      "recoveryCol": 1558,
+      "bossColReserve": 4988,
+      "remainingCol": 43091,
+      "ingredients": {
+        "meat": 82,
+        "herb": 49,
+        "rabbit": 2
+      },
+      "midMealsSupported": 41,
+      "rareAppearances": 3,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 515,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 788
+    },
+    {
+      "floor": 23,
+      "seed": 42,
+      "baseCol": 1343,
+      "incomeCol": 103271,
+      "initialOres": {
+        "lowOre": 198,
+        "midOre": 43,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 13160,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 20,
+        "elite": 13
+      },
+      "fusionCol": 21484,
+      "intelCol": 8729,
+      "potionCol": 6030,
+      "recoveryCol": 1678,
+      "bossColReserve": 5372,
+      "remainingCol": 46818,
+      "ingredients": {
+        "meat": 85,
+        "herb": 42,
+        "rabbit": 1
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 495,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 805
+    },
+    {
+      "floor": 23,
+      "seed": 2026,
+      "baseCol": 1343,
+      "incomeCol": 101577,
+      "initialOres": {
+        "lowOre": 197,
+        "midOre": 46,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 13160,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 22,
+        "elite": 13
+      },
+      "fusionCol": 21484,
+      "intelCol": 8729,
+      "potionCol": 6030,
+      "recoveryCol": 1678,
+      "bossColReserve": 5372,
+      "remainingCol": 45124,
+      "ingredients": {
+        "meat": 77,
+        "herb": 42,
+        "rabbit": 4
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 5,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 515,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 788
+    },
+    {
+      "floor": 24,
+      "seed": 42,
+      "baseCol": 1447,
+      "incomeCol": 108964,
+      "initialOres": {
+        "lowOre": 196,
+        "midOre": 44,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 14178,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 28,
+        "elite": 13
+      },
+      "fusionCol": 23148,
+      "intelCol": 9405,
+      "potionCol": 6510,
+      "recoveryCol": 1808,
+      "bossColReserve": 5788,
+      "remainingCol": 48127,
+      "ingredients": {
+        "meat": 70,
+        "herb": 50,
+        "rabbit": 4
+      },
+      "midMealsSupported": 35,
+      "rareAppearances": 6,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 575,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 738
+    },
+    {
+      "floor": 24,
+      "seed": 2026,
+      "baseCol": 1447,
+      "incomeCol": 110995,
+      "initialOres": {
+        "lowOre": 216,
+        "midOre": 50,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 14178,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 29,
+        "elite": 11
+      },
+      "fusionCol": 23148,
+      "intelCol": 9405,
+      "potionCol": 6510,
+      "recoveryCol": 1808,
+      "bossColReserve": 5788,
+      "remainingCol": 50158,
+      "ingredients": {
+        "meat": 88,
+        "herb": 54,
+        "rabbit": 2
+      },
+      "midMealsSupported": 44,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 515,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 788
+    },
+    {
+      "floor": 25,
+      "seed": 42,
+      "baseCol": 1559,
+      "incomeCol": 118487,
+      "initialOres": {
+        "lowOre": 219,
+        "midOre": 43,
+        "highOre": 6
+      },
+      "commonWeaponAndPlus5Col": 15276,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 15
+      },
+      "fusionCol": 24940,
+      "intelCol": 10133,
+      "potionCol": 6990,
+      "recoveryCol": 1948,
+      "bossColReserve": 6236,
+      "remainingCol": 52964,
+      "ingredients": {
+        "meat": 90,
+        "herb": 55,
+        "rabbit": 1
+      },
+      "midMealsSupported": 45,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 625,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 696
+    },
+    {
+      "floor": 25,
+      "seed": 2026,
+      "baseCol": 1559,
+      "incomeCol": 118626,
+      "initialOres": {
+        "lowOre": 218,
+        "midOre": 46,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 15276,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 11
+      },
+      "fusionCol": 24940,
+      "intelCol": 10133,
+      "potionCol": 6990,
+      "recoveryCol": 1948,
+      "bossColReserve": 6236,
+      "remainingCol": 53103,
+      "ingredients": {
+        "meat": 88,
+        "herb": 49,
+        "rabbit": 2
+      },
+      "midMealsSupported": 44,
+      "rareAppearances": 5,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 455,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 838
+    },
+    {
+      "floor": 26,
+      "seed": 42,
+      "baseCol": 1680,
+      "incomeCol": 128358,
+      "initialOres": {
+        "lowOre": 222,
+        "midOre": 47,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 16464,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 29,
+        "elite": 13
+      },
+      "fusionCol": 26880,
+      "intelCol": 10920,
+      "potionCol": 7560,
+      "recoveryCol": 2100,
+      "bossColReserve": 6720,
+      "remainingCol": 57714,
+      "ingredients": {
+        "meat": 75,
+        "herb": 53,
+        "rabbit": 3
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 5,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 585,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 730
+    },
+    {
+      "floor": 26,
+      "seed": 2026,
+      "baseCol": 1680,
+      "incomeCol": 129214,
+      "initialOres": {
+        "lowOre": 218,
+        "midOre": 59,
+        "highOre": 6
+      },
+      "commonWeaponAndPlus5Col": 16464,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 17
+      },
+      "fusionCol": 26880,
+      "intelCol": 10920,
+      "potionCol": 7560,
+      "recoveryCol": 2100,
+      "bossColReserve": 6720,
+      "remainingCol": 58570,
+      "ingredients": {
+        "meat": 84,
+        "herb": 46,
+        "rabbit": 5
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 5,
+      "rareKills": 5,
+      "premiumMealsSupported": 5,
+      "usableDust": 665,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 663
+    },
+    {
+      "floor": 27,
+      "seed": 42,
+      "baseCol": 1810,
+      "incomeCol": 137022,
+      "initialOres": {
+        "lowOre": 234,
+        "midOre": 47,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 17738,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 17,
+        "elite": 14
+      },
+      "fusionCol": 28960,
+      "intelCol": 11765,
+      "potionCol": 8130,
+      "recoveryCol": 2262,
+      "bossColReserve": 7240,
+      "remainingCol": 60927,
+      "ingredients": {
+        "meat": 81,
+        "herb": 43,
+        "rabbit": 5
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 6,
+      "rareKills": 5,
+      "premiumMealsSupported": 5,
+      "usableDust": 500,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 800
+    },
+    {
+      "floor": 27,
+      "seed": 2026,
+      "baseCol": 1810,
+      "incomeCol": 137656,
+      "initialOres": {
+        "lowOre": 217,
+        "midOre": 43,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 17738,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 25,
+        "elite": 10
+      },
+      "fusionCol": 28960,
+      "intelCol": 11765,
+      "potionCol": 8130,
+      "recoveryCol": 2262,
+      "bossColReserve": 7240,
+      "remainingCol": 61561,
+      "ingredients": {
+        "meat": 79,
+        "herb": 48,
+        "rabbit": 1
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 440,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 850
+    },
+    {
+      "floor": 28,
+      "seed": 42,
+      "baseCol": 1951,
+      "incomeCol": 148190,
+      "initialOres": {
+        "lowOre": 195,
+        "midOre": 45,
+        "highOre": 12
+      },
+      "commonWeaponAndPlus5Col": 19118,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 27,
+        "elite": 12
+      },
+      "fusionCol": 31212,
+      "intelCol": 12681,
+      "potionCol": 8760,
+      "recoveryCol": 2438,
+      "bossColReserve": 7804,
+      "remainingCol": 66177,
+      "ingredients": {
+        "meat": 82,
+        "herb": 57,
+        "rabbit": 2
+      },
+      "midMealsSupported": 41,
+      "rareAppearances": 6,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 530,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 775
+    },
+    {
+      "floor": 28,
+      "seed": 2026,
+      "baseCol": 1951,
+      "incomeCol": 148967,
+      "initialOres": {
+        "lowOre": 213,
+        "midOre": 47,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 19118,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 31,
+        "elite": 12
+      },
+      "fusionCol": 31212,
+      "intelCol": 12681,
+      "potionCol": 8760,
+      "recoveryCol": 2438,
+      "bossColReserve": 7804,
+      "remainingCol": 66954,
+      "ingredients": {
+        "meat": 80,
+        "herb": 53,
+        "rabbit": 3
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 7,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 570,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 742
+    },
+    {
+      "floor": 29,
+      "seed": 42,
+      "baseCol": 2103,
+      "incomeCol": 158729,
+      "initialOres": {
+        "lowOre": 201,
+        "midOre": 43,
+        "highOre": 11
+      },
+      "commonWeaponAndPlus5Col": 20608,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 36,
+        "elite": 13
+      },
+      "fusionCol": 33644,
+      "intelCol": 13669,
+      "potionCol": 9450,
+      "recoveryCol": 2628,
+      "bossColReserve": 8412,
+      "remainingCol": 70318,
+      "ingredients": {
+        "meat": 77,
+        "herb": 49,
+        "rabbit": 2
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 3,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 655,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 671
+    },
+    {
+      "floor": 29,
+      "seed": 2026,
+      "baseCol": 2103,
+      "incomeCol": 160961,
+      "initialOres": {
+        "lowOre": 185,
+        "midOre": 37,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 20608,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 28,
+        "elite": 14
+      },
+      "fusionCol": 33644,
+      "intelCol": 13669,
+      "potionCol": 9450,
+      "recoveryCol": 2628,
+      "bossColReserve": 8412,
+      "remainingCol": 72550,
+      "ingredients": {
+        "meat": 77,
+        "herb": 53,
+        "rabbit": 3
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 3,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 610,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 709
+    },
+    {
+      "floor": 30,
+      "seed": 42,
+      "baseCol": 2267,
+      "incomeCol": 174655,
+      "initialOres": {
+        "lowOre": 225,
+        "midOre": 47,
+        "highOre": 13
+      },
+      "commonWeaponAndPlus5Col": 22214,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 28,
+        "elite": 13
+      },
+      "fusionCol": 36268,
+      "intelCol": 14735,
+      "potionCol": 10200,
+      "recoveryCol": 2833,
+      "bossColReserve": 9068,
+      "remainingCol": 79337,
+      "ingredients": {
+        "meat": 81,
+        "herb": 49,
+        "rabbit": 4
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 5,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 575,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 738
+    },
+    {
+      "floor": 30,
+      "seed": 2026,
+      "baseCol": 2267,
+      "incomeCol": 172314,
+      "initialOres": {
+        "lowOre": 236,
+        "midOre": 49,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 22214,
+      "fusionAvailable": false,
+      "ordinarySoulCounts": {
+        "common": 15,
+        "elite": 13
+      },
+      "fusionCol": 0,
+      "intelCol": 14735,
+      "potionCol": 10200,
+      "recoveryCol": 2833,
+      "bossColReserve": 9068,
+      "remainingCol": 113264,
+      "ingredients": {
+        "meat": 80,
+        "herb": 49,
+        "rabbit": 2
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 5,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 605,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 713
+    },
+    {
+      "floor": 31,
+      "seed": 42,
+      "baseCol": 2446,
+      "incomeCol": 186217,
+      "initialOres": {
+        "lowOre": 209,
+        "midOre": 40,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 23970,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 17,
+        "elite": 11
+      },
+      "fusionCol": 39136,
+      "intelCol": 15899,
+      "potionCol": 10980,
+      "recoveryCol": 3057,
+      "bossColReserve": 9784,
+      "remainingCol": 83391,
+      "ingredients": {
+        "meat": 80,
+        "herb": 42,
+        "rabbit": 1
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 395,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 888
+    },
+    {
+      "floor": 31,
+      "seed": 2026,
+      "baseCol": 2446,
+      "incomeCol": 186081,
+      "initialOres": {
+        "lowOre": 220,
+        "midOre": 46,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 23970,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 21,
+        "elite": 9
+      },
+      "fusionCol": 39136,
+      "intelCol": 15899,
+      "potionCol": 10980,
+      "recoveryCol": 3057,
+      "bossColReserve": 9784,
+      "remainingCol": 83255,
+      "ingredients": {
+        "meat": 78,
+        "herb": 44,
+        "rabbit": 2
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 365,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 913
+    },
+    {
+      "floor": 32,
+      "seed": 42,
+      "baseCol": 2639,
+      "incomeCol": 199540,
+      "initialOres": {
+        "lowOre": 216,
+        "midOre": 45,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 25860,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 10
+      },
+      "fusionCol": 42220,
+      "intelCol": 17153,
+      "potionCol": 11850,
+      "recoveryCol": 3298,
+      "bossColReserve": 10556,
+      "remainingCol": 88603,
+      "ingredients": {
+        "meat": 74,
+        "herb": 41,
+        "rabbit": 3
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 5,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 420,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 867
+    },
+    {
+      "floor": 32,
+      "seed": 2026,
+      "baseCol": 2639,
+      "incomeCol": 199750,
+      "initialOres": {
+        "lowOre": 197,
+        "midOre": 41,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 25860,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 24,
+        "elite": 11
+      },
+      "fusionCol": 42220,
+      "intelCol": 17153,
+      "potionCol": 11850,
+      "recoveryCol": 3298,
+      "bossColReserve": 10556,
+      "remainingCol": 88813,
+      "ingredients": {
+        "meat": 85,
+        "herb": 37,
+        "rabbit": 2
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 465,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 830
+    },
+    {
+      "floor": 33,
+      "seed": 42,
+      "baseCol": 2849,
+      "incomeCol": 217215,
+      "initialOres": {
+        "lowOre": 215,
+        "midOre": 42,
+        "highOre": 12
+      },
+      "commonWeaponAndPlus5Col": 27918,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 19,
+        "elite": 14
+      },
+      "fusionCol": 45580,
+      "intelCol": 18518,
+      "potionCol": 12810,
+      "recoveryCol": 3561,
+      "bossColReserve": 11396,
+      "remainingCol": 97432,
+      "ingredients": {
+        "meat": 78,
+        "herb": 42,
+        "rabbit": 1
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 3,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 520,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 784
+    },
+    {
+      "floor": 33,
+      "seed": 2026,
+      "baseCol": 2849,
+      "incomeCol": 217239,
+      "initialOres": {
+        "lowOre": 202,
+        "midOre": 36,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 27918,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 22,
+        "elite": 15
+      },
+      "fusionCol": 45580,
+      "intelCol": 18518,
+      "potionCol": 12810,
+      "recoveryCol": 3561,
+      "bossColReserve": 11396,
+      "remainingCol": 97456,
+      "ingredients": {
+        "meat": 85,
+        "herb": 50,
+        "rabbit": 0
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 6,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 585,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 730
+    },
+    {
+      "floor": 34,
+      "seed": 42,
+      "baseCol": 3077,
+      "incomeCol": 230830,
+      "initialOres": {
+        "lowOre": 199,
+        "midOre": 40,
+        "highOre": 13
+      },
+      "commonWeaponAndPlus5Col": 30152,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 27,
+        "elite": 13
+      },
+      "fusionCol": 49228,
+      "intelCol": 20000,
+      "potionCol": 13830,
+      "recoveryCol": 3846,
+      "bossColReserve": 12308,
+      "remainingCol": 101466,
+      "ingredients": {
+        "meat": 85,
+        "herb": 56,
+        "rabbit": 0
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 1,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 565,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 746
+    },
+    {
+      "floor": 34,
+      "seed": 2026,
+      "baseCol": 3077,
+      "incomeCol": 237729,
+      "initialOres": {
+        "lowOre": 213,
+        "midOre": 47,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 30152,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 28,
+        "elite": 14
+      },
+      "fusionCol": 49228,
+      "intelCol": 20000,
+      "potionCol": 13830,
+      "recoveryCol": 3846,
+      "bossColReserve": 12308,
+      "remainingCol": 108365,
+      "ingredients": {
+        "meat": 75,
+        "herb": 43,
+        "rabbit": 0
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 2,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 610,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 709
+    },
+    {
+      "floor": 35,
+      "seed": 42,
+      "baseCol": 3325,
+      "incomeCol": 252074,
+      "initialOres": {
+        "lowOre": 239,
+        "midOre": 44,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 32584,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 33,
+        "elite": 12
+      },
+      "fusionCol": 53196,
+      "intelCol": 21612,
+      "potionCol": 14940,
+      "recoveryCol": 4156,
+      "bossColReserve": 13300,
+      "remainingCol": 112286,
+      "ingredients": {
+        "meat": 80,
+        "herb": 49,
+        "rabbit": 4
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 6,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 590,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 725
+    },
+    {
+      "floor": 35,
+      "seed": 2026,
+      "baseCol": 3325,
+      "incomeCol": 253153,
+      "initialOres": {
+        "lowOre": 225,
+        "midOre": 42,
+        "highOre": 14
+      },
+      "commonWeaponAndPlus5Col": 32584,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 12
+      },
+      "fusionCol": 53196,
+      "intelCol": 21612,
+      "potionCol": 14940,
+      "recoveryCol": 4156,
+      "bossColReserve": 13300,
+      "remainingCol": 113365,
+      "ingredients": {
+        "meat": 79,
+        "herb": 68,
+        "rabbit": 0
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 2,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 490,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 809
+    },
+    {
+      "floor": 36,
+      "seed": 42,
+      "baseCol": 3595,
+      "incomeCol": 272474,
+      "initialOres": {
+        "lowOre": 222,
+        "midOre": 45,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 35230,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 15
+      },
+      "fusionCol": 57516,
+      "intelCol": 23367,
+      "potionCol": 16170,
+      "recoveryCol": 4493,
+      "bossColReserve": 14380,
+      "remainingCol": 121318,
+      "ingredients": {
+        "meat": 79,
+        "herb": 41,
+        "rabbit": 2
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 2,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 595,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 721
+    },
+    {
+      "floor": 36,
+      "seed": 2026,
+      "baseCol": 3595,
+      "incomeCol": 273434,
+      "initialOres": {
+        "lowOre": 206,
+        "midOre": 34,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 35230,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 28,
+        "elite": 8
+      },
+      "fusionCol": 57516,
+      "intelCol": 23367,
+      "potionCol": 16170,
+      "recoveryCol": 4493,
+      "bossColReserve": 14380,
+      "remainingCol": 122278,
+      "ingredients": {
+        "meat": 87,
+        "herb": 48,
+        "rabbit": 0
+      },
+      "midMealsSupported": 43,
+      "rareAppearances": 2,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 400,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 884
+    },
+    {
+      "floor": 37,
+      "seed": 42,
+      "baseCol": 3888,
+      "incomeCol": 296234,
+      "initialOres": {
+        "lowOre": 205,
+        "midOre": 43,
+        "highOre": 14
+      },
+      "commonWeaponAndPlus5Col": 38101,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 21,
+        "elite": 12
+      },
+      "fusionCol": 62208,
+      "intelCol": 25272,
+      "potionCol": 17490,
+      "recoveryCol": 4860,
+      "bossColReserve": 15552,
+      "remainingCol": 132751,
+      "ingredients": {
+        "meat": 85,
+        "herb": 50,
+        "rabbit": 1
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 3,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 470,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 825
+    },
+    {
+      "floor": 37,
+      "seed": 2026,
+      "baseCol": 3888,
+      "incomeCol": 297696,
+      "initialOres": {
+        "lowOre": 219,
+        "midOre": 44,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 38101,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 25,
+        "elite": 12
+      },
+      "fusionCol": 62208,
+      "intelCol": 25272,
+      "potionCol": 17490,
+      "recoveryCol": 4860,
+      "bossColReserve": 15552,
+      "remainingCol": 134213,
+      "ingredients": {
+        "meat": 78,
+        "herb": 48,
+        "rabbit": 2
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 510,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 792
+    },
+    {
+      "floor": 38,
+      "seed": 42,
+      "baseCol": 4207,
+      "incomeCol": 323165,
+      "initialOres": {
+        "lowOre": 209,
+        "midOre": 47,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 41226,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 27,
+        "elite": 9
+      },
+      "fusionCol": 67308,
+      "intelCol": 27345,
+      "potionCol": 18930,
+      "recoveryCol": 5258,
+      "bossColReserve": 16828,
+      "remainingCol": 146270,
+      "ingredients": {
+        "meat": 82,
+        "herb": 48,
+        "rabbit": 0
+      },
+      "midMealsSupported": 41,
+      "rareAppearances": 3,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 425,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 863
+    },
+    {
+      "floor": 38,
+      "seed": 2026,
+      "baseCol": 4207,
+      "incomeCol": 316647,
+      "initialOres": {
+        "lowOre": 215,
+        "midOre": 46,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 41226,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 14
+      },
+      "fusionCol": 67308,
+      "intelCol": 27345,
+      "potionCol": 18930,
+      "recoveryCol": 5258,
+      "bossColReserve": 16828,
+      "remainingCol": 139752,
+      "ingredients": {
+        "meat": 80,
+        "herb": 30,
+        "rabbit": 1
+      },
+      "midMealsSupported": 30,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 560,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 750
+    },
+    {
+      "floor": 39,
+      "seed": 42,
+      "baseCol": 4555,
+      "incomeCol": 350744,
+      "initialOres": {
+        "lowOre": 212,
+        "midOre": 43,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 44638,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 21,
+        "elite": 11
+      },
+      "fusionCol": 72876,
+      "intelCol": 29607,
+      "potionCol": 20490,
+      "recoveryCol": 5693,
+      "bossColReserve": 18220,
+      "remainingCol": 159220,
+      "ingredients": {
+        "meat": 75,
+        "herb": 54,
+        "rabbit": 1
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 435,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 855
+    },
+    {
+      "floor": 39,
+      "seed": 2026,
+      "baseCol": 4555,
+      "incomeCol": 349822,
+      "initialOres": {
+        "lowOre": 217,
+        "midOre": 45,
+        "highOre": 11
+      },
+      "commonWeaponAndPlus5Col": 44638,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 11
+      },
+      "fusionCol": 72876,
+      "intelCol": 29607,
+      "potionCol": 20490,
+      "recoveryCol": 5693,
+      "bossColReserve": 18220,
+      "remainingCol": 158298,
+      "ingredients": {
+        "meat": 81,
+        "herb": 41,
+        "rabbit": 1
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 485,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 813
+    },
+    {
+      "floor": 40,
+      "seed": 42,
+      "baseCol": 4933,
+      "incomeCol": 374529,
+      "initialOres": {
+        "lowOre": 224,
+        "midOre": 39,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 48342,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 13
+      },
+      "fusionCol": 78924,
+      "intelCol": 32064,
+      "potionCol": 22170,
+      "recoveryCol": 6166,
+      "bossColReserve": 19732,
+      "remainingCol": 167131,
+      "ingredients": {
+        "meat": 69,
+        "herb": 43,
+        "rabbit": 3
+      },
+      "midMealsSupported": 34,
+      "rareAppearances": 5,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 525,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 780
+    },
+    {
+      "floor": 40,
+      "seed": 2026,
+      "baseCol": 4933,
+      "incomeCol": 376781,
+      "initialOres": {
+        "lowOre": 214,
+        "midOre": 34,
+        "highOre": 5
+      },
+      "commonWeaponAndPlus5Col": 48342,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 32,
+        "elite": 13
+      },
+      "fusionCol": 78924,
+      "intelCol": 32064,
+      "potionCol": 22170,
+      "recoveryCol": 6166,
+      "bossColReserve": 19732,
+      "remainingCol": 169383,
+      "ingredients": {
+        "meat": 91,
+        "herb": 56,
+        "rabbit": 2
+      },
+      "midMealsSupported": 45,
+      "rareAppearances": 5,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 615,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 705
+    },
+    {
+      "floor": 41,
+      "seed": 42,
+      "baseCol": 5346,
+      "incomeCol": 407867,
+      "initialOres": {
+        "lowOre": 220,
+        "midOre": 46,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 52390,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 25,
+        "elite": 11
+      },
+      "fusionCol": 85536,
+      "intelCol": 34749,
+      "potionCol": 24030,
+      "recoveryCol": 6682,
+      "bossColReserve": 21384,
+      "remainingCol": 183096,
+      "ingredients": {
+        "meat": 86,
+        "herb": 47,
+        "rabbit": 1
+      },
+      "midMealsSupported": 43,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 475,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 821
+    },
+    {
+      "floor": 41,
+      "seed": 2026,
+      "baseCol": 5346,
+      "incomeCol": 409941,
+      "initialOres": {
+        "lowOre": 183,
+        "midOre": 39,
+        "highOre": 6
+      },
+      "commonWeaponAndPlus5Col": 52390,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 11
+      },
+      "fusionCol": 85536,
+      "intelCol": 34749,
+      "potionCol": 24030,
+      "recoveryCol": 6682,
+      "bossColReserve": 21384,
+      "remainingCol": 185170,
+      "ingredients": {
+        "meat": 79,
+        "herb": 46,
+        "rabbit": 1
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 4,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 485,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 813
+    },
+    {
+      "floor": 42,
+      "seed": 42,
+      "baseCol": 5796,
+      "incomeCol": 437521,
+      "initialOres": {
+        "lowOre": 213,
+        "midOre": 43,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 56800,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 18,
+        "elite": 10
+      },
+      "fusionCol": 92736,
+      "intelCol": 37674,
+      "potionCol": 26070,
+      "recoveryCol": 7245,
+      "bossColReserve": 23184,
+      "remainingCol": 193812,
+      "ingredients": {
+        "meat": 82,
+        "herb": 45,
+        "rabbit": 2
+      },
+      "midMealsSupported": 41,
+      "rareAppearances": 6,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 370,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 909
+    },
+    {
+      "floor": 42,
+      "seed": 2026,
+      "baseCol": 5796,
+      "incomeCol": 440586,
+      "initialOres": {
+        "lowOre": 233,
+        "midOre": 49,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 56800,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 27,
+        "elite": 11
+      },
+      "fusionCol": 92736,
+      "intelCol": 37674,
+      "potionCol": 26070,
+      "recoveryCol": 7245,
+      "bossColReserve": 23184,
+      "remainingCol": 196877,
+      "ingredients": {
+        "meat": 84,
+        "herb": 42,
+        "rabbit": 1
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 1,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 495,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 805
+    },
+    {
+      "floor": 43,
+      "seed": 42,
+      "baseCol": 6287,
+      "incomeCol": 475114,
+      "initialOres": {
+        "lowOre": 209,
+        "midOre": 40,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 61610,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 24,
+        "elite": 10
+      },
+      "fusionCol": 100588,
+      "intelCol": 40865,
+      "potionCol": 28290,
+      "recoveryCol": 7858,
+      "bossColReserve": 25148,
+      "remainingCol": 210755,
+      "ingredients": {
+        "meat": 77,
+        "herb": 51,
+        "rabbit": 2
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 430,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 859
+    },
+    {
+      "floor": 43,
+      "seed": 2026,
+      "baseCol": 6287,
+      "incomeCol": 475818,
+      "initialOres": {
+        "lowOre": 201,
+        "midOre": 41,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 61610,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 30,
+        "elite": 11
+      },
+      "fusionCol": 100588,
+      "intelCol": 40865,
+      "potionCol": 28290,
+      "recoveryCol": 7858,
+      "bossColReserve": 25148,
+      "remainingCol": 211459,
+      "ingredients": {
+        "meat": 78,
+        "herb": 50,
+        "rabbit": 2
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 525,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 780
+    },
+    {
+      "floor": 44,
+      "seed": 42,
+      "baseCol": 6822,
+      "incomeCol": 518563,
+      "initialOres": {
+        "lowOre": 203,
+        "midOre": 44,
+        "highOre": 12
+      },
+      "commonWeaponAndPlus5Col": 66854,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 25,
+        "elite": 12
+      },
+      "fusionCol": 109152,
+      "intelCol": 44343,
+      "potionCol": 30690,
+      "recoveryCol": 8527,
+      "bossColReserve": 27288,
+      "remainingCol": 231709,
+      "ingredients": {
+        "meat": 81,
+        "herb": 57,
+        "rabbit": 2
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 5,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 510,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 792
+    },
+    {
+      "floor": 44,
+      "seed": 2026,
+      "baseCol": 6822,
+      "incomeCol": 517187,
+      "initialOres": {
+        "lowOre": 227,
+        "midOre": 39,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 66854,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 19,
+        "elite": 14
+      },
+      "fusionCol": 109152,
+      "intelCol": 44343,
+      "potionCol": 30690,
+      "recoveryCol": 8527,
+      "bossColReserve": 27288,
+      "remainingCol": 230333,
+      "ingredients": {
+        "meat": 80,
+        "herb": 56,
+        "rabbit": 3
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 5,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 520,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 784
+    },
+    {
+      "floor": 45,
+      "seed": 42,
+      "baseCol": 7407,
+      "incomeCol": 572258,
+      "initialOres": {
+        "lowOre": 205,
+        "midOre": 44,
+        "highOre": 11
+      },
+      "commonWeaponAndPlus5Col": 72586,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 10
+      },
+      "fusionCol": 118508,
+      "intelCol": 48145,
+      "potionCol": 33330,
+      "recoveryCol": 9258,
+      "bossColReserve": 29628,
+      "remainingCol": 260803,
+      "ingredients": {
+        "meat": 75,
+        "herb": 45,
+        "rabbit": 2
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 420,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 867
+    },
+    {
+      "floor": 45,
+      "seed": 2026,
+      "baseCol": 7407,
+      "incomeCol": 560201,
+      "initialOres": {
+        "lowOre": 197,
+        "midOre": 50,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 72586,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 30,
+        "elite": 13
+      },
+      "fusionCol": 118508,
+      "intelCol": 48145,
+      "potionCol": 33330,
+      "recoveryCol": 9258,
+      "bossColReserve": 29628,
+      "remainingCol": 248746,
+      "ingredients": {
+        "meat": 79,
+        "herb": 52,
+        "rabbit": 0
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 1,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 595,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 721
+    },
+    {
+      "floor": 46,
+      "seed": 42,
+      "baseCol": 8045,
+      "incomeCol": 616026,
+      "initialOres": {
+        "lowOre": 228,
+        "midOre": 43,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 78840,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 22,
+        "elite": 15
+      },
+      "fusionCol": 128716,
+      "intelCol": 52292,
+      "potionCol": 36180,
+      "recoveryCol": 10056,
+      "bossColReserve": 32180,
+      "remainingCol": 277762,
+      "ingredients": {
+        "meat": 90,
+        "herb": 43,
+        "rabbit": 4
+      },
+      "midMealsSupported": 43,
+      "rareAppearances": 6,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 585,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 730
+    },
+    {
+      "floor": 46,
+      "seed": 2026,
+      "baseCol": 8045,
+      "incomeCol": 622743,
+      "initialOres": {
+        "lowOre": 226,
+        "midOre": 45,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 78840,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 16,
+        "elite": 13
+      },
+      "fusionCol": 128716,
+      "intelCol": 52292,
+      "potionCol": 36180,
+      "recoveryCol": 10056,
+      "bossColReserve": 32180,
+      "remainingCol": 284479,
+      "ingredients": {
+        "meat": 69,
+        "herb": 56,
+        "rabbit": 0
+      },
+      "midMealsSupported": 34,
+      "rareAppearances": 0,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 455,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 838
+    },
+    {
+      "floor": 47,
+      "seed": 42,
+      "baseCol": 8742,
+      "incomeCol": 678743,
+      "initialOres": {
+        "lowOre": 215,
+        "midOre": 44,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 85670,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 28,
+        "elite": 10
+      },
+      "fusionCol": 139872,
+      "intelCol": 56823,
+      "potionCol": 39330,
+      "recoveryCol": 10927,
+      "bossColReserve": 34968,
+      "remainingCol": 311153,
+      "ingredients": {
+        "meat": 92,
+        "herb": 49,
+        "rabbit": 0
+      },
+      "midMealsSupported": 46,
+      "rareAppearances": 0,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 470,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 825
+    },
+    {
+      "floor": 47,
+      "seed": 2026,
+      "baseCol": 8742,
+      "incomeCol": 662074,
+      "initialOres": {
+        "lowOre": 213,
+        "midOre": 40,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 85670,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 15
+      },
+      "fusionCol": 139872,
+      "intelCol": 56823,
+      "potionCol": 39330,
+      "recoveryCol": 10927,
+      "bossColReserve": 34968,
+      "remainingCol": 294484,
+      "ingredients": {
+        "meat": 75,
+        "herb": 41,
+        "rabbit": 1
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 3,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 595,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 721
+    },
+    {
+      "floor": 48,
+      "seed": 42,
+      "baseCol": 9503,
+      "incomeCol": 719991,
+      "initialOres": {
+        "lowOre": 238,
+        "midOre": 54,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 93128,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 14
+      },
+      "fusionCol": 152044,
+      "intelCol": 61769,
+      "potionCol": 42750,
+      "recoveryCol": 11878,
+      "bossColReserve": 38012,
+      "remainingCol": 320410,
+      "ingredients": {
+        "meat": 88,
+        "herb": 52,
+        "rabbit": 1
+      },
+      "midMealsSupported": 44,
+      "rareAppearances": 6,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 560,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 750
+    },
+    {
+      "floor": 48,
+      "seed": 2026,
+      "baseCol": 9503,
+      "incomeCol": 717904,
+      "initialOres": {
+        "lowOre": 214,
+        "midOre": 40,
+        "highOre": 13
+      },
+      "commonWeaponAndPlus5Col": 93128,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 22,
+        "elite": 11
+      },
+      "fusionCol": 152044,
+      "intelCol": 61769,
+      "potionCol": 42750,
+      "recoveryCol": 11878,
+      "bossColReserve": 38012,
+      "remainingCol": 318323,
+      "ingredients": {
+        "meat": 76,
+        "herb": 50,
+        "rabbit": 2
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 445,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 846
+    },
+    {
+      "floor": 49,
+      "seed": 42,
+      "baseCol": 10335,
+      "incomeCol": 778981,
+      "initialOres": {
+        "lowOre": 221,
+        "midOre": 54,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 101281,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 25,
+        "elite": 14
+      },
+      "fusionCol": 165356,
+      "intelCol": 67177,
+      "potionCol": 46500,
+      "recoveryCol": 12918,
+      "bossColReserve": 41340,
+      "remainingCol": 344409,
+      "ingredients": {
+        "meat": 72,
+        "herb": 43,
+        "rabbit": 2
+      },
+      "midMealsSupported": 36,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 580,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 734
+    },
+    {
+      "floor": 49,
+      "seed": 2026,
+      "baseCol": 10335,
+      "incomeCol": 779300,
+      "initialOres": {
+        "lowOre": 201,
+        "midOre": 48,
+        "highOre": 11
+      },
+      "commonWeaponAndPlus5Col": 101281,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 17,
+        "elite": 13
+      },
+      "fusionCol": 165356,
+      "intelCol": 67177,
+      "potionCol": 46500,
+      "recoveryCol": 12918,
+      "bossColReserve": 41340,
+      "remainingCol": 344728,
+      "ingredients": {
+        "meat": 84,
+        "herb": 56,
+        "rabbit": 3
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 3,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 465,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 830
+    },
+    {
+      "floor": 50,
+      "seed": 42,
+      "baseCol": 11244,
+      "incomeCol": 863209,
+      "initialOres": {
+        "lowOre": 211,
+        "midOre": 41,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 110189,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 21,
+        "elite": 11
+      },
+      "fusionCol": 179904,
+      "intelCol": 73086,
+      "potionCol": 50580,
+      "recoveryCol": 14055,
+      "bossColReserve": 44976,
+      "remainingCol": 390419,
+      "ingredients": {
+        "meat": 95,
+        "herb": 55,
+        "rabbit": 4
+      },
+      "midMealsSupported": 47,
+      "rareAppearances": 9,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 435,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 855
+    },
+    {
+      "floor": 50,
+      "seed": 2026,
+      "baseCol": 11244,
+      "incomeCol": 846146,
+      "initialOres": {
+        "lowOre": 215,
+        "midOre": 57,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 110189,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 19,
+        "elite": 11
+      },
+      "fusionCol": 179904,
+      "intelCol": 73086,
+      "potionCol": 50580,
+      "recoveryCol": 14055,
+      "bossColReserve": 44976,
+      "remainingCol": 373356,
+      "ingredients": {
+        "meat": 78,
+        "herb": 53,
+        "rabbit": 3
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 6,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 415,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 871
+    },
+    {
+      "floor": 51,
+      "seed": 42,
+      "baseCol": 12237,
+      "incomeCol": 927199,
+      "initialOres": {
+        "lowOre": 226,
+        "midOre": 46,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 119920,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 18,
+        "elite": 14
+      },
+      "fusionCol": 195788,
+      "intelCol": 79540,
+      "potionCol": 55050,
+      "recoveryCol": 15296,
+      "bossColReserve": 48948,
+      "remainingCol": 412657,
+      "ingredients": {
+        "meat": 80,
+        "herb": 49,
+        "rabbit": 3
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 6,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 510,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 792
+    },
+    {
+      "floor": 51,
+      "seed": 2026,
+      "baseCol": 12237,
+      "incomeCol": 922722,
+      "initialOres": {
+        "lowOre": 211,
+        "midOre": 58,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 119920,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 31,
+        "elite": 12
+      },
+      "fusionCol": 195788,
+      "intelCol": 79540,
+      "potionCol": 55050,
+      "recoveryCol": 15296,
+      "bossColReserve": 48948,
+      "remainingCol": 408180,
+      "ingredients": {
+        "meat": 86,
+        "herb": 51,
+        "rabbit": 2
+      },
+      "midMealsSupported": 43,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 570,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 742
+    },
+    {
+      "floor": 52,
+      "seed": 42,
+      "baseCol": 13322,
+      "incomeCol": 1005306,
+      "initialOres": {
+        "lowOre": 221,
+        "midOre": 48,
+        "highOre": 16
+      },
+      "commonWeaponAndPlus5Col": 130554,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 20,
+        "elite": 15
+      },
+      "fusionCol": 213152,
+      "intelCol": 86593,
+      "potionCol": 59940,
+      "recoveryCol": 16652,
+      "bossColReserve": 53288,
+      "remainingCol": 445127,
+      "ingredients": {
+        "meat": 84,
+        "herb": 49,
+        "rabbit": 1
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 565,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 746
+    },
+    {
+      "floor": 52,
+      "seed": 2026,
+      "baseCol": 13322,
+      "incomeCol": 1031209,
+      "initialOres": {
+        "lowOre": 233,
+        "midOre": 49,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 130554,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 28,
+        "elite": 19
+      },
+      "fusionCol": 213152,
+      "intelCol": 86593,
+      "potionCol": 59940,
+      "recoveryCol": 16652,
+      "bossColReserve": 53288,
+      "remainingCol": 471030,
+      "ingredients": {
+        "meat": 79,
+        "herb": 46,
+        "rabbit": 5
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 6,
+      "rareKills": 5,
+      "premiumMealsSupported": 5,
+      "usableDust": 785,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 563
+    },
+    {
+      "floor": 53,
+      "seed": 42,
+      "baseCol": 14509,
+      "incomeCol": 1115484,
+      "initialOres": {
+        "lowOre": 232,
+        "midOre": 51,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 142186,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 17,
+        "elite": 7
+      },
+      "fusionCol": 232140,
+      "intelCol": 94308,
+      "potionCol": 65280,
+      "recoveryCol": 18136,
+      "bossColReserve": 58036,
+      "remainingCol": 505398,
+      "ingredients": {
+        "meat": 80,
+        "herb": 47,
+        "rabbit": 0
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 3,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 255,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 1005
+    },
+    {
+      "floor": 53,
+      "seed": 2026,
+      "baseCol": 14509,
+      "incomeCol": 1101935,
+      "initialOres": {
+        "lowOre": 204,
+        "midOre": 43,
+        "highOre": 14
+      },
+      "commonWeaponAndPlus5Col": 142186,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 25,
+        "elite": 15
+      },
+      "fusionCol": 232140,
+      "intelCol": 94308,
+      "potionCol": 65280,
+      "recoveryCol": 18136,
+      "bossColReserve": 58036,
+      "remainingCol": 491849,
+      "ingredients": {
+        "meat": 75,
+        "herb": 53,
+        "rabbit": 3
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 3,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 615,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 705
+    },
+    {
+      "floor": 54,
+      "seed": 42,
+      "baseCol": 15807,
+      "incomeCol": 1212434,
+      "initialOres": {
+        "lowOre": 236,
+        "midOre": 46,
+        "highOre": 12
+      },
+      "commonWeaponAndPlus5Col": 154906,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 22,
+        "elite": 13
+      },
+      "fusionCol": 252908,
+      "intelCol": 102745,
+      "potionCol": 71130,
+      "recoveryCol": 19758,
+      "bossColReserve": 63228,
+      "remainingCol": 547759,
+      "ingredients": {
+        "meat": 79,
+        "herb": 37,
+        "rabbit": 4
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 11,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 515,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 788
+    },
+    {
+      "floor": 54,
+      "seed": 2026,
+      "baseCol": 15807,
+      "incomeCol": 1215873,
+      "initialOres": {
+        "lowOre": 209,
+        "midOre": 43,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 154906,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 29,
+        "elite": 12
+      },
+      "fusionCol": 252908,
+      "intelCol": 102745,
+      "potionCol": 71130,
+      "recoveryCol": 19758,
+      "bossColReserve": 63228,
+      "remainingCol": 551198,
+      "ingredients": {
+        "meat": 76,
+        "herb": 49,
+        "rabbit": 2
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 3,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 550,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 759
+    },
+    {
+      "floor": 55,
+      "seed": 42,
+      "baseCol": 17226,
+      "incomeCol": 1316939,
+      "initialOres": {
+        "lowOre": 205,
+        "midOre": 42,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 168814,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 13
+      },
+      "fusionCol": 275616,
+      "intelCol": 111969,
+      "potionCol": 77490,
+      "recoveryCol": 21532,
+      "bossColReserve": 68904,
+      "remainingCol": 592614,
+      "ingredients": {
+        "meat": 65,
+        "herb": 48,
+        "rabbit": 4
+      },
+      "midMealsSupported": 32,
+      "rareAppearances": 5,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 555,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 755
+    },
+    {
+      "floor": 55,
+      "seed": 2026,
+      "baseCol": 17226,
+      "incomeCol": 1312714,
+      "initialOres": {
+        "lowOre": 222,
+        "midOre": 39,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 168814,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 12
+      },
+      "fusionCol": 275616,
+      "intelCol": 111969,
+      "potionCol": 77490,
+      "recoveryCol": 21532,
+      "bossColReserve": 68904,
+      "remainingCol": 588389,
+      "ingredients": {
+        "meat": 91,
+        "herb": 51,
+        "rabbit": 3
+      },
+      "midMealsSupported": 45,
+      "rareAppearances": 6,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 490,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 809
+    },
+    {
+      "floor": 56,
+      "seed": 42,
+      "baseCol": 18778,
+      "incomeCol": 1432880,
+      "initialOres": {
+        "lowOre": 212,
+        "midOre": 52,
+        "highOre": 15
+      },
+      "commonWeaponAndPlus5Col": 184023,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 21,
+        "elite": 12
+      },
+      "fusionCol": 300448,
+      "intelCol": 122057,
+      "potionCol": 84480,
+      "recoveryCol": 23472,
+      "bossColReserve": 75112,
+      "remainingCol": 643288,
+      "ingredients": {
+        "meat": 82,
+        "herb": 49,
+        "rabbit": 2
+      },
+      "midMealsSupported": 41,
+      "rareAppearances": 3,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 470,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 825
+    },
+    {
+      "floor": 56,
+      "seed": 2026,
+      "baseCol": 18778,
+      "incomeCol": 1416859,
+      "initialOres": {
+        "lowOre": 218,
+        "midOre": 51,
+        "highOre": 6
+      },
+      "commonWeaponAndPlus5Col": 184023,
+      "fusionAvailable": false,
+      "ordinarySoulCounts": {
+        "common": 13,
+        "elite": 12
+      },
+      "fusionCol": 0,
+      "intelCol": 122057,
+      "potionCol": 84480,
+      "recoveryCol": 23472,
+      "bossColReserve": 75112,
+      "remainingCol": 927715,
+      "ingredients": {
+        "meat": 90,
+        "herb": 54,
+        "rabbit": 3
+      },
+      "midMealsSupported": 45,
+      "rareAppearances": 4,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 550,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 759
+    },
+    {
+      "floor": 57,
+      "seed": 42,
+      "baseCol": 20476,
+      "incomeCol": 1561457,
+      "initialOres": {
+        "lowOre": 206,
+        "midOre": 41,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 200664,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 28,
+        "elite": 13
+      },
+      "fusionCol": 327616,
+      "intelCol": 133094,
+      "potionCol": 92130,
+      "recoveryCol": 25595,
+      "bossColReserve": 81904,
+      "remainingCol": 700454,
+      "ingredients": {
+        "meat": 81,
+        "herb": 58,
+        "rabbit": 1
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 3,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 575,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 738
+    },
+    {
+      "floor": 57,
+      "seed": 2026,
+      "baseCol": 20476,
+      "incomeCol": 1575017,
+      "initialOres": {
+        "lowOre": 216,
+        "midOre": 40,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 200664,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 21,
+        "elite": 10
+      },
+      "fusionCol": 327616,
+      "intelCol": 133094,
+      "potionCol": 92130,
+      "recoveryCol": 25595,
+      "bossColReserve": 81904,
+      "remainingCol": 714014,
+      "ingredients": {
+        "meat": 88,
+        "herb": 47,
+        "rabbit": 3
+      },
+      "midMealsSupported": 44,
+      "rareAppearances": 7,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 400,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 884
+    },
+    {
+      "floor": 58,
+      "seed": 42,
+      "baseCol": 22333,
+      "incomeCol": 1711071,
+      "initialOres": {
+        "lowOre": 214,
+        "midOre": 42,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 218862,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 22,
+        "elite": 13
+      },
+      "fusionCol": 357324,
+      "intelCol": 145164,
+      "potionCol": 100470,
+      "recoveryCol": 27916,
+      "bossColReserve": 89332,
+      "remainingCol": 772003,
+      "ingredients": {
+        "meat": 70,
+        "herb": 61,
+        "rabbit": 3
+      },
+      "midMealsSupported": 35,
+      "rareAppearances": 5,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 515,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 788
+    },
+    {
+      "floor": 58,
+      "seed": 2026,
+      "baseCol": 22333,
+      "incomeCol": 1683951,
+      "initialOres": {
+        "lowOre": 209,
+        "midOre": 51,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 218862,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 14
+      },
+      "fusionCol": 357324,
+      "intelCol": 145164,
+      "potionCol": 100470,
+      "recoveryCol": 27916,
+      "bossColReserve": 89332,
+      "remainingCol": 744883,
+      "ingredients": {
+        "meat": 78,
+        "herb": 59,
+        "rabbit": 2
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 560,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 750
+    },
+    {
+      "floor": 59,
+      "seed": 42,
+      "baseCol": 24364,
+      "incomeCol": 1852207,
+      "initialOres": {
+        "lowOre": 242,
+        "midOre": 49,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 238765,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 18,
+        "elite": 13
+      },
+      "fusionCol": 389824,
+      "intelCol": 158366,
+      "potionCol": 109620,
+      "recoveryCol": 30455,
+      "bossColReserve": 97456,
+      "remainingCol": 827721,
+      "ingredients": {
+        "meat": 73,
+        "herb": 54,
+        "rabbit": 1
+      },
+      "midMealsSupported": 36,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 475,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 821
+    },
+    {
+      "floor": 59,
+      "seed": 2026,
+      "baseCol": 24364,
+      "incomeCol": 1869305,
+      "initialOres": {
+        "lowOre": 224,
+        "midOre": 48,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 238765,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 13
+      },
+      "fusionCol": 389824,
+      "intelCol": 158366,
+      "potionCol": 109620,
+      "recoveryCol": 30455,
+      "bossColReserve": 97456,
+      "remainingCol": 844819,
+      "ingredients": {
+        "meat": 88,
+        "herb": 50,
+        "rabbit": 1
+      },
+      "midMealsSupported": 44,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 525,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 780
+    },
+    {
+      "floor": 60,
+      "seed": 42,
+      "baseCol": 26587,
+      "incomeCol": 2011405,
+      "initialOres": {
+        "lowOre": 215,
+        "midOre": 48,
+        "highOre": 11
+      },
+      "commonWeaponAndPlus5Col": 260550,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 14
+      },
+      "fusionCol": 425388,
+      "intelCol": 172815,
+      "potionCol": 119640,
+      "recoveryCol": 33233,
+      "bossColReserve": 106348,
+      "remainingCol": 893431,
+      "ingredients": {
+        "meat": 83,
+        "herb": 52,
+        "rabbit": 1
+      },
+      "midMealsSupported": 41,
+      "rareAppearances": 3,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 560,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 750
+    },
+    {
+      "floor": 60,
+      "seed": 2026,
+      "baseCol": 26587,
+      "incomeCol": 2041965,
+      "initialOres": {
+        "lowOre": 206,
+        "midOre": 49,
+        "highOre": 6
+      },
+      "commonWeaponAndPlus5Col": 260550,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 11
+      },
+      "fusionCol": 425388,
+      "intelCol": 172815,
+      "potionCol": 119640,
+      "recoveryCol": 33233,
+      "bossColReserve": 106348,
+      "remainingCol": 923991,
+      "ingredients": {
+        "meat": 85,
+        "herb": 48,
+        "rabbit": 1
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 485,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 813
+    },
+    {
+      "floor": 61,
+      "seed": 42,
+      "baseCol": 29018,
+      "incomeCol": 2232003,
+      "initialOres": {
+        "lowOre": 211,
+        "midOre": 53,
+        "highOre": 12
+      },
+      "commonWeaponAndPlus5Col": 284375,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 12
+      },
+      "fusionCol": 464288,
+      "intelCol": 188617,
+      "potionCol": 130560,
+      "recoveryCol": 36272,
+      "bossColReserve": 116072,
+      "remainingCol": 1011819,
+      "ingredients": {
+        "meat": 76,
+        "herb": 52,
+        "rabbit": 4
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 7,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 520,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 784
+    },
+    {
+      "floor": 61,
+      "seed": 2026,
+      "baseCol": 29018,
+      "incomeCol": 2212261,
+      "initialOres": {
+        "lowOre": 209,
+        "midOre": 51,
+        "highOre": 6
+      },
+      "commonWeaponAndPlus5Col": 284375,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 10
+      },
+      "fusionCol": 464288,
+      "intelCol": 188617,
+      "potionCol": 130560,
+      "recoveryCol": 36272,
+      "bossColReserve": 116072,
+      "remainingCol": 992077,
+      "ingredients": {
+        "meat": 85,
+        "herb": 44,
+        "rabbit": 5
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 10,
+      "rareKills": 5,
+      "premiumMealsSupported": 5,
+      "usableDust": 450,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 842
+    },
+    {
+      "floor": 62,
+      "seed": 42,
+      "baseCol": 31679,
+      "incomeCol": 2420506,
+      "initialOres": {
+        "lowOre": 195,
+        "midOre": 49,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 310452,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 30,
+        "elite": 12
+      },
+      "fusionCol": 506860,
+      "intelCol": 205913,
+      "potionCol": 142530,
+      "recoveryCol": 39598,
+      "bossColReserve": 126716,
+      "remainingCol": 1088437,
+      "ingredients": {
+        "meat": 75,
+        "herb": 50,
+        "rabbit": 2
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 560,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 750
+    },
+    {
+      "floor": 62,
+      "seed": 2026,
+      "baseCol": 31679,
+      "incomeCol": 2409208,
+      "initialOres": {
+        "lowOre": 222,
+        "midOre": 42,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 310452,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 24,
+        "elite": 9
+      },
+      "fusionCol": 506860,
+      "intelCol": 205913,
+      "potionCol": 142530,
+      "recoveryCol": 39598,
+      "bossColReserve": 126716,
+      "remainingCol": 1077139,
+      "ingredients": {
+        "meat": 90,
+        "herb": 57,
+        "rabbit": 1
+      },
+      "midMealsSupported": 45,
+      "rareAppearances": 4,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 395,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 888
+    },
+    {
+      "floor": 63,
+      "seed": 42,
+      "baseCol": 34591,
+      "incomeCol": 2647870,
+      "initialOres": {
+        "lowOre": 250,
+        "midOre": 49,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 338990,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 19,
+        "elite": 13
+      },
+      "fusionCol": 553452,
+      "intelCol": 224841,
+      "potionCol": 155640,
+      "recoveryCol": 43238,
+      "bossColReserve": 138364,
+      "remainingCol": 1193345,
+      "ingredients": {
+        "meat": 88,
+        "herb": 59,
+        "rabbit": 1
+      },
+      "midMealsSupported": 44,
+      "rareAppearances": 5,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 485,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 813
+    },
+    {
+      "floor": 63,
+      "seed": 2026,
+      "baseCol": 34591,
+      "incomeCol": 2624017,
+      "initialOres": {
+        "lowOre": 208,
+        "midOre": 52,
+        "highOre": 17
+      },
+      "commonWeaponAndPlus5Col": 338990,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 32,
+        "elite": 10
+      },
+      "fusionCol": 553452,
+      "intelCol": 224841,
+      "potionCol": 155640,
+      "recoveryCol": 43238,
+      "bossColReserve": 138364,
+      "remainingCol": 1169492,
+      "ingredients": {
+        "meat": 86,
+        "herb": 47,
+        "rabbit": 6
+      },
+      "midMealsSupported": 43,
+      "rareAppearances": 8,
+      "rareKills": 6,
+      "premiumMealsSupported": 6,
+      "usableDust": 510,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 792
+    },
+    {
+      "floor": 64,
+      "seed": 42,
+      "baseCol": 37778,
+      "incomeCol": 2888503,
+      "initialOres": {
+        "lowOre": 202,
+        "midOre": 54,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 370223,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 33,
+        "elite": 12
+      },
+      "fusionCol": 604448,
+      "intelCol": 245557,
+      "potionCol": 169980,
+      "recoveryCol": 47222,
+      "bossColReserve": 151112,
+      "remainingCol": 1299961,
+      "ingredients": {
+        "meat": 77,
+        "herb": 48,
+        "rabbit": 1
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 4,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 590,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 725
+    },
+    {
+      "floor": 64,
+      "seed": 2026,
+      "baseCol": 37778,
+      "incomeCol": 2875957,
+      "initialOres": {
+        "lowOre": 215,
+        "midOre": 43,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 370223,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 19,
+        "elite": 16
+      },
+      "fusionCol": 604448,
+      "intelCol": 245557,
+      "potionCol": 169980,
+      "recoveryCol": 47222,
+      "bossColReserve": 151112,
+      "remainingCol": 1287415,
+      "ingredients": {
+        "meat": 74,
+        "herb": 42,
+        "rabbit": 3
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 3,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 590,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 725
+    },
+    {
+      "floor": 65,
+      "seed": 42,
+      "baseCol": 41265,
+      "incomeCol": 3103259,
+      "initialOres": {
+        "lowOre": 232,
+        "midOre": 38,
+        "highOre": 12
+      },
+      "commonWeaponAndPlus5Col": 404395,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 30,
+        "elite": 6
+      },
+      "fusionCol": 660236,
+      "intelCol": 268222,
+      "potionCol": 185670,
+      "recoveryCol": 51581,
+      "bossColReserve": 165060,
+      "remainingCol": 1368095,
+      "ingredients": {
+        "meat": 89,
+        "herb": 58,
+        "rabbit": 4
+      },
+      "midMealsSupported": 44,
+      "rareAppearances": 5,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 350,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 925
+    },
+    {
+      "floor": 65,
+      "seed": 2026,
+      "baseCol": 41265,
+      "incomeCol": 3157597,
+      "initialOres": {
+        "lowOre": 217,
+        "midOre": 44,
+        "highOre": 11
+      },
+      "commonWeaponAndPlus5Col": 404395,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 22,
+        "elite": 11
+      },
+      "fusionCol": 660236,
+      "intelCol": 268222,
+      "potionCol": 185670,
+      "recoveryCol": 51581,
+      "bossColReserve": 165060,
+      "remainingCol": 1422433,
+      "ingredients": {
+        "meat": 74,
+        "herb": 60,
+        "rabbit": 3
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 4,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 445,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 846
+    },
+    {
+      "floor": 66,
+      "seed": 42,
+      "baseCol": 45082,
+      "incomeCol": 3434634,
+      "initialOres": {
+        "lowOre": 198,
+        "midOre": 31,
+        "highOre": 11
+      },
+      "commonWeaponAndPlus5Col": 441802,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 25,
+        "elite": 10
+      },
+      "fusionCol": 721312,
+      "intelCol": 293033,
+      "potionCol": 202860,
+      "recoveryCol": 56352,
+      "bossColReserve": 180328,
+      "remainingCol": 1538947,
+      "ingredients": {
+        "meat": 109,
+        "herb": 49,
+        "rabbit": 1
+      },
+      "midMealsSupported": 49,
+      "rareAppearances": 3,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 440,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 850
+    },
+    {
+      "floor": 66,
+      "seed": 2026,
+      "baseCol": 45082,
+      "incomeCol": 3430954,
+      "initialOres": {
+        "lowOre": 220,
+        "midOre": 45,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 441802,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 24,
+        "elite": 10
+      },
+      "fusionCol": 721312,
+      "intelCol": 293033,
+      "potionCol": 202860,
+      "recoveryCol": 56352,
+      "bossColReserve": 180328,
+      "remainingCol": 1535267,
+      "ingredients": {
+        "meat": 74,
+        "herb": 43,
+        "rabbit": 1
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 1,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 430,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 859
+    },
+    {
+      "floor": 67,
+      "seed": 42,
+      "baseCol": 49259,
+      "incomeCol": 3765048,
+      "initialOres": {
+        "lowOre": 217,
+        "midOre": 39,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 482736,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 19,
+        "elite": 15
+      },
+      "fusionCol": 788140,
+      "intelCol": 320183,
+      "potionCol": 221640,
+      "recoveryCol": 61573,
+      "bossColReserve": 197036,
+      "remainingCol": 1693740,
+      "ingredients": {
+        "meat": 93,
+        "herb": 44,
+        "rabbit": 1
+      },
+      "midMealsSupported": 44,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 555,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 755
+    },
+    {
+      "floor": 67,
+      "seed": 2026,
+      "baseCol": 49259,
+      "incomeCol": 3779474,
+      "initialOres": {
+        "lowOre": 233,
+        "midOre": 45,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 482736,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 21,
+        "elite": 10
+      },
+      "fusionCol": 788140,
+      "intelCol": 320183,
+      "potionCol": 221640,
+      "recoveryCol": 61573,
+      "bossColReserve": 197036,
+      "remainingCol": 1708166,
+      "ingredients": {
+        "meat": 73,
+        "herb": 51,
+        "rabbit": 2
+      },
+      "midMealsSupported": 36,
+      "rareAppearances": 3,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 400,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 884
+    },
+    {
+      "floor": 68,
+      "seed": 42,
+      "baseCol": 53831,
+      "incomeCol": 4149048,
+      "initialOres": {
+        "lowOre": 204,
+        "midOre": 45,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 527542,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 11
+      },
+      "fusionCol": 861292,
+      "intelCol": 349901,
+      "potionCol": 242220,
+      "recoveryCol": 67288,
+      "bossColReserve": 215324,
+      "remainingCol": 1885481,
+      "ingredients": {
+        "meat": 77,
+        "herb": 54,
+        "rabbit": 0
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 6,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 455,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 838
+    },
+    {
+      "floor": 68,
+      "seed": 2026,
+      "baseCol": 53831,
+      "incomeCol": 4119488,
+      "initialOres": {
+        "lowOre": 204,
+        "midOre": 43,
+        "highOre": 6
+      },
+      "commonWeaponAndPlus5Col": 527542,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 31,
+        "elite": 11
+      },
+      "fusionCol": 861292,
+      "intelCol": 349901,
+      "potionCol": 242220,
+      "recoveryCol": 67288,
+      "bossColReserve": 215324,
+      "remainingCol": 1855921,
+      "ingredients": {
+        "meat": 80,
+        "herb": 50,
+        "rabbit": 1
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 535,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 771
+    },
+    {
+      "floor": 69,
+      "seed": 42,
+      "baseCol": 58836,
+      "incomeCol": 4490324,
+      "initialOres": {
+        "lowOre": 225,
+        "midOre": 52,
+        "highOre": 12
+      },
+      "commonWeaponAndPlus5Col": 576592,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 27,
+        "elite": 12
+      },
+      "fusionCol": 941376,
+      "intelCol": 382434,
+      "potionCol": 264750,
+      "recoveryCol": 73545,
+      "bossColReserve": 235344,
+      "remainingCol": 2016283,
+      "ingredients": {
+        "meat": 85,
+        "herb": 49,
+        "rabbit": 1
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 4,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 530,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 775
+    },
+    {
+      "floor": 69,
+      "seed": 2026,
+      "baseCol": 58836,
+      "incomeCol": 4524088,
+      "initialOres": {
+        "lowOre": 208,
+        "midOre": 46,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 576592,
+      "fusionAvailable": false,
+      "ordinarySoulCounts": {
+        "common": 15,
+        "elite": 10
+      },
+      "fusionCol": 0,
+      "intelCol": 382434,
+      "potionCol": 264750,
+      "recoveryCol": 73545,
+      "bossColReserve": 235344,
+      "remainingCol": 2991423,
+      "ingredients": {
+        "meat": 84,
+        "herb": 56,
+        "rabbit": 3
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 4,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 500,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 800
+    },
+    {
+      "floor": 70,
+      "seed": 42,
+      "baseCol": 64315,
+      "incomeCol": 4981514,
+      "initialOres": {
+        "lowOre": 239,
+        "midOre": 40,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 630286,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 28,
+        "elite": 14
+      },
+      "fusionCol": 1029036,
+      "intelCol": 418047,
+      "potionCol": 289410,
+      "recoveryCol": 80393,
+      "bossColReserve": 257260,
+      "remainingCol": 2277082,
+      "ingredients": {
+        "meat": 77,
+        "herb": 49,
+        "rabbit": 5
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 5,
+      "rareKills": 5,
+      "premiumMealsSupported": 5,
+      "usableDust": 610,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 709
+    },
+    {
+      "floor": 70,
+      "seed": 2026,
+      "baseCol": 64315,
+      "incomeCol": 4921991,
+      "initialOres": {
+        "lowOre": 214,
+        "midOre": 38,
+        "highOre": 6
+      },
+      "commonWeaponAndPlus5Col": 630286,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 22,
+        "elite": 13
+      },
+      "fusionCol": 1029036,
+      "intelCol": 418047,
+      "potionCol": 289410,
+      "recoveryCol": 80393,
+      "bossColReserve": 257260,
+      "remainingCol": 2217559,
+      "ingredients": {
+        "meat": 94,
+        "herb": 54,
+        "rabbit": 1
+      },
+      "midMealsSupported": 47,
+      "rareAppearances": 5,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 515,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 788
+    },
+    {
+      "floor": 71,
+      "seed": 42,
+      "baseCol": 70312,
+      "incomeCol": 5275403,
+      "initialOres": {
+        "lowOre": 212,
+        "midOre": 46,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 689056,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 10
+      },
+      "fusionCol": 1124992,
+      "intelCol": 457028,
+      "potionCol": 316380,
+      "recoveryCol": 87890,
+      "bossColReserve": 281248,
+      "remainingCol": 2318809,
+      "ingredients": {
+        "meat": 86,
+        "herb": 52,
+        "rabbit": 1
+      },
+      "midMealsSupported": 43,
+      "rareAppearances": 5,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 420,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 867
+    },
+    {
+      "floor": 71,
+      "seed": 2026,
+      "baseCol": 70312,
+      "incomeCol": 5316128,
+      "initialOres": {
+        "lowOre": 224,
+        "midOre": 42,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 689056,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 20,
+        "elite": 13
+      },
+      "fusionCol": 1124992,
+      "intelCol": 457028,
+      "potionCol": 316380,
+      "recoveryCol": 87890,
+      "bossColReserve": 281248,
+      "remainingCol": 2359534,
+      "ingredients": {
+        "meat": 78,
+        "herb": 54,
+        "rabbit": 1
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 495,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 805
+    },
+    {
+      "floor": 72,
+      "seed": 42,
+      "baseCol": 76876,
+      "incomeCol": 6009571,
+      "initialOres": {
+        "lowOre": 219,
+        "midOre": 45,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 753384,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 30,
+        "elite": 10
+      },
+      "fusionCol": 1230016,
+      "intelCol": 499694,
+      "potionCol": 345930,
+      "recoveryCol": 96095,
+      "bossColReserve": 307504,
+      "remainingCol": 2776948,
+      "ingredients": {
+        "meat": 77,
+        "herb": 49,
+        "rabbit": 2
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 3,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 490,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 809
+    },
+    {
+      "floor": 72,
+      "seed": 2026,
+      "baseCol": 76876,
+      "incomeCol": 5865656,
+      "initialOres": {
+        "lowOre": 233,
+        "midOre": 32,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 753384,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 17,
+        "elite": 10
+      },
+      "fusionCol": 1230016,
+      "intelCol": 499694,
+      "potionCol": 345930,
+      "recoveryCol": 96095,
+      "bossColReserve": 307504,
+      "remainingCol": 2633033,
+      "ingredients": {
+        "meat": 89,
+        "herb": 46,
+        "rabbit": 1
+      },
+      "midMealsSupported": 44,
+      "rareAppearances": 1,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 360,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 917
+    },
+    {
+      "floor": 73,
+      "seed": 42,
+      "baseCol": 84063,
+      "incomeCol": 6371567,
+      "initialOres": {
+        "lowOre": 212,
+        "midOre": 43,
+        "highOre": 12
+      },
+      "commonWeaponAndPlus5Col": 823816,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 25,
+        "elite": 11
+      },
+      "fusionCol": 1345004,
+      "intelCol": 546409,
+      "potionCol": 378270,
+      "recoveryCol": 105078,
+      "bossColReserve": 336252,
+      "remainingCol": 2836738,
+      "ingredients": {
+        "meat": 93,
+        "herb": 43,
+        "rabbit": 3
+      },
+      "midMealsSupported": 43,
+      "rareAppearances": 6,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 475,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 821
+    },
+    {
+      "floor": 73,
+      "seed": 2026,
+      "baseCol": 84063,
+      "incomeCol": 6453426,
+      "initialOres": {
+        "lowOre": 207,
+        "midOre": 45,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 823816,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 22,
+        "elite": 8
+      },
+      "fusionCol": 1345004,
+      "intelCol": 546409,
+      "potionCol": 378270,
+      "recoveryCol": 105078,
+      "bossColReserve": 336252,
+      "remainingCol": 2918597,
+      "ingredients": {
+        "meat": 81,
+        "herb": 49,
+        "rabbit": 3
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 6,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 340,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 934
+    },
+    {
+      "floor": 74,
+      "seed": 42,
+      "baseCol": 91930,
+      "incomeCol": 7035918,
+      "initialOres": {
+        "lowOre": 206,
+        "midOre": 37,
+        "highOre": 15
+      },
+      "commonWeaponAndPlus5Col": 900913,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 8
+      },
+      "fusionCol": 1470880,
+      "intelCol": 597545,
+      "potionCol": 413670,
+      "recoveryCol": 114912,
+      "bossColReserve": 367720,
+      "remainingCol": 3170278,
+      "ingredients": {
+        "meat": 79,
+        "herb": 63,
+        "rabbit": 2
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 5,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 350,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 925
+    },
+    {
+      "floor": 74,
+      "seed": 2026,
+      "baseCol": 91930,
+      "incomeCol": 7093870,
+      "initialOres": {
+        "lowOre": 196,
+        "midOre": 33,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 900913,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 32,
+        "elite": 12
+      },
+      "fusionCol": 1470880,
+      "intelCol": 597545,
+      "potionCol": 413670,
+      "recoveryCol": 114912,
+      "bossColReserve": 367720,
+      "remainingCol": 3228230,
+      "ingredients": {
+        "meat": 85,
+        "herb": 47,
+        "rabbit": 5
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 8,
+      "rareKills": 5,
+      "premiumMealsSupported": 5,
+      "usableDust": 580,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 734
+    },
+    {
+      "floor": 75,
+      "seed": 42,
+      "baseCol": 100543,
+      "incomeCol": 7775807,
+      "initialOres": {
+        "lowOre": 225,
+        "midOre": 49,
+        "highOre": 12
+      },
+      "commonWeaponAndPlus5Col": 985320,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 20,
+        "elite": 12
+      },
+      "fusionCol": 1608684,
+      "intelCol": 653529,
+      "potionCol": 452430,
+      "recoveryCol": 125678,
+      "bossColReserve": 402172,
+      "remainingCol": 3547994,
+      "ingredients": {
+        "meat": 81,
+        "herb": 50,
+        "rabbit": 5
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 5,
+      "rareKills": 5,
+      "premiumMealsSupported": 5,
+      "usableDust": 460,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 834
+    },
+    {
+      "floor": 75,
+      "seed": 2026,
+      "baseCol": 100543,
+      "incomeCol": 7713708,
+      "initialOres": {
+        "lowOre": 222,
+        "midOre": 41,
+        "highOre": 11
+      },
+      "commonWeaponAndPlus5Col": 985320,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 25,
+        "elite": 14
+      },
+      "fusionCol": 1608684,
+      "intelCol": 653529,
+      "potionCol": 452430,
+      "recoveryCol": 125678,
+      "bossColReserve": 402172,
+      "remainingCol": 3485895,
+      "ingredients": {
+        "meat": 82,
+        "herb": 51,
+        "rabbit": 2
+      },
+      "midMealsSupported": 41,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 580,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 734
+    },
+    {
+      "floor": 76,
+      "seed": 42,
+      "baseCol": 109972,
+      "incomeCol": 8335060,
+      "initialOres": {
+        "lowOre": 192,
+        "midOre": 45,
+        "highOre": 11
+      },
+      "commonWeaponAndPlus5Col": 1077724,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 21,
+        "elite": 12
+      },
+      "fusionCol": 1759552,
+      "intelCol": 714818,
+      "potionCol": 494850,
+      "recoveryCol": 137465,
+      "bossColReserve": 439888,
+      "remainingCol": 3710763,
+      "ingredients": {
+        "meat": 77,
+        "herb": 52,
+        "rabbit": 1
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 470,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 825
+    },
+    {
+      "floor": 76,
+      "seed": 2026,
+      "baseCol": 109972,
+      "incomeCol": 8420549,
+      "initialOres": {
+        "lowOre": 220,
+        "midOre": 38,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 1077724,
+      "fusionAvailable": false,
+      "ordinarySoulCounts": {
+        "common": 15,
+        "elite": 11
+      },
+      "fusionCol": 0,
+      "intelCol": 714818,
+      "potionCol": 494850,
+      "recoveryCol": 137465,
+      "bossColReserve": 439888,
+      "remainingCol": 5555804,
+      "ingredients": {
+        "meat": 91,
+        "herb": 46,
+        "rabbit": 1
+      },
+      "midMealsSupported": 45,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 535,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 771
+    },
+    {
+      "floor": 77,
+      "seed": 42,
+      "baseCol": 120295,
+      "incomeCol": 9344116,
+      "initialOres": {
+        "lowOre": 206,
+        "midOre": 51,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 1178890,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 12
+      },
+      "fusionCol": 1924716,
+      "intelCol": 781917,
+      "potionCol": 541320,
+      "recoveryCol": 150368,
+      "bossColReserve": 481180,
+      "remainingCol": 4285725,
+      "ingredients": {
+        "meat": 84,
+        "herb": 50,
+        "rabbit": 4
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 6,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 520,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 784
+    },
+    {
+      "floor": 77,
+      "seed": 2026,
+      "baseCol": 120295,
+      "incomeCol": 9128862,
+      "initialOres": {
+        "lowOre": 233,
+        "midOre": 40,
+        "highOre": 14
+      },
+      "commonWeaponAndPlus5Col": 1178890,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 22,
+        "elite": 12
+      },
+      "fusionCol": 1924716,
+      "intelCol": 781917,
+      "potionCol": 541320,
+      "recoveryCol": 150368,
+      "bossColReserve": 481180,
+      "remainingCol": 4070471,
+      "ingredients": {
+        "meat": 85,
+        "herb": 37,
+        "rabbit": 1
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 3,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 480,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 817
+    },
+    {
+      "floor": 78,
+      "seed": 42,
+      "baseCol": 131597,
+      "incomeCol": 10043325,
+      "initialOres": {
+        "lowOre": 205,
+        "midOre": 50,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 1289648,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 25,
+        "elite": 12
+      },
+      "fusionCol": 2105548,
+      "intelCol": 855380,
+      "potionCol": 592170,
+      "recoveryCol": 164496,
+      "bossColReserve": 526388,
+      "remainingCol": 4509695,
+      "ingredients": {
+        "meat": 90,
+        "herb": 44,
+        "rabbit": 2
+      },
+      "midMealsSupported": 44,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 510,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 792
+    },
+    {
+      "floor": 78,
+      "seed": 2026,
+      "baseCol": 131597,
+      "incomeCol": 10040508,
+      "initialOres": {
+        "lowOre": 210,
+        "midOre": 33,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 1289648,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 29,
+        "elite": 15
+      },
+      "fusionCol": 2105548,
+      "intelCol": 855380,
+      "potionCol": 592170,
+      "recoveryCol": 164496,
+      "bossColReserve": 526388,
+      "remainingCol": 4506878,
+      "ingredients": {
+        "meat": 84,
+        "herb": 37,
+        "rabbit": 1
+      },
+      "midMealsSupported": 37,
+      "rareAppearances": 3,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 655,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 671
+    },
+    {
+      "floor": 79,
+      "seed": 42,
+      "baseCol": 143971,
+      "incomeCol": 11037539,
+      "initialOres": {
+        "lowOre": 200,
+        "midOre": 39,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 1410914,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 17,
+        "elite": 12
+      },
+      "fusionCol": 2303532,
+      "intelCol": 935811,
+      "potionCol": 647850,
+      "recoveryCol": 179963,
+      "bossColReserve": 575884,
+      "remainingCol": 4983585,
+      "ingredients": {
+        "meat": 85,
+        "herb": 38,
+        "rabbit": 2
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 430,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 859
+    },
+    {
+      "floor": 79,
+      "seed": 2026,
+      "baseCol": 143971,
+      "incomeCol": 11020560,
+      "initialOres": {
+        "lowOre": 194,
+        "midOre": 50,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 1410914,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 24,
+        "elite": 12
+      },
+      "fusionCol": 2303532,
+      "intelCol": 935811,
+      "potionCol": 647850,
+      "recoveryCol": 179963,
+      "bossColReserve": 575884,
+      "remainingCol": 4966606,
+      "ingredients": {
+        "meat": 86,
+        "herb": 43,
+        "rabbit": 2
+      },
+      "midMealsSupported": 43,
+      "rareAppearances": 2,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 500,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 800
+    },
+    {
+      "floor": 80,
+      "seed": 42,
+      "baseCol": 157518,
+      "incomeCol": 12091056,
+      "initialOres": {
+        "lowOre": 205,
+        "midOre": 47,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 1543675,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 28,
+        "elite": 16
+      },
+      "fusionCol": 2520288,
+      "intelCol": 1023867,
+      "potionCol": 708810,
+      "recoveryCol": 196897,
+      "bossColReserve": 630072,
+      "remainingCol": 5467447,
+      "ingredients": {
+        "meat": 65,
+        "herb": 40,
+        "rabbit": 4
+      },
+      "midMealsSupported": 32,
+      "rareAppearances": 5,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 680,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 650
+    },
+    {
+      "floor": 80,
+      "seed": 2026,
+      "baseCol": 157518,
+      "incomeCol": 12075564,
+      "initialOres": {
+        "lowOre": 198,
+        "midOre": 44,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 1543675,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 20,
+        "elite": 14
+      },
+      "fusionCol": 2520288,
+      "intelCol": 1023867,
+      "potionCol": 708810,
+      "recoveryCol": 196897,
+      "bossColReserve": 630072,
+      "remainingCol": 5451955,
+      "ingredients": {
+        "meat": 83,
+        "herb": 49,
+        "rabbit": 0
+      },
+      "midMealsSupported": 41,
+      "rareAppearances": 0,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 530,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 775
+    },
+    {
+      "floor": 81,
+      "seed": 42,
+      "baseCol": 172350,
+      "incomeCol": 13260028,
+      "initialOres": {
+        "lowOre": 214,
+        "midOre": 38,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 1689029,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 11
+      },
+      "fusionCol": 2757600,
+      "intelCol": 1120275,
+      "potionCol": 775560,
+      "recoveryCol": 215437,
+      "bossColReserve": 689400,
+      "remainingCol": 6012727,
+      "ingredients": {
+        "meat": 78,
+        "herb": 47,
+        "rabbit": 4
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 6,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 455,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 838
+    },
+    {
+      "floor": 81,
+      "seed": 2026,
+      "baseCol": 172350,
+      "incomeCol": 13144987,
+      "initialOres": {
+        "lowOre": 223,
+        "midOre": 42,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 1689029,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 19,
+        "elite": 13
+      },
+      "fusionCol": 2757600,
+      "intelCol": 1120275,
+      "potionCol": 775560,
+      "recoveryCol": 215437,
+      "bossColReserve": 689400,
+      "remainingCol": 5897686,
+      "ingredients": {
+        "meat": 77,
+        "herb": 48,
+        "rabbit": 1
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 4,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 485,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 813
+    },
+    {
+      "floor": 82,
+      "seed": 42,
+      "baseCol": 188589,
+      "incomeCol": 14315181,
+      "initialOres": {
+        "lowOre": 210,
+        "midOre": 42,
+        "highOre": 13
+      },
+      "commonWeaponAndPlus5Col": 1848170,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 28,
+        "elite": 10
+      },
+      "fusionCol": 3017420,
+      "intelCol": 1225828,
+      "potionCol": 848640,
+      "recoveryCol": 235736,
+      "bossColReserve": 754356,
+      "remainingCol": 6385031,
+      "ingredients": {
+        "meat": 81,
+        "herb": 51,
+        "rabbit": 3
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 7,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 470,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 825
+    },
+    {
+      "floor": 82,
+      "seed": 2026,
+      "baseCol": 188589,
+      "incomeCol": 14488066,
+      "initialOres": {
+        "lowOre": 214,
+        "midOre": 43,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 1848170,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 10
+      },
+      "fusionCol": 3017420,
+      "intelCol": 1225828,
+      "potionCol": 848640,
+      "recoveryCol": 235736,
+      "bossColReserve": 754356,
+      "remainingCol": 6557916,
+      "ingredients": {
+        "meat": 72,
+        "herb": 44,
+        "rabbit": 4
+      },
+      "midMealsSupported": 36,
+      "rareAppearances": 5,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 420,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 867
+    },
+    {
+      "floor": 83,
+      "seed": 42,
+      "baseCol": 206369,
+      "incomeCol": 15588762,
+      "initialOres": {
+        "lowOre": 224,
+        "midOre": 41,
+        "highOre": 5
+      },
+      "commonWeaponAndPlus5Col": 2022414,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 19,
+        "elite": 12
+      },
+      "fusionCol": 3301900,
+      "intelCol": 1341398,
+      "potionCol": 928650,
+      "recoveryCol": 257961,
+      "bossColReserve": 825476,
+      "remainingCol": 6910963,
+      "ingredients": {
+        "meat": 85,
+        "herb": 42,
+        "rabbit": 0
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 2,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 450,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 842
+    },
+    {
+      "floor": 83,
+      "seed": 2026,
+      "baseCol": 206369,
+      "incomeCol": 15846854,
+      "initialOres": {
+        "lowOre": 212,
+        "midOre": 42,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 2022414,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 13
+      },
+      "fusionCol": 3301900,
+      "intelCol": 1341398,
+      "potionCol": 928650,
+      "recoveryCol": 257961,
+      "bossColReserve": 825476,
+      "remainingCol": 7169055,
+      "ingredients": {
+        "meat": 73,
+        "herb": 47,
+        "rabbit": 2
+      },
+      "midMealsSupported": 36,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 555,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 755
+    },
+    {
+      "floor": 84,
+      "seed": 42,
+      "baseCol": 225837,
+      "incomeCol": 17342673,
+      "initialOres": {
+        "lowOre": 229,
+        "midOre": 35,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 2213200,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 19,
+        "elite": 15
+      },
+      "fusionCol": 3613388,
+      "intelCol": 1467940,
+      "potionCol": 1016250,
+      "recoveryCol": 282296,
+      "bossColReserve": 903348,
+      "remainingCol": 7846251,
+      "ingredients": {
+        "meat": 76,
+        "herb": 46,
+        "rabbit": 1
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 555,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 755
+    },
+    {
+      "floor": 84,
+      "seed": 2026,
+      "baseCol": 225837,
+      "incomeCol": 17339172,
+      "initialOres": {
+        "lowOre": 193,
+        "midOre": 46,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 2213200,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 22,
+        "elite": 12
+      },
+      "fusionCol": 3613388,
+      "intelCol": 1467940,
+      "potionCol": 1016250,
+      "recoveryCol": 282296,
+      "bossColReserve": 903348,
+      "remainingCol": 7842750,
+      "ingredients": {
+        "meat": 69,
+        "herb": 44,
+        "rabbit": 1
+      },
+      "midMealsSupported": 34,
+      "rareAppearances": 2,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 480,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 817
+    },
+    {
+      "floor": 85,
+      "seed": 42,
+      "baseCol": 247152,
+      "incomeCol": 18854895,
+      "initialOres": {
+        "lowOre": 209,
+        "midOre": 41,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 2422088,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 30,
+        "elite": 8
+      },
+      "fusionCol": 3954432,
+      "intelCol": 1606488,
+      "potionCol": 1112160,
+      "recoveryCol": 308940,
+      "bossColReserve": 988608,
+      "remainingCol": 8462179,
+      "ingredients": {
+        "meat": 77,
+        "herb": 51,
+        "rabbit": 3
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 6,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 420,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 867
+    },
+    {
+      "floor": 85,
+      "seed": 2026,
+      "baseCol": 247152,
+      "incomeCol": 18511037,
+      "initialOres": {
+        "lowOre": 215,
+        "midOre": 42,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 2422088,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 25,
+        "elite": 14
+      },
+      "fusionCol": 3954432,
+      "intelCol": 1606488,
+      "potionCol": 1112160,
+      "recoveryCol": 308940,
+      "bossColReserve": 988608,
+      "remainingCol": 8118321,
+      "ingredients": {
+        "meat": 91,
+        "herb": 47,
+        "rabbit": 1
+      },
+      "midMealsSupported": 45,
+      "rareAppearances": 4,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 580,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 734
+    },
+    {
+      "floor": 86,
+      "seed": 42,
+      "baseCol": 270490,
+      "incomeCol": 20730623,
+      "initialOres": {
+        "lowOre": 208,
+        "midOre": 50,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 2650802,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 27,
+        "elite": 12
+      },
+      "fusionCol": 4327840,
+      "intelCol": 1758185,
+      "potionCol": 1217190,
+      "recoveryCol": 338112,
+      "bossColReserve": 1081960,
+      "remainingCol": 9356534,
+      "ingredients": {
+        "meat": 73,
+        "herb": 47,
+        "rabbit": 2
+      },
+      "midMealsSupported": 36,
+      "rareAppearances": 6,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 530,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 775
+    },
+    {
+      "floor": 86,
+      "seed": 2026,
+      "baseCol": 270490,
+      "incomeCol": 20514867,
+      "initialOres": {
+        "lowOre": 204,
+        "midOre": 40,
+        "highOre": 11
+      },
+      "commonWeaponAndPlus5Col": 2650802,
+      "fusionAvailable": false,
+      "ordinarySoulCounts": {
+        "common": 15,
+        "elite": 12
+      },
+      "fusionCol": 0,
+      "intelCol": 1758185,
+      "potionCol": 1217190,
+      "recoveryCol": 338112,
+      "bossColReserve": 1081960,
+      "remainingCol": 13468618,
+      "ingredients": {
+        "meat": 64,
+        "herb": 51,
+        "rabbit": 0
+      },
+      "midMealsSupported": 32,
+      "rareAppearances": 4,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 570,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 742
+    },
+    {
+      "floor": 87,
+      "seed": 42,
+      "baseCol": 296043,
+      "incomeCol": 22142536,
+      "initialOres": {
+        "lowOre": 198,
+        "midOre": 48,
+        "highOre": 6
+      },
+      "commonWeaponAndPlus5Col": 2901220,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 14
+      },
+      "fusionCol": 4736684,
+      "intelCol": 1924279,
+      "potionCol": 1332180,
+      "recoveryCol": 370053,
+      "bossColReserve": 1184172,
+      "remainingCol": 9693948,
+      "ingredients": {
+        "meat": 72,
+        "herb": 50,
+        "rabbit": 2
+      },
+      "midMealsSupported": 36,
+      "rareAppearances": 3,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 590,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 725
+    },
+    {
+      "floor": 87,
+      "seed": 2026,
+      "baseCol": 296043,
+      "incomeCol": 22481918,
+      "initialOres": {
+        "lowOre": 234,
+        "midOre": 51,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 2901220,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 25,
+        "elite": 10
+      },
+      "fusionCol": 4736684,
+      "intelCol": 1924279,
+      "potionCol": 1332180,
+      "recoveryCol": 370053,
+      "bossColReserve": 1184172,
+      "remainingCol": 10033330,
+      "ingredients": {
+        "meat": 74,
+        "herb": 36,
+        "rabbit": 4
+      },
+      "midMealsSupported": 36,
+      "rareAppearances": 8,
+      "rareKills": 4,
+      "premiumMealsSupported": 4,
+      "usableDust": 440,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 850
+    },
+    {
+      "floor": 88,
+      "seed": 42,
+      "baseCol": 324022,
+      "incomeCol": 24761286,
+      "initialOres": {
+        "lowOre": 218,
+        "midOre": 49,
+        "highOre": 6
+      },
+      "commonWeaponAndPlus5Col": 3175414,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 11
+      },
+      "fusionCol": 5184352,
+      "intelCol": 2106143,
+      "potionCol": 1458090,
+      "recoveryCol": 405027,
+      "bossColReserve": 1296088,
+      "remainingCol": 11136172,
+      "ingredients": {
+        "meat": 76,
+        "herb": 49,
+        "rabbit": 1
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 4,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 455,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 838
+    },
+    {
+      "floor": 88,
+      "seed": 2026,
+      "baseCol": 324022,
+      "incomeCol": 24580515,
+      "initialOres": {
+        "lowOre": 206,
+        "midOre": 48,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 3175414,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 16,
+        "elite": 12
+      },
+      "fusionCol": 5184352,
+      "intelCol": 2106143,
+      "potionCol": 1458090,
+      "recoveryCol": 405027,
+      "bossColReserve": 1296088,
+      "remainingCol": 10955401,
+      "ingredients": {
+        "meat": 77,
+        "herb": 53,
+        "rabbit": 3
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 9,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 420,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 867
+    },
+    {
+      "floor": 89,
+      "seed": 42,
+      "baseCol": 354657,
+      "incomeCol": 26886550,
+      "initialOres": {
+        "lowOre": 201,
+        "midOre": 55,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 3475636,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 17,
+        "elite": 13
+      },
+      "fusionCol": 5674508,
+      "intelCol": 2305270,
+      "potionCol": 1595940,
+      "recoveryCol": 443321,
+      "bossColReserve": 1418628,
+      "remainingCol": 11973247,
+      "ingredients": {
+        "meat": 82,
+        "herb": 53,
+        "rabbit": 2
+      },
+      "midMealsSupported": 41,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 465,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 830
+    },
+    {
+      "floor": 89,
+      "seed": 2026,
+      "baseCol": 354657,
+      "incomeCol": 26627052,
+      "initialOres": {
+        "lowOre": 213,
+        "midOre": 47,
+        "highOre": 12
+      },
+      "commonWeaponAndPlus5Col": 3475636,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 19,
+        "elite": 11
+      },
+      "fusionCol": 5674508,
+      "intelCol": 2305270,
+      "potionCol": 1595940,
+      "recoveryCol": 443321,
+      "bossColReserve": 1418628,
+      "remainingCol": 11713749,
+      "ingredients": {
+        "meat": 90,
+        "herb": 53,
+        "rabbit": 3
+      },
+      "midMealsSupported": 45,
+      "rareAppearances": 7,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 415,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 871
+    },
+    {
+      "floor": 90,
+      "seed": 42,
+      "baseCol": 388200,
+      "incomeCol": 29910117,
+      "initialOres": {
+        "lowOre": 203,
+        "midOre": 44,
+        "highOre": 18
+      },
+      "commonWeaponAndPlus5Col": 3804360,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 25,
+        "elite": 14
+      },
+      "fusionCol": 6211200,
+      "intelCol": 2523300,
+      "potionCol": 1746900,
+      "recoveryCol": 485250,
+      "bossColReserve": 1552800,
+      "remainingCol": 13586307,
+      "ingredients": {
+        "meat": 81,
+        "herb": 48,
+        "rabbit": 0
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 3,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 580,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 734
+    },
+    {
+      "floor": 90,
+      "seed": 2026,
+      "baseCol": 388200,
+      "incomeCol": 29660867,
+      "initialOres": {
+        "lowOre": 213,
+        "midOre": 48,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 3804360,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 25,
+        "elite": 11
+      },
+      "fusionCol": 6211200,
+      "intelCol": 2523300,
+      "potionCol": 1746900,
+      "recoveryCol": 485250,
+      "bossColReserve": 1552800,
+      "remainingCol": 13337057,
+      "ingredients": {
+        "meat": 79,
+        "herb": 49,
+        "rabbit": 2
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 475,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 821
+    },
+    {
+      "floor": 91,
+      "seed": 42,
+      "baseCol": 424928,
+      "incomeCol": 32022795,
+      "initialOres": {
+        "lowOre": 216,
+        "midOre": 40,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 4164293,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 14
+      },
+      "fusionCol": 6798848,
+      "intelCol": 2762032,
+      "potionCol": 1912170,
+      "recoveryCol": 531160,
+      "bossColReserve": 1699712,
+      "remainingCol": 14154580,
+      "ingredients": {
+        "meat": 87,
+        "herb": 40,
+        "rabbit": 3
+      },
+      "midMealsSupported": 40,
+      "rareAppearances": 3,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 590,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 725
+    },
+    {
+      "floor": 91,
+      "seed": 2026,
+      "baseCol": 424928,
+      "incomeCol": 31990581,
+      "initialOres": {
+        "lowOre": 202,
+        "midOre": 52,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 4164293,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 28,
+        "elite": 14
+      },
+      "fusionCol": 6798848,
+      "intelCol": 2762032,
+      "potionCol": 1912170,
+      "recoveryCol": 531160,
+      "bossColReserve": 1699712,
+      "remainingCol": 14122366,
+      "ingredients": {
+        "meat": 88,
+        "herb": 47,
+        "rabbit": 0
+      },
+      "midMealsSupported": 44,
+      "rareAppearances": 1,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 610,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 709
+    },
+    {
+      "floor": 92,
+      "seed": 42,
+      "baseCol": 465144,
+      "incomeCol": 35737483,
+      "initialOres": {
+        "lowOre": 210,
+        "midOre": 42,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 4558409,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 24,
+        "elite": 12
+      },
+      "fusionCol": 7442304,
+      "intelCol": 3023436,
+      "potionCol": 2093130,
+      "recoveryCol": 581430,
+      "bossColReserve": 1860576,
+      "remainingCol": 16178198,
+      "ingredients": {
+        "meat": 90,
+        "herb": 53,
+        "rabbit": 2
+      },
+      "midMealsSupported": 45,
+      "rareAppearances": 5,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 500,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 800
+    },
+    {
+      "floor": 92,
+      "seed": 2026,
+      "baseCol": 465144,
+      "incomeCol": 35995607,
+      "initialOres": {
+        "lowOre": 206,
+        "midOre": 37,
+        "highOre": 11
+      },
+      "commonWeaponAndPlus5Col": 4558409,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 31,
+        "elite": 9
+      },
+      "fusionCol": 7442304,
+      "intelCol": 3023436,
+      "potionCol": 2093130,
+      "recoveryCol": 581430,
+      "bossColReserve": 1860576,
+      "remainingCol": 16436322,
+      "ingredients": {
+        "meat": 84,
+        "herb": 57,
+        "rabbit": 1
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 3,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 465,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 830
+    },
+    {
+      "floor": 93,
+      "seed": 42,
+      "baseCol": 509177,
+      "incomeCol": 39711674,
+      "initialOres": {
+        "lowOre": 199,
+        "midOre": 48,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 4989932,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 25,
+        "elite": 13
+      },
+      "fusionCol": 8146828,
+      "intelCol": 3309650,
+      "potionCol": 2291280,
+      "recoveryCol": 636471,
+      "bossColReserve": 2036708,
+      "remainingCol": 18300805,
+      "ingredients": {
+        "meat": 77,
+        "herb": 49,
+        "rabbit": 1
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 1,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 545,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 763
+    },
+    {
+      "floor": 93,
+      "seed": 2026,
+      "baseCol": 509177,
+      "incomeCol": 38594005,
+      "initialOres": {
+        "lowOre": 210,
+        "midOre": 36,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 4989932,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 15
+      },
+      "fusionCol": 8146828,
+      "intelCol": 3309650,
+      "potionCol": 2291280,
+      "recoveryCol": 636471,
+      "bossColReserve": 2036708,
+      "remainingCol": 17183136,
+      "ingredients": {
+        "meat": 84,
+        "herb": 50,
+        "rabbit": 1
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 3,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 625,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 696
+    },
+    {
+      "floor": 94,
+      "seed": 42,
+      "baseCol": 557393,
+      "incomeCol": 42431856,
+      "initialOres": {
+        "lowOre": 212,
+        "midOre": 60,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 5462450,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 26,
+        "elite": 14
+      },
+      "fusionCol": 8918284,
+      "intelCol": 3623054,
+      "potionCol": 2508240,
+      "recoveryCol": 696741,
+      "bossColReserve": 2229572,
+      "remainingCol": 18993515,
+      "ingredients": {
+        "meat": 77,
+        "herb": 47,
+        "rabbit": 1
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 4,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 590,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 725
+    },
+    {
+      "floor": 94,
+      "seed": 2026,
+      "baseCol": 557393,
+      "incomeCol": 42789434,
+      "initialOres": {
+        "lowOre": 194,
+        "midOre": 45,
+        "highOre": 12
+      },
+      "commonWeaponAndPlus5Col": 5462450,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 11
+      },
+      "fusionCol": 8918284,
+      "intelCol": 3623054,
+      "potionCol": 2508240,
+      "recoveryCol": 696741,
+      "bossColReserve": 2229572,
+      "remainingCol": 19351093,
+      "ingredients": {
+        "meat": 88,
+        "herb": 45,
+        "rabbit": 0
+      },
+      "midMealsSupported": 44,
+      "rareAppearances": 1,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 455,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 838
+    },
+    {
+      "floor": 95,
+      "seed": 42,
+      "baseCol": 610186,
+      "incomeCol": 46415710,
+      "initialOres": {
+        "lowOre": 211,
+        "midOre": 47,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 5979822,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 22,
+        "elite": 9
+      },
+      "fusionCol": 9762976,
+      "intelCol": 3966209,
+      "potionCol": 2745810,
+      "recoveryCol": 762732,
+      "bossColReserve": 2440744,
+      "remainingCol": 20757417,
+      "ingredients": {
+        "meat": 77,
+        "herb": 45,
+        "rabbit": 0
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 1,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 375,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 905
+    },
+    {
+      "floor": 95,
+      "seed": 2026,
+      "baseCol": 610186,
+      "incomeCol": 46224164,
+      "initialOres": {
+        "lowOre": 189,
+        "midOre": 39,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 5979822,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 31,
+        "elite": 12
+      },
+      "fusionCol": 9762976,
+      "intelCol": 3966209,
+      "potionCol": 2745810,
+      "recoveryCol": 762732,
+      "bossColReserve": 2440744,
+      "remainingCol": 20565871,
+      "ingredients": {
+        "meat": 82,
+        "herb": 51,
+        "rabbit": 3
+      },
+      "midMealsSupported": 41,
+      "rareAppearances": 4,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 570,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 742
+    },
+    {
+      "floor": 96,
+      "seed": 42,
+      "baseCol": 667994,
+      "incomeCol": 50793505,
+      "initialOres": {
+        "lowOre": 215,
+        "midOre": 47,
+        "highOre": 9
+      },
+      "commonWeaponAndPlus5Col": 6546339,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 7
+      },
+      "fusionCol": 10687904,
+      "intelCol": 4341961,
+      "potionCol": 3005970,
+      "recoveryCol": 834992,
+      "bossColReserve": 2671976,
+      "remainingCol": 22704363,
+      "ingredients": {
+        "meat": 77,
+        "herb": 43,
+        "rabbit": 0
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 3,
+      "rareKills": 0,
+      "premiumMealsSupported": 0,
+      "usableDust": 315,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 955
+    },
+    {
+      "floor": 96,
+      "seed": 2026,
+      "baseCol": 667994,
+      "incomeCol": 50786032,
+      "initialOres": {
+        "lowOre": 216,
+        "midOre": 44,
+        "highOre": 11
+      },
+      "commonWeaponAndPlus5Col": 6546339,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 21,
+        "elite": 11
+      },
+      "fusionCol": 10687904,
+      "intelCol": 4341961,
+      "potionCol": 3005970,
+      "recoveryCol": 834992,
+      "bossColReserve": 2671976,
+      "remainingCol": 22696890,
+      "ingredients": {
+        "meat": 78,
+        "herb": 39,
+        "rabbit": 2
+      },
+      "midMealsSupported": 39,
+      "rareAppearances": 3,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 435,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 855
+    },
+    {
+      "floor": 97,
+      "seed": 42,
+      "baseCol": 731291,
+      "incomeCol": 56817396,
+      "initialOres": {
+        "lowOre": 220,
+        "midOre": 41,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 7166650,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 34,
+        "elite": 13
+      },
+      "fusionCol": 11700652,
+      "intelCol": 4753391,
+      "potionCol": 3290790,
+      "recoveryCol": 914113,
+      "bossColReserve": 2925164,
+      "remainingCol": 26066636,
+      "ingredients": {
+        "meat": 91,
+        "herb": 51,
+        "rabbit": 3
+      },
+      "midMealsSupported": 45,
+      "rareAppearances": 4,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 635,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 688
+    },
+    {
+      "floor": 97,
+      "seed": 2026,
+      "baseCol": 731291,
+      "incomeCol": 55343395,
+      "initialOres": {
+        "lowOre": 214,
+        "midOre": 36,
+        "highOre": 8
+      },
+      "commonWeaponAndPlus5Col": 7166650,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 19,
+        "elite": 10
+      },
+      "fusionCol": 11700652,
+      "intelCol": 4753391,
+      "potionCol": 3290790,
+      "recoveryCol": 914113,
+      "bossColReserve": 2925164,
+      "remainingCol": 24592635,
+      "ingredients": {
+        "meat": 86,
+        "herb": 61,
+        "rabbit": 1
+      },
+      "midMealsSupported": 43,
+      "rareAppearances": 1,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 380,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 900
+    },
+    {
+      "floor": 98,
+      "seed": 42,
+      "baseCol": 800599,
+      "incomeCol": 61228233,
+      "initialOres": {
+        "lowOre": 222,
+        "midOre": 37,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 7845868,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 35,
+        "elite": 13
+      },
+      "fusionCol": 12809580,
+      "intelCol": 5203893,
+      "potionCol": 3602670,
+      "recoveryCol": 1000748,
+      "bossColReserve": 3202396,
+      "remainingCol": 27563078,
+      "ingredients": {
+        "meat": 82,
+        "herb": 51,
+        "rabbit": 5
+      },
+      "midMealsSupported": 41,
+      "rareAppearances": 6,
+      "rareKills": 5,
+      "premiumMealsSupported": 5,
+      "usableDust": 645,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 680
+    },
+    {
+      "floor": 98,
+      "seed": 2026,
+      "baseCol": 800599,
+      "incomeCol": 60412504,
+      "initialOres": {
+        "lowOre": 217,
+        "midOre": 47,
+        "highOre": 7
+      },
+      "commonWeaponAndPlus5Col": 7845868,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 22,
+        "elite": 14
+      },
+      "fusionCol": 12809580,
+      "intelCol": 5203893,
+      "potionCol": 3602670,
+      "recoveryCol": 1000748,
+      "bossColReserve": 3202396,
+      "remainingCol": 26747349,
+      "ingredients": {
+        "meat": 83,
+        "herb": 47,
+        "rabbit": 1
+      },
+      "midMealsSupported": 41,
+      "rareAppearances": 3,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 550,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 759
+    },
+    {
+      "floor": 99,
+      "seed": 42,
+      "baseCol": 876490,
+      "incomeCol": 66472473,
+      "initialOres": {
+        "lowOre": 207,
+        "midOre": 39,
+        "highOre": 13
+      },
+      "commonWeaponAndPlus5Col": 8589602,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 37,
+        "elite": 15
+      },
+      "fusionCol": 14023840,
+      "intelCol": 5697185,
+      "potionCol": 3944190,
+      "recoveryCol": 1095612,
+      "bossColReserve": 3505960,
+      "remainingCol": 29616084,
+      "ingredients": {
+        "meat": 85,
+        "herb": 55,
+        "rabbit": 3
+      },
+      "midMealsSupported": 42,
+      "rareAppearances": 5,
+      "rareKills": 3,
+      "premiumMealsSupported": 3,
+      "usableDust": 735,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 605
+    },
+    {
+      "floor": 99,
+      "seed": 2026,
+      "baseCol": 876490,
+      "incomeCol": 66525307,
+      "initialOres": {
+        "lowOre": 211,
+        "midOre": 48,
+        "highOre": 13
+      },
+      "commonWeaponAndPlus5Col": 8589602,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 25,
+        "elite": 13
+      },
+      "fusionCol": 14023840,
+      "intelCol": 5697185,
+      "potionCol": 3944190,
+      "recoveryCol": 1095612,
+      "bossColReserve": 3505960,
+      "remainingCol": 29668918,
+      "ingredients": {
+        "meat": 90,
+        "herb": 44,
+        "rabbit": 1
+      },
+      "midMealsSupported": 44,
+      "rareAppearances": 3,
+      "rareKills": 1,
+      "premiumMealsSupported": 1,
+      "usableDust": 545,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 763
+    },
+    {
+      "floor": 100,
+      "seed": 42,
+      "baseCol": 959588,
+      "incomeCol": 73716732,
+      "initialOres": {
+        "lowOre": 208,
+        "midOre": 40,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 9403961,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 23,
+        "elite": 10
+      },
+      "fusionCol": 15353408,
+      "intelCol": 6237322,
+      "potionCol": 4318140,
+      "recoveryCol": 1199485,
+      "bossColReserve": 3838352,
+      "remainingCol": 33366064,
+      "ingredients": {
+        "meat": 76,
+        "herb": 49,
+        "rabbit": 2
+      },
+      "midMealsSupported": 38,
+      "rareAppearances": 2,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 420,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 867
+    },
+    {
+      "floor": 100,
+      "seed": 2026,
+      "baseCol": 959588,
+      "incomeCol": 72589104,
+      "initialOres": {
+        "lowOre": 223,
+        "midOre": 42,
+        "highOre": 10
+      },
+      "commonWeaponAndPlus5Col": 9403961,
+      "fusionAvailable": true,
+      "ordinarySoulCounts": {
+        "common": 33,
+        "elite": 8
+      },
+      "fusionCol": 15353408,
+      "intelCol": 6237322,
+      "potionCol": 4318140,
+      "recoveryCol": 1199485,
+      "bossColReserve": 3838352,
+      "remainingCol": 32238436,
+      "ingredients": {
+        "meat": 72,
+        "herb": 49,
+        "rabbit": 2
+      },
+      "midMealsSupported": 36,
+      "rareAppearances": 4,
+      "rareKills": 2,
+      "premiumMealsSupported": 2,
+      "usableDust": 450,
+      "bossRank5Dust": 1460,
+      "additionalNormalVictoriesExpectedForDust": 842
+    }
+  ],
+  "rareBattles": [
+    {
+      "floor": 1,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 2,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 3,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 4,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 5,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 6,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 7,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 8,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 9,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 10,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 11,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 12,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 13,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 14,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 15,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 16,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 17,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 18,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 19,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 20,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 21,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 22,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 23,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 24,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 25,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 26,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 27,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 28,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 29,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 30,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 31,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 32,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 33,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 34,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 35,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 36,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 37,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 38,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 39,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 40,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 41,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 42,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 43,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 44,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 45,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 46,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 47,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 48,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 49,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 50,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 51,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 52,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 53,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 54,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 55,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 56,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 57,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 58,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 59,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 60,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 61,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 62,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 63,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 64,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 65,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 66,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 67,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 68,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 69,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 70,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 71,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 72,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 73,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 74,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 75,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 76,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 77,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 78,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 79,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 80,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 81,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 82,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 83,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 84,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 85,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 86,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 87,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 88,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 89,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 90,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 91,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 92,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 93,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 94,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 95,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 96,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 97,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 98,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 99,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    },
+    {
+      "floor": 100,
+      "trials": 10,
+      "wins": 10,
+      "escapes": 0
+    }
+  ]
+}

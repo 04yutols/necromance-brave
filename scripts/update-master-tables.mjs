@@ -1,7 +1,8 @@
+import { renderEconomyTables } from './lib/economy-tables.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { renderMasterTables, renderProgressionTables, renderTrapTables } from './lib/master-tables.mjs';
 import { renderSoulTables } from './lib/soul-tables.mjs';
-import { CardinalFloorScaler as Scale, CardinalUniqueGenerator as Unique, CardinalProgressionRules, CardinalTrapRules, config } from '../packages/cardinal-engine/dist/index.js';
+import { CardinalFloorScaler as Scale, CardinalUniqueGenerator as Unique, CardinalProgressionRules, CardinalTrapRules, CardinalEconomyRules, config } from '../packages/cardinal-engine/dist/index.js';
 
 const root = new URL('../docs/specs/', import.meta.url);
 const path = new URL('tier1_floor1_to_10_master_data.json', root);
@@ -61,3 +62,12 @@ for (const [name, lines] of Object.entries(renderTrapTables(CardinalTrapRules)))
   trapSpec=trapSpec.replace(pattern,`<!-- BEGIN CARDINAL TRAP ${name} -->\n${lines.join('\n')}\n<!-- END CARDINAL TRAP ${name} -->`);
 }
 await writeFile(trapPath,trapSpec);
+
+const economyPath = new URL('spec05_facilities_and_growth_economy_spec.md', root);
+let economySpec = await readFile(economyPath, 'utf8');
+for (const [name, lines] of Object.entries(renderEconomyTables(CardinalEconomyRules, Scale, config))) {
+  const pattern = new RegExp(`<!-- BEGIN CARDINAL ECONOMY ${name} -->[\\s\\S]*?<!-- END CARDINAL ECONOMY ${name} -->`);
+  if (!pattern.test(economySpec)) throw new Error(`Missing economy table markers: ${name}`);
+  economySpec = economySpec.replace(pattern, `<!-- BEGIN CARDINAL ECONOMY ${name} -->\n${lines.join('\n')}\n<!-- END CARDINAL ECONOMY ${name} -->`);
+}
+await writeFile(economyPath, economySpec);

@@ -11,6 +11,11 @@ export class SeededPRNG {
 
   public getState(): number { return this.state; }
 
+  public restoreState(state: number): void {
+    if (!Number.isSafeInteger(state) || state < 0 || state > 0xffffffff) throw new RangeError('Invalid random state');
+    this.state = state;
+  }
+
   public nextFloat(): number {
     this.state = (this.state + 0x6D2B79F5) >>> 0;
     let t = this.state;

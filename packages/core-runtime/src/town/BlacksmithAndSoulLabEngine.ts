@@ -1,29 +1,33 @@
-import { CardinalFloorScaler, SeededPRNG, WeaponItem, weaponAttack, SoulItem, CardinalTownEconomyGenerator, CardinalSoulRules } from '@necromance/cardinal-engine';
+import { CardinalFloorScaler, SeededPRNG, WeaponItem, weaponAttack, SoulItem, CardinalTownEconomyGenerator, CardinalSoulRules, CardinalEconomyRules as Economy } from '@necromance/cardinal-engine';
 import { Wallet } from '../store/GameSaveStore.js';
-const rates = [1, 1, 1, 1, 1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.35, 0.3, 0.25, 0.2];
-const costs = [1, 1.2, 1.4, 1.7, 2, 2.5, 3.2, 4, 5, 6.5, 8.5, 11, 14.5, 19, 25];
+import { AssetTransaction as Assets } from './AssetTransaction.js';
 export class BlacksmithAndSoulLabEngine {
   public static getUpgradeRequirement(floor: number, currentPlus: number) {
     CardinalFloorScaler.assertFloor(floor);
     if (!Number.isInteger(currentPlus) || currentPlus < 0 || currentPlus > 14) throw new RangeError('Invalid plus level');
-    return { oreType: (currentPlus < 5 ? 'lowOre' : currentPlus < 10 ? 'midOre' : 'highOre') as 'lowOre' | 'midOre' | 'highOre', oreCount: currentPlus % 5 + 2, col: Math.floor(CardinalFloorScaler.getBaseCol(floor) * costs[currentPlus]), probability: rates[currentPlus] };
+    return { oreType: (currentPlus < 5 ? 'lowOre' : currentPlus < 10 ? 'midOre' : 'highOre') as 'lowOre' | 'midOre' | 'highOre', oreCount: currentPlus % 5 + 2, col: Math.floor(CardinalFloorScaler.getBaseCol(floor) * Economy.rules.upgradeColMultipliers[currentPlus]), probability: Economy.rules.upgradeRates[currentPlus] };
   }
   public static upgrade(weapon: WeaponItem, wallet: Wallet, rng: SeededPRNG): boolean {
     if (weapon.plusLevel >= weapon.maxPlusLevel) throw new Error('Weapon at upgrade cap');
     const cost = this.getUpgradeRequirement(weapon.floor, weapon.plusLevel);
-    if (wallet.col < cost.col || wallet[cost.oreType] < cost.oreCount) throw new Error('Insufficient upgrade resources');
-    wallet.col -= cost.col; wallet[cost.oreType] -= cost.oreCount;
-    const success = rng.nextFloat() < cost.probability;
-    if (success) { weapon.plusLevel++; weapon.atk = weaponAttack(weapon); } return success;
+    const nextAtk = weaponAttack({ ...weapon, plusLevel: weapon.plusLevel + 1 });
+    if (!Assets.afford(wallet, { col: cost.col, [cost.oreType]: cost.oreCount })) throw new Error('Insufficient upgrade resources');
+    const draw = rng.nextFloat(); if (!Number.isFinite(draw) || draw < 0 || draw >= 1) throw new RangeError('Invalid forge random value');
+    const success = draw < cost.probability;
+    Assets.spend(wallet, { col: cost.col, [cost.oreType]: cost.oreCount });
+    if (success) { weapon.plusLevel++; weapon.atk = nextAtk; } return success;
   }
   public static refineUpperOre(wallet: Wallet, target: 'midOre' | 'highOre', amount: number): boolean {
-    if (!Number.isInteger(amount) || amount <= 0) throw new RangeError('Invalid refine amount');
+    if (!['midOre', 'highOre'].includes(target)) throw new Error('Unknown refine target');
+    Assets.assertWallet(wallet);
+    if (!Number.isSafeInteger(amount) || amount <= 0 || !Number.isSafeInteger(amount * Economy.rules.oreRefineRatio) || !Number.isSafeInteger(wallet[target] + amount)) throw new RangeError('Invalid refine amount');
     const source = target === 'midOre' ? 'lowOre' : 'midOre';
-    if (wallet[source] < amount * 5) return false;
-    wallet[source] -= amount * 5; wallet[target] += amount; return true;
+    if (wallet[source] < amount * Economy.rules.oreRefineRatio) return false;
+    wallet[source] -= amount * Economy.rules.oreRefineRatio; wallet[target] += amount; return true;
   }
   public static convertTier(wallet: Wallet, fromTier: number, toTier: number): void {
     if (!Number.isInteger(fromTier) || !Number.isInteger(toTier) || fromTier < 1 || toTier > 10 || fromTier > toTier) throw new RangeError('Invalid tier transition');
+    Assets.assertWallet(wallet);
     for (const k of ['lowOre', 'midOre', 'highOre'] as const) wallet[k] = Math.floor(wallet[k] / 2 ** (toTier - fromTier));
   }
   public static socket(weapon: WeaponItem, soul: SoulItem, inventory: SoulItem[], slot: number, ownedWeapons: WeaponItem[] = [weapon]): void {
@@ -42,27 +46,43 @@ export class BlacksmithAndSoulLabEngine {
   public static salvage(soul: SoulItem, inventory: SoulItem[], wallet: Wallet, weapons: WeaponItem[]): void {
     if (soul.grade === 'BOSS_UNIQUE_SOUL') throw new Error('Boss soul is protected');
     if (weapons.some(w => w.sockets.includes(soul.id))) throw new Error('Extract soul before salvage');
-    const index = inventory.findIndex(s => s.id === soul.id); if (index < 0) throw new Error('Missing soul');
-    inventory.splice(index, 1); wallet.soulDust += soul.grade === 'COMMON_SOUL' ? 10 : 35;
+    const index = inventory.indexOf(soul); if (index < 0 || inventory.filter(s => s.id === soul.id).length !== 1) throw new Error('Missing or ambiguous soul');
+    CardinalSoulRules.resolve(soul); Assets.assertWallet(wallet);
+    const dust = Economy.rules.salvageDust[soul.grade];
+    if (!Number.isSafeInteger(wallet.soulDust + dust)) throw new RangeError('Dust overflow');
+    inventory.splice(index, 1); wallet.soulDust += dust;
+  }
+  public static fuse(target: SoulItem, donor: SoulItem, inventory: SoulItem[], wallet: Wallet, weapons: WeaponItem[]): void {
+    if (target === donor || target.id === donor.id || !inventory.includes(target) || !inventory.includes(donor) || [target, donor].some(s => inventory.filter(i => i.id === s.id).length !== 1)) throw new Error('Invalid fusion ownership');
+    CardinalSoulRules.resolve(target); CardinalSoulRules.resolve(donor);
+    if (target.grade === 'BOSS_UNIQUE_SOUL' || donor.grade !== target.grade || target.monsterId !== donor.monsterId || target.floor !== donor.floor || target.rank !== donor.rank) throw new Error('Fusion requires the same monster, grade and rank');
+    if (weapons.some(w => w.sockets.includes(donor.id))) throw new Error('Extract the material soul first');
+    const cost = Economy.soulUpgrade(target);
+    Assets.spend(wallet, cost);
+    inventory.splice(inventory.indexOf(donor), 1); target.rank++; target.effectMultiplier = 1 + 0.25 * (target.rank - 1);
   }
   public static limitBreak(soul: SoulItem, wallet: Wallet): void {
     CardinalSoulRules.resolve(soul);
-    if (soul.rank >= 5) throw new Error('Soul at rank cap');
-    const dust = [80, 180, 400, 800][soul.rank - 1], col = CardinalFloorScaler.getBaseCol(soul.floor);
-    if (wallet.soulDust < dust || wallet.col < col) throw new Error('Insufficient limit break resources');
-    wallet.soulDust -= dust; wallet.col -= col; soul.rank++; soul.effectMultiplier = 1 + 0.25 * (soul.rank - 1);
+    if (soul.grade !== 'BOSS_UNIQUE_SOUL') throw new Error('Ordinary souls require same-rank fusion');
+    const cost = Economy.soulUpgrade(soul);
+    Assets.spend(wallet, cost); soul.rank++; soul.effectMultiplier = 1 + 0.25 * (soul.rank - 1);
   }
   public static imprint(weapon: WeaponItem, recipe: ReturnType<typeof CardinalTownEconomyGenerator.generateTownMarketAndRecipes>['recipes'][number], souls: SoulItem[], wallet: Wallet, ownedWeapons: WeaponItem[] = [weapon]): void {
-    const soul = souls.find(s => s.id === recipe.soulId || s.id.startsWith(recipe.soulId + '_'));
+    if (!recipe) throw new Error('Missing imprint recipe');
+    const soul = souls.find(s => (s.id === recipe.soulId || s.id.startsWith(recipe.soulId + '_')) && !ownedWeapons.some(w => w.sockets.includes(s.id)));
+    if (!soul) throw new Error('Missing unequipped crafting soul');
+    CardinalSoulRules.resolve(soul);
+    const canonical = CardinalTownEconomyGenerator.imprintRecipe(soul.floor, soul.monsterId, `SOUL_${soul.monsterId}`, soul.craftCategory);
+    if (!canonical || JSON.stringify(canonical) !== JSON.stringify(recipe) || soul.grade !== 'ELITE_SOUL') throw new Error('Invalid imprint quote');
     const ore = recipe.oreType === 'HIGH_ORE' ? 'highOre' : 'midOre';
     if (!soul || wallet.col < recipe.col || wallet[ore] < recipe.oreCount) throw new Error('Insufficient imprint resources');
     if (ownedWeapons.some(w => w.sockets.includes(soul.id))) throw new Error('Extract the crafting soul first');
-    wallet.col -= recipe.col; wallet[ore] -= recipe.oreCount; souls.splice(souls.indexOf(soul), 1); weapon.imprintAffix = recipe.imprintAffix;
+    Assets.spend(wallet, { col: recipe.col, [ore]: recipe.oreCount }); souls.splice(souls.indexOf(soul), 1); weapon.imprintAffix = recipe.imprintAffix;
   }
   public static expandSocket(weapon: WeaponItem, wallet: Wallet): void {
     if (!['RARE', 'EPIC'].includes(weapon.rarity) || weapon.sockets.length >= 3) throw new Error('Cannot expand sockets');
-    const first = weapon.sockets.length === 1, dust = first ? 100 : 300, ore = first ? 'midOre' : 'highOre', count = first ? 5 : 3;
-    if (wallet.soulDust < dust || wallet[ore] < count) throw new Error('Insufficient socket resources');
-    wallet.soulDust -= dust; wallet[ore] -= count; weapon.sockets.push(null);
+    if (weapon.sockets.length < 1) throw new Error('Invalid socket count');
+    const cost = Economy.rules.socketExpansion[weapon.sockets.length - 1];
+    Assets.spend(wallet, cost); weapon.sockets.push(null);
   }
 }
