@@ -1,4 +1,5 @@
 import { applyBossBehaviorProfile } from './CardinalCombatBalance.js';
+import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
 import { config, tier1 } from '../data/masters.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 import { getFloorContext } from './BiomeCatalog.js';
@@ -57,7 +58,7 @@ export class CardinalMonsterAndSoulGenerator {
         burst: { spCost: 40, damageMult: 2.4 + 0.01 * floor, element } };
       return { id, name, floor, rank, skeleton: skeleton.code, ai: rank === 'SUB_BOSS' || isBoss ? 'AI_04_GUARDIAN' : skeleton.ai,
         hp: isBoss ? scaling.floorBossHp : rank === 'SUB_BOSS' ? scaling.subBossHp : Math.floor(scaling.enemyBaseHp * skeleton.hpMod * (rank === 'ELITE' ? 2.4 : 1) * (1 + (mods?.hpBonus ?? 0))),
-        atk: isBoss && fixed ? fixed.floorBoss.atk : Math.floor(scaling.enemyBaseAtk * skeleton.atkMod * (rank === 'ELITE' ? 1.35 : rank === 'SUB_BOSS' ? 1.6 : 1) * (1 + (mods?.atkBonus ?? 0))),
+        atk: CardinalFloorScaler.getEnemyAtk(floor, rank, skeleton.atkMod, mods?.atkBonus ?? 0, isBoss ? fixed?.floorBoss.attackScale : undefined),
         // DEF and AGI lack a generic numeric baseline in the specification; use explicit Tier 1 masters, otherwise the skeleton coefficients on the floor stat baseline.
         def: isBoss && fixed ? fixed.floorBoss.def : Math.floor((8 + 7 * (floor - 1)) * 1.8 * skeleton.defMod * (1 + (mods?.defBonus ?? 0))),
         agi: Math.floor((8 + 7 * (floor - 1)) * skeleton.agiMod * (1 + (mods?.agiBonus ?? 0))),

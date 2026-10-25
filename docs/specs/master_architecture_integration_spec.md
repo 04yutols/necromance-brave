@@ -1,6 +1,8 @@
 # 『ネクロマンスブレイブ』マスターアーキテクチャ完全統合仕様書（v2.0・コーディングエージェント実装ブループリント完結版）
 〜全5層システムアーキテクチャ、モノレポディレクトリ構成、全データストアスキーマ、全15イベントバス契約、モジュール間コールグラフ、全確定数理モデル、およびコーディングエージェント（Codex等）向け段階的実装プロトコル〜
 
+数式・マスタの正本、端数処理、固定遭遇、生成経路は [SPEC-01追補](spec01_master_data_authority_spec.md) を参照する。参照表の旧値と競合する場合も同追補に従う。
+
 ## 1. 本書の目的：コーディングエージェントによる完全自律実装の実現
 
 本書は、『ネクロマンスブレイブ』の全18仕様書・マスタデータ定義を単一の実装設計図（Master Blueprint）として統合した **v2.0 完全統合版** である。
@@ -84,7 +86,7 @@ necromance-brave/
   │     │     │     ├── skills/CardinalUniqueSkillSynthesizer.ts
   │     │     │     ├── dungeon/CardinalDungeonDAGGenerator.ts
   │     │     │     └── text/HybridCardinalTextProvider.ts
-  │     │     └── data/
+  │     │     └── src/generated/masters/  # docs/specs/から生成、Git管理外
   │     │           ├── weapon_sword_skills_master.json
   │     │           ├── tier1_floor1_to_10_master_data.json
   │     │           └── cardinal_procedural_generators_config.json
@@ -223,7 +225,7 @@ necromance-brave/
 | | 宝箱の罠解除成功率 | $P_{\text{disarm}} = \min(95\%, 55\% + (\text{DEX} + 0.5\text{AGI} - \text{TrapDC}(F)) \times 1.0\%)$ |
 | **状態異常・バフ**| 状態異常付与率＆耐性累積 | $P_{\text{inflict}} = \text{clamp}(5\%, 95\%, \text{Base} \times (1 + 0.002\text{DEX}) - \text{Resist})$（ボスは付与ごとに耐性 `+25%` 累積） |
 | | 4バケット乗算＆キャップ | $\text{Stat} = (\text{Base} + \text{Flat}) \times M_{\text{Gear}} \times \text{clamp}(0.50, 1.80, M_{\text{Active}}) \times M_{\text{Unique}} \times M_{\text{Situational}}$ |
-| **武器論理寿命** | 即戦力 / 大器晩成 / ユニーク | 即戦力($+5$): $1.30 W_{\text{base}}$ ／ 大器晩成($+15$): $2.0125 W_{\text{base}}$ ($F+3$交代) ／ ユニーク($+10$): $2.32 W_{\text{base}}$ ($F+5$交代) |
+| **武器論理寿命** | 即戦力 / 大器晩成 / ユニーク | 基礎ATKを切り捨て後、COMMON +5: $\lfloor B_c\times1.30\rfloor$ ／ RARE +15: $\lfloor B_r\times1.75\rfloor$ ／ UNIQUE +10: $\lfloor B_u\times1.60\rfloor$。3層/5層後の境界はSPEC-01追補に従う |
 | **ユニーク抽選** | マイルストーン確率＆天井 | `M01`達成：`0.001%`  全10達成：`0.010%`（エリート$\times 2.5$ / 中ボス$\times 5.0$、天井 **`20,000pt`** で中ボス確定排出） |
 | **戦闘・連携** | SP回復リソース循環 | 通常連斬：`+15 SP`（熟練100で`+16`、双兵装時`+22`、呪詛時`+7`） ／ パリィ成功：`+25 SP`（迎撃崩壊時は計`+50 SP`） |
 | | コンボルート硬直軽減 | 同一武器で `Tier 12` または `Tier 23` 連続発動時：次スキルの `BaseDelay -20%`, `PostDelay -15%`, `Break +15%` |

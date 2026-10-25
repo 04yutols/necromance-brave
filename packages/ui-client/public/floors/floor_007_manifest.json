@@ -1,5 +1,7 @@
 {
-  "schemaVersion": "2.0.0",
+  "schemaVersion": "2.1.0",
+  "scalingRulesetVersion": "2.1.0",
+  "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
   "floor": 7,
   "masterSeed": 42,
   "ecosystem": {
@@ -42,6 +44,7 @@
         "labyrinth": "巨神兵の地下工場"
       },
       "scaling": {
+        "scalingRulesetVersion": "2.1.0",
         "floor": 7,
         "tier": 1,
         "levelCapInitial": 68,
@@ -49,7 +52,7 @@
         "proficiencyCap": 248.5,
         "baseCol": 346,
         "baseMapReward": 419,
-        "totalMapRewardCol": 2304,
+        "totalMapRewardCol": 2303,
         "enemyBaseHp": 1128,
         "enemyBaseAtk": 287,
         "subBossHp": 2864,

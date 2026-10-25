@@ -8,24 +8,23 @@ export interface WeaponItem {
   baseAtk: number; plusLevel: number; maxPlusLevel: number; atk: number; weightWT: number; price: number; affixes: string[]; sockets: (string | null)[]; imprintAffix?: string;
 }
 export function weaponAttack(weapon: Pick<WeaponItem, 'baseAtk' | 'rarity' | 'plusLevel'>): number {
-  return Math.floor(weapon.baseAtk * (1 + weapon.plusLevel * (weapon.rarity === 'RARE' || weapon.rarity === 'EPIC' ? 0.05 : 0.06)));
+  return CardinalFloorScaler.upgradeWeaponAtk(weapon.baseAtk, weapon.rarity, weapon.plusLevel);
 }
 export class CardinalTownEconomyGenerator {
   public static generateTownMarketAndRecipes(floor: number, milestoneFlags: number, masterSeed: number, suppliedEcosystem?: FloorEcosystemBundle) {
     CardinalFloorScaler.assertFloor(floor);
     if (!Number.isInteger(milestoneFlags) || milestoneFlags < 0 || milestoneFlags > 0x3ff) throw new RangeError('Invalid milestone mask');
-    const base = CardinalFloorScaler.getWeaponBaseAtk(floor);
     const col = CardinalFloorScaler.getBaseCol(floor);
     const rng = new SeededPRNG(SeededPRNG.computeDeterministicSeed(masterSeed, floor, 40));
     const stock: WeaponItem[] = WEAPON_ROTATION_TABLE.flatMap(meta => ['COMMON', 'MAGIC'].map((rarity, i) => {
       const w: WeaponItem = { id: `SHOP_F${floor}_${meta.code}_${rarity}`, name: `${meta.nameJp}${i ? '・精製' : '・標準'}`, floor, weaponType: meta.code,
-        rarity: rarity as 'COMMON' | 'MAGIC', baseAtk: Math.floor(base * meta.typeAtkMod), plusLevel: i * 2, maxPlusLevel: 5, atk: 0, weightWT: meta.baseWT,
+        rarity: rarity as 'COMMON' | 'MAGIC', baseAtk: CardinalFloorScaler.getWeaponItemBaseAtk(floor, rarity as 'COMMON' | 'MAGIC', meta.typeAtkMod), plusLevel: i * 2, maxPlusLevel: 5, atk: 0, weightWT: meta.baseWT,
         price: Math.floor(col * (i ? 4.5 : 2.5)), affixes: i ? [rng.pick(['ATK_UP', 'CRIT_UP', 'POST_DELAY_REDUCTION'])] : [], sockets: [null] };
       w.atk = weaponAttack(w); return w;
     }));
     for (const bit of [0, 7]) if ((milestoneFlags & (1 << bit)) !== 0) {
       const meta = rng.pick(WEAPON_ROTATION_TABLE);
-      const w: WeaponItem = { id: `BARGAIN_F${floor}_${bit}`, name: `大器晩成の${meta.nameJp}`, floor, weaponType: meta.code, rarity: 'RARE', baseAtk: Math.floor(base * 1.15 * meta.typeAtkMod),
+      const w: WeaponItem = { id: `BARGAIN_F${floor}_${bit}`, name: `大器晩成の${meta.nameJp}`, floor, weaponType: meta.code, rarity: 'RARE', baseAtk: CardinalFloorScaler.getWeaponItemBaseAtk(floor, 'RARE', meta.typeAtkMod),
         plusLevel: 0, maxPlusLevel: 15, atk: 0, weightWT: meta.baseWT, price: col * 12, affixes: ['ATK_UP', 'BREAK_UP', ... (rng.nextFloat() < 0.5 ? ['CRIT_UP'] : [])], sockets: [null, null] };
       w.atk = weaponAttack(w); stock.push(w);
     }

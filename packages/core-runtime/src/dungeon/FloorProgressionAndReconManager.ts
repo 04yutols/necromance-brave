@@ -44,8 +44,8 @@ export class FloorProgressionAndReconManager {
   }
   public scout(node: DungeonNode, rng: SeededPRNG): boolean { return rng.nextFloat() < CardinalDungeonDAGGenerator.scoutChance(this.state.floorNumber, this.save.inventory.player.stats.DEX, !!(this.state.purchasedIntelFlags & 4)); }
   public sellMap(): number {
-    const thresholds = [25, 50, 80, 100], rewards = [0.5, 1, 1.5, 2.5]; let col = 0;
-    thresholds.forEach((threshold, i) => { if (this.state.exploreProgressPct >= threshold && this.state.soldMapMilestonePct < threshold) { col += Math.floor(CardinalFloorScaler.getBaseMapReward(this.state.floorNumber) * rewards[i]); this.state.soldMapMilestonePct = threshold; } });
+    let col = 0;
+    for (const stage of CardinalFloorScaler.getMapSaleRewards(this.state.floorNumber)) if (this.state.exploreProgressPct >= stage.threshold && this.state.soldMapMilestonePct < stage.threshold) { col += stage.rewardCol; this.state.soldMapMilestonePct = stage.threshold; }
     this.save.inventory.playerWallet.col += col; return col;
   }
   public beginBoss(): void {

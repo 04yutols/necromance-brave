@@ -1,0 +1,1087 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-10-25",
+  "baselineCommit": "a3533040cdb8b5e8b0aef3ba4874b7c9d8c64dfe",
+  "baselineMasterSha256": "3660b33a91d53b6846db404747dc7d102c237af4e4e47ceb23aa5a6fd4e84f13",
+  "scalingRulesetVersion": "2.1.0",
+  "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
+  "legacyAuditDrift": [
+    {
+      "floor": 2,
+      "field": "weaponBaseAtk",
+      "originalMaster": 96,
+      "scaler": 106
+    },
+    {
+      "floor": 2,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 128,
+      "scaler": 141
+    },
+    {
+      "floor": 2,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 204,
+      "scaler": 225
+    },
+    {
+      "floor": 3,
+      "field": "weaponBaseAtk",
+      "originalMaster": 102,
+      "scaler": 122
+    },
+    {
+      "floor": 3,
+      "field": "floorBoss.hp",
+      "originalMaster": 3881,
+      "scaler": 3875
+    },
+    {
+      "floor": 3,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 180,
+      "scaler": 215
+    },
+    {
+      "floor": 3,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 288,
+      "scaler": 344
+    },
+    {
+      "floor": 4,
+      "field": "mapFullSellRewardCol",
+      "originalMaster": 1782,
+      "scaler": 1776
+    },
+    {
+      "floor": 4,
+      "field": "weaponBaseAtk",
+      "originalMaster": 109,
+      "scaler": 139
+    },
+    {
+      "floor": 4,
+      "field": "floorBoss.hp",
+      "originalMaster": 4483,
+      "scaler": 4465
+    },
+    {
+      "floor": 4,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 177,
+      "scaler": 225
+    },
+    {
+      "floor": 4,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 283,
+      "scaler": 360
+    },
+    {
+      "floor": 5,
+      "field": "mapFullSellRewardCol",
+      "originalMaster": 1941,
+      "scaler": 1936
+    },
+    {
+      "floor": 5,
+      "field": "weaponBaseAtk",
+      "originalMaster": 116,
+      "scaler": 156
+    },
+    {
+      "floor": 5,
+      "field": "floorBoss.hp",
+      "originalMaster": 5112,
+      "scaler": 5076
+    },
+    {
+      "floor": 5,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 181,
+      "scaler": 244
+    },
+    {
+      "floor": 5,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 289,
+      "scaler": 390
+    },
+    {
+      "floor": 6,
+      "field": "enemyBaseAtk",
+      "originalMaster": 260,
+      "scaler": 259
+    },
+    {
+      "floor": 6,
+      "field": "weaponBaseAtk",
+      "originalMaster": 124,
+      "scaler": 174
+    },
+    {
+      "floor": 6,
+      "field": "floorBoss.hp",
+      "originalMaster": 5770,
+      "scaler": 5708
+    },
+    {
+      "floor": 6,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 152,
+      "scaler": 214
+    },
+    {
+      "floor": 6,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 243,
+      "scaler": 342
+    },
+    {
+      "floor": 7,
+      "field": "weaponBaseAtk",
+      "originalMaster": 133,
+      "scaler": 193
+    },
+    {
+      "floor": 7,
+      "field": "floorBoss.hp",
+      "originalMaster": 6458,
+      "scaler": 6365
+    },
+    {
+      "floor": 7,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 241,
+      "scaler": 349
+    },
+    {
+      "floor": 7,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 385,
+      "scaler": 558
+    },
+    {
+      "floor": 8,
+      "field": "weaponBaseAtk",
+      "originalMaster": 142,
+      "scaler": 212
+    },
+    {
+      "floor": 8,
+      "field": "floorBoss.hp",
+      "originalMaster": 7178,
+      "scaler": 7048
+    },
+    {
+      "floor": 8,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 205,
+      "scaler": 307
+    },
+    {
+      "floor": 8,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 328,
+      "scaler": 491
+    },
+    {
+      "floor": 9,
+      "field": "weaponBaseAtk",
+      "originalMaster": 152,
+      "scaler": 232
+    },
+    {
+      "floor": 9,
+      "field": "floorBoss.hp",
+      "originalMaster": 7933,
+      "scaler": 7759
+    },
+    {
+      "floor": 9,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 202,
+      "scaler": 309
+    },
+    {
+      "floor": 9,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 323,
+      "scaler": 494
+    },
+    {
+      "floor": 10,
+      "field": "mapFullSellRewardCol",
+      "originalMaster": 2986,
+      "scaler": 2981
+    },
+    {
+      "floor": 10,
+      "field": "weaponBaseAtk",
+      "originalMaster": 163,
+      "scaler": 253
+    },
+    {
+      "floor": 10,
+      "field": "floorBoss.hp",
+      "originalMaster": 8725,
+      "scaler": 8501
+    },
+    {
+      "floor": 10,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 288,
+      "scaler": 447
+    },
+    {
+      "floor": 10,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 460,
+      "scaler": 715
+    }
+  ],
+  "corrections": [
+    {
+      "floor": 2,
+      "field": "weaponBaseAtk",
+      "before": 96,
+      "after": 106,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 2,
+      "field": "uniqueWeapon.baseAtk",
+      "before": 128,
+      "after": 141,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 2,
+      "field": "uniqueWeapon.maxAtk",
+      "before": 204,
+      "after": 225,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 3,
+      "field": "mapFullSellRewardCol",
+      "before": 1633,
+      "after": 1632,
+      "reason": "sum of actual integer stage payouts"
+    },
+    {
+      "floor": 3,
+      "field": "weaponBaseAtk",
+      "before": 102,
+      "after": 122,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 3,
+      "field": "subBoss.hp",
+      "before": 1746,
+      "after": 1743,
+      "reason": "previously unaudited derived HP"
+    },
+    {
+      "floor": 3,
+      "field": "floorBoss.hp",
+      "before": 3881,
+      "after": 3875,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 3,
+      "field": "uniqueWeapon.baseAtk",
+      "before": 180,
+      "after": 215,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 3,
+      "field": "uniqueWeapon.maxAtk",
+      "before": 288,
+      "after": 344,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 4,
+      "field": "mapFullSellRewardCol",
+      "before": 1782,
+      "after": 1775,
+      "reason": "sum of actual integer stage payouts"
+    },
+    {
+      "floor": 4,
+      "field": "weaponBaseAtk",
+      "before": 109,
+      "after": 139,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 4,
+      "field": "subBoss.hp",
+      "before": 2017,
+      "after": 2009,
+      "reason": "previously unaudited derived HP"
+    },
+    {
+      "floor": 4,
+      "field": "floorBoss.hp",
+      "before": 4483,
+      "after": 4465,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 4,
+      "field": "uniqueWeapon.baseAtk",
+      "before": 177,
+      "after": 225,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 4,
+      "field": "uniqueWeapon.maxAtk",
+      "before": 283,
+      "after": 360,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 5,
+      "field": "mapFullSellRewardCol",
+      "before": 1941,
+      "after": 1936,
+      "reason": "sum of actual integer stage payouts"
+    },
+    {
+      "floor": 5,
+      "field": "weaponBaseAtk",
+      "before": 116,
+      "after": 156,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 5,
+      "field": "subBoss.hp",
+      "before": 2300,
+      "after": 2284,
+      "reason": "previously unaudited derived HP"
+    },
+    {
+      "floor": 5,
+      "field": "floorBoss.hp",
+      "before": 5112,
+      "after": 5076,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 5,
+      "field": "uniqueWeapon.baseAtk",
+      "before": 181,
+      "after": 244,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 5,
+      "field": "uniqueWeapon.maxAtk",
+      "before": 289,
+      "after": 390,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 6,
+      "field": "enemyBaseAtk",
+      "before": 260,
+      "after": 259,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 6,
+      "field": "weaponBaseAtk",
+      "before": 124,
+      "after": 174,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 6,
+      "field": "subBoss.hp",
+      "before": 2596,
+      "after": 2568,
+      "reason": "previously unaudited derived HP"
+    },
+    {
+      "floor": 6,
+      "field": "floorBoss.hp",
+      "before": 5770,
+      "after": 5708,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 6,
+      "field": "uniqueWeapon.baseAtk",
+      "before": 152,
+      "after": 214,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 6,
+      "field": "uniqueWeapon.maxAtk",
+      "before": 243,
+      "after": 342,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 7,
+      "field": "mapFullSellRewardCol",
+      "before": 2304,
+      "after": 2303,
+      "reason": "sum of actual integer stage payouts"
+    },
+    {
+      "floor": 7,
+      "field": "weaponBaseAtk",
+      "before": 133,
+      "after": 193,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 7,
+      "field": "subBoss.hp",
+      "before": 2906,
+      "after": 2864,
+      "reason": "previously unaudited derived HP"
+    },
+    {
+      "floor": 7,
+      "field": "floorBoss.hp",
+      "before": 6458,
+      "after": 6365,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 7,
+      "field": "uniqueWeapon.baseAtk",
+      "before": 241,
+      "after": 349,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 7,
+      "field": "uniqueWeapon.maxAtk",
+      "before": 385,
+      "after": 558,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 8,
+      "field": "mapFullSellRewardCol",
+      "before": 2513,
+      "after": 2512,
+      "reason": "sum of actual integer stage payouts"
+    },
+    {
+      "floor": 8,
+      "field": "weaponBaseAtk",
+      "before": 142,
+      "after": 212,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 8,
+      "field": "subBoss.hp",
+      "before": 3230,
+      "after": 3171,
+      "reason": "previously unaudited derived HP"
+    },
+    {
+      "floor": 8,
+      "field": "floorBoss.hp",
+      "before": 7178,
+      "after": 7048,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 8,
+      "field": "uniqueWeapon.baseAtk",
+      "before": 205,
+      "after": 307,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 8,
+      "field": "uniqueWeapon.maxAtk",
+      "before": 328,
+      "after": 491,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 9,
+      "field": "weaponBaseAtk",
+      "before": 152,
+      "after": 232,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 9,
+      "field": "subBoss.hp",
+      "before": 3569,
+      "after": 3491,
+      "reason": "previously unaudited derived HP"
+    },
+    {
+      "floor": 9,
+      "field": "floorBoss.hp",
+      "before": 7933,
+      "after": 7759,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 9,
+      "field": "uniqueWeapon.baseAtk",
+      "before": 202,
+      "after": 309,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 9,
+      "field": "uniqueWeapon.maxAtk",
+      "before": 323,
+      "after": 494,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 10,
+      "field": "mapFullSellRewardCol",
+      "before": 2986,
+      "after": 2981,
+      "reason": "sum of actual integer stage payouts"
+    },
+    {
+      "floor": 10,
+      "field": "weaponBaseAtk",
+      "before": 163,
+      "after": 253,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 10,
+      "field": "subBoss.hp",
+      "before": 3926,
+      "after": 3825,
+      "reason": "previously unaudited derived HP"
+    },
+    {
+      "floor": 10,
+      "field": "floorBoss.hp",
+      "before": 8725,
+      "after": 8501,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 10,
+      "field": "uniqueWeapon.baseAtk",
+      "before": 288,
+      "after": 447,
+      "reason": "CardinalFloorScaler derived reference"
+    },
+    {
+      "floor": 10,
+      "field": "uniqueWeapon.maxAtk",
+      "before": 460,
+      "after": 715,
+      "reason": "CardinalFloorScaler derived reference"
+    }
+  ],
+  "snapshotReferenceCorrections": [
+    {
+      "floor": 3,
+      "field": "totalMapRewardCol",
+      "before": 1633,
+      "after": 1632
+    },
+    {
+      "floor": 4,
+      "field": "totalMapRewardCol",
+      "before": 1776,
+      "after": 1775
+    },
+    {
+      "floor": 7,
+      "field": "totalMapRewardCol",
+      "before": 2304,
+      "after": 2303
+    },
+    {
+      "floor": 8,
+      "field": "totalMapRewardCol",
+      "before": 2513,
+      "after": 2512
+    },
+    {
+      "floor": 11,
+      "field": "totalMapRewardCol",
+      "before": 3250,
+      "after": 3249
+    },
+    {
+      "floor": 12,
+      "field": "totalMapRewardCol",
+      "before": 3547,
+      "after": 3546
+    },
+    {
+      "floor": 13,
+      "field": "totalMapRewardCol",
+      "before": 3866,
+      "after": 3865
+    },
+    {
+      "floor": 15,
+      "field": "totalMapRewardCol",
+      "before": 4592,
+      "after": 4591
+    },
+    {
+      "floor": 18,
+      "field": "totalMapRewardCol",
+      "before": 5945,
+      "after": 5944
+    },
+    {
+      "floor": 19,
+      "field": "totalMapRewardCol",
+      "before": 6484,
+      "after": 6483
+    },
+    {
+      "floor": 20,
+      "field": "totalMapRewardCol",
+      "before": 7067,
+      "after": 7066
+    },
+    {
+      "floor": 21,
+      "field": "totalMapRewardCol",
+      "before": 7705,
+      "after": 7704
+    },
+    {
+      "floor": 22,
+      "field": "totalMapRewardCol",
+      "before": 8398,
+      "after": 8397
+    },
+    {
+      "floor": 25,
+      "field": "totalMapRewardCol",
+      "before": 10873,
+      "after": 10872
+    },
+    {
+      "floor": 26,
+      "field": "totalMapRewardCol",
+      "before": 11852,
+      "after": 11851
+    },
+    {
+      "floor": 27,
+      "field": "totalMapRewardCol",
+      "before": 12919,
+      "after": 12918
+    },
+    {
+      "floor": 28,
+      "field": "totalMapRewardCol",
+      "before": 14085,
+      "after": 14084
+    },
+    {
+      "floor": 29,
+      "field": "totalMapRewardCol",
+      "before": 15350,
+      "after": 15349
+    },
+    {
+      "floor": 30,
+      "field": "totalMapRewardCol",
+      "before": 16736,
+      "after": 16735
+    },
+    {
+      "floor": 32,
+      "field": "totalMapRewardCol",
+      "before": 19882,
+      "after": 19881
+    },
+    {
+      "floor": 34,
+      "field": "totalMapRewardCol",
+      "before": 23622,
+      "after": 23621
+    },
+    {
+      "floor": 36,
+      "field": "totalMapRewardCol",
+      "before": 28066,
+      "after": 28065
+    },
+    {
+      "floor": 38,
+      "field": "totalMapRewardCol",
+      "before": 33346,
+      "after": 33345
+    },
+    {
+      "floor": 39,
+      "field": "totalMapRewardCol",
+      "before": 36349,
+      "after": 36348
+    },
+    {
+      "floor": 40,
+      "field": "totalMapRewardCol",
+      "before": 39616,
+      "after": 39615
+    },
+    {
+      "floor": 42,
+      "field": "totalMapRewardCol",
+      "before": 47074,
+      "after": 47073
+    },
+    {
+      "floor": 43,
+      "field": "totalMapRewardCol",
+      "before": 51309,
+      "after": 51308
+    },
+    {
+      "floor": 44,
+      "field": "totalMapRewardCol",
+      "before": 55929,
+      "after": 55928
+    },
+    {
+      "floor": 46,
+      "field": "totalMapRewardCol",
+      "before": 66445,
+      "after": 66444
+    },
+    {
+      "floor": 47,
+      "field": "totalMapRewardCol",
+      "before": 72429,
+      "after": 72428
+    },
+    {
+      "floor": 51,
+      "field": "totalMapRewardCol",
+      "before": 102239,
+      "after": 102238
+    },
+    {
+      "floor": 54,
+      "field": "totalMapRewardCol",
+      "before": 132401,
+      "after": 132400
+    },
+    {
+      "floor": 61,
+      "field": "totalMapRewardCol",
+      "before": 242038,
+      "after": 242037
+    },
+    {
+      "floor": 63,
+      "field": "totalMapRewardCol",
+      "before": 287567,
+      "after": 287566
+    },
+    {
+      "floor": 64,
+      "field": "totalMapRewardCol",
+      "before": 313450,
+      "after": 313449
+    },
+    {
+      "floor": 66,
+      "field": "totalMapRewardCol",
+      "before": 372410,
+      "after": 372409
+    },
+    {
+      "floor": 67,
+      "field": "totalMapRewardCol",
+      "before": 405927,
+      "after": 405926
+    },
+    {
+      "floor": 73,
+      "field": "totalMapRewardCol",
+      "before": 680784,
+      "after": 680783
+    },
+    {
+      "floor": 74,
+      "field": "totalMapRewardCol",
+      "before": 742054,
+      "after": 742053
+    },
+    {
+      "floor": 76,
+      "field": "totalMapRewardCol",
+      "before": 881633,
+      "after": 881632
+    },
+    {
+      "floor": 78,
+      "field": "totalMapRewardCol",
+      "before": 1047469,
+      "after": 1047468
+    },
+    {
+      "floor": 80,
+      "field": "totalMapRewardCol",
+      "before": 1244501,
+      "after": 1244500
+    },
+    {
+      "floor": 81,
+      "field": "totalMapRewardCol",
+      "before": 1356503,
+      "after": 1356502
+    },
+    {
+      "floor": 82,
+      "field": "totalMapRewardCol",
+      "before": 1478592,
+      "after": 1478591
+    },
+    {
+      "floor": 84,
+      "field": "totalMapRewardCol",
+      "before": 1756716,
+      "after": 1756715
+    },
+    {
+      "floor": 85,
+      "field": "totalMapRewardCol",
+      "before": 1914819,
+      "after": 1914818
+    },
+    {
+      "floor": 86,
+      "field": "totalMapRewardCol",
+      "before": 2087156,
+      "after": 2087155
+    },
+    {
+      "floor": 88,
+      "field": "totalMapRewardCol",
+      "before": 2479746,
+      "after": 2479745
+    },
+    {
+      "floor": 89,
+      "field": "totalMapRewardCol",
+      "before": 2702925,
+      "after": 2702924
+    },
+    {
+      "floor": 90,
+      "field": "totalMapRewardCol",
+      "before": 2946190,
+      "after": 2946189
+    },
+    {
+      "floor": 91,
+      "field": "totalMapRewardCol",
+      "before": 3211345,
+      "after": 3211344
+    },
+    {
+      "floor": 93,
+      "field": "totalMapRewardCol",
+      "before": 3815399,
+      "after": 3815398
+    },
+    {
+      "floor": 94,
+      "field": "totalMapRewardCol",
+      "before": 4158786,
+      "after": 4158785
+    },
+    {
+      "floor": 97,
+      "field": "totalMapRewardCol",
+      "before": 5385748,
+      "after": 5385747
+    }
+  ],
+  "preservedBossTuning": [
+    {
+      "floor": 1,
+      "id": "BOSS_F001_KOBOLD_LORD",
+      "atk": 175,
+      "def": 65,
+      "maxBreak": 100,
+      "attackScale": {
+        "numerator": 35,
+        "denominator": 27
+      },
+      "appliesFrom": "2.1.0",
+      "reason": "Preserve authored Tier 1 encounter tuning; ATK is now derived from the explicit rational multiplier through CardinalFloorScaler"
+    },
+    {
+      "floor": 2,
+      "id": "BOSS_F002_TAUROS_KING",
+      "atk": 210,
+      "def": 85,
+      "maxBreak": 120,
+      "attackScale": {
+        "numerator": 105,
+        "denominator": 79
+      },
+      "appliesFrom": "2.1.0",
+      "reason": "Preserve authored Tier 1 encounter tuning; ATK is now derived from the explicit rational multiplier through CardinalFloorScaler"
+    },
+    {
+      "floor": 3,
+      "id": "BOSS_F003_NERGAL_ARACHNE",
+      "atk": 235,
+      "def": 95,
+      "maxBreak": 110,
+      "attackScale": {
+        "numerator": 235,
+        "denominator": 182
+      },
+      "appliesFrom": "2.1.0",
+      "reason": "Preserve authored Tier 1 encounter tuning; ATK is now derived from the explicit rational multiplier through CardinalFloorScaler"
+    },
+    {
+      "floor": 4,
+      "id": "BOSS_F004_MAGNA_GOLEM",
+      "atk": 270,
+      "def": 130,
+      "maxBreak": 140,
+      "attackScale": {
+        "numerator": 30,
+        "denominator": 23
+      },
+      "appliesFrom": "2.1.0",
+      "reason": "Preserve authored Tier 1 encounter tuning; ATK is now derived from the explicit rational multiplier through CardinalFloorScaler"
+    },
+    {
+      "floor": 5,
+      "id": "BOSS_F005_DULLAHAN_LORD",
+      "atk": 305,
+      "def": 125,
+      "maxBreak": 120,
+      "attackScale": {
+        "numerator": 305,
+        "denominator": 233
+      },
+      "appliesFrom": "2.1.0",
+      "reason": "Preserve authored Tier 1 encounter tuning; ATK is now derived from the explicit rational multiplier through CardinalFloorScaler"
+    },
+    {
+      "floor": 6,
+      "id": "BOSS_F006_SHADOW_FANG",
+      "atk": 340,
+      "def": 135,
+      "maxBreak": 115,
+      "attackScale": {
+        "numerator": 340,
+        "denominator": 259
+      },
+      "appliesFrom": "2.1.0",
+      "reason": "Preserve authored Tier 1 encounter tuning; ATK is now derived from the explicit rational multiplier through CardinalFloorScaler"
+    },
+    {
+      "floor": 7,
+      "id": "BOSS_F007_VULCAN_TITAN",
+      "atk": 380,
+      "def": 165,
+      "maxBreak": 150,
+      "attackScale": {
+        "numerator": 380,
+        "denominator": 287
+      },
+      "appliesFrom": "2.1.0",
+      "reason": "Preserve authored Tier 1 encounter tuning; ATK is now derived from the explicit rational multiplier through CardinalFloorScaler"
+    },
+    {
+      "floor": 8,
+      "id": "BOSS_F008_VALRAVN",
+      "atk": 415,
+      "def": 160,
+      "maxBreak": 130,
+      "attackScale": {
+        "numerator": 83,
+        "denominator": 63
+      },
+      "appliesFrom": "2.1.0",
+      "reason": "Preserve authored Tier 1 encounter tuning; ATK is now derived from the explicit rational multiplier through CardinalFloorScaler"
+    },
+    {
+      "floor": 9,
+      "id": "BOSS_F009_AZURE_DRAKE",
+      "atk": 455,
+      "def": 180,
+      "maxBreak": 145,
+      "attackScale": {
+        "numerator": 455,
+        "denominator": 344
+      },
+      "appliesFrom": "2.1.0",
+      "reason": "Preserve authored Tier 1 encounter tuning; ATK is now derived from the explicit rational multiplier through CardinalFloorScaler"
+    },
+    {
+      "floor": 10,
+      "id": "BOSS_F010_GRANDIUS",
+      "atk": 500,
+      "def": 200,
+      "maxBreak": 160,
+      "attackScale": {
+        "numerator": 250,
+        "denominator": 187
+      },
+      "appliesFrom": "2.1.0",
+      "reason": "Preserve authored Tier 1 encounter tuning; ATK is now derived from the explicit rational multiplier through CardinalFloorScaler"
+    }
+  ],
+  "runtimePreservation": {
+    "passed": true,
+    "enemyStatComparisons": 1600,
+    "marketFloorComparisons": 100,
+    "uniqueWeaponComparisons": 100,
+    "mapStageComparisons": 400,
+    "changedEnemyStats": 0,
+    "changedMarketItems": 0,
+    "changedUniqueWeapons": 0,
+    "changedMapPayments": 0
+  },
+  "masterIntegrity": {
+    "passed": true,
+    "scalingRulesetVersion": "2.1.0",
+    "checkedFloors": 10,
+    "checkedFields": 188,
+    "drift": []
+  },
+  "crossover": {
+    "passed": true,
+    "violations": [],
+    "checkedPairs": {
+      "threeFloor": 97,
+      "fiveFloor": 95
+    },
+    "minimumFiveFloorRatio": {
+      "floor": 27,
+      "futureFloor": 32,
+      "currentUniqueAtk": 1841,
+      "futureRareAtk": 2156,
+      "ratio": 1.1711026615969582
+    }
+  }
+}

@@ -1,2 +1,32 @@
-import { readdir, copyFile } from 'node:fs/promises';
-for (const name of await readdir(new URL('../docs/specs/', import.meta.url))) if (name.endsWith('.json')) await copyFile(new URL(`../docs/specs/${name}`, import.meta.url), new URL(`../packages/cardinal-engine/src/data/${name}`, import.meta.url));
+import { mkdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+
+export const MASTER_FILES = ['cardinal_mcp_and_codex_skills_manifest.json', 'cardinal_procedural_generators_config.json', 'tier1_floor1_to_10_master_data.json', 'weapon_sword_skills_master.json'];
+const root = new URL('../', import.meta.url);
+const destination = new URL('packages/cardinal-engine/src/generated/masters/', root);
+const check = process.argv.includes('--check');
+const digest = data => createHash('sha256').update(data).digest('hex');
+const files = {};
+if (!check) await mkdir(destination, { recursive: true });
+for (const name of MASTER_FILES) {
+  const source = await readFile(new URL(`docs/specs/${name}`, root));
+  JSON.parse(source.toString());
+  files[name] = digest(source);
+  if (check) {
+    const copy = await readFile(new URL(name, destination));
+    if (!source.equals(copy)) throw new Error(`Generated master is stale: ${name}`);
+  } else {
+    await writeFile(new URL(name, destination), source);
+    await rm(new URL(`packages/cardinal-engine/dist/data/${name}`, root), { force: true });
+  }
+}
+const scalerSourceSha256 = digest(await readFile(new URL('packages/cardinal-engine/src/scaling/CardinalFloorScaler.ts', root)));
+const provenance = {
+  source: 'docs/specs/', files,
+  scalerSourceSha256,
+  masterDataDigest: digest(JSON.stringify({ files, scalerSourceSha256 }))
+};
+const content = JSON.stringify(provenance, null, 2) + '\n';
+if (check) {
+  if (await readFile(new URL('provenance.json', destination), 'utf8') !== content) throw new Error('Generated master provenance is stale');
+} else await writeFile(new URL('provenance.json', destination), content);

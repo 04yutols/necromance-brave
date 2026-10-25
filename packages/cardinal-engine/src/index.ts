@@ -5,6 +5,7 @@ export * from "./weapons/CardinalUniqueGenerator.js";
 export * from "./skills/CardinalSkillMutationEngine.js";
 export * from "./skills/CardinalUniqueSkillSynthesizer.js";
 export * from "./data/masters.js";
+export * from './data/CardinalMasterDataValidator.js';
 export * from "./ecosystem/BiomeCatalog.js";
 export * from "./ecosystem/CardinalMonsterAndSoulGenerator.js";
 export * from "./quests/CardinalQuestAndTrialGenerator.js";

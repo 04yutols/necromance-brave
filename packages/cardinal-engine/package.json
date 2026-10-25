@@ -4,7 +4,8 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "compile": "node ../../scripts/sync-masters.mjs && tsc -p tsconfig.json",
+    "build": "npm run compile && node ../../scripts/check-masters.mjs",
     "test": "node --test dist/__tests__/*.test.js"
   },
   "type": "module"

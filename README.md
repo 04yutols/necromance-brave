@@ -24,7 +24,9 @@ npm run audit:balance:all
 
 MCP は stdio とローカルホストの SSE（既定ポート3100）に対応します。`PORT` でポートを変更できます。インポートだけではサーバーを起動しません。
 
-`bake:tier1` は執筆済みの第1〜10層ストーリーを検閲し、`dist/floors/` とクライアントの静的マニフェストを書き出します。`build` は4大原本JSONを `docs/specs/` からエンジンへ同期します。HP・ATK・武器成長の実効値は `CardinalFloorScaler` を使用します。
+`bake:tier1` は執筆済みの第1〜10層ストーリーを検閲し、`dist/floors/` とクライアントの静的マニフェストを書き出します。4大マスタの正本は `docs/specs/` だけです。`build` はコピーを `packages/cardinal-engine/src/generated/masters/` へ生成し、原本・計算値・参照表・コンパイル済みデータの不整合があれば停止します。HP・ATK・武器成長・地図売却は `CardinalFloorScaler` を使用します。
+
+数式や正本を変更した場合は `npm run update:masters` で計算済みの値とTier 1参照表を再生成し、`npm run check:masters` で検査します。監査・ベイクも開始前に整合性を検査します。[SPEC-01追補](docs/specs/spec01_master_data_authority_spec.md) に端数処理、固定ボスの倍率、旧データの移行方針を記載しています。
 
 `audit:all` は100階層について、封印有無それぞれ1,000試行の実測レポートを `docs/verification/audit.json` に保存します。`audit:strict` は目標勝率が未達なら終了コード1を返します。通常の機能テストと難易度監査は別の判定です。
 

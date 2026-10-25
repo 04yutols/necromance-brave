@@ -69,9 +69,8 @@ export class CardinalUniqueGenerator {
     const wIdx = (floor - 1) % 7;
     const tierIdx = Math.min(9, Math.max(0, Math.floor((floor - 1) / 10)));
     const wMeta = WEAPON_ROTATION_TABLE[wIdx];
-    const wBase = CardinalFloorScaler.getWeaponBaseAtk(floor);
-    const baseAtk = Math.floor(wBase * 1.45 * wMeta.typeAtkMod);
-    const maxPlus10Atk = Math.floor(baseAtk * 1.60);
+    const baseAtk = CardinalFloorScaler.getWeaponItemBaseAtk(floor, 'FLOOR_UNIQUE', wMeta.typeAtkMod);
+    const maxPlus10Atk = CardinalFloorScaler.upgradeWeaponAtk(baseAtk, 'FLOOR_UNIQUE', 10);
     const prefix = TIER_PREFIXES[tierIdx][(floor - 1) % 2];
     const fixed = tier1.floors.find(f => f.floor === floor)?.uniqueWeapon;
     const defaultName = fixed?.name ?? `《${prefix}の${wMeta.nameJp}・第${floor}層秘宝》`;

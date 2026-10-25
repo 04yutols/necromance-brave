@@ -1,4 +1,4 @@
-import { CardinalFloorScaler, CardinalMonsterAndSoulGenerator, SeededPRNG, MonsterDef } from '@necromance/cardinal-engine';
+import { CardinalFloorScaler, CardinalMonsterAndSoulGenerator, SeededPRNG, MonsterDef, MASTER_PROVENANCE } from '@necromance/cardinal-engine';
 import { CombatSession, createActor, CombatActor } from '@necromance/core-runtime';
 export class MonteCarloCTBSimulator {
   public static expectedParty(floor: number): CombatActor[] {
@@ -8,7 +8,7 @@ export class MonteCarloCTBSimulator {
     return (['PLAYER', 'DPS', 'TANK', 'HEAL'] as const).map(role => {
       const g = gains[role];
       const stats = { STR: 8 + (level - 1) * g.STR, VIT: 8 + (level - 1) * g.VIT, AGI: 8 + (level - 1) * g.AGI, DEX: 8 + (level - 1) * g.DEX };
-      const actor = createActor(role, role, level, stats, Math.floor(Math.floor(scale.weaponBaseAtk * 1.15) * 1.5));
+      const actor = createActor(role, role, level, stats, CardinalFloorScaler.getWeaponAtk(floor, 'RARE', 10));
       actor.proficiency = scale.proficiencyCap;
       return actor;
     });
@@ -46,7 +46,7 @@ export class MonteCarloCTBSimulator {
       return { trials, wins, winRate: wins / trials, averageActions: actions / trials, averageCounts: counts / trials, averageTurnsToBreak: countedBreaks ? breaks / countedBreaks : 0, errors: failures };
     });
     const winRateGimmickUnsealed = cases[0].winRate, winRateGimmickSealed = cases[1].winRate;
-    return { floor, trials, seed: masterSeed, winRateGimmickUnsealed, winRateGimmickSealed, averageTurnsToBreak: cases[1].averageTurnsToBreak, oneShotRiskDetected, errors,
+    return { scalingRulesetVersion: CardinalFloorScaler.version, masterDataDigest: MASTER_PROVENANCE.masterDataDigest, floor, trials, seed: masterSeed, winRateGimmickUnsealed, winRateGimmickSealed, averageTurnsToBreak: cases[1].averageTurnsToBreak, oneShotRiskDetected, errors,
       balancePassed: errors === 0 && !oneShotRiskDetected && winRateGimmickUnsealed >= 0.15 && winRateGimmickUnsealed <= 0.3 && winRateGimmickSealed >= 0.75 && winRateGimmickSealed <= 0.9,
       unsealed: cases[0], sealed: cases[1] };
   }

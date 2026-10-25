@@ -1,11 +1,31 @@
 {
   "date": "2026-10-25",
+  "scalingRulesetVersion": "2.1.0",
+  "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
+  "masterDataIntegrity": {
+    "passed": true,
+    "scalingRulesetVersion": "2.1.0",
+    "checkedFloors": 10,
+    "checkedFields": 188,
+    "drift": []
+  },
   "trialsPerScenario": 1000,
   "errors": 0,
   "balancePassed": true,
   "crossover": {
     "passed": true,
-    "violations": []
+    "violations": [],
+    "checkedPairs": {
+      "threeFloor": 97,
+      "fiveFloor": 95
+    },
+    "minimumFiveFloorRatio": {
+      "floor": 27,
+      "futureFloor": 32,
+      "currentUniqueAtk": 1841,
+      "futureRareAtk": 2156,
+      "ratio": 1.1711026615969582
+    }
   },
   "narrative": [
     {
@@ -279,244 +299,11 @@
       "loreProbability": 0.03
     }
   ],
-  "masterDataDrift": [
-    {
-      "floor": 2,
-      "field": "weaponBaseAtk",
-      "originalMaster": 96,
-      "scaler": 106
-    },
-    {
-      "floor": 2,
-      "field": "uniqueWeapon.baseAtk",
-      "originalMaster": 128,
-      "scaler": 141
-    },
-    {
-      "floor": 2,
-      "field": "uniqueWeapon.maxAtk",
-      "originalMaster": 204,
-      "scaler": 225
-    },
-    {
-      "floor": 3,
-      "field": "weaponBaseAtk",
-      "originalMaster": 102,
-      "scaler": 122
-    },
-    {
-      "floor": 3,
-      "field": "floorBoss.hp",
-      "originalMaster": 3881,
-      "scaler": 3875
-    },
-    {
-      "floor": 3,
-      "field": "uniqueWeapon.baseAtk",
-      "originalMaster": 180,
-      "scaler": 215
-    },
-    {
-      "floor": 3,
-      "field": "uniqueWeapon.maxAtk",
-      "originalMaster": 288,
-      "scaler": 344
-    },
-    {
-      "floor": 4,
-      "field": "mapFullSellRewardCol",
-      "originalMaster": 1782,
-      "scaler": 1776
-    },
-    {
-      "floor": 4,
-      "field": "weaponBaseAtk",
-      "originalMaster": 109,
-      "scaler": 139
-    },
-    {
-      "floor": 4,
-      "field": "floorBoss.hp",
-      "originalMaster": 4483,
-      "scaler": 4465
-    },
-    {
-      "floor": 4,
-      "field": "uniqueWeapon.baseAtk",
-      "originalMaster": 177,
-      "scaler": 225
-    },
-    {
-      "floor": 4,
-      "field": "uniqueWeapon.maxAtk",
-      "originalMaster": 283,
-      "scaler": 360
-    },
-    {
-      "floor": 5,
-      "field": "mapFullSellRewardCol",
-      "originalMaster": 1941,
-      "scaler": 1936
-    },
-    {
-      "floor": 5,
-      "field": "weaponBaseAtk",
-      "originalMaster": 116,
-      "scaler": 156
-    },
-    {
-      "floor": 5,
-      "field": "floorBoss.hp",
-      "originalMaster": 5112,
-      "scaler": 5076
-    },
-    {
-      "floor": 5,
-      "field": "uniqueWeapon.baseAtk",
-      "originalMaster": 181,
-      "scaler": 244
-    },
-    {
-      "floor": 5,
-      "field": "uniqueWeapon.maxAtk",
-      "originalMaster": 289,
-      "scaler": 390
-    },
-    {
-      "floor": 6,
-      "field": "enemyBaseAtk",
-      "originalMaster": 260,
-      "scaler": 259
-    },
-    {
-      "floor": 6,
-      "field": "weaponBaseAtk",
-      "originalMaster": 124,
-      "scaler": 174
-    },
-    {
-      "floor": 6,
-      "field": "floorBoss.hp",
-      "originalMaster": 5770,
-      "scaler": 5708
-    },
-    {
-      "floor": 6,
-      "field": "uniqueWeapon.baseAtk",
-      "originalMaster": 152,
-      "scaler": 214
-    },
-    {
-      "floor": 6,
-      "field": "uniqueWeapon.maxAtk",
-      "originalMaster": 243,
-      "scaler": 342
-    },
-    {
-      "floor": 7,
-      "field": "weaponBaseAtk",
-      "originalMaster": 133,
-      "scaler": 193
-    },
-    {
-      "floor": 7,
-      "field": "floorBoss.hp",
-      "originalMaster": 6458,
-      "scaler": 6365
-    },
-    {
-      "floor": 7,
-      "field": "uniqueWeapon.baseAtk",
-      "originalMaster": 241,
-      "scaler": 349
-    },
-    {
-      "floor": 7,
-      "field": "uniqueWeapon.maxAtk",
-      "originalMaster": 385,
-      "scaler": 558
-    },
-    {
-      "floor": 8,
-      "field": "weaponBaseAtk",
-      "originalMaster": 142,
-      "scaler": 212
-    },
-    {
-      "floor": 8,
-      "field": "floorBoss.hp",
-      "originalMaster": 7178,
-      "scaler": 7048
-    },
-    {
-      "floor": 8,
-      "field": "uniqueWeapon.baseAtk",
-      "originalMaster": 205,
-      "scaler": 307
-    },
-    {
-      "floor": 8,
-      "field": "uniqueWeapon.maxAtk",
-      "originalMaster": 328,
-      "scaler": 491
-    },
-    {
-      "floor": 9,
-      "field": "weaponBaseAtk",
-      "originalMaster": 152,
-      "scaler": 232
-    },
-    {
-      "floor": 9,
-      "field": "floorBoss.hp",
-      "originalMaster": 7933,
-      "scaler": 7759
-    },
-    {
-      "floor": 9,
-      "field": "uniqueWeapon.baseAtk",
-      "originalMaster": 202,
-      "scaler": 309
-    },
-    {
-      "floor": 9,
-      "field": "uniqueWeapon.maxAtk",
-      "originalMaster": 323,
-      "scaler": 494
-    },
-    {
-      "floor": 10,
-      "field": "mapFullSellRewardCol",
-      "originalMaster": 2986,
-      "scaler": 2981
-    },
-    {
-      "floor": 10,
-      "field": "weaponBaseAtk",
-      "originalMaster": 163,
-      "scaler": 253
-    },
-    {
-      "floor": 10,
-      "field": "floorBoss.hp",
-      "originalMaster": 8725,
-      "scaler": 8501
-    },
-    {
-      "floor": 10,
-      "field": "uniqueWeapon.baseAtk",
-      "originalMaster": 288,
-      "scaler": 447
-    },
-    {
-      "floor": 10,
-      "field": "uniqueWeapon.maxAtk",
-      "originalMaster": 460,
-      "scaler": 715
-    }
-  ],
+  "masterDataDrift": [],
   "combat": [
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 1,
       "trials": 1000,
       "seed": 42,
@@ -546,6 +333,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 2,
       "trials": 1000,
       "seed": 42,
@@ -575,6 +364,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 3,
       "trials": 1000,
       "seed": 42,
@@ -604,6 +395,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 4,
       "trials": 1000,
       "seed": 42,
@@ -633,6 +426,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 5,
       "trials": 1000,
       "seed": 42,
@@ -662,6 +457,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 6,
       "trials": 1000,
       "seed": 42,
@@ -691,6 +488,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 7,
       "trials": 1000,
       "seed": 42,
@@ -720,6 +519,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 8,
       "trials": 1000,
       "seed": 42,
@@ -749,6 +550,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 9,
       "trials": 1000,
       "seed": 42,
@@ -778,6 +581,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 10,
       "trials": 1000,
       "seed": 42,
@@ -807,6 +612,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 11,
       "trials": 1000,
       "seed": 42,
@@ -836,6 +643,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 12,
       "trials": 1000,
       "seed": 42,
@@ -865,6 +674,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 13,
       "trials": 1000,
       "seed": 42,
@@ -894,6 +705,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 14,
       "trials": 1000,
       "seed": 42,
@@ -923,6 +736,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 15,
       "trials": 1000,
       "seed": 42,
@@ -952,6 +767,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 16,
       "trials": 1000,
       "seed": 42,
@@ -981,6 +798,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 17,
       "trials": 1000,
       "seed": 42,
@@ -1010,6 +829,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 18,
       "trials": 1000,
       "seed": 42,
@@ -1039,6 +860,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 19,
       "trials": 1000,
       "seed": 42,
@@ -1068,6 +891,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 20,
       "trials": 1000,
       "seed": 42,
@@ -1097,6 +922,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 21,
       "trials": 1000,
       "seed": 42,
@@ -1126,6 +953,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 22,
       "trials": 1000,
       "seed": 42,
@@ -1155,6 +984,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 23,
       "trials": 1000,
       "seed": 42,
@@ -1184,6 +1015,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 24,
       "trials": 1000,
       "seed": 42,
@@ -1213,6 +1046,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 25,
       "trials": 1000,
       "seed": 42,
@@ -1242,6 +1077,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 26,
       "trials": 1000,
       "seed": 42,
@@ -1271,6 +1108,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 27,
       "trials": 1000,
       "seed": 42,
@@ -1300,6 +1139,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 28,
       "trials": 1000,
       "seed": 42,
@@ -1329,6 +1170,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 29,
       "trials": 1000,
       "seed": 42,
@@ -1358,6 +1201,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 30,
       "trials": 1000,
       "seed": 42,
@@ -1387,6 +1232,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 31,
       "trials": 1000,
       "seed": 42,
@@ -1416,6 +1263,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 32,
       "trials": 1000,
       "seed": 42,
@@ -1445,6 +1294,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 33,
       "trials": 1000,
       "seed": 42,
@@ -1474,6 +1325,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 34,
       "trials": 1000,
       "seed": 42,
@@ -1503,6 +1356,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 35,
       "trials": 1000,
       "seed": 42,
@@ -1532,6 +1387,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 36,
       "trials": 1000,
       "seed": 42,
@@ -1561,6 +1418,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 37,
       "trials": 1000,
       "seed": 42,
@@ -1590,6 +1449,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 38,
       "trials": 1000,
       "seed": 42,
@@ -1619,6 +1480,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 39,
       "trials": 1000,
       "seed": 42,
@@ -1648,6 +1511,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 40,
       "trials": 1000,
       "seed": 42,
@@ -1677,6 +1542,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 41,
       "trials": 1000,
       "seed": 42,
@@ -1706,6 +1573,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 42,
       "trials": 1000,
       "seed": 42,
@@ -1735,6 +1604,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 43,
       "trials": 1000,
       "seed": 42,
@@ -1764,6 +1635,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 44,
       "trials": 1000,
       "seed": 42,
@@ -1793,6 +1666,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 45,
       "trials": 1000,
       "seed": 42,
@@ -1822,6 +1697,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 46,
       "trials": 1000,
       "seed": 42,
@@ -1851,6 +1728,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 47,
       "trials": 1000,
       "seed": 42,
@@ -1880,6 +1759,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 48,
       "trials": 1000,
       "seed": 42,
@@ -1909,6 +1790,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 49,
       "trials": 1000,
       "seed": 42,
@@ -1938,6 +1821,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 50,
       "trials": 1000,
       "seed": 42,
@@ -1967,6 +1852,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 51,
       "trials": 1000,
       "seed": 42,
@@ -1996,6 +1883,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 52,
       "trials": 1000,
       "seed": 42,
@@ -2025,6 +1914,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 53,
       "trials": 1000,
       "seed": 42,
@@ -2054,6 +1945,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 54,
       "trials": 1000,
       "seed": 42,
@@ -2083,6 +1976,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 55,
       "trials": 1000,
       "seed": 42,
@@ -2112,6 +2007,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 56,
       "trials": 1000,
       "seed": 42,
@@ -2141,6 +2038,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 57,
       "trials": 1000,
       "seed": 42,
@@ -2170,6 +2069,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 58,
       "trials": 1000,
       "seed": 42,
@@ -2199,6 +2100,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 59,
       "trials": 1000,
       "seed": 42,
@@ -2228,6 +2131,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 60,
       "trials": 1000,
       "seed": 42,
@@ -2257,6 +2162,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 61,
       "trials": 1000,
       "seed": 42,
@@ -2286,6 +2193,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 62,
       "trials": 1000,
       "seed": 42,
@@ -2315,6 +2224,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 63,
       "trials": 1000,
       "seed": 42,
@@ -2344,6 +2255,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 64,
       "trials": 1000,
       "seed": 42,
@@ -2373,6 +2286,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 65,
       "trials": 1000,
       "seed": 42,
@@ -2402,6 +2317,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 66,
       "trials": 1000,
       "seed": 42,
@@ -2431,6 +2348,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 67,
       "trials": 1000,
       "seed": 42,
@@ -2460,6 +2379,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 68,
       "trials": 1000,
       "seed": 42,
@@ -2489,6 +2410,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 69,
       "trials": 1000,
       "seed": 42,
@@ -2518,6 +2441,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 70,
       "trials": 1000,
       "seed": 42,
@@ -2547,6 +2472,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 71,
       "trials": 1000,
       "seed": 42,
@@ -2576,6 +2503,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 72,
       "trials": 1000,
       "seed": 42,
@@ -2605,6 +2534,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 73,
       "trials": 1000,
       "seed": 42,
@@ -2634,6 +2565,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 74,
       "trials": 1000,
       "seed": 42,
@@ -2663,6 +2596,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 75,
       "trials": 1000,
       "seed": 42,
@@ -2692,6 +2627,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 76,
       "trials": 1000,
       "seed": 42,
@@ -2721,6 +2658,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 77,
       "trials": 1000,
       "seed": 42,
@@ -2750,6 +2689,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 78,
       "trials": 1000,
       "seed": 42,
@@ -2779,6 +2720,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 79,
       "trials": 1000,
       "seed": 42,
@@ -2808,6 +2751,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 80,
       "trials": 1000,
       "seed": 42,
@@ -2837,6 +2782,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 81,
       "trials": 1000,
       "seed": 42,
@@ -2866,6 +2813,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 82,
       "trials": 1000,
       "seed": 42,
@@ -2895,6 +2844,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 83,
       "trials": 1000,
       "seed": 42,
@@ -2924,6 +2875,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 84,
       "trials": 1000,
       "seed": 42,
@@ -2953,6 +2906,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 85,
       "trials": 1000,
       "seed": 42,
@@ -2982,6 +2937,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 86,
       "trials": 1000,
       "seed": 42,
@@ -3011,6 +2968,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 87,
       "trials": 1000,
       "seed": 42,
@@ -3040,6 +2999,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 88,
       "trials": 1000,
       "seed": 42,
@@ -3069,6 +3030,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 89,
       "trials": 1000,
       "seed": 42,
@@ -3098,6 +3061,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 90,
       "trials": 1000,
       "seed": 42,
@@ -3127,6 +3092,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 91,
       "trials": 1000,
       "seed": 42,
@@ -3156,6 +3123,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 92,
       "trials": 1000,
       "seed": 42,
@@ -3185,6 +3154,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 93,
       "trials": 1000,
       "seed": 42,
@@ -3214,6 +3185,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 94,
       "trials": 1000,
       "seed": 42,
@@ -3243,6 +3216,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 95,
       "trials": 1000,
       "seed": 42,
@@ -3272,6 +3247,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 96,
       "trials": 1000,
       "seed": 42,
@@ -3301,6 +3278,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 97,
       "trials": 1000,
       "seed": 42,
@@ -3330,6 +3309,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 98,
       "trials": 1000,
       "seed": 42,
@@ -3359,6 +3340,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 99,
       "trials": 1000,
       "seed": 42,
@@ -3388,6 +3371,8 @@
       }
     },
     {
+      "scalingRulesetVersion": "2.1.0",
+      "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
       "floor": 100,
       "trials": 1000,
       "seed": 42,

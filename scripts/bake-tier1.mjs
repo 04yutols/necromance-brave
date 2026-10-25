@@ -1,4 +1,5 @@
 import { mkdir, writeFile } from 'node:fs/promises';
+import { requireMasterIntegrity } from './lib/require-master-integrity.mjs';
 import { CardinalMcpToolkit } from '../packages/cardinal-mcp/dist/index.js';
 import { tier1 } from '../packages/cardinal-engine/dist/index.js';
 // Floor-specific authoring seeds: arrival, outpost crisis, seal resolution, phase transition, aftermath and inscription.
@@ -14,6 +15,7 @@ const scenes = [
   ['街を巡る水が上へ流れ、広場の石粉が空中で輪を描いている。', '浮いた足場が戻らず、野営地の担架は崖の途中で立ち往生していた。', '重力核が停止すると、宙の石粉が静かに降りた。担架を支える綱にも重さが戻る。', '守護者は足場を蹴り、落下する瓦礫を刃の軌道へ引き寄せた。', '運び終えた担架の横で、仲間たちは久しぶりに両足を地面へ預ける。', '浮遊石の裏面には、遠い地表を支える基礎の寸法らしい数字が並んでいた。'],
   ['黒鉄宮へ続く街路は無人でも明るい。赤い灯が十重の門を照らし、その先から重い鼓動が響く。', '前線の最後の防壁に亀裂が入った。守備隊は奥の守護石柱を止める道を待っている。', '守護石柱が順に沈黙し、宮殿を包んでいた圧力がほどけた。遠い門の軋みが、ここまで届く。', '玉座が砕け、支配者は折れた王冠を刃に組み込んで立ち上がる。', '十層を結んだ補給路に灯が戻った。誰か一人の勝利ではなく、道を残した全員の仕事として記録が始まる。', '玉座の下に残った古い印は、雲を貫く白き塔をただ一つ描いている。']
 ];
+requireMasterIntegrity();
 await mkdir('packages/cardinal-engine/src/data/stories', { recursive: true });
 await mkdir('dist/floors', { recursive: true });
 await mkdir('packages/ui-client/public/floors', { recursive: true });

@@ -1,0 +1,36 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { renderMasterTables } from './lib/master-tables.mjs';
+import { CardinalFloorScaler as Scale, CardinalUniqueGenerator as Unique } from '../packages/cardinal-engine/dist/index.js';
+
+const root = new URL('../docs/specs/', import.meta.url);
+const path = new URL('tier1_floor1_to_10_master_data.json', root);
+const data = JSON.parse(await readFile(path, 'utf8'));
+const legacy = data.schemaVersion === '1.0.0';
+if (!legacy && data.schemaVersion !== '1.1.0') throw new Error(`Unsupported Tier 1 master schema: ${data.schemaVersion}`);
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+data.schemaVersion = '1.1.0'; data.scalingRulesetVersion = Scale.version;
+for (const row of data.floors) {
+  const s = Scale.computeFloorSnapshot(row.floor), u = Unique.getFloorUniqueManifest(row.floor);
+  if (!row.floorBoss.attackScale) {
+    if (!legacy || !Number.isSafeInteger(row.floorBoss.atk) || row.floorBoss.atk <= 0) throw new Error(`Missing authored boss attack scale: floor ${row.floor}`);
+    const divisor = gcd(row.floorBoss.atk, s.enemyBaseAtk);
+    row.floorBoss.attackScale = { numerator: row.floorBoss.atk / divisor, denominator: s.enemyBaseAtk / divisor };
+  }
+  Object.assign(row, { initialLevelCap: s.levelCapInitial, maxLevelCap: s.levelCapMax, proficiencyCap: s.proficiencyCap, baseCol: s.baseCol, mapFullSellRewardCol: s.totalMapRewardCol, enemyBaseAtk: s.enemyBaseAtk, weaponBaseAtk: s.weaponBaseAtk });
+  row.subBoss.hp = s.subBossHp; row.floorBoss.hp = s.floorBossHp;
+  row.floorBoss.atk = Scale.getEnemyAtk(row.floor, 'FLOOR_BOSS', 1, 0, row.floorBoss.attackScale);
+  Object.assign(row.uniqueWeapon, { id: u.uniqueItemId, weaponType: u.weaponType, physicalAttr: u.physicalAttribute, weightWT: u.weightWT, sockets: u.socketCount, maxPlusLevel: u.maxPlusLevel, baseAtk: u.baseAtk, maxAtk: u.maxPlus10Atk });
+}
+await writeFile(path, JSON.stringify(data, null, 2) + '\n');
+
+// Authored labels and skill descriptions are copied verbatim from the canonical master.
+const specPath = new URL('tier1_floor1_to_10_master_data_spec.md', root);
+let spec = await readFile(specPath, 'utf8');
+for (const [name, lines] of Object.entries(renderMasterTables(data, Scale, Unique))) {
+  const block = `<!-- BEGIN CARDINAL ${name} -->\n${lines.join('\n')}\n<!-- END CARDINAL ${name} -->`;
+  const pattern = new RegExp(`<!-- BEGIN CARDINAL ${name} -->[\\s\\S]*?<!-- END CARDINAL ${name} -->`);
+  if (!pattern.test(spec)) throw new Error(`Missing generated table markers: ${name}`);
+  spec = spec.replace(pattern, block);
+}
+await writeFile(specPath, spec);
+console.log(`Updated Tier 1 materialized values and reference tables using scaling ${Scale.version}`);

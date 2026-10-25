@@ -1,5 +1,7 @@
 {
-  "schemaVersion": "2.0.0",
+  "schemaVersion": "2.1.0",
+  "scalingRulesetVersion": "2.1.0",
+  "masterDataDigest": "928577b6762fe6265fa199291f998dff2908582ce6673fb97323f2cafb15f6d7",
   "floor": 9,
   "masterSeed": 42,
   "ecosystem": {
@@ -42,6 +44,7 @@
         "labyrinth": "蒼煌の迷宮回廊"
       },
       "scaling": {
+        "scalingRulesetVersion": "2.1.0",
         "floor": 9,
         "tier": 1,
         "levelCapInitial": 88,

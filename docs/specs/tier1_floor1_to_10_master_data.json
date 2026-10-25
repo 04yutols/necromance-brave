@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "tierId": 1,
   "tierTheme": "石造迷宮・黒鉄荒野ブロック",
   "oreNames": {
@@ -12,7 +12,7 @@
       "floor": 1,
       "initialLevelCap": 8,
       "maxLevelCap": 10,
-      "proficiencyCap": 200.0,
+      "proficiencyCap": 200,
       "baseCol": 140,
       "mapFullSellRewardCol": 1375,
       "enemyBaseAtk": 135,
@@ -46,7 +46,11 @@
           "effect": "10c毎HP-5% ＆ 物理命中率-20%",
           "sealMilestone": "M02_SUB_BOSS"
         },
-        "phase1Skills": ["ボーン・クリーヴ", "ガード・スタンプ", "円月強撃(予兆6c)"],
+        "phase1Skills": [
+          "ボーン・クリーヴ",
+          "ガード・スタンプ",
+          "円月強撃(予兆6c)"
+        ],
         "phase2Transition": "大盾破棄・野太刀抜刀",
         "phase2Ultimate": {
           "name": "滅びの円月四連斬",
@@ -59,6 +63,10 @@
           "passiveLv1": "物理ATK+15%, パリィ体幹削り+20",
           "passiveLv5": "物理ATK+30%, パリィ体幹削り+40",
           "burstSkill": "王の咆哮斬(倍率2.8x・体幹+45)"
+        },
+        "attackScale": {
+          "numerator": 35,
+          "denominator": 27
         }
       },
       "uniqueWeapon": {
@@ -67,7 +75,7 @@
         "weaponType": "SWORD_1H",
         "physicalAttr": "SLASH",
         "elementAttr": "DARK",
-        "weightWT": 3.0,
+        "weightWT": 3,
         "sockets": 3,
         "baseAtk": 130,
         "maxPlusLevel": 10,
@@ -78,7 +86,12 @@
           "hook": "ON_PARRY_SUCCESS",
           "effect": "パリィ成功時、敵体幹+35＆自身SP+25追加回復。次ターン闇ダメ+30%＆確定蝕毒"
         },
-        "bladeGeometry": { "scale": 1.20, "edge": "STRAIGHT", "vein": "LINE", "paletteTier": 1 }
+        "bladeGeometry": {
+          "scale": 1.2,
+          "edge": "STRAIGHT",
+          "vein": "LINE",
+          "paletteTier": 1
+        }
       }
     },
     {
@@ -89,7 +102,7 @@
       "baseCol": 171,
       "mapFullSellRewardCol": 1496,
       "enemyBaseAtk": 158,
-      "weaponBaseAtk": 96,
+      "weaponBaseAtk": 106,
       "spots": {
         "town": "岩窟都市カルデラ",
         "field": "風蝕の赤土渓谷",
@@ -119,7 +132,11 @@
           "effect": "刺突命中率-25% ＆ 回避率-15%",
           "sealMilestone": "M02_SUB_BOSS"
         },
-        "phase1Skills": ["ヘビー・スイング", "アース・クエイク", "ブル・チャージ(予兆6c)"],
+        "phase1Skills": [
+          "ヘビー・スイング",
+          "アース・クエイク",
+          "ブル・チャージ(予兆6c)"
+        ],
         "phase2Transition": "双鎚覚醒・雷光纏い",
         "phase2Ultimate": {
           "name": "アルデバラン・クラッシュ",
@@ -132,6 +149,10 @@
           "passiveLv1": "体幹削り力+20%, 最大HP+12%",
           "passiveLv5": "体幹削り力+40%, 最大HP+24%",
           "burstSkill": "大地粉砕撃(倍率3.0x・防御25%無視)"
+        },
+        "attackScale": {
+          "numerator": 105,
+          "denominator": 79
         }
       },
       "uniqueWeapon": {
@@ -140,18 +161,23 @@
         "weaponType": "RAPIER",
         "physicalAttr": "PIERCE",
         "elementAttr": "ICE",
-        "weightWT": 2.0,
+        "weightWT": 2,
         "sockets": 3,
-        "baseAtk": 128,
+        "baseAtk": 141,
         "maxPlusLevel": 10,
-        "maxAtk": 204,
+        "maxAtk": 225,
         "signaturePassive": {
           "id": "SIG_GALE_CHAIN_F02",
           "name": "疾風連環・氷",
           "hook": "ON_SWITCH_ENTRY",
           "effect": "スイッチ突進時100%確定会心＆技後硬直-25%。敵CTB待機+3c遅延"
         },
-        "bladeGeometry": { "scale": 1.18, "edge": "STRAIGHT", "vein": "RUNE", "paletteTier": 1 }
+        "bladeGeometry": {
+          "scale": 1.18,
+          "edge": "STRAIGHT",
+          "vein": "RUNE",
+          "paletteTier": 1
+        }
       }
     },
     {
@@ -160,9 +186,9 @@
       "maxLevelCap": 30,
       "proficiencyCap": 216.2,
       "baseCol": 203,
-      "mapFullSellRewardCol": 1633,
+      "mapFullSellRewardCol": 1632,
       "enemyBaseAtk": 182,
-      "weaponBaseAtk": 102,
+      "weaponBaseAtk": 122,
       "spots": {
         "town": "樹海都市エルム",
         "field": "朽ちた巨木林道",
@@ -174,13 +200,13 @@
       "subBoss": {
         "id": "SUB_F003_BROODMOTHER",
         "name": "アラクネ・ブルードマザー",
-        "hp": 1746,
+        "hp": 1743,
         "sealsGimmickId": "GMK_F003_SPORE"
       },
       "floorBoss": {
         "id": "BOSS_F003_NERGAL_ARACHNE",
         "name": "腐海の女皇・ネルガル・アラクネ",
-        "hp": 3881,
+        "hp": 3875,
         "atk": 235,
         "def": 95,
         "maxBreak": 110,
@@ -192,7 +218,11 @@
           "effect": "10c毎HP-4% ＆ 技後硬直+20%延長",
           "sealMilestone": "M02_SUB_BOSS"
         },
-        "phase1Skills": ["ポイズン・ファング", "ウェブ・バインド", "シザー・ギロチン(予兆6c)"],
+        "phase1Skills": [
+          "ポイズン・ファング",
+          "ウェブ・バインド",
+          "シザー・ギロチン(予兆6c)"
+        ],
         "phase2Transition": "キチン外殻展開・8脚暴走",
         "phase2Ultimate": {
           "name": "ヴェノム・カタストロフ",
@@ -205,6 +235,10 @@
           "passiveLv1": "状態異常付与率+15%, 毒・出血対象へ与ダメ+15%",
           "passiveLv5": "状態異常付与率+30%, 毒・出血対象へ与ダメ+30%",
           "burstSkill": "劇毒の縛糸(倍率2.6x・確定蝕毒)"
+        },
+        "attackScale": {
+          "numerator": 235,
+          "denominator": 182
         }
       },
       "uniqueWeapon": {
@@ -215,16 +249,21 @@
         "elementAttr": "FIRE",
         "weightWT": 5.5,
         "sockets": 3,
-        "baseAtk": 180,
+        "baseAtk": 215,
         "maxPlusLevel": 10,
-        "maxAtk": 288,
+        "maxAtk": 344,
         "signaturePassive": {
           "id": "SIG_TECTONIC_CRUSH_F03",
           "name": "震地強撃・焔",
           "hook": "ON_DAMAGE_CALC",
           "effect": "敵DEF30%無視＆体幹削り1.25倍。敵BREAK中または火傷中ダメージ+35%"
         },
-        "bladeGeometry": { "scale": 1.24, "edge": "CURVED", "vein": "LIGHTNING", "paletteTier": 1 }
+        "bladeGeometry": {
+          "scale": 1.24,
+          "edge": "CURVED",
+          "vein": "LIGHTNING",
+          "paletteTier": 1
+        }
       }
     },
     {
@@ -233,9 +272,9 @@
       "maxLevelCap": 40,
       "proficiencyCap": 224.2,
       "baseCol": 237,
-      "mapFullSellRewardCol": 1782,
+      "mapFullSellRewardCol": 1775,
       "enemyBaseAtk": 207,
-      "weaponBaseAtk": 109,
+      "weaponBaseAtk": 139,
       "spots": {
         "town": "峡谷都市ガルム",
         "field": "黒曜の刃石原",
@@ -247,13 +286,13 @@
       "subBoss": {
         "id": "SUB_F004_MINING_GOLEM",
         "name": "暴走採掘ゴーレム・壱式",
-        "hp": 2017,
+        "hp": 2009,
         "sealsGimmickId": "GMK_F004_OBSIDIAN_DUST"
       },
       "floorBoss": {
         "id": "BOSS_F004_MAGNA_GOLEM",
         "name": "断頭処刑機・マグナ・ゴーレム",
-        "hp": 4483,
+        "hp": 4465,
         "atk": 270,
         "def": 130,
         "maxBreak": 140,
@@ -265,7 +304,11 @@
           "effect": "スキル発動時に最大HP 4%の裂傷反動ダメージ",
           "sealMilestone": "M02_SUB_BOSS"
         },
-        "phase1Skills": ["ロック・フィスト", "アイアン・フォートレス", "ギロチン・ブレード(予兆6c)"],
+        "phase1Skills": [
+          "ロック・フィスト",
+          "アイアン・フォートレス",
+          "ギロチン・ブレード(予兆6c)"
+        ],
         "phase2Transition": "胸部魔導炉オーバードライブ",
         "phase2Ultimate": {
           "name": "エクスキューション・プレス",
@@ -278,6 +321,10 @@
           "passiveLv1": "物理DEF+20%, 硬直中の被ダメージ-15%",
           "passiveLv5": "物理DEF+40%, 硬直中の被ダメージ-30%",
           "burstSkill": "機神の鉄槌(倍率3.2x・体幹+50)"
+        },
+        "attackScale": {
+          "numerator": 30,
+          "denominator": 23
         }
       },
       "uniqueWeapon": {
@@ -288,16 +335,21 @@
         "elementAttr": "DARK",
         "weightWT": 4.5,
         "sockets": 3,
-        "baseAtk": 177,
+        "baseAtk": 225,
         "maxPlusLevel": 10,
-        "maxAtk": 283,
+        "maxAtk": 360,
         "signaturePassive": {
           "id": "SIG_TECTONIC_CRUSH_F04",
           "name": "震地強撃・冥",
           "hook": "ON_DAMAGE_CALC",
           "effect": "敵DEF30%無視＆体幹削り1.25倍。敵HP30%以下または出血中ダメージ+35%"
         },
-        "bladeGeometry": { "scale": 1.25, "edge": "CURVED", "vein": "RUNE", "paletteTier": 1 }
+        "bladeGeometry": {
+          "scale": 1.25,
+          "edge": "CURVED",
+          "vein": "RUNE",
+          "paletteTier": 1
+        }
       }
     },
     {
@@ -306,9 +358,9 @@
       "maxLevelCap": 50,
       "proficiencyCap": 232.3,
       "baseCol": 272,
-      "mapFullSellRewardCol": 1941,
+      "mapFullSellRewardCol": 1936,
       "enemyBaseAtk": 233,
-      "weaponBaseAtk": 116,
+      "weaponBaseAtk": 156,
       "spots": {
         "town": "城塞都市バルディ",
         "field": "古戦場の石畳平原",
@@ -320,13 +372,13 @@
       "subBoss": {
         "id": "SUB_F005_CURSED_WRAITH",
         "name": "呪鎧の武芸師範レイス",
-        "hp": 2300,
+        "hp": 2284,
         "sealsGimmickId": "GMK_F005_RUST_MIST"
       },
       "floorBoss": {
         "id": "BOSS_F005_DULLAHAN_LORD",
         "name": "無首の剣聖・デュラハン・ロード",
-        "hp": 5112,
+        "hp": 5076,
         "atk": 305,
         "def": 125,
         "maxBreak": 120,
@@ -338,7 +390,11 @@
           "effect": "味方全員の物理DEF-20% ＆ 毒スリップ",
           "sealMilestone": "M02_SUB_BOSS"
         },
-        "phase1Skills": ["ファントム・スラッシュ(硬直狩り)", "カース・ウィスパー", "居合・黒閃(予兆6c)"],
+        "phase1Skills": [
+          "ファントム・スラッシュ(硬直狩り)",
+          "カース・ウィスパー",
+          "居合・黒閃(予兆6c)"
+        ],
         "phase2Transition": "冥府の双刀抜刀",
         "phase2Ultimate": {
           "name": "デュラハン・ダンス・マカブル",
@@ -351,6 +407,10 @@
           "passiveLv1": "会心率+10%, 技後硬直(PostDelay)-12%",
           "passiveLv5": "会心率+20%, 技後硬直(PostDelay)-24%",
           "burstSkill": "冥府の居合斬(倍率3.4x・確定会心)"
+        },
+        "attackScale": {
+          "numerator": 305,
+          "denominator": 233
         }
       },
       "uniqueWeapon": {
@@ -361,16 +421,21 @@
         "elementAttr": "ICE",
         "weightWT": 3.5,
         "sockets": 3,
-        "baseAtk": 181,
+        "baseAtk": 244,
         "maxPlusLevel": 10,
-        "maxAtk": 289,
+        "maxAtk": 390,
         "signaturePassive": {
           "id": "SIG_COUNTER_BREAKER_F05",
           "name": "迎撃崩壊・零",
           "hook": "ON_PARRY_SUCCESS",
           "effect": "パリィ成功時、敵体幹+35＆自身SP+25追加回復。敵に確定で『凍結(CTB+10c遅延)』付与"
         },
-        "bladeGeometry": { "scale": 1.22, "edge": "CURVED", "vein": "LINE", "paletteTier": 1 }
+        "bladeGeometry": {
+          "scale": 1.22,
+          "edge": "CURVED",
+          "vein": "LINE",
+          "paletteTier": 1
+        }
       }
     },
     {
@@ -380,8 +445,8 @@
       "proficiencyCap": 240.4,
       "baseCol": 308,
       "mapFullSellRewardCol": 2112,
-      "enemyBaseAtk": 260,
-      "weaponBaseAtk": 124,
+      "enemyBaseAtk": 259,
+      "weaponBaseAtk": 174,
       "spots": {
         "town": "暗渠都市ヴェイル",
         "field": "霧深い湿地街道",
@@ -393,13 +458,13 @@
       "subBoss": {
         "id": "SUB_F006_PLAGUE_ALCHEMIST",
         "name": "ペスト・アルケミスト",
-        "hp": 2596,
+        "hp": 2568,
         "sealsGimmickId": "GMK_F006_NERVE_GAS"
       },
       "floorBoss": {
         "id": "BOSS_F006_SHADOW_FANG",
         "name": "双牙の暗殺王・シャドウファング",
-        "hp": 5770,
+        "hp": 5708,
         "atk": 340,
         "def": 135,
         "maxBreak": 115,
@@ -411,7 +476,11 @@
           "effect": "10c毎HP-6% ＆ 被HP回復量-30%",
           "sealMilestone": "M02_SUB_BOSS"
         },
-        "phase1Skills": ["スロート・スリット(硬直スナイプ)", "スモーク・ヴェール", "クロス・リッパー(予兆5c)"],
+        "phase1Skills": [
+          "スロート・スリット(硬直スナイプ)",
+          "スモーク・ヴェール",
+          "クロス・リッパー(予兆5c)"
+        ],
         "phase2Transition": "影分身展開・毒刃塗油",
         "phase2Ultimate": {
           "name": "ファントム・アサシネーション",
@@ -424,6 +493,10 @@
           "passiveLv1": "AGI+15, スイッチ突進ダメージ+18%",
           "passiveLv5": "AGI+30, スイッチ突進ダメージ+36%",
           "burstSkill": "影縫いの双牙(倍率2.9x・敵待機+6c)"
+        },
+        "attackScale": {
+          "numerator": 340,
+          "denominator": 259
         }
       },
       "uniqueWeapon": {
@@ -434,16 +507,21 @@
         "elementAttr": "DARK",
         "weightWT": 1.5,
         "sockets": 3,
-        "baseAtk": 152,
+        "baseAtk": 214,
         "maxPlusLevel": 10,
-        "maxAtk": 243,
+        "maxAtk": 342,
         "signaturePassive": {
           "id": "SIG_GALE_CHAIN_F06",
           "name": "疾風連環・影",
           "hook": "ON_SWITCH_ENTRY",
           "effect": "スイッチ突進時100%確定会心＆技後硬直-25%。命中時に出血2スタック確定付与"
         },
-        "bladeGeometry": { "scale": 1.15, "edge": "SERRATED", "vein": "LINE", "paletteTier": 1 }
+        "bladeGeometry": {
+          "scale": 1.15,
+          "edge": "SERRATED",
+          "vein": "LINE",
+          "paletteTier": 1
+        }
       }
     },
     {
@@ -452,9 +530,9 @@
       "maxLevelCap": 70,
       "proficiencyCap": 248.5,
       "baseCol": 346,
-      "mapFullSellRewardCol": 2304,
+      "mapFullSellRewardCol": 2303,
       "enemyBaseAtk": 287,
-      "weaponBaseAtk": 133,
+      "weaponBaseAtk": 193,
       "spots": {
         "town": "鉄槌都市ドヴェル",
         "field": "巨石の遺跡群",
@@ -466,13 +544,13 @@
       "subBoss": {
         "id": "SUB_F007_HELLHOUND_ALPHA",
         "name": "熔鉄のヘルハウンド群長",
-        "hp": 2906,
+        "hp": 2864,
         "sealsGimmickId": "GMK_F007_SOOT_GAS"
       },
       "floorBoss": {
         "id": "BOSS_F007_VULCAN_TITAN",
         "name": "熔鉄の巨神・ヴルカン・タイタン",
-        "hp": 6458,
+        "hp": 6365,
         "atk": 380,
         "def": 165,
         "maxBreak": 150,
@@ -484,7 +562,11 @@
           "effect": "10c毎火傷スリップ ＆ 命中率-20%",
           "sealMilestone": "M02_SUB_BOSS"
         },
-        "phase1Skills": ["モルテン・ハンマー(火傷)", "スラグ・アーマー", "アンヴィル・クラッシュ(予兆7c)"],
+        "phase1Skills": [
+          "モルテン・ハンマー(火傷)",
+          "スラグ・アーマー",
+          "アンヴィル・クラッシュ(予兆7c)"
+        ],
         "phase2Transition": "全身赤熱化・二連大槌",
         "phase2Ultimate": {
           "name": "ラグナロク・フォージ",
@@ -497,6 +579,10 @@
           "passiveLv1": "STR+18, 火属性・打撃属性ダメージ+16%",
           "passiveLv5": "STR+36, 火属性・打撃属性ダメージ+32%",
           "burstSkill": "神鍛の爆砕槌(倍率3.5x・確定火傷)"
+        },
+        "attackScale": {
+          "numerator": 380,
+          "denominator": 287
         }
       },
       "uniqueWeapon": {
@@ -505,18 +591,23 @@
         "weaponType": "MACE_2H",
         "physicalAttr": "STRIKE",
         "elementAttr": "FIRE",
-        "weightWT": 6.0,
+        "weightWT": 6,
         "sockets": 3,
-        "baseAtk": 241,
+        "baseAtk": 349,
         "maxPlusLevel": 10,
-        "maxAtk": 385,
+        "maxAtk": 558,
         "signaturePassive": {
           "id": "SIG_TECTONIC_CRUSH_F07",
           "name": "震地強撃・砕",
           "hook": "ON_DAMAGE_CALC",
           "effect": "敵DEF30%無視＆体幹削り1.25倍。氷砕き発動時の倍率が1.50倍2.00倍に強化"
         },
-        "bladeGeometry": { "scale": 1.25, "edge": "SERRATED", "vein": "LIGHTNING", "paletteTier": 1 }
+        "bladeGeometry": {
+          "scale": 1.25,
+          "edge": "SERRATED",
+          "vein": "LIGHTNING",
+          "paletteTier": 1
+        }
       }
     },
     {
@@ -525,9 +616,9 @@
       "maxLevelCap": 80,
       "proficiencyCap": 256.6,
       "baseCol": 386,
-      "mapFullSellRewardCol": 2513,
+      "mapFullSellRewardCol": 2512,
       "enemyBaseAtk": 315,
-      "weaponBaseAtk": 142,
+      "weaponBaseAtk": 212,
       "spots": {
         "town": "鐘楼都市ベルクト",
         "field": "鴉鳴く枯木ヶ原",
@@ -539,13 +630,13 @@
       "subBoss": {
         "id": "SUB_F008_IRON_MAIDEN",
         "name": "拷問官アイアンメイデン",
-        "hp": 3230,
+        "hp": 3171,
         "sealsGimmickId": "GMK_F008_BLOOD_MIST"
       },
       "floorBoss": {
         "id": "BOSS_F008_VALRAVN",
         "name": "血鐘の審問官・ヴァルラヴン",
-        "hp": 7178,
+        "hp": 7048,
         "atk": 415,
         "def": 160,
         "maxBreak": 130,
@@ -557,7 +648,11 @@
           "effect": "10c毎HP-5% ＆ 出血付与率+30%",
           "sealMilestone": "M02_SUB_BOSS"
         },
-        "phase1Skills": ["ブラッド・サイズ(HP吸収)", "ベル・オブ・ギルト(呪詛)", "クリムゾン・リープ(予兆6c)"],
+        "phase1Skills": [
+          "ブラッド・サイズ(HP吸収)",
+          "ベル・オブ・ギルト(呪詛)",
+          "クリムゾン・リープ(予兆6c)"
+        ],
         "phase2Transition": "黒翼展開・鮮血解放",
         "phase2Ultimate": {
           "name": "ブラッドムーン・レクイエム",
@@ -570,6 +665,10 @@
           "passiveLv1": "攻撃命中時与ダメの4%HP吸収, 最大SP+15",
           "passiveLv5": "攻撃命中時与ダメの8%HP吸収, 最大SP+30",
           "burstSkill": "鮮血の贖罪鎌(倍率3.1x・HP吸収)"
+        },
+        "attackScale": {
+          "numerator": 83,
+          "denominator": 63
         }
       },
       "uniqueWeapon": {
@@ -578,18 +677,23 @@
         "weaponType": "SWORD_1H",
         "physicalAttr": "SLASH",
         "elementAttr": "BOLT",
-        "weightWT": 3.0,
+        "weightWT": 3,
         "sockets": 3,
-        "baseAtk": 205,
+        "baseAtk": 307,
         "maxPlusLevel": 10,
-        "maxAtk": 328,
+        "maxAtk": 491,
         "signaturePassive": {
           "id": "SIG_COUNTER_BREAKER_F08",
           "name": "迎撃崩壊・雷",
           "hook": "ON_PARRY_SUCCESS",
           "effect": "パリィ成功時、敵体幹+35＆自身SP+25追加回復。敵に確定『麻痺』付与＆次ターン威力+30%"
         },
-        "bladeGeometry": { "scale": 1.20, "edge": "STRAIGHT", "vein": "LIGHTNING", "paletteTier": 1 }
+        "bladeGeometry": {
+          "scale": 1.2,
+          "edge": "STRAIGHT",
+          "vein": "LIGHTNING",
+          "paletteTier": 1
+        }
       }
     },
     {
@@ -600,7 +704,7 @@
       "baseCol": 428,
       "mapFullSellRewardCol": 2739,
       "enemyBaseAtk": 344,
-      "weaponBaseAtk": 152,
+      "weaponBaseAtk": 232,
       "spots": {
         "town": "結晶都市クリスタ",
         "field": "蒼鉱石の露頭台地",
@@ -612,13 +716,13 @@
       "subBoss": {
         "id": "SUB_F009_CRYSTAL_SCORPION",
         "name": "クリスタル・スコーピオン",
-        "hp": 3569,
+        "hp": 3491,
         "sealsGimmickId": "GMK_F009_PRISM_HAZE"
       },
       "floorBoss": {
         "id": "BOSS_F009_AZURE_DRAKE",
         "name": "蒼煌の晶竜・アズール・ドレイク",
-        "hp": 7933,
+        "hp": 7759,
         "atk": 455,
         "def": 180,
         "maxBreak": 145,
@@ -630,7 +734,11 @@
           "effect": "味方会心率-20% ＆ 10c毎HP-5%スリップ",
           "sealMilestone": "M02_SUB_BOSS"
         },
-        "phase1Skills": ["クリスタル・テイル", "フロスト・ブレス(凍結)", "プリズム・ダイブ(予兆6c)"],
+        "phase1Skills": [
+          "クリスタル・テイル",
+          "フロスト・ブレス(凍結)",
+          "プリズム・ダイブ(予兆6c)"
+        ],
         "phase2Transition": "蒼結晶翼の完全展開",
         "phase2Ultimate": {
           "name": "アブソリュート・クリスタライズ",
@@ -643,6 +751,10 @@
           "passiveLv1": "全基礎ステータス+8%, 氷砕き追撃ダメージ+25%",
           "passiveLv5": "全基礎ステータス+16%, 氷砕き追撃ダメージ+50%",
           "burstSkill": "蒼竜の結晶槍(倍率3.4x・確定凍結)"
+        },
+        "attackScale": {
+          "numerator": 455,
+          "denominator": 344
         }
       },
       "uniqueWeapon": {
@@ -651,18 +763,23 @@
         "weaponType": "RAPIER",
         "physicalAttr": "PIERCE",
         "elementAttr": "ICE",
-        "weightWT": 2.0,
+        "weightWT": 2,
         "sockets": 3,
-        "baseAtk": 202,
+        "baseAtk": 309,
         "maxPlusLevel": 10,
-        "maxAtk": 323,
+        "maxAtk": 494,
         "signaturePassive": {
           "id": "SIG_GALE_CHAIN_F09",
           "name": "疾風連環・晶",
           "hook": "ON_SWITCH_ENTRY",
           "effect": "スイッチ突進時100%確定会心＆技後硬直-25%。敵CTB待機+3c遅延＆SP+15還元"
         },
-        "bladeGeometry": { "scale": 1.18, "edge": "STRAIGHT", "vein": "RUNE", "paletteTier": 1 }
+        "bladeGeometry": {
+          "scale": 1.18,
+          "edge": "STRAIGHT",
+          "vein": "RUNE",
+          "paletteTier": 1
+        }
       }
     },
     {
@@ -671,9 +788,9 @@
       "maxLevelCap": 100,
       "proficiencyCap": 272.7,
       "baseCol": 471,
-      "mapFullSellRewardCol": 2986,
+      "mapFullSellRewardCol": 2981,
       "enemyBaseAtk": 374,
-      "weaponBaseAtk": 163,
+      "weaponBaseAtk": 253,
       "spots": {
         "town": "要塞都市アーク",
         "field": "黒鉄の覇王平原",
@@ -685,13 +802,13 @@
       "subBoss": {
         "id": "SUB_F010_ROYAL_GUARD",
         "name": "黒鉄の双斧近衛隊長",
-        "hp": 3926,
+        "hp": 3825,
         "sealsGimmickId": "GMK_F010_OVERLORD_AURA"
       },
       "floorBoss": {
         "id": "BOSS_F010_GRANDIUS",
         "name": "黒鉄の覇王・グランディウス",
-        "hp": 8725,
+        "hp": 8501,
         "atk": 500,
         "def": 200,
         "maxBreak": 160,
@@ -703,7 +820,11 @@
           "effect": "味方全基礎Stat-15% ＆ 10c毎HP-6%",
           "sealMilestone": "M02_SUB_BOSS"
         },
-        "phase1Skills": ["タイラント・クリーヴ", "キングス・プレッシャー", "黒鉄覇王斬(予兆6c)"],
+        "phase1Skills": [
+          "タイラント・クリーヴ",
+          "キングス・プレッシャー",
+          "黒鉄覇王斬(予兆6c)"
+        ],
         "phase2Transition": "黒鉄重鎧パージ・双大斧二刀流",
         "phase2Ultimate": {
           "name": "カラミティ・オブ・ブラックアイアン",
@@ -716,6 +837,10 @@
           "passiveLv1": "物理ATK+20%, 3段チェインスイッチ威力+25%",
           "passiveLv5": "物理ATK+40%, 3段チェインスイッチ威力+50%",
           "burstSkill": "覇王の黒鉄断(倍率4.0x・体幹+65)"
+        },
+        "attackScale": {
+          "numerator": 250,
+          "denominator": 187
         }
       },
       "uniqueWeapon": {
@@ -726,17 +851,23 @@
         "elementAttr": "DARK",
         "weightWT": 5.5,
         "sockets": 3,
-        "baseAtk": 288,
+        "baseAtk": 447,
         "maxPlusLevel": 10,
-        "maxAtk": 460,
+        "maxAtk": 715,
         "signaturePassive": {
           "id": "SIG_TECTONIC_CRUSH_F10",
           "name": "震地強撃・覇",
           "hook": "ON_DAMAGE_CALC",
           "effect": "敵DEF30%無視＆体幹削り1.25倍。3段チェインスイッチのフィニッシュ威力+40%増幅"
         },
-        "bladeGeometry": { "scale": 1.25, "edge": "CURVED", "vein": "RUNE", "paletteTier": 1 }
+        "bladeGeometry": {
+          "scale": 1.25,
+          "edge": "CURVED",
+          "vein": "RUNE",
+          "paletteTier": 1
+        }
       }
     }
-  ]
+  ],
+  "scalingRulesetVersion": "2.1.0"
 }

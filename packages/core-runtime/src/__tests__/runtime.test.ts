@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SeededPRNG, CardinalMonsterAndSoulGenerator, CardinalTownEconomyGenerator } from '@necromance/cardinal-engine';
+import { SeededPRNG, CardinalMonsterAndSoulGenerator, CardinalTownEconomyGenerator, CardinalFloorScaler } from '@necromance/cardinal-engine';
 import { createActor, createEnemy, CTBTimelineEngine, StatusAilmentManager, PartyFormationManager, BossBattleCompiler, BuffStackingResolver, CombatDamageAndBuffResolver, createGameSave, BlacksmithAndSoulLabEngine as Forge, DropRateManager, CardinalLootResolver, AllyTownBatchProcessor, FloorProgressionAndReconManager, GameSaveStore, MemorySaveAdapter, CombatSession } from '../index.js';
 function setup() { const party = (['PLAYER', 'DPS', 'TANK', 'HEAL'] as const).map(role => createActor(role, role, 10, { STR: 20, VIT: 20, AGI: 20, DEX: 20 }, 100)); const boss = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1, 42).monsters[7]; return { party, boss, enemy: createEnemy(boss) }; }
 test('CTB separates recovery, clamps time, parry window costs 10 and recovers 35', () => {
@@ -77,6 +77,24 @@ test('map sales are idempotent, boss lifecycle prevents rewards twice', () => {
   f.state.exploreProgressPct = 100; assert.equal(f.sellMap(), 1375); assert.equal(f.sellMap(), 0);
   assert.throws(() => f.beginBoss()); f.clearMilestone(8); f.beginBoss(); f.bossVictory(); assert.equal(f.state.bossRoomState, 2); assert.throws(() => f.beginBoss()); assert.throws(() => f.bossVictory());
 });
+
+test('all 100 map totals equal actual staged and bulk payouts, including resumed old sales', () => {
+  for (let floor = 1; floor <= 100; floor++) {
+    const staged = createGameSave(1), bulk = createGameSave(1);
+    staged.profile.currentActiveFloor = bulk.profile.currentActiveFloor = floor;
+    const progress = new FloorProgressionAndReconManager(staged), oneSale = new FloorProgressionAndReconManager(bulk);
+    for (const threshold of [25, 50, 80, 100]) { progress.state.exploreProgressPct = threshold; progress.sellMap(); assert.equal(progress.sellMap(), 0); }
+    oneSale.state.exploreProgressPct = 100;
+    assert.equal(oneSale.sellMap(), staged.inventory.playerWallet.col);
+    assert.equal(staged.inventory.playerWallet.col, CardinalFloorScaler.computeFloorSnapshot(floor).totalMapRewardCol);
+    const legacy = createGameSave(1); legacy.profile.currentActiveFloor = floor;
+    const old = new FloorProgressionAndReconManager(legacy); old.state.soldMapMilestonePct = 80; old.state.exploreProgressPct = 100;
+    legacy.inventory.playerWallet.col = 123;
+    const expected = CardinalFloorScaler.getMapSaleRewards(floor)[3].rewardCol;
+    assert.equal(old.sellMap(), expected); assert.equal(old.sellMap(), 0);
+    assert.equal(legacy.inventory.playerWallet.col, 123 + expected);
+  }
+});
 test('persistence clones snapshots and synchronizes only changed checkpoint data', async () => {
   const calls: unknown[] = [], store = new GameSaveStore(new MemorySaveAdapter(), async delta => { calls.push(delta); }), save = createGameSave(1);
   await store.persist(save); assert.equal(calls.length, 0); await store.persist(save, 'ON_TOWN_ENTER'); await store.persist(save, 'ON_TOWN_ENTER'); assert.equal(calls.length, 1);
@@ -99,6 +117,26 @@ test('mid-combat snapshot resumes the same CTB outcome and random sequence', () 
   assert.deepEqual(restored.run(), session.run());
   assert.equal(restored.enemy.hp, session.enemy.hp);
   assert.deepEqual(restored.party.map(a => a.hp), session.party.map(a => a.hp));
+});
+
+test('legacy saves preserve rolled items, wallets and active combat values without rescaling', async () => {
+  const { GameRuntime } = await import('../index.js');
+  const save = createGameSave(42), game = new GameRuntime(save);
+  save.inventory.playerWallet.col = 1234;
+  save.inventory.playerEquippedWeapon.baseAtk = 96; save.inventory.playerEquippedWeapon.atk = 124;
+  const weapon = structuredClone(save.inventory.playerEquippedWeapon);
+  const session = new CombatSession(game.party, game.ecosystem.monsters[7], 2, new SeededPRNG(42));
+  session.enemy.hp = 1700; session.enemy.atk = 201;
+  const legacy = JSON.parse(JSON.stringify(session.snapshot()));
+  delete legacy.enemy.definition.scalingRulesetVersion;
+  delete legacy.enemy.breakRecoveryRemaining;
+  save.run.combatSnapshot = legacy;
+  const restored = new GameRuntime(save);
+  assert.deepEqual(save.inventory.playerEquippedWeapon, weapon);
+  assert.equal(save.inventory.playerWallet.col, 1234);
+  assert.equal(restored.combat!.enemy.hp, 1700); assert.equal(restored.combat!.enemy.atk, 201);
+  assert.equal(restored.combat!.enemy.breakRecoveryRemaining, 0);
+  assert.deepEqual(restored.combat!.run(), session.run());
 });
 
 test('Tier 1 gameplay progresses from registration through ten floors without bypassing gates', async () => {

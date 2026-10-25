@@ -1,4 +1,4 @@
-import { CardinalFloorScaler, CardinalUniqueGenerator, CardinalMonsterAndSoulGenerator, CardinalQuestAndTrialGenerator, CardinalTownEconomyGenerator, CardinalDungeonDAGGenerator, getFloorContext, validateNarrative, FloorNarrativeBundle, SkeletonSelection, CombatRule, COMBAT_RULES, FloorEcosystemBundle, forbiddenMatches, containsEmoji } from '@necromance/cardinal-engine';
+import { CardinalFloorScaler, CardinalUniqueGenerator, CardinalMonsterAndSoulGenerator, CardinalQuestAndTrialGenerator, CardinalTownEconomyGenerator, CardinalDungeonDAGGenerator, getFloorContext, validateNarrative, FloorNarrativeBundle, SkeletonSelection, CombatRule, COMBAT_RULES, FloorEcosystemBundle, forbiddenMatches, containsEmoji, config, tier1, MASTER_PROVENANCE } from '@necromance/cardinal-engine';
 export interface SemanticFloorIntent { floor: number; masterSeed?: number; storyThemeTitle: string; spotNames: string[]; selectedSkeletons: SkeletonSelection; subDungeonCombatRule: CombatRule; bossPhase2Concept: string }
 export class CardinalMcpToolkit {
   public static computeFloorScaling(floorStart: number, floorEnd: number) {
@@ -32,9 +32,12 @@ export class CardinalMcpToolkit {
     if (intent && intent.floor !== floor) throw new Error('Intent floor mismatch');
     const ecosystem = compiledManifest ? structuredClone(compiledManifest.ecosystem) : intent ? this.compileSemanticIntent(intent).ecosystem : CardinalMonsterAndSoulGenerator.generateFloorEcosystem(floor, masterSeed);
     if (!ecosystem || ecosystem.floor !== floor || ecosystem.monsters?.length !== 8 || ecosystem.souls?.length !== 8 || ecosystem.context?.floor !== floor) throw new Error('Invalid compiled ecosystem');
+    for (const [field, value] of Object.entries(CardinalFloorScaler.computeFloorSnapshot(floor))) if (ecosystem.context.scaling[field as keyof typeof ecosystem.context.scaling] !== value) throw new Error(`Compiled scaling is stale: ${field}`);
     if (!validateNarrative(floor, ecosystem).valid) throw new Error('Compiled ecosystem failed governance');
     if (ecosystem.monsters[6].hp !== CardinalFloorScaler.getSubBossHp(floor) || ecosystem.monsters[7].hp !== CardinalFloorScaler.getBossHp(floor)) throw new Error('Compiled boss HP differs from CardinalFloorScaler');
-    return { schemaVersion: '2.0.0', floor, masterSeed, ecosystem, milestones: CardinalQuestAndTrialGenerator.generateFloorMilestones(floor, ecosystem), economy: CardinalTownEconomyGenerator.generateTownMarketAndRecipes(floor, 0, masterSeed, ecosystem), uniqueWeapon: this.generateUniqueWeapon(floor), narrative: narrativeBundle };
+    const boss = ecosystem.monsters[7], skeleton = config.monsterAndSoulGenerator.speciesSkeletons.find(s => s.code === boss.skeleton);
+    if (!skeleton || boss.atk !== CardinalFloorScaler.getEnemyAtk(floor, 'FLOOR_BOSS', skeleton.atkMod, 0, tier1.floors.find(f => f.floor === floor)?.floorBoss.attackScale)) throw new Error('Compiled boss ATK differs from CardinalFloorScaler');
+    return { schemaVersion: '2.1.0', scalingRulesetVersion: CardinalFloorScaler.version, masterDataDigest: MASTER_PROVENANCE.masterDataDigest, floor, masterSeed, ecosystem, milestones: CardinalQuestAndTrialGenerator.generateFloorMilestones(floor, ecosystem), economy: CardinalTownEconomyGenerator.generateTownMarketAndRecipes(floor, 0, masterSeed, ecosystem), uniqueWeapon: this.generateUniqueWeapon(floor), narrative: narrativeBundle };
   }
 }
 

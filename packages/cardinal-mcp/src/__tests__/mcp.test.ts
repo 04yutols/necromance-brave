@@ -43,4 +43,10 @@ test('narrative validators reject malformed bundles and baking never accepts inv
   assert.throws(() => CardinalMcpToolkit.bakeFloorPackage(1, bad));
   const ecosystem = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1, 42); ecosystem.monsters[7].hp++;
   assert.throws(() => CardinalMcpToolkit.bakeFloorPackage(1, good, 42, undefined, { ecosystem }));
+  const badAtk = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1, 42); badAtk.monsters[7].atk++;
+  assert.throws(() => CardinalMcpToolkit.bakeFloorPackage(1, good, 42, undefined, { ecosystem: badAtk }), /ATK/);
+  const baked = CardinalMcpToolkit.bakeFloorPackage(1, good, 42);
+  assert.equal(baked.scalingRulesetVersion, '2.1.0'); assert.match(baked.masterDataDigest, /^[a-f0-9]{64}$/);
+  const stale = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1, 42); stale.context.scaling.totalMapRewardCol++;
+  assert.throws(() => CardinalMcpToolkit.bakeFloorPackage(1, good, 42, undefined, { ecosystem: stale }), /scaling is stale/);
 });

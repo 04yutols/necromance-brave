@@ -60,11 +60,11 @@ $$\text{FloorExplorePct}(F) = \Big\lfloor 0.20 P_{\text{field}} + 0.10 P_{\text{
 
 * **情報屋への地図データ段階売却（二重売却防止つきCol供給源）**:
   プレイヤーは主街の情報屋にて、現在の $\text{FloorExplorePct}(F)$ が規定の4段階閾値（`25%`, `50%`, `80%`, `100%`）に達するごとに、未売却分のマッピングデータを売却してまとまったColを獲得できる（売却済み閾値は `FloorProgressStore[F].soldMapMilestonePct` に記録）：
-  $$\text{MapSellReward}(F, \text{Milestone}) = \lfloor 250 \times 1.09^{F-1} \rfloor \times M_{\text{bonus}}(\text{Milestone})$$
+  $$\text{MapSellReward}(F, \text{Milestone}) = \lfloor \lfloor 250 \times 1.09^{F-1} \rfloor \times M_{\text{bonus}}(\text{Milestone}) \rfloor$$
   * `25% 到達時`：$M_{\text{bonus}} = 0.5$
   * `50% 到達時（中間篝火）`：$M_{\text{bonus}} = 1.0$
   * `80% 到達時（ボス大扉発見）`：$M_{\text{bonus}} = 1.5$
-  * `100% 到達時（完全踏破・M10達成）`：$M_{\text{bonus}} = 2.5$（合計で $\text{BaseMapReward}(F) \times 5.5$ の確定資金供給）
+  * `100% 到達時（完全踏破・M10達成）`：$M_{\text{bonus}} = 2.5$（合計は各段階の整数支払額の和。端数は [SPEC-01追補](spec01_master_data_authority_spec.md) に従う）
 
 ---
 
