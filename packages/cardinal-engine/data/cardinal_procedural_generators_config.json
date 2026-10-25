@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleName": "CardinalProceduralGeneratorsConfig",
+  "monsterAndSoulGenerator": {
+    "baseEnemyHpFormula": "floor(420 * pow(1.082, floor - 1) + 65 * floor)",
+    "baseEnemyAtkFormula": "floor(120 * pow(1.072, floor - 1) + 15 * floor)",
+    "rankMultipliers": {
+      "NORMAL": {"hpMult": 1.00, "atkMult": 1.00, "maxBreak": 60, "soulGrade": "COMMON_SOUL", "soulDropRate": 0.12},
+      "ELITE": {"hpMult": 2.40, "atkMult": 1.35, "maxBreak": 100, "soulGrade": "ELITE_SOUL", "soulDropRate": 0.35},
+      "SUB_BOSS": {"hpMultFormula": "BossHP(floor) * 0.45", "atkMult": 1.60, "maxBreak": 130, "soulGrade": "ELITE_SOUL", "soulDropRate": 1.00}
+    },
+    "speciesSkeletons": [
+      {"skeletonId": 0, "code": "SKEL_WOLF", "nameJa": "魔狼・疾風獣", "ai": "AI_01_ASSASSIN", "hpMod": 0.75, "atkMod": 1.15, "defMod": 0.70, "agiMod": 1.35, "weakPhys": "SLASH", "resistPhys": "NONE", "soulPassive": "AGI_AND_POST_DELAY_REDUCTION", "craftCategory": "GALE_IMPRINT"},
+      {"skeletonId": 1, "code": "SKEL_KOBOLD", "nameJa": "獣人戦士", "ai": "AI_01_ASSASSIN", "hpMod": 0.95, "atkMod": 1.05, "defMod": 0.95, "agiMod": 1.05, "weakPhys": "PIERCE", "resistPhys": "NONE", "soulPassive": "STR_DEX_BALANCED", "craftCategory": "GALE_IMPRINT"},
+      {"skeletonId": 2, "code": "SKEL_SLIME", "nameJa": "腐食粘体", "ai": "AI_03_HEXER", "hpMod": 1.10, "atkMod": 0.85, "defMod": 1.30, "agiMod": 0.65, "weakPhys": "STRIKE", "resistPhys": "SLASH_PIERCE", "soulPassive": "AILMENT_RESIST_AND_HP", "craftCategory": "ABYSS_IMPRINT"},
+      {"skeletonId": 3, "code": "SKEL_SKELETON", "nameJa": "骸骨剣士", "ai": "AI_02_CRUSHER", "hpMod": 0.90, "atkMod": 1.20, "defMod": 1.00, "agiMod": 0.95, "weakPhys": "STRIKE", "resistPhys": "PIERCE", "soulPassive": "CRIT_DMG_AND_DEF_IGNORE", "craftCategory": "SIEGE_IMPRINT"},
+      {"skeletonId": 4, "code": "SKEL_INSECT", "nameJa": "甲殻蟲・大蜘蛛", "ai": "AI_03_HEXER", "hpMod": 0.95, "atkMod": 1.00, "defMod": 1.25, "agiMod": 1.10, "weakPhys": "STRIKE", "resistPhys": "SLASH", "soulPassive": "AILMENT_INFLICT_UP", "craftCategory": "ABYSS_IMPRINT"},
+      {"skeletonId": 5, "code": "SKEL_WYVERN", "nameJa": "飛竜・怪鳥", "ai": "AI_01_ASSASSIN", "hpMod": 0.85, "atkMod": 1.25, "defMod": 0.80, "agiMod": 1.30, "weakPhys": "PIERCE", "resistPhys": "STRIKE", "soulPassive": "EVA_AND_SWITCH_DMG", "craftCategory": "GALE_IMPRINT"},
+      {"skeletonId": 6, "code": "SKEL_GOLEM", "nameJa": "魔導巨兵", "ai": "AI_02_CRUSHER", "hpMod": 1.45, "atkMod": 1.30, "defMod": 1.50, "agiMod": 0.55, "weakPhys": "STRIKE", "resistPhys": "SLASH_PIERCE", "soulPassive": "VIT_AND_DEF_UP", "craftCategory": "SIEGE_IMPRINT"},
+      {"skeletonId": 7, "code": "SKEL_WRAITH", "nameJa": "死霊・怨霊騎士", "ai": "AI_03_HEXER", "hpMod": 0.80, "atkMod": 1.20, "defMod": 0.85, "agiMod": 1.15, "weakPhys": "SLASH", "resistPhys": "STRIKE", "soulPassive": "HP_DRAIN_AND_MAX_SP", "craftCategory": "ABYSS_IMPRINT"},
+      {"skeletonId": 8, "code": "SKEL_LIZARD", "nameJa": "竜人・火炎蜥蜴", "ai": "AI_02_CRUSHER", "hpMod": 1.15, "atkMod": 1.15, "defMod": 1.10, "agiMod": 0.90, "weakPhys": "PIERCE", "resistPhys": "SLASH", "soulPassive": "ELEMENT_ATK_AND_BREAK", "craftCategory": "OVERLORD_IMPRINT"},
+      {"skeletonId": 9, "code": "SKEL_PLANT", "nameJa": "捕食植物・樹精", "ai": "AI_03_HEXER", "hpMod": 1.25, "atkMod": 0.95, "defMod": 1.05, "agiMod": 0.75, "weakPhys": "SLASH", "resistPhys": "STRIKE", "soulPassive": "TURN_HP_SP_REGEN", "craftCategory": "ABYSS_IMPRINT"},
+      {"skeletonId": 10, "code": "SKEL_ARMOR", "nameJa": "彷徨う重装鎧", "ai": "AI_02_CRUSHER", "hpMod": 1.30, "atkMod": 1.25, "defMod": 1.45, "agiMod": 0.70, "weakPhys": "STRIKE", "resistPhys": "SLASH_PIERCE", "soulPassive": "PARRY_BREAK_AND_GUARD", "craftCategory": "SIEGE_IMPRINT"},
+      {"skeletonId": 11, "code": "SKEL_ASSASSIN", "nameJa": "暗殺教団・背教者", "ai": "AI_01_ASSASSIN", "hpMod": 0.85, "atkMod": 1.35, "defMod": 0.75, "agiMod": 1.40, "weakPhys": "SLASH", "resistPhys": "NONE", "soulPassive": "CRIT_RATE_AND_BLEED", "craftCategory": "GALE_IMPRINT"},
+      {"skeletonId": 12, "code": "SKEL_DRAKE", "nameJa": "亜竜・結晶竜", "ai": "AI_04_GUARDIAN", "hpMod": 1.35, "atkMod": 1.30, "defMod": 1.25, "agiMod": 0.95, "weakPhys": "PIERCE", "resistPhys": "STRIKE", "soulPassive": "ALL_STATS_PCT_UP", "craftCategory": "OVERLORD_IMPRINT"},
+      {"skeletonId": 13, "code": "SKEL_DEMON", "nameJa": "深淵執行者", "ai": "AI_04_GUARDIAN", "hpMod": 1.40, "atkMod": 1.40, "defMod": 1.20, "agiMod": 1.10, "weakPhys": "SLASH_PIERCE", "resistPhys": "NONE", "soulPassive": "SKILL_MULT_AND_SP_SAVER", "craftCategory": "OVERLORD_IMPRINT"}
+    ],
+    "eliteMutationPrefixes": [
+      {"prefixId": "MUT_01", "nameJa": "狂乱なる", "atkBonus": 0.15, "agiBonus": 0.10},
+      {"prefixId": "MUT_02", "nameJa": "剛殻の", "hpBonus": 0.25, "defBonus": 0.20},
+      {"prefixId": "MUT_03", "nameJa": "疾風の", "agiBonus": 0.25, "postDelayRed": 0.15},
+      {"prefixId": "MUT_04", "nameJa": "呪血の", "atkBonus": 0.12, "inflictBleedBonus": 0.25},
+      {"prefixId": "MUT_05", "nameJa": "劇毒の", "hpBonus": 0.15, "inflictPoisonBonus": 0.30},
+      {"prefixId": "MUT_06", "nameJa": "紅蓮の", "atkBonus": 0.18, "elementOverride": "FIRE"},
+      {"prefixId": "MUT_07", "nameJa": "白夜の", "defBonus": 0.15, "elementOverride": "ICE"},
+      {"prefixId": "MUT_08", "nameJa": "紫電の", "agiBonus": 0.20, "elementOverride": "BOLT"}
+    ]
+  },
+  "questAndTrialGenerator": {
+    "standardMilestones": [
+      {"id": "M01_KEY_OUTPOST", "spot": "SPOT_03_OUTPOST", "colRewardMult": 3.0, "uniqueRateAddPphm": 1000},
+      {"id": "M02_SUB_BOSS", "spot": "SPOT_04_SUB_DUNGEON", "colRewardMult": 6.0, "uniqueRateAddPphm": 1000, "sealsBossGimmick": true, "unlocksMaxFloorLevelCap": true},
+      {"id": "M03_SHRINE_TRIAL", "spot": "SPOT_05_SHRINE", "colRewardMult": 3.5, "uniqueRateAddPphm": 1000, "trialCycle": ["PARRY_COUNT", "SWITCH_COUNT", "WEAK_BREAK_COUNT"]},
+      {"id": "M04_BOUNTY_ELITE_A", "spot": "SPOT_02_FIELD", "colRewardMult": 4.0, "uniqueRateAddPphm": 1000, "requiredKills": 3},
+      {"id": "M05_BOUNTY_ELITE_B", "spot": "SPOT_06_LABYRINTH", "colRewardMult": 4.5, "uniqueRateAddPphm": 1000, "requiredKills": 3},
+      {"id": "M06_VIP_RESCUE", "spot": "ANY_DUNGEON", "colRewardMult": 4.0, "uniqueRateAddPphm": 1000},
+      {"id": "M07_RELIC_LORE", "spot": "ANY_DUNGEON", "colRewardMult": 3.0, "uniqueRateAddPphm": 1000, "requiredMonoliths": 2},
+      {"id": "M08_LABY_MAP_50", "spot": "SPOT_06_LABYRINTH", "colRewardMult": 0.0, "uniqueRateAddPphm": 1000, "unlocksMidpointCampfire": true},
+      {"id": "M09_LABY_MAP_80", "spot": "SPOT_06_LABYRINTH", "colRewardMult": 0.0, "uniqueRateAddPphm": 1000, "unlocksBossDoorShortcut": true},
+      {"id": "M10_FLOOR_100", "spot": "ALL_SPOTS", "colRewardMult": 8.0, "uniqueRateAddPphm": 1000, "unlocksPityCounter": true}
+    ]
+  },
+  "townEconomyGenerator": {
+    "weaponShop": {
+      "alwaysStockAll7WeaponTypes": true,
+      "commonPlus0PriceMult": 2.5,
+      "magicPlus2PriceMult": 4.5,
+      "rareLateBloomerBargainPriceMult": 12.0,
+      "bargainUnlockMilestones": ["M01_KEY_OUTPOST", "M08_LABY_MAP_50"]
+    },
+    "soulResonanceCraftRecipes": [
+      {"craftId": "GALE_IMPRINT", "nameJa": "疾風の刻印", "oreType": "MID_ORE", "oreCount": 5, "colMult": 4.0, "effect": "PostDelay -8% to -18%, CritRate +4% to +10%"},
+      {"craftId": "SIEGE_IMPRINT", "nameJa": "破城の刻印", "oreType": "MID_ORE", "oreCount": 5, "colMult": 4.0, "effect": "BreakDamage +12% to +28%, DEF Ignore 10% to 20%"},
+      {"craftId": "ABYSS_IMPRINT", "nameJa": "深淵の刻印", "oreType": "MID_ORE", "oreCount": 5, "colMult": 4.0, "effect": "Ailment Inflict +15% to +35%, HP Drain 3% to 7%"},
+      {"craftId": "OVERLORD_IMPRINT", "nameJa": "覇道の刻印", "oreType": "HIGH_ORE", "oreCount": 2, "colMult": 6.0, "effect": "Final Damage +10% to +22%, Switch Damage +15% to +30%"}
+    ]
+  },
+  "skillMutationEngine": {
+    "stage1MutationProficiency": 350.0,
+    "stage2ElementEnchantProficiency": 600.0,
+    "statMutations": {
+      "STR": {"prefixJa": "剛閃", "totalMultMod": 1.15, "breakDamageMod": 1.25, "postDelayAddCounts": 2},
+      "AGI": {"prefixJa": "迅閃", "extraHits": 1, "baseDelayMod": 0.80, "postDelayMod": 0.80},
+      "DEX": {"prefixJa": "穿閃", "critRateAdd": 0.15, "ailmentChanceMod": 1.30, "weakBreakMod": 1.20},
+      "VIT": {"prefixJa": "剛毅", "grantsSuperArmor": true, "castDamageTakenMod": 0.75, "maxHpHealOnHitPct": 0.03}
+    },
+    "elementEnchants": {
+      "NONE": {"suffixJa": "", "elementRatio": 0.0, "bonusAilment": null},
+      "FIRE": {"suffixJa": "・焔", "elementRatio": 0.50, "bonusAilment": "AIL_02_BURN", "bonusAilmentChance": 0.25},
+      "ICE": {"suffixJa": "・零", "elementRatio": 0.50, "bonusAilment": "AIL_05_FREEZE", "bonusAilmentChance": 0.20},
+      "BOLT": {"suffixJa": "・雷", "elementRatio": 0.50, "bonusAilment": "AIL_04_PARALYSIS", "bonusAilmentChance": 0.25},
+      "DARK": {"suffixJa": "・冥", "elementRatio": 0.50, "bonusAilment": "AIL_01_POISON", "bonusAilmentChance": 0.25}
+    }
+  }
+}

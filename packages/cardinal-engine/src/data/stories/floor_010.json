@@ -1,0 +1,32 @@
+{
+  "floor": 10,
+  "anchors": {
+    "ANC_01_ARRIVAL": "黒鉄宮へ続く街路は無人でも明るい。赤い灯が十重の門を照らし、その先から重い鼓動が響く。 {player_name}は{player_weapon}を確かめる。{ally_dps}、{ally_tank}、{ally_heal}もそれぞれの荷を背負い直した。ここが第{floor}層、{tier_theme}だ。",
+    "ANC_02_OUTPOST_CRISIS": "前線の最後の防壁に亀裂が入った。守備隊は奥の守護石柱を止める道を待っている。 {ally_tank}「ここは俺が支える。{player_name}、{sub_dungeon_name}へ進む道を一緒に探そう」",
+    "ANC_03_GIMMICK_SEAL": "守護石柱が順に沈黙し、宮殿を包んでいた圧力がほどけた。遠い門の軋みが、ここまで届く。 {ally_heal}「{gimmick_name}の気配が消えました。準備を整えてから、{boss_name}へ向かいましょう」",
+    "ANC_04_BOSS_ENCOUNTER": "{boss_name}が大扉の奥で待ち受ける。{ally_dps}「予兆は私も見る。大技のあとはスイッチで繋ごう」",
+    "ANC_05_AFTERMATH_LORE": "十層を結んだ補給路に灯が戻った。誰か一人の勝利ではなく、道を残した全員の仕事として記録が始まる。 {player_name}は{ally_tank}と拳を合わせ、{ally_dps}の呼吸が戻るのを待った。{ally_heal}も座り込み、次に進む時刻をみんなで決める。"
+  },
+  "bossEncounter": {
+    "sealed": "{gimmick_name}はもう流れ込まない。{boss_name}が失われた力の源へ目を向けた隙に、{player_name}たちは陣形を取る。",
+    "unsealed": "{gimmick_name}が視界を奪う。{ally_tank}「まだ源が動いている。退く判断も任せるが、戦うなら一人で受けるな」",
+    "phase2": "玉座が砕け、支配者は折れた王冠を刃に組み込んで立ち上がる。 {ally_dps}「来るよ、{player_name}！ 受け流すなら今、繋ぐなら私たちが合わせる！」"
+  },
+  "rumors": [
+    "第{floor}層の街から届いた報告だ。前線の最後の防壁に亀裂が入った。守備隊は奥の守護石柱を止める道を待っている。 {sub_dungeon_name}を調べれば、{gimmick_name}を止める手掛かりがある。",
+    "{tier_low_ore}は普段の探索で集めよう。{tier_high_ore}が必要になったら、中ボスか封印密室を狙うといい。",
+    "{player_weapon_type}を鍛えるのもいいが、{ally_dps_weapon}や{ally_tank_weapon}を使う仲間の判断も聞いてみよう。{unique_weapon}を探すなら、前線の確保と依頼を忘れずに。"
+  ],
+  "gazette": {
+    "headline": "黒鉄新聞 第10層攻略号外：黒鉄の覇王・グランディウス討伐",
+    "body": "十層を結んだ補給路に灯が戻った。誰か一人の勝利ではなく、道を残した全員の仕事として記録が始まる。 {player_name}、{ally_dps}、{ally_tank}、{ally_heal}の共同報告として、迷宮の変化と補給路の安全が記録された。"
+  },
+  "monoliths": [
+    "玉座の下に残った古い印は、雲を貫く白き塔をただ一つ描いている。"
+  ],
+  "allyDialogue": {
+    "DPS": "{ally_dps}「{ally_dps_weapon}は自分で仕上げてきた。次の連携も相談しよう」",
+    "TANK": "{ally_tank}「{ally_tank_weapon}の具合はいい。{gimmick_name}を封じる順番を考えよう」",
+    "HEAL": "{ally_heal}「薬は各自で補充しておきました。出発前に一度、全員の顔を見ておきたいです」"
+  }
+}

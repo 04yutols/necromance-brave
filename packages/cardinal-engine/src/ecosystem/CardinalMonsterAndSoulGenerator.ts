@@ -1,0 +1,72 @@
+import { applyBossBehaviorProfile } from './CardinalCombatBalance.js';
+import { config, tier1 } from '../data/masters.js';
+import { SeededPRNG } from '../prng/SeededPRNG.js';
+import { getFloorContext } from './BiomeCatalog.js';
+export type EnemyRank = 'NORMAL' | 'ELITE' | 'SUB_BOSS' | 'FLOOR_BOSS';
+export type CombatRule = 'RULE_A_SEAL_CORE' | 'RULE_B_PART_BREAK' | 'RULE_C_VIP_RESCUE' | 'RULE_D_TREASURE_HUNT' | 'RULE_E_MIRROR_DUEL';
+export const COMBAT_RULES: readonly CombatRule[] = ['RULE_A_SEAL_CORE', 'RULE_B_PART_BREAK', 'RULE_C_VIP_RESCUE', 'RULE_D_TREASURE_HUNT', 'RULE_E_MIRROR_DUEL'];
+export interface BehaviorNode {
+  id: string; name: string; weight: number; damageMult: number; baseDelay: number; postDelay: number;
+  targetRule: 'HATE' | 'SNIPE_DELAY' | 'ALL'; isTelegraphedSkill: boolean; telegraphCounts: number;
+  cooldown: number; phase: 1 | 2; sealMilestone?: 'M02_SUB_BOSS'; ailment?: string; ailmentChance?: number; additionalAilments?: { id: string; chance: number }[];
+}
+export interface SoulItem {
+  id: string; monsterId: string; name: string; floor: number; rank: number;
+  grade: 'COMMON_SOUL' | 'ELITE_SOUL' | 'BOSS_UNIQUE_SOUL'; element: 'FIRE' | 'ICE' | 'BOLT' | 'DARK';
+  passive: string; effectMultiplier: number; craftCategory: string;
+  burst: { spCost: number; damageMult: number; element: string };
+}
+export interface MonsterDef {
+  id: string; name: string; floor: number; rank: EnemyRank; skeleton: string; ai: string;
+  hp: number; atk: number; def: number; agi: number; maxBreak: number; weakPhysical: string; resistPhysical: string;
+  weakElement: string; element: SoulItem['element']; behaviorNodes: BehaviorNode[];
+  environmentalAura?: { id: string; name: string; effect: string; sealMilestone: string };
+  phase2Concept: string; soul: SoulItem; soulDropRate: number;
+}
+export interface SkeletonSelection { fieldMobs: string[]; subDungeonMob: string; labyrinthMob: string; eliteA: string; eliteB: string; subBoss: string; floorBoss: string }
+export interface FloorEcosystemBundle { floor: number; context: ReturnType<typeof getFloorContext>; monsters: MonsterDef[]; souls: SoulItem[] }
+export class CardinalMonsterAndSoulGenerator {
+  public static generateFloorEcosystem(floor: number, masterSeed: number, selected?: SkeletonSelection): FloorEcosystemBundle {
+    const context = getFloorContext(floor);
+    const fixed = tier1.floors.find(f => f.floor === floor);
+    if (selected && selected.fieldMobs.length !== 2) throw new Error('Exactly two field mobs required');
+    const codes = selected ? [...selected.fieldMobs, selected.subDungeonMob, selected.labyrinthMob, selected.eliteA, selected.eliteB, selected.subBoss, selected.floorBoss] : [];
+    const monsters = Array.from({ length: 8 }, (_, slot): MonsterDef => {
+      const rng = new SeededPRNG(SeededPRNG.computeDeterministicSeed(masterSeed, floor, slot));
+      const skeleton = codes[slot] ? config.monsterAndSoulGenerator.speciesSkeletons.find(s => s.code === codes[slot]) : rng.pick(config.monsterAndSoulGenerator.speciesSkeletons);
+      if (!skeleton) throw new Error(`Unknown skeleton: ${codes[slot]}`);
+      const rank: EnemyRank = slot < 4 ? 'NORMAL' : slot < 6 ? 'ELITE' : slot === 6 ? 'SUB_BOSS' : 'FLOOR_BOSS';
+      const mutation = rank === 'ELITE' ? rng.pick(config.monsterAndSoulGenerator.eliteMutationPrefixes) : undefined;
+      const mods = mutation as { hpBonus?: number; atkBonus?: number; agiBonus?: number; defBonus?: number; elementOverride?: SoulItem['element'] } | undefined;
+      const id = `ENEMY_F${String(floor).padStart(3, '0')}_${slot}`;
+      const isBoss = rank === 'FLOOR_BOSS';
+      const element = mods?.elementOverride ?? context.element;
+      const name = isBoss && fixed ? fixed.floorBoss.name : rank === 'SUB_BOSS' && fixed ? fixed.subBoss.name : `${mutation?.nameJa ?? context.theme}${skeleton.nameJa}`;
+      const nodes: BehaviorNode[] = [
+        { id: `${id}_NORMAL`, name: '連撃', weight: 55, damageMult: 1, baseDelay: 12, postDelay: 0, targetRule: skeleton.ai === 'AI_01_ASSASSIN' ? 'SNIPE_DELAY' : 'HATE', isTelegraphedSkill: false, telegraphCounts: 0, cooldown: 0, phase: 1 },
+        { id: `${id}_HEAVY`, name: '崩撃', weight: 30, damageMult: 2.7, baseDelay: 14, postDelay: 28, targetRule: 'HATE', isTelegraphedSkill: true, telegraphCounts: 6, cooldown: 24, phase: 1 },
+        { id: `${id}_ULT`, name: fixed && isBoss ? fixed.floorBoss.phase2Ultimate.name : '深淵の咆哮', weight: 15, damageMult: 4.2, baseDelay: 18, postDelay: 45, targetRule: 'ALL', isTelegraphedSkill: true, telegraphCounts: 8, cooldown: 40, phase: 2 }
+      ];
+      if (skeleton.ai === 'AI_03_HEXER') nodes[0].ailment = element === 'ICE' ? 'AIL_05_FREEZE' : element === 'BOLT' ? 'AIL_04_PARALYSIS' : 'AIL_01_POISON';
+      if (isBoss) nodes.push({ ...nodes[1], id: `${id}_GIMMICK`, name: context.gimmick.name, weight: 20, sealMilestone: 'M02_SUB_BOSS', ailment: 'AIL_01_POISON' });
+      if (isBoss) applyBossBehaviorProfile(floor, nodes);
+      const scaling = context.scaling;
+      const soul: SoulItem = { id: `SOUL_${id}`, monsterId: id, name: `${name}の魂`, floor, rank: 1,
+        grade: isBoss ? 'BOSS_UNIQUE_SOUL' : rank === 'NORMAL' ? 'COMMON_SOUL' : 'ELITE_SOUL', element,
+        passive: skeleton.soulPassive, effectMultiplier: 1, craftCategory: skeleton.craftCategory,
+        burst: { spCost: 40, damageMult: 2.4 + 0.01 * floor, element } };
+      return { id, name, floor, rank, skeleton: skeleton.code, ai: rank === 'SUB_BOSS' || isBoss ? 'AI_04_GUARDIAN' : skeleton.ai,
+        hp: isBoss ? scaling.floorBossHp : rank === 'SUB_BOSS' ? scaling.subBossHp : Math.floor(scaling.enemyBaseHp * skeleton.hpMod * (rank === 'ELITE' ? 2.4 : 1) * (1 + (mods?.hpBonus ?? 0))),
+        atk: isBoss && fixed ? fixed.floorBoss.atk : Math.floor(scaling.enemyBaseAtk * skeleton.atkMod * (rank === 'ELITE' ? 1.35 : rank === 'SUB_BOSS' ? 1.6 : 1) * (1 + (mods?.atkBonus ?? 0))),
+        // DEF and AGI lack a generic numeric baseline in the specification; use explicit Tier 1 masters, otherwise the skeleton coefficients on the floor stat baseline.
+        def: isBoss && fixed ? fixed.floorBoss.def : Math.floor((8 + 7 * (floor - 1)) * 1.8 * skeleton.defMod * (1 + (mods?.defBonus ?? 0))),
+        agi: Math.floor((8 + 7 * (floor - 1)) * skeleton.agiMod * (1 + (mods?.agiBonus ?? 0))),
+        maxBreak: isBoss ? fixed?.floorBoss.maxBreak ?? 130 : rank === 'SUB_BOSS' ? 130 : rank === 'ELITE' ? 100 : 60,
+        weakPhysical: isBoss && fixed ? fixed.floorBoss.weakPhysical : skeleton.weakPhys, resistPhysical: skeleton.resistPhys,
+        weakElement: isBoss && fixed ? fixed.floorBoss.weakElement : element === 'ICE' ? 'FIRE' : 'ICE', element,
+        behaviorNodes: nodes, environmentalAura: isBoss ? context.gimmick : undefined,
+        phase2Concept: fixed && isBoss ? fixed.floorBoss.phase2Transition : '武装変形', soul, soulDropRate: rank === 'NORMAL' ? 0.12 : rank === 'ELITE' ? 0.35 : 1 };
+    });
+    return { floor, context, monsters, souls: monsters.map(m => m.soul) };
+  }
+}

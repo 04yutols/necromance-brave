@@ -1,0 +1,14 @@
+{
+  "name": "@necromance/core-runtime",
+  "version": "2.0.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "dependencies": {
+    "@necromance/cardinal-engine": "2.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test dist/__tests__/*.test.js"
+  },
+  "type": "module"
+}

@@ -1,0 +1,12 @@
+import type { FloorNarrativeBundle } from "../text/NarrativeGovernance.js";
+import floor1 from "./stories/floor_001.json" with { type: "json" };
+import floor2 from "./stories/floor_002.json" with { type: "json" };
+import floor3 from "./stories/floor_003.json" with { type: "json" };
+import floor4 from "./stories/floor_004.json" with { type: "json" };
+import floor5 from "./stories/floor_005.json" with { type: "json" };
+import floor6 from "./stories/floor_006.json" with { type: "json" };
+import floor7 from "./stories/floor_007.json" with { type: "json" };
+import floor8 from "./stories/floor_008.json" with { type: "json" };
+import floor9 from "./stories/floor_009.json" with { type: "json" };
+import floor10 from "./stories/floor_010.json" with { type: "json" };
+export const TIER1_STORIES: readonly FloorNarrativeBundle[] = [floor1, floor2, floor3, floor4, floor5, floor6, floor7, floor8, floor9, floor10];

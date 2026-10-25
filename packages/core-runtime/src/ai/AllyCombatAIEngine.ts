@@ -1,0 +1,27 @@
+import { CombatActor, RuntimeEnemy, TacticsStance } from '../combat/types.js';
+export type AllyAction = { kind: 'SOUL' | 'NORMAL' | 'LIGHT' | 'MID' | 'HEAVY' | 'PARRY' | 'GUARD' | 'PROVOKE' | 'BUFF' | 'HEAL' | 'POTION' | 'CLEANSE'; targetId?: string };
+const reserve = { DPS: [0, 20, 30, 35], TANK: [15, 30, 35, 25], HEAL: [25, 35, 50, 30], PLAYER: [0, 20, 30, 25], ENEMY: [0, 0, 0, 0] };
+export class AllyCombatAIEngine {
+  public static decideTurnAction(actor: CombatActor, party: CombatActor[], enemy: RuntimeEnemy, stance: TacticsStance): AllyAction {
+    const threshold = stance === 'FOCUS_ASSAULT' ? 0.35 : stance === 'DEFENSE_HEAL' ? 0.65 : 0.45;
+    const targets = party.filter(a => a.hp > 0).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp);
+    const critical = targets.find(a => a.role === 'PLAYER' && a.hp / a.maxHp < threshold) ?? targets.find(a => a.id === actor.id && a.hp / a.maxHp < (stance === 'FOCUS_ASSAULT' ? 0.3 : stance === 'DEFENSE_HEAL' ? 0.6 : 0.4));
+    const afflicted = targets.find(a => a.ailments.AIL_05_FREEZE || a.ailments.AIL_04_PARALYSIS || (a.ailments.AIL_03_BLEED?.stacks ?? 0) >= 4 || a.ailments.AIL_06_CURSE || stance === 'DEFENSE_HEAL' && Object.keys(a.ailments).length);
+    if (afflicted && actor.potions.cleanse > 0) return { kind: 'CLEANSE', targetId: afflicted.id };
+    if (critical) {
+      if (actor.role === 'HEAL' && actor.sp >= 25) return { kind: 'HEAL', targetId: critical.id };
+      if (actor.potions.hp > 0 && (critical.id === actor.id || actor.role === 'HEAL' || critical.role === 'PLAYER')) return { kind: 'POTION', targetId: critical.id };
+    }
+    if (enemy.charging && enemy.waitCount <= 5 && actor.role === 'PLAYER' && actor.sp >= 10) return { kind: 'PARRY' };
+    if (actor.role === 'TANK') {
+      if (enemy.charging && enemy.waitCount <= 5) return { kind: 'GUARD' };
+      if (actor.provokeRemaining <= 3 && actor.sp >= 15) return { kind: 'PROVOKE' };
+    }
+    if (actor.role === 'HEAL' && actor.sp >= 20 && !party.some(a => a.buffs.some(b => b.groupId === 'GRP_ATK_UP'))) return { kind: 'BUFF' };
+    const usable = actor.sp - reserve[actor.role][['FOCUS_ASSAULT', 'HATE_DIVERT', 'DEFENSE_HEAL', 'ACTIVE_SWITCH'].indexOf(stance)];
+    if (stance !== 'DEFENSE_HEAL' && actor.sp >= 55 && (enemy.breakRemaining > 0 || enemy.ailments.AIL_05_FREEZE || usable >= 55)) return { kind: 'HEAVY' };
+    if (stance !== 'DEFENSE_HEAL' && usable >= 35) return { kind: 'MID' };
+    if (usable >= 20) return { kind: 'LIGHT' };
+    return { kind: 'NORMAL' };
+  }
+}

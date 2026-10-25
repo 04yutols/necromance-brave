@@ -1,0 +1,37 @@
+# Necromance Brave
+
+TypeScript / npm workspaces による、決定論的生成エンジンとローカル保存対応の縦画面RPGです。
+Node.js 22 以上、npm 10 以上で動作確認しています。
+
+```sh
+npm ci
+npm run verify
+npm run dev:ui
+```
+
+`verify` は依存順のビルド、Node の単体・結合テスト、Chrome でのブラウザテストを実行します。ブラウザテストには Google Chrome が必要です。
+
+```sh
+npm run mcp:start
+node packages/cardinal-mcp/dist/index.js --sse
+node packages/cardinal-mcp/dist/index.js --call cardinal_compute_floor_scaling '{"floorStart":1,"floorEnd":100}'
+npm run bake:tier1
+npm run audit:all
+npm run audit:strict
+npm run audit:balance
+npm run audit:balance:all
+```
+
+MCP は stdio とローカルホストの SSE（既定ポート3100）に対応します。`PORT` でポートを変更できます。インポートだけではサーバーを起動しません。
+
+`bake:tier1` は執筆済みの第1〜10層ストーリーを検閲し、`dist/floors/` とクライアントの静的マニフェストを書き出します。`build` は4大原本JSONを `docs/specs/` からエンジンへ同期します。HP・ATK・武器成長の実効値は `CardinalFloorScaler` を使用します。
+
+`audit:all` は100階層について、封印有無それぞれ1,000試行の実測レポートを `docs/verification/audit.json` に保存します。`audit:strict` は目標勝率が未達なら終了コード1を返します。通常の機能テストと難易度監査は別の判定です。
+
+`audit:balance` は第1〜10層の同一ボスを2種類の戦闘乱数で計40,000戦検証し、`docs/verification/combat-balance-tier1.json` に結果と行動プロファイルを保存します。`audit:balance:all` は全100層・計400,000戦を検証し、`docs/verification/combat-balance-all.json` を保存します。全100層で目標勝率に合格済みです。BREAK復帰後20cの耐性と手番外パリィを実装しています。全100層を勝率の終了コード判定まで行う場合は `npm run audit:strict -- --all-floors` を実行します。
+
+ブラウザの製品ビルドは Service Worker でアプリをキャッシュし、初回読み込み後は通信を切っても再開できます。セーブは IndexedDB に保存されます。クラウド同期は注入可能なアダプター契約までを実装しています。
+
+実装範囲、仕様の不一致、未完了項目は [実装状況](docs/IMPLEMENTATION_STATUS.md) を参照してください。
+
+仕様不足・実装未完・検証や運用の検討事項は [残課題一覧](docs/REMAINING_TASKS.md) に、優先度・依存関係・完了条件とともに整理しています。GitHubへ接続する手順は [Git管理](docs/GIT_SETUP.md) を参照してください。

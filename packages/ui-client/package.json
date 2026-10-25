@@ -1,0 +1,20 @@
+{
+  "name": "@necromance/ui-client",
+  "version": "2.0.0",
+  "private": true,
+  "dependencies": {
+    "@necromance/cardinal-engine": "2.0.0",
+    "@necromance/core-runtime": "2.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit -p tsconfig.json && vite build && node ../../scripts/build-service-worker.mjs",
+    "test": "playwright test",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "vite": "^8.3.5"
+  }
+}

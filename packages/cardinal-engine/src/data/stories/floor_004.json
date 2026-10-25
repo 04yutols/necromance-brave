@@ -1,0 +1,32 @@
+{
+  "floor": 4,
+  "anchors": {
+    "ANC_01_ARRIVAL": "溶鉱炉の赤い光が水路に揺れ、金床の音が遠い崩落の音に混じる。 {player_name}は{player_weapon}を確かめる。{ally_dps}、{ally_tank}、{ally_heal}もそれぞれの荷を背負い直した。ここが第{floor}層、{tier_theme}だ。",
+    "ANC_02_OUTPOST_CRISIS": "冷却水を失った前線では、鍛冶師たちが火傷した手で防壁を支えている。 {ally_tank}「ここは俺が支える。{player_name}、{sub_dungeon_name}へ進む道を一緒に探そう」",
+    "ANC_03_GIMMICK_SEAL": "弁を回すと地下水が噴き上がり、熱で膨らんだ鉱脈が静かに収縮した。 {ally_heal}「{gimmick_name}の気配が消えました。準備を整えてから、{boss_name}へ向かいましょう」",
+    "ANC_04_BOSS_ENCOUNTER": "{boss_name}が大扉の奥で待ち受ける。{ally_dps}「予兆は私も見る。大技のあとはスイッチで繋ごう」",
+    "ANC_05_AFTERMATH_LORE": "工房は防壁の修理から仕事を再開した。最初の完成品は武器ではなく、水を汲む新しい桶だった。 {player_name}は{ally_tank}と拳を合わせ、{ally_dps}の呼吸が戻るのを待った。{ally_heal}も座り込み、次に進む時刻をみんなで決める。"
+  },
+  "bossEncounter": {
+    "sealed": "{gimmick_name}はもう流れ込まない。{boss_name}が失われた力の源へ目を向けた隙に、{player_name}たちは陣形を取る。",
+    "unsealed": "{gimmick_name}が視界を奪う。{ally_tank}「まだ源が動いている。退く判断も任せるが、戦うなら一人で受けるな」",
+    "phase2": "巨兵の炉心が開き、両腕の鉄が一つの灼熱の刃へ溶け合う。 {ally_dps}「来るよ、{player_name}！ 受け流すなら今、繋ぐなら私たちが合わせる！」"
+  },
+  "rumors": [
+    "第{floor}層の街から届いた報告だ。冷却水を失った前線では、鍛冶師たちが火傷した手で防壁を支えている。 {sub_dungeon_name}を調べれば、{gimmick_name}を止める手掛かりがある。",
+    "{tier_low_ore}は普段の探索で集めよう。{tier_high_ore}が必要になったら、中ボスか封印密室を狙うといい。",
+    "{player_weapon_type}を鍛えるのもいいが、{ally_dps_weapon}や{ally_tank_weapon}を使う仲間の判断も聞いてみよう。{unique_weapon}を探すなら、前線の確保と依頼を忘れずに。"
+  ],
+  "gazette": {
+    "headline": "黒鉄新聞 第4層攻略号外：断頭処刑機・マグナ・ゴーレム討伐",
+    "body": "工房は防壁の修理から仕事を再開した。最初の完成品は武器ではなく、水を汲む新しい桶だった。 {player_name}、{ally_dps}、{ally_tank}、{ally_heal}の共同報告として、迷宮の変化と補給路の安全が記録された。"
+  },
+  "monoliths": [
+    "冷えた炉壁の銘に、地の底から光を支えた工人の誓いが刻まれている。"
+  ],
+  "allyDialogue": {
+    "DPS": "{ally_dps}「{ally_dps_weapon}は自分で仕上げてきた。次の連携も相談しよう」",
+    "TANK": "{ally_tank}「{ally_tank_weapon}の具合はいい。{gimmick_name}を封じる順番を考えよう」",
+    "HEAL": "{ally_heal}「薬は各自で補充しておきました。出発前に一度、全員の顔を見ておきたいです」"
+  }
+}

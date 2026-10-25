@@ -1,0 +1,1363 @@
+{
+  "schemaVersion": "2.0.0",
+  "floor": 6,
+  "masterSeed": 42,
+  "ecosystem": {
+    "floor": 6,
+    "context": {
+      "floor": 6,
+      "tier": 1,
+      "theme": "石造迷宮・黒鉄荒野",
+      "element": "DARK",
+      "gimmick": {
+        "id": "GMK_F006_NERVE_GAS",
+        "name": "致死性神経ガス",
+        "effect": "10c毎HP-6% ＆ 被HP回復量-30%",
+        "sealMilestone": "M02_SUB_BOSS"
+      },
+      "palette": [
+        "#1C222D",
+        "#00F0FF",
+        "#04060B",
+        "#080C14",
+        "#111827",
+        "#1E293B",
+        "#334155",
+        "#475569",
+        "#64748B",
+        "#94A3B8",
+        "#CBD5E1",
+        "#E2E8F0",
+        "#FFFFFF",
+        "#C9A66B",
+        "#9F3445",
+        "#397F70"
+      ],
+      "spots": {
+        "town": "暗渠都市ヴェイル",
+        "field": "霧深い湿地街道",
+        "outpost": "隠密野営地：灰色の灯",
+        "subDungeon": "地下水路の毒薬調合所",
+        "shrine": "疾駆の石碑祠",
+        "labyrinth": "暗殺教団の地下聖堂"
+      },
+      "scaling": {
+        "floor": 6,
+        "tier": 1,
+        "levelCapInitial": 58,
+        "levelCapMax": 60,
+        "proficiencyCap": 240.4,
+        "baseCol": 308,
+        "baseMapReward": 384,
+        "totalMapRewardCol": 2112,
+        "enemyBaseHp": 1012,
+        "enemyBaseAtk": 259,
+        "subBossHp": 2568,
+        "floorBossHp": 5708,
+        "weaponBaseAtk": 174,
+        "commonMaxPlus5Atk": 226,
+        "lateBloomerMaxPlus15Atk": 350,
+        "floorUniqueMaxPlus10Atk": 403
+      }
+    },
+    "monsters": [
+      {
+        "id": "ENEMY_F006_0",
+        "name": "石造迷宮・黒鉄荒野魔導巨兵",
+        "floor": 6,
+        "rank": "NORMAL",
+        "skeleton": "SKEL_GOLEM",
+        "ai": "AI_02_CRUSHER",
+        "hp": 1467,
+        "atk": 336,
+        "def": 116,
+        "agi": 23,
+        "maxBreak": 60,
+        "weakPhysical": "STRIKE",
+        "resistPhysical": "SLASH_PIERCE",
+        "weakElement": "ICE",
+        "element": "DARK",
+        "behaviorNodes": [
+          {
+            "id": "ENEMY_F006_0_NORMAL",
+            "name": "連撃",
+            "weight": 55,
+            "damageMult": 1,
+            "baseDelay": 12,
+            "postDelay": 0,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F006_0_HEAVY",
+            "name": "崩撃",
+            "weight": 30,
+            "damageMult": 2.7,
+            "baseDelay": 14,
+            "postDelay": 28,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 24,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F006_0_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          }
+        ],
+        "phase2Concept": "武装変形",
+        "soul": {
+          "id": "SOUL_ENEMY_F006_0",
+          "monsterId": "ENEMY_F006_0",
+          "name": "石造迷宮・黒鉄荒野魔導巨兵の魂",
+          "floor": 6,
+          "rank": 1,
+          "grade": "COMMON_SOUL",
+          "element": "DARK",
+          "passive": "VIT_AND_DEF_UP",
+          "effectMultiplier": 1,
+          "craftCategory": "SIEGE_IMPRINT",
+          "burst": {
+            "spCost": 40,
+            "damageMult": 2.46,
+            "element": "DARK"
+          }
+        },
+        "soulDropRate": 0.12
+      },
+      {
+        "id": "ENEMY_F006_1",
+        "name": "石造迷宮・黒鉄荒野飛竜・怪鳥",
+        "floor": 6,
+        "rank": "NORMAL",
+        "skeleton": "SKEL_WYVERN",
+        "ai": "AI_01_ASSASSIN",
+        "hp": 860,
+        "atk": 323,
+        "def": 61,
+        "agi": 55,
+        "maxBreak": 60,
+        "weakPhysical": "PIERCE",
+        "resistPhysical": "STRIKE",
+        "weakElement": "ICE",
+        "element": "DARK",
+        "behaviorNodes": [
+          {
+            "id": "ENEMY_F006_1_NORMAL",
+            "name": "連撃",
+            "weight": 55,
+            "damageMult": 1,
+            "baseDelay": 12,
+            "postDelay": 0,
+            "targetRule": "SNIPE_DELAY",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F006_1_HEAVY",
+            "name": "崩撃",
+            "weight": 30,
+            "damageMult": 2.7,
+            "baseDelay": 14,
+            "postDelay": 28,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 24,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F006_1_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          }
+        ],
+        "phase2Concept": "武装変形",
+        "soul": {
+          "id": "SOUL_ENEMY_F006_1",
+          "monsterId": "ENEMY_F006_1",
+          "name": "石造迷宮・黒鉄荒野飛竜・怪鳥の魂",
+          "floor": 6,
+          "rank": 1,
+          "grade": "COMMON_SOUL",
+          "element": "DARK",
+          "passive": "EVA_AND_SWITCH_DMG",
+          "effectMultiplier": 1,
+          "craftCategory": "GALE_IMPRINT",
+          "burst": {
+            "spCost": 40,
+            "damageMult": 2.46,
+            "element": "DARK"
+          }
+        },
+        "soulDropRate": 0.12
+      },
+      {
+        "id": "ENEMY_F006_2",
+        "name": "石造迷宮・黒鉄荒野魔導巨兵",
+        "floor": 6,
+        "rank": "NORMAL",
+        "skeleton": "SKEL_GOLEM",
+        "ai": "AI_02_CRUSHER",
+        "hp": 1467,
+        "atk": 336,
+        "def": 116,
+        "agi": 23,
+        "maxBreak": 60,
+        "weakPhysical": "STRIKE",
+        "resistPhysical": "SLASH_PIERCE",
+        "weakElement": "ICE",
+        "element": "DARK",
+        "behaviorNodes": [
+          {
+            "id": "ENEMY_F006_2_NORMAL",
+            "name": "連撃",
+            "weight": 55,
+            "damageMult": 1,
+            "baseDelay": 12,
+            "postDelay": 0,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F006_2_HEAVY",
+            "name": "崩撃",
+            "weight": 30,
+            "damageMult": 2.7,
+            "baseDelay": 14,
+            "postDelay": 28,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 24,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F006_2_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          }
+        ],
+        "phase2Concept": "武装変形",
+        "soul": {
+          "id": "SOUL_ENEMY_F006_2",
+          "monsterId": "ENEMY_F006_2",
+          "name": "石造迷宮・黒鉄荒野魔導巨兵の魂",
+          "floor": 6,
+          "rank": 1,
+          "grade": "COMMON_SOUL",
+          "element": "DARK",
+          "passive": "VIT_AND_DEF_UP",
+          "effectMultiplier": 1,
+          "craftCategory": "SIEGE_IMPRINT",
+          "burst": {
+            "spCost": 40,
+            "damageMult": 2.46,
+            "element": "DARK"
+          }
+        },
+        "soulDropRate": 0.12
+      },
+      {
+        "id": "ENEMY_F006_3",
+        "name": "石造迷宮・黒鉄荒野魔狼・疾風獣",
+        "floor": 6,
+        "rank": "NORMAL",
+        "skeleton": "SKEL_WOLF",
+        "ai": "AI_01_ASSASSIN",
+        "hp": 759,
+        "atk": 297,
+        "def": 54,
+        "agi": 58,
+        "maxBreak": 60,
+        "weakPhysical": "SLASH",
+        "resistPhysical": "NONE",
+        "weakElement": "ICE",
+        "element": "DARK",
+        "behaviorNodes": [
+          {
+            "id": "ENEMY_F006_3_NORMAL",
+            "name": "連撃",
+            "weight": 55,
+            "damageMult": 1,
+            "baseDelay": 12,
+            "postDelay": 0,
+            "targetRule": "SNIPE_DELAY",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F006_3_HEAVY",
+            "name": "崩撃",
+            "weight": 30,
+            "damageMult": 2.7,
+            "baseDelay": 14,
+            "postDelay": 28,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 24,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F006_3_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          }
+        ],
+        "phase2Concept": "武装変形",
+        "soul": {
+          "id": "SOUL_ENEMY_F006_3",
+          "monsterId": "ENEMY_F006_3",
+          "name": "石造迷宮・黒鉄荒野魔狼・疾風獣の魂",
+          "floor": 6,
+          "rank": 1,
+          "grade": "COMMON_SOUL",
+          "element": "DARK",
+          "passive": "AGI_AND_POST_DELAY_REDUCTION",
+          "effectMultiplier": 1,
+          "craftCategory": "GALE_IMPRINT",
+          "burst": {
+            "spCost": 40,
+            "damageMult": 2.46,
+            "element": "DARK"
+          }
+        },
+        "soulDropRate": 0.12
+      },
+      {
+        "id": "ENEMY_F006_4",
+        "name": "呪血の飛竜・怪鳥",
+        "floor": 6,
+        "rank": "ELITE",
+        "skeleton": "SKEL_WYVERN",
+        "ai": "AI_01_ASSASSIN",
+        "hp": 2064,
+        "atk": 489,
+        "def": 61,
+        "agi": 55,
+        "maxBreak": 100,
+        "weakPhysical": "PIERCE",
+        "resistPhysical": "STRIKE",
+        "weakElement": "ICE",
+        "element": "DARK",
+        "behaviorNodes": [
+          {
+            "id": "ENEMY_F006_4_NORMAL",
+            "name": "連撃",
+            "weight": 55,
+            "damageMult": 1,
+            "baseDelay": 12,
+            "postDelay": 0,
+            "targetRule": "SNIPE_DELAY",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F006_4_HEAVY",
+            "name": "崩撃",
+            "weight": 30,
+            "damageMult": 2.7,
+            "baseDelay": 14,
+            "postDelay": 28,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 24,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F006_4_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          }
+        ],
+        "phase2Concept": "武装変形",
+        "soul": {
+          "id": "SOUL_ENEMY_F006_4",
+          "monsterId": "ENEMY_F006_4",
+          "name": "呪血の飛竜・怪鳥の魂",
+          "floor": 6,
+          "rank": 1,
+          "grade": "ELITE_SOUL",
+          "element": "DARK",
+          "passive": "EVA_AND_SWITCH_DMG",
+          "effectMultiplier": 1,
+          "craftCategory": "GALE_IMPRINT",
+          "burst": {
+            "spCost": 40,
+            "damageMult": 2.46,
+            "element": "DARK"
+          }
+        },
+        "soulDropRate": 0.35
+      },
+      {
+        "id": "ENEMY_F006_5",
+        "name": "呪血の骸骨剣士",
+        "floor": 6,
+        "rank": "ELITE",
+        "skeleton": "SKEL_SKELETON",
+        "ai": "AI_02_CRUSHER",
+        "hp": 2185,
+        "atk": 469,
+        "def": 77,
+        "agi": 40,
+        "maxBreak": 100,
+        "weakPhysical": "STRIKE",
+        "resistPhysical": "PIERCE",
+        "weakElement": "ICE",
+        "element": "DARK",
+        "behaviorNodes": [
+          {
+            "id": "ENEMY_F006_5_NORMAL",
+            "name": "連撃",
+            "weight": 55,
+            "damageMult": 1,
+            "baseDelay": 12,
+            "postDelay": 0,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F006_5_HEAVY",
+            "name": "崩撃",
+            "weight": 30,
+            "damageMult": 2.7,
+            "baseDelay": 14,
+            "postDelay": 28,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 24,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F006_5_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          }
+        ],
+        "phase2Concept": "武装変形",
+        "soul": {
+          "id": "SOUL_ENEMY_F006_5",
+          "monsterId": "ENEMY_F006_5",
+          "name": "呪血の骸骨剣士の魂",
+          "floor": 6,
+          "rank": 1,
+          "grade": "ELITE_SOUL",
+          "element": "DARK",
+          "passive": "CRIT_DMG_AND_DEF_IGNORE",
+          "effectMultiplier": 1,
+          "craftCategory": "SIEGE_IMPRINT",
+          "burst": {
+            "spCost": 40,
+            "damageMult": 2.46,
+            "element": "DARK"
+          }
+        },
+        "soulDropRate": 0.35
+      },
+      {
+        "id": "ENEMY_F006_6",
+        "name": "ペスト・アルケミスト",
+        "floor": 6,
+        "rank": "SUB_BOSS",
+        "skeleton": "SKEL_WOLF",
+        "ai": "AI_04_GUARDIAN",
+        "hp": 2568,
+        "atk": 476,
+        "def": 54,
+        "agi": 58,
+        "maxBreak": 130,
+        "weakPhysical": "SLASH",
+        "resistPhysical": "NONE",
+        "weakElement": "ICE",
+        "element": "DARK",
+        "behaviorNodes": [
+          {
+            "id": "ENEMY_F006_6_NORMAL",
+            "name": "連撃",
+            "weight": 55,
+            "damageMult": 1,
+            "baseDelay": 12,
+            "postDelay": 0,
+            "targetRule": "SNIPE_DELAY",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F006_6_HEAVY",
+            "name": "崩撃",
+            "weight": 30,
+            "damageMult": 2.7,
+            "baseDelay": 14,
+            "postDelay": 28,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 24,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F006_6_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          }
+        ],
+        "phase2Concept": "武装変形",
+        "soul": {
+          "id": "SOUL_ENEMY_F006_6",
+          "monsterId": "ENEMY_F006_6",
+          "name": "ペスト・アルケミストの魂",
+          "floor": 6,
+          "rank": 1,
+          "grade": "ELITE_SOUL",
+          "element": "DARK",
+          "passive": "AGI_AND_POST_DELAY_REDUCTION",
+          "effectMultiplier": 1,
+          "craftCategory": "GALE_IMPRINT",
+          "burst": {
+            "spCost": 40,
+            "damageMult": 2.46,
+            "element": "DARK"
+          }
+        },
+        "soulDropRate": 1
+      },
+      {
+        "id": "ENEMY_F006_7",
+        "name": "双牙の暗殺王・シャドウファング",
+        "floor": 6,
+        "rank": "FLOOR_BOSS",
+        "skeleton": "SKEL_ARMOR",
+        "ai": "AI_04_GUARDIAN",
+        "hp": 5708,
+        "atk": 340,
+        "def": 135,
+        "agi": 30,
+        "maxBreak": 115,
+        "weakPhysical": "PIERCE",
+        "resistPhysical": "SLASH_PIERCE",
+        "weakElement": "FIRE",
+        "element": "DARK",
+        "behaviorNodes": [
+          {
+            "id": "ENEMY_F006_7_NORMAL",
+            "name": "連撃",
+            "weight": 55,
+            "damageMult": 7.65,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F006_7_HEAVY",
+            "name": "崩撃",
+            "weight": 30,
+            "damageMult": 9.18,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 24,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F006_7_ULT",
+            "name": "ファントム・アサシネーション",
+            "weight": 15,
+            "damageMult": 11.475000000000001,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          },
+          {
+            "id": "ENEMY_F006_7_GIMMICK",
+            "name": "致死性神経ガス",
+            "weight": 120,
+            "damageMult": 19.125,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 6,
+            "phase": 1,
+            "sealMilestone": "M02_SUB_BOSS",
+            "ailment": "AIL_06_CURSE",
+            "ailmentChance": 1,
+            "additionalAilments": []
+          }
+        ],
+        "environmentalAura": {
+          "id": "GMK_F006_NERVE_GAS",
+          "name": "致死性神経ガス",
+          "effect": "10c毎HP-6% ＆ 被HP回復量-30%",
+          "sealMilestone": "M02_SUB_BOSS"
+        },
+        "phase2Concept": "影分身展開・毒刃塗油",
+        "soul": {
+          "id": "SOUL_ENEMY_F006_7",
+          "monsterId": "ENEMY_F006_7",
+          "name": "双牙の暗殺王・シャドウファングの魂",
+          "floor": 6,
+          "rank": 1,
+          "grade": "BOSS_UNIQUE_SOUL",
+          "element": "DARK",
+          "passive": "PARRY_BREAK_AND_GUARD",
+          "effectMultiplier": 1,
+          "craftCategory": "SIEGE_IMPRINT",
+          "burst": {
+            "spCost": 40,
+            "damageMult": 2.46,
+            "element": "DARK"
+          }
+        },
+        "soulDropRate": 1
+      }
+    ],
+    "souls": [
+      {
+        "id": "SOUL_ENEMY_F006_0",
+        "monsterId": "ENEMY_F006_0",
+        "name": "石造迷宮・黒鉄荒野魔導巨兵の魂",
+        "floor": 6,
+        "rank": 1,
+        "grade": "COMMON_SOUL",
+        "element": "DARK",
+        "passive": "VIT_AND_DEF_UP",
+        "effectMultiplier": 1,
+        "craftCategory": "SIEGE_IMPRINT",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.46,
+          "element": "DARK"
+        }
+      },
+      {
+        "id": "SOUL_ENEMY_F006_1",
+        "monsterId": "ENEMY_F006_1",
+        "name": "石造迷宮・黒鉄荒野飛竜・怪鳥の魂",
+        "floor": 6,
+        "rank": 1,
+        "grade": "COMMON_SOUL",
+        "element": "DARK",
+        "passive": "EVA_AND_SWITCH_DMG",
+        "effectMultiplier": 1,
+        "craftCategory": "GALE_IMPRINT",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.46,
+          "element": "DARK"
+        }
+      },
+      {
+        "id": "SOUL_ENEMY_F006_2",
+        "monsterId": "ENEMY_F006_2",
+        "name": "石造迷宮・黒鉄荒野魔導巨兵の魂",
+        "floor": 6,
+        "rank": 1,
+        "grade": "COMMON_SOUL",
+        "element": "DARK",
+        "passive": "VIT_AND_DEF_UP",
+        "effectMultiplier": 1,
+        "craftCategory": "SIEGE_IMPRINT",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.46,
+          "element": "DARK"
+        }
+      },
+      {
+        "id": "SOUL_ENEMY_F006_3",
+        "monsterId": "ENEMY_F006_3",
+        "name": "石造迷宮・黒鉄荒野魔狼・疾風獣の魂",
+        "floor": 6,
+        "rank": 1,
+        "grade": "COMMON_SOUL",
+        "element": "DARK",
+        "passive": "AGI_AND_POST_DELAY_REDUCTION",
+        "effectMultiplier": 1,
+        "craftCategory": "GALE_IMPRINT",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.46,
+          "element": "DARK"
+        }
+      },
+      {
+        "id": "SOUL_ENEMY_F006_4",
+        "monsterId": "ENEMY_F006_4",
+        "name": "呪血の飛竜・怪鳥の魂",
+        "floor": 6,
+        "rank": 1,
+        "grade": "ELITE_SOUL",
+        "element": "DARK",
+        "passive": "EVA_AND_SWITCH_DMG",
+        "effectMultiplier": 1,
+        "craftCategory": "GALE_IMPRINT",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.46,
+          "element": "DARK"
+        }
+      },
+      {
+        "id": "SOUL_ENEMY_F006_5",
+        "monsterId": "ENEMY_F006_5",
+        "name": "呪血の骸骨剣士の魂",
+        "floor": 6,
+        "rank": 1,
+        "grade": "ELITE_SOUL",
+        "element": "DARK",
+        "passive": "CRIT_DMG_AND_DEF_IGNORE",
+        "effectMultiplier": 1,
+        "craftCategory": "SIEGE_IMPRINT",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.46,
+          "element": "DARK"
+        }
+      },
+      {
+        "id": "SOUL_ENEMY_F006_6",
+        "monsterId": "ENEMY_F006_6",
+        "name": "ペスト・アルケミストの魂",
+        "floor": 6,
+        "rank": 1,
+        "grade": "ELITE_SOUL",
+        "element": "DARK",
+        "passive": "AGI_AND_POST_DELAY_REDUCTION",
+        "effectMultiplier": 1,
+        "craftCategory": "GALE_IMPRINT",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.46,
+          "element": "DARK"
+        }
+      },
+      {
+        "id": "SOUL_ENEMY_F006_7",
+        "monsterId": "ENEMY_F006_7",
+        "name": "双牙の暗殺王・シャドウファングの魂",
+        "floor": 6,
+        "rank": 1,
+        "grade": "BOSS_UNIQUE_SOUL",
+        "element": "DARK",
+        "passive": "PARRY_BREAK_AND_GUARD",
+        "effectMultiplier": 1,
+        "craftCategory": "SIEGE_IMPRINT",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.46,
+          "element": "DARK"
+        }
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "id": "M01_KEY_OUTPOST",
+      "bit": 0,
+      "spot": "SPOT_03_OUTPOST",
+      "name": "第6層 前線基地「隠密野営地：灰色の灯」の確保",
+      "rewardCol": 924,
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "OUTPOST_DEFENSE",
+        "required": 5
+      },
+      "unlocks": [
+        "UNIQUE_DROP",
+        "BARGAIN_1"
+      ]
+    },
+    {
+      "id": "M02_SUB_BOSS",
+      "bit": 1,
+      "spot": "SPOT_04_SUB_DUNGEON",
+      "name": "第6層 「地下水路の毒薬調合所」の封印核",
+      "rewardCol": 1848,
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "KILL",
+        "targetId": "ENEMY_F006_6",
+        "required": 1
+      },
+      "unlocks": [
+        "BOSS_GIMMICK_SEALED",
+        "LEVEL_CAP_MAX"
+      ]
+    },
+    {
+      "id": "M03_SHRINE_TRIAL",
+      "bit": 2,
+      "spot": "SPOT_05_SHRINE",
+      "name": "第6層 「疾駆の石碑祠」の武技試練",
+      "rewardCol": 1078,
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "WEAK_BREAK_COUNT",
+        "required": 3
+      },
+      "unlocks": []
+    },
+    {
+      "id": "M04_BOUNTY_ELITE_A",
+      "bit": 3,
+      "spot": "SPOT_02_FIELD",
+      "name": "第6層 呪血の飛竜・怪鳥の討伐",
+      "rewardCol": 1232,
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "KILL",
+        "targetId": "ENEMY_F006_4",
+        "required": 3
+      },
+      "unlocks": []
+    },
+    {
+      "id": "M05_BOUNTY_ELITE_B",
+      "bit": 4,
+      "spot": "SPOT_06_LABYRINTH",
+      "name": "第6層 呪血の骸骨剣士の討伐",
+      "rewardCol": 1386,
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "KILL",
+        "targetId": "ENEMY_F006_5",
+        "required": 3
+      },
+      "unlocks": []
+    },
+    {
+      "id": "M06_VIP_RESCUE",
+      "bit": 5,
+      "spot": "ANY_DUNGEON",
+      "name": "第6層 先行調査隊の救援",
+      "rewardCol": 1232,
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "VIP_SURVIVED",
+        "required": 1
+      },
+      "unlocks": []
+    },
+    {
+      "id": "M07_RELIC_LORE",
+      "bit": 6,
+      "spot": "ANY_DUNGEON",
+      "name": "第6層 古代石碑の解読",
+      "rewardCol": 924,
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "MONOLITH",
+        "required": 2
+      },
+      "unlocks": []
+    },
+    {
+      "id": "M08_LABY_MAP_50",
+      "bit": 7,
+      "spot": "SPOT_06_LABYRINTH",
+      "name": "第6層 迷宮中間篝火の確保",
+      "rewardCol": 0,
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "LABYRINTH_MAP",
+        "required": 50
+      },
+      "unlocks": [
+        "MIDPOINT_CAMP",
+        "BARGAIN_2"
+      ]
+    },
+    {
+      "id": "M09_LABY_MAP_80",
+      "bit": 8,
+      "spot": "SPOT_06_LABYRINTH",
+      "name": "第6層 階層主の大扉の発見",
+      "rewardCol": 0,
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "LABYRINTH_MAP_AND_DEPTH_15",
+        "required": 80
+      },
+      "unlocks": [
+        "BOSS_DOOR"
+      ]
+    },
+    {
+      "id": "M10_FLOOR_100",
+      "bit": 9,
+      "spot": "ALL_SPOTS",
+      "name": "第6層 階層全域の完全踏破",
+      "rewardCol": 2464,
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "FLOOR_MAP",
+        "required": 100
+      },
+      "unlocks": [
+        "PITY_ELIGIBLE"
+      ]
+    }
+  ],
+  "economy": {
+    "floor": 6,
+    "stock": [
+      {
+        "id": "SHOP_F6_SWORD_1H_COMMON",
+        "name": "片手直剣・標準",
+        "floor": 6,
+        "weaponType": "SWORD_1H",
+        "rarity": "COMMON",
+        "baseAtk": 174,
+        "plusLevel": 0,
+        "maxPlusLevel": 5,
+        "atk": 174,
+        "weightWT": 3,
+        "price": 770,
+        "affixes": [],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F6_SWORD_1H_MAGIC",
+        "name": "片手直剣・精製",
+        "floor": 6,
+        "weaponType": "SWORD_1H",
+        "rarity": "MAGIC",
+        "baseAtk": 174,
+        "plusLevel": 2,
+        "maxPlusLevel": 5,
+        "atk": 194,
+        "weightWT": 3,
+        "price": 1386,
+        "affixes": [
+          "ATK_UP"
+        ],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F6_RAPIER_COMMON",
+        "name": "細剣・標準",
+        "floor": 6,
+        "weaponType": "RAPIER",
+        "rarity": "COMMON",
+        "baseAtk": 160,
+        "plusLevel": 0,
+        "maxPlusLevel": 5,
+        "atk": 160,
+        "weightWT": 2,
+        "price": 770,
+        "affixes": [],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F6_RAPIER_MAGIC",
+        "name": "細剣・精製",
+        "floor": 6,
+        "weaponType": "RAPIER",
+        "rarity": "MAGIC",
+        "baseAtk": 160,
+        "plusLevel": 2,
+        "maxPlusLevel": 5,
+        "atk": 179,
+        "weightWT": 2,
+        "price": 1386,
+        "affixes": [
+          "POST_DELAY_REDUCTION"
+        ],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F6_AXE_2H_COMMON",
+        "name": "両手斧・標準",
+        "floor": 6,
+        "weaponType": "AXE_2H",
+        "rarity": "COMMON",
+        "baseAtk": 212,
+        "plusLevel": 0,
+        "maxPlusLevel": 5,
+        "atk": 212,
+        "weightWT": 5.5,
+        "price": 770,
+        "affixes": [],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F6_AXE_2H_MAGIC",
+        "name": "両手斧・精製",
+        "floor": 6,
+        "weaponType": "AXE_2H",
+        "rarity": "MAGIC",
+        "baseAtk": 212,
+        "plusLevel": 2,
+        "maxPlusLevel": 5,
+        "atk": 237,
+        "weightWT": 5.5,
+        "price": 1386,
+        "affixes": [
+          "ATK_UP"
+        ],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F6_SCYTHE_COMMON",
+        "name": "大鎌・標準",
+        "floor": 6,
+        "weaponType": "SCYTHE",
+        "rarity": "COMMON",
+        "baseAtk": 194,
+        "plusLevel": 0,
+        "maxPlusLevel": 5,
+        "atk": 194,
+        "weightWT": 4.5,
+        "price": 770,
+        "affixes": [],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F6_SCYTHE_MAGIC",
+        "name": "大鎌・精製",
+        "floor": 6,
+        "weaponType": "SCYTHE",
+        "rarity": "MAGIC",
+        "baseAtk": 194,
+        "plusLevel": 2,
+        "maxPlusLevel": 5,
+        "atk": 217,
+        "weightWT": 4.5,
+        "price": 1386,
+        "affixes": [
+          "CRIT_UP"
+        ],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F6_KATANA_COMMON",
+        "name": "刀・標準",
+        "floor": 6,
+        "weaponType": "KATANA",
+        "rarity": "COMMON",
+        "baseAtk": 187,
+        "plusLevel": 0,
+        "maxPlusLevel": 5,
+        "atk": 187,
+        "weightWT": 3.5,
+        "price": 770,
+        "affixes": [],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F6_KATANA_MAGIC",
+        "name": "刀・精製",
+        "floor": 6,
+        "weaponType": "KATANA",
+        "rarity": "MAGIC",
+        "baseAtk": 187,
+        "plusLevel": 2,
+        "maxPlusLevel": 5,
+        "atk": 209,
+        "weightWT": 3.5,
+        "price": 1386,
+        "affixes": [
+          "CRIT_UP"
+        ],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F6_DAGGER_COMMON",
+        "name": "短剣・標準",
+        "floor": 6,
+        "weaponType": "DAGGER",
+        "rarity": "COMMON",
+        "baseAtk": 147,
+        "plusLevel": 0,
+        "maxPlusLevel": 5,
+        "atk": 147,
+        "weightWT": 1.5,
+        "price": 770,
+        "affixes": [],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F6_DAGGER_MAGIC",
+        "name": "短剣・精製",
+        "floor": 6,
+        "weaponType": "DAGGER",
+        "rarity": "MAGIC",
+        "baseAtk": 147,
+        "plusLevel": 2,
+        "maxPlusLevel": 5,
+        "atk": 164,
+        "weightWT": 1.5,
+        "price": 1386,
+        "affixes": [
+          "ATK_UP"
+        ],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F6_MACE_2H_COMMON",
+        "name": "両手大槌・標準",
+        "floor": 6,
+        "weaponType": "MACE_2H",
+        "rarity": "COMMON",
+        "baseAtk": 217,
+        "plusLevel": 0,
+        "maxPlusLevel": 5,
+        "atk": 217,
+        "weightWT": 6,
+        "price": 770,
+        "affixes": [],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F6_MACE_2H_MAGIC",
+        "name": "両手大槌・精製",
+        "floor": 6,
+        "weaponType": "MACE_2H",
+        "rarity": "MAGIC",
+        "baseAtk": 217,
+        "plusLevel": 2,
+        "maxPlusLevel": 5,
+        "atk": 243,
+        "weightWT": 6,
+        "price": 1386,
+        "affixes": [
+          "ATK_UP"
+        ],
+        "sockets": [
+          null
+        ]
+      }
+    ],
+    "recipes": [
+      {
+        "id": "GALE_IMPRINT_F6_ENEMY_F006_4",
+        "soulId": "SOUL_ENEMY_F006_4",
+        "soulCount": 1,
+        "oreType": "MID_ORE",
+        "oreCount": 5,
+        "col": 1232,
+        "imprintAffix": "GALE_IMPRINT",
+        "name": "疾風の刻印",
+        "effects": [
+          0.08,
+          0.04
+        ]
+      },
+      {
+        "id": "SIEGE_IMPRINT_F6_ENEMY_F006_5",
+        "soulId": "SOUL_ENEMY_F006_5",
+        "soulCount": 1,
+        "oreType": "MID_ORE",
+        "oreCount": 5,
+        "col": 1232,
+        "imprintAffix": "SIEGE_IMPRINT",
+        "name": "破城の刻印",
+        "effects": [
+          0.12,
+          0.1
+        ]
+      },
+      {
+        "id": "GALE_IMPRINT_F6_ENEMY_F006_6",
+        "soulId": "SOUL_ENEMY_F006_6",
+        "soulCount": 1,
+        "oreType": "MID_ORE",
+        "oreCount": 5,
+        "col": 1232,
+        "imprintAffix": "GALE_IMPRINT",
+        "name": "疾風の刻印",
+        "effects": [
+          0.08,
+          0.04
+        ]
+      }
+    ]
+  },
+  "uniqueWeapon": {
+    "uniqueItemId": "UNQ_F006_DAGGER",
+    "floorNumber": 6,
+    "displayName": "《黒鉄の双影刃・ナイトストーカー》",
+    "weaponType": "DAGGER",
+    "physicalAttribute": "PIERCE",
+    "elementAttribute": "DARK",
+    "baseAtk": 214,
+    "maxPlus10Atk": 342,
+    "maxPlusLevel": 10,
+    "weightWT": 1.5,
+    "socketCount": 3,
+    "passiveArchetype": "GALE_CHAIN",
+    "bladeGeometry": {
+      "scale": 1.2,
+      "edge": "STRAIGHT",
+      "vein": "RUNE",
+      "paletteTier": 1
+    },
+    "palette": [
+      "#1C222D",
+      "#00F0FF",
+      "#04060B",
+      "#080C14",
+      "#111827",
+      "#1E293B",
+      "#334155",
+      "#475569",
+      "#64748B",
+      "#94A3B8",
+      "#CBD5E1",
+      "#E2E8F0",
+      "#FFFFFF",
+      "#C9A66B",
+      "#9F3445",
+      "#397F70"
+    ],
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path d=\"M30 44L28 12L32 3L36 12L34 44Z\" fill=\"#1C222D\" stroke=\"#00F0FF\"/><path d=\"M23 45H41M32 46V59\" stroke=\"#00F0FF\" stroke-width=\"3\"/></svg>"
+  },
+  "narrative": {
+    "floor": 6,
+    "anchors": {
+      "ANC_01_ARRIVAL": "石橋の先に青い放電が走り、街の屋根から垂らされた鎖が乾いた音を立てる。 {player_name}は{player_weapon}を確かめる。{ally_dps}、{ally_tank}、{ally_heal}もそれぞれの荷を背負い直した。ここが第{floor}層、{tier_theme}だ。",
+      "ANC_02_OUTPOST_CRISIS": "避雷塔が沈黙してから、伝令は橋を渡れずにいる。薬も包帯も対岸に残った。 {ally_tank}「ここは俺が支える。{player_name}、{sub_dungeon_name}へ進む道を一緒に探そう」",
+      "ANC_03_GIMMICK_SEAL": "絶縁核が定位置へ収まり、空間を切り裂いていた雷が塔の先端へ吸い込まれる。 {ally_heal}「{gimmick_name}の気配が消えました。準備を整えてから、{boss_name}へ向かいましょう」",
+      "ANC_04_BOSS_ENCOUNTER": "{boss_name}が大扉の奥で待ち受ける。{ally_dps}「予兆は私も見る。大技のあとはスイッチで繋ごう」",
+      "ANC_05_AFTERMATH_LORE": "伝令は最初に薬箱を運んだ。橋の両端で待つ者たちが、足音の数を確かめ合う。 {player_name}は{ally_tank}と拳を合わせ、{ally_dps}の呼吸が戻るのを待った。{ally_heal}も座り込み、次に進む時刻をみんなで決める。"
+    },
+    "bossEncounter": {
+      "sealed": "{gimmick_name}はもう流れ込まない。{boss_name}が失われた力の源へ目を向けた隙に、{player_name}たちは陣形を取る。",
+      "unsealed": "{gimmick_name}が視界を奪う。{ally_tank}「まだ源が動いている。退く判断も任せるが、戦うなら一人で受けるな」",
+      "phase2": "石像の輪郭が砕け、鎚の周囲を稲妻の輪が回り始める。 {ally_dps}「来るよ、{player_name}！ 受け流すなら今、繋ぐなら私たちが合わせる！」"
+    },
+    "rumors": [
+      "第{floor}層の街から届いた報告だ。避雷塔が沈黙してから、伝令は橋を渡れずにいる。薬も包帯も対岸に残った。 {sub_dungeon_name}を調べれば、{gimmick_name}を止める手掛かりがある。",
+      "{tier_low_ore}は普段の探索で集めよう。{tier_high_ore}が必要になったら、中ボスか封印密室を狙うといい。",
+      "{player_weapon_type}を鍛えるのもいいが、{ally_dps_weapon}や{ally_tank_weapon}を使う仲間の判断も聞いてみよう。{unique_weapon}を探すなら、前線の確保と依頼を忘れずに。"
+    ],
+    "gazette": {
+      "headline": "黒鉄新聞 第6層攻略号外：双牙の暗殺王・シャドウファング討伐",
+      "body": "伝令は最初に薬箱を運んだ。橋の両端で待つ者たちが、足音の数を確かめ合う。 {player_name}、{ally_dps}、{ally_tank}、{ally_heal}の共同報告として、迷宮の変化と補給路の安全が記録された。"
+    },
+    "monoliths": [
+      "石碑の星図には、地下で観測できないはずの方角が記されている。"
+    ],
+    "allyDialogue": {
+      "DPS": "{ally_dps}「{ally_dps_weapon}は自分で仕上げてきた。次の連携も相談しよう」",
+      "TANK": "{ally_tank}「{ally_tank_weapon}の具合はいい。{gimmick_name}を封じる順番を考えよう」",
+      "HEAL": "{ally_heal}「薬は各自で補充しておきました。出発前に一度、全員の顔を見ておきたいです」"
+    }
+  }
+}

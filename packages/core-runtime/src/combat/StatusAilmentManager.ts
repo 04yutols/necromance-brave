@@ -1,0 +1,43 @@
+import { SeededPRNG } from '@necromance/cardinal-engine';
+import { AilmentType, CombatActor } from './types.js';
+const durations: Record<AilmentType, number> = { AIL_01_POISON: 3, AIL_02_BURN: 30, AIL_03_BLEED: 35, AIL_04_PARALYSIS: 25, AIL_05_FREEZE: 20, AIL_06_CURSE: 35 };
+export class StatusAilmentManager {
+  constructor(private readonly rng: SeededPRNG) {}
+  public tryInflictAilment(attacker: CombatActor, target: CombatActor, type: AilmentType, baseChance: number, guaranteed = false): boolean {
+    const resist = target.resistance[type]?.bonus ?? 0;
+    const chance = Math.max(0.05, Math.min(0.95, baseChance * (1 + attacker.stats.DEX * 0.002) - resist));
+    if (!guaranteed && this.rng.nextFloat() >= chance) return false;
+    const max = type === 'AIL_03_BLEED' ? 5 : type === 'AIL_01_POISON' || type === 'AIL_02_BURN' ? 3 : 1;
+    const stacks = Math.min(max, (target.ailments[type]?.stacks ?? 0) + 1);
+    const remaining = Math.max(1, Math.floor(durations[type] * (1 - Math.min(0.4, target.stats.VIT * 0.0005))));
+    target.ailments[type] = { stacks, remaining, sourceAtk: attacker.atk, tickProgress: 0 };
+    if (target.role === 'ENEMY' && (target as unknown as { definition: { rank: string } }).definition.rank !== 'NORMAL') target.resistance[type] = { bonus: Math.min(0.75, resist + 0.25), remaining: 60 };
+    if (type === 'AIL_05_FREEZE') { target.waitCount += 10; target.activePostDelay = Math.max(target.activePostDelay, 10); }
+    if (type === 'AIL_03_BLEED' && stacks === 5) { this.damage(target, Math.floor(attacker.atk * 2.5)); delete target.ailments[type]; }
+    return true;
+  }
+  public damage(target: CombatActor, amount: number): void { const actual = Math.min(target.hp, Math.max(0, Math.floor(amount))); target.hp -= actual; target.damageTaken += actual; }
+  public elapse(target: CombatActor, counts: number): void {
+    for (const [key, ailment] of Object.entries(target.ailments)) {
+      if (!ailment || key === 'AIL_01_POISON') continue;
+      const elapsed = Math.min(ailment.remaining, counts);
+      if (key === 'AIL_02_BURN') {
+        ailment.tickProgress += elapsed;
+        while (ailment.tickProgress >= 10) { this.damage(target, Math.floor(ailment.sourceAtk * 0.35 * ailment.stacks)); ailment.tickProgress -= 10; }
+      }
+      ailment.remaining -= counts;
+      if (ailment.remaining <= 0) delete target.ailments[key as AilmentType];
+    }
+    for (const [key, resist] of Object.entries(target.resistance)) if (resist) { resist.remaining -= counts; if (resist.remaining <= 0) delete target.resistance[key as AilmentType]; }
+  }
+  public onTurnStart(target: CombatActor): void {
+    const poison = target.ailments.AIL_01_POISON;
+    if (poison) { this.damage(target, Math.floor(target.maxHp * (target.role === 'ENEMY' && (target as unknown as { definition: { rank: string } }).definition.rank !== 'NORMAL' ? 0.015 : 0.04) * poison.stacks)); if (--poison.remaining <= 0) delete target.ailments.AIL_01_POISON; }
+  }
+  public onAttack(target: CombatActor): void { const bleed = target.ailments.AIL_03_BLEED; if (bleed) this.damage(target, Math.floor(target.maxHp * 0.025 * bleed.stacks)); }
+  public shatter(target: CombatActor, physical: string, element: string): { damageMultiplier: number; extraBreak: number } {
+    if (target.ailments.AIL_05_FREEZE && (physical === 'STRIKE' || element === 'FIRE')) { delete target.ailments.AIL_05_FREEZE; return { damageMultiplier: 1.5, extraBreak: 40 }; }
+    return { damageMultiplier: 1, extraBreak: 0 };
+  }
+  public static healingMultiplier(target: CombatActor): number { return (target.ailments.AIL_01_POISON ? 0.85 : 1) * (target.ailments.AIL_06_CURSE ? 0.5 : 1); }
+}

@@ -1,0 +1,51 @@
+import { CombatActor, deriveStats } from './types.js';
+import { GlobalEventBus } from '../events/GlobalEventBus.js';
+export class CTBTimelineEngine {
+  public count = 0;
+  constructor(public readonly actors: CombatActor[], private readonly events = new GlobalEventBus()) {}
+  public static weightMultiplier(actor: CombatActor): number {
+    const ratio = actor.totalWT / (10 + actor.stats.STR * 0.05);
+    return ratio < 0.5 ? 0.9 : ratio < 0.85 ? 1 : 1.15;
+  }
+  public static actionWait(actor: CombatActor, baseDelay: number, postDelay: number, options: { affixDelayRed?: number; flatPostRed?: number; uniqueWaitRed?: number; combo?: boolean } = {}) {
+    const speed = deriveStats(actor.level, actor.stats).speedFactor * this.weightMultiplier(actor);
+    const paralysis = actor.ailments.AIL_04_PARALYSIS ? 1.35 : 1;
+    const post = Math.max(0, Math.floor(postDelay * speed * (1 - (options.affixDelayRed ?? 0)) * (options.combo ? 0.85 : 1) * paralysis) - (options.flatPostRed ?? 0));
+    return { postDelay: post, waitCount: Math.max(1, Math.floor(baseDelay * speed * (1 - (options.uniqueWaitRed ?? 0)) * (options.combo ? 0.8 : 1)) + post) };
+  }
+  public schedule(actor: CombatActor, baseDelay: number, postDelay: number, combo = false): void {
+    const delay = CTBTimelineEngine.actionWait(actor, baseDelay, postDelay, { combo });
+    actor.waitCount = delay.waitCount; actor.activePostDelay = delay.postDelay;
+  }
+  public advance(onElapsed: (counts: number) => void = () => {}): CombatActor | undefined {
+    const living = this.actors.filter(a => a.hp > 0);
+    if (!living.length) return undefined;
+    const delta = Math.min(...living.map(a => a.waitCount));
+    if (delta < 0 || !Number.isFinite(delta)) throw new Error('Invalid CTB wait');
+    this.elapse(delta, onElapsed);
+    const actor = living.find(a => a.hp > 0 && a.waitCount === 0);
+    if (actor) this.events.emit('ON_ACTOR_TURN_START', { actorId: actor.id, count: this.count });
+    return actor;
+  }
+  public elapse(delta: number, onElapsed: (counts: number) => void = () => {}): void {
+    const living = this.actors.filter(a => a.hp > 0);
+    if (!Number.isInteger(delta) || delta < 0 || living.some(a => a.waitCount < delta)) throw new RangeError('Cannot advance past a ready actor');
+    this.count += delta;
+    for (const actor of this.actors) {
+      actor.waitCount = Math.max(0, actor.waitCount - delta);
+      for (const key of ['activePostDelay', 'parryRemaining', 'provokeRemaining', 'guardRemaining'] as const) actor[key] = Math.max(0, actor[key] - delta);
+      for (const buff of actor.buffs) buff.remaining -= delta;
+      actor.buffs = actor.buffs.filter(b => b.remaining > 0);
+    }
+    onElapsed(delta);
+  }
+  public beginParry(actor: CombatActor, enemyWait: number): boolean {
+    if (actor.hp <= 0 || actor.sp < 10 || enemyWait > 5 || enemyWait < 0) return false;
+    actor.sp -= 10; this.schedule(actor, 8, 5); actor.parryRemaining = 6; return true;
+  }
+  public resolveParry(actor: CombatActor, enemyId: string): boolean {
+    if (actor.parryRemaining <= 0) return false;
+    actor.sp = Math.min(actor.maxSp, actor.sp + 35); actor.activePostDelay = 0; actor.waitCount = 0; actor.parryRemaining = 0;
+    this.events.emit('ON_PARRY_SUCCESS', { actorId: actor.id, enemyId }); return true;
+  }
+}

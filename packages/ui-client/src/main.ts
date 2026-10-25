@@ -1,0 +1,146 @@
+import './style.css';
+import { CardinalFloorScaler, CardinalTownEconomyGenerator, CardinalQuestAndTrialGenerator, HybridCardinalTextProvider, TIER1_STORIES, SeededPRNG, SyllableNameGenerator, SPOTS, skills } from '@necromance/cardinal-engine';
+import { createGameSave, GameRuntime, GameSaveStore, IndexedDbSaveAdapter, MemorySaveAdapter, BlacksmithAndSoulLabEngine as Forge, STANCES, type GameSave, type TacticsStance, type AllyAction } from '@necromance/core-runtime';
+import { ProceduralWeaponAndPaperDollRenderer as Art } from './renderer/ProceduralWeaponAndPaperDollRenderer.js';
+
+export function bootstrapClient() {
+  const prng = new SeededPRNG(SeededPRNG.computeDeterministicSeed(1001, 1, 0));
+  return { playerName: SyllableNameGenerator.generateCharacterName(prng), snapshot: CardinalFloorScaler.computeFloorSnapshot(1) };
+}
+const esc = (v: unknown) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+const button = (label: string, action: string, value = '', disabled = false, cls = '') => `<button class="${cls}" data-action="${action}" data-value="${esc(value)}" ${disabled ? 'disabled' : ''}>${esc(label)}</button>`;
+const meter = (current: number, max: number, kind = '') => `<div class="progress-track ${kind}"><span style="width:${Math.max(0, Math.min(100, current / Math.max(1, max) * 100))}%"></span></div>`;
+const paths = { town: 'M3 10L12 3L21 10V21H3ZM9 21V13H15V21', map: 'M3 5L9 3L15 6L21 3V19L15 22L9 19L3 21ZM9 3V19M15 6V22', explore: 'M12 2L17 10L12 22L7 10ZM4 10H20', lab: 'M8 3H16M10 3V10L4 20Q4 22 7 22H17Q20 22 20 20L14 10V3M7 16H17', journal: 'M5 3H20V22H5Q2 22 2 19V6Q2 3 5 3ZM5 3V22M9 8H16M9 12H16' };
+const icon = (key: keyof typeof paths) => `<svg class="nav-icon" viewBox="0 0 24 25" aria-hidden="true"><path d="${paths[key]}"/></svg>`;
+const provider = new HybridCardinalTextProvider(); TIER1_STORIES.forEach(pack => provider.register(pack));
+const nameRng = new SeededPRNG(crypto.getRandomValues(new Uint32Array(1))[0]);
+const stage = document.querySelector<HTMLElement>('#zone-stage')!, consoleZone = document.querySelector<HTMLElement>('#zone-console')!;
+const store = new GameSaveStore(globalThis.indexedDB ? new IndexedDbSaveAdapter(indexedDB) : new MemorySaveAdapter());
+let game: GameRuntime | undefined, draft: GameSave | undefined, screen = 'registration', townTab = 'hub', message = '', toastTimer: ReturnType<typeof setTimeout> | undefined, busy = false;
+let suggestedName = bootstrapClient().playerName;
+const stanceLabels = ['突撃集中', 'ヘイト分散', '防御・回復', 'スイッチ積極'];
+const nodeLabels = ['通常巡回域', '精鋭魔獣の縄張り', '封印された宝箱', '結晶無効化密室', '安全な野営地', '調査隊の救難信号', '背教者の伏兵', '刻印石碑'];
+function hero(label: string, type: Parameters<typeof Art.paperDoll>[0] = 'SWORD_1H') { return `<div class="hero"><span class="hero-label">${esc(label)}</span>${Art.paperDoll(type, game?.floor ?? 1)}<span class="hero-caption">THE CARDINAL ARCHIVE</span></div>`; }
+function notice(text: string) { message = text; }
+function showToast(text: string) {
+  stage.querySelector('.toast')?.remove(); if (toastTimer) clearTimeout(toastTimer);
+  const toast = document.createElement('div'); toast.className = 'toast'; toast.setAttribute('role', 'status'); toast.textContent = text; stage.prepend(toast);
+  toastTimer = setTimeout(() => toast.remove(), 3000);
+}
+function navigation() {
+  const items = [['town', '主街'], ['map', '地図'], ['explore', '探索'], ['lab', 'ソウル'], ['journal', '手帳']] as const;
+  consoleZone.innerHTML = items.map(([id, label]) => `<button data-action="navigate" data-value="${id}" ${game ? '' : 'disabled'} class="${screen === id ? 'active' : ''}">${icon(id)}<span>${label}</span></button>`).join('');
+}
+function registration() {
+  return `${hero('ADVENTURER REGISTRATION')}<div class="content"><div class="eyebrow">NECROMANCE BRAVE / CHAPTER I</div><h1 class="title">冥府へ、名を刻め。</h1><p class="subtitle">黒鉄の街から、まだ見ぬ天蓋へ。<br>あなただけの武器と、三人の相棒と。</p><div class="divider"></div><label class="dim" for="player-name">冒険者名</label><input id="player-name" maxlength="12" value="${esc(suggestedName)}" aria-describedby="name-hint"/><p id="name-hint" class="dim">候補を選ぶか、4〜6文字で名前を入力してください。</p><div class="stack">${button('名前を再生成', 'reroll-player', '', false, 'subtle')}${button('この名前で登録する', 'register', '', false, 'primary')}</div><p class="prose error" role="status">${esc(message)}</p></div>`;
+}
+function scout() {
+  return `${hero('THE TAVERN / PARTY FORMATION')}<div class="content"><div class="eyebrow">YOUR COMPANIONS</div><h1 class="title">道を拓く、四人。</h1><p class="subtitle">互いの得物と財布は、それぞれのもの。<br>指揮を交わし、肩を並べて進もう。</p>${draft!.inventory.allies.map((a, i) => `<div class="panel ally">${Art.paperDoll(a.equippedWeapon.weaponType, 1, a.actor.role)}<div><div class="role">${a.actor.role}</div><div class="ally-name">${esc(a.actor.name)}</div><p class="dim">${esc(a.equippedWeapon.name)}</p></div>${button('別の冒険者', 'reroll-ally', String(i))}</div>`).join('')}${button('この三人と出発する', 'confirm-party', '', false, 'full primary')}</div>`;
+}
+function mapScreen() {
+  const g = game!, names = Object.values(g.ecosystem.context.spots);
+  const order = [5, 3, 4, 2, 1, 0];
+  return `<div class="content"><div class="eyebrow">FLOOR ${g.floor.toString().padStart(3, '0')} / WORLD MAP</div><h1 class="title">${esc(g.ecosystem.context.theme)}</h1><div class="row"><span class="dim">開拓率</span><span class="gold stat-value">${g.state.exploreProgressPct}%</span></div>${meter(g.state.exploreProgressPct, 100)}<div class="divider"></div>${order.map((i, n) => `<button class="map-node ${g.progression.unlocked(SPOTS[i]) ? '' : 'locked'}" data-action="spot" data-value="${i}" ${g.progression.unlocked(SPOTS[i]) && g.atTown && !g.combat ? '' : 'disabled'}><span class="dot"></span><span class="node-title">${esc(g.progression.unlocked(SPOTS[i]) ? names[i] : '未踏の霧')}<small>${['安全拠点', '通常巡回 / 深度8', '前線防衛 / 深度5', 'ギミック封印 / 深度10', '武技試練 / 深度5', '階層主への道 / 深度15'][i]}</small></span><span class="dim">${g.state.spotExplorePct[i]}%</span></button>${n < order.length - 1 ? '<div class="map-path"></div>' : ''}`).join('')}<div class="two-col" style="margin-top:14px">${button('中間篝火へ', 'shortcut', '8', !(g.state.milestoneFlags & 128) || !g.atTown)}${button(g.state.bossRoomState === 2 ? '守護者討伐済' : '階層主の大扉', 'boss', '', !(g.state.milestoneFlags & 256) || g.state.bossRoomState === 2 || !!g.combat)}</div>${g.state.bossRoomState === 2 && g.floor < 100 ? button(`第${g.floor + 1}層へ`, 'next-floor', '', false, 'full primary') : ''}</div>`;
+}
+function exploration() {
+  const g = game!;
+  if (g.atTown) return `<div class="content"><div class="eyebrow">EXPEDITION</div><h1 class="title">出発の準備</h1><p class="subtitle">地図で開拓先を選び、探索へ出発しよう。</p>${button('ワールドマップを開く', 'navigate', 'map', false, 'full primary')}</div>`;
+  const cards = g.routeCards();
+  return `<div class="content"><div class="eyebrow">EXPEDITION / DEPTH ${g.save.run.currentDepth}</div><h1 class="title">分かれ道の先へ</h1><p class="subtitle">一つの道を選んで進む。索敵できた危険は、<br>カードに記された手掛かりから判断しよう。</p><div class="row"><span class="tag">${g.save.run.isAntiCrystalLocked ? '帰還結晶 封鎖中' : '帰還結晶 使用可能'}</span><span class="dim">${g.save.run.collectedCol} Col 携帯</span></div><div class="divider"></div><div class="stack">${cards.map(({ node, revealed }, i) => `<button class="route-card" data-action="node" data-value="${node.lane}"><span class="route-num">0${i + 1}</span><span><h3>${esc(revealed ? nodeLabels[Number(node.type.slice(5, 7)) - 1] : ['正面回廊', '脇道の小部屋', '奥へ続く通路'][i])}</h3><p>${revealed ? '索敵看破済 / ' + nodeLabels[Number(node.type.slice(5, 7)) - 1] : '危険度 不明 / 進むと正体が明らかになる'}<br>開拓 +${node.progress}%${node.terminal ? ' / 最奥' : ''}</p></span></button>`).join('')}</div>${cards.length ? '' : '<div class="panel"><h3>このルートの最奥へ到達</h3><p>集めた資源を持ち帰り、次の道へ進もう。</p></div>'}<div class="divider"></div>${button('街へ帰還する', 'return', '', g.save.run.isAntiCrystalLocked, 'full')}${g.save.run.activeSpotId === SPOTS[5] && (g.state.milestoneFlags & 256) ? button('階層主へ挑む', 'boss', '', g.state.bossRoomState === 2, 'full primary') : ''}<div class="panel"><h3>パーティの状態</h3>${g.party.map(a => `<div class="row"><span class="dim">${esc(a.name)}</span><span class="dim">HP ${a.hp}/${a.maxHp}</span></div>${meter(a.hp, a.maxHp, 'hp')}`).join('')}</div></div>`;
+}
+function combatScreen() {
+  const g = game!, c = g.combat!, e = c.enemy, p = g.save.inventory.player;
+  const available = skillsForPlayer();
+  const canParry = c.canPlayerParry;
+  const playerReady = c.nextActor()?.role === 'PLAYER';
+  const outgoing = c.party.find(a => c.formation.isFront(a) && a.activePostDelay > 0);
+  const canSwitch = !!outgoing && c.formation.switchCooldown === 0 && !!c.formation.responder(outgoing, e);
+  return `<div class="combat-top"><div class="row"><span class="eyebrow">CTB / COUNT ${c.timeline.count}</span><span class="tag">${e.phase2 ? 'PHASE 2' : 'PHASE 1'}</span></div><h1 class="title" style="font-size:18px">${esc(e.name)}</h1><div class="row"><span class="dim">HP</span><span class="dim">${e.hp} / ${e.maxHp}</span></div>${meter(e.hp, e.maxHp, 'hp')}<div class="dim" style="margin-top:6px">${e.breakRemaining > 0 ? 'BREAK ' + e.breakRemaining + 'c' : e.breakRecoveryRemaining > 0 ? 'BREAK耐性 ' + e.breakRecoveryRemaining + 'c' : '体幹 ' + Math.floor(e.breakGauge) + ' / ' + e.maxBreak}</div>${meter(e.breakGauge, e.maxBreak, 'break')}</div><div class="enemy-stage"><svg viewBox="0 0 120 120" class="enemy-silhouette" aria-hidden="true"><path d="M34 34L24 13L48 27L60 20L74 27L97 13L84 39L91 58L105 85L85 81L79 109H66L60 81L54 109H40L36 77L16 84L31 54Z"/><path d="M42 45L53 48M69 48L80 45M49 62L61 69L74 62M38 76H83" stroke="#ce9a6c"/></svg><span class="threat">${e.charging ? esc(e.charging.name) + ' / あと ' + e.waitCount + ' COUNT' : e.breakRemaining > 0 ? '体幹崩壊 / 与ダメージ2倍' : '敵の予兆と硬直を見極める'}</span></div><div class="content" style="padding-top:0"><div class="timeline">${[...g.party, e].filter(a => a.hp > 0).sort((a, b) => a.waitCount - b.waitCount).map(a => `<span>${esc(a.role === 'ENEMY' ? 'ENEMY' : a.role)} ${a.waitCount}c</span>`).join('')}</div><select id="stance-select" aria-label="全体作戦">${STANCES.map((s, i) => `<option value="${s}" ${c.formation.stance === s ? 'selected' : ''}>${stanceLabels[i]}</option>`).join('')}</select>${c.rules ? `<div class="tabs" style="margin-top:8px">${button('本体', 'target', 'BODY', false, c.targetId === 'BODY' ? 'active' : '')}${c.rules.state.targets.filter(t => t.hp > 0).map(t => button(`${t.name} ${t.hp}`, 'target', t.id, false, c.targetId === t.id ? 'active' : '')).join('')}${c.rules.state.vip ? `<span class="dim">護衛 HP ${c.rules.state.vip.hp}/${c.rules.state.vip.maxHp}</span>` : ''}</div>` : ''}<div class="party-grid">${c.formation.slots.map(id => g.party.find(a => a.id === id)!).map(a => `<div class="actor-card ${c.formation.isFront(a) ? 'front' : ''} ${a.hp <= 0 ? 'downed' : ''}"><div class="row"><span class="role">${a.role}</span><span class="dim">${c.formation.isFront(a) ? '前衛' : '後衛'} ${a.activePostDelay > 0 ? '硬直' + a.activePostDelay + 'c' : ''}</span></div><div class="ally-name">${esc(a.name)}</div><span class="dim">HP ${a.hp} / ${a.maxHp} ・ SP ${a.sp}</span>${meter(a.hp, a.maxHp, 'hp')}${meter(a.sp, a.maxSp, 'sp')}</div>`).join('')}</div><div class="battle-actions">${button('通常連斬 +15', 'act', 'NORMAL', !playerReady)}${button('軽剣技', 'act', 'LIGHT', !playerReady || p.sp < 20)}${button('中剣技', 'act', 'MID', !playerReady || p.sp < 35 || !available.some(s => s.tier === 2))}${button('重剣技', 'act', 'HEAVY', !playerReady || p.sp < 55 || !available.some(s => s.tier === 3))}${button('受け流し', 'act', 'PARRY', !canParry, canParry ? 'pulse' : '')}${button(c.formation.chain ? 'チェイン継続' : 'スイッチ', 'switch', '', !canSwitch, canSwitch ? 'pulse' : '')}${button('回復薬', 'potion', '', !playerReady || p.potions.hp <= 0)}${button('ソウル解放', 'act', 'SOUL', !playerReady || !p.soulBurst || p.sp < 40)}${canParry && !playerReady ? button('構えず進む', 'wait') : ''}</div><div class="combat-log" role="log">${c.log.slice(-5).map(line => `<div>${esc(line)}</div>`).join('')}</div></div>`;
+}
+function skillsForPlayer() { const p = game!.save.inventory.player; return skills.weaponArchetypes.find(w => w.weaponType === p.weaponType)!.skills.filter(s => s.unlockProf <= p.proficiency); }
+function townScreen() {
+  const g = game!, save = g.save, w = save.inventory.playerEquippedWeapon, wallet = save.inventory.playerWallet;
+  const tabs = [['hub', '広場'], ['forge', '鍛冶'], ['shop', '武具店'], ['broker', '情報屋']];
+  let body = '';
+  if (townTab === 'hub') body = `<div class="panel"><h3>${esc(save.profile.playerName)} / Lv.${save.profile.playerLevel}</h3><p>${esc(w.name)} +${w.plusLevel} / ATK ${w.atk}</p><span class="dim">未割振ポイント ${save.profile.unallocatedStatPoints}</span><div class="stat-grid">${(['STR', 'VIT', 'AGI', 'DEX'] as const).map(s => button(`${s} ${save.inventory.player.stats[s]} +`, 'stat', s, save.profile.unallocatedStatPoints <= 0)).join('')}</div></div>${save.inventory.allies.map(a => `<div class="panel ally">${Art.paperDoll(a.equippedWeapon.weaponType, g.floor, a.actor.role)}<div><span class="role">${a.actor.role}</span><div class="ally-name">${esc(a.actor.name)}</div><p class="dim">${esc(a.equippedWeapon.name)} +${a.equippedWeapon.plusLevel}</p></div><span class="dim">Lv.${a.actor.level}</span></div>`).join('')}${button('地図から探索へ', 'navigate', 'map', false, 'full primary')}`;
+  if (townTab === 'forge') {
+    const cost = w.plusLevel < w.maxPlusLevel ? Forge.getUpgradeRequirement(w.floor, w.plusLevel) : undefined;
+    body = `<div class="panel"><div class="weapon-row">${Art.weapon(w.weaponType, w.floor, 45)}<div><h3>${esc(w.name)} +${w.plusLevel}</h3><p>ATK ${w.atk} / 強化上限 +${w.maxPlusLevel}</p></div></div>${cost ? `<p>${esc(cost.oreType)} ×${cost.oreCount} / ${cost.col} Col<br>成功率 ${Math.round(cost.probability * 100)}%</p>${button('武器を強化する', 'upgrade', '', wallet.col < cost.col || wallet[cost.oreType] < cost.oreCount, 'full primary')}` : '<p>この武器は強化上限です。</p>'}</div><div class="two-col">${button('低級5 → 中級1', 'refine', 'midOre', wallet.lowOre < 5)}${button('中級5 → 上級1', 'refine', 'highOre', wallet.midOre < 5)}</div><div class="divider"></div><h3 class="dim">所持武器</h3>${save.inventory.playerWeaponArsenal.map(item => `<div class="panel weapon-row">${Art.weapon(item.weaponType, item.floor, 42)}<div><span class="dim">${esc(item.name)} +${item.plusLevel}<br>ATK ${item.atk} / ${item.rarity}</span></div>${button('装備', 'equip', item.id)}</div>`).join('')}`;
+  }
+  if (townTab === 'shop') body = CardinalTownEconomyGenerator.generateTownMarketAndRecipes(g.floor, g.state.milestoneFlags, save.profile.masterSeed).stock.map(item => `<div class="panel weapon-row">${Art.weapon(item.weaponType, item.floor, 42)}<div><span class="dim">${esc(item.name)} +${item.plusLevel}</span><p class="dim">ATK ${item.atk} / ${item.price} Col</p></div>${button('購入', 'buy', item.id, wallet.col < item.price)}</div>`).join('');
+  if (townTab === 'shop') body += `<div class="divider"></div><h3 class="dim">階層ソウル共鳴クラフト</h3>${CardinalTownEconomyGenerator.generateTownMarketAndRecipes(g.floor, g.state.milestoneFlags, save.profile.masterSeed).recipes.map((r, i) => `<div class="panel"><h3>${esc(r.name)}</h3><p>${esc(r.oreType)} ×${r.oreCount} / ${r.col} Col<br>対応する精鋭魂 ×1</p>${button('装備武器へ刻印', 'imprint', String(i))}</div>`).join('')}`;
+  if (townTab === 'broker') body = `<div class="panel"><h3>前線の噂</h3><p>${esc(message || '探索の状況を話して、前線の情報を確かめよう。')}</p>${button('噂を聞く', 'rumor', '', false, 'full subtle')}</div>${button('開拓地図を売る', 'sell-map', '', false, 'full')}<div class="divider"></div><div class="dim">現在の依頼</div>${CardinalQuestAndTrialGenerator.generateFloorMilestones(g.floor, g.ecosystem).map(q => `<div class="quest ${g.state.milestoneFlags & (1 << q.bit) ? 'complete' : ''}">${g.state.milestoneFlags & (1 << q.bit) ? '達成' : '未達'} / ${esc(q.name)}</div>`).join('')}`;
+  return `${hero('TOWN / THE BLACK IRON QUARTER', w.weaponType)}<div class="content"><div class="eyebrow">A MOMENT OF RESPITE</div><h1 class="title">${esc(g.ecosystem.context.spots.town)}</h1><p class="resource">低級鉱石 ${wallet.lowOre} / 中級 ${wallet.midOre} / 上級 ${wallet.highOre}<br>魂の粉塵 ${wallet.soulDust} / 携帯回復薬 ${save.inventory.player.potions.hp}</p><div class="tabs">${tabs.map(([id, label]) => button(label, 'town-tab', id, false, townTab === id ? 'active' : '')).join('')}</div>${g.atTown ? body : `<p class="prose">街の施設は帰還後に利用できます。</p>${button('街へ帰還', 'return', '', !!g.combat || save.run.isAntiCrystalLocked)}`}</div>`;
+}
+function soulLab() {
+  const g = game!, inv = g.save.inventory, w = inv.playerEquippedWeapon;
+  return `<div class="content"><div class="eyebrow">SOUL LABORATORY</div><h1 class="title">魂を、刃に宿す。</h1><p class="subtitle">第一ソケットの魂が解放技と属性を授ける。<br>抽出は無料。階層主の魂は分解できない。</p><div class="panel"><h3>${esc(w.name)}</h3><div class="stack">${w.sockets.map((id, i) => `<div class="row"><span class="dim">Slot ${i + 1} / ${esc(inv.playerSoulInventory.find(s => s.id === id)?.name ?? '空き')}</span>${button('抽出', 'extract', String(i), !id || !g.atTown)}</div>`).join('')}</div>${button('ソケットを拡張', 'expand', '', w.sockets.length >= 3 || !['RARE', 'EPIC'].includes(w.rarity) || !g.atTown, 'full subtle')}</div><p class="resource">所持粉塵 ${inv.playerWallet.soulDust} / ソウル ${inv.playerSoulInventory.length}</p>${inv.playerSoulInventory.map(s => `<div class="panel"><div class="row"><h3>${esc(s.name)}</h3><span class="tag">RANK ${s.rank}</span></div><p>${esc(s.grade)} / ${s.element}<br>解放倍率 ${s.burst.damageMult.toFixed(2)} / SP ${s.burst.spCost}</p><div class="two-col">${button('憑依', 'socket', s.id, !w.sockets.includes(null) || w.sockets.includes(s.id) || !g.atTown)}${button('限界突破', 'limit', s.id, s.rank >= 5 || !g.atTown)}${button('粉塵へ分解', 'salvage', s.id, s.grade === 'BOSS_UNIQUE_SOUL' || w.sockets.includes(s.id) || !g.atTown)}</div></div>`).join('') || '<div class="empty">魔獣を倒し、ソウル結晶を集めよう。</div>'}</div>`;
+}
+function journal() { const g = game!; return `<div class="content"><div class="eyebrow">ADVENTURER JOURNAL</div><h1 class="title">四人の足跡</h1><div class="panel"><h3>旅の記録</h3><p>最高到達 第${g.save.profile.highestFloorReached}層<br>ユニーク天井 ${g.state.uniquePityPoints} / 20,000<br>熟練度 ${g.save.inventory.player.proficiency.toFixed(2)}</p></div>${g.save.inventory.allies.map(a => `<div class="panel"><h3>${esc(a.actor.name)} / ${a.actor.role}</h3><p>${esc(a.equippedWeapon.name)} +${a.equippedWeapon.plusLevel}<br>個人資産 ${a.wallet.col} Col / 鉱石 ${a.wallet.lowOre}・${a.wallet.midOre}・${a.wallet.highOre}</p></div>`).join('')}<div class="divider"></div>${g.save.journal.slice(-30).reverse().map(line => `<p class="prose">${esc(line)}</p>`).join('') || '<p class="prose">これからの冒険を、ここへ記していく。</p>'}</div>`; }
+function render() {
+  stage.setAttribute('aria-busy', String(busy));
+  document.querySelector('#hdr-floor')!.textContent = game ? `第${game.floor}層 / ${game.ecosystem.context.spots.town}` : 'NECROMANCE BRAVE';
+  document.querySelector('#hdr-wallet')!.textContent = `${game?.save.inventory.playerWallet.col ?? 0} Col`;
+  stage.innerHTML = screen === 'registration' ? registration() : screen === 'scout' ? scout() : game?.combat ? combatScreen() : screen === 'map' ? mapScreen() : screen === 'explore' ? exploration() : screen === 'lab' ? soulLab() : screen === 'journal' ? journal() : townScreen();
+  navigation();
+  if (message && screen !== 'registration' && townTab !== 'broker') showToast(message);
+}
+function connectNarrative(g: GameRuntime) {
+  g.events.on<{ milestoneIdx: number }>('ON_MILESTONE_UPDATED', payload => {
+    const id = payload.milestoneIdx === 0 ? 'ANC_02_OUTPOST_CRISIS' : payload.milestoneIdx === 1 ? 'ANC_03_GIMMICK_SEAL' : undefined;
+    if (id) { const text = provider.anchor(g.floor, id, g.textContext()); g.save.journal.push(text); notice(text); }
+    if (payload.milestoneIdx === 8) { const article = provider.generateGazette('DOOR', g.textContext()); g.save.journal.push(article.headline, article.body); }
+  });
+  g.events.on('ON_FLOOR_BOSS_VICTORY', () => {
+    const text = provider.anchor(g.floor, 'ANC_05_AFTERMATH_LORE', g.textContext());
+    const article = provider.generateGazette(g.floor === 100 ? 'SURFACE' : 'VICTORY', g.textContext());
+    g.save.journal.push(text, article.headline, article.body); notice(text);
+  });
+  g.events.on('ON_BOSS_PHASE_2', () => { const text = provider.bossEncounter(g.textContext(), !!(g.state.milestoneFlags & 2), true); g.save.journal.push(text); notice(text); });
+}
+async function handle(action: string, value: string) {
+  message = '';
+  if (action === 'reroll-player') { suggestedName = SyllableNameGenerator.generateCharacterName(nameRng); return; }
+  if (action === 'register') { const name = document.querySelector<HTMLInputElement>('#player-name')!.value.trim(); if (name !== suggestedName && (name.length < 4 || name.length > 6)) throw new Error('名前は4〜6文字で入力してください'); draft = createGameSave(crypto.getRandomValues(new Uint32Array(1))[0], name); screen = 'scout'; return; }
+  if (action === 'reroll-ally') { const a = draft!.inventory.allies[Number(value)]; a.actor.name = SyllableNameGenerator.generateCharacterName(nameRng, a.actor.role as 'DPS' | 'TANK' | 'HEAL', [draft!.profile.playerName, ...draft!.inventory.allies.map(x => x.actor.name)]); return; }
+  if (action === 'confirm-party') { game = new GameRuntime(draft!, store); connectNarrative(game); game.events.emit('ON_GAME_INITIALIZED', { accountId: draft!.profile.accountId }); game.events.emit('ON_TAVERN_SCOUT_INIT', { masterSeed: draft!.profile.masterSeed, floor: 1 }); screen = 'town'; notice(provider.anchor(1, 'ANC_01_ARRIVAL', game.textContext())); await game.persist(); return; }
+  const g = game!;
+  switch (action) {
+    case 'navigate': screen = value; if (value === 'town') townTab = 'hub'; break;
+    case 'town-tab': screen = 'town'; townTab = value; break;
+    case 'spot': if (value === '0') screen = 'town'; else { g.startSpot(SPOTS[Number(value)]); screen = 'explore'; } break;
+    case 'shortcut': g.startSpot(SPOTS[5], Number(value)); screen = 'explore'; break;
+    case 'node': g.chooseNode(Number(value)); screen = 'explore'; notice(g.message); break;
+    case 'boss': g.startBoss(); screen = 'combat'; notice(provider.bossEncounter(g.textContext(), !!(g.state.milestoneFlags & 2))); break;
+    case 'act': g.advance({ kind: value as AllyAction['kind'] }); if (!g.combat) { screen = g.atTown ? 'town' : 'explore'; notice(g.message); } break;
+    case 'wait': g.advance(); break;
+    case 'potion': g.advance({ kind: 'POTION', targetId: 'PLAYER' }); break;
+    case 'target': if (g.combat) g.combat.targetId = value; break;
+    case 'switch': g.switch(); if (!g.combat) screen = 'explore'; break;
+    case 'return': { const result = g.returnToTown(); notice(result.banner.join(' / ') || '街へ帰還。全員のHP/SPが回復した'); screen = 'town'; await g.persist('ON_TOWN_ENTER'); break; }
+    case 'next-floor': g.moveFloor(g.floor + 1); screen = 'town'; notice(provider.anchor(g.floor, 'ANC_01_ARRIVAL', g.textContext())); break;
+    case 'imprint': { const inv = g.save.inventory; const recipe = CardinalTownEconomyGenerator.generateTownMarketAndRecipes(g.floor, g.state.milestoneFlags, g.save.profile.masterSeed).recipes[Number(value)]; Forge.imprint(inv.playerEquippedWeapon, recipe, inv.playerSoulInventory, inv.playerWallet); notice('刻印が武器へ宿った'); break; }
+    case 'upgrade': notice(Forge.upgrade(g.save.inventory.playerEquippedWeapon, g.save.inventory.playerWallet, g.random) ? '鍛冶強化に成功した' : '強化は失敗。武器の強化値は維持された'); break;
+    case 'refine': Forge.refineUpperOre(g.save.inventory.playerWallet, value as 'midOre' | 'highOre', 1); break;
+    case 'equip': g.equip(value); break;
+    case 'buy': { const item = CardinalTownEconomyGenerator.generateTownMarketAndRecipes(g.floor, g.state.milestoneFlags, g.save.profile.masterSeed).stock.find(w => w.id === value)!; g.purchase(item); notice('購入した武器は鍛冶画面で装備できます'); break; }
+    case 'stat': g.allocateStat(value as 'STR' | 'VIT' | 'AGI' | 'DEX'); break;
+    case 'sell-map': notice(`地図の売却額 ${g.progression.sellMap()} Col`); break;
+    case 'rumor': notice(provider.generateRumor(g.textContext(), { ...g.state, recentTextRingBuffer: g.save.profile.recentTextRingBuffer }, g.random)); break;
+    case 'extract': Forge.extract(g.save.inventory.playerEquippedWeapon, Number(value)); break;
+    case 'expand': Forge.expandSocket(g.save.inventory.playerEquippedWeapon, g.save.inventory.playerWallet); break;
+    case 'socket': case 'limit': case 'salvage': { const inv = g.save.inventory, soul = inv.playerSoulInventory.find(s => s.id === value)!; if (action === 'socket') Forge.socket(inv.playerEquippedWeapon, soul, inv.playerSoulInventory, inv.playerEquippedWeapon.sockets.indexOf(null)); if (action === 'limit') Forge.limitBreak(soul, inv.playerWallet); if (action === 'salvage') Forge.salvage(soul, inv.playerSoulInventory, inv.playerWallet, [inv.playerEquippedWeapon, ...inv.playerWeaponArsenal]); break; }
+  }
+  await g.persist(g.state.bossRoomState === 2 && action === 'act' ? 'ON_FLOOR_BOSS_VICTORY' : undefined);
+}
+document.addEventListener('click', async event => {
+  const target = (event.target as Element).closest<HTMLButtonElement>('button[data-action]'); if (!target || target.disabled || busy) return;
+  busy = true;
+  stage.setAttribute('aria-busy', 'true');
+  try { await handle(target.dataset.action!, target.dataset.value ?? ''); } catch (error) { notice(error instanceof Error ? error.message : String(error)); }
+  finally { busy = false; render(); }
+});
+document.addEventListener('change', async event => { if ((event.target as Element).id === 'stance-select') { game!.changeStance((event.target as HTMLSelectElement).value as TacticsStance); await game!.persist(); render(); } });
+async function boot() { try { const saved = await store.load(); if (saved) { game = new GameRuntime(saved, store); connectNarrative(game); screen = game.combat ? 'combat' : game.atTown ? 'town' : 'explore'; } } catch { notice('保存データを読み込めませんでした'); } render(); }
+void boot();
+if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('/sw.js');

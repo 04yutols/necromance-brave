@@ -1,0 +1,2550 @@
+{
+  "schemaVersion": "1.1.0",
+  "scope": "ALL_FLOORS",
+  "profiles": [
+    {
+      "floor": 1,
+      "multiplier": 0.8,
+      "gimmickMultiplier": 3,
+      "gimmickWeight": 120,
+      "gimmickCooldown": 6,
+      "ailment": "AIL_01_POISON",
+      "ailmentChance": 0.25
+    },
+    {
+      "floor": 2,
+      "multiplier": 1.7,
+      "gimmickMultiplier": 3,
+      "gimmickWeight": 120,
+      "gimmickCooldown": 6,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0.5
+    },
+    {
+      "floor": 3,
+      "multiplier": 3.025,
+      "gimmickMultiplier": 2.5,
+      "gimmickWeight": 60,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_01_POISON",
+      "ailmentChance": 0.25
+    },
+    {
+      "floor": 4,
+      "multiplier": 3.3,
+      "gimmickMultiplier": 3,
+      "gimmickWeight": 240,
+      "gimmickCooldown": 6,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0.75
+    },
+    {
+      "floor": 5,
+      "multiplier": 5.7,
+      "gimmickMultiplier": 2.5,
+      "gimmickWeight": 240,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.6
+        }
+      ]
+    },
+    {
+      "floor": 6,
+      "multiplier": 7.65,
+      "gimmickMultiplier": 2.5,
+      "gimmickWeight": 120,
+      "gimmickCooldown": 6,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1
+    },
+    {
+      "floor": 7,
+      "multiplier": 6.7,
+      "gimmickMultiplier": 3,
+      "gimmickWeight": 240,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0.75
+    },
+    {
+      "floor": 8,
+      "multiplier": 11.05,
+      "gimmickMultiplier": 2,
+      "gimmickWeight": 240,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "floor": 9,
+      "multiplier": 10.325,
+      "gimmickMultiplier": 2.5,
+      "gimmickWeight": 60,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.75
+        }
+      ]
+    },
+    {
+      "floor": 10,
+      "multiplier": 13.5,
+      "gimmickMultiplier": 1.5,
+      "gimmickWeight": 240,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.25
+        }
+      ]
+    },
+    {
+      "floor": 11,
+      "multiplier": 15.625922,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 11.25,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 12,
+      "multiplier": 23.438383,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 45,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 13,
+      "multiplier": 23.438383,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 45,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 14,
+      "multiplier": 26.563367,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 45,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 15,
+      "multiplier": 21.875891,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 15,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 16,
+      "multiplier": 17.609555,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 30,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 17,
+      "multiplier": 29.688352,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 30,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 18,
+      "multiplier": 29.688352,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 11.25,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 19,
+      "multiplier": 31.250844,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 11.25,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 20,
+      "multiplier": 26.563367,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 22.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 21,
+      "multiplier": 38.282059,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 22.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 22,
+      "multiplier": 25.000875,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 60,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 23,
+      "multiplier": 33.594582,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 11.25,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 24,
+      "multiplier": 23.438383,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 22.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 25,
+      "multiplier": 60.938195,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 37.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 26,
+      "multiplier": 28.12586,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 27,
+      "multiplier": 37.500812,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 11.25,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 28,
+      "multiplier": 44.727339,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 15,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 29,
+      "multiplier": 40.625797,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 22.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 30,
+      "multiplier": 40.625797,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 15,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 31,
+      "multiplier": 36.914896,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 32,
+      "multiplier": 47.681444,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 33,
+      "multiplier": 34.484052,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 1.875,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        80,
+        15,
+        5
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 34,
+      "multiplier": 43.06721,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 35,
+      "multiplier": 29.224505,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 15,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 36,
+      "multiplier": 29.297703,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 37,
+      "multiplier": 41.016395,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 0.9375,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 38,
+      "multiplier": 33.70128,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        80,
+        15,
+        5
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 39,
+      "multiplier": 38.825479,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 40,
+      "multiplier": 31.732323,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 15,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 41,
+      "multiplier": 50.586685,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 45,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 42,
+      "multiplier": 56.250718,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 22.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 43,
+      "multiplier": 50.00075,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 45,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 44,
+      "multiplier": 37.891436,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 15,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 45,
+      "multiplier": 43.750781,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 45,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 46,
+      "multiplier": 37.500812,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 15,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 47,
+      "multiplier": 39.063305,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 37.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 48,
+      "multiplier": 34.375828,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 15,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 49,
+      "multiplier": 47.657011,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 15,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 50,
+      "multiplier": 35.157074,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 51,
+      "multiplier": 43.750781,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 15,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 52,
+      "multiplier": 43.750781,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 1.875,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 53,
+      "multiplier": 29.224505,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 3.75,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 54,
+      "multiplier": 31.494959,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 11.25,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        80,
+        15,
+        5
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 55,
+      "multiplier": 46.094519,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 56,
+      "multiplier": 36.719566,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 2.8125,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 57,
+      "multiplier": 35.93832,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 1.875,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 58,
+      "multiplier": 40.625797,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 59,
+      "multiplier": 32.715681,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 5.625,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 60,
+      "multiplier": 30.616013,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 11.25,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        80,
+        15,
+        5
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 61,
+      "multiplier": 33.692213,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 3.75,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        80,
+        15,
+        5
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 62,
+      "multiplier": 29.083765,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 3.75,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 63,
+      "multiplier": 19.291105,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 3.75,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 64,
+      "multiplier": 30.395164,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 3.75,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        80,
+        15,
+        5
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 65,
+      "multiplier": 25.332346,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 0.9375,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        80,
+        15,
+        5
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 66,
+      "multiplier": 16.35834,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 0.9375,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 67,
+      "multiplier": 23.592852,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 3.75,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        80,
+        15,
+        5
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 68,
+      "multiplier": 15.174264,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 0.9375,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 69,
+      "multiplier": 23.438358,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        80,
+        15,
+        5
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 70,
+      "multiplier": 14.649164,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 0.9375,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 71,
+      "multiplier": 18.842477,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 15,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        80,
+        15,
+        5
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 72,
+      "multiplier": 19.135425,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 3.75,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 73,
+      "multiplier": 17.212802,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 11.25,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        80,
+        15,
+        5
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 74,
+      "multiplier": 12.110315,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 3.75,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 75,
+      "multiplier": 17.96966,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 76,
+      "multiplier": 17.551545,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 15,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        80,
+        15,
+        5
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 77,
+      "multiplier": 13.541426,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 78,
+      "multiplier": 14.264841,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 11.25,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        80,
+        15,
+        5
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 79,
+      "multiplier": 14.683671,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 11.25,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        80,
+        15,
+        5
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 80,
+      "multiplier": 14.06343,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 81,
+      "multiplier": 13.487769,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 3.75,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        80,
+        15,
+        5
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 82,
+      "multiplier": 10.954303,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        80,
+        15,
+        5
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 83,
+      "multiplier": 6.82624,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 1.875,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 84,
+      "multiplier": 8.649081,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 85,
+      "multiplier": 9.835804,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 86,
+      "multiplier": 9.073015,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 87,
+      "multiplier": 9.751074,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 7.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 88,
+      "multiplier": 8.240462,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 9.375,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 89,
+      "multiplier": 9.180642,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 0.9375,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 90,
+      "multiplier": 9.375953,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 1.875,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        55,
+        30,
+        15
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 91,
+      "multiplier": 5.567178,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 240,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 92,
+      "multiplier": 4.687569,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 360,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 93,
+      "multiplier": 4.687569,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 60,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 94,
+      "multiplier": 6.093809,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 3.75,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 95,
+      "multiplier": 3.984449,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 45,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 96,
+      "multiplier": 6.562556,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 90,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 97,
+      "multiplier": 3.632888,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 120,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 98,
+      "multiplier": 4.218822,
+      "gimmickMultiplier": 0.8,
+      "gimmickWeight": 3.75,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 1,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0.5
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 99,
+      "multiplier": 3.398515,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 360,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    },
+    {
+      "floor": 100,
+      "multiplier": 4.218822,
+      "gimmickMultiplier": 0.005,
+      "gimmickWeight": 22.5,
+      "gimmickCooldown": 0,
+      "ailment": "AIL_06_CURSE",
+      "ailmentChance": 0,
+      "additionalAilments": [
+        {
+          "id": "AIL_05_FREEZE",
+          "chance": 0
+        }
+      ],
+      "mainFactors": [
+        1,
+        1.05,
+        1.1
+      ],
+      "mainWeights": [
+        95,
+        4,
+        1
+      ],
+      "clearInnateAilments": true,
+      "gimmickTelegraphed": false
+    }
+  ]
+}

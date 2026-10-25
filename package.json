@@ -1,0 +1,30 @@
+{
+  "name": "necromance-brave-monorepo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Necromance Brave - Commercial 2D Command Hack & Slash RPG powered by the Cardinal Procedural Engine",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run sync:masters && npm run build -w @necromance/cardinal-engine && npm run build -w @necromance/core-runtime && npm run build -w @necromance/cardinal-mcp && npm run build -w @necromance/ui-client",
+    "test": "npm run test --workspaces --if-present",
+    "mcp:start": "node packages/cardinal-mcp/dist/index.js",
+    "dev:ui": "npm --workspace=@necromance/ui-client run dev",
+    "verify": "npm run build && npm test",
+    "bake:tier1": "node scripts/bake-tier1.mjs",
+    "audit": "node scripts/audit.mjs",
+    "audit:strict": "node scripts/audit.mjs --strict",
+    "audit:all": "node scripts/audit.mjs --all-floors",
+    "audit:balance": "node scripts/validate-combat-balance.mjs",
+    "audit:balance:all": "node scripts/validate-combat-balance.mjs --all-floors",
+    "sync:masters": "node scripts/sync-masters.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^20.14.0"
+  }
+}

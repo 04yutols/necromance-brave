@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "1.0.0",
+  "mcpServerManifest": {
+    "serverName": "@necromance/cardinal-mcp",
+    "version": "1.0.0",
+    "transport": ["stdio", "sse"],
+    "resources": [
+      {
+        "uri": "cardinal://constants/scaling-formulas",
+        "name": "Cardinal Mathematical Scaling Formulas",
+        "mimeType": "application/json",
+        "description": "Exact mathematical scaling formulas for BossHP, EnemyATK, WeaponBaseATK, ProficiencyCap, BaseCol, and 3-floor/5-floor weapon crossover rules."
+      },
+      {
+        "uri": "cardinal://floor/{floor}/context-snapshot",
+        "name": "Floor Context & Biome Snapshot",
+        "mimeType": "application/json",
+        "description": "Returns Biome Tier (1-10), 16-color hex palette, environmental gimmick ID, and weapon rotation index for floor F."
+      },
+      {
+        "uri": "cardinal://catalog/skeletons-and-rules",
+        "name": "Species Skeletons, AI Archetypes & Combat Rules Catalog",
+        "mimeType": "application/json",
+        "description": "Catalog of 14 Species Skeletons, 4 Enemy AI Archetypes, 8 Dungeon Node Gimmicks, and 5 Special Combat Rules (Rule A-E)."
+      },
+      {
+        "uri": "cardinal://governance/narrative-rules",
+        "name": "Narrative Governance, 16 Placeholders & Spire Lore Phases",
+        "mimeType": "application/json",
+        "description": "16 standard context variables ({player_name}, {ally_dps}, etc.), canonical anime name blacklist, zero-emoji rule, and 4-phase Celestial Spire lore injection rates."
+      },
+      {
+        "uri": "cardinal://skills/weapon-tree-master",
+        "name": "7 Weapon Sword Skill Trees & Mutation Rules",
+        "mimeType": "application/json",
+        "description": "42 base Sword Skills and 840 procedural skill mutations based on Dominant Stat (STR/VIT/AGI/DEX) and Soul Element."
+      }
+    ],
+    "tools": [
+      {
+        "name": "cardinal_compute_floor_scaling",
+        "description": "Computes exact numerical scaling parameters and weapon crossover thresholds for a floor range [floorStart, floorEnd].",
+        "inputSchema": {
+          "type": "object",
+          "required": ["floorStart", "floorEnd"],
+          "properties": {
+            "floorStart": {"type": "integer", "minimum": 1, "maximum": 100},
+            "floorEnd": {"type": "integer", "minimum": 1, "maximum": 100}
+          }
+        }
+      },
+      {
+        "name": "cardinal_compile_semantic_intent",
+        "description": "Compiles a coding agent's natural-language-derived SemanticFloorIntent into deterministic enemy stats, behavior trees, Soul Crystals, and M01-M10 milestones.",
+        "inputSchema": {
+          "type": "object",
+          "required": ["floor", "storyThemeTitle", "spotNames", "selectedSkeletons", "subDungeonCombatRule", "bossPhase2Concept"],
+          "properties": {
+            "floor": {"type": "integer", "minimum": 1, "maximum": 100},
+            "storyThemeTitle": {"type": "string"},
+            "spotNames": {
+              "type": "array",
+              "items": {"type": "string"},
+              "minItems": 6,
+              "maxItems": 6
+            },
+            "selectedSkeletons": {
+              "type": "object",
+              "required": ["fieldMobs", "subDungeonMob", "labyrinthMob", "eliteA", "eliteB", "subBoss", "floorBoss"],
+              "properties": {
+                "fieldMobs": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2},
+                "subDungeonMob": {"type": "string"},
+                "labyrinthMob": {"type": "string"},
+                "eliteA": {"type": "string"},
+                "eliteB": {"type": "string"},
+                "subBoss": {"type": "string"},
+                "floorBoss": {"type": "string"}
+              }
+            },
+            "subDungeonCombatRule": {
+              "type": "string",
+              "enum": ["RULE_A_SEAL_CORE", "RULE_B_PART_BREAK", "RULE_C_VIP_RESCUE", "RULE_D_TREASURE_HUNT", "RULE_E_MIRROR_DUEL"]
+            },
+            "bossPhase2Concept": {"type": "string"}
+          }
+        }
+      },
+      {
+        "name": "cardinal_generate_unique_weapon",
+        "description": "Generates the deterministic Floor Unique Weapon manifest, signature passive, and 16-color parametric blade geometry for floor F.",
+        "inputSchema": {
+          "type": "object",
+          "required": ["floor"],
+          "properties": {
+            "floor": {"type": "integer", "minimum": 1, "maximum": 100},
+            "customMythicNameOverride": {"type": "string"},
+            "customLoreOverride": {"type": "string"}
+          }
+        }
+      },
+      {
+        "name": "cardinal_validate_narrative_and_script",
+        "description": "Validates agent-authored story scripts, rumors, gazette articles, and ally dialogues against Cardinal governance (zero emojis, zero canonical anime names, valid 16 placeholders, Spire lore phase alignment).",
+        "inputSchema": {
+          "type": "object",
+          "required": ["floor", "narrativeBundle"],
+          "properties": {
+            "floor": {"type": "integer", "minimum": 1, "maximum": 100},
+            "narrativeBundle": {
+              "type": "object",
+              "required": ["anc01Arrival", "anc02OutpostCrisis", "anc03GimmickSeal", "anc04BossEncounter", "anc05AftermathLore", "infoBrokerRumors", "gazetteArticles", "allyTownDialogues"],
+              "properties": {
+                "anc01Arrival": {"type": "string"},
+                "anc02OutpostCrisis": {"type": "string"},
+                "anc03GimmickSeal": {"type": "string"},
+                "anc04BossEncounter": {"type": "string"},
+                "anc05AftermathLore": {"type": "string"},
+                "infoBrokerRumors": {"type": "array", "items": {"type": "string"}},
+                "gazetteArticles": {"type": "array", "items": {"type": "object"}},
+                "allyTownDialogues": {"type": "object"}
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "cardinal_audit_combat_simulation",
+        "description": "Runs 1,000 Monte Carlo CTB combat simulations for the floor boss (both unsealed and M02-sealed states) to verify win rates and turn counts.",
+        "inputSchema": {
+          "type": "object",
+          "required": ["floor", "bossData"],
+          "properties": {
+            "floor": {"type": "integer", "minimum": 1, "maximum": 100},
+            "bossData": {"type": "object"},
+            "iterations": {"type": "integer", "default": 1000}
+          }
+        }
+      },
+      {
+        "name": "cardinal_bake_floor_package",
+        "description": "Bakes the validated numerical manifest and narrative bundle into a static offline-ready JSON package for the game runtime.",
+        "inputSchema": {
+          "type": "object",
+          "required": ["floor", "compiledManifest", "validatedNarrative"],
+          "properties": {
+            "floor": {"type": "integer", "minimum": 1, "maximum": 100},
+            "compiledManifest": {"type": "object"},
+            "validatedNarrative": {"type": "object"}
+          }
+        }
+      }
+    ]
+  },
+  "codexSkillsBundle": [
+    {
+      "skillName": "cardinal-floor-architect",
+      "skillPath": ".agents/skills/cardinal-floor-architect/SKILL.md",
+      "purpose": "Translates high-level floor design requests into deterministic Cardinal MCP tool calls (scaling, ecosystem, quests, shops, unique weapon)."
+    },
+    {
+      "skillName": "cardinal-story-weaver",
+      "skillPath": ".agents/skills/cardinal-story-weaver/SKILL.md",
+      "purpose": "Authors rich natural language scenarios, 5 Narrative Anchors, NPC rumors, and Black Iron Gazette articles while enforcing zero emojis, zero canonical anime names, 16 context placeholders, and 4-phase Celestial Spire lore."
+    },
+    {
+      "skillName": "cardinal-combat-balancer",
+      "skillPath": ".agents/skills/cardinal-combat-balancer/SKILL.md",
+      "purpose": "Designs boss Phase 1/Phase 2 CTB behavior trees, M02 gimmick seal hooks, and runs Monte Carlo combat simulations via MCP to guarantee 15-30% unsealed and 75-90% sealed win rates."
+    }
+  ]
+}

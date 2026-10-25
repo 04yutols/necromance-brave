@@ -1,0 +1,3420 @@
+{
+  "date": "2026-10-25",
+  "trialsPerScenario": 1000,
+  "errors": 0,
+  "balancePassed": true,
+  "crossover": {
+    "passed": true,
+    "violations": []
+  },
+  "narrative": [
+    {
+      "floor": 1,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 2,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 3,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 4,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 5,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 6,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 7,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 8,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 9,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 10,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    }
+  ],
+  "masterDataDrift": [
+    {
+      "floor": 2,
+      "field": "weaponBaseAtk",
+      "originalMaster": 96,
+      "scaler": 106
+    },
+    {
+      "floor": 2,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 128,
+      "scaler": 141
+    },
+    {
+      "floor": 2,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 204,
+      "scaler": 225
+    },
+    {
+      "floor": 3,
+      "field": "weaponBaseAtk",
+      "originalMaster": 102,
+      "scaler": 122
+    },
+    {
+      "floor": 3,
+      "field": "floorBoss.hp",
+      "originalMaster": 3881,
+      "scaler": 3875
+    },
+    {
+      "floor": 3,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 180,
+      "scaler": 215
+    },
+    {
+      "floor": 3,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 288,
+      "scaler": 344
+    },
+    {
+      "floor": 4,
+      "field": "mapFullSellRewardCol",
+      "originalMaster": 1782,
+      "scaler": 1776
+    },
+    {
+      "floor": 4,
+      "field": "weaponBaseAtk",
+      "originalMaster": 109,
+      "scaler": 139
+    },
+    {
+      "floor": 4,
+      "field": "floorBoss.hp",
+      "originalMaster": 4483,
+      "scaler": 4465
+    },
+    {
+      "floor": 4,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 177,
+      "scaler": 225
+    },
+    {
+      "floor": 4,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 283,
+      "scaler": 360
+    },
+    {
+      "floor": 5,
+      "field": "mapFullSellRewardCol",
+      "originalMaster": 1941,
+      "scaler": 1936
+    },
+    {
+      "floor": 5,
+      "field": "weaponBaseAtk",
+      "originalMaster": 116,
+      "scaler": 156
+    },
+    {
+      "floor": 5,
+      "field": "floorBoss.hp",
+      "originalMaster": 5112,
+      "scaler": 5076
+    },
+    {
+      "floor": 5,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 181,
+      "scaler": 244
+    },
+    {
+      "floor": 5,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 289,
+      "scaler": 390
+    },
+    {
+      "floor": 6,
+      "field": "enemyBaseAtk",
+      "originalMaster": 260,
+      "scaler": 259
+    },
+    {
+      "floor": 6,
+      "field": "weaponBaseAtk",
+      "originalMaster": 124,
+      "scaler": 174
+    },
+    {
+      "floor": 6,
+      "field": "floorBoss.hp",
+      "originalMaster": 5770,
+      "scaler": 5708
+    },
+    {
+      "floor": 6,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 152,
+      "scaler": 214
+    },
+    {
+      "floor": 6,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 243,
+      "scaler": 342
+    },
+    {
+      "floor": 7,
+      "field": "weaponBaseAtk",
+      "originalMaster": 133,
+      "scaler": 193
+    },
+    {
+      "floor": 7,
+      "field": "floorBoss.hp",
+      "originalMaster": 6458,
+      "scaler": 6365
+    },
+    {
+      "floor": 7,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 241,
+      "scaler": 349
+    },
+    {
+      "floor": 7,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 385,
+      "scaler": 558
+    },
+    {
+      "floor": 8,
+      "field": "weaponBaseAtk",
+      "originalMaster": 142,
+      "scaler": 212
+    },
+    {
+      "floor": 8,
+      "field": "floorBoss.hp",
+      "originalMaster": 7178,
+      "scaler": 7048
+    },
+    {
+      "floor": 8,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 205,
+      "scaler": 307
+    },
+    {
+      "floor": 8,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 328,
+      "scaler": 491
+    },
+    {
+      "floor": 9,
+      "field": "weaponBaseAtk",
+      "originalMaster": 152,
+      "scaler": 232
+    },
+    {
+      "floor": 9,
+      "field": "floorBoss.hp",
+      "originalMaster": 7933,
+      "scaler": 7759
+    },
+    {
+      "floor": 9,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 202,
+      "scaler": 309
+    },
+    {
+      "floor": 9,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 323,
+      "scaler": 494
+    },
+    {
+      "floor": 10,
+      "field": "mapFullSellRewardCol",
+      "originalMaster": 2986,
+      "scaler": 2981
+    },
+    {
+      "floor": 10,
+      "field": "weaponBaseAtk",
+      "originalMaster": 163,
+      "scaler": 253
+    },
+    {
+      "floor": 10,
+      "field": "floorBoss.hp",
+      "originalMaster": 8725,
+      "scaler": 8501
+    },
+    {
+      "floor": 10,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 288,
+      "scaler": 447
+    },
+    {
+      "floor": 10,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 460,
+      "scaler": 715
+    }
+  ],
+  "combat": [
+    {
+      "floor": 1,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.205,
+      "winRateGimmickSealed": 0.838,
+      "averageTurnsToBreak": 8.407,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 205,
+        "winRate": 0.205,
+        "averageActions": 40.782,
+        "averageCounts": 98.916,
+        "averageTurnsToBreak": 11.823529411764707,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 838,
+        "winRate": 0.838,
+        "averageActions": 43.619,
+        "averageCounts": 91.027,
+        "averageTurnsToBreak": 8.407,
+        "errors": []
+      }
+    },
+    {
+      "floor": 2,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.256,
+      "winRateGimmickSealed": 0.842,
+      "averageTurnsToBreak": 7.598,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 256,
+        "winRate": 0.256,
+        "averageActions": 38.609,
+        "averageCounts": 75.016,
+        "averageTurnsToBreak": 15.206263498920086,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 842,
+        "winRate": 0.842,
+        "averageActions": 35.962,
+        "averageCounts": 64.125,
+        "averageTurnsToBreak": 7.598,
+        "errors": []
+      }
+    },
+    {
+      "floor": 3,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.235,
+      "winRateGimmickSealed": 0.825,
+      "averageTurnsToBreak": 10.467,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 235,
+        "winRate": 0.235,
+        "averageActions": 30.018,
+        "averageCounts": 62.004,
+        "averageTurnsToBreak": 11.681,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 825,
+        "winRate": 0.825,
+        "averageActions": 47.042,
+        "averageCounts": 86.651,
+        "averageTurnsToBreak": 10.467,
+        "errors": []
+      }
+    },
+    {
+      "floor": 4,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.237,
+      "winRateGimmickSealed": 0.848,
+      "averageTurnsToBreak": 13.782,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 237,
+        "winRate": 0.237,
+        "averageActions": 60.518,
+        "averageCounts": 103.695,
+        "averageTurnsToBreak": 35.74658385093168,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 848,
+        "winRate": 0.848,
+        "averageActions": 67.987,
+        "averageCounts": 117.604,
+        "averageTurnsToBreak": 13.782,
+        "errors": []
+      }
+    },
+    {
+      "floor": 5,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.199,
+      "winRateGimmickSealed": 0.828,
+      "averageTurnsToBreak": 6.681,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 199,
+        "winRate": 0.199,
+        "averageActions": 19.006,
+        "averageCounts": 34.932,
+        "averageTurnsToBreak": 6.202,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 828,
+        "winRate": 0.828,
+        "averageActions": 30.027,
+        "averageCounts": 49.016,
+        "averageTurnsToBreak": 6.681,
+        "errors": []
+      }
+    },
+    {
+      "floor": 6,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.241,
+      "winRateGimmickSealed": 0.8,
+      "averageTurnsToBreak": 6.619,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 241,
+        "winRate": 0.241,
+        "averageActions": 25.795,
+        "averageCounts": 41.899,
+        "averageTurnsToBreak": 6.24,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 800,
+        "winRate": 0.8,
+        "averageActions": 34.693,
+        "averageCounts": 55.192,
+        "averageTurnsToBreak": 6.619,
+        "errors": []
+      }
+    },
+    {
+      "floor": 7,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.213,
+      "winRateGimmickSealed": 0.821,
+      "averageTurnsToBreak": 13.714,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 213,
+        "winRate": 0.213,
+        "averageActions": 41.604,
+        "averageCounts": 61.865,
+        "averageTurnsToBreak": 24.728378378378377,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 821,
+        "winRate": 0.821,
+        "averageActions": 50.496,
+        "averageCounts": 67.595,
+        "averageTurnsToBreak": 13.714,
+        "errors": []
+      }
+    },
+    {
+      "floor": 8,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.203,
+      "winRateGimmickSealed": 0.813,
+      "averageTurnsToBreak": 6.638,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 203,
+        "winRate": 0.203,
+        "averageActions": 25.726,
+        "averageCounts": 42.007,
+        "averageTurnsToBreak": 6.171,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 813,
+        "winRate": 0.813,
+        "averageActions": 32.669,
+        "averageCounts": 47.588,
+        "averageTurnsToBreak": 6.638,
+        "errors": []
+      }
+    },
+    {
+      "floor": 9,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.222,
+      "winRateGimmickSealed": 0.834,
+      "averageTurnsToBreak": 6.642,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 222,
+        "winRate": 0.222,
+        "averageActions": 25.964,
+        "averageCounts": 38.779,
+        "averageTurnsToBreak": 6.369,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 834,
+        "winRate": 0.834,
+        "averageActions": 34.41,
+        "averageCounts": 42.382,
+        "averageTurnsToBreak": 6.642,
+        "errors": []
+      }
+    },
+    {
+      "floor": 10,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.23,
+      "winRateGimmickSealed": 0.81,
+      "averageTurnsToBreak": 12.468,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 230,
+        "winRate": 0.23,
+        "averageActions": 41.926,
+        "averageCounts": 66.163,
+        "averageTurnsToBreak": 21.826647564469916,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 810,
+        "winRate": 0.81,
+        "averageActions": 44.714,
+        "averageCounts": 59.831,
+        "averageTurnsToBreak": 12.468,
+        "errors": []
+      }
+    },
+    {
+      "floor": 11,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.235,
+      "winRateGimmickSealed": 0.846,
+      "averageTurnsToBreak": 17.514,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 235,
+        "winRate": 0.235,
+        "averageActions": 42.483,
+        "averageCounts": 57.059,
+        "averageTurnsToBreak": 19.861833105335158,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 846,
+        "winRate": 0.846,
+        "averageActions": 57.015,
+        "averageCounts": 68.839,
+        "averageTurnsToBreak": 17.514,
+        "errors": []
+      }
+    },
+    {
+      "floor": 12,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.211,
+      "winRateGimmickSealed": 0.841,
+      "averageTurnsToBreak": 8.204,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 211,
+        "winRate": 0.211,
+        "averageActions": 14.988,
+        "averageCounts": 15.779,
+        "averageTurnsToBreak": 8.810313075506446,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 841,
+        "winRate": 0.841,
+        "averageActions": 19.456,
+        "averageCounts": 19.25,
+        "averageTurnsToBreak": 8.204,
+        "errors": []
+      }
+    },
+    {
+      "floor": 13,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.199,
+      "winRateGimmickSealed": 0.822,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 199,
+        "winRate": 0.199,
+        "averageActions": 17.83,
+        "averageCounts": 20.066,
+        "averageTurnsToBreak": 6.703225806451613,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 822,
+        "winRate": 0.822,
+        "averageActions": 20.018,
+        "averageCounts": 21.099,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 14,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.219,
+      "winRateGimmickSealed": 0.816,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 219,
+        "winRate": 0.219,
+        "averageActions": 17.387,
+        "averageCounts": 18.767,
+        "averageTurnsToBreak": 6.750663129973475,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 816,
+        "winRate": 0.816,
+        "averageActions": 21.043,
+        "averageCounts": 21.487,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 15,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.226,
+      "winRateGimmickSealed": 0.805,
+      "averageTurnsToBreak": 9.657,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 226,
+        "winRate": 0.226,
+        "averageActions": 28.924,
+        "averageCounts": 31.414,
+        "averageTurnsToBreak": 10.463917525773196,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 805,
+        "winRate": 0.805,
+        "averageActions": 37.087,
+        "averageCounts": 36.035,
+        "averageTurnsToBreak": 9.657,
+        "errors": []
+      }
+    },
+    {
+      "floor": 16,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.21,
+      "winRateGimmickSealed": 0.815,
+      "averageTurnsToBreak": 6.63,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 210,
+        "winRate": 0.21,
+        "averageActions": 21.07,
+        "averageCounts": 19.364,
+        "averageTurnsToBreak": 7.37126600284495,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 815,
+        "winRate": 0.815,
+        "averageActions": 25.361,
+        "averageCounts": 22.268,
+        "averageTurnsToBreak": 6.63,
+        "errors": []
+      }
+    },
+    {
+      "floor": 17,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.213,
+      "winRateGimmickSealed": 0.839,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 213,
+        "winRate": 0.213,
+        "averageActions": 24.766,
+        "averageCounts": 26.786,
+        "averageTurnsToBreak": 6.925619834710743,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 839,
+        "winRate": 0.839,
+        "averageActions": 34.859,
+        "averageCounts": 32.714,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 18,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.241,
+      "winRateGimmickSealed": 0.801,
+      "averageTurnsToBreak": 14.464,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 241,
+        "winRate": 0.241,
+        "averageActions": 37.87,
+        "averageCounts": 36.689,
+        "averageTurnsToBreak": 17.65638766519824,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 801,
+        "winRate": 0.801,
+        "averageActions": 50.15,
+        "averageCounts": 44.353,
+        "averageTurnsToBreak": 14.464,
+        "errors": []
+      }
+    },
+    {
+      "floor": 19,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.193,
+      "winRateGimmickSealed": 0.847,
+      "averageTurnsToBreak": 14.337,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 193,
+        "winRate": 0.193,
+        "averageActions": 37.064,
+        "averageCounts": 36.186,
+        "averageTurnsToBreak": 16.65247252747253,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 847,
+        "winRate": 0.847,
+        "averageActions": 51.909,
+        "averageCounts": 46.262,
+        "averageTurnsToBreak": 14.337,
+        "errors": []
+      }
+    },
+    {
+      "floor": 20,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.219,
+      "winRateGimmickSealed": 0.803,
+      "averageTurnsToBreak": 6.655,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 219,
+        "winRate": 0.219,
+        "averageActions": 25.906,
+        "averageCounts": 21.179,
+        "averageTurnsToBreak": 7.622524752475248,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 803,
+        "winRate": 0.803,
+        "averageActions": 29.889,
+        "averageCounts": 22.14,
+        "averageTurnsToBreak": 6.655,
+        "errors": []
+      }
+    },
+    {
+      "floor": 21,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.211,
+      "winRateGimmickSealed": 0.84,
+      "averageTurnsToBreak": 9.362,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 211,
+        "winRate": 0.211,
+        "averageActions": 31.472,
+        "averageCounts": 28.559,
+        "averageTurnsToBreak": 10.32845744680851,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 840,
+        "winRate": 0.84,
+        "averageActions": 45.869,
+        "averageCounts": 39.904,
+        "averageTurnsToBreak": 9.362,
+        "errors": []
+      }
+    },
+    {
+      "floor": 22,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.197,
+      "winRateGimmickSealed": 0.838,
+      "averageTurnsToBreak": 6.656,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 197,
+        "winRate": 0.197,
+        "averageActions": 20.242,
+        "averageCounts": 14.808,
+        "averageTurnsToBreak": 8.202614379084967,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 838,
+        "winRate": 0.838,
+        "averageActions": 26.867,
+        "averageCounts": 18.23,
+        "averageTurnsToBreak": 6.656,
+        "errors": []
+      }
+    },
+    {
+      "floor": 23,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.195,
+      "winRateGimmickSealed": 0.803,
+      "averageTurnsToBreak": 20.357,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 195,
+        "winRate": 0.195,
+        "averageActions": 54.008,
+        "averageCounts": 45.088,
+        "averageTurnsToBreak": 21.325428194993414,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 803,
+        "winRate": 0.803,
+        "averageActions": 78.396,
+        "averageCounts": 62.441,
+        "averageTurnsToBreak": 20.357,
+        "errors": []
+      }
+    },
+    {
+      "floor": 24,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.196,
+      "winRateGimmickSealed": 0.818,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 196,
+        "winRate": 0.196,
+        "averageActions": 33.395,
+        "averageCounts": 23.995,
+        "averageTurnsToBreak": 6.643419572553431,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 818,
+        "winRate": 0.818,
+        "averageActions": 45.854,
+        "averageCounts": 30.487,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 25,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.213,
+      "winRateGimmickSealed": 0.841,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 213,
+        "winRate": 0.213,
+        "averageActions": 27.15,
+        "averageCounts": 21.389,
+        "averageTurnsToBreak": 7.001245330012453,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 841,
+        "winRate": 0.841,
+        "averageActions": 39.423,
+        "averageCounts": 29.553,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 26,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.223,
+      "winRateGimmickSealed": 0.848,
+      "averageTurnsToBreak": 12.045,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 223,
+        "winRate": 0.223,
+        "averageActions": 56.045,
+        "averageCounts": 36.494,
+        "averageTurnsToBreak": 12.474387527839644,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 848,
+        "winRate": 0.848,
+        "averageActions": 74.231,
+        "averageCounts": 46.506,
+        "averageTurnsToBreak": 12.045,
+        "errors": []
+      }
+    },
+    {
+      "floor": 27,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.227,
+      "winRateGimmickSealed": 0.801,
+      "averageTurnsToBreak": 16.748,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 227,
+        "winRate": 0.227,
+        "averageActions": 57.273,
+        "averageCounts": 47.142,
+        "averageTurnsToBreak": 18.48444976076555,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 801,
+        "winRate": 0.801,
+        "averageActions": 80.751,
+        "averageCounts": 64.851,
+        "averageTurnsToBreak": 16.748,
+        "errors": []
+      }
+    },
+    {
+      "floor": 28,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.203,
+      "winRateGimmickSealed": 0.807,
+      "averageTurnsToBreak": 16.455,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 203,
+        "winRate": 0.203,
+        "averageActions": 58.563,
+        "averageCounts": 37.383,
+        "averageTurnsToBreak": 17.90688775510204,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 807,
+        "winRate": 0.807,
+        "averageActions": 87.799,
+        "averageCounts": 52.607,
+        "averageTurnsToBreak": 16.455,
+        "errors": []
+      }
+    },
+    {
+      "floor": 29,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.209,
+      "winRateGimmickSealed": 0.819,
+      "averageTurnsToBreak": 9.694,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 209,
+        "winRate": 0.209,
+        "averageActions": 34.529,
+        "averageCounts": 19.12,
+        "averageTurnsToBreak": 9.741307371349096,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 819,
+        "winRate": 0.819,
+        "averageActions": 54.771,
+        "averageCounts": 27.423,
+        "averageTurnsToBreak": 9.694,
+        "errors": []
+      }
+    },
+    {
+      "floor": 30,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.194,
+      "winRateGimmickSealed": 0.838,
+      "averageTurnsToBreak": 12.063,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 194,
+        "winRate": 0.194,
+        "averageActions": 47.762,
+        "averageCounts": 25.102,
+        "averageTurnsToBreak": 11.949350649350649,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 838,
+        "winRate": 0.838,
+        "averageActions": 73.678,
+        "averageCounts": 35.941,
+        "averageTurnsToBreak": 12.063,
+        "errors": []
+      }
+    },
+    {
+      "floor": 31,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.222,
+      "winRateGimmickSealed": 0.831,
+      "averageTurnsToBreak": 16.967,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 222,
+        "winRate": 0.222,
+        "averageActions": 79.152,
+        "averageCounts": 42.166,
+        "averageTurnsToBreak": 17.001006036217305,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 831,
+        "winRate": 0.831,
+        "averageActions": 80.638,
+        "averageCounts": 38.409,
+        "averageTurnsToBreak": 16.967,
+        "errors": []
+      }
+    },
+    {
+      "floor": 32,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.227,
+      "winRateGimmickSealed": 0.861,
+      "averageTurnsToBreak": 17.74,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 227,
+        "winRate": 0.227,
+        "averageActions": 105.557,
+        "averageCounts": 58.776,
+        "averageTurnsToBreak": 17.73138832997988,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 861,
+        "winRate": 0.861,
+        "averageActions": 103.414,
+        "averageCounts": 50.335,
+        "averageTurnsToBreak": 17.74,
+        "errors": []
+      }
+    },
+    {
+      "floor": 33,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.227,
+      "winRateGimmickSealed": 0.82,
+      "averageTurnsToBreak": 17.29,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 227,
+        "winRate": 0.227,
+        "averageActions": 74.257,
+        "averageCounts": 40.652,
+        "averageTurnsToBreak": 17.807773109243698,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 820,
+        "winRate": 0.82,
+        "averageActions": 82.601,
+        "averageCounts": 38.836,
+        "averageTurnsToBreak": 17.29,
+        "errors": []
+      }
+    },
+    {
+      "floor": 34,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.244,
+      "winRateGimmickSealed": 0.822,
+      "averageTurnsToBreak": 13.013,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 244,
+        "winRate": 0.244,
+        "averageActions": 95.447,
+        "averageCounts": 52.29,
+        "averageTurnsToBreak": 13.292585170340681,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 822,
+        "winRate": 0.822,
+        "averageActions": 90.534,
+        "averageCounts": 44.199,
+        "averageTurnsToBreak": 13.013,
+        "errors": []
+      }
+    },
+    {
+      "floor": 35,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.26,
+      "winRateGimmickSealed": 0.856,
+      "averageTurnsToBreak": 18.782,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 260,
+        "winRate": 0.26,
+        "averageActions": 139.606,
+        "averageCounts": 76.418,
+        "averageTurnsToBreak": 19.551102204408817,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 856,
+        "winRate": 0.856,
+        "averageActions": 118.298,
+        "averageCounts": 58.538,
+        "averageTurnsToBreak": 18.782,
+        "errors": []
+      }
+    },
+    {
+      "floor": 36,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.229,
+      "winRateGimmickSealed": 0.864,
+      "averageTurnsToBreak": 18.856,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 229,
+        "winRate": 0.229,
+        "averageActions": 138.477,
+        "averageCounts": 74.922,
+        "averageTurnsToBreak": 19.42942942942943,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 864,
+        "winRate": 0.864,
+        "averageActions": 117.913,
+        "averageCounts": 58.163,
+        "averageTurnsToBreak": 18.856,
+        "errors": []
+      }
+    },
+    {
+      "floor": 37,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.2,
+      "winRateGimmickSealed": 0.861,
+      "averageTurnsToBreak": 12.98,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 200,
+        "winRate": 0.2,
+        "averageActions": 97.407,
+        "averageCounts": 48.713,
+        "averageTurnsToBreak": 13.658163265306122,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 861,
+        "winRate": 0.861,
+        "averageActions": 94.868,
+        "averageCounts": 42.292,
+        "averageTurnsToBreak": 12.98,
+        "errors": []
+      }
+    },
+    {
+      "floor": 38,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.257,
+      "winRateGimmickSealed": 0.801,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 257,
+        "winRate": 0.257,
+        "averageActions": 69.092,
+        "averageCounts": 34.771,
+        "averageTurnsToBreak": 6.049147442326981,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 801,
+        "winRate": 0.801,
+        "averageActions": 70.722,
+        "averageCounts": 32.41,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 39,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.238,
+      "winRateGimmickSealed": 0.835,
+      "averageTurnsToBreak": 8.486,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 238,
+        "winRate": 0.238,
+        "averageActions": 85.344,
+        "averageCounts": 41.129,
+        "averageTurnsToBreak": 9.231,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 835,
+        "winRate": 0.835,
+        "averageActions": 75.809,
+        "averageCounts": 34.595,
+        "averageTurnsToBreak": 8.486,
+        "errors": []
+      }
+    },
+    {
+      "floor": 40,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.211,
+      "winRateGimmickSealed": 0.841,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 211,
+        "winRate": 0.211,
+        "averageActions": 56.823,
+        "averageCounts": 25.691,
+        "averageTurnsToBreak": 6.082164328657314,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 841,
+        "winRate": 0.841,
+        "averageActions": 62.805,
+        "averageCounts": 26.547,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 41,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.237,
+      "winRateGimmickSealed": 0.852,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 237,
+        "winRate": 0.237,
+        "averageActions": 28.601,
+        "averageCounts": 13.313,
+        "averageTurnsToBreak": 6.627777777777778,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 852,
+        "winRate": 0.852,
+        "averageActions": 46.24,
+        "averageCounts": 20.069,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 42,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.252,
+      "winRateGimmickSealed": 0.83,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 252,
+        "winRate": 0.252,
+        "averageActions": 47.768,
+        "averageCounts": 21.141,
+        "averageTurnsToBreak": 6.382903981264637,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 830,
+        "winRate": 0.83,
+        "averageActions": 71.14,
+        "averageCounts": 30.76,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 43,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.199,
+      "winRateGimmickSealed": 0.816,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 199,
+        "winRate": 0.199,
+        "averageActions": 30.572,
+        "averageCounts": 14.325,
+        "averageTurnsToBreak": 6.558981233243967,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 816,
+        "winRate": 0.816,
+        "averageActions": 48.917,
+        "averageCounts": 20.713,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 44,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.205,
+      "winRateGimmickSealed": 0.826,
+      "averageTurnsToBreak": 9.37,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 205,
+        "winRate": 0.205,
+        "averageActions": 53.329,
+        "averageCounts": 24.721,
+        "averageTurnsToBreak": 9.529411764705882,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 826,
+        "winRate": 0.826,
+        "averageActions": 84.444,
+        "averageCounts": 37.931,
+        "averageTurnsToBreak": 9.37,
+        "errors": []
+      }
+    },
+    {
+      "floor": 45,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.195,
+      "winRateGimmickSealed": 0.837,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 195,
+        "winRate": 0.195,
+        "averageActions": 32.793,
+        "averageCounts": 14.139,
+        "averageTurnsToBreak": 6.543360433604336,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 837,
+        "winRate": 0.837,
+        "averageActions": 55.089,
+        "averageCounts": 22.516,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 46,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.216,
+      "winRateGimmickSealed": 0.816,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 216,
+        "winRate": 0.216,
+        "averageActions": 58.681,
+        "averageCounts": 24.216,
+        "averageTurnsToBreak": 6.20045045045045,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 816,
+        "winRate": 0.816,
+        "averageActions": 82.728,
+        "averageCounts": 34.18,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 47,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.207,
+      "winRateGimmickSealed": 0.828,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 207,
+        "winRate": 0.207,
+        "averageActions": 36.819,
+        "averageCounts": 15.816,
+        "averageTurnsToBreak": 6.564660691421254,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 828,
+        "winRate": 0.828,
+        "averageActions": 59.931,
+        "averageCounts": 24.81,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 48,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.205,
+      "winRateGimmickSealed": 0.824,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 205,
+        "winRate": 0.205,
+        "averageActions": 64.255,
+        "averageCounts": 26.486,
+        "averageTurnsToBreak": 6.344827586206897,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 824,
+        "winRate": 0.824,
+        "averageActions": 88.517,
+        "averageCounts": 35.762,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 49,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.219,
+      "winRateGimmickSealed": 0.823,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 219,
+        "winRate": 0.219,
+        "averageActions": 62.501,
+        "averageCounts": 25.465,
+        "averageTurnsToBreak": 6.324503311258278,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 823,
+        "winRate": 0.823,
+        "averageActions": 85.234,
+        "averageCounts": 34.249,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 50,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.243,
+      "winRateGimmickSealed": 0.825,
+      "averageTurnsToBreak": 12.189,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 243,
+        "winRate": 0.243,
+        "averageActions": 85.955,
+        "averageCounts": 38.791,
+        "averageTurnsToBreak": 12.742441209406495,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 825,
+        "winRate": 0.825,
+        "averageActions": 119.416,
+        "averageCounts": 55.271,
+        "averageTurnsToBreak": 12.189,
+        "errors": []
+      }
+    },
+    {
+      "floor": 51,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.253,
+      "winRateGimmickSealed": 0.806,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 253,
+        "winRate": 0.253,
+        "averageActions": 56.247,
+        "averageCounts": 23.962,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 806,
+        "winRate": 0.806,
+        "averageActions": 72.492,
+        "averageCounts": 28.636,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 52,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.212,
+      "winRateGimmickSealed": 0.809,
+      "averageTurnsToBreak": 18.716,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 212,
+        "winRate": 0.212,
+        "averageActions": 119.88,
+        "averageCounts": 54.385,
+        "averageTurnsToBreak": 18.812957157784744,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 809,
+        "winRate": 0.809,
+        "averageActions": 151.247,
+        "averageCounts": 64.121,
+        "averageTurnsToBreak": 18.716,
+        "errors": []
+      }
+    },
+    {
+      "floor": 53,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.252,
+      "winRateGimmickSealed": 0.818,
+      "averageTurnsToBreak": 18.453,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 252,
+        "winRate": 0.252,
+        "averageActions": 145.852,
+        "averageCounts": 66.723,
+        "averageTurnsToBreak": 18.43243243243243,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 818,
+        "winRate": 0.818,
+        "averageActions": 161.828,
+        "averageCounts": 69.058,
+        "averageTurnsToBreak": 18.453,
+        "errors": []
+      }
+    },
+    {
+      "floor": 54,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.24,
+      "winRateGimmickSealed": 0.83,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 240,
+        "winRate": 0.24,
+        "averageActions": 63.131,
+        "averageCounts": 25.806,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 830,
+        "winRate": 0.83,
+        "averageActions": 88.525,
+        "averageCounts": 34.932,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 55,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.236,
+      "winRateGimmickSealed": 0.829,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 236,
+        "winRate": 0.236,
+        "averageActions": 76.799,
+        "averageCounts": 30.42,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 829,
+        "winRate": 0.829,
+        "averageActions": 95.9,
+        "averageCounts": 35.599,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 56,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.224,
+      "winRateGimmickSealed": 0.842,
+      "averageTurnsToBreak": 10.924,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 224,
+        "winRate": 0.224,
+        "averageActions": 101.503,
+        "averageCounts": 44.955,
+        "averageTurnsToBreak": 11.009375,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 842,
+        "winRate": 0.842,
+        "averageActions": 132.82,
+        "averageCounts": 55.097,
+        "averageTurnsToBreak": 10.924,
+        "errors": []
+      }
+    },
+    {
+      "floor": 57,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.25,
+      "winRateGimmickSealed": 0.808,
+      "averageTurnsToBreak": 10.875,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 250,
+        "winRate": 0.25,
+        "averageActions": 107.411,
+        "averageCounts": 47.796,
+        "averageTurnsToBreak": 11.006198347107437,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 808,
+        "winRate": 0.808,
+        "averageActions": 134.429,
+        "averageCounts": 56.196,
+        "averageTurnsToBreak": 10.875,
+        "errors": []
+      }
+    },
+    {
+      "floor": 58,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.24,
+      "winRateGimmickSealed": 0.835,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 240,
+        "winRate": 0.24,
+        "averageActions": 80.107,
+        "averageCounts": 32.46,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 835,
+        "winRate": 0.835,
+        "averageActions": 99.788,
+        "averageCounts": 37.981,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 59,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.211,
+      "winRateGimmickSealed": 0.824,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 211,
+        "winRate": 0.211,
+        "averageActions": 87.458,
+        "averageCounts": 33.188,
+        "averageTurnsToBreak": 6.055439330543933,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 824,
+        "winRate": 0.824,
+        "averageActions": 117.83,
+        "averageCounts": 41.473,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 60,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.241,
+      "winRateGimmickSealed": 0.861,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 241,
+        "winRate": 0.241,
+        "averageActions": 66.059,
+        "averageCounts": 24.727,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 861,
+        "winRate": 0.861,
+        "averageActions": 92.714,
+        "averageCounts": 32.482,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 61,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.233,
+      "winRateGimmickSealed": 0.844,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 233,
+        "winRate": 0.233,
+        "averageActions": 74.569,
+        "averageCounts": 27.422,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 844,
+        "winRate": 0.844,
+        "averageActions": 98.143,
+        "averageCounts": 34.716,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 62,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.213,
+      "winRateGimmickSealed": 0.815,
+      "averageTurnsToBreak": 13.283,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 213,
+        "winRate": 0.213,
+        "averageActions": 108.152,
+        "averageCounts": 41.597,
+        "averageTurnsToBreak": 14.259,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 815,
+        "winRate": 0.815,
+        "averageActions": 125.973,
+        "averageCounts": 47.885,
+        "averageTurnsToBreak": 13.283,
+        "errors": []
+      }
+    },
+    {
+      "floor": 63,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.225,
+      "winRateGimmickSealed": 0.832,
+      "averageTurnsToBreak": 19.051,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 225,
+        "winRate": 0.225,
+        "averageActions": 172.157,
+        "averageCounts": 66.052,
+        "averageTurnsToBreak": 19.29029029029029,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 832,
+        "winRate": 0.832,
+        "averageActions": 212.168,
+        "averageCounts": 81.323,
+        "averageTurnsToBreak": 19.051,
+        "errors": []
+      }
+    },
+    {
+      "floor": 64,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.213,
+      "winRateGimmickSealed": 0.848,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 213,
+        "winRate": 0.213,
+        "averageActions": 78.369,
+        "averageCounts": 28.523,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 848,
+        "winRate": 0.848,
+        "averageActions": 102.528,
+        "averageCounts": 36.221,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 65,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.21,
+      "winRateGimmickSealed": 0.811,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 210,
+        "winRate": 0.21,
+        "averageActions": 75.748,
+        "averageCounts": 27.304,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 811,
+        "winRate": 0.811,
+        "averageActions": 95.803,
+        "averageCounts": 33.867,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 66,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.209,
+      "winRateGimmickSealed": 0.792,
+      "averageTurnsToBreak": 19.328,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 209,
+        "winRate": 0.209,
+        "averageActions": 165.119,
+        "averageCounts": 62.897,
+        "averageTurnsToBreak": 19.504596527068436,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 792,
+        "winRate": 0.792,
+        "averageActions": 224.07,
+        "averageCounts": 85.718,
+        "averageTurnsToBreak": 19.328,
+        "errors": []
+      }
+    },
+    {
+      "floor": 67,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.204,
+      "winRateGimmickSealed": 0.806,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 204,
+        "winRate": 0.204,
+        "averageActions": 74.843,
+        "averageCounts": 27.024,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 806,
+        "winRate": 0.806,
+        "averageActions": 99.299,
+        "averageCounts": 34.78,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 68,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.222,
+      "winRateGimmickSealed": 0.871,
+      "averageTurnsToBreak": 18.425,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 222,
+        "winRate": 0.222,
+        "averageActions": 183.821,
+        "averageCounts": 68.432,
+        "averageTurnsToBreak": 19.267748478701826,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 871,
+        "winRate": 0.871,
+        "averageActions": 229.582,
+        "averageCounts": 84.684,
+        "averageTurnsToBreak": 18.425,
+        "errors": []
+      }
+    },
+    {
+      "floor": 69,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.244,
+      "winRateGimmickSealed": 0.863,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 244,
+        "winRate": 0.244,
+        "averageActions": 71.723,
+        "averageCounts": 26.022,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 863,
+        "winRate": 0.863,
+        "averageActions": 97.129,
+        "averageCounts": 34.077,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 70,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.227,
+      "winRateGimmickSealed": 0.835,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 227,
+        "winRate": 0.227,
+        "averageActions": 90.749,
+        "averageCounts": 32.943,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 835,
+        "winRate": 0.835,
+        "averageActions": 113.014,
+        "averageCounts": 41.444,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 71,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.207,
+      "winRateGimmickSealed": 0.874,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 207,
+        "winRate": 0.207,
+        "averageActions": 66.011,
+        "averageCounts": 23.948,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 874,
+        "winRate": 0.874,
+        "averageActions": 102.27,
+        "averageCounts": 36.218,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 72,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.246,
+      "winRateGimmickSealed": 0.87,
+      "averageTurnsToBreak": 18.441,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 246,
+        "winRate": 0.246,
+        "averageActions": 162.772,
+        "averageCounts": 62.229,
+        "averageTurnsToBreak": 19.349462365591396,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 870,
+        "winRate": 0.87,
+        "averageActions": 232.16,
+        "averageCounts": 85.658,
+        "averageTurnsToBreak": 18.441,
+        "errors": []
+      }
+    },
+    {
+      "floor": 73,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.231,
+      "winRateGimmickSealed": 0.836,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 231,
+        "winRate": 0.231,
+        "averageActions": 92.784,
+        "averageCounts": 34.346,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 836,
+        "winRate": 0.836,
+        "averageActions": 132.402,
+        "averageCounts": 48.888,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 74,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.202,
+      "winRateGimmickSealed": 0.829,
+      "averageTurnsToBreak": 18.128,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 202,
+        "winRate": 0.202,
+        "averageActions": 187.27,
+        "averageCounts": 69.218,
+        "averageTurnsToBreak": 18.487041036717063,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 829,
+        "winRate": 0.829,
+        "averageActions": 283.177,
+        "averageCounts": 102.341,
+        "averageTurnsToBreak": 18.128,
+        "errors": []
+      }
+    },
+    {
+      "floor": 75,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.193,
+      "winRateGimmickSealed": 0.843,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 193,
+        "winRate": 0.193,
+        "averageActions": 103.797,
+        "averageCounts": 38.247,
+        "averageTurnsToBreak": 6.123404255319149,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 843,
+        "winRate": 0.843,
+        "averageActions": 146.115,
+        "averageCounts": 53.62,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 76,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.193,
+      "winRateGimmickSealed": 0.87,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 193,
+        "winRate": 0.193,
+        "averageActions": 70.225,
+        "averageCounts": 25.253,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 870,
+        "winRate": 0.87,
+        "averageActions": 105.455,
+        "averageCounts": 37.358,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 77,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.259,
+      "winRateGimmickSealed": 0.818,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 259,
+        "winRate": 0.259,
+        "averageActions": 85.173,
+        "averageCounts": 29.696,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 818,
+        "winRate": 0.818,
+        "averageActions": 117.614,
+        "averageCounts": 40.972,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 78,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.23,
+      "winRateGimmickSealed": 0.866,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 230,
+        "winRate": 0.23,
+        "averageActions": 77.287,
+        "averageCounts": 27.788,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 866,
+        "winRate": 0.866,
+        "averageActions": 111.347,
+        "averageCounts": 39.553,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 79,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.214,
+      "winRateGimmickSealed": 0.811,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 214,
+        "winRate": 0.214,
+        "averageActions": 80.193,
+        "averageCounts": 29.149,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 811,
+        "winRate": 0.811,
+        "averageActions": 114.67,
+        "averageCounts": 40.983,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 80,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.213,
+      "winRateGimmickSealed": 0.836,
+      "averageTurnsToBreak": 6,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 213,
+        "winRate": 0.213,
+        "averageActions": 110.431,
+        "averageCounts": 40.347,
+        "averageTurnsToBreak": 6.104366347177849,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 836,
+        "winRate": 0.836,
+        "averageActions": 154.614,
+        "averageCounts": 57.085,
+        "averageTurnsToBreak": 6,
+        "errors": []
+      }
+    },
+    {
+      "floor": 81,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.235,
+      "winRateGimmickSealed": 0.802,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 235,
+        "winRate": 0.235,
+        "averageActions": 91.97,
+        "averageCounts": 36.768,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 802,
+        "winRate": 0.802,
+        "averageActions": 117.03,
+        "averageCounts": 42.327,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 82,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.249,
+      "winRateGimmickSealed": 0.844,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 249,
+        "winRate": 0.249,
+        "averageActions": 100.686,
+        "averageCounts": 40.829,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 844,
+        "winRate": 0.844,
+        "averageActions": 136.485,
+        "averageCounts": 50.627,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 83,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.207,
+      "winRateGimmickSealed": 0.857,
+      "averageTurnsToBreak": 17.71,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 207,
+        "winRate": 0.207,
+        "averageActions": 357.748,
+        "averageCounts": 144.352,
+        "averageTurnsToBreak": 17.507,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 857,
+        "winRate": 0.857,
+        "averageActions": 380.835,
+        "averageCounts": 137.82,
+        "averageTurnsToBreak": 17.71,
+        "errors": []
+      }
+    },
+    {
+      "floor": 84,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.193,
+      "winRateGimmickSealed": 0.835,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 193,
+        "winRate": 0.193,
+        "averageActions": 82.386,
+        "averageCounts": 32.375,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 835,
+        "winRate": 0.835,
+        "averageActions": 119.946,
+        "averageCounts": 42.165,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 85,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.245,
+      "winRateGimmickSealed": 0.857,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 245,
+        "winRate": 0.245,
+        "averageActions": 80.591,
+        "averageCounts": 29.071,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 857,
+        "winRate": 0.857,
+        "averageActions": 118.437,
+        "averageCounts": 41.421,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 86,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.26,
+      "winRateGimmickSealed": 0.867,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 260,
+        "winRate": 0.26,
+        "averageActions": 82.639,
+        "averageCounts": 29.875,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 867,
+        "winRate": 0.867,
+        "averageActions": 120.866,
+        "averageCounts": 41.713,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 87,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.249,
+      "winRateGimmickSealed": 0.862,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 249,
+        "winRate": 0.249,
+        "averageActions": 108.39,
+        "averageCounts": 39.064,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 862,
+        "winRate": 0.862,
+        "averageActions": 149.358,
+        "averageCounts": 54.117,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 88,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.209,
+      "winRateGimmickSealed": 0.868,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 209,
+        "winRate": 0.209,
+        "averageActions": 81.6,
+        "averageCounts": 29.436,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 868,
+        "winRate": 0.868,
+        "averageActions": 122.842,
+        "averageCounts": 42.557,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 89,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.214,
+      "winRateGimmickSealed": 0.839,
+      "averageTurnsToBreak": 11.187,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 214,
+        "winRate": 0.214,
+        "averageActions": 169.781,
+        "averageCounts": 64.43,
+        "averageTurnsToBreak": 12.793908629441624,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 839,
+        "winRate": 0.839,
+        "averageActions": 219.218,
+        "averageCounts": 79.574,
+        "averageTurnsToBreak": 11.187,
+        "errors": []
+      }
+    },
+    {
+      "floor": 90,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.21,
+      "winRateGimmickSealed": 0.84,
+      "averageTurnsToBreak": 6.672,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 210,
+        "winRate": 0.21,
+        "averageActions": 144.475,
+        "averageCounts": 52.173,
+        "averageTurnsToBreak": 6.0162932790224035,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 840,
+        "winRate": 0.84,
+        "averageActions": 188.201,
+        "averageCounts": 68.727,
+        "averageTurnsToBreak": 6.672,
+        "errors": []
+      }
+    },
+    {
+      "floor": 91,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.195,
+      "winRateGimmickSealed": 0.802,
+      "averageTurnsToBreak": 7,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 195,
+        "winRate": 0.195,
+        "averageActions": 319.944,
+        "averageCounts": 118.983,
+        "averageTurnsToBreak": 8.543543543543544,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 802,
+        "winRate": 0.802,
+        "averageActions": 293.076,
+        "averageCounts": 103.409,
+        "averageTurnsToBreak": 7,
+        "errors": []
+      }
+    },
+    {
+      "floor": 92,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.228,
+      "winRateGimmickSealed": 0.861,
+      "averageTurnsToBreak": 14.764,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 228,
+        "winRate": 0.228,
+        "averageActions": 507.216,
+        "averageCounts": 195.322,
+        "averageTurnsToBreak": 33.44,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 861,
+        "winRate": 0.861,
+        "averageActions": 410.832,
+        "averageCounts": 144.326,
+        "averageTurnsToBreak": 14.764,
+        "errors": []
+      }
+    },
+    {
+      "floor": 93,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.207,
+      "winRateGimmickSealed": 0.8,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 207,
+        "winRate": 0.207,
+        "averageActions": 216.997,
+        "averageCounts": 80.122,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 800,
+        "winRate": 0.8,
+        "averageActions": 204.072,
+        "averageCounts": 73.25,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 94,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.22,
+      "winRateGimmickSealed": 0.868,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 220,
+        "winRate": 0.22,
+        "averageActions": 110.989,
+        "averageCounts": 38.105,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 868,
+        "winRate": 0.868,
+        "averageActions": 131.907,
+        "averageCounts": 45.999,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 95,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.229,
+      "winRateGimmickSealed": 0.82,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 229,
+        "winRate": 0.229,
+        "averageActions": 232.919,
+        "averageCounts": 83.959,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 820,
+        "winRate": 0.82,
+        "averageActions": 225.818,
+        "averageCounts": 79.327,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 96,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.223,
+      "winRateGimmickSealed": 0.821,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 223,
+        "winRate": 0.223,
+        "averageActions": 202.914,
+        "averageCounts": 74.64,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 821,
+        "winRate": 0.821,
+        "averageActions": 171.16,
+        "averageCounts": 61.703,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 97,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.229,
+      "winRateGimmickSealed": 0.813,
+      "averageTurnsToBreak": 9.031,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 229,
+        "winRate": 0.229,
+        "averageActions": 283.353,
+        "averageCounts": 102.454,
+        "averageTurnsToBreak": 11.487,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 813,
+        "winRate": 0.813,
+        "averageActions": 274.988,
+        "averageCounts": 95.196,
+        "averageTurnsToBreak": 9.031,
+        "errors": []
+      }
+    },
+    {
+      "floor": 98,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.238,
+      "winRateGimmickSealed": 0.835,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 238,
+        "winRate": 0.238,
+        "averageActions": 123.107,
+        "averageCounts": 42.112,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 835,
+        "winRate": 0.835,
+        "averageActions": 140.083,
+        "averageCounts": 50.455,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    },
+    {
+      "floor": 99,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.203,
+      "winRateGimmickSealed": 0.815,
+      "averageTurnsToBreak": 14.547,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 203,
+        "winRate": 0.203,
+        "averageActions": 536.319,
+        "averageCounts": 202.29,
+        "averageTurnsToBreak": 31.754812563323203,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 815,
+        "winRate": 0.815,
+        "averageActions": 441.874,
+        "averageCounts": 157.182,
+        "averageTurnsToBreak": 14.547,
+        "errors": []
+      }
+    },
+    {
+      "floor": 100,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.228,
+      "winRateGimmickSealed": 0.836,
+      "averageTurnsToBreak": 2,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 228,
+        "winRate": 0.228,
+        "averageActions": 169.614,
+        "averageCounts": 61.284,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 836,
+        "winRate": 0.836,
+        "averageActions": 153.255,
+        "averageCounts": 55.554,
+        "averageTurnsToBreak": 2,
+        "errors": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,810 @@
+{
+  "date": "2026-10-25",
+  "trialsPerScenario": 1000,
+  "errors": 0,
+  "balancePassed": true,
+  "crossover": {
+    "passed": true,
+    "violations": []
+  },
+  "narrative": [
+    {
+      "floor": 1,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 2,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 3,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 4,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 5,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 6,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 7,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 8,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 9,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    },
+    {
+      "floor": 10,
+      "valid": true,
+      "emojiViolations": [],
+      "blacklistViolations": [],
+      "missingPlaceholders": [],
+      "structuralViolations": [],
+      "usedPlaceholders": [
+        "player_name",
+        "player_weapon",
+        "ally_dps",
+        "ally_tank",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "sub_dungeon_name",
+        "gimmick_name",
+        "boss_name",
+        "tier_low_ore",
+        "tier_high_ore",
+        "player_weapon_type",
+        "ally_dps_weapon",
+        "ally_tank_weapon",
+        "unique_weapon"
+      ],
+      "loreProbability": 0.03
+    }
+  ],
+  "masterDataDrift": [
+    {
+      "floor": 2,
+      "field": "weaponBaseAtk",
+      "originalMaster": 96,
+      "scaler": 106
+    },
+    {
+      "floor": 2,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 128,
+      "scaler": 141
+    },
+    {
+      "floor": 2,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 204,
+      "scaler": 225
+    },
+    {
+      "floor": 3,
+      "field": "weaponBaseAtk",
+      "originalMaster": 102,
+      "scaler": 122
+    },
+    {
+      "floor": 3,
+      "field": "floorBoss.hp",
+      "originalMaster": 3881,
+      "scaler": 3875
+    },
+    {
+      "floor": 3,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 180,
+      "scaler": 215
+    },
+    {
+      "floor": 3,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 288,
+      "scaler": 344
+    },
+    {
+      "floor": 4,
+      "field": "mapFullSellRewardCol",
+      "originalMaster": 1782,
+      "scaler": 1776
+    },
+    {
+      "floor": 4,
+      "field": "weaponBaseAtk",
+      "originalMaster": 109,
+      "scaler": 139
+    },
+    {
+      "floor": 4,
+      "field": "floorBoss.hp",
+      "originalMaster": 4483,
+      "scaler": 4465
+    },
+    {
+      "floor": 4,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 177,
+      "scaler": 225
+    },
+    {
+      "floor": 4,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 283,
+      "scaler": 360
+    },
+    {
+      "floor": 5,
+      "field": "mapFullSellRewardCol",
+      "originalMaster": 1941,
+      "scaler": 1936
+    },
+    {
+      "floor": 5,
+      "field": "weaponBaseAtk",
+      "originalMaster": 116,
+      "scaler": 156
+    },
+    {
+      "floor": 5,
+      "field": "floorBoss.hp",
+      "originalMaster": 5112,
+      "scaler": 5076
+    },
+    {
+      "floor": 5,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 181,
+      "scaler": 244
+    },
+    {
+      "floor": 5,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 289,
+      "scaler": 390
+    },
+    {
+      "floor": 6,
+      "field": "enemyBaseAtk",
+      "originalMaster": 260,
+      "scaler": 259
+    },
+    {
+      "floor": 6,
+      "field": "weaponBaseAtk",
+      "originalMaster": 124,
+      "scaler": 174
+    },
+    {
+      "floor": 6,
+      "field": "floorBoss.hp",
+      "originalMaster": 5770,
+      "scaler": 5708
+    },
+    {
+      "floor": 6,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 152,
+      "scaler": 214
+    },
+    {
+      "floor": 6,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 243,
+      "scaler": 342
+    },
+    {
+      "floor": 7,
+      "field": "weaponBaseAtk",
+      "originalMaster": 133,
+      "scaler": 193
+    },
+    {
+      "floor": 7,
+      "field": "floorBoss.hp",
+      "originalMaster": 6458,
+      "scaler": 6365
+    },
+    {
+      "floor": 7,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 241,
+      "scaler": 349
+    },
+    {
+      "floor": 7,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 385,
+      "scaler": 558
+    },
+    {
+      "floor": 8,
+      "field": "weaponBaseAtk",
+      "originalMaster": 142,
+      "scaler": 212
+    },
+    {
+      "floor": 8,
+      "field": "floorBoss.hp",
+      "originalMaster": 7178,
+      "scaler": 7048
+    },
+    {
+      "floor": 8,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 205,
+      "scaler": 307
+    },
+    {
+      "floor": 8,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 328,
+      "scaler": 491
+    },
+    {
+      "floor": 9,
+      "field": "weaponBaseAtk",
+      "originalMaster": 152,
+      "scaler": 232
+    },
+    {
+      "floor": 9,
+      "field": "floorBoss.hp",
+      "originalMaster": 7933,
+      "scaler": 7759
+    },
+    {
+      "floor": 9,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 202,
+      "scaler": 309
+    },
+    {
+      "floor": 9,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 323,
+      "scaler": 494
+    },
+    {
+      "floor": 10,
+      "field": "mapFullSellRewardCol",
+      "originalMaster": 2986,
+      "scaler": 2981
+    },
+    {
+      "floor": 10,
+      "field": "weaponBaseAtk",
+      "originalMaster": 163,
+      "scaler": 253
+    },
+    {
+      "floor": 10,
+      "field": "floorBoss.hp",
+      "originalMaster": 8725,
+      "scaler": 8501
+    },
+    {
+      "floor": 10,
+      "field": "uniqueWeapon.baseAtk",
+      "originalMaster": 288,
+      "scaler": 447
+    },
+    {
+      "floor": 10,
+      "field": "uniqueWeapon.maxAtk",
+      "originalMaster": 460,
+      "scaler": 715
+    }
+  ],
+  "combat": [
+    {
+      "floor": 1,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.205,
+      "winRateGimmickSealed": 0.838,
+      "averageTurnsToBreak": 8.407,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 205,
+        "winRate": 0.205,
+        "averageActions": 40.782,
+        "averageCounts": 98.916,
+        "averageTurnsToBreak": 11.823529411764707,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 838,
+        "winRate": 0.838,
+        "averageActions": 43.619,
+        "averageCounts": 91.027,
+        "averageTurnsToBreak": 8.407,
+        "errors": []
+      }
+    },
+    {
+      "floor": 2,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.256,
+      "winRateGimmickSealed": 0.842,
+      "averageTurnsToBreak": 7.598,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 256,
+        "winRate": 0.256,
+        "averageActions": 38.609,
+        "averageCounts": 75.016,
+        "averageTurnsToBreak": 15.206263498920086,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 842,
+        "winRate": 0.842,
+        "averageActions": 35.962,
+        "averageCounts": 64.125,
+        "averageTurnsToBreak": 7.598,
+        "errors": []
+      }
+    },
+    {
+      "floor": 3,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.235,
+      "winRateGimmickSealed": 0.825,
+      "averageTurnsToBreak": 10.467,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 235,
+        "winRate": 0.235,
+        "averageActions": 30.018,
+        "averageCounts": 62.004,
+        "averageTurnsToBreak": 11.681,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 825,
+        "winRate": 0.825,
+        "averageActions": 47.042,
+        "averageCounts": 86.651,
+        "averageTurnsToBreak": 10.467,
+        "errors": []
+      }
+    },
+    {
+      "floor": 4,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.237,
+      "winRateGimmickSealed": 0.848,
+      "averageTurnsToBreak": 13.782,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 237,
+        "winRate": 0.237,
+        "averageActions": 60.518,
+        "averageCounts": 103.695,
+        "averageTurnsToBreak": 35.74658385093168,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 848,
+        "winRate": 0.848,
+        "averageActions": 67.987,
+        "averageCounts": 117.604,
+        "averageTurnsToBreak": 13.782,
+        "errors": []
+      }
+    },
+    {
+      "floor": 5,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.199,
+      "winRateGimmickSealed": 0.828,
+      "averageTurnsToBreak": 6.681,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 199,
+        "winRate": 0.199,
+        "averageActions": 19.006,
+        "averageCounts": 34.932,
+        "averageTurnsToBreak": 6.202,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 828,
+        "winRate": 0.828,
+        "averageActions": 30.027,
+        "averageCounts": 49.016,
+        "averageTurnsToBreak": 6.681,
+        "errors": []
+      }
+    },
+    {
+      "floor": 6,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.241,
+      "winRateGimmickSealed": 0.8,
+      "averageTurnsToBreak": 6.619,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 241,
+        "winRate": 0.241,
+        "averageActions": 25.795,
+        "averageCounts": 41.899,
+        "averageTurnsToBreak": 6.24,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 800,
+        "winRate": 0.8,
+        "averageActions": 34.693,
+        "averageCounts": 55.192,
+        "averageTurnsToBreak": 6.619,
+        "errors": []
+      }
+    },
+    {
+      "floor": 7,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.213,
+      "winRateGimmickSealed": 0.821,
+      "averageTurnsToBreak": 13.714,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 213,
+        "winRate": 0.213,
+        "averageActions": 41.604,
+        "averageCounts": 61.865,
+        "averageTurnsToBreak": 24.728378378378377,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 821,
+        "winRate": 0.821,
+        "averageActions": 50.496,
+        "averageCounts": 67.595,
+        "averageTurnsToBreak": 13.714,
+        "errors": []
+      }
+    },
+    {
+      "floor": 8,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.203,
+      "winRateGimmickSealed": 0.813,
+      "averageTurnsToBreak": 6.638,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 203,
+        "winRate": 0.203,
+        "averageActions": 25.726,
+        "averageCounts": 42.007,
+        "averageTurnsToBreak": 6.171,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 813,
+        "winRate": 0.813,
+        "averageActions": 32.669,
+        "averageCounts": 47.588,
+        "averageTurnsToBreak": 6.638,
+        "errors": []
+      }
+    },
+    {
+      "floor": 9,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.222,
+      "winRateGimmickSealed": 0.834,
+      "averageTurnsToBreak": 6.642,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 222,
+        "winRate": 0.222,
+        "averageActions": 25.964,
+        "averageCounts": 38.779,
+        "averageTurnsToBreak": 6.369,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 834,
+        "winRate": 0.834,
+        "averageActions": 34.41,
+        "averageCounts": 42.382,
+        "averageTurnsToBreak": 6.642,
+        "errors": []
+      }
+    },
+    {
+      "floor": 10,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.23,
+      "winRateGimmickSealed": 0.81,
+      "averageTurnsToBreak": 12.468,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 230,
+        "winRate": 0.23,
+        "averageActions": 41.926,
+        "averageCounts": 66.163,
+        "averageTurnsToBreak": 21.826647564469916,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 810,
+        "winRate": 0.81,
+        "averageActions": 44.714,
+        "averageCounts": 59.831,
+        "averageTurnsToBreak": 12.468,
+        "errors": []
+      }
+    }
+  ]
+}

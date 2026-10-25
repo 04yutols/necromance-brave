@@ -1,0 +1,76 @@
+import { CardinalFloorScaler, CardinalTownEconomyGenerator, SeededPRNG, SyllableNameGenerator, WeaponItem, SoulItem, SPOTS, SpotType, WEAPON_ROTATION_TABLE, TelemetryUnique } from '@necromance/cardinal-engine';
+import type { CombatSession } from '../combat/CombatSession.js';
+import type { DungeonNode } from '@necromance/cardinal-engine';
+import { CombatActor, createActor, Stats, TacticsStance } from '../combat/types.js';
+export interface Wallet { col: number; lowOre: number; midOre: number; highOre: number; soulDust: number }
+export interface AllyState { actor: CombatActor; equippedWeapon: WeaponItem; wallet: Wallet; pendingLoot: WeaponItem[]; souls: SoulItem[]; actionDigestLog: string[] }
+export interface FloorProgress {
+  floorNumber: number; spotExplorePct: number[]; exploreProgressPct: number; soldMapMilestonePct: number;
+  milestoneFlags: number; cachedBaseUniqueRate: number; isPityActive: boolean; uniquePityPoints: number;
+  bossRoomState: 0 | 1 | 2; purchasedIntelFlags: number; counters: Record<string, number>; resolvedNodes: string[];
+}
+export interface GameSave {
+  version: 2;
+  profile: { accountId: number; masterSeed: number; playerName: string; playerLevel: number; playerBaseStats: Stats; unallocatedStatPoints: number; highestFloorReached: number; currentActiveFloor: number; currentTacticsStance: TacticsStance; proficiencyMap: Record<string, number>; unlockedSkillIds: string[]; combatTelemetry: Record<string, number>; synthesizedTier1Skills: TelemetryUnique[]; recentTextRingBuffer: string[] };
+  inventory: { oreTier: number; playerWallet: Wallet; player: CombatActor; playerEquippedWeapon: WeaponItem; playerWeaponArsenal: WeaponItem[]; playerSoulInventory: SoulItem[]; allies: AllyState[] };
+  floors: FloorProgress[];
+  run: { activeSpotId: SpotType; currentDepth: number; randomState?: number; formationSlots: string[]; isAntiCrystalLocked: boolean; antiCrystalWaves: number; activeCampMealBuff?: string; unappraisedLoot: WeaponItem[]; collectedOres: { lowOre: number; midOre: number; highOre: number }; collectedCol: number; safeLootCount: number; pendingNode?: DungeonNode; combatSnapshot?: ReturnType<CombatSession['snapshot']> };
+  journal: string[];
+}
+export function emptyWallet(): Wallet { return { col: 0, lowOre: 0, midOre: 0, highOre: 0, soulDust: 0 }; }
+export function createGameSave(accountId: number, inputName?: string): GameSave {
+  if (!Number.isSafeInteger(accountId) || accountId < 0) throw new RangeError('Account id must be a nonnegative safe integer');
+  const masterSeed = SeededPRNG.computeDeterministicSeed(accountId, 1, 0), rng = new SeededPRNG(masterSeed), names: string[] = [];
+  if (inputName && !SyllableNameGenerator.isNameAllowed(inputName)) throw new Error('Invalid player name');
+  const name = inputName?.trim() || SyllableNameGenerator.generateCharacterName(rng); names.push(name);
+  const stock = CardinalTownEconomyGenerator.generateTownMarketAndRecipes(1, 0, masterSeed).stock;
+  const weapon = structuredClone(stock[0]);
+  const stats = { STR: 8, VIT: 8, AGI: 8, DEX: 8 };
+  const player = createActor('PLAYER', 'PLAYER', 1, stats, weapon.atk, name);
+  const allies = (['DPS', 'TANK', 'HEAL'] as const).map(role => {
+    const allyName = SyllableNameGenerator.generateCharacterName(rng, role, names); names.push(allyName);
+    const w = structuredClone(stock.find(w => w.weaponType === (role === 'DPS' ? 'RAPIER' : role === 'TANK' ? 'KATANA' : 'DAGGER') && w.rarity === 'COMMON')!);
+    const actor = createActor(role, role, 1, stats, w.atk, allyName); actor.weaponType = w.weaponType; actor.totalWT = w.weightWT + (role === 'TANK' ? 8 : 2); actor.physicalAttr = WEAPON_ROTATION_TABLE.find(meta => meta.code === w.weaponType)!.physicalAttr;
+    return { actor, equippedWeapon: w, wallet: emptyWallet(), pendingLoot: [], souls: [], actionDigestLog: [] };
+  });
+  return { version: 2, profile: { accountId, masterSeed, playerName: name, playerLevel: 1, playerBaseStats: stats, unallocatedStatPoints: 0, highestFloorReached: 1, currentActiveFloor: 1, currentTacticsStance: 'HATE_DIVERT', proficiencyMap: Object.fromEntries(WEAPON_ROTATION_TABLE.map(w => [w.code, 0])), unlockedSkillIds: [], combatTelemetry: {}, synthesizedTier1Skills: [], recentTextRingBuffer: [] },
+    inventory: { oreTier: 1, playerWallet: emptyWallet(), player, playerEquippedWeapon: weapon, playerWeaponArsenal: [], playerSoulInventory: [], allies },
+    floors: Array.from({ length: 100 }, (_, i) => ({ floorNumber: i + 1, spotExplorePct: [100, 0, 0, 0, 0, 0], exploreProgressPct: 0, soldMapMilestonePct: 0, milestoneFlags: 0, cachedBaseUniqueRate: 0, isPityActive: false, uniquePityPoints: 0, bossRoomState: 0, purchasedIntelFlags: 0, counters: {}, resolvedNodes: [] })),
+    run: { activeSpotId: SPOTS[0], currentDepth: 1, formationSlots: ['PLAYER', 'TANK', 'DPS', 'HEAL'], isAntiCrystalLocked: false, antiCrystalWaves: 0, unappraisedLoot: [], collectedOres: { lowOre: 0, midOre: 0, highOre: 0 }, collectedCol: 0, safeLootCount: 0 }, journal: [] };
+}
+export interface SaveAdapter { read(): Promise<GameSave | undefined>; write(save: GameSave): Promise<void> }
+export class MemorySaveAdapter implements SaveAdapter {
+  private data?: GameSave;
+  async read() { return this.data ? structuredClone(this.data) : undefined; }
+  async write(save: GameSave) { this.data = structuredClone(save); }
+}
+// Injected browser IDB factory keeps this package DOM-independent and Node-compatible.
+export class IndexedDbSaveAdapter implements SaveAdapter {
+  constructor(private readonly factory: any, private readonly name = 'necromance-brave') {}
+  private async database(): Promise<any> {
+    return new Promise((resolve, reject) => { const request = this.factory.open(this.name, 1); request.onupgradeneeded = () => request.result.createObjectStore('save'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
+  }
+  async read(): Promise<GameSave | undefined> {
+    const db = await this.database();
+    try { return await new Promise((resolve, reject) => { const transaction = db.transaction('save', 'readonly'); const request = transaction.objectStore('save').get('current'); transaction.oncomplete = () => resolve(request.result); transaction.onerror = () => reject(transaction.error); }); } finally { db.close(); }
+  }
+  async write(save: GameSave): Promise<void> {
+    const db = await this.database();
+    try { await new Promise<void>((resolve, reject) => { const transaction = db.transaction('save', 'readwrite'); transaction.objectStore('save').put(save, 'current'); transaction.oncomplete = () => resolve(); transaction.onerror = () => reject(transaction.error); transaction.onabort = () => reject(transaction.error); }); } finally { db.close(); }
+  }
+}
+export class GameSaveStore {
+  private lastSynced?: string;
+  constructor(private readonly adapter: SaveAdapter, private readonly syncDelta?: (delta: Partial<GameSave>) => Promise<void>) {}
+  async load() { return this.adapter.read(); }
+  async persist(save: GameSave, checkpoint?: 'ON_TOWN_ENTER' | 'ON_FLOOR_BOSS_VICTORY') {
+    CardinalFloorScaler.assertFloor(save.profile.currentActiveFloor);
+    await this.adapter.write(structuredClone(save));
+    if (checkpoint && this.syncDelta) {
+      const previous = this.lastSynced ? JSON.parse(this.lastSynced) as GameSave : undefined;
+      const delta: Partial<GameSave> = {};
+      for (const key of Object.keys(save) as (keyof GameSave)[]) if (key !== 'run' && JSON.stringify(save[key]) !== JSON.stringify(previous?.[key])) Object.assign(delta, { [key]: save[key] });
+      if (Object.keys(delta).length) { await this.syncDelta(structuredClone(delta)); this.lastSynced = JSON.stringify(save); }
+    }
+  }
+}

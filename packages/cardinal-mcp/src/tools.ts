@@ -1,0 +1,45 @@
+import { CardinalFloorScaler, CardinalUniqueGenerator, CardinalMonsterAndSoulGenerator, CardinalQuestAndTrialGenerator, CardinalTownEconomyGenerator, CardinalDungeonDAGGenerator, getFloorContext, validateNarrative, FloorNarrativeBundle, SkeletonSelection, CombatRule, COMBAT_RULES, FloorEcosystemBundle, forbiddenMatches, containsEmoji } from '@necromance/cardinal-engine';
+export interface SemanticFloorIntent { floor: number; masterSeed?: number; storyThemeTitle: string; spotNames: string[]; selectedSkeletons: SkeletonSelection; subDungeonCombatRule: CombatRule; bossPhase2Concept: string }
+export class CardinalMcpToolkit {
+  public static computeFloorScaling(floorStart: number, floorEnd: number) {
+    CardinalFloorScaler.assertFloor(floorStart); CardinalFloorScaler.assertFloor(floorEnd);
+    if (floorStart > floorEnd) throw new RangeError('floorStart must not exceed floorEnd');
+    return Array.from({ length: floorEnd - floorStart + 1 }, (_, i) => CardinalFloorScaler.computeFloorSnapshot(floorStart + i));
+  }
+  public static generateUniqueWeapon(floor: number, customMythicNameOverride?: string, customLoreOverride?: string) {
+    for (const s of [customMythicNameOverride, customLoreOverride]) if (s && (containsEmoji(s) || forbiddenMatches(s).length)) throw new Error('Invalid custom text');
+    const weapon = CardinalUniqueGenerator.getFloorUniqueManifest(floor, customMythicNameOverride);
+    const context = getFloorContext(floor);
+    const geometry = { scale: 1.2, edge: weapon.weaponType === 'KATANA' || weapon.weaponType === 'SCYTHE' ? 'CURVED' : 'STRAIGHT', vein: floor % 2 ? 'LINE' : 'RUNE', paletteTier: context.tier };
+    return { ...weapon, lore: customLoreOverride, bladeGeometry: geometry, palette: context.palette,
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M30 44L28 12L32 3L36 12L34 44Z" fill="${context.palette[0]}" stroke="${context.palette[1]}"/><path d="M23 45H41M32 46V59" stroke="${context.palette[1]}" stroke-width="3"/></svg>` };
+  }
+  public static compileSemanticIntent(intent: SemanticFloorIntent) {
+    if (intent.spotNames.length !== 6 || !intent.spotNames.every(s => s.trim())) throw new Error('Six nonempty spot names required');
+    if (!COMBAT_RULES.includes(intent.subDungeonCombatRule)) throw new Error('Unknown combat rule');
+    if (!validateNarrative(intent.floor, intent).valid) throw new Error('Intent failed governance validation');
+    const ecosystem = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(intent.floor, intent.masterSeed ?? 0, intent.selectedSkeletons);
+    const keys = ['town', 'field', 'outpost', 'subDungeon', 'shrine', 'labyrinth'] as const;
+    for (let i = 0; i < keys.length; i++) ecosystem.context.spots[keys[i]] = intent.spotNames[i];
+    ecosystem.monsters[7].phase2Concept = intent.bossPhase2Concept;
+    return { intent, ecosystem, milestones: CardinalQuestAndTrialGenerator.generateFloorMilestones(intent.floor, ecosystem), economy: CardinalTownEconomyGenerator.generateTownMarketAndRecipes(intent.floor, 0, intent.masterSeed ?? 0, ecosystem), dungeon: CardinalDungeonDAGGenerator.generate(intent.floor, 'SPOT_06_LABYRINTH', intent.masterSeed ?? 0) };
+  }
+  public static validateNarrativeAndScript(floor: number, narrativeBundle: unknown) { return validateNarrative(floor, normalizeNarrative(floor, narrativeBundle), typeof narrativeBundle !== 'string'); }
+  public static bakeFloorPackage(floor: number, narrativeBundle: FloorNarrativeBundle, masterSeed = 0, intent?: SemanticFloorIntent, compiledManifest?: { ecosystem: FloorEcosystemBundle; intent?: SemanticFloorIntent }) {
+    narrativeBundle = normalizeNarrative(floor, narrativeBundle) as FloorNarrativeBundle;
+    const validation = this.validateNarrativeAndScript(floor, narrativeBundle);
+    if (!validation.valid) throw new Error(`Narrative validation failed: ${JSON.stringify(validation)}`);
+    if (intent && intent.floor !== floor) throw new Error('Intent floor mismatch');
+    const ecosystem = compiledManifest ? structuredClone(compiledManifest.ecosystem) : intent ? this.compileSemanticIntent(intent).ecosystem : CardinalMonsterAndSoulGenerator.generateFloorEcosystem(floor, masterSeed);
+    if (!ecosystem || ecosystem.floor !== floor || ecosystem.monsters?.length !== 8 || ecosystem.souls?.length !== 8 || ecosystem.context?.floor !== floor) throw new Error('Invalid compiled ecosystem');
+    if (!validateNarrative(floor, ecosystem).valid) throw new Error('Compiled ecosystem failed governance');
+    if (ecosystem.monsters[6].hp !== CardinalFloorScaler.getSubBossHp(floor) || ecosystem.monsters[7].hp !== CardinalFloorScaler.getBossHp(floor)) throw new Error('Compiled boss HP differs from CardinalFloorScaler');
+    return { schemaVersion: '2.0.0', floor, masterSeed, ecosystem, milestones: CardinalQuestAndTrialGenerator.generateFloorMilestones(floor, ecosystem), economy: CardinalTownEconomyGenerator.generateTownMarketAndRecipes(floor, 0, masterSeed, ecosystem), uniqueWeapon: this.generateUniqueWeapon(floor), narrative: narrativeBundle };
+  }
+}
+
+export function normalizeNarrative(floor: number, payload: unknown): unknown {
+  if (!payload || typeof payload !== 'object' || !('anc01Arrival' in payload)) return payload;
+  const legacy = payload as Record<string, any>;
+  return { floor, anchors: { ANC_01_ARRIVAL: legacy.anc01Arrival, ANC_02_OUTPOST_CRISIS: legacy.anc02OutpostCrisis, ANC_03_GIMMICK_SEAL: legacy.anc03GimmickSeal, ANC_04_BOSS_ENCOUNTER: legacy.anc04BossEncounter, ANC_05_AFTERMATH_LORE: legacy.anc05AftermathLore }, bossEncounter: legacy.bossEncounter ?? { sealed: legacy.anc04BossEncounter, unsealed: legacy.anc04BossEncounter, phase2: legacy.bossPhase2Concept ?? legacy.anc04BossEncounter }, rumors: legacy.infoBrokerRumors, gazette: legacy.gazetteArticles?.[0], monoliths: legacy.monoliths ?? ['古い碑文が刻まれている。'], allyDialogue: legacy.allyTownDialogues };
+}
