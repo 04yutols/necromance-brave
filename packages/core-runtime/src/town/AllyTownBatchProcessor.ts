@@ -1,6 +1,7 @@
 import { CardinalFloorScaler, SeededPRNG, WeaponItem, weaponAttack, WEAPON_ROTATION_TABLE } from '@necromance/cardinal-engine';
 import { AllyState, GameSave } from '../store/GameSaveStore.js';
 import { BlacksmithAndSoulLabEngine as Forge } from './BlacksmithAndSoulLabEngine.js';
+import { TrapConditionManager } from '../combat/TrapConditionManager.js';
 import { SoulEquipmentResolver } from '../combat/SoulEquipmentResolver.js';
 export class AllyHeuristicEngine {
   public static evaluateItemScore(item: WeaponItem, role: 'DPS' | 'TANK' | 'HEAL'): number {
@@ -63,6 +64,7 @@ export class AllyTownBatchProcessor {
       for (const soul of [...ally.souls]) if (!best.sockets.includes(soul.id) && soul.grade !== 'BOSS_UNIQUE_SOUL') Forge.salvage(soul, ally.souls, ally.wallet, [best]);
       if (before !== best || best.plusLevel > previousPlus) records.push({ priority: best.rarity === 'FLOOR_UNIQUE' ? 0 : 2, text: `${ally.actor.name}が${best.name} +${best.plusLevel}を装備` });
       SoulEquipmentResolver.apply(ally.actor, best, ally.souls);
+      TrapConditionManager.clear(ally.actor);
       ally.actor.hp = ally.actor.maxHp; ally.actor.sp = ally.actor.maxSp; ally.actor.ailments = {}; ally.actor.waitCount = 0; ally.actor.activePostDelay = 0;
     }
     records.sort((a, b) => a.priority - b.priority);
@@ -80,6 +82,8 @@ export class AllyTownBatchProcessor {
     save.journal.push(...result.journal); save.journal = save.journal.slice(-300);
     const player = save.inventory.player;
     SoulEquipmentResolver.apply(player, save.inventory.playerEquippedWeapon, save.inventory.playerSoulInventory);
+    TrapConditionManager.clear(player);
+    delete save.run.pendingTrapEffects; delete save.run.pendingChest; delete save.run.pendingNode;
     player.hp = player.maxHp; player.sp = player.maxSp; player.ailments = {}; player.waitCount = 0; player.activePostDelay = 0;
     save.run.activeSpotId = 'SPOT_01_TOWN'; save.run.currentDepth = 1;
     return result;

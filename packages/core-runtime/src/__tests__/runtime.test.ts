@@ -174,6 +174,7 @@ test('Tier 1 gameplay progresses from registration through ten floors without by
     prepare(); g.startSpot(spot);
     while (!g.atTown && g.routeCards().length) {
       g.chooseNode(0);
+      if (g.chestOffer) g.resolveChest('DISARM');
       fight();
     }
     if (!g.atTown) g.returnToTown();

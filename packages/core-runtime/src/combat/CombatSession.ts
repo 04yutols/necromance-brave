@@ -12,6 +12,7 @@ import { AllyCombatAIEngine, AllyAction } from '../ai/AllyCombatAIEngine.js';
 import { CardinalEnemyAIEngine } from '../ai/CardinalEnemyAIEngine.js';
 import { WeaponProficiencyManager } from './WeaponProficiencyManager.js';
 import { BossBattleCompiler } from './BossBattleCompiler.js';
+import { TrapConditionManager as Traps } from './TrapConditionManager.js';
 export class CombatSession {
   public readonly enemy: RuntimeEnemy;
   public readonly timeline: CTBTimelineEngine;
@@ -57,11 +58,11 @@ export class CombatSession {
   public get won(): boolean { return (this.rules ? this.rules.outcome(this.enemy) === 'WON' : this.enemy.hp <= 0) && this.party.some(a => a.role === 'PLAYER' && a.hp > 0); }
   public get canPlayerParry(): boolean {
     const player = this.party.find(a => a.role === 'PLAYER');
-    return !!player && player.hp > 0 && player.sp >= 10 && this.formation.isFront(player) && !!this.enemy.charging && this.enemy.waitCount <= 5 && player.parryRemaining === 0;
+    return !!player && player.hp > 0 && player.sp >= 10 && Traps.canReact(player) && this.formation.isFront(player) && !!this.enemy.charging && this.enemy.waitCount <= 5 && player.parryRemaining === 0;
   }
   public pauseAtCounterWindow(): boolean {
     const player = this.party.find(a => a.role === 'PLAYER');
-    if (!player || player.hp <= 0 || player.sp < 10 || player.parryRemaining > 0 || !this.formation.isFront(player) || !this.enemy.charging) return false;
+    if (!player || player.hp <= 0 || player.sp < 10 || !Traps.canReact(player) || player.parryRemaining > 0 || !this.formation.isFront(player) || !this.enemy.charging) return false;
     const delta = this.enemy.waitCount - 5;
     if (delta > 0 && this.nextActor()!.waitCount >= delta) this.timeline.elapse(delta, elapsed => this.elapse(elapsed));
     return this.canPlayerParry;
@@ -98,7 +99,7 @@ export class CombatSession {
       this.rearTicks -= 10;
       for (const actor of this.party) if (actor.hp > 0 && !this.formation.isFront(actor)) {
         actor.sp = Math.min(actor.maxSp, actor.sp + (actor.role === 'HEAL' ? 8 : 5));
-        if (actor.role !== 'HEAL') this.status.elapse(actor, 5);
+        if (actor.role !== 'HEAL') this.status.elapse(actor, 5, false);
       }
     }
     const aura = EnvironmentalAuraResolver.effects(this.enemy);
@@ -129,7 +130,7 @@ export class CombatSession {
     const aura = EnvironmentalAuraResolver.effects(this.enemy);
     const heal = (amount: number) => { const actual = Math.min(target.maxHp - target.hp, Math.floor(amount * aura.healingMultiplier * StatusAilmentManager.healingMultiplier(target) * (stance === 'DEFENSE_HEAL' ? 1.2 : 1))); target.hp += actual; actor.hate += actual * 0.08; };
     if (action.kind === 'POTION' && actor.potions.hp > 0 && target.hp > 0) { actor.potions.hp--; heal(target.maxHp * 0.5 * (actor.role === 'HEAL' ? 1.35 : 1)); this.schedule(actor, actor.role === 'HEAL' ? 8 : 10, 5); this.record(`${actor.name}が回復薬を使用`); return; }
-    if (action.kind === 'CLEANSE' && actor.potions.cleanse > 0) { actor.potions.cleanse--; target.ailments = {}; this.schedule(actor, 8, 0); return; }
+    if (action.kind === 'CLEANSE' && actor.potions.cleanse > 0) { actor.potions.cleanse--; target.ailments = {}; Traps.clear(target); this.schedule(actor, 8, 0); return; }
     if (action.kind === 'HEAL' && actor.sp >= 25) { actor.sp -= 25; heal(target.maxHp * 0.35); this.schedule(actor, 12, 0); return; }
     if (action.kind === 'GUARD') { actor.guardRemaining = 15; this.schedule(actor, 8, 0); return; }
     if (action.kind === 'PROVOKE' && actor.sp >= 15) { actor.sp -= 15; actor.provokeRemaining = 15; actor.hate += 250 * (actor.ailments.AIL_06_CURSE ? 0.5 : 1) * (stance === 'HATE_DIVERT' ? 1.5 : 1); this.schedule(actor, 8, 0); return; }
@@ -186,7 +187,8 @@ export class CombatSession {
     const aura = EnvironmentalAuraResolver.effects(e);
     const accuracyPenalty = aura.accuracyPenalty + (actor.physicalAttr === 'PIERCE' ? aura.pierceAccuracyPenalty : 0);
     if (this.rules?.state.rule === 'RULE_E_MIRROR_DUEL' && e.parryRemaining > 0 && mult > 1) { e.parryRemaining = 0; this.status.damage(actor, e.atk); return; }
-    if (this.rng.nextFloat() > Math.min(1, Math.max(0.05, d.hitRate - accuracyPenalty))) return;
+    const hitChance = Math.max(0.05, Math.min(1, d.hitRate - accuracyPenalty) - (Traps.has(actor, 'DARKNESS') ? config.trapRules.darknessAccuracyPenalty : 0));
+    if (this.rng.nextFloat() > hitChance) return;
     const weak = e.definition.weakPhysical.includes(actor.physicalAttr) ? 1.3 : e.definition.resistPhysical.includes(actor.physicalAttr) ? 0.7 : 1;
     const element = actor.element === e.definition.weakElement ? 1.3 : 1;
     const attr = weak === 1.3 && element === 1.3 ? 1.6 : weak === 1.3 || element === 1.3 ? 1.3 : weak;
@@ -270,7 +272,7 @@ export class CombatSession {
     }
     for (const target of targets) {
       if (charging && this.formation.isFront(target) && this.timeline.resolveParry(target, e.id)) { this.parries++; target.proficiency = WeaponProficiencyManager.gain(e.definition.floor, target.weaponType, target.proficiency, 'PARRY_OR_SWITCH', this.events).proficiency; this.addBreak((target.signature === 'COUNTER_BREAKER' ? 80 : 45) + (target.soulEffects?.parryBreakFlat ?? 0)); if (target.signature === 'COUNTER_BREAKER') { target.sp = Math.min(target.maxSp, target.sp + 25); target.signatureCharge = true; } this.record(`${target.name}のジャストパリィ`); continue; }
-      const evasion = target.activePostDelay || target.ailments.AIL_04_PARALYSIS ? 0 : Math.max(0, Math.min(config.soulRules.caps.evadeBps / 10000, deriveStats(target.level, target.stats).evadeRate + (target.soulEffects?.evadeBps ?? 0) / 10000) - aura.evasionPenalty);
+      const evasion = target.activePostDelay || target.ailments.AIL_04_PARALYSIS || Traps.has(target, 'PARALYSIS') ? 0 : Math.max(0, Math.min(config.soulRules.caps.evadeBps / 10000, deriveStats(target.level, target.stats).evadeRate + (target.soulEffects?.evadeBps ?? 0) / 10000) - aura.evasionPenalty);
       if (this.rng.nextFloat() < evasion) continue;
       const stance = this.formation.stance;
       const defense = BuffStackingResolver.effective(target, 'DEF') * aura.defenseMultiplier * aura.statMultiplier * (stance === 'HATE_DIVERT' && target.role === 'TANK' ? 1.2 : 1);

@@ -41,3 +41,5 @@ MCP は stdio とローカルホストの SSE（既定ポート3100）に対応�
 ソウル係数・効果・重複・保存互換性は [SPEC-02追補](docs/specs/spec02_soul_effects_spec.md) に従います。`npm run audit:souls` で全100層・魂装着1,000戦と戦闘途中再開100件を検証します。全装備・全戦術での難易度最適化は残課題VAL-01の対象です。
 
 経験値・敵DEF/AGI・ロール成長は [SPEC-03追補](docs/specs/spec03_progression_and_enemy_stats_spec.md) に従います。`npm run audit:progression` は、全100層の勝利入力モデルでXP・熟練度・武器購入の数値到達性を検証します。全100層の実プレイ踏破は残課題VAL-02で扱います。
+
+宝箱の解除・暗闇・30c持ち越し・ミミックは [SPEC-04追補](docs/specs/spec04_traps_and_chests_spec.md) に従います。`npm run audit:traps` で全100層の判定・ミミック戦と罠状態の再開を検証します。

@@ -22,7 +22,7 @@ export interface SoulItem {
 }
 export interface MonsterDef {
   id: string; name: string; floor: number; rank: EnemyRank; skeleton: string; ai: string;
-  mutationId?: string; xpReward?: number; progressionRulesetVersion?: string;
+  encounterKind?: 'TRAP_MIMIC'; mutationId?: string; xpReward?: number; progressionRulesetVersion?: string;
   hp: number; atk: number; def: number; agi: number; maxBreak: number; weakPhysical: string; resistPhysical: string;
   weakElement: string; element: SoulItem['element']; behaviorNodes: BehaviorNode[];
   environmentalAura?: { id: string; name: string; effect: string; sealMilestone: string };

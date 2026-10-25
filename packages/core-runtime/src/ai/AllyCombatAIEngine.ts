@@ -6,7 +6,7 @@ export class AllyCombatAIEngine {
     const threshold = stance === 'FOCUS_ASSAULT' ? 0.35 : stance === 'DEFENSE_HEAL' ? 0.65 : 0.45;
     const targets = party.filter(a => a.hp > 0).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp);
     const critical = targets.find(a => a.role === 'PLAYER' && a.hp / a.maxHp < threshold) ?? targets.find(a => a.id === actor.id && a.hp / a.maxHp < (stance === 'FOCUS_ASSAULT' ? 0.3 : stance === 'DEFENSE_HEAL' ? 0.6 : 0.4));
-    const afflicted = targets.find(a => a.ailments.AIL_05_FREEZE || a.ailments.AIL_04_PARALYSIS || (a.ailments.AIL_03_BLEED?.stacks ?? 0) >= 4 || a.ailments.AIL_06_CURSE || stance === 'DEFENSE_HEAL' && Object.keys(a.ailments).length);
+    const afflicted = targets.find(a => a.trapConditions || a.ailments.AIL_05_FREEZE || a.ailments.AIL_04_PARALYSIS || (a.ailments.AIL_03_BLEED?.stacks ?? 0) >= 4 || a.ailments.AIL_06_CURSE || stance === 'DEFENSE_HEAL' && Object.keys(a.ailments).length);
     if (afflicted && actor.potions.cleanse > 0) return { kind: 'CLEANSE', targetId: afflicted.id };
     if (critical) {
       if (actor.role === 'HEAL' && actor.sp >= 25) return { kind: 'HEAL', targetId: critical.id };

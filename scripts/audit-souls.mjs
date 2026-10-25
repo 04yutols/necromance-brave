@@ -1,6 +1,6 @@
 import { writeFile } from 'node:fs/promises';
 import { requireMasterIntegrity } from './lib/require-master-integrity.mjs';
-import { CardinalMonsterAndSoulGenerator as G, CardinalTownEconomyGenerator as Town, CardinalFloorScaler as Scale, CardinalSoulRules as Souls, MASTER_PROVENANCE, CardinalProgressionRules, config } from '../packages/cardinal-engine/dist/index.js';
+import { CardinalMonsterAndSoulGenerator as G, CardinalTownEconomyGenerator as Town, CardinalFloorScaler as Scale, CardinalSoulRules as Souls, MASTER_PROVENANCE, CardinalTrapRules, CardinalProgressionRules, config } from '../packages/cardinal-engine/dist/index.js';
 import { CombatSession, SoulEquipmentResolver } from '../packages/core-runtime/dist/index.js';
 import { MonteCarloCTBSimulator } from '../packages/cardinal-mcp/dist/index.js';
 import { SeededPRNG } from '../packages/cardinal-engine/dist/index.js';
@@ -43,7 +43,7 @@ for (let floor = 1; floor <= 100; floor++) {
   }
   results.push({ floor, trials: 10, wins });
 }
-const report = { progressionRulesetVersion: CardinalProgressionRules.version, soulRulesetVersion: Souls.version, scalingRulesetVersion: Scale.version, masterDataDigest: MASTER_PROVENANCE.masterDataDigest, equipmentProfile: 'THREE_SOULS_RANK_1_TO_5_COMMON_WEAPONS', trials: 1000, restoredReplays: replays, skeletons: [...covered].sort(), fixedBossSouls: 10, soulRulesIntegrity: Souls.validate(), errors, passed: errors.length === 0 && replays === 100 && covered.size === 14, results };
+const report = { trapRulesetVersion: CardinalTrapRules.version, progressionRulesetVersion: CardinalProgressionRules.version, soulRulesetVersion: Souls.version, scalingRulesetVersion: Scale.version, masterDataDigest: MASTER_PROVENANCE.masterDataDigest, equipmentProfile: 'THREE_SOULS_RANK_1_TO_5_COMMON_WEAPONS', trials: 1000, restoredReplays: replays, skeletons: [...covered].sort(), fixedBossSouls: 10, soulRulesIntegrity: Souls.validate(), errors, passed: errors.length === 0 && replays === 100 && covered.size === 14, results };
 await writeFile('docs/verification/spec02-soul-audit.json', JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify({ trials: report.trials, restoredReplays: replays, skeletons: covered.size, errors: errors.length, passed: report.passed }));
 if (!report.passed) process.exitCode = 1;

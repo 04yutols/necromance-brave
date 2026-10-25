@@ -1,0 +1,1519 @@
+{
+  "schemaVersion": "1.0.0",
+  "trapRulesetVersion": "1.0.0",
+  "scalingRulesetVersion": "2.2.0",
+  "masterDataDigest": "7e70f783aacf76334f912bf7d676f3170b7996608482676d22bdf67d4f7854d3",
+  "acceptance": "ELITE_TERMINATION_AND_REPLAY",
+  "bossWinBandsApplicable": false,
+  "mimicEquipmentProfile": "BASELINE_NO_SOULS",
+  "replayEquipmentProfile": "BASELINE_WITH_TIER_TRAP_NO_CLEANSE",
+  "definitionSeed": 42,
+  "choiceTrials": 100000,
+  "mimicBattles": 2000,
+  "uniqueSeededTrials": 1000,
+  "restoredReplays": 100,
+  "errors": [],
+  "passed": true,
+  "rows": [
+    {
+      "floor": 1,
+      "dc": 30,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 514,
+        "ENVIRONMENT": 329,
+        "MIMIC": 157
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 0.9,
+      "oneShotRiskDetected": true,
+      "restored": true
+    },
+    {
+      "floor": 2,
+      "dc": 50,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 547,
+        "ENVIRONMENT": 316,
+        "MIMIC": 137
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 3,
+      "dc": 70,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 561,
+        "ENVIRONMENT": 293,
+        "MIMIC": 146
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 4,
+      "dc": 90,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 545,
+        "ENVIRONMENT": 328,
+        "MIMIC": 127
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 5,
+      "dc": 110,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 563,
+        "ENVIRONMENT": 312,
+        "MIMIC": 125
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 6,
+      "dc": 130,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 569,
+        "ENVIRONMENT": 326,
+        "MIMIC": 105
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 7,
+      "dc": 150,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 537,
+        "ENVIRONMENT": 321,
+        "MIMIC": 142
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 8,
+      "dc": 170,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 539,
+        "ENVIRONMENT": 325,
+        "MIMIC": 136
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 9,
+      "dc": 190,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 551,
+        "ENVIRONMENT": 312,
+        "MIMIC": 137
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 10,
+      "dc": 210,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 563,
+        "ENVIRONMENT": 285,
+        "MIMIC": 152
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 11,
+      "dc": 230,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 530,
+        "ENVIRONMENT": 329,
+        "MIMIC": 141
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 12,
+      "dc": 250,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 548,
+        "ENVIRONMENT": 318,
+        "MIMIC": 134
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 13,
+      "dc": 270,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 527,
+        "ENVIRONMENT": 353,
+        "MIMIC": 120
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 14,
+      "dc": 290,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 504,
+        "ENVIRONMENT": 334,
+        "MIMIC": 162
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 15,
+      "dc": 310,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 553,
+        "ENVIRONMENT": 301,
+        "MIMIC": 146
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 16,
+      "dc": 330,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 564,
+        "ENVIRONMENT": 301,
+        "MIMIC": 135
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 17,
+      "dc": 350,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 518,
+        "ENVIRONMENT": 342,
+        "MIMIC": 140
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 18,
+      "dc": 370,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 545,
+        "ENVIRONMENT": 300,
+        "MIMIC": 155
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 19,
+      "dc": 390,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 549,
+        "ENVIRONMENT": 308,
+        "MIMIC": 143
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 20,
+      "dc": 410,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 556,
+        "ENVIRONMENT": 324,
+        "MIMIC": 120
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 21,
+      "dc": 430,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 548,
+        "ENVIRONMENT": 319,
+        "MIMIC": 133
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 22,
+      "dc": 450,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 521,
+        "ENVIRONMENT": 326,
+        "MIMIC": 153
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 23,
+      "dc": 470,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 530,
+        "ENVIRONMENT": 338,
+        "MIMIC": 132
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 24,
+      "dc": 490,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 563,
+        "ENVIRONMENT": 288,
+        "MIMIC": 149
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 25,
+      "dc": 510,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 552,
+        "ENVIRONMENT": 314,
+        "MIMIC": 134
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 26,
+      "dc": 530,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 555,
+        "ENVIRONMENT": 323,
+        "MIMIC": 122
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 27,
+      "dc": 550,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 570,
+        "ENVIRONMENT": 292,
+        "MIMIC": 138
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 28,
+      "dc": 570,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 541,
+        "ENVIRONMENT": 327,
+        "MIMIC": 132
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 29,
+      "dc": 590,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 574,
+        "ENVIRONMENT": 289,
+        "MIMIC": 137
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 30,
+      "dc": 610,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 522,
+        "ENVIRONMENT": 335,
+        "MIMIC": 143
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 31,
+      "dc": 630,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 550,
+        "ENVIRONMENT": 317,
+        "MIMIC": 133
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 32,
+      "dc": 650,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 533,
+        "ENVIRONMENT": 335,
+        "MIMIC": 132
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 33,
+      "dc": 670,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 557,
+        "ENVIRONMENT": 316,
+        "MIMIC": 127
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 34,
+      "dc": 690,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 545,
+        "ENVIRONMENT": 297,
+        "MIMIC": 158
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 35,
+      "dc": 710,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 577,
+        "ENVIRONMENT": 298,
+        "MIMIC": 125
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 36,
+      "dc": 730,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 549,
+        "ENVIRONMENT": 330,
+        "MIMIC": 121
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 37,
+      "dc": 750,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 564,
+        "ENVIRONMENT": 316,
+        "MIMIC": 120
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 38,
+      "dc": 770,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 543,
+        "ENVIRONMENT": 309,
+        "MIMIC": 148
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 39,
+      "dc": 790,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 536,
+        "ENVIRONMENT": 310,
+        "MIMIC": 154
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 40,
+      "dc": 810,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 573,
+        "ENVIRONMENT": 294,
+        "MIMIC": 133
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 41,
+      "dc": 830,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 564,
+        "ENVIRONMENT": 311,
+        "MIMIC": 125
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 42,
+      "dc": 850,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 555,
+        "ENVIRONMENT": 314,
+        "MIMIC": 131
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 43,
+      "dc": 870,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 546,
+        "ENVIRONMENT": 333,
+        "MIMIC": 121
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 44,
+      "dc": 890,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 543,
+        "ENVIRONMENT": 330,
+        "MIMIC": 127
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 45,
+      "dc": 910,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 557,
+        "ENVIRONMENT": 310,
+        "MIMIC": 133
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 46,
+      "dc": 930,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 569,
+        "ENVIRONMENT": 291,
+        "MIMIC": 140
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 47,
+      "dc": 950,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 552,
+        "ENVIRONMENT": 300,
+        "MIMIC": 148
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 48,
+      "dc": 970,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 520,
+        "ENVIRONMENT": 328,
+        "MIMIC": 152
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 49,
+      "dc": 990,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 534,
+        "ENVIRONMENT": 322,
+        "MIMIC": 144
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 50,
+      "dc": 1010,
+      "effect": "FREEZE",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 541,
+        "ENVIRONMENT": 325,
+        "MIMIC": 134
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 51,
+      "dc": 1030,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 547,
+        "ENVIRONMENT": 326,
+        "MIMIC": 127
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 52,
+      "dc": 1050,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 541,
+        "ENVIRONMENT": 325,
+        "MIMIC": 134
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 53,
+      "dc": 1070,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 549,
+        "ENVIRONMENT": 319,
+        "MIMIC": 132
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 54,
+      "dc": 1090,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 581,
+        "ENVIRONMENT": 279,
+        "MIMIC": 140
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 55,
+      "dc": 1110,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 514,
+        "ENVIRONMENT": 355,
+        "MIMIC": 131
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 56,
+      "dc": 1130,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 539,
+        "ENVIRONMENT": 325,
+        "MIMIC": 136
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 57,
+      "dc": 1150,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 561,
+        "ENVIRONMENT": 308,
+        "MIMIC": 131
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 58,
+      "dc": 1170,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 547,
+        "ENVIRONMENT": 324,
+        "MIMIC": 129
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 59,
+      "dc": 1190,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 546,
+        "ENVIRONMENT": 306,
+        "MIMIC": 148
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 60,
+      "dc": 1210,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 560,
+        "ENVIRONMENT": 313,
+        "MIMIC": 127
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 61,
+      "dc": 1230,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 555,
+        "ENVIRONMENT": 328,
+        "MIMIC": 117
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 62,
+      "dc": 1250,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 556,
+        "ENVIRONMENT": 313,
+        "MIMIC": 131
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 63,
+      "dc": 1270,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 560,
+        "ENVIRONMENT": 307,
+        "MIMIC": 133
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 64,
+      "dc": 1290,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 544,
+        "ENVIRONMENT": 315,
+        "MIMIC": 141
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 65,
+      "dc": 1310,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 565,
+        "ENVIRONMENT": 308,
+        "MIMIC": 127
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 66,
+      "dc": 1330,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 570,
+        "ENVIRONMENT": 308,
+        "MIMIC": 122
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 67,
+      "dc": 1350,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 532,
+        "ENVIRONMENT": 331,
+        "MIMIC": 137
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 68,
+      "dc": 1370,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 551,
+        "ENVIRONMENT": 294,
+        "MIMIC": 155
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 69,
+      "dc": 1390,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 539,
+        "ENVIRONMENT": 323,
+        "MIMIC": 138
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 70,
+      "dc": 1410,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 537,
+        "ENVIRONMENT": 332,
+        "MIMIC": 131
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 71,
+      "dc": 1430,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 543,
+        "ENVIRONMENT": 318,
+        "MIMIC": 139
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 72,
+      "dc": 1450,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 528,
+        "ENVIRONMENT": 324,
+        "MIMIC": 148
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 73,
+      "dc": 1470,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 560,
+        "ENVIRONMENT": 298,
+        "MIMIC": 142
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 74,
+      "dc": 1490,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 553,
+        "ENVIRONMENT": 318,
+        "MIMIC": 129
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 75,
+      "dc": 1510,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 564,
+        "ENVIRONMENT": 299,
+        "MIMIC": 137
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 76,
+      "dc": 1530,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 542,
+        "ENVIRONMENT": 324,
+        "MIMIC": 134
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 77,
+      "dc": 1550,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 558,
+        "ENVIRONMENT": 307,
+        "MIMIC": 135
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 78,
+      "dc": 1570,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 559,
+        "ENVIRONMENT": 312,
+        "MIMIC": 129
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 79,
+      "dc": 1590,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 541,
+        "ENVIRONMENT": 329,
+        "MIMIC": 130
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 80,
+      "dc": 1610,
+      "effect": "DARKNESS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 539,
+        "ENVIRONMENT": 317,
+        "MIMIC": 144
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 81,
+      "dc": 1630,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 542,
+        "ENVIRONMENT": 310,
+        "MIMIC": 148
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 82,
+      "dc": 1650,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 572,
+        "ENVIRONMENT": 304,
+        "MIMIC": 124
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 83,
+      "dc": 1670,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 550,
+        "ENVIRONMENT": 309,
+        "MIMIC": 141
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 84,
+      "dc": 1690,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 547,
+        "ENVIRONMENT": 321,
+        "MIMIC": 132
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 85,
+      "dc": 1710,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 543,
+        "ENVIRONMENT": 308,
+        "MIMIC": 149
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 86,
+      "dc": 1730,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 550,
+        "ENVIRONMENT": 313,
+        "MIMIC": 137
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 87,
+      "dc": 1750,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 577,
+        "ENVIRONMENT": 314,
+        "MIMIC": 109
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 88,
+      "dc": 1770,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 570,
+        "ENVIRONMENT": 294,
+        "MIMIC": 136
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 89,
+      "dc": 1790,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 545,
+        "ENVIRONMENT": 319,
+        "MIMIC": 136
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 90,
+      "dc": 1810,
+      "effect": "PARALYSIS",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 550,
+        "ENVIRONMENT": 286,
+        "MIMIC": 164
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 91,
+      "dc": 1830,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 554,
+        "ENVIRONMENT": 331,
+        "MIMIC": 115
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 92,
+      "dc": 1850,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 552,
+        "ENVIRONMENT": 321,
+        "MIMIC": 127
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 93,
+      "dc": 1870,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 555,
+        "ENVIRONMENT": 297,
+        "MIMIC": 148
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 94,
+      "dc": 1890,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 537,
+        "ENVIRONMENT": 310,
+        "MIMIC": 153
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 95,
+      "dc": 1910,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 560,
+        "ENVIRONMENT": 300,
+        "MIMIC": 140
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 96,
+      "dc": 1930,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 535,
+        "ENVIRONMENT": 339,
+        "MIMIC": 126
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 97,
+      "dc": 1950,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 543,
+        "ENVIRONMENT": 337,
+        "MIMIC": 120
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 98,
+      "dc": 1970,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 543,
+        "ENVIRONMENT": 327,
+        "MIMIC": 130
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 99,
+      "dc": 1990,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 539,
+        "ENVIRONMENT": 322,
+        "MIMIC": 139
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    },
+    {
+      "floor": 100,
+      "dc": 2010,
+      "effect": "POISON",
+      "choiceTrials": 1000,
+      "outcomes": {
+        "SUCCESS": 566,
+        "ENVIRONMENT": 299,
+        "MIMIC": 135
+      },
+      "mimicBattles": 20,
+      "mimicWinRate": 1,
+      "oneShotRiskDetected": false,
+      "restored": true
+    }
+  ]
+}

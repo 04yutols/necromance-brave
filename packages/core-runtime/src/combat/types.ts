@@ -1,4 +1,5 @@
 import { PrimaryStatKey, WeaponCategory, MonsterDef, BehaviorNode, SoulEffects, SoulBurst, CardinalFloorScaler } from '@necromance/cardinal-engine';
+import type { TrapConditions } from './TrapConditionManager.js';
 export type Stats = Record<PrimaryStatKey, number>;
 export type Role = 'PLAYER' | 'DPS' | 'TANK' | 'HEAL';
 export type TacticsStance = 'FOCUS_ASSAULT' | 'HATE_DIVERT' | 'DEFENSE_HEAL' | 'ACTIVE_SWITCH';
@@ -14,6 +15,7 @@ export interface CombatActor {
   signature?: 'COUNTER_BREAKER' | 'GALE_CHAIN' | 'TECTONIC_CRUSH';
   soulBurst?: SoulBurst;
   experience?: number; progressionRulesetVersion?: string;
+  trapConditions?: TrapConditions;
   baseStats?: Stats; soulEffects?: SoulEffects; soulRulesetVersion?: string;
   weaponType: WeaponCategory; physicalAttr: string; element: string; proficiency: number; totalWT: number;
   waitCount: number; activePostDelay: number; hate: number; parryRemaining: number; provokeRemaining: number;

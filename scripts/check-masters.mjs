@@ -1,8 +1,8 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readFile, access } from 'node:fs/promises';
-import { validateCardinalMasters, MASTER_PROVENANCE, tier1, config, CardinalProgressionRules, CardinalFloorScaler, CardinalUniqueGenerator } from '../packages/cardinal-engine/dist/index.js';
-import { assertMasterTables, assertProgressionTables } from './lib/master-tables.mjs';
+import { validateCardinalMasters, MASTER_PROVENANCE, tier1, config, CardinalTrapRules, CardinalProgressionRules, CardinalFloorScaler, CardinalUniqueGenerator } from '../packages/cardinal-engine/dist/index.js';
+import { assertMasterTables, assertProgressionTables, assertTrapTables } from './lib/master-tables.mjs';
 import { assertSoulTables } from './lib/soul-tables.mjs';
 
 const sync = spawnSync(process.execPath, [fileURLToPath(new URL('./sync-masters.mjs', import.meta.url)), '--check'], { encoding: 'utf8' });
@@ -18,6 +18,7 @@ const spec = await readFile(new URL('../docs/specs/tier1_floor1_to_10_master_dat
 assertMasterTables(spec, tier1, CardinalFloorScaler, CardinalUniqueGenerator);
 assertSoulTables(await readFile(new URL('../docs/specs/spec02_soul_effects_spec.md', import.meta.url), 'utf8'), config, tier1);
 assertProgressionTables(await readFile(new URL('../docs/specs/spec03_progression_and_enemy_stats_spec.md', import.meta.url), 'utf8'), CardinalProgressionRules, CardinalFloorScaler);
+assertTrapTables(await readFile(new URL('../docs/specs/spec04_traps_and_chests_spec.md', import.meta.url), 'utf8'), CardinalTrapRules);
 const result = validateCardinalMasters();
 console.log(JSON.stringify(result, null, 2));
 if (!result.passed) process.exitCode = 1;

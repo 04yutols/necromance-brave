@@ -1,6 +1,7 @@
 import { CombatActor, RuntimeEnemy, TacticsStance } from './types.js';
 import { SeededPRNG } from '@necromance/cardinal-engine';
 import { GlobalEventBus } from '../events/GlobalEventBus.js';
+import { TrapConditionManager as Traps } from './TrapConditionManager.js';
 export class PartyFormationManager {
   public slots: string[];
   public switchCooldown = 0;
@@ -27,11 +28,13 @@ export class PartyFormationManager {
   public responder(outgoing: CombatActor, enemy: RuntimeEnemy): CombatActor | undefined {
     const defensive = outgoing.hp / outgoing.maxHp < 0.4 || this.stance === 'HATE_DIVERT' || this.stance === 'DEFENSE_HEAL';
     const score = (a: CombatActor) => (a.role === 'DPS' ? 100 : a.role === 'TANK' ? defensive ? 200 : 70 : a.role === 'PLAYER' ? 110 : 20) + (enemy.ailments.AIL_05_FREEZE && (a.physicalAttr === 'STRIKE' || a.element === 'FIRE') ? 80 : 0) + a.hp / a.maxHp * 20;
-    return this.party.filter(a => !this.isFront(a) && a.hp > 0 && a.sp >= 25 && !a.ailments.AIL_04_PARALYSIS).sort((a, b) => score(b) - score(a))[0];
+    return this.party.filter(a => !this.isFront(a) && a.hp > 0 && a.sp >= 25 && !a.ailments.AIL_04_PARALYSIS && !Traps.has(a, 'PARALYSIS') && Traps.canReact(a)).sort((a, b) => score(b) - score(a))[0];
   }
   public switch(outgoing: CombatActor, incoming: CombatActor, enemy: RuntimeEnemy, rng: SeededPRNG): { damageMult: number; breakMult: number; forceBreak: boolean } | undefined {
     if (!this.isFront(outgoing) || this.isFront(incoming) || outgoing.hp <= 0 || incoming.hp <= 0 || outgoing.activePostDelay <= 0 || incoming.sp < 25 || this.switchCooldown > 0 || this.chain >= 3) return undefined;
-    if (outgoing.ailments.AIL_04_PARALYSIS && rng.nextFloat() < 0.3) return undefined;
+    if (!Traps.canReact(outgoing) || !Traps.canReact(incoming)) return undefined;
+    if (incoming.ailments.AIL_04_PARALYSIS || Traps.has(incoming, 'PARALYSIS')) return undefined;
+    if ((outgoing.ailments.AIL_04_PARALYSIS || Traps.has(outgoing, 'PARALYSIS')) && rng.nextFloat() < 0.3) return undefined;
     const i = this.slots.indexOf(outgoing.id), j = this.slots.indexOf(incoming.id);
     [this.slots[i], this.slots[j]] = [this.slots[j], this.slots[i]];
     outgoing.waitCount = Math.max(0, outgoing.waitCount - outgoing.activePostDelay); outgoing.activePostDelay = 0;

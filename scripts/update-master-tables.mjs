@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { renderMasterTables, renderProgressionTables } from './lib/master-tables.mjs';
+import { renderMasterTables, renderProgressionTables, renderTrapTables } from './lib/master-tables.mjs';
 import { renderSoulTables } from './lib/soul-tables.mjs';
-import { CardinalFloorScaler as Scale, CardinalUniqueGenerator as Unique, CardinalProgressionRules, config } from '../packages/cardinal-engine/dist/index.js';
+import { CardinalFloorScaler as Scale, CardinalUniqueGenerator as Unique, CardinalProgressionRules, CardinalTrapRules, config } from '../packages/cardinal-engine/dist/index.js';
 
 const root = new URL('../docs/specs/', import.meta.url);
 const path = new URL('tier1_floor1_to_10_master_data.json', root);
@@ -52,3 +52,12 @@ for (const [name, lines] of Object.entries(renderProgressionTables(CardinalProgr
   progressSpec = progressSpec.replace(pattern, `<!-- BEGIN CARDINAL PROGRESSION ${name} -->\n${lines.join('\n')}\n<!-- END CARDINAL PROGRESSION ${name} -->`);
 }
 await writeFile(progressPath, progressSpec);
+
+const trapPath = new URL('spec04_traps_and_chests_spec.md', root);
+let trapSpec = await readFile(trapPath, 'utf8');
+for (const [name, lines] of Object.entries(renderTrapTables(CardinalTrapRules))) {
+  const pattern=new RegExp(`<!-- BEGIN CARDINAL TRAP ${name} -->[\\s\\S]*?<!-- END CARDINAL TRAP ${name} -->`);
+  if(!pattern.test(trapSpec)) throw new Error(`Missing trap table markers: ${name}`);
+  trapSpec=trapSpec.replace(pattern,`<!-- BEGIN CARDINAL TRAP ${name} -->\n${lines.join('\n')}\n<!-- END CARDINAL TRAP ${name} -->`);
+}
+await writeFile(trapPath,trapSpec);

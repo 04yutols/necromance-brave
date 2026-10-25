@@ -1,5 +1,5 @@
 import { CardinalTextContextBuilder } from './store/CardinalTextContextBuilder.js';
-import { CardinalDungeonDAGGenerator, CardinalMonsterAndSoulGenerator, CardinalFloorScaler, CardinalTownEconomyGenerator, DungeonNode, FloorEcosystemBundle, SPOTS, SPOT_DEPTHS, SpotType, SeededPRNG, WeaponItem, WEAPON_ROTATION_TABLE, TextContextVariables, getFloorContext, CardinalUniqueGenerator, MonsterDef, CombatRule, skills } from '@necromance/cardinal-engine';
+import { CardinalDungeonDAGGenerator, CardinalMonsterAndSoulGenerator, CardinalFloorScaler, CardinalTownEconomyGenerator, DungeonNode, FloorEcosystemBundle, SPOTS, SPOT_DEPTHS, SpotType, SeededPRNG, WeaponItem, WEAPON_ROTATION_TABLE, TextContextVariables, getFloorContext, CardinalUniqueGenerator, MonsterDef, CombatRule, skills, CardinalTrapRules as Traps, ChestChoice, TRAP_EFFECTS } from '@necromance/cardinal-engine';
 import { GameSave, GameSaveStore } from './store/GameSaveStore.js';
 import { GlobalEventBus } from './events/GlobalEventBus.js';
 import { TelemetryRuntime } from './combat/TelemetryRuntime.js';
@@ -11,6 +11,7 @@ import { FloorProgressionAndReconManager } from './dungeon/FloorProgressionAndRe
 import { CardinalLootResolver, CardinalOreDropResolver, DropSource, uniqueWeaponItem } from './loot/CardinalLootResolver.js';
 import { CombatActor, deriveStats, TacticsStance } from './combat/types.js';
 import { ExperienceProgressionManager } from './combat/ExperienceProgressionManager.js';
+import { TrapConditionManager } from './combat/TrapConditionManager.js';
 import { SoulEquipmentResolver } from './combat/SoulEquipmentResolver.js';
 export class GameRuntime {
   public readonly events = new GlobalEventBus();
@@ -21,6 +22,12 @@ export class GameRuntime {
   public message = '';
   constructor(public readonly save: GameSave, private readonly store?: GameSaveStore) {
     this.progression = new FloorProgressionAndReconManager(save, this.events);
+    this.validateTrapQueue();
+    if (save.run.pendingTrapEffects && save.run.combatSnapshot) throw new Error('Pending traps must be consumed before combat is saved');
+    if (save.run.pendingChest) {
+      if (save.run.combatSnapshot) throw new Error('A chest choice cannot coexist with combat');
+      this.validateChest();
+    }
     this.ecosystem = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(save.profile.currentActiveFloor, save.profile.masterSeed);
     this.rng = new SeededPRNG(save.run.randomState ?? SeededPRNG.computeDeterministicSeed(save.profile.masterSeed, save.profile.currentActiveFloor, 0));
     for (const [event, trigger] of [['ON_PARRY_SUCCESS', 'PARRY_MASTER'], ['ON_SWITCH_ENTRY', 'SWITCH_CHAIN'], ['ON_SKILL_CAST', 'SKILL_SEEKER']] as const) this.events.on<{ actorId: string }>(event, payload => {
@@ -36,6 +43,47 @@ export class GameRuntime {
       save.inventory.player = this.combat.party.find(a => a.role === 'PLAYER')!;
       save.inventory.allies.forEach(a => a.actor = this.combat!.party.find(p => p.role === a.actor.role)!);
     } else if (this.party.some(a => a.soulRulesetVersion) || [save.inventory.playerEquippedWeapon, ...save.inventory.allies.map(a => a.equippedWeapon)].some(w => w.sockets.some(Boolean))) this.refreshEquipment();
+  }
+  private validateTrapQueue() {
+    const queue = this.save.run.pendingTrapEffects;
+    if (queue && (queue.rulesetVersion !== Traps.version || !Array.isArray(queue.effects) || !queue.effects.length || queue.effects.length > TRAP_EFFECTS.length || new Set(queue.effects).size !== queue.effects.length || queue.effects.some(e => !TRAP_EFFECTS.includes(e)))) throw new Error('Invalid pending trap effects');
+  }
+  private validateChest() {
+    const c = this.save.run.pendingChest, node = this.save.run.pendingNode;
+    if (!c || c.rulesetVersion !== Traps.version || !node || node.type !== 'NODE_03_TRAP_CHEST' || c.floor !== this.floor || c.spotId !== this.save.run.activeSpotId || c.depth !== this.save.run.currentDepth || node.depth !== c.depth || node.id !== c.nodeId) throw new Error('Pending chest is missing or inconsistent');
+    const canonical = CardinalDungeonDAGGenerator.generate(this.floor, c.spotId, this.save.profile.masterSeed)[c.depth - 1]?.find(n => n.id === c.nodeId);
+    if (!canonical || canonical.type !== node.type || canonical.lane !== node.lane || canonical.progress !== node.progress || canonical.terminal !== node.terminal || canonical.nextIds.join(',') !== node.nextIds.join(',')) throw new Error('Pending chest does not match the selected route');
+  }
+  public get chestOffer() {
+    if (!this.save.run.pendingChest) return undefined;
+    this.validateChest(); this.validateTrapQueue();
+    const player = this.save.inventory.player;
+    return { ...Traps.snapshot(this.floor), disarmChance: Traps.disarmChance(this.floor, player.stats.DEX, player.stats.AGI) };
+  }
+  public resolveChest(choice: ChestChoice) {
+    if (this.combat) throw new Error('A battle is already active');
+    this.validateChest(); this.validateTrapQueue();
+    const player = this.save.inventory.player;
+    const outcome = Traps.resolve(this.floor, player.stats.DEX, player.stats.AGI, choice, this.rng);
+    delete this.save.run.pendingChest;
+    if (outcome === 'MIMIC') {
+      this.message = '宝箱がアビス・ミミックへ変わった';
+      this.encounter(Traps.generateMimic(this.floor, this.save.profile.masterSeed));
+    } else {
+      if (outcome === 'ENVIRONMENT') {
+        for (const actor of this.party) if (actor.hp > 0) actor.hp = Math.max(1, actor.hp - Math.floor(actor.maxHp * Traps.rules.partyDamagePct));
+        const prior = this.save.run.pendingTrapEffects;
+        if (prior && prior.rulesetVersion !== Traps.version) throw new Error('Unsupported pending trap rules');
+        this.save.run.pendingTrapEffects = { rulesetVersion: Traps.version, effects: [...new Set([...(prior?.effects ?? []), Traps.effect(this.floor)])] };
+      }
+      this.awardChest(false); this.resolvePending();
+      this.message = outcome === 'SUCCESS' ? '罠の解除に成功。宝箱の中身を確保した' : '罠が発動。次の1戦闘に30cの罠効果を受ける。宝箱の中身を確保した';
+    }
+    return outcome;
+  }
+  private awardChest(mimic: boolean) {
+    this.materials('TREASURE', mimic ? Traps.rules.mimic.treasureMultiplier : 1);
+    for (let i = 0; i < 4; i++) this.addRandomWeapon(mimic, i);
   }
   public get random() { return this.rng; }
   public get party() { return [this.save.inventory.player, ...this.save.inventory.allies.map(a => a.actor)]; }
@@ -56,6 +104,7 @@ export class GameRuntime {
   }
   public routeCards() {
     const run = this.save.run;
+    if (run.pendingChest) return [];
     const rows = CardinalDungeonDAGGenerator.generate(this.floor, run.activeSpotId, this.save.profile.masterSeed);
     return (rows[run.currentDepth - 1] ?? []).map(node => ({ node, revealed: this.progression.scout(node, new SeededPRNG(SeededPRNG.computeDeterministicSeed(this.save.profile.masterSeed, this.floor, node.depth * 100 + node.lane))) }));
   }
@@ -65,14 +114,20 @@ export class GameRuntime {
     this.message = `${this.ecosystem.context.spots[(['town', 'field', 'outpost', 'subDungeon', 'shrine', 'labyrinth'] as const)[SPOTS.indexOf(spot)]]}へ出発`;
   }
   private encounter(definition: MonsterDef, rule?: CombatRule) {
-    for (const actor of this.party) { actor.damageTaken = 0; actor.waitCount = 0; actor.activePostDelay = 0; actor.parryRemaining = 0; actor.provokeRemaining = 0; actor.guardRemaining = 0; actor.buffs = []; actor.resistance = {}; }
+    this.validateTrapQueue();
+    for (const actor of this.party) { TrapConditionManager.clear(actor); actor.damageTaken = 0; actor.waitCount = 0; actor.activePostDelay = 0; actor.parryRemaining = 0; actor.provokeRemaining = 0; actor.guardRemaining = 0; actor.buffs = []; actor.resistance = {}; }
     this.refreshEquipment();
     this.save.run.combatSerial = Math.max(this.save.run.combatSerial ?? 0, this.save.run.lastSettledCombatSerial ?? 0) + 1;
     this.combat = new CombatSession(this.party, definition, this.state.milestoneFlags, this.rng, this.events, rule);
     this.combat.formation.setStance(this.save.profile.currentTacticsStance);
+    const pending = this.save.run.pendingTrapEffects;
+    if (pending) {
+      if (pending.rulesetVersion !== Traps.version) throw new Error('Unsupported pending trap rules');
+      TrapConditionManager.apply(this.party, pending.effects); delete this.save.run.pendingTrapEffects;
+    }
   }
   public chooseNode(lane: number) {
-    if (this.combat) throw new Error('A battle is already active');
+    if (this.combat || this.save.run.pendingChest) throw new Error('Resolve the current encounter first');
     const card = this.routeCards().find(c => c.node.lane === lane);
     if (!card) throw new Error('Route card unavailable');
     const node = card.node, run = this.save.run;
@@ -86,9 +141,8 @@ export class GameRuntime {
     if (node.type === 'NODE_08_MONOLITH') { this.resolvePending(); this.message = '古代石碑を解読した。探索の記録に碑文を残す'; return; }
     if (node.type === 'NODE_04_ANTI_CRYSTAL') { run.isAntiCrystalLocked = true; run.antiCrystalWaves = 3; }
     if (node.type === 'NODE_03_TRAP_CHEST') {
-      // TrapDC has no defined numeric formula in the supplied specs; chest opening uses the explicit trap branch until a DC is provided.
-      if (this.rng.nextFloat() < 0.3) { this.message = '宝箱が魔獣へ変わった'; this.encounter(this.ecosystem.monsters[4]); }
-      else { for (const actor of this.party) actor.hp = Math.max(1, actor.hp - Math.floor(actor.maxHp * 0.15)); this.materials('TREASURE'); this.addRandomWeapon(); this.resolvePending(); this.message = '罠が発動した。宝箱の中身を確保'; }
+      run.pendingChest = { rulesetVersion: Traps.version, floor: this.floor, nodeId: node.id, spotId: run.activeSpotId, depth: run.currentDepth };
+      this.message = '封印された宝箱だ。解除するか、そのまま開けるかを選ぼう';
     } else this.encounter(this.ecosystem.monsters[node.type === 'NODE_02_ELITE' || node.type === 'NODE_07_RED_AMBUSH' ? 4 : run.activeSpotId === SPOTS[5] ? 3 : run.activeSpotId === SPOTS[3] ? 2 : 0], node.type === 'NODE_06_VIP_RESCUE' ? 'RULE_C_VIP_RESCUE' : node.type === 'NODE_07_RED_AMBUSH' ? 'RULE_E_MIRROR_DUEL' : undefined);
   }
   private resolvePending() {
@@ -102,7 +156,7 @@ export class GameRuntime {
     }
     delete this.save.run.pendingNode;
   }
-  public startBoss() { if (!this.atTown && this.save.run.activeSpotId !== SPOTS[5]) throw new Error('Boss route unavailable'); this.progression.beginBoss(); this.save.run.activeSpotId = SPOTS[5]; this.encounter(this.ecosystem.monsters[7]); }
+  public startBoss() { if (this.save.run.pendingChest) throw new Error('Resolve the chest first'); if (!this.atTown && this.save.run.activeSpotId !== SPOTS[5]) throw new Error('Boss route unavailable'); this.progression.beginBoss(); this.save.run.activeSpotId = SPOTS[5]; this.encounter(this.ecosystem.monsters[7]); }
   public changeStance(stance: TacticsStance) { this.save.profile.currentTacticsStance = stance; this.combat?.formation.setStance(stance); }
   public advance(action?: AllyAction) {
     if (!this.combat) return;
@@ -129,8 +183,9 @@ export class GameRuntime {
     this.save.profile.proficiencyMap[player.weaponType] = player.proficiency;
     if (combat.won && player.hp > 0) {
       const enemy = combat.enemy.definition;
-      this.materials(enemy.rank);
-      const unique = CardinalLootResolver.resolveEnemyDrop(this.state, enemy.rank, this.rng);
+      const mimic = enemy.encounterKind === 'TRAP_MIMIC';
+      if (mimic) this.awardChest(true); else this.materials(enemy.rank);
+      const unique = mimic ? [false, false, false, false] : CardinalLootResolver.resolveEnemyDrop(this.state, enemy.rank, this.rng);
       unique.forEach((won, i) => { if (!won) return; const w = uniqueWeaponItem(this.floor, `${this.rng.nextInt(0, 0xffffffff)}_${i}`); if (i === 0) this.save.run.unappraisedLoot.push(w); else this.save.inventory.allies[i - 1].pendingLoot.push(w); });
       for (let i = 0; i < 4; i++) if (this.rng.nextFloat() < enemy.soulDropRate) {
         const soul = { ...structuredClone(enemy.soul), id: `${enemy.soul.id}_${this.rng.nextInt(0, 0xffffffff)}_${i}` };
@@ -143,8 +198,8 @@ export class GameRuntime {
       ExperienceProgressionManager.settleVictory(this.save, enemy);
       if (enemy.rank === 'FLOOR_BOSS') { this.progression.bossVictory(); this.message = '階層主を討伐。次層への門が開いた'; }
       else {
-        if (enemy.rank === 'ELITE') { const idx = this.save.run.activeSpotId === SPOTS[5] ? 4 : 3; this.state.counters[`elite${idx}`] = (this.state.counters[`elite${idx}`] ?? 0) + 1; if (this.state.counters[`elite${idx}`] >= 3) this.progression.clearMilestone(idx); }
-        for (let i = 0; i < 4; i++) if (this.rng.nextFloat() < 0.2) this.addRandomWeapon(false, i);
+        if (enemy.rank === 'ELITE' && !mimic) { const idx = this.save.run.activeSpotId === SPOTS[5] ? 4 : 3; this.state.counters[`elite${idx}`] = (this.state.counters[`elite${idx}`] ?? 0) + 1; if (this.state.counters[`elite${idx}`] >= 3) this.progression.clearMilestone(idx); }
+        for (let i = 0; !mimic && i < 4; i++) if (this.rng.nextFloat() < 0.2) this.addRandomWeapon(false, i);
         const run = this.save.run;
         if (run.isAntiCrystalLocked && --run.antiCrystalWaves > 0) { this.encounter(this.ecosystem.monsters[run.antiCrystalWaves === 1 ? 4 : 0], run.antiCrystalWaves === 1 ? 'RULE_A_SEAL_CORE' : undefined); return; }
         if (run.isAntiCrystalLocked) { run.isAntiCrystalLocked = false; this.materials('ANTI_CRYSTAL'); for (let i = 0; i < 4; i++) this.addRandomWeapon(true, i); }
@@ -156,12 +211,14 @@ export class GameRuntime {
       this.save.run.unappraisedLoot.splice(this.save.run.safeLootCount); this.save.run.isAntiCrystalLocked = false;
       this.combat = undefined; this.returnToTown(); return;
     }
+    for (const actor of this.party) TrapConditionManager.clear(actor);
     this.save.run.formationSlots = [...combat.formation.slots];
     this.combat = undefined; delete this.save.run.combatSnapshot;
   }
-  private materials(source: DropSource) {
+  private materials(source: DropSource, multiplier = 1) {
     for (let i = 0; i < 4; i++) {
       const drop = CardinalOreDropResolver.rollMaterialDrops(this.floor, source, this.rng);
+      for (const key of ['col', 'lowOre', 'midOre', 'highOre'] as const) drop[key] *= multiplier;
       if (i === 0) { this.save.run.collectedCol += drop.col; for (const k of ['lowOre', 'midOre', 'highOre'] as const) this.save.run.collectedOres[k] += drop[k]; }
       else {
         const ally = this.save.inventory.allies[i - 1];
@@ -187,7 +244,7 @@ export class GameRuntime {
   public returnToTown() {
     if (this.combat && !this.combat.finished) throw new Error('Cannot return during battle');
     const result = AllyTownBatchProcessor.returnToTown(this.save, this.rng);
-    this.combat = undefined; delete this.save.run.combatSnapshot; delete this.save.run.pendingNode;
+    this.combat = undefined; delete this.save.run.combatSnapshot; delete this.save.run.pendingNode; delete this.save.run.pendingChest; delete this.save.run.pendingTrapEffects;
     this.events.emit('ON_TOWN_ENTER', { floor: this.floor, returnReason: 'RETURN', digest: result.banner });
     return result;
   }

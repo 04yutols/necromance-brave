@@ -1,4 +1,4 @@
-import { CardinalFloorScaler, CardinalTownEconomyGenerator, SeededPRNG, SyllableNameGenerator, WeaponItem, SoulItem, SPOTS, SpotType, WEAPON_ROTATION_TABLE, TelemetryUnique, CardinalProgressionRules } from '@necromance/cardinal-engine';
+import { CardinalFloorScaler, CardinalTownEconomyGenerator, SeededPRNG, SyllableNameGenerator, WeaponItem, SoulItem, SPOTS, SpotType, WEAPON_ROTATION_TABLE, TelemetryUnique, CardinalProgressionRules, TrapEffect } from '@necromance/cardinal-engine';
 import type { CombatSession } from '../combat/CombatSession.js';
 import type { DungeonNode } from '@necromance/cardinal-engine';
 import { CombatActor, createActor, Stats, TacticsStance } from '../combat/types.js';
@@ -14,7 +14,7 @@ export interface GameSave {
   profile: { accountId: number; masterSeed: number; playerName: string; playerLevel: number; playerBaseStats: Stats; unallocatedStatPoints: number; highestFloorReached: number; currentActiveFloor: number; currentTacticsStance: TacticsStance; proficiencyMap: Record<string, number>; unlockedSkillIds: string[]; combatTelemetry: Record<string, number>; synthesizedTier1Skills: TelemetryUnique[]; recentTextRingBuffer: string[] };
   inventory: { oreTier: number; playerWallet: Wallet; player: CombatActor; playerEquippedWeapon: WeaponItem; playerWeaponArsenal: WeaponItem[]; playerSoulInventory: SoulItem[]; allies: AllyState[] };
   floors: FloorProgress[];
-  run: { combatSerial?: number; lastSettledCombatSerial?: number; activeSpotId: SpotType; currentDepth: number; randomState?: number; formationSlots: string[]; isAntiCrystalLocked: boolean; antiCrystalWaves: number; activeCampMealBuff?: string; unappraisedLoot: WeaponItem[]; collectedOres: { lowOre: number; midOre: number; highOre: number }; collectedCol: number; safeLootCount: number; pendingNode?: DungeonNode; combatSnapshot?: ReturnType<CombatSession['snapshot']> };
+  run: { pendingChest?: { rulesetVersion: string; floor: number; nodeId: string; spotId: SpotType; depth: number }; pendingTrapEffects?: { rulesetVersion: string; effects: TrapEffect[] }; combatSerial?: number; lastSettledCombatSerial?: number; activeSpotId: SpotType; currentDepth: number; randomState?: number; formationSlots: string[]; isAntiCrystalLocked: boolean; antiCrystalWaves: number; activeCampMealBuff?: string; unappraisedLoot: WeaponItem[]; collectedOres: { lowOre: number; midOre: number; highOre: number }; collectedCol: number; safeLootCount: number; pendingNode?: DungeonNode; combatSnapshot?: ReturnType<CombatSession['snapshot']> };
   journal: string[];
 }
 export function emptyWallet(): Wallet { return { col: 0, lowOre: 0, midOre: 0, highOre: 0, soulDust: 0 }; }

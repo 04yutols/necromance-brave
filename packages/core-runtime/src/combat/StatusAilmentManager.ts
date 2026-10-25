@@ -1,5 +1,6 @@
-import { SeededPRNG, config } from '@necromance/cardinal-engine';
+import { SeededPRNG, config, CardinalTrapRules } from '@necromance/cardinal-engine';
 import { AilmentType, CombatActor } from './types.js';
+import { TrapConditionManager as Traps } from './TrapConditionManager.js';
 const durations: Record<AilmentType, number> = { AIL_01_POISON: 3, AIL_02_BURN: 30, AIL_03_BLEED: 35, AIL_04_PARALYSIS: 25, AIL_05_FREEZE: 20, AIL_06_CURSE: 35 };
 export class StatusAilmentManager {
   constructor(private readonly rng: SeededPRNG) {}
@@ -17,7 +18,7 @@ export class StatusAilmentManager {
     return true;
   }
   public damage(target: CombatActor, amount: number): void { const actual = Math.min(target.hp, Math.max(0, Math.floor(amount))); target.hp -= actual; target.damageTaken += actual; }
-  public elapse(target: CombatActor, counts: number): void {
+  public elapse(target: CombatActor, counts: number, includeTraps = true): void {
     for (const [key, ailment] of Object.entries(target.ailments)) {
       if (!ailment || key === 'AIL_01_POISON') continue;
       const elapsed = Math.min(ailment.remaining, counts);
@@ -28,6 +29,7 @@ export class StatusAilmentManager {
       ailment.remaining -= counts;
       if (ailment.remaining <= 0) delete target.ailments[key as AilmentType];
     }
+    if (includeTraps) Traps.elapse(target, counts, (actor, damage) => this.damage(actor, damage));
     for (const [key, resist] of Object.entries(target.resistance)) if (resist) { resist.remaining -= counts; if (resist.remaining <= 0) delete target.resistance[key as AilmentType]; }
   }
   public onTurnStart(target: CombatActor): void {
@@ -39,5 +41,5 @@ export class StatusAilmentManager {
     if (target.ailments.AIL_05_FREEZE && (physical === 'STRIKE' || element === 'FIRE')) { delete target.ailments.AIL_05_FREEZE; return { damageMultiplier: 1.5, extraBreak: 40 }; }
     return { damageMultiplier: 1, extraBreak: 0 };
   }
-  public static healingMultiplier(target: CombatActor): number { return (target.ailments.AIL_01_POISON ? 0.85 : 1) * (target.ailments.AIL_06_CURSE ? 0.5 : 1); }
+  public static healingMultiplier(target: CombatActor): number { return Math.min(target.ailments.AIL_01_POISON ? 0.85 : 1, Traps.has(target, 'POISON') ? CardinalTrapRules.rules.poisonHealingMultiplier : 1) * (target.ailments.AIL_06_CURSE ? 0.5 : 1); }
 }

@@ -37,3 +37,17 @@ export function assertProgressionTables(spec, R, S) {
     if (!spec.includes(block) || spec.split(`<!-- BEGIN CARDINAL PROGRESSION ${name} -->`).length !== 2 || spec.split(`<!-- END CARDINAL PROGRESSION ${name} -->`).length !== 2) throw new Error(`Progression reference table is stale: ${name}`);
   }
 }
+
+export function renderTrapTables(R) {
+  return {
+    settings: ['| 設定キー | 値 |', '| --- | --- |', ...Object.entries(R.rules).filter(([,v]) => typeof v === 'number').map(([k,v]) => `| ${k} | ${v} |`)],
+    tiers: ['| Tier / 階層 | TrapDC範囲 | 次戦闘の罠効果 |', '| --- | --- | --- |', ...Array.from({length:10},(_,i)=>{const f=i*10+1;return `| ${i+1} / ${f}〜${f+9} | ${R.dc(f)}〜${R.dc(f+9)} | ${R.effect(f)} |`;})],
+    mimics: ['| 層 | HP | ATK | DEF | AGI | 最大体幹 | XP |', '| --- | --- | --- | --- | --- | --- | --- |', ...[1,10,50,100].map(f=>{const m=R.generateMimic(f,42);return `| ${f} | ${m.hp} | ${m.atk} | ${m.def} | ${m.agi} | ${m.maxBreak} | ${m.xpReward} |`;})]
+  };
+}
+export function assertTrapTables(spec, R) {
+  for (const [name, lines] of Object.entries(renderTrapTables(R))) {
+    const block=`<!-- BEGIN CARDINAL TRAP ${name} -->\n${lines.join('\n')}\n<!-- END CARDINAL TRAP ${name} -->`;
+    if(!spec.includes(block)||spec.split(`<!-- BEGIN CARDINAL TRAP ${name} -->`).length!==2||spec.split(`<!-- END CARDINAL TRAP ${name} -->`).length!==2)throw new Error(`Trap reference table is stale: ${name}`);
+  }
+}

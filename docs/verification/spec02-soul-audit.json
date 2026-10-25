@@ -1,8 +1,9 @@
 {
+  "trapRulesetVersion": "1.0.0",
   "progressionRulesetVersion": "1.0.0",
   "soulRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
-  "masterDataDigest": "a08abc917880c666fc18f9a30472c22412a3985b5bc69ffdd8494bbc21412b56",
+  "masterDataDigest": "7e70f783aacf76334f912bf7d676f3170b7996608482676d22bdf67d4f7854d3",
   "equipmentProfile": "THREE_SOULS_RANK_1_TO_5_COMMON_WEAPONS",
   "trials": 1000,
   "restoredReplays": 100,

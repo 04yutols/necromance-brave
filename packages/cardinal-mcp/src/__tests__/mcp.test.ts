@@ -31,6 +31,15 @@ test('progression resources and baking reject stale XP, DEF and AGI definitions'
     assert.throws(() => CardinalMcpToolkit.bakeFloorPackage(1, TIER1_STORIES[0], 42, undefined, { ecosystem }), /XP|DEF\/AGI/);
   }
 });
+test('trap resources and baked chest context include the canonical mimic and current rules', async () => {
+  const { CardinalTrapRules, TIER1_STORIES } = await import('@necromance/cardinal-engine');
+  const context = readCardinalResource('cardinal://floor/100/context-snapshot') as { trap: { dc: number } };
+  assert.equal(context.trap.dc, 2010);
+  const baked = CardinalMcpToolkit.bakeFloorPackage(1, TIER1_STORIES[0], 42);
+  assert.equal(baked.trapRulesetVersion, '1.0.0'); assert.equal(baked.schemaVersion, '2.3.0');
+  assert.deepEqual(baked.trap.mimic, CardinalTrapRules.generateMimic(1, 42));
+  assert.equal(baked.trap.context.effect, 'POISON');
+});
 test('MCP stdio initialize, tools, resource and errors are valid JSON-RPC without log noise', () => {
   const requests = [ { method: 'initialize', params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'integration-test', version: '1' } } }, { method: 'tools/list' }, { method: 'resources/read', params: { uri: 'cardinal://floor/1/context-snapshot' } }, { method: 'tools/call', params: { name: 'cardinal_compute_floor_scaling', arguments: { floorStart: 1, floorEnd: 100 } } }, { method: 'tools/call', params: { name: 'unknown' } } ];
   const child = spawnSync(process.execPath, [new URL('../index.js', import.meta.url).pathname], { input: requests.map((r, i) => JSON.stringify({ jsonrpc: '2.0', id: i, ...r })).join('\n') + '\n', encoding: 'utf8' });

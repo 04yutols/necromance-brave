@@ -4,6 +4,7 @@
 数式・マスタの正本、端数処理、固定遭遇、生成経路は [SPEC-01追補](spec01_master_data_authority_spec.md) を参照する。参照表の旧値と競合する場合も同追補に従う。
 ソウルの係数・効果・重複・再計算・保存互換性は [SPEC-02追補](spec02_soul_effects_spec.md) に従い、`CardinalSoulRules` を共用する。
 経験値・能力成長・敵DEF/AGI基準は [SPEC-03追補](spec03_progression_and_enemy_stats_spec.md) に従う。
+罠DC・暗闇・開幕30c効果・宝箱の状態遷移は [SPEC-04追補](spec04_traps_and_chests_spec.md) に従う。
 
 ## 1. 本書の目的：コーディングエージェントによる完全自律実装の実現
 
@@ -224,7 +225,7 @@ necromance-brave/
 | | 階層基準Col | $\text{BaseCol}(F) = \lfloor 120 \times 1.095^{F-1} + 20F \rfloor$ |
 | **探索・索敵** | 階層全体踏破率式 | $\text{FloorExplorePct} = \lfloor 0.20 P_{\text{field}} + 0.10 P_{\text{outpost}} + 0.25 P_{\text{sub}} + 0.10 P_{\text{shrine}} + 0.35 P_{\text{laby}} \rfloor$ |
 | | 3択カード索敵看破率 | $P_{\text{scout}} = \min(100\%, 45\% + (\text{DEX} - \text{ExpectedDEX}(F)) \times 1.2\% + \text{IntelBonus}(35\%))$ |
-| | 宝箱の罠解除成功率 | $P_{\text{disarm}} = \min(95\%, 55\% + (\text{DEX} + 0.5\text{AGI} - \text{TrapDC}(F)) \times 1.0\%)$ |
+| | 宝箱の罠解除成功率 | $P_{\text{disarm}} = \max(5\%,\min(95\%, 55\% + (\text{DEX} + 0.5\text{AGI} - \text{TrapDC}(F)) \times 1.0\%))$ |
 | **状態異常・バフ**| 状態異常付与率＆耐性累積 | $P_{\text{inflict}} = \text{clamp}(5\%, 95\%, \text{Base} \times (1 + 0.002\text{DEX}) - \text{Resist})$（ボスは付与ごとに耐性 `+25%` 累積） |
 | | 4バケット乗算＆キャップ | $\text{Stat} = (\text{Base} + \text{Flat}) \times M_{\text{Gear}} \times \text{clamp}(0.50, 1.80, M_{\text{Active}}) \times M_{\text{Unique}} \times M_{\text{Situational}}$ |
 | **武器論理寿命** | 即戦力 / 大器晩成 / ユニーク | 基礎ATKを切り捨て後、COMMON +5: $\lfloor B_c\times1.30\rfloor$ ／ RARE +15: $\lfloor B_r\times1.75\rfloor$ ／ UNIQUE +10: $\lfloor B_u\times1.60\rfloor$。3層/5層後の境界はSPEC-01追補に従う |

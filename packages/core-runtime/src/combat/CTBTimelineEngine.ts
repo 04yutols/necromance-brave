@@ -1,6 +1,7 @@
 import { config } from '@necromance/cardinal-engine';
 import { CombatActor, deriveStats } from './types.js';
 import { GlobalEventBus } from '../events/GlobalEventBus.js';
+import { TrapConditionManager as Traps } from './TrapConditionManager.js';
 export class CTBTimelineEngine {
   public count = 0;
   constructor(public readonly actors: CombatActor[], private readonly events = new GlobalEventBus()) {}
@@ -10,7 +11,7 @@ export class CTBTimelineEngine {
   }
   public static actionWait(actor: CombatActor, baseDelay: number, postDelay: number, options: { affixDelayRed?: number; flatPostRed?: number; uniqueWaitRed?: number; combo?: boolean } = {}) {
     const speed = deriveStats(actor.level, actor.stats).speedFactor * this.weightMultiplier(actor);
-    const paralysis = actor.ailments.AIL_04_PARALYSIS ? 1.35 : 1;
+    const paralysis = Math.max(actor.ailments.AIL_04_PARALYSIS ? 1.35 : 1, Traps.has(actor, 'PARALYSIS') ? config.trapRules.paralysisPostMultiplier : 1);
     const delayRed = Math.min(config.soulRules.caps.postDelayReductionBps / 10000, (options.affixDelayRed ?? 0) + (actor.soulEffects?.postDelayReductionBps ?? 0) / 10000);
     const post = Math.max(0, Math.floor(postDelay * speed * (1 - delayRed) * (options.combo ? 0.85 : 1) * paralysis) - (options.flatPostRed ?? 0));
     return { postDelay: post, waitCount: Math.max(1, Math.floor(baseDelay * speed * (1 - (options.uniqueWaitRed ?? 0)) * (options.combo ? 0.8 : 1)) + post) };
@@ -42,7 +43,7 @@ export class CTBTimelineEngine {
     onElapsed(delta);
   }
   public beginParry(actor: CombatActor, enemyWait: number): boolean {
-    if (actor.hp <= 0 || actor.sp < 10 || enemyWait > 5 || enemyWait < 0) return false;
+    if (actor.hp <= 0 || actor.sp < 10 || enemyWait > 5 || enemyWait < 0 || !Traps.canReact(actor)) return false;
     actor.sp -= 10; this.schedule(actor, 8, 5); actor.parryRemaining = 6; return true;
   }
   public resolveParry(actor: CombatActor, enemyId: string): boolean {

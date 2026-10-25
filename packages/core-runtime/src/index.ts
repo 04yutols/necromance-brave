@@ -24,3 +24,5 @@ export * from './combat/EnvironmentalAuraResolver.js';
 export * from './combat/BreakRecoveryManager.js';
 
 export * from "./combat/ExperienceProgressionManager.js";
+
+export * from "./combat/TrapConditionManager.js";

@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-10-25",
+  "baselineCommit": "bd9e6d7",
+  "trapRulesetVersion": "1.0.0",
+  "scalingRulesetVersion": "2.2.0",
+  "masterDataDigest": "7e70f783aacf76334f912bf7d676f3170b7996608482676d22bdf67d4f7854d3",
+  "decisions": {
+    "rules": {
+      "version": "1.0.0",
+      "dcPerFloor": 20,
+      "dcOffset": 10,
+      "baseDisarmChance": 0.55,
+      "statChanceFactor": 0.01,
+      "minDisarmChance": 0.05,
+      "maxDisarmChance": 0.95,
+      "mimicChanceOnFailure": 0.3,
+      "partyDamagePct": 0.15,
+      "openingCounts": 30,
+      "poisonPeriod": 10,
+      "poisonHpPct": 0.04,
+      "poisonHealingMultiplier": 0.85,
+      "paralysisPostMultiplier": 1.35,
+      "freezeWaitCounts": 10,
+      "darknessAccuracyPenalty": 0.25,
+      "tierEffects": [
+        "POISON",
+        "FREEZE",
+        "PARALYSIS",
+        "DARKNESS",
+        "FREEZE",
+        "PARALYSIS",
+        "DARKNESS",
+        "DARKNESS",
+        "PARALYSIS",
+        "POISON"
+      ],
+      "mimic": {
+        "skeleton": "SKEL_ARMOR",
+        "mutation": "MUT_01",
+        "maxBreak": 130,
+        "treasureMultiplier": 2
+      }
+    },
+    "newlyDefined": [
+      "TrapDC",
+      "chance lower bound",
+      "direct opening semantics",
+      "tier effects",
+      "timed poison",
+      "darkness strength",
+      "mimic definition"
+    ],
+    "drawOrder": "DISARM: success draw, failure branch only on failure; OPEN: failure branch only; loot after result",
+    "pendingChoiceConsumesRandom": false,
+    "rewardScope": "one item per owner; mimic doubles one TREASURE roll per owner and guarantees RARE",
+    "carry": "unique kinds, next combat once, 30 elapsed counts, saved remaining and tick progress",
+    "clearOn": [
+      "cleanse",
+      "combat end",
+      "town return"
+    ],
+    "normalAilmentEnumExpanded": false,
+    "mimicUsesExistingEliteBehavior": true,
+    "legacyFieldsMissing": "no pending chest or trap; existing elite combat definitions remain unchanged"
+  },
+  "verification": {
+    "tests": {
+      "uniquePassed": 85,
+      "engine": 24,
+      "mcp": 10,
+      "runtime": 43,
+      "ui": 8,
+      "commands": [
+        "npm run verify (84 tests before extra freeze UI case)",
+        "npm run test -w @necromance/core-runtime (43 after final trap guards and healing checks)",
+        "npm run test -w @necromance/ui-client (8 including freeze opening progress)"
+      ]
+    },
+    "baseEnemyNumericPreservation": {
+      "definitions": 1600,
+      "passed": true
+    },
+    "baselineCombat": {
+      "battles": 400000,
+      "scenarios": 200,
+      "originalResultsPreserved": true,
+      "passed": true,
+      "errors": 0
+    },
+    "strictAudit": {
+      "passed": true,
+      "errors": 0,
+      "masterDrift": 0
+    },
+    "trapAudit": {
+      "choiceTrials": 100000,
+      "mimicBattles": 2000,
+      "uniqueSeededTrials": 1000,
+      "restoredReplays": 100,
+      "errors": 0,
+      "passed": true,
+      "bossWinBandsApplicable": false
+    },
+    "soulRegression": {
+      "trials": 1000,
+      "restoredReplays": 100,
+      "passed": true
+    },
+    "growthRegression": {
+      "victories": 3347,
+      "finalLevel": 1000,
+      "passed": true
+    },
+    "bakedManifestFloors": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "remaining": [
+    "VAL-01: all loadouts and tactics",
+    "VAL-03: manual save rollback, corruption recovery and concurrent writers",
+    "SPEC-06: all normal ailment and event ordering",
+    "IMPL-05: remaining milestone gameplay conditions"
+  ]
+}

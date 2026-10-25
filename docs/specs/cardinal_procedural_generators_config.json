@@ -703,5 +703,41 @@
       "defPerStat": 1.8
     },
     "planningSecondsPerVictory": 30
+  },
+  "trapRules": {
+    "version": "1.0.0",
+    "dcPerFloor": 20,
+    "dcOffset": 10,
+    "baseDisarmChance": 0.55,
+    "statChanceFactor": 0.01,
+    "minDisarmChance": 0.05,
+    "maxDisarmChance": 0.95,
+    "mimicChanceOnFailure": 0.3,
+    "partyDamagePct": 0.15,
+    "openingCounts": 30,
+    "poisonPeriod": 10,
+    "poisonHpPct": 0.04,
+    "poisonHealingMultiplier": 0.85,
+    "paralysisPostMultiplier": 1.35,
+    "freezeWaitCounts": 10,
+    "darknessAccuracyPenalty": 0.25,
+    "tierEffects": [
+      "POISON",
+      "FREEZE",
+      "PARALYSIS",
+      "DARKNESS",
+      "FREEZE",
+      "PARALYSIS",
+      "DARKNESS",
+      "DARKNESS",
+      "PARALYSIS",
+      "POISON"
+    ],
+    "mimic": {
+      "skeleton": "SKEL_ARMOR",
+      "mutation": "MUT_01",
+      "maxBreak": 130,
+      "treasureMultiplier": 2
+    }
   }
 }

@@ -1,10 +1,12 @@
 import { test, expect, type Page } from '@playwright/test';
-import { createGameSave, GameRuntime, CombatSession } from '@necromance/core-runtime';
-import { CardinalMonsterAndSoulGenerator, SeededPRNG } from '@necromance/cardinal-engine';
+import { createGameSave, GameRuntime, CombatSession, createActor } from '@necromance/core-runtime';
+import { CardinalMonsterAndSoulGenerator, CardinalDungeonDAGGenerator, CardinalProgressionRules, SeededPRNG } from '@necromance/cardinal-engine';
 
 async function finishCombat(page: Page) {
   for (let turn = 0; turn < 100; turn++) {
     await expect(page.getByRole('main')).toHaveAttribute('aria-busy', 'false');
+    const chest = page.getByRole('button', { name: '罠解除を試みる', exact: true });
+    if (await chest.count()) { await chest.click(); continue; }
     const normal = page.locator('[data-action="act"][data-value="NORMAL"]');
     if (!await normal.count()) return;
     const parry = page.locator('[data-action="act"][data-value="PARRY"]');
@@ -94,6 +96,49 @@ test('earned XP and its floor cap are visible and survive IndexedDB reload', asy
   }, save);
   await page.reload(); await expect(page.locator('.experience')).toHaveText('XP 75 / 100 ・ Lv上限 8');
   await page.reload(); await expect(page.locator('.experience')).toHaveText('XP 75 / 100 ・ Lv上限 8');
+});
+for (const { floor, effect } of [{ floor: 31, effect: '暗闇' }, { floor: 11, effect: '凍結' }]) test(`chest choice and ${effect} survive reload without duplicate loot or a frozen UI`, async ({ page }) => {
+  let fixture: { save: ReturnType<typeof createGameSave>; nextLane: number } | undefined;
+  for (let seed = 0; seed < 200; seed++) {
+    const rows = CardinalDungeonDAGGenerator.generate(floor, 'SPOT_02_FIELD', seed);
+    const chest = rows[0].find(n => n.type === 'NODE_03_TRAP_CHEST'), normal = rows[1].find(n => n.type === 'NODE_01_NORMAL');
+    if (!chest || !normal) continue;
+    const save = createGameSave(402); save.profile.masterSeed = seed; save.profile.currentActiveFloor = floor;
+    const level = floor * 10;
+    save.inventory.player = createActor('PLAYER', 'PLAYER', level, CardinalProgressionRules.expectedStats('PLAYER', level), save.inventory.playerEquippedWeapon.atk);
+    save.profile.playerLevel = level; save.profile.playerBaseStats = { ...save.inventory.player.stats };
+    for (const ally of save.inventory.allies) { const role = ally.actor.role as 'DPS' | 'TANK' | 'HEAL'; ally.actor = createActor(role, role, level, CardinalProgressionRules.expectedStats(role, level), ally.equippedWeapon.atk); }
+    const g = new GameRuntime(save); g.startSpot('SPOT_02_FIELD'); g.chooseNode(chest.lane);
+    if (new SeededPRNG(g.random.getState()).nextFloat() < 0.3) continue;
+    await g.persist(); fixture = { save: g.save, nextLane: normal.lane }; break;
+  }
+  expect(fixture).toBeDefined();
+  await page.goto('/');
+  await page.evaluate(async save => {
+    const db = await new Promise<IDBDatabase>(resolve => { const r = indexedDB.open('necromance-brave', 1); r.onsuccess = () => resolve(r.result); });
+    await new Promise<void>((resolve, reject) => { const t = db.transaction('save', 'readwrite'); t.objectStore('save').put(save, 'current'); t.oncomplete = () => resolve(); t.onerror = () => reject(t.error); }); db.close();
+  }, fixture!.save);
+  const read = () => page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>(resolve => { const r = indexedDB.open('necromance-brave', 1); r.onsuccess = () => resolve(r.result); });
+    try { return await new Promise<any>(resolve => { const r = db.transaction('save').objectStore('save').get('current'); r.onsuccess = () => resolve(r.result); }); } finally { db.close(); }
+  });
+  await page.reload(); await expect(page.getByRole('heading', { name: '封印された宝箱', exact: true })).toBeVisible();
+  expect((await read()).run.unappraisedLoot).toHaveLength(0);
+  await page.reload(); await expect(page.getByRole('button', { name: '罠解除を試みる', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'そのまま開ける', exact: true }).click();
+  await expect(page.locator('.trap-warning')).toHaveText(`次の戦闘: ${effect} 30c`);
+  expect((await read()).run.unappraisedLoot).toHaveLength(1);
+  await page.reload(); await expect(page.locator('.trap-warning')).toHaveText(`次の戦闘: ${effect} 30c`);
+  await page.locator(`.route-card[data-value="${fixture!.nextLane}"]`).click();
+  await expect(page.locator('.actor-card').first()).toContainText(`${effect} 30c`);
+  await page.reload(); await expect(page.locator('.actor-card').first()).toContainText(`${effect} 30c`);
+  const after = await read(); expect(after.run.pendingTrapEffects).toBeUndefined(); expect(after.run.unappraisedLoot).toHaveLength(1); expect(after.inventory.player.trapConditions.remaining).toBe(30);
+  if (effect === '凍結') {
+    await expect(page.getByRole('button', { name: '戦況を進める', exact: true })).toBeEnabled();
+    await page.getByRole('button', { name: '戦況を進める', exact: true }).click();
+    await expect(page.getByRole('main')).toHaveAttribute('aria-busy', 'false');
+    expect((await read()).run.combatSnapshot.count).toBeGreaterThan(0);
+  }
 });
 
 test('saved counter window accepts out-of-turn parry during BREAK resistance and survives reload', async ({ page }) => {

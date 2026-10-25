@@ -1,9 +1,104 @@
 {
-  "schemaVersion": "2.2.0",
+  "schemaVersion": "2.3.0",
+  "trapRulesetVersion": "1.0.0",
+  "trap": {
+    "context": {
+      "rulesetVersion": "1.0.0",
+      "floor": 8,
+      "dc": 170,
+      "effect": "POISON",
+      "openingCounts": 30,
+      "mimicChanceOnFailure": 0.3
+    },
+    "mimic": {
+      "id": "ENEMY_F008_TRAP_MIMIC",
+      "name": "アビス・ミミック",
+      "floor": 8,
+      "rank": "ELITE",
+      "mutationId": "MUT_01",
+      "xpReward": 4000,
+      "progressionRulesetVersion": "1.0.0",
+      "skeleton": "SKEL_ARMOR",
+      "ai": "AI_02_CRUSHER",
+      "hp": 3896,
+      "atk": 611,
+      "def": 148,
+      "agi": 43,
+      "maxBreak": 130,
+      "weakPhysical": "STRIKE",
+      "resistPhysical": "SLASH_PIERCE",
+      "weakElement": "ICE",
+      "element": "DARK",
+      "behaviorNodes": [
+        {
+          "id": "ENEMY_F008_TRAP_MIMIC_0",
+          "name": "連撃",
+          "weight": 55,
+          "damageMult": 1,
+          "baseDelay": 12,
+          "postDelay": 0,
+          "targetRule": "HATE",
+          "isTelegraphedSkill": false,
+          "telegraphCounts": 0,
+          "cooldown": 0,
+          "phase": 1
+        },
+        {
+          "id": "ENEMY_F008_TRAP_MIMIC_1",
+          "name": "崩撃",
+          "weight": 30,
+          "damageMult": 2.7,
+          "baseDelay": 14,
+          "postDelay": 28,
+          "targetRule": "HATE",
+          "isTelegraphedSkill": true,
+          "telegraphCounts": 6,
+          "cooldown": 24,
+          "phase": 1
+        },
+        {
+          "id": "ENEMY_F008_TRAP_MIMIC_2",
+          "name": "深淵の咆哮",
+          "weight": 15,
+          "damageMult": 4.2,
+          "baseDelay": 18,
+          "postDelay": 45,
+          "targetRule": "ALL",
+          "isTelegraphedSkill": true,
+          "telegraphCounts": 8,
+          "cooldown": 40,
+          "phase": 2
+        }
+      ],
+      "phase2Concept": "擬態甲殻を開き、牙を広げる",
+      "soul": {
+        "id": "SOUL_ENEMY_F008_TRAP_MIMIC",
+        "monsterId": "ENEMY_F008_TRAP_MIMIC",
+        "name": "アビス・ミミックの魂",
+        "floor": 8,
+        "rank": 1,
+        "grade": "ELITE_SOUL",
+        "element": "DARK",
+        "passive": "PARRY_BREAK_AND_GUARD",
+        "effectMultiplier": 1,
+        "craftCategory": "SIEGE_IMPRINT",
+        "skeleton": "SKEL_ARMOR",
+        "rulesetVersion": "1.0.0",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.48,
+          "element": "DARK",
+          "breakDamage": 40
+        }
+      },
+      "soulDropRate": 0.35,
+      "encounterKind": "TRAP_MIMIC"
+    }
+  },
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "a08abc917880c666fc18f9a30472c22412a3985b5bc69ffdd8494bbc21412b56",
+  "masterDataDigest": "7e70f783aacf76334f912bf7d676f3170b7996608482676d22bdf67d4f7854d3",
   "floor": 8,
   "masterSeed": 42,
   "ecosystem": {
