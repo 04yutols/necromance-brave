@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-26",
+  "catalogVersion": "2.0.0",
+  "masteryRulesetVersion": "1.0.0",
+  "bakeSchemaVersion": "2.12.0",
+  "checks": {
+    "verify": {
+      "passed": true,
+      "total": 205,
+      "engine": 42,
+      "mcp": 11,
+      "runtime": 120,
+      "syncServer": 7,
+      "ui": 25,
+      "baselineCtbBattles": 400000
+    },
+    "explicitSkills": {
+      "passed": true,
+      "skills": 84,
+      "battles": 1000,
+      "replays": 100
+    },
+    "mutations": {
+      "passed": true,
+      "variants": 1680
+    },
+    "bake": {
+      "passed": true,
+      "floors": 10
+    }
+  },
+  "compatibility": [
+    "Legacy 42-skill combat snapshots pin catalog and AI until battle completion",
+    "Skill mastery persists independently of weapon proficiency and cloud combat stripping",
+    "Mirror copies carry mastery but cannot earn it; solo trial growth is isolated"
+  ],
+  "remaining": [
+    "Build real gameplay checkpoints for all floors",
+    "Recalibrate unsealed 15-30 percent and sealed 75-90 percent for reachable modern growth",
+    "VAL-03 full legacy save recovery"
+  ]
+}

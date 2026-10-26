@@ -1,5 +1,7 @@
 # IMPL-02: 全42剣技の実行契約
 
+現行の84技への追加、技別熟練度、旧42技の戦闘再開と新しい勝率基準は [剣技拡充追補](skill_expansion_and_mastery_spec.md) を優先する。
+
 更新日: 2026-10-26 / swordSkillRulesetVersion: 1.0.0
 
 ## 正本と選択

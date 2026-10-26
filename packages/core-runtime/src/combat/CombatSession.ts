@@ -1,3 +1,5 @@
+import { SkillMasteryManager as Mastery } from './SkillMasteryManager.js';
+import { CardinalSkillMasteryRules as MasteryRules } from '@necromance/cardinal-engine';
 import { CardinalEncounterRules as Encounters, CardinalAuthorityRules as AuthorityRules } from '@necromance/cardinal-engine';
 import { AuthorityEffectResolver as Authority } from './AuthorityEffectResolver.js';
 import { TelemetryEffectResolver as T1 } from './TelemetryEffectResolver.js';
@@ -48,6 +50,7 @@ export class CombatSession {
     }
     return result;
   }
+  public skillRulesetVersion:string=SwordRules.version;
   public legacySkills = false;
   public mirrorMode=false;
   public mirrorIntent?:AllyAction;
@@ -60,12 +63,12 @@ export class CombatSession {
   private previousTiers: Record<string, number> = {};
   public snapshot() {
     this.validateTelemetry();
-    return { playerWeakBreaks:this.playerWeakBreaks,mirrorMode:this.mirrorMode,mirrorIntent:this.mirrorIntent,mirrorTargetId:this.mirrorTargetId,skillRulesetVersion: SwordRules.version as string|undefined, legacySkills: this.legacySkills, telemetry: this.telemetry, telemetryContext: this.telemetryContext, bossRulesetVersion: CardinalBossRules.version as string | undefined, party: this.party, enemy: this.enemy, count: this.timeline.count, actions: this.actions, breaks: this.breaks, firstBreakTurn: this.firstBreakTurn, parries: this.parries, switchCount: this.switchCount, log: this.log, slots: this.formation.slots, stance: this.formation.stance, chain: this.formation.chain, chainRemaining: this.formation.chainRemaining, switchCooldown: this.formation.switchCooldown, rearTicks: this.rearTicks, auraTicks: this.auraTicks, randomState: this.rng.getState(), previousTiers: this.previousTiers, oneShotRiskDetected: this.oneShotRiskDetected, ruleState: this.rules?.state, targetId: this.targetId };
+    return { playerWeakBreaks:this.playerWeakBreaks,mirrorMode:this.mirrorMode,mirrorIntent:this.mirrorIntent,mirrorTargetId:this.mirrorTargetId,skillRulesetVersion: this.skillRulesetVersion as string|undefined, legacySkills: this.legacySkills, telemetry: this.telemetry, telemetryContext: this.telemetryContext, bossRulesetVersion: CardinalBossRules.version as string | undefined, party: this.party, enemy: this.enemy, count: this.timeline.count, actions: this.actions, breaks: this.breaks, firstBreakTurn: this.firstBreakTurn, parries: this.parries, switchCount: this.switchCount, log: this.log, slots: this.formation.slots, stance: this.formation.stance, chain: this.formation.chain, chainRemaining: this.formation.chainRemaining, switchCooldown: this.formation.switchCooldown, rearTicks: this.rearTicks, auraTicks: this.auraTicks, randomState: this.rng.getState(), previousTiers: this.previousTiers, oneShotRiskDetected: this.oneShotRiskDetected, ruleState: this.rules?.state, targetId: this.targetId };
   }
   public static restore(snapshot: ReturnType<CombatSession['snapshot']>, events = new GlobalEventBus()): CombatSession {
     snapshot = structuredClone(snapshot);
-    for(const a of [...snapshot.party,snapshot.enemy]){T1.validate(a);Authority.validate(a);}
-    if (snapshot.skillRulesetVersion !== undefined && snapshot.skillRulesetVersion !== SwordRules.version) throw new Error('Unsupported sword skill rules');
+    for(const a of [...snapshot.party,snapshot.enemy]){T1.validate(a);Authority.validate(a);Mastery.validate(a);}
+    if (snapshot.skillRulesetVersion !== undefined && !['1.0.0',SwordRules.version].includes(snapshot.skillRulesetVersion)) throw new Error('Unsupported sword skill rules');
     if (snapshot.bossRulesetVersion !== undefined && snapshot.bossRulesetVersion !== CardinalBossRules.version) throw new Error('Unsupported boss combat rules');
     if (snapshot.telemetry && snapshot.telemetry.rulesetVersion !== TelemetryRules.version) throw new Error('Unsupported combat telemetry rules');
     const session = new CombatSession(snapshot.party, snapshot.enemy.definition, 0, new SeededPRNG(snapshot.randomState), events, undefined, snapshot.telemetryContext, true);
@@ -73,6 +76,7 @@ export class CombatSession {
     session.validateTelemetry();
     session.playerWeakBreaks=snapshot.playerWeakBreaks??0;if(!Number.isSafeInteger(session.playerWeakBreaks)||session.playerWeakBreaks<0)throw new Error('Invalid player weak BREAK counter');
     session.mirrorMode=snapshot.mirrorMode??false;session.mirrorIntent=snapshot.mirrorIntent;session.mirrorTargetId=snapshot.mirrorTargetId;
+    session.skillRulesetVersion=snapshot.skillRulesetVersion??'1.0.0';
     session.legacySkills = snapshot.legacySkills ?? snapshot.skillRulesetVersion === undefined;
     Object.assign(session.enemy, snapshot.enemy);
     session.enemy.breakRecoveryRemaining ??= 0;
@@ -111,10 +115,10 @@ export class CombatSession {
     return this.canPlayerParry;
   }
   private autonomousAction(actor:CombatActor):AllyAction{
-    const action=AllyCombatAIEngine.decideTurnAction(actor,this.party,this.enemy,this.formation.stance,this.legacySkills);if(action.kind!=='SKILL')return action;
+    const action=AllyCombatAIEngine.decideTurnAction(actor,this.party,this.enemy,this.formation.stance,this.legacySkills,this.skillRulesetVersion);if(action.kind!=='SKILL')return action;
     const row=this.rules?.state.targets.find(t=>t.id===this.targetId)?.row??this.enemy.definition.row??'FRONT';
-    try{this.skillTargets(SwordRules.get(actor.weaponType,action.skillId!,actor.proficiency),row);return{...action,targetRow:row};}catch{
-      const candidates=SwordRules.all().filter(s=>s.weaponType===actor.weaponType&&s.unlockProf<=actor.proficiency&&this.skillCost(actor,s.skillId)<=actor.sp).filter(s=>{try{return this.skillTargets(s,row).length>0;}catch{return false;}}).sort((a,b)=>b.totalMultiplier/b.spCost-a.totalMultiplier/a.spCost);return candidates[0]?{kind:'SKILL',skillId:candidates[0].skillId,targetRow:row}:{kind:'NORMAL'};
+    try{this.skillTargets(SwordRules.get(actor.weaponType,action.skillId!,actor.proficiency,this.skillRulesetVersion),row);return{...action,targetRow:row};}catch{
+      const candidates=SwordRules.all(this.skillRulesetVersion).filter(s=>s.weaponType===actor.weaponType&&s.unlockProf<=actor.proficiency&&this.skillCost(actor,s.skillId)<=actor.sp).filter(s=>{try{return this.skillTargets(s,row).length>0;}catch{return false;}}).sort((a,b)=>b.totalMultiplier/b.spCost-a.totalMultiplier/a.spCost);return candidates[0]?{kind:'SKILL',skillId:candidates[0].skillId,targetRow:row}:{kind:'NORMAL'};
     }
   }
   private record(text: string): void { this.log.push(text); if (this.log.length > 80) this.log.shift(); }
@@ -186,14 +190,14 @@ export class CombatSession {
     const effect=T1.effects(actor);const reduction=Math.min(actor.activePostDelay,Math.floor(effect.postReduction));actor.activePostDelay-=reduction;actor.waitCount=Math.max(1,Math.floor((actor.waitCount-reduction)*effect.waitMultiplier));
   }
 
-  public canUseSkill(actor:CombatActor,id:string,row:'FRONT'|'BACK'='FRONT'):boolean{try{return this.skillTargets(SwordRules.get(actor.weaponType,id,actor.proficiency),row).length>0&&actor.sp>=this.skillCost(actor,id);}catch{return false;}}
+  public canUseSkill(actor:CombatActor,id:string,row:'FRONT'|'BACK'='FRONT'):boolean{try{return this.skillTargets(SwordRules.get(actor.weaponType,id,actor.proficiency,this.skillRulesetVersion),row).length>0&&actor.sp>=this.skillCost(actor,id);}catch{return false;}}
   public skillCost(actor:CombatActor,id:string):number {
-    return planSwordSkill(actor,this.enemy,id).cost;
+    return planSwordSkill(actor,this.enemy,id,this.skillRulesetVersion).cost;
   }
   private skillElement(s:ReturnType<typeof SwordRules.get>,actor:CombatActor):'NONE'|'FIRE'|'ICE'|'BOLT'|'DARK' {return (s.tags.find(t=>['FIRE','ICE','BOLT','DARK'].includes(t))??actor.element) as 'NONE'|'FIRE'|'ICE'|'BOLT'|'DARK';}
   private skillTargets(s:ReturnType<typeof SwordRules.get>,row:'FRONT'|'BACK'='FRONT'):string[] {
     const body={id:'BODY',row:this.enemy.definition.row??'FRONT'},parts=(this.rules?.state.targets??[]).filter(p=>p.hp>0).map(p=>({id:p.id,row:p.row??'FRONT'})),all=[...parts,body];
-    let targets = s.target==='ALL_ENEMIES'?all : s.target==='ROW_FRONT'?all.filter(p=>p.row==='FRONT') : s.target==='ROW_ANY'?all.filter(p=>p.row===row) : [all.find(p=>p.id===this.targetId)??body].filter(p=>s.target==='SINGLE_ANY'||p.row==='FRONT');
+    let targets = s.target==='ALL_ENEMIES'?all : (s.target==='ROW_FRONT'||s.target==='ALL_FRONT')?all.filter(p=>p.row==='FRONT') : s.target==='ROW_ANY'?all.filter(p=>p.row===row) : [all.find(p=>p.id===this.targetId)??body].filter(p=>s.target==='SINGLE_ANY'||p.row===(s.target==='SINGLE_BACK'?'BACK':'FRONT'));
     if(!targets.length)throw new Error('No valid target in the selected row');return targets.map(t=>t.id);
   }
   private skillBuff(actor:CombatActor,b:SkillBuff,id:string) {BuffStackingResolver.apply(actor,{...b,bucket:'B',remaining:1,groupId:`SKILL_${b.stat}_${b.potency<0?'DOWN':'UP'}`,skillUid:id,stackable:false,appliedAction:this.actions});}
@@ -254,15 +258,16 @@ export class CombatSession {
       this.events.emit('ON_SOUL_BURST', { actorId: actor.id }); return;
     }
     const explicit = action.kind==='SKILL'||action.skillId!==undefined;
-    const chosen = explicit ? SwordRules.get(actor.weaponType,action.skillId??'',actor.proficiency) : undefined;
+    const chosen = explicit ? SwordRules.get(actor.weaponType,action.skillId??'',actor.proficiency,this.skillRulesetVersion) : undefined;
     const defaults = { NORMAL: [0, 12, 0, 1, 10], LIGHT: [20, 10, 15, 1.8, 20], MID: [35, 14, 28, 2.7, 35], HEAVY: [55, 18, 45, 4.2, 55] };
     let kind: keyof typeof defaults = chosen ? chosen.tier===3?'HEAVY':chosen.tier===2?'MID':'LIGHT' : action.kind in defaults ? action.kind as keyof typeof defaults : 'NORMAL';
     let [cost, base, post, mult, breakDamage] = defaults[kind];
     let mutation: ReturnType<typeof CardinalSkillMutationEngine.mutateSkill> | undefined;
-    let skill = chosen ?? (kind==='NORMAL'?undefined:SwordRules.all().find(s=>s.weaponType===actor.weaponType&&s.tier===(kind==='HEAVY'?3:kind==='MID'?2:1)&&s.unlockProf<=actor.proficiency));
+    let skill = chosen ?? (kind==='NORMAL'?undefined:SwordRules.all(this.skillRulesetVersion).find(s=>s.weaponType===actor.weaponType&&s.tier===(kind==='HEAVY'?3:kind==='MID'?2:1)&&s.unlockProf<=actor.proficiency));
     let execution:SkillExecution|undefined;
     if (skill) {
-      const mutated = mutation = CardinalSkillMutationEngine.mutateSkill({ skillId: skill.skillId, name: skill.nameJa, tier: skill.tier as 1 | 2 | 3, spCost: skill.spCost, baseDelay: skill.baseDelay, postDelay: skill.postDelay, damageMult: skill.totalMultiplier, hitCount: skill.hits, baseBreak: skill.breakDamage }, actor.stats, actor.proficiency, this.skillElement(skill,actor));
+      const baseMutation = CardinalSkillMutationEngine.mutateSkill({ skillId: skill.skillId, name: skill.nameJa, tier: skill.tier as 1 | 2 | 3, spCost: skill.spCost, baseDelay: skill.baseDelay, postDelay: skill.postDelay, damageMult: skill.totalMultiplier, hitCount: skill.hits, baseBreak: skill.breakDamage }, actor.stats, actor.proficiency, this.skillElement(skill,actor));
+      const mutated=mutation=explicit&&this.skillRulesetVersion!=='1.0.0'?MasteryRules.apply(baseMutation,Mastery.value(actor,skill.skillId)):baseMutation;
       [cost, base, post, mult, breakDamage] = [mutated.spCost, mutated.baseDelay, mutated.postDelay, mutated.damageMult, mutated.baseBreak];
       if(!this.legacySkills && explicit)execution=skill.execution;
       if(execution)this.skillTargets(skill,action.targetRow);
@@ -270,7 +275,7 @@ export class CombatSession {
     const tier = Math.floor((this.enemy.definition.floor - 1) / 10) + 1;
     cost = Math.ceil(cost * (1 - (Equipment.effects(actor).skillSpReductionBps ?? 0) / 10000));
     if (aura.blizzard) cost = Math.ceil(cost * 1.5);
-    if(kind!=='NORMAL')cost=Math.max(0,Math.ceil(cost-T1.effects(actor,{skill:true}).spSaving));
+    if(kind!=='NORMAL')cost=Math.max(0,Math.ceil(cost-T1.effects(actor,{skill:true}).spSaving-(explicit&&this.skillRulesetVersion!=='1.0.0'&&skill?MasteryRules.bonuses(Mastery.value(actor,skill.skillId)).spSaving:0)));
     if (actor.sp < cost) { if(explicit)throw new Error('Insufficient SP for selected skill'); kind = 'NORMAL'; [cost, base, post, mult, breakDamage] = defaults.NORMAL;mutation=undefined;execution=undefined;skill=undefined; }
     actor.sp -= cost;
     if (kind === 'NORMAL') actor.sp = Math.min(actor.maxSp, actor.sp + (actor.ailments.AIL_06_CURSE ? 7 : Authority.is(actor,'TOPOLOGY_DUAL')?AuthorityRules.rules.equipment.dualNormalSp:15));
@@ -278,7 +283,9 @@ export class CombatSession {
     this.status.onAttack(actor);
     const skillTier = kind === 'HEAVY' ? 3 : kind === 'MID' ? 2 : kind === 'LIGHT' ? 1 : 0;
     const combo = !!skillTier && this.previousTiers[actor.id] === skillTier - 1 && skillTier > 1;
-    if (actor.hp > 0) { if(skill&&execution)this.performSwordSkill(actor,skill,mutation!,execution,mult,breakDamage*(combo?1.15:1),action.targetRow);else if(kind==='NORMAL'&&Authority.is(actor,'TOPOLOGY_DUAL')){const row={...SwordRules.all()[0],skillId:'DUAL_NORMAL',tags:[],target:'SINGLE_ANY'};const normal=CardinalSkillMutationEngine.mutateSkill({skillId:row.skillId,name:'通常連斬',tier:1,spCost:0,baseDelay:12,postDelay:0,damageMult:1,baseBreak:10,hitCount:AuthorityRules.rules.execution.dualNormalHits},actor.stats,0);this.performSwordSkill(actor,row,normal,{},1,10,undefined,false);}else this.hitEnemy(actor, mult, breakDamage * (combo ? 1.15 : 1), 1, mutation, { skill: kind !== 'NORMAL' }); }
+    const masteryTargetHp=this.enemy.hp+(this.rules?.state.targets.reduce((n,t)=>n+t.hp,0)??0);
+    if (actor.hp > 0) { if(skill&&execution)this.performSwordSkill(actor,skill,mutation!,execution,mult,breakDamage*(combo?1.15:1),action.targetRow);else if(kind==='NORMAL'&&Authority.is(actor,'TOPOLOGY_DUAL')){const row={...SwordRules.all(this.skillRulesetVersion)[0],skillId:'DUAL_NORMAL',tags:[],target:'SINGLE_ANY'};const normal=CardinalSkillMutationEngine.mutateSkill({skillId:row.skillId,name:'通常連斬',tier:1,spCost:0,baseDelay:12,postDelay:0,damageMult:1,baseBreak:10,hitCount:AuthorityRules.rules.execution.dualNormalHits},actor.stats,0);this.performSwordSkill(actor,row,normal,{},1,10,undefined,false);}else this.hitEnemy(actor, mult, breakDamage * (combo ? 1.15 : 1), 1, mutation, { skill: kind !== 'NORMAL' }); }
+    if(explicit&&skill&&this.skillRulesetVersion!=='1.0.0'&&this.enemy.hp+(this.rules?.state.targets.reduce((n,t)=>n+t.hp,0)??0)<masteryTargetHp)Mastery.gain(actor,this.enemy.definition.floor,skill.skillId);
     actor.authorityOpening=false;
     this.previousTiers[actor.id] = skillTier;
     actor.proficiency = WeaponProficiencyManager.gain(this.enemy.definition.floor, actor.weaponType, actor.proficiency, kind === 'NORMAL' ? 'NORMAL_ATTACK' : kind === 'LIGHT' ? 'SWORD_SKILL_TIER1' : kind === 'MID' ? 'SWORD_SKILL_TIER2' : 'SWORD_SKILL_TIER3', this.events).proficiency;
@@ -414,16 +421,16 @@ export class CombatSession {
     const e=this.enemy;e.turns++;
     const alive=this.party.filter(a=>a.hp>0),savedTarget=this.mirrorTargetId?alive.find(a=>a.id===this.mirrorTargetId):undefined;
     const p=(e.charging&&savedTarget?savedTarget:alive.length===1?alive[0]:CardinalEnemyAIEngine.selectTarget(e,{...e.definition.behaviorNodes[0],targetRule:'SNIPE_DELAY'},this.formation,this.rng)) as RuntimeEnemy;
-    const peer=new CombatSession([e],p.definition,0,this.rng,this.events,'RULE_E_MIRROR_DUEL',this.telemetryContext,true,p);peer.mirrorMode=true;peer.mirrorHost=this;peer.telemetry=this.telemetry;peer.actions=this.actions;
+    const peer=new CombatSession([e],p.definition,0,this.rng,this.events,'RULE_E_MIRROR_DUEL',this.telemetryContext,true,p);peer.skillRulesetVersion=this.skillRulesetVersion;peer.mirrorMode=true;peer.mirrorHost=this;peer.telemetry=this.telemetry;peer.actions=this.actions;
     if(e.charging&&this.mirrorIntent){const action=this.mirrorIntent;e.charging=undefined;this.mirrorIntent=undefined;this.mirrorTargetId=undefined;peer.execute(e,action);return;}
     this.mirrorIntent=undefined;this.mirrorTargetId=undefined;
     if(e.turns%4===0&&e.sp>=10){e.sp-=10;e.parryRemaining=Authority.parryWindow(e)+1;this.schedule(e,8,0);this.record('影が受け流しを構えた');return;}
-    let action:AllyAction=e.authority&&e.sp>=75&&(p.breakRemaining>0||e.turns%3===0)?{kind:'ULTIMATE'}:AllyCombatAIEngine.decideTurnAction(e,[e],p,'FOCUS_ASSAULT');
-    if(alive.length>1&&action.kind==='SKILL'&&!SwordRules.get(e.weaponType,action.skillId!,e.proficiency).target.startsWith('SINGLE')){
-      const single=SwordRules.all().filter(s=>s.weaponType===e.weaponType&&s.unlockProf<=e.proficiency&&s.target.startsWith('SINGLE')&&peer.skillCost(e,s.skillId)<=e.sp).sort((a,b)=>b.totalMultiplier/b.spCost-a.totalMultiplier/a.spCost)[0];action=single?{kind:'SKILL',skillId:single.skillId}:{kind:'NORMAL'};
+    let action:AllyAction=e.authority&&e.sp>=75&&(p.breakRemaining>0||e.turns%3===0)?{kind:'ULTIMATE'}:AllyCombatAIEngine.decideTurnAction(e,[e],p,'FOCUS_ASSAULT',false,this.skillRulesetVersion);
+    if(alive.length>1&&action.kind==='SKILL'&&!SwordRules.get(e.weaponType,action.skillId!,e.proficiency,this.skillRulesetVersion).target.startsWith('SINGLE')){
+      const single=SwordRules.all(this.skillRulesetVersion).filter(s=>s.weaponType===e.weaponType&&s.unlockProf<=e.proficiency&&s.target.startsWith('SINGLE')&&peer.skillCost(e,s.skillId)<=e.sp).sort((a,b)=>b.totalMultiplier/b.spCost-a.totalMultiplier/a.spCost)[0];action=single?{kind:'SKILL',skillId:single.skillId}:{kind:'NORMAL'};
     }
     if(action.kind==='SKILL'||action.kind==='ULTIMATE'){
-      this.mirrorIntent=action;this.mirrorTargetId=p.id;const name=action.kind==='ULTIMATE'?e.authority!.ultimate.ultimateName:SwordRules.get(e.weaponType,action.skillId!,e.proficiency).nameJa;
+      this.mirrorIntent=action;this.mirrorTargetId=p.id;const name=action.kind==='ULTIMATE'?e.authority!.ultimate.ultimateName:SwordRules.get(e.weaponType,action.skillId!,e.proficiency,this.skillRulesetVersion).nameJa;
       e.charging={id:'MIRROR_CAST',name,damageMult:1,weight:1,baseDelay:0,postDelay:0,targetRule:'HATE',isTelegraphedSkill:true,telegraphCounts:AuthorityRules.rules.execution.mirrorTelegraphCounts,cooldown:0,phase:1};e.waitCount=AuthorityRules.rules.execution.mirrorTelegraphCounts;this.record(`影が${name}を構えた`);
     }else peer.execute(e,action);
   }

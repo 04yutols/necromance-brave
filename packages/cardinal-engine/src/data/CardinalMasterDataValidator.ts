@@ -1,3 +1,4 @@
+import { CardinalSkillMasteryRules } from '../skills/CardinalSkillMasteryRules.js';
 import { CardinalEncounterRules } from '../dungeon/CardinalEncounterRules.js';
 import { CardinalDungeonDAGGenerator } from '../dungeon/CardinalDungeonDAGGenerator.js';
 import { CardinalQuestAndTrialGenerator } from '../quests/CardinalQuestAndTrialGenerator.js';
@@ -56,7 +57,7 @@ export function validateCardinalMasters(master = tier1) {
   try { CardinalAuthorityRules.validate(); } catch (error) { drift.push({ floor: 0, field: 'authorityRules', originalMaster: String(error), scaler: 'valid authority rules' }); }
   try { CardinalTelemetryRules.validate(); } catch (error) { drift.push({ floor: 0, field: 'telemetryRules', originalMaster: String(error), scaler: 'valid telemetry rules' }); }
   try { CardinalEquipmentRules.validate(); } catch(error) { drift.push({floor:0,field:'equipmentRules',originalMaster:String(error),scaler:'valid equipment rules'}); }
-  try { CardinalSwordSkillRules.validate(); } catch(error) { drift.push({floor:0,field:'swordSkills',originalMaster:String(error),scaler:'complete skill execution'}); }
+  try { CardinalSwordSkillRules.validate();CardinalSkillMasteryRules.validate(); } catch(error) { drift.push({floor:0,field:'swordSkills',originalMaster:String(error),scaler:'complete skill execution'}); }
   try { CardinalQuestAndTrialGenerator.validate(); } catch(error) { drift.push({floor:0,field:'milestones',originalMaster:String(error),scaler:'complete milestone conditions and rewards'}); }
   try { CardinalDungeonDAGGenerator.validate(); } catch(error) { drift.push({floor:0,field:'dungeonReachability',originalMaster:String(error),scaler:'reachable milestone locations'}); }
   try { CardinalEncounterRules.validate(); } catch(error) { drift.push({floor:0,field:'encounters',originalMaster:String(error),scaler:'valid special encounter configuration'}); }

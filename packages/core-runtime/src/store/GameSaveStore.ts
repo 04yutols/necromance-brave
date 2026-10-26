@@ -1,3 +1,4 @@
+import { SkillMasteryManager } from '../combat/SkillMasteryManager.js';
 import type { CloudState, CloudTransaction } from '../cloud/CloudSyncController.js';
 import type { CloudSyncController } from '../cloud/CloudSyncController.js';
 import type { OffHandItem, ShieldItem } from '@necromance/cardinal-engine';
@@ -40,6 +41,7 @@ export function createGameSave(accountId: number, inputName?: string): GameSave 
     actor.experience = 0; actor.progressionRulesetVersion = CardinalProgressionRules.version;
     return { actor, equippedWeapon: w, wallet: emptyWallet(), pendingLoot: [], souls: [], actionDigestLog: [] };
   });
+  [player,...allies.map(a=>a.actor)].forEach(a=>SkillMasteryManager.initialize(a));
   return { version: 2, profile: { accountId, masterSeed, playerName: name, playerLevel: 1, playerBaseStats: stats, unallocatedStatPoints: 0, highestFloorReached: 1, currentActiveFloor: 1, currentTacticsStance: 'HATE_DIVERT', proficiencyMap: Object.fromEntries(WEAPON_ROTATION_TABLE.map(w => [w.code, 0])), unlockedSkillIds: [], combatTelemetry: {}, synthesizedTier1Skills: [], recentTextRingBuffer: [] },
     inventory: { playerShieldArsenal:[], playerIngredients: { meat: 0, herb: 0, rabbit: 0 }, recoveryParcels: [], oreTier: 1, playerWallet: emptyWallet(), player, playerEquippedWeapon: weapon, playerWeaponArsenal: [], playerSoulInventory: [], allies },
     floors: Array.from({ length: 100 }, (_, i) => ({ floorNumber: i + 1, spotExplorePct: [100, 0, 0, 0, 0, 0], exploreProgressPct: 0, soldMapMilestonePct: 0, milestoneFlags: 0, cachedBaseUniqueRate: 0, isPityActive: false, uniquePityPoints: 0, bossRoomState: 0, purchasedIntelFlags: 0, counters: {}, resolvedNodes: [] })),

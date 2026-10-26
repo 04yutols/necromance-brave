@@ -39,3 +39,5 @@ export * from './combat/AuthorityEffectResolver.js';
 
 export * from './cloud/CloudCheckpoint.js';
 export * from './cloud/CloudSyncController.js';
+
+export * from './combat/SkillMasteryManager.js';

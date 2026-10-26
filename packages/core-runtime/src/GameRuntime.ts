@@ -1,3 +1,4 @@
+import { SkillMasteryManager } from './combat/SkillMasteryManager.js';
 import { CardinalEncounterRules as Encounters, SyllableNameGenerator } from '@necromance/cardinal-engine';
 import { AuthorityTrialManager as Trial } from './combat/AuthorityTrialManager.js';
 import { AuthorityTrialBattle } from './combat/AuthorityTrialBattle.js';
@@ -197,6 +198,7 @@ export class GameRuntime {
     this.refreshEquipment();
     this.save.run.combatSerial = Math.max(this.save.run.combatSerial ?? 0, this.save.run.lastSettledCombatSerial ?? 0) + 1;
     T1.freeze(this.save.inventory.player,this.save.profile.synthesizedTier1Skills);
+    this.party.forEach(a=>SkillMasteryManager.initialize(a));
     this.combat = new CombatSession(this.party, definition, this.state.milestoneFlags, this.rng, this.events, rule, { rank5SoulCount: this.save.inventory.playerSoulInventory.filter(s=>s.rank===5).length });
     if(rule==='RULE_E_MIRROR_DUEL'){const copy=structuredClone(this.save.inventory.player);copy.id=`RED_MIRROR_${this.save.run.combatSerial}`;copy.name=SyllableNameGenerator.generateCharacterName(new SeededPRNG(SeededPRNG.computeDeterministicSeed(this.save.profile.masterSeed,this.floor,this.save.run.combatSerial!)),'DPS',this.party.map(a=>a.name));this.combat.enableMirror(copy);this.combat.enemy.definition.encounterKind='RED_MIRROR';}
     this.combat.formation.setStance(this.save.profile.currentTacticsStance);

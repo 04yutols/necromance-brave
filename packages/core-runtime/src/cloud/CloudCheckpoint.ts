@@ -1,3 +1,4 @@
+import { SkillMasteryManager } from '../combat/SkillMasteryManager.js';
 import { CardinalFloorScaler, MASTER_PROVENANCE, CardinalSoulRules, CardinalEquipmentRules, WEAPON_ROTATION_TABLE, SPOTS, SyllableNameGenerator, type WeaponItem, type ShieldItem, type SoulItem } from '@necromance/cardinal-engine';
 import { createActor, STANCES, type CombatActor, type Role } from '../combat/types.js';
 import { AuthorityEquipmentResolver } from '../combat/AuthorityEquipmentResolver.js';
@@ -55,6 +56,7 @@ function actor(source: CombatActor, role: Role, weapon: WeaponItem): CombatActor
   clean.baseStats={...stats}; clean.proficiency=source.proficiency; clean.experience=source.experience??0;
   if(source.progressionRulesetVersion) clean.progressionRulesetVersion=source.progressionRulesetVersion;
   for (const k of ['hp','cleanse'] as const) integer(source.potions?.[k],0,99);
+  SkillMasteryManager.validate(source);if(source.skillMasteryRulesetVersion){clean.skillMasteryRulesetVersion=source.skillMasteryRulesetVersion;clean.skillMastery={...source.skillMastery};}
   clean.potions={...source.potions};
   return clean;
 }

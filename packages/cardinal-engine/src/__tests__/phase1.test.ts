@@ -63,7 +63,7 @@ test('the complete 2688-candidate grammar is auditable and generated names fit 4
   assert.ok(gamers > 2300 && gamers < 2700, `gamer blend ${gamers}/10000`);
 });
 
-test('840 mutations preserve the base skill and expose effect opcodes; Tier 1 story packs pass governance', async () => {
+test('1680 mutations preserve the base skill and expose effect opcodes; Tier 1 story packs pass governance', async () => {
   const { skills, CardinalSkillMutationEngine, TIER1_STORIES, CardinalTelemetrySynthesizer, TELEMETRY_TRIGGERS } = await import('../index.js');
   const variants = [];
   for (const weapon of skills.weaponArchetypes) for (const skill of weapon.skills) for (const stat of ['STR', 'AGI', 'DEX', 'VIT'] as const) for (const element of ['NONE', 'FIRE', 'ICE', 'BOLT', 'DARK'] as const) {
@@ -75,7 +75,7 @@ test('840 mutations preserve the base skill and expose effect opcodes; Tier 1 st
     if (stat === 'DEX') { assert.equal(result.baseBreak, base.baseBreak); assert.equal(result.weakBreakMultiplier, 1.2); }
     variants.push(result);
   }
-  assert.equal(variants.length, 840); assert.equal(TIER1_STORIES.length, 10);
+  assert.equal(variants.length, 1680); assert.equal(TIER1_STORIES.length, 10);
   for (const pack of TIER1_STORIES) assert.equal(validateNarrative(pack.floor, pack, true).valid, true);
   const uniques = TELEMETRY_TRIGGERS.flatMap(t => (['STR', 'AGI', 'DEX', 'VIT'] as const).flatMap(s => ([1, 2, 3] as const).map(r => CardinalTelemetrySynthesizer.synthesizeTier1(t, s, r))));
   assert.equal(new Set(uniques.map(s => s.skillUid)).size, 120);

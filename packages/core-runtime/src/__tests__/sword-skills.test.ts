@@ -7,9 +7,10 @@ function setup(id:string) {
  const party=(['PLAYER','DPS','TANK','HEAL'] as const).map(r=>createActor(r,r,10,{STR:40,VIT:30,AGI:30,DEX:30},200));
  const p=party[0];p.weaponType=skill.weaponType;p.proficiency=1000;p.sp=p.maxSp=1000;
  const d=structuredClone(G.generateFloorEcosystem(1,42).monsters[0]);Object.assign(d,{hp:1000000,maxBreak:1000000,def:100,weakPhysical:'NONE',resistPhysical:'NONE',weakElement:'NONE'});
+ if(skill.target==='SINGLE_BACK')d.row='BACK';
  const s=new CombatSession(party,d,2,new SeededPRNG(42));s.rng.nextFloat=()=>.01;return{s,p,skill};
 }
-test('all forty-two skills execute their own hit packets, costs, delays and authored effects',()=>{
+test('all eighty-four skills execute their own hit packets, costs, delays and authored effects',()=>{
  Rules.validate();
  for(const skill of Rules.all()){
   const {s,p}=setup(skill.skillId),cost=s.skillCost(p,skill.skillId),events:any[]=[];

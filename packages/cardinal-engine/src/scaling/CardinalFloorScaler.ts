@@ -121,6 +121,8 @@ export class CardinalFloorScaler {
     return Math.floor(250 * Math.pow(1.09, floor - 1));
   }
 
+  public static getSkillMasteryCap(floor:number):number{return this.getProficiencyCap(floor);}
+
   public static getWeaponBaseAtk(floor: number): number {
     this.assertFloor(floor);
     return Math.floor(80 * Math.pow(1.075, floor - 1) + floor * 10);

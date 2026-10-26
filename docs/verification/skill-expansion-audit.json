@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-26",
+  "rulesetVersion": "2.0.0",
+  "masteryRulesetVersion": "1.0.0",
+  "masterDataDigest": "5a21c8b77745abb102dc6a08367e7db348675a3e0812cd17d4813191d9c05f99",
+  "profile": "ALL_84_EXPLICIT_SKILLS_SYNTHETIC_MASTERY_AND_MODERN_AI",
+  "acceptance": "TERMINATION_AND_EXACT_REPLAY_NOT_DIFFICULTY_TARGET",
+  "trials": 1000,
+  "skills": 84,
+  "replays": 100,
+  "errors": [],
+  "passed": true
+}

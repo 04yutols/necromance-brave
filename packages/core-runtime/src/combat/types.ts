@@ -13,6 +13,7 @@ export interface CombatActor {
   hp: number; maxHp: number; sp: number; maxSp: number; atk: number; def: number;
   damageImmune?:boolean; environmentWard?:boolean;
   tier1RulesetVersion?: string; tier1Skills?: TelemetryUnique[]; tier1Windows?: Record<string,number>; tier1Front?:boolean;
+  skillMasteryRulesetVersion?:string; skillMastery?:Record<string,number>;
   skillPolicy?: 'MASTER'|'LEGACY';
   nextBaseDelayMultiplier?: number; nextPostDelayMultiplier?: number; superArmorRemaining?: number; shieldHp?: number; shieldRemaining?: number; enhancedCurse?: boolean;
   castDamageTakenMultiplier?: number;

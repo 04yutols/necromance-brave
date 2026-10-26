@@ -249,14 +249,14 @@ test('journal shows all ten counters and their next thresholds without creating 
  await page.reload();const loaded=await readEconomySave(page);expect(loaded.profile.combatTelemetry.PARRY_MASTER).toBe(500);expect(loaded.profile.synthesizedTier1Skills.length).toBe(1);
 });
 
-test('all six learned sword skills are individually selectable and survive a saved cast', async ({ page }) => {
+test('all twelve learned sword skills are individually selectable and survive a saved cast', async ({ page }) => {
  const save=createGameSave(202602),g=new GameRuntime(save),p=save.inventory.player;p.proficiency=1000;p.sp=p.maxSp=1000;
  const enemy=structuredClone(g.ecosystem.monsters[0]);enemy.hp=1000000;enemy.maxBreak=1000000;
  const combat=new CombatSession(g.party,enemy,2,new SeededPRNG(50));g.party.forEach(a=>a.waitCount=a===p?0:100);
  g.combat=combat;save.run.activeSpotId='SPOT_02_FIELD';save.profile.proficiencyMap[p.weaponType]=1000;save.run.combatSerial=1;await g.persist();
- await installEconomySave(page,save);const buttons=page.locator('[data-action="skill"]');await expect(buttons).toHaveCount(6);
+ await installEconomySave(page,save);const buttons=page.locator('[data-action="skill"]');await expect(buttons).toHaveCount(12);await page.locator('#skill-tier').selectOption('1');await expect(buttons).toHaveCount(4);await page.locator('#skill-tier').selectOption('0');await expect(buttons).toHaveCount(12);
  const id=await buttons.last().getAttribute('data-value');await buttons.last().click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
- const loaded=await readEconomySave(page);expect(loaded.run.combatSnapshot?.log.join(' ')).toContain('の');expect(loaded.inventory.player.sp).toBeLessThan(1000);
+ const loaded=await readEconomySave(page);expect(loaded.run.combatSnapshot?.log.join(' ')).toContain('の');expect(loaded.inventory.player.sp).toBeLessThan(1000);expect(loaded.inventory.player.skillMastery?.[id!]).toBeGreaterThan(0);
  await page.reload();await expect(page.locator(`[data-action="skill"][data-value="${id}"]`)).toHaveCount(1);
 });
 
@@ -334,4 +334,10 @@ test('authenticated HTTP sync reconnects offline changes and lets a second devic
   await second.getByRole('button',{name:'端末バックアップへ戻す',exact:true}).click();restored=await readEconomySave(second);expect(restored.profile.accountId).toBe(80881);
   const authState=await second.evaluate(async()=>{const db=await new Promise<IDBDatabase>(resolve=>{const r=indexedDB.open('necromance-brave',1);r.onsuccess=()=>resolve(r.result);});try{return await new Promise<any>(resolve=>{const r=db.transaction('save').objectStore('save').get('cloud');r.onsuccess=()=>resolve(r.result);});}finally{db.close();}});expect(authState.config.token).toBe(token);expect(JSON.stringify(restored)).not.toContain(token);
  }finally{await page.context().setOffline(false).catch(()=>{});await other.close();await service.close();await rm(dir,{recursive:true,force:true});}
+});
+
+test('the skill book lists twelve branches per weapon with unlock and per-skill mastery progress after reload',async({page})=>{
+ const save=createGameSave(84084);save.inventory.player.skillMastery={SK_SW1_07:150};save.profile.proficiencyMap.SWORD_1H=100;await installEconomySave(page,save);await page.getByRole('button',{name:'剣技手帳',exact:true}).click();
+ await expect(page.locator('[data-skill-book]')).toHaveCount(12);await expect(page.locator('[data-skill-book="SK_SW1_07"]')).toContainText('技熟練 150.0 / 200.0');await expect(page.locator('[data-skill-book="SK_SW1_12"]')).toContainText('未習得 / 武器熟練850');
+ await page.locator('#skillbook-weapon').selectOption('DAGGER');await expect(page.locator('[data-skill-book]')).toHaveCount(12);await page.reload();await page.getByRole('button',{name:'剣技手帳',exact:true}).click();await expect(page.locator('[data-skill-book="SK_SW1_07"]')).toContainText('技熟練 150.0');
 });

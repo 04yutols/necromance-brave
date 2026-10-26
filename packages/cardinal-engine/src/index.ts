@@ -37,3 +37,5 @@ export * from './skills/CardinalSwordSkillRules.js';
 export * from './economy/CardinalShieldGenerator.js';
 
 export * from './dungeon/CardinalEncounterRules.js';
+
+export * from './skills/CardinalSkillMasteryRules.js';

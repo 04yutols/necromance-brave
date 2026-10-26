@@ -21,7 +21,7 @@ export class AuthorityTrialManager {
  }
  private static fingerprint(save: GameSave, sub: AuthorityTrialState['sub'],subItemId?:string) {
   const p=save.profile;
-  return JSON.stringify({floor:p.currentActiveFloor,level:p.playerLevel,stats:save.inventory.player.baseStats??p.playerBaseStats,proficiencies:Object.entries(p.proficiencyMap).sort(),main:save.inventory.playerEquippedWeapon,sub,subItem:this.subItem(save,sub,subItemId),souls:[...save.inventory.playerSoulInventory].sort((a,b)=>a.id.localeCompare(b.id)),known:p.synthesizedTier1Skills.map(s=>s.skillUid).sort(),telemetry:Object.entries(p.combatTelemetry).sort(),lateWins:p.flawlessLateWins??0});
+  return JSON.stringify({floor:p.currentActiveFloor,level:p.playerLevel,stats:save.inventory.player.baseStats??p.playerBaseStats,proficiencies:Object.entries(p.proficiencyMap).sort(),main:save.inventory.playerEquippedWeapon,skillMastery:save.inventory.player.skillMastery,skillMasteryVersion:save.inventory.player.skillMasteryRulesetVersion,sub,subItem:this.subItem(save,sub,subItemId),souls:[...save.inventory.playerSoulInventory].sort((a,b)=>a.id.localeCompare(b.id)),known:p.synthesizedTier1Skills.map(s=>s.skillUid).sort(),telemetry:Object.entries(p.combatTelemetry).sort(),lateWins:p.flawlessLateWins??0});
  }
  private static town(save: GameSave) { if(save.run.activeSpotId!=='SPOT_01_TOWN'||save.run.combatSnapshot)throw new Error('Prepare authority trial in town'); }
  private static state(save: GameSave) {const s=save.profile.authorityTrial;if(!s||s.rulesetVersion!==Rules.version||s.candidate.rulesetVersion!==CardinalAuthorityRules.version)throw new Error('Invalid authority trial rules');return s;}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.11.0",
+  "schemaVersion": "2.12.0",
   "encounterRulesetVersion": "1.0.0",
   "encounters": {
     "rules": {
@@ -440,7 +440,7 @@
       }
     ]
   },
-  "swordSkillRulesetVersion": "1.0.0",
+  "swordSkillRulesetVersion": "2.0.0",
   "swordSkills": [
     {
       "skillId": "SK_SW1_01",
@@ -463,6 +463,7 @@
       "execution": {
         "critBps": 1000
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "SWORD_1H"
     },
     {
@@ -493,6 +494,7 @@
           }
         ]
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "SWORD_1H"
     },
     {
@@ -516,6 +518,7 @@
       "execution": {
         "guardBreakMult": 1.25
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "SWORD_1H"
     },
     {
@@ -541,6 +544,7 @@
       "execution": {
         "castingBreakFlat": 15
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "SWORD_1H"
     },
     {
@@ -567,6 +571,7 @@
         "defIgnoreBps": 2500,
         "shatterBonusBps": 3000
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "SWORD_1H"
     },
     {
@@ -593,6 +598,158 @@
         "finalCrit": true,
         "enemyWait": 12
       },
+      "catalogVersion": "1.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_07",
+      "nameJa": "構え崩し",
+      "tier": 1,
+      "branch": "C",
+      "unlockProf": 25,
+      "spCost": 20,
+      "baseDelay": 8,
+      "postDelay": 12,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.25,
+      "breakDamage": 22,
+      "tags": [
+        "SLASH"
+      ],
+      "effectSummary": "構え中の敵への体幹ダメージ1.5倍",
+      "execution": {
+        "guardBreakMult": 1.5
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_08",
+      "nameJa": "護輪斬",
+      "tier": 1,
+      "branch": "D",
+      "unlockProf": 80,
+      "spCost": 25,
+      "baseDelay": 10,
+      "postDelay": 16,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.15,
+      "breakDamage": 14,
+      "tags": [
+        "SLASH"
+      ],
+      "effectSummary": "自身のDEFを2行動10%上げる",
+      "execution": {
+        "buffs": [
+          {
+            "stat": "DEF",
+            "potency": 0.1,
+            "turns": 2
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_09",
+      "nameJa": "追風の二閃",
+      "tier": 2,
+      "branch": "C",
+      "unlockProf": 240,
+      "spCost": 34,
+      "baseDelay": 11,
+      "postDelay": 18,
+      "target": "SINGLE_ANY",
+      "hits": 2,
+      "totalMultiplier": 1.7,
+      "breakDamage": 25,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "生存する仲間のSPを4回復",
+      "execution": {
+        "allySp": 4
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_10",
+      "nameJa": "石突穿ち",
+      "tier": 2,
+      "branch": "D",
+      "unlockProf": 420,
+      "spCost": 40,
+      "baseDelay": 14,
+      "postDelay": 22,
+      "target": "SINGLE_ANY",
+      "hits": 3,
+      "totalMultiplier": 1.95,
+      "breakDamage": 35,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "DEF15%無視、詠唱中は体幹+10",
+      "execution": {
+        "defIgnoreBps": 1500,
+        "castingBreakFlat": 10
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_11",
+      "nameJa": "断層の一文字",
+      "tier": 3,
+      "branch": "C",
+      "unlockProf": 650,
+      "spCost": 62,
+      "baseDelay": 18,
+      "postDelay": 30,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 2.6,
+      "breakDamage": 65,
+      "tags": [
+        "SLASH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "DEF30%無視の体幹重視の一撃",
+      "execution": {
+        "defIgnoreBps": 3000
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_12",
+      "nameJa": "天蓋の六連",
+      "tier": 3,
+      "branch": "D",
+      "unlockProf": 850,
+      "spCost": 70,
+      "baseDelay": 20,
+      "postDelay": 34,
+      "target": "SINGLE_ANY",
+      "hits": 6,
+      "totalMultiplier": 3.1,
+      "breakDamage": 48,
+      "tags": [
+        "SLASH",
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "最終段会心、BREAK成立で仲間SP+8",
+      "execution": {
+        "finalCrit": true,
+        "onBreakAllySp": 8
+      },
+      "catalogVersion": "2.0.0",
       "weaponType": "SWORD_1H"
     },
     {
@@ -622,6 +779,7 @@
           "turns": 2
         }
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "RAPIER"
     },
     {
@@ -653,6 +811,7 @@
           }
         ]
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "RAPIER"
     },
     {
@@ -683,6 +842,7 @@
           }
         ]
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "RAPIER"
     },
     {
@@ -707,6 +867,7 @@
       "execution": {
         "switchCritDamageBps": 3500
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "RAPIER"
     },
     {
@@ -740,6 +901,7 @@
         ],
         "enemyWait": 10
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "RAPIER"
     },
     {
@@ -765,6 +927,166 @@
         "defIgnoreBps": 2000,
         "nextBaseMultiplier": 0.7
       },
+      "catalogVersion": "1.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_07",
+      "nameJa": "浅傷の刺突",
+      "tier": 1,
+      "branch": "C",
+      "unlockProf": 25,
+      "spCost": 18,
+      "baseDelay": 7,
+      "postDelay": 11,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.1,
+      "breakDamage": 14,
+      "tags": [
+        "THRUST"
+      ],
+      "effectSummary": "40%で出血1層を与える",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 0.4,
+            "stacks": 1,
+            "perHit": false
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_08",
+      "nameJa": "空隙の一針",
+      "tier": 1,
+      "branch": "D",
+      "unlockProf": 80,
+      "spCost": 25,
+      "baseDelay": 9,
+      "postDelay": 14,
+      "target": "SINGLE_ANY",
+      "hits": 1,
+      "totalMultiplier": 1.3,
+      "breakDamage": 18,
+      "tags": [
+        "THRUST"
+      ],
+      "effectSummary": "DEF10%無視、会心率+8%",
+      "execution": {
+        "critBps": 800,
+        "defIgnoreBps": 1000
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_09",
+      "nameJa": "縫い止め",
+      "tier": 2,
+      "branch": "C",
+      "unlockProf": 240,
+      "spCost": 32,
+      "baseDelay": 10,
+      "postDelay": 17,
+      "target": "SINGLE_ANY",
+      "hits": 3,
+      "totalMultiplier": 1.65,
+      "breakDamage": 28,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "詠唱中の敵への体幹+16",
+      "execution": {
+        "castingBreakFlat": 16
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_10",
+      "nameJa": "返しの三穿",
+      "tier": 2,
+      "branch": "D",
+      "unlockProf": 420,
+      "spCost": 39,
+      "baseDelay": 12,
+      "postDelay": 21,
+      "target": "SINGLE_FRONT",
+      "hits": 3,
+      "totalMultiplier": 1.95,
+      "breakDamage": 25,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "会心時にSPを3回復",
+      "execution": {
+        "critSp": 3
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_11",
+      "nameJa": "霜脈の五針",
+      "tier": 3,
+      "branch": "C",
+      "unlockProf": 650,
+      "spCost": 59,
+      "baseDelay": 17,
+      "postDelay": 29,
+      "target": "SINGLE_ANY",
+      "hits": 5,
+      "totalMultiplier": 2.65,
+      "breakDamage": 42,
+      "tags": [
+        "THRUST",
+        "ICE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "45%でDEFを2行動10%下げる氷の刺突",
+      "execution": {
+        "debuffs": [
+          {
+            "stat": "DEF",
+            "potency": -0.1,
+            "chance": 0.45,
+            "turns": 2
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_12",
+      "nameJa": "一点集束",
+      "tier": 3,
+      "branch": "D",
+      "unlockProf": 850,
+      "spCost": 68,
+      "baseDelay": 18,
+      "postDelay": 32,
+      "target": "SINGLE_BACK",
+      "hits": 6,
+      "totalMultiplier": 3,
+      "breakDamage": 50,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "後衛を狙いDEF25%無視、条件成立で会心",
+      "execution": {
+        "defIgnoreBps": 2500,
+        "conditionalCrit": true
+      },
+      "catalogVersion": "2.0.0",
       "weaponType": "RAPIER"
     },
     {
@@ -789,6 +1111,7 @@
       "execution": {
         "shatter": true
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "AXE_2H"
     },
     {
@@ -812,6 +1135,7 @@
       "execution": {
         "hateMult": 1.3
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "AXE_2H"
     },
     {
@@ -845,6 +1169,7 @@
           }
         ]
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "AXE_2H"
     },
     {
@@ -879,6 +1204,7 @@
         ],
         "burnDamageMult": 1.2
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "AXE_2H"
     },
     {
@@ -906,6 +1232,7 @@
         "executeMult": 1.3,
         "shatter": true
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "AXE_2H"
     },
     {
@@ -947,6 +1274,158 @@
         ],
         "shatter": true
       },
+      "catalogVersion": "1.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_07",
+      "nameJa": "柄打ち",
+      "tier": 1,
+      "branch": "C",
+      "unlockProf": 25,
+      "spCost": 20,
+      "baseDelay": 10,
+      "postDelay": 16,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.15,
+      "breakDamage": 28,
+      "tags": [
+        "STRIKE"
+      ],
+      "effectSummary": "構え中の敵への体幹1.6倍",
+      "execution": {
+        "guardBreakMult": 1.6
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_08",
+      "nameJa": "裂地払い",
+      "tier": 1,
+      "branch": "D",
+      "unlockProf": 80,
+      "spCost": 27,
+      "baseDelay": 12,
+      "postDelay": 18,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.25,
+      "breakDamage": 20,
+      "tags": [
+        "SLASH"
+      ],
+      "effectSummary": "50%で前衛のATKを2行動8%下げる",
+      "execution": {
+        "debuffs": [
+          {
+            "stat": "ATK",
+            "potency": -0.08,
+            "chance": 0.5,
+            "turns": 2
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_09",
+      "nameJa": "重圧の打ち込み",
+      "tier": 2,
+      "branch": "C",
+      "unlockProf": 240,
+      "spCost": 37,
+      "baseDelay": 15,
+      "postDelay": 25,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.95,
+      "breakDamage": 42,
+      "tags": [
+        "STRIKE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "防御構えを貫く二段攻撃",
+      "execution": {
+        "ignoreGuard": true
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_10",
+      "nameJa": "峰越え",
+      "tier": 2,
+      "branch": "D",
+      "unlockProf": 420,
+      "spCost": 43,
+      "baseDelay": 16,
+      "postDelay": 27,
+      "target": "SINGLE_ANY",
+      "hits": 1,
+      "totalMultiplier": 2.1,
+      "breakDamage": 36,
+      "tags": [
+        "SLASH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "後衛にも届きDEF20%無視",
+      "execution": {
+        "defIgnoreBps": 2000
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_11",
+      "nameJa": "礫砕き",
+      "tier": 3,
+      "branch": "C",
+      "unlockProf": 650,
+      "spCost": 64,
+      "baseDelay": 22,
+      "postDelay": 37,
+      "target": "SINGLE_FRONT",
+      "hits": 3,
+      "totalMultiplier": 2.9,
+      "breakDamage": 70,
+      "tags": [
+        "STRIKE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "凍結砕きの威力1.4倍と追加体幹25",
+      "execution": {
+        "shatterMult": 1.4,
+        "shatterBreak": 25
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_12",
+      "nameJa": "断崖の薙ぎ",
+      "tier": 3,
+      "branch": "D",
+      "unlockProf": 850,
+      "spCost": 73,
+      "baseDelay": 24,
+      "postDelay": 40,
+      "target": "ALL_FRONT",
+      "hits": 2,
+      "totalMultiplier": 3.05,
+      "breakDamage": 55,
+      "tags": [
+        "SLASH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "低HPの敵への威力1.2倍の前衛全体攻撃",
+      "execution": {
+        "superArmor": true,
+        "executeMult": 1.2
+      },
+      "catalogVersion": "2.0.0",
       "weaponType": "AXE_2H"
     },
     {
@@ -979,6 +1458,7 @@
           }
         ]
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "SCYTHE"
     },
     {
@@ -1011,6 +1491,7 @@
           }
         ]
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "SCYTHE"
     },
     {
@@ -1044,6 +1525,7 @@
         ],
         "drainBps": 1500
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "SCYTHE"
     },
     {
@@ -1078,6 +1560,7 @@
         ],
         "enhancedCurse": true
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "SCYTHE"
     },
     {
@@ -1103,6 +1586,7 @@
         "ailmentDamageBps": 2000,
         "ailmentDamageCapBps": 6000
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "SCYTHE"
     },
     {
@@ -1144,6 +1628,177 @@
         ],
         "drainBps": 2000
       },
+      "catalogVersion": "1.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_07",
+      "nameJa": "刈り残し",
+      "tier": 1,
+      "branch": "C",
+      "unlockProf": 25,
+      "spCost": 20,
+      "baseDelay": 9,
+      "postDelay": 14,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.2,
+      "breakDamage": 18,
+      "tags": [
+        "SLASH"
+      ],
+      "effectSummary": "35%で毒1層を与える",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_01_POISON",
+            "chance": 0.35,
+            "stacks": 1,
+            "perHit": false
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_08",
+      "nameJa": "宵の輪刃",
+      "tier": 1,
+      "branch": "D",
+      "unlockProf": 80,
+      "spCost": 26,
+      "baseDelay": 11,
+      "postDelay": 17,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.2,
+      "breakDamage": 16,
+      "tags": [
+        "SLASH"
+      ],
+      "effectSummary": "与えたダメージの10%を吸収",
+      "execution": {
+        "drainBps": 1000
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_09",
+      "nameJa": "影縫いの鎌",
+      "tier": 2,
+      "branch": "C",
+      "unlockProf": 240,
+      "spCost": 35,
+      "baseDelay": 13,
+      "postDelay": 22,
+      "target": "SINGLE_ANY",
+      "hits": 2,
+      "totalMultiplier": 1.8,
+      "breakDamage": 30,
+      "tags": [
+        "SLASH",
+        "DARK",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "敵の状態異常数に応じて威力が上がる",
+      "execution": {
+        "ailmentDamageBps": 800,
+        "ailmentDamageCapBps": 2400
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_10",
+      "nameJa": "腐葉の刈り取り",
+      "tier": 2,
+      "branch": "D",
+      "unlockProf": 420,
+      "spCost": 42,
+      "baseDelay": 15,
+      "postDelay": 25,
+      "target": "ROW_FRONT",
+      "hits": 3,
+      "totalMultiplier": 1.9,
+      "breakDamage": 28,
+      "tags": [
+        "SLASH",
+        "DARK",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "30%で前衛へ呪詛を与える",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_06_CURSE",
+            "chance": 0.3,
+            "stacks": 1,
+            "perHit": false
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_11",
+      "nameJa": "命脈断ち",
+      "tier": 3,
+      "branch": "C",
+      "unlockProf": 650,
+      "spCost": 61,
+      "baseDelay": 20,
+      "postDelay": 33,
+      "target": "SINGLE_ANY",
+      "hits": 4,
+      "totalMultiplier": 2.75,
+      "breakDamage": 48,
+      "tags": [
+        "SLASH",
+        "DARK",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "DEF15%無視と15%吸収",
+      "execution": {
+        "drainBps": 1500,
+        "defIgnoreBps": 1500
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_12",
+      "nameJa": "灰野の大旋回",
+      "tier": 3,
+      "branch": "D",
+      "unlockProf": 850,
+      "spCost": 72,
+      "baseDelay": 23,
+      "postDelay": 38,
+      "target": "ALL_FRONT",
+      "hits": 3,
+      "totalMultiplier": 2.85,
+      "breakDamage": 52,
+      "tags": [
+        "SLASH",
+        "DARK",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "40%で前衛全体へ強化呪詛を与える",
+      "execution": {
+        "enhancedCurse": true,
+        "ailments": [
+          {
+            "id": "AIL_06_CURSE",
+            "chance": 0.4,
+            "stacks": 1,
+            "perHit": false
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
       "weaponType": "SCYTHE"
     },
     {
@@ -1176,6 +1831,7 @@
           }
         ]
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "KATANA"
     },
     {
@@ -1208,6 +1864,7 @@
           }
         ]
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "KATANA"
     },
     {
@@ -1240,6 +1897,7 @@
           }
         ]
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "KATANA"
     },
     {
@@ -1274,6 +1932,7 @@
           }
         ]
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "KATANA"
     },
     {
@@ -1303,6 +1962,7 @@
         "ignoreGuard": true,
         "shatter": true
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "KATANA"
     },
     {
@@ -1330,6 +1990,169 @@
         "critBps": 2500,
         "parryDamageMult": 1.25
       },
+      "catalogVersion": "1.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_07",
+      "nameJa": "小夜の返し",
+      "tier": 1,
+      "branch": "C",
+      "unlockProf": 25,
+      "spCost": 21,
+      "baseDelay": 8,
+      "postDelay": 13,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.25,
+      "breakDamage": 20,
+      "tags": [
+        "SLASH"
+      ],
+      "effectSummary": "受け流し後の反撃倍率1.4",
+      "execution": {
+        "parryDamageMult": 1.4
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_08",
+      "nameJa": "霞渡り",
+      "tier": 1,
+      "branch": "D",
+      "unlockProf": 80,
+      "spCost": 25,
+      "baseDelay": 9,
+      "postDelay": 15,
+      "target": "SINGLE_ANY",
+      "hits": 2,
+      "totalMultiplier": 1.2,
+      "breakDamage": 15,
+      "tags": [
+        "SLASH"
+      ],
+      "effectSummary": "自身の回避率を2行動8%上げる",
+      "execution": {
+        "buffs": [
+          {
+            "stat": "EVA",
+            "potency": 0.08,
+            "turns": 2
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_09",
+      "nameJa": "波折り",
+      "tier": 2,
+      "branch": "C",
+      "unlockProf": 240,
+      "spCost": 34,
+      "baseDelay": 12,
+      "postDelay": 19,
+      "target": "ROW_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.65,
+      "breakDamage": 30,
+      "tags": [
+        "SLASH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "40%でATKを2行動10%下げる",
+      "execution": {
+        "debuffs": [
+          {
+            "stat": "ATK",
+            "potency": -0.1,
+            "chance": 0.4,
+            "turns": 2
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_10",
+      "nameJa": "残照の追い太刀",
+      "tier": 2,
+      "branch": "D",
+      "unlockProf": 420,
+      "spCost": 41,
+      "baseDelay": 13,
+      "postDelay": 22,
+      "target": "SINGLE_ANY",
+      "hits": 3,
+      "totalMultiplier": 2,
+      "breakDamage": 30,
+      "tags": [
+        "SLASH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "スイッチ連携時の会心ダメージを上げる",
+      "execution": {
+        "switchCritDamageBps": 2500
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_11",
+      "nameJa": "無風の構え斬り",
+      "tier": 3,
+      "branch": "C",
+      "unlockProf": 650,
+      "spCost": 60,
+      "baseDelay": 18,
+      "postDelay": 30,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 2.55,
+      "breakDamage": 50,
+      "tags": [
+        "SLASH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "使用後の耐性を2行動15%上げる",
+      "execution": {
+        "superArmor": true,
+        "buffs": [
+          {
+            "stat": "RES",
+            "potency": 0.15,
+            "turns": 2
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_12",
+      "nameJa": "月輪重ね",
+      "tier": 3,
+      "branch": "D",
+      "unlockProf": 850,
+      "spCost": 69,
+      "baseDelay": 20,
+      "postDelay": 33,
+      "target": "ROW_FRONT",
+      "hits": 5,
+      "totalMultiplier": 2.8,
+      "breakDamage": 48,
+      "tags": [
+        "SLASH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "前衛列へ五連斬、最終段は会心",
+      "execution": {
+        "finalCrit": true
+      },
+      "catalogVersion": "2.0.0",
       "weaponType": "KATANA"
     },
     {
@@ -1355,6 +2178,7 @@
       "execution": {
         "critSp": 8
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "DAGGER"
     },
     {
@@ -1393,6 +2217,7 @@
           }
         ]
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "DAGGER"
     },
     {
@@ -1426,6 +2251,7 @@
         ],
         "enemyWait": 8
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "DAGGER"
     },
     {
@@ -1451,6 +2277,7 @@
         "allyPostMultiplier": 0.75,
         "allySp": 10
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "DAGGER"
     },
     {
@@ -1475,6 +2302,7 @@
       "execution": {
         "conditionalCrit": true
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "DAGGER"
     },
     {
@@ -1521,6 +2349,172 @@
           }
         ]
       },
+      "catalogVersion": "1.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_07",
+      "nameJa": "縁切り",
+      "tier": 1,
+      "branch": "C",
+      "unlockProf": 25,
+      "spCost": 18,
+      "baseDelay": 7,
+      "postDelay": 10,
+      "target": "SINGLE_ANY",
+      "hits": 2,
+      "totalMultiplier": 1.1,
+      "breakDamage": 13,
+      "tags": [
+        "THRUST"
+      ],
+      "effectSummary": "後衛にも届く会心率+10%の二連撃",
+      "execution": {
+        "critBps": 1000
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_08",
+      "nameJa": "痺れ針",
+      "tier": 1,
+      "branch": "D",
+      "unlockProf": 80,
+      "spCost": 24,
+      "baseDelay": 9,
+      "postDelay": 14,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.25,
+      "breakDamage": 18,
+      "tags": [
+        "THRUST",
+        "BOLT"
+      ],
+      "effectSummary": "25%で麻痺を与える雷の刺突",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_04_PARALYSIS",
+            "chance": 0.25,
+            "stacks": 1,
+            "perHit": false
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_09",
+      "nameJa": "裏縫い",
+      "tier": 2,
+      "branch": "C",
+      "unlockProf": 240,
+      "spCost": 32,
+      "baseDelay": 10,
+      "postDelay": 17,
+      "target": "SINGLE_BACK",
+      "hits": 3,
+      "totalMultiplier": 1.75,
+      "breakDamage": 24,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "後衛限定、DEF20%無視",
+      "execution": {
+        "defIgnoreBps": 2000
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_10",
+      "nameJa": "逃げ水",
+      "tier": 2,
+      "branch": "D",
+      "unlockProf": 420,
+      "spCost": 38,
+      "baseDelay": 11,
+      "postDelay": 20,
+      "target": "SINGLE_ANY",
+      "hits": 3,
+      "totalMultiplier": 1.8,
+      "breakDamage": 22,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "ヘイトを下げ、自身の回避率を2行動12%上げる",
+      "execution": {
+        "buffs": [
+          {
+            "stat": "EVA",
+            "potency": 0.12,
+            "turns": 2
+          }
+        ],
+        "hateMult": 0.7
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_11",
+      "nameJa": "毒雨の六針",
+      "tier": 3,
+      "branch": "C",
+      "unlockProf": 650,
+      "spCost": 57,
+      "baseDelay": 16,
+      "postDelay": 27,
+      "target": "ROW_FRONT",
+      "hits": 6,
+      "totalMultiplier": 2.5,
+      "breakDamage": 36,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "各段20%で毒を積む六連刺突",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_01_POISON",
+            "chance": 0.2,
+            "stacks": 1,
+            "perHit": true
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_12",
+      "nameJa": "退路なき急襲",
+      "tier": 3,
+      "branch": "D",
+      "unlockProf": 850,
+      "spCost": 66,
+      "baseDelay": 18,
+      "postDelay": 30,
+      "target": "SINGLE_ANY",
+      "hits": 5,
+      "totalMultiplier": 2.95,
+      "breakDamage": 45,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "低HPの敵への威力1.3倍、会心でSP+2",
+      "execution": {
+        "executeMult": 1.3,
+        "critSp": 2
+      },
+      "catalogVersion": "2.0.0",
       "weaponType": "DAGGER"
     },
     {
@@ -1546,6 +2540,7 @@
         "enemyWait": 6,
         "shatter": true
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "MACE_2H"
     },
     {
@@ -1583,6 +2578,7 @@
           }
         ]
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "MACE_2H"
     },
     {
@@ -1610,6 +2606,7 @@
         "enemyWait": 10,
         "shatter": true
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "MACE_2H"
     },
     {
@@ -1645,6 +2642,7 @@
         "shatterMult": 2.2,
         "shatterBreak": 80
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "MACE_2H"
     },
     {
@@ -1672,6 +2670,7 @@
         "onBreakAllySp": 20,
         "shatter": true
       },
+      "catalogVersion": "1.0.0",
       "weaponType": "MACE_2H"
     },
     {
@@ -1714,9 +2713,183 @@
         "frontShieldBps": 1500,
         "shatter": true
       },
+      "catalogVersion": "1.0.0",
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_07",
+      "nameJa": "石門打ち",
+      "tier": 1,
+      "branch": "C",
+      "unlockProf": 25,
+      "spCost": 20,
+      "baseDelay": 10,
+      "postDelay": 15,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.15,
+      "breakDamage": 26,
+      "tags": [
+        "STRIKE"
+      ],
+      "effectSummary": "構え中の敵への体幹1.5倍",
+      "execution": {
+        "guardBreakMult": 1.5
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_08",
+      "nameJa": "庇護の振り下ろし",
+      "tier": 1,
+      "branch": "D",
+      "unlockProf": 80,
+      "spCost": 27,
+      "baseDelay": 12,
+      "postDelay": 18,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.3,
+      "breakDamage": 20,
+      "tags": [
+        "STRIKE"
+      ],
+      "effectSummary": "前衛へ最大HP5%分の盾を与える",
+      "execution": {
+        "frontShieldBps": 500
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_09",
+      "nameJa": "残響打",
+      "tier": 2,
+      "branch": "C",
+      "unlockProf": 240,
+      "spCost": 36,
+      "baseDelay": 14,
+      "postDelay": 23,
+      "target": "ROW_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.75,
+      "breakDamage": 38,
+      "tags": [
+        "STRIKE",
+        "BOLT",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "詠唱中の体幹+12、雷の前衛列攻撃",
+      "execution": {
+        "castingBreakFlat": 12
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_10",
+      "nameJa": "重城の槌",
+      "tier": 2,
+      "branch": "D",
+      "unlockProf": 420,
+      "spCost": 43,
+      "baseDelay": 16,
+      "postDelay": 26,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 2,
+      "breakDamage": 40,
+      "tags": [
+        "STRIKE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "DEFを2行動15%上げ、ヘイト+80",
+      "execution": {
+        "buffs": [
+          {
+            "stat": "DEF",
+            "potency": 0.15,
+            "turns": 2
+          }
+        ],
+        "hateFlat": 80
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_11",
+      "nameJa": "城壁砕き",
+      "tier": 3,
+      "branch": "C",
+      "unlockProf": 650,
+      "spCost": 63,
+      "baseDelay": 22,
+      "postDelay": 36,
+      "target": "SINGLE_ANY",
+      "hits": 1,
+      "totalMultiplier": 2.8,
+      "breakDamage": 75,
+      "tags": [
+        "STRIKE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "DEF35%無視と防御貫通の重撃",
+      "execution": {
+        "defIgnoreBps": 3500,
+        "ignoreGuard": true
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_12",
+      "nameJa": "雷環の三打",
+      "tier": 3,
+      "branch": "D",
+      "unlockProf": 850,
+      "spCost": 72,
+      "baseDelay": 24,
+      "postDelay": 39,
+      "target": "ALL_FRONT",
+      "hits": 3,
+      "totalMultiplier": 3,
+      "breakDamage": 58,
+      "tags": [
+        "STRIKE",
+        "BOLT",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "前衛へ最大HP8%の盾、BREAKで仲間SP+6",
+      "execution": {
+        "frontShieldBps": 800,
+        "onBreakAllySp": 6
+      },
+      "catalogVersion": "2.0.0",
       "weaponType": "MACE_2H"
     }
   ],
+  "skillMasteryRules": {
+    "version": "1.0.0",
+    "maxCap": 1000,
+    "floorCapSource": "CardinalFloorScaler.getProficiencyCap",
+    "gainPerHitCast": {
+      "1": 3,
+      "2": 4,
+      "3": 5
+    },
+    "damageBonusBps": 1500,
+    "breakBonusBps": 1000,
+    "spSaving": 3,
+    "postReductionBps": 1000,
+    "milestones": [
+      100,
+      300,
+      600,
+      900
+    ]
+  },
   "equipmentRules": {
     "version": "1.0.0",
     "affixes": {
@@ -2317,7 +3490,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "cd7f810b6278c54b7d40370f353d276994c8d2a1859df9e9e1e762a0951f575a",
+  "masterDataDigest": "5a21c8b77745abb102dc6a08367e7db348675a3e0812cd17d4813191d9c05f99",
   "floor": 4,
   "masterSeed": 42,
   "ecosystem": {
