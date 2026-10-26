@@ -32,7 +32,7 @@ export interface CombatActor {
   resistance: Partial<Record<AilmentType, { bonus: number; remaining: number }>>;
   potions: { hp: number; cleanse: number }; damageTaken: number;
 }
-export interface RuntimeEnemy extends CombatActor { definition: MonsterDef; breakGauge: number; maxBreak: number; breakRemaining: number; breakRecoveryRemaining: number; phase2: boolean; charging?: BehaviorNode; cooldowns: Record<string, number>; turns: number }
+export interface RuntimeEnemy extends CombatActor { definition: MonsterDef; breakGauge: number; maxBreak: number; breakRemaining: number; breakRecoveryRemaining: number; openingBreakResistanceRemaining?:number; phase2: boolean; charging?: BehaviorNode; cooldowns: Record<string, number>; turns: number }
 export function deriveStats(level: number, stats: Stats) {
   return { charAtk: Math.floor(stats.STR * 2.5), maxHp: 250 + level * 35 + stats.VIT * 18, charDef: Math.floor(stats.VIT * 1.8),
     speedFactor: 100 / (100 + stats.AGI * 0.6), evadeRate: Math.min(0.35, 0.05 + stats.AGI * 0.0008),
@@ -53,4 +53,4 @@ export function createEnemy(definition: MonsterDef): RuntimeEnemy {
     definition: structuredClone(definition), maxBreak: definition.maxBreak, breakGauge: 0, breakRemaining: 0, breakRecoveryRemaining: 0, phase2: false, cooldowns: {}, turns: 0 };
 }
 
-export function clearDuelState(actor:CombatActor){for(const key of ['definition','breakGauge','maxBreak','breakRemaining','breakRecoveryRemaining','phase2','cooldowns','turns'] as const)delete(actor as unknown as Record<string,unknown>)[key];}
+export function clearDuelState(actor:CombatActor){for(const key of ['definition','breakGauge','maxBreak','breakRemaining','breakRecoveryRemaining','openingBreakResistanceRemaining','phase2','cooldowns','turns'] as const)delete(actor as unknown as Record<string,unknown>)[key];}

@@ -1,7 +1,8 @@
-import { MonsterDef } from '@necromance/cardinal-engine';
+import { CardinalReachableCombatRules, MonsterDef } from '@necromance/cardinal-engine';
 export class BossBattleCompiler {
-  public static compile(definition: MonsterDef, milestoneFlags: number): MonsterDef {
-    const boss = structuredClone(definition);
+  public static compile(definition: MonsterDef, milestoneFlags: number,reachable=false): MonsterDef {
+    const boss = reachable?CardinalReachableCombatRules.apply(definition,!!(milestoneFlags&2)):structuredClone(definition);
+    if(boss.reachableCombat){if(boss.reachableCombat.rulesetVersion!==CardinalReachableCombatRules.version)throw new Error('Unsupported reachable combat rules');CardinalReachableCombatRules.assertProfile(boss.reachableCombat);if(!Number.isSafeInteger(boss.reachableCombat.openingBreakResistanceCounts)||boss.reachableCombat.openingBreakResistanceCounts<0||boss.reachableCombat.openingBreakResistanceCounts>30||!Number.isSafeInteger(boss.reachableCombat.normalWeightBps)||boss.reachableCombat.normalWeightBps<1)throw new Error('Invalid reachable opening rules');}
     if ((milestoneFlags & 2) !== 0) {
       delete boss.environmentalAura;
       boss.behaviorNodes = boss.behaviorNodes.filter(n => n.sealMilestone !== 'M02_SUB_BOSS');

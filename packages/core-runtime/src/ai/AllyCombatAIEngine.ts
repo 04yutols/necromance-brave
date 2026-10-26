@@ -1,5 +1,5 @@
 import { CardinalSwordSkillRules } from '@necromance/cardinal-engine';
-import { planSwordSkill } from '../combat/SwordSkillPlanner.js';
+import { planSwordSkill, swordSkillPlanContext } from '../combat/SwordSkillPlanner.js';
 import { CombatActor, RuntimeEnemy, TacticsStance } from '../combat/types.js';
 export type AllyAction = { kind: 'ULTIMATE' | 'SKILL' | 'SOUL' | 'NORMAL' | 'LIGHT' | 'MID' | 'HEAVY' | 'PARRY' | 'GUARD' | 'PROVOKE' | 'BUFF' | 'HEAL' | 'POTION' | 'CLEANSE'; targetId?: string; skillId?: string; targetRow?: 'FRONT'|'BACK' };
 const reserve = { DPS: [0, 20, 30, 35], TANK: [15, 30, 35, 25], HEAL: [25, 35, 50, 30], PLAYER: [0, 20, 30, 25], ENEMY: [0, 0, 0, 0] };
@@ -8,7 +8,8 @@ export class AllyCombatAIEngine {
     const action=this.decideLegacy(actor,party,enemy,stance);
     if(!legacy&&actor.skillPolicy!=='LEGACY'&&['LIGHT','MID','HEAVY'].includes(action.kind)){
       const tier=action.kind==='HEAVY'?3:action.kind==='MID'?2:1;
-      const skills=CardinalSwordSkillRules.all(catalogVersion).filter(s=>s.weaponType===actor.weaponType&&s.tier<=tier&&s.unlockProf<=actor.proficiency).map(s=>planSwordSkill(actor,enemy,s.skillId,catalogVersion)).filter(s=>s.cost<=actor.sp).sort((a,b)=>b.skill.tier-a.skill.tier||(catalogVersion==='1.0.0'?b.skill.totalMultiplier/b.skill.spCost-a.skill.totalMultiplier/a.skill.spCost:b.mutation.damageMult/Math.max(1,b.cost)-a.mutation.damageMult/Math.max(1,a.cost)));
+      const context=swordSkillPlanContext(actor,enemy);
+      const skills=CardinalSwordSkillRules.forWeapon(actor.weaponType,catalogVersion).filter(s=>s.tier<=tier&&s.unlockProf<=actor.proficiency).map(s=>planSwordSkill(actor,enemy,s.skillId,catalogVersion,context)).filter(s=>s.cost<=actor.sp).sort((a,b)=>b.skill.tier-a.skill.tier||(catalogVersion==='1.0.0'?b.skill.totalMultiplier/b.skill.spCost-a.skill.totalMultiplier/a.skill.spCost:b.mutation.damageMult/Math.max(1,b.cost)-a.mutation.damageMult/Math.max(1,a.cost)));
       return skills[0]?{kind:'SKILL',skillId:skills[0].skill.skillId}: {kind:'NORMAL'};
     }return action;
   }

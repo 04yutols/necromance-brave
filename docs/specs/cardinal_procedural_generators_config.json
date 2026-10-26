@@ -6,8 +6,8 @@
     "baseEnemyAtkFormula": "floor(120 * pow(1.072, floor - 1) + 15 * floor)",
     "rankMultipliers": {
       "NORMAL": {
-        "hpMult": 1.0,
-        "atkMult": 1.0,
+        "hpMult": 1,
+        "atkMult": 1,
         "maxBreak": 60,
         "soulGrade": "COMMON_SOUL",
         "soulDropRate": 0.12
@@ -24,7 +24,7 @@
         "atkMult": 1.6,
         "maxBreak": 130,
         "soulGrade": "ELITE_SOUL",
-        "soulDropRate": 1.0
+        "soulDropRate": 1
       }
     },
     "speciesSkeletons": [
@@ -77,7 +77,7 @@
         "ai": "AI_02_CRUSHER",
         "hpMod": 0.9,
         "atkMod": 1.2,
-        "defMod": 1.0,
+        "defMod": 1,
         "agiMod": 0.95,
         "weakPhys": "STRIKE",
         "resistPhys": "PIERCE",
@@ -90,7 +90,7 @@
         "nameJa": "甲殻蟲・大蜘蛛",
         "ai": "AI_03_HEXER",
         "hpMod": 0.95,
-        "atkMod": 1.0,
+        "atkMod": 1,
         "defMod": 1.25,
         "agiMod": 1.1,
         "weakPhys": "STRIKE",
@@ -281,7 +281,7 @@
       {
         "id": "M01_KEY_OUTPOST",
         "spot": "SPOT_03_OUTPOST",
-        "colRewardMult": 3.0,
+        "colRewardMult": 3,
         "uniqueRateAddPphm": 1000,
         "itemRewards": {
           "lowOre": 0,
@@ -295,7 +295,7 @@
       {
         "id": "M02_SUB_BOSS",
         "spot": "SPOT_04_SUB_DUNGEON",
-        "colRewardMult": 6.0,
+        "colRewardMult": 6,
         "uniqueRateAddPphm": 1000,
         "sealsBossGimmick": true,
         "unlocksMaxFloorLevelCap": true,
@@ -329,7 +329,7 @@
       {
         "id": "M04_BOUNTY_ELITE_A",
         "spot": "SPOT_02_FIELD",
-        "colRewardMult": 4.0,
+        "colRewardMult": 4,
         "uniqueRateAddPphm": 1000,
         "requiredKills": 3,
         "itemRewards": {
@@ -357,7 +357,7 @@
       {
         "id": "M06_VIP_RESCUE",
         "spot": "ANY_DUNGEON",
-        "colRewardMult": 4.0,
+        "colRewardMult": 4,
         "uniqueRateAddPphm": 1000,
         "itemRewards": {
           "lowOre": 0,
@@ -370,7 +370,7 @@
       {
         "id": "M07_RELIC_LORE",
         "spot": "ANY_DUNGEON",
-        "colRewardMult": 3.0,
+        "colRewardMult": 3,
         "uniqueRateAddPphm": 1000,
         "requiredMonoliths": 2,
         "itemRewards": {
@@ -384,7 +384,7 @@
       {
         "id": "M08_LABY_MAP_50",
         "spot": "SPOT_06_LABYRINTH",
-        "colRewardMult": 0.0,
+        "colRewardMult": 0,
         "uniqueRateAddPphm": 1000,
         "unlocksMidpointCampfire": true,
         "itemRewards": {
@@ -399,7 +399,7 @@
       {
         "id": "M09_LABY_MAP_80",
         "spot": "SPOT_06_LABYRINTH",
-        "colRewardMult": 0.0,
+        "colRewardMult": 0,
         "uniqueRateAddPphm": 1000,
         "unlocksBossDoorShortcut": true,
         "itemRewards": {
@@ -414,7 +414,7 @@
       {
         "id": "M10_FLOOR_100",
         "spot": "ALL_SPOTS",
-        "colRewardMult": 8.0,
+        "colRewardMult": 8,
         "uniqueRateAddPphm": 1000,
         "unlocksPityCounter": true,
         "itemRewards": {
@@ -462,7 +462,7 @@
       "alwaysStockAll7WeaponTypes": true,
       "commonPlus0PriceMult": 2.5,
       "magicPlus2PriceMult": 4.5,
-      "rareLateBloomerBargainPriceMult": 12.0,
+      "rareLateBloomerBargainPriceMult": 12,
       "bargainUnlockMilestones": [
         "M01_KEY_OUTPOST",
         "M08_LABY_MAP_50"
@@ -474,7 +474,7 @@
         "nameJa": "疾風の刻印",
         "oreType": "MID_ORE",
         "oreCount": 5,
-        "colMult": 4.0,
+        "colMult": 4,
         "effect": "PostDelay -8% to -18%, CritRate +4% to +10%"
       },
       {
@@ -482,7 +482,7 @@
         "nameJa": "破城の刻印",
         "oreType": "MID_ORE",
         "oreCount": 5,
-        "colMult": 4.0,
+        "colMult": 4,
         "effect": "BreakDamage +12% to +28%, DEF Ignore 10% to 20%"
       },
       {
@@ -490,7 +490,7 @@
         "nameJa": "深淵の刻印",
         "oreType": "MID_ORE",
         "oreCount": 5,
-        "colMult": 4.0,
+        "colMult": 4,
         "effect": "Ailment Inflict +15% to +35%, HP Drain 3% to 7%"
       },
       {
@@ -498,14 +498,14 @@
         "nameJa": "覇道の刻印",
         "oreType": "HIGH_ORE",
         "oreCount": 2,
-        "colMult": 6.0,
+        "colMult": 6,
         "effect": "Final Damage +10% to +22%, Switch Damage +15% to +30%"
       }
     ]
   },
   "skillMutationEngine": {
-    "stage1MutationProficiency": 350.0,
-    "stage2ElementEnchantProficiency": 600.0,
+    "stage1MutationProficiency": 350,
+    "stage2ElementEnchantProficiency": 600,
     "statMutations": {
       "STR": {
         "prefixJa": "剛閃",
@@ -535,7 +535,7 @@
     "elementEnchants": {
       "NONE": {
         "suffixJa": "",
-        "elementRatio": 0.0,
+        "elementRatio": 0,
         "bonusAilment": null
       },
       "FIRE": {
@@ -1487,6 +1487,1947 @@
         "cooldown": 30,
         "ailment": "AIL_01_POISON",
         "ailmentChance": 0.65
+      }
+    ]
+  },
+  "reachableCombatRules": {
+    "version": "1.0.0",
+    "referenceProfile": "REAL_GAMEPLAY_84_SKILLS_MASTERY_GROWTH_WEIGHTED_123_404_2026",
+    "minimumTelegraphCounts": 6,
+    "profiles": [
+      {
+        "floor": 1,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8817,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12000,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 2,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8047,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8952,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 3,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10754,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7847,
+          "waitBps": 7192,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 4,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10847,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11250,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 5,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 4432,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6826,
+          "waitBps": 6629,
+          "frontPressureWeight": 667,
+          "gimmickWeightBps": 6038,
+          "frontPressureDamageBps": 7959
+        }
+      },
+      {
+        "floor": 6,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8769,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9619,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 7,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9033,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13580,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 8,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9181,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8570,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 9,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9654,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10698,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 10,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8267,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7783,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 11,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9345,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9020,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 12,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 2553,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7608,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 13,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 2536,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7069,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 14,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 1729,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 4151,
+          "waitBps": 8000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 15,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8278,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 15166,
+          "waitBps": 25000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 16,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6322,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 25015,
+          "waitBps": 28915,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 17,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 4185,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5384,
+          "waitBps": 447,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 18,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 3993,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9236,
+          "waitBps": 12000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 19,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5490,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5465,
+          "waitBps": 8000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 20,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 3588,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8894,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 21,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 2117,
+          "waitBps": 8000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13755,
+          "waitBps": 25000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 22,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 165,
+          "waitBps": 2618,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 7254,
+          "frontPressureDamageBps": 15005
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12173,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 23,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8570,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7519,
+          "waitBps": 8000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 24,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7752,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10178,
+          "waitBps": 8000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 25,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5177,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13978,
+          "waitBps": 40000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 26,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13751,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 17143,
+          "waitBps": 15000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 27,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8312,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12996,
+          "waitBps": 15000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 28,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 2270,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11020,
+          "waitBps": 12000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 29,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 2869,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8609,
+          "waitBps": 10000,
+          "frontPressureWeight": 80,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 30,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9249,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9478,
+          "waitBps": 5000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 31,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8426,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8487,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 32,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8683,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11643,
+          "waitBps": 20000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 33,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8130,
+          "waitBps": 1272,
+          "frontPressureWeight": 666,
+          "gimmickWeightBps": 152524,
+          "frontPressureDamageBps": 12649
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11000,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 34,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8697,
+          "waitBps": 8000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12937,
+          "waitBps": 15000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 35,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14250,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14476,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 36,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13965,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 16940,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 37,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8772,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9963,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 38,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10858,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11076,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 39,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11375,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11588,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 40,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8674,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8754,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 41,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 4407,
+          "waitBps": 23587,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6177,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 42,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 847,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8114,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 43,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8472,
+          "waitBps": 29910,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8410,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 44,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 4130,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10010,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 45,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5915,
+          "waitBps": 23587,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8950,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 46,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5228,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9636,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 47,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 2464,
+          "waitBps": 18600,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7276,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 48,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 3791,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9531,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 49,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 2816,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6471,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 50,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11000,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9956,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 51,
+        "unsealed": {
+          "openingPartyWaitCounts": 1,
+          "damageBps": 15264,
+          "waitBps": 25431,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 136833,
+          "frontPressureDamageBps": 10554
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8302,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 52,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 18547,
+          "waitBps": 7526,
+          "frontPressureWeight": 155,
+          "gimmickWeightBps": 145065,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8613,
+          "waitBps": 1052,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 53,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 19230,
+          "waitBps": 5553,
+          "frontPressureWeight": 197,
+          "gimmickWeightBps": 365668,
+          "frontPressureDamageBps": 19874
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13275,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 54,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14468,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10092,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 55,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13560,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7610,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 56,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11988,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8736,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 57,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5438,
+          "waitBps": 23665,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 385490,
+          "frontPressureDamageBps": 3120
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9432,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 58,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12288,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6715,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 59,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 21358,
+          "waitBps": 20000,
+          "frontPressureWeight": 15,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9239,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 60,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 38596,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8379,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 61,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14524,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7390,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 62,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12652,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10583,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 63,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 39419,
+          "waitBps": 894,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12944,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 64,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5891,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 4940,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 65,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 20332,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7385,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 66,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13801,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12089,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 67,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9083,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8097,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 68,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14655,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14348,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 69,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12905,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7886,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 70,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 32810,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10532,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 71,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 20991,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8451,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 72,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 23941,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8956,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 73,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7288,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8728,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 74,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 30990,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13689,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 75,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7160,
+          "waitBps": 2588,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 65312,
+          "frontPressureDamageBps": 14327
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6702,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 76,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 3455,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7427,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 77,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11001,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8891,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 78,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9822,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8062,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 79,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9771,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7483,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 80,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 729,
+          "waitBps": 1068,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 737400,
+          "frontPressureDamageBps": 8329
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8842,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 81,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 16656,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7780,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 82,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10715,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10510,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 83,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 21395,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 16339,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 84,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 19761,
+          "waitBps": 1573,
+          "frontPressureWeight": 137,
+          "gimmickWeightBps": 973116,
+          "frontPressureDamageBps": 7287
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11188,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 85,
+        "unsealed": {
+          "openingPartyWaitCounts": 4,
+          "damageBps": 1419,
+          "waitBps": 1071,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 42914,
+          "frontPressureDamageBps": 7601
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6507,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 86,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 17853,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8496,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 87,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12681,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8922,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 88,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11614,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9519,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 89,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 15519,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9824,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 90,
+        "unsealed": {
+          "openingPartyWaitCounts": 1,
+          "damageBps": 21790,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10136,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 91,
+        "unsealed": {
+          "openingPartyWaitCounts": 2,
+          "damageBps": 38594,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13876,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 92,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13433,
+          "waitBps": 6266,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 441,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9562,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 93,
+        "unsealed": {
+          "openingPartyWaitCounts": 2,
+          "damageBps": 26660,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12872,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 94,
+        "unsealed": {
+          "openingPartyWaitCounts": 1,
+          "damageBps": 20367,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6771,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 95,
+        "unsealed": {
+          "openingPartyWaitCounts": 3,
+          "damageBps": 20637,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11542,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 96,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13262,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7738,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 97,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14875,
+          "waitBps": 876,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 1490,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11360,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 98,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10884,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8058,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 99,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14193,
+          "waitBps": 1635,
+          "frontPressureWeight": 146,
+          "gimmickWeightBps": 117,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9345,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 100,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11512,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10352,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      }
+    ],
+    "openingBreakResistanceCounts": 20,
+    "normalWeightBps": 30000,
+    "frontPressureDamageBps": 6000,
+    "referenceSourceSha256": "bd4ea44de7739f18ce0e028c1c94d6c3c4e388034601f67394690a3ece3ef553",
+    "auditGrowthWeights": {
+      "version": "1.0.0",
+      "scoreWeightsBps": {
+        "level": 2000,
+        "attack": 2500,
+        "weaponProficiency": 1500,
+        "skillMastery": 2500,
+        "tankVitality": 1500
+      },
+      "cohortWeightsBps": {
+        "LOWER": 2000,
+        "MIDDLE": 6000,
+        "UPPER": 2000
+      },
+      "referenceWeaponPlus": 5
+    },
+    "referenceSources": [
+      {
+        "account": 123,
+        "sha256": "07c15a759f3251c90fc9d4dd67605ca4394190224a1ef05407c12d439cdd9353"
+      },
+      {
+        "account": 404,
+        "sha256": "c33c99fa27c88e7419bd51c1fe16a940878cd952675bcb30cb7a92e669a53aa6"
+      },
+      {
+        "account": 2026,
+        "sha256": "a94b3afb5511f1ece6cc31c56cb2ea1352ec71570193dbc5a77ad05d7bc5e4f1"
       }
     ]
   }

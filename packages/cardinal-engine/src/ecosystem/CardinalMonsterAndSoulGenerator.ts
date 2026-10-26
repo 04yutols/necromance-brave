@@ -25,6 +25,7 @@ export interface SoulItem {
 export interface MonsterDef {
   id: string; name: string; floor: number; rank: EnemyRank; skeleton: string; ai: string;
   row?: 'FRONT'|'BACK';
+  reachableCombat?:{rulesetVersion:string;openingPartyWaitCounts?:number;damageBps:number;waitBps:number;openingBreakResistanceCounts:number;normalWeightBps:number;frontPressureWeight:number;gimmickWeightBps:number;frontPressureDamageBps:number};
   playerLike?:boolean; evasionBps?:number; encounterKind?: 'TRAP_MIMIC' | 'RARE_RABBIT' | 'GOLDEN_BUG' | 'RED_MIRROR'; mutationId?: string; xpReward?: number; progressionRulesetVersion?: string;
   hp: number; atk: number; def: number; agi: number; maxBreak: number; weakPhysical: string; resistPhysical: string;
   weakElement: string; element: SoulItem['element']; behaviorNodes: BehaviorNode[];

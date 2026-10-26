@@ -45,3 +45,5 @@ MCP は stdio とローカルホストの SSE（既定ポート3100）に対応�
 宝箱の解除・暗闇・30c持ち越し・ミミックは [SPEC-04追補](docs/specs/spec04_traps_and_chests_spec.md) に従います。`npm run audit:traps` で全100層の判定・ミミック戦と罠状態の再開を検証します。
 
 剣技は7武器×12技の84種です。武器熟練による技の解放と、実戦で命中させて育つ技別熟練度を分離しています。主街の「剣技手帳」で条件・成長・効果を確認できます。[追加仕様](docs/specs/skill_expansion_and_mastery_spec.md) を参照してください。
+
+現行の戦闘は84剣技と技別熟練度を使用します。`npm run audit:reachable-growth` で通常育成の構成を採取し、`npm run audit:reachable-combat` で育成度に応じた重みつき難易度を監査できます。[実育成難易度規則](docs/specs/reachable_combat_balance_spec.md) に入力、区分、重み、再現手順と保存互換性を記載しています。

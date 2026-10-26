@@ -1,5 +1,28 @@
 {
-  "schemaVersion": "2.12.0",
+  "schemaVersion": "2.13.0",
+  "reachableCombatRules": {
+    "version": "1.0.0",
+    "minimumTelegraphCounts": 6,
+    "openingBreakResistanceCounts": 20,
+    "normalWeightBps": 30000,
+    "frontPressureDamageBps": 6000,
+    "unsealed": {
+      "openingPartyWaitCounts": 0,
+      "damageBps": 8267,
+      "waitBps": 10000,
+      "frontPressureWeight": 0,
+      "gimmickWeightBps": 10000,
+      "frontPressureDamageBps": 6000
+    },
+    "sealed": {
+      "openingPartyWaitCounts": 0,
+      "damageBps": 7783,
+      "waitBps": 10000,
+      "frontPressureWeight": 0,
+      "gimmickWeightBps": 10000,
+      "frontPressureDamageBps": 6000
+    }
+  },
   "encounterRulesetVersion": "1.0.0",
   "encounters": {
     "rules": {
@@ -3490,7 +3513,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "5a21c8b77745abb102dc6a08367e7db348675a3e0812cd17d4813191d9c05f99",
+  "masterDataDigest": "360f888d429d4cc00495d2095ce75b94bd8b89a40f53d34709a8b9f8c507aa62",
   "floor": 10,
   "masterSeed": 42,
   "ecosystem": {

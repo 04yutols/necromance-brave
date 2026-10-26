@@ -67,6 +67,7 @@ export class CombatSession {
   }
   public static restore(snapshot: ReturnType<CombatSession['snapshot']>, events = new GlobalEventBus()): CombatSession {
     snapshot = structuredClone(snapshot);
+    const opening=snapshot.enemy.openingBreakResistanceRemaining;if(opening!==undefined&&(!Number.isInteger(opening)||opening<0||opening>(snapshot.enemy.definition.reachableCombat?.openingBreakResistanceCounts??-1)))throw new Error('Invalid opening resistance checkpoint');
     for(const a of [...snapshot.party,snapshot.enemy]){T1.validate(a);Authority.validate(a);Mastery.validate(a);}
     if (snapshot.skillRulesetVersion !== undefined && !['1.0.0',SwordRules.version].includes(snapshot.skillRulesetVersion)) throw new Error('Unsupported sword skill rules');
     if (snapshot.bossRulesetVersion !== undefined && snapshot.bossRulesetVersion !== CardinalBossRules.version) throw new Error('Unsupported boss combat rules');
@@ -91,7 +92,8 @@ export class CombatSession {
   public nextActor(): CombatActor | undefined { return [...this.party, this.enemy].filter(a => a.hp > 0).sort((a, b) => a.waitCount - b.waitCount)[0]; }
   constructor(public readonly party: CombatActor[], definition: MonsterDef, milestoneFlags: number, public readonly rng: SeededPRNG, public readonly events = new GlobalEventBus(), rule?: CombatRule, public readonly telemetryContext: { rank5SoulCount?: number; trial?: boolean } = {}, restoring = false, enemyOverride?:RuntimeEnemy) {
     if (rule) { this.rules = new SpecialCombatRuleManager(rule, definition.floor); if (rule === 'RULE_A_SEAL_CORE') this.targetId = 'SEAL_CORE'; }
-    this.enemy = enemyOverride??createEnemy(BossBattleCompiler.compile(definition, milestoneFlags));
+    this.enemy = enemyOverride??createEnemy(BossBattleCompiler.compile(definition, milestoneFlags,!restoring&&party.some(a=>a.role==='PLAYER'&&a.skillMasteryRulesetVersion==='1.0.0')));
+    if(!restoring&&this.enemy.definition.reachableCombat){this.enemy.openingBreakResistanceRemaining=this.enemy.definition.reachableCombat.openingBreakResistanceCounts;for(const actor of party)actor.waitCount=Math.max(actor.waitCount,this.enemy.definition.reachableCombat.openingPartyWaitCounts??0);}
     this.rules?.install(this.enemy);if(rule==='RULE_D_TREASURE_HUNT')this.enemy.waitCount=Encounters.rules.escapeCounts;
     this.formation = new PartyFormationManager(party, events);
     this.timeline = new CTBTimelineEngine([...party, this.enemy], events);
@@ -118,7 +120,7 @@ export class CombatSession {
     const action=AllyCombatAIEngine.decideTurnAction(actor,this.party,this.enemy,this.formation.stance,this.legacySkills,this.skillRulesetVersion);if(action.kind!=='SKILL')return action;
     const row=this.rules?.state.targets.find(t=>t.id===this.targetId)?.row??this.enemy.definition.row??'FRONT';
     try{this.skillTargets(SwordRules.get(actor.weaponType,action.skillId!,actor.proficiency,this.skillRulesetVersion),row);return{...action,targetRow:row};}catch{
-      const candidates=SwordRules.all(this.skillRulesetVersion).filter(s=>s.weaponType===actor.weaponType&&s.unlockProf<=actor.proficiency&&this.skillCost(actor,s.skillId)<=actor.sp).filter(s=>{try{return this.skillTargets(s,row).length>0;}catch{return false;}}).sort((a,b)=>b.totalMultiplier/b.spCost-a.totalMultiplier/a.spCost);return candidates[0]?{kind:'SKILL',skillId:candidates[0].skillId,targetRow:row}:{kind:'NORMAL'};
+      const candidates=SwordRules.forWeapon(actor.weaponType,this.skillRulesetVersion).filter(s=>s.unlockProf<=actor.proficiency&&this.skillCost(actor,s.skillId)<=actor.sp).filter(s=>{try{return this.skillTargets(s,row).length>0;}catch{return false;}}).sort((a,b)=>b.totalMultiplier/b.spCost-a.totalMultiplier/a.spCost);return candidates[0]?{kind:'SKILL',skillId:candidates[0].skillId,targetRow:row}:{kind:'NORMAL'};
     }
   }
   private record(text: string): void { this.log.push(text); if (this.log.length > 80) this.log.shift(); }
@@ -152,6 +154,7 @@ export class CombatSession {
     for (const actor of [...this.party, this.enemy]) {this.status.elapse(actor, delta);T1.elapse(actor,delta);}
     for (const id of Object.keys(this.enemy.cooldowns)) this.enemy.cooldowns[id] = Math.max(0, this.enemy.cooldowns[id] - delta);
     const recovery = BreakRecoveryManager.advance(this.enemy, delta);
+    if(this.enemy.openingBreakResistanceRemaining!==undefined)this.enemy.openingBreakResistanceRemaining=Math.max(0,this.enemy.openingBreakResistanceRemaining-delta);
     if(this.mirrorMode)for(const a of this.party)BreakRecoveryManager.advance(a as RuntimeEnemy,delta);
     if (recovery === 'RECOVERED') this.record('敵がBREAKから復帰。一時的にBREAK耐性を獲得');
     if (recovery === 'READY') this.record('敵のBREAK耐性が解除された');
@@ -263,7 +266,7 @@ export class CombatSession {
     let kind: keyof typeof defaults = chosen ? chosen.tier===3?'HEAVY':chosen.tier===2?'MID':'LIGHT' : action.kind in defaults ? action.kind as keyof typeof defaults : 'NORMAL';
     let [cost, base, post, mult, breakDamage] = defaults[kind];
     let mutation: ReturnType<typeof CardinalSkillMutationEngine.mutateSkill> | undefined;
-    let skill = chosen ?? (kind==='NORMAL'?undefined:SwordRules.all(this.skillRulesetVersion).find(s=>s.weaponType===actor.weaponType&&s.tier===(kind==='HEAVY'?3:kind==='MID'?2:1)&&s.unlockProf<=actor.proficiency));
+    let skill = chosen ?? (kind==='NORMAL'?undefined:SwordRules.forWeapon(actor.weaponType,this.skillRulesetVersion).find(s=>s.tier===(kind==='HEAVY'?3:kind==='MID'?2:1)&&s.unlockProf<=actor.proficiency));
     let execution:SkillExecution|undefined;
     if (skill) {
       const baseMutation = CardinalSkillMutationEngine.mutateSkill({ skillId: skill.skillId, name: skill.nameJa, tier: skill.tier as 1 | 2 | 3, spCost: skill.spCost, baseDelay: skill.baseDelay, postDelay: skill.postDelay, damageMult: skill.totalMultiplier, hitCount: skill.hits, baseBreak: skill.breakDamage }, actor.stats, actor.proficiency, this.skillElement(skill,actor));
@@ -383,6 +386,7 @@ export class CombatSession {
   }
   public addBreak(amount: number, force = false, actor?: CombatActor,weak=false): void {
     const e = this.enemy;if(this.finished)return;
+    if((e.openingBreakResistanceRemaining??0)>0&&!force)return;
     if (BreakRecoveryManager.accumulate(e, amount * (e.ailments.AIL_03_BLEED ? 1.15 : 1), force)) {
       if (actor) this.credit('BREAK_CRUSHER', actor);if(actor?.role==='PLAYER'&&weak)this.playerWeakBreaks++;
       this.breaks++; if (!this.firstBreakTurn) this.firstBreakTurn = this.actions; this.record('敵が体幹BREAK');
@@ -413,7 +417,7 @@ export class CombatSession {
   }
   public enableMirror(copy:CombatActor){
     const definition=structuredClone(this.enemy.definition),maxBreak=this.enemy.maxBreak;Object.assign(this.enemy,structuredClone(copy),{role:'ENEMY',hp:copy.maxHp,sp:copy.maxSp,waitCount:0,activePostDelay:0,parryRemaining:0,guardRemaining:0,provokeRemaining:0,damageTaken:0,ailments:{},resistance:{},buffs:[],authorityOpening:true,authorityParryRemaining:0,breakGauge:0,breakRemaining:0,breakRecoveryRemaining:0,phase2:false,turns:0,cooldowns:{}});
-    Object.assign(definition,{id:copy.id,name:copy.name,hp:copy.maxHp,atk:copy.atk,def:copy.def,agi:copy.stats.AGI,playerLike:true,ai:'AI_01_ASSASSIN',weakPhysical:'NONE',weakElement:'NONE',resistPhysical:'NONE',soulDropRate:0});delete definition.environmentalAura;this.enemy.definition=definition;this.enemy.maxBreak=maxBreak;
+    Object.assign(definition,{id:copy.id,name:copy.name,hp:copy.maxHp,atk:copy.atk,def:copy.def,agi:copy.stats.AGI,playerLike:true,ai:'AI_01_ASSASSIN',weakPhysical:'NONE',weakElement:'NONE',resistPhysical:'NONE',soulDropRate:0});delete definition.environmentalAura;delete definition.reachableCombat;delete this.enemy.openingBreakResistanceRemaining;this.enemy.definition=definition;this.enemy.maxBreak=maxBreak;
     for(const actor of this.party)Object.assign(actor,{definition:{...structuredClone(definition),id:actor.id,name:actor.name,hp:actor.maxHp,atk:actor.atk,def:actor.def,agi:actor.stats.AGI},breakGauge:0,maxBreak,breakRemaining:0,breakRecoveryRemaining:0,phase2:false,cooldowns:{},turns:0});
     this.mirrorMode=true;T1.trigger(this.enemy,'ON_COMBAT_START');
   }
@@ -427,7 +431,7 @@ export class CombatSession {
     if(e.turns%4===0&&e.sp>=10){e.sp-=10;e.parryRemaining=Authority.parryWindow(e)+1;this.schedule(e,8,0);this.record('影が受け流しを構えた');return;}
     let action:AllyAction=e.authority&&e.sp>=75&&(p.breakRemaining>0||e.turns%3===0)?{kind:'ULTIMATE'}:AllyCombatAIEngine.decideTurnAction(e,[e],p,'FOCUS_ASSAULT',false,this.skillRulesetVersion);
     if(alive.length>1&&action.kind==='SKILL'&&!SwordRules.get(e.weaponType,action.skillId!,e.proficiency,this.skillRulesetVersion).target.startsWith('SINGLE')){
-      const single=SwordRules.all(this.skillRulesetVersion).filter(s=>s.weaponType===e.weaponType&&s.unlockProf<=e.proficiency&&s.target.startsWith('SINGLE')&&peer.skillCost(e,s.skillId)<=e.sp).sort((a,b)=>b.totalMultiplier/b.spCost-a.totalMultiplier/a.spCost)[0];action=single?{kind:'SKILL',skillId:single.skillId}:{kind:'NORMAL'};
+      const single=SwordRules.forWeapon(e.weaponType,this.skillRulesetVersion).filter(s=>s.unlockProf<=e.proficiency&&s.target.startsWith('SINGLE')&&peer.skillCost(e,s.skillId)<=e.sp).sort((a,b)=>b.totalMultiplier/b.spCost-a.totalMultiplier/a.spCost)[0];action=single?{kind:'SKILL',skillId:single.skillId}:{kind:'NORMAL'};
     }
     if(action.kind==='SKILL'||action.kind==='ULTIMATE'){
       this.mirrorIntent=action;this.mirrorTargetId=p.id;const name=action.kind==='ULTIMATE'?e.authority!.ultimate.ultimateName:SwordRules.get(e.weaponType,action.skillId!,e.proficiency,this.skillRulesetVersion).nameJa;
@@ -447,7 +451,7 @@ export class CombatSession {
     const node = charging ?? CardinalEnemyAIEngine.chooseBehavior(e, this.formation, this.rng);
     e.turns++;
     if (this.rules?.state.rule === 'RULE_E_MIRROR_DUEL' && !charging && e.turns % 3 === 0) { e.parryRemaining = 6; this.schedule(e, 8, 0); return; }
-    if (!charging && node.isTelegraphedSkill) { e.charging = node; e.waitCount = node.telegraphCounts - (e.definition.environmentalAura && e.definition.floor >= 81 && e.definition.floor <= 90 ? 2 : 0); this.record(`${node.name} 予兆${e.waitCount}c`); return; }
+    if (!charging && node.isTelegraphedSkill) { e.charging = node; e.waitCount = e.definition.reachableCombat?Math.max(6,node.telegraphCounts):node.telegraphCounts - (e.definition.environmentalAura && e.definition.floor >= 81 && e.definition.floor <= 90 ? 2 : 0); this.record(`${node.name} 予兆${e.waitCount}c`); return; }
     e.charging = undefined;
     const targets = node.targetRule === 'ALL' ? this.party.filter(a => a.hp > 0) : node.targetRule === 'FRONT' ? this.party.filter(a => a.hp > 0 && this.formation.isFront(a)) : [CardinalEnemyAIEngine.selectTarget(e, node, this.formation, this.rng, aura.provokeMultiplier)];
     this.status.onAttack(e);
@@ -456,6 +460,7 @@ export class CombatSession {
       this.rules.state.vip!.hp = Math.max(0, this.rules.state.vip!.hp - Math.floor(e.atk * node.damageMult));
       this.schedule(e, node.baseDelay, node.postDelay); return;
     }
+    const ailmentSource=e.definition.reachableCombat?{...e,atk:Math.floor(e.atk*e.definition.reachableCombat.damageBps/10000)}:e;
     for (const target of targets) {
       if (this.finished) break;
       if (charging && this.formation.isFront(target) && this.timeline.resolveParry(target, e.id, aura.blizzard ? .5 : 1)) { this.parries++; if (target.role === 'PLAYER') { this.telemetry.parries++; this.credit('PARRY_MASTER', target); this.credit('CRISIS_EDGE', target); } target.proficiency = WeaponProficiencyManager.gain(e.definition.floor, target.weaponType, target.proficiency, 'PARRY_OR_SWITCH', this.events).proficiency; this.addBreak((Equipment.hasSignature(target,'COUNTER_BREAKER') ? 80 : 45) + (Equipment.effects(target).parryBreakFlat ?? 0), false, target); this.authorityParry(target);T1.trigger(target,'ON_PARRY_SUCCESS');if (Equipment.hasSignature(target,'COUNTER_BREAKER')) { target.sp = Math.min(target.maxSp, target.sp + 25); target.signatureCharge = true; } this.record(`${target.name}のジャストパリィ`); continue; }
@@ -475,11 +480,11 @@ export class CombatSession {
       if (actualDamage > 0) this.events.emit('ON_DAMAGE_TAKEN', { actorId: target.id, sourceId: e.id, damage: actualDamage, singleTarget: node.targetRule !== 'ALL' && node.targetRule !== 'FRONT', front: this.formation.isFront(target) });
       target.hate *= 0.85;
       if (node.execution && target.hp > 0) {
-        for (const effect of node.execution.ailments) for (let i = 0; i < effect.stacks && target.hp > 0; i++) this.status.tryInflictAilment(e, target, effect.id as AilmentType, effect.chance, effect.chance === 1);
+        for (const effect of node.execution.ailments) for (let i = 0; i < effect.stacks && target.hp > 0; i++) this.status.tryInflictAilment(ailmentSource, target, effect.id as AilmentType, effect.chance, effect.chance === 1);
         if (node.execution.defDownBps) BuffStackingResolver.apply(target, { groupId: 'BOSS_DEF_DOWN', skillUid: node.id, potency: -node.execution.defDownBps / 10000, remaining: node.execution.defDownCounts, stat: 'DEF', bucket: 'B', stackable: false });
       }
-      if (node.ailment) this.status.tryInflictAilment(e, target, node.ailment as AilmentType, (node.ailmentChance ?? 0.25) + (node.ailment === 'AIL_03_BLEED' ? aura.bleedChanceBonus : 0));
-      for (const effect of node.additionalAilments ?? []) this.status.tryInflictAilment(e, target, effect.id as AilmentType, effect.chance + (effect.id === 'AIL_03_BLEED' ? aura.bleedChanceBonus : 0));
+      if (node.ailment) this.status.tryInflictAilment(ailmentSource, target, node.ailment as AilmentType, (node.ailmentChance ?? 0.25) + (node.ailment === 'AIL_03_BLEED' ? aura.bleedChanceBonus : 0));
+      for (const effect of node.additionalAilments ?? []) this.status.tryInflictAilment(ailmentSource, target, effect.id as AilmentType, effect.chance + (effect.id === 'AIL_03_BLEED' ? aura.bleedChanceBonus : 0));
       this.record(`${e.name}の${node.name}：${target.name}に${damage}`);
     }
     e.cooldowns[node.id] = node.cooldown;

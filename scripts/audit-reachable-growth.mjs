@@ -1,13 +1,16 @@
 import {writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {CardinalFloorScaler as Scale,CardinalProgressionRules as Growth,CardinalTownEconomyGenerator as Market,CardinalEconomyRules as Economy,CardinalSwordSkillRules as Skills,CardinalSkillMasteryRules as Mastery,MASTER_PROVENANCE,SPOTS,HybridCardinalTextProvider} from '../packages/cardinal-engine/dist/index.js';
 import {createGameSave,GameRuntime,BlacksmithAndSoulLabEngine as Forge,MemorySaveAdapter,GameSaveStore,AuthorityTrialManager} from '../packages/core-runtime/dist/index.js';
 import {requireMasterIntegrity} from './lib/require-master-integrity.mjs';
 requireMasterIntegrity();
 const account=Number(process.env.GROWTH_ACCOUNT??123),end=Number(process.env.GROWTH_FLOORS??100);
 if(!Number.isSafeInteger(account)||account<0||!Number.isSafeInteger(end)||end<1||end>100)throw new Error('Invalid growth audit arguments');
+const suffix=process.env.GROWTH_SUFFIX??'';if(suffix&&!/^[A-Za-z0-9_-]{1,40}$/.test(suffix))throw new Error('Invalid growth report suffix');
+const writeCheckpoints=process.env.GROWTH_CHECKPOINTS!=='0';if(!writeCheckpoints&&!suffix)throw new Error('Checkpoint-free verification requires a suffix');
 const adapter=new MemorySaveAdapter(),store=new GameSaveStore(adapter);let game=new GameRuntime(createGameSave(account),store);
 const rows=[],checkpoints=[],battles=[],purchases=[],oreConversions=[],replays=[];let trips=0,nodes=0,actions=0,totalWins=0,totalDefeats=0,totalEscapes=0,operations=0;
-const held=new WeakSet();
+const held=new WeakSet();let currentBranch='MAIN';
 function prepare(){
  const g=game,save=g.save,inv=save.inventory;if(!g.atTown||g.combat)throw new Error('Preparation requires town');
  while(save.profile.unallocatedStatPoints>0){const order=['AGI','STR','VIT','AGI','STR','VIT','DEX'];const key=order[(save.profile.unallocatedStatPoints-1)%order.length];g.allocateStat(key);}
@@ -40,7 +43,7 @@ async function fight(){
  let iterations=0;
  while(game.combat){
   if(++iterations>12000)throw new Error('Combat action budget exceeded');const s=game.combat;
-  if(!held.has(s)){held.add(s);battles.push({floor:game.floor,spot:game.save.run.activeSpotId,id:s.enemy.id,rank:s.enemy.definition.rank,rule:s.rules?.state.rule,playerLevel:s.party[0].level});}
+  if(!held.has(s)){held.add(s);battles.push({branch:currentBranch,floor:game.floor,spot:game.save.run.activeSpotId,id:s.enemy.id,rank:s.enemy.definition.rank,rule:s.rules?.state.rule,playerLevel:s.party[0].level});}
   const latest=battles.at(-1);
   if(s.finished){latest.won=s.won;latest.actions=s.actions;latest.counts=s.timeline.count;latest.parries=s.parries;latest.tripleChains=s.telemetry.tripleChains;latest.damageTaken=s.party[0].damageTaken;latest.oneShot=s.oneShotRiskDetected;latest.escaped=!!s.rules?.state.escaped;actions+=s.actions;if(s.won)totalWins++;else if(s.rules?.state.escaped)totalEscapes++;else totalDefeats++;game.advance();continue;}
   if(s.rules?.state.rule==='RULE_A_SEAL_CORE')s.targetId='SEAL_CORE';
@@ -71,15 +74,27 @@ async function explore(spot){
  if(!game.atTown)game.returnToTown();assertFiniteAssets();
 }
 async function until(label,condition,spot,limit=80){let attempts=0;while(!condition()){if(++attempts>limit)throw new Error(`${label} unreachable after ${limit} routes at floor ${game.floor}`);await explore(spot);}return attempts;}
+async function preSealReference(){
+ const main=game;if(main.state.milestoneFlags&2)throw new Error('Pre-seal reference requires an uncleared M2');
+ prepare();await main.persist();const parent=structuredClone(main.save),parentSha256=createHash('sha256').update(JSON.stringify(parent)).digest('hex'),before=battles.length;
+ game=new GameRuntime(structuredClone(parent));currentBranch='PRE_SEAL_REFERENCE';
+ try{
+  await until('pre-seal labyrinth',()=>!!(game.state.milestoneFlags&256),SPOTS[5]);prepare();
+  if(game.state.milestoneFlags&2)throw new Error('Pre-seal branch accidentally cleared M2');
+  game.startBoss();const result={party:structuredClone(game.combat.party),profile:structuredClone(game.save.profile),weapon:structuredClone(game.save.inventory.playerEquippedWeapon),wallet:structuredClone(game.save.inventory.playerWallet),milestoneFlags:game.state.milestoneFlags,sourceBranch:'PRE_SEAL_REFERENCE',sourceParentSha256:parentSha256,sourceBranchBattles:battles.length-before};
+  if(result.party.some(a=>a.level>Growth.levelCap(game.floor,false)))throw new Error('Pre-seal party exceeds its locked XP cap');return result;
+ }finally{game=main;currentBranch='MAIN';}
+}
 let failure,ending;
 try{
  for(let floor=1;floor<=end;floor++){
   const beforeBattles=battles.length,beforeWins=totalWins,beforeDefeats=totalDefeats,beforeEscapes=totalEscapes;
   await until('field access',()=>game.state.spotExplorePct[1]>=50,SPOTS[1]);
   await until('outpost',()=>!!(game.state.milestoneFlags&1),SPOTS[2]);
+  const unsealed=await preSealReference();
   await until('seal',()=>!!(game.state.milestoneFlags&2),SPOTS[3]);
   await until('labyrinth',()=>!!(game.state.milestoneFlags&256),SPOTS[5]);
-  prepare();game.startBoss();checkpoints.push({floor,accountId:account,masterSeed:game.save.profile.masterSeed,definition:structuredClone(game.ecosystem.monsters[7]),party:structuredClone(game.combat.party),profile:structuredClone(game.save.profile),weapon:structuredClone(game.save.inventory.playerEquippedWeapon),wallet:structuredClone(game.save.inventory.playerWallet),sourceBattles:battles.length});
+  prepare();game.startBoss();checkpoints.push({floor,accountId:account,masterSeed:game.save.profile.masterSeed,definition:structuredClone(game.ecosystem.monsters[7]),party:structuredClone(game.combat.party),unsealedParty:unsealed.party,unsealed,profile:structuredClone(game.save.profile),weapon:structuredClone(game.save.inventory.playerEquippedWeapon),wallet:structuredClone(game.save.inventory.playerWallet),sourceBattles:battles.length});
   await fight();if(!game.atTown)game.returnToTown();
   let bossAttempts=1;while(game.state.bossRoomState!==2){if(++bossAttempts>60)throw new Error(`Boss progression stalled at ${floor}`);await explore(SPOTS[1]);prepare();game.startBoss();await fight();if(!game.atTown)game.returnToTown();}
   // Reload through the real save contract at Tier boundaries; no direct flag/stat changes.
@@ -92,6 +107,6 @@ try{
  }
  if(end===100){if(game.save.profile.highestFloorReached!==100||game.save.profile.playerLevel>1000)throw new Error('Final floor bounds violated');let blocked=false;try{game.moveFloor(101);}catch{blocked=true;}if(!blocked)throw new Error('Floor 101 unexpectedly available');blocked=false;try{game.startBoss();}catch{blocked=true;}if(!blocked)throw new Error('Defeated floor boss can be challenged again');ending=new HybridCardinalTextProvider().generateGazette('SURFACE',game.textContext());}
 }catch(error){failure=String(error);console.error(failure);}
-const report={date:new Date().toISOString(),masterDataDigest:MASTER_PROVENANCE.masterDataDigest,skillCatalogVersion:Skills.version,skillMasteryRulesetVersion:Mastery.version,profile:'NORMAL_GAME_RUNTIME_APIS_EARNED_ASSETS_AND_MASTERY_NO_INJECTED_VICTORIES',account,seed:game.save.profile.masterSeed,requestedFloors:end,completedFloors:rows.length,trips,nodes,battles:battles.length,wins:totalWins,defeats:totalDefeats,escapes:totalEscapes,actions,finalLevel:game.save.profile.playerLevel,lateWins:game.save.profile.flawlessLateWins??0,ending,authorityEligibility:AuthorityTrialManager.eligibility(game.save,'EMPTY').gates,failure,passed:!failure&&rows.length===end,rows,purchases,oreConversions,replays,battleLog:battles};
-await writeFile(`docs/verification/reachable-growth-${account}.json`,JSON.stringify(report,null,2)+'\n');await writeFile(`docs/verification/reachable-party-checkpoints-${account}.json`,JSON.stringify({masterDataDigest:MASTER_PROVENANCE.masterDataDigest,profile:report.profile,account,checkpoints},null,2)+'\n');
+const report={date:new Date().toISOString(),masterDataDigest:MASTER_PROVENANCE.masterDataDigest,skillCatalogVersion:Skills.version,skillMasteryRulesetVersion:Mastery.version,profile:'NORMAL_GAME_RUNTIME_MAIN_AND_REAL_PRE_SEAL_BRANCHES',account,seed:game.save.profile.masterSeed,separatePreSealParties:true,requestedFloors:end,completedFloors:rows.length,trips,nodes,battles:battles.length,wins:totalWins,defeats:totalDefeats,escapes:totalEscapes,actions,mainBattles:battles.filter(b=>b.branch==='MAIN').length,preSealBranchBattles:battles.filter(b=>b.branch==='PRE_SEAL_REFERENCE').length,finalLevel:game.save.profile.playerLevel,lateWins:game.save.profile.flawlessLateWins??0,ending,authorityEligibility:AuthorityTrialManager.eligibility(game.save,'EMPTY').gates,failure,passed:!failure&&rows.length===end,rows,purchases,oreConversions,replays,battleLog:battles};
+await writeFile(`docs/verification/reachable-growth-${account}${suffix}.json`,JSON.stringify(report,null,2)+'\n');if(writeCheckpoints)await writeFile(`docs/verification/reachable-party-checkpoints-${account}${suffix}.json`,JSON.stringify({masterDataDigest:MASTER_PROVENANCE.masterDataDigest,profile:report.profile,separatePreSealParties:true,account,checkpoints},null,2)+'\n');
 console.log(JSON.stringify({passed:report.passed,floors:rows.length,battles:battles.length,wins:totalWins,defeats:totalDefeats,escapes:totalEscapes,finalLevel:report.finalLevel,failure}));if(!report.passed)process.exitCode=1;

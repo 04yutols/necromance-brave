@@ -1,3 +1,4 @@
+import { callCardinalTool } from '../index.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -36,7 +37,7 @@ test('trap resources and baked chest context include the canonical mimic and cur
   const context = readCardinalResource('cardinal://floor/100/context-snapshot') as { trap: { dc: number } };
   assert.equal(context.trap.dc, 2010);
   const baked = CardinalMcpToolkit.bakeFloorPackage(1, TIER1_STORIES[0], 42);
-  assert.equal(baked.trapRulesetVersion, '1.0.0'); assert.equal(baked.schemaVersion, '2.12.0'); assert.equal(baked.economyRulesetVersion, '1.0.0'); assert.equal(baked.facilities.meals.MID.cost.meat, 2);
+  assert.equal(baked.trapRulesetVersion, '1.0.0'); assert.equal(baked.schemaVersion, '2.13.0'); assert.equal(baked.economyRulesetVersion, '1.0.0'); assert.equal(baked.facilities.meals.MID.cost.meat, 2);
   assert.deepEqual(baked.trap.mimic, CardinalTrapRules.generateMimic(1, 42));
   assert.equal(baked.trap.context.effect, 'POISON');
 });
@@ -82,4 +83,19 @@ test('narrative validators reject malformed bundles and baking never accepts inv
 });
 test('special encounter audits are exposed through the existing tool without applying floor-boss target bands',async()=>{
  const {callCardinalTool}=await import('../index.js');for(const rule of['RULE_A_SEAL_CORE','RULE_B_PART_BREAK','RULE_C_VIP_RESCUE','RULE_D_TREASURE_HUNT','RULE_E_MIRROR_DUEL']){const result=await callCardinalTool('cardinal_audit_combat_simulation',{floor:10,encounterRule:rule,trials:20,masterSeed:42})as{passed:boolean;mode:string;errors:number};assert.equal(result.mode,'SPECIAL_ENCOUNTER');assert.equal(result.errors,0);assert.equal(result.passed,true);}await assert.rejects(callCardinalTool('cardinal_audit_combat_simulation',{floor:10,encounterRule:'UNKNOWN'}));
+});
+test('modern party snapshots audit current skills and reject future floor growth or ambiguous special modes',async()=>{
+ const {createGameSave}=await import('@necromance/core-runtime'),save=createGameSave(99002),party=[save.inventory.player,...save.inventory.allies.map(a=>a.actor)],before=structuredClone(party);
+ const result:any=await callCardinalTool('cardinal_audit_combat_simulation',{floor:1,trials:20,masterSeed:42,partyDefinition:party});assert.equal(result.mode,'MODERN_PARTY_SNAPSHOT');assert.equal(result.partySource,'CALLER_SUPPLIED_SNAPSHOT');assert.equal(result.reachableRulesetVersion,'1.0.0');assert.equal(result.errors,0);assert.deepEqual(party,before);
+ const invalid=structuredClone(party);invalid[0].level=1000;await assert.rejects(()=>callCardinalTool('cardinal_audit_combat_simulation',{floor:1,trials:1,partyDefinition:invalid}));await assert.rejects(()=>callCardinalTool('cardinal_audit_combat_simulation',{floor:1,trials:1,partyDefinition:party,encounterRule:'RULE_D_TREASURE_HUNT'}));
+});
+
+test('modern audits enforce the separate pre-seal XP cap and keep one-shot diagnostics separate from acceptance',async()=>{
+ const {createGameSave}=await import('@necromance/core-runtime'),{CardinalFloorScaler}=await import('@necromance/cardinal-engine'),save=createGameSave(99005),party=[save.inventory.player,...save.inventory.allies.map(a=>a.actor)];
+ const result:any=await callCardinalTool('cardinal_audit_combat_simulation',{floor:1,trials:2,partyDefinition:party,unsealedPartyDefinition:party});
+ assert.equal(result.partySource,'SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS');assert.equal(result.oneShotPolicy,'DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED');
+ const invalid=structuredClone(party);invalid[0].level=CardinalFloorScaler.computeFloorSnapshot(1).levelCapInitial+1;
+ await assert.rejects(()=>callCardinalTool('cardinal_audit_combat_simulation',{floor:1,trials:1,partyDefinition:party,unsealedPartyDefinition:invalid}));
+ await assert.rejects(()=>callCardinalTool('cardinal_audit_combat_simulation',{floor:1,trials:1,unsealedPartyDefinition:party}));
+ await assert.rejects(()=>callCardinalTool('cardinal_audit_combat_simulation',{floor:1,trials:1,counterPolicy:'COUNTERS'}));
 });

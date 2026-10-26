@@ -34,13 +34,14 @@ const telemetrySynthesisSourceSha256 = digest(await readFile(new URL('packages/c
 const equipmentSourceSha256 = digest(await readFile(new URL('packages/cardinal-engine/src/economy/CardinalEquipmentRules.ts', root)));
 const swordSkillSourceSha256 = digest(await readFile(new URL('packages/cardinal-engine/src/skills/CardinalSwordSkillRules.ts', root)));
 const skillMasterySourceSha256=digest(await readFile(new URL('packages/cardinal-engine/src/skills/CardinalSkillMasteryRules.ts',root)));
+const reachableCombatSourceSha256=digest(await readFile(new URL('packages/cardinal-engine/src/ecosystem/CardinalReachableCombatRules.ts',root)));
 const milestoneSourceSha256=digest(await readFile(new URL('packages/cardinal-engine/src/quests/CardinalQuestAndTrialGenerator.ts',root)));
 const dungeonSourceSha256=digest(await readFile(new URL('packages/cardinal-engine/src/dungeon/CardinalDungeonDAGGenerator.ts',root)));
 const encounterSourceSha256=digest(await readFile(new URL('packages/cardinal-engine/src/dungeon/CardinalEncounterRules.ts',root)));
 const provenance = {
   source: 'docs/specs/', files,
-  scalerSourceSha256, soulRulesSourceSha256, progressionSourceSha256, trapSourceSha256, economySourceSha256, bossSourceSha256, balanceSourceSha256, authoritySourceSha256, authoritySynthesisSourceSha256, telemetrySourceSha256, telemetrySynthesisSourceSha256, equipmentSourceSha256, swordSkillSourceSha256, skillMasterySourceSha256, milestoneSourceSha256, dungeonSourceSha256, encounterSourceSha256,
-  masterDataDigest: digest(JSON.stringify({ files, scalerSourceSha256, soulRulesSourceSha256, progressionSourceSha256, trapSourceSha256, economySourceSha256, bossSourceSha256, balanceSourceSha256, authoritySourceSha256, authoritySynthesisSourceSha256, telemetrySourceSha256, telemetrySynthesisSourceSha256, equipmentSourceSha256, swordSkillSourceSha256, skillMasterySourceSha256, milestoneSourceSha256, dungeonSourceSha256, encounterSourceSha256 }))
+  scalerSourceSha256, soulRulesSourceSha256, progressionSourceSha256, trapSourceSha256, economySourceSha256, bossSourceSha256, balanceSourceSha256, authoritySourceSha256, authoritySynthesisSourceSha256, telemetrySourceSha256, telemetrySynthesisSourceSha256, equipmentSourceSha256, swordSkillSourceSha256, skillMasterySourceSha256, reachableCombatSourceSha256, milestoneSourceSha256, dungeonSourceSha256, encounterSourceSha256,
+  masterDataDigest: digest(JSON.stringify({ files, scalerSourceSha256, soulRulesSourceSha256, progressionSourceSha256, trapSourceSha256, economySourceSha256, bossSourceSha256, balanceSourceSha256, authoritySourceSha256, authoritySynthesisSourceSha256, telemetrySourceSha256, telemetrySynthesisSourceSha256, equipmentSourceSha256, swordSkillSourceSha256, skillMasterySourceSha256, reachableCombatSourceSha256, milestoneSourceSha256, dungeonSourceSha256, encounterSourceSha256 }))
 };
 const content = JSON.stringify(provenance, null, 2) + '\n';
 if (check) {

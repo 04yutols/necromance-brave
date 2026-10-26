@@ -1,3 +1,4 @@
+import { CardinalReachableCombatRules } from '../ecosystem/CardinalReachableCombatRules.js';
 import { CardinalSkillMasteryRules } from '../skills/CardinalSkillMasteryRules.js';
 import { CardinalEncounterRules } from '../dungeon/CardinalEncounterRules.js';
 import { CardinalDungeonDAGGenerator } from '../dungeon/CardinalDungeonDAGGenerator.js';
@@ -53,7 +54,7 @@ export function validateCardinalMasters(master = tier1) {
   try { CardinalProgressionRules.validate(); } catch (error) { drift.push({ floor: 0, field: 'progressionRules', originalMaster: String(error), scaler: 'valid progression configuration' }); }
   try { CardinalTrapRules.validate(); } catch (error) { drift.push({ floor: 0, field: 'trapRules', originalMaster: String(error), scaler: 'valid trap configuration' }); }
   try { CardinalEconomyRules.validate(); } catch (error) { drift.push({ floor: 0, field: 'economyRules', originalMaster: String(error), scaler: 'valid economy configuration' }); }
-  try { CardinalBossRules.validate(); } catch (error) { drift.push({ floor: 0, field: 'bossRules', originalMaster: String(error), scaler: 'valid boss opcodes' }); }
+  try { CardinalBossRules.validate();CardinalReachableCombatRules.validate(); } catch (error) { drift.push({ floor: 0, field: 'bossRules', originalMaster: String(error), scaler: 'valid boss opcodes' }); }
   try { CardinalAuthorityRules.validate(); } catch (error) { drift.push({ floor: 0, field: 'authorityRules', originalMaster: String(error), scaler: 'valid authority rules' }); }
   try { CardinalTelemetryRules.validate(); } catch (error) { drift.push({ floor: 0, field: 'telemetryRules', originalMaster: String(error), scaler: 'valid telemetry rules' }); }
   try { CardinalEquipmentRules.validate(); } catch(error) { drift.push({floor:0,field:'equipmentRules',originalMaster:String(error),scaler:'valid equipment rules'}); }

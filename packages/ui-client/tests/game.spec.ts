@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { createGameSave, GameRuntime, CombatSession, createActor } from '@necromance/core-runtime';
-import { CardinalEncounterRules, CardinalMonsterAndSoulGenerator, CardinalTownEconomyGenerator, CardinalUniqueSkillSynthesizer, CardinalDungeonDAGGenerator, CardinalProgressionRules, CardinalEconomyRules, CardinalTelemetrySynthesizer, SeededPRNG } from '@necromance/cardinal-engine';
+import { CardinalReachableCombatRules, CardinalEncounterRules, CardinalMonsterAndSoulGenerator, CardinalTownEconomyGenerator, CardinalUniqueSkillSynthesizer, CardinalDungeonDAGGenerator, CardinalProgressionRules, CardinalEconomyRules, CardinalTelemetrySynthesizer, SeededPRNG } from '@necromance/cardinal-engine';
 
 async function finishCombat(page: Page) {
   for (let turn = 0; turn < 100; turn++) {
@@ -340,4 +340,22 @@ test('the skill book lists twelve branches per weapon with unlock and per-skill 
  const save=createGameSave(84084);save.inventory.player.skillMastery={SK_SW1_07:150};save.profile.proficiencyMap.SWORD_1H=100;await installEconomySave(page,save);await page.getByRole('button',{name:'剣技手帳',exact:true}).click();
  await expect(page.locator('[data-skill-book]')).toHaveCount(12);await expect(page.locator('[data-skill-book="SK_SW1_07"]')).toContainText('技熟練 150.0 / 200.0');await expect(page.locator('[data-skill-book="SK_SW1_12"]')).toContainText('未習得 / 武器熟練850');
  await page.locator('#skillbook-weapon').selectOption('DAGGER');await expect(page.locator('[data-skill-book]')).toHaveCount(12);await page.reload();await page.getByRole('button',{name:'剣技手帳',exact:true}).click();await expect(page.locator('[data-skill-book="SK_SW1_07"]')).toContainText('技熟練 150.0');
+});
+
+test('modern opening resistance and its chain counter remain visible after restoring a battle',async({page})=>{
+ const game=new GameRuntime(createGameSave(99006));
+ game.combat=new CombatSession(game.party,CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1,42).monsters[7],2,new SeededPRNG(42));
+ game.save.run.activeSpotId='SPOT_06_LABYRINTH';await game.persist();
+ await installEconomySave(page,game.save);
+ await expect(page.getByText('開幕体幹耐性 20c / 3段スイッチで突破',{exact:true})).toBeVisible();
+ await page.reload();
+ await expect(page.getByText('開幕体幹耐性 20c / 3段スイッチで突破',{exact:true})).toBeVisible();
+});
+
+test('authored enemy initiative is announced and player input stays disabled across reload',async({page})=>{
+ const game=new GameRuntime(createGameSave(99009));
+ const definition=CardinalReachableCombatRules.apply(CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1,42).monsters[7],true,{damageBps:10000,waitBps:10000,openingPartyWaitCounts:1});
+ game.combat=new CombatSession(game.party,definition,2,new SeededPRNG(42));game.save.run.activeSpotId='SPOT_06_LABYRINTH';await game.persist();
+ await installEconomySave(page,game.save);await expect(page.getByText('敵の先制態勢',{exact:true})).toBeVisible();await expect(page.locator('[data-value="NORMAL"]')).toBeDisabled();
+ await page.reload();await expect(page.getByText('敵の先制態勢',{exact:true})).toBeVisible();await expect(page.locator('[data-value="NORMAL"]')).toBeDisabled();
 });

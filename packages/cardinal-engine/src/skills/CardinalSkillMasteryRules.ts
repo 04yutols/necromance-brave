@@ -9,7 +9,7 @@ export class CardinalSkillMasteryRules {
  public static cap(floor:number){return CardinalFloorScaler.getSkillMasteryCap(floor);}
  public static validateMap(values:Readonly<Record<string,number>>){
   if(!values||typeof values!=='object'||Array.isArray(values))throw new Error('Invalid skill mastery map');
-  for(const[id,value]of Object.entries(values))if(!CardinalSwordSkillRules.all().some(s=>s.skillId===id)||!Number.isFinite(value)||value<0||value>this.rules.maxCap||Math.abs(Math.round(value*10)-value*10)>1e-7)throw new Error('Invalid skill mastery progress');
+  for(const[id,value]of Object.entries(values))if(!CardinalSwordSkillRules.find(id)||!Number.isFinite(value)||value<0||value>this.rules.maxCap||Math.abs(Math.round(value*10)-value*10)>1e-7)throw new Error('Invalid skill mastery progress');
  }
  public static value(values:Readonly<Record<string,number>>|undefined,id:string){
   const value=values?.[id]??0;if(!Number.isFinite(value)||value<0||value>this.rules.maxCap)throw new Error('Invalid skill mastery value');return value;
@@ -22,7 +22,7 @@ export class CardinalSkillMasteryRules {
   const b=this.bonuses(value);return{...mutation,damageMult:mutation.damageMult*b.damageMultiplier,baseBreak:mutation.baseBreak*b.breakMultiplier,postDelay:Math.max(0,Math.floor(mutation.postDelay*b.postMultiplier))};
  }
  public static gain(floor:number,id:string,current:number){
-  const skill=CardinalSwordSkillRules.all().find(s=>s.skillId===id);if(!skill)throw new Error('Unknown mastery skill');this.value({current},'current');
+  const skill=CardinalSwordSkillRules.find(id);if(!skill)throw new Error('Unknown mastery skill');this.value({current},'current');
   return Math.max(current,Math.min(this.cap(floor),Math.round((current+this.rules.gainPerHitCast[String(skill.tier) as '1'|'2'|'3'])*10)/10));
  }
  public static validate(){

@@ -8,7 +8,7 @@
   ],
   "scripts": {
     "build": "npm run build -w @necromance/cardinal-engine && npm run build -w @necromance/core-runtime && npm run build -w @necromance/sync-server && npm run build -w @necromance/cardinal-mcp && npm run build -w @necromance/ui-client",
-    "test": "npm run test --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present && node --test scripts/__tests__/*.test.mjs",
     "mcp:start": "node packages/cardinal-mcp/dist/index.js",
     "dev:ui": "npm --workspace=@necromance/ui-client run dev",
     "verify": "npm run build && npm test",
@@ -39,7 +39,9 @@
     "sync:server": "node packages/sync-server/dist/cli.js serve",
     "sync:account": "node packages/sync-server/dist/cli.js account",
     "audit:builds": "node scripts/audit-current-builds.mjs",
-    "audit:reachable-growth": "node scripts/audit-reachable-growth.mjs"
+    "audit:reachable-growth": "node scripts/audit-reachable-growth.mjs",
+    "audit:reachable-combat": "node scripts/audit-reachable-combat.mjs",
+    "calibrate:reachable-combat": "node scripts/calibrate-reachable-combat.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

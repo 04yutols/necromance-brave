@@ -1,0 +1,179 @@
+{
+  "date": "2026-10-26T12:56:02.121Z",
+  "baseGitCommit": "91b8ad2",
+  "branch": "codex/reachable-combat-balance",
+  "masterDataDigest": "360f888d429d4cc00495d2095ce75b94bd8b89a40f53d34709a8b9f8c507aa62",
+  "versions": {
+    "skills": "2.0.0",
+    "skillMastery": "1.0.0",
+    "reachableCombat": "1.0.0",
+    "growthWeights": "1.0.0",
+    "bakedSchema": "2.13.0"
+  },
+  "tests": {
+    "command": "npm run verify",
+    "passed": true,
+    "total": 218,
+    "engine": 42,
+    "mcp": 13,
+    "runtime": 127,
+    "syncServer": 7,
+    "ui": 27,
+    "auditWeights": 2,
+    "legacyCombatBattles": 400000
+  },
+  "weightedAudit": {
+    "path": "docs/verification/reachable-combat-weighted.json",
+    "passed": true,
+    "scenarios": 200,
+    "trialsPerPartyScenario": 1000,
+    "battles": 1200000,
+    "accounts": [
+      123,
+      404,
+      2026
+    ],
+    "battleSeeds": [
+      42,
+      2026
+    ],
+    "sourceSha256": "bd4ea44de7739f18ce0e028c1c94d6c3c4e388034601f67394690a3ece3ef553",
+    "sources": [
+      {
+        "account": 123,
+        "path": "docs/verification/reachable-party-checkpoints-123.json",
+        "sha256": "07c15a759f3251c90fc9d4dd67605ca4394190224a1ef05407c12d439cdd9353",
+        "sourceMasterDataDigest": "6273954f9ca2699b1879d37317f4af9d712f464279d3a0af57558f42c8606086"
+      },
+      {
+        "account": 404,
+        "path": "docs/verification/reachable-party-checkpoints-404.json",
+        "sha256": "c33c99fa27c88e7419bd51c1fe16a940878cd952675bcb30cb7a92e669a53aa6",
+        "sourceMasterDataDigest": "6273954f9ca2699b1879d37317f4af9d712f464279d3a0af57558f42c8606086"
+      },
+      {
+        "account": 2026,
+        "path": "docs/verification/reachable-party-checkpoints-2026.json",
+        "sha256": "a94b3afb5511f1ece6cc31c56cb2ea1352ec71570193dbc5a77ad05d7bc5e4f1",
+        "sourceMasterDataDigest": "6273954f9ca2699b1879d37317f4af9d712f464279d3a0af57558f42c8606086"
+      }
+    ],
+    "growthWeightRules": {
+      "version": "1.0.0",
+      "scoreWeightsBps": {
+        "level": 2000,
+        "attack": 2500,
+        "weaponProficiency": 1500,
+        "skillMastery": 2500,
+        "tankVitality": 1500
+      },
+      "cohortWeightsBps": {
+        "LOWER": 2000,
+        "MIDDLE": 6000,
+        "UPPER": 2000
+      },
+      "referenceWeaponPlus": 5
+    },
+    "unsealedWinRateRange": [
+      0.17420000000000002,
+      0.2796
+    ],
+    "sealedWinRateRange": [
+      0.7836000000000001,
+      0.8592
+    ],
+    "errors": 0,
+    "oneShotGroupFlags": 78,
+    "oneShotTrialFlags": 110846,
+    "oneShotAcceptance": "DIAGNOSTIC_ONLY_USER_AUTHORIZED",
+    "individualPartyRatesRetained": true
+  },
+  "growth": {
+    "passed": true,
+    "mainBattles": 12035,
+    "preSealBranchBattles": 3967,
+    "totalBattles": 16002,
+    "defeats": 203,
+    "runs": [
+      {
+        "account": 123,
+        "path": "docs/verification/reachable-growth-123-balanced.json",
+        "completedFloors": 100,
+        "mainBattles": 4381,
+        "preSealBranchBattles": 1348,
+        "battles": 5729,
+        "wins": 5612,
+        "defeats": 117,
+        "finalLevel": 1000,
+        "oreTierConversions": 9,
+        "replays": 10,
+        "authorityGates": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "account": 404,
+        "path": "docs/verification/reachable-growth-404-balanced.json",
+        "completedFloors": 100,
+        "mainBattles": 3699,
+        "preSealBranchBattles": 1296,
+        "battles": 4995,
+        "wins": 4973,
+        "defeats": 22,
+        "finalLevel": 1000,
+        "oreTierConversions": 9,
+        "replays": 10,
+        "authorityGates": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "account": 2026,
+        "path": "docs/verification/reachable-growth-2026-balanced.json",
+        "completedFloors": 100,
+        "mainBattles": 3955,
+        "preSealBranchBattles": 1323,
+        "battles": 5278,
+        "wins": 5214,
+        "defeats": 64,
+        "finalLevel": 1000,
+        "oreTierConversions": 9,
+        "replays": 10,
+        "authorityGates": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  "compatibility": {
+    "frozenLegacyCombat": true,
+    "masteryMigratesAtNextNormalBattle": true,
+    "breakRecoveryCounts": 20,
+    "ordinaryOpeningBreakResistanceCounts": 20,
+    "forcedTripleChainBypassesOpeningOnly": true,
+    "initialWaitSavedWithoutReapplying": true,
+    "noHpRelativeDamageCeiling": true,
+    "livePartyDoesNotRetuneEnemy": true
+  },
+  "remaining": [
+    "VAL-01: More generation seeds, absolute growth cohorts, full weapon/tactics/equipment matrix and route attrition.",
+    "VAL-02: Earn multi-weapon proficiency, thirty flawless late wins and solo authority rewards through gameplay.",
+    "VAL-03 and VAL-04: Complete save-format recovery and event ordering audit.",
+    "OPS-01 through OPS-03: CI, device/offline update coverage and product/distribution decisions."
+  ]
+}

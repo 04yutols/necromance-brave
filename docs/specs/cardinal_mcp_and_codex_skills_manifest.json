@@ -237,7 +237,7 @@
       },
       {
         "name": "cardinal_audit_combat_simulation",
-        "description": "Audits floor bosses in unsealed/sealed modes, or a selected special combat rule. Special mode reports termination and combat diagnostics separately from boss win-rate targets.",
+        "description": "Audits floor bosses in unsealed/sealed modes, or a selected special combat rule. Special mode reports termination and combat diagnostics separately from boss win-rate targets. Optional modern party snapshots audit floor-reachable caps, learned skills and mastery; provenance is supplied by the caller.",
         "inputSchema": {
           "type": "object",
           "required": [
@@ -280,6 +280,29 @@
               "type": "integer",
               "minimum": 0,
               "maximum": 4294967295
+            },
+            "partyDefinition": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object"
+              }
+            },
+            "counterPolicy": {
+              "type": "string",
+              "enum": [
+                "AUTO",
+                "COUNTERS"
+              ]
+            },
+            "unsealedPartyDefinition": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object"
+              }
             }
           }
         }
