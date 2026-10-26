@@ -1,3 +1,4 @@
+import { config } from '../data/masters.js';
 import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 export const SPOTS = ['SPOT_01_TOWN', 'SPOT_02_FIELD', 'SPOT_03_OUTPOST', 'SPOT_04_SUB_DUNGEON', 'SPOT_05_SHRINE', 'SPOT_06_LABYRINTH'] as const;
@@ -8,7 +9,18 @@ export type NodeType = typeof NODE_TYPES[number];
 export const NODE_PROGRESS = [8, 14, 10, 18, 5, 12, 15, 10] as const;
 export interface DungeonNode { id: string; depth: number; lane: number; type: NodeType; progress: number; nextIds: string[]; terminal: boolean }
 export class CardinalDungeonDAGGenerator {
-  public static generate(floor: number, spot: SpotType, masterSeed: number): DungeonNode[][] {
+  private static readonly plans=new Map<string,DungeonNode[][][]>();
+  public static validate(){const r=config.questAndTrialGenerator,seen=new Set<string>();for(const c of r.monolithFallbacks){const spot=SPOTS.indexOf(c.spot as SpotType),id=`${c.spot}/${c.depth}/${c.lane}`;if(spot<1||!Number.isInteger(c.depth)||c.depth<1||c.depth>=SPOT_DEPTHS[spot]||!Number.isInteger(c.lane)||c.lane<0||c.lane>2||seen.has(id))throw new Error('Invalid monolith fallback');seen.add(id);}if(seen.size<(r.standardMilestones[6].requiredMonoliths??2))throw new Error('Insufficient guaranteed monolith locations');}
+  public static generate(floor:number,spot:SpotType,masterSeed:number):DungeonNode[][]{
+    CardinalFloorScaler.assertFloor(floor);if(!SPOTS.includes(spot))throw new Error('Unknown spot');this.validate();
+    const r=config.questAndTrialGenerator,key=`${floor}/${masterSeed}/${JSON.stringify(r.monolithFallbacks)}/${r.standardMilestones[6].requiredMonoliths}`;let graphs=this.plans.get(key);
+    if(!graphs){graphs=SPOTS.map(s=>this.legacyGenerate(floor,s,masterSeed));let count=graphs.flat(2).filter(n=>n.type==='NODE_08_MONOLITH').length;
+      for(const c of r.monolithFallbacks){if(count>=(r.standardMilestones[6].requiredMonoliths??2))break;const node=graphs[SPOTS.indexOf(c.spot as SpotType)][c.depth-1][c.lane];if(node.type!=='NODE_08_MONOLITH'){node.type='NODE_08_MONOLITH';node.progress=NODE_PROGRESS[7];count++;}}
+      if(this.plans.size>=128)this.plans.delete(this.plans.keys().next().value!);this.plans.set(key,graphs);
+    }return structuredClone(graphs[SPOTS.indexOf(spot)]);
+  }
+  public static matches(node:DungeonNode,floor:number,spot:SpotType,masterSeed:number){const equal=(rows:DungeonNode[][])=>{const c=rows[node.depth-1]?.find(n=>n.id===node.id);return!!c&&c.depth===node.depth&&c.lane===node.lane&&c.type===node.type&&c.progress===node.progress&&c.terminal===node.terminal&&c.nextIds.join(',')===node.nextIds.join(',');};return equal(this.generate(floor,spot,masterSeed))||equal(this.legacyGenerate(floor,spot,masterSeed));}
+  public static legacyGenerate(floor: number, spot: SpotType, masterSeed: number): DungeonNode[][] {
     CardinalFloorScaler.assertFloor(floor);
     const spotIdx = SPOTS.indexOf(spot);
     if (spotIdx < 0) throw new Error('Unknown spot');

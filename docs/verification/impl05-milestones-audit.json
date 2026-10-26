@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-26",
+  "masterDataDigest": "ea9b5555f27d17a430d354b494c20a6b017cc2848e5feeb9ce5f3d7477c38504",
+  "trials": 1000,
+  "replays": 100,
+  "generationChecks": {
+    "floors": 100,
+    "masterSeed": 42,
+    "generationRepairs": [
+      {
+        "floor": 35,
+        "old": 1,
+        "current": 2
+      },
+      {
+        "floor": 66,
+        "old": 0,
+        "current": 2
+      }
+    ]
+  },
+  "observedMilestones": [
+    0,
+    1
+  ],
+  "profile": "FIVE_ROUTE_CONTEXTS_MODERN_AI_EXPECTED_PARTY",
+  "acceptance": "CTB_AND_SETTLEMENT_REPLAY_AND_NO_DUPLICATE_REWARD_NOT_FULL_FLOOR_PROGRESSION",
+  "errors": [],
+  "passed": true
+}

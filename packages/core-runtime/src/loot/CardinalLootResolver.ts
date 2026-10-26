@@ -1,12 +1,11 @@
-import { CardinalFloorScaler, CardinalUniqueGenerator, EnemyRank, SeededPRNG, WeaponItem } from '@necromance/cardinal-engine';
+import { config, CardinalFloorScaler, CardinalUniqueGenerator, EnemyRank, SeededPRNG, WeaponItem } from '@necromance/cardinal-engine';
 import { FloorProgress } from '../store/GameSaveStore.js';
 export class DropRateManager {
   public static onMilestoneCleared(state: FloorProgress, index: number): boolean {
     if (!Number.isInteger(index) || index < 0 || index > 9) throw new RangeError('Invalid milestone');
     if (state.milestoneFlags & (1 << index)) return false;
     state.milestoneFlags |= 1 << index;
-    const count = (state.milestoneFlags & 0x1ff).toString(2).replace(/0/g, '').length;
-    state.cachedBaseUniqueRate = state.milestoneFlags & 1 ? count * 1000 + (state.milestoneFlags === 0x3ff ? 1000 : 0) : 0;
+    state.cachedBaseUniqueRate=state.milestoneFlags&1?config.questAndTrialGenerator.standardMilestones.reduce((n,m,i)=>n+((state.milestoneFlags&(1<<i))?m.uniqueRateAddPphm:0),0):0;
     state.isPityActive = state.milestoneFlags === 0x3ff; return true;
   }
 }

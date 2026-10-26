@@ -1,5 +1,187 @@
 {
-  "schemaVersion": "2.9.0",
+  "schemaVersion": "2.10.0",
+  "milestoneRulesetVersion": "1.0.0",
+  "milestoneRules": {
+    "standardMilestones": [
+      {
+        "id": "M01_KEY_OUTPOST",
+        "spot": "SPOT_03_OUTPOST",
+        "colRewardMult": 3,
+        "uniqueRateAddPphm": 1000,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 0
+        },
+        "requiredDepth": 5
+      },
+      {
+        "id": "M02_SUB_BOSS",
+        "spot": "SPOT_04_SUB_DUNGEON",
+        "colRewardMult": 6,
+        "uniqueRateAddPphm": 1000,
+        "sealsBossGimmick": true,
+        "unlocksMaxFloorLevelCap": true,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 2,
+          "soulDust": 0,
+          "cleanse": 0
+        },
+        "requiredDepth": 10
+      },
+      {
+        "id": "M03_SHRINE_TRIAL",
+        "spot": "SPOT_05_SHRINE",
+        "colRewardMult": 3.5,
+        "uniqueRateAddPphm": 1000,
+        "trialCycle": [
+          "PARRY_COUNT",
+          "SWITCH_COUNT",
+          "WEAK_BREAK_COUNT"
+        ],
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 50,
+          "cleanse": 0
+        }
+      },
+      {
+        "id": "M04_BOUNTY_ELITE_A",
+        "spot": "SPOT_02_FIELD",
+        "colRewardMult": 4,
+        "uniqueRateAddPphm": 1000,
+        "requiredKills": 3,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 3,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 0
+        }
+      },
+      {
+        "id": "M05_BOUNTY_ELITE_B",
+        "spot": "SPOT_06_LABYRINTH",
+        "colRewardMult": 4.5,
+        "uniqueRateAddPphm": 1000,
+        "requiredKills": 3,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 4,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 0
+        }
+      },
+      {
+        "id": "M06_VIP_RESCUE",
+        "spot": "ANY_DUNGEON",
+        "colRewardMult": 4,
+        "uniqueRateAddPphm": 1000,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 2
+        }
+      },
+      {
+        "id": "M07_RELIC_LORE",
+        "spot": "ANY_DUNGEON",
+        "colRewardMult": 3,
+        "uniqueRateAddPphm": 1000,
+        "requiredMonoliths": 2,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 40,
+          "cleanse": 0
+        }
+      },
+      {
+        "id": "M08_LABY_MAP_50",
+        "spot": "SPOT_06_LABYRINTH",
+        "colRewardMult": 0,
+        "uniqueRateAddPphm": 1000,
+        "unlocksMidpointCampfire": true,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 0
+        },
+        "requiredDepth": 8
+      },
+      {
+        "id": "M09_LABY_MAP_80",
+        "spot": "SPOT_06_LABYRINTH",
+        "colRewardMult": 0,
+        "uniqueRateAddPphm": 1000,
+        "unlocksBossDoorShortcut": true,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 0
+        },
+        "requiredDepth": 15
+      },
+      {
+        "id": "M10_FLOOR_100",
+        "spot": "ALL_SPOTS",
+        "colRewardMult": 8,
+        "uniqueRateAddPphm": 1000,
+        "unlocksPityCounter": true,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 3,
+          "soulDust": 0,
+          "cleanse": 0
+        }
+      }
+    ],
+    "executionVersion": "1.0.0",
+    "trialRequirements": {
+      "PARRY_COUNT": {
+        "base": 3,
+        "floorDivisor": 10,
+        "cap": 15
+      },
+      "SWITCH_COUNT": {
+        "base": 4,
+        "floorDivisor": 10,
+        "cap": 15
+      },
+      "WEAK_BREAK_COUNT": {
+        "base": 2,
+        "floorDivisor": 12,
+        "cap": 10
+      }
+    },
+    "monolithFallbacks": [
+      {
+        "spot": "SPOT_02_FIELD",
+        "depth": 2,
+        "lane": 0
+      },
+      {
+        "spot": "SPOT_03_OUTPOST",
+        "depth": 2,
+        "lane": 1
+      }
+    ]
+  },
   "swordSkillRulesetVersion": "1.0.0",
   "swordSkills": [
     {
@@ -1877,7 +2059,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "a4e5ccba9faf3ca125f9c051ae2e24f5a051f64586c1d1ea7b0eda1a17e91ba7",
+  "masterDataDigest": "ea9b5555f27d17a430d354b494c20a6b017cc2848e5feeb9ce5f3d7477c38504",
   "floor": 8,
   "masterSeed": 42,
   "ecosystem": {
@@ -2840,6 +3022,14 @@
       "spot": "SPOT_03_OUTPOST",
       "name": "第8層 前線基地「聖堂前線：銀鐘の宿場」の確保",
       "rewardCol": 1158,
+      "rewards": {
+        "col": 1158,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 0,
+        "soulDust": 0,
+        "cleanse": 0
+      },
       "uniqueRateAddPphm": 1000,
       "condition": {
         "kind": "OUTPOST_DEFENSE",
@@ -2856,11 +3046,20 @@
       "spot": "SPOT_04_SUB_DUNGEON",
       "name": "第8層 「異端審問の地下牢獄」の封印核",
       "rewardCol": 2316,
+      "rewards": {
+        "col": 2316,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 2,
+        "soulDust": 0,
+        "cleanse": 0
+      },
       "uniqueRateAddPphm": 1000,
       "condition": {
         "kind": "KILL",
         "targetId": "ENEMY_F008_6",
-        "required": 1
+        "required": 1,
+        "depthRequired": 10
       },
       "unlocks": [
         "BOSS_GIMMICK_SEALED",
@@ -2873,10 +3072,18 @@
       "spot": "SPOT_05_SHRINE",
       "name": "第8層 「閃光の石碑祠」の武技試練",
       "rewardCol": 1351,
+      "rewards": {
+        "col": 1351,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 0,
+        "soulDust": 50,
+        "cleanse": 0
+      },
       "uniqueRateAddPphm": 1000,
       "condition": {
         "kind": "SWITCH_COUNT",
-        "required": 3
+        "required": 4
       },
       "unlocks": []
     },
@@ -2886,6 +3093,14 @@
       "spot": "SPOT_02_FIELD",
       "name": "第8層 紫電の亜竜・結晶竜の討伐",
       "rewardCol": 1544,
+      "rewards": {
+        "col": 1544,
+        "lowOre": 0,
+        "midOre": 3,
+        "highOre": 0,
+        "soulDust": 0,
+        "cleanse": 0
+      },
       "uniqueRateAddPphm": 1000,
       "condition": {
         "kind": "KILL",
@@ -2900,6 +3115,14 @@
       "spot": "SPOT_06_LABYRINTH",
       "name": "第8層 剛殻の魔導巨兵の討伐",
       "rewardCol": 1737,
+      "rewards": {
+        "col": 1737,
+        "lowOre": 0,
+        "midOre": 4,
+        "highOre": 0,
+        "soulDust": 0,
+        "cleanse": 0
+      },
       "uniqueRateAddPphm": 1000,
       "condition": {
         "kind": "KILL",
@@ -2914,6 +3137,14 @@
       "spot": "ANY_DUNGEON",
       "name": "第8層 先行調査隊の救援",
       "rewardCol": 1544,
+      "rewards": {
+        "col": 1544,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 0,
+        "soulDust": 0,
+        "cleanse": 2
+      },
       "uniqueRateAddPphm": 1000,
       "condition": {
         "kind": "VIP_SURVIVED",
@@ -2927,6 +3158,14 @@
       "spot": "ANY_DUNGEON",
       "name": "第8層 古代石碑の解読",
       "rewardCol": 1158,
+      "rewards": {
+        "col": 1158,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 0,
+        "soulDust": 40,
+        "cleanse": 0
+      },
       "uniqueRateAddPphm": 1000,
       "condition": {
         "kind": "MONOLITH",
@@ -2940,10 +3179,19 @@
       "spot": "SPOT_06_LABYRINTH",
       "name": "第8層 迷宮中間篝火の確保",
       "rewardCol": 0,
+      "rewards": {
+        "col": 0,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 0,
+        "soulDust": 0,
+        "cleanse": 0
+      },
       "uniqueRateAddPphm": 1000,
       "condition": {
         "kind": "LABYRINTH_MAP",
-        "required": 50
+        "required": 50,
+        "depthRequired": 8
       },
       "unlocks": [
         "MIDPOINT_CAMP",
@@ -2956,10 +3204,19 @@
       "spot": "SPOT_06_LABYRINTH",
       "name": "第8層 階層主の大扉の発見",
       "rewardCol": 0,
+      "rewards": {
+        "col": 0,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 0,
+        "soulDust": 0,
+        "cleanse": 0
+      },
       "uniqueRateAddPphm": 1000,
       "condition": {
         "kind": "LABYRINTH_MAP_AND_DEPTH_15",
-        "required": 80
+        "required": 80,
+        "depthRequired": 15
       },
       "unlocks": [
         "BOSS_DOOR"
@@ -2971,6 +3228,14 @@
       "spot": "ALL_SPOTS",
       "name": "第8層 階層全域の完全踏破",
       "rewardCol": 3088,
+      "rewards": {
+        "col": 3088,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 3,
+        "soulDust": 0,
+        "cleanse": 0
+      },
       "uniqueRateAddPphm": 1000,
       "condition": {
         "kind": "FLOOR_MAP",

@@ -18,10 +18,10 @@ for (let floor = 1; floor <= 100; floor++) {
   const enemies = G.generateFloorEcosystem(floor, 42).monsters;
   const before = victories;
   while (save.inventory.player.level < R.levelCap(floor, false)) pay(enemies[0]);
-  game.progression.clearMilestone(1); pay(enemies[6]);
+  game.state.counters[`KILL_${enemies[6].id}`]=1;game.progression.clearMilestone(1); pay(enemies[6]);
   while (save.inventory.player.level < R.levelCap(floor, true)) pay(enemies[0]);
   pay(enemies[7]);
-  save.inventory.playerWallet.col += save.run.collectedCol; save.run.collectedCol = 0;
+  save.inventory.playerWallet.col += save.run.collectedCol; save.run.collectedCol = 0;for(const key of['lowOre','midOre','highOre']){save.inventory.playerWallet[key]+=save.run.collectedOres[key];save.run.collectedOres[key]=0;}
   const stock = Town.generateTownMarketAndRecipes(floor, 0, 42).stock;
   const purchases = floor === 76 ? ['SWORD_1H', 'RAPIER', 'DAGGER'].map(type => stock.find(w => w.rarity === 'COMMON' && w.weaponType === type)) : [stock.find(w => w.rarity === 'COMMON')];
   for (const weapon of purchases) { game.purchase(weapon); }

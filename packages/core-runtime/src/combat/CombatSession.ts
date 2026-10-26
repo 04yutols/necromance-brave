@@ -25,6 +25,7 @@ export class CombatSession {
   public readonly status: StatusAilmentManager;
   public actions = 0;
   public breaks = 0;
+  public playerWeakBreaks=0;
   public firstBreakTurn = 0;
   public parries = 0;
   public oneShotRiskDetected = false;
@@ -35,7 +36,7 @@ export class CombatSession {
   public validateTelemetry() {
     if(this.telemetry.rulesetVersion!==TelemetryRules.version)throw new Error('Unsupported combat telemetry rules');
     for(const [key,value] of Object.entries(this.telemetry.counts)){TelemetryRules.assertTrigger(key);if(!Number.isSafeInteger(value)||value<0)throw new Error('Invalid combat telemetry count');}
-    for(const value of [this.telemetry.parries,this.telemetry.tripleChains,this.telemetryContext.rank5SoulCount??0])if(!Number.isSafeInteger(value)||value<0)throw new Error('Invalid combat telemetry context');
+    for(const value of [this.playerWeakBreaks,this.telemetry.parries,this.telemetry.tripleChains,this.telemetryContext.rank5SoulCount??0])if(!Number.isSafeInteger(value)||value<0)throw new Error('Invalid combat telemetry context');
   }
   public telemetryTotals() {
     this.validateTelemetry();
@@ -57,7 +58,7 @@ export class CombatSession {
   private previousTiers: Record<string, number> = {};
   public snapshot() {
     this.validateTelemetry();
-    return { mirrorMode:this.mirrorMode,mirrorIntent:this.mirrorIntent,skillRulesetVersion: SwordRules.version as string|undefined, legacySkills: this.legacySkills, telemetry: this.telemetry, telemetryContext: this.telemetryContext, bossRulesetVersion: CardinalBossRules.version as string | undefined, party: this.party, enemy: this.enemy, count: this.timeline.count, actions: this.actions, breaks: this.breaks, firstBreakTurn: this.firstBreakTurn, parries: this.parries, switchCount: this.switchCount, log: this.log, slots: this.formation.slots, stance: this.formation.stance, chain: this.formation.chain, chainRemaining: this.formation.chainRemaining, switchCooldown: this.formation.switchCooldown, rearTicks: this.rearTicks, auraTicks: this.auraTicks, randomState: this.rng.getState(), previousTiers: this.previousTiers, oneShotRiskDetected: this.oneShotRiskDetected, ruleState: this.rules?.state, targetId: this.targetId };
+    return { playerWeakBreaks:this.playerWeakBreaks,mirrorMode:this.mirrorMode,mirrorIntent:this.mirrorIntent,skillRulesetVersion: SwordRules.version as string|undefined, legacySkills: this.legacySkills, telemetry: this.telemetry, telemetryContext: this.telemetryContext, bossRulesetVersion: CardinalBossRules.version as string | undefined, party: this.party, enemy: this.enemy, count: this.timeline.count, actions: this.actions, breaks: this.breaks, firstBreakTurn: this.firstBreakTurn, parries: this.parries, switchCount: this.switchCount, log: this.log, slots: this.formation.slots, stance: this.formation.stance, chain: this.formation.chain, chainRemaining: this.formation.chainRemaining, switchCooldown: this.formation.switchCooldown, rearTicks: this.rearTicks, auraTicks: this.auraTicks, randomState: this.rng.getState(), previousTiers: this.previousTiers, oneShotRiskDetected: this.oneShotRiskDetected, ruleState: this.rules?.state, targetId: this.targetId };
   }
   public static restore(snapshot: ReturnType<CombatSession['snapshot']>, events = new GlobalEventBus()): CombatSession {
     snapshot = structuredClone(snapshot);
@@ -68,6 +69,7 @@ export class CombatSession {
     const session = new CombatSession(snapshot.party, snapshot.enemy.definition, 0, new SeededPRNG(snapshot.randomState), events, undefined, snapshot.telemetryContext, true);
     if (snapshot.telemetry) session.telemetry = structuredClone(snapshot.telemetry);
     session.validateTelemetry();
+    session.playerWeakBreaks=snapshot.playerWeakBreaks??0;if(!Number.isSafeInteger(session.playerWeakBreaks)||session.playerWeakBreaks<0)throw new Error('Invalid player weak BREAK counter');
     session.mirrorMode=snapshot.mirrorMode??false;session.mirrorIntent=snapshot.mirrorIntent;
     session.legacySkills = snapshot.legacySkills ?? snapshot.skillRulesetVersion === undefined;
     Object.assign(session.enemy, snapshot.enemy);
@@ -342,7 +344,7 @@ export class CombatSession {
     actor.hate += damage * 0.1 * (stance === 'HATE_DIVERT' && (actor.role === 'PLAYER' || actor.role === 'DPS') ? 0.75 : 1);
     const weakCount = Number(e.definition.weakPhysical.includes(actor.physicalAttr)) + Number(actor.element === e.definition.weakElement);
     const breakAttr = weakCount === 2 ? 2 : weakCount === 1 ? 1.4 : e.definition.resistPhysical.includes(actor.physicalAttr) ? 0.5 : 1;
-    this.addBreak(breakDamage * (Authority.is(actor,'TOPOLOGY_TITAN')?1+actor.totalWT*AuthorityRules.rules.equipment.titanWeightBreakBpsPerWt/10000:1) * t1.breakMultiplier * (weak === 1.3 || element === 1.3 ? mutation?.weakBreakMultiplier ?? 1 : 1) * (Equipment.hasSignature(actor,'TECTONIC_CRUSH') ? 1.25 : 1) * (this.targetId !== "BODY" && this.rules?.state.rule === "RULE_B_PART_BREAK" ? 1.5 : 1) * breakAttr * d.breakBonus * (1 + (effects.breakDamageBps ?? 0) / 10000) * (stance === 'FOCUS_ASSAULT' ? 1.15 : 1) + shatter.extraBreak, false, actor);
+    this.addBreak(breakDamage * (Authority.is(actor,'TOPOLOGY_TITAN')?1+actor.totalWT*AuthorityRules.rules.equipment.titanWeightBreakBpsPerWt/10000:1) * t1.breakMultiplier * (weak === 1.3 || element === 1.3 ? mutation?.weakBreakMultiplier ?? 1 : 1) * (Equipment.hasSignature(actor,'TECTONIC_CRUSH') ? 1.25 : 1) * (this.targetId !== "BODY" && this.rules?.state.rule === "RULE_B_PART_BREAK" ? 1.5 : 1) * breakAttr * d.breakBonus * (1 + (effects.breakDamageBps ?? 0) / 10000) * (stance === 'FOCUS_ASSAULT' ? 1.15 : 1) + shatter.extraBreak, false, actor,weak===1.3||actor.element!=='NONE'&&element===1.3);
     if (aura.reflect && e.breakRemaining <= 0) this.status.damage(actor, damage * aura.reflect);
     if (aura.burningRetaliation) this.status.tryInflictAilment(e, actor, 'AIL_02_BURN', 1, true);
     this.interruptForPhase2();
@@ -356,10 +358,10 @@ export class CombatSession {
     if (e.breakRemaining > 0) { e.breakRemaining = 0; e.breakGauge = 0; e.breakRecoveryRemaining = BREAK_RECOVERY_COUNTS; }
     this.record(e.definition.phase2Concept); this.events.emit('ON_BOSS_PHASE_2', { floor: e.definition.floor });
   }
-  public addBreak(amount: number, force = false, actor?: CombatActor): void {
+  public addBreak(amount: number, force = false, actor?: CombatActor,weak=false): void {
     const e = this.enemy;
     if (BreakRecoveryManager.accumulate(e, amount * (e.ailments.AIL_03_BLEED ? 1.15 : 1), force)) {
-      if (actor) this.credit('BREAK_CRUSHER', actor);
+      if (actor) this.credit('BREAK_CRUSHER', actor);if(actor?.role==='PLAYER'&&weak)this.playerWeakBreaks++;
       this.breaks++; if (!this.firstBreakTurn) this.firstBreakTurn = this.actions; this.record('敵が体幹BREAK');
     }
   }
@@ -378,9 +380,10 @@ export class CombatSession {
     if (player && (player.id === outgoing.id || player.id === incoming.id)) this.credit('SWITCH_CHAIN', player);
     if (result.forceBreak && player && this.telemetry.chainParticipants.includes(player.id)) this.telemetry.tripleChains++;
     for(const a of this.party)a.tier1Front=this.formation.isFront(a);T1.trigger(incoming,'ON_SWITCH_ENTRY');T1.trigger(outgoing,'ON_SWITCH_ENTRY');
+    const hpBeforeSwitch=this.enemy.hp;
     this.hitEnemy(incoming, 1, 20 * result.breakMult, result.damageMult, undefined, { triple: result.forceBreak });
     incoming.waitCount=Math.max(1,Math.floor(incoming.waitCount*T1.effects(incoming).waitMultiplier));
-    if (result.forceBreak) this.addBreak(0, true, incoming);
+    if (result.forceBreak) this.addBreak(0,true,incoming,this.enemy.hp<hpBeforeSwitch&&(this.enemy.definition.weakPhysical.includes(incoming.physicalAttr)||incoming.element!=='NONE'&&incoming.element===this.enemy.definition.weakElement));
     if (this.formation.chain === 2) this.rules?.delayEscape(4);
     if (Equipment.hasSignature(incoming,'GALE_CHAIN')) { this.enemy.waitCount += 3; incoming.activePostDelay = Math.floor(incoming.activePostDelay * 0.75); }
     this.switchCount++; this.record(`${incoming.name}がスイッチ突進`); return true;

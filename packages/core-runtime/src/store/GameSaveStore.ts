@@ -8,14 +8,14 @@ import { CombatActor, createActor, Stats, TacticsStance } from '../combat/types.
 export interface Wallet { col: number; lowOre: number; midOre: number; highOre: number; soulDust: number }
 export interface AllyState { actor: CombatActor; ingredients?: Ingredients; equippedWeapon: WeaponItem; wallet: Wallet; pendingLoot: WeaponItem[]; souls: SoulItem[]; actionDigestLog: string[] }
 export interface FloorProgress {
-  floorNumber: number; spotExplorePct: number[]; exploreProgressPct: number; soldMapMilestonePct: number;
+  floorNumber: number; decodedMonolithIds?:string[]; spotExplorePct: number[]; exploreProgressPct: number; soldMapMilestonePct: number;
   milestoneFlags: number; cachedBaseUniqueRate: number; isPityActive: boolean; uniquePityPoints: number;
   bossRoomState: 0 | 1 | 2; purchasedIntelFlags: number; counters: Record<string, number>; resolvedNodes: string[];
 }
 export interface GameSave {
   version: 2;
   profile: { accountId: number; masterSeed: number; playerName: string; playerLevel: number; playerBaseStats: Stats; unallocatedStatPoints: number; highestFloorReached: number; currentActiveFloor: number; currentTacticsStance: TacticsStance; proficiencyMap: Record<string, number>; unlockedSkillIds: string[]; authority?: SynthesizedTier2Authority; authorityTrial?: AuthorityTrialState; authorityTrialAttemptSerial?: number; hiddenTrialMapPurchased?: boolean; telemetryRulesetVersion?: string; flawlessLateWins?: number; combatTelemetry: Record<string, number>; synthesizedTier1Skills: TelemetryUnique[]; recentTextRingBuffer: string[] };
-  inventory: { playerOffHand?:OffHandItem; playerShieldArsenal?:ShieldItem[]; playerIngredients?: Ingredients; recoveryParcels?: { id: string; floor: number; items: WeaponItem[] }[]; oreTier: number; playerWallet: Wallet; player: CombatActor; playerEquippedWeapon: WeaponItem; playerWeaponArsenal: WeaponItem[]; playerSoulInventory: SoulItem[]; allies: AllyState[] };
+  inventory: { milestonePotionReserve?:number; playerOffHand?:OffHandItem; playerShieldArsenal?:ShieldItem[]; playerIngredients?: Ingredients; recoveryParcels?: { id: string; floor: number; items: WeaponItem[] }[]; oreTier: number; playerWallet: Wallet; player: CombatActor; playerEquippedWeapon: WeaponItem; playerWeaponArsenal: WeaponItem[]; playerSoulInventory: SoulItem[]; allies: AllyState[] };
   floors: FloorProgress[];
   run: { telemetryCursor?: { rulesetVersion: string; combatSerial: number; counts: Record<string,number>; completionSettled: boolean }; pendingCamp?: { rulesetVersion: string; nodeId: string; floor: number; depth: number; spotId: SpotType }; pendingChest?: { rulesetVersion: string; floor: number; nodeId: string; spotId: SpotType; depth: number }; pendingTrapEffects?: { rulesetVersion: string; effects: TrapEffect[] }; combatSerial?: number; lastSettledCombatSerial?: number; activeSpotId: SpotType; currentDepth: number; randomState?: number; formationSlots: string[]; isAntiCrystalLocked: boolean; antiCrystalWaves: number; activeCampMealBuff?: MealGrade; unappraisedLoot: WeaponItem[]; collectedOres: { lowOre: number; midOre: number; highOre: number }; collectedCol: number; safeLootCount: number; pendingNode?: DungeonNode; combatSnapshot?: ReturnType<CombatSession['snapshot']> };
   journal: string[];

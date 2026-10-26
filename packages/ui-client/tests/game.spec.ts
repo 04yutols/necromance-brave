@@ -277,3 +277,13 @@ test('an awarded dual off-hand accepts a soul and forge upgrades through its sel
  await page.getByRole('button',{name:'主街',exact:true}).click();await page.getByRole('button',{name:'鍛冶',exact:true}).click();await page.locator('#smith-weapon').selectOption(sub.id);await page.getByRole('button',{name:'武器を強化する',exact:true}).click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
  loaded=await readEconomySave(page);expect(loaded.inventory.playerOffHand?.plusLevel).toBe(1);await page.reload();expect((await readEconomySave(page)).inventory.playerOffHand?.plusLevel).toBe(1);
 });
+test('broker displays exact shrine progress and rewards and retains overflow supplies after partial claiming',async({page})=>{
+ const save=createGameSave(50505);save.floors[0].counters.PARRY_COUNT=2;save.inventory.milestonePotionReserve=3;save.inventory.player.potions.cleanse=97;await installEconomySave(page,save);
+ await page.getByRole('button',{name:'情報屋',exact:true}).click();await expect(page.locator('[data-milestone="2"]')).toContainText('パリィ成功 2 / 3回');await expect(page.locator('[data-milestone="2"]')).toContainText('魂の粉塵50');await page.getByRole('button',{name:'浄化薬を受け取る',exact:true}).click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
+ const after=await readEconomySave(page);expect(after.inventory.player.potions.cleanse).toBe(99);expect(after.inventory.milestonePotionReserve).toBe(1);await page.reload();await page.getByRole('button',{name:'情報屋',exact:true}).click();await expect(page.getByRole('button',{name:'浄化薬を受け取る',exact:true})).toBeDisabled();await expect(page.getByRole('heading',{name:'受取待ちの浄化薬 1個',exact:true})).toBeVisible();
+});
+test('settling a restored shrine victory completes its remaining requirement and grants dust once',async({page})=>{
+ const save=createGameSave(50506),g=new GameRuntime(save);save.floors[0].counters.PARRY_COUNT=2;save.run.activeSpotId='SPOT_05_SHRINE';save.run.currentDepth=1;save.run.pendingNode=CardinalDungeonDAGGenerator.generate(1,'SPOT_05_SHRINE',save.profile.masterSeed)[0][0];save.run.combatSerial=1;
+ const c=new CombatSession(g.party,g.ecosystem.monsters[0],0,new SeededPRNG(50506));c.telemetry.counts.PARRY_MASTER=1;c.enemy.hp=0;g.combat=c;await g.persist();await installEconomySave(page,save);await page.locator('[data-action="act"][data-value="NORMAL"]').click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
+ const won=await readEconomySave(page);expect(won.floors[0].milestoneFlags&4).toBe(4);expect(won.floors[0].counters.PARRY_COUNT).toBe(3);expect(won.inventory.playerWallet.soulDust).toBe(50);await page.reload();expect((await readEconomySave(page)).inventory.playerWallet.soulDust).toBe(50);
+});

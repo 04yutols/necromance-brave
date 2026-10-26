@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CardinalProgressionRules as R, CardinalMonsterAndSoulGenerator as G, SeededPRNG } from '@necromance/cardinal-engine';
+import { CardinalDungeonDAGGenerator as DAG, CardinalProgressionRules as R, CardinalMonsterAndSoulGenerator as G, SeededPRNG } from '@necromance/cardinal-engine';
 import { createGameSave, GameRuntime, ExperienceProgressionManager as XP, WeaponProficiencyManager as Prof, CombatSession } from '../index.js';
 test('victory XP is full for all four actors including KO, applies exact gains once and survives reload', () => {
   const save = createGameSave(301), enemy = G.generateFloorEcosystem(1, 42).monsters[0];
@@ -28,7 +28,7 @@ test('M02 unlock applies before its XP award, and finishing a restored battle gr
   g.state.milestoneFlags = 1;
   // Restore a terminal sub-boss result to isolate settlement order from route generation.
   g.combat = new CombatSession(g.party, G.generateFloorEcosystem(1, 42).monsters[6], 0, new SeededPRNG(303));
-  save.run.combatSerial = 1;
+  save.run.combatSerial = 1;save.run.activeSpotId='SPOT_04_SUB_DUNGEON';save.run.currentDepth=10;save.run.pendingNode=DAG.generate(1,'SPOT_04_SUB_DUNGEON',save.profile.masterSeed)[9][0];
   save.inventory.player.level = 8; save.profile.playerLevel = 8; save.inventory.player.experience = 799;
   g.combat!.enemy.hp = 0; await g.persist();
   const restored = new GameRuntime(structuredClone(save)); restored.advance();

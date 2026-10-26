@@ -75,7 +75,7 @@ test('town batches complete 1000 returns with isolated wallets and no repeated l
 test('map sales are idempotent, boss lifecycle prevents rewards twice', () => {
   const save = createGameSave(1), f = new FloorProgressionAndReconManager(save);
   f.state.exploreProgressPct = 100; assert.equal(f.sellMap(), 1375); assert.equal(f.sellMap(), 0);
-  assert.throws(() => f.beginBoss()); f.clearMilestone(8); f.beginBoss(); f.bossVictory(); assert.equal(f.state.bossRoomState, 2); assert.throws(() => f.beginBoss()); assert.throws(() => f.bossVictory());
+  assert.throws(() => f.beginBoss());f.state.spotExplorePct[5]=80;f.state.counters.labyrinthDepth=15; f.clearMilestone(8); f.beginBoss(); f.bossVictory(); assert.equal(f.state.bossRoomState, 2); assert.throws(() => f.beginBoss()); assert.throws(() => f.bossVictory());
 });
 
 test('all 100 map totals equal actual staged and bulk payouts, including resumed old sales', () => {

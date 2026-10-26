@@ -3,7 +3,7 @@
   "trapRulesetVersion": "1.0.0",
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
-  "masterDataDigest": "a5f391eb646f5e5b411bb8a2fe2ea6b0ddc9f4b4e81d09124ae8e42a3285306e",
+  "masterDataDigest": "ea9b5555f27d17a430d354b494c20a6b017cc2848e5feeb9ce5f3d7477c38504",
   "model": "VICTORIES_AS_INPUT_NOT_FULL_GAMEPLAY",
   "assumptions": [
     "All requested victories are supplied to the runtime XP settlement",

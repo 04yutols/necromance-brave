@@ -58,8 +58,7 @@ export class GameRuntime {
   private validateCamp() {
     const c = this.save.run.pendingCamp, node = this.save.run.pendingNode;
     if (!c || c.rulesetVersion !== Economy.version || this.save.run.pendingChest || this.save.run.combatSnapshot || !node || node.type !== 'NODE_05_SAFE_CAMP' || c.floor !== this.floor || c.spotId !== this.save.run.activeSpotId || c.depth !== this.save.run.currentDepth || c.nodeId !== node.id) throw new Error('Invalid camp checkpoint');
-    const canonical = CardinalDungeonDAGGenerator.generate(this.floor, c.spotId, this.save.profile.masterSeed)[c.depth - 1]?.find(n => n.id === c.nodeId);
-    if (!canonical || JSON.stringify(canonical) !== JSON.stringify(node)) throw new Error('Camp does not match the selected route');
+    if(!CardinalDungeonDAGGenerator.matches(node,this.floor,c.spotId,this.save.profile.masterSeed))throw new Error('Camp does not match the selected route');
   }
   public cook(grade: MealGrade) {
     if (this.combat) throw new Error('Cannot cook during battle');
@@ -123,8 +122,7 @@ export class GameRuntime {
   private validateChest() {
     const c = this.save.run.pendingChest, node = this.save.run.pendingNode;
     if (!c || c.rulesetVersion !== Traps.version || !node || node.type !== 'NODE_03_TRAP_CHEST' || c.floor !== this.floor || c.spotId !== this.save.run.activeSpotId || c.depth !== this.save.run.currentDepth || node.depth !== c.depth || node.id !== c.nodeId) throw new Error('Pending chest is missing or inconsistent');
-    const canonical = CardinalDungeonDAGGenerator.generate(this.floor, c.spotId, this.save.profile.masterSeed)[c.depth - 1]?.find(n => n.id === c.nodeId);
-    if (!canonical || canonical.type !== node.type || canonical.lane !== node.lane || canonical.progress !== node.progress || canonical.terminal !== node.terminal || canonical.nextIds.join(',') !== node.nextIds.join(',')) throw new Error('Pending chest does not match the selected route');
+    if(!CardinalDungeonDAGGenerator.matches(node,this.floor,c.spotId,this.save.profile.masterSeed))throw new Error('Pending chest does not match the selected route');
   }
   public get chestOffer() {
     if (!this.save.run.pendingChest) return undefined;
@@ -224,15 +222,13 @@ export class GameRuntime {
     if (node.type === 'NODE_03_TRAP_CHEST') {
       run.pendingChest = { rulesetVersion: Traps.version, floor: this.floor, nodeId: node.id, spotId: run.activeSpotId, depth: run.currentDepth };
       this.message = '封印された宝箱だ。解除するか、そのまま開けるかを選ぼう';
-    } else this.encounter(this.ecosystem.monsters[node.type === 'NODE_02_ELITE' || node.type === 'NODE_07_RED_AMBUSH' ? 4 : run.activeSpotId === SPOTS[5] ? 3 : run.activeSpotId === SPOTS[3] ? 2 : 0], node.type === 'NODE_06_VIP_RESCUE' ? 'RULE_C_VIP_RESCUE' : node.type === 'NODE_07_RED_AMBUSH' ? 'RULE_E_MIRROR_DUEL' : undefined);
+    } else this.encounter(this.ecosystem.monsters[node.type === 'NODE_02_ELITE' || node.type === 'NODE_07_RED_AMBUSH' ? run.activeSpotId===SPOTS[5]?5:4 : run.activeSpotId === SPOTS[5] ? 3 : run.activeSpotId === SPOTS[3] ? 2 : 0], node.type === 'NODE_06_VIP_RESCUE' ? 'RULE_C_VIP_RESCUE' : node.type === 'NODE_07_RED_AMBUSH' ? 'RULE_E_MIRROR_DUEL' : undefined);
   }
   private resolvePending() {
     const node = this.save.run.pendingNode;
     if (!node) return;
     this.progression.resolve(node);
     if (node.terminal) {
-      if (this.save.run.activeSpotId === SPOTS[2]) this.progression.clearMilestone(0);
-      if (this.save.run.activeSpotId === SPOTS[4]) this.progression.clearMilestone(2);
       this.message = '最奥へ到達した。街へ帰還して準備を整えよう';
     }
     delete this.save.run.pendingNode;
@@ -273,6 +269,7 @@ export class GameRuntime {
     }
     if (combat.won && player.hp > 0) {
       const enemy = combat.enemy.definition;
+      this.progression.onCombatResolved(combat);
       const mimic = enemy.encounterKind === 'TRAP_MIMIC';
       if (mimic) this.awardChest(true); else { this.materials(enemy.rank); this.awardIngredients(enemy.encounterKind === 'RARE_RABBIT' ? 'RARE_RABBIT' : enemy.rank); }
       const unique = mimic ? [false, false, false, false] : CardinalLootResolver.resolveEnemyDrop(this.state, enemy.rank, this.rng, this.save.run.activeCampMealBuff ? Economy.meal(this.save.run.activeCampMealBuff).lootMultiplier : 1);
@@ -281,16 +278,13 @@ export class GameRuntime {
         const soul = { ...structuredClone(enemy.soul), id: `${enemy.soul.id}_${this.rng.nextInt(0, 0xffffffff)}_${i}` };
         if (!i) this.save.inventory.playerSoulInventory.push(soul); else this.save.inventory.allies[i - 1].souls.push(soul);
       }
-      if (enemy.rank === 'SUB_BOSS') this.progression.clearMilestone(1);
       ExperienceProgressionManager.settleVictory(this.save, enemy);
       if (enemy.rank === 'FLOOR_BOSS') { delete this.save.run.activeCampMealBuff; for (const a of this.party) delete a.mealGrade; this.refreshEquipment(); this.progression.bossVictory(); this.message = '階層主を討伐。次層への門が開いた'; }
       else {
-        if (enemy.rank === 'ELITE' && !mimic) { const idx = this.save.run.activeSpotId === SPOTS[5] ? 4 : 3; this.state.counters[`elite${idx}`] = (this.state.counters[`elite${idx}`] ?? 0) + 1; if (this.state.counters[`elite${idx}`] >= 3) this.progression.clearMilestone(idx); }
         for (let i = 0; !mimic && i < 4; i++) if (this.rng.nextFloat() < 0.2) this.addRandomWeapon(false, i);
         const run = this.save.run;
         if (run.isAntiCrystalLocked && --run.antiCrystalWaves > 0) { this.encounter(this.ecosystem.monsters[run.antiCrystalWaves === 1 ? 4 : 0], run.antiCrystalWaves === 1 ? 'RULE_A_SEAL_CORE' : undefined); return; }
         if (run.isAntiCrystalLocked) { run.isAntiCrystalLocked = false; this.materials('ANTI_CRYSTAL'); for (let i = 0; i < 4; i++) this.addRandomWeapon(true, i); }
-        if (run.pendingNode?.type === 'NODE_06_VIP_RESCUE') this.progression.clearMilestone(5);
         this.resolvePending(); this.message = '戦闘に勝利。探索を続けられる';
       }
     } else {
@@ -386,5 +380,6 @@ export class GameRuntime {
     if(item?.weaponType==='SHIELD')inv.playerShieldArsenal=inv.playerShieldArsenal?.filter(w=>w.id!==id);else if(item)inv.playerWeaponArsenal=inv.playerWeaponArsenal.filter(w=>w.id!==id);
     const previous=inv.playerOffHand;if(previous?.weaponType==='SHIELD')(inv.playerShieldArsenal??=[]).push(previous);else if(previous)inv.playerWeaponArsenal.push(previous);inv.playerOffHand=item;this.refreshEquipment();
   }
+  public claimMilestoneSupplies(){if(this.combat||!this.atTown)throw new Error('Claim quest supplies in town');return this.progression.claimMilestoneSupplies();}
   public textContext(): TextContextVariables { return CardinalTextContextBuilder.buildSnapshot(this.save); }
 }

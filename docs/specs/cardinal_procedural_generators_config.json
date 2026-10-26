@@ -282,7 +282,15 @@
         "id": "M01_KEY_OUTPOST",
         "spot": "SPOT_03_OUTPOST",
         "colRewardMult": 3.0,
-        "uniqueRateAddPphm": 1000
+        "uniqueRateAddPphm": 1000,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 0
+        },
+        "requiredDepth": 5
       },
       {
         "id": "M02_SUB_BOSS",
@@ -290,7 +298,15 @@
         "colRewardMult": 6.0,
         "uniqueRateAddPphm": 1000,
         "sealsBossGimmick": true,
-        "unlocksMaxFloorLevelCap": true
+        "unlocksMaxFloorLevelCap": true,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 2,
+          "soulDust": 0,
+          "cleanse": 0
+        },
+        "requiredDepth": 10
       },
       {
         "id": "M03_SHRINE_TRIAL",
@@ -301,55 +317,143 @@
           "PARRY_COUNT",
           "SWITCH_COUNT",
           "WEAK_BREAK_COUNT"
-        ]
+        ],
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 50,
+          "cleanse": 0
+        }
       },
       {
         "id": "M04_BOUNTY_ELITE_A",
         "spot": "SPOT_02_FIELD",
         "colRewardMult": 4.0,
         "uniqueRateAddPphm": 1000,
-        "requiredKills": 3
+        "requiredKills": 3,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 3,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 0
+        }
       },
       {
         "id": "M05_BOUNTY_ELITE_B",
         "spot": "SPOT_06_LABYRINTH",
         "colRewardMult": 4.5,
         "uniqueRateAddPphm": 1000,
-        "requiredKills": 3
+        "requiredKills": 3,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 4,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 0
+        }
       },
       {
         "id": "M06_VIP_RESCUE",
         "spot": "ANY_DUNGEON",
         "colRewardMult": 4.0,
-        "uniqueRateAddPphm": 1000
+        "uniqueRateAddPphm": 1000,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 2
+        }
       },
       {
         "id": "M07_RELIC_LORE",
         "spot": "ANY_DUNGEON",
         "colRewardMult": 3.0,
         "uniqueRateAddPphm": 1000,
-        "requiredMonoliths": 2
+        "requiredMonoliths": 2,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 40,
+          "cleanse": 0
+        }
       },
       {
         "id": "M08_LABY_MAP_50",
         "spot": "SPOT_06_LABYRINTH",
         "colRewardMult": 0.0,
         "uniqueRateAddPphm": 1000,
-        "unlocksMidpointCampfire": true
+        "unlocksMidpointCampfire": true,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 0
+        },
+        "requiredDepth": 8
       },
       {
         "id": "M09_LABY_MAP_80",
         "spot": "SPOT_06_LABYRINTH",
         "colRewardMult": 0.0,
         "uniqueRateAddPphm": 1000,
-        "unlocksBossDoorShortcut": true
+        "unlocksBossDoorShortcut": true,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 0
+        },
+        "requiredDepth": 15
       },
       {
         "id": "M10_FLOOR_100",
         "spot": "ALL_SPOTS",
         "colRewardMult": 8.0,
         "uniqueRateAddPphm": 1000,
-        "unlocksPityCounter": true
+        "unlocksPityCounter": true,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 3,
+          "soulDust": 0,
+          "cleanse": 0
+        }
+      }
+    ],
+    "executionVersion": "1.0.0",
+    "trialRequirements": {
+      "PARRY_COUNT": {
+        "base": 3,
+        "floorDivisor": 10,
+        "cap": 15
+      },
+      "SWITCH_COUNT": {
+        "base": 4,
+        "floorDivisor": 10,
+        "cap": 15
+      },
+      "WEAK_BREAK_COUNT": {
+        "base": 2,
+        "floorDivisor": 12,
+        "cap": 10
+      }
+    },
+    "monolithFallbacks": [
+      {
+        "spot": "SPOT_02_FIELD",
+        "depth": 2,
+        "lane": 0
+      },
+      {
+        "spot": "SPOT_03_OUTPOST",
+        "depth": 2,
+        "lane": 1
       }
     ]
   },

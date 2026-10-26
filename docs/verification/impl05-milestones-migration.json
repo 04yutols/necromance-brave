@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-26",
+  "executionVersion": "1.0.0",
+  "bakeSchemaVersion": "2.10.0",
+  "checks": {
+    "verify": {
+      "passed": true,
+      "engine": 40,
+      "mcp": 10,
+      "runtime": 99,
+      "ui": 17,
+      "baselineCtbBattles": 400000
+    },
+    "finalRuntime": {
+      "passed": true,
+      "tests": 99
+    },
+    "milestones": {
+      "passed": true,
+      "floors": 100,
+      "replays": 100,
+      "trials": 1000
+    },
+    "generation": {
+      "passed": true,
+      "seeds": [
+        0,
+        42,
+        2026,
+        919,
+        9999
+      ],
+      "floorsPerSeed": 100,
+      "repairedFloorsAtSeed42": [
+        35,
+        66
+      ]
+    },
+    "progressionModel": {
+      "passed": true,
+      "victories": 3347,
+      "finalLevel": 1000
+    },
+    "bake": {
+      "passed": true,
+      "floors": 10
+    }
+  },
+  "compatibility": [
+    "Existing completed flags receive no duplicate payout",
+    "Legacy raw route checkpoints remain accepted",
+    "Decoded monolith IDs are reconstructed; repaired stones remain readable"
+  ],
+  "remaining": [
+    "VAL-01 builds and tactics",
+    "VAL-02 full natural progression",
+    "VAL-03 complete save migration and any retroactive legacy item compensation"
+  ]
+}
