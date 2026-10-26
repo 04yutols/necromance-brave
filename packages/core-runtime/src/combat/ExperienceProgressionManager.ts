@@ -1,3 +1,4 @@
+import { AuthorityEquipmentResolver } from './AuthorityEquipmentResolver.js';
 import { CardinalProgressionRules as Rules, MonsterDef, GrowthRole } from '@necromance/cardinal-engine';
 import type { GameSave } from '../store/GameSaveStore.js';
 import { SoulEquipmentResolver } from './SoulEquipmentResolver.js';
@@ -27,7 +28,7 @@ export class ExperienceProgressionManager {
       for (const key of ['STR', 'VIT', 'AGI', 'DEX'] as const) actor.baseStats[key] += gain[key] * progress.levelsGained;
       actor.level = progress.level;
       const previousMax = actor.maxHp;
-      SoulEquipmentResolver.apply(actor, weapon, souls);
+      if(actor.role==='PLAYER')AuthorityEquipmentResolver.apply(actor,weapon,souls,save.inventory.playerOffHand,save.profile.authority,save.profile.combatTelemetry);else SoulEquipmentResolver.apply(actor, weapon, souls);
       if (actor.hp > 0) actor.hp = Math.min(actor.maxHp, actor.hp + Math.max(0, actor.maxHp - previousMax));
       if (actor.role === 'PLAYER') {
         save.profile.playerLevel = actor.level; save.profile.playerBaseStats = { ...actor.baseStats };

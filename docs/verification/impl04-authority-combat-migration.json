@@ -30,6 +30,11 @@
       "passed": true,
       "runtimeTests": 91,
       "scope": "Off-hand authority stats and full healing survive the five-phase town batch and reload"
+    },
+    "derivedUpdateRegression": {
+      "passed": true,
+      "runtimeTests": 93,
+      "scope": "Town return, level growth and transactional camp cooking preserve authority and off-hand stats"
     }
   },
   "decisions": [

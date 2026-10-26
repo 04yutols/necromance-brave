@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CardinalUniqueSkillSynthesizer as Synth, CardinalAuthorityRules as Rules, CardinalTownEconomyGenerator as Town, CardinalShieldGenerator as Shields, CardinalTelemetrySynthesizer as T, CardinalMonsterAndSoulGenerator as G, SeededPRNG } from '@necromance/cardinal-engine';
-import { createGameSave, GameRuntime, CombatSession, AuthorityEquipmentResolver as Gear, AuthorityTrialBattle as Battle, AuthorityTrialManager as Trial, CTBTimelineEngine, AuthorityEffectResolver as Effects, uniqueWeaponItem } from '../index.js';
+import { CardinalDungeonDAGGenerator as DAG, CardinalUniqueSkillSynthesizer as Synth, CardinalAuthorityRules as Rules, CardinalTownEconomyGenerator as Town, CardinalShieldGenerator as Shields, CardinalTelemetrySynthesizer as T, CardinalMonsterAndSoulGenerator as G, SeededPRNG } from '@necromance/cardinal-engine';
+import { createGameSave, GameRuntime, ExperienceProgressionManager as XP, CombatSession, AuthorityEquipmentResolver as Gear, AuthorityTrialBattle as Battle, AuthorityTrialManager as Trial, CTBTimelineEngine, AuthorityEffectResolver as Effects, uniqueWeaponItem } from '../index.js';
 function setup(topology:'DUAL'|'TITAN'|'AEGIS'|'IAI'='IAI'){
  const save=createGameSave(404),stock=Town.generateTownMarketAndRecipes(76,1,42).stock;
  const stats={STR:topology==='TITAN'?1000:700,VIT:topology==='AEGIS'?1000:700,AGI:topology==='DUAL'||topology==='IAI'?1000:700,DEX:700};
@@ -60,4 +60,15 @@ test('town return preserves the awarded off-hand authority and rebuilds full hea
  const {g,save,sub}=setup('DUAL');save.profile.authority=Synth.synthesizeTier2Authority('SWORD_1H','DAGGER',save.inventory.player.baseStats!,save.profile.combatTelemetry);save.inventory.playerOffHand=sub;save.inventory.playerWeaponArsenal=[];g.refreshEquipment();const atk=g.party[0].atk;
  g.party[0].hp=1;g.party[0].sp=0;g.returnToTown();assert.equal(g.party[0].atk,atk);assert.equal(g.party[0].hp,g.party[0].maxHp);assert.equal(g.party[0].sp,g.party[0].maxSp);assert.equal(g.party[0].authority?.skillUid,g.save.profile.authority?.skillUid);assert.equal(g.save.inventory.playerOffHand?.id,sub?.id);
  const reloaded=new GameRuntime(structuredClone(g.save));assert.equal(reloaded.party[0].atk,atk);assert.equal(reloaded.party[0].authority?.skillUid,g.save.profile.authority?.skillUid);
+});
+
+test('level growth preserves the complete authority loadout and its derived gains',()=>{
+ const {g,save,sub}=setup('DUAL');save.profile.currentActiveFloor=100;save.profile.authority=Synth.synthesizeTier2Authority('SWORD_1H','DAGGER',save.inventory.player.baseStats!,save.profile.combatTelemetry);save.inventory.playerOffHand=sub;save.inventory.playerWeaponArsenal=[];g.refreshEquipment();const uid=g.party[0].authority!.skillUid;save.inventory.player.experience=75999;save.run.combatSerial=1;
+ const result=XP.settleVictory(save,G.generateFloorEcosystem(100,42).monsters[0]);assert.equal(result.awarded,true);assert.ok(save.inventory.player.level>760);assert.equal(save.inventory.player.authority!.skillUid,uid);const before=structuredClone(save.inventory.player);g.refreshEquipment();assert.deepEqual(save.inventory.player,before);
+});
+
+test('camp cooking keeps the authority and off-hand inside its transactional derived-stat update',()=>{
+ const {g,save,sub}=setup('DUAL');save.profile.authority=Synth.synthesizeTier2Authority('SWORD_1H','DAGGER',save.inventory.player.baseStats!,save.profile.combatTelemetry);save.inventory.playerOffHand=sub;save.inventory.playerWeaponArsenal=[];g.refreshEquipment();const uid=g.party[0].authority!.skillUid;
+ const node=DAG.generate(g.floor,'SPOT_02_FIELD',save.profile.masterSeed).flat().find(n=>n.type==='NODE_05_SAFE_CAMP')!;assert.ok(node);save.run.activeSpotId='SPOT_02_FIELD';save.run.currentDepth=node.depth;save.run.pendingNode=node;save.run.pendingCamp={rulesetVersion:'1.0.0',floor:g.floor,depth:node.depth,nodeId:node.id,spotId:'SPOT_02_FIELD'};
+ g.cook('BASIC');assert.equal(g.party[0].authority?.skillUid,uid);const expected=structuredClone(g.party[0]);Gear.apply(expected,save.inventory.playerEquippedWeapon,save.inventory.playerSoulInventory,sub,save.profile.authority,save.profile.combatTelemetry);assert.equal(g.party[0].atk,expected.atk);
 });

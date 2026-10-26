@@ -76,7 +76,7 @@ export class GameRuntime {
     const actors = this.party.map(a => structuredClone(a));
     actors.forEach((actor, i) => {
       actor.mealGrade = grade;
-      SoulEquipmentResolver.apply(actor, i ? inv.allies[i - 1].equippedWeapon : inv.playerEquippedWeapon, i ? inv.allies[i - 1].souls : inv.playerSoulInventory);
+      if(i)SoulEquipmentResolver.apply(actor,inv.allies[i-1].equippedWeapon,inv.allies[i-1].souls);else AuthorityEquipmentResolver.apply(actor,inv.playerEquippedWeapon,inv.playerSoulInventory,inv.playerOffHand,this.save.profile.authority,this.save.profile.combatTelemetry);
       actor.hp = Math.min(actor.maxHp, actor.hp + Math.floor(actor.maxHp * meal.healPct));
       actor.sp = Math.min(actor.maxSp, actor.sp + Math.floor(actor.maxSp * meal.healPct));
     });
