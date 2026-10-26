@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-26",
+  "swordSkillRulesetVersion": "1.0.0",
+  "bakeSchemaVersion": "2.9.0",
+  "checks": {
+    "verify": {
+      "passed": true,
+      "engine": 38,
+      "mcp": 10,
+      "runtime": 79,
+      "ui": 13,
+      "baselineCtbBattles": 400000
+    },
+    "skillsAudit": {
+      "passed": true,
+      "trials": 1000,
+      "replays": 100,
+      "skills": 42
+    },
+    "bake": {
+      "passed": true,
+      "floors": 10
+    }
+  },
+  "compatibility": "Unversioned battle snapshots retain legacy AI; restoration copies caller data",
+  "scope": "Full equipment and modern skill difficulty remains VAL-01"
+}

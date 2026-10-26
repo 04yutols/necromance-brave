@@ -93,3 +93,7 @@ Gate1〜5の候補と授与を分離し、秘匿道標・単独コピー・凍�
 ## 起動
 
 リポジトリ直下で `npm ci`、`npm run verify`、`npm run dev:ui` を実行します。ビルドはengine、runtime、MCP、UIの依存順です。Chromeをインストールしていない環境ではPlaywrightの `channel` 設定を環境に合わせる必要があります。
+
+## 全42剣技（IMPL-02）
+
+正本JSONの固有効果を個別コマンド、変異、多段、状態異常、支援、列・部位処理、仲間AIへ接続した。旧保存は従来動作を保持する。全42技の1,000戦と再開100件は完走・完全一致を確認した。[実行契約](specs/impl02_sword_skill_execution_spec.md) と [監査](verification/impl02-sword-skills-audit.json) を参照。既存の目標勝率監査は従来パケットの基準であり、現行全技構成の勝率はVAL-01で扱う。

@@ -6,10 +6,12 @@ export type TacticsStance = 'FOCUS_ASSAULT' | 'HATE_DIVERT' | 'DEFENSE_HEAL' | '
 export const STANCES: readonly TacticsStance[] = ['FOCUS_ASSAULT', 'HATE_DIVERT', 'DEFENSE_HEAL', 'ACTIVE_SWITCH'];
 export type AilmentType = 'AIL_01_POISON' | 'AIL_02_BURN' | 'AIL_03_BLEED' | 'AIL_04_PARALYSIS' | 'AIL_05_FREEZE' | 'AIL_06_CURSE';
 export interface Ailment { stacks: number; remaining: number; sourceAtk: number; tickProgress: number }
-export interface Buff { groupId: string; skillUid: string; potency: number; remaining: number; bucket: 'B' | 'C'; stat: 'ATK' | 'DEF' | 'WAIT'; stackable: boolean }
+export interface Buff { groupId: string; skillUid: string; potency: number; remaining: number; bucket: 'B' | 'C'; stat: 'ATK' | 'DEF' | 'WAIT' | 'AGI' | 'EVA' | 'RES'; turns?: number; appliedAction?: number; stackable: boolean }
 export interface CombatActor {
   id: string; name: string; role: Role | 'ENEMY'; level: number; stats: Stats;
   hp: number; maxHp: number; sp: number; maxSp: number; atk: number; def: number;
+  skillPolicy?: 'MASTER'|'LEGACY';
+  nextBaseDelayMultiplier?: number; nextPostDelayMultiplier?: number; superArmorRemaining?: number; shieldHp?: number; shieldRemaining?: number; enhancedCurse?: boolean;
   castDamageTakenMultiplier?: number;
   signatureCharge?: boolean;
   signature?: 'COUNTER_BREAKER' | 'GALE_CHAIN' | 'TECTONIC_CRUSH';

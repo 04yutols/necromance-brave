@@ -248,3 +248,14 @@ test('journal shows all ten counters and their next thresholds without creating 
  await expect(page.getByText('受け流し成功',{exact:true})).toBeVisible();await expect(page.getByText('500 / 1500',{exact:true})).toBeVisible();await expect(page.getByText('二重弱点攻撃',{exact:true})).toBeVisible();
  await page.reload();const loaded=await readEconomySave(page);expect(loaded.profile.combatTelemetry.PARRY_MASTER).toBe(500);expect(loaded.profile.synthesizedTier1Skills.length).toBe(1);
 });
+
+test('all six learned sword skills are individually selectable and survive a saved cast', async ({ page }) => {
+ const save=createGameSave(202602),g=new GameRuntime(save),p=save.inventory.player;p.proficiency=1000;p.sp=p.maxSp=1000;
+ const enemy=structuredClone(g.ecosystem.monsters[0]);enemy.hp=1000000;enemy.maxBreak=1000000;
+ const combat=new CombatSession(g.party,enemy,2,new SeededPRNG(50));g.party.forEach(a=>a.waitCount=a===p?0:100);
+ g.combat=combat;save.run.activeSpotId='SPOT_02_FIELD';save.profile.proficiencyMap[p.weaponType]=1000;save.run.combatSerial=1;await g.persist();
+ await installEconomySave(page,save);const buttons=page.locator('[data-action="skill"]');await expect(buttons).toHaveCount(6);
+ const id=await buttons.last().getAttribute('data-value');await buttons.last().click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
+ const loaded=await readEconomySave(page);expect(loaded.run.combatSnapshot?.log.join(' ')).toContain('の');expect(loaded.inventory.player.sp).toBeLessThan(1000);
+ await page.reload();await expect(page.locator(`[data-action="skill"][data-value="${id}"]`)).toHaveCount(1);
+});

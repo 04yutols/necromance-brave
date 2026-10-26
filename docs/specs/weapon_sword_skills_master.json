@@ -110,7 +110,10 @@
             "SLASH",
             "STARTER"
           ],
-          "effectSummary": "CritRate +10%, Combo Starter"
+          "effectSummary": "CritRate +10%, Combo Starter",
+          "execution": {
+            "critBps": 1000
+          }
         },
         {
           "skillId": "SK_SW1_02",
@@ -129,7 +132,17 @@
             "SLASH",
             "AOE_ROW"
           ],
-          "effectSummary": "ATK -10% (2T) on hit (35% base chance)"
+          "effectSummary": "ATK -10% (2T) on hit (35% base chance)",
+          "execution": {
+            "debuffs": [
+              {
+                "stat": "ATK",
+                "potency": -0.1,
+                "chance": 0.35,
+                "turns": 2
+              }
+            ]
+          }
         },
         {
           "skillId": "SK_SW1_03",
@@ -148,7 +161,10 @@
             "SLASH",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "BreakDamage x1.25 vs GUARD/SUPER_ARMOR"
+          "effectSummary": "BreakDamage x1.25 vs GUARD/SUPER_ARMOR",
+          "execution": {
+            "guardBreakMult": 1.25
+          }
         },
         {
           "skillId": "SK_SW1_04",
@@ -169,7 +185,10 @@
             "INTERRUPT",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Ignores Front Row, Bonus Break +15 vs Casting/Preparing enemies"
+          "effectSummary": "Ignores Front Row, Bonus Break +15 vs Casting/Preparing enemies",
+          "execution": {
+            "castingBreakFlat": 15
+          }
         },
         {
           "skillId": "SK_SW1_05",
@@ -190,7 +209,11 @@
             "PIERCE",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Ignores 25% Enemy DEF, Shatter bonus +30% vs Freeze"
+          "effectSummary": "Ignores 25% Enemy DEF, Shatter bonus +30% vs Freeze",
+          "execution": {
+            "defIgnoreBps": 2500,
+            "shatterBonusBps": 3000
+          }
         },
         {
           "skillId": "SK_SW1_06",
@@ -211,7 +234,11 @@
             "MULTI_HIT",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "4th hit guaranteed Crit + CTB Delay +12c"
+          "effectSummary": "4th hit guaranteed Crit + CTB Delay +12c",
+          "execution": {
+            "finalCrit": true,
+            "enemyWait": 12
+          }
         }
       ]
     },
@@ -244,7 +271,15 @@
             "FAST",
             "STARTER"
           ],
-          "effectSummary": "CritRate +15%, Self AGI +10% (2T) on Crit"
+          "effectSummary": "CritRate +15%, Self AGI +10% (2T) on Crit",
+          "execution": {
+            "critBps": 1500,
+            "onCritBuff": {
+              "stat": "AGI",
+              "potency": 0.1,
+              "turns": 2
+            }
+          }
         },
         {
           "skillId": "SK_RAP_02",
@@ -263,7 +298,18 @@
             "THRUST",
             "BLEED"
           ],
-          "effectSummary": "Bleed 1 Stack (3T, Base 35% per hit)"
+          "effectSummary": "Bleed 1 Stack (3T, Base 35% per hit)",
+          "execution": {
+            "ailments": [
+              {
+                "id": "AIL_03_BLEED",
+                "chance": 0.35,
+                "stacks": 1,
+                "perHit": true,
+                "duration": 30
+              }
+            ]
+          }
         },
         {
           "skillId": "SK_RAP_03",
@@ -283,7 +329,16 @@
             "EVASION_BUFF",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Self EVA +15% (2T) after execution"
+          "effectSummary": "Self EVA +15% (2T) after execution",
+          "execution": {
+            "buffs": [
+              {
+                "stat": "EVA",
+                "potency": 0.15,
+                "turns": 2
+              }
+            ]
+          }
         },
         {
           "skillId": "SK_RAP_04",
@@ -303,7 +358,10 @@
             "CRIT_AMP",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "CritDamage +0.35 when used in Switch Chain"
+          "effectSummary": "CritDamage +0.35 when used in Switch Chain",
+          "execution": {
+            "switchCritDamageBps": 3500
+          }
         },
         {
           "skillId": "SK_RAP_05",
@@ -324,7 +382,18 @@
             "DELAY_PUSH",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Bleed (Base 45% per hit), Final hit CTB Delay +10c"
+          "effectSummary": "Bleed (Base 45% per hit), Final hit CTB Delay +10c",
+          "execution": {
+            "ailments": [
+              {
+                "id": "AIL_03_BLEED",
+                "chance": 0.45,
+                "stacks": 1,
+                "perHit": true
+              }
+            ],
+            "enemyWait": 10
+          }
         },
         {
           "skillId": "SK_RAP_06",
@@ -344,7 +413,11 @@
             "SPEED_SCALE",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Ignores 20% DEF, Self next BaseDelay -30%"
+          "effectSummary": "Ignores 20% DEF, Self next BaseDelay -30%",
+          "execution": {
+            "defIgnoreBps": 2000,
+            "nextBaseMultiplier": 0.7
+          }
         }
       ]
     },
@@ -378,7 +451,10 @@
             "STRIKE",
             "SHATTER"
           ],
-          "effectSummary": "Break +26, Triggers Shatter x1.50 vs Freeze"
+          "effectSummary": "Break +26, Triggers Shatter x1.50 vs Freeze",
+          "execution": {
+            "shatter": true
+          }
         },
         {
           "skillId": "SK_AXE_02",
@@ -397,7 +473,10 @@
             "SLASH",
             "AOE_ROW"
           ],
-          "effectSummary": "Sweeps Front Row, Hate Multiplier x1.3"
+          "effectSummary": "Sweeps Front Row, Hate Multiplier x1.3",
+          "execution": {
+            "hateMult": 1.3
+          }
         },
         {
           "skillId": "SK_AXE_03",
@@ -419,7 +498,17 @@
             "SHATTER",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Inflicts DEF -20% (3T, Base 65%)"
+          "effectSummary": "Inflicts DEF -20% (3T, Base 65%)",
+          "execution": {
+            "debuffs": [
+              {
+                "stat": "DEF",
+                "potency": -0.2,
+                "chance": 0.65,
+                "turns": 3
+              }
+            ]
+          }
         },
         {
           "skillId": "SK_AXE_04",
@@ -440,7 +529,19 @@
             "BURN",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Inflicts Burn (3T, Base 50%), Damage +20% vs Burned targets"
+          "effectSummary": "Inflicts Burn (3T, Base 50%), Damage +20% vs Burned targets",
+          "execution": {
+            "ailments": [
+              {
+                "id": "AIL_02_BURN",
+                "chance": 0.5,
+                "stacks": 1,
+                "perHit": false,
+                "duration": 30
+              }
+            ],
+            "burnDamageMult": 1.2
+          }
         },
         {
           "skillId": "SK_AXE_05",
@@ -462,7 +563,11 @@
             "SHATTER",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Final Damage x1.30 vs Break or HP <= 30% targets"
+          "effectSummary": "Final Damage x1.30 vs Break or HP <= 30% targets",
+          "execution": {
+            "executeMult": 1.3,
+            "shatter": true
+          }
         },
         {
           "skillId": "SK_AXE_06",
@@ -484,7 +589,25 @@
             "SHATTER",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Uninterruptible during cast, Inflicts DEF -25% & ATK -15% (3T)"
+          "effectSummary": "Uninterruptible during cast, Inflicts DEF -25% & ATK -15% (3T)",
+          "execution": {
+            "superArmor": true,
+            "debuffs": [
+              {
+                "stat": "DEF",
+                "potency": -0.25,
+                "chance": 1,
+                "turns": 3
+              },
+              {
+                "stat": "ATK",
+                "potency": -0.15,
+                "chance": 1,
+                "turns": 3
+              }
+            ],
+            "shatter": true
+          }
         }
       ]
     },
@@ -517,7 +640,18 @@
             "AOE_ROW",
             "BLEED"
           ],
-          "effectSummary": "Front Row AOE, Bleed 1 Stack (3T, Base 40%)"
+          "effectSummary": "Front Row AOE, Bleed 1 Stack (3T, Base 40%)",
+          "execution": {
+            "ailments": [
+              {
+                "id": "AIL_03_BLEED",
+                "chance": 0.4,
+                "stacks": 1,
+                "perHit": false,
+                "duration": 30
+              }
+            ]
+          }
         },
         {
           "skillId": "SK_SCY_02",
@@ -537,7 +671,18 @@
             "POISON",
             "RANGED_HOOK"
           ],
-          "effectSummary": "Targets Any Row, Poison 1 Stack (4T, Base 55%)"
+          "effectSummary": "Targets Any Row, Poison 1 Stack (4T, Base 55%)",
+          "execution": {
+            "ailments": [
+              {
+                "id": "AIL_01_POISON",
+                "chance": 0.55,
+                "stacks": 1,
+                "perHit": false,
+                "duration": 4
+              }
+            ]
+          }
         },
         {
           "skillId": "SK_SCY_03",
@@ -558,7 +703,18 @@
             "BLEED",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Bleed 1 Stack per hit (Base 40%), Drains 15% of damage as HP"
+          "effectSummary": "Bleed 1 Stack per hit (Base 40%), Drains 15% of damage as HP",
+          "execution": {
+            "ailments": [
+              {
+                "id": "AIL_03_BLEED",
+                "chance": 0.4,
+                "stacks": 1,
+                "perHit": true
+              }
+            ],
+            "drainBps": 1500
+          }
         },
         {
           "skillId": "SK_SCY_04",
@@ -579,7 +735,19 @@
             "CURSE",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Inflicts Curse (3T, Base 60%: Heal -50%, Buff Block, Damage Taken +15%)"
+          "effectSummary": "Inflicts Curse (3T, Base 60%: Heal -50%, Buff Block, Damage Taken +15%)",
+          "execution": {
+            "ailments": [
+              {
+                "id": "AIL_06_CURSE",
+                "chance": 0.6,
+                "stacks": 1,
+                "perHit": false,
+                "duration": 30
+              }
+            ],
+            "enhancedCurse": true
+          }
         },
         {
           "skillId": "SK_SCY_05",
@@ -599,7 +767,11 @@
             "AILMENT_BURST",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Final Damage +20% per distinct ailment on target (up to +60%)"
+          "effectSummary": "Final Damage +20% per distinct ailment on target (up to +60%)",
+          "execution": {
+            "ailmentDamageBps": 2000,
+            "ailmentDamageCapBps": 6000
+          }
         },
         {
           "skillId": "SK_SCY_06",
@@ -622,7 +794,24 @@
             "BLEED",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "All Enemies AOE, Bleed +2 Stacks & Curse, Instant Hemorrhage at 5 Stacks, 20% HP Drain"
+          "effectSummary": "All Enemies AOE, Bleed +2 Stacks & Curse, Instant Hemorrhage at 5 Stacks, 20% HP Drain",
+          "execution": {
+            "ailments": [
+              {
+                "id": "AIL_03_BLEED",
+                "chance": 1,
+                "stacks": 2,
+                "perHit": false
+              },
+              {
+                "id": "AIL_06_CURSE",
+                "chance": 1,
+                "stacks": 1,
+                "perHit": false
+              }
+            ],
+            "drainBps": 2000
+          }
         }
       ]
     },
@@ -656,7 +845,18 @@
             "IAI",
             "CRIT_UP"
           ],
-          "effectSummary": "CritRate +20%, +15% Bleed infliction bonus"
+          "effectSummary": "CritRate +20%, +15% Bleed infliction bonus",
+          "execution": {
+            "critBps": 2000,
+            "ailments": [
+              {
+                "id": "AIL_03_BLEED",
+                "chance": 0.15,
+                "stacks": 1,
+                "perHit": false
+              }
+            ]
+          }
         },
         {
           "skillId": "SK_KAT_02",
@@ -676,7 +876,18 @@
             "PROVOKE",
             "TANK_SKILL"
           ],
-          "effectSummary": "Hate x2.5 (+350 Flat Hate), Self DEF +15% (2T)"
+          "effectSummary": "Hate x2.5 (+350 Flat Hate), Self DEF +15% (2T)",
+          "execution": {
+            "hateMult": 2.5,
+            "hateFlat": 350,
+            "buffs": [
+              {
+                "stat": "DEF",
+                "potency": 0.15,
+                "turns": 2
+              }
+            ]
+          }
         },
         {
           "skillId": "SK_KAT_03",
@@ -696,7 +907,18 @@
             "BLEED",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "CritRate +15%, Bleed 1 Stack per hit (Base 45%)"
+          "effectSummary": "CritRate +15%, Bleed 1 Stack per hit (Base 45%)",
+          "execution": {
+            "critBps": 1500,
+            "ailments": [
+              {
+                "id": "AIL_03_BLEED",
+                "chance": 0.45,
+                "stacks": 1,
+                "perHit": true
+              }
+            ]
+          }
         },
         {
           "skillId": "SK_KAT_04",
@@ -718,7 +940,18 @@
             "FREEZE",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Front Row AOE, Inflicts Freeze (1T, Base 45%)"
+          "effectSummary": "Front Row AOE, Inflicts Freeze (1T, Base 45%)",
+          "execution": {
+            "ailments": [
+              {
+                "id": "AIL_05_FREEZE",
+                "chance": 0.45,
+                "stacks": 1,
+                "perHit": false,
+                "duration": 10
+              }
+            ]
+          }
         },
         {
           "skillId": "SK_KAT_05",
@@ -741,7 +974,12 @@
             "SHATTER",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Ignores Guard Mitigation & 30% Enemy DEF, Triggers Shatter"
+          "effectSummary": "Ignores Guard Mitigation & 30% Enemy DEF, Triggers Shatter",
+          "execution": {
+            "defIgnoreBps": 3000,
+            "ignoreGuard": true,
+            "shatter": true
+          }
         },
         {
           "skillId": "SK_KAT_06",
@@ -763,7 +1001,11 @@
             "BLEED",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "CritRate +25%, Final Damage x1.25 when Parry Tension active"
+          "effectSummary": "CritRate +25%, Final Damage x1.25 when Parry Tension active",
+          "execution": {
+            "critBps": 2500,
+            "parryDamageMult": 1.25
+          }
         }
       ]
     },
@@ -798,7 +1040,10 @@
             "FAST",
             "STARTER"
           ],
-          "effectSummary": "Fastest Skill in Game, Refunds +8 SP on Crit"
+          "effectSummary": "Fastest Skill in Game, Refunds +8 SP on Crit",
+          "execution": {
+            "critSp": 8
+          }
         },
         {
           "skillId": "SK_DAG_02",
@@ -818,7 +1063,24 @@
             "POISON",
             "PARALYSIS"
           ],
-          "effectSummary": "Poison 1 Stack (Base 60%) & Paralysis (2T, Base 35%)"
+          "effectSummary": "Poison 1 Stack (Base 60%) & Paralysis (2T, Base 35%)",
+          "execution": {
+            "ailments": [
+              {
+                "id": "AIL_01_POISON",
+                "chance": 0.6,
+                "stacks": 1,
+                "perHit": false
+              },
+              {
+                "id": "AIL_04_PARALYSIS",
+                "chance": 0.35,
+                "stacks": 1,
+                "perHit": false,
+                "duration": 20
+              }
+            ]
+          }
         },
         {
           "skillId": "SK_DAG_03",
@@ -839,7 +1101,18 @@
             "DELAY_PUSH",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "ATK -15% (3T, Base 65%) & CTB Delay +8c"
+          "effectSummary": "ATK -15% (3T, Base 65%) & CTB Delay +8c",
+          "execution": {
+            "debuffs": [
+              {
+                "stat": "ATK",
+                "potency": -0.15,
+                "chance": 0.65,
+                "turns": 3
+              }
+            ],
+            "enemyWait": 8
+          }
         },
         {
           "skillId": "SK_DAG_04",
@@ -859,7 +1132,11 @@
             "SUPPORT_LINK",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Reduces Next Acting Ally PostDelay by -25% & Grants +10 SP"
+          "effectSummary": "Reduces Next Acting Ally PostDelay by -25% & Grants +10 SP",
+          "execution": {
+            "allyPostMultiplier": 0.75,
+            "allySp": 10
+          }
         },
         {
           "skillId": "SK_DAG_05",
@@ -879,7 +1156,10 @@
             "ASSASSIN",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Guaranteed Crit vs Back Row, Break, or Paralyzed/Frozen targets"
+          "effectSummary": "Guaranteed Crit vs Back Row, Break, or Paralyzed/Frozen targets",
+          "execution": {
+            "conditionalCrit": true
+          }
         },
         {
           "skillId": "SK_DAG_06",
@@ -902,7 +1182,29 @@
             "PARALYSIS",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Selected Row 5-hit AOE, Inflicts Poison +2, Bleed +1, Paralysis (Base 45%)"
+          "effectSummary": "Selected Row 5-hit AOE, Inflicts Poison +2, Bleed +1, Paralysis (Base 45%)",
+          "execution": {
+            "ailments": [
+              {
+                "id": "AIL_01_POISON",
+                "chance": 0.45,
+                "stacks": 2,
+                "perHit": false
+              },
+              {
+                "id": "AIL_03_BLEED",
+                "chance": 0.45,
+                "stacks": 1,
+                "perHit": false
+              },
+              {
+                "id": "AIL_04_PARALYSIS",
+                "chance": 0.45,
+                "stacks": 1,
+                "perHit": false
+              }
+            ]
+          }
         }
       ]
     },
@@ -936,7 +1238,11 @@
             "BREAK_FOCUS",
             "SHATTER"
           ],
-          "effectSummary": "High Break (32), CTB Delay +6c"
+          "effectSummary": "High Break (32), CTB Delay +6c",
+          "execution": {
+            "enemyWait": 6,
+            "shatter": true
+          }
         },
         {
           "skillId": "SK_MAC_02",
@@ -956,7 +1262,23 @@
             "PROVOKE",
             "TANK_SKILL"
           ],
-          "effectSummary": "Hate x3.0 (+450 Flat Hate), Self DEF +20% & RES +15% (3T)"
+          "effectSummary": "Hate x3.0 (+450 Flat Hate), Self DEF +20% & RES +15% (3T)",
+          "execution": {
+            "hateMult": 3,
+            "hateFlat": 450,
+            "buffs": [
+              {
+                "stat": "DEF",
+                "potency": 0.2,
+                "turns": 3
+              },
+              {
+                "stat": "RES",
+                "potency": 0.15,
+                "turns": 3
+              }
+            ]
+          }
         },
         {
           "skillId": "SK_MAC_03",
@@ -978,7 +1300,11 @@
             "SHATTER",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Front Row AOE, High Break (48), CTB Delay +10c to all hit"
+          "effectSummary": "Front Row AOE, High Break (48), CTB Delay +10c to all hit",
+          "execution": {
+            "enemyWait": 10,
+            "shatter": true
+          }
         },
         {
           "skillId": "SK_MAC_04",
@@ -999,7 +1325,20 @@
             "PARALYSIS",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Paralysis (2T, Base 45%), Enhanced Shatter x2.20 & Break 80 vs Freeze"
+          "effectSummary": "Paralysis (2T, Base 45%), Enhanced Shatter x2.20 & Break 80 vs Freeze",
+          "execution": {
+            "ailments": [
+              {
+                "id": "AIL_04_PARALYSIS",
+                "chance": 0.45,
+                "stacks": 1,
+                "perHit": false,
+                "duration": 20
+              }
+            ],
+            "shatterMult": 2.2,
+            "shatterBreak": 80
+          }
         },
         {
           "skillId": "SK_MAC_05",
@@ -1021,7 +1360,11 @@
             "SHATTER",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Massive Break (75), Grants +20 SP to all allies on Break trigger"
+          "effectSummary": "Massive Break (75), Grants +20 SP to all allies on Break trigger",
+          "execution": {
+            "onBreakAllySp": 20,
+            "shatter": true
+          }
         },
         {
           "skillId": "SK_MAC_06",
@@ -1043,7 +1386,26 @@
             "SHATTER",
             "SWITCH_ELIGIBLE"
           ],
-          "effectSummary": "Highest Break in Game (95), ATK -20% & DEF -20% (3T), Ally Front Row Shield (15% MaxHP)"
+          "effectSummary": "Highest Break in Game (95), ATK -20% & DEF -20% (3T), Ally Front Row Shield (15% MaxHP)",
+          "execution": {
+            "superArmor": true,
+            "debuffs": [
+              {
+                "stat": "ATK",
+                "potency": -0.2,
+                "chance": 1,
+                "turns": 3
+              },
+              {
+                "stat": "DEF",
+                "potency": -0.2,
+                "chance": 1,
+                "turns": 3
+              }
+            ],
+            "frontShieldBps": 1500,
+            "shatter": true
+          }
         }
       ]
     }

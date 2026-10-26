@@ -1,5 +1,1282 @@
 {
-  "schemaVersion": "2.8.0",
+  "schemaVersion": "2.9.0",
+  "swordSkillRulesetVersion": "1.0.0",
+  "swordSkills": [
+    {
+      "skillId": "SK_SW1_01",
+      "nameJa": "スラント・エッジ",
+      "tier": 1,
+      "branch": "A",
+      "unlockProf": 0,
+      "spCost": 22,
+      "baseDelay": 9,
+      "postDelay": 14,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.35,
+      "breakDamage": 18,
+      "tags": [
+        "SLASH",
+        "STARTER"
+      ],
+      "effectSummary": "CritRate +10%, Combo Starter",
+      "execution": {
+        "critBps": 1000
+      },
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_02",
+      "nameJa": "ホリゾンタル・アーク",
+      "tier": 1,
+      "branch": "B",
+      "unlockProf": 50,
+      "spCost": 26,
+      "baseDelay": 10,
+      "postDelay": 15,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.25,
+      "breakDamage": 15,
+      "tags": [
+        "SLASH",
+        "AOE_ROW"
+      ],
+      "effectSummary": "ATK -10% (2T) on hit (35% base chance)",
+      "execution": {
+        "debuffs": [
+          {
+            "stat": "ATK",
+            "potency": -0.1,
+            "chance": 0.35,
+            "turns": 2
+          }
+        ]
+      },
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_03",
+      "nameJa": "ヴァーティカル・クロス",
+      "tier": 2,
+      "branch": "A",
+      "unlockProf": 120,
+      "spCost": 35,
+      "baseDelay": 12,
+      "postDelay": 18,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.75,
+      "breakDamage": 28,
+      "tags": [
+        "SLASH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "BreakDamage x1.25 vs GUARD/SUPER_ARMOR",
+      "execution": {
+        "guardBreakMult": 1.25
+      },
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_04",
+      "nameJa": "ソニック・リープ",
+      "tier": 2,
+      "branch": "B",
+      "unlockProf": 350,
+      "spCost": 38,
+      "baseDelay": 11,
+      "postDelay": 16,
+      "target": "SINGLE_ANY",
+      "hits": 2,
+      "totalMultiplier": 1.8,
+      "breakDamage": 24,
+      "tags": [
+        "THRUST",
+        "RANGED_LUNGE",
+        "INTERRUPT",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Ignores Front Row, Bonus Break +15 vs Casting/Preparing enemies",
+      "execution": {
+        "castingBreakFlat": 15
+      },
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_05",
+      "nameJa": "ヴォーパル・ストライク",
+      "tier": 3,
+      "branch": "A",
+      "unlockProf": 200,
+      "spCost": 52,
+      "baseDelay": 15,
+      "postDelay": 23,
+      "target": "SINGLE_ANY",
+      "hits": 1,
+      "totalMultiplier": 2.45,
+      "breakDamage": 38,
+      "tags": [
+        "THRUST",
+        "HEAVY",
+        "PIERCE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Ignores 25% Enemy DEF, Shatter bonus +30% vs Freeze",
+      "execution": {
+        "defIgnoreBps": 2500,
+        "shatterBonusBps": 3000
+      },
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_06",
+      "nameJa": "ノヴァ・アセンション",
+      "tier": 3,
+      "branch": "B",
+      "unlockProf": 500,
+      "spCost": 64,
+      "baseDelay": 16,
+      "postDelay": 25,
+      "target": "SINGLE_FRONT",
+      "hits": 4,
+      "totalMultiplier": 2.8,
+      "breakDamage": 45,
+      "tags": [
+        "SLASH",
+        "THRUST",
+        "MULTI_HIT",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "4th hit guaranteed Crit + CTB Delay +12c",
+      "execution": {
+        "finalCrit": true,
+        "enemyWait": 12
+      },
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_RAP_01",
+      "nameJa": "リニア・スラスト",
+      "tier": 1,
+      "branch": "A",
+      "unlockProf": 0,
+      "spCost": 20,
+      "baseDelay": 8,
+      "postDelay": 12,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.3,
+      "breakDamage": 14,
+      "tags": [
+        "THRUST",
+        "FAST",
+        "STARTER"
+      ],
+      "effectSummary": "CritRate +15%, Self AGI +10% (2T) on Crit",
+      "execution": {
+        "critBps": 1500,
+        "onCritBuff": {
+          "stat": "AGI",
+          "potency": 0.1,
+          "turns": 2
+        }
+      },
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_02",
+      "nameJa": "パラレル・スティング",
+      "tier": 1,
+      "branch": "B",
+      "unlockProf": 50,
+      "spCost": 24,
+      "baseDelay": 9,
+      "postDelay": 13,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.4,
+      "breakDamage": 16,
+      "tags": [
+        "THRUST",
+        "BLEED"
+      ],
+      "effectSummary": "Bleed 1 Stack (3T, Base 35% per hit)",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 0.35,
+            "stacks": 1,
+            "perHit": true,
+            "duration": 30
+          }
+        ]
+      },
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_03",
+      "nameJa": "トライアングル・ゾーン",
+      "tier": 2,
+      "branch": "A",
+      "unlockProf": 120,
+      "spCost": 34,
+      "baseDelay": 11,
+      "postDelay": 16,
+      "target": "SINGLE_FRONT",
+      "hits": 3,
+      "totalMultiplier": 1.74,
+      "breakDamage": 24,
+      "tags": [
+        "THRUST",
+        "EVASION_BUFF",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Self EVA +15% (2T) after execution",
+      "execution": {
+        "buffs": [
+          {
+            "stat": "EVA",
+            "potency": 0.15,
+            "turns": 2
+          }
+        ]
+      },
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_04",
+      "nameJa": "スター・スプラッシュ",
+      "tier": 2,
+      "branch": "B",
+      "unlockProf": 350,
+      "spCost": 38,
+      "baseDelay": 11,
+      "postDelay": 15,
+      "target": "SINGLE_ANY",
+      "hits": 4,
+      "totalMultiplier": 1.88,
+      "breakDamage": 26,
+      "tags": [
+        "THRUST",
+        "CRIT_AMP",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "CritDamage +0.35 when used in Switch Chain",
+      "execution": {
+        "switchCritDamageBps": 3500
+      },
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_05",
+      "nameJa": "クアドラプル・ペイン",
+      "tier": 3,
+      "branch": "A",
+      "unlockProf": 200,
+      "spCost": 48,
+      "baseDelay": 13,
+      "postDelay": 20,
+      "target": "SINGLE_FRONT",
+      "hits": 4,
+      "totalMultiplier": 2.32,
+      "breakDamage": 32,
+      "tags": [
+        "THRUST",
+        "BLEED",
+        "DELAY_PUSH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Bleed (Base 45% per hit), Final hit CTB Delay +10c",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 0.45,
+            "stacks": 1,
+            "perHit": true
+          }
+        ],
+        "enemyWait": 10
+      },
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_06",
+      "nameJa": "シューティング・スター",
+      "tier": 3,
+      "branch": "B",
+      "unlockProf": 500,
+      "spCost": 60,
+      "baseDelay": 14,
+      "postDelay": 21,
+      "target": "SINGLE_ANY",
+      "hits": 6,
+      "totalMultiplier": 2.7,
+      "breakDamage": 38,
+      "tags": [
+        "THRUST",
+        "SPEED_SCALE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Ignores 20% DEF, Self next BaseDelay -30%",
+      "execution": {
+        "defIgnoreBps": 2000,
+        "nextBaseMultiplier": 0.7
+      },
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_AXE_01",
+      "nameJa": "ブルータル・チョップ",
+      "tier": 1,
+      "branch": "A",
+      "unlockProf": 0,
+      "spCost": 25,
+      "baseDelay": 12,
+      "postDelay": 18,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.55,
+      "breakDamage": 26,
+      "tags": [
+        "SLASH",
+        "STRIKE",
+        "SHATTER"
+      ],
+      "effectSummary": "Break +26, Triggers Shatter x1.50 vs Freeze",
+      "execution": {
+        "shatter": true
+      },
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_02",
+      "nameJa": "ワールウィンド・クリーヴ",
+      "tier": 1,
+      "branch": "B",
+      "unlockProf": 50,
+      "spCost": 30,
+      "baseDelay": 13,
+      "postDelay": 19,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.4,
+      "breakDamage": 22,
+      "tags": [
+        "SLASH",
+        "AOE_ROW"
+      ],
+      "effectSummary": "Sweeps Front Row, Hate Multiplier x1.3",
+      "execution": {
+        "hateMult": 1.3
+      },
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_03",
+      "nameJa": "アーマー・スプリッター",
+      "tier": 2,
+      "branch": "A",
+      "unlockProf": 120,
+      "spCost": 40,
+      "baseDelay": 15,
+      "postDelay": 22,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 2.05,
+      "breakDamage": 38,
+      "tags": [
+        "SLASH",
+        "STRIKE",
+        "DEF_DOWN",
+        "SHATTER",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Inflicts DEF -20% (3T, Base 65%)",
+      "execution": {
+        "debuffs": [
+          {
+            "stat": "DEF",
+            "potency": -0.2,
+            "chance": 0.65,
+            "turns": 3
+          }
+        ]
+      },
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_04",
+      "nameJa": "ボルカニック・クラッシュ",
+      "tier": 2,
+      "branch": "B",
+      "unlockProf": 350,
+      "spCost": 44,
+      "baseDelay": 15,
+      "postDelay": 22,
+      "target": "ROW_FRONT",
+      "hits": 2,
+      "totalMultiplier": 2.1,
+      "breakDamage": 36,
+      "tags": [
+        "SLASH",
+        "FIRE",
+        "BURN",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Inflicts Burn (3T, Base 50%), Damage +20% vs Burned targets",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_02_BURN",
+            "chance": 0.5,
+            "stacks": 1,
+            "perHit": false,
+            "duration": 30
+          }
+        ],
+        "burnDamageMult": 1.2
+      },
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_05",
+      "nameJa": "ギロチン・エクスキューション",
+      "tier": 3,
+      "branch": "A",
+      "unlockProf": 200,
+      "spCost": 58,
+      "baseDelay": 18,
+      "postDelay": 27,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 2.85,
+      "breakDamage": 52,
+      "tags": [
+        "SLASH",
+        "HEAVY",
+        "EXECUTE",
+        "SHATTER",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Final Damage x1.30 vs Break or HP <= 30% targets",
+      "execution": {
+        "executeMult": 1.3,
+        "shatter": true
+      },
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_06",
+      "nameJa": "カタクリズム・レイジ",
+      "tier": 3,
+      "branch": "B",
+      "unlockProf": 500,
+      "spCost": 70,
+      "baseDelay": 19,
+      "postDelay": 28,
+      "target": "SINGLE_FRONT",
+      "hits": 3,
+      "totalMultiplier": 3.3,
+      "breakDamage": 65,
+      "tags": [
+        "SLASH",
+        "STRIKE",
+        "SUPER_ARMOR",
+        "SHATTER",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Uninterruptible during cast, Inflicts DEF -25% & ATK -15% (3T)",
+      "execution": {
+        "superArmor": true,
+        "debuffs": [
+          {
+            "stat": "DEF",
+            "potency": -0.25,
+            "chance": 1,
+            "turns": 3
+          },
+          {
+            "stat": "ATK",
+            "potency": -0.15,
+            "chance": 1,
+            "turns": 3
+          }
+        ],
+        "shatter": true
+      },
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_SCY_01",
+      "nameJa": "クレセント・リープ",
+      "tier": 1,
+      "branch": "A",
+      "unlockProf": 0,
+      "spCost": 24,
+      "baseDelay": 10,
+      "postDelay": 15,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.3,
+      "breakDamage": 16,
+      "tags": [
+        "SLASH",
+        "AOE_ROW",
+        "BLEED"
+      ],
+      "effectSummary": "Front Row AOE, Bleed 1 Stack (3T, Base 40%)",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 0.4,
+            "stacks": 1,
+            "perHit": false,
+            "duration": 30
+          }
+        ]
+      },
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_02",
+      "nameJa": "ヴェノム・サイズ",
+      "tier": 1,
+      "branch": "B",
+      "unlockProf": 50,
+      "spCost": 26,
+      "baseDelay": 11,
+      "postDelay": 16,
+      "target": "SINGLE_ANY",
+      "hits": 1,
+      "totalMultiplier": 1.4,
+      "breakDamage": 18,
+      "tags": [
+        "SLASH",
+        "POISON",
+        "RANGED_HOOK"
+      ],
+      "effectSummary": "Targets Any Row, Poison 1 Stack (4T, Base 55%)",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_01_POISON",
+            "chance": 0.55,
+            "stacks": 1,
+            "perHit": false,
+            "duration": 4
+          }
+        ]
+      },
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_03",
+      "nameJa": "グリム・ハーベスト",
+      "tier": 2,
+      "branch": "A",
+      "unlockProf": 120,
+      "spCost": 38,
+      "baseDelay": 13,
+      "postDelay": 19,
+      "target": "ROW_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.8,
+      "breakDamage": 26,
+      "tags": [
+        "SLASH",
+        "DRAIN",
+        "BLEED",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Bleed 1 Stack per hit (Base 40%), Drains 15% of damage as HP",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 0.4,
+            "stacks": 1,
+            "perHit": true
+          }
+        ],
+        "drainBps": 1500
+      },
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_04",
+      "nameJa": "カース・バインディング",
+      "tier": 2,
+      "branch": "B",
+      "unlockProf": 350,
+      "spCost": 42,
+      "baseDelay": 13,
+      "postDelay": 19,
+      "target": "SINGLE_ANY",
+      "hits": 2,
+      "totalMultiplier": 1.9,
+      "breakDamage": 28,
+      "tags": [
+        "SLASH",
+        "DARK",
+        "CURSE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Inflicts Curse (3T, Base 60%: Heal -50%, Buff Block, Damage Taken +15%)",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_06_CURSE",
+            "chance": 0.6,
+            "stacks": 1,
+            "perHit": false,
+            "duration": 30
+          }
+        ],
+        "enhancedCurse": true
+      },
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_05",
+      "nameJa": "ペイン・エクストラクター",
+      "tier": 3,
+      "branch": "A",
+      "unlockProf": 200,
+      "spCost": 54,
+      "baseDelay": 16,
+      "postDelay": 24,
+      "target": "SINGLE_ANY",
+      "hits": 3,
+      "totalMultiplier": 2.4,
+      "breakDamage": 36,
+      "tags": [
+        "SLASH",
+        "AILMENT_BURST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Final Damage +20% per distinct ailment on target (up to +60%)",
+      "execution": {
+        "ailmentDamageBps": 2000,
+        "ailmentDamageCapBps": 6000
+      },
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_06",
+      "nameJa": "アビス・レクイエム",
+      "tier": 3,
+      "branch": "B",
+      "unlockProf": 500,
+      "spCost": 66,
+      "baseDelay": 17,
+      "postDelay": 26,
+      "target": "ALL_ENEMIES",
+      "hits": 3,
+      "totalMultiplier": 2.55,
+      "breakDamage": 40,
+      "tags": [
+        "SLASH",
+        "DARK",
+        "AOE_ALL",
+        "DRAIN",
+        "BLEED",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "All Enemies AOE, Bleed +2 Stacks & Curse, Instant Hemorrhage at 5 Stacks, 20% HP Drain",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 1,
+            "stacks": 2,
+            "perHit": false
+          },
+          {
+            "id": "AIL_06_CURSE",
+            "chance": 1,
+            "stacks": 1,
+            "perHit": false
+          }
+        ],
+        "drainBps": 2000
+      },
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_KAT_01",
+      "nameJa": "抜刀・緋扇",
+      "tier": 1,
+      "branch": "A",
+      "unlockProf": 0,
+      "spCost": 23,
+      "baseDelay": 9,
+      "postDelay": 14,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.4,
+      "breakDamage": 18,
+      "tags": [
+        "SLASH",
+        "IAI",
+        "CRIT_UP"
+      ],
+      "effectSummary": "CritRate +20%, +15% Bleed infliction bonus",
+      "execution": {
+        "critBps": 2000,
+        "ailments": [
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 0.15,
+            "stacks": 1,
+            "perHit": false
+          }
+        ]
+      },
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_02",
+      "nameJa": "威風・金剛立ち",
+      "tier": 1,
+      "branch": "B",
+      "unlockProf": 50,
+      "spCost": 26,
+      "baseDelay": 10,
+      "postDelay": 14,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.25,
+      "breakDamage": 20,
+      "tags": [
+        "SLASH",
+        "PROVOKE",
+        "TANK_SKILL"
+      ],
+      "effectSummary": "Hate x2.5 (+350 Flat Hate), Self DEF +15% (2T)",
+      "execution": {
+        "hateMult": 2.5,
+        "hateFlat": 350,
+        "buffs": [
+          {
+            "stat": "DEF",
+            "potency": 0.15,
+            "turns": 2
+          }
+        ]
+      },
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_03",
+      "nameJa": "連閃・双月",
+      "tier": 2,
+      "branch": "A",
+      "unlockProf": 120,
+      "spCost": 36,
+      "baseDelay": 12,
+      "postDelay": 17,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.84,
+      "breakDamage": 28,
+      "tags": [
+        "SLASH",
+        "BLEED",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "CritRate +15%, Bleed 1 Stack per hit (Base 45%)",
+      "execution": {
+        "critBps": 1500,
+        "ailments": [
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 0.45,
+            "stacks": 1,
+            "perHit": true
+          }
+        ]
+      },
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_04",
+      "nameJa": "居合・白夜霜刃",
+      "tier": 2,
+      "branch": "B",
+      "unlockProf": 350,
+      "spCost": 40,
+      "baseDelay": 12,
+      "postDelay": 18,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.9,
+      "breakDamage": 30,
+      "tags": [
+        "SLASH",
+        "IAI",
+        "ICE",
+        "FREEZE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Front Row AOE, Inflicts Freeze (1T, Base 45%)",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_05_FREEZE",
+            "chance": 0.45,
+            "stacks": 1,
+            "perHit": false,
+            "duration": 10
+          }
+        ]
+      },
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_05",
+      "nameJa": "絶空・兜割り",
+      "tier": 3,
+      "branch": "A",
+      "unlockProf": 200,
+      "spCost": 54,
+      "baseDelay": 15,
+      "postDelay": 23,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 2.6,
+      "breakDamage": 44,
+      "tags": [
+        "SLASH",
+        "IAI",
+        "HEAVY",
+        "PIERCE",
+        "SHATTER",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Ignores Guard Mitigation & 30% Enemy DEF, Triggers Shatter",
+      "execution": {
+        "defIgnoreBps": 3000,
+        "ignoreGuard": true,
+        "shatter": true
+      },
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_06",
+      "nameJa": "無明・天閃八重桜",
+      "tier": 3,
+      "branch": "B",
+      "unlockProf": 500,
+      "spCost": 68,
+      "baseDelay": 16,
+      "postDelay": 25,
+      "target": "SINGLE_ANY",
+      "hits": 8,
+      "totalMultiplier": 3.04,
+      "breakDamage": 48,
+      "tags": [
+        "SLASH",
+        "IAI",
+        "MULTI_HIT",
+        "BLEED",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "CritRate +25%, Final Damage x1.25 when Parry Tension active",
+      "execution": {
+        "critBps": 2500,
+        "parryDamageMult": 1.25
+      },
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_DAG_01",
+      "nameJa": "クイック・スリット",
+      "tier": 1,
+      "branch": "A",
+      "unlockProf": 0,
+      "spCost": 18,
+      "baseDelay": 7,
+      "postDelay": 11,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.24,
+      "breakDamage": 12,
+      "tags": [
+        "SLASH",
+        "THRUST",
+        "FAST",
+        "STARTER"
+      ],
+      "effectSummary": "Fastest Skill in Game, Refunds +8 SP on Crit",
+      "execution": {
+        "critSp": 8
+      },
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_02",
+      "nameJa": "ヴァイパー・ファング",
+      "tier": 1,
+      "branch": "B",
+      "unlockProf": 50,
+      "spCost": 22,
+      "baseDelay": 8,
+      "postDelay": 12,
+      "target": "SINGLE_ANY",
+      "hits": 1,
+      "totalMultiplier": 1.3,
+      "breakDamage": 14,
+      "tags": [
+        "THRUST",
+        "POISON",
+        "PARALYSIS"
+      ],
+      "effectSummary": "Poison 1 Stack (Base 60%) & Paralysis (2T, Base 35%)",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_01_POISON",
+            "chance": 0.6,
+            "stacks": 1,
+            "perHit": false
+          },
+          {
+            "id": "AIL_04_PARALYSIS",
+            "chance": 0.35,
+            "stacks": 1,
+            "perHit": false,
+            "duration": 20
+          }
+        ]
+      },
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_03",
+      "nameJa": "シャドウ・スティッチ",
+      "tier": 2,
+      "branch": "A",
+      "unlockProf": 120,
+      "spCost": 32,
+      "baseDelay": 10,
+      "postDelay": 14,
+      "target": "SINGLE_ANY",
+      "hits": 2,
+      "totalMultiplier": 1.68,
+      "breakDamage": 22,
+      "tags": [
+        "THRUST",
+        "ATK_DOWN",
+        "DELAY_PUSH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "ATK -15% (3T, Base 65%) & CTB Delay +8c",
+      "execution": {
+        "debuffs": [
+          {
+            "stat": "ATK",
+            "potency": -0.15,
+            "chance": 0.65,
+            "turns": 3
+          }
+        ],
+        "enemyWait": 8
+      },
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_04",
+      "nameJa": "トリック・アクセル",
+      "tier": 2,
+      "branch": "B",
+      "unlockProf": 350,
+      "spCost": 35,
+      "baseDelay": 9,
+      "postDelay": 13,
+      "target": "SINGLE_ANY",
+      "hits": 3,
+      "totalMultiplier": 1.74,
+      "breakDamage": 20,
+      "tags": [
+        "SLASH",
+        "SUPPORT_LINK",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Reduces Next Acting Ally PostDelay by -25% & Grants +10 SP",
+      "execution": {
+        "allyPostMultiplier": 0.75,
+        "allySp": 10
+      },
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_05",
+      "nameJa": "サイレント・アサシネーション",
+      "tier": 3,
+      "branch": "A",
+      "unlockProf": 200,
+      "spCost": 46,
+      "baseDelay": 12,
+      "postDelay": 18,
+      "target": "SINGLE_ANY",
+      "hits": 3,
+      "totalMultiplier": 2.28,
+      "breakDamage": 30,
+      "tags": [
+        "THRUST",
+        "ASSASSIN",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Guaranteed Crit vs Back Row, Break, or Paralyzed/Frozen targets",
+      "execution": {
+        "conditionalCrit": true
+      },
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_06",
+      "nameJa": "ファントム・ヴェノム・レイン",
+      "tier": 3,
+      "branch": "B",
+      "unlockProf": 500,
+      "spCost": 56,
+      "baseDelay": 13,
+      "postDelay": 19,
+      "target": "ROW_ANY",
+      "hits": 5,
+      "totalMultiplier": 2.5,
+      "breakDamage": 34,
+      "tags": [
+        "THRUST",
+        "AOE_ROW",
+        "POISON",
+        "BLEED",
+        "PARALYSIS",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Selected Row 5-hit AOE, Inflicts Poison +2, Bleed +1, Paralysis (Base 45%)",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_01_POISON",
+            "chance": 0.45,
+            "stacks": 2,
+            "perHit": false
+          },
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 0.45,
+            "stacks": 1,
+            "perHit": false
+          },
+          {
+            "id": "AIL_04_PARALYSIS",
+            "chance": 0.45,
+            "stacks": 1,
+            "perHit": false
+          }
+        ]
+      },
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_MAC_01",
+      "nameJa": "ヘヴィ・バッシュ",
+      "tier": 1,
+      "branch": "A",
+      "unlockProf": 0,
+      "spCost": 24,
+      "baseDelay": 11,
+      "postDelay": 17,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.45,
+      "breakDamage": 32,
+      "tags": [
+        "STRIKE",
+        "BREAK_FOCUS",
+        "SHATTER"
+      ],
+      "effectSummary": "High Break (32), CTB Delay +6c",
+      "execution": {
+        "enemyWait": 6,
+        "shatter": true
+      },
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_02",
+      "nameJa": "フォートレス・ガードスタンプ",
+      "tier": 1,
+      "branch": "B",
+      "unlockProf": 50,
+      "spCost": 28,
+      "baseDelay": 11,
+      "postDelay": 16,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.3,
+      "breakDamage": 28,
+      "tags": [
+        "STRIKE",
+        "PROVOKE",
+        "TANK_SKILL"
+      ],
+      "effectSummary": "Hate x3.0 (+450 Flat Hate), Self DEF +20% & RES +15% (3T)",
+      "execution": {
+        "hateMult": 3,
+        "hateFlat": 450,
+        "buffs": [
+          {
+            "stat": "DEF",
+            "potency": 0.2,
+            "turns": 3
+          },
+          {
+            "stat": "RES",
+            "potency": 0.15,
+            "turns": 3
+          }
+        ]
+      },
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_03",
+      "nameJa": "アース・シェイカー",
+      "tier": 2,
+      "branch": "A",
+      "unlockProf": 120,
+      "spCost": 38,
+      "baseDelay": 14,
+      "postDelay": 21,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.85,
+      "breakDamage": 48,
+      "tags": [
+        "STRIKE",
+        "AOE_ROW",
+        "DELAY_PUSH",
+        "SHATTER",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Front Row AOE, High Break (48), CTB Delay +10c to all hit",
+      "execution": {
+        "enemyWait": 10,
+        "shatter": true
+      },
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_04",
+      "nameJa": "グレイシャー・ブレイカー",
+      "tier": 2,
+      "branch": "B",
+      "unlockProf": 350,
+      "spCost": 42,
+      "baseDelay": 14,
+      "postDelay": 20,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.96,
+      "breakDamage": 56,
+      "tags": [
+        "STRIKE",
+        "SHATTER",
+        "PARALYSIS",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Paralysis (2T, Base 45%), Enhanced Shatter x2.20 & Break 80 vs Freeze",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_04_PARALYSIS",
+            "chance": 0.45,
+            "stacks": 1,
+            "perHit": false,
+            "duration": 20
+          }
+        ],
+        "shatterMult": 2.2,
+        "shatterBreak": 80
+      },
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_05",
+      "nameJa": "メテオ・インパクト",
+      "tier": 3,
+      "branch": "A",
+      "unlockProf": 200,
+      "spCost": 56,
+      "baseDelay": 17,
+      "postDelay": 26,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 2.75,
+      "breakDamage": 75,
+      "tags": [
+        "STRIKE",
+        "HEAVY",
+        "BREAK_FOCUS",
+        "SHATTER",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Massive Break (75), Grants +20 SP to all allies on Break trigger",
+      "execution": {
+        "onBreakAllySp": 20,
+        "shatter": true
+      },
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_06",
+      "nameJa": "タイタン・ラグナロク",
+      "tier": 3,
+      "branch": "B",
+      "unlockProf": 500,
+      "spCost": 68,
+      "baseDelay": 18,
+      "postDelay": 27,
+      "target": "ROW_FRONT",
+      "hits": 2,
+      "totalMultiplier": 3.1,
+      "breakDamage": 95,
+      "tags": [
+        "STRIKE",
+        "AOE_ROW",
+        "SUPER_ARMOR",
+        "SHATTER",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Highest Break in Game (95), ATK -20% & DEF -20% (3T), Ally Front Row Shield (15% MaxHP)",
+      "execution": {
+        "superArmor": true,
+        "debuffs": [
+          {
+            "stat": "ATK",
+            "potency": -0.2,
+            "chance": 1,
+            "turns": 3
+          },
+          {
+            "stat": "DEF",
+            "potency": -0.2,
+            "chance": 1,
+            "turns": 3
+          }
+        ],
+        "frontShieldBps": 1500,
+        "shatter": true
+      },
+      "weaponType": "MACE_2H"
+    }
+  ],
   "equipmentRules": {
     "version": "1.0.0",
     "affixes": {
@@ -572,7 +1849,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "bd3c3cdbda0db6af3207fa6d23c5e7eadba2476eb145b352b48e0817f81f5fac",
+  "masterDataDigest": "21f6cb1a06d101cccacb5d2586d6b66a8d70795d7c5a4016d3bab2fdfa4ef610",
   "floor": 6,
   "masterSeed": 42,
   "ecosystem": {

@@ -7,6 +7,7 @@ export class MonteCarloCTBSimulator {
     return (['PLAYER', 'DPS', 'TANK', 'HEAL'] as const).map(role => {
       const stats = CardinalProgressionRules.expectedStats(role, level);
       const actor = createActor(role, role, level, stats, CardinalFloorScaler.getWeaponAtk(floor, 'RARE', 10));
+      actor.skillPolicy = 'LEGACY';
       actor.proficiency = scale.proficiencyCap;
       return actor;
     });
@@ -44,7 +45,7 @@ export class MonteCarloCTBSimulator {
       return { trials, wins, winRate: wins / trials, averageActions: actions / trials, averageCounts: counts / trials, averageTurnsToBreak: countedBreaks ? breaks / countedBreaks : 0, errors: failures };
     });
     const winRateGimmickUnsealed = cases[0].winRate, winRateGimmickSealed = cases[1].winRate;
-    return { progressionRulesetVersion: CardinalProgressionRules.version, scalingRulesetVersion: CardinalFloorScaler.version, soulRulesetVersion: CardinalSoulRules.version, equipmentProfile: 'BASELINE_NO_SOULS', masterDataDigest: MASTER_PROVENANCE.masterDataDigest, floor, trials, seed: masterSeed, winRateGimmickUnsealed, winRateGimmickSealed, averageTurnsToBreak: cases[1].averageTurnsToBreak, oneShotRiskDetected, errors,
+    return { progressionRulesetVersion: CardinalProgressionRules.version, scalingRulesetVersion: CardinalFloorScaler.version, soulRulesetVersion: CardinalSoulRules.version, equipmentProfile: 'BASELINE_LEGACY_SKILL_PACKETS_NO_SOULS', masterDataDigest: MASTER_PROVENANCE.masterDataDigest, floor, trials, seed: masterSeed, winRateGimmickUnsealed, winRateGimmickSealed, averageTurnsToBreak: cases[1].averageTurnsToBreak, oneShotRiskDetected, errors,
       balancePassed: errors === 0 && !oneShotRiskDetected && winRateGimmickUnsealed >= 0.15 && winRateGimmickUnsealed <= 0.3 && winRateGimmickSealed >= 0.75 && winRateGimmickSealed <= 0.9,
       unsealed: cases[0], sealed: cases[1] };
   }

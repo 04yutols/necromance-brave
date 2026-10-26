@@ -1,7 +1,8 @@
+import { planSwordSkill } from './SwordSkillPlanner.js';
 import { EquipmentEffectResolver as Equipment } from './EquipmentEffectResolver.js';
 import { BreakRecoveryManager, BREAK_RECOVERY_COUNTS } from './BreakRecoveryManager.js';
 import { EnvironmentalAuraResolver } from './EnvironmentalAuraResolver.js';
-import { MonsterDef, SeededPRNG, BehaviorNode, CombatRule, CardinalSkillMutationEngine, skills, SoulBurst, config, CardinalEconomyRules as Economy, CardinalBossRules, CardinalTelemetryRules as TelemetryRules } from '@necromance/cardinal-engine';
+import { MonsterDef, SeededPRNG, BehaviorNode, CombatRule, CardinalSkillMutationEngine, skills, SoulBurst, config, CardinalEconomyRules as Economy, CardinalBossRules, CardinalTelemetryRules as TelemetryRules, CardinalSwordSkillRules as SwordRules, SkillExecution, SkillBuff } from '@necromance/cardinal-engine';
 import { SpecialCombatRuleManager, SpecialRuleState } from './SpecialCombatRuleManager.js';
 import { GlobalEventBus } from '../events/GlobalEventBus.js';
 import { CombatActor, RuntimeEnemy, createEnemy, deriveStats, AilmentType } from './types.js';
@@ -43,6 +44,7 @@ export class CombatSession {
     }
     return result;
   }
+  public legacySkills = false;
   private rearTicks = 0;
   private auraTicks = 0;
   public rules?: SpecialCombatRuleManager;
@@ -50,14 +52,17 @@ export class CombatSession {
   private previousTiers: Record<string, number> = {};
   public snapshot() {
     this.validateTelemetry();
-    return { telemetry: this.telemetry, telemetryContext: this.telemetryContext, bossRulesetVersion: CardinalBossRules.version as string | undefined, party: this.party, enemy: this.enemy, count: this.timeline.count, actions: this.actions, breaks: this.breaks, firstBreakTurn: this.firstBreakTurn, parries: this.parries, switchCount: this.switchCount, log: this.log, slots: this.formation.slots, stance: this.formation.stance, chain: this.formation.chain, chainRemaining: this.formation.chainRemaining, switchCooldown: this.formation.switchCooldown, rearTicks: this.rearTicks, auraTicks: this.auraTicks, randomState: this.rng.getState(), previousTiers: this.previousTiers, oneShotRiskDetected: this.oneShotRiskDetected, ruleState: this.rules?.state, targetId: this.targetId };
+    return { skillRulesetVersion: SwordRules.version as string|undefined, legacySkills: this.legacySkills, telemetry: this.telemetry, telemetryContext: this.telemetryContext, bossRulesetVersion: CardinalBossRules.version as string | undefined, party: this.party, enemy: this.enemy, count: this.timeline.count, actions: this.actions, breaks: this.breaks, firstBreakTurn: this.firstBreakTurn, parries: this.parries, switchCount: this.switchCount, log: this.log, slots: this.formation.slots, stance: this.formation.stance, chain: this.formation.chain, chainRemaining: this.formation.chainRemaining, switchCooldown: this.formation.switchCooldown, rearTicks: this.rearTicks, auraTicks: this.auraTicks, randomState: this.rng.getState(), previousTiers: this.previousTiers, oneShotRiskDetected: this.oneShotRiskDetected, ruleState: this.rules?.state, targetId: this.targetId };
   }
   public static restore(snapshot: ReturnType<CombatSession['snapshot']>, events = new GlobalEventBus()): CombatSession {
+    snapshot = structuredClone(snapshot);
+    if (snapshot.skillRulesetVersion !== undefined && snapshot.skillRulesetVersion !== SwordRules.version) throw new Error('Unsupported sword skill rules');
     if (snapshot.bossRulesetVersion !== undefined && snapshot.bossRulesetVersion !== CardinalBossRules.version) throw new Error('Unsupported boss combat rules');
     if (snapshot.telemetry && snapshot.telemetry.rulesetVersion !== TelemetryRules.version) throw new Error('Unsupported combat telemetry rules');
     const session = new CombatSession(snapshot.party, snapshot.enemy.definition, 0, new SeededPRNG(snapshot.randomState), events, undefined, snapshot.telemetryContext, true);
     if (snapshot.telemetry) session.telemetry = structuredClone(snapshot.telemetry);
     session.validateTelemetry();
+    session.legacySkills = snapshot.legacySkills ?? snapshot.skillRulesetVersion === undefined;
     Object.assign(session.enemy, snapshot.enemy);
     session.enemy.breakRecoveryRemaining ??= 0;
     session.timeline.count = snapshot.count;
@@ -106,7 +111,8 @@ export class CombatSession {
     }
     if (actor.hp <= 0) { this.formation.autoShift(); return actor; }
     if (actor.role === 'ENEMY') this.enemyTurn();
-    else this.execute(actor, actor.role === 'PLAYER' && playerAction ? playerAction : AllyCombatAIEngine.decideTurnAction(actor, this.party, this.enemy, this.formation.stance));
+    else this.execute(actor, actor.role === 'PLAYER' && playerAction ? playerAction : AllyCombatAIEngine.decideTurnAction(actor, this.party, this.enemy, this.formation.stance, this.legacySkills));
+    for(const buff of actor.buffs)if(buff.turns!==undefined && buff.appliedAction!==this.actions)buff.turns--;actor.buffs=actor.buffs.filter(b=>b.turns===undefined||b.turns>0);
     this.formation.autoShift();
     if (this.finished) this.events.emit(this.won ? 'ON_ENEMY_DEFEATED' : 'ON_COMBAT_END', { floor: this.enemy.definition.floor, enemyId: this.enemy.id, won: this.won, rank: this.enemy.definition.rank });
     return actor;
@@ -144,12 +150,53 @@ export class CombatSession {
     }
   }
   private schedule(actor: CombatActor, base: number, post: number, combo = false) {
+    base *= actor.nextBaseDelayMultiplier ?? 1; post *= actor.nextPostDelayMultiplier ?? 1; delete actor.nextBaseDelayMultiplier;delete actor.nextPostDelayMultiplier;
     const aura = EnvironmentalAuraResolver.effects(this.enemy);
     if (actor.role !== 'ENEMY' && (aura.gravity || aura.statMultiplier !== 1)) {
       const stats = { ...actor.stats }; for (const key of ['STR', 'VIT', 'AGI', 'DEX'] as const) stats[key] *= aura.statMultiplier;
       if (aura.gravity) stats.AGI *= 0.7;
       const delay = CTBTimelineEngine.actionWait({ ...actor, stats }, base, post, { combo }); actor.waitCount = delay.waitCount; actor.activePostDelay = delay.postDelay;
     } else this.timeline.schedule(actor, base, post, combo);
+  }
+
+  public skillCost(actor:CombatActor,id:string):number {
+    return planSwordSkill(actor,this.enemy,id).cost;
+  }
+  private skillElement(s:ReturnType<typeof SwordRules.get>,actor:CombatActor):'NONE'|'FIRE'|'ICE'|'BOLT'|'DARK' {return (s.tags.find(t=>['FIRE','ICE','BOLT','DARK'].includes(t))??actor.element) as 'NONE'|'FIRE'|'ICE'|'BOLT'|'DARK';}
+  private skillTargets(s:ReturnType<typeof SwordRules.get>,row:'FRONT'|'BACK'='FRONT'):string[] {
+    const body={id:'BODY',row:this.enemy.definition.row??'FRONT'},parts=(this.rules?.state.targets??[]).filter(p=>p.hp>0).map(p=>({id:p.id,row:'FRONT'})),all=[...parts,body];
+    let targets = s.target==='ALL_ENEMIES'?all : s.target==='ROW_FRONT'?all.filter(p=>p.row==='FRONT') : s.target==='ROW_ANY'?all.filter(p=>p.row===row) : [all.find(p=>p.id===this.targetId)??body].filter(p=>s.target==='SINGLE_ANY'||p.row==='FRONT');
+    if(!targets.length)throw new Error('No valid target in the selected row');return targets.map(t=>t.id);
+  }
+  private skillBuff(actor:CombatActor,b:SkillBuff,id:string) {BuffStackingResolver.apply(actor,{...b,bucket:'B',remaining:1,groupId:`SKILL_${b.stat}_${b.potency<0?'DOWN':'UP'}`,skillUid:id,stackable:false,appliedAction:this.actions});}
+  private skillAilments(actor:CombatActor,x:SkillExecution,perHit:boolean,hit:number,applied:Record<string,boolean>={}) {
+    for(const [i,a]of(x.ailments??[]).entries())if(a.perHit===perHit&&!applied[`${i}_${perHit?hit:'packet'}`]){
+      applied[`${i}_${perHit?hit:'packet'}`]=true;
+      if(this.status.tryInflictAilment(actor,this.enemy,a.id as AilmentType,a.chance,a.chance===1,a.duration)){
+        if(x.enhancedCurse&&a.id==='AIL_06_CURSE')this.enemy.enhancedCurse=true;
+        for(let n=1;n<a.stacks;n++)this.status.tryInflictAilment(actor,this.enemy,a.id as AilmentType,a.chance,true,a.duration);
+      }
+    }
+  }
+  private performSwordSkill(actor:CombatActor,s:ReturnType<typeof SwordRules.get>,mutation:ReturnType<typeof CardinalSkillMutationEngine.mutateSkill>,x:SkillExecution,mult:number,baseBreak:number,row?:'FRONT'|'BACK') {
+    x={...x,ailments:x.ailments?.map(a=>({...a,chance:Math.min(1,a.chance*mutation.ailmentChanceMultiplier)}))};
+    const target=this.targetId,physical=actor.physicalAttr,element=actor.element,targets=this.skillTargets(s,row),before=this.breaks;
+    const packet={weak:false,crisis:false,damage:0,crit:false,critHits:0,mutationHeal:false,applied:{} as Record<string,boolean>};
+    const hits=mutation.hitCount,casting=!!this.enemy.charging,guarded=this.enemy.guardRemaining>0||(this.enemy.superArmorRemaining??0)>0;
+    const breakTotal=baseBreak*(guarded?x.guardBreakMult??1:1)+(casting?x.castingBreakFlat??0:0);
+    const attributes=s.tags.filter(t=>['SLASH','THRUST','STRIKE'].includes(t)).map(t=>t==='THRUST'?'PIERCE':t);
+    actor.physicalAttr=attributes.find(a=>this.enemy.definition.weakPhysical.includes(a))??attributes[0]??physical;actor.element=this.skillElement(s,actor);
+    try {
+      for(const id of targets){this.targetId=id;for(let hit=0;hit<hits&&!this.finished&&actor.hp>0;hit++)this.hitEnemy(actor,mult/hits,breakTotal/hits,1,mutation,{skill:true,execution:x,hit,hits,packet});}
+      if(packet.damage>0&&this.enemy.hp>0){this.enemy.waitCount+=x.enemyWait??0;this.skillAilments(actor,x,false,0,packet.applied);for(const d of x.debuffs??[]){const chance=Math.min(.95,d.chance*(1+actor.stats.DEX*.002)+(Equipment.effects(actor).ailmentChanceBps??0)/10000);if(d.chance===1||this.rng.nextFloat()<chance)this.skillBuff(this.enemy,d,s.skillId);}}
+      if(actor.hp>0){for(const b of x.buffs??[])this.skillBuff(actor,b,s.skillId);if(packet.crit&&x.onCritBuff)this.skillBuff(actor,x.onCritBuff,s.skillId);if(x.critSp)actor.sp=Math.min(actor.maxSp,actor.sp+x.critSp*packet.critHits);
+        actor.hate=actor.hate*(x.hateMult??1)+(x.hateFlat??0);
+        if(x.allyPostMultiplier||x.allySp){const ally=this.party.filter(a=>a!==actor&&a.hp>0).sort((a,b)=>a.waitCount-b.waitCount)[0];if(ally){if(x.allyPostMultiplier)ally.nextPostDelayMultiplier=Math.min(ally.nextPostDelayMultiplier??1,x.allyPostMultiplier);ally.sp=Math.min(ally.maxSp,ally.sp+(x.allySp??0));}}
+        if(this.breaks>before&&x.onBreakAllySp)for(const ally of this.party.filter(a=>a!==actor&&a.hp>0))ally.sp=Math.min(ally.maxSp,ally.sp+x.onBreakAllySp);
+        if(x.frontShieldBps)for(const ally of this.party.filter(a=>a.hp>0&&this.formation.isFront(a))){ally.shieldHp=Math.max(ally.shieldHp??0,Math.floor(ally.maxHp*x.frontShieldBps/10000));ally.shieldRemaining=30;}
+      }
+      this.interruptForPhase2();this.events.emit('ON_DAMAGE_CALC',{actorId:actor.id,targetId:this.enemy.id,damage:packet.damage,skillId:s.skillId,hits});
+    } finally {actor.physicalAttr=physical;actor.element=element;this.targetId=target;}
   }
 
   public execute(actor: CombatActor, action: AllyAction): void {
@@ -177,27 +224,31 @@ export class CombatSession {
       this.schedule(actor, 15, 20);
       this.events.emit('ON_SOUL_BURST', { actorId: actor.id }); return;
     }
+    const explicit = action.kind==='SKILL'||action.skillId!==undefined;
+    const chosen = explicit ? SwordRules.get(actor.weaponType,action.skillId??'',actor.proficiency) : undefined;
     const defaults = { NORMAL: [0, 12, 0, 1, 10], LIGHT: [20, 10, 15, 1.8, 20], MID: [35, 14, 28, 2.7, 35], HEAVY: [55, 18, 45, 4.2, 55] };
-    let kind = action.kind in defaults ? action.kind as keyof typeof defaults : 'NORMAL';
+    let kind: keyof typeof defaults = chosen ? chosen.tier===3?'HEAVY':chosen.tier===2?'MID':'LIGHT' : action.kind in defaults ? action.kind as keyof typeof defaults : 'NORMAL';
     let [cost, base, post, mult, breakDamage] = defaults[kind];
     let mutation: ReturnType<typeof CardinalSkillMutationEngine.mutateSkill> | undefined;
-    const unlocked = skills.weaponArchetypes.find(w => w.weaponType === actor.weaponType)?.skills.filter(s => s.unlockProf <= actor.proficiency && s.tier === (kind === 'HEAVY' ? 3 : kind === 'MID' ? 2 : 1));
-    if (kind !== 'NORMAL' && unlocked?.length) {
-      const skill = unlocked[0];
-      const mutated = mutation = CardinalSkillMutationEngine.mutateSkill({ skillId: skill.skillId, name: skill.nameJa, tier: skill.tier as 1 | 2 | 3, spCost: skill.spCost, baseDelay: skill.baseDelay, postDelay: skill.postDelay, damageMult: skill.totalMultiplier, hitCount: skill.hits, baseBreak: skill.breakDamage }, actor.stats, actor.proficiency, actor.element as 'NONE' | 'FIRE' | 'ICE' | 'BOLT' | 'DARK');
+    let skill = chosen ?? (kind==='NORMAL'?undefined:SwordRules.all().find(s=>s.weaponType===actor.weaponType&&s.tier===(kind==='HEAVY'?3:kind==='MID'?2:1)&&s.unlockProf<=actor.proficiency));
+    let execution:SkillExecution|undefined;
+    if (skill) {
+      const mutated = mutation = CardinalSkillMutationEngine.mutateSkill({ skillId: skill.skillId, name: skill.nameJa, tier: skill.tier as 1 | 2 | 3, spCost: skill.spCost, baseDelay: skill.baseDelay, postDelay: skill.postDelay, damageMult: skill.totalMultiplier, hitCount: skill.hits, baseBreak: skill.breakDamage }, actor.stats, actor.proficiency, this.skillElement(skill,actor));
       [cost, base, post, mult, breakDamage] = [mutated.spCost, mutated.baseDelay, mutated.postDelay, mutated.damageMult, mutated.baseBreak];
-    } else if (kind !== 'NORMAL') { kind = 'NORMAL'; [cost, base, post, mult, breakDamage] = defaults.NORMAL; }
+      if(!this.legacySkills && explicit)execution=skill.execution;
+      if(execution)this.skillTargets(skill,action.targetRow);
+    } else if(kind!=='NORMAL'){kind='NORMAL';[cost,base,post,mult,breakDamage]=defaults.NORMAL;}
     const tier = Math.floor((this.enemy.definition.floor - 1) / 10) + 1;
     cost = Math.ceil(cost * (1 - (Equipment.effects(actor).skillSpReductionBps ?? 0) / 10000));
     if (aura.blizzard) cost = Math.ceil(cost * 1.5);
-    if (actor.sp < cost) { kind = 'NORMAL'; [cost, base, post, mult, breakDamage] = defaults.NORMAL; }
+    if (actor.sp < cost) { if(explicit)throw new Error('Insufficient SP for selected skill'); kind = 'NORMAL'; [cost, base, post, mult, breakDamage] = defaults.NORMAL;mutation=undefined;execution=undefined;skill=undefined; }
     actor.sp -= cost;
     if (kind === 'NORMAL') actor.sp = Math.min(actor.maxSp, actor.sp + (actor.ailments.AIL_06_CURSE ? 7 : 15));
     else { this.credit('SKILL_SEEKER', actor); this.events.emit('ON_SKILL_CAST', { actorId: actor.id, kind }); }
     this.status.onAttack(actor);
     const skillTier = kind === 'HEAVY' ? 3 : kind === 'MID' ? 2 : kind === 'LIGHT' ? 1 : 0;
     const combo = !!skillTier && this.previousTiers[actor.id] === skillTier - 1 && skillTier > 1;
-    if (actor.hp > 0) this.hitEnemy(actor, mult, breakDamage * (combo ? 1.15 : 1), 1, mutation, { skill: kind !== 'NORMAL' });
+    if (actor.hp > 0) { if(skill&&execution)this.performSwordSkill(actor,skill,mutation!,execution,mult,breakDamage*(combo?1.15:1),action.targetRow);else this.hitEnemy(actor, mult, breakDamage * (combo ? 1.15 : 1), 1, mutation, { skill: kind !== 'NORMAL' }); }
     this.previousTiers[actor.id] = skillTier;
     actor.proficiency = WeaponProficiencyManager.gain(this.enemy.definition.floor, actor.weaponType, actor.proficiency, kind === 'NORMAL' ? 'NORMAL_ATTACK' : kind === 'LIGHT' ? 'SWORD_SKILL_TIER1' : kind === 'MID' ? 'SWORD_SKILL_TIER2' : 'SWORD_SKILL_TIER3', this.events).proficiency;
     post *= aura.postMultiplier;
@@ -205,15 +256,19 @@ export class CombatSession {
     actor.castDamageTakenMultiplier = mutation?.castDamageTakenMultiplier ?? 1;
     if (actor.signature === 'GALE_CHAIN' && kind !== 'NORMAL') post *= 0.75;
     this.schedule(actor, base, post, combo);
-    this.record(`${actor.name}の${kind === 'NORMAL' ? '通常攻撃' : '剣技'}`);
+    if(execution?.superArmor||mutation?.superArmorActive)actor.superArmorRemaining=actor.waitCount;
+    if(execution?.nextBaseMultiplier)actor.nextBaseDelayMultiplier=execution.nextBaseMultiplier;
+    this.record(`${actor.name}の${kind === 'NORMAL' ? '通常攻撃' : skill?.nameJa ?? '剣技'}`);
     if (stance === 'ACTIVE_SWITCH' && this.formation.isFront(actor) && actor.activePostDelay >= 15 && !this.finished) this.switch(actor);
   }
-  private hitEnemy(actor: CombatActor, mult: number, breakDamage: number, switchMult: number, mutation?: ReturnType<typeof CardinalSkillMutationEngine.mutateSkill>, options: { skill?: boolean; burst?: SoulBurst; triple?: boolean } = {}): void {
+  private hitEnemy(actor: CombatActor, mult: number, breakDamage: number, switchMult: number, mutation?: ReturnType<typeof CardinalSkillMutationEngine.mutateSkill>, options: { skill?: boolean; burst?: SoulBurst; triple?: boolean; execution?:SkillExecution; hit?:number; hits?:number; packet?:{weak:boolean;crisis:boolean;damage:number;crit:boolean;critHits:number;mutationHeal:boolean;applied:Record<string,boolean>} } = {}): void {
     const e = this.enemy, stance = this.formation.stance;
-    if (e.charging && e.waitCount <= 5) this.credit('CRISIS_EDGE', actor);
+    if (e.charging && e.waitCount <= 5 && !options.packet?.crisis) { this.credit('CRISIS_EDGE', actor);if(options.packet)options.packet.crisis=true; }
+    if(this.rules?.state.rule==='RULE_A_SEAL_CORE'&&this.targetId==='BODY'&&this.rules.state.targets.some(t=>t.hp>0))return;
+    const x=options.execution;
     const effects = Equipment.effects(actor);
     const bonus = ((options.skill ? effects.skillDamageBps ?? 0 : 0) + (switchMult > 1 ? effects.switchDamageBps ?? 0 : 0) + (options.triple ? effects.tripleSwitchDamageBps ?? 0 : 0) + (actor.element !== 'NONE' ? effects.elementDamageBps ?? 0 : 0) + (actor.element === 'FIRE' || actor.physicalAttr === 'STRIKE' ? effects.fireOrStrikeDamageBps ?? 0 : 0) + (e.ailments.AIL_01_POISON || e.ailments.AIL_03_BLEED ? effects.afflictedDamageBps ?? 0 : 0)) / 10000;
-    const ignore = Math.min(config.soulRules.caps.defIgnoreBps / 10000, (actor.signature === 'TECTONIC_CRUSH' ? 0.3 : 0) + ((effects.defIgnoreBps ?? 0) + (options.burst?.defIgnoreBps ?? 0)) / 10000);
+    const ignore = Math.min(config.soulRules.caps.defIgnoreBps / 10000, (actor.signature === 'TECTONIC_CRUSH' ? 0.3 : 0) + ((effects.defIgnoreBps ?? 0) + (options.burst?.defIgnoreBps ?? 0) + (x?.defIgnoreBps ?? 0)) / 10000);
     const d = deriveStats(actor.level, actor.stats);
     const aura = EnvironmentalAuraResolver.effects(e);
     const accuracyPenalty = aura.accuracyPenalty + (actor.physicalAttr === 'PIERCE' ? aura.pierceAccuracyPenalty : 0);
@@ -223,10 +278,12 @@ export class CombatSession {
     const weak = e.definition.weakPhysical.includes(actor.physicalAttr) ? 1.3 : e.definition.resistPhysical.includes(actor.physicalAttr) ? 0.7 : 1;
     const element = actor.element === e.definition.weakElement ? 1.3 : 1;
     const attr = weak === 1.3 && element === 1.3 ? 1.6 : weak === 1.3 || element === 1.3 ? 1.3 : weak;
-    const crit = options.burst?.guaranteedCrit || actor.signature === 'GALE_CHAIN' && switchMult > 1 || this.rng.nextFloat() < Math.min(config.soulRules.caps.critRateBps / 10000, Math.max(0, d.critRate + ((effects.critRateBps ?? 0) + (actor.mealGrade ? Economy.meal(actor.mealGrade).critRateBps : 0)) / 10000 - aura.critPenalty)) + (mutation?.critBonusPct ?? 0) / 100 ? 1.5 + (effects.critDamageBps ?? 0) / 10000 : 1;
-    const shatter = this.status.shatter(e, actor.physicalAttr, actor.element);
-    const damage = Math.max(1, Math.floor(BuffStackingResolver.effective(actor, 'ATK') * aura.statMultiplier * aura.incomingDamageMultiplier * (1 + bonus) * (1 + (effects.damageBps ?? 0)/10000) * (actor.hp/actor.maxHp<=.3 ? 1+(effects.lowHpDamageBps??0)/10000 : 1) * mult * 100 / (100 + BuffStackingResolver.effective(e, 'DEF') * (1 - ignore)) * attr * (1 + actor.proficiency / 1000 * 0.25) * crit * switchMult * (e.breakRemaining > 0 ? 2 : 1) * (1 + (shatter.damageMultiplier - 1) * (1 + (effects.shatterDamageBps ?? 0) / 10000)) * (actor.signatureCharge ? 1.3 : 1) * (actor.signature === 'TECTONIC_CRUSH' && (e.hp / e.maxHp <= 0.3 || e.breakRemaining > 0) ? 1.35 : 1) * (stance === 'FOCUS_ASSAULT' ? 1.1 : stance === 'DEFENSE_HEAL' ? 0.85 : 1) * (!this.formation.isFront(actor) && switchMult === 1 ? 0.85 : 1)));
-    if (mutation?.hpLeechPct) actor.hp = Math.min(actor.maxHp, actor.hp + Math.floor(actor.maxHp * mutation.hpLeechPct / 100 * StatusAilmentManager.healingMultiplier(actor)));
+    const crit = options.burst?.guaranteedCrit || x?.finalCrit && options.hit===options.hits!-1 || x?.conditionalCrit && (e.definition.row==='BACK'||e.breakRemaining>0||e.ailments.AIL_04_PARALYSIS||e.ailments.AIL_05_FREEZE) || actor.signature === 'GALE_CHAIN' && switchMult > 1 || this.rng.nextFloat() < Math.min(config.soulRules.caps.critRateBps / 10000, Math.max(0, d.critRate + ((effects.critRateBps ?? 0) + (actor.mealGrade ? Economy.meal(actor.mealGrade).critRateBps : 0) + (x?.critBps??0)) / 10000 - aura.critPenalty)) + (mutation?.critBonusPct ?? 0) / 100 ? 1.5 + ((effects.critDamageBps ?? 0) + (this.formation.chain>0 ? x?.switchCritDamageBps??0 : 0)) / 10000 : 1;
+    if(options.packet && crit>1){options.packet.crit=true;options.packet.critHits++;}
+    const shatter = this.status.shatter(e, x?.shatter||x?.shatterMult ? 'STRIKE' : actor.physicalAttr, actor.element);
+    if(shatter.damageMultiplier>1){shatter.damageMultiplier=x?.shatterMult??shatter.damageMultiplier+(x?.shatterBonusBps??0)/10000;shatter.extraBreak=x?.shatterBreak??shatter.extraBreak;}
+    const damage = Math.max(1, Math.floor(BuffStackingResolver.effective(actor, 'ATK') * aura.statMultiplier * aura.incomingDamageMultiplier * (1 + bonus) * (1 + (effects.damageBps ?? 0)/10000) * (actor.hp/actor.maxHp<=.3 ? 1+(effects.lowHpDamageBps??0)/10000 : 1) * (e.ailments.AIL_02_BURN ? x?.burnDamageMult??1 : 1) * (e.breakRemaining>0||e.hp/e.maxHp<=.3 ? x?.executeMult??1 : 1) * (1+Math.min(x?.ailmentDamageCapBps??0,Object.keys(e.ailments).length*(x?.ailmentDamageBps??0))/10000) * (actor.buffs.some(b=>/^(T1_C01|T1_ACTIVE_01)/.test(b.skillUid)) ? x?.parryDamageMult??1 : 1) * (e.guardRemaining>0&&!x?.ignoreGuard ? .55 : 1) * mult * 100 / (100 + BuffStackingResolver.effective(e, 'DEF') * (1 - ignore)) * attr * (1 + actor.proficiency / 1000 * 0.25) * crit * switchMult * (e.breakRemaining > 0 ? 2 : 1) * (1 + (shatter.damageMultiplier - 1) * (1 + (effects.shatterDamageBps ?? 0) / 10000)) * (actor.signatureCharge ? 1.3 : 1) * (actor.signature === 'TECTONIC_CRUSH' && (e.hp / e.maxHp <= 0.3 || e.breakRemaining > 0) ? 1.35 : 1) * (stance === 'FOCUS_ASSAULT' ? 1.1 : stance === 'DEFENSE_HEAL' ? 0.85 : 1) * (!this.formation.isFront(actor) && switchMult === 1 ? 0.85 : 1)));
+    if (mutation?.hpLeechPct && !options.packet?.mutationHeal) { actor.hp = Math.min(actor.maxHp, actor.hp + Math.floor(actor.maxHp * mutation.hpLeechPct / 100 * StatusAilmentManager.healingMultiplier(actor)));if(options.packet)options.packet.mutationHeal=true; }
     if (mutation?.bonusAilment) this.status.tryInflictAilment(actor, e, mutation.bonusAilment as AilmentType, mutation.bonusAilmentChance * mutation.ailmentChanceMultiplier);
     if (actor.signatureCharge) {
       const ailment = ({ FIRE: 'AIL_02_BURN', ICE: 'AIL_05_FREEZE', BOLT: 'AIL_04_PARALYSIS', DARK: 'AIL_01_POISON' } as const)[actor.element as 'FIRE' | 'ICE' | 'BOLT' | 'DARK'];
@@ -236,11 +293,13 @@ export class CombatSession {
     const part = this.rules?.state.targets.find(t => t.id === this.targetId && t.hp > 0);
     const availableHp = part?.hp ?? e.hp;
     if (!this.rules?.damageTarget(this.targetId, damage, e)) this.status.damage(e, damage);
-    const dealt = Math.min(availableHp, damage);
-    if (dealt > 0 && e.definition.weakPhysical.includes(actor.physicalAttr) && actor.element === e.definition.weakElement) this.credit('WEAK_HUNTER', actor);
-    const drain = Math.min(config.soulRules.caps.lifeStealBps, (effects.lifeStealBps ?? 0) + (options.burst?.lifeStealBps ?? 0));
+    const dealt = Math.max(0,availableHp-(part?.hp??e.hp));
+    if(options.packet)options.packet.damage+=dealt;
+    if (dealt > 0 && !options.packet?.weak && e.definition.weakPhysical.includes(actor.physicalAttr) && actor.element === e.definition.weakElement) { this.credit('WEAK_HUNTER', actor);if(options.packet)options.packet.weak=true; }
+    const drain = Math.min(config.soulRules.caps.lifeStealBps, (effects.lifeStealBps ?? 0) + (options.burst?.lifeStealBps ?? 0) + (x?.drainBps ?? 0));
     if (actor.hp > 0 && drain) actor.hp = Math.min(actor.maxHp, actor.hp + Math.floor(dealt * drain / 10000 * StatusAilmentManager.healingMultiplier(actor) * aura.healingMultiplier));
     if (effects.bleedChanceBps) this.status.tryInflictAilment(actor, e, 'AIL_03_BLEED', effects.bleedChanceBps / 10000);
+    if(x&&dealt>0)this.skillAilments(actor,x,true,options.hit??0,options.packet?.applied);
     if (options.burst) {
       const type = options.burst.ailment ?? ({ FIRE: 'AIL_02_BURN', ICE: 'AIL_05_FREEZE', BOLT: 'AIL_04_PARALYSIS', DARK: 'AIL_01_POISON' } as const)[options.burst.element as 'FIRE' | 'ICE' | 'BOLT' | 'DARK'];
       if (type && e.hp > 0) this.status.tryInflictAilment(actor, e, type as AilmentType, 0.25, options.burst.guaranteedAilment);
@@ -254,7 +313,7 @@ export class CombatSession {
     if (aura.reflect && e.breakRemaining <= 0) this.status.damage(actor, damage * aura.reflect);
     if (aura.burningRetaliation) this.status.tryInflictAilment(e, actor, 'AIL_02_BURN', 1, true);
     this.interruptForPhase2();
-    this.events.emit('ON_DAMAGE_CALC', { actorId: actor.id, targetId: e.id, damage });
+    if(!options.packet)this.events.emit('ON_DAMAGE_CALC', { actorId: actor.id, targetId: e.id, damage:dealt });
   }
   private interruptForPhase2(): void {
     const e = this.enemy;
@@ -313,7 +372,7 @@ export class CombatSession {
     for (const target of targets) {
       if (this.finished) break;
       if (charging && this.formation.isFront(target) && this.timeline.resolveParry(target, e.id, aura.blizzard ? .5 : 1)) { this.parries++; if (target.role === 'PLAYER') { this.telemetry.parries++; this.credit('PARRY_MASTER', target); this.credit('CRISIS_EDGE', target); } target.proficiency = WeaponProficiencyManager.gain(e.definition.floor, target.weaponType, target.proficiency, 'PARRY_OR_SWITCH', this.events).proficiency; this.addBreak((target.signature === 'COUNTER_BREAKER' ? 80 : 45) + (Equipment.effects(target).parryBreakFlat ?? 0), false, target); if (target.signature === 'COUNTER_BREAKER') { target.sp = Math.min(target.maxSp, target.sp + 25); target.signatureCharge = true; } this.record(`${target.name}のジャストパリィ`); continue; }
-      const evasion = target.activePostDelay || target.ailments.AIL_04_PARALYSIS || Traps.has(target, 'PARALYSIS') ? 0 : Math.max(0, Math.min(config.soulRules.caps.evadeBps / 10000, deriveStats(target.level, target.stats).evadeRate + (Equipment.effects(target).evadeBps ?? 0) / 10000) - aura.evasionPenalty);
+      const evasion = target.activePostDelay || target.ailments.AIL_04_PARALYSIS || Traps.has(target, 'PARALYSIS') ? 0 : Math.max(0, Math.min(config.soulRules.caps.evadeBps / 10000, deriveStats(target.level, {...target.stats,AGI:target.stats.AGI*(1+BuffStackingResolver.bonus(target,'AGI'))}).evadeRate + BuffStackingResolver.bonus(target,'EVA') + (Equipment.effects(target).evadeBps ?? 0) / 10000) - aura.evasionPenalty);
       if (this.rng.nextFloat() < evasion) continue;
       const stance = this.formation.stance;
       if (this.finished || target.hp <= 0) break;

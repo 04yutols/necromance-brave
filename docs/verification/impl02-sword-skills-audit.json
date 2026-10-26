@@ -1,0 +1,12 @@
+{
+  "date": "2026-10-26",
+  "rulesetVersion": "1.0.0",
+  "masterDataDigest": "21f6cb1a06d101cccacb5d2586d6b66a8d70795d7c5a4016d3bab2fdfa4ef610",
+  "profile": "ALL_FORTY_TWO_EXPLICIT_SKILLS_AND_MODERN_ALLY_AI",
+  "acceptance": "TERMINATION_AND_EXACT_REPLAY_NOT_DIFFICULTY_TARGET",
+  "trials": 1000,
+  "skills": 42,
+  "replays": 100,
+  "errors": [],
+  "passed": true
+}

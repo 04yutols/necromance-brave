@@ -1,8 +1,18 @@
+import { CardinalSwordSkillRules } from '@necromance/cardinal-engine';
+import { planSwordSkill } from '../combat/SwordSkillPlanner.js';
 import { CombatActor, RuntimeEnemy, TacticsStance } from '../combat/types.js';
-export type AllyAction = { kind: 'SOUL' | 'NORMAL' | 'LIGHT' | 'MID' | 'HEAVY' | 'PARRY' | 'GUARD' | 'PROVOKE' | 'BUFF' | 'HEAL' | 'POTION' | 'CLEANSE'; targetId?: string };
+export type AllyAction = { kind: 'SKILL' | 'SOUL' | 'NORMAL' | 'LIGHT' | 'MID' | 'HEAVY' | 'PARRY' | 'GUARD' | 'PROVOKE' | 'BUFF' | 'HEAL' | 'POTION' | 'CLEANSE'; targetId?: string; skillId?: string; targetRow?: 'FRONT'|'BACK' };
 const reserve = { DPS: [0, 20, 30, 35], TANK: [15, 30, 35, 25], HEAL: [25, 35, 50, 30], PLAYER: [0, 20, 30, 25], ENEMY: [0, 0, 0, 0] };
 export class AllyCombatAIEngine {
-  public static decideTurnAction(actor: CombatActor, party: CombatActor[], enemy: RuntimeEnemy, stance: TacticsStance): AllyAction {
+  public static decideTurnAction(actor: CombatActor, party: CombatActor[], enemy: RuntimeEnemy, stance: TacticsStance, legacy=false): AllyAction {
+    const action=this.decideLegacy(actor,party,enemy,stance);
+    if(!legacy&&actor.skillPolicy!=='LEGACY'&&['LIGHT','MID','HEAVY'].includes(action.kind)){
+      const tier=action.kind==='HEAVY'?3:action.kind==='MID'?2:1;
+      const skills=CardinalSwordSkillRules.all().filter(s=>s.weaponType===actor.weaponType&&s.tier<=tier&&s.unlockProf<=actor.proficiency).map(s=>planSwordSkill(actor,enemy,s.skillId)).filter(s=>s.cost<=actor.sp).sort((a,b)=>b.skill.tier-a.skill.tier||b.skill.totalMultiplier/b.skill.spCost-a.skill.totalMultiplier/a.skill.spCost);
+      return skills[0]?{kind:'SKILL',skillId:skills[0].skill.skillId}: {kind:'NORMAL'};
+    }return action;
+  }
+  private static decideLegacy(actor: CombatActor, party: CombatActor[], enemy: RuntimeEnemy, stance: TacticsStance): AllyAction {
     const threshold = stance === 'FOCUS_ASSAULT' ? 0.35 : stance === 'DEFENSE_HEAL' ? 0.65 : 0.45;
     const targets = party.filter(a => a.hp > 0).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp);
     const critical = targets.find(a => a.role === 'PLAYER' && a.hp / a.maxHp < threshold) ?? targets.find(a => a.id === actor.id && a.hp / a.maxHp < (stance === 'FOCUS_ASSAULT' ? 0.3 : stance === 'DEFENSE_HEAL' ? 0.6 : 0.4));

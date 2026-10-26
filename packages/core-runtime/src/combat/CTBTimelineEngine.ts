@@ -1,3 +1,4 @@
+import { BuffStackingResolver } from './BuffStackingResolver.js';
 import { EquipmentEffectResolver as Equipment } from './EquipmentEffectResolver.js';
 import { config } from '@necromance/cardinal-engine';
 import { CombatActor, deriveStats } from './types.js';
@@ -11,7 +12,7 @@ export class CTBTimelineEngine {
     return ratio < 0.5 ? 0.9 : ratio < 0.85 ? 1 : 1.15;
   }
   public static actionWait(actor: CombatActor, baseDelay: number, postDelay: number, options: { affixDelayRed?: number; flatPostRed?: number; uniqueWaitRed?: number; combo?: boolean } = {}) {
-    const speed = deriveStats(actor.level, actor.stats).speedFactor * this.weightMultiplier(actor);
+    const speed = deriveStats(actor.level, {...actor.stats, AGI:actor.stats.AGI*(1+BuffStackingResolver.bonus(actor,'AGI'))}).speedFactor * this.weightMultiplier(actor);
     const paralysis = Math.max(actor.ailments.AIL_04_PARALYSIS ? 1.35 : 1, Traps.has(actor, 'PARALYSIS') ? config.trapRules.paralysisPostMultiplier : 1);
     const delayRed = Math.min(config.soulRules.caps.postDelayReductionBps / 10000, (options.affixDelayRed ?? 0) + (Equipment.effects(actor).postDelayReductionBps ?? 0) / 10000);
     const post = Math.max(0, Math.floor(postDelay * speed * (1 - delayRed) * (options.combo ? 0.85 : 1) * paralysis) - (options.flatPostRed ?? 0));
@@ -36,8 +37,8 @@ export class CTBTimelineEngine {
     this.count += delta;
     for (const actor of this.actors) {
       actor.waitCount = Math.max(0, actor.waitCount - delta);
-      for (const key of ['activePostDelay', 'parryRemaining', 'provokeRemaining', 'guardRemaining'] as const) actor[key] = Math.max(0, actor[key] - delta);
-      for (const buff of actor.buffs) buff.remaining -= delta;
+      for (const key of ['activePostDelay', 'parryRemaining', 'provokeRemaining', 'guardRemaining', 'superArmorRemaining'] as const) actor[key] = Math.max(0, (actor[key] ?? 0) - delta);
+      for (const buff of actor.buffs) if(buff.turns===undefined)buff.remaining -= delta;
       actor.buffs = actor.buffs.filter(b => b.remaining > 0);
     }
     onElapsed(delta);

@@ -68,6 +68,7 @@ export class AllyTownBatchProcessor {
       }
       for (const soul of [...ally.souls]) if (!best.sockets.includes(soul.id) && soul.grade !== 'BOSS_UNIQUE_SOUL') Forge.salvage(soul, ally.souls, ally.wallet, [best]);
       if (before !== best || best.plusLevel > previousPlus) records.push({ priority: best.rarity === 'FLOOR_UNIQUE' ? 0 : 2, text: `${ally.actor.name}が${best.name} +${best.plusLevel}を装備` });
+      ally.actor.shieldHp=0;ally.actor.shieldRemaining=0;ally.actor.superArmorRemaining=0;delete ally.actor.nextBaseDelayMultiplier;delete ally.actor.nextPostDelayMultiplier;ally.actor.buffs=[];
       delete ally.actor.mealGrade;
       SoulEquipmentResolver.apply(ally.actor, best, ally.souls);
       TrapConditionManager.clear(ally.actor);
@@ -92,6 +93,7 @@ export class AllyTownBatchProcessor {
     const result = this.executeOnTownEnter(save.inventory.allies, save.profile.currentActiveFloor, rng);
     save.journal.push(...result.journal); save.journal = save.journal.slice(-300);
     const player = save.inventory.player;
+    player.shieldHp=0;player.shieldRemaining=0;player.superArmorRemaining=0;delete player.nextBaseDelayMultiplier;delete player.nextPostDelayMultiplier;player.buffs=[];
     delete player.mealGrade; delete save.run.activeCampMealBuff; delete save.run.pendingCamp;
     SoulEquipmentResolver.apply(player, save.inventory.playerEquippedWeapon, save.inventory.playerSoulInventory);
     TrapConditionManager.clear(player);
