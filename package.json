@@ -41,7 +41,8 @@
     "audit:builds": "node scripts/audit-current-builds.mjs",
     "audit:reachable-growth": "node scripts/audit-reachable-growth.mjs",
     "audit:reachable-combat": "node scripts/audit-reachable-combat.mjs",
-    "calibrate:reachable-combat": "node scripts/calibrate-reachable-combat.mjs"
+    "calibrate:reachable-combat": "node scripts/calibrate-reachable-combat.mjs",
+    "audit:val01": "node scripts/audit-val01-matrix.mjs"
   },
   "engines": {
     "node": ">=20.0.0"
