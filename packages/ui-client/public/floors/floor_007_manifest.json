@@ -1,5 +1,6 @@
 {
-  "schemaVersion": "2.4.0",
+  "schemaVersion": "2.5.0",
+  "bossRulesetVersion": "1.0.0",
   "economyRulesetVersion": "1.0.0",
   "facilities": {
     "intel": [
@@ -301,7 +302,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "9971eac337517c70d066fa10be6c4d4cf936742e8704af91ea65bde676c7f5b8",
+  "masterDataDigest": "4c98dbe4a08a050401ecd7b96ecfe0289fc16eb38a6f0f20cc63989c315378a3",
   "floor": 7,
   "masterSeed": 42,
   "ecosystem": {
@@ -315,7 +316,11 @@
         "id": "GMK_F007_SOOT_GAS",
         "name": "灼熱煤煙ガス",
         "effect": "10c毎火傷スリップ ＆ 命中率-20%",
-        "sealMilestone": "M02_SUB_BOSS"
+        "sealMilestone": "M02_SUB_BOSS",
+        "opcodes": {
+          "burnSlip": true,
+          "accuracyPenalty": 0.2
+        }
       },
       "palette": [
         "#1C222D",
@@ -967,8 +972,8 @@
         "behaviorNodes": [
           {
             "id": "ENEMY_F007_7_NORMAL",
-            "name": "連撃",
-            "weight": 55,
+            "name": "モルテン・ハンマー(火傷)",
+            "weight": 41.25,
             "damageMult": 6.7,
             "baseDelay": 4,
             "postDelay": 0,
@@ -980,14 +985,14 @@
           },
           {
             "id": "ENEMY_F007_7_HEAVY",
-            "name": "崩撃",
+            "name": "アンヴィル・クラッシュ",
             "weight": 30,
             "damageMult": 8.04,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
             "isTelegraphedSkill": true,
-            "telegraphCounts": 6,
+            "telegraphCounts": 7,
             "cooldown": 24,
             "phase": 1
           },
@@ -1002,13 +1007,27 @@
             "isTelegraphedSkill": true,
             "telegraphCounts": 8,
             "cooldown": 40,
-            "phase": 2
+            "phase": 2,
+            "execution": {
+              "hitCount": 1,
+              "targetRule": "ALL",
+              "ailments": [
+                {
+                  "id": "AIL_02_BURN",
+                  "stacks": 2,
+                  "chance": 1
+                }
+              ],
+              "defIgnoreBps": 0,
+              "defDownBps": 0,
+              "defDownCounts": 0
+            }
           },
           {
             "id": "ENEMY_F007_7_GIMMICK",
             "name": "灼熱煤煙ガス",
-            "weight": 240,
-            "damageMult": 20.1,
+            "weight": 480,
+            "damageMult": 19.698,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
@@ -1020,13 +1039,30 @@
             "ailment": "AIL_06_CURSE",
             "ailmentChance": 0.75,
             "additionalAilments": []
+          },
+          {
+            "id": "ENEMY_F007_7_PHASE1",
+            "name": "スラグ・アーマー",
+            "weight": 13.75,
+            "damageMult": 6.7,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
           }
         ],
         "environmentalAura": {
           "id": "GMK_F007_SOOT_GAS",
           "name": "灼熱煤煙ガス",
           "effect": "10c毎火傷スリップ ＆ 命中率-20%",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "burnSlip": true,
+            "accuracyPenalty": 0.2
+          }
         },
         "phase2Concept": "全身赤熱化・二連大槌",
         "soul": {

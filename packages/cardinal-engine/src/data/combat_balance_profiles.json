@@ -14,7 +14,7 @@
     {
       "floor": 2,
       "multiplier": 1.7,
-      "gimmickMultiplier": 3,
+      "gimmickMultiplier": 3.3000000000000003,
       "gimmickWeight": 120,
       "gimmickCooldown": 6,
       "ailment": "AIL_06_CURSE",
@@ -22,8 +22,8 @@
     },
     {
       "floor": 3,
-      "multiplier": 3.025,
-      "gimmickMultiplier": 2.5,
+      "multiplier": 2.4638814062499996,
+      "gimmickMultiplier": 3.069344157887064,
       "gimmickWeight": 60,
       "gimmickCooldown": 0,
       "ailment": "AIL_01_POISON",
@@ -31,8 +31,8 @@
     },
     {
       "floor": 4,
-      "multiplier": 3.3,
-      "gimmickMultiplier": 3,
+      "multiplier": 2.9782499999999996,
+      "gimmickMultiplier": 3.32409972299169,
       "gimmickWeight": 240,
       "gimmickCooldown": 6,
       "ailment": "AIL_06_CURSE",
@@ -41,7 +41,7 @@
     {
       "floor": 5,
       "multiplier": 5.7,
-      "gimmickMultiplier": 2.5,
+      "gimmickMultiplier": 2.25,
       "gimmickWeight": 240,
       "gimmickCooldown": 0,
       "ailment": "AIL_06_CURSE",
@@ -56,7 +56,7 @@
     {
       "floor": 6,
       "multiplier": 7.65,
-      "gimmickMultiplier": 2.5,
+      "gimmickMultiplier": 2.625,
       "gimmickWeight": 120,
       "gimmickCooldown": 6,
       "ailment": "AIL_06_CURSE",
@@ -65,16 +65,16 @@
     {
       "floor": 7,
       "multiplier": 6.7,
-      "gimmickMultiplier": 3,
-      "gimmickWeight": 240,
+      "gimmickMultiplier": 2.94,
+      "gimmickWeight": 480,
       "gimmickCooldown": 0,
       "ailment": "AIL_06_CURSE",
       "ailmentChance": 0.75
     },
     {
       "floor": 8,
-      "multiplier": 11.05,
-      "gimmickMultiplier": 2,
+      "multiplier": 10.4975,
+      "gimmickMultiplier": 1.8947368421052633,
       "gimmickWeight": 240,
       "gimmickCooldown": 0,
       "ailment": "AIL_06_CURSE",
@@ -88,8 +88,8 @@
     },
     {
       "floor": 9,
-      "multiplier": 10.325,
-      "gimmickMultiplier": 2.5,
+      "multiplier": 7.589823770703123,
+      "gimmickMultiplier": 1.807396485996299,
       "gimmickWeight": 60,
       "gimmickCooldown": 0,
       "ailment": "AIL_06_CURSE",
@@ -103,8 +103,8 @@
     },
     {
       "floor": 10,
-      "multiplier": 13.5,
-      "gimmickMultiplier": 1.5,
+      "multiplier": 13.094999999999999,
+      "gimmickMultiplier": 1.5463917525773199,
       "gimmickWeight": 240,
       "gimmickCooldown": 0,
       "ailment": "AIL_06_CURSE",

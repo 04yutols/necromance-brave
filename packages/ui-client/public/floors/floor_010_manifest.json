@@ -1,5 +1,6 @@
 {
-  "schemaVersion": "2.4.0",
+  "schemaVersion": "2.5.0",
+  "bossRulesetVersion": "1.0.0",
   "economyRulesetVersion": "1.0.0",
   "facilities": {
     "intel": [
@@ -301,7 +302,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "9971eac337517c70d066fa10be6c4d4cf936742e8704af91ea65bde676c7f5b8",
+  "masterDataDigest": "4c98dbe4a08a050401ecd7b96ecfe0289fc16eb38a6f0f20cc63989c315378a3",
   "floor": 10,
   "masterSeed": 42,
   "ecosystem": {
@@ -315,7 +316,11 @@
         "id": "GMK_F010_OVERLORD_AURA",
         "name": "黒鉄王の威圧瘴気",
         "effect": "味方全基礎Stat-15% ＆ 10c毎HP-6%",
-        "sealMilestone": "M02_SUB_BOSS"
+        "sealMilestone": "M02_SUB_BOSS",
+        "opcodes": {
+          "statMultiplier": 0.85,
+          "slipPct": 0.06
+        }
       },
       "palette": [
         "#1C222D",
@@ -964,9 +969,9 @@
         "behaviorNodes": [
           {
             "id": "ENEMY_F010_7_NORMAL",
-            "name": "連撃",
-            "weight": 55,
-            "damageMult": 13.5,
+            "name": "タイラント・クリーヴ",
+            "weight": 41.25,
+            "damageMult": 13.094999999999999,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
@@ -978,9 +983,9 @@
           },
           {
             "id": "ENEMY_F010_7_HEAVY",
-            "name": "崩撃",
+            "name": "黒鉄覇王斬",
             "weight": 30,
-            "damageMult": 16.2,
+            "damageMult": 15.713999999999999,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
@@ -993,20 +998,28 @@
             "id": "ENEMY_F010_7_ULT",
             "name": "カラミティ・オブ・ブラックアイアン",
             "weight": 15,
-            "damageMult": 20.25,
+            "damageMult": 19.6425,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
             "isTelegraphedSkill": true,
             "telegraphCounts": 8,
             "cooldown": 40,
-            "phase": 2
+            "phase": 2,
+            "execution": {
+              "hitCount": 5,
+              "targetRule": "ALL",
+              "ailments": [],
+              "defIgnoreBps": 0,
+              "defDownBps": 3000,
+              "defDownCounts": 20
+            }
           },
           {
             "id": "ENEMY_F010_7_GIMMICK",
             "name": "黒鉄王の威圧瘴気",
             "weight": 240,
-            "damageMult": 20.25,
+            "damageMult": 20.250000000000004,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
@@ -1023,13 +1036,31 @@
                 "chance": 0.25
               }
             ]
+          },
+          {
+            "id": "ENEMY_F010_7_PHASE1",
+            "name": "キングス・プレッシャー",
+            "weight": 13.75,
+            "damageMult": 13.094999999999999,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1,
+            "ailment": "AIL_01_POISON"
           }
         ],
         "environmentalAura": {
           "id": "GMK_F010_OVERLORD_AURA",
           "name": "黒鉄王の威圧瘴気",
           "effect": "味方全基礎Stat-15% ＆ 10c毎HP-6%",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "statMultiplier": 0.85,
+            "slipPct": 0.06
+          }
         },
         "phase2Concept": "黒鉄重鎧パージ・双大斧二刀流",
         "soul": {

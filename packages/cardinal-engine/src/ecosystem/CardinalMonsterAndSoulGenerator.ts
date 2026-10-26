@@ -1,3 +1,4 @@
+import { CardinalBossRules, AuraOpcodes, BossAttackSpec } from './CardinalBossRules.js';
 import { applyBossBehaviorProfile } from './CardinalCombatBalance.js';
 import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
 import { config, tier1 } from '../data/masters.js';
@@ -10,7 +11,8 @@ export type CombatRule = 'RULE_A_SEAL_CORE' | 'RULE_B_PART_BREAK' | 'RULE_C_VIP_
 export const COMBAT_RULES: readonly CombatRule[] = ['RULE_A_SEAL_CORE', 'RULE_B_PART_BREAK', 'RULE_C_VIP_RESCUE', 'RULE_D_TREASURE_HUNT', 'RULE_E_MIRROR_DUEL'];
 export interface BehaviorNode {
   id: string; name: string; weight: number; damageMult: number; baseDelay: number; postDelay: number;
-  targetRule: 'HATE' | 'SNIPE_DELAY' | 'ALL'; isTelegraphedSkill: boolean; telegraphCounts: number;
+  targetRule: 'HATE' | 'SNIPE_DELAY' | 'ALL' | 'FRONT'; isTelegraphedSkill: boolean; telegraphCounts: number;
+  execution?: BossAttackSpec;
   cooldown: number; phase: 1 | 2; sealMilestone?: 'M02_SUB_BOSS'; ailment?: string; ailmentChance?: number; additionalAilments?: { id: string; chance: number }[];
 }
 export interface SoulItem {
@@ -25,7 +27,7 @@ export interface MonsterDef {
   encounterKind?: 'TRAP_MIMIC' | 'RARE_RABBIT'; mutationId?: string; xpReward?: number; progressionRulesetVersion?: string;
   hp: number; atk: number; def: number; agi: number; maxBreak: number; weakPhysical: string; resistPhysical: string;
   weakElement: string; element: SoulItem['element']; behaviorNodes: BehaviorNode[];
-  environmentalAura?: { id: string; name: string; effect: string; sealMilestone: string };
+  environmentalAura?: { id: string; name: string; effect: string; sealMilestone: string; opcodes?: AuraOpcodes };
   phase2Concept: string; soul: SoulItem; soulDropRate: number;
 }
 export interface SkeletonSelection { fieldMobs: string[]; subDungeonMob: string; labyrinthMob: string; eliteA: string; eliteB: string; subBoss: string; floorBoss: string }
@@ -55,6 +57,14 @@ export class CardinalMonsterAndSoulGenerator {
       if (skeleton.ai === 'AI_03_HEXER') nodes[0].ailment = element === 'ICE' ? 'AIL_05_FREEZE' : element === 'BOLT' ? 'AIL_04_PARALYSIS' : 'AIL_01_POISON';
       if (isBoss) nodes.push({ ...nodes[1], id: `${id}_GIMMICK`, name: context.gimmick.name, weight: 20, sealMilestone: 'M02_SUB_BOSS', ailment: 'AIL_01_POISON' });
       if (isBoss) applyBossBehaviorProfile(floor, nodes);
+      if (isBoss && fixed) {
+        nodes[0].name = fixed.floorBoss.phase1Skills[0]; nodes[1].name = fixed.floorBoss.phase1Skills[2].replace(/\(.*\)/, '');
+        nodes[1].telegraphCounts = Math.max(6, Math.min(8, Number(/予兆(\d+)c/.exec(fixed.floorBoss.phase1Skills[2])?.[1] ?? 6)));
+        const phase1 = { ...structuredClone(nodes[0]), id: `${id}_PHASE1`, name: fixed.floorBoss.phase1Skills[1], weight: nodes[0].weight * .25 }; nodes[0].weight *= .75; nodes.push(phase1);
+        nodes[2].telegraphCounts = fixed.floorBoss.phase2Ultimate.telegraphCounts;
+        nodes[2].execution = structuredClone(fixed.floorBoss.phase2Ultimate.execution) as BossAttackSpec;
+        nodes[2].targetRule = nodes[2].execution.targetRule;
+      }
       const scaling = context.scaling;
       const soul: SoulItem = { id: `SOUL_${id}`, monsterId: id, name: `${name}の魂`, floor, rank: 1,
         grade: isBoss ? 'BOSS_UNIQUE_SOUL' : rank === 'NORMAL' ? 'COMMON_SOUL' : 'ELITE_SOUL', element,
@@ -70,7 +80,7 @@ export class CardinalMonsterAndSoulGenerator {
         maxBreak: isBoss ? fixed?.floorBoss.maxBreak ?? 130 : rank === 'SUB_BOSS' ? 130 : rank === 'ELITE' ? 100 : 60,
         weakPhysical: isBoss && fixed ? fixed.floorBoss.weakPhysical : skeleton.weakPhys, resistPhysical: skeleton.resistPhys,
         weakElement: isBoss && fixed ? fixed.floorBoss.weakElement : element === 'ICE' ? 'FIRE' : 'ICE', element,
-        behaviorNodes: nodes, environmentalAura: isBoss ? context.gimmick : undefined,
+        behaviorNodes: nodes, environmentalAura: isBoss ? { ...context.gimmick, opcodes: CardinalBossRules.aura(floor) } : undefined,
         phase2Concept: fixed && isBoss ? fixed.floorBoss.phase2Transition : '武装変形', soul, soulDropRate: rank === 'NORMAL' ? 0.12 : rank === 'ELITE' ? 0.35 : 1 };
     });
     return { floor, context, monsters, souls: monsters.map(m => m.soul) };

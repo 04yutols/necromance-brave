@@ -1,5 +1,6 @@
 {
-  "schemaVersion": "2.4.0",
+  "schemaVersion": "2.5.0",
+  "bossRulesetVersion": "1.0.0",
   "economyRulesetVersion": "1.0.0",
   "facilities": {
     "intel": [
@@ -301,7 +302,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "9971eac337517c70d066fa10be6c4d4cf936742e8704af91ea65bde676c7f5b8",
+  "masterDataDigest": "4c98dbe4a08a050401ecd7b96ecfe0289fc16eb38a6f0f20cc63989c315378a3",
   "floor": 1,
   "masterSeed": 42,
   "ecosystem": {
@@ -315,7 +316,11 @@
         "id": "GMK_F001_MIASMA",
         "name": "濃密猛毒霧",
         "effect": "10c毎HP-5% ＆ 物理命中率-20%",
-        "sealMilestone": "M02_SUB_BOSS"
+        "sealMilestone": "M02_SUB_BOSS",
+        "opcodes": {
+          "slipPct": 0.05,
+          "accuracyPenalty": 0.2
+        }
       },
       "palette": [
         "#1C222D",
@@ -965,8 +970,8 @@
         "behaviorNodes": [
           {
             "id": "ENEMY_F001_7_NORMAL",
-            "name": "連撃",
-            "weight": 55,
+            "name": "ボーン・クリーヴ",
+            "weight": 41.25,
             "damageMult": 0.8,
             "baseDelay": 4,
             "postDelay": 0,
@@ -979,7 +984,7 @@
           },
           {
             "id": "ENEMY_F001_7_HEAVY",
-            "name": "崩撃",
+            "name": "円月強撃",
             "weight": 30,
             "damageMult": 0.96,
             "baseDelay": 4,
@@ -1001,7 +1006,21 @@
             "isTelegraphedSkill": true,
             "telegraphCounts": 8,
             "cooldown": 40,
-            "phase": 2
+            "phase": 2,
+            "execution": {
+              "hitCount": 4,
+              "targetRule": "ALL",
+              "ailments": [
+                {
+                  "id": "AIL_03_BLEED",
+                  "stacks": 1,
+                  "chance": 1
+                }
+              ],
+              "defIgnoreBps": 0,
+              "defDownBps": 0,
+              "defDownCounts": 0
+            }
           },
           {
             "id": "ENEMY_F001_7_GIMMICK",
@@ -1019,13 +1038,31 @@
             "ailment": "AIL_01_POISON",
             "ailmentChance": 0.25,
             "additionalAilments": []
+          },
+          {
+            "id": "ENEMY_F001_7_PHASE1",
+            "name": "ガード・スタンプ",
+            "weight": 13.75,
+            "damageMult": 0.8,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1,
+            "ailment": "AIL_01_POISON"
           }
         ],
         "environmentalAura": {
           "id": "GMK_F001_MIASMA",
           "name": "濃密猛毒霧",
           "effect": "10c毎HP-5% ＆ 物理命中率-20%",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "slipPct": 0.05,
+            "accuracyPenalty": 0.2
+          }
         },
         "phase2Concept": "大盾破棄・野太刀抜刀",
         "soul": {

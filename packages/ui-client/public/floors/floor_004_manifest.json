@@ -1,5 +1,6 @@
 {
-  "schemaVersion": "2.4.0",
+  "schemaVersion": "2.5.0",
+  "bossRulesetVersion": "1.0.0",
   "economyRulesetVersion": "1.0.0",
   "facilities": {
     "intel": [
@@ -301,7 +302,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "9971eac337517c70d066fa10be6c4d4cf936742e8704af91ea65bde676c7f5b8",
+  "masterDataDigest": "4c98dbe4a08a050401ecd7b96ecfe0289fc16eb38a6f0f20cc63989c315378a3",
   "floor": 4,
   "masterSeed": 42,
   "ecosystem": {
@@ -315,7 +316,10 @@
         "id": "GMK_F004_OBSIDIAN_DUST",
         "name": "黒曜粉塵フィールド",
         "effect": "スキル発動時に最大HP 4%の裂傷反動ダメージ",
-        "sealMilestone": "M02_SUB_BOSS"
+        "sealMilestone": "M02_SUB_BOSS",
+        "opcodes": {
+          "skillRecoilPct": 0.04
+        }
       },
       "palette": [
         "#1C222D",
@@ -964,9 +968,9 @@
         "behaviorNodes": [
           {
             "id": "ENEMY_F004_7_NORMAL",
-            "name": "連撃",
-            "weight": 55,
-            "damageMult": 3.3,
+            "name": "ロック・フィスト",
+            "weight": 41.25,
+            "damageMult": 2.9782499999999996,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
@@ -978,9 +982,9 @@
           },
           {
             "id": "ENEMY_F004_7_HEAVY",
-            "name": "崩撃",
+            "name": "ギロチン・ブレード",
             "weight": 30,
-            "damageMult": 3.9599999999999995,
+            "damageMult": 3.5738999999999996,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
@@ -993,14 +997,22 @@
             "id": "ENEMY_F004_7_ULT",
             "name": "エクスキューション・プレス",
             "weight": 15,
-            "damageMult": 4.949999999999999,
+            "damageMult": 4.467375,
             "baseDelay": 4,
             "postDelay": 0,
-            "targetRule": "ALL",
+            "targetRule": "FRONT",
             "isTelegraphedSkill": true,
             "telegraphCounts": 8,
             "cooldown": 40,
-            "phase": 2
+            "phase": 2,
+            "execution": {
+              "hitCount": 1,
+              "targetRule": "FRONT",
+              "ailments": [],
+              "defIgnoreBps": 10000,
+              "defDownBps": 0,
+              "defDownCounts": 0
+            }
           },
           {
             "id": "ENEMY_F004_7_GIMMICK",
@@ -1018,13 +1030,30 @@
             "ailment": "AIL_06_CURSE",
             "ailmentChance": 0.75,
             "additionalAilments": []
+          },
+          {
+            "id": "ENEMY_F004_7_PHASE1",
+            "name": "アイアン・フォートレス",
+            "weight": 13.75,
+            "damageMult": 2.9782499999999996,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1,
+            "ailment": "AIL_01_POISON"
           }
         ],
         "environmentalAura": {
           "id": "GMK_F004_OBSIDIAN_DUST",
           "name": "黒曜粉塵フィールド",
           "effect": "スキル発動時に最大HP 4%の裂傷反動ダメージ",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "skillRecoilPct": 0.04
+          }
         },
         "phase2Concept": "胸部魔導炉オーバードライブ",
         "soul": {

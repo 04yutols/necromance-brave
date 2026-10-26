@@ -1,3 +1,4 @@
+import { renderBossTable } from './lib/boss-tables.mjs';
 import { renderEconomyTables } from './lib/economy-tables.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { renderMasterTables, renderProgressionTables, renderTrapTables } from './lib/master-tables.mjs';
@@ -71,3 +72,7 @@ for (const [name, lines] of Object.entries(renderEconomyTables(CardinalEconomyRu
   economySpec = economySpec.replace(pattern, `<!-- BEGIN CARDINAL ECONOMY ${name} -->\n${lines.join('\n')}\n<!-- END CARDINAL ECONOMY ${name} -->`);
 }
 await writeFile(economyPath, economySpec);
+
+const bossPath = new URL('spec06_boss_effects_and_resolution_spec.md', root);
+const bossSpec = await readFile(bossPath, 'utf8');
+await writeFile(bossPath, bossSpec.replace(/<!-- BEGIN CARDINAL BOSS effects -->[\s\S]*?<!-- END CARDINAL BOSS effects -->/, `<!-- BEGIN CARDINAL BOSS effects -->\n${renderBossTable(data)}\n<!-- END CARDINAL BOSS effects -->`));

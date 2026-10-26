@@ -5,6 +5,7 @@ const durations: Record<AilmentType, number> = { AIL_01_POISON: 3, AIL_02_BURN: 
 export class StatusAilmentManager {
   constructor(private readonly rng: SeededPRNG) {}
   public tryInflictAilment(attacker: CombatActor, target: CombatActor, type: AilmentType, baseChance: number, guaranteed = false): boolean {
+    if (target.hp <= 0 || attacker.hp <= 0) return false;
     const resist = target.resistance[type]?.bonus ?? 0;
     const chance = Math.max(0.05, Math.min(config.soulRules.caps.ailmentChanceBps / 10000, baseChance * (1 + attacker.stats.DEX * 0.002) + (attacker.soulEffects?.ailmentChanceBps ?? 0) / 10000 - resist - (target.soulEffects?.ailmentResistBps ?? 0) / 10000));
     if (!guaranteed && this.rng.nextFloat() >= chance) return false;

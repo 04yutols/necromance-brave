@@ -24,7 +24,9 @@ export class SpecialCombatRuleManager {
   }
   public delayEscape(counts: number): void { this.state.escapeRemaining += counts; }
   public outcome(enemy: RuntimeEnemy): 'WON' | 'LOST' | undefined {
-    if (this.state.escaped || this.state.vip && this.state.vip.hp <= 0) return 'LOST';
+    if (this.state.vip && this.state.vip.hp <= 0) return 'LOST';
+    if (enemy.hp <= 0 && this.state.rule !== 'RULE_A_SEAL_CORE') return 'WON';
+    if (this.state.escaped) return 'LOST';
     if (this.state.rule === 'RULE_A_SEAL_CORE') return this.state.targets[0].hp <= 0 ? 'WON' : undefined;
     return enemy.hp <= 0 ? 'WON' : undefined;
   }

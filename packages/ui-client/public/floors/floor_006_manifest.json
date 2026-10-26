@@ -1,5 +1,6 @@
 {
-  "schemaVersion": "2.4.0",
+  "schemaVersion": "2.5.0",
+  "bossRulesetVersion": "1.0.0",
   "economyRulesetVersion": "1.0.0",
   "facilities": {
     "intel": [
@@ -301,7 +302,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "9971eac337517c70d066fa10be6c4d4cf936742e8704af91ea65bde676c7f5b8",
+  "masterDataDigest": "4c98dbe4a08a050401ecd7b96ecfe0289fc16eb38a6f0f20cc63989c315378a3",
   "floor": 6,
   "masterSeed": 42,
   "ecosystem": {
@@ -315,7 +316,11 @@
         "id": "GMK_F006_NERVE_GAS",
         "name": "致死性神経ガス",
         "effect": "10c毎HP-6% ＆ 被HP回復量-30%",
-        "sealMilestone": "M02_SUB_BOSS"
+        "sealMilestone": "M02_SUB_BOSS",
+        "opcodes": {
+          "slipPct": 0.06,
+          "healingMultiplier": 0.7
+        }
       },
       "palette": [
         "#1C222D",
@@ -963,8 +968,8 @@
         "behaviorNodes": [
           {
             "id": "ENEMY_F006_7_NORMAL",
-            "name": "連撃",
-            "weight": 55,
+            "name": "スロート・スリット(硬直スナイプ)",
+            "weight": 41.25,
             "damageMult": 7.65,
             "baseDelay": 4,
             "postDelay": 0,
@@ -976,7 +981,7 @@
           },
           {
             "id": "ENEMY_F006_7_HEAVY",
-            "name": "崩撃",
+            "name": "クロス・リッパー",
             "weight": 30,
             "damageMult": 9.18,
             "baseDelay": 4,
@@ -994,17 +999,31 @@
             "damageMult": 11.475000000000001,
             "baseDelay": 4,
             "postDelay": 0,
-            "targetRule": "ALL",
+            "targetRule": "HATE",
             "isTelegraphedSkill": true,
-            "telegraphCounts": 8,
+            "telegraphCounts": 6,
             "cooldown": 40,
-            "phase": 2
+            "phase": 2,
+            "execution": {
+              "hitCount": 1,
+              "targetRule": "HATE",
+              "ailments": [
+                {
+                  "id": "AIL_03_BLEED",
+                  "stacks": 3,
+                  "chance": 1
+                }
+              ],
+              "defIgnoreBps": 0,
+              "defDownBps": 0,
+              "defDownCounts": 0
+            }
           },
           {
             "id": "ENEMY_F006_7_GIMMICK",
             "name": "致死性神経ガス",
             "weight": 120,
-            "damageMult": 19.125,
+            "damageMult": 20.08125,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
@@ -1016,13 +1035,30 @@
             "ailment": "AIL_06_CURSE",
             "ailmentChance": 1,
             "additionalAilments": []
+          },
+          {
+            "id": "ENEMY_F006_7_PHASE1",
+            "name": "スモーク・ヴェール",
+            "weight": 13.75,
+            "damageMult": 7.65,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
           }
         ],
         "environmentalAura": {
           "id": "GMK_F006_NERVE_GAS",
           "name": "致死性神経ガス",
           "effect": "10c毎HP-6% ＆ 被HP回復量-30%",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "slipPct": 0.06,
+            "healingMultiplier": 0.7
+          }
         },
         "phase2Concept": "影分身展開・毒刃塗油",
         "soul": {

@@ -1,5 +1,6 @@
 {
-  "schemaVersion": "2.4.0",
+  "schemaVersion": "2.5.0",
+  "bossRulesetVersion": "1.0.0",
   "economyRulesetVersion": "1.0.0",
   "facilities": {
     "intel": [
@@ -301,7 +302,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "9971eac337517c70d066fa10be6c4d4cf936742e8704af91ea65bde676c7f5b8",
+  "masterDataDigest": "4c98dbe4a08a050401ecd7b96ecfe0289fc16eb38a6f0f20cc63989c315378a3",
   "floor": 3,
   "masterSeed": 42,
   "ecosystem": {
@@ -315,7 +316,11 @@
         "id": "GMK_F003_SPORE",
         "name": "神経毒胞子霧",
         "effect": "10c毎HP-4% ＆ 技後硬直+20%延長",
-        "sealMilestone": "M02_SUB_BOSS"
+        "sealMilestone": "M02_SUB_BOSS",
+        "opcodes": {
+          "slipPct": 0.04,
+          "postMultiplier": 1.2
+        }
       },
       "palette": [
         "#1C222D",
@@ -966,9 +971,9 @@
         "behaviorNodes": [
           {
             "id": "ENEMY_F003_7_NORMAL",
-            "name": "連撃",
-            "weight": 55,
-            "damageMult": 3.025,
+            "name": "ポイズン・ファング",
+            "weight": 41.25,
+            "damageMult": 2.4638814062499996,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
@@ -979,9 +984,9 @@
           },
           {
             "id": "ENEMY_F003_7_HEAVY",
-            "name": "崩撃",
+            "name": "シザー・ギロチン",
             "weight": 30,
-            "damageMult": 3.63,
+            "damageMult": 2.9566576874999995,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
@@ -994,14 +999,33 @@
             "id": "ENEMY_F003_7_ULT",
             "name": "ヴェノム・カタストロフ",
             "weight": 15,
-            "damageMult": 4.5375,
+            "damageMult": 3.6958221093749994,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
             "isTelegraphedSkill": true,
             "telegraphCounts": 8,
             "cooldown": 40,
-            "phase": 2
+            "phase": 2,
+            "execution": {
+              "hitCount": 1,
+              "targetRule": "ALL",
+              "ailments": [
+                {
+                  "id": "AIL_01_POISON",
+                  "stacks": 2,
+                  "chance": 1
+                },
+                {
+                  "id": "AIL_04_PARALYSIS",
+                  "stacks": 1,
+                  "chance": 1
+                }
+              ],
+              "defIgnoreBps": 0,
+              "defDownBps": 0,
+              "defDownCounts": 0
+            }
           },
           {
             "id": "ENEMY_F003_7_GIMMICK",
@@ -1019,13 +1043,30 @@
             "ailment": "AIL_01_POISON",
             "ailmentChance": 0.25,
             "additionalAilments": []
+          },
+          {
+            "id": "ENEMY_F003_7_PHASE1",
+            "name": "ウェブ・バインド",
+            "weight": 13.75,
+            "damageMult": 2.4638814062499996,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
           }
         ],
         "environmentalAura": {
           "id": "GMK_F003_SPORE",
           "name": "神経毒胞子霧",
           "effect": "10c毎HP-4% ＆ 技後硬直+20%延長",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "slipPct": 0.04,
+            "postMultiplier": 1.2
+          }
         },
         "phase2Concept": "キチン外殻展開・8脚暴走",
         "soul": {

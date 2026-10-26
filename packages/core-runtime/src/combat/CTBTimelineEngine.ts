@@ -46,9 +46,9 @@ export class CTBTimelineEngine {
     if (actor.hp <= 0 || actor.sp < 10 || enemyWait > 5 || enemyWait < 0 || !Traps.canReact(actor)) return false;
     actor.sp -= 10; this.schedule(actor, 8, 5); actor.parryRemaining = 6; return true;
   }
-  public resolveParry(actor: CombatActor, enemyId: string): boolean {
+  public resolveParry(actor: CombatActor, enemyId: string, recoveryMultiplier = 1): boolean {
     if (actor.parryRemaining <= 0) return false;
-    actor.sp = Math.min(actor.maxSp, actor.sp + 35); actor.activePostDelay = 0; actor.waitCount = 0; actor.parryRemaining = 0;
+    actor.sp = Math.min(actor.maxSp, actor.sp + Math.floor(35 * recoveryMultiplier)); actor.activePostDelay = 0; actor.waitCount = 0; actor.parryRemaining = 0;
     this.events.emit('ON_PARRY_SUCCESS', { actorId: actor.id, enemyId }); return true;
   }
 }

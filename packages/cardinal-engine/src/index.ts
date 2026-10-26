@@ -23,3 +23,5 @@ export * from "./scaling/CardinalProgressionRules.js";
 export * from "./dungeon/CardinalTrapRules.js";
 
 export * from "./economy/CardinalEconomyRules.js";
+
+export * from './ecosystem/CardinalBossRules.js';

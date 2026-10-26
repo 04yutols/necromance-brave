@@ -44,7 +44,11 @@
           "id": "GMK_F001_MIASMA",
           "name": "濃密猛毒霧",
           "effect": "10c毎HP-5% ＆ 物理命中率-20%",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "slipPct": 0.05,
+            "accuracyPenalty": 0.2
+          }
         },
         "phase1Skills": [
           "ボーン・クリーヴ",
@@ -55,7 +59,21 @@
         "phase2Ultimate": {
           "name": "滅びの円月四連斬",
           "telegraphCounts": 8,
-          "effect": "全体4連撃＋出血付与"
+          "effect": "全体4連撃＋出血付与",
+          "execution": {
+            "hitCount": 4,
+            "targetRule": "ALL",
+            "ailments": [
+              {
+                "id": "AIL_03_BLEED",
+                "stacks": 1,
+                "chance": 1
+              }
+            ],
+            "defIgnoreBps": 0,
+            "defDownBps": 0,
+            "defDownCounts": 0
+          }
         },
         "bossUniqueSoul": {
           "id": "SOUL_BOSS_F001",
@@ -147,7 +165,11 @@
           "id": "GMK_F002_SANDSTORM",
           "name": "砂塵暴風幕",
           "effect": "刺突命中率-25% ＆ 回避率-15%",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "pierceAccuracyPenalty": 0.25,
+            "evasionPenalty": 0.15
+          }
         },
         "phase1Skills": [
           "ヘビー・スイング",
@@ -158,7 +180,21 @@
         "phase2Ultimate": {
           "name": "アルデバラン・クラッシュ",
           "telegraphCounts": 8,
-          "effect": "超高威力単体打撃＋麻痺付与"
+          "effect": "超高威力単体打撃＋麻痺付与",
+          "execution": {
+            "hitCount": 1,
+            "targetRule": "HATE",
+            "ailments": [
+              {
+                "id": "AIL_04_PARALYSIS",
+                "stacks": 1,
+                "chance": 1
+              }
+            ],
+            "defIgnoreBps": 0,
+            "defDownBps": 0,
+            "defDownCounts": 0
+          }
         },
         "bossUniqueSoul": {
           "id": "SOUL_BOSS_F002",
@@ -251,7 +287,11 @@
           "id": "GMK_F003_SPORE",
           "name": "神経毒胞子霧",
           "effect": "10c毎HP-4% ＆ 技後硬直+20%延長",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "slipPct": 0.04,
+            "postMultiplier": 1.2
+          }
         },
         "phase1Skills": [
           "ポイズン・ファング",
@@ -262,7 +302,26 @@
         "phase2Ultimate": {
           "name": "ヴェノム・カタストロフ",
           "telegraphCounts": 8,
-          "effect": "全体蝕毒2スタック＋麻痺付与"
+          "effect": "全体蝕毒2スタック＋麻痺付与",
+          "execution": {
+            "hitCount": 1,
+            "targetRule": "ALL",
+            "ailments": [
+              {
+                "id": "AIL_01_POISON",
+                "stacks": 2,
+                "chance": 1
+              },
+              {
+                "id": "AIL_04_PARALYSIS",
+                "stacks": 1,
+                "chance": 1
+              }
+            ],
+            "defIgnoreBps": 0,
+            "defDownBps": 0,
+            "defDownCounts": 0
+          }
         },
         "bossUniqueSoul": {
           "id": "SOUL_BOSS_F003",
@@ -356,7 +415,10 @@
           "id": "GMK_F004_OBSIDIAN_DUST",
           "name": "黒曜粉塵フィールド",
           "effect": "スキル発動時に最大HP 4%の裂傷反動ダメージ",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "skillRecoilPct": 0.04
+          }
         },
         "phase1Skills": [
           "ロック・フィスト",
@@ -367,7 +429,15 @@
         "phase2Ultimate": {
           "name": "エクスキューション・プレス",
           "telegraphCounts": 8,
-          "effect": "前衛全体防御無視強打"
+          "effect": "前衛全体防御無視強打",
+          "execution": {
+            "hitCount": 1,
+            "targetRule": "FRONT",
+            "ailments": [],
+            "defIgnoreBps": 10000,
+            "defDownBps": 0,
+            "defDownCounts": 0
+          }
         },
         "bossUniqueSoul": {
           "id": "SOUL_BOSS_F004",
@@ -459,7 +529,11 @@
           "id": "GMK_F005_RUST_MIST",
           "name": "怨念の錆び霧",
           "effect": "味方全員の物理DEF-20% ＆ 毒スリップ",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "defenseMultiplier": 0.8,
+            "slipPct": 0.02
+          }
         },
         "phase1Skills": [
           "ファントム・スラッシュ(硬直狩り)",
@@ -470,7 +544,21 @@
         "phase2Ultimate": {
           "name": "デュラハン・ダンス・マカブル",
           "telegraphCounts": 7,
-          "effect": "6連斬＋出血2スタック付与"
+          "effect": "6連斬＋出血2スタック付与",
+          "execution": {
+            "hitCount": 6,
+            "targetRule": "HATE",
+            "ailments": [
+              {
+                "id": "AIL_03_BLEED",
+                "stacks": 2,
+                "chance": 1
+              }
+            ],
+            "defIgnoreBps": 0,
+            "defDownBps": 0,
+            "defDownCounts": 0
+          }
         },
         "bossUniqueSoul": {
           "id": "SOUL_BOSS_F005",
@@ -563,7 +651,11 @@
           "id": "GMK_F006_NERVE_GAS",
           "name": "致死性神経ガス",
           "effect": "10c毎HP-6% ＆ 被HP回復量-30%",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "slipPct": 0.06,
+            "healingMultiplier": 0.7
+          }
         },
         "phase1Skills": [
           "スロート・スリット(硬直スナイプ)",
@@ -574,7 +666,21 @@
         "phase2Ultimate": {
           "name": "ファントム・アサシネーション",
           "telegraphCounts": 6,
-          "effect": "単体極大刺突＋出血3スタック付与"
+          "effect": "単体極大刺突＋出血3スタック付与",
+          "execution": {
+            "hitCount": 1,
+            "targetRule": "HATE",
+            "ailments": [
+              {
+                "id": "AIL_03_BLEED",
+                "stacks": 3,
+                "chance": 1
+              }
+            ],
+            "defIgnoreBps": 0,
+            "defDownBps": 0,
+            "defDownCounts": 0
+          }
         },
         "bossUniqueSoul": {
           "id": "SOUL_BOSS_F006",
@@ -667,7 +773,11 @@
           "id": "GMK_F007_SOOT_GAS",
           "name": "灼熱煤煙ガス",
           "effect": "10c毎火傷スリップ ＆ 命中率-20%",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "burnSlip": true,
+            "accuracyPenalty": 0.2
+          }
         },
         "phase1Skills": [
           "モルテン・ハンマー(火傷)",
@@ -678,7 +788,21 @@
         "phase2Ultimate": {
           "name": "ラグナロク・フォージ",
           "telegraphCounts": 8,
-          "effect": "全体火属性打撃＋火傷2スタック付与"
+          "effect": "全体火属性打撃＋火傷2スタック付与",
+          "execution": {
+            "hitCount": 1,
+            "targetRule": "ALL",
+            "ailments": [
+              {
+                "id": "AIL_02_BURN",
+                "stacks": 2,
+                "chance": 1
+              }
+            ],
+            "defIgnoreBps": 0,
+            "defDownBps": 0,
+            "defDownCounts": 0
+          }
         },
         "bossUniqueSoul": {
           "id": "SOUL_BOSS_F007",
@@ -772,7 +896,11 @@
           "id": "GMK_F008_BLOOD_MIST",
           "name": "血霧の呪詛領域",
           "effect": "10c毎HP-5% ＆ 出血付与率+30%",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "slipPct": 0.05,
+            "bleedChanceBonus": 0.3
+          }
         },
         "phase1Skills": [
           "ブラッド・サイズ(HP吸収)",
@@ -783,7 +911,21 @@
         "phase2Ultimate": {
           "name": "ブラッドムーン・レクイエム",
           "telegraphCounts": 8,
-          "effect": "全体斬撃＋出血3スタック付与"
+          "effect": "全体斬撃＋出血3スタック付与",
+          "execution": {
+            "hitCount": 1,
+            "targetRule": "ALL",
+            "ailments": [
+              {
+                "id": "AIL_03_BLEED",
+                "stacks": 3,
+                "chance": 1
+              }
+            ],
+            "defIgnoreBps": 0,
+            "defDownBps": 0,
+            "defDownCounts": 0
+          }
         },
         "bossUniqueSoul": {
           "id": "SOUL_BOSS_F008",
@@ -876,7 +1018,11 @@
           "id": "GMK_F009_PRISM_HAZE",
           "name": "乱反射瘴気フィールド",
           "effect": "味方会心率-20% ＆ 10c毎HP-5%スリップ",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "critPenalty": 0.2,
+            "slipPct": 0.05
+          }
         },
         "phase1Skills": [
           "クリスタル・テイル",
@@ -887,7 +1033,21 @@
         "phase2Ultimate": {
           "name": "アブソリュート・クリスタライズ",
           "telegraphCounts": 8,
-          "effect": "全体氷属性強撃＋凍結付与"
+          "effect": "全体氷属性強撃＋凍結付与",
+          "execution": {
+            "hitCount": 1,
+            "targetRule": "ALL",
+            "ailments": [
+              {
+                "id": "AIL_05_FREEZE",
+                "stacks": 1,
+                "chance": 1
+              }
+            ],
+            "defIgnoreBps": 0,
+            "defDownBps": 0,
+            "defDownCounts": 0
+          }
         },
         "bossUniqueSoul": {
           "id": "SOUL_BOSS_F009",
@@ -981,7 +1141,11 @@
           "id": "GMK_F010_OVERLORD_AURA",
           "name": "黒鉄王の威圧瘴気",
           "effect": "味方全基礎Stat-15% ＆ 10c毎HP-6%",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "statMultiplier": 0.85,
+            "slipPct": 0.06
+          }
         },
         "phase1Skills": [
           "タイラント・クリーヴ",
@@ -992,7 +1156,15 @@
         "phase2Ultimate": {
           "name": "カラミティ・オブ・ブラックアイアン",
           "telegraphCounts": 8,
-          "effect": "全体5連強撃＋物理DEF-30%"
+          "effect": "全体5連強撃＋物理DEF-30%",
+          "execution": {
+            "hitCount": 5,
+            "targetRule": "ALL",
+            "ailments": [],
+            "defIgnoreBps": 0,
+            "defDownBps": 3000,
+            "defDownCounts": 20
+          }
         },
         "bossUniqueSoul": {
           "id": "SOUL_BOSS_F010",

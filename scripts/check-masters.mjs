@@ -1,3 +1,4 @@
+import { assertBossTable } from './lib/boss-tables.mjs';
 import { assertEconomyTables } from './lib/economy-tables.mjs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -21,6 +22,7 @@ assertSoulTables(await readFile(new URL('../docs/specs/spec02_soul_effects_spec.
 assertProgressionTables(await readFile(new URL('../docs/specs/spec03_progression_and_enemy_stats_spec.md', import.meta.url), 'utf8'), CardinalProgressionRules, CardinalFloorScaler);
 assertTrapTables(await readFile(new URL('../docs/specs/spec04_traps_and_chests_spec.md', import.meta.url), 'utf8'), CardinalTrapRules);
 assertEconomyTables(await readFile(new URL('../docs/specs/spec05_facilities_and_growth_economy_spec.md', import.meta.url), 'utf8'), CardinalEconomyRules, CardinalFloorScaler, config);
+assertBossTable(await readFile(new URL('../docs/specs/spec06_boss_effects_and_resolution_spec.md', import.meta.url), 'utf8'), tier1);
 const result = validateCardinalMasters();
 console.log(JSON.stringify(result, null, 2));
 if (!result.passed) process.exitCode = 1;

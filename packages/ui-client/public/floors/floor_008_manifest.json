@@ -1,5 +1,6 @@
 {
-  "schemaVersion": "2.4.0",
+  "schemaVersion": "2.5.0",
+  "bossRulesetVersion": "1.0.0",
   "economyRulesetVersion": "1.0.0",
   "facilities": {
     "intel": [
@@ -301,7 +302,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "9971eac337517c70d066fa10be6c4d4cf936742e8704af91ea65bde676c7f5b8",
+  "masterDataDigest": "4c98dbe4a08a050401ecd7b96ecfe0289fc16eb38a6f0f20cc63989c315378a3",
   "floor": 8,
   "masterSeed": 42,
   "ecosystem": {
@@ -315,7 +316,11 @@
         "id": "GMK_F008_BLOOD_MIST",
         "name": "血霧の呪詛領域",
         "effect": "10c毎HP-5% ＆ 出血付与率+30%",
-        "sealMilestone": "M02_SUB_BOSS"
+        "sealMilestone": "M02_SUB_BOSS",
+        "opcodes": {
+          "slipPct": 0.05,
+          "bleedChanceBonus": 0.3
+        }
       },
       "palette": [
         "#1C222D",
@@ -965,9 +970,9 @@
         "behaviorNodes": [
           {
             "id": "ENEMY_F008_7_NORMAL",
-            "name": "連撃",
-            "weight": 55,
-            "damageMult": 11.05,
+            "name": "ブラッド・サイズ(HP吸収)",
+            "weight": 41.25,
+            "damageMult": 10.4975,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
@@ -979,9 +984,9 @@
           },
           {
             "id": "ENEMY_F008_7_HEAVY",
-            "name": "崩撃",
+            "name": "クリムゾン・リープ",
             "weight": 30,
-            "damageMult": 13.26,
+            "damageMult": 12.597,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
@@ -994,20 +999,34 @@
             "id": "ENEMY_F008_7_ULT",
             "name": "ブラッドムーン・レクイエム",
             "weight": 15,
-            "damageMult": 16.575000000000003,
+            "damageMult": 15.74625,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
             "isTelegraphedSkill": true,
             "telegraphCounts": 8,
             "cooldown": 40,
-            "phase": 2
+            "phase": 2,
+            "execution": {
+              "hitCount": 1,
+              "targetRule": "ALL",
+              "ailments": [
+                {
+                  "id": "AIL_03_BLEED",
+                  "stacks": 3,
+                  "chance": 1
+                }
+              ],
+              "defIgnoreBps": 0,
+              "defDownBps": 0,
+              "defDownCounts": 0
+            }
           },
           {
             "id": "ENEMY_F008_7_GIMMICK",
             "name": "血霧の呪詛領域",
             "weight": 240,
-            "damageMult": 22.1,
+            "damageMult": 19.89,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
@@ -1024,13 +1043,31 @@
                 "chance": 0.5
               }
             ]
+          },
+          {
+            "id": "ENEMY_F008_7_PHASE1",
+            "name": "ベル・オブ・ギルト(呪詛)",
+            "weight": 13.75,
+            "damageMult": 10.4975,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1,
+            "ailment": "AIL_01_POISON"
           }
         ],
         "environmentalAura": {
           "id": "GMK_F008_BLOOD_MIST",
           "name": "血霧の呪詛領域",
           "effect": "10c毎HP-5% ＆ 出血付与率+30%",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "slipPct": 0.05,
+            "bleedChanceBonus": 0.3
+          }
         },
         "phase2Concept": "黒翼展開・鮮血解放",
         "soul": {

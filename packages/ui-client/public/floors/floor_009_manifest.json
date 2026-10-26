@@ -1,5 +1,6 @@
 {
-  "schemaVersion": "2.4.0",
+  "schemaVersion": "2.5.0",
+  "bossRulesetVersion": "1.0.0",
   "economyRulesetVersion": "1.0.0",
   "facilities": {
     "intel": [
@@ -301,7 +302,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "9971eac337517c70d066fa10be6c4d4cf936742e8704af91ea65bde676c7f5b8",
+  "masterDataDigest": "4c98dbe4a08a050401ecd7b96ecfe0289fc16eb38a6f0f20cc63989c315378a3",
   "floor": 9,
   "masterSeed": 42,
   "ecosystem": {
@@ -315,7 +316,11 @@
         "id": "GMK_F009_PRISM_HAZE",
         "name": "乱反射瘴気フィールド",
         "effect": "味方会心率-20% ＆ 10c毎HP-5%スリップ",
-        "sealMilestone": "M02_SUB_BOSS"
+        "sealMilestone": "M02_SUB_BOSS",
+        "opcodes": {
+          "critPenalty": 0.2,
+          "slipPct": 0.05
+        }
       },
       "palette": [
         "#1C222D",
@@ -966,9 +971,9 @@
         "behaviorNodes": [
           {
             "id": "ENEMY_F009_7_NORMAL",
-            "name": "連撃",
-            "weight": 55,
-            "damageMult": 10.325,
+            "name": "クリスタル・テイル",
+            "weight": 41.25,
+            "damageMult": 7.589823770703123,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
@@ -979,9 +984,9 @@
           },
           {
             "id": "ENEMY_F009_7_HEAVY",
-            "name": "崩撃",
+            "name": "プリズム・ダイブ",
             "weight": 30,
-            "damageMult": 12.389999999999999,
+            "damageMult": 9.107788524843746,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
@@ -994,20 +999,34 @@
             "id": "ENEMY_F009_7_ULT",
             "name": "アブソリュート・クリスタライズ",
             "weight": 15,
-            "damageMult": 15.487499999999999,
+            "damageMult": 11.384735656054684,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
             "isTelegraphedSkill": true,
             "telegraphCounts": 8,
             "cooldown": 40,
-            "phase": 2
+            "phase": 2,
+            "execution": {
+              "hitCount": 1,
+              "targetRule": "ALL",
+              "ailments": [
+                {
+                  "id": "AIL_05_FREEZE",
+                  "stacks": 1,
+                  "chance": 1
+                }
+              ],
+              "defIgnoreBps": 0,
+              "defDownBps": 0,
+              "defDownCounts": 0
+            }
           },
           {
             "id": "ENEMY_F009_7_GIMMICK",
             "name": "乱反射瘴気フィールド",
             "weight": 60,
-            "damageMult": 25.8125,
+            "damageMult": 13.717820812500003,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
@@ -1024,13 +1043,30 @@
                 "chance": 0.75
               }
             ]
+          },
+          {
+            "id": "ENEMY_F009_7_PHASE1",
+            "name": "フロスト・ブレス(凍結)",
+            "weight": 13.75,
+            "damageMult": 7.589823770703123,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
           }
         ],
         "environmentalAura": {
           "id": "GMK_F009_PRISM_HAZE",
           "name": "乱反射瘴気フィールド",
           "effect": "味方会心率-20% ＆ 10c毎HP-5%スリップ",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "critPenalty": 0.2,
+            "slipPct": 0.05
+          }
         },
         "phase2Concept": "蒼結晶翼の完全展開",
         "soul": {

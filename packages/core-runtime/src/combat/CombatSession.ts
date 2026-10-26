@@ -1,6 +1,6 @@
 import { BreakRecoveryManager, BREAK_RECOVERY_COUNTS } from './BreakRecoveryManager.js';
 import { EnvironmentalAuraResolver } from './EnvironmentalAuraResolver.js';
-import { MonsterDef, SeededPRNG, BehaviorNode, CombatRule, CardinalSkillMutationEngine, skills, SoulBurst, config, CardinalEconomyRules as Economy } from '@necromance/cardinal-engine';
+import { MonsterDef, SeededPRNG, BehaviorNode, CombatRule, CardinalSkillMutationEngine, skills, SoulBurst, config, CardinalEconomyRules as Economy, CardinalBossRules } from '@necromance/cardinal-engine';
 import { SpecialCombatRuleManager, SpecialRuleState } from './SpecialCombatRuleManager.js';
 import { GlobalEventBus } from '../events/GlobalEventBus.js';
 import { CombatActor, RuntimeEnemy, createEnemy, deriveStats, AilmentType } from './types.js';
@@ -31,9 +31,10 @@ export class CombatSession {
   public targetId = "BODY";
   private previousTiers: Record<string, number> = {};
   public snapshot() {
-    return { party: this.party, enemy: this.enemy, count: this.timeline.count, actions: this.actions, breaks: this.breaks, firstBreakTurn: this.firstBreakTurn, parries: this.parries, switchCount: this.switchCount, log: this.log, slots: this.formation.slots, stance: this.formation.stance, chain: this.formation.chain, chainRemaining: this.formation.chainRemaining, switchCooldown: this.formation.switchCooldown, rearTicks: this.rearTicks, auraTicks: this.auraTicks, randomState: this.rng.getState(), previousTiers: this.previousTiers, oneShotRiskDetected: this.oneShotRiskDetected, ruleState: this.rules?.state, targetId: this.targetId };
+    return { bossRulesetVersion: CardinalBossRules.version as string | undefined, party: this.party, enemy: this.enemy, count: this.timeline.count, actions: this.actions, breaks: this.breaks, firstBreakTurn: this.firstBreakTurn, parries: this.parries, switchCount: this.switchCount, log: this.log, slots: this.formation.slots, stance: this.formation.stance, chain: this.formation.chain, chainRemaining: this.formation.chainRemaining, switchCooldown: this.formation.switchCooldown, rearTicks: this.rearTicks, auraTicks: this.auraTicks, randomState: this.rng.getState(), previousTiers: this.previousTiers, oneShotRiskDetected: this.oneShotRiskDetected, ruleState: this.rules?.state, targetId: this.targetId };
   }
   public static restore(snapshot: ReturnType<CombatSession['snapshot']>, events = new GlobalEventBus()): CombatSession {
+    if (snapshot.bossRulesetVersion !== undefined && snapshot.bossRulesetVersion !== CardinalBossRules.version) throw new Error('Unsupported boss combat rules');
     const session = new CombatSession(snapshot.party, snapshot.enemy.definition, 0, new SeededPRNG(snapshot.randomState), events);
     Object.assign(session.enemy, snapshot.enemy);
     session.enemy.breakRecoveryRemaining ??= 0;
@@ -74,6 +75,8 @@ export class CombatSession {
     const actor = this.timeline.advance(delta => this.elapse(delta));
     if (!actor || this.finished) return actor;
     this.status.onTurnStart(actor);
+    this.interruptForPhase2();
+    if (this.finished) return actor;
     if (actor.hp > 0) {
       actor.hp = Math.min(actor.maxHp, actor.hp + Math.floor(actor.maxHp * (actor.soulEffects?.turnHpRegenBps ?? 0) / 10000 * StatusAilmentManager.healingMultiplier(actor)));
       actor.sp = Math.min(actor.maxSp, actor.sp + (actor.soulEffects?.turnSpRegen ?? 0) + (actor.mealGrade ? Economy.meal(actor.mealGrade).turnSpRegen : 0));
@@ -94,6 +97,7 @@ export class CombatSession {
     if (recovery === 'RECOVERED') this.record('敵がBREAKから復帰。一時的にBREAK耐性を獲得');
     if (recovery === 'READY') this.record('敵のBREAK耐性が解除された');
     this.interruptForPhase2();
+    if (this.finished) return;
     this.rearTicks += delta;
     while (this.rearTicks >= 10) {
       this.rearTicks -= 10;
@@ -108,10 +112,12 @@ export class CombatSession {
     while (this.auraTicks >= period) {
       this.auraTicks -= period;
       for (const actor of this.party) {
+        if (actor.hp <= 0) continue;
         if (aura.slipPct) this.status.damage(actor, actor.maxHp * aura.slipPct * (actor.mealGrade ? Economy.meal(actor.mealGrade).environmentSlipMultiplier : 1));
         if (aura.burnSlip) this.status.damage(actor, this.enemy.atk * 0.35 * (actor.mealGrade ? Economy.meal(actor.mealGrade).environmentSlipMultiplier : 1));
         if (aura.thunder && this.formation.isFront(actor)) { this.status.damage(actor, this.enemy.atk * 0.35); actor.waitCount += 3; }
       }
+      if (this.finished) return;
     }
   }
   private schedule(actor: CombatActor, base: number, post: number, combo = false) {
@@ -263,24 +269,32 @@ export class CombatSession {
     if (this.rules?.state.rule === 'RULE_E_MIRROR_DUEL' && !charging && e.turns % 3 === 0) { e.parryRemaining = 6; this.schedule(e, 8, 0); return; }
     if (!charging && node.isTelegraphedSkill) { e.charging = node; e.waitCount = node.telegraphCounts - (e.definition.environmentalAura && e.definition.floor >= 81 && e.definition.floor <= 90 ? 2 : 0); this.record(`${node.name} 予兆${e.waitCount}c`); return; }
     e.charging = undefined;
-    const targets = node.targetRule === 'ALL' ? this.party.filter(a => a.hp > 0) : [CardinalEnemyAIEngine.selectTarget(e, node, this.formation, this.rng, aura.provokeMultiplier)];
+    const targets = node.targetRule === 'ALL' ? this.party.filter(a => a.hp > 0) : node.targetRule === 'FRONT' ? this.party.filter(a => a.hp > 0 && this.formation.isFront(a)) : [CardinalEnemyAIEngine.selectTarget(e, node, this.formation, this.rng, aura.provokeMultiplier)];
     this.status.onAttack(e);
-    if (e.hp <= 0) return;
+    if (e.hp <= 0 || this.finished) return;
     if (this.rules?.protectVip(this.party, e, this.rng.nextFloat())) {
       this.rules.state.vip!.hp = Math.max(0, this.rules.state.vip!.hp - Math.floor(e.atk * node.damageMult));
       this.schedule(e, node.baseDelay, node.postDelay); return;
     }
     for (const target of targets) {
-      if (charging && this.formation.isFront(target) && this.timeline.resolveParry(target, e.id)) { this.parries++; target.proficiency = WeaponProficiencyManager.gain(e.definition.floor, target.weaponType, target.proficiency, 'PARRY_OR_SWITCH', this.events).proficiency; this.addBreak((target.signature === 'COUNTER_BREAKER' ? 80 : 45) + (target.soulEffects?.parryBreakFlat ?? 0)); if (target.signature === 'COUNTER_BREAKER') { target.sp = Math.min(target.maxSp, target.sp + 25); target.signatureCharge = true; } this.record(`${target.name}のジャストパリィ`); continue; }
+      if (this.finished) break;
+      if (charging && this.formation.isFront(target) && this.timeline.resolveParry(target, e.id, aura.blizzard ? .5 : 1)) { this.parries++; target.proficiency = WeaponProficiencyManager.gain(e.definition.floor, target.weaponType, target.proficiency, 'PARRY_OR_SWITCH', this.events).proficiency; this.addBreak((target.signature === 'COUNTER_BREAKER' ? 80 : 45) + (target.soulEffects?.parryBreakFlat ?? 0)); if (target.signature === 'COUNTER_BREAKER') { target.sp = Math.min(target.maxSp, target.sp + 25); target.signatureCharge = true; } this.record(`${target.name}のジャストパリィ`); continue; }
       const evasion = target.activePostDelay || target.ailments.AIL_04_PARALYSIS || Traps.has(target, 'PARALYSIS') ? 0 : Math.max(0, Math.min(config.soulRules.caps.evadeBps / 10000, deriveStats(target.level, target.stats).evadeRate + (target.soulEffects?.evadeBps ?? 0) / 10000) - aura.evasionPenalty);
       if (this.rng.nextFloat() < evasion) continue;
       const stance = this.formation.stance;
-      const defense = BuffStackingResolver.effective(target, 'DEF') * aura.defenseMultiplier * aura.statMultiplier * (stance === 'HATE_DIVERT' && target.role === 'TANK' ? 1.2 : 1);
+      if (this.finished || target.hp <= 0) break;
+      const defense = BuffStackingResolver.effective(target, 'DEF') * (1 - (node.execution?.defIgnoreBps ?? 0) / 10000) * aura.defenseMultiplier * aura.statMultiplier * (stance === 'HATE_DIVERT' && target.role === 'TANK' ? 1.2 : 1);
       const damage = Math.max(1, Math.floor(e.atk * node.damageMult * 100 / (100 + defense) * (target.activePostDelay > 0 ? 1.25 * (target.castDamageTakenMultiplier ?? 1) * (1 - (target.soulEffects?.castReductionBps ?? 0) / 10000) : 1) * (this.formation.isFront(target) ? 1 : 0.75) * (target.guardRemaining > 0 ? 1 - Math.min(config.soulRules.caps.guardReductionBps / 10000, 0.45 + (target.soulEffects?.guardReductionBps ?? 0) / 10000) : 1) * (stance === 'DEFENSE_HEAL' ? 0.8 : stance === 'FOCUS_ASSAULT' ? 1.1 : 1)));
       if (damage >= target.maxHp) this.oneShotRiskDetected = true;
-      this.status.damage(target, damage); target.hate *= 0.85;
-      if (node.ailment) this.status.tryInflictAilment(e, target, node.ailment as AilmentType, node.ailmentChance ?? 0.25);
-      for (const effect of node.additionalAilments ?? []) this.status.tryInflictAilment(e, target, effect.id as AilmentType, effect.chance);
+      const hits = node.execution?.hitCount ?? 1;
+      for (let hit = 0; hit < hits && target.hp > 0; hit++) this.status.damage(target, Math.floor(damage / hits) + (hit === hits - 1 ? damage % hits : 0));
+      target.hate *= 0.85;
+      if (node.execution && target.hp > 0) {
+        for (const effect of node.execution.ailments) for (let i = 0; i < effect.stacks && target.hp > 0; i++) this.status.tryInflictAilment(e, target, effect.id as AilmentType, effect.chance, effect.chance === 1);
+        if (node.execution.defDownBps) BuffStackingResolver.apply(target, { groupId: 'BOSS_DEF_DOWN', skillUid: node.id, potency: -node.execution.defDownBps / 10000, remaining: node.execution.defDownCounts, stat: 'DEF', bucket: 'B', stackable: false });
+      }
+      if (node.ailment) this.status.tryInflictAilment(e, target, node.ailment as AilmentType, (node.ailmentChance ?? 0.25) + (node.ailment === 'AIL_03_BLEED' ? aura.bleedChanceBonus : 0));
+      for (const effect of node.additionalAilments ?? []) this.status.tryInflictAilment(e, target, effect.id as AilmentType, effect.chance + (effect.id === 'AIL_03_BLEED' ? aura.bleedChanceBonus : 0));
       this.record(`${e.name}の${node.name}：${target.name}に${damage}`);
     }
     e.cooldowns[node.id] = node.cooldown;

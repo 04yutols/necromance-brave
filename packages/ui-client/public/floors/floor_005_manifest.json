@@ -1,5 +1,6 @@
 {
-  "schemaVersion": "2.4.0",
+  "schemaVersion": "2.5.0",
+  "bossRulesetVersion": "1.0.0",
   "economyRulesetVersion": "1.0.0",
   "facilities": {
     "intel": [
@@ -301,7 +302,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "9971eac337517c70d066fa10be6c4d4cf936742e8704af91ea65bde676c7f5b8",
+  "masterDataDigest": "4c98dbe4a08a050401ecd7b96ecfe0289fc16eb38a6f0f20cc63989c315378a3",
   "floor": 5,
   "masterSeed": 42,
   "ecosystem": {
@@ -315,7 +316,11 @@
         "id": "GMK_F005_RUST_MIST",
         "name": "怨念の錆び霧",
         "effect": "味方全員の物理DEF-20% ＆ 毒スリップ",
-        "sealMilestone": "M02_SUB_BOSS"
+        "sealMilestone": "M02_SUB_BOSS",
+        "opcodes": {
+          "defenseMultiplier": 0.8,
+          "slipPct": 0.02
+        }
       },
       "palette": [
         "#1C222D",
@@ -966,8 +971,8 @@
         "behaviorNodes": [
           {
             "id": "ENEMY_F005_7_NORMAL",
-            "name": "連撃",
-            "weight": 55,
+            "name": "ファントム・スラッシュ(硬直狩り)",
+            "weight": 41.25,
             "damageMult": 5.7,
             "baseDelay": 4,
             "postDelay": 0,
@@ -980,7 +985,7 @@
           },
           {
             "id": "ENEMY_F005_7_HEAVY",
-            "name": "崩撃",
+            "name": "居合・黒閃",
             "weight": 30,
             "damageMult": 6.84,
             "baseDelay": 4,
@@ -998,17 +1003,31 @@
             "damageMult": 8.55,
             "baseDelay": 4,
             "postDelay": 0,
-            "targetRule": "ALL",
+            "targetRule": "HATE",
             "isTelegraphedSkill": true,
-            "telegraphCounts": 8,
+            "telegraphCounts": 7,
             "cooldown": 40,
-            "phase": 2
+            "phase": 2,
+            "execution": {
+              "hitCount": 6,
+              "targetRule": "HATE",
+              "ailments": [
+                {
+                  "id": "AIL_03_BLEED",
+                  "stacks": 2,
+                  "chance": 1
+                }
+              ],
+              "defIgnoreBps": 0,
+              "defDownBps": 0,
+              "defDownCounts": 0
+            }
           },
           {
             "id": "ENEMY_F005_7_GIMMICK",
             "name": "怨念の錆び霧",
             "weight": 240,
-            "damageMult": 14.25,
+            "damageMult": 12.825000000000001,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
@@ -1025,13 +1044,31 @@
                 "chance": 0.6
               }
             ]
+          },
+          {
+            "id": "ENEMY_F005_7_PHASE1",
+            "name": "カース・ウィスパー",
+            "weight": 13.75,
+            "damageMult": 5.7,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1,
+            "ailment": "AIL_01_POISON"
           }
         ],
         "environmentalAura": {
           "id": "GMK_F005_RUST_MIST",
           "name": "怨念の錆び霧",
           "effect": "味方全員の物理DEF-20% ＆ 毒スリップ",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "defenseMultiplier": 0.8,
+            "slipPct": 0.02
+          }
         },
         "phase2Concept": "冥府の双刀抜刀",
         "soul": {

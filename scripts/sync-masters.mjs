@@ -25,10 +25,12 @@ const soulRulesSourceSha256 = digest(await readFile(new URL('packages/cardinal-e
 const progressionSourceSha256 = digest(await readFile(new URL('packages/cardinal-engine/src/scaling/CardinalProgressionRules.ts', root)));
 const trapSourceSha256 = digest(await readFile(new URL('packages/cardinal-engine/src/dungeon/CardinalTrapRules.ts', root)));
 const economySourceSha256 = digest(await readFile(new URL('packages/cardinal-engine/src/economy/CardinalEconomyRules.ts', root)));
+const bossSourceSha256 = digest(await readFile(new URL('packages/cardinal-engine/src/ecosystem/CardinalBossRules.ts', root)));
+const balanceSourceSha256 = digest(await readFile(new URL('packages/cardinal-engine/src/data/combat_balance_profiles.json', root)));
 const provenance = {
   source: 'docs/specs/', files,
-  scalerSourceSha256, soulRulesSourceSha256, progressionSourceSha256, trapSourceSha256, economySourceSha256,
-  masterDataDigest: digest(JSON.stringify({ files, scalerSourceSha256, soulRulesSourceSha256, progressionSourceSha256, trapSourceSha256, economySourceSha256 }))
+  scalerSourceSha256, soulRulesSourceSha256, progressionSourceSha256, trapSourceSha256, economySourceSha256, bossSourceSha256, balanceSourceSha256,
+  masterDataDigest: digest(JSON.stringify({ files, scalerSourceSha256, soulRulesSourceSha256, progressionSourceSha256, trapSourceSha256, economySourceSha256, bossSourceSha256, balanceSourceSha256 }))
 };
 const content = JSON.stringify(provenance, null, 2) + '\n';
 if (check) {

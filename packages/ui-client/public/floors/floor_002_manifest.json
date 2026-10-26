@@ -1,5 +1,6 @@
 {
-  "schemaVersion": "2.4.0",
+  "schemaVersion": "2.5.0",
+  "bossRulesetVersion": "1.0.0",
   "economyRulesetVersion": "1.0.0",
   "facilities": {
     "intel": [
@@ -301,7 +302,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "9971eac337517c70d066fa10be6c4d4cf936742e8704af91ea65bde676c7f5b8",
+  "masterDataDigest": "4c98dbe4a08a050401ecd7b96ecfe0289fc16eb38a6f0f20cc63989c315378a3",
   "floor": 2,
   "masterSeed": 42,
   "ecosystem": {
@@ -315,7 +316,11 @@
         "id": "GMK_F002_SANDSTORM",
         "name": "砂塵暴風幕",
         "effect": "刺突命中率-25% ＆ 回避率-15%",
-        "sealMilestone": "M02_SUB_BOSS"
+        "sealMilestone": "M02_SUB_BOSS",
+        "opcodes": {
+          "pierceAccuracyPenalty": 0.25,
+          "evasionPenalty": 0.15
+        }
       },
       "palette": [
         "#1C222D",
@@ -965,8 +970,8 @@
         "behaviorNodes": [
           {
             "id": "ENEMY_F002_7_NORMAL",
-            "name": "連撃",
-            "weight": 55,
+            "name": "ヘビー・スイング",
+            "weight": 41.25,
             "damageMult": 1.7,
             "baseDelay": 4,
             "postDelay": 0,
@@ -978,7 +983,7 @@
           },
           {
             "id": "ENEMY_F002_7_HEAVY",
-            "name": "崩撃",
+            "name": "ブル・チャージ",
             "weight": 30,
             "damageMult": 2.04,
             "baseDelay": 4,
@@ -996,17 +1001,31 @@
             "damageMult": 2.55,
             "baseDelay": 4,
             "postDelay": 0,
-            "targetRule": "ALL",
+            "targetRule": "HATE",
             "isTelegraphedSkill": true,
             "telegraphCounts": 8,
             "cooldown": 40,
-            "phase": 2
+            "phase": 2,
+            "execution": {
+              "hitCount": 1,
+              "targetRule": "HATE",
+              "ailments": [
+                {
+                  "id": "AIL_04_PARALYSIS",
+                  "stacks": 1,
+                  "chance": 1
+                }
+              ],
+              "defIgnoreBps": 0,
+              "defDownBps": 0,
+              "defDownCounts": 0
+            }
           },
           {
             "id": "ENEMY_F002_7_GIMMICK",
             "name": "砂塵暴風幕",
             "weight": 120,
-            "damageMult": 5.1,
+            "damageMult": 5.61,
             "baseDelay": 4,
             "postDelay": 0,
             "targetRule": "ALL",
@@ -1018,13 +1037,30 @@
             "ailment": "AIL_06_CURSE",
             "ailmentChance": 0.5,
             "additionalAilments": []
+          },
+          {
+            "id": "ENEMY_F002_7_PHASE1",
+            "name": "アース・クエイク",
+            "weight": 13.75,
+            "damageMult": 1.7,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
           }
         ],
         "environmentalAura": {
           "id": "GMK_F002_SANDSTORM",
           "name": "砂塵暴風幕",
           "effect": "刺突命中率-25% ＆ 回避率-15%",
-          "sealMilestone": "M02_SUB_BOSS"
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "pierceAccuracyPenalty": 0.25,
+            "evasionPenalty": 0.15
+          }
         },
         "phase2Concept": "双鎚覚醒・雷光纏い",
         "soul": {
