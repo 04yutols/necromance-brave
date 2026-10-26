@@ -113,3 +113,7 @@ Gate1〜5の候補と授与を分離し、秘匿道標・単独コピー・凍�
 ## 特殊戦闘の全経路（IMPL-06）
 
 Rule A〜Eの実行・索敵・部位破壊素材・レア・鏡像・3連戦を保存とUIに接続した。全183テスト、基準40万戦、特殊戦1,400戦/再開100件、MCP特殊戦5,000戦に合格した。特殊戦の完走診断と通常階層主の目標勝率を区別する。[仕様](specs/impl06_special_encounters_spec.md)、[検証記録](verification/impl06-special-encounters-migration.json) を参照。
+
+## Paper Dollのラスタライズ（IMPL-07）
+
+全Paper Dollを4層合成から64×64の最大16色Canvasへ統一した。実装備ごとの主副階層色、試練の副装備、盾を描画する。180有効構成の画素監査と一覧画像の目視確認、UI23テストが合格。[描画契約](specs/impl07_paper_doll_rasterization_spec.md)、[監査](verification/impl07-paper-doll-audit.json) を参照。

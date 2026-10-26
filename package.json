@@ -34,7 +34,8 @@
     "audit:authority-combat": "node scripts/audit-authority-combat.mjs",
     "audit:milestones": "node scripts/audit-milestones.mjs",
     "audit:encounters": "node scripts/audit-special-encounters.mjs",
-    "audit:encounters:mcp": "node scripts/audit-special-encounters-mcp.mjs"
+    "audit:encounters:mcp": "node scripts/audit-special-encounters-mcp.mjs",
+    "audit:paper-dolls": "node scripts/audit-paper-dolls.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

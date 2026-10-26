@@ -307,3 +307,14 @@ test('monolith environmental protection persists during exploration and clears o
 test('a saved VIP defeat returns safely without completing the rescue milestone',async({page})=>{
  const{g,node}=await specialRouteSave('NODE_06_VIP_RESCUE');g.chooseNode(node.lane);g.combat!.rules!.state.vip!.hp=0;await g.persist();await installEconomySave(page,g.save);await page.reload();await page.locator('[data-action="act"][data-value="NORMAL"]').click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');const saved=await readEconomySave(page);expect(saved.floors[0].milestoneFlags&32).toBe(0);expect(saved.run.activeSpotId).toBe('SPOT_01_TOWN');expect(saved.inventory.player.hp).toBe(saved.inventory.player.maxHp);
 });
+
+test('all paper dolls use transparent 64px rasters and retain the actual main and off-hand floors',async({page})=>{
+ const save=createGameSave(70707),sub=structuredClone(CardinalTownEconomyGenerator.generateTownMarketAndRecipes(21,0,42).stock.find(w=>w.weaponType==='RAPIER')!);sub.id='raster_sub';save.inventory.playerOffHand=sub;
+ save.profile.authority=CardinalUniqueSkillSynthesizer.synthesizeTier2Authority('SWORD_1H','RAPIER',{STR:700,AGI:1000,VIT:700,DEX:700});
+ await installEconomySave(page,save);
+ const hero=page.locator('.hero canvas.paper-doll');await expect(hero).toHaveAttribute('data-rendered','true');await expect(hero).toHaveAttribute('data-floor','1');await expect(hero).toHaveAttribute('data-sub-floor','21');await expect(hero).toHaveAttribute('data-sub','RAPIER');
+ await expect(page.locator('svg.paper-doll')).toHaveCount(0);await expect(page.locator('canvas.paper-doll[data-rendered="true"]')).toHaveCount(4);
+ const pixels=await hero.evaluate((c:HTMLCanvasElement)=>{const data=c.getContext('2d')!.getImageData(0,0,64,64).data,colors=new Set();let transparent=0,partial=0;for(let i=0;i<data.length;i+=4){if(data[i+3]===0)transparent++;else if(data[i+3]!==255)partial++;else colors.add(Array.from(data.slice(i,i+3)).join(','));}return{colors:colors.size,transparent,partial,smoothing:getComputedStyle(c).imageRendering};});
+ expect(pixels.colors).toBeLessThanOrEqual(16);expect(pixels.transparent).toBeGreaterThan(2000);expect(pixels.partial).toBe(0);expect(pixels.smoothing).toBe('pixelated');
+ await page.reload();await expect(hero).toHaveAttribute('data-rendered','true');await expect(hero).toHaveAttribute('data-sub-floor','21');
+});

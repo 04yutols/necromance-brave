@@ -44,7 +44,7 @@ P0は正式配布または全仕様完了の判定前に解決する事項、P1�
 | IMPL-04 | P1 | 実装済み | Tier 2の6ゲート・影分身・装備権能 | SPEC-07、08、IMPL-03 |
 | IMPL-05 | P1 | 実装済み | マイルストーン条件・全報酬の実行 | SPEC-08 |
 | IMPL-06 | P1 | 実装済み | 特殊戦闘・罠・料理・情報屋・回収 | SPEC-04、05 |
-| IMPL-07 | P1 | 実装未完 | Paper Dollのラスタライズと副武器描画 | IMPL-04 |
+| IMPL-07 | P1 | 実装済み | Paper Dollのラスタライズと副武器描画 | IMPL-04 |
 | IMPL-08 | P2 | 実装未完・検討提案 | クラウド同期の実サービス接続 | VAL-03 |
 | VAL-01 | P1 | 要検証 | 別生成シード・実育成・戦術別の難易度 | IMPL-01〜06 |
 | VAL-02 | P1 | 要検証 | 第11〜100層の実進行と到達可能性 | SPEC-03、IMPL-04〜06 |
@@ -171,10 +171,9 @@ P0は正式配布または全仕様完了の判定前に解決する事項、P1�
 
 ### IMPL-07: Paper Dollのラスタライズと副武器描画
 
-- [ ] 全4レイヤーを64×64・16色の描画経路へ接続する。
-- **現状**: SVG合成と武器ラスタライズ関数はあるが、全画面のPaper Dollへ統一適用する処理と、権能に応じた副武器描画は未完。
-- **完了条件**: 武器7種・Tier 10種・4トポロジーで装備内容と表示が一致し、透明背景・拡大時の輪郭・色数・左右の重なりを確認する。
-- **対象**: [描画器](../packages/ui-client/src/renderer/ProceduralWeaponAndPaperDollRenderer.ts)、[UI](../packages/ui-client/src/main.ts)、[ユニーク武具仕様](specs/gap4_floor_unique_weapon_pipeline_spec.md)。
+- [x] 2026-10-26接続。全4層を64×64・最大16色へ量子化し、全Paper Doll表示へ適用した。主副は現物の階層色を使用する。
+- **検証**: 全180有効構成で最大11色・部分透明0・枠端接触0・副装備差分を確認し、一覧画像を目視確認した。UI23テストは全件合格。
+- **根拠**: [描画契約](specs/impl07_paper_doll_rasterization_spec.md)、[監査](verification/impl07-paper-doll-audit.json)、[描画一覧](verification/impl07-paper-doll-matrix.png)。
 
 ### IMPL-08: クラウド同期の実サービス接続
 
