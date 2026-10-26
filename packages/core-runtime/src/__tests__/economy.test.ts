@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CardinalEconomyRules as E, CardinalFloorScaler as S, CardinalMonsterAndSoulGenerator as G, CardinalTownEconomyGenerator as Town, CardinalDungeonDAGGenerator as DAG, SeededPRNG } from '@necromance/cardinal-engine';
+import { CardinalEncounterRules as Encounters, CardinalEconomyRules as E, CardinalFloorScaler as S, CardinalMonsterAndSoulGenerator as G, CardinalTownEconomyGenerator as Town, CardinalDungeonDAGGenerator as DAG, SeededPRNG } from '@necromance/cardinal-engine';
 import { createGameSave, GameRuntime, BlacksmithAndSoulLabEngine as Forge, AllyTownBatchProcessor as Batch, GameSaveStore, MemorySaveAdapter, CombatSession, deriveStats, SoulEquipmentResolver, CardinalOreDropResolver, CardinalLootResolver } from '../index.js';
 function soul(id: string, index = 0) { return { ...structuredClone(G.generateFloorEcosystem(1, 42).souls[index]), id }; }
 function camp() {
@@ -123,7 +123,7 @@ test('rabbit kills award rare ingredients once; escape resolves the node without
     while (new SeededPRNG(seed).nextFloat() >= E.rules.rareRabbitNodeChance) seed++;
     save.run.randomState = seed;
     for (let world = 0; world < 500; world++) {
-      const node = DAG.generate(1, 'SPOT_02_FIELD', world)[0].find(n => n.type === 'NODE_01_NORMAL'); if (!node) continue;
+      const node = DAG.generate(1,'SPOT_02_FIELD',world)[0].find(n=>n.type==='NODE_01_NORMAL'&&Encounters.plan(1,'SPOT_02_FIELD',n,world,0)==='RARE_RABBIT'); if (!node) continue;
       save.profile.masterSeed = world; const g = new GameRuntime(save); g.startSpot('SPOT_02_FIELD'); g.chooseNode(node.lane);
       assert.equal(g.combat!.enemy.definition.encounterKind, 'RARE_RABBIT'); assert.equal(g.combat!.rules!.state.rule, 'RULE_D_TREASURE_HUNT'); return g;
     }

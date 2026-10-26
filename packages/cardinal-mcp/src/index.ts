@@ -4,7 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { startStdioServer, startSseServer } from './server.js';
 import { validateToolArguments } from './validation.js';
-import { CardinalFloorScaler, manifest } from '@necromance/cardinal-engine';
+import { CombatRule, CardinalFloorScaler, manifest } from '@necromance/cardinal-engine';
 import { MonteCarloCTBSimulator } from './simulator/MonteCarloCTBSimulator.js';
 export { MonteCarloCTBSimulator } from './simulator/MonteCarloCTBSimulator.js';
 import { CardinalMcpToolkit, SemanticFloorIntent } from './tools.js';
@@ -16,7 +16,7 @@ export async function callCardinalTool(name: string, args: Record<string, unknow
   args = validateToolArguments(name, args);
   const floor = args.floor as number;
   switch (name) {
-    case 'cardinal_audit_combat_simulation': return MonteCarloCTBSimulator.audit(floor, (args.trials ?? args.iterations ?? 1000) as number, (args.masterSeed ?? 42) as number, (args.bossDefinition ?? args.bossData) as Parameters<typeof MonteCarloCTBSimulator.audit>[3]);
+    case 'cardinal_audit_combat_simulation': if(args.encounterRule)return MonteCarloCTBSimulator.auditEncounter(floor,args.encounterRule as CombatRule,(args.trials??args.iterations??1000)as number,(args.masterSeed??42)as number,(args.bossDefinition??args.bossData)as Parameters<typeof MonteCarloCTBSimulator.audit>[3]);return MonteCarloCTBSimulator.audit(floor, (args.trials ?? args.iterations ?? 1000) as number, (args.masterSeed ?? 42) as number, (args.bossDefinition ?? args.bossData) as Parameters<typeof MonteCarloCTBSimulator.audit>[3]);
     case 'cardinal_compute_floor_scaling': return CardinalMcpToolkit.computeFloorScaling(args.floorStart as number, args.floorEnd as number);
     case 'cardinal_compile_semantic_intent': return CardinalMcpToolkit.compileSemanticIntent(args as unknown as SemanticFloorIntent);
     case 'cardinal_generate_unique_weapon': return CardinalMcpToolkit.generateUniqueWeapon(floor, args.customMythicNameOverride as string | undefined, args.customLoreOverride as string | undefined);

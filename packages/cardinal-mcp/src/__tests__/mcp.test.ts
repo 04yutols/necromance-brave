@@ -36,7 +36,7 @@ test('trap resources and baked chest context include the canonical mimic and cur
   const context = readCardinalResource('cardinal://floor/100/context-snapshot') as { trap: { dc: number } };
   assert.equal(context.trap.dc, 2010);
   const baked = CardinalMcpToolkit.bakeFloorPackage(1, TIER1_STORIES[0], 42);
-  assert.equal(baked.trapRulesetVersion, '1.0.0'); assert.equal(baked.schemaVersion, '2.10.0'); assert.equal(baked.economyRulesetVersion, '1.0.0'); assert.equal(baked.facilities.meals.MID.cost.meat, 2);
+  assert.equal(baked.trapRulesetVersion, '1.0.0'); assert.equal(baked.schemaVersion, '2.11.0'); assert.equal(baked.economyRulesetVersion, '1.0.0'); assert.equal(baked.facilities.meals.MID.cost.meat, 2);
   assert.deepEqual(baked.trap.mimic, CardinalTrapRules.generateMimic(1, 42));
   assert.equal(baked.trap.context.effect, 'POISON');
 });
@@ -79,4 +79,7 @@ test('narrative validators reject malformed bundles and baking never accepts inv
   assert.equal(baked.scalingRulesetVersion, '2.2.0'); assert.match(baked.masterDataDigest, /^[a-f0-9]{64}$/);
   const stale = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1, 42); stale.context.scaling.totalMapRewardCol++;
   assert.throws(() => CardinalMcpToolkit.bakeFloorPackage(1, good, 42, undefined, { ecosystem: stale }), /scaling is stale/);
+});
+test('special encounter audits are exposed through the existing tool without applying floor-boss target bands',async()=>{
+ const {callCardinalTool}=await import('../index.js');for(const rule of['RULE_A_SEAL_CORE','RULE_B_PART_BREAK','RULE_C_VIP_RESCUE','RULE_D_TREASURE_HUNT','RULE_E_MIRROR_DUEL']){const result=await callCardinalTool('cardinal_audit_combat_simulation',{floor:10,encounterRule:rule,trials:20,masterSeed:42})as{passed:boolean;mode:string;errors:number};assert.equal(result.mode,'SPECIAL_ENCOUNTER');assert.equal(result.errors,0);assert.equal(result.passed,true);}await assert.rejects(callCardinalTool('cardinal_audit_combat_simulation',{floor:10,encounterRule:'UNKNOWN'}));
 });

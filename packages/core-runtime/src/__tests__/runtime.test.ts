@@ -200,7 +200,7 @@ test('special rules resolve core destruction, part sealing, VIP defeat, escape d
   const { SpecialCombatRuleManager } = await import('../index.js'); const { enemy, party } = setup();
   const core = new SpecialCombatRuleManager('RULE_A_SEAL_CORE', 1);
   assert.equal(core.outcome(enemy), undefined); core.damageTarget('SEAL_CORE', 1e6, enemy); assert.equal(core.outcome(enemy), 'WON');
-  const parts = new SpecialCombatRuleManager('RULE_B_PART_BREAK', 1); parts.damageTarget('RIGHT_ARM', 1e6, enemy); assert.ok(enemy.definition.behaviorNodes.every(n => !n.isTelegraphedSkill));
+  const parts = new SpecialCombatRuleManager('RULE_B_PART_BREAK', 1); parts.damageTarget('RIGHT_ARM', 1e6, enemy); assert.ok(enemy.definition.behaviorNodes.every(n=>n.requiredPartId!=='RIGHT_ARM'));assert.ok(enemy.definition.behaviorNodes.some(n=>n.requiredPartId==='MIASMA_SAC'));
   const vip = new SpecialCombatRuleManager('RULE_C_VIP_RESCUE', 1); vip.state.vip!.hp = 0; assert.equal(vip.outcome(enemy), 'LOST');
   const hunt = new SpecialCombatRuleManager('RULE_D_TREASURE_HUNT', 1); hunt.delayEscape(4); hunt.elapse(25, enemy); assert.equal(hunt.outcome(enemy), undefined); hunt.elapse(4, enemy); assert.equal(hunt.outcome(enemy), 'LOST');
 });

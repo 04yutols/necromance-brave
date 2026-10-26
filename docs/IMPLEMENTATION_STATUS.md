@@ -109,3 +109,7 @@ Gate1〜5の候補と授与を分離し、秘匿道標・単独コピー・凍�
 ## マイルストーン全条件・報酬（IMPL-05）
 
 生成器の階層別条件と、指定敵・地域・本人行動・探索率/深度を実行側へ接続した。全アイテム報酬と薬の受取待ちを保存・UIで処理する。石碑不足だった第35/66層を最小限の生成修正で補い、旧探索チェックポイントを継続する。全100層の条件/全報酬、5シード×100層の生成、1,000戦/再開100件と全166テストに合格した。[仕様](specs/impl05_milestone_conditions_and_rewards_spec.md)、[監査](verification/impl05-milestones-audit.json) を参照。全層の実進行はVAL-02に残る。
+
+## 特殊戦闘の全経路（IMPL-06）
+
+Rule A〜Eの実行・索敵・部位破壊素材・レア・鏡像・3連戦を保存とUIに接続した。全183テスト、基準40万戦、特殊戦1,400戦/再開100件、MCP特殊戦5,000戦に合格した。特殊戦の完走診断と通常階層主の目標勝率を区別する。[仕様](specs/impl06_special_encounters_spec.md)、[検証記録](verification/impl06-special-encounters-migration.json) を参照。

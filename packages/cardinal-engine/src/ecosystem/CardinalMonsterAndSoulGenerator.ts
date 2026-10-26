@@ -12,7 +12,7 @@ export const COMBAT_RULES: readonly CombatRule[] = ['RULE_A_SEAL_CORE', 'RULE_B_
 export interface BehaviorNode {
   id: string; name: string; weight: number; damageMult: number; baseDelay: number; postDelay: number;
   targetRule: 'HATE' | 'SNIPE_DELAY' | 'ALL' | 'FRONT'; isTelegraphedSkill: boolean; telegraphCounts: number;
-  execution?: BossAttackSpec;
+  requiredPartId?:string; execution?: BossAttackSpec;
   cooldown: number; phase: 1 | 2; sealMilestone?: 'M02_SUB_BOSS'; ailment?: string; ailmentChance?: number; additionalAilments?: { id: string; chance: number }[];
 }
 export interface SoulItem {
@@ -25,7 +25,7 @@ export interface SoulItem {
 export interface MonsterDef {
   id: string; name: string; floor: number; rank: EnemyRank; skeleton: string; ai: string;
   row?: 'FRONT'|'BACK';
-  encounterKind?: 'TRAP_MIMIC' | 'RARE_RABBIT'; mutationId?: string; xpReward?: number; progressionRulesetVersion?: string;
+  playerLike?:boolean; evasionBps?:number; encounterKind?: 'TRAP_MIMIC' | 'RARE_RABBIT' | 'GOLDEN_BUG' | 'RED_MIRROR'; mutationId?: string; xpReward?: number; progressionRulesetVersion?: string;
   hp: number; atk: number; def: number; agi: number; maxBreak: number; weakPhysical: string; resistPhysical: string;
   weakElement: string; element: SoulItem['element']; behaviorNodes: BehaviorNode[];
   environmentalAura?: { id: string; name: string; effect: string; sealMilestone: string; opcodes?: AuraOpcodes };

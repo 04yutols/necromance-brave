@@ -53,7 +53,7 @@ export class FloorProgressionAndReconManager {
     const pendingNode=this.save.run.pendingNode;if(pendingNode&&(!CardinalDungeonDAGGenerator.matches(pendingNode,this.state.floorNumber,this.save.run.activeSpotId,this.save.profile.masterSeed)||pendingNode.depth!==this.save.run.currentDepth))throw new Error('Milestone route checkpoint is invalid');
     const counters:Record<string,number>={...this.state.counters,milestoneCombatSerial:serial!},node=this.save.run.pendingNode,spot=this.save.run.activeSpotId,quests=this.milestones();
     const add=(key:string,n=1)=>{if(!Number.isSafeInteger(n)||n<0)throw new Error('Invalid milestone count');counters[key]=(counters[key]??0)+n;};
-    if(!enemy.encounterKind&&combat.rules?.state.rule!=='RULE_E_MIRROR_DUEL'){
+    if(!enemy.encounterKind&&combat.rules?.state.rule!=='RULE_E_MIRROR_DUEL'&&combat.rules?.state.rule!=='RULE_A_SEAL_CORE'){
       if(spot===SPOTS[2]&&node?.terminal&&node.depth>=quests[0].condition.required)counters.outpostDefenseDepth=Math.max(counters.outpostDefenseDepth??0,node.depth);
       if(spot===SPOTS[3]&&node?.terminal&&node.depth>=(quests[1].condition.depthRequired??10)&&enemy.id===quests[1].condition.targetId)add(`KILL_${enemy.id}`);
       if(spot===SPOTS[1]&&enemy.id===quests[3].condition.targetId||spot===SPOTS[5]&&enemy.id===quests[4].condition.targetId)add(`KILL_${enemy.id}`);

@@ -11,6 +11,7 @@ export interface Buff { groupId: string; skillUid: string; potency: number; rema
 export interface CombatActor {
   id: string; name: string; role: Role | 'ENEMY'; level: number; stats: Stats;
   hp: number; maxHp: number; sp: number; maxSp: number; atk: number; def: number;
+  damageImmune?:boolean; environmentWard?:boolean;
   tier1RulesetVersion?: string; tier1Skills?: TelemetryUnique[]; tier1Windows?: Record<string,number>; tier1Front?:boolean;
   skillPolicy?: 'MASTER'|'LEGACY';
   nextBaseDelayMultiplier?: number; nextPostDelayMultiplier?: number; superArmorRemaining?: number; shieldHp?: number; shieldRemaining?: number; enhancedCurse?: boolean;
@@ -50,3 +51,5 @@ export function createEnemy(definition: MonsterDef): RuntimeEnemy {
     hp: definition.hp, maxHp: definition.hp, atk: definition.atk, def: definition.def, element: definition.element,
     definition: structuredClone(definition), maxBreak: definition.maxBreak, breakGauge: 0, breakRemaining: 0, breakRecoveryRemaining: 0, phase2: false, cooldowns: {}, turns: 0 };
 }
+
+export function clearDuelState(actor:CombatActor){for(const key of ['definition','breakGauge','maxBreak','breakRemaining','breakRecoveryRemaining','phase2','cooldowns','turns'] as const)delete(actor as unknown as Record<string,unknown>)[key];}

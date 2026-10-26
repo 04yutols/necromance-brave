@@ -43,7 +43,7 @@ P0は正式配布または全仕様完了の判定前に解決する事項、P1�
 | IMPL-03 | P1 | 実装済み | Tier 1戦績と全オペコードの接続 | SPEC-08 |
 | IMPL-04 | P1 | 実装済み | Tier 2の6ゲート・影分身・装備権能 | SPEC-07、08、IMPL-03 |
 | IMPL-05 | P1 | 実装済み | マイルストーン条件・全報酬の実行 | SPEC-08 |
-| IMPL-06 | P1 | 実装未完 | 特殊戦闘・罠・料理・情報屋・回収 | SPEC-04、05 |
+| IMPL-06 | P1 | 実装済み | 特殊戦闘・罠・料理・情報屋・回収 | SPEC-04、05 |
 | IMPL-07 | P1 | 実装未完 | Paper Dollのラスタライズと副武器描画 | IMPL-04 |
 | IMPL-08 | P2 | 実装未完・検討提案 | クラウド同期の実サービス接続 | VAL-03 |
 | VAL-01 | P1 | 要検証 | 別生成シード・実育成・戦術別の難易度 | IMPL-01〜06 |
@@ -164,10 +164,10 @@ P0は正式配布または全仕様完了の判定前に解決する事項、P1�
 
 ### IMPL-06: 特殊戦闘・罠・料理・情報屋・回収
 
-- [ ] Rule A〜Eの全導線と、探索中の選択・街の商品・回収を接続する。
-- **現状**: SPEC-04で罠、SPEC-05でラグー・ラビットの出現/逃走/食材、料理3種、情報商品の購入、未回収品の保管/有料回収を保存・UIまで接続済み。残りはゴールデンバグ等の別種レア、完全ミラー、部位固有行動木・素材、VIP/各特殊戦の全条件検証。
-- **完了条件**: 各経路を通常のUIから実行でき、部位破壊・VIP敗北・逃走・結晶ロック・料理終了・回収費用を保存再開込みで確認する。
-- **根拠・対象**: [探索仕様 §4〜5](specs/dungeon_exploration_and_gimmick_spec.md)、[特殊戦闘](../packages/core-runtime/src/combat/SpecialCombatRuleManager.ts)、[ゲーム進行](../packages/core-runtime/src/GameRuntime.ts)。
+- [x] 2026-10-26接続。Rule A〜E、部位行動木/素材、VIP索敵、ゴールデンバグ、完全装備ミラー、結晶ロック3連戦/黒い宝箱、石碑の加護を保存・UIまで実装した。
+- **既存経路**: SPEC-04/05の罠、料理、情報購入、未回収品の保管/回収を維持する。
+- **検証**: 全183テスト、基準パーティ40万戦、特殊戦1,000シナリオ/1,400戦・再開100件、MCP特殊戦5,000戦、単独鏡像1,000戦/再開100件が合格。特殊戦の勝率調整・自然育成はVAL-01/02へ残す。
+- **根拠**: [実行契約](specs/impl06_special_encounters_spec.md)、[特殊戦監査](verification/impl06-special-encounters-audit.json)、[MCP監査](verification/impl06-mcp-special-audit.json)、[検証記録](verification/impl06-special-encounters-migration.json)。
 
 ### IMPL-07: Paper Dollのラスタライズと副武器描画
 

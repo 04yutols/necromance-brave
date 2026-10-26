@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-26",
+  "masterDataDigest": "cd7f810b6278c54b7d40370f353d276994c8d2a1859df9e9e1e762a0951f575a",
+  "trials": 1000,
+  "battles": 1400,
+  "replays": 100,
+  "rulesSeen": [
+    "RULE_A_SEAL_CORE",
+    "RULE_B_PART_BREAK",
+    "RULE_C_VIP_RESCUE",
+    "RULE_D_TREASURE_HUNT",
+    "RULE_E_MIRROR_DUEL"
+  ],
+  "oneShotDiagnostics": 0,
+  "results": {
+    "ANTI_CRYSTAL": {
+      "trials": 200,
+      "victories": 200
+    },
+    "PARTS": {
+      "trials": 200,
+      "victories": 200
+    },
+    "VIP": {
+      "trials": 200,
+      "victories": 200
+    },
+    "RARE": {
+      "trials": 200,
+      "victories": 193
+    },
+    "MIRROR": {
+      "trials": 200,
+      "victories": 200
+    }
+  },
+  "profile": "CURRENT_FLOOR_COMMON_GEAR_EXPECTED_STATS_MODERN_AI_COUNTERS_AND_RARE_SWITCHES",
+  "acceptance": "TERMINATION_EXACT_REPLAY_AND_SETTLEMENT_NOT_DIFFICULTY_TARGET",
+  "errors": [],
+  "passed": true
+}

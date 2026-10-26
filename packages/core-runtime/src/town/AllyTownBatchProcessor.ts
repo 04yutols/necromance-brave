@@ -1,3 +1,4 @@
+import { clearDuelState } from '../combat/types.js';
 import { AuthorityEquipmentResolver } from '../combat/AuthorityEquipmentResolver.js';
 import { CardinalFloorScaler, SeededPRNG, WeaponItem, weaponAttack, WEAPON_ROTATION_TABLE, CardinalEconomyRules as Economy } from '@necromance/cardinal-engine';
 import { AllyState, GameSave } from '../store/GameSaveStore.js';
@@ -69,8 +70,8 @@ export class AllyTownBatchProcessor {
       }
       for (const soul of [...ally.souls]) if (!best.sockets.includes(soul.id) && soul.grade !== 'BOSS_UNIQUE_SOUL') Forge.salvage(soul, ally.souls, ally.wallet, [best]);
       if (before !== best || best.plusLevel > previousPlus) records.push({ priority: best.rarity === 'FLOOR_UNIQUE' ? 0 : 2, text: `${ally.actor.name}が${best.name} +${best.plusLevel}を装備` });
-      ally.actor.shieldHp=0;ally.actor.shieldRemaining=0;ally.actor.superArmorRemaining=0;delete ally.actor.nextBaseDelayMultiplier;delete ally.actor.nextPostDelayMultiplier;ally.actor.buffs=[];
-      delete ally.actor.mealGrade;
+      clearDuelState(ally.actor);ally.actor.shieldHp=0;ally.actor.shieldRemaining=0;ally.actor.superArmorRemaining=0;delete ally.actor.nextBaseDelayMultiplier;delete ally.actor.nextPostDelayMultiplier;ally.actor.buffs=[];
+      delete ally.actor.mealGrade;delete ally.actor.environmentWard;
       SoulEquipmentResolver.apply(ally.actor, best, ally.souls);
       TrapConditionManager.clear(ally.actor);
       ally.actor.hp = ally.actor.maxHp; ally.actor.sp = ally.actor.maxSp; ally.actor.ailments = {}; ally.actor.waitCount = 0; ally.actor.activePostDelay = 0;
@@ -94,8 +95,8 @@ export class AllyTownBatchProcessor {
     const result = this.executeOnTownEnter(save.inventory.allies, save.profile.currentActiveFloor, rng);
     save.journal.push(...result.journal); save.journal = save.journal.slice(-300);
     const player = save.inventory.player;
-    player.authorityParryRemaining=0;player.authorityOpening=true;player.signatureCharge=false;player.tier1Windows={};player.shieldHp=0;player.shieldRemaining=0;player.superArmorRemaining=0;delete player.nextBaseDelayMultiplier;delete player.nextPostDelayMultiplier;player.buffs=[];
-    delete player.mealGrade; delete save.run.activeCampMealBuff; delete save.run.pendingCamp;
+    clearDuelState(player);player.authorityParryRemaining=0;player.authorityOpening=true;player.signatureCharge=false;player.tier1Windows={};player.shieldHp=0;player.shieldRemaining=0;player.superArmorRemaining=0;delete player.nextBaseDelayMultiplier;delete player.nextPostDelayMultiplier;player.buffs=[];
+    delete player.environmentWard;delete save.run.environmentWard;delete save.run.reconUntilDepth;delete save.run.reconSpotId;delete player.mealGrade; delete save.run.activeCampMealBuff; delete save.run.pendingCamp;
     AuthorityEquipmentResolver.apply(player, save.inventory.playerEquippedWeapon, save.inventory.playerSoulInventory,save.inventory.playerOffHand,save.profile.authority,save.profile.combatTelemetry);
     TrapConditionManager.clear(player);
     delete save.run.pendingTrapEffects; delete save.run.pendingChest; delete save.run.pendingNode;

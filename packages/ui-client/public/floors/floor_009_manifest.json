@@ -1,5 +1,264 @@
 {
-  "schemaVersion": "2.10.0",
+  "schemaVersion": "2.11.0",
+  "encounterRulesetVersion": "1.0.0",
+  "encounters": {
+    "rules": {
+      "version": "1.0.0",
+      "escapeCounts": 25,
+      "goldenBugChance": 0.01,
+      "rareSpots": [
+        "SPOT_02_FIELD",
+        "SPOT_06_LABYRINTH"
+      ],
+      "rareDefMultiplier": 3,
+      "rareAgiMultiplier": 1.6,
+      "rareEvadeBps": 4500,
+      "goldenBugSkeleton": "SKEL_INSECT",
+      "goldenBugReward": {
+        "colMultiplier": [
+          8,
+          10
+        ],
+        "lowOre": [
+          6,
+          10
+        ],
+        "midOre": [
+          3,
+          5
+        ],
+        "highOre": [
+          1,
+          2
+        ]
+      },
+      "redReward": {
+        "colMultiplier": [
+          6,
+          8
+        ],
+        "lowOre": [
+          2,
+          4
+        ],
+        "midOre": [
+          2,
+          3
+        ],
+        "highOre": [
+          0,
+          1
+        ]
+      },
+      "blackChestAffixChance": 0.25,
+      "blackChestAffix": "DECISIVE",
+      "redAffix": "BETRAYER",
+      "vipTargetChance": 0.5,
+      "vipInitialHpBps": 6000,
+      "vipReconDepths": 3,
+      "partHighOreReward": 1,
+      "parts": [
+        {
+          "id": "RIGHT_ARM",
+          "name": "剛殻の右腕",
+          "row": "FRONT",
+          "move": "右腕の強撃",
+          "weight": 25,
+          "damageMult": 1.25,
+          "baseDelay": 14,
+          "postDelay": 12,
+          "targetRule": "HATE",
+          "telegraphCounts": 6,
+          "cooldown": 24
+        },
+        {
+          "id": "MIASMA_SAC",
+          "name": "瘴気袋",
+          "row": "FRONT",
+          "move": "瘴気散布",
+          "weight": 20,
+          "damageMult": 0.6,
+          "baseDelay": 14,
+          "postDelay": 12,
+          "targetRule": "FRONT",
+          "telegraphCounts": 6,
+          "cooldown": 30,
+          "ailment": "AIL_01_POISON",
+          "ailmentChance": 0.65
+        }
+      ]
+    },
+    "rabbit": {
+      "id": "ENEMY_F009_RARE_RABBIT",
+      "name": "ラグー・ラビット",
+      "floor": 9,
+      "rank": "NORMAL",
+      "xpReward": 2250,
+      "progressionRulesetVersion": "1.0.0",
+      "skeleton": "SKEL_WRAITH",
+      "ai": "AI_03_HEXER",
+      "hp": 1098,
+      "atk": 412,
+      "def": 291,
+      "agi": 116,
+      "maxBreak": 60,
+      "weakPhysical": "SLASH",
+      "resistPhysical": "STRIKE",
+      "weakElement": "ICE",
+      "element": "DARK",
+      "behaviorNodes": [
+        {
+          "id": "ENEMY_F009_0_NORMAL",
+          "name": "連撃",
+          "weight": 55,
+          "damageMult": 1,
+          "baseDelay": 12,
+          "postDelay": 0,
+          "targetRule": "HATE",
+          "isTelegraphedSkill": false,
+          "telegraphCounts": 0,
+          "cooldown": 0,
+          "phase": 1,
+          "ailment": "AIL_01_POISON"
+        },
+        {
+          "id": "ENEMY_F009_0_HEAVY",
+          "name": "崩撃",
+          "weight": 30,
+          "damageMult": 2.7,
+          "baseDelay": 14,
+          "postDelay": 28,
+          "targetRule": "HATE",
+          "isTelegraphedSkill": true,
+          "telegraphCounts": 6,
+          "cooldown": 24,
+          "phase": 1
+        },
+        {
+          "id": "ENEMY_F009_0_ULT",
+          "name": "深淵の咆哮",
+          "weight": 15,
+          "damageMult": 4.2,
+          "baseDelay": 18,
+          "postDelay": 45,
+          "targetRule": "ALL",
+          "isTelegraphedSkill": true,
+          "telegraphCounts": 8,
+          "cooldown": 40,
+          "phase": 2
+        }
+      ],
+      "phase2Concept": "武装変形",
+      "soul": {
+        "id": "SOUL_ENEMY_F009_RARE_RABBIT",
+        "monsterId": "ENEMY_F009_RARE_RABBIT",
+        "name": "ラグー・ラビットの魂",
+        "floor": 9,
+        "rank": 1,
+        "grade": "COMMON_SOUL",
+        "element": "DARK",
+        "passive": "HP_DRAIN_AND_MAX_SP",
+        "effectMultiplier": 1,
+        "craftCategory": "ABYSS_IMPRINT",
+        "skeleton": "SKEL_WRAITH",
+        "rulesetVersion": "1.0.0",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.4899999999999998,
+          "element": "DARK",
+          "breakDamage": 40
+        }
+      },
+      "soulDropRate": 0.12,
+      "encounterKind": "RARE_RABBIT",
+      "evasionBps": 4500
+    },
+    "goldenBug": {
+      "id": "ENEMY_F009_GOLDEN_BUG",
+      "name": "黄金結晶虫",
+      "floor": 9,
+      "rank": "NORMAL",
+      "xpReward": 2250,
+      "progressionRulesetVersion": "1.0.0",
+      "skeleton": "SKEL_INSECT",
+      "ai": "AI_03_HEXER",
+      "hp": 1304,
+      "atk": 344,
+      "def": 432,
+      "agi": 112,
+      "maxBreak": 60,
+      "weakPhysical": "STRIKE",
+      "resistPhysical": "SLASH",
+      "weakElement": "ICE",
+      "element": "DARK",
+      "behaviorNodes": [
+        {
+          "id": "ENEMY_F009_0_NORMAL",
+          "name": "連撃",
+          "weight": 55,
+          "damageMult": 1,
+          "baseDelay": 12,
+          "postDelay": 0,
+          "targetRule": "HATE",
+          "isTelegraphedSkill": false,
+          "telegraphCounts": 0,
+          "cooldown": 0,
+          "phase": 1,
+          "ailment": "AIL_01_POISON"
+        },
+        {
+          "id": "ENEMY_F009_0_HEAVY",
+          "name": "崩撃",
+          "weight": 30,
+          "damageMult": 2.7,
+          "baseDelay": 14,
+          "postDelay": 28,
+          "targetRule": "HATE",
+          "isTelegraphedSkill": true,
+          "telegraphCounts": 6,
+          "cooldown": 24,
+          "phase": 1
+        },
+        {
+          "id": "ENEMY_F009_0_ULT",
+          "name": "深淵の咆哮",
+          "weight": 15,
+          "damageMult": 4.2,
+          "baseDelay": 18,
+          "postDelay": 45,
+          "targetRule": "ALL",
+          "isTelegraphedSkill": true,
+          "telegraphCounts": 8,
+          "cooldown": 40,
+          "phase": 2
+        }
+      ],
+      "phase2Concept": "武装変形",
+      "soul": {
+        "id": "SOUL_ENEMY_F009_GOLDEN_BUG",
+        "monsterId": "ENEMY_F009_GOLDEN_BUG",
+        "name": "黄金結晶虫の魂",
+        "floor": 9,
+        "rank": 1,
+        "grade": "COMMON_SOUL",
+        "element": "DARK",
+        "passive": "AILMENT_INFLICT_UP",
+        "effectMultiplier": 1,
+        "craftCategory": "ABYSS_IMPRINT",
+        "skeleton": "SKEL_INSECT",
+        "rulesetVersion": "1.0.0",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.4899999999999998,
+          "element": "DARK",
+          "breakDamage": 40
+        }
+      },
+      "soulDropRate": 0.12,
+      "encounterKind": "GOLDEN_BUG",
+      "evasionBps": 4500
+    }
+  },
   "milestoneRulesetVersion": "1.0.0",
   "milestoneRules": {
     "standardMilestones": [
@@ -2059,7 +2318,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "ea9b5555f27d17a430d354b494c20a6b017cc2848e5feeb9ce5f3d7477c38504",
+  "masterDataDigest": "cd7f810b6278c54b7d40370f353d276994c8d2a1859df9e9e1e762a0951f575a",
   "floor": 9,
   "masterSeed": 42,
   "ecosystem": {

@@ -1403,5 +1403,91 @@
       "GALE_CHAIN",
       "TECTONIC_CRUSH"
     ]
+  },
+  "encounterRules": {
+    "version": "1.0.0",
+    "escapeCounts": 25,
+    "goldenBugChance": 0.01,
+    "rareSpots": [
+      "SPOT_02_FIELD",
+      "SPOT_06_LABYRINTH"
+    ],
+    "rareDefMultiplier": 3,
+    "rareAgiMultiplier": 1.6,
+    "rareEvadeBps": 4500,
+    "goldenBugSkeleton": "SKEL_INSECT",
+    "goldenBugReward": {
+      "colMultiplier": [
+        8,
+        10
+      ],
+      "lowOre": [
+        6,
+        10
+      ],
+      "midOre": [
+        3,
+        5
+      ],
+      "highOre": [
+        1,
+        2
+      ]
+    },
+    "redReward": {
+      "colMultiplier": [
+        6,
+        8
+      ],
+      "lowOre": [
+        2,
+        4
+      ],
+      "midOre": [
+        2,
+        3
+      ],
+      "highOre": [
+        0,
+        1
+      ]
+    },
+    "blackChestAffixChance": 0.25,
+    "blackChestAffix": "DECISIVE",
+    "redAffix": "BETRAYER",
+    "vipTargetChance": 0.5,
+    "vipInitialHpBps": 6000,
+    "vipReconDepths": 3,
+    "partHighOreReward": 1,
+    "parts": [
+      {
+        "id": "RIGHT_ARM",
+        "name": "剛殻の右腕",
+        "row": "FRONT",
+        "move": "右腕の強撃",
+        "weight": 25,
+        "damageMult": 1.25,
+        "baseDelay": 14,
+        "postDelay": 12,
+        "targetRule": "HATE",
+        "telegraphCounts": 6,
+        "cooldown": 24
+      },
+      {
+        "id": "MIASMA_SAC",
+        "name": "瘴気袋",
+        "row": "FRONT",
+        "move": "瘴気散布",
+        "weight": 20,
+        "damageMult": 0.6,
+        "baseDelay": 14,
+        "postDelay": 12,
+        "targetRule": "FRONT",
+        "telegraphCounts": 6,
+        "cooldown": 30,
+        "ailment": "AIL_01_POISON",
+        "ailmentChance": 0.65
+      }
+    ]
   }
 }

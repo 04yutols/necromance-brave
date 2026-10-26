@@ -32,7 +32,9 @@
     "audit:skills": "node scripts/audit-sword-skills.mjs",
     "audit:telemetry-effects": "node scripts/audit-telemetry-effects.mjs",
     "audit:authority-combat": "node scripts/audit-authority-combat.mjs",
-    "audit:milestones": "node scripts/audit-milestones.mjs"
+    "audit:milestones": "node scripts/audit-milestones.mjs",
+    "audit:encounters": "node scripts/audit-special-encounters.mjs",
+    "audit:encounters:mcp": "node scripts/audit-special-encounters-mcp.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

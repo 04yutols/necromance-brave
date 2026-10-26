@@ -1,4 +1,4 @@
-import { CardinalFloorScaler, CardinalMonsterAndSoulGenerator, SeededPRNG, MonsterDef, MASTER_PROVENANCE, CardinalSoulRules, CardinalProgressionRules } from '@necromance/cardinal-engine';
+import { CardinalEncounterRules, COMBAT_RULES, CombatRule, CardinalFloorScaler, CardinalMonsterAndSoulGenerator, SeededPRNG, MonsterDef, MASTER_PROVENANCE, CardinalSoulRules, CardinalProgressionRules } from '@necromance/cardinal-engine';
 import { CombatSession, createActor, CombatActor } from '@necromance/core-runtime';
 export class MonteCarloCTBSimulator {
   public static expectedParty(floor: number): CombatActor[] {
@@ -12,10 +12,7 @@ export class MonteCarloCTBSimulator {
       return actor;
     });
   }
-  public static audit(floor: number, trials = 1000, masterSeed = 42, definition?: MonsterDef) {
-    CardinalFloorScaler.assertFloor(floor);
-    if (!Number.isInteger(trials) || trials < 1 || trials > 100000) throw new RangeError('Trials must be between 1 and 100000');
-    const boss = definition ?? CardinalMonsterAndSoulGenerator.generateFloorEcosystem(floor, masterSeed).monsters[7];
+  private static validateDefinition(floor:number,boss:MonsterDef){
     if (boss.floor !== floor) throw new Error('Boss floor mismatch');
     for (const key of ['hp', 'atk', 'maxBreak'] as const) if (!Number.isFinite(boss[key]) || boss[key] <= 0) throw new Error(`Invalid boss ${key}`);
     if (!Number.isFinite(boss.def) || boss.def < 0 || !Array.isArray(boss.behaviorNodes) || !boss.behaviorNodes.length) throw new Error('Invalid boss definition');
@@ -28,6 +25,24 @@ export class MonteCarloCTBSimulator {
         || node.isTelegraphedSkill && (!Number.isInteger(node.telegraphCounts) || node.telegraphCounts < 1)
         || node.additionalAilments !== undefined && (!Array.isArray(node.additionalAilments) || node.additionalAilments.some(effect => !effect || !ailments.has(effect.id) || !validChance(effect.chance)))) throw new Error('Invalid behavior node');
     }
+  }
+  public static auditEncounter(floor:number,rule:CombatRule,trials=1000,masterSeed=42,definition?:MonsterDef){
+    CardinalFloorScaler.assertFloor(floor);if(!COMBAT_RULES.includes(rule)||!Number.isInteger(trials)||trials<1||trials>100000)throw new Error('Invalid special audit input');
+    const ecosystem=CardinalMonsterAndSoulGenerator.generateFloorEcosystem(floor,masterSeed),enemy=definition??(rule==='RULE_D_TREASURE_HUNT'?CardinalEncounterRules.rareEnemy(floor,masterSeed,'GOLDEN_BUG'):ecosystem.monsters[rule==='RULE_B_PART_BREAK'?6:4]);this.validateDefinition(floor,enemy);
+    let errors=0,wins=0,actions=0,counts=0,oneShotRiskDetected=false;const failures:string[]=[];
+    for(let trial=0;trial<trials;trial++)try{
+      const party=this.expectedParty(floor);for(const a of party)delete a.skillPolicy;
+      const s=new CombatSession(party,enemy,0,new SeededPRNG(SeededPRNG.computeDeterministicSeed(masterSeed,floor,trial)),undefined,rule);
+      if(rule==='RULE_E_MIRROR_DUEL')s.enableMirror({...structuredClone(party[0]),id:'MIRROR_AUDIT',name:'DPS'});
+      const result=s.run();wins+=Number(result.won);actions+=result.actions;counts+=result.counts;oneShotRiskDetected ||=s.oneShotRiskDetected;
+    }catch(error){errors++;if(failures.length<3)failures.push(String(error));}
+    return{mode:'SPECIAL_ENCOUNTER',rulesetVersion:CardinalEncounterRules.version,rule,floor,trials,seed:masterSeed,masterDataDigest:MASTER_PROVENANCE.masterDataDigest,profile:'EXPECTED_PARTY_MODERN_SKILLS',wins,winRate:wins/trials,averageActions:actions/trials,averageCounts:counts/trials,errors,failures,oneShotRiskDetected,acceptance:'TERMINATION_DIAGNOSTICS_WITHOUT_BOSS_WIN_RATE_TARGETS',passed:errors===0};
+  }
+  public static audit(floor: number, trials = 1000, masterSeed = 42, definition?: MonsterDef) {
+    CardinalFloorScaler.assertFloor(floor);
+    if (!Number.isInteger(trials) || trials < 1 || trials > 100000) throw new RangeError('Trials must be between 1 and 100000');
+    const boss = definition ?? CardinalMonsterAndSoulGenerator.generateFloorEcosystem(floor, masterSeed).monsters[7];
+    this.validateDefinition(floor,boss);
     let errors = 0, oneShotRiskDetected = false;
     const cases = [0, 2].map(flags => {
       let wins = 0, actions = 0, breaks = 0, countedBreaks = 0, counts = 0;

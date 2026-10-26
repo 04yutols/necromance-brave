@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { createGameSave, GameRuntime, CombatSession, createActor } from '@necromance/core-runtime';
-import { CardinalMonsterAndSoulGenerator, CardinalTownEconomyGenerator, CardinalUniqueSkillSynthesizer, CardinalDungeonDAGGenerator, CardinalProgressionRules, CardinalEconomyRules, CardinalTelemetrySynthesizer, SeededPRNG } from '@necromance/cardinal-engine';
+import { CardinalEncounterRules, CardinalMonsterAndSoulGenerator, CardinalTownEconomyGenerator, CardinalUniqueSkillSynthesizer, CardinalDungeonDAGGenerator, CardinalProgressionRules, CardinalEconomyRules, CardinalTelemetrySynthesizer, SeededPRNG } from '@necromance/cardinal-engine';
 
 async function finishCombat(page: Page) {
   for (let turn = 0; turn < 100; turn++) {
@@ -286,4 +286,24 @@ test('settling a restored shrine victory completes its remaining requirement and
  const save=createGameSave(50506),g=new GameRuntime(save);save.floors[0].counters.PARRY_COUNT=2;save.run.activeSpotId='SPOT_05_SHRINE';save.run.currentDepth=1;save.run.pendingNode=CardinalDungeonDAGGenerator.generate(1,'SPOT_05_SHRINE',save.profile.masterSeed)[0][0];save.run.combatSerial=1;
  const c=new CombatSession(g.party,g.ecosystem.monsters[0],0,new SeededPRNG(50506));c.telemetry.counts.PARRY_MASTER=1;c.enemy.hp=0;g.combat=c;await g.persist();await installEconomySave(page,save);await page.locator('[data-action="act"][data-value="NORMAL"]').click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
  const won=await readEconomySave(page);expect(won.floors[0].milestoneFlags&4).toBe(4);expect(won.floors[0].counters.PARRY_COUNT).toBe(3);expect(won.inventory.playerWallet.soulDust).toBe(50);await page.reload();expect((await readEconomySave(page)).inventory.playerWallet.soulDust).toBe(50);
+});
+
+async function specialRouteSave(type:string,floor=1){
+ for(let seed=0;seed<1000;seed++){const node=CardinalDungeonDAGGenerator.generate(floor,'SPOT_02_FIELD',seed).flat().find(n=>n.type===type&&!n.terminal);if(!node)continue;const save=createGameSave(60601);save.profile.masterSeed=seed;save.profile.currentActiveFloor=floor;save.run.activeSpotId='SPOT_02_FIELD';save.run.currentDepth=node.depth;return{g:new GameRuntime(save),node};}throw new Error('Missing browser special route');
+}
+test('recon reveals a fixed golden-bug encounter and its escape clock survives reload',async({page})=>{
+ let chosen:{seed:number;lane:number}|undefined;for(let seed=0;seed<2000&&!chosen;seed++)for(const node of CardinalDungeonDAGGenerator.generate(1,'SPOT_02_FIELD',seed)[0])if(CardinalEncounterRules.plan(1,'SPOT_02_FIELD',node,seed,0)==='GOLDEN_BUG'){chosen={seed,lane:node.lane};break;}expect(chosen).toBeDefined();
+ const save=createGameSave(60602);save.profile.masterSeed=chosen!.seed;save.inventory.player.baseStats={...save.inventory.player.stats,DEX:1000};save.profile.playerBaseStats={...save.inventory.player.baseStats};const g=new GameRuntime(save);g.refreshEquipment();g.startSpot('SPOT_02_FIELD');await g.persist();await installEconomySave(page,save);const card=page.locator(`[data-action="node"][data-value="${chosen!.lane}"]`);await expect(card).toContainText('黄金結晶虫の気配');await page.reload();await expect(card).toContainText('黄金結晶虫の気配');await card.click();await expect(page.getByRole('heading',{name:'黄金結晶虫',exact:true})).toBeVisible();await expect(page.getByText('逃走まで 25c',{exact:true})).toBeVisible();await page.reload();await expect(page.getByText('逃走まで 25c',{exact:true})).toBeVisible();
+});
+test('the back-row seal core disables front-only skills while normal attacks damage the selected core',async({page})=>{
+ const save=createGameSave(60603),g=new GameRuntime(save);save.run.activeSpotId='SPOT_02_FIELD';save.run.combatSerial=1;const c=new CombatSession(g.party,g.ecosystem.monsters[4],0,g.random,undefined,'RULE_A_SEAL_CORE');c.rules!.state.targets[0].hp=c.rules!.state.targets[0].maxHp=1000000;g.combat=c;await g.persist();await installEconomySave(page,save);await expect(page.locator('[data-action="target"][data-value="SEAL_CORE"]')).toContainText('後衛');await expect(page.locator('[data-action="skill"][data-value="SK_SW1_01"]')).toBeDisabled();await page.locator('[data-action="act"][data-value="NORMAL"]').click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');const saved=await readEconomySave(page);expect(saved.run.combatSnapshot?.ruleState?.targets[0].hp).toBeLessThan(1000000);expect(saved.run.combatSnapshot?.enemy.damageImmune).toBe(true);await page.reload();await expect(page.locator('[data-action="target"][data-value="SEAL_CORE"]')).toContainText('後衛');
+});
+test('the normal ambush uses a player paper doll and preserves its visible parry stance',async({page})=>{
+ const{g,node}=await specialRouteSave('NODE_07_RED_AMBUSH');g.chooseNode(node.lane);g.combat!.enemy.parryRemaining=6;await g.persist();await installEconomySave(page,g.save);await expect(page.locator('.enemy-stage .paper-doll')).toHaveCount(1);await expect(page.getByText('受け流し構え 6c',{exact:true})).toBeVisible();await expect(page.locator('.actor-card')).toHaveCount(4);await page.reload();await expect(page.locator('.enemy-stage .paper-doll')).toHaveCount(1);await expect(page.getByText('受け流し構え 6c',{exact:true})).toBeVisible();
+});
+test('monolith environmental protection persists during exploration and clears on town return',async({page})=>{
+ const{g,node}=await specialRouteSave('NODE_08_MONOLITH');g.chooseNode(node.lane);await g.persist();await installEconomySave(page,g.save);await expect(page.getByText('石碑の加護',{exact:true})).toBeVisible();await page.reload();await expect(page.getByText('石碑の加護',{exact:true})).toBeVisible();await page.getByRole('button',{name:'街へ帰還する',exact:true}).click();const saved=await readEconomySave(page);expect(saved.run.environmentWard).toBeUndefined();expect(saved.inventory.player.environmentWard).toBeUndefined();
+});
+test('a saved VIP defeat returns safely without completing the rescue milestone',async({page})=>{
+ const{g,node}=await specialRouteSave('NODE_06_VIP_RESCUE');g.chooseNode(node.lane);g.combat!.rules!.state.vip!.hp=0;await g.persist();await installEconomySave(page,g.save);await page.reload();await page.locator('[data-action="act"][data-value="NORMAL"]').click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');const saved=await readEconomySave(page);expect(saved.floors[0].milestoneFlags&32).toBe(0);expect(saved.run.activeSpotId).toBe('SPOT_01_TOWN');expect(saved.inventory.player.hp).toBe(saved.inventory.player.maxHp);
 });

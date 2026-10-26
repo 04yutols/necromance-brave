@@ -1,3 +1,4 @@
+import { CardinalEncounterRules } from '../dungeon/CardinalEncounterRules.js';
 import { CardinalDungeonDAGGenerator } from '../dungeon/CardinalDungeonDAGGenerator.js';
 import { CardinalQuestAndTrialGenerator } from '../quests/CardinalQuestAndTrialGenerator.js';
 import { CardinalSwordSkillRules } from '../skills/CardinalSwordSkillRules.js';
@@ -58,6 +59,7 @@ export function validateCardinalMasters(master = tier1) {
   try { CardinalSwordSkillRules.validate(); } catch(error) { drift.push({floor:0,field:'swordSkills',originalMaster:String(error),scaler:'complete skill execution'}); }
   try { CardinalQuestAndTrialGenerator.validate(); } catch(error) { drift.push({floor:0,field:'milestones',originalMaster:String(error),scaler:'complete milestone conditions and rewards'}); }
   try { CardinalDungeonDAGGenerator.validate(); } catch(error) { drift.push({floor:0,field:'dungeonReachability',originalMaster:String(error),scaler:'reachable milestone locations'}); }
+  try { CardinalEncounterRules.validate(); } catch(error) { drift.push({floor:0,field:'encounters',originalMaster:String(error),scaler:'valid special encounter configuration'}); }
   const soulRules = CardinalSoulRules.validate(master);
   for (const error of soulRules.errors) drift.push({ floor: 0, field: 'soulRules', originalMaster: error, scaler: 'valid complete soul rules' });
   return { passed: drift.length === 0, economyRulesetVersion: CardinalEconomyRules.version, scalingRulesetVersion: CardinalFloorScaler.version, trapRulesetVersion: CardinalTrapRules.version, soulRulesetVersion: CardinalSoulRules.version, progressionRulesetVersion: CardinalProgressionRules.version, soulRules, checkedFloors: seen.size, checkedFields, drift };

@@ -16,12 +16,12 @@ export class StatusAilmentManager {
     const stacks = Math.min(max, (target.ailments[type]?.stacks ?? 0) + 1);
     const remaining = Math.max(1, Math.floor((duration ?? durations[type]) * (1 - Math.min(0.4, target.stats.VIT * 0.0005))));
     target.ailments[type] = { stacks, remaining, sourceAtk: attacker.atk, tickProgress: 0 };
-    if (target.role === 'ENEMY' && (target as unknown as { definition: { rank: string } }).definition.rank !== 'NORMAL') target.resistance[type] = { bonus: Math.min(0.75, resist + 0.25), remaining: 60 };
+    if (target.role === 'ENEMY' && (target as unknown as { definition: { rank: string; playerLike?:boolean } }).definition.rank !== 'NORMAL'&&!(target as unknown as {definition:{playerLike?:boolean}}).definition.playerLike) target.resistance[type] = { bonus: Math.min(0.75, resist + 0.25), remaining: 60 };
     if (type === 'AIL_05_FREEZE') { target.waitCount += 10; target.activePostDelay = Math.max(target.activePostDelay, 10); }
     if (type === 'AIL_03_BLEED' && stacks === 5) { this.damage(target, Math.floor(attacker.atk * 2.5)); delete target.ailments[type]; }
     return true;
   }
-  public damage(target: CombatActor, amount: number): void { let value = Math.max(0,Math.floor(amount * (target.enhancedCurse && target.ailments.AIL_06_CURSE ? 1.15 : 1))); const absorbed=Math.min(target.shieldHp??0,value);target.shieldHp=(target.shieldHp??0)-absorbed;value-=absorbed;const actual = Math.min(target.hp,value); target.hp -= actual; target.damageTaken += actual; }
+  public damage(target: CombatActor, amount: number): void { if(target.damageImmune)return;let value = Math.max(0,Math.floor(amount * (target.enhancedCurse && target.ailments.AIL_06_CURSE ? 1.15 : 1))); const absorbed=Math.min(target.shieldHp??0,value);target.shieldHp=(target.shieldHp??0)-absorbed;value-=absorbed;const actual = Math.min(target.hp,value); target.hp -= actual; target.damageTaken += actual; }
   public elapse(target: CombatActor, counts: number, includeTraps = true): void {
     if(includeTraps && target.shieldRemaining!==undefined){target.shieldRemaining=Math.max(0,target.shieldRemaining-counts);if(!target.shieldRemaining)target.shieldHp=0;}
     for (const [key, ailment] of Object.entries(target.ailments)) {
@@ -39,7 +39,7 @@ export class StatusAilmentManager {
   }
   public onTurnStart(target: CombatActor): void {
     const poison = target.ailments.AIL_01_POISON;
-    if (poison) { this.damage(target, Math.floor(target.maxHp * (target.role === 'ENEMY' && (target as unknown as { definition: { rank: string } }).definition.rank !== 'NORMAL' ? 0.015 : 0.04) * poison.stacks)); if (--poison.remaining <= 0) delete target.ailments.AIL_01_POISON; }
+    if (poison) { this.damage(target, Math.floor(target.maxHp * (target.role === 'ENEMY' && (target as unknown as { definition: { rank: string; playerLike?:boolean } }).definition.rank !== 'NORMAL'&&!(target as unknown as {definition:{playerLike?:boolean}}).definition.playerLike ? 0.015 : 0.04) * poison.stacks)); if (--poison.remaining <= 0) delete target.ailments.AIL_01_POISON; }
   }
   public onAttack(target: CombatActor): void { const bleed = target.ailments.AIL_03_BLEED; if (bleed) this.damage(target, Math.floor(target.maxHp * 0.025 * bleed.stacks)); }
   public shatter(target: CombatActor, physical: string, element: string): { damageMultiplier: number; extraBreak: number } {

@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-26",
+  "encounterRulesVersion": "1.0.0",
+  "bakeSchemaVersion": "2.11.0",
+  "checks": {
+    "verify": {
+      "passed": true,
+      "engine": 42,
+      "mcp": 11,
+      "runtime": 108,
+      "ui": 22,
+      "baselineCtbBattles": 400000
+    },
+    "specialEncounters": {
+      "passed": true,
+      "scenarios": 1000,
+      "battles": 1400,
+      "replays": 100,
+      "errors": 0
+    },
+    "mcpSpecialEncounters": {
+      "passed": true,
+      "battles": 5000,
+      "errors": 0
+    },
+    "authorityRegression": {
+      "passed": true,
+      "battles": 1000,
+      "replays": 100
+    },
+    "bake": {
+      "passed": true,
+      "floors": 10
+    }
+  },
+  "compatibility": [
+    "Unversioned part battles retain legacy behavior until completion",
+    "Route previews and reloads preserve deterministic encounter plans",
+    "Mirror copies preserve current build; transient duel metadata is cleared on settlement"
+  ],
+  "remaining": [
+    "VAL-01 builds and tactics",
+    "VAL-02 natural progression",
+    "VAL-03 complete cross-version save migration"
+  ]
+}

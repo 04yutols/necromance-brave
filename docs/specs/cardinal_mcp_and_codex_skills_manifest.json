@@ -3,7 +3,10 @@
   "mcpServerManifest": {
     "serverName": "@necromance/cardinal-mcp",
     "version": "1.0.0",
-    "transport": ["stdio", "sse"],
+    "transport": [
+      "stdio",
+      "sse"
+    ],
     "resources": [
       {
         "uri": "cardinal://constants/scaling-formulas",
@@ -42,10 +45,21 @@
         "description": "Computes exact numerical scaling parameters and weapon crossover thresholds for a floor range [floorStart, floorEnd].",
         "inputSchema": {
           "type": "object",
-          "required": ["floorStart", "floorEnd"],
+          "required": [
+            "floorStart",
+            "floorEnd"
+          ],
           "properties": {
-            "floorStart": {"type": "integer", "minimum": 1, "maximum": 100},
-            "floorEnd": {"type": "integer", "minimum": 1, "maximum": 100}
+            "floorStart": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "floorEnd": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
           }
         }
       },
@@ -54,34 +68,84 @@
         "description": "Compiles a coding agent's natural-language-derived SemanticFloorIntent into deterministic enemy stats, behavior trees, Soul Crystals, and M01-M10 milestones.",
         "inputSchema": {
           "type": "object",
-          "required": ["floor", "storyThemeTitle", "spotNames", "selectedSkeletons", "subDungeonCombatRule", "bossPhase2Concept"],
+          "required": [
+            "floor",
+            "storyThemeTitle",
+            "spotNames",
+            "selectedSkeletons",
+            "subDungeonCombatRule",
+            "bossPhase2Concept"
+          ],
           "properties": {
-            "floor": {"type": "integer", "minimum": 1, "maximum": 100},
-            "storyThemeTitle": {"type": "string"},
+            "floor": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "storyThemeTitle": {
+              "type": "string"
+            },
             "spotNames": {
               "type": "array",
-              "items": {"type": "string"},
+              "items": {
+                "type": "string"
+              },
               "minItems": 6,
               "maxItems": 6
             },
             "selectedSkeletons": {
               "type": "object",
-              "required": ["fieldMobs", "subDungeonMob", "labyrinthMob", "eliteA", "eliteB", "subBoss", "floorBoss"],
+              "required": [
+                "fieldMobs",
+                "subDungeonMob",
+                "labyrinthMob",
+                "eliteA",
+                "eliteB",
+                "subBoss",
+                "floorBoss"
+              ],
               "properties": {
-                "fieldMobs": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2},
-                "subDungeonMob": {"type": "string"},
-                "labyrinthMob": {"type": "string"},
-                "eliteA": {"type": "string"},
-                "eliteB": {"type": "string"},
-                "subBoss": {"type": "string"},
-                "floorBoss": {"type": "string"}
+                "fieldMobs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "subDungeonMob": {
+                  "type": "string"
+                },
+                "labyrinthMob": {
+                  "type": "string"
+                },
+                "eliteA": {
+                  "type": "string"
+                },
+                "eliteB": {
+                  "type": "string"
+                },
+                "subBoss": {
+                  "type": "string"
+                },
+                "floorBoss": {
+                  "type": "string"
+                }
               }
             },
             "subDungeonCombatRule": {
               "type": "string",
-              "enum": ["RULE_A_SEAL_CORE", "RULE_B_PART_BREAK", "RULE_C_VIP_RESCUE", "RULE_D_TREASURE_HUNT", "RULE_E_MIRROR_DUEL"]
+              "enum": [
+                "RULE_A_SEAL_CORE",
+                "RULE_B_PART_BREAK",
+                "RULE_C_VIP_RESCUE",
+                "RULE_D_TREASURE_HUNT",
+                "RULE_E_MIRROR_DUEL"
+              ]
             },
-            "bossPhase2Concept": {"type": "string"}
+            "bossPhase2Concept": {
+              "type": "string"
+            }
           }
         }
       },
@@ -90,11 +154,21 @@
         "description": "Generates the deterministic Floor Unique Weapon manifest, signature passive, and 16-color parametric blade geometry for floor F.",
         "inputSchema": {
           "type": "object",
-          "required": ["floor"],
+          "required": [
+            "floor"
+          ],
           "properties": {
-            "floor": {"type": "integer", "minimum": 1, "maximum": 100},
-            "customMythicNameOverride": {"type": "string"},
-            "customLoreOverride": {"type": "string"}
+            "floor": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "customMythicNameOverride": {
+              "type": "string"
+            },
+            "customLoreOverride": {
+              "type": "string"
+            }
           }
         }
       },
@@ -103,21 +177,59 @@
         "description": "Validates agent-authored story scripts, rumors, gazette articles, and ally dialogues against Cardinal governance (zero emojis, zero canonical anime names, valid 16 placeholders, Spire lore phase alignment).",
         "inputSchema": {
           "type": "object",
-          "required": ["floor", "narrativeBundle"],
+          "required": [
+            "floor",
+            "narrativeBundle"
+          ],
           "properties": {
-            "floor": {"type": "integer", "minimum": 1, "maximum": 100},
+            "floor": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
             "narrativeBundle": {
               "type": "object",
-              "required": ["anc01Arrival", "anc02OutpostCrisis", "anc03GimmickSeal", "anc04BossEncounter", "anc05AftermathLore", "infoBrokerRumors", "gazetteArticles", "allyTownDialogues"],
+              "required": [
+                "anc01Arrival",
+                "anc02OutpostCrisis",
+                "anc03GimmickSeal",
+                "anc04BossEncounter",
+                "anc05AftermathLore",
+                "infoBrokerRumors",
+                "gazetteArticles",
+                "allyTownDialogues"
+              ],
               "properties": {
-                "anc01Arrival": {"type": "string"},
-                "anc02OutpostCrisis": {"type": "string"},
-                "anc03GimmickSeal": {"type": "string"},
-                "anc04BossEncounter": {"type": "string"},
-                "anc05AftermathLore": {"type": "string"},
-                "infoBrokerRumors": {"type": "array", "items": {"type": "string"}},
-                "gazetteArticles": {"type": "array", "items": {"type": "object"}},
-                "allyTownDialogues": {"type": "object"}
+                "anc01Arrival": {
+                  "type": "string"
+                },
+                "anc02OutpostCrisis": {
+                  "type": "string"
+                },
+                "anc03GimmickSeal": {
+                  "type": "string"
+                },
+                "anc04BossEncounter": {
+                  "type": "string"
+                },
+                "anc05AftermathLore": {
+                  "type": "string"
+                },
+                "infoBrokerRumors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "gazetteArticles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "allyTownDialogues": {
+                  "type": "object"
+                }
               }
             }
           }
@@ -125,14 +237,50 @@
       },
       {
         "name": "cardinal_audit_combat_simulation",
-        "description": "Runs 1,000 Monte Carlo CTB combat simulations for the floor boss (both unsealed and M02-sealed states) to verify win rates and turn counts.",
+        "description": "Audits floor bosses in unsealed/sealed modes, or a selected special combat rule. Special mode reports termination and combat diagnostics separately from boss win-rate targets.",
         "inputSchema": {
           "type": "object",
-          "required": ["floor", "bossData"],
+          "required": [
+            "floor"
+          ],
           "properties": {
-            "floor": {"type": "integer", "minimum": 1, "maximum": 100},
-            "bossData": {"type": "object"},
-            "iterations": {"type": "integer", "default": 1000}
+            "floor": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "bossData": {
+              "type": "object"
+            },
+            "iterations": {
+              "type": "integer",
+              "default": 1000,
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "encounterRule": {
+              "type": "string",
+              "enum": [
+                "RULE_A_SEAL_CORE",
+                "RULE_B_PART_BREAK",
+                "RULE_C_VIP_RESCUE",
+                "RULE_D_TREASURE_HUNT",
+                "RULE_E_MIRROR_DUEL"
+              ]
+            },
+            "bossDefinition": {
+              "type": "object"
+            },
+            "trials": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "masterSeed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            }
           }
         }
       },
@@ -141,11 +289,23 @@
         "description": "Bakes the validated numerical manifest and narrative bundle into a static offline-ready JSON package for the game runtime.",
         "inputSchema": {
           "type": "object",
-          "required": ["floor", "compiledManifest", "validatedNarrative"],
+          "required": [
+            "floor",
+            "compiledManifest",
+            "validatedNarrative"
+          ],
           "properties": {
-            "floor": {"type": "integer", "minimum": 1, "maximum": 100},
-            "compiledManifest": {"type": "object"},
-            "validatedNarrative": {"type": "object"}
+            "floor": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "compiledManifest": {
+              "type": "object"
+            },
+            "validatedNarrative": {
+              "type": "object"
+            }
           }
         }
       }

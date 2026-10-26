@@ -1,3 +1,4 @@
+import { COMBAT_RULES } from '@necromance/cardinal-engine';
 import { z } from 'zod';
 const floor = z.number().int().min(1).max(100), seed = z.number().int().min(0).max(0xffffffff).optional();
 const skeletons = z.object({ fieldMobs: z.array(z.string()).length(2), subDungeonMob: z.string(), labyrinthMob: z.string(), eliteA: z.string(), eliteB: z.string(), subBoss: z.string(), floorBoss: z.string() });
@@ -7,7 +8,7 @@ const schemas: Record<string, z.ZodType> = {
   cardinal_compile_semantic_intent: intent,
   cardinal_generate_unique_weapon: z.object({ floor, customMythicNameOverride: z.string().min(1).optional(), customLoreOverride: z.string().optional() }),
   cardinal_validate_narrative_and_script: z.object({ floor, narrativeBundle: z.unknown().optional(), textPayload: z.string().optional() }).refine(v => v.narrativeBundle !== undefined || v.textPayload !== undefined, 'Narrative payload required'),
-  cardinal_audit_combat_simulation: z.object({ floor, trials: z.number().int().min(1).max(100000).optional(), iterations: z.number().int().min(1).max(100000).optional(), masterSeed: seed, bossDefinition: z.unknown().optional(), bossData: z.unknown().optional() }),
+  cardinal_audit_combat_simulation: z.object({ floor, encounterRule:z.enum(COMBAT_RULES).optional(), trials: z.number().int().min(1).max(100000).optional(), iterations: z.number().int().min(1).max(100000).optional(), masterSeed: seed, bossDefinition: z.unknown().optional(), bossData: z.unknown().optional() }),
   cardinal_bake_floor_package: z.object({ floor, masterSeed: seed, narrativeBundle: z.record(z.string(), z.unknown()).optional(), validatedNarrative: z.record(z.string(), z.unknown()).optional(), compiledManifest: z.record(z.string(), z.unknown()).optional(), intent: intent.optional() })
 };
 export function validateToolArguments(name: string, args: unknown): Record<string, unknown> {
