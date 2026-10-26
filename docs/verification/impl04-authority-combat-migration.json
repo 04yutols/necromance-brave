@@ -25,6 +25,11 @@
     "tier1Bake": {
       "passed": true,
       "floors": 10
+    },
+    "townReturnRegression": {
+      "passed": true,
+      "runtimeTests": 91,
+      "scope": "Off-hand authority stats and full healing survive the five-phase town batch and reload"
     }
   },
   "decisions": [

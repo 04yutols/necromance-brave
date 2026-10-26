@@ -1,3 +1,4 @@
+import { AuthorityEquipmentResolver } from '../combat/AuthorityEquipmentResolver.js';
 import { CardinalFloorScaler, SeededPRNG, WeaponItem, weaponAttack, WEAPON_ROTATION_TABLE, CardinalEconomyRules as Economy } from '@necromance/cardinal-engine';
 import { AllyState, GameSave } from '../store/GameSaveStore.js';
 import { BlacksmithAndSoulLabEngine as Forge } from './BlacksmithAndSoulLabEngine.js';
@@ -93,9 +94,9 @@ export class AllyTownBatchProcessor {
     const result = this.executeOnTownEnter(save.inventory.allies, save.profile.currentActiveFloor, rng);
     save.journal.push(...result.journal); save.journal = save.journal.slice(-300);
     const player = save.inventory.player;
-    player.shieldHp=0;player.shieldRemaining=0;player.superArmorRemaining=0;delete player.nextBaseDelayMultiplier;delete player.nextPostDelayMultiplier;player.buffs=[];
+    player.authorityParryRemaining=0;player.authorityOpening=true;player.signatureCharge=false;player.tier1Windows={};player.shieldHp=0;player.shieldRemaining=0;player.superArmorRemaining=0;delete player.nextBaseDelayMultiplier;delete player.nextPostDelayMultiplier;player.buffs=[];
     delete player.mealGrade; delete save.run.activeCampMealBuff; delete save.run.pendingCamp;
-    SoulEquipmentResolver.apply(player, save.inventory.playerEquippedWeapon, save.inventory.playerSoulInventory);
+    AuthorityEquipmentResolver.apply(player, save.inventory.playerEquippedWeapon, save.inventory.playerSoulInventory,save.inventory.playerOffHand,save.profile.authority,save.profile.combatTelemetry);
     TrapConditionManager.clear(player);
     delete save.run.pendingTrapEffects; delete save.run.pendingChest; delete save.run.pendingNode;
     player.hp = player.maxHp; player.sp = player.maxSp; player.ailments = {}; player.waitCount = 0; player.activePostDelay = 0;
