@@ -1,5 +1,7 @@
 # SPEC-07: 秘匿権能・装備許可・連撃の確定仕様
 
+実戦・副装備・ソロ試練の契約は [IMPL-04追補](impl04_authority_trial_and_equipment_spec.md) を参照する。
+
 適用日: 2026-10-26。AuthorityRules 1.0.0、静的ベイク2.6.0。
 
 ## 正本と適用範囲
@@ -67,6 +69,8 @@ HitCountはBaseHits+floor(AGI/120)+floor(DEX/250)、最後に5〜24へクラン�
 | iaiCritDamageBps | 22500 |
 | iaiCastEvadeBps | 5000 |
 | shieldWeaponDefBps | 6500 |
+| shieldWeightWT | 8 |
+| titanSubAtkBps | 6500 |
 <!-- END CARDINAL AUTHORITY equipment -->
 
 DUAL副ATK65%、通常SP22、最大魂6枠。TITAN重量ペナルティ1.15を1.0にし重量1WT当たりBreak+2%。AEGIS盾DEFを100%ATKへ加え受付+2c・最大HP5%カウンター。IAIは剣技基本待機50%・条件付き会心倍率2.25・硬直中回避50%。記載のない倍率を追加しない。

@@ -1561,7 +1561,18 @@
       "iaiBaseDelayBps": 5000,
       "iaiCritDamageBps": 22500,
       "iaiCastEvadeBps": 5000,
-      "shieldWeaponDefBps": 6500
+      "shieldWeaponDefBps": 6500,
+      "shieldWeightWT": 8,
+      "titanSubAtkBps": 6500
+    },
+    "execution": {
+      "version": "1.0.0",
+      "parryWindowCounts": 30,
+      "lowHpBps": 3000,
+      "ultimateBaseDelay": 18,
+      "ultimatePostDelay": 45,
+      "mirrorTelegraphCounts": 6,
+      "dualNormalHits": 2
     }
   },
   "bossRulesetVersion": "1.0.0",
@@ -1866,7 +1877,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "55fe81f5d6e658e649fbb9d9f68de77059fbd09a4bf74485a855cc6ef0b63ad2",
+  "masterDataDigest": "a4e5ccba9faf3ca125f9c051ae2e24f5a051f64586c1d1ea7b0eda1a17e91ba7",
   "floor": 9,
   "masterSeed": 42,
   "ecosystem": {
@@ -3225,6 +3236,30 @@
         "sockets": [
           null
         ]
+      }
+    ],
+    "shields": [
+      {
+        "id": "SHIELD_F9_COMMON",
+        "name": "標準大盾",
+        "floor": 9,
+        "weaponType": "SHIELD",
+        "rarity": "COMMON",
+        "plusLevel": 0,
+        "def": 150,
+        "weightWT": 8,
+        "price": 1070
+      },
+      {
+        "id": "SHIELD_F9_MAGIC",
+        "name": "精製大盾",
+        "floor": 9,
+        "weaponType": "SHIELD",
+        "rarity": "MAGIC",
+        "plusLevel": 2,
+        "def": 168,
+        "weightWT": 8,
+        "price": 1926
       }
     ],
     "recipes": [

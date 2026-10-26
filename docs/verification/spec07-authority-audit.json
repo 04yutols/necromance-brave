@@ -1,7 +1,7 @@
 {
   "date": "2026-10-26",
   "authorityRulesetVersion": "1.0.0",
-  "masterDataDigest": "a5f391eb646f5e5b411bb8a2fe2ea6b0ddc9f4b4e81d09124ae8e42a3285306e",
+  "masterDataDigest": "a4e5ccba9faf3ca125f9c051ae2e24f5a051f64586c1d1ea7b0eda1a17e91ba7",
   "queries": 252,
   "rejected": 48,
   "eligible": 74,

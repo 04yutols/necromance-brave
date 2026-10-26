@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { createGameSave, GameRuntime, CombatSession, createActor } from '@necromance/core-runtime';
-import { CardinalMonsterAndSoulGenerator, CardinalDungeonDAGGenerator, CardinalProgressionRules, CardinalEconomyRules, CardinalTelemetrySynthesizer, SeededPRNG } from '@necromance/cardinal-engine';
+import { CardinalMonsterAndSoulGenerator, CardinalTownEconomyGenerator, CardinalUniqueSkillSynthesizer, CardinalDungeonDAGGenerator, CardinalProgressionRules, CardinalEconomyRules, CardinalTelemetrySynthesizer, SeededPRNG } from '@necromance/cardinal-engine';
 
 async function finishCombat(page: Page) {
   for (let turn = 0; turn < 100; turn++) {
@@ -258,4 +258,22 @@ test('all six learned sword skills are individually selectable and survive a sav
  const id=await buttons.last().getAttribute('data-value');await buttons.last().click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
  const loaded=await readEconomySave(page);expect(loaded.run.combatSnapshot?.log.join(' ')).toContain('の');expect(loaded.inventory.player.sp).toBeLessThan(1000);
  await page.reload();await expect(page.locator(`[data-action="skill"][data-value="${id}"]`)).toHaveCount(1);
+});
+
+test('the broker opens an isolated solo trial and its ultimate, saved SP and retreat work through the UI', async ({ page }) => {
+ const save=createGameSave(40404),stats={STR:700,VIT:700,AGI:1000,DEX:700};save.profile.currentActiveFloor=100;save.profile.highestFloorReached=100;save.profile.playerLevel=save.inventory.player.level=1000;save.profile.playerBaseStats=stats;save.inventory.player.baseStats={...stats};save.profile.proficiencyMap=Object.fromEntries(Object.keys(save.profile.proficiencyMap).map(w=>[w,1000]));save.profile.flawlessLateWins=30;save.profile.combatTelemetry={PARRY_MASTER:3000};save.profile.synthesizedTier1Skills=(['CLUTCH_HP10','PARRY_MASTER','SWITCH_CHAIN','BREAK_CRUSHER','SKILL_SEEKER','CRISIS_EDGE'] as const).map(t=>CardinalTelemetrySynthesizer.synthesizeTier1(t,'STR',1));save.inventory.playerWallet.col=1e9;
+ const g=new GameRuntime(save);g.refreshEquipment();const hp=save.inventory.player.hp;await installEconomySave(page,save);
+ await page.getByRole('button',{name:'情報屋',exact:true}).click();await page.getByRole('button',{name:'権能候補を準備',exact:true}).click();await page.getByRole('button',{name:'秘匿道標を購入',exact:true}).click();await page.getByRole('button',{name:'古祠へ転移して試練に挑む',exact:true}).click();
+ await expect(page.locator('.actor-card')).toHaveCount(1);await expect(page.locator('[data-value="ULTIMATE"]')).toBeEnabled();await page.locator('[data-value="ULTIMATE"]').click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
+ const mid=await readEconomySave(page);expect(mid.inventory.player.hp).toBe(hp);expect(mid.inventory.player.sp).toBe(100);expect(mid.profile.authorityTrial?.battle?.party[0].sp).toBeLessThan(100);expect(mid.run.combatSnapshot).toBeUndefined();
+ await page.reload();await expect(page.locator('.actor-card')).toHaveCount(1);await page.getByRole('button',{name:'試練を中断して帰還',exact:true}).click();const ended=await readEconomySave(page);expect(ended.profile.authority).toBeUndefined();expect(ended.profile.authorityTrial?.status).toBe('FAILED');expect(ended.inventory.player.hp).toBe(hp);
+});
+test('an awarded dual off-hand accepts a soul and forge upgrades through its selected weapon controls',async({page})=>{
+ const save=createGameSave(40405),stock=CardinalTownEconomyGenerator.generateTownMarketAndRecipes(1,0,42).stock,sub=structuredClone(stock.find(w=>w.weaponType==='RAPIER')!);sub.id='browser_dual_sub';save.inventory.playerOffHand=sub;
+ save.profile.authority=CardinalUniqueSkillSynthesizer.synthesizeTier2Authority('SWORD_1H','RAPIER',{STR:700,AGI:1000,VIT:700,DEX:700});save.inventory.playerWallet.col=1e7;save.inventory.playerWallet.lowOre=99;
+ const soul=structuredClone(CardinalMonsterAndSoulGenerator.generateFloorEcosystem(2,42).souls[0]);save.inventory.playerSoulInventory=[soul];const g=new GameRuntime(save);g.refreshEquipment();await installEconomySave(page,save);
+ await page.getByRole('button',{name:'ソウル',exact:true}).click();await page.locator('#lab-weapon').selectOption(sub.id);await page.locator('[data-action="socket"]').click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
+ let loaded=await readEconomySave(page);expect((loaded.inventory.playerOffHand as typeof sub).sockets[0]).toBe(soul.id);expect(loaded.inventory.playerEquippedWeapon.sockets[0]).toBeNull();
+ await page.getByRole('button',{name:'主街',exact:true}).click();await page.getByRole('button',{name:'鍛冶',exact:true}).click();await page.locator('#smith-weapon').selectOption(sub.id);await page.getByRole('button',{name:'武器を強化する',exact:true}).click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
+ loaded=await readEconomySave(page);expect(loaded.inventory.playerOffHand?.plusLevel).toBe(1);await page.reload();expect((await readEconomySave(page)).inventory.playerOffHand?.plusLevel).toBe(1);
 });

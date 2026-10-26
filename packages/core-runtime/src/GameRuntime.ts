@@ -1,3 +1,7 @@
+import { AuthorityTrialManager as Trial } from './combat/AuthorityTrialManager.js';
+import { AuthorityTrialBattle } from './combat/AuthorityTrialBattle.js';
+import { AuthorityEquipmentResolver } from './combat/AuthorityEquipmentResolver.js';
+import { CardinalShieldGenerator, ShieldItem } from '@necromance/cardinal-engine';
 import { TelemetryEffectResolver as T1 } from './combat/TelemetryEffectResolver.js';
 import { AssetTransaction as Assets } from './town/AssetTransaction.js';
 import { CardinalTextContextBuilder } from './store/CardinalTextContextBuilder.js';
@@ -36,11 +40,14 @@ export class GameRuntime {
     this.ecosystem = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(save.profile.currentActiveFloor, save.profile.masterSeed);
     this.rng = new SeededPRNG(save.run.randomState ?? SeededPRNG.computeDeterministicSeed(save.profile.masterSeed, save.profile.currentActiveFloor, 0));
     for (const event of ['ON_PARRY_SUCCESS', 'ON_SWITCH_ENTRY', 'ON_SKILL_CAST'] as const) this.events.on<{ actorId: string; outgoingId?: string }>(event, payload => {
-      if (!this.save.inventory.player.tier1Skills && (payload.actorId === this.save.inventory.player.id || event === 'ON_SWITCH_ENTRY' && payload.outgoingId === this.save.inventory.player.id)) TelemetryRuntime.trigger(this.save, event, this.save.inventory.player);
+      if (!this.isAuthorityTrial && !this.save.inventory.player.tier1Skills && (payload.actorId === this.save.inventory.player.id || event === 'ON_SWITCH_ENTRY' && payload.outgoingId === this.save.inventory.player.id)) TelemetryRuntime.trigger(this.save, event, this.save.inventory.player);
     });
-    this.events.on<{ actorId: string }>('ON_ACTOR_TURN_START', payload => { if (!this.save.inventory.player.tier1Skills && payload.actorId === this.save.inventory.player.id) TelemetryRuntime.trigger(this.save, 'ON_ACTOR_TURN_START', this.save.inventory.player); });
+    this.events.on<{ actorId: string }>('ON_ACTOR_TURN_START', payload => { if (!this.isAuthorityTrial && !this.save.inventory.player.tier1Skills && payload.actorId === this.save.inventory.player.id) TelemetryRuntime.trigger(this.save, 'ON_ACTOR_TURN_START', this.save.inventory.player); });
 
-    if (save.run.combatSnapshot) {
+    if(save.profile.authorityTrial?.status==='ACTIVE'&&save.profile.authorityTrial.battle){
+      if(save.run.combatSnapshot)throw new Error('Trial and exploration combat cannot coexist');
+      this.combat=AuthorityTrialBattle.create(save.profile.authorityTrial.battle,this.floor,this.events);
+    } else if (save.run.combatSnapshot) {
       this.combat = CombatSession.restore(save.run.combatSnapshot, this.events);
       this.rng = this.combat.rng;
       save.run.combatSerial ??= (save.run.lastSettledCombatSerial ?? 0) + 1;
@@ -151,21 +158,24 @@ export class GameRuntime {
     for (let i = 0; i < 4; i++) this.addRandomWeapon(mimic, i);
   }
   public get random() { return this.rng; }
-  public get party() { return [this.save.inventory.player, ...this.save.inventory.allies.map(a => a.actor)]; }
+  public get isAuthorityTrial(){return this.save.profile.authorityTrial?.status==='ACTIVE'&&!!this.combat?.mirrorMode;}
+  public get party() { if(this.isAuthorityTrial)return this.combat!.party;return [this.save.inventory.player, ...this.save.inventory.allies.map(a => a.actor)]; }
   public get floor() { return this.save.profile.currentActiveFloor; }
   public get state() { return this.progression.state; }
   public get atTown() { return this.save.run.activeSpotId === SPOTS[0]; }
   public refreshEquipment() {
     if (this.combat && !this.combat.finished) throw new Error('Cannot change equipment during combat');
     const inv = this.save.inventory;
-    SoulEquipmentResolver.apply(inv.player, inv.playerEquippedWeapon, inv.playerSoulInventory);
+    AuthorityEquipmentResolver.apply(inv.player, inv.playerEquippedWeapon, inv.playerSoulInventory,inv.playerOffHand,this.save.profile.authority,this.save.profile.combatTelemetry);
     inv.player.proficiency = this.save.profile.proficiencyMap[inv.playerEquippedWeapon.weaponType] ?? 0;
     for (const ally of inv.allies) SoulEquipmentResolver.apply(ally.actor, ally.equippedWeapon, ally.souls);
   }
   private syncTelemetry() {
     if(this.combat){ this.save.run.combatSerial ??= (this.save.run.lastSettledCombatSerial ?? 0) + 1; TelemetryRuntime.syncCombat(this.save,this.combat); }
   }
+  private checkpointTrial(){const state=this.save.profile.authorityTrial;if(!state?.battle||!this.combat)throw new Error('Trial checkpoint unavailable');Trial.checkpoint(this.save,AuthorityTrialBattle.checkpoint(state.battle,this.combat));}
   public async persist(checkpoint?: 'ON_TOWN_ENTER' | 'ON_FLOOR_BOSS_VICTORY') {
+    if(this.isAuthorityTrial){this.checkpointTrial();await this.store?.persist(this.save);return;}
     this.syncTelemetry();
     this.save.run.combatSnapshot = this.combat?.snapshot();
     this.save.run.randomState = this.rng.getState();
@@ -184,7 +194,7 @@ export class GameRuntime {
   }
   private encounter(definition: MonsterDef, rule?: CombatRule) {
     this.validateTrapQueue();
-    for (const actor of this.party) { TrapConditionManager.clear(actor); actor.shieldHp=0;actor.shieldRemaining=0;actor.superArmorRemaining=0;delete actor.nextBaseDelayMultiplier;delete actor.nextPostDelayMultiplier;actor.damageTaken = 0; actor.waitCount = 0; actor.activePostDelay = 0; actor.parryRemaining = 0; actor.provokeRemaining = 0; actor.guardRemaining = 0; actor.buffs = []; actor.resistance = {}; }
+    for (const actor of this.party) { TrapConditionManager.clear(actor); actor.shieldHp=0;actor.shieldRemaining=0;actor.superArmorRemaining=0;actor.signatureCharge=false;delete actor.nextBaseDelayMultiplier;delete actor.nextPostDelayMultiplier;actor.damageTaken = 0; actor.waitCount = 0; actor.activePostDelay = 0; actor.parryRemaining = 0; actor.provokeRemaining = 0; actor.guardRemaining = 0; actor.buffs = []; actor.resistance = {}; }
     this.refreshEquipment();
     this.save.run.combatSerial = Math.max(this.save.run.combatSerial ?? 0, this.save.run.lastSettledCombatSerial ?? 0) + 1;
     T1.freeze(this.save.inventory.player,this.save.profile.synthesizedTier1Skills);
@@ -228,18 +238,19 @@ export class GameRuntime {
     delete this.save.run.pendingNode;
   }
   public startBoss() { if (this.save.run.pendingCamp) throw new Error('Choose a camp meal first'); if (this.save.run.pendingChest) throw new Error('Resolve the chest first'); if (!this.atTown && this.save.run.activeSpotId !== SPOTS[5]) throw new Error('Boss route unavailable'); this.progression.beginBoss(); this.save.run.activeSpotId = SPOTS[5]; this.encounter(this.ecosystem.monsters[7]); }
-  public changeStance(stance: TacticsStance) { this.save.profile.currentTacticsStance = stance; this.combat?.formation.setStance(stance); }
+  public changeStance(stance: TacticsStance) { if(this.isAuthorityTrial){this.combat!.formation.setStance(stance);return;}this.save.profile.currentTacticsStance = stance; this.combat?.formation.setStance(stance); }
   public advance(action?: AllyAction) {
     if (!this.combat) return;
-    if (action?.kind === 'PARRY' && this.combat.canPlayerParry) this.combat.execute(this.save.inventory.player, action);
+    if (action?.kind === 'PARRY' && this.combat.canPlayerParry) this.combat.execute(this.combat.party.find(p=>p.role==='PLAYER')!, action);
     else if (action && this.combat.nextActor()?.role === 'PLAYER') this.combat.step(action);
     else this.combat.step();
     let guard = 0;
-    while (this.combat && !this.combat.finished && this.save.inventory.player.hp > 0 && this.combat.nextActor()?.role !== 'PLAYER') {
+    while (this.combat && !this.combat.finished && this.combat.party.some(p=>p.role==='PLAYER'&&p.hp>0) && this.combat.nextActor()?.role !== 'PLAYER') {
       if (++guard > 10000) throw new Error('No player turn reached');
       if (this.combat.pauseAtCounterWindow()) break;
       this.combat.step();
     }
+    if(this.isAuthorityTrial){this.checkpointTrial();if(this.combat.finished){const granted=Trial.settle(this.save);this.combat=undefined;this.message=granted?'影を越え、秘匿権能を獲得した':'試練に敗北。道標を使って再挑戦できる';this.refreshEquipment();}return;}
     this.syncTelemetry();
     if (this.combat?.finished || this.save.inventory.player.hp <= 0) this.finishCombat();
   }
@@ -347,8 +358,33 @@ export class GameRuntime {
   public equip(id: string) {
     if (!this.atTown) throw new Error('Equip weapons in town');
     const index = this.save.inventory.playerWeaponArsenal.findIndex(w => w.id === id); if (index < 0) throw new Error('Weapon unavailable');
-    const previous = this.save.inventory.playerEquippedWeapon; this.save.inventory.playerEquippedWeapon = this.save.inventory.playerWeaponArsenal[index]; this.save.inventory.playerWeaponArsenal[index] = previous;
-    this.refreshEquipment();
+    if(this.combat)throw new Error('Cannot equip during combat');
+    const inv=this.save.inventory,draft=structuredClone(inv.player),next=inv.playerWeaponArsenal[index];AuthorityEquipmentResolver.apply(draft,next,inv.playerSoulInventory,inv.playerOffHand,this.save.profile.authority,this.save.profile.combatTelemetry);
+    const previous = inv.playerEquippedWeapon; inv.playerEquippedWeapon=next;inv.playerWeaponArsenal[index]=previous;this.refreshEquipment();
+  }
+  public ownedPlayerWeapons(){const inv=this.save.inventory;return[inv.playerEquippedWeapon,...inv.playerWeaponArsenal,...(inv.playerOffHand&&inv.playerOffHand.weaponType!=='SHIELD'?[inv.playerOffHand]:[])];}
+  public socketSoul(weaponId:string,soulId:string){
+    if(!this.atTown||this.combat)throw new Error('Socket souls in town');const inv=this.save.inventory,weapon=this.ownedPlayerWeapons().find(w=>w.id===weaponId),soul=inv.playerSoulInventory.find(s=>s.id===soulId);if(!weapon||!soul)throw new Error('Socket asset unavailable');
+    const copy=structuredClone(weapon);Forge.socket(copy,soul,inv.playerSoulInventory,copy.sockets.indexOf(null),this.ownedPlayerWeapons().map(w=>w===weapon?copy:w));
+    const draft=structuredClone(inv.player);AuthorityEquipmentResolver.apply(draft,weapon===inv.playerEquippedWeapon?copy:inv.playerEquippedWeapon,inv.playerSoulInventory,weapon===inv.playerOffHand?copy:inv.playerOffHand,this.save.profile.authority,this.save.profile.combatTelemetry);weapon.sockets=copy.sockets;this.refreshEquipment();
+  }
+  public prepareAuthorityTrial(subId='EMPTY'){
+    if(!this.atTown||this.combat)throw new Error('Prepare trial in town');
+    const inv=this.save.inventory,item=[...inv.playerWeaponArsenal,...(inv.playerShieldArsenal??[])].find(i=>i.id===subId);if(subId!=='EMPTY'&&!item)throw new Error('Trial off-hand item unavailable');
+    return Trial.prepare(this.save,item?.weaponType??'EMPTY',item?.id);
+  }
+  public purchaseAuthorityMap(){Trial.purchaseMap(this.save);}
+  public startAuthorityTrial(){if(this.combat||!this.atTown)throw new Error('Enter the hidden shrine from town');const b=Trial.begin(this.save);this.combat=AuthorityTrialBattle.create(b,this.floor,this.events);this.checkpointTrial();this.message='古祠の鏡像との単独試練';}
+  public abandonAuthorityTrial(){if(!this.isAuthorityTrial)throw new Error('No active trial');Trial.cancel(this.save);this.combat=undefined;this.message='試練から帰還した';}
+  public purchaseShield(id:string){
+    if(!this.atTown||this.combat)throw new Error('Shield shop unavailable');const quote=CardinalShieldGenerator.market(this.floor).find(w=>w.id===id);if(!quote)throw new Error('Invalid shield quote');if(!Assets.afford(this.save.inventory.playerWallet,{col:quote.price}))throw new Error('Insufficient Col');const item=structuredClone(quote);item.id+=`_${this.rng.nextInt(0,0xffffffff)}`;Assets.spend(this.save.inventory.playerWallet,{col:quote.price});(this.save.inventory.playerShieldArsenal??=[]).push(item);
+  }
+  public equipOffHand(id:string){
+    if(!this.atTown||this.combat)throw new Error('Equip off-hand in town');const inv=this.save.inventory;
+    const item=id==='EMPTY'?undefined:[...inv.playerWeaponArsenal,...(inv.playerShieldArsenal??[])].find(w=>w.id===id);if(id!=='EMPTY'&&!item)throw new Error('Off-hand item unavailable');
+    const draft=structuredClone(inv.player);AuthorityEquipmentResolver.apply(draft,inv.playerEquippedWeapon,inv.playerSoulInventory,item,this.save.profile.authority,this.save.profile.combatTelemetry);
+    if(item?.weaponType==='SHIELD')inv.playerShieldArsenal=inv.playerShieldArsenal?.filter(w=>w.id!==id);else if(item)inv.playerWeaponArsenal=inv.playerWeaponArsenal.filter(w=>w.id!==id);
+    const previous=inv.playerOffHand;if(previous?.weaponType==='SHIELD')(inv.playerShieldArsenal??=[]).push(previous);else if(previous)inv.playerWeaponArsenal.push(previous);inv.playerOffHand=item;this.refreshEquipment();
   }
   public textContext(): TextContextVariables { return CardinalTextContextBuilder.buildSnapshot(this.save); }
 }

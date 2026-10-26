@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-26",
+  "masterDataDigest": "a4e5ccba9faf3ca125f9c051ae2e24f5a051f64586c1d1ea7b0eda1a17e91ba7",
+  "profile": "FLOOR_100_SYNTHETIC_GATE_COMPLETE_BUILDS",
+  "acceptance": "FULL_MIRROR_TERMINATION_EXACT_REPLAY_RESOURCE_ISOLATION_AND_GRANT_NOT_DIFFICULTY_TARGET",
+  "trials": 1000,
+  "replays": 100,
+  "grants": 1000,
+  "results": {
+    "DUAL": {
+      "trials": 250,
+      "wins": 250
+    },
+    "TITAN": {
+      "trials": 250,
+      "wins": 250
+    },
+    "AEGIS": {
+      "trials": 250,
+      "wins": 250
+    },
+    "IAI": {
+      "trials": 250,
+      "wins": 250
+    }
+  },
+  "errors": [],
+  "passed": true
+}

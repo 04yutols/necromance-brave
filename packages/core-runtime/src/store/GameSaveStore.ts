@@ -1,3 +1,4 @@
+import type { OffHandItem, ShieldItem } from '@necromance/cardinal-engine';
 import type { AuthorityTrialState } from '../combat/AuthorityTrialManager.js';
 import type { SynthesizedTier2Authority } from '@necromance/cardinal-engine';
 import { CardinalFloorScaler, CardinalTownEconomyGenerator, SeededPRNG, SyllableNameGenerator, WeaponItem, SoulItem, SPOTS, SpotType, WEAPON_ROTATION_TABLE, TelemetryUnique, CardinalProgressionRules, TrapEffect, Ingredients, MealGrade } from '@necromance/cardinal-engine';
@@ -14,7 +15,7 @@ export interface FloorProgress {
 export interface GameSave {
   version: 2;
   profile: { accountId: number; masterSeed: number; playerName: string; playerLevel: number; playerBaseStats: Stats; unallocatedStatPoints: number; highestFloorReached: number; currentActiveFloor: number; currentTacticsStance: TacticsStance; proficiencyMap: Record<string, number>; unlockedSkillIds: string[]; authority?: SynthesizedTier2Authority; authorityTrial?: AuthorityTrialState; authorityTrialAttemptSerial?: number; hiddenTrialMapPurchased?: boolean; telemetryRulesetVersion?: string; flawlessLateWins?: number; combatTelemetry: Record<string, number>; synthesizedTier1Skills: TelemetryUnique[]; recentTextRingBuffer: string[] };
-  inventory: { playerIngredients?: Ingredients; recoveryParcels?: { id: string; floor: number; items: WeaponItem[] }[]; oreTier: number; playerWallet: Wallet; player: CombatActor; playerEquippedWeapon: WeaponItem; playerWeaponArsenal: WeaponItem[]; playerSoulInventory: SoulItem[]; allies: AllyState[] };
+  inventory: { playerOffHand?:OffHandItem; playerShieldArsenal?:ShieldItem[]; playerIngredients?: Ingredients; recoveryParcels?: { id: string; floor: number; items: WeaponItem[] }[]; oreTier: number; playerWallet: Wallet; player: CombatActor; playerEquippedWeapon: WeaponItem; playerWeaponArsenal: WeaponItem[]; playerSoulInventory: SoulItem[]; allies: AllyState[] };
   floors: FloorProgress[];
   run: { telemetryCursor?: { rulesetVersion: string; combatSerial: number; counts: Record<string,number>; completionSettled: boolean }; pendingCamp?: { rulesetVersion: string; nodeId: string; floor: number; depth: number; spotId: SpotType }; pendingChest?: { rulesetVersion: string; floor: number; nodeId: string; spotId: SpotType; depth: number }; pendingTrapEffects?: { rulesetVersion: string; effects: TrapEffect[] }; combatSerial?: number; lastSettledCombatSerial?: number; activeSpotId: SpotType; currentDepth: number; randomState?: number; formationSlots: string[]; isAntiCrystalLocked: boolean; antiCrystalWaves: number; activeCampMealBuff?: MealGrade; unappraisedLoot: WeaponItem[]; collectedOres: { lowOre: number; midOre: number; highOre: number }; collectedCol: number; safeLootCount: number; pendingNode?: DungeonNode; combatSnapshot?: ReturnType<CombatSession['snapshot']> };
   journal: string[];
@@ -38,7 +39,7 @@ export function createGameSave(accountId: number, inputName?: string): GameSave 
     return { actor, equippedWeapon: w, wallet: emptyWallet(), pendingLoot: [], souls: [], actionDigestLog: [] };
   });
   return { version: 2, profile: { accountId, masterSeed, playerName: name, playerLevel: 1, playerBaseStats: stats, unallocatedStatPoints: 0, highestFloorReached: 1, currentActiveFloor: 1, currentTacticsStance: 'HATE_DIVERT', proficiencyMap: Object.fromEntries(WEAPON_ROTATION_TABLE.map(w => [w.code, 0])), unlockedSkillIds: [], combatTelemetry: {}, synthesizedTier1Skills: [], recentTextRingBuffer: [] },
-    inventory: { playerIngredients: { meat: 0, herb: 0, rabbit: 0 }, recoveryParcels: [], oreTier: 1, playerWallet: emptyWallet(), player, playerEquippedWeapon: weapon, playerWeaponArsenal: [], playerSoulInventory: [], allies },
+    inventory: { playerShieldArsenal:[], playerIngredients: { meat: 0, herb: 0, rabbit: 0 }, recoveryParcels: [], oreTier: 1, playerWallet: emptyWallet(), player, playerEquippedWeapon: weapon, playerWeaponArsenal: [], playerSoulInventory: [], allies },
     floors: Array.from({ length: 100 }, (_, i) => ({ floorNumber: i + 1, spotExplorePct: [100, 0, 0, 0, 0, 0], exploreProgressPct: 0, soldMapMilestonePct: 0, milestoneFlags: 0, cachedBaseUniqueRate: 0, isPityActive: false, uniquePityPoints: 0, bossRoomState: 0, purchasedIntelFlags: 0, counters: {}, resolvedNodes: [] })),
     run: { activeSpotId: SPOTS[0], currentDepth: 1, formationSlots: ['PLAYER', 'TANK', 'DPS', 'HEAL'], isAntiCrystalLocked: false, antiCrystalWaves: 0, unappraisedLoot: [], collectedOres: { lowOre: 0, midOre: 0, highOre: 0 }, collectedCol: 0, safeLootCount: 0 }, journal: [] };
 }

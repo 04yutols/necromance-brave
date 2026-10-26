@@ -9,7 +9,7 @@ export class PartyFormationManager {
   public chainRemaining = 0;
   public stance: TacticsStance = 'HATE_DIVERT';
   constructor(public readonly party: CombatActor[], private readonly events = new GlobalEventBus()) {
-    this.slots = ['PLAYER', 'TANK', 'DPS', 'HEAL'].map(role => party.find(a => a.role === role)!.id);
+    this.slots = ['PLAYER', 'TANK', 'DPS', 'HEAL','ENEMY'].flatMap(role => party.filter(a=>a.role===role).map(a=>a.id));
   }
   public isFront(actor: CombatActor): boolean { return this.slots.indexOf(actor.id) < 2; }
   public setStance(stance: TacticsStance): void { this.stance = stance; this.events.emit('ON_TACTICS_CHANGED', { stance }); }
@@ -20,7 +20,7 @@ export class PartyFormationManager {
   }
   public finishChain(): void { this.chain = 0; this.chainRemaining = 0; this.switchCooldown = this.stance === 'ACTIVE_SWITCH' ? 24 : 30; }
   public autoShift(): void {
-    for (let i = 0; i < 2; i++) if (this.party.find(a => a.id === this.slots[i])!.hp <= 0) {
+    for (let i = 0; i < Math.min(2,this.slots.length); i++) if (this.party.find(a => a.id === this.slots[i])!.hp <= 0) {
       const candidate = [...this.party].filter(a => a.hp > 0 && !this.isFront(a)).sort((a, b) => ['PLAYER', 'TANK', 'DPS', 'HEAL'].indexOf(a.role) - ['PLAYER', 'TANK', 'DPS', 'HEAL'].indexOf(b.role))[0];
       if (candidate) { const j = this.slots.indexOf(candidate.id); [this.slots[i], this.slots[j]] = [this.slots[j], this.slots[i]]; }
     }

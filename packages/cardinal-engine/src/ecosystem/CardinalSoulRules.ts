@@ -45,10 +45,11 @@ export class CardinalSoulRules {
     const burst: SoulBurst = fixed ? { ...fixed.burstSpec, element: soul.element } : { spCost: 40, damageMult: 2.4 + 0.01 * soul.floor, element: soul.element, breakDamage: 40 };
     return { effects, burst, rulesetVersion: this.version };
   }
-  public static combine(souls: readonly SoulItem[]): SoulEffects {
+  public static combine(souls: readonly SoulItem[],capacity:3|6=3): SoulEffects {
     const ids = new Set<string>(), monsters = new Set<string>();
     const result: SoulEffects = {};
-    if (souls.length > 3) throw new Error('A weapon supports at most three souls');
+    if(capacity!==3&&capacity!==6)throw new Error('Invalid soul loadout capacity');
+    if (souls.length > capacity) throw new Error(capacity===3?'A weapon supports at most three souls':'A paired loadout supports at most six souls');
     for (const soul of souls) {
       if (ids.has(soul.id) || monsters.has(soul.monsterId)) throw new Error('Duplicate monster soul in loadout');
       ids.add(soul.id); monsters.add(soul.monsterId);

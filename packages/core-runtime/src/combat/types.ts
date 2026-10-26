@@ -1,4 +1,4 @@
-import type { TelemetryUnique } from '@necromance/cardinal-engine';
+import type { SynthesizedTier2Authority, TelemetryUnique } from '@necromance/cardinal-engine';
 import { PrimaryStatKey, WeaponCategory, MonsterDef, BehaviorNode, SoulEffects, SoulBurst, CardinalFloorScaler, MealGrade, EquipmentEffects } from '@necromance/cardinal-engine';
 import type { TrapConditions } from './TrapConditionManager.js';
 export type Stats = Record<PrimaryStatKey, number>;
@@ -15,6 +15,7 @@ export interface CombatActor {
   skillPolicy?: 'MASTER'|'LEGACY';
   nextBaseDelayMultiplier?: number; nextPostDelayMultiplier?: number; superArmorRemaining?: number; shieldHp?: number; shieldRemaining?: number; enhancedCurse?: boolean;
   castDamageTakenMultiplier?: number;
+  authority?: SynthesizedTier2Authority; authorityParryRemaining?:number; authorityOpening?:boolean; signatures?: NonNullable<CombatActor['signature']>[];
   signatureCharge?: boolean;
   signature?: 'COUNTER_BREAKER' | 'GALE_CHAIN' | 'TECTONIC_CRUSH';
   soulBurst?: SoulBurst;

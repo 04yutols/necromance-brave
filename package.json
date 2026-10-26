@@ -30,7 +30,8 @@
     "audit:telemetry": "node scripts/audit-telemetry.mjs",
     "audit:equipment": "node scripts/audit-equipment.mjs",
     "audit:skills": "node scripts/audit-sword-skills.mjs",
-    "audit:telemetry-effects": "node scripts/audit-telemetry-effects.mjs"
+    "audit:telemetry-effects": "node scripts/audit-telemetry-effects.mjs",
+    "audit:authority-combat": "node scripts/audit-authority-combat.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

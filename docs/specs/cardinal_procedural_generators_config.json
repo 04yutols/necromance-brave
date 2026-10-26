@@ -1119,7 +1119,18 @@
       "iaiBaseDelayBps": 5000,
       "iaiCritDamageBps": 22500,
       "iaiCastEvadeBps": 5000,
-      "shieldWeaponDefBps": 6500
+      "shieldWeaponDefBps": 6500,
+      "shieldWeightWT": 8,
+      "titanSubAtkBps": 6500
+    },
+    "execution": {
+      "version": "1.0.0",
+      "parryWindowCounts": 30,
+      "lowHpBps": 3000,
+      "ultimateBaseDelay": 18,
+      "ultimatePostDelay": 45,
+      "mirrorTelegraphCounts": 6,
+      "dualNormalHits": 2
     }
   },
   "telemetryRules": {

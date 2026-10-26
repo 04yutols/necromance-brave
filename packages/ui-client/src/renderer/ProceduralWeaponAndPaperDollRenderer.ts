@@ -10,14 +10,14 @@ export class ProceduralWeaponAndPaperDollRenderer {
     };
     return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 64 64" class="weapon-art"><path d="${shapes[type]}" fill="${blade}" stroke="${aura}" stroke-width="1.5"/><path d="M32 28V59M23 46H41" fill="none" stroke="#C9A66B" stroke-width="3"/><path d="M32 12V40" stroke="${aura}" opacity=".6"/></svg>`;
   }
-  public static paperDoll(type: WeaponCategory, floor: number, role = 'PLAYER'): string {
+  public static paperDoll(type: WeaponCategory, floor: number, role = 'PLAYER',sub:WeaponCategory|'SHIELD'|'EMPTY'='EMPTY',subFloor=floor): string {
     const aura = getFloorContext(floor).palette[1];
     const robe = role === 'TANK' ? '#64748B' : role === 'HEAL' ? '#397F70' : '#334155';
     return `<svg aria-hidden="true" viewBox="0 0 64 64" class="paper-doll" shape-rendering="crispEdges">
       <g data-layer="body"><path d="M25 38H31V57H22V53H25ZM34 38H40V53H43V57H34Z" fill="#111827"/><path d="M25 12H40V26H25Z" fill="#C9A66B"/><path d="M24 10H41V17H24Z" fill="#1C222D"/></g>
       <g data-layer="armor"><path d="M23 27H42V44H21V30H17V40H12V28H21Z" fill="${robe}"/><path d="M23 28H40V31H23ZM27 35H37V38H27Z" fill="${aura}" opacity=".6"/></g>
       <g data-layer="main-weapon" transform="translate(19 5) scale(.62)">${this.weapon(type, floor, 64).replace(/<svg[^>]*>|<\/svg>/g, '')}</g>
-      <g data-layer="sub-hand"><path d="M8 28H18V43L13 47L8 43Z" fill="${role === 'TANK' ? '#94A3B8' : '#334155'}"/><path d="M11 31H15V40H11Z" fill="${aura}" opacity=".7"/></g></svg>`;
+      <g data-layer="sub-hand">${sub==='SHIELD'?`<path d="M5 26H18V43L12 48L5 43Z" fill="#94A3B8"/><path d="M8 29H15V40H8Z" fill="${aura}"/>`:sub==='EMPTY'?'':`<g transform="translate(-5 10) scale(.56)">${this.weapon(sub,subFloor,64).replace(/<svg[^>]*>|<\/svg>/g,'')}</g>`}</g></svg>`;
   }
 }
 

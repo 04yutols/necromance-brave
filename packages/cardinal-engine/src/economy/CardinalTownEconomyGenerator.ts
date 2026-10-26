@@ -1,3 +1,4 @@
+import { CardinalShieldGenerator } from './CardinalShieldGenerator.js';
 import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 import { WeaponCategory, WEAPON_ROTATION_TABLE } from '../weapons/CardinalUniqueGenerator.js';
@@ -33,7 +34,7 @@ export class CardinalTownEconomyGenerator {
     const recipes = ecosystem.monsters.slice(4, 7).map(m => {
       return this.imprintRecipe(floor, m.id, m.soul.id, m.soul.craftCategory);
     });
-    return { floor, stock, recipes };
+    return { floor, stock, shields:CardinalShieldGenerator.market(floor), recipes };
   }
   public static imprintRecipe(floor: number, monsterId: string, soulId: string, category: string) {
     CardinalFloorScaler.assertFloor(floor);

@@ -1,7 +1,7 @@
 import { CardinalSwordSkillRules } from '@necromance/cardinal-engine';
 import { planSwordSkill } from '../combat/SwordSkillPlanner.js';
 import { CombatActor, RuntimeEnemy, TacticsStance } from '../combat/types.js';
-export type AllyAction = { kind: 'SKILL' | 'SOUL' | 'NORMAL' | 'LIGHT' | 'MID' | 'HEAVY' | 'PARRY' | 'GUARD' | 'PROVOKE' | 'BUFF' | 'HEAL' | 'POTION' | 'CLEANSE'; targetId?: string; skillId?: string; targetRow?: 'FRONT'|'BACK' };
+export type AllyAction = { kind: 'ULTIMATE' | 'SKILL' | 'SOUL' | 'NORMAL' | 'LIGHT' | 'MID' | 'HEAVY' | 'PARRY' | 'GUARD' | 'PROVOKE' | 'BUFF' | 'HEAL' | 'POTION' | 'CLEANSE'; targetId?: string; skillId?: string; targetRow?: 'FRONT'|'BACK' };
 const reserve = { DPS: [0, 20, 30, 35], TANK: [15, 30, 35, 25], HEAL: [25, 35, 50, 30], PLAYER: [0, 20, 30, 25], ENEMY: [0, 0, 0, 0] };
 export class AllyCombatAIEngine {
   public static decideTurnAction(actor: CombatActor, party: CombatActor[], enemy: RuntimeEnemy, stance: TacticsStance, legacy=false): AllyAction {

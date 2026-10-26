@@ -1,3 +1,4 @@
+import { AuthorityEffectResolver as Authority } from './AuthorityEffectResolver.js';
 import { BuffStackingResolver } from './BuffStackingResolver.js';
 import { EquipmentEffectResolver as Equipment } from './EquipmentEffectResolver.js';
 import { config } from '@necromance/cardinal-engine';
@@ -9,7 +10,7 @@ export class CTBTimelineEngine {
   constructor(public readonly actors: CombatActor[], private readonly events = new GlobalEventBus()) {}
   public static weightMultiplier(actor: CombatActor): number {
     const ratio = actor.totalWT / (10 + actor.stats.STR * 0.05);
-    return ratio < 0.5 ? 0.9 : ratio < 0.85 ? 1 : 1.15;
+    return ratio < 0.5 ? 0.9 : ratio < 0.85 || Authority.is(actor,'TOPOLOGY_TITAN') ? 1 : 1.15;
   }
   public static actionWait(actor: CombatActor, baseDelay: number, postDelay: number, options: { affixDelayRed?: number; flatPostRed?: number; uniqueWaitRed?: number; combo?: boolean } = {}) {
     const speed = deriveStats(actor.level, {...actor.stats, AGI:actor.stats.AGI*(1+BuffStackingResolver.bonus(actor,'AGI'))}).speedFactor * this.weightMultiplier(actor);
@@ -37,15 +38,15 @@ export class CTBTimelineEngine {
     this.count += delta;
     for (const actor of this.actors) {
       actor.waitCount = Math.max(0, actor.waitCount - delta);
-      for (const key of ['activePostDelay', 'parryRemaining', 'provokeRemaining', 'guardRemaining', 'superArmorRemaining'] as const) actor[key] = Math.max(0, (actor[key] ?? 0) - delta);
+      for (const key of ['activePostDelay', 'parryRemaining', 'provokeRemaining', 'guardRemaining', 'superArmorRemaining','authorityParryRemaining'] as const) actor[key] = Math.max(0, (actor[key] ?? 0) - delta);
       for (const buff of actor.buffs) if(buff.turns===undefined)buff.remaining -= delta;
       actor.buffs = actor.buffs.filter(b => b.remaining > 0);
     }
     onElapsed(delta);
   }
   public beginParry(actor: CombatActor, enemyWait: number): boolean {
-    if (actor.hp <= 0 || actor.sp < 10 || enemyWait > 5 || enemyWait < 0 || !Traps.canReact(actor)) return false;
-    actor.sp -= 10; this.schedule(actor, 8, 5); actor.parryRemaining = 6; return true;
+    if (actor.hp <= 0 || actor.sp < 10 || enemyWait > Authority.parryWindow(actor) || enemyWait < 0 || !Traps.canReact(actor)) return false;
+    actor.sp -= 10; this.schedule(actor, 8, 5); actor.parryRemaining = Authority.parryWindow(actor)+1; return true;
   }
   public resolveParry(actor: CombatActor, enemyId: string, recoveryMultiplier = 1): boolean {
     if (actor.parryRemaining <= 0) return false;

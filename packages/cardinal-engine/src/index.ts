@@ -33,3 +33,5 @@ export * from './skills/CardinalTelemetryRules.js';
 export * from './economy/CardinalEquipmentRules.js';
 
 export * from './skills/CardinalSwordSkillRules.js';
+
+export * from './economy/CardinalShieldGenerator.js';

@@ -36,7 +36,7 @@ export class CardinalAuthorityRules {
  }
  public static shieldDef(floor: number,rarity: 'COMMON'|'MAGIC'|'RARE'|'EPIC'|'FLOOR_UNIQUE'='RARE',plus=0) { return Math.floor(Scale.getWeaponAtk(floor,rarity,plus)*this.rules.equipment.shieldWeaponDefBps/10000); }
  public static validate() {
-  const r=this.rules;if(r.version!=='1.0.0'||r.statPriority.join(',')!=='STR,AGI,DEX,VIT'||r.passives.length!==10||new Set(r.passives.map(p=>p.trigger)).size!==10||r.elementPriority.join(',')!=='FIRE,ICE,BOLT,DARK,NONE')throw new Error('Invalid authority catalog');
+  const r=this.rules;if(r.execution.version!=='1.0.0'||Object.entries(r.execution).some(([k,v])=>k!=='version'&&(!Number.isSafeInteger(v)||Number(v)<1)))throw new Error('Invalid authority execution rules');if(r.version!=='1.0.0'||r.statPriority.join(',')!=='STR,AGI,DEX,VIT'||r.passives.length!==10||new Set(r.passives.map(p=>p.trigger)).size!==10||r.elementPriority.join(',')!=='FIRE,ICE,BOLT,DARK,NONE')throw new Error('Invalid authority catalog');
   for(const v of [r.minHits,r.maxHits,r.agiDivisor,r.dexDivisor,r.totalDamageDenominator,r.baseDamageUnits,r.maxGrowthDamageUnits,r.normalHitWeight,r.finishHitWeight,r.passiveStepCount,r.passiveStepBps,...Object.values(r.baseHits)])if(!Number.isSafeInteger(v)||v<1)throw new Error('Invalid authority coefficient');
   if(r.minHits>r.maxHits||r.maxHits>24||r.passives.some(p=>![p.baseBps,p.growthCapBps].every(v=>Number.isSafeInteger(v)&&v>=0&&v<=10000))||!Object.values(r.equipment).every(v=>Number.isFinite(v)&&v>=0))throw new Error('Invalid authority limits');
  }

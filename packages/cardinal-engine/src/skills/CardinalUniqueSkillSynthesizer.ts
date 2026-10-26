@@ -14,6 +14,7 @@ export interface SynthesizedUltimateSpec {
 }
 
 export interface SynthesizedTier2Authority {
+  mainWeapon?: WeaponCategory; subEquipment?: WeaponCategory|'SHIELD'|'EMPTY';
   skillUid: string;
   displayName: string;
   topology: StanceTopologyType;
@@ -60,6 +61,7 @@ export class CardinalUniqueSkillSynthesizer {
     }
 
     return {
+      mainWeapon,subEquipment:subHandWeaponOrShield,
       skillUid: `T2_V1_${topology}_${mainWeapon}_${subHandWeaponOrShield}_${dominant}_${passive.trigger}_${element}_${['STR','VIT','AGI','DEX'].map(k=>stats[k as PrimaryStatKey]).join('_')}`,
       rulesetVersion: Rules.version, baseStats: { ...stats }, element, passive, equipmentRules: { ...Rules.rules.equipment },
       displayName, topology, ultimate: { ...ultimate, ultimateName }
