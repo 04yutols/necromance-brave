@@ -1,3 +1,5 @@
+import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
+import { CardinalAuthorityRules as AuthorityRules } from './CardinalAuthorityRules.js';
 import { PrimaryStatKey, CardinalSkillMutationEngine } from './CardinalSkillMutationEngine.js';
 import { WeaponCategory } from '../weapons/CardinalUniqueGenerator.js';
 import { CardinalUniqueSkillSynthesizer } from './CardinalUniqueSkillSynthesizer.js';
@@ -17,16 +19,19 @@ export class CardinalTelemetrySynthesizer {
     const order = (['STR', 'AGI', 'DEX', 'VIT'] as PrimaryStatKey[]).sort((a, b) => stats[b] - stats[a]);
     return TELEMETRY_TRIGGERS.flatMap((trigger, i) => ([1, 2, 3] as const).filter(rank => (telemetry[trigger] ?? 0) >= thresholds[i] * [1, 3, 10][rank - 1]).map(rank => this.synthesizeTier1(trigger, order[rank - 1], rank))).filter(s => !known.includes(s.skillUid));
   }
-  public static trySynthesizeAuthority(input: { floor: number; level: number; stats: Record<PrimaryStatKey, number>; proficiencies: Record<WeaponCategory, number>; main: WeaponCategory; sub: WeaponCategory | 'SHIELD' | 'EMPTY'; tier1Count: number; flawlessLateWins: number; soloMirrorWon: boolean }) {
+  public static trySynthesizeAuthority(input: { floor: number; level: number; stats: Record<PrimaryStatKey, number>; proficiencies: Record<WeaponCategory, number>; main: WeaponCategory; sub: WeaponCategory | 'SHIELD' | 'EMPTY'; tier1Count: number; flawlessLateWins: number; soloMirrorWon: boolean; telemetry?: Record<string,number> }) {
+    CardinalFloorScaler.assertFloor(input.floor);
+    if (!Number.isInteger(input.level) || input.level < 1 || input.level > 1000 || !Number.isSafeInteger(input.tier1Count) || input.tier1Count < 0 || !Number.isSafeInteger(input.flawlessLateWins) || input.flawlessLateWins < 0) throw new RangeError('Invalid authority gate input');
+    for (const w of [...AuthorityRules.rules.oneHand, ...AuthorityRules.rules.heavy]) if (!Number.isFinite(input.proficiencies[w as WeaponCategory]) || input.proficiencies[w as WeaponCategory] < 0) throw new RangeError('Missing authority proficiency');
     const stat = CardinalSkillMutationEngine.resolveDominantStat(input.stats), sorted = Object.values(input.stats).sort((a, b) => b - a);
     const oneHand = ['SWORD_1H', 'RAPIER', 'KATANA', 'DAGGER'];
-    const authority = CardinalUniqueSkillSynthesizer.synthesizeTier2Authority(input.main, input.sub, input.stats);
+    const authority = CardinalUniqueSkillSynthesizer.synthesizeTier2Authority(input.main, input.sub, input.stats, input.telemetry);
     const gates = [input.floor >= 75, input.level >= 750 && sorted[0] >= 850 && sorted[1] >= 700,
       input.proficiencies[input.main] >= 800 && Object.entries(input.proficiencies).filter(([w, p]) => w !== input.main && p >= 400).length >= 2,
       input.tier1Count >= 6, input.flawlessLateWins >= 30, input.soloMirrorWon];
     if (authority.topology === 'TOPOLOGY_DUAL') gates[2] &&= oneHand.includes(input.main) && oneHand.includes(input.sub) && (stat === 'AGI' || stat === 'DEX') && input.proficiencies[input.sub as WeaponCategory] >= 600;
     if (authority.topology === 'TOPOLOGY_TITAN') gates[2] &&= stat === 'STR';
-    if (authority.topology === 'TOPOLOGY_AEGIS') gates[2] &&= stat === 'VIT';
+    if (authority.topology === 'TOPOLOGY_AEGIS') gates[2] &&= stat === 'VIT' && (input.telemetry?.FRONT_TANK ?? 0) > 0 && AuthorityRules.passive(input.telemetry ?? {}).trigger === 'FRONT_TANK';
     if (authority.topology === 'TOPOLOGY_IAI') gates[2] &&= input.proficiencies[input.main] >= 900 && (stat === 'AGI' || stat === 'DEX');
     return { gates, authority: gates.every(Boolean) ? authority : undefined };
   }

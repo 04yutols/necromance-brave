@@ -25,7 +25,8 @@
     "audit:progression": "node scripts/audit-progression.mjs",
     "audit:traps": "node scripts/audit-traps.mjs",
     "audit:economy": "node scripts/audit-economy.mjs",
-    "audit:bosses": "node scripts/audit-bosses.mjs"
+    "audit:bosses": "node scripts/audit-bosses.mjs",
+    "audit:authority": "node scripts/audit-authority.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

@@ -1,5 +1,7 @@
 # 『ネクロマンスブレイブ』マスターアーキテクチャ完全統合仕様書（v2.0・コーディングエージェント実装ブループリント完結版）
 
+権能係数・装備許可・秘奥義の総倍率保存は [SPEC-07追補](spec07_authority_coefficients_spec.md) を優先する。
+
 ボス効果の数値オペコード・同時発生の順序・予兆とパリィSP収支は [SPEC-06追補](spec06_boss_effects_and_resolution_spec.md) に従う。
 
 施設価格・食材取得・料理・魂融合・情報屋・救援回収・個人財布・取引の原子性は [SPEC-05追補](spec05_facilities_and_growth_economy_spec.md) を優先する。

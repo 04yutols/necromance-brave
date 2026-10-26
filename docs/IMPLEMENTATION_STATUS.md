@@ -69,6 +69,10 @@ CardinalEconomyRulesと正本JSONに価格・素材個数・取得率を集約�
 
 固定10体のオーラと奥義を正本JSONの数値オペコードへ対応付けました。連撃総ダメージ、対象、追加異常、防御無視、時限DEF低下と封印を共通定義から実行します。致死毒後の敵攻撃を防ぎ、パリィのSP収支と吹雪半減、死亡・形態変化・BREAKの優先順を確定しました。基準HP/ATKを維持し、行動倍率・重みだけを再調整します。[仕様](specs/spec06_boss_effects_and_resolution_spec.md)、[検証記録](verification/spec06-boss-migration.json) を参照してください。
 
+## 権能係数・装備許可・連撃（SPEC-07）
+
+CardinalAuthorityRulesへ全10パッシブ係数、4構えの段数・装備係数と許可条件を集約しました。全252照会で74優位構成を確認し、秘奥義の85/220配分を共通分母で正規化して総倍率を厳密に維持します。盾DEFはScalerから算出します。Gate/試練証跡の境界はSPEC-08、取得後の装備現物・描画・秘奥義発動はIMPL-04で追跡します。[仕様](specs/spec07_authority_coefficients_spec.md)、[監査](verification/spec07-authority-audit.json) を参照してください。
+
 ## 未達・未定義項目
 
 1. ソウル補正は実装済みですが、刻印・ランダムAffixの全効果の戦闘接続はIMPL-01として残っています。

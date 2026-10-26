@@ -1,5 +1,124 @@
 {
-  "schemaVersion": "2.5.0",
+  "schemaVersion": "2.6.0",
+  "authorityRulesetVersion": "1.0.0",
+  "authorityRules": {
+    "version": "1.0.0",
+    "statPriority": [
+      "STR",
+      "AGI",
+      "DEX",
+      "VIT"
+    ],
+    "oneHand": [
+      "SWORD_1H",
+      "RAPIER",
+      "KATANA",
+      "DAGGER"
+    ],
+    "heavy": [
+      "AXE_2H",
+      "SCYTHE",
+      "MACE_2H"
+    ],
+    "baseHits": {
+      "TOPOLOGY_DUAL": 7,
+      "TOPOLOGY_TITAN": 3,
+      "TOPOLOGY_AEGIS": 4,
+      "TOPOLOGY_IAI": 9
+    },
+    "minHits": 5,
+    "maxHits": 24,
+    "agiDivisor": 120,
+    "dexDivisor": 250,
+    "totalDamageDenominator": 2000,
+    "baseDamageUnits": 12000,
+    "maxGrowthDamageUnits": 3000,
+    "normalHitWeight": 85,
+    "finishHitWeight": 220,
+    "passiveStepCount": 250,
+    "passiveStepBps": 50,
+    "passives": [
+      {
+        "trigger": "CLUTCH_HP10",
+        "opcode": "LOW_HP_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "PARRY_MASTER",
+        "opcode": "POST_PARRY_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "SWITCH_CHAIN",
+        "opcode": "SWITCH_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "BREAK_CRUSHER",
+        "opcode": "BREAK_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "SKILL_SEEKER",
+        "opcode": "SKILL_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "CRISIS_EDGE",
+        "opcode": "TELEGRAPH_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "FRONT_TANK",
+        "opcode": "CAST_DAMAGE_REDUCTION",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "SOUL_RESONANCE",
+        "opcode": "SOUL_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "WEAK_HUNTER",
+        "opcode": "DOUBLE_WEAK_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "FLAWLESS_WIN",
+        "opcode": "FLAWLESS_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      }
+    ],
+    "elementPriority": [
+      "FIRE",
+      "ICE",
+      "BOLT",
+      "DARK",
+      "NONE"
+    ],
+    "equipment": {
+      "dualSubAtkBps": 6500,
+      "dualNormalSp": 22,
+      "titanWeightBreakBpsPerWt": 200,
+      "aegisShieldAtkBps": 10000,
+      "aegisParryExtraCounts": 2,
+      "aegisCounterHpBps": 500,
+      "iaiBaseDelayBps": 5000,
+      "iaiCritDamageBps": 22500,
+      "iaiCastEvadeBps": 5000,
+      "shieldWeaponDefBps": 6500
+    }
+  },
   "bossRulesetVersion": "1.0.0",
   "economyRulesetVersion": "1.0.0",
   "facilities": {
@@ -302,7 +421,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "4c98dbe4a08a050401ecd7b96ecfe0289fc16eb38a6f0f20cc63989c315378a3",
+  "masterDataDigest": "c4e6b30c718015a7d77435ed82f5a7ad3ccc6926e28c4fb24c0efebe289dbedc",
   "floor": 8,
   "masterSeed": 42,
   "ecosystem": {

@@ -1,9 +1,10 @@
+import { renderAuthorityTables } from './lib/authority-tables.mjs';
 import { renderBossTable } from './lib/boss-tables.mjs';
 import { renderEconomyTables } from './lib/economy-tables.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { renderMasterTables, renderProgressionTables, renderTrapTables } from './lib/master-tables.mjs';
 import { renderSoulTables } from './lib/soul-tables.mjs';
-import { CardinalFloorScaler as Scale, CardinalUniqueGenerator as Unique, CardinalProgressionRules, CardinalTrapRules, CardinalEconomyRules, config } from '../packages/cardinal-engine/dist/index.js';
+import { CardinalFloorScaler as Scale, CardinalUniqueGenerator as Unique, CardinalProgressionRules, CardinalTrapRules, CardinalEconomyRules, CardinalAuthorityRules, config } from '../packages/cardinal-engine/dist/index.js';
 
 const root = new URL('../docs/specs/', import.meta.url);
 const path = new URL('tier1_floor1_to_10_master_data.json', root);
@@ -76,3 +77,8 @@ await writeFile(economyPath, economySpec);
 const bossPath = new URL('spec06_boss_effects_and_resolution_spec.md', root);
 const bossSpec = await readFile(bossPath, 'utf8');
 await writeFile(bossPath, bossSpec.replace(/<!-- BEGIN CARDINAL BOSS effects -->[\s\S]*?<!-- END CARDINAL BOSS effects -->/, `<!-- BEGIN CARDINAL BOSS effects -->\n${renderBossTable(data)}\n<!-- END CARDINAL BOSS effects -->`));
+
+const authorityPath = new URL('spec07_authority_coefficients_spec.md', root);
+let authoritySpec = await readFile(authorityPath, 'utf8');
+for (const [name, table] of Object.entries(renderAuthorityTables(CardinalAuthorityRules))) authoritySpec = authoritySpec.replace(new RegExp(`<!-- BEGIN CARDINAL AUTHORITY ${name} -->[\\s\\S]*?<!-- END CARDINAL AUTHORITY ${name} -->`), `<!-- BEGIN CARDINAL AUTHORITY ${name} -->\n${table}\n<!-- END CARDINAL AUTHORITY ${name} -->`);
+await writeFile(authorityPath, authoritySpec);

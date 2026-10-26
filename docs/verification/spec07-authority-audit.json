@@ -1,0 +1,1645 @@
+{
+  "date": "2026-10-26",
+  "authorityRulesetVersion": "1.0.0",
+  "masterDataDigest": "c4e6b30c718015a7d77435ed82f5a7ad3ccc6926e28c4fb24c0efebe289dbedc",
+  "queries": 252,
+  "rejected": 48,
+  "eligible": 74,
+  "generated": 204,
+  "errors": [],
+  "passed": true,
+  "rows": [
+    {
+      "main": "SWORD_1H",
+      "sub": "SWORD_1H",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "SWORD_1H",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "SWORD_1H",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 15,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "SWORD_1H",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "RAPIER",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "RAPIER",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "RAPIER",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 15,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "RAPIER",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "KATANA",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "KATANA",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "KATANA",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 15,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "KATANA",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "DAGGER",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "DAGGER",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "DAGGER",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 15,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "DAGGER",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "SHIELD",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "SHIELD",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 13,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "SHIELD",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "SHIELD",
+      "dominant": "VIT",
+      "eligible": true,
+      "hitCount": 11,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "EMPTY",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "EMPTY",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 18,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "EMPTY",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 17,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SWORD_1H",
+      "sub": "EMPTY",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 16,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "RAPIER",
+      "sub": "SWORD_1H",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "SWORD_1H",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "SWORD_1H",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 15,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "SWORD_1H",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "RAPIER",
+      "sub": "RAPIER",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "RAPIER",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "RAPIER",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 15,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "RAPIER",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "RAPIER",
+      "sub": "KATANA",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "KATANA",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "KATANA",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 15,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "KATANA",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "RAPIER",
+      "sub": "DAGGER",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "DAGGER",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "DAGGER",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 15,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "DAGGER",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "RAPIER",
+      "sub": "SHIELD",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "SHIELD",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 13,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "SHIELD",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "SHIELD",
+      "dominant": "VIT",
+      "eligible": true,
+      "hitCount": 11,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "RAPIER",
+      "sub": "EMPTY",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "EMPTY",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 18,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "EMPTY",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 17,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "RAPIER",
+      "sub": "EMPTY",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 16,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "KATANA",
+      "sub": "SWORD_1H",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "SWORD_1H",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "SWORD_1H",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 15,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "SWORD_1H",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "KATANA",
+      "sub": "RAPIER",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "RAPIER",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "RAPIER",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 15,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "RAPIER",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "KATANA",
+      "sub": "KATANA",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "KATANA",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "KATANA",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 15,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "KATANA",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "KATANA",
+      "sub": "DAGGER",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "DAGGER",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "DAGGER",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 15,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "DAGGER",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "KATANA",
+      "sub": "SHIELD",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "SHIELD",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 13,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "SHIELD",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "SHIELD",
+      "dominant": "VIT",
+      "eligible": true,
+      "hitCount": 11,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "KATANA",
+      "sub": "EMPTY",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "EMPTY",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 18,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "EMPTY",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 17,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "KATANA",
+      "sub": "EMPTY",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 16,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "DAGGER",
+      "sub": "SWORD_1H",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "SWORD_1H",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "SWORD_1H",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 15,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "SWORD_1H",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "DAGGER",
+      "sub": "RAPIER",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "RAPIER",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "RAPIER",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 15,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "RAPIER",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "DAGGER",
+      "sub": "KATANA",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "KATANA",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "KATANA",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 15,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "KATANA",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "DAGGER",
+      "sub": "DAGGER",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "DAGGER",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "DAGGER",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 15,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "DAGGER",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 14,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "DAGGER",
+      "sub": "SHIELD",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "SHIELD",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 13,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "SHIELD",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "SHIELD",
+      "dominant": "VIT",
+      "eligible": true,
+      "hitCount": 11,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "DAGGER",
+      "sub": "EMPTY",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "EMPTY",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 18,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "EMPTY",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 17,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "DAGGER",
+      "sub": "EMPTY",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 16,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "SWORD_1H",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "SWORD_1H",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "SWORD_1H",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "SWORD_1H",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "RAPIER",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "RAPIER",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "RAPIER",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "RAPIER",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "KATANA",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "KATANA",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "KATANA",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "KATANA",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "DAGGER",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "DAGGER",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "DAGGER",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "DAGGER",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "AXE_2H",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "AXE_2H",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "AXE_2H",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "AXE_2H",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "SCYTHE",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "SCYTHE",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "SCYTHE",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "SCYTHE",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "MACE_2H",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "MACE_2H",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "MACE_2H",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "MACE_2H",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "SHIELD",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "SHIELD",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "SHIELD",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "SHIELD",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "EMPTY",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "EMPTY",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 18,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "EMPTY",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 17,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "AXE_2H",
+      "sub": "EMPTY",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 16,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "SWORD_1H",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "SWORD_1H",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "SWORD_1H",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "SWORD_1H",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "RAPIER",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "RAPIER",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "RAPIER",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "RAPIER",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "KATANA",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "KATANA",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "KATANA",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "KATANA",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "DAGGER",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "DAGGER",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "DAGGER",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "DAGGER",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "AXE_2H",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "AXE_2H",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "AXE_2H",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "AXE_2H",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "SCYTHE",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "SCYTHE",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "SCYTHE",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "SCYTHE",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "MACE_2H",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "MACE_2H",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "MACE_2H",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "MACE_2H",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "SHIELD",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "SHIELD",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "SHIELD",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "SHIELD",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "EMPTY",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "EMPTY",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 18,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "EMPTY",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 17,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "SCYTHE",
+      "sub": "EMPTY",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 16,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "SWORD_1H",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "SWORD_1H",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "SWORD_1H",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "SWORD_1H",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "RAPIER",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "RAPIER",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "RAPIER",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "RAPIER",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "KATANA",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "KATANA",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "KATANA",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "KATANA",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "DAGGER",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "DAGGER",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "DAGGER",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "DAGGER",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "AXE_2H",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "AXE_2H",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "AXE_2H",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "AXE_2H",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "SCYTHE",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "SCYTHE",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "SCYTHE",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "SCYTHE",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "MACE_2H",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "MACE_2H",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "MACE_2H",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "MACE_2H",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "SHIELD",
+      "dominant": "STR",
+      "eligible": true,
+      "hitCount": 10,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "SHIELD",
+      "dominant": "AGI",
+      "eligible": false,
+      "hitCount": 12,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "SHIELD",
+      "dominant": "DEX",
+      "eligible": false,
+      "hitCount": 11,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "SHIELD",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 10,
+      "totalDamageMult": 7.05
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "EMPTY",
+      "dominant": "STR",
+      "eligible": false,
+      "hitCount": 16,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "EMPTY",
+      "dominant": "AGI",
+      "eligible": true,
+      "hitCount": 18,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "EMPTY",
+      "dominant": "DEX",
+      "eligible": true,
+      "hitCount": 17,
+      "totalDamageMult": 7.15
+    },
+    {
+      "main": "MACE_2H",
+      "sub": "EMPTY",
+      "dominant": "VIT",
+      "eligible": false,
+      "hitCount": 16,
+      "totalDamageMult": 7.05
+    }
+  ]
+}

@@ -1,9 +1,10 @@
+import { assertAuthorityTables } from './lib/authority-tables.mjs';
 import { assertBossTable } from './lib/boss-tables.mjs';
 import { assertEconomyTables } from './lib/economy-tables.mjs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readFile, access } from 'node:fs/promises';
-import { validateCardinalMasters, MASTER_PROVENANCE, tier1, config, CardinalTrapRules, CardinalEconomyRules, CardinalProgressionRules, CardinalFloorScaler, CardinalUniqueGenerator } from '../packages/cardinal-engine/dist/index.js';
+import { validateCardinalMasters, MASTER_PROVENANCE, tier1, config, CardinalTrapRules, CardinalEconomyRules, CardinalAuthorityRules, CardinalProgressionRules, CardinalFloorScaler, CardinalUniqueGenerator } from '../packages/cardinal-engine/dist/index.js';
 import { assertMasterTables, assertProgressionTables, assertTrapTables } from './lib/master-tables.mjs';
 import { assertSoulTables } from './lib/soul-tables.mjs';
 
@@ -23,6 +24,7 @@ assertProgressionTables(await readFile(new URL('../docs/specs/spec03_progression
 assertTrapTables(await readFile(new URL('../docs/specs/spec04_traps_and_chests_spec.md', import.meta.url), 'utf8'), CardinalTrapRules);
 assertEconomyTables(await readFile(new URL('../docs/specs/spec05_facilities_and_growth_economy_spec.md', import.meta.url), 'utf8'), CardinalEconomyRules, CardinalFloorScaler, config);
 assertBossTable(await readFile(new URL('../docs/specs/spec06_boss_effects_and_resolution_spec.md', import.meta.url), 'utf8'), tier1);
+assertAuthorityTables(await readFile(new URL('../docs/specs/spec07_authority_coefficients_spec.md', import.meta.url), 'utf8'), CardinalAuthorityRules);
 const result = validateCardinalMasters();
 console.log(JSON.stringify(result, null, 2));
 if (!result.passed) process.exitCode = 1;
