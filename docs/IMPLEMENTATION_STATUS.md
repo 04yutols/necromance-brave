@@ -117,3 +117,7 @@ Rule A〜Eの実行・索敵・部位破壊素材・レア・鏡像・3連戦を
 ## Paper Dollのラスタライズ（IMPL-07）
 
 全Paper Dollを4層合成から64×64の最大16色Canvasへ統一した。実装備ごとの主副階層色、試練の副装備、盾を描画する。180有効構成の画素監査と一覧画像の目視確認、UI23テストが合格。[描画契約](specs/impl07_paper_doll_rasterization_spec.md)、[監査](verification/impl07-paper-doll-audit.json) を参照。
+
+## 認証付きHTTP同期（IMPL-08）
+
+自前HTTPサーバー、永続outbox、版比較/重複排除、競合選択、街への復元と復元前バックアップを実装した。探索一時データと認証はゲームのクラウドcheckpointへ含めない。全体198テストと、最終runtime115/UI24/HTTP7テストが合格。外部ホストへの配備は行っていない。[同期契約](specs/impl08_authenticated_http_sync_spec.md)、[起動手順](SYNC_SERVER.md)、[検証記録](verification/impl08-http-sync-migration.json) を参照。

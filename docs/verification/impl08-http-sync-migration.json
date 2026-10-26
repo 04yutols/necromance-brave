@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-26",
+  "checkpointSchemaVersion": 1,
+  "saveVersion": 2,
+  "checks": {
+    "verify": {
+      "passed": true,
+      "engine": 42,
+      "mcp": 11,
+      "runtime": 114,
+      "syncServer": 7,
+      "ui": 24,
+      "baselineCtbBattles": 400000
+    },
+    "finalRuntime": {
+      "passed": true,
+      "tests": 115
+    },
+    "finalUi": {
+      "passed": true,
+      "tests": 24
+    },
+    "finalHttp": {
+      "passed": true,
+      "tests": 7
+    }
+  },
+  "httpScenarios": [
+    "authentication and CORS",
+    "account isolation",
+    "revision CAS",
+    "idempotency and operation ID misuse",
+    "restart durability",
+    "lost acknowledgement",
+    "newer checkpoint during in-flight upload",
+    "whole-checkpoint conflict selection",
+    "local restore backup",
+    "connection-context isolation",
+    "shared outbox concurrent senders",
+    "retention and process lock"
+  ],
+  "browserScenarios": [
+    "connect without exposing token in game save",
+    "offline purchase and reload",
+    "online retry",
+    "second-device restore",
+    "local backup swap"
+  ],
+  "remaining": [
+    "External hosting deployment",
+    "VAL-03 complete legacy migration and local multi-tab gameplay",
+    "OPS-02 browser and device matrix"
+  ]
+}

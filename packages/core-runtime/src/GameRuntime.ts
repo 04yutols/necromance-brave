@@ -178,7 +178,7 @@ export class GameRuntime {
     this.syncTelemetry();
     this.save.run.combatSnapshot = this.combat?.snapshot();
     this.save.run.randomState = this.rng.getState();
-    await this.store?.persist(this.save, checkpoint);
+    await this.store?.persist(this.save, checkpoint??(this.atTown&&!this.combat?'ON_TOWN_ENTER':undefined));
   }
   public routeCards() {
     const run = this.save.run;

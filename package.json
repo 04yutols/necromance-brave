@@ -7,7 +7,7 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build -w @necromance/cardinal-engine && npm run build -w @necromance/core-runtime && npm run build -w @necromance/cardinal-mcp && npm run build -w @necromance/ui-client",
+    "build": "npm run build -w @necromance/cardinal-engine && npm run build -w @necromance/core-runtime && npm run build -w @necromance/sync-server && npm run build -w @necromance/cardinal-mcp && npm run build -w @necromance/ui-client",
     "test": "npm run test --workspaces --if-present",
     "mcp:start": "node packages/cardinal-mcp/dist/index.js",
     "dev:ui": "npm --workspace=@necromance/ui-client run dev",
@@ -35,7 +35,9 @@
     "audit:milestones": "node scripts/audit-milestones.mjs",
     "audit:encounters": "node scripts/audit-special-encounters.mjs",
     "audit:encounters:mcp": "node scripts/audit-special-encounters-mcp.mjs",
-    "audit:paper-dolls": "node scripts/audit-paper-dolls.mjs"
+    "audit:paper-dolls": "node scripts/audit-paper-dolls.mjs",
+    "sync:server": "node packages/sync-server/dist/cli.js serve",
+    "sync:account": "node packages/sync-server/dist/cli.js account"
   },
   "engines": {
     "node": ">=20.0.0"

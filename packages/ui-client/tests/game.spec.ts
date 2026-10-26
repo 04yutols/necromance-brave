@@ -318,3 +318,20 @@ test('all paper dolls use transparent 64px rasters and retain the actual main an
  expect(pixels.colors).toBeLessThanOrEqual(16);expect(pixels.transparent).toBeGreaterThan(2000);expect(pixels.partial).toBe(0);expect(pixels.smoothing).toBe('pixelated');
  await page.reload();await expect(hero).toHaveAttribute('data-rendered','true');await expect(hero).toHaveAttribute('data-sub-floor','21');
 });
+
+test('authenticated HTTP sync reconnects offline changes and lets a second device restore with a local backup',async({page,browser})=>{
+ const {startSyncServer,hashToken}=await import('../../sync-server/dist/server.js');const {mkdtemp,rm}=await import('node:fs/promises');const {join}=await import('node:path');const {tmpdir}=await import('node:os');
+ const dir=await mkdtemp(join(tmpdir(),'necromance-browser-cloud-')),token='c'.repeat(43),service=await startSyncServer({dataDir:dir,accounts:[{accountId:'browser',tokenHash:hashToken(token)}],port:0});
+ const other=await browser.newContext({viewport:{width:390,height:844}});
+ try{
+  const save=createGameSave(80880);save.inventory.playerWallet.col=10000;await installEconomySave(page,save);await page.getByRole('button',{name:'保存同期',exact:true}).click();
+  await page.locator('#cloud-endpoint').fill(service.url);await page.locator('#cloud-token').fill(token);await page.getByRole('button',{name:'接続して同期',exact:true}).click();await expect(page.locator('#cloud-status')).toHaveText('同期先に接続済み');await expect(page.locator('#cloud-token')).toHaveValue('');
+  await page.context().setOffline(true);await page.getByRole('button',{name:'武具店',exact:true}).click();await page.getByRole('button',{name:'回復薬を購入',exact:true}).click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');const local=await readEconomySave(page);expect(local.inventory.playerWallet.col).toBeLessThan(10000);
+  await page.getByRole('button',{name:'保存同期',exact:true}).click();await expect(page.locator('#cloud-status')).toContainText('端末保存済み');await page.reload();await page.getByRole('button',{name:'保存同期',exact:true}).click();await expect(page.locator('#cloud-status')).toContainText('端末保存済み');
+  await page.context().setOffline(false);await page.getByRole('button',{name:'再送する',exact:true}).click();await expect(page.locator('#cloud-status')).toHaveText('同期先に接続済み');
+  const second=await other.newPage();await installEconomySave(second,createGameSave(80881));await second.getByRole('button',{name:'保存同期',exact:true}).click();await second.locator('#cloud-endpoint').fill(service.url);await second.locator('#cloud-token').fill(token);await second.getByRole('button',{name:'接続して同期',exact:true}).click();await expect(second.getByRole('heading',{name:'使用する保存を選択',exact:true})).toBeVisible();
+  await second.getByRole('button',{name:'クラウドを採用',exact:true}).click();let restored=await readEconomySave(second);expect(restored.profile.accountId).toBe(80880);expect(restored.inventory.playerWallet.col).toBe(local.inventory.playerWallet.col);await expect(second.getByRole('button',{name:'端末バックアップへ戻す',exact:true})).toBeVisible();
+  await second.getByRole('button',{name:'端末バックアップへ戻す',exact:true}).click();restored=await readEconomySave(second);expect(restored.profile.accountId).toBe(80881);
+  const authState=await second.evaluate(async()=>{const db=await new Promise<IDBDatabase>(resolve=>{const r=indexedDB.open('necromance-brave',1);r.onsuccess=()=>resolve(r.result);});try{return await new Promise<any>(resolve=>{const r=db.transaction('save').objectStore('save').get('cloud');r.onsuccess=()=>resolve(r.result);});}finally{db.close();}});expect(authState.config.token).toBe(token);expect(JSON.stringify(restored)).not.toContain(token);
+ }finally{await page.context().setOffline(false).catch(()=>{});await other.close();await service.close();await rm(dir,{recursive:true,force:true});}
+});

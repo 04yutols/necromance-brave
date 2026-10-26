@@ -32,7 +32,7 @@ MCP は stdio とローカルホストの SSE（既定ポート3100）に対応�
 
 `audit:balance` は第1〜10層の同一ボスを2種類の戦闘乱数で計40,000戦検証し、`docs/verification/combat-balance-tier1.json` に結果と行動プロファイルを保存します。`audit:balance:all` は全100層・計400,000戦を検証し、`docs/verification/combat-balance-all.json` を保存します。全100層で目標勝率に合格済みです。BREAK復帰後20cの耐性と手番外パリィを実装しています。全100層を勝率の終了コード判定まで行う場合は `npm run audit:strict -- --all-floors` を実行します。
 
-ブラウザの製品ビルドは Service Worker でアプリをキャッシュし、初回読み込み後は通信を切っても再開できます。セーブは IndexedDB に保存されます。クラウド同期は注入可能なアダプター契約までを実装しています。
+ブラウザの製品ビルドは Service Worker でアプリをキャッシュし、初回読み込み後は通信を切っても再開できます。セーブは IndexedDB に保存されます。クラウド同期は認証付きHTTPサーバー・永続送信待ち・競合選択・復元前バックアップまで実装しています。[サーバー起動手順](docs/SYNC_SERVER.md) を参照してください。
 
 実装範囲、仕様の不一致、未完了項目は [実装状況](docs/IMPLEMENTATION_STATUS.md) を参照してください。
 

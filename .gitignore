@@ -23,3 +23,6 @@ coverage/
 .vite/
 *.tsbuildinfo
 packages/cardinal-engine/src/generated/masters/
+
+# Private cloud account tokens and save archives
+.local/
