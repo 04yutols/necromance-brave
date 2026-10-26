@@ -38,7 +38,8 @@
     "audit:paper-dolls": "node scripts/audit-paper-dolls.mjs",
     "sync:server": "node packages/sync-server/dist/cli.js serve",
     "sync:account": "node packages/sync-server/dist/cli.js account",
-    "audit:builds": "node scripts/audit-current-builds.mjs"
+    "audit:builds": "node scripts/audit-current-builds.mjs",
+    "audit:reachable-growth": "node scripts/audit-reachable-growth.mjs"
   },
   "engines": {
     "node": ">=20.0.0"
