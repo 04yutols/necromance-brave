@@ -30,3 +30,5 @@ export * from "./combat/TrapConditionManager.js";
 export * from './combat/AuthorityTrialManager.js';
 
 export * from './combat/EquipmentEffectResolver.js';
+
+export * from './combat/TelemetryEffectResolver.js';

@@ -40,7 +40,7 @@ P0は正式配布または全仕様完了の判定前に解決する事項、P1�
 | SPEC-08 | P1 | 仕様整合・解決済み | 戦績の集計・昇格・試練の境界 | SPEC-07 |
 | IMPL-01 | P1 | 実装済み | ソウル・刻印・装備補正の戦闘適用 | SPEC-02、06 |
 | IMPL-02 | P1 | 実装済み | 全42剣技の選択と固有効果 | SPEC-06 |
-| IMPL-03 | P1 | 実装未完 | Tier 1戦績と全オペコードの接続 | SPEC-08 |
+| IMPL-03 | P1 | 実装済み | Tier 1戦績と全オペコードの接続 | SPEC-08 |
 | IMPL-04 | P1 | 実装未完 | Tier 2の6ゲート・影分身・装備権能 | SPEC-07、08、IMPL-03 |
 | IMPL-05 | P1 | 実装未完 | マイルストーン条件・全報酬の実行 | SPEC-08 |
 | IMPL-06 | P1 | 実装未完 | 特殊戦闘・罠・料理・情報屋・回収 | SPEC-04、05 |
@@ -141,10 +141,10 @@ P0は正式配布または全仕様完了の判定前に解決する事項、P1�
 
 ### IMPL-03: Tier 1戦績と全オペコードの接続
 
-- [ ] 取得済み戦績の全opcode・条件付き効果を戦闘実行へ接続する。
-- **現状**: SPEC-08で全10戦績の自動計測・保存/再開・派生固定・重複防止を接続済み。回復・ATKバフ・待機短縮の既存フック以外に、被ダメ軽減、体幹増幅、SP軽減など全効果と条件付き発動の接続が残る。
-- **完了条件**: 各戦績を実際の戦闘で満たして取得でき、取得前後の差・条件付き発動・非重複・保存後の継続を確認する。
-- **対象**: [戦績ランタイム](../packages/core-runtime/src/combat/TelemetryRuntime.ts)、[戦績生成](../packages/cardinal-engine/src/skills/CardinalTelemetrySynthesizer.ts)、[戦闘処理](../packages/core-runtime/src/combat/CombatSession.ts)。
+- [x] 2026-10-26接続。全120派生の6生成opcodeと仕様の3代替opcodeを実行し、HP・弱点・前衛/硬直・無被弾・イベント後30cの条件を接続した。
+- **保存**: 開始時の取得定義を固定し、戦闘中の新規取得は次戦へ反映。旧保存の完走、最高ランク選別、外部イベント再送からの効果重複防止を維持する。
+- **検証**: 全120派生の発動/停止、実戦SP・体幹・軽減、全戦績を装着する1,000戦・途中再開100件を確認した。取得計測はSPEC-08のテストを継続する。
+- **根拠**: [実行契約](specs/impl03_tier1_effect_execution_spec.md)、[監査](verification/impl03-telemetry-effects-audit.json)、[回帰テスト](../packages/core-runtime/src/__tests__/telemetry-effects.test.ts)。
 
 ### IMPL-04: Tier 2の6ゲート・影分身・装備権能
 

@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-26",
+  "executionVersion": "1.0.0",
+  "checks": {
+    "verify": {
+      "passed": true,
+      "engine": 38,
+      "mcp": 10,
+      "runtime": 83,
+      "ui": 13,
+      "baselineCtbBattles": 400000
+    },
+    "finalRuntime": {
+      "passed": true,
+      "tests": 83
+    },
+    "equippedTelemetry": {
+      "passed": true,
+      "definitions": 120,
+      "trials": 1000,
+      "replays": 100
+    },
+    "tier1Bake": {
+      "passed": true,
+      "floors": 10
+    }
+  },
+  "compatibility": "Frozen battle definitions, thirty-count windows, legacy unversioned battle hooks",
+  "remaining": "All builds and tactical difficulty are VAL-01"
+}

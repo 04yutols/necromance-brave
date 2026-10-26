@@ -1200,7 +1200,24 @@
     "lateVictoryParries": 3,
     "lateVictoryTripleChains": 1,
     "lateVictoryRequiredWins": 30,
-    "trialIntelColMultiplier": 8
+    "trialIntelColMultiplier": 8,
+    "execution": {
+      "version": "1.0.0",
+      "eventWindowCounts": 30,
+      "clutchAtkHpBps": 5000,
+      "crisisHpBps": 3000,
+      "opcodeTypes": [
+        "OP_TURN_HEAL",
+        "OP_DMG_MITIGATE",
+        "OP_BUFF_ATK_PCT",
+        "OP_PASSIVE_ATK",
+        "OP_REDUCE_WAIT",
+        "OP_REDUCE_POST",
+        "OP_BREAK_AMP",
+        "OP_SP_SAVER",
+        "OP_CRIT_UP"
+      ]
+    }
   },
   "equipmentRules": {
     "version": "1.0.0",

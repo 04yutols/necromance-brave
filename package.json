@@ -29,7 +29,8 @@
     "audit:authority": "node scripts/audit-authority.mjs",
     "audit:telemetry": "node scripts/audit-telemetry.mjs",
     "audit:equipment": "node scripts/audit-equipment.mjs",
-    "audit:skills": "node scripts/audit-sword-skills.mjs"
+    "audit:skills": "node scripts/audit-sword-skills.mjs",
+    "audit:telemetry-effects": "node scripts/audit-telemetry-effects.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

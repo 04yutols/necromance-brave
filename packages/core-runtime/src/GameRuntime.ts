@@ -1,3 +1,4 @@
+import { TelemetryEffectResolver as T1 } from './combat/TelemetryEffectResolver.js';
 import { AssetTransaction as Assets } from './town/AssetTransaction.js';
 import { CardinalTextContextBuilder } from './store/CardinalTextContextBuilder.js';
 import { CardinalDungeonDAGGenerator, CardinalMonsterAndSoulGenerator, CardinalFloorScaler, CardinalTownEconomyGenerator, DungeonNode, FloorEcosystemBundle, SPOTS, SPOT_DEPTHS, SpotType, SeededPRNG, WeaponItem, WEAPON_ROTATION_TABLE, TextContextVariables, getFloorContext, CardinalUniqueGenerator, MonsterDef, CombatRule, skills, CardinalTrapRules as Traps, ChestChoice, TRAP_EFFECTS, CardinalEconomyRules as Economy, MealGrade, IngredientSource } from '@necromance/cardinal-engine';
@@ -35,9 +36,9 @@ export class GameRuntime {
     this.ecosystem = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(save.profile.currentActiveFloor, save.profile.masterSeed);
     this.rng = new SeededPRNG(save.run.randomState ?? SeededPRNG.computeDeterministicSeed(save.profile.masterSeed, save.profile.currentActiveFloor, 0));
     for (const event of ['ON_PARRY_SUCCESS', 'ON_SWITCH_ENTRY', 'ON_SKILL_CAST'] as const) this.events.on<{ actorId: string; outgoingId?: string }>(event, payload => {
-      if (payload.actorId === this.save.inventory.player.id || event === 'ON_SWITCH_ENTRY' && payload.outgoingId === this.save.inventory.player.id) TelemetryRuntime.trigger(this.save, event, this.save.inventory.player);
+      if (!this.save.inventory.player.tier1Skills && (payload.actorId === this.save.inventory.player.id || event === 'ON_SWITCH_ENTRY' && payload.outgoingId === this.save.inventory.player.id)) TelemetryRuntime.trigger(this.save, event, this.save.inventory.player);
     });
-    this.events.on<{ actorId: string }>('ON_ACTOR_TURN_START', payload => { if (payload.actorId === this.save.inventory.player.id) TelemetryRuntime.trigger(this.save, 'ON_ACTOR_TURN_START', this.save.inventory.player); });
+    this.events.on<{ actorId: string }>('ON_ACTOR_TURN_START', payload => { if (!this.save.inventory.player.tier1Skills && payload.actorId === this.save.inventory.player.id) TelemetryRuntime.trigger(this.save, 'ON_ACTOR_TURN_START', this.save.inventory.player); });
 
     if (save.run.combatSnapshot) {
       this.combat = CombatSession.restore(save.run.combatSnapshot, this.events);
@@ -186,6 +187,7 @@ export class GameRuntime {
     for (const actor of this.party) { TrapConditionManager.clear(actor); actor.shieldHp=0;actor.shieldRemaining=0;actor.superArmorRemaining=0;delete actor.nextBaseDelayMultiplier;delete actor.nextPostDelayMultiplier;actor.damageTaken = 0; actor.waitCount = 0; actor.activePostDelay = 0; actor.parryRemaining = 0; actor.provokeRemaining = 0; actor.guardRemaining = 0; actor.buffs = []; actor.resistance = {}; }
     this.refreshEquipment();
     this.save.run.combatSerial = Math.max(this.save.run.combatSerial ?? 0, this.save.run.lastSettledCombatSerial ?? 0) + 1;
+    T1.freeze(this.save.inventory.player,this.save.profile.synthesizedTier1Skills);
     this.combat = new CombatSession(this.party, definition, this.state.milestoneFlags, this.rng, this.events, rule, { rank5SoulCount: this.save.inventory.playerSoulInventory.filter(s=>s.rank===5).length });
     this.combat.formation.setStance(this.save.profile.currentTacticsStance);
     const pending = this.save.run.pendingTrapEffects;

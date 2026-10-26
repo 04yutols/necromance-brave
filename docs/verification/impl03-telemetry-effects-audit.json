@@ -1,0 +1,11 @@
+{
+  "date": "2026-10-26",
+  "masterDataDigest": "55fe81f5d6e658e649fbb9d9f68de77059fbd09a4bf74485a855cc6ef0b63ad2",
+  "trials": 1000,
+  "replays": 100,
+  "definitions": 120,
+  "profile": "THIRTY_TIER_ONE_SLOTS_WITH_MODERN_ALLY_AI",
+  "acceptance": "TERMINATION_AND_EXACT_REPLAY_NOT_DIFFICULTY_TARGET",
+  "errors": [],
+  "passed": true
+}
