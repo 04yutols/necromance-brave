@@ -1,0 +1,142 @@
+{
+  "date": "2026-10-26",
+  "baselineCommit": "8f8d337",
+  "telemetryRulesetVersion": "1.0.0",
+  "manifestSchemaVersion": "2.7.0",
+  "masterDataDigest": "a5f391eb646f5e5b411bb8a2fe2ea6b0ddc9f4b4e81d09124ae8e42a3285306e",
+  "decisions": {
+    "rules": {
+      "version": "1.0.0",
+      "triggers": [
+        {
+          "id": "CLUTCH_HP10",
+          "rank1Threshold": 500,
+          "hook": "ON_ACTOR_TURN_START",
+          "label": "瀕死からの勝利"
+        },
+        {
+          "id": "PARRY_MASTER",
+          "rank1Threshold": 500,
+          "hook": "ON_PARRY_SUCCESS",
+          "label": "受け流し成功"
+        },
+        {
+          "id": "SWITCH_CHAIN",
+          "rank1Threshold": 500,
+          "hook": "ON_SWITCH_ENTRY",
+          "label": "スイッチ参加"
+        },
+        {
+          "id": "BREAK_CRUSHER",
+          "rank1Threshold": 500,
+          "hook": "ON_DAMAGE_CALC",
+          "label": "体幹崩壊"
+        },
+        {
+          "id": "SKILL_SEEKER",
+          "rank1Threshold": 2000,
+          "hook": "ON_SKILL_CAST",
+          "label": "剣技発動"
+        },
+        {
+          "id": "CRISIS_EDGE",
+          "rank1Threshold": 500,
+          "hook": "ON_DAMAGE_CALC",
+          "label": "大技への踏み込み"
+        },
+        {
+          "id": "FRONT_TANK",
+          "rank1Threshold": 1500,
+          "hook": "ON_DAMAGE_TAKEN",
+          "label": "前衛で単体被弾"
+        },
+        {
+          "id": "SOUL_RESONANCE",
+          "rank1Threshold": 500,
+          "hook": "ON_SOUL_BURST",
+          "label": "熟練魂の解放"
+        },
+        {
+          "id": "WEAK_HUNTER",
+          "rank1Threshold": 1000,
+          "hook": "ON_DAMAGE_CALC",
+          "label": "二重弱点攻撃"
+        },
+        {
+          "id": "FLAWLESS_WIN",
+          "rank1Threshold": 500,
+          "hook": "ON_COMBAT_START",
+          "label": "無傷の勝利"
+        }
+      ],
+      "rankCountMultipliers": [
+        1,
+        3,
+        10
+      ],
+      "rankEffectMultipliers": [
+        1,
+        1.5,
+        2
+      ],
+      "lateVictoryFloor": 70,
+      "lateVictoryParries": 3,
+      "lateVictoryTripleChains": 1,
+      "lateVictoryRequiredWins": 30,
+      "trialIntelColMultiplier": 8
+    },
+    "ownership": "Player participation only; no raw event notifications can increment counters",
+    "settlement": "Monotonic per-combat snapshot totals plus an atomic profile/cursor delta; finished combat receipts cannot pay twice",
+    "promotion": "One frozen dominant-stat variant per counter/rank slot; alternate variants, not retroactive respec; same counter/opcode uses highest rank only",
+    "legacy": "Retain existing counts and definitions; legacy combat snapshots start with zero new action receipts; no invented past actions",
+    "trial": "PREPARED/ACTIVE/FAILED/GRANTED contract, one-time eight-BaseCol ticket, isolated full-health copies, immutable build/authority definitions, saved HP/SP/RNG, attempt IDs and idempotent solo-win grant",
+    "implementationBoundary": "Solo-mirror runner, shrine UI, physical offhand and ultimate command are IMPL-04; remaining opcode execution is IMPL-03"
+  },
+  "verification": {
+    "commands": [
+      "npm run update:masters",
+      "npm run build",
+      "npm run bake:tier1",
+      "npm run verify",
+      "npm run audit:telemetry",
+      "npm run audit:strict -- --all-floors",
+      "npm run audit:balance:all",
+      "npm run audit:souls",
+      "npm run audit:progression",
+      "npm run audit:traps",
+      "npm run audit:economy",
+      "npm run audit:bosses",
+      "npm run audit:authority"
+    ],
+    "tests": {
+      "engine": 38,
+      "mcp": 10,
+      "runtime": 73,
+      "ui": 12,
+      "total": 133
+    },
+    "telemetryReplays": 1000,
+    "eventResendsPerReplay": 6,
+    "balanceBattles": 400000,
+    "balancePassed": true,
+    "balanceErrors": 0,
+    "assertions": [
+      "All ten counter eligibility and exclusion cases",
+      "Rank thresholds and permanent slot selection",
+      "Ally-only and partial chain exclusion",
+      "DOT and self-damage invalidate flawless victories",
+      "No regeneration after lethal poison",
+      "No combat-start re-emission on restore",
+      "Duplicate notifications and finished snapshots do not mint progression or loot",
+      "Paid map and frozen trial candidates, copied solo checkpoints, retry IDs and exactly-once grant",
+      "Real Chrome journal values persist without new ranks on reload"
+    ],
+    "passed": true
+  },
+  "remaining": [
+    "IMPL-03: all opcode and conditional effect execution",
+    "IMPL-04: solo mirror gameplay, authority effects, actual offhand and ultimate UI",
+    "VAL-03: hostile save editing, corruption recovery and multitab conflicts",
+    "VAL-04: complete event contract coverage"
+  ]
+}

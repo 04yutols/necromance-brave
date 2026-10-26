@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "trapRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
-  "masterDataDigest": "9971eac337517c70d066fa10be6c4d4cf936742e8704af91ea65bde676c7f5b8",
+  "masterDataDigest": "a5f391eb646f5e5b411bb8a2fe2ea6b0ddc9f4b4e81d09124ae8e42a3285306e",
   "acceptance": "ELITE_TERMINATION_AND_REPLAY",
   "bossWinBandsApplicable": false,
   "mimicEquipmentProfile": "BASELINE_NO_SOULS",

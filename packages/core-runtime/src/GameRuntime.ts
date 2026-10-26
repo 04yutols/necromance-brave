@@ -24,6 +24,7 @@ export class GameRuntime {
   constructor(public readonly save: GameSave, private readonly store?: GameSaveStore) {
     this.progression = new FloorProgressionAndReconManager(save, this.events);
     this.validateTrapQueue();
+    TelemetryRuntime.validateCursor(save);
     if (save.run.pendingCamp) this.validateCamp();
     if (save.run.activeCampMealBuff) Economy.meal(save.run.activeCampMealBuff);
     if (save.run.pendingTrapEffects && save.run.combatSnapshot) throw new Error('Pending traps must be consumed before combat is saved');
@@ -33,11 +34,10 @@ export class GameRuntime {
     }
     this.ecosystem = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(save.profile.currentActiveFloor, save.profile.masterSeed);
     this.rng = new SeededPRNG(save.run.randomState ?? SeededPRNG.computeDeterministicSeed(save.profile.masterSeed, save.profile.currentActiveFloor, 0));
-    for (const [event, trigger] of [['ON_PARRY_SUCCESS', 'PARRY_MASTER'], ['ON_SWITCH_ENTRY', 'SWITCH_CHAIN'], ['ON_SKILL_CAST', 'SKILL_SEEKER']] as const) this.events.on<{ actorId: string }>(event, payload => {
-      if (payload.actorId === 'PLAYER') TelemetryRuntime.record(this.save, trigger);
-      TelemetryRuntime.trigger(this.save, event, this.save.inventory.player);
+    for (const event of ['ON_PARRY_SUCCESS', 'ON_SWITCH_ENTRY', 'ON_SKILL_CAST'] as const) this.events.on<{ actorId: string; outgoingId?: string }>(event, payload => {
+      if (payload.actorId === this.save.inventory.player.id || event === 'ON_SWITCH_ENTRY' && payload.outgoingId === this.save.inventory.player.id) TelemetryRuntime.trigger(this.save, event, this.save.inventory.player);
     });
-    this.events.on<{ actorId: string }>('ON_ACTOR_TURN_START', payload => { if (payload.actorId === 'PLAYER') TelemetryRuntime.trigger(this.save, 'ON_ACTOR_TURN_START', this.save.inventory.player); });
+    this.events.on<{ actorId: string }>('ON_ACTOR_TURN_START', payload => { if (payload.actorId === this.save.inventory.player.id) TelemetryRuntime.trigger(this.save, 'ON_ACTOR_TURN_START', this.save.inventory.player); });
 
     if (save.run.combatSnapshot) {
       this.combat = CombatSession.restore(save.run.combatSnapshot, this.events);
@@ -161,7 +161,11 @@ export class GameRuntime {
     inv.player.proficiency = this.save.profile.proficiencyMap[inv.playerEquippedWeapon.weaponType] ?? 0;
     for (const ally of inv.allies) SoulEquipmentResolver.apply(ally.actor, ally.equippedWeapon, ally.souls);
   }
+  private syncTelemetry() {
+    if(this.combat){ this.save.run.combatSerial ??= (this.save.run.lastSettledCombatSerial ?? 0) + 1; TelemetryRuntime.syncCombat(this.save,this.combat); }
+  }
   public async persist(checkpoint?: 'ON_TOWN_ENTER' | 'ON_FLOOR_BOSS_VICTORY') {
+    this.syncTelemetry();
     this.save.run.combatSnapshot = this.combat?.snapshot();
     this.save.run.randomState = this.rng.getState();
     await this.store?.persist(this.save, checkpoint);
@@ -182,7 +186,7 @@ export class GameRuntime {
     for (const actor of this.party) { TrapConditionManager.clear(actor); actor.damageTaken = 0; actor.waitCount = 0; actor.activePostDelay = 0; actor.parryRemaining = 0; actor.provokeRemaining = 0; actor.guardRemaining = 0; actor.buffs = []; actor.resistance = {}; }
     this.refreshEquipment();
     this.save.run.combatSerial = Math.max(this.save.run.combatSerial ?? 0, this.save.run.lastSettledCombatSerial ?? 0) + 1;
-    this.combat = new CombatSession(this.party, definition, this.state.milestoneFlags, this.rng, this.events, rule);
+    this.combat = new CombatSession(this.party, definition, this.state.milestoneFlags, this.rng, this.events, rule, { rank5SoulCount: this.save.inventory.playerSoulInventory.filter(s=>s.rank===5).length });
     this.combat.formation.setStance(this.save.profile.currentTacticsStance);
     const pending = this.save.run.pendingTrapEffects;
     if (pending) {
@@ -234,16 +238,20 @@ export class GameRuntime {
       if (this.combat.pauseAtCounterWindow()) break;
       this.combat.step();
     }
+    this.syncTelemetry();
     if (this.combat?.finished || this.save.inventory.player.hp <= 0) this.finishCombat();
   }
   public switch() {
     if (!this.combat) return;
     const outgoing = this.combat.party.find(a => this.combat!.formation.isFront(a) && a.activePostDelay > 0);
     if (outgoing) this.combat.switch(outgoing);
+    this.syncTelemetry();
     if (this.combat.finished) this.finishCombat();
   }
   private finishCombat() {
+    this.syncTelemetry();
     const combat = this.combat!;
+    if ((this.save.run.combatSerial ?? 0) <= (this.save.run.lastSettledCombatSerial ?? 0)) { for (const actor of this.party) TrapConditionManager.clear(actor); this.save.run.formationSlots = [...combat.formation.slots]; this.combat = undefined; delete this.save.run.combatSnapshot; return; }
     const player = this.save.inventory.player;
     this.save.profile.proficiencyMap[player.weaponType] = player.proficiency;
     if (combat.rules?.state.escaped && player.hp > 0) {
@@ -260,9 +268,6 @@ export class GameRuntime {
         const soul = { ...structuredClone(enemy.soul), id: `${enemy.soul.id}_${this.rng.nextInt(0, 0xffffffff)}_${i}` };
         if (!i) this.save.inventory.playerSoulInventory.push(soul); else this.save.inventory.allies[i - 1].souls.push(soul);
       }
-      if (combat.breaks) TelemetryRuntime.record(this.save, 'BREAK_CRUSHER', combat.breaks);
-      if (player.damageTaken === 0) TelemetryRuntime.record(this.save, 'FLAWLESS_WIN');
-      if (player.hp / player.maxHp <= 0.1) TelemetryRuntime.record(this.save, 'CLUTCH_HP10');
       if (enemy.rank === 'SUB_BOSS') this.progression.clearMilestone(1);
       ExperienceProgressionManager.settleVictory(this.save, enemy);
       if (enemy.rank === 'FLOOR_BOSS') { delete this.save.run.activeCampMealBuff; for (const a of this.party) delete a.mealGrade; this.refreshEquipment(); this.progression.bossVictory(); this.message = '階層主を討伐。次層への門が開いた'; }

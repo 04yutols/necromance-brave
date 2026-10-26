@@ -1,0 +1,2 @@
+export function renderTelemetryTable(R){return ['| 戦績 | 条件ラベル | Rank1 / Rank2 / Rank3 | 発動hook |','| --- | --- | --- | --- |',...R.rules.triggers.map(t=>`| ${t.id} | ${t.label} | ${[1,2,3].map(r=>R.threshold(t.id,r)).join(' / ')} | ${t.hook} |`)].join('\n');}
+export function assertTelemetryTable(spec,R){const b='<!-- BEGIN CARDINAL TELEMETRY counters -->',e='<!-- END CARDINAL TELEMETRY counters -->';if(!spec.includes(`${b}\n${renderTelemetryTable(R)}\n${e}`)||spec.split(b).length!==2||spec.split(e).length!==2)throw new Error('Telemetry reference table drift');}

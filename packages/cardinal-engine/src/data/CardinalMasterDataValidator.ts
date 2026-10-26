@@ -1,3 +1,4 @@
+import { CardinalTelemetryRules } from '../skills/CardinalTelemetryRules.js';
 import { CardinalAuthorityRules } from '../skills/CardinalAuthorityRules.js';
 import { CardinalBossRules } from '../ecosystem/CardinalBossRules.js';
 import { CardinalEconomyRules } from '../economy/CardinalEconomyRules.js';
@@ -48,6 +49,7 @@ export function validateCardinalMasters(master = tier1) {
   try { CardinalEconomyRules.validate(); } catch (error) { drift.push({ floor: 0, field: 'economyRules', originalMaster: String(error), scaler: 'valid economy configuration' }); }
   try { CardinalBossRules.validate(); } catch (error) { drift.push({ floor: 0, field: 'bossRules', originalMaster: String(error), scaler: 'valid boss opcodes' }); }
   try { CardinalAuthorityRules.validate(); } catch (error) { drift.push({ floor: 0, field: 'authorityRules', originalMaster: String(error), scaler: 'valid authority rules' }); }
+  try { CardinalTelemetryRules.validate(); } catch (error) { drift.push({ floor: 0, field: 'telemetryRules', originalMaster: String(error), scaler: 'valid telemetry rules' }); }
   const soulRules = CardinalSoulRules.validate(master);
   for (const error of soulRules.errors) drift.push({ floor: 0, field: 'soulRules', originalMaster: error, scaler: 'valid complete soul rules' });
   return { passed: drift.length === 0, economyRulesetVersion: CardinalEconomyRules.version, scalingRulesetVersion: CardinalFloorScaler.version, trapRulesetVersion: CardinalTrapRules.version, soulRulesetVersion: CardinalSoulRules.version, progressionRulesetVersion: CardinalProgressionRules.version, soulRules, checkedFloors: seen.size, checkedFields, drift };

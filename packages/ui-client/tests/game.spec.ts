@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { createGameSave, GameRuntime, CombatSession, createActor } from '@necromance/core-runtime';
-import { CardinalMonsterAndSoulGenerator, CardinalDungeonDAGGenerator, CardinalProgressionRules, CardinalEconomyRules, SeededPRNG } from '@necromance/cardinal-engine';
+import { CardinalMonsterAndSoulGenerator, CardinalDungeonDAGGenerator, CardinalProgressionRules, CardinalEconomyRules, CardinalTelemetrySynthesizer, SeededPRNG } from '@necromance/cardinal-engine';
 
 async function finishCombat(page: Page) {
   for (let turn = 0; turn < 100; turn++) {
@@ -240,4 +240,11 @@ test('ordinary soul fusion charges Col and an unmounted duplicate through the so
   await page.locator('[data-action="limit"][data-value="target_browser"]').click(); await expect(page.getByText('RANK 2', { exact: true })).toBeVisible();
   const result = await readEconomySave(page); expect(result.inventory.playerSoulInventory.length).toBe(1); expect(result.inventory.playerWallet.col).toBe(10000 - CardinalEconomyRules.col(1, .5));
   await page.reload(); await page.getByRole('button', { name: 'ソウル', exact: true }).click(); await expect(page.getByText('RANK 2', { exact: true })).toBeVisible();
+});
+
+test('journal shows all ten counters and their next thresholds without creating ranks on reload',async({page})=>{
+ const save=createGameSave(823);save.profile.combatTelemetry.PARRY_MASTER=500;save.profile.synthesizedTier1Skills.push(CardinalTelemetrySynthesizer.synthesizeTier1('PARRY_MASTER','STR',1));
+ await installEconomySave(page,save);await page.getByRole('button',{name:'手帳',exact:true}).click();await expect(page.getByRole('heading',{name:'戦技の積み重ね'})).toBeVisible();
+ await expect(page.getByText('受け流し成功',{exact:true})).toBeVisible();await expect(page.getByText('500 / 1500',{exact:true})).toBeVisible();await expect(page.getByText('二重弱点攻撃',{exact:true})).toBeVisible();
+ await page.reload();const loaded=await readEconomySave(page);expect(loaded.profile.combatTelemetry.PARRY_MASTER).toBe(500);expect(loaded.profile.synthesizedTier1Skills.length).toBe(1);
 });

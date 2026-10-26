@@ -12,7 +12,7 @@
 
 従来の224という例数を固定上限として使わない。7主武器×9副装備（全7武器/盾/EMPTY）×4優位能力=252照会、装備互換だけなら51組、優位条件込みではDUAL32・TITAN24・AEGIS4・IAI14の計74構成を許可する。VIT/STRなどの代表例表記は主/次点であり、Gateの最優位条件を緩和しない。
 
-Gate1は75〜100層、Gate2はLv750以上・素の上位850/700、Gate3は主800・別2種400以上を共通条件とする。DUALは片手副600とAGI/DEX優位、TITANはSTR優位、AEGISはVIT優位かつFRONT_TANKが正の最上位戦績、IAIは主900とAGI/DEX優位を追加する。Gate4〜6の取得・戦績・試練境界はSPEC-08へ委ねる。能力同値はSTR>AGI>DEX>VIT。未知装備、負/非有限/非安全整数の素能力、欠けた熟練度は拒否する。低い値は数値を補完せずGate不合格とする。
+Gate1は75〜100層、Gate2はLv750以上・素の上位850/700、Gate3は主800・別2種400以上を共通条件とする。DUALは片手副600とAGI/DEX優位、TITANはSTR優位、AEGISはVIT優位かつFRONT_TANKが正の最上位戦績、IAIは主900とAGI/DEX優位を追加する。Gate4〜6の取得・戦績・試練境界は [SPEC-08](spec08_telemetry_and_trial_boundaries_spec.md) で確定済み。能力同値はSTR>AGI>DEX>VIT。未知装備、負/非有限/非安全整数の素能力、欠けた熟練度は拒否する。低い値は数値を補完せずGate不合格とする。
 
 <!-- BEGIN CARDINAL AUTHORITY hits -->
 | トポロジー | BaseHits | 下限 / 上限 |

@@ -27,3 +27,5 @@ export * from "./economy/CardinalEconomyRules.js";
 export * from './ecosystem/CardinalBossRules.js';
 
 export * from './skills/CardinalAuthorityRules.js';
+
+export * from './skills/CardinalTelemetryRules.js';

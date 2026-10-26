@@ -29,10 +29,12 @@ const bossSourceSha256 = digest(await readFile(new URL('packages/cardinal-engine
 const balanceSourceSha256 = digest(await readFile(new URL('packages/cardinal-engine/src/data/combat_balance_profiles.json', root)));
 const authoritySourceSha256 = digest(await readFile(new URL('packages/cardinal-engine/src/skills/CardinalAuthorityRules.ts', root)));
 const authoritySynthesisSourceSha256 = digest(await readFile(new URL('packages/cardinal-engine/src/skills/CardinalUniqueSkillSynthesizer.ts', root)));
+const telemetrySourceSha256 = digest(await readFile(new URL('packages/cardinal-engine/src/skills/CardinalTelemetryRules.ts', root)));
+const telemetrySynthesisSourceSha256 = digest(await readFile(new URL('packages/cardinal-engine/src/skills/CardinalTelemetrySynthesizer.ts', root)));
 const provenance = {
   source: 'docs/specs/', files,
-  scalerSourceSha256, soulRulesSourceSha256, progressionSourceSha256, trapSourceSha256, economySourceSha256, bossSourceSha256, balanceSourceSha256, authoritySourceSha256, authoritySynthesisSourceSha256,
-  masterDataDigest: digest(JSON.stringify({ files, scalerSourceSha256, soulRulesSourceSha256, progressionSourceSha256, trapSourceSha256, economySourceSha256, bossSourceSha256, balanceSourceSha256, authoritySourceSha256, authoritySynthesisSourceSha256 }))
+  scalerSourceSha256, soulRulesSourceSha256, progressionSourceSha256, trapSourceSha256, economySourceSha256, bossSourceSha256, balanceSourceSha256, authoritySourceSha256, authoritySynthesisSourceSha256, telemetrySourceSha256, telemetrySynthesisSourceSha256,
+  masterDataDigest: digest(JSON.stringify({ files, scalerSourceSha256, soulRulesSourceSha256, progressionSourceSha256, trapSourceSha256, economySourceSha256, bossSourceSha256, balanceSourceSha256, authoritySourceSha256, authoritySynthesisSourceSha256, telemetrySourceSha256, telemetrySynthesisSourceSha256 }))
 };
 const content = JSON.stringify(provenance, null, 2) + '\n';
 if (check) {

@@ -27,7 +27,6 @@ export class CTBTimelineEngine {
     if (delta < 0 || !Number.isFinite(delta)) throw new Error('Invalid CTB wait');
     this.elapse(delta, onElapsed);
     const actor = living.find(a => a.hp > 0 && a.waitCount === 0);
-    if (actor) this.events.emit('ON_ACTOR_TURN_START', { actorId: actor.id, count: this.count });
     return actor;
   }
   public elapse(delta: number, onElapsed: (counts: number) => void = () => {}): void {

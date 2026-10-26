@@ -1,7 +1,7 @@
 {
   "date": "2026-10-26",
   "bossRulesetVersion": "1.0.0",
-  "masterDataDigest": "4c98dbe4a08a050401ecd7b96ecfe0289fc16eb38a6f0f20cc63989c315378a3",
+  "masterDataDigest": "a5f391eb646f5e5b411bb8a2fe2ea6b0ddc9f4b4e81d09124ae8e42a3285306e",
   "trials": 1000,
   "restoredReplays": 1000,
   "errors": [],

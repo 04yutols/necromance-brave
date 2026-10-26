@@ -1,5 +1,7 @@
 # 『ネクロマンスブレイブ』マスターアーキテクチャ完全統合仕様書（v2.0・コーディングエージェント実装ブループリント完結版）
 
+戦績の加算/昇格/重複防止、試練候補と授与の保存境界は [SPEC-08追補](spec08_telemetry_and_trial_boundaries_spec.md) を優先する。
+
 権能係数・装備許可・秘奥義の総倍率保存は [SPEC-07追補](spec07_authority_coefficients_spec.md) を優先する。
 
 ボス効果の数値オペコード・同時発生の順序・予兆とパリィSP収支は [SPEC-06追補](spec06_boss_effects_and_resolution_spec.md) に従う。

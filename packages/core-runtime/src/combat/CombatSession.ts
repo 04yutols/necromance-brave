@@ -1,6 +1,6 @@
 import { BreakRecoveryManager, BREAK_RECOVERY_COUNTS } from './BreakRecoveryManager.js';
 import { EnvironmentalAuraResolver } from './EnvironmentalAuraResolver.js';
-import { MonsterDef, SeededPRNG, BehaviorNode, CombatRule, CardinalSkillMutationEngine, skills, SoulBurst, config, CardinalEconomyRules as Economy, CardinalBossRules } from '@necromance/cardinal-engine';
+import { MonsterDef, SeededPRNG, BehaviorNode, CombatRule, CardinalSkillMutationEngine, skills, SoulBurst, config, CardinalEconomyRules as Economy, CardinalBossRules, CardinalTelemetryRules as TelemetryRules } from '@necromance/cardinal-engine';
 import { SpecialCombatRuleManager, SpecialRuleState } from './SpecialCombatRuleManager.js';
 import { GlobalEventBus } from '../events/GlobalEventBus.js';
 import { CombatActor, RuntimeEnemy, createEnemy, deriveStats, AilmentType } from './types.js';
@@ -25,17 +25,38 @@ export class CombatSession {
   public oneShotRiskDetected = false;
   public switchCount = 0;
   public log: string[] = [];
+  public telemetry = { rulesetVersion: TelemetryRules.version, counts: {} as Record<string,number>, parries: 0, tripleChains: 0, chainParticipants: [] as string[] };
+  private credit(trigger: string, actor?: CombatActor) { if (this.telemetryContext.trial || actor && actor.role !== 'PLAYER') return; this.telemetry.counts[trigger] = (this.telemetry.counts[trigger] ?? 0) + 1; }
+  public validateTelemetry() {
+    if(this.telemetry.rulesetVersion!==TelemetryRules.version)throw new Error('Unsupported combat telemetry rules');
+    for(const [key,value] of Object.entries(this.telemetry.counts)){TelemetryRules.assertTrigger(key);if(!Number.isSafeInteger(value)||value<0)throw new Error('Invalid combat telemetry count');}
+    for(const value of [this.telemetry.parries,this.telemetry.tripleChains,this.telemetryContext.rank5SoulCount??0])if(!Number.isSafeInteger(value)||value<0)throw new Error('Invalid combat telemetry context');
+  }
+  public telemetryTotals() {
+    this.validateTelemetry();
+    const result = { ...this.telemetry.counts };
+    const player = this.party.find(a=>a.role==='PLAYER');
+    if (!this.telemetryContext.trial && this.finished && this.won && player) {
+      if (player.damageTaken === 0) result.FLAWLESS_WIN = 1;
+      if (player.hp / player.maxHp <= .1) result.CLUTCH_HP10 = 1;
+    }
+    return result;
+  }
   private rearTicks = 0;
   private auraTicks = 0;
   public rules?: SpecialCombatRuleManager;
   public targetId = "BODY";
   private previousTiers: Record<string, number> = {};
   public snapshot() {
-    return { bossRulesetVersion: CardinalBossRules.version as string | undefined, party: this.party, enemy: this.enemy, count: this.timeline.count, actions: this.actions, breaks: this.breaks, firstBreakTurn: this.firstBreakTurn, parries: this.parries, switchCount: this.switchCount, log: this.log, slots: this.formation.slots, stance: this.formation.stance, chain: this.formation.chain, chainRemaining: this.formation.chainRemaining, switchCooldown: this.formation.switchCooldown, rearTicks: this.rearTicks, auraTicks: this.auraTicks, randomState: this.rng.getState(), previousTiers: this.previousTiers, oneShotRiskDetected: this.oneShotRiskDetected, ruleState: this.rules?.state, targetId: this.targetId };
+    this.validateTelemetry();
+    return { telemetry: this.telemetry, telemetryContext: this.telemetryContext, bossRulesetVersion: CardinalBossRules.version as string | undefined, party: this.party, enemy: this.enemy, count: this.timeline.count, actions: this.actions, breaks: this.breaks, firstBreakTurn: this.firstBreakTurn, parries: this.parries, switchCount: this.switchCount, log: this.log, slots: this.formation.slots, stance: this.formation.stance, chain: this.formation.chain, chainRemaining: this.formation.chainRemaining, switchCooldown: this.formation.switchCooldown, rearTicks: this.rearTicks, auraTicks: this.auraTicks, randomState: this.rng.getState(), previousTiers: this.previousTiers, oneShotRiskDetected: this.oneShotRiskDetected, ruleState: this.rules?.state, targetId: this.targetId };
   }
   public static restore(snapshot: ReturnType<CombatSession['snapshot']>, events = new GlobalEventBus()): CombatSession {
     if (snapshot.bossRulesetVersion !== undefined && snapshot.bossRulesetVersion !== CardinalBossRules.version) throw new Error('Unsupported boss combat rules');
-    const session = new CombatSession(snapshot.party, snapshot.enemy.definition, 0, new SeededPRNG(snapshot.randomState), events);
+    if (snapshot.telemetry && snapshot.telemetry.rulesetVersion !== TelemetryRules.version) throw new Error('Unsupported combat telemetry rules');
+    const session = new CombatSession(snapshot.party, snapshot.enemy.definition, 0, new SeededPRNG(snapshot.randomState), events, undefined, snapshot.telemetryContext, true);
+    if (snapshot.telemetry) session.telemetry = structuredClone(snapshot.telemetry);
+    session.validateTelemetry();
     Object.assign(session.enemy, snapshot.enemy);
     session.enemy.breakRecoveryRemaining ??= 0;
     session.timeline.count = snapshot.count;
@@ -46,14 +67,14 @@ export class CombatSession {
     return session;
   }
   public nextActor(): CombatActor | undefined { return [...this.party, this.enemy].filter(a => a.hp > 0).sort((a, b) => a.waitCount - b.waitCount)[0]; }
-  constructor(public readonly party: CombatActor[], definition: MonsterDef, milestoneFlags: number, public readonly rng: SeededPRNG, public readonly events = new GlobalEventBus(), rule?: CombatRule) {
+  constructor(public readonly party: CombatActor[], definition: MonsterDef, milestoneFlags: number, public readonly rng: SeededPRNG, public readonly events = new GlobalEventBus(), rule?: CombatRule, public readonly telemetryContext: { rank5SoulCount?: number; trial?: boolean } = {}, restoring = false) {
     if (rule) { this.rules = new SpecialCombatRuleManager(rule, definition.floor); if (rule === 'RULE_A_SEAL_CORE') this.targetId = 'SEAL_CORE'; }
     this.enemy = createEnemy(BossBattleCompiler.compile(definition, milestoneFlags));
     this.formation = new PartyFormationManager(party, events);
     this.timeline = new CTBTimelineEngine([...party, this.enemy], events);
     this.status = new StatusAilmentManager(rng);
     if (this.enemy.definition.environmentalAura && definition.floor >= 91) { this.enemy.atk = Math.floor(this.enemy.atk * 1.25); this.enemy.def = Math.floor(this.enemy.def * 1.25); }
-    this.events.emit('ON_COMBAT_START', { floor: definition.floor, enemyId: definition.id });
+    if (!restoring) this.events.emit('ON_COMBAT_START', { floor: definition.floor, enemyId: definition.id });
   }
   public get finished(): boolean { return this.party.some(a => a.role === 'PLAYER' && a.hp <= 0) || !!this.rules?.outcome(this.enemy) || (!this.rules && this.enemy.hp <= 0) || !this.party.some(a => a.hp > 0); }
   public get won(): boolean { return (this.rules ? this.rules.outcome(this.enemy) === 'WON' : this.enemy.hp <= 0) && this.party.some(a => a.role === 'PLAYER' && a.hp > 0); }
@@ -78,6 +99,7 @@ export class CombatSession {
     this.interruptForPhase2();
     if (this.finished) return actor;
     if (actor.hp > 0) {
+      this.events.emit('ON_ACTOR_TURN_START', { actorId: actor.id, count: this.timeline.count });
       actor.hp = Math.min(actor.maxHp, actor.hp + Math.floor(actor.maxHp * (actor.soulEffects?.turnHpRegenBps ?? 0) / 10000 * StatusAilmentManager.healingMultiplier(actor)));
       actor.sp = Math.min(actor.maxSp, actor.sp + (actor.soulEffects?.turnSpRegen ?? 0) + (actor.mealGrade ? Economy.meal(actor.mealGrade).turnSpRegen : 0));
     }
@@ -130,7 +152,7 @@ export class CombatSession {
   }
 
   public execute(actor: CombatActor, action: AllyAction): void {
-    if (actor.hp <= 0) return;
+    if (actor.hp <= 0 || this.finished) return;
     const target = this.party.find(a => a.id === action.targetId) ?? actor;
     const stance = this.formation.stance;
     const aura = EnvironmentalAuraResolver.effects(this.enemy);
@@ -148,6 +170,7 @@ export class CombatSession {
     if (action.kind === 'PARRY' && this.formation.isFront(actor) && this.enemy.charging && this.timeline.beginParry(actor, this.enemy.waitCount)) { this.record(`${actor.name}が受け流しの構え`); return; }
     if (action.kind === 'SOUL' && actor.soulBurst && actor.sp >= 40) {
       actor.sp -= 40;
+      if ((this.telemetryContext.rank5SoulCount ?? 0) > 0) this.credit('SOUL_RESONANCE', actor);
       this.status.onAttack(actor);
       if (actor.hp > 0) this.hitEnemy(actor, actor.soulBurst.damageMult, actor.soulBurst.breakDamage ?? 40, 1, undefined, { burst: actor.soulBurst });
       this.schedule(actor, 15, 20);
@@ -169,7 +192,7 @@ export class CombatSession {
     if (actor.sp < cost) { kind = 'NORMAL'; [cost, base, post, mult, breakDamage] = defaults.NORMAL; }
     actor.sp -= cost;
     if (kind === 'NORMAL') actor.sp = Math.min(actor.maxSp, actor.sp + (actor.ailments.AIL_06_CURSE ? 7 : 15));
-    else this.events.emit('ON_SKILL_CAST', { actorId: actor.id, kind });
+    else { this.credit('SKILL_SEEKER', actor); this.events.emit('ON_SKILL_CAST', { actorId: actor.id, kind }); }
     this.status.onAttack(actor);
     const skillTier = kind === 'HEAVY' ? 3 : kind === 'MID' ? 2 : kind === 'LIGHT' ? 1 : 0;
     const combo = !!skillTier && this.previousTiers[actor.id] === skillTier - 1 && skillTier > 1;
@@ -186,6 +209,7 @@ export class CombatSession {
   }
   private hitEnemy(actor: CombatActor, mult: number, breakDamage: number, switchMult: number, mutation?: ReturnType<typeof CardinalSkillMutationEngine.mutateSkill>, options: { skill?: boolean; burst?: SoulBurst; triple?: boolean } = {}): void {
     const e = this.enemy, stance = this.formation.stance;
+    if (e.charging && e.waitCount <= 5) this.credit('CRISIS_EDGE', actor);
     const effects = actor.soulEffects ?? {};
     const bonus = ((options.skill ? effects.skillDamageBps ?? 0 : 0) + (switchMult > 1 ? effects.switchDamageBps ?? 0 : 0) + (options.triple ? effects.tripleSwitchDamageBps ?? 0 : 0) + (actor.element !== 'NONE' ? effects.elementDamageBps ?? 0 : 0) + (actor.element === 'FIRE' || actor.physicalAttr === 'STRIKE' ? effects.fireOrStrikeDamageBps ?? 0 : 0) + (e.ailments.AIL_01_POISON || e.ailments.AIL_03_BLEED ? effects.afflictedDamageBps ?? 0 : 0)) / 10000;
     const ignore = Math.min(config.soulRules.caps.defIgnoreBps / 10000, (actor.signature === 'TECTONIC_CRUSH' ? 0.3 : 0) + ((effects.defIgnoreBps ?? 0) + (options.burst?.defIgnoreBps ?? 0)) / 10000);
@@ -212,6 +236,7 @@ export class CombatSession {
     const availableHp = part?.hp ?? e.hp;
     if (!this.rules?.damageTarget(this.targetId, damage, e)) this.status.damage(e, damage);
     const dealt = Math.min(availableHp, damage);
+    if (dealt > 0 && e.definition.weakPhysical.includes(actor.physicalAttr) && actor.element === e.definition.weakElement) this.credit('WEAK_HUNTER', actor);
     const drain = Math.min(config.soulRules.caps.lifeStealBps, (effects.lifeStealBps ?? 0) + (options.burst?.lifeStealBps ?? 0));
     if (actor.hp > 0 && drain) actor.hp = Math.min(actor.maxHp, actor.hp + Math.floor(dealt * drain / 10000 * StatusAilmentManager.healingMultiplier(actor) * aura.healingMultiplier));
     if (effects.bleedChanceBps) this.status.tryInflictAilment(actor, e, 'AIL_03_BLEED', effects.bleedChanceBps / 10000);
@@ -224,7 +249,7 @@ export class CombatSession {
     actor.hate += damage * 0.1 * (stance === 'HATE_DIVERT' && (actor.role === 'PLAYER' || actor.role === 'DPS') ? 0.75 : 1);
     const weakCount = Number(e.definition.weakPhysical.includes(actor.physicalAttr)) + Number(actor.element === e.definition.weakElement);
     const breakAttr = weakCount === 2 ? 2 : weakCount === 1 ? 1.4 : e.definition.resistPhysical.includes(actor.physicalAttr) ? 0.5 : 1;
-    this.addBreak(breakDamage * (weak === 1.3 || element === 1.3 ? mutation?.weakBreakMultiplier ?? 1 : 1) * (actor.signature === 'TECTONIC_CRUSH' ? 1.25 : 1) * (this.targetId !== "BODY" && this.rules?.state.rule === "RULE_B_PART_BREAK" ? 1.5 : 1) * breakAttr * d.breakBonus * (1 + (effects.breakDamageBps ?? 0) / 10000) * (stance === 'FOCUS_ASSAULT' ? 1.15 : 1) + shatter.extraBreak);
+    this.addBreak(breakDamage * (weak === 1.3 || element === 1.3 ? mutation?.weakBreakMultiplier ?? 1 : 1) * (actor.signature === 'TECTONIC_CRUSH' ? 1.25 : 1) * (this.targetId !== "BODY" && this.rules?.state.rule === "RULE_B_PART_BREAK" ? 1.5 : 1) * breakAttr * d.breakBonus * (1 + (effects.breakDamageBps ?? 0) / 10000) * (stance === 'FOCUS_ASSAULT' ? 1.15 : 1) + shatter.extraBreak, false, actor);
     if (aura.reflect && e.breakRemaining <= 0) this.status.damage(actor, damage * aura.reflect);
     if (aura.burningRetaliation) this.status.tryInflictAilment(e, actor, 'AIL_02_BURN', 1, true);
     this.interruptForPhase2();
@@ -237,21 +262,29 @@ export class CombatSession {
     if (e.breakRemaining > 0) { e.breakRemaining = 0; e.breakGauge = 0; e.breakRecoveryRemaining = BREAK_RECOVERY_COUNTS; }
     this.record(e.definition.phase2Concept); this.events.emit('ON_BOSS_PHASE_2', { floor: e.definition.floor });
   }
-  public addBreak(amount: number, force = false): void {
+  public addBreak(amount: number, force = false, actor?: CombatActor): void {
     const e = this.enemy;
     if (BreakRecoveryManager.accumulate(e, amount * (e.ailments.AIL_03_BLEED ? 1.15 : 1), force)) {
+      if (actor) this.credit('BREAK_CRUSHER', actor);
       this.breaks++; if (!this.firstBreakTurn) this.firstBreakTurn = this.actions; this.record('敵が体幹BREAK');
     }
   }
 
   public switch(outgoing: CombatActor): boolean {
+    if (this.finished) return false;
     const incoming = this.formation.responder(outgoing, this.enemy);
     if (!incoming) return false;
     if (this.rng.nextFloat() < EnvironmentalAuraResolver.effects(this.enemy).switchFailure) return false;
+    const priorStage = this.formation.chain;
     const result = this.formation.switch(outgoing, incoming, this.enemy, this.rng);
     if (!result) return false;
+    if (!priorStage) this.telemetry.chainParticipants = [];
+    this.telemetry.chainParticipants = [...new Set([...this.telemetry.chainParticipants, outgoing.id, incoming.id])];
+    const player = this.party.find(a=>a.role==='PLAYER');
+    if (player && (player.id === outgoing.id || player.id === incoming.id)) this.credit('SWITCH_CHAIN', player);
+    if (result.forceBreak && player && this.telemetry.chainParticipants.includes(player.id)) this.telemetry.tripleChains++;
     this.hitEnemy(incoming, 1, 20 * result.breakMult, result.damageMult, undefined, { triple: result.forceBreak });
-    if (result.forceBreak) this.addBreak(0, true);
+    if (result.forceBreak) this.addBreak(0, true, incoming);
     if (this.formation.chain === 2) this.rules?.delayEscape(4);
     if (incoming.signature === 'GALE_CHAIN') { this.enemy.waitCount += 3; incoming.activePostDelay = Math.floor(incoming.activePostDelay * 0.75); }
     this.switchCount++; this.record(`${incoming.name}がスイッチ突進`); return true;
@@ -278,7 +311,7 @@ export class CombatSession {
     }
     for (const target of targets) {
       if (this.finished) break;
-      if (charging && this.formation.isFront(target) && this.timeline.resolveParry(target, e.id, aura.blizzard ? .5 : 1)) { this.parries++; target.proficiency = WeaponProficiencyManager.gain(e.definition.floor, target.weaponType, target.proficiency, 'PARRY_OR_SWITCH', this.events).proficiency; this.addBreak((target.signature === 'COUNTER_BREAKER' ? 80 : 45) + (target.soulEffects?.parryBreakFlat ?? 0)); if (target.signature === 'COUNTER_BREAKER') { target.sp = Math.min(target.maxSp, target.sp + 25); target.signatureCharge = true; } this.record(`${target.name}のジャストパリィ`); continue; }
+      if (charging && this.formation.isFront(target) && this.timeline.resolveParry(target, e.id, aura.blizzard ? .5 : 1)) { this.parries++; if (target.role === 'PLAYER') { this.telemetry.parries++; this.credit('PARRY_MASTER', target); this.credit('CRISIS_EDGE', target); } target.proficiency = WeaponProficiencyManager.gain(e.definition.floor, target.weaponType, target.proficiency, 'PARRY_OR_SWITCH', this.events).proficiency; this.addBreak((target.signature === 'COUNTER_BREAKER' ? 80 : 45) + (target.soulEffects?.parryBreakFlat ?? 0), false, target); if (target.signature === 'COUNTER_BREAKER') { target.sp = Math.min(target.maxSp, target.sp + 25); target.signatureCharge = true; } this.record(`${target.name}のジャストパリィ`); continue; }
       const evasion = target.activePostDelay || target.ailments.AIL_04_PARALYSIS || Traps.has(target, 'PARALYSIS') ? 0 : Math.max(0, Math.min(config.soulRules.caps.evadeBps / 10000, deriveStats(target.level, target.stats).evadeRate + (target.soulEffects?.evadeBps ?? 0) / 10000) - aura.evasionPenalty);
       if (this.rng.nextFloat() < evasion) continue;
       const stance = this.formation.stance;
@@ -286,8 +319,12 @@ export class CombatSession {
       const defense = BuffStackingResolver.effective(target, 'DEF') * (1 - (node.execution?.defIgnoreBps ?? 0) / 10000) * aura.defenseMultiplier * aura.statMultiplier * (stance === 'HATE_DIVERT' && target.role === 'TANK' ? 1.2 : 1);
       const damage = Math.max(1, Math.floor(e.atk * node.damageMult * 100 / (100 + defense) * (target.activePostDelay > 0 ? 1.25 * (target.castDamageTakenMultiplier ?? 1) * (1 - (target.soulEffects?.castReductionBps ?? 0) / 10000) : 1) * (this.formation.isFront(target) ? 1 : 0.75) * (target.guardRemaining > 0 ? 1 - Math.min(config.soulRules.caps.guardReductionBps / 10000, 0.45 + (target.soulEffects?.guardReductionBps ?? 0) / 10000) : 1) * (stance === 'DEFENSE_HEAL' ? 0.8 : stance === 'FOCUS_ASSAULT' ? 1.1 : 1)));
       if (damage >= target.maxHp) this.oneShotRiskDetected = true;
+      const priorHp = target.hp;
       const hits = node.execution?.hitCount ?? 1;
       for (let hit = 0; hit < hits && target.hp > 0; hit++) this.status.damage(target, Math.floor(damage / hits) + (hit === hits - 1 ? damage % hits : 0));
+      const actualDamage = priorHp - target.hp;
+      if (actualDamage > 0 && this.formation.isFront(target) && node.targetRule !== 'ALL' && node.targetRule !== 'FRONT') this.credit('FRONT_TANK', target);
+      if (actualDamage > 0) this.events.emit('ON_DAMAGE_TAKEN', { actorId: target.id, sourceId: e.id, damage: actualDamage, singleTarget: node.targetRule !== 'ALL' && node.targetRule !== 'FRONT', front: this.formation.isFront(target) });
       target.hate *= 0.85;
       if (node.execution && target.hp > 0) {
         for (const effect of node.execution.ailments) for (let i = 0; i < effect.stacks && target.hp > 0; i++) this.status.tryInflictAilment(e, target, effect.id as AilmentType, effect.chance, effect.chance === 1);

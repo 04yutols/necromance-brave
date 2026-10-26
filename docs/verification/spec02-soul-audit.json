@@ -3,7 +3,7 @@
   "progressionRulesetVersion": "1.0.0",
   "soulRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
-  "masterDataDigest": "9971eac337517c70d066fa10be6c4d4cf936742e8704af91ea65bde676c7f5b8",
+  "masterDataDigest": "a5f391eb646f5e5b411bb8a2fe2ea6b0ddc9f4b4e81d09124ae8e42a3285306e",
   "equipmentProfile": "THREE_SOULS_RANK_1_TO_5_COMMON_WEAPONS",
   "trials": 1000,
   "restoredReplays": 100,
@@ -36,22 +36,22 @@
     {
       "floor": 1,
       "trials": 10,
-      "wins": 10
+      "wins": 7
     },
     {
       "floor": 2,
       "trials": 10,
-      "wins": 7
+      "wins": 6
     },
     {
       "floor": 3,
       "trials": 10,
-      "wins": 9
+      "wins": 8
     },
     {
       "floor": 4,
       "trials": 10,
-      "wins": 9
+      "wins": 6
     },
     {
       "floor": 5,
@@ -61,12 +61,12 @@
     {
       "floor": 6,
       "trials": 10,
-      "wins": 9
+      "wins": 7
     },
     {
       "floor": 7,
       "trials": 10,
-      "wins": 9
+      "wins": 4
     },
     {
       "floor": 8,
@@ -76,12 +76,12 @@
     {
       "floor": 9,
       "trials": 10,
-      "wins": 8
+      "wins": 7
     },
     {
       "floor": 10,
       "trials": 10,
-      "wins": 6
+      "wins": 4
     },
     {
       "floor": 11,
@@ -91,7 +91,7 @@
     {
       "floor": 12,
       "trials": 10,
-      "wins": 6
+      "wins": 7
     },
     {
       "floor": 13,
@@ -236,7 +236,7 @@
     {
       "floor": 41,
       "trials": 10,
-      "wins": 6
+      "wins": 5
     },
     {
       "floor": 42,
@@ -256,7 +256,7 @@
     {
       "floor": 45,
       "trials": 10,
-      "wins": 3
+      "wins": 4
     },
     {
       "floor": 46,
@@ -266,7 +266,7 @@
     {
       "floor": 47,
       "trials": 10,
-      "wins": 5
+      "wins": 4
     },
     {
       "floor": 48,
@@ -276,7 +276,7 @@
     {
       "floor": 49,
       "trials": 10,
-      "wins": 5
+      "wins": 7
     },
     {
       "floor": 50,

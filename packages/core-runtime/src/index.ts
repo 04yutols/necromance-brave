@@ -26,3 +26,5 @@ export * from './combat/BreakRecoveryManager.js';
 export * from "./combat/ExperienceProgressionManager.js";
 
 export * from "./combat/TrapConditionManager.js";
+
+export * from './combat/AuthorityTrialManager.js';

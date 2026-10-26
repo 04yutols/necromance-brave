@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{readFile}from'node:fs/promises';
+import{CardinalTelemetrySynthesizer as T,CardinalTelemetryRules as R,TELEMETRY_TRIGGERS}from'../index.js';
+test('all ten counters cross exact rank thresholds and freeze one variant for each rank slot',()=>{
+ for(const trigger of TELEMETRY_TRIGGERS){let known:string[]=[];for(const rank of [1,2,3] as const){const threshold=R.threshold(trigger,rank),stats={STR:900,AGI:800,DEX:700,VIT:600};assert.equal(T.evaluate({[trigger]:threshold-1},stats,known).length,0);const a=T.evaluate({[trigger]:threshold},stats,known);assert.equal(a.length,1);assert.equal(a[0].rank,rank);known.push(a[0].skillUid);assert.equal(T.evaluate({[trigger]:threshold},{STR:0,AGI:0,DEX:0,VIT:1000},known).length,0);}assert.equal(known.length,3);}
+});
+test('legacy UID variants cannot inflate a rank slot and simultaneous thresholds use deterministic stat order',()=>{
+ const known=[T.synthesizeTier1('PARRY_MASTER','STR',1).skillUid];assert.equal(T.evaluate({PARRY_MASTER:500},{STR:0,AGI:0,DEX:0,VIT:1000},known).length,0);
+ const a=T.evaluate({PARRY_MASTER:5000},{STR:1,AGI:1,DEX:1,VIT:1},[]);assert.deepEqual(a.map(s=>s.skillUid.split('_').at(-2)),['STR','AGI','DEX']);assert.throws(()=>T.evaluate({PARRY_MASTER:-1},{STR:1,AGI:1,DEX:1,VIT:1},[]));assert.throws(()=>T.synthesizeTier1('bad' as any,'STR',1));R.validate();
+});
+test('telemetry generated thresholds cannot drift from executable rules',async()=>{const{assertTelemetryTable,renderTelemetryTable}=await import(new URL('../../../../scripts/lib/telemetry-tables.mjs',import.meta.url).href);const spec=await readFile(new URL('../../../../docs/specs/spec08_telemetry_and_trial_boundaries_spec.md',import.meta.url),'utf8');assert.doesNotThrow(()=>assertTelemetryTable(spec,R));assert.throws(()=>assertTelemetryTable(spec.replace(renderTelemetryTable(R),'stale'),R));assert.throws(()=>assertTelemetryTable(spec+'\n<!-- BEGIN CARDINAL TELEMETRY counters -->',R));});
