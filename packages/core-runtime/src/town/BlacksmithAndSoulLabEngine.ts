@@ -77,7 +77,7 @@ export class BlacksmithAndSoulLabEngine {
     const ore = recipe.oreType === 'HIGH_ORE' ? 'highOre' : 'midOre';
     if (!soul || wallet.col < recipe.col || wallet[ore] < recipe.oreCount) throw new Error('Insufficient imprint resources');
     if (ownedWeapons.some(w => w.sockets.includes(soul.id))) throw new Error('Extract the crafting soul first');
-    Assets.spend(wallet, { col: recipe.col, [ore]: recipe.oreCount }); souls.splice(souls.indexOf(soul), 1); weapon.imprintAffix = recipe.imprintAffix;
+    Assets.spend(wallet, { col: recipe.col, [ore]: recipe.oreCount }); souls.splice(souls.indexOf(soul), 1); weapon.imprintAffix = recipe.imprintAffix; weapon.imprintFloor = soul.floor;
   }
   public static expandSocket(weapon: WeaponItem, wallet: Wallet): void {
     if (!['RARE', 'EPIC'].includes(weapon.rarity) || weapon.sockets.length >= 3) throw new Error('Cannot expand sockets');

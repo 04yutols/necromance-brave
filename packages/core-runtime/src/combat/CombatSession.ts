@@ -1,3 +1,4 @@
+import { EquipmentEffectResolver as Equipment } from './EquipmentEffectResolver.js';
 import { BreakRecoveryManager, BREAK_RECOVERY_COUNTS } from './BreakRecoveryManager.js';
 import { EnvironmentalAuraResolver } from './EnvironmentalAuraResolver.js';
 import { MonsterDef, SeededPRNG, BehaviorNode, CombatRule, CardinalSkillMutationEngine, skills, SoulBurst, config, CardinalEconomyRules as Economy, CardinalBossRules, CardinalTelemetryRules as TelemetryRules } from '@necromance/cardinal-engine';
@@ -100,8 +101,8 @@ export class CombatSession {
     if (this.finished) return actor;
     if (actor.hp > 0) {
       this.events.emit('ON_ACTOR_TURN_START', { actorId: actor.id, count: this.timeline.count });
-      actor.hp = Math.min(actor.maxHp, actor.hp + Math.floor(actor.maxHp * (actor.soulEffects?.turnHpRegenBps ?? 0) / 10000 * StatusAilmentManager.healingMultiplier(actor)));
-      actor.sp = Math.min(actor.maxSp, actor.sp + (actor.soulEffects?.turnSpRegen ?? 0) + (actor.mealGrade ? Economy.meal(actor.mealGrade).turnSpRegen : 0));
+      actor.hp = Math.min(actor.maxHp, actor.hp + Math.floor(actor.maxHp * (Equipment.effects(actor).turnHpRegenBps ?? 0) / 10000 * StatusAilmentManager.healingMultiplier(actor)));
+      actor.sp = Math.min(actor.maxSp, actor.sp + (Equipment.effects(actor).turnSpRegen ?? 0) + (actor.mealGrade ? Economy.meal(actor.mealGrade).turnSpRegen : 0));
     }
     if (actor.hp <= 0) { this.formation.autoShift(); return actor; }
     if (actor.role === 'ENEMY') this.enemyTurn();
@@ -187,7 +188,7 @@ export class CombatSession {
       [cost, base, post, mult, breakDamage] = [mutated.spCost, mutated.baseDelay, mutated.postDelay, mutated.damageMult, mutated.baseBreak];
     } else if (kind !== 'NORMAL') { kind = 'NORMAL'; [cost, base, post, mult, breakDamage] = defaults.NORMAL; }
     const tier = Math.floor((this.enemy.definition.floor - 1) / 10) + 1;
-    cost = Math.ceil(cost * (1 - (actor.soulEffects?.skillSpReductionBps ?? 0) / 10000));
+    cost = Math.ceil(cost * (1 - (Equipment.effects(actor).skillSpReductionBps ?? 0) / 10000));
     if (aura.blizzard) cost = Math.ceil(cost * 1.5);
     if (actor.sp < cost) { kind = 'NORMAL'; [cost, base, post, mult, breakDamage] = defaults.NORMAL; }
     actor.sp -= cost;
@@ -210,7 +211,7 @@ export class CombatSession {
   private hitEnemy(actor: CombatActor, mult: number, breakDamage: number, switchMult: number, mutation?: ReturnType<typeof CardinalSkillMutationEngine.mutateSkill>, options: { skill?: boolean; burst?: SoulBurst; triple?: boolean } = {}): void {
     const e = this.enemy, stance = this.formation.stance;
     if (e.charging && e.waitCount <= 5) this.credit('CRISIS_EDGE', actor);
-    const effects = actor.soulEffects ?? {};
+    const effects = Equipment.effects(actor);
     const bonus = ((options.skill ? effects.skillDamageBps ?? 0 : 0) + (switchMult > 1 ? effects.switchDamageBps ?? 0 : 0) + (options.triple ? effects.tripleSwitchDamageBps ?? 0 : 0) + (actor.element !== 'NONE' ? effects.elementDamageBps ?? 0 : 0) + (actor.element === 'FIRE' || actor.physicalAttr === 'STRIKE' ? effects.fireOrStrikeDamageBps ?? 0 : 0) + (e.ailments.AIL_01_POISON || e.ailments.AIL_03_BLEED ? effects.afflictedDamageBps ?? 0 : 0)) / 10000;
     const ignore = Math.min(config.soulRules.caps.defIgnoreBps / 10000, (actor.signature === 'TECTONIC_CRUSH' ? 0.3 : 0) + ((effects.defIgnoreBps ?? 0) + (options.burst?.defIgnoreBps ?? 0)) / 10000);
     const d = deriveStats(actor.level, actor.stats);
@@ -224,7 +225,7 @@ export class CombatSession {
     const attr = weak === 1.3 && element === 1.3 ? 1.6 : weak === 1.3 || element === 1.3 ? 1.3 : weak;
     const crit = options.burst?.guaranteedCrit || actor.signature === 'GALE_CHAIN' && switchMult > 1 || this.rng.nextFloat() < Math.min(config.soulRules.caps.critRateBps / 10000, Math.max(0, d.critRate + ((effects.critRateBps ?? 0) + (actor.mealGrade ? Economy.meal(actor.mealGrade).critRateBps : 0)) / 10000 - aura.critPenalty)) + (mutation?.critBonusPct ?? 0) / 100 ? 1.5 + (effects.critDamageBps ?? 0) / 10000 : 1;
     const shatter = this.status.shatter(e, actor.physicalAttr, actor.element);
-    const damage = Math.max(1, Math.floor(BuffStackingResolver.effective(actor, 'ATK') * aura.statMultiplier * aura.incomingDamageMultiplier * (1 + bonus) * mult * 100 / (100 + BuffStackingResolver.effective(e, 'DEF') * (1 - ignore)) * attr * (1 + actor.proficiency / 1000 * 0.25) * crit * switchMult * (e.breakRemaining > 0 ? 2 : 1) * (1 + (shatter.damageMultiplier - 1) * (1 + (effects.shatterDamageBps ?? 0) / 10000)) * (actor.signatureCharge ? 1.3 : 1) * (actor.signature === 'TECTONIC_CRUSH' && (e.hp / e.maxHp <= 0.3 || e.breakRemaining > 0) ? 1.35 : 1) * (stance === 'FOCUS_ASSAULT' ? 1.1 : stance === 'DEFENSE_HEAL' ? 0.85 : 1) * (!this.formation.isFront(actor) && switchMult === 1 ? 0.85 : 1)));
+    const damage = Math.max(1, Math.floor(BuffStackingResolver.effective(actor, 'ATK') * aura.statMultiplier * aura.incomingDamageMultiplier * (1 + bonus) * (1 + (effects.damageBps ?? 0)/10000) * (actor.hp/actor.maxHp<=.3 ? 1+(effects.lowHpDamageBps??0)/10000 : 1) * mult * 100 / (100 + BuffStackingResolver.effective(e, 'DEF') * (1 - ignore)) * attr * (1 + actor.proficiency / 1000 * 0.25) * crit * switchMult * (e.breakRemaining > 0 ? 2 : 1) * (1 + (shatter.damageMultiplier - 1) * (1 + (effects.shatterDamageBps ?? 0) / 10000)) * (actor.signatureCharge ? 1.3 : 1) * (actor.signature === 'TECTONIC_CRUSH' && (e.hp / e.maxHp <= 0.3 || e.breakRemaining > 0) ? 1.35 : 1) * (stance === 'FOCUS_ASSAULT' ? 1.1 : stance === 'DEFENSE_HEAL' ? 0.85 : 1) * (!this.formation.isFront(actor) && switchMult === 1 ? 0.85 : 1)));
     if (mutation?.hpLeechPct) actor.hp = Math.min(actor.maxHp, actor.hp + Math.floor(actor.maxHp * mutation.hpLeechPct / 100 * StatusAilmentManager.healingMultiplier(actor)));
     if (mutation?.bonusAilment) this.status.tryInflictAilment(actor, e, mutation.bonusAilment as AilmentType, mutation.bonusAilmentChance * mutation.ailmentChanceMultiplier);
     if (actor.signatureCharge) {
@@ -311,13 +312,13 @@ export class CombatSession {
     }
     for (const target of targets) {
       if (this.finished) break;
-      if (charging && this.formation.isFront(target) && this.timeline.resolveParry(target, e.id, aura.blizzard ? .5 : 1)) { this.parries++; if (target.role === 'PLAYER') { this.telemetry.parries++; this.credit('PARRY_MASTER', target); this.credit('CRISIS_EDGE', target); } target.proficiency = WeaponProficiencyManager.gain(e.definition.floor, target.weaponType, target.proficiency, 'PARRY_OR_SWITCH', this.events).proficiency; this.addBreak((target.signature === 'COUNTER_BREAKER' ? 80 : 45) + (target.soulEffects?.parryBreakFlat ?? 0), false, target); if (target.signature === 'COUNTER_BREAKER') { target.sp = Math.min(target.maxSp, target.sp + 25); target.signatureCharge = true; } this.record(`${target.name}のジャストパリィ`); continue; }
-      const evasion = target.activePostDelay || target.ailments.AIL_04_PARALYSIS || Traps.has(target, 'PARALYSIS') ? 0 : Math.max(0, Math.min(config.soulRules.caps.evadeBps / 10000, deriveStats(target.level, target.stats).evadeRate + (target.soulEffects?.evadeBps ?? 0) / 10000) - aura.evasionPenalty);
+      if (charging && this.formation.isFront(target) && this.timeline.resolveParry(target, e.id, aura.blizzard ? .5 : 1)) { this.parries++; if (target.role === 'PLAYER') { this.telemetry.parries++; this.credit('PARRY_MASTER', target); this.credit('CRISIS_EDGE', target); } target.proficiency = WeaponProficiencyManager.gain(e.definition.floor, target.weaponType, target.proficiency, 'PARRY_OR_SWITCH', this.events).proficiency; this.addBreak((target.signature === 'COUNTER_BREAKER' ? 80 : 45) + (Equipment.effects(target).parryBreakFlat ?? 0), false, target); if (target.signature === 'COUNTER_BREAKER') { target.sp = Math.min(target.maxSp, target.sp + 25); target.signatureCharge = true; } this.record(`${target.name}のジャストパリィ`); continue; }
+      const evasion = target.activePostDelay || target.ailments.AIL_04_PARALYSIS || Traps.has(target, 'PARALYSIS') ? 0 : Math.max(0, Math.min(config.soulRules.caps.evadeBps / 10000, deriveStats(target.level, target.stats).evadeRate + (Equipment.effects(target).evadeBps ?? 0) / 10000) - aura.evasionPenalty);
       if (this.rng.nextFloat() < evasion) continue;
       const stance = this.formation.stance;
       if (this.finished || target.hp <= 0) break;
       const defense = BuffStackingResolver.effective(target, 'DEF') * (1 - (node.execution?.defIgnoreBps ?? 0) / 10000) * aura.defenseMultiplier * aura.statMultiplier * (stance === 'HATE_DIVERT' && target.role === 'TANK' ? 1.2 : 1);
-      const damage = Math.max(1, Math.floor(e.atk * node.damageMult * 100 / (100 + defense) * (target.activePostDelay > 0 ? 1.25 * (target.castDamageTakenMultiplier ?? 1) * (1 - (target.soulEffects?.castReductionBps ?? 0) / 10000) : 1) * (this.formation.isFront(target) ? 1 : 0.75) * (target.guardRemaining > 0 ? 1 - Math.min(config.soulRules.caps.guardReductionBps / 10000, 0.45 + (target.soulEffects?.guardReductionBps ?? 0) / 10000) : 1) * (stance === 'DEFENSE_HEAL' ? 0.8 : stance === 'FOCUS_ASSAULT' ? 1.1 : 1)));
+      const damage = Math.max(1, Math.floor(e.atk * node.damageMult * 100 / (100 + defense) * (target.activePostDelay > 0 ? 1.25 * (target.castDamageTakenMultiplier ?? 1) * (1 - (Equipment.effects(target).castReductionBps ?? 0) / 10000) : 1) * (this.formation.isFront(target) ? 1 : 0.75) * (target.guardRemaining > 0 ? 1 - Math.min(config.soulRules.caps.guardReductionBps / 10000, 0.45 + (Equipment.effects(target).guardReductionBps ?? 0) / 10000) : 1) * (stance === 'DEFENSE_HEAL' ? 0.8 : stance === 'FOCUS_ASSAULT' ? 1.1 : 1)));
       if (damage >= target.maxHp) this.oneShotRiskDetected = true;
       const priorHp = target.hp;
       const hits = node.execution?.hitCount ?? 1;

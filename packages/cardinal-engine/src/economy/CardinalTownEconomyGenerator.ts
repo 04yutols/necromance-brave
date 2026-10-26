@@ -5,7 +5,7 @@ import { CardinalMonsterAndSoulGenerator, FloorEcosystemBundle } from '../ecosys
 import { config } from '../data/masters.js';
 export interface WeaponItem {
   id: string; name: string; floor: number; weaponType: WeaponCategory; rarity: 'COMMON' | 'MAGIC' | 'RARE' | 'EPIC' | 'FLOOR_UNIQUE';
-  baseAtk: number; plusLevel: number; maxPlusLevel: number; atk: number; weightWT: number; price: number; affixes: string[]; sockets: (string | null)[]; imprintAffix?: string;
+  baseAtk: number; plusLevel: number; maxPlusLevel: number; atk: number; weightWT: number; price: number; affixes: string[]; sockets: (string | null)[]; imprintAffix?: string; imprintFloor?: number;
 }
 export function weaponAttack(weapon: Pick<WeaponItem, 'baseAtk' | 'rarity' | 'plusLevel'>): number {
   return CardinalFloorScaler.upgradeWeaponAtk(weapon.baseAtk, weapon.rarity, weapon.plusLevel);

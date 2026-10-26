@@ -1,5 +1,75 @@
 {
-  "schemaVersion": "2.7.0",
+  "schemaVersion": "2.8.0",
+  "equipmentRules": {
+    "version": "1.0.0",
+    "affixes": {
+      "ATK_UP": {
+        "weaponAtkBps": 1200
+      },
+      "CRIT_UP": {
+        "critRateBps": 500
+      },
+      "BREAK_UP": {
+        "breakDamageBps": 1000
+      },
+      "POST_DELAY_REDUCTION": {
+        "postDelayReductionBps": 1000
+      },
+      "DECISIVE": {
+        "lowHpDamageBps": 3500
+      },
+      "BETRAYER": {
+        "critDamageBps": 1000
+      }
+    },
+    "imprints": {
+      "GALE_IMPRINT": {
+        "postDelayReductionBps": [
+          800,
+          1800
+        ],
+        "critRateBps": [
+          400,
+          1000
+        ]
+      },
+      "SIEGE_IMPRINT": {
+        "breakDamageBps": [
+          1200,
+          2800
+        ],
+        "defIgnoreBps": [
+          1000,
+          2000
+        ]
+      },
+      "ABYSS_IMPRINT": {
+        "ailmentChanceBps": [
+          1500,
+          3500
+        ],
+        "lifeStealBps": [
+          300,
+          700
+        ]
+      },
+      "OVERLORD_IMPRINT": {
+        "damageBps": [
+          1000,
+          2200
+        ],
+        "switchDamageBps": [
+          1500,
+          3000
+        ]
+      }
+    },
+    "signatureIds": [
+      "COUNTER_BREAKER",
+      "GALE_CHAIN",
+      "TECTONIC_CRUSH"
+    ]
+  },
   "telemetryRulesetVersion": "1.0.0",
   "telemetryRules": {
     "version": "1.0.0",
@@ -502,7 +572,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "a5f391eb646f5e5b411bb8a2fe2ea6b0ddc9f4b4e81d09124ae8e42a3285306e",
+  "masterDataDigest": "bd3c3cdbda0db6af3207fa6d23c5e7eadba2476eb145b352b48e0817f81f5fac",
   "floor": 10,
   "masterSeed": 42,
   "ecosystem": {

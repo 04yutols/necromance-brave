@@ -5,7 +5,7 @@ export function readCardinalResource(uri: string): unknown {
   if (floor) return { ...getFloorContext(Number(floor[1])), trap: CardinalTrapRules.snapshot(Number(floor[1])) };
   switch (uri) {
     case RESOURCE_URIS[0]: return { ...CardinalFloorScaler.formulas, scalingRulesetVersion: CardinalFloorScaler.version, masterDataDigest: MASTER_PROVENANCE.masterDataDigest };
-    case RESOURCE_URIS[1]: return { skeletons: config.monsterAndSoulGenerator.speciesSkeletons, telemetryRules: config.telemetryRules, authorityRules: config.authorityRules, trapRules: config.trapRules, soulRules: config.soulRules, progressionRules: config.progressionRules, mutations: config.monsterAndSoulGenerator.eliteMutationPrefixes, nodes: NODE_TYPES, rules: COMBAT_RULES };
+    case RESOURCE_URIS[1]: return { skeletons: config.monsterAndSoulGenerator.speciesSkeletons, equipmentRules: config.equipmentRules, telemetryRules: config.telemetryRules, authorityRules: config.authorityRules, trapRules: config.trapRules, soulRules: config.soulRules, progressionRules: config.progressionRules, mutations: config.monsterAndSoulGenerator.eliteMutationPrefixes, nodes: NODE_TYPES, rules: COMBAT_RULES };
     case RESOURCE_URIS[2]: return { variables: TEXT_VARIABLES, forbiddenTerms: FORBIDDEN_TERMS, zeroEmoji: true, lorePhases: [0.03, 0.15, 0.4, 1] };
     case RESOURCE_URIS[3]: return skills;
     default: throw new Error(`Unknown resource URI: ${uri}`);

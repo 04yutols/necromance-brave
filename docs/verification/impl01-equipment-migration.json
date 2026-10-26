@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-26",
+  "baselineCommit": "199666c",
+  "masterDataDigest": "bd3c3cdbda0db6af3207fa6d23c5e7eadba2476eb145b352b48e0817f81f5fac",
+  "checks": {
+    "engineTests": 38,
+    "runtimeTests": 76,
+    "chromeTests": 12,
+    "equipmentBattles": 1000,
+    "replays": 100,
+    "passed": true
+  },
+  "decisions": [
+    "Canonical equipment affixes and four imprint families",
+    "Recipe-floor provenance is preserved on weapons",
+    "Equipment and soul effects are rebuilt from base values and combined only for execution",
+    "Old combat snapshots preserve their stored effective values"
+  ]
+}

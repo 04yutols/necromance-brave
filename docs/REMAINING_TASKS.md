@@ -127,8 +127,8 @@ P0は正式配布または全仕様完了の判定前に解決する事項、P1�
 
 ### IMPL-01: ソウル・刻印・装備補正の戦闘適用
 
-- [ ] 刻印・ランダムAffixの残効果を4バケット計算へ接続する。
-- **現状**: SPEC-02で全14骨格・固定ボス10種の魂パッシブ、Rank、解放技を主人公・仲間へ接続済み。残る対象は刻印・ランダムAffixで、魂補正の未実装として扱わない。
+- [x] 刻印・ランダムAffixの残効果を4バケット計算へ接続する。
+- **現状**: [IMPL-01追補](specs/impl01_equipment_effects_spec.md) に従い、刻印4系統・生成Affix・条件付きAffixを主人公/仲間の再計算と実戦へ接続済み。素材Tierを保存し、再開時の重複適用を防ぐ。
 - **完了条件**: 主人公と仲間の両方で、装備変更・街帰還・戦闘開始・再開後の数値を同じ計算器で再現する。
 - **対象**: [装備接続](../packages/core-runtime/src/GameRuntime.ts)、[4バケット](../packages/core-runtime/src/combat/BuffStackingResolver.ts)、[ソウルラボ](../packages/core-runtime/src/town/BlacksmithAndSoulLabEngine.ts)。
 

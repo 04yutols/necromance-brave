@@ -1,0 +1,5013 @@
+{
+  "date": "2026-10-26",
+  "equipmentRulesetVersion": "1.0.0",
+  "masterDataDigest": "bd3c3cdbda0db6af3207fa6d23c5e7eadba2476eb145b352b48e0817f81f5fac",
+  "trials": 1000,
+  "replays": 100,
+  "profile": "COMMON_WITH_FOUR_AFFIXES_AND_ALL_IMPRINTS",
+  "acceptance": "TERMINATION_AND_EXACT_REPLAY",
+  "errors": [],
+  "passed": true,
+  "rows": [
+    {
+      "floor": 1,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 1,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 1,
+      "trial": 2,
+      "won": false
+    },
+    {
+      "floor": 1,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 1,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 1,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 1,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 1,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 1,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 1,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 2,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 2,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 2,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 2,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 2,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 2,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 2,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 2,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 2,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 2,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 3,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 3,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 3,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 3,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 3,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 3,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 3,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 3,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 3,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 3,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 4,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 4,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 4,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 4,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 4,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 4,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 4,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 4,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 4,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 4,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 5,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 5,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 5,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 5,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 5,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 5,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 5,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 5,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 5,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 5,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 6,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 6,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 6,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 6,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 6,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 6,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 6,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 6,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 6,
+      "trial": 8,
+      "won": false
+    },
+    {
+      "floor": 6,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 7,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 7,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 7,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 7,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 7,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 7,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 7,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 7,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 7,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 7,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 8,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 8,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 8,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 8,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 8,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 8,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 8,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 8,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 8,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 8,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 9,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 9,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 9,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 9,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 9,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 9,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 9,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 9,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 9,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 9,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 10,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 10,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 10,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 10,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 10,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 10,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 10,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 10,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 10,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 10,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 11,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 11,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 11,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 11,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 11,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 11,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 11,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 11,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 11,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 11,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 12,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 12,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 12,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 12,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 12,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 12,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 12,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 12,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 12,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 12,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 13,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 13,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 13,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 13,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 13,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 13,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 13,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 13,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 13,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 13,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 14,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 14,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 14,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 14,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 14,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 14,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 14,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 14,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 14,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 14,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 15,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 15,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 15,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 15,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 15,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 15,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 15,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 15,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 15,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 15,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 16,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 16,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 16,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 16,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 16,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 16,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 16,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 16,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 16,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 16,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 17,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 17,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 17,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 17,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 17,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 17,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 17,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 17,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 17,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 17,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 18,
+      "trial": 0,
+      "won": false
+    },
+    {
+      "floor": 18,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 18,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 18,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 18,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 18,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 18,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 18,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 18,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 18,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 19,
+      "trial": 0,
+      "won": false
+    },
+    {
+      "floor": 19,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 19,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 19,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 19,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 19,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 19,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 19,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 19,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 19,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 20,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 20,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 20,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 20,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 20,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 20,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 20,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 20,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 20,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 20,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 21,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 21,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 21,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 21,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 21,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 21,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 21,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 21,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 21,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 21,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 22,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 22,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 22,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 22,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 22,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 22,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 22,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 22,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 22,
+      "trial": 8,
+      "won": false
+    },
+    {
+      "floor": 22,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 23,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 23,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 23,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 23,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 23,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 23,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 23,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 23,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 23,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 23,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 24,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 24,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 24,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 24,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 24,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 24,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 24,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 24,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 24,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 24,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 25,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 25,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 25,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 25,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 25,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 25,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 25,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 25,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 25,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 25,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 26,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 26,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 26,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 26,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 26,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 26,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 26,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 26,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 26,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 26,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 27,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 27,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 27,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 27,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 27,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 27,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 27,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 27,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 27,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 27,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 28,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 28,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 28,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 28,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 28,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 28,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 28,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 28,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 28,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 28,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 29,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 29,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 29,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 29,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 29,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 29,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 29,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 29,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 29,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 29,
+      "trial": 9,
+      "won": false
+    },
+    {
+      "floor": 30,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 30,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 30,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 30,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 30,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 30,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 30,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 30,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 30,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 30,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 31,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 31,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 31,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 31,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 31,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 31,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 31,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 31,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 31,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 31,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 32,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 32,
+      "trial": 1,
+      "won": false
+    },
+    {
+      "floor": 32,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 32,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 32,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 32,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 32,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 32,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 32,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 32,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 33,
+      "trial": 0,
+      "won": false
+    },
+    {
+      "floor": 33,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 33,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 33,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 33,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 33,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 33,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 33,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 33,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 33,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 34,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 34,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 34,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 34,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 34,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 34,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 34,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 34,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 34,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 34,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 35,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 35,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 35,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 35,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 35,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 35,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 35,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 35,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 35,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 35,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 36,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 36,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 36,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 36,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 36,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 36,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 36,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 36,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 36,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 36,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 37,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 37,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 37,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 37,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 37,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 37,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 37,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 37,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 37,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 37,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 38,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 38,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 38,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 38,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 38,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 38,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 38,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 38,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 38,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 38,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 39,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 39,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 39,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 39,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 39,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 39,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 39,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 39,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 39,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 39,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 40,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 40,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 40,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 40,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 40,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 40,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 40,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 40,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 40,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 40,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 41,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 41,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 41,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 41,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 41,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 41,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 41,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 41,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 41,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 41,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 42,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 42,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 42,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 42,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 42,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 42,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 42,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 42,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 42,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 42,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 43,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 43,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 43,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 43,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 43,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 43,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 43,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 43,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 43,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 43,
+      "trial": 9,
+      "won": false
+    },
+    {
+      "floor": 44,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 44,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 44,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 44,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 44,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 44,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 44,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 44,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 44,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 44,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 45,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 45,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 45,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 45,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 45,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 45,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 45,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 45,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 45,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 45,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 46,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 46,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 46,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 46,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 46,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 46,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 46,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 46,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 46,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 46,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 47,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 47,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 47,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 47,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 47,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 47,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 47,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 47,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 47,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 47,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 48,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 48,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 48,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 48,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 48,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 48,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 48,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 48,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 48,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 48,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 49,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 49,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 49,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 49,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 49,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 49,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 49,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 49,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 49,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 49,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 50,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 50,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 50,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 50,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 50,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 50,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 50,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 50,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 50,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 50,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 51,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 51,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 51,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 51,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 51,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 51,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 51,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 51,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 51,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 51,
+      "trial": 9,
+      "won": false
+    },
+    {
+      "floor": 52,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 52,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 52,
+      "trial": 2,
+      "won": false
+    },
+    {
+      "floor": 52,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 52,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 52,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 52,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 52,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 52,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 52,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 53,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 53,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 53,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 53,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 53,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 53,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 53,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 53,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 53,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 53,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 54,
+      "trial": 0,
+      "won": false
+    },
+    {
+      "floor": 54,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 54,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 54,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 54,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 54,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 54,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 54,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 54,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 54,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 55,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 55,
+      "trial": 1,
+      "won": false
+    },
+    {
+      "floor": 55,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 55,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 55,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 55,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 55,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 55,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 55,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 55,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 56,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 56,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 56,
+      "trial": 2,
+      "won": false
+    },
+    {
+      "floor": 56,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 56,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 56,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 56,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 56,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 56,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 56,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 57,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 57,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 57,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 57,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 57,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 57,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 57,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 57,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 57,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 57,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 58,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 58,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 58,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 58,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 58,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 58,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 58,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 58,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 58,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 58,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 59,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 59,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 59,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 59,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 59,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 59,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 59,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 59,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 59,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 59,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 60,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 60,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 60,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 60,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 60,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 60,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 60,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 60,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 60,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 60,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 61,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 61,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 61,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 61,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 61,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 61,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 61,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 61,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 61,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 61,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 62,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 62,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 62,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 62,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 62,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 62,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 62,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 62,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 62,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 62,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 63,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 63,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 63,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 63,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 63,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 63,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 63,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 63,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 63,
+      "trial": 8,
+      "won": false
+    },
+    {
+      "floor": 63,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 64,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 64,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 64,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 64,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 64,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 64,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 64,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 64,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 64,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 64,
+      "trial": 9,
+      "won": false
+    },
+    {
+      "floor": 65,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 65,
+      "trial": 1,
+      "won": false
+    },
+    {
+      "floor": 65,
+      "trial": 2,
+      "won": false
+    },
+    {
+      "floor": 65,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 65,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 65,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 65,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 65,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 65,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 65,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 66,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 66,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 66,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 66,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 66,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 66,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 66,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 66,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 66,
+      "trial": 8,
+      "won": false
+    },
+    {
+      "floor": 66,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 67,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 67,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 67,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 67,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 67,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 67,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 67,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 67,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 67,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 67,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 68,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 68,
+      "trial": 1,
+      "won": false
+    },
+    {
+      "floor": 68,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 68,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 68,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 68,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 68,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 68,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 68,
+      "trial": 8,
+      "won": false
+    },
+    {
+      "floor": 68,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 69,
+      "trial": 0,
+      "won": false
+    },
+    {
+      "floor": 69,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 69,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 69,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 69,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 69,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 69,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 69,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 69,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 69,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 70,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 70,
+      "trial": 1,
+      "won": false
+    },
+    {
+      "floor": 70,
+      "trial": 2,
+      "won": false
+    },
+    {
+      "floor": 70,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 70,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 70,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 70,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 70,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 70,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 70,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 71,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 71,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 71,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 71,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 71,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 71,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 71,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 71,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 71,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 71,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 72,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 72,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 72,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 72,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 72,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 72,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 72,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 72,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 72,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 72,
+      "trial": 9,
+      "won": false
+    },
+    {
+      "floor": 73,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 73,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 73,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 73,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 73,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 73,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 73,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 73,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 73,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 73,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 74,
+      "trial": 0,
+      "won": false
+    },
+    {
+      "floor": 74,
+      "trial": 1,
+      "won": false
+    },
+    {
+      "floor": 74,
+      "trial": 2,
+      "won": false
+    },
+    {
+      "floor": 74,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 74,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 74,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 74,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 74,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 74,
+      "trial": 8,
+      "won": false
+    },
+    {
+      "floor": 74,
+      "trial": 9,
+      "won": false
+    },
+    {
+      "floor": 75,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 75,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 75,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 75,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 75,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 75,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 75,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 75,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 75,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 75,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 76,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 76,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 76,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 76,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 76,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 76,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 76,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 76,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 76,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 76,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 77,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 77,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 77,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 77,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 77,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 77,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 77,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 77,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 77,
+      "trial": 8,
+      "won": false
+    },
+    {
+      "floor": 77,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 78,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 78,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 78,
+      "trial": 2,
+      "won": false
+    },
+    {
+      "floor": 78,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 78,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 78,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 78,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 78,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 78,
+      "trial": 8,
+      "won": false
+    },
+    {
+      "floor": 78,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 79,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 79,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 79,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 79,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 79,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 79,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 79,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 79,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 79,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 79,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 80,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 80,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 80,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 80,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 80,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 80,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 80,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 80,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 80,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 80,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 81,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 81,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 81,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 81,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 81,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 81,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 81,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 81,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 81,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 81,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 82,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 82,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 82,
+      "trial": 2,
+      "won": false
+    },
+    {
+      "floor": 82,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 82,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 82,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 82,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 82,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 82,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 82,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 83,
+      "trial": 0,
+      "won": false
+    },
+    {
+      "floor": 83,
+      "trial": 1,
+      "won": false
+    },
+    {
+      "floor": 83,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 83,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 83,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 83,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 83,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 83,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 83,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 83,
+      "trial": 9,
+      "won": false
+    },
+    {
+      "floor": 84,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 84,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 84,
+      "trial": 2,
+      "won": false
+    },
+    {
+      "floor": 84,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 84,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 84,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 84,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 84,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 84,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 84,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 85,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 85,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 85,
+      "trial": 2,
+      "won": false
+    },
+    {
+      "floor": 85,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 85,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 85,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 85,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 85,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 85,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 85,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 86,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 86,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 86,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 86,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 86,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 86,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 86,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 86,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 86,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 86,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 87,
+      "trial": 0,
+      "won": false
+    },
+    {
+      "floor": 87,
+      "trial": 1,
+      "won": false
+    },
+    {
+      "floor": 87,
+      "trial": 2,
+      "won": false
+    },
+    {
+      "floor": 87,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 87,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 87,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 87,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 87,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 87,
+      "trial": 8,
+      "won": false
+    },
+    {
+      "floor": 87,
+      "trial": 9,
+      "won": false
+    },
+    {
+      "floor": 88,
+      "trial": 0,
+      "won": false
+    },
+    {
+      "floor": 88,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 88,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 88,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 88,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 88,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 88,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 88,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 88,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 88,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 89,
+      "trial": 0,
+      "won": false
+    },
+    {
+      "floor": 89,
+      "trial": 1,
+      "won": false
+    },
+    {
+      "floor": 89,
+      "trial": 2,
+      "won": false
+    },
+    {
+      "floor": 89,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 89,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 89,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 89,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 89,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 89,
+      "trial": 8,
+      "won": false
+    },
+    {
+      "floor": 89,
+      "trial": 9,
+      "won": false
+    },
+    {
+      "floor": 90,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 90,
+      "trial": 1,
+      "won": false
+    },
+    {
+      "floor": 90,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 90,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 90,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 90,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 90,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 90,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 90,
+      "trial": 8,
+      "won": false
+    },
+    {
+      "floor": 90,
+      "trial": 9,
+      "won": false
+    },
+    {
+      "floor": 91,
+      "trial": 0,
+      "won": false
+    },
+    {
+      "floor": 91,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 91,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 91,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 91,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 91,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 91,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 91,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 91,
+      "trial": 8,
+      "won": false
+    },
+    {
+      "floor": 91,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 92,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 92,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 92,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 92,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 92,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 92,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 92,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 92,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 92,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 92,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 93,
+      "trial": 0,
+      "won": false
+    },
+    {
+      "floor": 93,
+      "trial": 1,
+      "won": false
+    },
+    {
+      "floor": 93,
+      "trial": 2,
+      "won": false
+    },
+    {
+      "floor": 93,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 93,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 93,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 93,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 93,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 93,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 93,
+      "trial": 9,
+      "won": false
+    },
+    {
+      "floor": 94,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 94,
+      "trial": 1,
+      "won": false
+    },
+    {
+      "floor": 94,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 94,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 94,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 94,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 94,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 94,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 94,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 94,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 95,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 95,
+      "trial": 1,
+      "won": false
+    },
+    {
+      "floor": 95,
+      "trial": 2,
+      "won": false
+    },
+    {
+      "floor": 95,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 95,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 95,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 95,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 95,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 95,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 95,
+      "trial": 9,
+      "won": false
+    },
+    {
+      "floor": 96,
+      "trial": 0,
+      "won": false
+    },
+    {
+      "floor": 96,
+      "trial": 1,
+      "won": false
+    },
+    {
+      "floor": 96,
+      "trial": 2,
+      "won": false
+    },
+    {
+      "floor": 96,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 96,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 96,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 96,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 96,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 96,
+      "trial": 8,
+      "won": false
+    },
+    {
+      "floor": 96,
+      "trial": 9,
+      "won": false
+    },
+    {
+      "floor": 97,
+      "trial": 0,
+      "won": false
+    },
+    {
+      "floor": 97,
+      "trial": 1,
+      "won": false
+    },
+    {
+      "floor": 97,
+      "trial": 2,
+      "won": false
+    },
+    {
+      "floor": 97,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 97,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 97,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 97,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 97,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 97,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 97,
+      "trial": 9,
+      "won": false
+    },
+    {
+      "floor": 98,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 98,
+      "trial": 1,
+      "won": false
+    },
+    {
+      "floor": 98,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 98,
+      "trial": 3,
+      "won": true
+    },
+    {
+      "floor": 98,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 98,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 98,
+      "trial": 6,
+      "won": true
+    },
+    {
+      "floor": 98,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 98,
+      "trial": 8,
+      "won": false
+    },
+    {
+      "floor": 98,
+      "trial": 9,
+      "won": true
+    },
+    {
+      "floor": 99,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 99,
+      "trial": 1,
+      "won": false
+    },
+    {
+      "floor": 99,
+      "trial": 2,
+      "won": true
+    },
+    {
+      "floor": 99,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 99,
+      "trial": 4,
+      "won": true
+    },
+    {
+      "floor": 99,
+      "trial": 5,
+      "won": false
+    },
+    {
+      "floor": 99,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 99,
+      "trial": 7,
+      "won": false
+    },
+    {
+      "floor": 99,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 99,
+      "trial": 9,
+      "won": false
+    },
+    {
+      "floor": 100,
+      "trial": 0,
+      "won": true
+    },
+    {
+      "floor": 100,
+      "trial": 1,
+      "won": true
+    },
+    {
+      "floor": 100,
+      "trial": 2,
+      "won": false
+    },
+    {
+      "floor": 100,
+      "trial": 3,
+      "won": false
+    },
+    {
+      "floor": 100,
+      "trial": 4,
+      "won": false
+    },
+    {
+      "floor": 100,
+      "trial": 5,
+      "won": true
+    },
+    {
+      "floor": 100,
+      "trial": 6,
+      "won": false
+    },
+    {
+      "floor": 100,
+      "trial": 7,
+      "won": true
+    },
+    {
+      "floor": 100,
+      "trial": 8,
+      "won": true
+    },
+    {
+      "floor": 100,
+      "trial": 9,
+      "won": false
+    }
+  ]
+}
