@@ -121,3 +121,7 @@ Rule A〜Eの実行・索敵・部位破壊素材・レア・鏡像・3連戦を
 ## 認証付きHTTP同期（IMPL-08）
 
 自前HTTPサーバー、永続outbox、版比較/重複排除、競合選択、街への復元と復元前バックアップを実装した。探索一時データと認証はゲームのクラウドcheckpointへ含めない。全体198テストと、最終runtime115/UI24/HTTP7テストが合格。外部ホストへの配備は行っていない。[同期契約](specs/impl08_authenticated_http_sync_spec.md)、[起動手順](SYNC_SERVER.md)、[検証記録](verification/impl08-http-sync-migration.json) を参照。
+
+## 現行構成の拡張監査（VAL-01、未完）
+
+12代表層・3生成シード・4作戦・装備更新遅れ/魂・能動操作の230,400戦を測定し、エラー0・再開72件一致を確認した。現行基準候補は72条件中69条件が旧勝率帯外で、第90層の別生成シードに単発即死もある。従来監査の合格だけで現行構成を合格とはしない。調整は未完。[契約](specs/val01_current_build_audit_spec.md)、[結果](verification/val01-current-build-matrix.json) を参照。

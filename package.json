@@ -37,7 +37,8 @@
     "audit:encounters:mcp": "node scripts/audit-special-encounters-mcp.mjs",
     "audit:paper-dolls": "node scripts/audit-paper-dolls.mjs",
     "sync:server": "node packages/sync-server/dist/cli.js serve",
-    "sync:account": "node packages/sync-server/dist/cli.js account"
+    "sync:account": "node packages/sync-server/dist/cli.js account",
+    "audit:builds": "node scripts/audit-current-builds.mjs"
   },
   "engines": {
     "node": ">=20.0.0"
