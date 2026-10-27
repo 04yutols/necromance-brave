@@ -63,10 +63,11 @@ export class CombatSession {
   private previousTiers: Record<string, number> = {};
   public snapshot() {
     this.validateTelemetry();
-    return { playerWeakBreaks:this.playerWeakBreaks,mirrorMode:this.mirrorMode,mirrorIntent:this.mirrorIntent,mirrorTargetId:this.mirrorTargetId,skillRulesetVersion: this.skillRulesetVersion as string|undefined, legacySkills: this.legacySkills, telemetry: this.telemetry, telemetryContext: this.telemetryContext, bossRulesetVersion: CardinalBossRules.version as string | undefined, party: this.party, enemy: this.enemy, count: this.timeline.count, actions: this.actions, breaks: this.breaks, firstBreakTurn: this.firstBreakTurn, parries: this.parries, switchCount: this.switchCount, log: this.log, slots: this.formation.slots, stance: this.formation.stance, chain: this.formation.chain, chainRemaining: this.formation.chainRemaining, switchCooldown: this.formation.switchCooldown, rearTicks: this.rearTicks, auraTicks: this.auraTicks, randomState: this.rng.getState(), previousTiers: this.previousTiers, oneShotRiskDetected: this.oneShotRiskDetected, ruleState: this.rules?.state, targetId: this.targetId };
+    return { ...(this.formation.counterSupport?{counterSupport:true}:{}),playerWeakBreaks:this.playerWeakBreaks,mirrorMode:this.mirrorMode,mirrorIntent:this.mirrorIntent,mirrorTargetId:this.mirrorTargetId,skillRulesetVersion: this.skillRulesetVersion as string|undefined, legacySkills: this.legacySkills, telemetry: this.telemetry, telemetryContext: this.telemetryContext, bossRulesetVersion: CardinalBossRules.version as string | undefined, party: this.party, enemy: this.enemy, count: this.timeline.count, actions: this.actions, breaks: this.breaks, firstBreakTurn: this.firstBreakTurn, parries: this.parries, switchCount: this.switchCount, log: this.log, slots: this.formation.slots, stance: this.formation.stance, chain: this.formation.chain, chainRemaining: this.formation.chainRemaining, switchCooldown: this.formation.switchCooldown, rearTicks: this.rearTicks, auraTicks: this.auraTicks, randomState: this.rng.getState(), previousTiers: this.previousTiers, oneShotRiskDetected: this.oneShotRiskDetected, ruleState: this.rules?.state, targetId: this.targetId };
   }
   public static restore(snapshot: ReturnType<CombatSession['snapshot']>, events = new GlobalEventBus()): CombatSession {
     snapshot = structuredClone(snapshot);
+    if(snapshot.counterSupport!==undefined&&typeof snapshot.counterSupport!=='boolean')throw new Error('Invalid counter support checkpoint');
     const opening=snapshot.enemy.openingBreakResistanceRemaining;if(opening!==undefined&&(!Number.isInteger(opening)||opening<0||opening>(snapshot.enemy.definition.reachableCombat?.openingBreakResistanceCounts??-1)))throw new Error('Invalid opening resistance checkpoint');
     for(const a of [...snapshot.party,snapshot.enemy]){T1.validate(a);Authority.validate(a);Mastery.validate(a);}
     if (snapshot.skillRulesetVersion !== undefined && !['1.0.0',SwordRules.version].includes(snapshot.skillRulesetVersion)) throw new Error('Unsupported sword skill rules');
@@ -84,6 +85,7 @@ export class CombatSession {
     session.timeline.count = snapshot.count;
     if (snapshot.ruleState) session.rules = new SpecialCombatRuleManager(snapshot.ruleState.rule, session.enemy.definition.floor, snapshot.ruleState);
     session.rules?.install(session.enemy);
+    session.formation.setCounterSupport(snapshot.counterSupport??false);
     session.targetId = snapshot.targetId;
     for (const key of ['actions', 'breaks', 'firstBreakTurn', 'parries', 'switchCount', 'log', 'rearTicks', 'auraTicks', 'previousTiers', 'oneShotRiskDetected'] as const) Object.assign(session, { [key]: snapshot[key] });
     Object.assign(session.formation, { slots: snapshot.slots, stance: snapshot.stance, chain: snapshot.chain, chainRemaining: snapshot.chainRemaining, switchCooldown: snapshot.switchCooldown });
@@ -99,7 +101,7 @@ export class CombatSession {
     this.timeline = new CTBTimelineEngine([...party, this.enemy], events);
     this.status = new StatusAilmentManager(rng);
     if (this.enemy.definition.environmentalAura && definition.floor >= 91) { this.enemy.atk = Math.floor(this.enemy.atk * 1.25); this.enemy.def = Math.floor(this.enemy.def * 1.25); }
-    for(const a of party)a.tier1Front=this.formation.isFront(a);
+    if(!restoring)for(const a of party)a.tier1Front=this.formation.isFront(a);
     if(!restoring)for(const a of party){a.authorityOpening=true;a.authorityParryRemaining=0;T1.trigger(a,'ON_COMBAT_START');}
     if (!restoring) this.events.emit('ON_COMBAT_START', { floor: definition.floor, enemyId: definition.id });
   }
@@ -117,7 +119,7 @@ export class CombatSession {
     return this.canPlayerParry;
   }
   private autonomousAction(actor:CombatActor):AllyAction{
-    const action=AllyCombatAIEngine.decideTurnAction(actor,this.party,this.enemy,this.formation.stance,this.legacySkills,this.skillRulesetVersion);if(action.kind!=='SKILL')return action;
+    const action=AllyCombatAIEngine.decideTurnAction(actor,this.party,this.enemy,this.formation.stance,this.legacySkills,this.skillRulesetVersion,this.formation.counterSupport);if(action.kind!=='SKILL')return action;
     const row=this.rules?.state.targets.find(t=>t.id===this.targetId)?.row??this.enemy.definition.row??'FRONT';
     try{this.skillTargets(SwordRules.get(actor.weaponType,action.skillId!,actor.proficiency,this.skillRulesetVersion),row);return{...action,targetRow:row};}catch{
       const candidates=SwordRules.forWeapon(actor.weaponType,this.skillRulesetVersion).filter(s=>s.unlockProf<=actor.proficiency&&this.skillCost(actor,s.skillId)<=actor.sp).filter(s=>{try{return this.skillTargets(s,row).length>0;}catch{return false;}}).sort((a,b)=>b.totalMultiplier/b.spCost-a.totalMultiplier/a.spCost);return candidates[0]?{kind:'SKILL',skillId:candidates[0].skillId,targetRow:row}:{kind:'NORMAL'};

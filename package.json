@@ -47,7 +47,8 @@
     "audit:campaign-quests": "node scripts/audit-campaign-quests.mjs",
     "calibrate:campaign": "node scripts/calibrate-campaign-combat.mjs",
     "calibrate:campaign:finalize": "node scripts/finalize-campaign-calibration.mjs",
-    "audit:campaign:combine": "node scripts/combine-campaign-audits.mjs"
+    "audit:campaign:combine": "node scripts/combine-campaign-audits.mjs",
+    "audit:natural-authority": "node scripts/audit-natural-authority.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

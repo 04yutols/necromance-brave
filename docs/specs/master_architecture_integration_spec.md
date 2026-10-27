@@ -2,6 +2,8 @@
 
 新規登録の長編依頼、標準初回攻略300〜400時間の設計予算、五層・二十五層の節目ボスの比較は [長編進行追補](long_campaign_quest_and_boss_spec.md) を優先する。通常基準の勝率帯と、同条件から下げる節目のポイント差を区別する。
 
+通常育成からの追加修練・極限戦技・単独試練の自然取得、四作戦に併用する反撃支援、手動剣技の硬直入力は [VAL-02追補](val02_natural_authority_reachability_spec.md) に従う。資格ゲートとScalerの熟練上限は緩和しない。
+
 戦績の加算/昇格/重複防止、試練候補と授与の保存境界は [SPEC-08追補](spec08_telemetry_and_trial_boundaries_spec.md) を優先する。
 
 権能係数・装備許可・秘奥義の総倍率保存は [SPEC-07追補](spec07_authority_coefficients_spec.md) を優先する。

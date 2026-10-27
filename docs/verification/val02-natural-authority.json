@@ -1,0 +1,212 @@
+{
+  "date": "2026-10-27T01:21:13.535Z",
+  "passed": true,
+  "profile": "THREE_REAL_POST_CAMPAIGN_ACCOUNTS_PUBLIC_ACTIONS_ONLY",
+  "totalBattles": 3179,
+  "totalQualified": 93,
+  "replays": 3,
+  "firstCapFloors": {
+    "400": 26,
+    "600": 51,
+    "800": 76,
+    "900": 88
+  },
+  "scope": "DUAL_AUTHORITY_AT_FLOOR_100_NOT_ALL_TOPOLOGIES_OR_EARLIEST_FLOOR",
+  "rows": [
+    {
+      "account": 123,
+      "path": "docs/verification/natural-authority-123.json",
+      "sha256": "aabd24f04f7756d005b74109f5f437f7b1b320f6891271fed47362dad3af4e73",
+      "runtimeSources": [
+        {
+          "sha256": "bc6a29b8c3e86a38904eb54712588aaf66cd246035ad1763fd58a48a7ae866d2",
+          "files": [
+            {
+              "path": "GameRuntime.ts",
+              "sha256": "eff4bbb2aaa0dec21ff1c901a6a15220323d7f69127556d562c7fb94964e2543"
+            },
+            {
+              "path": "combat/CombatSession.ts",
+              "sha256": "dc8ea596a225ecc1e5764c519c48245df1d771d47c2f78c38892668ee1c74bf5"
+            },
+            {
+              "path": "combat/PartyFormationManager.ts",
+              "sha256": "9c96a01ff2a6c829f7b52ec743799ed7cefa1a554315a8a2cf3568b400490811"
+            },
+            {
+              "path": "ai/AllyCombatAIEngine.ts",
+              "sha256": "10377400b2dd5a9d56e53a797071a05f432085a65780e9800eef1b35448f0b0b"
+            }
+          ]
+        }
+      ],
+      "battles": 672,
+      "routes": 54,
+      "qualified": 32,
+      "replays": 1,
+      "trialAttempts": [
+        {
+          "attempt": 1,
+          "status": "GRANTED",
+          "steps": 6,
+          "bodySha256": "9ef52878a2a23d8efa06bfd46751413031bf0de3eeec5eec458fba549ed68d87",
+          "bodyPreserved": true,
+          "exactReplay": true
+        }
+      ],
+      "proficiencies": {
+        "SWORD_1H": 999.9,
+        "RAPIER": 615.9,
+        "AXE_2H": 0,
+        "SCYTHE": 0,
+        "KATANA": 0,
+        "DAGGER": 421.25,
+        "MACE_2H": 999.9
+      },
+      "authorityUid": "T2_V1_TOPOLOGY_DUAL_SWORD_1H_RAPIER_AGI_SKILL_SEEKER_ICE_1959_1800_2002_1264",
+      "topology": "TOPOLOGY_DUAL",
+      "gates": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "account": 404,
+      "path": "docs/verification/natural-authority-404.json",
+      "sha256": "08cd77ea59e81524cf23fbaf7c649095017d5cd650b76c50e877961a099f7eea",
+      "runtimeSources": [
+        {
+          "sha256": "bc6a29b8c3e86a38904eb54712588aaf66cd246035ad1763fd58a48a7ae866d2",
+          "files": [
+            {
+              "path": "GameRuntime.ts",
+              "sha256": "eff4bbb2aaa0dec21ff1c901a6a15220323d7f69127556d562c7fb94964e2543"
+            },
+            {
+              "path": "combat/CombatSession.ts",
+              "sha256": "dc8ea596a225ecc1e5764c519c48245df1d771d47c2f78c38892668ee1c74bf5"
+            },
+            {
+              "path": "combat/PartyFormationManager.ts",
+              "sha256": "9c96a01ff2a6c829f7b52ec743799ed7cefa1a554315a8a2cf3568b400490811"
+            },
+            {
+              "path": "ai/AllyCombatAIEngine.ts",
+              "sha256": "10377400b2dd5a9d56e53a797071a05f432085a65780e9800eef1b35448f0b0b"
+            }
+          ]
+        }
+      ],
+      "battles": 1114,
+      "routes": 89,
+      "qualified": 30,
+      "replays": 1,
+      "trialAttempts": [
+        {
+          "attempt": 1,
+          "status": "GRANTED",
+          "steps": 6,
+          "bodySha256": "7d7704d1ca74f243f7cc19e5a7e83d91c063ddaa76694dd0eba2132d85a13e3a",
+          "bodyPreserved": true,
+          "exactReplay": true
+        }
+      ],
+      "proficiencies": {
+        "SWORD_1H": 999.9,
+        "RAPIER": 603.6,
+        "AXE_2H": 0,
+        "SCYTHE": 0,
+        "KATANA": 0,
+        "DAGGER": 423.5,
+        "MACE_2H": 999.9
+      },
+      "authorityUid": "T2_V1_TOPOLOGY_DUAL_SWORD_1H_RAPIER_AGI_SKILL_SEEKER_ICE_1955_1799_2003_1268",
+      "topology": "TOPOLOGY_DUAL",
+      "gates": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "account": 2026,
+      "path": "docs/verification/natural-authority-2026.json",
+      "sha256": "79cf18616ff25543e8b0532b4de96f6ee284a3724472657174fbffa143ed98bc",
+      "runtimeSources": [
+        {
+          "sha256": "bc6a29b8c3e86a38904eb54712588aaf66cd246035ad1763fd58a48a7ae866d2",
+          "files": [
+            {
+              "path": "GameRuntime.ts",
+              "sha256": "eff4bbb2aaa0dec21ff1c901a6a15220323d7f69127556d562c7fb94964e2543"
+            },
+            {
+              "path": "combat/CombatSession.ts",
+              "sha256": "dc8ea596a225ecc1e5764c519c48245df1d771d47c2f78c38892668ee1c74bf5"
+            },
+            {
+              "path": "combat/PartyFormationManager.ts",
+              "sha256": "9c96a01ff2a6c829f7b52ec743799ed7cefa1a554315a8a2cf3568b400490811"
+            },
+            {
+              "path": "ai/AllyCombatAIEngine.ts",
+              "sha256": "10377400b2dd5a9d56e53a797071a05f432085a65780e9800eef1b35448f0b0b"
+            }
+          ]
+        }
+      ],
+      "battles": 1393,
+      "routes": 107,
+      "qualified": 31,
+      "replays": 1,
+      "trialAttempts": [
+        {
+          "attempt": 1,
+          "status": "GRANTED",
+          "steps": 6,
+          "bodySha256": "5b8cc9799b79e93a5370ca47882a542a527bbdfc64449628a5b9d10b01ad7ea9",
+          "bodyPreserved": true,
+          "exactReplay": true
+        }
+      ],
+      "proficiencies": {
+        "SWORD_1H": 999.9,
+        "RAPIER": 601.7,
+        "AXE_2H": 0,
+        "SCYTHE": 0,
+        "KATANA": 0,
+        "DAGGER": 407.7,
+        "MACE_2H": 999.9
+      },
+      "authorityUid": "T2_V1_TOPOLOGY_DUAL_SWORD_1H_RAPIER_AGI_SKILL_SEEKER_ICE_1957_1804_2000_1264",
+      "topology": "TOPOLOGY_DUAL",
+      "gates": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "validation": {
+    "command": "npm run verify",
+    "passed": true,
+    "tests": 233,
+    "engine": 44,
+    "mcp": 14,
+    "runtime": 135,
+    "syncServer": 7,
+    "browser": 31,
+    "scripts": 2,
+    "baselineLegacyBattles": 400000
+  }
+}

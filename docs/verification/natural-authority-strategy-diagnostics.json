@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-27T01:13:03.310Z",
+  "account": 123,
+  "scope": "EXPLORATORY_RUNS_BEFORE_CLEAN_THREE_ACCOUNT_CONFIRMATION",
+  "sourceSha256": "aea28c4bc17fb2fe049d86dc0f797782e35aed91e2a7127a1dd4032db6e11ff1",
+  "groups": {
+    "ORDINARY_TACTICS": {
+      "battles": 490,
+      "maxPersonalParries": 1,
+      "personalThreeParryWins": 0,
+      "qualified": 0
+    },
+    "MACE_AND_PARTS": {
+      "battles": 220,
+      "maxPersonalParries": 1,
+      "personalThreeParryWins": 0,
+      "qualified": 0
+    },
+    "COUNTER_SUPPORT": {
+      "battles": 296,
+      "maxPersonalParries": 5,
+      "personalThreeParryWins": 147,
+      "qualified": 31
+    }
+  },
+  "priorFailures": [
+    {
+      "phase": "QUALIFY",
+      "reason": "Error: Natural late victories not yet reached"
+    },
+    {
+      "phase": "QUALIFY",
+      "reason": "Error: Natural late victories not yet reached"
+    },
+    {
+      "phase": "QUALIFY",
+      "reason": "Error: Natural late victories not yet reached"
+    },
+    {
+      "phase": "QUALIFY",
+      "reason": "Error: Natural late victories not yet reached"
+    }
+  ],
+  "remainingSourceTraceSha256": "c54e92220d3df3ddc5a48d843f0589dd717d8dcba7c6172baf14a4c6170c3f07",
+  "limitations": "Strategy probes on one progression snapshot; not proof that all other strategies are impossible"
+}

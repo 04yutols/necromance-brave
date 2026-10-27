@@ -30,6 +30,7 @@ export class GameRuntime {
   private rng: SeededPRNG;
   public message = '';
   constructor(public readonly save: GameSave, private readonly store?: GameSaveStore) {
+    if(save.profile.counterSupport!==undefined&&typeof save.profile.counterSupport!=='boolean')throw new Error('Invalid counter support order');
     this.progression = new FloorProgressionAndReconManager(save, this.events);
     CampaignQuestManager.validate(save);
     this.validateTrapQueue();
@@ -208,6 +209,7 @@ export class GameRuntime {
     this.combat = new CombatSession(this.party, definition, this.state.milestoneFlags, this.rng, this.events, rule, { campaign:!!this.save.profile.campaignRulesetVersion, rank5SoulCount: this.save.inventory.playerSoulInventory.filter(s=>s.rank===5).length });
     if(rule==='RULE_E_MIRROR_DUEL'){const copy=structuredClone(this.save.inventory.player);copy.id=`RED_MIRROR_${this.save.run.combatSerial}`;copy.name=SyllableNameGenerator.generateCharacterName(new SeededPRNG(SeededPRNG.computeDeterministicSeed(this.save.profile.masterSeed,this.floor,this.save.run.combatSerial!)),'DPS',this.party.map(a=>a.name));this.combat.enableMirror(copy);this.combat.enemy.definition.encounterKind='RED_MIRROR';}
     this.combat.formation.setStance(this.save.profile.currentTacticsStance);
+    this.combat.formation.setCounterSupport(this.save.profile.counterSupport??false);
     const pending = this.save.run.pendingTrapEffects;
     if (pending) {
       if (pending.rulesetVersion !== Traps.version) throw new Error('Unsupported pending trap rules');
@@ -245,15 +247,19 @@ export class GameRuntime {
     delete this.save.run.pendingNode;
   }
   public startBoss() { if (this.save.run.pendingCamp) throw new Error('Choose a camp meal first'); if (this.save.run.pendingChest) throw new Error('Resolve the chest first'); if (!this.atTown && this.save.run.activeSpotId !== SPOTS[5]) throw new Error('Boss route unavailable'); this.progression.beginBoss(); this.save.run.activeSpotId = SPOTS[5]; this.encounter(this.ecosystem.monsters[7]); }
+  public setCounterSupport(enabled:boolean){if(typeof enabled!=='boolean'||this.isAuthorityTrial)throw new Error('Counter support is a party order');if(enabled)this.save.profile.counterSupport=true;else delete this.save.profile.counterSupport;this.combat?.formation.setCounterSupport(enabled);}
   public changeStance(stance: TacticsStance) { if(this.isAuthorityTrial){this.combat!.formation.setStance(stance);return;}this.save.profile.currentTacticsStance = stance; this.combat?.formation.setStance(stance); }
   public advance(action?: AllyAction) {
     if (!this.combat) return;
+    const manualPlayerAction=!!action&&this.combat.nextActor()?.role==='PLAYER';
     if (action?.kind === 'PARRY' && this.combat.canPlayerParry) this.combat.execute(this.combat.party.find(p=>p.role==='PLAYER')!, action);
     else if (action && this.combat.nextActor()?.role === 'PLAYER') this.combat.step(action);
     else this.combat.step();
     let guard = 0;
     while (this.combat && !this.combat.finished && this.combat.party.some(p=>p.role==='PLAYER'&&p.hp>0) && this.combat.nextActor()?.role !== 'PLAYER') {
       if (++guard > 10000) throw new Error('No player turn reached');
+      const player=this.combat.party.find(p=>p.role==='PLAYER');
+      if(manualPlayerAction&&!this.isAuthorityTrial&&player&&player.activePostDelay>0&&this.combat.formation.isFront(player)&&this.combat.formation.switchCooldown===0&&this.combat.formation.responder(player,this.combat.enemy))break;
       if (this.combat.pauseAtCounterWindow()) break;
       this.combat.step();
     }

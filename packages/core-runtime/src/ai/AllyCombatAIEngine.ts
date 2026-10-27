@@ -4,8 +4,8 @@ import { CombatActor, RuntimeEnemy, TacticsStance } from '../combat/types.js';
 export type AllyAction = { kind: 'ULTIMATE' | 'SKILL' | 'SOUL' | 'NORMAL' | 'LIGHT' | 'MID' | 'HEAVY' | 'PARRY' | 'GUARD' | 'PROVOKE' | 'BUFF' | 'HEAL' | 'POTION' | 'CLEANSE'; targetId?: string; skillId?: string; targetRow?: 'FRONT'|'BACK' };
 const reserve = { DPS: [0, 20, 30, 35], TANK: [15, 30, 35, 25], HEAL: [25, 35, 50, 30], PLAYER: [0, 20, 30, 25], ENEMY: [0, 0, 0, 0] };
 export class AllyCombatAIEngine {
-  public static decideTurnAction(actor: CombatActor, party: CombatActor[], enemy: RuntimeEnemy, stance: TacticsStance, legacy=false,catalogVersion:string=CardinalSwordSkillRules.version): AllyAction {
-    const action=this.decideLegacy(actor,party,enemy,stance);
+  public static decideTurnAction(actor: CombatActor, party: CombatActor[], enemy: RuntimeEnemy, stance: TacticsStance, legacy=false,catalogVersion:string=CardinalSwordSkillRules.version,counterSupport=false): AllyAction {
+    const action=this.decideLegacy(actor,party,enemy,stance,counterSupport);
     if(!legacy&&actor.skillPolicy!=='LEGACY'&&['LIGHT','MID','HEAVY'].includes(action.kind)){
       const tier=action.kind==='HEAVY'?3:action.kind==='MID'?2:1;
       const context=swordSkillPlanContext(actor,enemy);
@@ -13,7 +13,7 @@ export class AllyCombatAIEngine {
       return skills[0]?{kind:'SKILL',skillId:skills[0].skill.skillId}: {kind:'NORMAL'};
     }return action;
   }
-  private static decideLegacy(actor: CombatActor, party: CombatActor[], enemy: RuntimeEnemy, stance: TacticsStance): AllyAction {
+  private static decideLegacy(actor: CombatActor, party: CombatActor[], enemy: RuntimeEnemy, stance: TacticsStance,counterSupport=false): AllyAction {
     const threshold = stance === 'FOCUS_ASSAULT' ? 0.35 : stance === 'DEFENSE_HEAL' ? 0.65 : 0.45;
     const targets = party.filter(a => a.hp > 0).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp);
     const critical = targets.find(a => a.role === 'PLAYER' && a.hp / a.maxHp < threshold) ?? targets.find(a => a.id === actor.id && a.hp / a.maxHp < (stance === 'FOCUS_ASSAULT' ? 0.3 : stance === 'DEFENSE_HEAL' ? 0.6 : 0.4));
@@ -23,6 +23,7 @@ export class AllyCombatAIEngine {
       if (actor.role === 'HEAL' && actor.sp >= 25) return { kind: 'HEAL', targetId: critical.id };
       if (actor.potions.hp > 0 && (critical.id === actor.id || actor.role === 'HEAL' || critical.role === 'PLAYER')) return { kind: 'POTION', targetId: critical.id };
     }
+    if(counterSupport&&actor.role!=='PLAYER'&&actor.role!=='ENEMY')return{kind:'GUARD'};
     if (enemy.charging && enemy.waitCount <= 5 && actor.role === 'PLAYER' && actor.sp >= 10) return { kind: 'PARRY' };
     if (actor.role === 'TANK') {
       if (enemy.charging && enemy.waitCount <= 5) return { kind: 'GUARD' };

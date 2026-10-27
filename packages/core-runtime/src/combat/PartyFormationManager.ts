@@ -8,6 +8,8 @@ export class PartyFormationManager {
   public chain = 0;
   public chainRemaining = 0;
   public stance: TacticsStance = 'HATE_DIVERT';
+  public counterSupport = false;
+  public setCounterSupport(enabled:boolean){if(typeof enabled!=='boolean')throw new Error('Invalid counter support order');this.counterSupport=enabled;}
   constructor(public readonly party: CombatActor[], private readonly events = new GlobalEventBus()) {
     this.slots = ['PLAYER', 'TANK', 'DPS', 'HEAL','ENEMY'].flatMap(role => party.filter(a=>a.role===role).map(a=>a.id));
   }
