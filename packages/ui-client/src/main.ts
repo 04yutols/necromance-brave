@@ -50,10 +50,10 @@ function showToast(text: string) {
 }
 function navigation() {
   const items = [['town', '主街'], ['map', '地図'], ['explore', '探索'], ['lab', 'ソウル'], ['journal', '手帳']] as const;
-  consoleZone.innerHTML = items.map(([id, label]) => `<button data-action="navigate" data-value="${id}" ${game ? '' : 'disabled'} class="${screen === id ? 'active' : ''}">${icon(id)}<span>${label}</span></button>`).join('');
+  consoleZone.innerHTML = items.map(([id, label]) => `<button data-action="navigate" data-value="${id}" ${game&&!['recovery','local-conflict'].includes(screen) ? '' : 'disabled'} class="${screen === id ? 'active' : ''}">${icon(id)}<span>${label}</span></button>`).join('');
 }
 function registration() {
-  return `${hero('ADVENTURER REGISTRATION')}<div class="content"><div class="eyebrow">NECROMANCE BRAVE / CHAPTER I</div><h1 class="title">冥府へ、名を刻め。</h1><p class="subtitle">黒鉄の街から、まだ見ぬ天蓋へ。<br>あなただけの武器と、三人の相棒と。</p><div class="divider"></div><label class="dim" for="player-name">冒険者名</label><input id="player-name" maxlength="12" value="${esc(suggestedName)}" aria-describedby="name-hint"/><p id="name-hint" class="dim">候補を選ぶか、4〜6文字で名前を入力してください。</p><div class="stack">${button('名前を再生成', 'reroll-player', '', false, 'subtle')}${button('この名前で登録する', 'register', '', false, 'primary')}</div><p class="prose error" role="status">${esc(message)}</p></div>`;
+  return `${hero('ADVENTURER REGISTRATION')}<div class="content"><div class="eyebrow">NECROMANCE BRAVE / CHAPTER I</div><h1 class="title">冥府へ、名を刻め。</h1><p class="subtitle">黒鉄の街から、まだ見ぬ天蓋へ。<br>あなただけの武器と、三人の相棒と。</p><div class="divider"></div><label class="dim" for="player-name">冒険者名</label><input id="player-name" maxlength="12" value="${esc(suggestedName)}" aria-describedby="name-hint"/><p id="name-hint" class="dim">候補を選ぶか、4〜6文字で名前を入力してください。</p><div class="stack">${button('名前を再生成', 'reroll-player', '', false, 'subtle')}${button('この名前で登録する', 'register', '', false, 'primary')}</div><p class="prose error" role="status">${esc(message)}</p>${localFileInput()}</div>`;
 }
 function scout() {
   return `${hero('THE TAVERN / PARTY FORMATION')}<div class="content"><div class="eyebrow">YOUR COMPANIONS</div><h1 class="title">道を拓く、四人。</h1><p class="subtitle">互いの得物と財布は、それぞれのもの。<br>指揮を交わし、肩を並べて進もう。</p>${draft!.inventory.allies.map((a, i) => `<div class="panel ally">${Art.paperDoll(a.equippedWeapon.weaponType, a.equippedWeapon.floor, a.actor.role)}<div><div class="role">${a.actor.role}</div><div class="ally-name">${esc(a.actor.name)}</div><p class="dim">${esc(a.equippedWeapon.name)}</p></div>${button('別の冒険者', 'reroll-ally', String(i))}</div>`).join('')}${button('この三人と出発する', 'confirm-party', '', false, 'full primary')}</div>`;
@@ -106,7 +106,7 @@ function townScreen() {
   if(townTab==='forge'&&save.profile.authority)body+=`<div class="panel"><h3>副装備</h3><p>${esc(save.inventory.playerOffHand?.name??'空手')}</p>${[...save.inventory.playerWeaponArsenal,...(save.inventory.playerShieldArsenal??[])].filter(i=>i.weaponType===save.profile.authority?.subEquipment).map(i=>button(`${i.name}を副装備`,'equip-offhand',i.id)).join('')}${save.profile.authority?.topology==='TOPOLOGY_IAI'?button('副装備なし','equip-offhand','EMPTY'):''}</div>`;
   if(townTab==='quests')body=questBoard();
   if(townTab==='skills')body=skillBook();
-  if(townTab==='cloud')body=cloudPanel();
+  if(townTab==='cloud')body=localPanel()+cloudPanel();
   if (townTab === 'shop') body = CardinalTownEconomyGenerator.generateTownMarketAndRecipes(g.floor, g.state.milestoneFlags, save.profile.masterSeed).stock.map(item => `<div class="panel weapon-row">${Art.weapon(item.weaponType, item.floor, 42)}<div><span class="dim">${esc(item.name)} +${item.plusLevel}</span><p class="dim">ATK ${item.atk} / ${item.price} Col</p></div>${button('購入', 'buy', item.id, wallet.col < item.price)}</div>`).join('');
   if(townTab==='shop')body+=`<div class="panel"><h3>控え武器の売却</h3><p class="dim">憑依中のソウルは、ソウルラボで外してから売却できます。</p>${save.inventory.playerWeaponArsenal.map(item=>button(`${item.name}+${item.plusLevel} / ${Economy.sale(item)} Colで売却`,'sell-weapon',item.id,item.sockets.some(Boolean))).join('')}</div>`;
   if(townTab==='shop')body+=CardinalTownEconomyGenerator.generateTownMarketAndRecipes(g.floor,g.state.milestoneFlags,save.profile.masterSeed).shields.map(i=>`<div class="panel"><h3>${esc(i.name)}</h3><p>DEF ${i.def} / ${i.price} Col</p>${button('盾を購入','buy-shield',i.id,wallet.col<i.price)}</div>`).join('');
@@ -148,11 +148,19 @@ function journal() { const g = game!; return `<div class="content"><div class="e
  const value = g.save.profile.combatTelemetry[t.id] ?? 0, next = [1,2,3].map(rank=>({rank,count:TelemetryRules.threshold(t.id,rank)})).find(r=>value<r.count);
  return `<div class="row"><span class="dim">${esc(t.label)}</span><span class="dim">${value} / ${next?.count ?? '全ランク達成'}</span></div>`;
 }).join('')}<p class="dim">極限戦技勝利 ${g.save.profile.flawlessLateWins ?? 0} / 30</p>${g.save.profile.authority ? `<p>${esc(g.save.profile.authority.displayName)}</p>` : ''}</div>${g.save.inventory.allies.map(a => `<div class="panel"><h3>${esc(a.actor.name)} / ${a.actor.role}</h3><p>${esc(a.equippedWeapon.name)} +${a.equippedWeapon.plusLevel}<br>個人資産 ${a.wallet.col} Col / 鉱石 ${a.wallet.lowOre}・${a.wallet.midOre}・${a.wallet.highOre}</p></div>`).join('')}<div class="divider"></div>${g.save.journal.slice(-30).reverse().map(line => `<p class="prose">${esc(line)}</p>`).join('') || '<p class="prose">これからの冒険を、ここへ記していく。</p>'}</div>`; }
+function localFileInput(){return '<label>保存ファイルを採用（現在の端末保存は保管）<input id="local-save-file" type="file" accept="application/json,.json" /></label>';}
+function localPanel(){return `<div class="panel"><h3>この端末の保存</h3><p class="dim">ファイルへ退避する内容に認証トークンは含みません。復元時は資産を合算せず、選んだ進行へ置き換えます。</p>${button('この画面の進行を退避','local-export','',!game)}${button('最新の端末保存を読み直す','local-reload')}${button('端末バックアップを確認','local-backups')}${store.localBackups.map(b=>button(`保存版${b.id}を復元`,'local-restore',String(b.id))).join('')}${localFileInput()}</div>`;}
+function localRecoveryScreen(){const r=store.recovery,conflict=screen==='local-conflict';return `<div class="content"><h1 class="title">${conflict?'別のタブで進行が更新されました':'端末保存を確認してください'}</h1><p role="alert">${esc(conflict?'この画面の進行を上書きせず保持しています。最新の端末保存を読み直すか、ファイルへ退避してください。':r?.reason??message)}</p>${button('最新の端末保存を読み直す','local-reload','',false,'full primary')}${button(conflict?'この画面の進行を退避':'保存原本を退避','local-export','',!game&&!store.hasOriginal,'full')}${!conflict&&game?button('この画面の未保存進行を退避','local-export-live'):''}${!conflict?r?.backups.map(b=>button(`保存版${b.id}を復元`,'local-restore',String(b.id),!r.canReplace)).join('')??'':''}${!conflict&&r?.canAdopt?button('原本を検証して採用','local-adopt','',!r.canReplace,'full'):''}${!conflict&&r?.canReplace?button('原本を保管して新規開始','local-new','',false,'full subtle'):''}${!conflict&&r?.canReplace?localFileInput():''}</div>`;}
+function downloadLocalSave(live=screen!=='recovery'){const text=store.exportCurrent(live?game?.save:undefined),url=URL.createObjectURL(new Blob([text],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download=`necromance-brave-save-${Date.now()}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+async function useLocalSave(saved:GameSave|undefined){game=saved?new GameRuntime(saved,store):undefined;if(game)connectNarrative(game);screen=game?.combat?'combat':game?.atTown?'town':game?'explore':'registration';townTab='hub';cloudStatus=await cloud.status().catch(()=>({connected:false,pending:false,hasBackup:false}));notice(store.loadNotes.join(' / '));}
 function render() {
+  if(store.storageIssue?.code==='CONFLICT')screen='local-conflict';
   stage.setAttribute('aria-busy', String(busy));
   document.querySelector('#hdr-floor')!.textContent = game ? `第${game.floor}層 / ${game.ecosystem.context.spots.town}` : 'NECROMANCE BRAVE';
   document.querySelector('#hdr-wallet')!.textContent = `${game?.save.inventory.playerWallet.col ?? 0} Col`;
+  if(['recovery','local-conflict'].includes(screen)){stage.innerHTML=localRecoveryScreen();navigation();if(message)showToast(message);return;}
   stage.innerHTML = screen === 'registration' ? registration() : screen === 'scout' ? scout() : game?.combat ? combatScreen() : screen === 'map' ? mapScreen() : screen === 'explore' ? exploration() : screen === 'lab' ? soulLab() : screen === 'journal' ? journal() : townScreen();
+  if(store.storageIssue&&store.storageIssue.code!=='CONFLICT')stage.insertAdjacentHTML('afterbegin',`<div class="panel error" role="alert">${esc(store.storageIssue.message)}${button('この画面の進行を退避','local-export')}</div>`);
   void Art.mountPaperDolls(stage).catch(() => showToast('キャラクター画像を描画できませんでした'));
   navigation();
   if (message && screen !== 'registration' && townTab !== 'broker') showToast(message);
@@ -172,6 +180,16 @@ function connectNarrative(g: GameRuntime) {
 }
 async function handle(action: string, value: string) {
   message = '';
+  if(action.startsWith('local-')){
+    if(action==='local-export'){downloadLocalSave();return;}if(action==='local-export-live'){downloadLocalSave(true);return;}
+    if(action==='local-reload'){try{await useLocalSave(await store.load());void cloud.flush();}catch(error){screen='recovery';throw error;}return;}
+    if(action==='local-new'){await store.archiveAndStartNew();game=undefined;screen='registration';return;}
+    if(action==='local-backups'){await store.listLocalBackups();return;}
+    if(screen!=='recovery'&&game&&(!game.atTown||game.combat))throw new Error('街へ帰還してから復元してください');
+    if(action==='local-restore')await useLocalSave(await store.restoreLocalBackup(Number(value)));
+    if(action==='local-adopt')await useLocalSave(await store.adoptOriginal());return;
+  }
+  if(['recovery','local-conflict'].includes(screen)||store.storageIssue?.code==='CONFLICT')throw new Error('最新の端末保存を読み直してください');
   if (action === 'reroll-player') { suggestedName = SyllableNameGenerator.generateCharacterName(nameRng); return; }
   if (action === 'register') { const name = document.querySelector<HTMLInputElement>('#player-name')!.value.trim(); if (name !== suggestedName && (name.length < 4 || name.length > 6)) throw new Error('名前は4〜6文字で入力してください'); draft = createGameSave(crypto.getRandomValues(new Uint32Array(1))[0], name, {campaign:true}); screen = 'scout'; return; }
   if (action === 'reroll-ally') { const a = draft!.inventory.allies[Number(value)]; a.actor.name = SyllableNameGenerator.generateCharacterName(nameRng, a.actor.role as 'DPS' | 'TANK' | 'HEAL', [draft!.profile.playerName, ...draft!.inventory.allies.map(x => x.actor.name)]); return; }
@@ -242,9 +260,10 @@ document.addEventListener('click', async event => {
   try { await handle(target.dataset.action!, target.dataset.value ?? ''); } catch (error) { notice(error instanceof Error ? error.message : String(error)); }
   finally { busy = false; render(); }
 });
+document.addEventListener('change',async event=>{const target=event.target as HTMLInputElement;if(target.id!=='local-save-file'||!target.files?.[0]||busy)return;busy=true;try{if(screen!=='recovery'&&game&&(!game.atTown||game.combat))throw new Error('街へ帰還してから読み込んでください');if(target.files[0].size>32*1024*1024)throw new Error('保存ファイルは32MB以内にしてください');await useLocalSave(await store.importLocalSave(await target.files[0].text()));notice('現在の端末保存を保管し、ファイルの進行を採用しました');}catch(error){notice(error instanceof Error?error.message:String(error));}finally{busy=false;render();}});
 document.addEventListener('change', async event => {const id=(event.target as Element).id;if(id==='skill-tier'){skillTierFilter=Number((event.target as HTMLSelectElement).value);render();}if(id==='skillbook-weapon'){bookWeapon=(event.target as HTMLSelectElement).value as typeof bookWeapon;render();}if(id==='smith-weapon'){smithWeaponId=(event.target as HTMLSelectElement).value;render();}if(id==='trial-sub'){trialSubId=(event.target as HTMLSelectElement).value;render();}if(id==='lab-weapon'){labWeaponId=(event.target as HTMLSelectElement).value;render();} if ((event.target as Element).id === 'target-row') targetRow=(event.target as HTMLSelectElement).value as 'FRONT'|'BACK'; if ((event.target as Element).id === 'stance-select') { game!.changeStance((event.target as HTMLSelectElement).value as TacticsStance); await game!.persist(); render(); } });
 cloud.onChange=()=>{void cloud.status().then(status=>{cloudStatus=status;if(screen==='town'&&townTab==='cloud'&&!busy&&!(document.activeElement instanceof HTMLInputElement))render();}).catch(()=>{});};
-window.addEventListener('online',()=>{void cloud.flush();});
-async function boot() { try { cloudStatus=await cloud.status();void cloud.flush();const saved = await store.load(); if (saved) { game = new GameRuntime(saved, store); connectNarrative(game); screen = game.combat ? 'combat' : game.atTown ? 'town' : 'explore'; } } catch { notice('保存データを読み込めませんでした'); } render(); }
+window.addEventListener('online',()=>{if(!['recovery','local-conflict'].includes(screen))void cloud.flush();});
+async function boot() {try{cloudStatus=await cloud.status();}catch{notice('同期設定を読み込めませんでした');}try{await useLocalSave(await store.load());}catch(error){screen='recovery';notice(error instanceof Error?error.message:'保存データを読み込めませんでした');}render();}
 void boot();
 if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('/sw.js');

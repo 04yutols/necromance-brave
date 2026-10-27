@@ -51,3 +51,5 @@ MCP は stdio とローカルホストの SSE（既定ポート3100）に対応�
 現行の戦闘は84剣技と技別熟練度を使用します。`npm run audit:reachable-growth` で通常育成の構成を採取し、`npm run audit:reachable-combat` で育成度に応じた重みつき難易度を監査できます。[実育成難易度規則](docs/specs/reachable_combat_balance_spec.md) に入力、区分、重み、再現手順と保存互換性を記載しています。
 
 戦闘中は「反撃支援を依頼」で仲間の攻撃・挑発を控えてもらい、回復と防御の支援を受けられます。手動剣技の硬直中はスイッチを選択できます。`npm run audit:natural-authority` は実際のクリア後セーブから追加修練と秘匿試練を監査します。[自然取得の契約](docs/specs/val02_natural_authority_reachability_spec.md) を参照してください。
+
+端末保存は三世代バックアップ・破損時の原本退避・ファイル入出力・複数タブ競合の停止に対応します。[保存と復旧](docs/specs/val03_local_save_recovery_spec.md) を参照してください。

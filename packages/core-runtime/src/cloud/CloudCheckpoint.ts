@@ -1,6 +1,6 @@
 import {CampaignQuestManager} from '../dungeon/CampaignQuestManager.js';
 import { SkillMasteryManager } from '../combat/SkillMasteryManager.js';
-import { CardinalFloorScaler, MASTER_PROVENANCE, CardinalSoulRules, CardinalEquipmentRules, WEAPON_ROTATION_TABLE, SPOTS, SyllableNameGenerator, type WeaponItem, type ShieldItem, type SoulItem } from '@necromance/cardinal-engine';
+import {config, CardinalFloorScaler, MASTER_PROVENANCE, CardinalSoulRules, CardinalEquipmentRules, WEAPON_ROTATION_TABLE, SPOTS, SyllableNameGenerator, type WeaponItem, type ShieldItem, type SoulItem } from '@necromance/cardinal-engine';
 import { createActor, STANCES, type CombatActor, type Role } from '../combat/types.js';
 import { AuthorityEquipmentResolver } from '../combat/AuthorityEquipmentResolver.js';
 import { SoulEquipmentResolver } from '../combat/SoulEquipmentResolver.js';
@@ -17,16 +17,16 @@ export interface CloudCheckpoint {
   journal: string[];
   combatSerialHighWater: number;
 }
-export function assertJsonData(value: unknown, depth = 0, budget = { nodes: 0 }): void {
-  if (++budget.nodes > 400000 || depth > 40) throw new Error('Cloud data limit exceeded');
+export function assertJsonData(value: unknown, depth = 0, budget = { nodes: 0 },limits={maxNodes:400000,maxDepth:40,maxStringLength:100000}): void {
+  if (++budget.nodes > limits.maxNodes || depth > limits.maxDepth) throw new Error('Cloud data limit exceeded');
   if (value === null || typeof value === 'boolean') return;
   if (typeof value === 'number' && Number.isFinite(value)) return;
-  if (typeof value === 'string' && value.length <= 100000) return;
-  if (Array.isArray(value)) { for (const item of value) assertJsonData(item,depth+1,budget); return; }
+  if (typeof value === 'string' && value.length <= limits.maxStringLength) return;
+  if (Array.isArray(value)) { for (const item of value) assertJsonData(item,depth+1,budget,limits); return; }
   if (typeof value !== 'object' || !value || Object.getPrototypeOf(value) !== Object.prototype) throw new Error('Invalid cloud JSON');
   for (const [key,item] of Object.entries(value)) {
     if (['__proto__','constructor','prototype'].includes(key)) throw new Error('Unsafe cloud key');
-    assertJsonData(item,depth+1,budget);
+    assertJsonData(item,depth+1,budget,limits);
   }
 }
 function integer(value: unknown, min=0, max=Number.MAX_SAFE_INTEGER): asserts value is number {
@@ -48,7 +48,7 @@ function souls(values:SoulItem[]){
 }
 function ingredients(value:GameSave['inventory']['playerIngredients']){if(value)for(const k of ['meat','herb','rabbit'] as const)integer(value[k]);}
 function actor(source: CombatActor, role: Role, weapon: WeaponItem): CombatActor {
-  if (!source || source.role!==role || typeof source.id!=='string' || !source.id || source.id.length>128 || typeof source.name!=='string' || !SyllableNameGenerator.isNameAllowed(source.name)) throw new Error('Invalid cloud actor');
+  if (!source || source.role!==role || typeof source.id!=='string' || !source.id || source.id.length>128 || typeof source.name!=='string' || !SyllableNameGenerator.isNameAllowed(source.name)&&source.name!==role) throw new Error('Invalid cloud actor');
   integer(source.level,1,1000);
   const stats=source.baseStats??source.stats;
   for (const k of ['STR','VIT','AGI','DEX'] as const) integer(stats?.[k],0,10000000);
@@ -72,7 +72,7 @@ function normalize(checkpoint: CloudCheckpoint): GameSave {
   if(p.authorityTrial)throw new Error('Trial checkpoints are local only');
   if(!Array.isArray(c.floors)||c.floors.length!==100||!Array.isArray(inv.allies)||inv.allies.length!==3||!Array.isArray(c.journal)||c.journal.some(v=>typeof v!=='string'))throw new Error('Invalid cloud collections');
   c.floors.forEach((f,i)=>{
-    integer(f.floorNumber,i+1,i+1);integer(f.milestoneFlags,0,1023);integer(f.bossRoomState,0,2);integer(f.uniquePityPoints);integer(f.purchasedIntelFlags,0,255);if(typeof f.isPityActive!=='boolean'||!Number.isFinite(f.cachedBaseUniqueRate)||f.cachedBaseUniqueRate<0||f.cachedBaseUniqueRate>1||f.resolvedNodes.some(v=>typeof v!=='string')||f.decodedMonolithIds?.some(v=>typeof v!=='string'))throw new Error('Invalid cloud floor flags');
+    integer(f.floorNumber,i+1,i+1);integer(f.milestoneFlags,0,1023);integer(f.bossRoomState,0,2);integer(f.uniquePityPoints);integer(f.purchasedIntelFlags,0,255);integer(f.cachedBaseUniqueRate,0,config.questAndTrialGenerator.standardMilestones.reduce((n,m)=>n+m.uniqueRateAddPphm,0));if(typeof f.isPityActive!=='boolean'||f.resolvedNodes.some(v=>typeof v!=='string')||f.decodedMonolithIds?.some(v=>typeof v!=='string'))throw new Error('Invalid cloud floor flags');
     if(!Array.isArray(f.spotExplorePct)||f.spotExplorePct.length!==6||[...f.spotExplorePct,f.exploreProgressPct,f.soldMapMilestonePct].some(v=>!Number.isFinite(v)||v<0||v>100)||typeof f.counters!=='object'||!f.counters||!Array.isArray(f.resolvedNodes))throw new Error('Invalid cloud progress');
     for(const n of Object.values(f.counters))integer(n);
   });

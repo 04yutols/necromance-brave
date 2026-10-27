@@ -23,6 +23,9 @@ test('invalid and unsafe cloud data cannot become a local save',()=>{
  }
  assert.throws(()=>restoreCloudCheckpoint(JSON.parse('{"__proto__":{"polluted":true}}')));assert.equal(({} as any).polluted,undefined);
 });
+test('milestone unique thresholds use canonical PPHM integers rather than probability fractions',()=>{
+ const save=createGameSave(81313);save.floors[0].cachedBaseUniqueRate=1000;save.floors[0].milestoneFlags=1;const projected=createCloudCheckpoint(save);assert.equal(restoreCloudCheckpoint(projected).floors[0].cachedBaseUniqueRate,1000);const bad=structuredClone(projected);bad.floors[0].cachedBaseUniqueRate=10001;assert.throws(()=>restoreCloudCheckpoint(bad));
+});
 test('offline sync and legacy callback failures preserve successful local writes and durable outboxes',async()=>{
  const adapter=new MemorySaveAdapter(),cloud=new CloudSyncController(adapter,async()=>{throw new Error('offline');}),store=new GameSaveStore(adapter);store.attachCloud(cloud);
  await cloud.configure('http://127.0.0.1:8787','a'.repeat(43));const save=createGameSave(80803);save.inventory.playerWallet.col=444;
@@ -34,9 +37,9 @@ test('town transactions create cloud checkpoints but exploration saves stay loca
  const adapter=new MemorySaveAdapter(),cloud=new CloudSyncController(adapter,async()=>{throw new Error('offline');}),store=new GameSaveStore(adapter);store.attachCloud(cloud);await cloud.configure('http://127.0.0.1:8787','b'.repeat(43));
  const g=new GameRuntime(createGameSave(80804),store);await g.persist();await cloud.flush();let first='';await adapter.cloudTransaction(s=>{first=s.pending!.operationId;return{state:s,value:undefined};});g.startSpot('SPOT_02_FIELD');await g.persist();await cloud.flush();await adapter.cloudTransaction(s=>{assert.equal(s.pending!.operationId,first);return{state:s,value:undefined};});
 });
-test('a failed projection preserves the local save, pauses older outbox uploads and reports the error',async()=>{
+test('invalid local assets preserve the last valid save and cannot replace its durable outbox',async()=>{
  const adapter=new MemorySaveAdapter(),cloud=new CloudSyncController(adapter,async()=>{throw new Error('offline');}),store=new GameSaveStore(adapter);store.attachCloud(cloud);await cloud.configure('http://127.0.0.1:8787','d'.repeat(43));
- const valid=createGameSave(80805);await store.persist(valid,'ON_TOWN_ENTER');await cloud.flush();const invalid=structuredClone(valid);invalid.inventory.playerWallet.col=-1;await store.persist(invalid,'ON_TOWN_ENTER');await cloud.flush();assert.equal((await store.load())!.inventory.playerWallet.col,-1);assert.equal((await cloud.status()).lastError,'CHECKPOINT_INVALID');assert.equal((await cloud.status()).pending,true);
+ const valid=createGameSave(80805);await store.persist(valid,'ON_TOWN_ENTER');await cloud.flush();const invalid=structuredClone(valid);invalid.inventory.playerWallet.col=-1;await assert.rejects(store.persist(invalid,'ON_TOWN_ENTER'));assert.equal((await store.load())!.inventory.playerWallet.col,0);assert.equal((await cloud.status()).pending,true);
 });
 test('a transport timeout does not prevent local persistence and leaves a retryable checkpoint',async()=>{
  const adapter=new MemorySaveAdapter(),cloud=new CloudSyncController(adapter,async(_url,options)=>new Promise((_resolve,reject)=>options.signal.addEventListener('abort',()=>reject(new Error('timeout')),{once:true})),10),store=new GameSaveStore(adapter);store.attachCloud(cloud);await cloud.configure('http://127.0.0.1:8787','e'.repeat(43));

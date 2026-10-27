@@ -1,5 +1,6 @@
+import{decodeLocalSave}from './LocalSaveCodec.js';
+import{LocalSaveError,type SaveAdapter,type LocalSaveInspection,type LocalSaveBackup}from './LocalSaveStorage.js';
 import { SkillMasteryManager } from '../combat/SkillMasteryManager.js';
-import type { CloudState, CloudTransaction } from '../cloud/CloudSyncController.js';
 import type { CloudSyncController } from '../cloud/CloudSyncController.js';
 import type { OffHandItem, ShieldItem } from '@necromance/cardinal-engine';
 import type { AuthorityTrialState } from '../combat/AuthorityTrialManager.js';
@@ -47,55 +48,51 @@ export function createGameSave(accountId: number, inputName?: string, options:{c
     floors: Array.from({ length: 100 }, (_, i) => ({ floorNumber: i + 1, spotExplorePct: [100, 0, 0, 0, 0, 0], exploreProgressPct: 0, soldMapMilestonePct: 0, milestoneFlags: 0, cachedBaseUniqueRate: 0, isPityActive: false, uniquePityPoints: 0, bossRoomState: 0, purchasedIntelFlags: 0, counters: {}, resolvedNodes: [] })),
     run: { activeSpotId: SPOTS[0], currentDepth: 1, formationSlots: ['PLAYER', 'TANK', 'DPS', 'HEAL'], isAntiCrystalLocked: false, antiCrystalWaves: 0, unappraisedLoot: [], collectedOres: { lowOre: 0, midOre: 0, highOre: 0 }, collectedCol: 0, safeLootCount: 0 }, journal: [] };
 }
-export interface SaveAdapter { read(): Promise<GameSave | undefined>; write(save: GameSave): Promise<void>; cloudTransaction?:CloudTransaction }
-export class MemorySaveAdapter implements SaveAdapter {
-  private data?: GameSave;
-  private cloudState:CloudState={};
-  public cloudTransaction:CloudTransaction=async update=>{
-    const result=update(structuredClone(this.cloudState),this.data?structuredClone(this.data):undefined);
-    this.cloudState=structuredClone(result.state);if(result.save)this.data=structuredClone(result.save);return structuredClone(result.value);
-  };
-  async read() { return this.data ? structuredClone(this.data) : undefined; }
-  async write(save: GameSave) { this.data = structuredClone(save); }
-}
-// Injected browser IDB factory keeps this package DOM-independent and Node-compatible.
-export class IndexedDbSaveAdapter implements SaveAdapter {
-  constructor(private readonly factory: any, private readonly name = 'necromance-brave') {}
-  private async database(): Promise<any> {
-    return new Promise((resolve, reject) => { const request = this.factory.open(this.name, 1); request.onupgradeneeded = () => request.result.createObjectStore('save'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
-  }
-  public cloudTransaction:CloudTransaction=async update=>{
-    const db=await this.database();
-    try{return await new Promise((resolve,reject)=>{
-      const transaction=db.transaction('save','readwrite'),store=transaction.objectStore('save'),stateRequest=store.get('cloud'),saveRequest=store.get('current');
-      let value:unknown,failure:unknown;
-      saveRequest.onsuccess=()=>{
-        try{const result=update(stateRequest.result??{},saveRequest.result);store.put(result.state,'cloud');if(result.save)store.put(result.save,'current');value=result.value;}
-        catch(error){failure=error;transaction.abort();}
-      };
-      transaction.oncomplete=()=>resolve(value as never);transaction.onerror=()=>reject(failure??transaction.error);transaction.onabort=()=>reject(failure??transaction.error);
-    });}finally{db.close();}
-  };
-
-  async read(): Promise<GameSave | undefined> {
-    const db = await this.database();
-    try { return await new Promise((resolve, reject) => { const transaction = db.transaction('save', 'readonly'); const request = transaction.objectStore('save').get('current'); transaction.oncomplete = () => resolve(request.result); transaction.onerror = () => reject(transaction.error); }); } finally { db.close(); }
-  }
-  async write(save: GameSave): Promise<void> {
-    const db = await this.database();
-    try { await new Promise<void>((resolve, reject) => { const transaction = db.transaction('save', 'readwrite'); transaction.objectStore('save').put(save, 'current'); transaction.oncomplete = () => resolve(); transaction.onerror = () => reject(transaction.error); transaction.onabort = () => reject(transaction.error); }); } finally { db.close(); }
-  }
-}
+export {MemorySaveAdapter,IndexedDbSaveAdapter,LocalSaveError}from './LocalSaveStorage.js';
+export type{SaveAdapter,LocalSaveInspection,LocalSaveBackup,MemorySaveBackend}from './LocalSaveStorage.js';
 export class GameSaveStore {
   private lastSynced?: string;
   public lastSyncError?:string;
   public cloud?:CloudSyncController;
   constructor(private readonly adapter: SaveAdapter, private readonly syncDelta?: (delta: Partial<GameSave>) => Promise<void>) {}
   attachCloud(cloud:CloudSyncController){this.cloud=cloud;}
-  async load() { return this.adapter.read(); }
+  public recovery?:{reason:string;code:string;backups:LocalSaveBackup[];canReplace:boolean;canAdopt:boolean};
+  public loadNotes:string[]=[];
+  public localBackups:LocalSaveBackup[]=[];
+  private original?:unknown;
+  private inspected?:LocalSaveInspection;
+  private persistIssue?:LocalSaveError;
+  public get storageIssue(){return this.adapter.issue??this.persistIssue;}
+  public get hasOriginal(){return this.original!==undefined;}
+  public exportCurrent(save?:GameSave){const value=save??this.original;try{const text=JSON.stringify(value,null,2);if(text===undefined)throw new Error('Missing original');return text;}catch{throw new LocalSaveError('CORRUPT','原本は端末内に保持されていますがJSONへ変換できません');}}
+  private async inspection():Promise<LocalSaveInspection>{return this.adapter.inspect?this.adapter.inspect():{data:await this.adapter.read(),backups:[],inconsistent:false};}
+  async load() {
+    this.recovery=undefined;this.loadNotes=[];this.localBackups=[];
+    let seen:LocalSaveInspection;
+    try{seen=await this.inspection();}catch(error){this.recovery={reason:error instanceof Error?error.message:'保存先を読み込めません',code:'STORAGE_FAILED',backups:[],canReplace:false,canAdopt:false};throw error;}
+    this.inspected=seen;this.original=structuredClone(seen.data);this.persistIssue=undefined;
+    try{
+      if(seen.issue)throw seen.issue;if(seen.inconsistent)throw new LocalSaveError('CORRUPT','端末保存が管理情報と一致しません');
+      if(seen.data===undefined)return undefined;
+      const decoded=decodeLocalSave(seen.data);this.loadNotes=decoded.notes;
+      if(decoded.migrated){if(!this.adapter.replaceWithArchive)throw new LocalSaveError('UNSUPPORTED','この保存先では原本を保持して移行できません');decoded.save.journal.push(...decoded.notes.map(n=>'保存移行: '+n));await this.adapter.replaceWithArchive(decoded.save,'MIGRATION');}
+      return decoded.save;
+    }catch(error){const backups:LocalSaveBackup[]=[];for(const backup of Array.isArray(seen.backups)?seen.backups:[])try{if(!Number.isSafeInteger(backup.id)||backup.id<0||typeof backup.json!=='string')continue;decodeLocalSave(JSON.parse(backup.json));backups.push(backup);}catch{}
+      let canAdopt=false;try{decodeLocalSave(seen.data);canAdopt=true;}catch{}
+      this.recovery={reason:error instanceof Error?error.message:'保存を読み込めません',code:error instanceof LocalSaveError?error.code:'CORRUPT',backups,canReplace:!seen.meta||seen.meta.schemaVersion===1,canAdopt};throw error;
+    }
+  }
+  async restoreLocalBackup(id:number){if(!this.adapter.replaceWithArchive)throw new LocalSaveError('UNSUPPORTED','この保存先は復旧に対応していません');const backup=this.inspected?.backups.find(b=>b.id===id);if(!backup)throw new Error('端末バックアップがありません');const decoded=decodeLocalSave(JSON.parse(backup.json));await this.adapter.replaceWithArchive(decoded.save,'RECOVER_BACKUP');return this.load();}
+  async archiveAndStartNew(){if(!this.adapter.replaceWithArchive)throw new LocalSaveError('UNSUPPORTED','原本を保持して新規開始できません');await this.adapter.replaceWithArchive(undefined,'EXPLICIT_NEW_GAME');this.recovery=undefined;this.original=undefined;this.persistIssue=undefined;this.inspected=undefined;this.localBackups=[];}
+  async adoptOriginal(){if(!this.adapter.replaceWithArchive||!this.inspected)throw new LocalSaveError('UNSUPPORTED','原本を保持して復旧できません');const decoded=decodeLocalSave(this.inspected.data);await this.adapter.replaceWithArchive(decoded.save,'EXPLICIT_ADOPT_ORIGINAL');return this.load();}
+  async listLocalBackups(){const seen=this.adapter.inspect?await this.adapter.inspect(true):await this.inspection();this.inspected=seen;this.localBackups=[];for(const backup of Array.isArray(seen.backups)?seen.backups:[])try{if(!Number.isSafeInteger(backup.id)||backup.id<0||typeof backup.json!=='string')continue;decodeLocalSave(JSON.parse(backup.json));this.localBackups.push(backup);}catch{}return this.localBackups;}
+  async importLocalSave(text:string){if(text.length>32*1024*1024)throw new Error('保存ファイルが大きすぎます');if(!this.adapter.replaceWithArchive)throw new LocalSaveError('UNSUPPORTED','原本を保持して読み込めません');const decoded=decodeLocalSave(JSON.parse(text));await this.adapter.replaceWithArchive(decoded.save,'EXPLICIT_IMPORT');return this.load();}
+
   async persist(save: GameSave, checkpoint?: 'ON_TOWN_ENTER' | 'ON_FLOOR_BOSS_VICTORY') {
+    if(this.recovery)throw new LocalSaveError('CORRUPT','保存の復旧方法を選んでから進めてください');
     CardinalFloorScaler.assertFloor(save.profile.currentActiveFloor);
-    if(this.cloud)await this.cloud.persistLocal(save,checkpoint);else await this.adapter.write(structuredClone(save));
+    try{decodeLocalSave(save);if(this.cloud)await this.cloud.persistLocal(save,checkpoint);else await this.adapter.write(structuredClone(save));this.persistIssue=undefined;}
+    catch(error){this.persistIssue=error instanceof LocalSaveError?error:new LocalSaveError('STORAGE_FAILED','端末保存に失敗しました。未保存の進行を退避してください');throw this.persistIssue;}
     if (checkpoint && this.syncDelta) {
       const previous = this.lastSynced ? JSON.parse(this.lastSynced) as GameSave : undefined;
       const delta: Partial<GameSave> = {};

@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-27T13:43:16.944Z",
+  "passed": true,
+  "timingScope": "LOCAL_NODE_SINGLE_RUN_NOT_MOBILE_BENCHMARK",
+  "rows": [
+    {
+      "account": 123,
+      "sourceSha256": "aa6e3d5006bece5e87dc67c4305557c332e259bc3f5ca72674e50772b9b81441",
+      "jsonBytes": 2095077,
+      "cloudBytes": 1402035,
+      "cloudServerLimitBytes": 5242880,
+      "fingerprintCharacters": 516321,
+      "floor": 100,
+      "authority": "GRANTED",
+      "loadMs": 134.549083,
+      "persistMs": 291.446375,
+      "exactRoundTrip": true
+    },
+    {
+      "account": 404,
+      "sourceSha256": "562a0add4aead8301d34355f65047b64d0f72a98eebeb8fe6337b30d3445a8e4",
+      "jsonBytes": 2214789,
+      "cloudBytes": 1465439,
+      "cloudServerLimitBytes": 5242880,
+      "fingerprintCharacters": 557832,
+      "floor": 100,
+      "authority": "GRANTED",
+      "loadMs": 119.61741600000005,
+      "persistMs": 321.0491250000001,
+      "exactRoundTrip": true
+    },
+    {
+      "account": 2026,
+      "sourceSha256": "ec05bd0bddb7f7f4d03ae5cee6839b7d25a6a4be89a2e4be05224f6747456651",
+      "jsonBytes": 2231086,
+      "cloudBytes": 1476689,
+      "cloudServerLimitBytes": 5242880,
+      "fingerprintCharacters": 562477,
+      "floor": 100,
+      "authority": "GRANTED",
+      "loadMs": 181.32687499999997,
+      "persistMs": 284.2941249999999,
+      "exactRoundTrip": true
+    }
+  ]
+}

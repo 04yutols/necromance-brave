@@ -69,7 +69,7 @@ test('soul lab displays real effects and socket, rank and extraction survive Ind
   await page.goto('/');
   await page.evaluate(async save => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => { const r = indexedDB.open('necromance-brave', 1); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); });
-    await new Promise<void>((resolve, reject) => { const t = db.transaction('save', 'readwrite'); t.objectStore('save').put(save, 'current'); t.oncomplete = () => resolve(); t.onerror = () => reject(t.error); }); db.close();
+    await new Promise<void>((resolve, reject) => { const t = db.transaction('save', 'readwrite'); t.objectStore('save').put(save, 'current'); t.objectStore('save').delete('local-meta'); t.objectStore('save').delete('local-backups'); t.oncomplete = () => resolve(); t.onerror = () => reject(t.error); }); db.close();
   }, save);
   const read = () => page.evaluate(async () => {
     const db = await new Promise<IDBDatabase>(resolve => { const r = indexedDB.open('necromance-brave', 1); r.onsuccess = () => resolve(r.result); });
@@ -94,7 +94,7 @@ test('earned XP and its floor cap are visible and survive IndexedDB reload', asy
   await page.goto('/');
   await page.evaluate(async save => {
     const db = await new Promise<IDBDatabase>(resolve => { const r = indexedDB.open('necromance-brave', 1); r.onsuccess = () => resolve(r.result); });
-    await new Promise<void>((resolve, reject) => { const t = db.transaction('save', 'readwrite'); t.objectStore('save').put(save, 'current'); t.oncomplete = () => resolve(); t.onerror = () => reject(t.error); }); db.close();
+    await new Promise<void>((resolve, reject) => { const t = db.transaction('save', 'readwrite'); t.objectStore('save').put(save, 'current'); t.objectStore('save').delete('local-meta'); t.objectStore('save').delete('local-backups'); t.oncomplete = () => resolve(); t.onerror = () => reject(t.error); }); db.close();
   }, save);
   await page.reload(); await expect(page.locator('.experience')).toHaveText('XP 75 / 100 ・ Lv上限 8');
   await page.reload(); await expect(page.locator('.experience')).toHaveText('XP 75 / 100 ・ Lv上限 8');
@@ -105,7 +105,7 @@ for (const { floor, effect } of [{ floor: 31, effect: '暗闇' }, { floor: 11, e
     const rows = CardinalDungeonDAGGenerator.generate(floor, 'SPOT_02_FIELD', seed);
     const chest = rows[0].find(n => n.type === 'NODE_03_TRAP_CHEST'), normal = rows[1].find(n => n.type === 'NODE_01_NORMAL');
     if (!chest || !normal) continue;
-    const save = createGameSave(402); save.profile.masterSeed = seed; save.profile.currentActiveFloor = floor;
+    const save = createGameSave(402); save.profile.masterSeed = seed; save.profile.currentActiveFloor = floor;save.profile.highestFloorReached=floor;
     const level = floor * 10;
     save.inventory.player = createActor('PLAYER', 'PLAYER', level, CardinalProgressionRules.expectedStats('PLAYER', level), save.inventory.playerEquippedWeapon.atk);
     save.profile.playerLevel = level; save.profile.playerBaseStats = { ...save.inventory.player.stats };
@@ -118,7 +118,7 @@ for (const { floor, effect } of [{ floor: 31, effect: '暗闇' }, { floor: 11, e
   await page.goto('/');
   await page.evaluate(async save => {
     const db = await new Promise<IDBDatabase>(resolve => { const r = indexedDB.open('necromance-brave', 1); r.onsuccess = () => resolve(r.result); });
-    await new Promise<void>((resolve, reject) => { const t = db.transaction('save', 'readwrite'); t.objectStore('save').put(save, 'current'); t.oncomplete = () => resolve(); t.onerror = () => reject(t.error); }); db.close();
+    await new Promise<void>((resolve, reject) => { const t = db.transaction('save', 'readwrite'); t.objectStore('save').put(save, 'current'); t.objectStore('save').delete('local-meta'); t.objectStore('save').delete('local-backups'); t.oncomplete = () => resolve(); t.onerror = () => reject(t.error); }); db.close();
   }, fixture!.save);
   const read = () => page.evaluate(async () => {
     const db = await new Promise<IDBDatabase>(resolve => { const r = indexedDB.open('necromance-brave', 1); r.onsuccess = () => resolve(r.result); });
@@ -197,7 +197,7 @@ async function installEconomySave(page: Page, save: ReturnType<typeof createGame
   await page.goto('/');
   await page.evaluate(async save => {
     const db = await new Promise<IDBDatabase>(resolve => { const r = indexedDB.open('necromance-brave', 1); r.onsuccess = () => resolve(r.result); });
-    try { await new Promise<void>((resolve, reject) => { const t = db.transaction('save', 'readwrite'); t.objectStore('save').put(save, 'current'); t.oncomplete = () => resolve(); t.onerror = () => reject(t.error); }); } finally { db.close(); }
+    try { await new Promise<void>((resolve, reject) => { const t = db.transaction('save', 'readwrite'); t.objectStore('save').put(save, 'current'); t.objectStore('save').delete('local-meta'); t.objectStore('save').delete('local-backups'); t.oncomplete = () => resolve(); t.onerror = () => reject(t.error); }); } finally { db.close(); }
   }, save);
   await page.reload();
 }
@@ -379,4 +379,25 @@ test('counter support and the manual recovery window allow a saved three-stage p
  const game=new GameRuntime(createGameSave(99204));game.save.run.activeSpotId='SPOT_06_LABYRINTH';game.combat=new CombatSession(game.party,CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1,42).monsters[7],2,new SeededPRNG(42));await game.persist();await installEconomySave(page,game.save);
  await expect(page.getByRole('button',{name:'防御',exact:true})).toBeEnabled();await page.getByRole('button',{name:'反撃支援を依頼',exact:true}).click();await page.locator('[data-action="skill"][data-value="SK_SW1_01"]').click();await expect(page.getByRole('button',{name:'スイッチ',exact:true})).toBeEnabled();await page.getByRole('button',{name:'スイッチ',exact:true}).click();await page.getByRole('button',{name:'チェイン継続',exact:true}).click();await page.getByRole('button',{name:'チェイン継続',exact:true}).click();
  const stored=await readEconomySave(page);expect(stored.run.combatSnapshot?.telemetry.tripleChains).toBe(1);expect(stored.profile.counterSupport).toBe(true);expect(stored.profile.flawlessLateWins).toBeUndefined();await page.reload();await expect(page.getByRole('button',{name:'反撃支援を解除',exact:true})).toBeVisible();await page.getByRole('button',{name:'反撃支援を解除',exact:true}).click();expect((await readEconomySave(page)).profile.counterSupport).toBeUndefined();
+});
+
+async function localArchives(page:Page){return page.evaluate(async()=>{const db=await new Promise<IDBDatabase>(resolve=>{const r=indexedDB.open('necromance-brave',1);r.onsuccess=()=>resolve(r.result);});try{return await new Promise<any[]>(resolve=>{const s=db.transaction('save').objectStore('save'),keys=s.getAllKeys(),values=s.getAll();values.onsuccess=()=>resolve(values.result.filter((_,i)=>String(keys.result[i]).startsWith('archive:')));});}finally{db.close();}});}
+test('corrupt current data opens recovery, retains the original and restores a backup without healing',async({page})=>{
+ const save=createGameSave(81401);save.inventory.playerWallet.col=10000;save.inventory.player.hp=7;await installEconomySave(page,save);await page.getByRole('button',{name:'武具店',exact:true}).click();await page.getByRole('button',{name:'回復薬を購入',exact:true}).click();
+ await page.evaluate(async()=>{const db=await new Promise<IDBDatabase>(resolve=>{const r=indexedDB.open('necromance-brave',1);r.onsuccess=()=>resolve(r.result);});await new Promise<void>(resolve=>{const t=db.transaction('save','readwrite'),s=t.objectStore('save'),r=s.get('current');r.onsuccess=()=>{r.result.inventory.playerWallet.col=-1;s.put(r.result,'current');};t.oncomplete=()=>resolve();});db.close();});
+ await page.reload();await expect(page.getByRole('heading',{name:'端末保存を確認してください',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'この名前で登録する',exact:true})).toHaveCount(0);expect((await readEconomySave(page)).inventory.playerWallet.col).toBe(-1);await page.getByRole('button',{name:'保存版0を復元',exact:true}).click();expect((await readEconomySave(page)).inventory.playerWallet.col).toBe(10000);expect((await readEconomySave(page)).inventory.player.hp).toBe(7);expect((await localArchives(page))[0].data.inventory.playerWallet.col).toBe(-1);
+});
+test('JSON import and export preserve local progress and reject invalid files without replacing it',async({page})=>{
+ await page.goto('/');const save=createGameSave(81402);save.inventory.playerWallet.col=321;save.inventory.player.hp=23;await page.locator('#local-save-file').setInputFiles({name:'save.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(save))});await expect(page.getByRole('button',{name:'保存同期',exact:true})).toBeVisible();await page.getByRole('button',{name:'保存同期',exact:true}).click();
+ const downloadPromise=page.waitForEvent('download');await page.getByRole('button',{name:'この画面の進行を退避',exact:true}).click();const download=await downloadPromise,stream=await download.createReadStream();if(!stream)throw new Error('Missing backup download');const chunks:Buffer[]=[];for await(const chunk of stream)chunks.push(Buffer.from(chunk));const exported=JSON.parse(Buffer.concat(chunks).toString());expect(exported.inventory.playerWallet.col).toBe(321);expect(exported.inventory.player.hp).toBe(23);expect(exported.cloud).toBeUndefined();
+ const invalid=structuredClone(save);invalid.inventory.playerWallet.col=-99;await page.locator('#local-save-file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(invalid))});await expect(page.getByRole('heading',{name:'端末保存を確認してください',exact:true})).toHaveCount(0);expect((await readEconomySave(page)).inventory.playerWallet.col).toBe(321);
+});
+test('two real tabs reject stale writes and adopt the latest world only after an explicit reload',async({page,context})=>{
+ const save=createGameSave(81403);save.profile.unallocatedStatPoints=2;await installEconomySave(page,save);const other=await context.newPage();await other.goto('/');await expect(other.getByRole('button',{name:/^VIT \d+ \+$/})).toBeVisible();await page.getByRole('button',{name:/^STR \d+ \+$/}).click();await other.getByRole('button',{name:/^VIT \d+ \+$/}).click();await expect(other.getByRole('heading',{name:'別のタブで進行が更新されました',exact:true})).toBeVisible();const current=await readEconomySave(page);expect(current.inventory.player.baseStats!.STR).toBe(save.inventory.player.stats.STR+1);expect(current.inventory.player.baseStats!.VIT).toBe(save.inventory.player.stats.VIT);await expect(other.getByRole('button',{name:'地図',exact:true})).toBeDisabled();await other.getByRole('button',{name:'最新の端末保存を読み直す',exact:true}).click();await expect(other.getByRole('button',{name:new RegExp(`^STR ${current.inventory.player.baseStats!.STR} \\+$`)})).toBeVisible();await other.close();
+});
+test('a valid old-client write can be adopted explicitly while archiving the inconsistent original',async({page})=>{
+ const save=createGameSave(81404);save.profile.unallocatedStatPoints=1;await installEconomySave(page,save);await page.getByRole('button',{name:/^STR \d+ \+$/}).click();await page.evaluate(async()=>{const db=await new Promise<IDBDatabase>(resolve=>{const r=indexedDB.open('necromance-brave',1);r.onsuccess=()=>resolve(r.result);});await new Promise<void>(resolve=>{const t=db.transaction('save','readwrite'),s=t.objectStore('save'),r=s.get('current');r.onsuccess=()=>{r.result.inventory.playerWallet.col=777;s.put(r.result,'current');};t.oncomplete=()=>resolve();});db.close();});await page.reload();await expect(page.getByRole('heading',{name:'端末保存を確認してください',exact:true})).toBeVisible();await page.getByRole('button',{name:'原本を検証して採用',exact:true}).click();expect((await readEconomySave(page)).inventory.playerWallet.col).toBe(777);expect((await localArchives(page))[0].data.inventory.playerWallet.col).toBe(777);
+});
+test('quota failure rolls back the IDB transaction, retains unsaved progress and permits retry',async({page})=>{
+ const save=createGameSave(81405);save.profile.unallocatedStatPoints=1;await installEconomySave(page,save);await page.evaluate(()=>{const original=IDBObjectStore.prototype.put;(window as any).__localPut=original;IDBObjectStore.prototype.put=function(value:any,key?:IDBValidKey){if(key==='local-meta')throw new DOMException('quota','QuotaExceededError');return original.call(this,value,key);};});await page.getByRole('button',{name:/^STR \d+ \+$/}).click();await expect(page.getByRole('alert')).toContainText('端末保存に失敗しました');expect((await readEconomySave(page)).profile.unallocatedStatPoints).toBe(1);await page.evaluate(()=>{IDBObjectStore.prototype.put=(window as any).__localPut;});await page.getByRole('button',{name:'地図から探索へ',exact:true}).click();await expect(page.getByRole('alert')).toHaveCount(0);expect((await readEconomySave(page)).profile.unallocatedStatPoints).toBe(0);expect((await readEconomySave(page)).inventory.player.baseStats!.STR).toBe(save.inventory.player.stats.STR+1);
 });

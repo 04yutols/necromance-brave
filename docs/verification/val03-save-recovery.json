@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-27",
+  "passed": true,
+  "checks": {
+    "fullVerify": {
+      "tests": 250,
+      "browserTests": 36,
+      "failures": 0
+    },
+    "finalCoreTests": 150,
+    "largeSaves": 3,
+    "roundTrip": "EXACT_JSON",
+    "backups": 3
+  },
+  "scope": "Known v1/v2, old ACTIVE preparation, old combat, corruption and future refusal, concurrent writers, quota transaction abort. Not a mobile benchmark.",
+  "evidence": "val03-large-save-roundtrip.json"
+}
