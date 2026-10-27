@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { requireMasterIntegrity } from './lib/require-master-integrity.mjs';
 import { CardinalMcpToolkit } from '../packages/cardinal-mcp/dist/index.js';
 import { tier1 } from '../packages/cardinal-engine/dist/index.js';
@@ -15,10 +15,11 @@ const scenes = [
   ['街を巡る水が上へ流れ、広場の石粉が空中で輪を描いている。', '浮いた足場が戻らず、野営地の担架は崖の途中で立ち往生していた。', '重力核が停止すると、宙の石粉が静かに降りた。担架を支える綱にも重さが戻る。', '守護者は足場を蹴り、落下する瓦礫を刃の軌道へ引き寄せた。', '運び終えた担架の横で、仲間たちは久しぶりに両足を地面へ預ける。', '浮遊石の裏面には、遠い地表を支える基礎の寸法らしい数字が並んでいた。'],
   ['黒鉄宮へ続く街路は無人でも明るい。赤い灯が十重の門を照らし、その先から重い鼓動が響く。', '前線の最後の防壁に亀裂が入った。守備隊は奥の守護石柱を止める道を待っている。', '守護石柱が順に沈黙し、宮殿を包んでいた圧力がほどけた。遠い門の軋みが、ここまで届く。', '玉座が砕け、支配者は折れた王冠を刃に組み込んで立ち上がる。', '十層を結んだ補給路に灯が戻った。誰か一人の勝利ではなく、道を残した全員の仕事として記録が始まる。', '玉座の下に残った古い印は、雲を貫く白き塔をただ一つ描いている。']
 ];
+const check = process.argv.includes('--check');
 requireMasterIntegrity();
-await mkdir('packages/cardinal-engine/src/data/stories', { recursive: true });
-await mkdir('dist/floors', { recursive: true });
-await mkdir('packages/ui-client/public/floors', { recursive: true });
+if (!check) await mkdir('packages/cardinal-engine/src/data/stories', { recursive: true });
+if (!check) await mkdir('dist/floors', { recursive: true });
+if (!check) await mkdir('packages/ui-client/public/floors', { recursive: true });
 for (const f of tier1.floors) {
   const [arrival, crisis, seal, phase2, aftermath, monolith] = scenes[f.floor - 1];
   const narrative = { floor: f.floor, anchors: {
@@ -41,7 +42,16 @@ for (const f of tier1.floors) {
   if (!validation.valid) throw new Error(JSON.stringify({ floor: f.floor, validation }));
   const manifest = CardinalMcpToolkit.bakeFloorPackage(f.floor, narrative, 42);
   const filename = `floor_${String(f.floor).padStart(3, '0')}_manifest.json`;
-  for (const directory of ['dist/floors', 'packages/ui-client/public/floors']) await writeFile(`${directory}/${filename}`, JSON.stringify(manifest, null, 2) + '\n');
-  await writeFile(`packages/cardinal-engine/src/data/stories/floor_${String(f.floor).padStart(3, '0')}.json`, JSON.stringify(narrative, null, 2) + '\n');
-  console.log(`Floor ${f.floor}: validated and baked`);
+  const targets = [
+    [`packages/ui-client/public/floors/${filename}`, manifest],
+    [`packages/cardinal-engine/src/data/stories/floor_${String(f.floor).padStart(3, '0')}.json`, narrative]
+  ];
+  if (!check) targets.push([`dist/floors/${filename}`, manifest]);
+  for (const [path, data] of targets) {
+    const expected = JSON.stringify(data, null, 2) + '\n';
+    if (check) {
+      if (await readFile(path, 'utf8') !== expected) throw new Error(`Stale baked artifact: ${path}; run npm run bake:tier1`);
+    } else await writeFile(path, expected);
+  }
+  console.log(`Floor ${f.floor}: validated and ${check ? 'checked' : 'baked'}`);
 }

@@ -3,7 +3,7 @@
 新規登録は全100層の長編進行です。各層12依頼、五層境界16依頼、二十五層大章20依頼を用意し、街の「依頼手帳」で進行・報告・記録を確認できます。標準初回攻略300〜400時間を設計目標とし、旧セーブは街から長編へ参加できます。時間予算と実走モデルの区別、節目ボスの比較条件は [長編進行仕様](docs/specs/long_campaign_quest_and_boss_spec.md) を参照してください。
 
 TypeScript / npm workspaces による、決定論的生成エンジンとローカル保存対応の縦画面RPGです。
-Node.js 22 以上、npm 10 以上で動作確認しています。
+検証基準はNode.js 22.22.0、npm 10.9.4です。`nvm use` で指定版を選択できます。
 
 ```sh
 npm ci
@@ -11,7 +11,7 @@ npm run verify
 npm run dev:ui
 ```
 
-`verify` は依存順のビルド、Node の単体・結合テスト、Chrome でのブラウザテストを実行します。ブラウザテストには Google Chrome が必要です。
+`verify` は依存順のビルド、Node の単体・結合テスト、Chrome でのブラウザテストを実行します。ローカルのブラウザテストにはGoogle Chromeを使用します。CI用Chromiumと固定環境・再生成手順は [ビルドとCI](docs/BUILD_AND_CI.md) を参照してください。
 
 ```sh
 npm run mcp:start

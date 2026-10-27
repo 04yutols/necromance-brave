@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-27",
+  "node": "v22.22.0",
+  "npm": "10.9.4",
+  "passed": true,
+  "artifactCount": 510,
+  "consecutiveBuildsIdentical": true,
+  "cleanInstallBuildIdentical": true,
+  "offlineCacheInstall": true,
+  "staleManifestRejected": true,
+  "lockSha256": "120e8729366eb7128ea58ea49b5b970c1369118efcc37883cdf68a332dec4863",
+  "githubWorkflow": "Configured, not run remotely",
+  "scope": "macOS arm64, fixed Node/npm; not cross-OS byte identity"
+}
