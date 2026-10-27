@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-27",
+  "passed": true,
+  "coreRuntimeTests": 156,
+  "browserTests": 38,
+  "reproducibleArtifacts": 510,
+  "checks": [
+    "200% text at 320x568 without horizontal overflow",
+    "Keyboard focus after rerender and navigation",
+    "Reduced motion",
+    "Two-tab waiting worker, all clients close before activation",
+    "Exact mid-battle JSON before/after update and offline restart",
+    "Query URL offline navigation",
+    "Native adapter validation retained and custom adapter cannot bypass validation"
+  ],
+  "limitations": [
+    "No physical iOS/Android or screen reader certification",
+    "No human long campaign pacing test",
+    "Node memory adapter timings are not mobile IndexedDB timings"
+  ],
+  "timingReport": "ops02-large-save-performance.json"
+}

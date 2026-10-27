@@ -1,0 +1,270 @@
+{
+  "date": "2026-10-27",
+  "passed": true,
+  "scope": "Node single-process MemorySaveAdapter samples; not mobile or IndexedDB latency",
+  "baseline": [
+    {
+      "account": 123,
+      "sourceSha256": "aa6e3d5006bece5e87dc67c4305557c332e259bc3f5ca72674e50772b9b81441",
+      "jsonBytes": 2095077,
+      "cloudBytes": 1402035,
+      "cloudServerLimitBytes": 5242880,
+      "fingerprintCharacters": 516321,
+      "floor": 100,
+      "authority": "GRANTED",
+      "loadMs": 134.549083,
+      "persistMs": 291.446375,
+      "exactRoundTrip": true
+    },
+    {
+      "account": 404,
+      "sourceSha256": "562a0add4aead8301d34355f65047b64d0f72a98eebeb8fe6337b30d3445a8e4",
+      "jsonBytes": 2214789,
+      "cloudBytes": 1465439,
+      "cloudServerLimitBytes": 5242880,
+      "fingerprintCharacters": 557832,
+      "floor": 100,
+      "authority": "GRANTED",
+      "loadMs": 119.61741600000005,
+      "persistMs": 321.0491250000001,
+      "exactRoundTrip": true
+    },
+    {
+      "account": 2026,
+      "sourceSha256": "ec05bd0bddb7f7f4d03ae5cee6839b7d25a6a4be89a2e4be05224f6747456651",
+      "jsonBytes": 2231086,
+      "cloudBytes": 1476689,
+      "cloudServerLimitBytes": 5242880,
+      "fingerprintCharacters": 562477,
+      "floor": 100,
+      "authority": "GRANTED",
+      "loadMs": 181.32687499999997,
+      "persistMs": 284.2941249999999,
+      "exactRoundTrip": true
+    }
+  ],
+  "observations": [
+    {
+      "repeat": 0,
+      "rows": [
+        {
+          "account": 123,
+          "sourceSha256": "aa6e3d5006bece5e87dc67c4305557c332e259bc3f5ca72674e50772b9b81441",
+          "jsonBytes": 2095077,
+          "cloudBytes": 1402035,
+          "cloudServerLimitBytes": 5242880,
+          "fingerprintCharacters": 516321,
+          "floor": 100,
+          "authority": "GRANTED",
+          "loadMs": 126.85837500000002,
+          "persistMs": 197.380625,
+          "exactRoundTrip": true
+        },
+        {
+          "account": 404,
+          "sourceSha256": "562a0add4aead8301d34355f65047b64d0f72a98eebeb8fe6337b30d3445a8e4",
+          "jsonBytes": 2214789,
+          "cloudBytes": 1465439,
+          "cloudServerLimitBytes": 5242880,
+          "fingerprintCharacters": 557832,
+          "floor": 100,
+          "authority": "GRANTED",
+          "loadMs": 111.27716699999996,
+          "persistMs": 196.12700000000007,
+          "exactRoundTrip": true
+        },
+        {
+          "account": 2026,
+          "sourceSha256": "ec05bd0bddb7f7f4d03ae5cee6839b7d25a6a4be89a2e4be05224f6747456651",
+          "jsonBytes": 2231086,
+          "cloudBytes": 1476689,
+          "cloudServerLimitBytes": 5242880,
+          "fingerprintCharacters": 562477,
+          "floor": 100,
+          "authority": "GRANTED",
+          "loadMs": 123.41479200000003,
+          "persistMs": 196.00104199999987,
+          "exactRoundTrip": true
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "rows": [
+        {
+          "account": 123,
+          "sourceSha256": "aa6e3d5006bece5e87dc67c4305557c332e259bc3f5ca72674e50772b9b81441",
+          "jsonBytes": 2095077,
+          "cloudBytes": 1402035,
+          "cloudServerLimitBytes": 5242880,
+          "fingerprintCharacters": 516321,
+          "floor": 100,
+          "authority": "GRANTED",
+          "loadMs": 125.30908299999999,
+          "persistMs": 196.433875,
+          "exactRoundTrip": true
+        },
+        {
+          "account": 404,
+          "sourceSha256": "562a0add4aead8301d34355f65047b64d0f72a98eebeb8fe6337b30d3445a8e4",
+          "jsonBytes": 2214789,
+          "cloudBytes": 1465439,
+          "cloudServerLimitBytes": 5242880,
+          "fingerprintCharacters": 557832,
+          "floor": 100,
+          "authority": "GRANTED",
+          "loadMs": 113.82633299999998,
+          "persistMs": 196.49874999999997,
+          "exactRoundTrip": true
+        },
+        {
+          "account": 2026,
+          "sourceSha256": "ec05bd0bddb7f7f4d03ae5cee6839b7d25a6a4be89a2e4be05224f6747456651",
+          "jsonBytes": 2231086,
+          "cloudBytes": 1476689,
+          "cloudServerLimitBytes": 5242880,
+          "fingerprintCharacters": 562477,
+          "floor": 100,
+          "authority": "GRANTED",
+          "loadMs": 113.61487499999998,
+          "persistMs": 195.43574999999987,
+          "exactRoundTrip": true
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "rows": [
+        {
+          "account": 123,
+          "sourceSha256": "aa6e3d5006bece5e87dc67c4305557c332e259bc3f5ca72674e50772b9b81441",
+          "jsonBytes": 2095077,
+          "cloudBytes": 1402035,
+          "cloudServerLimitBytes": 5242880,
+          "fingerprintCharacters": 516321,
+          "floor": 100,
+          "authority": "GRANTED",
+          "loadMs": 125.184417,
+          "persistMs": 199.650459,
+          "exactRoundTrip": true
+        },
+        {
+          "account": 404,
+          "sourceSha256": "562a0add4aead8301d34355f65047b64d0f72a98eebeb8fe6337b30d3445a8e4",
+          "jsonBytes": 2214789,
+          "cloudBytes": 1465439,
+          "cloudServerLimitBytes": 5242880,
+          "fingerprintCharacters": 557832,
+          "floor": 100,
+          "authority": "GRANTED",
+          "loadMs": 111.67979200000002,
+          "persistMs": 197.616625,
+          "exactRoundTrip": true
+        },
+        {
+          "account": 2026,
+          "sourceSha256": "ec05bd0bddb7f7f4d03ae5cee6839b7d25a6a4be89a2e4be05224f6747456651",
+          "jsonBytes": 2231086,
+          "cloudBytes": 1476689,
+          "cloudServerLimitBytes": 5242880,
+          "fingerprintCharacters": 562477,
+          "floor": 100,
+          "authority": "GRANTED",
+          "loadMs": 122.37737500000003,
+          "persistMs": 197.3136669999999,
+          "exactRoundTrip": true
+        }
+      ]
+    },
+    {
+      "repeat": 3,
+      "rows": [
+        {
+          "account": 123,
+          "sourceSha256": "aa6e3d5006bece5e87dc67c4305557c332e259bc3f5ca72674e50772b9b81441",
+          "jsonBytes": 2095077,
+          "cloudBytes": 1402035,
+          "cloudServerLimitBytes": 5242880,
+          "fingerprintCharacters": 516321,
+          "floor": 100,
+          "authority": "GRANTED",
+          "loadMs": 124.39775,
+          "persistMs": 198.00187499999998,
+          "exactRoundTrip": true
+        },
+        {
+          "account": 404,
+          "sourceSha256": "562a0add4aead8301d34355f65047b64d0f72a98eebeb8fe6337b30d3445a8e4",
+          "jsonBytes": 2214789,
+          "cloudBytes": 1465439,
+          "cloudServerLimitBytes": 5242880,
+          "fingerprintCharacters": 557832,
+          "floor": 100,
+          "authority": "GRANTED",
+          "loadMs": 110.86633299999994,
+          "persistMs": 195.46179199999995,
+          "exactRoundTrip": true
+        },
+        {
+          "account": 2026,
+          "sourceSha256": "ec05bd0bddb7f7f4d03ae5cee6839b7d25a6a4be89a2e4be05224f6747456651",
+          "jsonBytes": 2231086,
+          "cloudBytes": 1476689,
+          "cloudServerLimitBytes": 5242880,
+          "fingerprintCharacters": 562477,
+          "floor": 100,
+          "authority": "GRANTED",
+          "loadMs": 127.8517089999998,
+          "persistMs": 226.6243750000001,
+          "exactRoundTrip": true
+        }
+      ]
+    },
+    {
+      "repeat": 4,
+      "rows": [
+        {
+          "account": 123,
+          "sourceSha256": "aa6e3d5006bece5e87dc67c4305557c332e259bc3f5ca72674e50772b9b81441",
+          "jsonBytes": 2095077,
+          "cloudBytes": 1402035,
+          "cloudServerLimitBytes": 5242880,
+          "fingerprintCharacters": 516321,
+          "floor": 100,
+          "authority": "GRANTED",
+          "loadMs": 123.06229199999999,
+          "persistMs": 198.01700000000005,
+          "exactRoundTrip": true
+        },
+        {
+          "account": 404,
+          "sourceSha256": "562a0add4aead8301d34355f65047b64d0f72a98eebeb8fe6337b30d3445a8e4",
+          "jsonBytes": 2214789,
+          "cloudBytes": 1465439,
+          "cloudServerLimitBytes": 5242880,
+          "fingerprintCharacters": 557832,
+          "floor": 100,
+          "authority": "GRANTED",
+          "loadMs": 120.98325,
+          "persistMs": 207.90333299999986,
+          "exactRoundTrip": true
+        },
+        {
+          "account": 2026,
+          "sourceSha256": "ec05bd0bddb7f7f4d03ae5cee6839b7d25a6a4be89a2e4be05224f6747456651",
+          "jsonBytes": 2231086,
+          "cloudBytes": 1476689,
+          "cloudServerLimitBytes": 5242880,
+          "fingerprintCharacters": 562477,
+          "floor": 100,
+          "authority": "GRANTED",
+          "loadMs": 126.92420799999991,
+          "persistMs": 200.04212499999994,
+          "exactRoundTrip": true
+        }
+      ]
+    }
+  ],
+  "medianPersistMs": 197.380625,
+  "maxPersistMs": 226.6243750000001
+}

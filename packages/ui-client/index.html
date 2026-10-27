@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>NECROMANCE BRAVE</title>
 
 </head>
@@ -12,8 +12,9 @@
       <span id="hdr-floor">NECROMANCE BRAVE</span>
       <span id="hdr-wallet">0 Col</span>
     </header>
-    <main id="zone-stage"></main>
-    <footer id="zone-console"></footer>
+    <main id="zone-stage" tabindex="-1" aria-label="冒険画面"></main>
+    <div id="status-message" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    <footer id="zone-console" aria-label="画面の切り替え"></footer>
   </div>
   <script type="module" src="/src/main.ts"></script>
 </body>

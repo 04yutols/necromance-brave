@@ -91,7 +91,7 @@ export class GameSaveStore {
   async persist(save: GameSave, checkpoint?: 'ON_TOWN_ENTER' | 'ON_FLOOR_BOSS_VICTORY') {
     if(this.recovery)throw new LocalSaveError('CORRUPT','保存の復旧方法を選んでから進めてください');
     CardinalFloorScaler.assertFloor(save.profile.currentActiveFloor);
-    try{decodeLocalSave(save);if(this.cloud)await this.cloud.persistLocal(save,checkpoint);else await this.adapter.write(structuredClone(save));this.persistIssue=undefined;}
+    try{if(!(this.cloud?.validatesLocalWrites??this.adapter.validatesLocalWrites))decodeLocalSave(save);if(this.cloud)await this.cloud.persistLocal(save,checkpoint);else await this.adapter.write(structuredClone(save));this.persistIssue=undefined;}
     catch(error){this.persistIssue=error instanceof LocalSaveError?error:new LocalSaveError('STORAGE_FAILED','端末保存に失敗しました。未保存の進行を退避してください');throw this.persistIssue;}
     if (checkpoint && this.syncDelta) {
       const previous = this.lastSynced ? JSON.parse(this.lastSynced) as GameSave : undefined;

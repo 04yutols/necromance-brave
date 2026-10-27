@@ -27,7 +27,9 @@ export class CloudSyncController {
   private readonly transaction:CloudTransaction;
   private flushing?:Promise<void>;
   public onChange?:()=>void;
+  public readonly validatesLocalWrites:boolean;
   constructor(adapter:SaveAdapter,private readonly fetcher:CloudFetch=(url,options)=>globalThis.fetch(url,options),private readonly timeoutMs=5000){
+    this.validatesLocalWrites=adapter.validatesLocalWrites===true;
     if(!adapter.cloudTransaction)throw new Error('Cloud sync requires atomic local storage');
     this.transaction=adapter.cloudTransaction.bind(adapter);
   }

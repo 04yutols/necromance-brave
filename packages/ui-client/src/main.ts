@@ -42,15 +42,15 @@ function cloudPanel(){
  const status=cloudStatus.conflict?'保存内容が競合しています':cloudStatus.lastError==='AUTH_REQUIRED'?'認証を確認してください':cloudStatus.lastError?'通信待ち・端末保存済み':cloudStatus.pending?'送信待ち・端末保存済み':cloudStatus.connected?'同期先に接続済み':'同期は未設定です';
  return `<div class="panel"><h3>クラウド保存</h3><p id="cloud-status" role="status">${status}</p><p class="dim">街での成長・装備・資産と、階層主討伐時の進捗を保存します。探索途中の戦闘・未鑑定品はこの端末に残ります。</p><label>同期サーバー<input id="cloud-endpoint" type="url" placeholder="https://save.example.com" value="${esc(cloudStatus.endpoint??'http://127.0.0.1:8787')}"/></label><label>認証トークン<input id="cloud-token" type="password" autocomplete="off" spellcheck="false" value=""/></label>${button('接続して同期','cloud-connect','',!safe,'full primary')}${cloudStatus.connected?`<div class="two-col">${button('再送する','cloud-retry')}${button('保存内容を比較','cloud-inspect')}</div>${button('この端末の接続を解除','cloud-disconnect','',false,'full subtle')}`:''}${cloudStatus.lastSyncedAt?`<p class="dim">最終同期 ${esc(cloudStatus.lastSyncedAt)} / 保存版 ${cloudStatus.revision}</p>`:''}${!safe?'<p class="dim">クラウドの復元と接続設定は街へ帰還してから利用できます。</p>':''}</div>${cloudStatus.conflict?`<div class="panel"><h3>使用する保存を選択</h3><p>端末: ${esc(game?.save.profile.playerName)} / Lv.${game?.save.profile.playerLevel}<br>クラウド: ${esc(cloudStatus.conflict.playerName)} / Lv.${cloudStatus.conflict.level}<br>${esc(cloudStatus.conflict.updatedAt)} / 保存版 ${cloudStatus.conflict.revision}</p><p class="dim">資産や進捗は加算しません。クラウドを採用すると街から再開し、現在の端末セーブはバックアップへ残します。</p><div class="two-col">${button('この端末を採用','cloud-local','',!safe)}${button('クラウドを採用','cloud-remote','',!safe)}</div></div>`:''}${cloudStatus.hasBackup?`<div class="panel"><h3>端末バックアップ</h3><p class="dim">クラウドから復元する直前の端末セーブへ戻します。現在のセーブと入れ替えます。</p>${button('端末バックアップへ戻す','cloud-backup','',!safe,'full')}</div>`:''}`;
 }
-function notice(text: string) { message = text; }
+function notice(text: string) { message = text; document.querySelector('#status-message')!.textContent=text; }
 function showToast(text: string) {
   stage.querySelector('.toast')?.remove(); if (toastTimer) clearTimeout(toastTimer);
-  const toast = document.createElement('div'); toast.className = 'toast'; toast.setAttribute('role', 'status'); toast.textContent = text; stage.prepend(toast);
+  const toast = document.createElement('div'); toast.className = 'toast'; toast.setAttribute('aria-hidden', 'true'); toast.textContent = text; stage.prepend(toast);
   toastTimer = setTimeout(() => toast.remove(), 3000);
 }
 function navigation() {
   const items = [['town', '主街'], ['map', '地図'], ['explore', '探索'], ['lab', 'ソウル'], ['journal', '手帳']] as const;
-  consoleZone.innerHTML = items.map(([id, label]) => `<button data-action="navigate" data-value="${id}" ${game&&!['recovery','local-conflict'].includes(screen) ? '' : 'disabled'} class="${screen === id ? 'active' : ''}">${icon(id)}<span>${label}</span></button>`).join('');
+  consoleZone.innerHTML = items.map(([id, label]) => `<button data-action="navigate" data-value="${id}" aria-current="${screen === id ? 'page' : 'false'}" ${game&&!['recovery','local-conflict'].includes(screen) ? '' : 'disabled'} class="${screen === id ? 'active' : ''}">${icon(id)}<span>${label}</span></button>`).join('');
 }
 function registration() {
   return `${hero('ADVENTURER REGISTRATION')}<div class="content"><div class="eyebrow">NECROMANCE BRAVE / CHAPTER I</div><h1 class="title">冥府へ、名を刻め。</h1><p class="subtitle">黒鉄の街から、まだ見ぬ天蓋へ。<br>あなただけの武器と、三人の相棒と。</p><div class="divider"></div><label class="dim" for="player-name">冒険者名</label><input id="player-name" maxlength="12" value="${esc(suggestedName)}" aria-describedby="name-hint"/><p id="name-hint" class="dim">候補を選ぶか、4〜6文字で名前を入力してください。</p><div class="stack">${button('名前を再生成', 'reroll-player', '', false, 'subtle')}${button('この名前で登録する', 'register', '', false, 'primary')}</div><p class="prose error" role="status">${esc(message)}</p>${localFileInput()}</div>`;
@@ -153,17 +153,37 @@ function localPanel(){return `<div class="panel"><h3>この端末の保存</h3><
 function localRecoveryScreen(){const r=store.recovery,conflict=screen==='local-conflict';return `<div class="content"><h1 class="title">${conflict?'別のタブで進行が更新されました':'端末保存を確認してください'}</h1><p role="alert">${esc(conflict?'この画面の進行を上書きせず保持しています。最新の端末保存を読み直すか、ファイルへ退避してください。':r?.reason??message)}</p>${button('最新の端末保存を読み直す','local-reload','',false,'full primary')}${button(conflict?'この画面の進行を退避':'保存原本を退避','local-export','',!game&&!store.hasOriginal,'full')}${!conflict&&game?button('この画面の未保存進行を退避','local-export-live'):''}${!conflict?r?.backups.map(b=>button(`保存版${b.id}を復元`,'local-restore',String(b.id),!r.canReplace)).join('')??'':''}${!conflict&&r?.canAdopt?button('原本を検証して採用','local-adopt','',!r.canReplace,'full'):''}${!conflict&&r?.canReplace?button('原本を保管して新規開始','local-new','',false,'full subtle'):''}${!conflict&&r?.canReplace?localFileInput():''}</div>`;}
 function downloadLocalSave(live=screen!=='recovery'){const text=store.exportCurrent(live?game?.save:undefined),url=URL.createObjectURL(new Blob([text],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download=`necromance-brave-save-${Date.now()}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function useLocalSave(saved:GameSave|undefined){game=saved?new GameRuntime(saved,store):undefined;if(game)connectNarrative(game);screen=game?.combat?'combat':game?.atTown?'town':game?'explore':'registration';townTab='hub';cloudStatus=await cloud.status().catch(()=>({connected:false,pending:false,hasBackup:false}));notice(store.loadNotes.join(' / '));}
+let renderedScene='';
+let updateReady=false;
 function render() {
+  const active=document.activeElement as HTMLElement|null;
+  const focusId=active?.id;
+  const focusAction=active?.dataset.action;
+  const focusValue=active?.dataset.value;
+  const scene=game?.combat?'combat':`${screen}/${townTab}`;
+  const sameScene=scene===renderedScene;
+  const scroll=stage.scrollTop;
+  const restoreFocus=()=>{
+    const replacement=focusId?document.getElementById(focusId):focusAction?document.querySelector<HTMLElement>(`[data-action="${CSS.escape(focusAction)}"][data-value="${CSS.escape(focusValue??'')}"]`):null;
+    if(sameScene&&replacement&&!(replacement as HTMLButtonElement).disabled)replacement.focus({preventScroll:true});
+    else if(active&&active!==document.body)stage.focus({preventScroll:true});
+    stage.scrollTop=sameScene?scroll:0;
+    renderedScene=scene;
+  };
+
   if(store.storageIssue?.code==='CONFLICT')screen='local-conflict';
   stage.setAttribute('aria-busy', String(busy));
   document.querySelector('#hdr-floor')!.textContent = game ? `第${game.floor}層 / ${game.ecosystem.context.spots.town}` : 'NECROMANCE BRAVE';
   document.querySelector('#hdr-wallet')!.textContent = `${game?.save.inventory.playerWallet.col ?? 0} Col`;
-  if(['recovery','local-conflict'].includes(screen)){stage.innerHTML=localRecoveryScreen();navigation();if(message)showToast(message);return;}
+  if(['recovery','local-conflict'].includes(screen)){stage.innerHTML=localRecoveryScreen();navigation();if(message)showToast(message);restoreFocus();return;}
   stage.innerHTML = screen === 'registration' ? registration() : screen === 'scout' ? scout() : game?.combat ? combatScreen() : screen === 'map' ? mapScreen() : screen === 'explore' ? exploration() : screen === 'lab' ? soulLab() : screen === 'journal' ? journal() : townScreen();
   if(store.storageIssue&&store.storageIssue.code!=='CONFLICT')stage.insertAdjacentHTML('afterbegin',`<div class="panel error" role="alert">${esc(store.storageIssue.message)}${button('この画面の進行を退避','local-export')}</div>`);
+  if(!globalThis.indexedDB)stage.insertAdjacentHTML('afterbegin','<aside class="panel error" role="alert">この環境では端末への保存を使えません。終了前に保存同期からファイルへ退避してください。</aside>');
+  if(updateReady)stage.insertAdjacentHTML('afterbegin','<aside class="panel" aria-label="更新の準備">更新を準備しました。保存が完了してから、このゲームのタブをすべて閉じ、開き直すと更新されます。</aside>');
   void Art.mountPaperDolls(stage).catch(() => showToast('キャラクター画像を描画できませんでした'));
   navigation();
   if (message && screen !== 'registration' && townTab !== 'broker') showToast(message);
+  restoreFocus();
 }
 function connectNarrative(g: GameRuntime) {
   g.events.on('ON_MILESTONE_UPDATED', payload => {
@@ -261,9 +281,14 @@ document.addEventListener('click', async event => {
   finally { busy = false; render(); }
 });
 document.addEventListener('change',async event=>{const target=event.target as HTMLInputElement;if(target.id!=='local-save-file'||!target.files?.[0]||busy)return;busy=true;try{if(screen!=='recovery'&&game&&(!game.atTown||game.combat))throw new Error('街へ帰還してから読み込んでください');if(target.files[0].size>32*1024*1024)throw new Error('保存ファイルは32MB以内にしてください');await useLocalSave(await store.importLocalSave(await target.files[0].text()));notice('現在の端末保存を保管し、ファイルの進行を採用しました');}catch(error){notice(error instanceof Error?error.message:String(error));}finally{busy=false;render();}});
-document.addEventListener('change', async event => {const id=(event.target as Element).id;if(id==='skill-tier'){skillTierFilter=Number((event.target as HTMLSelectElement).value);render();}if(id==='skillbook-weapon'){bookWeapon=(event.target as HTMLSelectElement).value as typeof bookWeapon;render();}if(id==='smith-weapon'){smithWeaponId=(event.target as HTMLSelectElement).value;render();}if(id==='trial-sub'){trialSubId=(event.target as HTMLSelectElement).value;render();}if(id==='lab-weapon'){labWeaponId=(event.target as HTMLSelectElement).value;render();} if ((event.target as Element).id === 'target-row') targetRow=(event.target as HTMLSelectElement).value as 'FRONT'|'BACK'; if ((event.target as Element).id === 'stance-select') { game!.changeStance((event.target as HTMLSelectElement).value as TacticsStance); await game!.persist(); render(); } });
+document.addEventListener('change', async event => {const id=(event.target as Element).id;if(id==='skill-tier'){skillTierFilter=Number((event.target as HTMLSelectElement).value);render();}if(id==='skillbook-weapon'){bookWeapon=(event.target as HTMLSelectElement).value as typeof bookWeapon;render();}if(id==='smith-weapon'){smithWeaponId=(event.target as HTMLSelectElement).value;render();}if(id==='trial-sub'){trialSubId=(event.target as HTMLSelectElement).value;render();}if(id==='lab-weapon'){labWeaponId=(event.target as HTMLSelectElement).value;render();} if ((event.target as Element).id === 'target-row') targetRow=(event.target as HTMLSelectElement).value as 'FRONT'|'BACK'; if ((event.target as Element).id === 'stance-select') { if(busy)return;busy=true;try{game!.changeStance((event.target as HTMLSelectElement).value as TacticsStance);await game!.persist();}catch(error){notice(error instanceof Error?error.message:String(error));}finally{busy=false;render();} } });
 cloud.onChange=()=>{void cloud.status().then(status=>{cloudStatus=status;if(screen==='town'&&townTab==='cloud'&&!busy&&!(document.activeElement instanceof HTMLInputElement))render();}).catch(()=>{});};
 window.addEventListener('online',()=>{if(!['recovery','local-conflict'].includes(screen))void cloud.flush();});
 async function boot() {try{cloudStatus=await cloud.status();}catch{notice('同期設定を読み込めませんでした');}try{await useLocalSave(await store.load());}catch(error){screen='recovery';notice(error instanceof Error?error.message:'保存データを読み込めませんでした');}render();}
 void boot();
-if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('/sw.js');
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  void navigator.serviceWorker.register('/sw.js').then(registration=>{
+    const waiting=()=>{if(registration.waiting&&navigator.serviceWorker.controller){updateReady=true;if(!busy)render();}};
+    waiting();registration.addEventListener('updatefound',()=>registration.installing?.addEventListener('statechange',waiting));
+  }).catch(()=>notice('オフライン起動の準備ができませんでした。通信がある状態で開き直してください'));
+}

@@ -8,6 +8,8 @@ export interface LocalSaveMeta{schemaVersion:1;revision:number;generation?:strin
 export interface LocalSaveBackup{id:number;json:string}
 export interface LocalSaveInspection{data:unknown;meta?:LocalSaveMeta;backups:LocalSaveBackup[];inconsistent:boolean;issue?:LocalSaveError}
 export interface SaveAdapter{
+ /** True only when write and cloud save transactions validate the complete incoming local save. */
+ readonly validatesLocalWrites?:true;
  read():Promise<GameSave|undefined>;write(save:GameSave):Promise<void>;cloudTransaction?:CloudTransaction;
  inspect?(observeOnly?:boolean):Promise<LocalSaveInspection>;
  replaceWithArchive?(save:GameSave|undefined,reason:string):Promise<void>;
@@ -43,6 +45,7 @@ function commit(c:Contents,data:GameSave|undefined){
 }
 export interface MemorySaveBackend{contents:Contents;archives:{reason:string;data:unknown;meta?:LocalSaveMeta}[]}
 export class MemorySaveAdapter implements SaveAdapter{
+ public readonly validatesLocalWrites=true;
  private expected?:Cursor;public issue?:LocalSaveError;
  constructor(private readonly backend:MemorySaveBackend={contents:{data:undefined,backups:[],cloud:{}},archives:[]}){}
  public fork(){return new MemorySaveAdapter(this.backend);}
@@ -56,6 +59,7 @@ export class MemorySaveAdapter implements SaveAdapter{
 
 // The IDB factory is injected; this module remains usable without a DOM.
 export class IndexedDbSaveAdapter implements SaveAdapter{
+ public readonly validatesLocalWrites=true;
  private expected?:Cursor;public issue?:LocalSaveError;
  constructor(private readonly factory:any,private readonly name='necromance-brave'){}
  private database():Promise<any>{return new Promise((resolve,reject)=>{const request=this.factory.open(this.name,1);request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('save'))request.result.createObjectStore('save');};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);request.onblocked=()=>reject(new LocalSaveError('STORAGE_FAILED','別の画面が保存データの更新を妨げています'));});}

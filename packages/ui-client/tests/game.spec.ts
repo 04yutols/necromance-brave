@@ -187,7 +187,7 @@ test('production app reopens offline from its service worker cache', async ({ pa
   await page.goto('/');
   await page.evaluate(async () => { await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) await new Promise<void>(resolve => navigator.serviceWorker.addEventListener('controllerchange', () => resolve(), { once: true })); });
   await context.setOffline(true);
-  await page.reload();
+  await page.goto('/?resume=1');
   await expect(page.getByRole('heading', { name: '冥府へ、名を刻め。' })).toBeVisible();
   await page.getByRole('button', { name: 'この名前で登録する' }).click();
   await expect(page.getByRole('heading', { name: '道を拓く、四人。' })).toBeVisible();
@@ -400,4 +400,18 @@ test('a valid old-client write can be adopted explicitly while archiving the inc
 });
 test('quota failure rolls back the IDB transaction, retains unsaved progress and permits retry',async({page})=>{
  const save=createGameSave(81405);save.profile.unallocatedStatPoints=1;await installEconomySave(page,save);await page.evaluate(()=>{const original=IDBObjectStore.prototype.put;(window as any).__localPut=original;IDBObjectStore.prototype.put=function(value:any,key?:IDBValidKey){if(key==='local-meta')throw new DOMException('quota','QuotaExceededError');return original.call(this,value,key);};});await page.getByRole('button',{name:/^STR \d+ \+$/}).click();await expect(page.getByRole('alert')).toContainText('端末保存に失敗しました');expect((await readEconomySave(page)).profile.unallocatedStatPoints).toBe(1);await page.evaluate(()=>{IDBObjectStore.prototype.put=(window as any).__localPut;});await page.getByRole('button',{name:'地図から探索へ',exact:true}).click();await expect(page.getByRole('alert')).toHaveCount(0);expect((await readEconomySave(page)).profile.unallocatedStatPoints).toBe(0);expect((await readEconomySave(page)).inventory.player.baseStats!.STR).toBe(save.inventory.player.stats.STR+1);
+});
+
+test('keyboard focus, expanded text and reduced motion keep mobile controls usable',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.setViewportSize({width:320,height:568});await page.goto('/');
+ await expect(page.locator('meta[name="viewport"]')).not.toHaveAttribute('content',/user-scalable=no|maximum-scale=1/);
+ await page.locator('[data-action="reroll-player"]').focus();await page.keyboard.press('Enter');await expect(page.locator('[data-action="reroll-player"]')).toBeFocused();
+ await page.getByRole('button',{name:'この名前で登録する',exact:true}).click();await page.getByRole('button',{name:'この三人と出発する',exact:true}).click();
+ await page.evaluate(()=>document.documentElement.style.fontSize='200%');await page.getByRole('button',{name:'地図',exact:true}).click();
+ await expect(page.getByRole('main')).toBeFocused();await expect(page.locator('[data-action="navigate"][data-value="map"]')).toHaveAttribute('aria-current','page');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await page.locator('#zone-stage').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+ await page.getByRole('button',{name:'主街',exact:true}).click();await page.getByRole('button',{name:'剣技手帳',exact:true}).click();await expect(page.locator('#skillbook-weapon')).toBeVisible();
+ await page.locator('#skillbook-weapon').focus();await page.locator('#skillbook-weapon').selectOption('KATANA');await expect(page.locator('#skillbook-weapon')).toBeFocused();
+ expect(await page.locator('#zone-stage').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);await page.screenshot({path:'test-results/mobile-expanded.png'});
+ await page.evaluate(()=>{const el=document.createElement('button');el.className='pulse';el.id='motion-probe';document.body.append(el);});expect(await page.locator('#motion-probe').evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
 });

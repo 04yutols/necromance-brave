@@ -58,3 +58,9 @@ test('corrupt combat actors, formations, moves and future skill versions are rej
   const data=structuredClone(g.save);change(data);const{backend,adapter}=legacy(data),store=new GameSaveStore(adapter);await assert.rejects(store.load());assert.deepEqual(backend.contents.data,data);assert.equal((backend.contents.data as any).floors[0].bossRoomState,1);assert.equal(backend.archives.length,0);
  }
 });
+
+test('validation cannot be skipped by routing a validated store adapter through an unvalidated cloud adapter',async()=>{
+ let writes=0;const cloudAdapter={read:async()=>undefined,write:async()=>{writes++;},cloudTransaction:async(update:any)=>{const r=update({revision:0},undefined);if(r.save)writes++;return r.value;}};
+ const store=new GameSaveStore(new MemorySaveAdapter());store.attachCloud(new CloudSyncController(cloudAdapter));const bad=createGameSave(81302);bad.inventory.playerWallet.col=-1;await assert.rejects(()=>store.persist(bad));assert.equal(writes,0);
+ const native=new MemorySaveAdapter();await assert.rejects(()=>native.write(bad));assert.equal(await native.read(),undefined);
+});
