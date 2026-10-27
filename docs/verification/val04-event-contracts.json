@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-27",
+  "passed": true,
+  "command": "npm run verify",
+  "tests": 258,
+  "failures": 0,
+  "coreRuntimeTests": 155,
+  "browserTests": 36,
+  "baselineBattles": 400000,
+  "eventTypes": 21,
+  "checks": [
+    "Typed payload contracts",
+    "Frozen payload and listener snapshots",
+    "Sync/async listener failure isolation",
+    "Direct, switch, poison, burn and simultaneous death outcomes",
+    "Phase interrupt order",
+    "No historical notification on restore",
+    "Domain reward cursor unchanged",
+    "Initial stance silent"
+  ]
+}

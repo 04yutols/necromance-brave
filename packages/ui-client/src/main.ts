@@ -166,7 +166,7 @@ function render() {
   if (message && screen !== 'registration' && townTab !== 'broker') showToast(message);
 }
 function connectNarrative(g: GameRuntime) {
-  g.events.on<{ milestoneIdx: number }>('ON_MILESTONE_UPDATED', payload => {
+  g.events.on('ON_MILESTONE_UPDATED', payload => {
     const id = payload.milestoneIdx === 0 ? 'ANC_02_OUTPOST_CRISIS' : payload.milestoneIdx === 1 ? 'ANC_03_GIMMICK_SEAL' : undefined;
     if (id) { const text = provider.anchor(g.floor, id, g.textContext()); g.save.journal.push(text); notice(text); }
     if (payload.milestoneIdx === 8) { const article = provider.generateGazette('DOOR', g.textContext()); g.save.journal.push(article.headline, article.body); }

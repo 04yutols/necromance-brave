@@ -207,6 +207,8 @@ necromance-brave/
 
 | イベント識別子 | 発火トリガー（Source） | ペイロード（引数データ） | 購読・実行されるハンドラ（Subscribers & Hooks） |
 | :--- | :--- | :--- | :--- |
+通知のpayload・同期配送・終了順序と復元規約は [VAL-04追補](val04_event_contract_spec.md) を正本とする。下表のシステム処理はドメイン側が実行し、報酬をUIの購読へ委譲しない。
+
 | **`ON_GAME_INITIALIZED`** | 新規ゲーム開始・登録確定時 | `(accountId, inputName?)` | 1. `SyllableNameGenerator` が主人公初期名とマスターシードを生成<br>2. 全100層の `FloorProgressStore` と戦績テレメトリを初期化 |
 | **`ON_TAVERN_SCOUT_INIT`** | 第1層酒場での仲間編成時 | `(masterSeed, floor: 1)` | 1. `SyllableNameGenerator` がロール別音素バイアス（DPS/TANK/HEAL）＋ゲーマータグ（25%）で仲間3名を命名・初期装備生成 |
 | **`ON_MILESTONE_UPDATED`**| クエスト達成 / マッピング閾値到達時 | `(floor, milestoneIdx: 0..9)`| 1. **[Gap 1]** `DropRateManager` が `milestoneFlags` を更新し、`cachedBaseUniqueRate`（0.001%〜0.010%）と `isPityActive` を再計算<br>2. `M01/M08` 達成時は街ショップに大器晩成掘り出し物を追加、`M09` 達成時はボス部屋を `STATE 1` へ遷移 |

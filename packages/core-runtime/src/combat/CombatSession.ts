@@ -25,6 +25,20 @@ export class CombatSession {
   public readonly timeline: CTBTimelineEngine;
   public readonly formation: PartyFormationManager;
   public readonly status: StatusAilmentManager;
+  private outcomeNotified = false;
+  private operationDepth = 0;
+  private operation<T>(run: () => T): T {
+    this.operationDepth++;
+    try { return run(); }
+    finally { if (--this.operationDepth === 0) this.publishOutcome(); }
+  }
+  private publishOutcome(): void {
+    if (this.mirrorHost || !this.finished || this.outcomeNotified) return;
+    this.outcomeNotified = true;
+    const payload = { floor: this.enemy.definition.floor, enemyId: this.enemy.id, won: this.won, rank: this.enemy.definition.rank };
+    if (this.won) this.events.emit('ON_ENEMY_DEFEATED', payload);
+    this.events.emit('ON_COMBAT_END', payload);
+  }
   public actions = 0;
   public breaks = 0;
   public playerWeakBreaks=0;
@@ -63,10 +77,11 @@ export class CombatSession {
   private previousTiers: Record<string, number> = {};
   public snapshot() {
     this.validateTelemetry();
-    return { ...(this.formation.counterSupport?{counterSupport:true}:{}),playerWeakBreaks:this.playerWeakBreaks,mirrorMode:this.mirrorMode,mirrorIntent:this.mirrorIntent,mirrorTargetId:this.mirrorTargetId,skillRulesetVersion: this.skillRulesetVersion as string|undefined, legacySkills: this.legacySkills, telemetry: this.telemetry, telemetryContext: this.telemetryContext, bossRulesetVersion: CardinalBossRules.version as string | undefined, party: this.party, enemy: this.enemy, count: this.timeline.count, actions: this.actions, breaks: this.breaks, firstBreakTurn: this.firstBreakTurn, parries: this.parries, switchCount: this.switchCount, log: this.log, slots: this.formation.slots, stance: this.formation.stance, chain: this.formation.chain, chainRemaining: this.formation.chainRemaining, switchCooldown: this.formation.switchCooldown, rearTicks: this.rearTicks, auraTicks: this.auraTicks, randomState: this.rng.getState(), previousTiers: this.previousTiers, oneShotRiskDetected: this.oneShotRiskDetected, ruleState: this.rules?.state, targetId: this.targetId };
+    return { ...(this.outcomeNotified?{outcomeNotified:true}:{}), ...(this.formation.counterSupport?{counterSupport:true}:{}),playerWeakBreaks:this.playerWeakBreaks,mirrorMode:this.mirrorMode,mirrorIntent:this.mirrorIntent,mirrorTargetId:this.mirrorTargetId,skillRulesetVersion: this.skillRulesetVersion as string|undefined, legacySkills: this.legacySkills, telemetry: this.telemetry, telemetryContext: this.telemetryContext, bossRulesetVersion: CardinalBossRules.version as string | undefined, party: this.party, enemy: this.enemy, count: this.timeline.count, actions: this.actions, breaks: this.breaks, firstBreakTurn: this.firstBreakTurn, parries: this.parries, switchCount: this.switchCount, log: this.log, slots: this.formation.slots, stance: this.formation.stance, chain: this.formation.chain, chainRemaining: this.formation.chainRemaining, switchCooldown: this.formation.switchCooldown, rearTicks: this.rearTicks, auraTicks: this.auraTicks, randomState: this.rng.getState(), previousTiers: this.previousTiers, oneShotRiskDetected: this.oneShotRiskDetected, ruleState: this.rules?.state, targetId: this.targetId };
   }
   public static restore(snapshot: ReturnType<CombatSession['snapshot']>, events = new GlobalEventBus()): CombatSession {
     snapshot = structuredClone(snapshot);
+    if(snapshot.outcomeNotified!==undefined&&snapshot.outcomeNotified!==true)throw new Error('Invalid outcome notification checkpoint');
     if(snapshot.counterSupport!==undefined&&typeof snapshot.counterSupport!=='boolean')throw new Error('Invalid counter support checkpoint');
     const opening=snapshot.enemy.openingBreakResistanceRemaining;if(opening!==undefined&&(!Number.isInteger(opening)||opening<0||opening>(snapshot.enemy.definition.reachableCombat?.openingBreakResistanceCounts??-1)))throw new Error('Invalid opening resistance checkpoint');
     for(const a of [...snapshot.party,snapshot.enemy]){T1.validate(a);Authority.validate(a);Mastery.validate(a);}
@@ -89,6 +104,7 @@ export class CombatSession {
     session.targetId = snapshot.targetId;
     for (const key of ['actions', 'breaks', 'firstBreakTurn', 'parries', 'switchCount', 'log', 'rearTicks', 'auraTicks', 'previousTiers', 'oneShotRiskDetected'] as const) Object.assign(session, { [key]: snapshot[key] });
     Object.assign(session.formation, { slots: snapshot.slots, stance: snapshot.stance, chain: snapshot.chain, chainRemaining: snapshot.chainRemaining, switchCooldown: snapshot.switchCooldown });
+    session.outcomeNotified = snapshot.outcomeNotified === true || session.finished;
     return session;
   }
   public nextActor(): CombatActor | undefined { return [...this.party, this.enemy].filter(a => a.hp > 0).sort((a, b) => a.waitCount - b.waitCount)[0]; }
@@ -126,7 +142,8 @@ export class CombatSession {
     }
   }
   private record(text: string): void { this.log.push(text); if (this.log.length > 80) this.log.shift(); }
-  public step(playerAction?: AllyAction): CombatActor | undefined {
+  public step(playerAction?: AllyAction): CombatActor | undefined { return this.operation(() => this.stepAction(playerAction)); }
+  private stepAction(playerAction?: AllyAction): CombatActor | undefined {
     if (this.finished) return undefined;
     if (this.actions++ > 10000) throw new Error('Combat exceeded action budget');
     const actor = this.timeline.advance(delta => this.elapse(delta));
@@ -147,7 +164,6 @@ export class CombatSession {
     else this.execute(actor, actor.role === 'PLAYER' && playerAction ? playerAction : this.autonomousAction(actor));
     for(const buff of actor.buffs)if(!continuingMirrorCast&&buff.turns!==undefined && buff.appliedAction!==this.actions)buff.turns--;actor.buffs=actor.buffs.filter(b=>b.turns===undefined||b.turns>0);
     this.formation.autoShift();
-    if (this.finished) this.events.emit(this.won ? 'ON_ENEMY_DEFEATED' : 'ON_COMBAT_END', { floor: this.enemy.definition.floor, enemyId: this.enemy.id, won: this.won, rank: this.enemy.definition.rank });
     return actor;
   }
   private elapse(delta: number): void {
@@ -236,7 +252,8 @@ export class CombatSession {
     } finally {actor.physicalAttr=physical;actor.element=element;this.targetId=this.rules?.state.targets.some(t=>t.id===target&&t.hp<=0)?'BODY':target;}
   }
 
-  public execute(actor: CombatActor, action: AllyAction): void {
+  public execute(actor: CombatActor, action: AllyAction): void { this.operation(() => this.executeAction(actor, action)); }
+  private executeAction(actor: CombatActor, action: AllyAction): void {
     if (actor.hp <= 0 || this.finished) return;
     const target = this.party.find(a => a.id === action.targetId) ?? actor;
     const stance = this.formation.stance;
@@ -284,7 +301,7 @@ export class CombatSession {
     if (actor.sp < cost) { if(explicit)throw new Error('Insufficient SP for selected skill'); kind = 'NORMAL'; [cost, base, post, mult, breakDamage] = defaults.NORMAL;mutation=undefined;execution=undefined;skill=undefined; }
     actor.sp -= cost;
     if (kind === 'NORMAL') actor.sp = Math.min(actor.maxSp, actor.sp + (actor.ailments.AIL_06_CURSE ? 7 : Authority.is(actor,'TOPOLOGY_DUAL')?AuthorityRules.rules.equipment.dualNormalSp:15));
-    else { this.credit('SKILL_SEEKER', actor); T1.trigger(actor,'ON_SKILL_CAST',{skill:true});this.events.emit('ON_SKILL_CAST', { actorId: actor.id, kind }); }
+    else { this.credit('SKILL_SEEKER', actor); T1.trigger(actor,'ON_SKILL_CAST',{skill:true});this.events.emit('ON_SKILL_CAST', { actorId: actor.id, kind, ...(skill?{skillId:skill.skillId}:{}) }); }
     this.status.onAttack(actor);
     const skillTier = kind === 'HEAVY' ? 3 : kind === 'MID' ? 2 : kind === 'LIGHT' ? 1 : 0;
     const combo = !!skillTier && this.previousTiers[actor.id] === skillTier - 1 && skillTier > 1;
@@ -395,7 +412,8 @@ export class CombatSession {
     }
   }
 
-  public switch(outgoing: CombatActor): boolean {
+  public switch(outgoing: CombatActor): boolean { return this.operation(() => this.switchAction(outgoing)); }
+  private switchAction(outgoing: CombatActor): boolean {
     if (this.finished) return false;
     const incoming = this.formation.responder(outgoing, this.enemy);
     if (!incoming) return false;

@@ -19,7 +19,7 @@ Codex・Claude Code・Cursor等のコーディングエージェントは、実�
 - `docs/specs/`: 全18仕様書（Markdown）および4大マスタJSONの原本。最初期の設計判断や詳細数式は常に `docs/specs/master_architecture_integration_spec.md` を参照すること。
 - `.agents/skills/`: エージェント用専門スキル定義（`cardinal-floor-architect`, `cardinal-story-weaver`, `cardinal-combat-balancer`）。
 - `packages/cardinal-engine`: [Layer 3] DOM非依存の純粋数理・プロシージャル生成エンジン（PRNG、音節命名、階層スケーリング、生態系＆ソウル合成、クエスト生成、街経済、剣技変異、戦績/秘匿ユニーク合成）。
-- `packages/core-runtime`: [Layer 2 & 4] ヘッドレスで完全動作するCTBタイムライン、4バケットバフ・状態異常計算、前後衛4人ローテーション、仲間自律戦闘AI、街帰還5フェーズバッチ、IndexedDBストア、全15イベントバス。
+- `packages/core-runtime`: [Layer 2 & 4] ヘッドレスで完全動作するCTBタイムライン、4バケットバフ・状態異常計算、前後衛4人ローテーション、仲間自律戦闘AI、街帰還5フェーズバッチ、IndexedDBストア、基本15種と拡張6種の型付きイベントバス。
 - `packages/cardinal-mcp`: [Layer 0] コーディングエージェントがカーディナルの数理計算・バリデーション・モンテカルロCTB模擬戦を呼び出すためのMCPサーバー＆CLI。
 - `packages/ui-client`: [Layer 1] スマホ縦画面（9:16 / `100dvh` 固定 / 3ゾーン比率 6% : 80% : 14%）のWebクライアントおよびプロシージャル刀身SVG・Paper Doll 4層合成レンダラー。
 

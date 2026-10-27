@@ -14,7 +14,7 @@ export class PartyFormationManager {
     this.slots = ['PLAYER', 'TANK', 'DPS', 'HEAL','ENEMY'].flatMap(role => party.filter(a=>a.role===role).map(a=>a.id));
   }
   public isFront(actor: CombatActor): boolean { return this.slots.indexOf(actor.id) < 2; }
-  public setStance(stance: TacticsStance): void { this.stance = stance; this.events.emit('ON_TACTICS_CHANGED', { stance }); }
+  public setStance(stance: TacticsStance): void { this.stance = stance; this.events.emit('ON_TACTICS_CHANGED', { stance, counterSupport: this.counterSupport }); }
   public elapse(counts: number): void {
     this.switchCooldown = Math.max(0, this.switchCooldown - counts);
     this.chainRemaining = Math.max(0, this.chainRemaining - counts);

@@ -34,7 +34,7 @@ test('additional documented opcodes execute and frozen effects ignore event bus 
  const p=actor(),base=Synth.synthesizeTier1('BREAK_CRUSHER','STR',1);
  T1.freeze(p,[{...base,opcodeType:'OP_PASSIVE_ATK',effectValue:.1},{...base,skillUid:'T1_C03_AGI_R2',rank:2,opcodeType:'OP_REDUCE_POST',effectValue:2},{...base,skillUid:'T1_C03_DEX_R3',rank:3,opcodeType:'OP_CRIT_UP',effectValue:.02}]);
  const effects=T1.effects(p);assert.equal(effects.atkMultiplier,1.1);assert.equal(effects.postReduction,2);assert.equal(effects.critBonus,.02);
- const save=createGameSave(380),g=new GameRuntime(save);save.profile.synthesizedTier1Skills=[Synth.synthesizeTier1('PARRY_MASTER','VIT',1)];(g as any).encounter(g.ecosystem.monsters[0]);const before=structuredClone(g.party[0]);g.events.emit('ON_PARRY_SUCCESS',{actorId:'PLAYER'});assert.deepEqual(g.party[0],before);
+ const save=createGameSave(380),g=new GameRuntime(save);save.profile.synthesizedTier1Skills=[Synth.synthesizeTier1('PARRY_MASTER','VIT',1)];(g as any).encounter(g.ecosystem.monsters[0]);const before=structuredClone(g.party[0]);g.events.emit('ON_PARRY_SUCCESS',{actorId:'PLAYER',enemyId:'TEST_ENEMY'});assert.deepEqual(g.party[0],before);
  const frozen=structuredClone(g.combat!.snapshot());save.profile.synthesizedTier1Skills.push(Synth.synthesizeTier1('CLUTCH_HP10','STR',1));assert.deepEqual(g.combat!.snapshot(),frozen);
  const a=CombatSession.restore(frozen),b=CombatSession.restore(frozen);assert.deepEqual(a.run(),b.run());assert.deepEqual(a.party,b.party);
 });

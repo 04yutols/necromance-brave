@@ -44,10 +44,10 @@ export class GameRuntime {
     }
     this.ecosystem = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(save.profile.currentActiveFloor, save.profile.masterSeed);
     this.rng = new SeededPRNG(save.run.randomState ?? SeededPRNG.computeDeterministicSeed(save.profile.masterSeed, save.profile.currentActiveFloor, 0));
-    for (const event of ['ON_PARRY_SUCCESS', 'ON_SWITCH_ENTRY', 'ON_SKILL_CAST'] as const) this.events.on<{ actorId: string; outgoingId?: string }>(event, payload => {
-      if (!this.isAuthorityTrial && !this.save.inventory.player.tier1Skills && (payload.actorId === this.save.inventory.player.id || event === 'ON_SWITCH_ENTRY' && payload.outgoingId === this.save.inventory.player.id)) TelemetryRuntime.trigger(this.save, event, this.save.inventory.player);
+    for (const event of ['ON_PARRY_SUCCESS', 'ON_SWITCH_ENTRY', 'ON_SKILL_CAST'] as const) this.events.on(event, payload => {
+      if (!this.isAuthorityTrial && !this.save.inventory.player.tier1Skills && (payload.actorId === this.save.inventory.player.id || event === 'ON_SWITCH_ENTRY' && 'outgoingId' in payload && payload.outgoingId === this.save.inventory.player.id)) TelemetryRuntime.trigger(this.save, event, this.save.inventory.player);
     });
-    this.events.on<{ actorId: string }>('ON_ACTOR_TURN_START', payload => { if (!this.isAuthorityTrial && !this.save.inventory.player.tier1Skills && payload.actorId === this.save.inventory.player.id) TelemetryRuntime.trigger(this.save, 'ON_ACTOR_TURN_START', this.save.inventory.player); });
+    this.events.on('ON_ACTOR_TURN_START', payload => { if (!this.isAuthorityTrial && !this.save.inventory.player.tier1Skills && payload.actorId === this.save.inventory.player.id) TelemetryRuntime.trigger(this.save, 'ON_ACTOR_TURN_START', this.save.inventory.player); });
 
     if(save.profile.authorityTrial?.status==='ACTIVE'&&save.profile.authorityTrial.battle){
       if(save.run.combatSnapshot)throw new Error('Trial and exploration combat cannot coexist');
@@ -208,7 +208,7 @@ export class GameRuntime {
     this.party.forEach(a=>SkillMasteryManager.initialize(a));
     this.combat = new CombatSession(this.party, definition, this.state.milestoneFlags, this.rng, this.events, rule, { campaign:!!this.save.profile.campaignRulesetVersion, rank5SoulCount: this.save.inventory.playerSoulInventory.filter(s=>s.rank===5).length });
     if(rule==='RULE_E_MIRROR_DUEL'){const copy=structuredClone(this.save.inventory.player);copy.id=`RED_MIRROR_${this.save.run.combatSerial}`;copy.name=SyllableNameGenerator.generateCharacterName(new SeededPRNG(SeededPRNG.computeDeterministicSeed(this.save.profile.masterSeed,this.floor,this.save.run.combatSerial!)),'DPS',this.party.map(a=>a.name));this.combat.enableMirror(copy);this.combat.enemy.definition.encounterKind='RED_MIRROR';}
-    this.combat.formation.setStance(this.save.profile.currentTacticsStance);
+    this.combat.formation.stance=this.save.profile.currentTacticsStance;
     this.combat.formation.setCounterSupport(this.save.profile.counterSupport??false);
     const pending = this.save.run.pendingTrapEffects;
     if (pending) {
@@ -247,8 +247,8 @@ export class GameRuntime {
     delete this.save.run.pendingNode;
   }
   public startBoss() { if (this.save.run.pendingCamp) throw new Error('Choose a camp meal first'); if (this.save.run.pendingChest) throw new Error('Resolve the chest first'); if (!this.atTown && this.save.run.activeSpotId !== SPOTS[5]) throw new Error('Boss route unavailable'); this.progression.beginBoss(); this.save.run.activeSpotId = SPOTS[5]; this.encounter(this.ecosystem.monsters[7]); }
-  public setCounterSupport(enabled:boolean){if(typeof enabled!=='boolean'||this.isAuthorityTrial)throw new Error('Counter support is a party order');if(enabled)this.save.profile.counterSupport=true;else delete this.save.profile.counterSupport;this.combat?.formation.setCounterSupport(enabled);}
-  public changeStance(stance: TacticsStance) { if(this.isAuthorityTrial){this.combat!.formation.setStance(stance);return;}this.save.profile.currentTacticsStance = stance; this.combat?.formation.setStance(stance); }
+  public setCounterSupport(enabled:boolean){if(typeof enabled!=='boolean'||this.isAuthorityTrial)throw new Error('Counter support is a party order');if(enabled)this.save.profile.counterSupport=true;else delete this.save.profile.counterSupport;this.combat?.formation.setCounterSupport(enabled);this.events.emit('ON_TACTICS_CHANGED',{stance:this.combat?.formation.stance??this.save.profile.currentTacticsStance,counterSupport:enabled});}
+  public changeStance(stance: TacticsStance) { if(this.isAuthorityTrial){this.combat!.formation.setStance(stance);return;}this.save.profile.currentTacticsStance = stance; if(this.combat)this.combat.formation.setStance(stance);else this.events.emit('ON_TACTICS_CHANGED',{stance,counterSupport:this.save.profile.counterSupport??false}); }
   public advance(action?: AllyAction) {
     if (!this.combat) return;
     const manualPlayerAction=!!action&&this.combat.nextActor()?.role==='PLAYER';
