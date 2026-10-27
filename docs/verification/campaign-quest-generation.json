@@ -1,0 +1,2828 @@
+{
+  "date": "2026-10-27T00:23:48.218Z",
+  "masterDataDigest": "ee5f70af27ab1b39d36cb6f2f7b9ddfc1bd660ecac43b1b35455374ae567b57d",
+  "version": "1.0.0",
+  "seed": 731,
+  "passed": true,
+  "totalQuests": 1296,
+  "requiredQuests": 996,
+  "duration": {
+    "targetHours": [
+      300,
+      400
+    ],
+    "plannedHours": [
+      326.6666666666667,
+      386.6666666666667
+    ],
+    "scope": "DESIGN_BUDGET_NOT_MEASURED_PLAY_TIME",
+    "floors": [
+      {
+        "floor": 1,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 2,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 3,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 4,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 5,
+        "kind": "BOUNDARY",
+        "minutes": [
+          270,
+          330
+        ]
+      },
+      {
+        "floor": 6,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 7,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 8,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 9,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 10,
+        "kind": "BOUNDARY",
+        "minutes": [
+          270,
+          330
+        ]
+      },
+      {
+        "floor": 11,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 12,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 13,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 14,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 15,
+        "kind": "BOUNDARY",
+        "minutes": [
+          270,
+          330
+        ]
+      },
+      {
+        "floor": 16,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 17,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 18,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 19,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 20,
+        "kind": "BOUNDARY",
+        "minutes": [
+          270,
+          330
+        ]
+      },
+      {
+        "floor": 21,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 22,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 23,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 24,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 25,
+        "kind": "CHAPTER",
+        "minutes": [
+          420,
+          480
+        ]
+      },
+      {
+        "floor": 26,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 27,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 28,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 29,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 30,
+        "kind": "BOUNDARY",
+        "minutes": [
+          270,
+          330
+        ]
+      },
+      {
+        "floor": 31,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 32,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 33,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 34,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 35,
+        "kind": "BOUNDARY",
+        "minutes": [
+          270,
+          330
+        ]
+      },
+      {
+        "floor": 36,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 37,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 38,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 39,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 40,
+        "kind": "BOUNDARY",
+        "minutes": [
+          270,
+          330
+        ]
+      },
+      {
+        "floor": 41,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 42,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 43,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 44,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 45,
+        "kind": "BOUNDARY",
+        "minutes": [
+          270,
+          330
+        ]
+      },
+      {
+        "floor": 46,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 47,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 48,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 49,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 50,
+        "kind": "CHAPTER",
+        "minutes": [
+          420,
+          480
+        ]
+      },
+      {
+        "floor": 51,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 52,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 53,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 54,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 55,
+        "kind": "BOUNDARY",
+        "minutes": [
+          270,
+          330
+        ]
+      },
+      {
+        "floor": 56,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 57,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 58,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 59,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 60,
+        "kind": "BOUNDARY",
+        "minutes": [
+          270,
+          330
+        ]
+      },
+      {
+        "floor": 61,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 62,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 63,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 64,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 65,
+        "kind": "BOUNDARY",
+        "minutes": [
+          270,
+          330
+        ]
+      },
+      {
+        "floor": 66,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 67,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 68,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 69,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 70,
+        "kind": "BOUNDARY",
+        "minutes": [
+          270,
+          330
+        ]
+      },
+      {
+        "floor": 71,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 72,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 73,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 74,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 75,
+        "kind": "CHAPTER",
+        "minutes": [
+          420,
+          480
+        ]
+      },
+      {
+        "floor": 76,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 77,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 78,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 79,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 80,
+        "kind": "BOUNDARY",
+        "minutes": [
+          270,
+          330
+        ]
+      },
+      {
+        "floor": 81,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 82,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 83,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 84,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 85,
+        "kind": "BOUNDARY",
+        "minutes": [
+          270,
+          330
+        ]
+      },
+      {
+        "floor": 86,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 87,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 88,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 89,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 90,
+        "kind": "BOUNDARY",
+        "minutes": [
+          270,
+          330
+        ]
+      },
+      {
+        "floor": 91,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 92,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 93,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 94,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 95,
+        "kind": "BOUNDARY",
+        "minutes": [
+          270,
+          330
+        ]
+      },
+      {
+        "floor": 96,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 97,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 98,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 99,
+        "kind": "NORMAL",
+        "minutes": [
+          170,
+          200
+        ]
+      },
+      {
+        "floor": 100,
+        "kind": "CHAPTER",
+        "minutes": [
+          420,
+          480
+        ]
+      }
+    ]
+  },
+  "rows": [
+    {
+      "floor": 1,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 2,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 3,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 4,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 5,
+      "kind": "BOUNDARY",
+      "quests": 16,
+      "required": 13,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 6,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 7,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 8,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 9,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 10,
+      "kind": "BOUNDARY",
+      "quests": 16,
+      "required": 13,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 11,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 12,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 13,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 14,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 15,
+      "kind": "BOUNDARY",
+      "quests": 16,
+      "required": 13,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 16,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 17,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 18,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 19,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 20,
+      "kind": "BOUNDARY",
+      "quests": 16,
+      "required": 13,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 21,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 22,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 23,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 24,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 25,
+      "kind": "CHAPTER",
+      "quests": 20,
+      "required": 17,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name",
+          "player_weapon"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 26,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 27,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 28,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 29,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 30,
+      "kind": "BOUNDARY",
+      "quests": 16,
+      "required": 13,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 31,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 32,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 33,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 34,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 35,
+      "kind": "BOUNDARY",
+      "quests": 16,
+      "required": 13,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 36,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 37,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 38,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 39,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 40,
+      "kind": "BOUNDARY",
+      "quests": 16,
+      "required": 13,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 41,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 42,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 43,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 44,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 45,
+      "kind": "BOUNDARY",
+      "quests": 16,
+      "required": 13,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 46,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 47,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 48,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 49,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.03
+      }
+    },
+    {
+      "floor": 50,
+      "kind": "CHAPTER",
+      "quests": 20,
+      "required": 17,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name",
+          "player_weapon"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 51,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 52,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 53,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 54,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 55,
+      "kind": "BOUNDARY",
+      "quests": 16,
+      "required": 13,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 56,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 57,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 58,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 59,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 60,
+      "kind": "BOUNDARY",
+      "quests": 16,
+      "required": 13,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 61,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 62,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 63,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 64,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 65,
+      "kind": "BOUNDARY",
+      "quests": 16,
+      "required": 13,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 66,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 67,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 68,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 69,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 70,
+      "kind": "BOUNDARY",
+      "quests": 16,
+      "required": 13,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 71,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 72,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 73,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 74,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 75,
+      "kind": "CHAPTER",
+      "quests": 20,
+      "required": 17,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name",
+          "player_weapon"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 76,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 77,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 78,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 79,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 80,
+      "kind": "BOUNDARY",
+      "quests": 16,
+      "required": 13,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 81,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 82,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 83,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 84,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 85,
+      "kind": "BOUNDARY",
+      "quests": 16,
+      "required": 13,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 86,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 87,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 88,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 89,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.15
+      }
+    },
+    {
+      "floor": 90,
+      "kind": "BOUNDARY",
+      "quests": 16,
+      "required": 13,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.4
+      }
+    },
+    {
+      "floor": 91,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.4
+      }
+    },
+    {
+      "floor": 92,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.4
+      }
+    },
+    {
+      "floor": 93,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.4
+      }
+    },
+    {
+      "floor": 94,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.4
+      }
+    },
+    {
+      "floor": 95,
+      "kind": "BOUNDARY",
+      "quests": 16,
+      "required": 13,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.4
+      }
+    },
+    {
+      "floor": 96,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.4
+      }
+    },
+    {
+      "floor": 97,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.4
+      }
+    },
+    {
+      "floor": 98,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.4
+      }
+    },
+    {
+      "floor": 99,
+      "kind": "NORMAL",
+      "quests": 12,
+      "required": 9,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name"
+        ],
+        "loreProbability": 0.4
+      }
+    },
+    {
+      "floor": 100,
+      "kind": "CHAPTER",
+      "quests": 20,
+      "required": 17,
+      "validation": {
+        "valid": true,
+        "emojiViolations": [],
+        "blacklistViolations": [],
+        "missingPlaceholders": [],
+        "structuralViolations": [],
+        "usedPlaceholders": [
+          "ally_tank",
+          "ally_heal",
+          "ally_dps",
+          "boss_name",
+          "player_weapon"
+        ],
+        "loreProbability": 0.4
+      }
+    }
+  ]
+}

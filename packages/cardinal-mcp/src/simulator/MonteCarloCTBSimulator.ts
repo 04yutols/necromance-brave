@@ -1,3 +1,4 @@
+import {CardinalCampaignBossRules as CampaignBoss,type CampaignBossDifficulty} from '@necromance/cardinal-engine';
 import { CardinalEncounterRules, COMBAT_RULES, CombatRule, CardinalFloorScaler, CardinalMonsterAndSoulGenerator, SeededPRNG, MonsterDef, MASTER_PROVENANCE, CardinalSoulRules, CardinalProgressionRules, CardinalReachableCombatRules, CardinalSwordSkillRules, WEAPON_ROTATION_TABLE } from '@necromance/cardinal-engine';
 import { CombatSession, createActor, CombatActor, SkillMasteryManager, TelemetryEffectResolver, AuthorityEffectResolver } from '@necromance/core-runtime';
 export class MonteCarloCTBSimulator {
@@ -38,7 +39,7 @@ export class MonteCarloCTBSimulator {
     }catch(error){errors++;if(failures.length<3)failures.push(String(error));}
     return{mode:'SPECIAL_ENCOUNTER',rulesetVersion:CardinalEncounterRules.version,rule,floor,trials,seed:masterSeed,masterDataDigest:MASTER_PROVENANCE.masterDataDigest,profile:'EXPECTED_PARTY_MODERN_SKILLS',wins,winRate:wins/trials,averageActions:actions/trials,averageCounts:counts/trials,errors,failures,oneShotRiskDetected,acceptance:'TERMINATION_DIAGNOSTICS_WITHOUT_BOSS_WIN_RATE_TARGETS',passed:errors===0};
   }
-  public static auditParty(floor:number,input:CombatActor[],trials=1000,masterSeed=42,definition?:MonsterDef,counterPolicy:'AUTO'|'COUNTERS'='AUTO',unsealedInput?:CombatActor[]){
+  public static auditParty(floor:number,input:CombatActor[],trials=1000,masterSeed=42,definition?:MonsterDef,counterPolicy:'AUTO'|'COUNTERS'='AUTO',unsealedInput?:CombatActor[],campaignDifficulty?:CampaignBossDifficulty){
     CardinalFloorScaler.assertFloor(floor);if(!Number.isInteger(trials)||trials<1||trials>100000||!Array.isArray(input)||input.length!==4||!['AUTO','COUNTERS'].includes(counterPolicy))throw new Error('Invalid modern party audit');
     const roles=['PLAYER','DPS','TANK','HEAL'];if(new Set(input.map(a=>a.id)).size!==4||new Set(input.map(a=>a.role)).size!==4||input.some(a=>!roles.includes(a.role)))throw new Error('Invalid modern party roles');
     const cap=CardinalFloorScaler.computeFloorSnapshot(floor);
@@ -54,7 +55,8 @@ export class MonteCarloCTBSimulator {
     const cases=[0,2].map(flags=>{
       let wins=0,actions=0,counts=0,parries=0,switches=0,potionsUsed=0,oneShots=0;const failures:string[]=[],oneShotExamples:{trial:number;log:string[];party:{role:string;maxHp:number;def:number}[]}[]=[];
       for(let trial=0;trial<trials;trial++)try{
-        const party=structuredClone(flags===0?(unsealedInput??input):input),initialPotions=party.reduce((n,a)=>n+a.potions.hp+a.potions.cleanse,0),session=new CombatSession(party,boss,flags,new SeededPRNG(SeededPRNG.computeDeterministicSeed(masterSeed,floor,trial)));
+        const compiled=campaignDifficulty?CampaignBoss.apply(boss,flags===2,campaignDifficulty):boss;
+        const party=structuredClone(flags===0?(unsealedInput??input):input),initialPotions=party.reduce((n,a)=>n+a.potions.hp+a.potions.cleanse,0),session=new CombatSession(party,compiled,flags,new SeededPRNG(SeededPRNG.computeDeterministicSeed(masterSeed,floor,trial)));
         const damage=session.status.damage.bind(session.status);let statusOneShot=false;
         session.status.damage=(actor,amount)=>{if(actor.role!=='ENEMY'&&(Math.floor(amount*(actor.enhancedCurse&&actor.ailments.AIL_06_CURSE?1.15:1)))>=actor.maxHp)statusOneShot=true;damage(actor,amount);};
         if(counterPolicy==='COUNTERS'){
@@ -64,7 +66,7 @@ export class MonteCarloCTBSimulator {
       }catch(error){errors++;if(failures.length<3)failures.push(String(error));}
       return{trials,wins,winRate:wins/trials,averageActions:actions/trials,averageCounts:counts/trials,averageParries:parries/trials,averageSwitches:switches/trials,averagePotionsUsed:potionsUsed/trials,oneShots,oneShotExamples,errors:failures};
     });
-    const unsealed=cases[0],sealed=cases[1];return{mode:'MODERN_PARTY_SNAPSHOT',partySource:unsealedInput?'SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS':'CALLER_SUPPLIED_SNAPSHOT',reachableRulesetVersion:CardinalReachableCombatRules.version,skillRulesetVersion:CardinalSwordSkillRules.version,masterDataDigest:MASTER_PROVENANCE.masterDataDigest,floor,trials,seed:masterSeed,counterPolicy,oneShotPolicy:'DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED',winRateGimmickUnsealed:unsealed.winRate,winRateGimmickSealed:sealed.winRate,errors,oneShotRiskDetected,balancePassed:errors===0&&unsealed.winRate>=.15&&unsealed.winRate<=.3&&sealed.winRate>=.75&&sealed.winRate<=.9,unsealed,sealed};
+    const unsealed=cases[0],sealed=cases[1];return{mode:'MODERN_PARTY_SNAPSHOT',partySource:unsealedInput?'SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS':'CALLER_SUPPLIED_SNAPSHOT',reachableRulesetVersion:CardinalReachableCombatRules.version,skillRulesetVersion:CardinalSwordSkillRules.version,masterDataDigest:MASTER_PROVENANCE.masterDataDigest,floor,trials,seed:masterSeed,counterPolicy,campaignDifficulty,campaignBossRulesetVersion:campaignDifficulty?CampaignBoss.version:undefined,oneShotPolicy:'DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED',winRateGimmickUnsealed:unsealed.winRate,winRateGimmickSealed:sealed.winRate,errors,oneShotRiskDetected,balancePassed:errors===0&&unsealed.winRate>=.15&&unsealed.winRate<=.3&&sealed.winRate>=.75&&sealed.winRate<=.9,unsealed,sealed};
   }
   public static audit(floor: number, trials = 1000, masterSeed = 42, definition?: MonsterDef) {
     CardinalFloorScaler.assertFloor(floor);

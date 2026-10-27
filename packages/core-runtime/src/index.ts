@@ -41,3 +41,5 @@ export * from './cloud/CloudCheckpoint.js';
 export * from './cloud/CloudSyncController.js';
 
 export * from './combat/SkillMasteryManager.js';
+
+export * from './dungeon/CampaignQuestManager.js';

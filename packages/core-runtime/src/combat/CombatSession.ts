@@ -90,9 +90,9 @@ export class CombatSession {
     return session;
   }
   public nextActor(): CombatActor | undefined { return [...this.party, this.enemy].filter(a => a.hp > 0).sort((a, b) => a.waitCount - b.waitCount)[0]; }
-  constructor(public readonly party: CombatActor[], definition: MonsterDef, milestoneFlags: number, public readonly rng: SeededPRNG, public readonly events = new GlobalEventBus(), rule?: CombatRule, public readonly telemetryContext: { rank5SoulCount?: number; trial?: boolean } = {}, restoring = false, enemyOverride?:RuntimeEnemy) {
+  constructor(public readonly party: CombatActor[], definition: MonsterDef, milestoneFlags: number, public readonly rng: SeededPRNG, public readonly events = new GlobalEventBus(), rule?: CombatRule, public readonly telemetryContext: { rank5SoulCount?: number; trial?: boolean; campaign?:boolean } = {}, restoring = false, enemyOverride?:RuntimeEnemy) {
     if (rule) { this.rules = new SpecialCombatRuleManager(rule, definition.floor); if (rule === 'RULE_A_SEAL_CORE') this.targetId = 'SEAL_CORE'; }
-    this.enemy = enemyOverride??createEnemy(BossBattleCompiler.compile(definition, milestoneFlags,!restoring&&party.some(a=>a.role==='PLAYER'&&a.skillMasteryRulesetVersion==='1.0.0')));
+    this.enemy = enemyOverride??createEnemy(BossBattleCompiler.compile(definition, milestoneFlags,!restoring&&party.some(a=>a.role==='PLAYER'&&a.skillMasteryRulesetVersion==='1.0.0'),!restoring&&telemetryContext.campaign===true));
     if(!restoring&&this.enemy.definition.reachableCombat){this.enemy.openingBreakResistanceRemaining=this.enemy.definition.reachableCombat.openingBreakResistanceCounts;for(const actor of party)actor.waitCount=Math.max(actor.waitCount,this.enemy.definition.reachableCombat.openingPartyWaitCounts??0);}
     this.rules?.install(this.enemy);if(rule==='RULE_D_TREASURE_HUNT')this.enemy.waitCount=Encounters.rules.escapeCounts;
     this.formation = new PartyFormationManager(party, events);
@@ -417,7 +417,7 @@ export class CombatSession {
   }
   public enableMirror(copy:CombatActor){
     const definition=structuredClone(this.enemy.definition),maxBreak=this.enemy.maxBreak;Object.assign(this.enemy,structuredClone(copy),{role:'ENEMY',hp:copy.maxHp,sp:copy.maxSp,waitCount:0,activePostDelay:0,parryRemaining:0,guardRemaining:0,provokeRemaining:0,damageTaken:0,ailments:{},resistance:{},buffs:[],authorityOpening:true,authorityParryRemaining:0,breakGauge:0,breakRemaining:0,breakRecoveryRemaining:0,phase2:false,turns:0,cooldowns:{}});
-    Object.assign(definition,{id:copy.id,name:copy.name,hp:copy.maxHp,atk:copy.atk,def:copy.def,agi:copy.stats.AGI,playerLike:true,ai:'AI_01_ASSASSIN',weakPhysical:'NONE',weakElement:'NONE',resistPhysical:'NONE',soulDropRate:0});delete definition.environmentalAura;delete definition.reachableCombat;delete this.enemy.openingBreakResistanceRemaining;this.enemy.definition=definition;this.enemy.maxBreak=maxBreak;
+    Object.assign(definition,{id:copy.id,name:copy.name,hp:copy.maxHp,atk:copy.atk,def:copy.def,agi:copy.stats.AGI,playerLike:true,ai:'AI_01_ASSASSIN',weakPhysical:'NONE',weakElement:'NONE',resistPhysical:'NONE',soulDropRate:0});delete definition.environmentalAura;delete definition.reachableCombat;delete definition.campaignCombat;delete this.enemy.openingBreakResistanceRemaining;this.enemy.definition=definition;this.enemy.maxBreak=maxBreak;
     for(const actor of this.party)Object.assign(actor,{definition:{...structuredClone(definition),id:actor.id,name:actor.name,hp:actor.maxHp,atk:actor.atk,def:actor.def,agi:actor.stats.AGI},breakGauge:0,maxBreak,breakRemaining:0,breakRecoveryRemaining:0,phase2:false,cooldowns:{},turns:0});
     this.mirrorMode=true;T1.trigger(this.enemy,'ON_COMBAT_START');
   }

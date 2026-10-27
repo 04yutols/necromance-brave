@@ -37,7 +37,7 @@ test('trap resources and baked chest context include the canonical mimic and cur
   const context = readCardinalResource('cardinal://floor/100/context-snapshot') as { trap: { dc: number } };
   assert.equal(context.trap.dc, 2010);
   const baked = CardinalMcpToolkit.bakeFloorPackage(1, TIER1_STORIES[0], 42);
-  assert.equal(baked.trapRulesetVersion, '1.0.0'); assert.equal(baked.schemaVersion, '2.13.0'); assert.equal(baked.economyRulesetVersion, '1.0.0'); assert.equal(baked.facilities.meals.MID.cost.meat, 2);
+  assert.equal(baked.trapRulesetVersion, '1.0.0'); assert.equal(baked.schemaVersion, '2.15.0'); assert.equal(baked.economyRulesetVersion, '1.0.0'); assert.equal(baked.facilities.meals.MID.cost.meat, 2);
   assert.deepEqual(baked.trap.mimic, CardinalTrapRules.generateMimic(1, 42));
   assert.equal(baked.trap.context.effect, 'POISON');
 });
@@ -98,4 +98,9 @@ test('modern audits enforce the separate pre-seal XP cap and keep one-shot diagn
  await assert.rejects(()=>callCardinalTool('cardinal_audit_combat_simulation',{floor:1,trials:1,partyDefinition:party,unsealedPartyDefinition:invalid}));
  await assert.rejects(()=>callCardinalTool('cardinal_audit_combat_simulation',{floor:1,trials:1,unsealedPartyDefinition:party}));
  await assert.rejects(()=>callCardinalTool('cardinal_audit_combat_simulation',{floor:1,trials:1,counterPolicy:'COUNTERS'}));
+});
+test('campaign audits expose standard and milestone definitions and require party snapshots',async()=>{
+ const {createGameSave}=await import('@necromance/core-runtime'),save=createGameSave(99121),party=[save.inventory.player,...save.inventory.allies.map(a=>a.actor)];
+ for(const campaignDifficulty of['STANDARD','MILESTONE']){const result:any=await callCardinalTool('cardinal_audit_combat_simulation',{floor:1,trials:3,partyDefinition:party,unsealedPartyDefinition:party,campaignDifficulty});assert.equal(result.errors,0);assert.equal(result.campaignDifficulty,campaignDifficulty);assert.equal(result.campaignBossRulesetVersion,'1.0.0');}
+ await assert.rejects(()=>callCardinalTool('cardinal_audit_combat_simulation',{floor:1,trials:1,campaignDifficulty:'MILESTONE'}));
 });

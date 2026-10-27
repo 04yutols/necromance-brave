@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-27T00:19:12.528Z",
+  "scope": "CALIBRATION_HELPER_VS_MCP_BOOTSTRAP_PROFILES",
+  "account": 123,
+  "floors": [
+    1,
+    25,
+    80,
+    100
+  ],
+  "trialsPerSeal": 100,
+  "battleSeed": 42,
+  "exactWinRateParity": true,
+  "errors": 0,
+  "acceptance": "HELPER_PARITY_ONLY_NOT_FINAL_DIFFICULTY"
+}

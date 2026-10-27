@@ -42,7 +42,12 @@
     "audit:reachable-growth": "node scripts/audit-reachable-growth.mjs",
     "audit:reachable-combat": "node scripts/audit-reachable-combat.mjs",
     "calibrate:reachable-combat": "node scripts/calibrate-reachable-combat.mjs",
-    "audit:val01": "node scripts/audit-val01-matrix.mjs"
+    "audit:val01": "node scripts/audit-val01-matrix.mjs",
+    "audit:campaign": "node scripts/audit-campaign-combat.mjs",
+    "audit:campaign-quests": "node scripts/audit-campaign-quests.mjs",
+    "calibrate:campaign": "node scripts/calibrate-campaign-combat.mjs",
+    "calibrate:campaign:finalize": "node scripts/finalize-campaign-calibration.mjs",
+    "audit:campaign:combine": "node scripts/combine-campaign-audits.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

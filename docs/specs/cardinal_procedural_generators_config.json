@@ -3430,5 +3430,2996 @@
         "sha256": "a94b3afb5511f1ece6cc31c56cb2ea1352ec71570193dbc5a77ad05d7bc5e4f1"
       }
     ]
+  },
+  "campaignQuestRules": {
+    "version": "1.0.0",
+    "targetHours": [
+      300,
+      400
+    ],
+    "floorMinutes": {
+      "NORMAL": [
+        170,
+        200
+      ],
+      "BOUNDARY": [
+        270,
+        330
+      ],
+      "CHAPTER": [
+        420,
+        480
+      ]
+    },
+    "groups": {
+      "NORMAL": {
+        "patrol": 120,
+        "speciesKills": 12,
+        "eliteKills": 7,
+        "deliveryLowOre": 12,
+        "deliveryColMult": 2,
+        "weaponPlus": 5
+      },
+      "BOUNDARY": {
+        "patrol": 180,
+        "speciesKills": 20,
+        "eliteKills": 11,
+        "deliveryLowOre": 18,
+        "deliveryColMult": 3,
+        "weaponPlus": 6
+      },
+      "CHAPTER": {
+        "patrol": 280,
+        "speciesKills": 28,
+        "eliteKills": 16,
+        "deliveryLowOre": 24,
+        "deliveryColMult": 4,
+        "weaponPlus": 7
+      }
+    },
+    "rewardColMultipliers": [
+      1,
+      1,
+      2,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      1,
+      2,
+      3,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      4,
+      5
+    ],
+    "bossReductionBps": {
+      "BOUNDARY": [
+        500,
+        1000
+      ],
+      "CHAPTER": [
+        1000,
+        1500
+      ]
+    },
+    "weaponLife": {
+      "normal": 3,
+      "unique": 5
+    },
+    "floorIncidents": [
+      {
+        "floor": 1,
+        "title": "毒霧の帰還標",
+        "incident": "毒霧で見失った帰還標を、前線の巡回記録からつなぎ直す。補給係は、地図のないまま出発する者をもう増やしたくないと言う。",
+        "resolution": "帰還路と危険地帯が同じ地図に記され、後続隊が準備を選べるようになった。"
+      },
+      {
+        "floor": 2,
+        "title": "火を失った工房",
+        "incident": "工房の炉へ鉱石が届かず、修理待ちの武器が積み重なっている。外縁の群れを調べ、運搬路を確保してほしい。",
+        "resolution": "運搬の手順と修復材が揃い、工房は次の巡回へ武器を送り出せる。"
+      },
+      {
+        "floor": 3,
+        "title": "見張り台の空白",
+        "incident": "見張り台から届く報告に同じ時間帯の空白がある。群れの移動と道の状態を比べ、見落とされた危険を探す。",
+        "resolution": "報告の空白に群れの通り道が重なり、交代する見張りが情報を引き継げるようになった。"
+      },
+      {
+        "floor": 4,
+        "title": "埋もれた荷車道",
+        "incident": "崩れた石壁の下に、古い荷車道の標石が見つかった。新しい地図と碑文を照合し、使える道だけを選び出す。",
+        "resolution": "古い道を丸ごと信じず、今の前線へつながる区間を確かめて地図へ戻した。"
+      },
+      {
+        "floor": 5,
+        "title": "境界の防毒幕",
+        "incident": "五層境界の前線で防毒幕が傷み、補給隊の出発が止まった。守護者への対抗策と、前線を支える修復を同時に進める。",
+        "resolution": "補給と実戦の記録が揃った。境界の主を倒すための出撃を、前線全体で支えられる。"
+      },
+      {
+        "floor": 6,
+        "title": "名のない埋葬地",
+        "incident": "道沿いの石標が埋葬地の境を示していた。掘り返す場所と残す場所を見極めながら、巡回路を通し直す。",
+        "resolution": "碑文の写しと迂回路を残し、記録のない場所を空白のまま踏み荒らすことは避けられた。"
+      },
+      {
+        "floor": 7,
+        "title": "切れた巻き上げ索",
+        "incident": "採掘用の索が切れ、前線に道具を届けられない。工房は修復材を求め、調査隊は周辺の危険種を追っている。",
+        "resolution": "修復に必要な材と移動記録を工房へ渡した。索を直す間にも使える迂回路が残った。"
+      },
+      {
+        "floor": 8,
+        "title": "旅人の余白",
+        "incident": "先行する旅人の地図に、わざと塗り残したような余白がある。危険の見落としか、通行を避けるための印かを調べる。",
+        "resolution": "余白の理由は一つではなかった。確かめた事実と推測を分けて、次の地図へ書き継いだ。"
+      },
+      {
+        "floor": 9,
+        "title": "鳴らない警鐘",
+        "incident": "前線の警鐘が鳴らず、群れの接近が伝わらなくなった。巡回報告と補給を集め、警報に頼り切らない守り方を整える。",
+        "resolution": "警鐘の修復とともに、見張り同士が直接報告を回す手順も残すことができた。"
+      },
+      {
+        "floor": 10,
+        "title": "黒鉄の総点検",
+        "incident": "境界の主への出撃前に、黒鉄の街道全体を点検する依頼が届いた。今までの地図と補給の記録を、一枚ずつ読み返す。",
+        "resolution": "ここまでに結んだ道が、決戦を支える攻略図になった。残る不確かな箇所も消さずに引き継ぐ。"
+      },
+      {
+        "floor": 11,
+        "title": "水門のずれ",
+        "incident": "水門の開閉記録と実際の水位が合わない。濡れた回廊を巡回し、調査員が同じ場所を測り直せる道を作る。",
+        "resolution": "比較できる観測点が地図に揃い、水位の変化を思い込みで処理せずに済むようになった。"
+      },
+      {
+        "floor": 12,
+        "title": "灯火の渡し場",
+        "incident": "渡し場の灯火が途切れ、どの桟橋へ物資を運べばよいか分からない。群れの活動と照明の空白を調べる。",
+        "resolution": "使える桟橋と危険な水路を分けて記録した。補給係は積み荷ごとに進路を選べる。"
+      },
+      {
+        "floor": 13,
+        "title": "沈んだ倉庫札",
+        "incident": "水没した倉庫の札だけが漂着した。中身を決めつけず、古い記録と今手に入る資源から補給計画を立て直す。",
+        "resolution": "失われた物資を当てにせず、今持ち帰れる資源で前線を支える計画へ更新した。"
+      },
+      {
+        "floor": 14,
+        "title": "湿原の測量杭",
+        "incident": "測量杭が動いたとの報告が続く。足場の変化なのか、別の危険が潜んでいるのかを、複数の道から確かめる。",
+        "resolution": "測量の基準と移動の危険を別々に記録し、一つの杭に頼らない調査へ切り替えた。"
+      },
+      {
+        "floor": 15,
+        "title": "深水圧の前線",
+        "incident": "五層境界の圧力変化で道具の故障が増えた。守護者への挑戦に備え、装備の点検と避難路の照合を進める。",
+        "resolution": "故障の報告と巡回記録がまとまり、四人で対処手順を確かめて出撃できる。"
+      },
+      {
+        "floor": 16,
+        "title": "錆びた伝声管",
+        "incident": "前線の伝声管が詰まり、連絡が届くまで時間がかかる。直接伝えに行ける道と、報告の写しを置く場所を探す。",
+        "resolution": "伝声管が使えなくても報告を引き継げるよう、経路と記録の置き方を揃えた。"
+      },
+      {
+        "floor": 17,
+        "title": "水際の避難標",
+        "incident": "かつて安全だった岸辺に水が迫っている。避難標をそのまま信じず、今の道と群れの動きに合わせて読み直す。",
+        "resolution": "安全の印にも確認日が必要だと分かった。地図には古い印と今回の調査を併記した。"
+      },
+      {
+        "floor": 18,
+        "title": "二重の航路図",
+        "incident": "同じ回廊を描いた航路図が食い違っている。正しい一枚を選ぶ前に、両方が何を基準にしたのかを調べる。",
+        "resolution": "互いの基準を照合できる写しが揃った。異なる水位の記録を混ぜずに進路を選べる。"
+      },
+      {
+        "floor": 19,
+        "title": "止まった揚水輪",
+        "incident": "揚水輪の停止で前線の床が沈み始めた。修復の準備と巡回を進め、物資を濡らさず運べる区間を確保する。",
+        "resolution": "修復を待つ間の運搬路も記録した。前線の備えを一つの装置だけに任せずに済む。"
+      },
+      {
+        "floor": 20,
+        "title": "水没街道の引継ぎ",
+        "incident": "次の境界へ向かう前に、水没街道の観測と補給を引き継いでほしいという依頼が来た。主への対抗準備も記録へ加える。",
+        "resolution": "今の水位と道の状態を揃えた攻略図ができた。境界の先へ行く者にも、戻る者にも役立てられる。"
+      },
+      {
+        "floor": 21,
+        "title": "根に消えた道標",
+        "incident": "道標が巨樹の根に覆われ、古い街道の位置が分からない。生態調査と碑文の写しから、今も通れる道を探す。",
+        "resolution": "根を傷めずに通れる区間を記録し、古い街道の名を新しい道へ無理に当てはめずに済んだ。"
+      },
+      {
+        "floor": 22,
+        "title": "胞子袋の破れ",
+        "incident": "防護用の袋が傷み、調査道具の手入れが追い付かない。修復材を届け、胞子の濃い区域を巡回記録から分ける。",
+        "resolution": "道具の修復だけでなく、補給のたびに状態を点検する手順が前線へ残った。"
+      },
+      {
+        "floor": 23,
+        "title": "森の音見図",
+        "incident": "姿が見えない群れの音を記した調査図が見つかった。音だけで敵を決めつけず、実際の活動域と照合する。",
+        "resolution": "聞こえた音と確認できた生態を別に書き残し、調査図の精度を少しずつ高められる。"
+      },
+      {
+        "floor": 24,
+        "title": "渡し場の根橋",
+        "incident": "渡し場へ続く根橋に傷みが見つかった。通行の集中を避けるため、迂回路と前線の補給を調べる。",
+        "resolution": "根橋に頼り切らない巡回路ができた。修復中も前線へ必要な物資を届けられる。"
+      },
+      {
+        "floor": 25,
+        "title": "苗床の大章",
+        "incident": "二十五層の境界で、複数の群れが同じ苗床へ向かっている。通常の巡回を超えた調査と、長い決戦の準備が必要だ。",
+        "resolution": "群れ、碑文、補給路を結んだ調査記録が揃った。分からない部分も残したまま、大章の主へ挑む。"
+      },
+      {
+        "floor": 26,
+        "title": "枯れ枝の観測所",
+        "incident": "観測所の屋根が枯れ枝に埋まり、集めた記録が散らばった。写しを照合しながら、新しい観測経路を作る。",
+        "resolution": "失われた記録を想像で埋めず、確かめ直せる地点を攻略図へ加えた。"
+      },
+      {
+        "floor": 27,
+        "title": "苦い薬草の道",
+        "incident": "薬草の育つ場所で危険種の目撃が増えた。採れる量を当てにする前に、安全に調べ続けられる道を確保する。",
+        "resolution": "薬草の情報と危険種の活動域が同じ図にまとまり、支援役も補給を計画しやすくなった。"
+      },
+      {
+        "floor": 28,
+        "title": "木肌の書き置き",
+        "incident": "木肌に残された書き置きが、碑文の一節と似ている。誰の言葉かを断定せず、場所と前後の記録を集める。",
+        "resolution": "写しと採取地点を揃えて記録係へ渡した。言葉だけが一人歩きしないよう、出典も残す。"
+      },
+      {
+        "floor": 29,
+        "title": "胞子風の境目",
+        "incident": "風向きが変わる境目で調査隊の報告が食い違う。前線の道と群れの活動を、同じ条件で調べ直す。",
+        "resolution": "調べた条件を揃えることで、危険の増減を比較できる報告になった。"
+      },
+      {
+        "floor": 30,
+        "title": "巨樹の巡回帳",
+        "incident": "境界の決戦に向け、巨樹林の巡回帳をまとめる依頼が来た。装備と補給の準備も、それぞれの記録と照らし合わせる。",
+        "resolution": "仲間の得意な役割と道の危険を一緒に確認できる攻略帳が完成した。"
+      },
+      {
+        "floor": 31,
+        "title": "冷却路の蒸気",
+        "incident": "冷却路から蒸気があふれ、標識が読めない。工房へ修復材を届ける間に、見通しの悪い道を調べ直す。",
+        "resolution": "修復と迂回の両方を記録し、装置が直るまで前線を孤立させずに済む。"
+      },
+      {
+        "floor": 32,
+        "title": "坑夫の交代表",
+        "incident": "坑夫の交代表と実際の作業路が合っていない。人の行き先を決めつけず、前線の記録と道の状態を確認する。",
+        "resolution": "作業路と報告先を照合できる表が揃い、引き継ぎの漏れを減らせるようになった。"
+      },
+      {
+        "floor": 33,
+        "title": "熔鉱炉の余熱",
+        "incident": "止まったはずの炉に余熱が残る。危険種の動きと工房の報告を比べ、近づける場所を慎重に選ぶ。",
+        "resolution": "熱の観測と移動経路を分けて残した。次の調査が同じ危険を繰り返さずに済む。"
+      },
+      {
+        "floor": 34,
+        "title": "運搬橋の黒い砂",
+        "incident": "運搬橋に見慣れない砂が積もり、積み荷の通りが悪くなった。由来を断定せず、周辺の生態と地層を調べる。",
+        "resolution": "砂の採取地点と危険種の目撃が記録に揃い、修復の判断材料が増えた。"
+      },
+      {
+        "floor": 35,
+        "title": "炉壁の境界線",
+        "incident": "五層境界の炉壁で亀裂が広がっている。主への挑戦を急ぐ前に、前線の補強と対抗装備の点検を進める。",
+        "resolution": "出撃路と退路、装備と補給の準備が揃った。境界の異変を記録に残して決戦へ向かう。"
+      },
+      {
+        "floor": 36,
+        "title": "灰に隠れた目印",
+        "incident": "灰で目印が見えず、巡回隊が同じ分岐を通り過ぎてしまう。地図だけでなく、確認しやすい手掛かりも集める。",
+        "resolution": "分岐ごとの特徴を添えた地図になり、視界が悪い日も道を確認しやすくなった。"
+      },
+      {
+        "floor": 37,
+        "title": "空になった工具箱",
+        "incident": "前線の工具が足りず、修理が後回しになっている。修復材と運搬費を届け、危険な道の点検も進める。",
+        "resolution": "補給の記録に工具の点検を加えた。故障を見つけた時に報告を戻す手順も決まった。"
+      },
+      {
+        "floor": 38,
+        "title": "廃坑の通気図",
+        "incident": "古い通気図に、今は塞がれた道が描かれている。碑文と現在の巡回を照合し、危険な近道を見分ける。",
+        "resolution": "古い図の価値を残しながら、現在は通れない区間をはっきり記した。"
+      },
+      {
+        "floor": 39,
+        "title": "炭火の連絡所",
+        "incident": "連絡所の火が途切れ、前線からの報告が遅れている。代わりに足を運べる経路と、報告の置き場所を確保する。",
+        "resolution": "連絡所が止まっても情報を残せるよう、複数の引き継ぎ方が攻略図に加わった。"
+      },
+      {
+        "floor": 40,
+        "title": "灼熱街道の決算",
+        "incident": "次の境界を越える前に、修復と生態調査の成果を照合する。主への出撃を支える物資と手順を整えたい。",
+        "resolution": "巡回を重ねた意味が一つの攻略帳にまとまり、四人で決戦への準備を確認できた。"
+      },
+      {
+        "floor": 41,
+        "title": "雪の下の足跡",
+        "incident": "雪で足跡が消え、どの道が使われていたか分からない。古い記録と今の群れの動きから、安全な進路を調べる。",
+        "resolution": "足跡だけに頼らず確認できる地図が残り、後続隊も自分で道を選べるようになった。"
+      },
+      {
+        "floor": 42,
+        "title": "凍った配給庫",
+        "incident": "配給庫の扉が凍り、前線の備えを取り出せない。工房へ修復材を届け、別の補給路も確保する。",
+        "resolution": "修復を待つ間にも物資を回せるよう、前線の補給計画を組み直した。"
+      },
+      {
+        "floor": 43,
+        "title": "風雪の観測杭",
+        "incident": "観測杭の数値が日ごとに大きく変わる。測る場所と条件を揃え、群れの活動も同じ記録へ加える。",
+        "resolution": "測定条件と巡回経路が揃い、数字だけが切り離されない観測記録になった。"
+      },
+      {
+        "floor": 44,
+        "title": "白い分岐標",
+        "incident": "雪の反射で分岐標が見分けにくい。碑文と地形の特徴を調べ、文字以外の手掛かりも記録する。",
+        "resolution": "色や明るさだけに頼らない手掛かりを地図へ書き足し、帰還路を確かめやすくした。"
+      },
+      {
+        "floor": 45,
+        "title": "吹雪の前哨戦",
+        "incident": "五層境界の吹雪で前線が分断されかけている。装備、補給、交代の手順を揃えてから守護者へ向かう。",
+        "resolution": "四人それぞれの備えと役割を照合した。境界を越える出撃を、前線の記録が支える。"
+      },
+      {
+        "floor": 46,
+        "title": "氷の渡り板",
+        "incident": "氷上の渡り板が傷み、物資の運搬に危険が増えた。修復と迂回の両方を調べ、使い分けられるようにする。",
+        "resolution": "板を直すだけでなく、通れない時に選べる道を残すことができた。"
+      },
+      {
+        "floor": 47,
+        "title": "消えかけた測量線",
+        "incident": "測量線が雪に埋まり、古い地図と現在地がずれ始めた。碑文の位置も使って調査の基準を作り直す。",
+        "resolution": "比較の基準が攻略図に戻り、次の巡回も同じ場所から確かめ直せる。"
+      },
+      {
+        "floor": 48,
+        "title": "救護幕の重み",
+        "incident": "雪の重みで救護幕が傷み、野営の準備が進まない。修復材を届け、周囲の危険種を調べてほしい。",
+        "resolution": "救護の準備と周囲の情報が揃い、休息と前進を相談できる拠点になった。"
+      },
+      {
+        "floor": 49,
+        "title": "凍湖の反響",
+        "incident": "凍湖で聞こえる反響が調査の合図を紛らわせる。音の記録と実際の群れを、別々に確かめながら進む。",
+        "resolution": "反響と目撃を混同しない記録ができた。伝え方も確かめ直して前線へ残す。"
+      },
+      {
+        "floor": 50,
+        "title": "氷雪の大観測",
+        "incident": "五十層の大きな境界へ向け、観測と補給の記録を総覧する。長い決戦に耐えるため、四人の備えも見直す。",
+        "resolution": "前線の記録と碑文の写しが一つに揃った。解けていない謎を抱えたまま、大章の門へ向かう。"
+      },
+      {
+        "floor": 51,
+        "title": "焼けた避雷柱",
+        "incident": "避雷柱が焼け、浮島の運搬路が使いづらくなった。修復材と観測記録を集め、雷の通り道を調べる。",
+        "resolution": "設備の修復と危険な区間の記録が揃い、同じ道を無条件に安全だと扱わずに済む。"
+      },
+      {
+        "floor": 52,
+        "title": "浮島の索渡し",
+        "incident": "島同士を結ぶ索が傷み、前線の荷が滞っている。索の修復を支えつつ、代わりに使える進路も探す。",
+        "resolution": "一つの索に頼らない補給図ができた。島ごとの報告も引き継げるようになった。"
+      },
+      {
+        "floor": 53,
+        "title": "雷鳴の時刻表",
+        "incident": "雷鳴を頼りにした連絡の時刻表が合わなくなった。記録と巡回を照らし合わせ、合図のずれを調べる。",
+        "resolution": "合図を受けた時の条件を添えるようにし、前線で報告を比較できるようになった。"
+      },
+      {
+        "floor": 54,
+        "title": "石像の見張り番",
+        "incident": "見張り台の石像が別の道を指しているように見える。推測で進路を変えず、碑文と今の地形を調べる。",
+        "resolution": "石像が示すものと現在の道を分けて記録し、調査を続ける手掛かりとして残した。"
+      },
+      {
+        "floor": 55,
+        "title": "雷雲の境界戦",
+        "incident": "五層境界で落雷の影響が強まり、巡回の失敗が増えている。前線を立て直し、実戦の手順も点検する。",
+        "resolution": "落雷への備えと四人の交代手順を照合した。境界の主へ挑むための記録が揃った。"
+      },
+      {
+        "floor": 56,
+        "title": "帯電した桟橋",
+        "incident": "桟橋で道具の不調が続いている。工房の報告と群れの活動を比べ、物資を運ぶ時間と経路を見直す。",
+        "resolution": "不調の出た場所を共有し、補給のたびに状態を確かめる手順を加えた。"
+      },
+      {
+        "floor": 57,
+        "title": "欠けた方位盤",
+        "incident": "方位盤が欠け、同じ道を指しているのか確信が持てない。碑文と地形の特徴から進路を照合する。",
+        "resolution": "方位盤だけに依存しない攻略図になり、次の調査で確かめる箇所も整理できた。"
+      },
+      {
+        "floor": 58,
+        "title": "神殿の雨樋",
+        "incident": "神殿の雨樋が壊れ、保管した道具が傷んでいる。修復を支援し、道具を守れる野営の場所も調べる。",
+        "resolution": "修復と保管の両方に手を入れ、調査を続けるための備えが前線へ戻った。"
+      },
+      {
+        "floor": 59,
+        "title": "空白の浮島図",
+        "incident": "浮島図に、どの調査隊も記入していない一角がある。危険種と碑文の情報から、近づける道を調べる。",
+        "resolution": "分からない場所を残したまま、そこへ調べに行くための道と準備を記録した。"
+      },
+      {
+        "floor": 60,
+        "title": "雷雲街道の引継ぎ",
+        "incident": "境界の決戦へ向け、避雷と運搬の記録を一つにまとめる。長く使った装備も、それぞれの戦い方に合わせて点検する。",
+        "resolution": "前線と迷宮の報告を照合した攻略帳ができた。四人で不足を確かめ、守護者へ向かう。"
+      },
+      {
+        "floor": 61,
+        "title": "漂流船の名札",
+        "incident": "流れ着いた名札と前線の記録が一致しない。持ち主を決めつけず、場所と周囲の危険を調べて写しを残す。",
+        "resolution": "名札が見つかった条件を記録に添えた。推測を事実として伝えず、次の調査へつなぐ。"
+      },
+      {
+        "floor": 62,
+        "title": "鎮魂灯の油皿",
+        "incident": "鎮魂灯が消え、運搬路の目印が途切れた。修復材を届け、灯がなくても確かめられる道を探す。",
+        "resolution": "灯の修復と道の特徴を併記し、前線の目印を一つだけに任せずに済むようになった。"
+      },
+      {
+        "floor": 63,
+        "title": "朽ちた渡し船",
+        "incident": "渡し船が使えなくなり、前線への荷が滞っている。周辺の群れを調べ、別の運搬計画を作る。",
+        "resolution": "運搬できる物と道を照合した図が揃い、無理に古い航路を使わずに済む。"
+      },
+      {
+        "floor": 64,
+        "title": "海霧の伝令帳",
+        "incident": "伝令帳の報告に、海霧で確認できなかった箇所が多い。確実な目撃と推測を分けて調べ直す。",
+        "resolution": "確認した場所を順に書き足し、曖昧な報告からでも調査を続けられる帳面になった。"
+      },
+      {
+        "floor": 65,
+        "title": "呪縛の前線",
+        "incident": "五層境界の影響で前線の立て直しが難しくなっている。支援の手順と備蓄を見直し、守護者への道を確かめる。",
+        "resolution": "誰か一人の備えに頼らず、四人それぞれが対処を選べる攻略記録が整った。"
+      },
+      {
+        "floor": 66,
+        "title": "沈まない積み荷",
+        "incident": "漂う積み荷が、流れの記録と違う場所で見つかる。由来を断定せず、周辺の生態と地形を調べる。",
+        "resolution": "発見場所と流れの記録を揃え、積み荷の噂だけで進路を決めないようにした。"
+      },
+      {
+        "floor": 67,
+        "title": "船団の交差路",
+        "incident": "複数の古い航路が交差し、今使える道が分かりにくい。前線と迷宮の報告を照合する。",
+        "resolution": "航路ごとの危険と確認地点を分け、行き先に合わせて道を選べるようになった。"
+      },
+      {
+        "floor": 68,
+        "title": "返らなかった鐘音",
+        "incident": "連絡の鐘が届かない区域がある。音だけに頼らず報告を残せる場所と、そこへ通う道を調べる。",
+        "resolution": "鐘が聞こえない時にも引き継げる記録を作り、前線の連絡を補強した。"
+      },
+      {
+        "floor": 69,
+        "title": "死海の保管庫",
+        "incident": "保管庫に残された古い記録が湿り、読めなくなりつつある。碑文と現在の巡回を照らし合わせて写しを残す。",
+        "resolution": "読めた部分と不明な部分を分けて残した。失われる前に調査の続きへ渡すことができる。"
+      },
+      {
+        "floor": 70,
+        "title": "鎮魂街道の決戦録",
+        "incident": "境界を越えるため、船団の航路と前線の備えを総点検する。守護者への対抗策も、実戦の記録から確かめたい。",
+        "resolution": "巡回、補給、仲間の役割が一枚の攻略図に揃い、四人で決戦へ向かう準備ができた。"
+      },
+      {
+        "floor": 71,
+        "title": "鏡に映らない標識",
+        "incident": "鏡面回廊で標識の見え方が食い違う。反射だけで道を決めず、地形と碑文から確かめ直す。",
+        "resolution": "実際に通った道と反射に見えた道を別に記録し、攻略図を読み違えにくくした。"
+      },
+      {
+        "floor": 72,
+        "title": "割れた採光筒",
+        "incident": "採光筒が割れ、結晶の道具の点検が進まない。工房へ素材を届け、暗い区間の巡回も重ねる。",
+        "resolution": "修復と点検の記録が揃い、明るさが変わっても道を確認できる手掛かりが残った。"
+      },
+      {
+        "floor": 73,
+        "title": "二つの足音",
+        "incident": "同じ足音が別の方向から聞こえるという報告がある。危険種の実際の活動域と、反響の記録を比べる。",
+        "resolution": "聞こえたことと見たことを分けることで、次の調査でも比較できる記録になった。"
+      },
+      {
+        "floor": 74,
+        "title": "虹彩の補給帳",
+        "incident": "結晶の色を目印にした補給帳が読みにくくなった。色に頼らない区別と、現在の運搬路を調べる。",
+        "resolution": "形と場所の特徴も加えた補給帳になり、違う見え方の報告を共有しやすくした。"
+      },
+      {
+        "floor": 75,
+        "title": "鏡面の大章",
+        "incident": "七十五層の境界で、調査図どうしの食い違いが増えている。長い決戦に備え、実際の道と記録を丹念に照合する。",
+        "resolution": "確かめた事実と残る疑問を分けた攻略帳が揃った。鏡に映るものだけを頼りにせず、大章の門へ進む。"
+      },
+      {
+        "floor": 76,
+        "title": "結晶管のひび",
+        "incident": "結晶管のひびで前線の道具が安定しない。修復材を届け、危険の出方を巡回記録へ残す。",
+        "resolution": "故障の位置と使い方を合わせて記録し、工房へ戻すべき道具を見分けやすくした。"
+      },
+      {
+        "floor": 77,
+        "title": "曇った写し鏡",
+        "incident": "碑文を写す鏡が曇り、読み取りに差が出ている。断片を勝手に補わず、別の記録と照合する。",
+        "resolution": "読めた範囲と比較に使った記録を残し、推測だけが広まることを防いだ。"
+      },
+      {
+        "floor": 78,
+        "title": "交わる屈折線",
+        "incident": "屈折した光を目印にすると別の回廊へ着いてしまう。地形を基準に、前線までの経路を調べ直す。",
+        "resolution": "光の見え方が変わっても確かめられる攻略図になり、巡回の引き継ぎがしやすくなった。"
+      },
+      {
+        "floor": 79,
+        "title": "欠けた水晶目録",
+        "incident": "工房の目録が欠け、どの材料が不足しているか曖昧になった。手に入る資源と調査記録から補給を組み直す。",
+        "resolution": "目録を想像で埋めず、確保した物資と必要な物資を分けて前線へ伝えた。"
+      },
+      {
+        "floor": 80,
+        "title": "鏡面街道の総覧",
+        "incident": "次の境界に備え、鏡面回廊の巡回と装備を総点検する。主への対抗手順も、四人で実際に確かめる。",
+        "resolution": "反射に惑わされず道と危険を伝えられる攻略記録が揃い、守護者へ向かう準備ができた。"
+      },
+      {
+        "floor": 81,
+        "title": "宙に浮く測量点",
+        "incident": "測量の基準にした石が宙へ浮き、古い地図と現在地が合わなくなった。位置の変わらない手掛かりを探す。",
+        "resolution": "基準を選んだ理由も地図へ残し、別の調査隊が同じ条件で確認できるようになった。"
+      },
+      {
+        "floor": 82,
+        "title": "重力錘の不足",
+        "incident": "前線を支える錘の修復が追い付かない。物資を届けながら、装置に頼れない場合の運搬路も探す。",
+        "resolution": "修復計画と迂回の記録が揃い、一つの装置が止まっても準備を選べるようになった。"
+      },
+      {
+        "floor": 83,
+        "title": "上下の入れ替わる図",
+        "incident": "同じ回廊を上下逆に描いた報告が届いた。誤りと決めつける前に、書いた時の条件を調べる。",
+        "resolution": "条件と見え方を併記した地図になり、食い違う報告を比較する手掛かりが残った。"
+      },
+      {
+        "floor": 84,
+        "title": "空中橋の継ぎ目",
+        "incident": "空中橋の継ぎ目にずれが見つかった。前線と迷宮の両側から調べ、使える区間を確かめる。",
+        "resolution": "橋の修復を支える情報と、通れない時の道を合わせて記録できた。"
+      },
+      {
+        "floor": 85,
+        "title": "断裂する境界",
+        "incident": "五層境界で重力の乱れが強まっている。装備と手順を揃え、守護者へ向かう前線を確保する。",
+        "resolution": "変化の大きい道でも役割を確認できる攻略図ができた。四人で備えを見直して出撃する。"
+      },
+      {
+        "floor": 86,
+        "title": "浮遊する保管棚",
+        "incident": "保管棚が動き、必要な道具を取り出すのに支障が出た。修復と整理を支え、運搬路も確認する。",
+        "resolution": "道具を置く場所だけでなく、確認して引き継ぐ手順も前線の記録へ加えた。"
+      },
+      {
+        "floor": 87,
+        "title": "戻る伝令の影",
+        "incident": "伝令が来た道を見失うという報告が続く。影の見え方を目印にせず、地形と記録を照合する。",
+        "resolution": "見え方の変化と実際の道を分けて残し、帰還路を確かめる材料が増えた。"
+      },
+      {
+        "floor": 88,
+        "title": "崩れない階段",
+        "incident": "支えを失った階段が残り続けている。安全だと決めつけず、周辺の生態と碑文から調査を進める。",
+        "resolution": "分からない構造を無理に説明せず、近づける区間と確認したことを地図へ残した。"
+      },
+      {
+        "floor": 89,
+        "title": "空中都市の道案内",
+        "incident": "古い案内図と現在の通路が大きく異なる。使われなくなった名称も残しながら、前線の道を調べ直す。",
+        "resolution": "古い記録を読むための手掛かりと、今進むための地図を一緒に引き継げるようになった。"
+      },
+      {
+        "floor": 90,
+        "title": "虚空街道の決戦図",
+        "incident": "境界の主に備え、重力観測と補給の記録をまとめ直す。地上へ近づく期待も、確認した事実と分けて語りたい。",
+        "resolution": "期待と備えの両方を四人で確かめた。積み重ねた攻略記録を持ち、守護者の門へ向かう。"
+      },
+      {
+        "floor": 91,
+        "title": "紅玉炉の灰",
+        "incident": "紅玉炉の灰が前線へ降り、道具と標識が傷み始めた。修復を支え、主の影響が及ぶ道を調べる。",
+        "resolution": "修復した物と残る危険を分けて記録し、次の巡回へ備えを引き継いだ。"
+      },
+      {
+        "floor": 92,
+        "title": "消えない足元灯",
+        "incident": "古い足元灯が消えずに残っている。使える道の印かどうかを、周囲の生態と実際の巡回から確かめる。",
+        "resolution": "灯があることと安全であることを分けて記録し、進む者が判断できる攻略図へ戻した。"
+      },
+      {
+        "floor": 93,
+        "title": "螺旋の荷札",
+        "incident": "同じ荷札が別の回廊から届く。運搬の記録を揃え、物資が迷いやすい分岐を調べてほしい。",
+        "resolution": "分岐ごとの受け渡し先を確かめ、長い補給線のどこを見直すべきか記録できた。"
+      },
+      {
+        "floor": 94,
+        "title": "沈黙した管制室",
+        "incident": "前線の管制室から連絡がなくなった。記録の写しと巡回路を確保し、連絡が途切れても情報を残せるようにする。",
+        "resolution": "一か所に集めるだけでなく、前線へ記録を渡す手順も攻略帳へ加えた。"
+      },
+      {
+        "floor": 95,
+        "title": "最後の境界隊",
+        "incident": "五層境界の決戦を前に、補給隊から総点検の依頼が届いた。主へ向かう道と帰還する道を、同じ重さで確かめる。",
+        "resolution": "四人の備えと前線の支えが揃った。先へ進むためだけでなく、戻るための記録も持って出撃する。"
+      },
+      {
+        "floor": 96,
+        "title": "折り返された号令",
+        "incident": "号令が別の回廊で繰り返され、前線の判断が混乱している。音の記録と実際の危険を分けて調べ直す。",
+        "resolution": "聞こえた順序と確認した場所を揃え、四人で判断を共有できる報告へまとめた。"
+      },
+      {
+        "floor": 97,
+        "title": "磨り減った転移標",
+        "incident": "転移標の刻みが薄れ、古い移動記録を読み取りにくい。碑文と現在の道を照合して写しを残す。",
+        "resolution": "読めない部分を残したまま、今確かめられる経路を記録した。無理な近道を選ばずに済む。"
+      },
+      {
+        "floor": 98,
+        "title": "終幕前の備蓄庫",
+        "incident": "終幕の階梯へ向かう物資が集まり、前線の保管が追い付かない。工房と巡回の報告を整理し、必要な備えを見直す。",
+        "resolution": "物資だけでなく、どの道で誰へ引き継ぐかまで整った。長い攻略の最後へ備えることができる。"
+      },
+      {
+        "floor": 99,
+        "title": "百層へ渡す手記",
+        "incident": "次の層へ持っていく手記をまとめる依頼が来た。分からなかったことも含め、ここまでの道を記録へ残す。",
+        "resolution": "答えの出たことと残る謎を分けた手記ができた。四人はそれぞれの経験を持って、最後の層へ進む。"
+      },
+      {
+        "floor": 100,
+        "title": "最後の帰還名簿",
+        "incident": "最終の大章に備え、帰還を支える名簿と攻略記録を揃える。勝利だけを予定に書かず、四人が戻るための道も確かめたい。",
+        "resolution": "補給と地図、装備と役割が一つに揃った。私は帰還の予定を記し、四人で最後の守護者へ向かう。"
+      }
+    ]
+  },
+  "campaignCombatRules": {
+    "version": "1.0.0",
+    "referenceProfile": "LONG_CAMPAIGN_GROWTH_WEIGHTED_123_404_2026",
+    "referenceSourceSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "referenceSources": [
+      {
+        "account": 123,
+        "path": "docs/verification/reachable-party-checkpoints-123-campaign.json",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "account": 404,
+        "path": "docs/verification/reachable-party-checkpoints-404-campaign.json",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "account": 2026,
+        "path": "docs/verification/reachable-party-checkpoints-2026-campaign.json",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "baselineProfiles": [
+      {
+        "floor": 1,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8817,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12000,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 2,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8047,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8952,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 3,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10754,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7847,
+          "waitBps": 7192,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 4,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10847,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11250,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 5,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 4432,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6826,
+          "waitBps": 6629,
+          "frontPressureWeight": 667,
+          "gimmickWeightBps": 6038,
+          "frontPressureDamageBps": 7959
+        }
+      },
+      {
+        "floor": 6,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8769,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9619,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 7,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9033,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13580,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 8,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9181,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8570,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 9,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9654,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10698,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 10,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8267,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7783,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 11,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9345,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9020,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 12,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 2553,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7608,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 13,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 2536,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7069,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 14,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 1729,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 4151,
+          "waitBps": 8000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 15,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8278,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 15166,
+          "waitBps": 25000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 16,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6322,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 25015,
+          "waitBps": 28915,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 17,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 4185,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5384,
+          "waitBps": 447,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 18,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 3993,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9236,
+          "waitBps": 12000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 19,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5490,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5465,
+          "waitBps": 8000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 20,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 3588,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8894,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 21,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 2117,
+          "waitBps": 8000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13755,
+          "waitBps": 25000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 22,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 165,
+          "waitBps": 2618,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 7254,
+          "frontPressureDamageBps": 15005
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12173,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 23,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8570,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7519,
+          "waitBps": 8000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 24,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7752,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10178,
+          "waitBps": 8000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 25,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5177,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13978,
+          "waitBps": 40000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 26,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13751,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 17143,
+          "waitBps": 15000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 27,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8312,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12996,
+          "waitBps": 15000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 28,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 2270,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11020,
+          "waitBps": 12000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 29,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 2869,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8609,
+          "waitBps": 10000,
+          "frontPressureWeight": 80,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 30,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9249,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9478,
+          "waitBps": 5000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 31,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8426,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8487,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 32,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8683,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11643,
+          "waitBps": 20000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 33,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8130,
+          "waitBps": 1272,
+          "frontPressureWeight": 666,
+          "gimmickWeightBps": 152524,
+          "frontPressureDamageBps": 12649
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11000,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 34,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8697,
+          "waitBps": 8000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12937,
+          "waitBps": 15000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 35,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14250,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14476,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 36,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13965,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 16940,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 37,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8772,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9963,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 38,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10858,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11076,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 39,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11375,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11588,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 40,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8674,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8754,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 41,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 4407,
+          "waitBps": 23587,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6177,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 42,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 847,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8114,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 43,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8472,
+          "waitBps": 29910,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8410,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 44,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 4130,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10010,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 45,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5915,
+          "waitBps": 23587,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8950,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 46,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5228,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9636,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 47,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 2464,
+          "waitBps": 18600,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7276,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 48,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 3791,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9531,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 49,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 2816,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6471,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 50,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11000,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9956,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 51,
+        "unsealed": {
+          "openingPartyWaitCounts": 1,
+          "damageBps": 15264,
+          "waitBps": 25431,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 136833,
+          "frontPressureDamageBps": 10554
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8302,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 52,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 18547,
+          "waitBps": 7526,
+          "frontPressureWeight": 155,
+          "gimmickWeightBps": 145065,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8613,
+          "waitBps": 1052,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 53,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 19230,
+          "waitBps": 5553,
+          "frontPressureWeight": 197,
+          "gimmickWeightBps": 365668,
+          "frontPressureDamageBps": 19874
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13275,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 54,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14468,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10092,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 55,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13560,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7610,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 56,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11988,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8736,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 57,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5438,
+          "waitBps": 23665,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 385490,
+          "frontPressureDamageBps": 3120
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9432,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 58,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12288,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6715,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 59,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 21358,
+          "waitBps": 20000,
+          "frontPressureWeight": 15,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9239,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 60,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 38596,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8379,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 61,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14524,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7390,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 62,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12652,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10583,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 63,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 39419,
+          "waitBps": 894,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12944,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 64,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5891,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 4940,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 65,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 20332,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7385,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 66,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13801,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12089,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 67,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9083,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8097,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 68,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14655,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14348,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 69,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12905,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7886,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 70,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 32810,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10532,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 71,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 20991,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8451,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 72,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 23941,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8956,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 73,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7288,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8728,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 74,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 30990,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13689,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 75,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7160,
+          "waitBps": 2588,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 65312,
+          "frontPressureDamageBps": 14327
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6702,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 76,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 3455,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7427,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 77,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11001,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8891,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 78,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9822,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8062,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 79,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9771,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7483,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 80,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 729,
+          "waitBps": 1068,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 737400,
+          "frontPressureDamageBps": 8329
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8842,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 81,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 16656,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7780,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 82,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10715,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10510,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 83,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 21395,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 16339,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 84,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 19761,
+          "waitBps": 1573,
+          "frontPressureWeight": 137,
+          "gimmickWeightBps": 973116,
+          "frontPressureDamageBps": 7287
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11188,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 85,
+        "unsealed": {
+          "openingPartyWaitCounts": 4,
+          "damageBps": 1419,
+          "waitBps": 1071,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 42914,
+          "frontPressureDamageBps": 7601
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6507,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 86,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 17853,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8496,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 87,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12681,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8922,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 88,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11614,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9519,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 89,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 15519,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9824,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 90,
+        "unsealed": {
+          "openingPartyWaitCounts": 1,
+          "damageBps": 21790,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10136,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 91,
+        "unsealed": {
+          "openingPartyWaitCounts": 2,
+          "damageBps": 38594,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13876,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 92,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13433,
+          "waitBps": 6266,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 441,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9562,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 93,
+        "unsealed": {
+          "openingPartyWaitCounts": 2,
+          "damageBps": 26660,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12872,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 94,
+        "unsealed": {
+          "openingPartyWaitCounts": 1,
+          "damageBps": 20367,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6771,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 95,
+        "unsealed": {
+          "openingPartyWaitCounts": 3,
+          "damageBps": 20637,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11542,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 96,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13262,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7738,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 97,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14875,
+          "waitBps": 876,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 1490,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11360,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 98,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10884,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8058,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 99,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14193,
+          "waitBps": 1635,
+          "frontPressureWeight": 146,
+          "gimmickWeightBps": 117,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9345,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 100,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11512,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10352,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      }
+    ],
+    "milestoneProfiles": [
+      {
+        "floor": 5,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 4432,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6826,
+          "waitBps": 6629,
+          "frontPressureWeight": 667,
+          "gimmickWeightBps": 6038,
+          "frontPressureDamageBps": 7959
+        }
+      },
+      {
+        "floor": 10,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8267,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7783,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 15,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8278,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 15166,
+          "waitBps": 25000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 20,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 3588,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8894,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 25,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5177,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13978,
+          "waitBps": 40000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 30,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9249,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9478,
+          "waitBps": 5000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 35,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14250,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 14476,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 40,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8674,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8754,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 45,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 5915,
+          "waitBps": 23587,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8950,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 50,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11000,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 9956,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 55,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 13560,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7610,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 60,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 38596,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8379,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 65,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 20332,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7385,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 70,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 32810,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10532,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 75,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7160,
+          "waitBps": 2588,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 65312,
+          "frontPressureDamageBps": 14327
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6702,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 80,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 729,
+          "waitBps": 1068,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 737400,
+          "frontPressureDamageBps": 8329
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 8842,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 85,
+        "unsealed": {
+          "openingPartyWaitCounts": 4,
+          "damageBps": 1419,
+          "waitBps": 1071,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 42914,
+          "frontPressureDamageBps": 7601
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 6507,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 90,
+        "unsealed": {
+          "openingPartyWaitCounts": 1,
+          "damageBps": 21790,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10136,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 95,
+        "unsealed": {
+          "openingPartyWaitCounts": 3,
+          "damageBps": 20637,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11542,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      },
+      {
+        "floor": 100,
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11512,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 10352,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        }
+      }
+    ]
   }
 }

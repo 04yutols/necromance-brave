@@ -1,3 +1,4 @@
+import {CampaignQuestManager} from './dungeon/CampaignQuestManager.js';
 import { SkillMasteryManager } from './combat/SkillMasteryManager.js';
 import { CardinalEncounterRules as Encounters, SyllableNameGenerator } from '@necromance/cardinal-engine';
 import { AuthorityTrialManager as Trial } from './combat/AuthorityTrialManager.js';
@@ -30,6 +31,7 @@ export class GameRuntime {
   public message = '';
   constructor(public readonly save: GameSave, private readonly store?: GameSaveStore) {
     this.progression = new FloorProgressionAndReconManager(save, this.events);
+    CampaignQuestManager.validate(save);
     this.validateTrapQueue();
     TelemetryRuntime.validateCursor(save);
     if (save.run.pendingCamp) this.validateCamp();
@@ -60,7 +62,7 @@ export class GameRuntime {
   private validateCamp() {
     const c = this.save.run.pendingCamp, node = this.save.run.pendingNode;
     if (!c || c.rulesetVersion !== Economy.version || this.save.run.pendingChest || this.save.run.combatSnapshot || !node || node.type !== 'NODE_05_SAFE_CAMP' || c.floor !== this.floor || c.spotId !== this.save.run.activeSpotId || c.depth !== this.save.run.currentDepth || c.nodeId !== node.id) throw new Error('Invalid camp checkpoint');
-    if(!CardinalDungeonDAGGenerator.matches(node,this.floor,c.spotId,this.save.profile.masterSeed))throw new Error('Camp does not match the selected route');
+    if(!CardinalDungeonDAGGenerator.matches(node,this.floor,c.spotId,this.save.profile.masterSeed,!!this.save.profile.campaignRulesetVersion))throw new Error('Camp does not match the selected route');
   }
   public cook(grade: MealGrade) {
     if (this.combat) throw new Error('Cannot cook during battle');
@@ -85,6 +87,7 @@ export class GameRuntime {
     inv.playerIngredients = food; this.party.forEach((a, i) => Object.assign(a, actors[i]));
     this.save.run.activeCampMealBuff = grade; delete this.save.run.pendingCamp;
     this.save.run.safeLootCount = this.save.run.unappraisedLoot.length;
+    const meals=(this.state.counters.QUEST_MEALS??0)+1;if(!Number.isSafeInteger(meals))throw new Error('Quest counter overflow');this.state.counters.QUEST_MEALS=meals;
     this.materials('SAFE_GATHER'); this.awardIngredients('SAFE_GATHER'); this.resolvePending();
     this.message = `${meal.name}で全員のHP/SPが${meal.healPct * 100}%回復した`;
   }
@@ -124,7 +127,7 @@ export class GameRuntime {
   private validateChest() {
     const c = this.save.run.pendingChest, node = this.save.run.pendingNode;
     if (!c || c.rulesetVersion !== Traps.version || !node || node.type !== 'NODE_03_TRAP_CHEST' || c.floor !== this.floor || c.spotId !== this.save.run.activeSpotId || c.depth !== this.save.run.currentDepth || node.depth !== c.depth || node.id !== c.nodeId) throw new Error('Pending chest is missing or inconsistent');
-    if(!CardinalDungeonDAGGenerator.matches(node,this.floor,c.spotId,this.save.profile.masterSeed))throw new Error('Pending chest does not match the selected route');
+    if(!CardinalDungeonDAGGenerator.matches(node,this.floor,c.spotId,this.save.profile.masterSeed,!!this.save.profile.campaignRulesetVersion))throw new Error('Pending chest does not match the selected route');
   }
   public get chestOffer() {
     if (!this.save.run.pendingChest) return undefined;
@@ -161,6 +164,9 @@ export class GameRuntime {
   public get isAuthorityTrial(){return this.save.profile.authorityTrial?.status==='ACTIVE'&&!!this.combat?.mirrorMode;}
   public get party() { if(this.isAuthorityTrial)return this.combat!.party;return [this.save.inventory.player, ...this.save.inventory.allies.map(a => a.actor)]; }
   public get floor() { return this.save.profile.currentActiveFloor; }
+  public get quests(){return new CampaignQuestManager(this.save);}
+  public enableCampaign(){if(!this.atTown||this.combat)throw new Error('Enable the campaign in town');this.save.profile.campaignRulesetVersion='1.0.0';}
+  public claimQuest(id:string){if(!this.atTown||this.combat)throw new Error('Report quests in town');return this.quests.claim(id);}
   public get state() { return this.progression.state; }
   public get atTown() { return this.save.run.activeSpotId === SPOTS[0]; }
   public refreshEquipment() {
@@ -184,7 +190,7 @@ export class GameRuntime {
   public routeCards() {
     const run = this.save.run;
     if (run.pendingChest || run.pendingCamp) return [];
-    const rows = CardinalDungeonDAGGenerator.generate(this.floor, run.activeSpotId, this.save.profile.masterSeed);
+    const rows = CardinalDungeonDAGGenerator.generate(this.floor, run.activeSpotId, this.save.profile.masterSeed,!!this.save.profile.campaignRulesetVersion);
     return(rows[run.currentDepth-1]??[]).map(node=>({node,encounterKind:Encounters.plan(this.floor,run.activeSpotId,node,this.save.profile.masterSeed,this.state.counters[`VISIT_${node.id}`]??0),revealed:run.reconSpotId===run.activeSpotId&&run.currentDepth<=(run.reconUntilDepth??0)||this.progression.scout(node,new SeededPRNG(SeededPRNG.computeDeterministicSeed(this.save.profile.masterSeed,this.floor,node.depth*100+node.lane)))}));
   }
   public startSpot(spot: SpotType, depth = 1) {
@@ -199,7 +205,7 @@ export class GameRuntime {
     this.save.run.combatSerial = Math.max(this.save.run.combatSerial ?? 0, this.save.run.lastSettledCombatSerial ?? 0) + 1;
     T1.freeze(this.save.inventory.player,this.save.profile.synthesizedTier1Skills);
     this.party.forEach(a=>SkillMasteryManager.initialize(a));
-    this.combat = new CombatSession(this.party, definition, this.state.milestoneFlags, this.rng, this.events, rule, { rank5SoulCount: this.save.inventory.playerSoulInventory.filter(s=>s.rank===5).length });
+    this.combat = new CombatSession(this.party, definition, this.state.milestoneFlags, this.rng, this.events, rule, { campaign:!!this.save.profile.campaignRulesetVersion, rank5SoulCount: this.save.inventory.playerSoulInventory.filter(s=>s.rank===5).length });
     if(rule==='RULE_E_MIRROR_DUEL'){const copy=structuredClone(this.save.inventory.player);copy.id=`RED_MIRROR_${this.save.run.combatSerial}`;copy.name=SyllableNameGenerator.generateCharacterName(new SeededPRNG(SeededPRNG.computeDeterministicSeed(this.save.profile.masterSeed,this.floor,this.save.run.combatSerial!)),'DPS',this.party.map(a=>a.name));this.combat.enableMirror(copy);this.combat.enemy.definition.encounterKind='RED_MIRROR';}
     this.combat.formation.setStance(this.save.profile.currentTacticsStance);
     const pending = this.save.run.pendingTrapEffects;
@@ -227,7 +233,7 @@ export class GameRuntime {
     if (node.type === 'NODE_03_TRAP_CHEST') {
       run.pendingChest = { rulesetVersion: Traps.version, floor: this.floor, nodeId: node.id, spotId: run.activeSpotId, depth: run.currentDepth };
       this.message = '封印された宝箱だ。解除するか、そのまま開けるかを選ぼう';
-    } else this.encounter(this.ecosystem.monsters[node.type === 'NODE_02_ELITE' || node.type === 'NODE_07_RED_AMBUSH' ? run.activeSpotId===SPOTS[5]?5:4 : run.activeSpotId === SPOTS[5] ? 3 : run.activeSpotId === SPOTS[3] ? 2 : 0], node.type === 'NODE_06_VIP_RESCUE' ? 'RULE_C_VIP_RESCUE' : node.type === 'NODE_07_RED_AMBUSH' ? 'RULE_E_MIRROR_DUEL' : undefined);
+    } else this.encounter(this.ecosystem.monsters[node.type === 'NODE_02_ELITE' || node.type === 'NODE_07_RED_AMBUSH' ? run.activeSpotId===SPOTS[5]?5:4 : this.save.profile.campaignRulesetVersion ? Encounters.normalSpeciesSlot(this.floor,run.activeSpotId,node,this.save.profile.masterSeed,visits) : run.activeSpotId === SPOTS[5] ? 3 : run.activeSpotId === SPOTS[3] ? 2 : 0], node.type === 'NODE_06_VIP_RESCUE' ? 'RULE_C_VIP_RESCUE' : node.type === 'NODE_07_RED_AMBUSH' ? 'RULE_E_MIRROR_DUEL' : undefined);
   }
   private resolvePending() {
     const node = this.save.run.pendingNode;
@@ -359,6 +365,12 @@ export class GameRuntime {
     this.save.inventory.oreTier = Math.max(fromTier, toTier);
     this.save.profile.currentActiveFloor = floor; this.ecosystem = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(floor, this.save.profile.masterSeed);
     this.events.emit('ON_FLOOR_UNLOCKED', { floor });
+  }
+  public sellWeapon(id:string){
+    if(!this.atTown||this.combat)throw new Error('Sell weapons in town');const inv=this.save.inventory,index=inv.playerWeaponArsenal.findIndex(w=>w.id===id);
+    if(index<0||inv.playerWeaponArsenal.filter(w=>w.id===id).length!==1||inv.playerEquippedWeapon.id===id||inv.playerOffHand?.id===id)throw new Error('Only spare owned weapons can be sold');
+    const weapon=inv.playerWeaponArsenal[index];if(weapon.sockets.some(Boolean))throw new Error('Extract souls before selling a weapon');
+    const col=Economy.sale(weapon),wallet={...inv.playerWallet,col:inv.playerWallet.col+col};Assets.assertWallet(wallet);inv.playerWeaponArsenal.splice(index,1);Object.assign(inv.playerWallet,wallet);return col;
   }
   public purchase(weapon: WeaponItem) {
     if (!this.atTown || this.combat) throw new Error('Shop unavailable');

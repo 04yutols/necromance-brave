@@ -303,6 +303,14 @@
               "items": {
                 "type": "object"
               }
+            },
+            "campaignDifficulty": {
+              "type": "string",
+              "enum": [
+                "STANDARD",
+                "MILESTONE"
+              ],
+              "description": "Long-campaign fixed baseline or milestone profile; requires partyDefinition."
             }
           }
         }

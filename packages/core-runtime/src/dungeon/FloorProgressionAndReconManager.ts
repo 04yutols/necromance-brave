@@ -1,3 +1,4 @@
+import {CampaignQuestManager} from './CampaignQuestManager.js';
 import type { CombatSession } from '../combat/CombatSession.js';
 import { AssetTransaction } from '../town/AssetTransaction.js';
 import { CardinalFloorScaler, CardinalQuestAndTrialGenerator, CardinalMonsterAndSoulGenerator, CardinalDungeonDAGGenerator, SeededPRNG, DungeonNode, SpotType, SPOTS, SPOT_DEPTHS } from '@necromance/cardinal-engine';
@@ -50,7 +51,7 @@ export class FloorProgressionAndReconManager {
     const serial=this.save.run.combatSerial;if(!Number.isSafeInteger(serial)||serial!<1)throw new Error('Missing milestone combat identity');
     if(serial!<=(this.state.counters.milestoneCombatSerial??0))return[];
     const enemy=combat.enemy.definition;if(enemy.floor!==this.state.floorNumber)throw new Error('Milestone enemy floor mismatch');
-    const pendingNode=this.save.run.pendingNode;if(pendingNode&&(!CardinalDungeonDAGGenerator.matches(pendingNode,this.state.floorNumber,this.save.run.activeSpotId,this.save.profile.masterSeed)||pendingNode.depth!==this.save.run.currentDepth))throw new Error('Milestone route checkpoint is invalid');
+    const pendingNode=this.save.run.pendingNode;if(pendingNode&&(!CardinalDungeonDAGGenerator.matches(pendingNode,this.state.floorNumber,this.save.run.activeSpotId,this.save.profile.masterSeed,!!this.save.profile.campaignRulesetVersion)||pendingNode.depth!==this.save.run.currentDepth))throw new Error('Milestone route checkpoint is invalid');
     const counters:Record<string,number>={...this.state.counters,milestoneCombatSerial:serial!},node=this.save.run.pendingNode,spot=this.save.run.activeSpotId,quests=this.milestones();
     const add=(key:string,n=1)=>{if(!Number.isSafeInteger(n)||n<0)throw new Error('Invalid milestone count');counters[key]=(counters[key]??0)+n;};
     if(!enemy.encounterKind&&combat.rules?.state.rule!=='RULE_E_MIRROR_DUEL'&&combat.rules?.state.rule!=='RULE_A_SEAL_CORE'){
@@ -58,6 +59,9 @@ export class FloorProgressionAndReconManager {
       if(spot===SPOTS[3]&&node?.terminal&&node.depth>=(quests[1].condition.depthRequired??10)&&enemy.id===quests[1].condition.targetId)add(`KILL_${enemy.id}`);
       if(spot===SPOTS[1]&&enemy.id===quests[3].condition.targetId||spot===SPOTS[5]&&enemy.id===quests[4].condition.targetId)add(`KILL_${enemy.id}`);
     }
+    if(enemy.rank==='NORMAL'&&!enemy.encounterKind)add('QUEST_NORMAL_WINS');
+    if(!enemy.encounterKind&&(enemy.id!==quests[3].condition.targetId||spot===SPOTS[1])&&(enemy.id!==quests[4].condition.targetId||spot===SPOTS[5]))add(`QUEST_KILL_${enemy.id}`);
+    add('QUEST_TACTICS',(combat.telemetry.counts.PARRY_MASTER??0)+(combat.telemetry.counts.SWITCH_CHAIN??0)+combat.playerWeakBreaks);
     if(spot===SPOTS[4]){add('PARRY_COUNT',combat.telemetry.counts.PARRY_MASTER??0);add('SWITCH_COUNT',combat.telemetry.counts.SWITCH_CHAIN??0);add('WEAK_BREAK_COUNT',combat.playerWeakBreaks);}
     if(node?.type==='NODE_06_VIP_RESCUE'&&combat.rules?.state.rule==='RULE_C_VIP_RESCUE'&&(combat.rules.state.vip?.hp??0)>0)add('vipSurvived');
     return this.grant(quests.filter(q=>this.conditionSatisfied(q.bit,counters)).map(q=>q.bit),counters);
@@ -68,7 +72,7 @@ export class FloorProgressionAndReconManager {
   }
   public resolve(node: DungeonNode): void {
     const run = this.save.run;
-    if(node.depth!==run.currentDepth||!CardinalDungeonDAGGenerator.matches(node,this.state.floorNumber,run.activeSpotId,this.save.profile.masterSeed))throw new Error('Node is not in the current route');
+    if(node.depth!==run.currentDepth||!CardinalDungeonDAGGenerator.matches(node,this.state.floorNumber,run.activeSpotId,this.save.profile.masterSeed,!!this.save.profile.campaignRulesetVersion))throw new Error('Node is not in the current route');
     const s = SPOTS.indexOf(run.activeSpotId);
     // Repeated farming remains possible; map credit belongs to each depth and lane once.
     this.state.decodedMonolithIds??=SPOTS.slice(1).flatMap(spot=>CardinalDungeonDAGGenerator.legacyGenerate(this.state.floorNumber,spot,this.save.profile.masterSeed).flat().filter(n=>n.type==='NODE_08_MONOLITH'&&this.state.resolvedNodes.includes(n.id)).map(n=>n.id));
@@ -76,7 +80,7 @@ export class FloorProgressionAndReconManager {
     if (firstVisit) {
       this.state.resolvedNodes.push(node.id); this.state.spotExplorePct[s] = Math.min(100, this.state.spotExplorePct[s] + node.progress);
     }
-    const coverage=CardinalDungeonDAGGenerator.generate(this.state.floorNumber,run.activeSpotId,this.save.profile.masterSeed).flat();if(coverage.every(n=>this.state.resolvedNodes.includes(n.id)))this.state.spotExplorePct[s]=100;
+    const coverage=CardinalDungeonDAGGenerator.generate(this.state.floorNumber,run.activeSpotId,this.save.profile.masterSeed,!!this.save.profile.campaignRulesetVersion).flat();if(coverage.every(n=>this.state.resolvedNodes.includes(n.id)))this.state.spotExplorePct[s]=100;
     this.state.exploreProgressPct = Math.floor(this.state.spotExplorePct.slice(1).reduce((sum, pct, i) => sum + pct * [20, 10, 25, 10, 35][i], 0) / 100);
     if(s===5)this.state.counters.labyrinthDepth=Math.max(this.state.counters.labyrinthDepth??0,node.depth);
     if(node.type==='NODE_08_MONOLITH'&&!this.state.decodedMonolithIds.includes(node.id)){this.state.decodedMonolithIds.push(node.id);this.state.counters.monoliths=(this.state.counters.monoliths??0)+1;}
@@ -92,6 +96,7 @@ export class FloorProgressionAndReconManager {
   }
   public beginBoss(): void {
     if (!(this.state.milestoneFlags & 256) || this.state.bossRoomState === 2) throw new Error('Boss room is unavailable');
+    if(new CampaignQuestManager(this.save).missingForBoss().length)throw new Error('Complete the floor campaign quests before the boss');
     this.state.bossRoomState = 1; this.events.emit('ON_BOSS_BATTLE_INIT', { floor: this.state.floorNumber });
   }
   public bossVictory(): void {

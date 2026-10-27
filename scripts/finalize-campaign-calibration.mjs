@@ -1,0 +1,13 @@
+import{readFile,writeFile}from'node:fs/promises';
+import{createHash}from'node:crypto';
+const reports=await Promise.all([[1,25],[26,50],[51,75],[76,100]].map(async([from,to])=>JSON.parse(await readFile(`docs/verification/campaign-calibration-${from}-${to}.json`))));
+const rows=reports.flatMap(r=>r.rows).sort((a,b)=>a.floor-b.floor),sources=reports[0].sources;
+if(rows.length!==100||rows.some((r,i)=>r.floor!==i+1)||reports.some(r=>r.failures.length||JSON.stringify(r.sources)!==JSON.stringify(sources)))throw new Error('Incomplete, failing or mixed-source calibration');
+for(const s of sources)if(createHash('sha256').update(await readFile(s.path)).digest('hex')!==s.sha256)throw new Error('Calibration inputs changed');
+const path='docs/specs/cardinal_procedural_generators_config.json',config=JSON.parse(await readFile(path));
+config.campaignCombatRules.referenceSources=sources.map(({sourceMasterDataDigest,...s})=>s);
+config.campaignCombatRules.referenceSourceSha256=createHash('sha256').update(JSON.stringify(sources.map(({account,sha256})=>({account,sha256})))).digest('hex');
+const profile=r=>({unsealed:r.unsealed,sealed:r.sealed});
+config.campaignCombatRules.baselineProfiles=rows.map(r=>({floor:r.floor,...profile(r.standard)}));
+config.campaignCombatRules.milestoneProfiles=rows.filter(r=>r.milestone).map(r=>({floor:r.floor,...profile(r.milestone)}));
+await writeFile(path,JSON.stringify(config,null,2)+'\n');console.log('Finalized 100 standard and 20 milestone profiles; rebuild and audit before acceptance');

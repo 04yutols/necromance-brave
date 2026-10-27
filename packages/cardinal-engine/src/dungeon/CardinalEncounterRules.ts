@@ -8,6 +8,11 @@ export type RareEncounterKind='RARE_RABBIT'|'GOLDEN_BUG';
 export class CardinalEncounterRules {
  public static readonly rules=config.encounterRules;
  public static readonly version=this.rules.version;
+ public static normalSpeciesSlot(floor:number,spot:SpotType,node:DungeonNode,seed:number,visit:number):number{
+  Scale.assertFloor(floor);if(!Number.isSafeInteger(visit)||visit<0)throw new Error('Invalid species visit');
+  if(spot==='SPOT_04_SUB_DUNGEON')return 2;if(spot==='SPOT_06_LABYRINTH')return 3;
+  const offset=new SeededPRNG(SeededPRNG.computeDeterministicSeed(seed,floor,node.depth*3+node.lane)).nextInt(0,1);return(offset+visit)%2;
+ }
  public static plan(floor:number,spot:SpotType,node:DungeonNode,masterSeed:number,visit:number):RareEncounterKind|undefined{
   Scale.assertFloor(floor);if(!Number.isSafeInteger(visit)||visit<0)throw new Error('Invalid route visit count');if(node.type!=='NODE_01_NORMAL'||!this.rules.rareSpots.includes(spot))return;
   let hash=2166136261;for(const ch of `${spot}/${node.id}/${visit}`)hash=Math.imul(hash^ch.charCodeAt(0),16777619)>>>0;
