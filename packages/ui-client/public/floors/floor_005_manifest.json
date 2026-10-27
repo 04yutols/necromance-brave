@@ -9,7 +9,7 @@
     ],
     "standardUnsealed": {
       "openingPartyWaitCounts": 0,
-      "damageBps": 4432,
+      "damageBps": 4584,
       "waitBps": 10000,
       "frontPressureWeight": 0,
       "gimmickWeightBps": 10000,
@@ -17,7 +17,7 @@
     },
     "standardSealed": {
       "openingPartyWaitCounts": 0,
-      "damageBps": 6826,
+      "damageBps": 10081,
       "waitBps": 6629,
       "frontPressureWeight": 667,
       "gimmickWeightBps": 6038,
@@ -25,7 +25,7 @@
     },
     "milestoneUnsealed": {
       "openingPartyWaitCounts": 0,
-      "damageBps": 4432,
+      "damageBps": 5175,
       "waitBps": 10000,
       "frontPressureWeight": 0,
       "gimmickWeightBps": 10000,
@@ -33,7 +33,7 @@
     },
     "milestoneSealed": {
       "openingPartyWaitCounts": 0,
-      "damageBps": 6826,
+      "damageBps": 10340,
       "waitBps": 6629,
       "frontPressureWeight": 667,
       "gimmickWeightBps": 6038,
@@ -4685,7 +4685,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "ee5f70af27ab1b39d36cb6f2f7b9ddfc1bd660ecac43b1b35455374ae567b57d",
+  "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
   "floor": 5,
   "masterSeed": 42,
   "ecosystem": {

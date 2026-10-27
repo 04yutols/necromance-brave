@@ -26,6 +26,7 @@ export class CardinalCampaignBossRules {
  }
  public static validate(){
   const r=this.rules;if(r.version!=='1.0.0'||r.baselineProfiles.length!==100||r.milestoneProfiles.length!==20||new Set(r.baselineProfiles.map(p=>p.floor)).size!==100||new Set(r.milestoneProfiles.map(p=>p.floor)).size!==20||!/^[0-9a-f]{64}$/.test(r.referenceSourceSha256))throw new Error('Invalid campaign combat catalog');
+  if(/^0+$/.test(r.referenceSourceSha256)||r.referenceSources.length!==3||new Set(r.referenceSources.map(s=>s.account)).size!==3||r.referenceSources.some(s=>![123,404,2026].includes(s.account)||s.path!==`docs/verification/reachable-party-checkpoints-${s.account}-campaign.json`||!/^[0-9a-f]{64}$/.test(s.sha256)||/^0+$/.test(s.sha256)))throw new Error('Missing frozen campaign references');
   for(const [index,rows]of [r.baselineProfiles,r.milestoneProfiles].entries())for(const row of rows){CardinalFloorScaler.assertFloor(row.floor);if(index===1&&row.floor%5!==0)throw new Error('Milestone profiles must be multiples of five');Reachable.assertProfile(row.sealed);Reachable.assertProfile(row.unsealed);}
  }
 }

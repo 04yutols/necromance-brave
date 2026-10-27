@@ -1,0 +1,1382 @@
+{
+  "date": "2026-10-27T00:37:41.114Z",
+  "masterDataDigest": "db6d588e9558ffdd32189dfb39bd7f61aba8aff7e84950d3b2ed118f83cdb811",
+  "sources": [
+    {
+      "account": 123,
+      "path": "docs/verification/reachable-party-checkpoints-123-campaign.json",
+      "sha256": "e6e7f33daa6240a6485db10259af798c05228ae750f47f31c57f07aa1b836e2c",
+      "sourceMasterDataDigest": "4c1d1591e9ae78b009e0088e3264746d972276f4429c634bcbf7b60b3f9e75bc"
+    },
+    {
+      "account": 404,
+      "path": "docs/verification/reachable-party-checkpoints-404-campaign.json",
+      "sha256": "411d0c0286edd7b2fbdd594e36642c248bc6ea022b957955a1d069aa52d2ba8e",
+      "sourceMasterDataDigest": "4c1d1591e9ae78b009e0088e3264746d972276f4429c634bcbf7b60b3f9e75bc"
+    },
+    {
+      "account": 2026,
+      "path": "docs/verification/reachable-party-checkpoints-2026-campaign.json",
+      "sha256": "451c9afaf66499e13aa08a01cb433cb28525a9d7ff987700039aac5cda3a2d05",
+      "sourceMasterDataDigest": "4c1d1591e9ae78b009e0088e3264746d972276f4429c634bcbf7b60b3f9e75bc"
+    }
+  ],
+  "growthWeights": {
+    "version": "1.0.0",
+    "scoreWeightsBps": {
+      "level": 2000,
+      "attack": 2500,
+      "weaponProficiency": 1500,
+      "skillMastery": 2500,
+      "tankVitality": 1500
+    },
+    "cohortWeightsBps": {
+      "LOWER": 2000,
+      "MIDDLE": 6000,
+      "UPPER": 2000
+    },
+    "referenceWeaponPlus": 5
+  },
+  "trainingSeed": 42,
+  "rows": [
+    {
+      "floor": 91,
+      "standard": {
+        "unsealed": {
+          "openingPartyWaitCounts": 2,
+          "damageBps": 23076,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "unsealedMeasurement": {
+          "openingPartyWaitCounts": 2,
+          "damageBps": 23076,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000,
+          "trialsPerParty": 512,
+          "winRate": 0.22890625,
+          "errors": 0,
+          "oneShots": 513,
+          "parts": [
+            {
+              "openingPartyWaitCounts": 2,
+              "damageBps": 23076,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 29,
+              "winRate": 0.056640625,
+              "oneShots": 2,
+              "errors": 0,
+              "averageCounts": 35.837890625,
+              "account": 123,
+              "growth": {
+                "account": 123,
+                "score": 1.0675169150246593,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.3456177032392755,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9244499568593615,
+                  "tankVitality": 1
+                },
+                "grade": "MIDDLE",
+                "weight": 0.6
+              }
+            },
+            {
+              "openingPartyWaitCounts": 2,
+              "damageBps": 23076,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 475,
+              "winRate": 0.927734375,
+              "oneShots": 209,
+              "errors": 0,
+              "averageCounts": 30.892578125,
+              "account": 404,
+              "growth": {
+                "account": 404,
+                "score": 1.019828984965503,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.2579462495064357,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.80585813920046,
+                  "tankVitality": 1.0258525852585259
+                },
+                "grade": "LOWER",
+                "weight": 0.2
+              }
+            },
+            {
+              "openingPartyWaitCounts": 2,
+              "damageBps": 23076,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 24,
+              "winRate": 0.046875,
+              "oneShots": 302,
+              "errors": 0,
+              "averageCounts": 23.71484375,
+              "account": 2026,
+              "growth": {
+                "account": 2026,
+                "score": 1.070215017525108,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.3695590203448957,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9113010497555363,
+                  "tankVitality": 1
+                },
+                "grade": "UPPER",
+                "weight": 0.2
+              }
+            }
+          ]
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12413,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealedMeasurement": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12413,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000,
+          "trialsPerParty": 512,
+          "winRate": 0.8265624999999999,
+          "errors": 0,
+          "oneShots": 0,
+          "parts": [
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 12413,
+              "waitBps": 4472,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 444,
+              "winRate": 0.8671875,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 56.470703125,
+              "account": 123,
+              "growth": {
+                "account": 123,
+                "score": 1.0675964825751312,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.345576468120485,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9248094621800402,
+                  "tankVitality": 1
+                },
+                "grade": "MIDDLE",
+                "weight": 0.6
+              }
+            },
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 12413,
+              "waitBps": 4472,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 512,
+              "winRate": 1,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 24.798828125,
+              "account": 404,
+              "growth": {
+                "account": 404,
+                "score": 1.019614210445551,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.2579300922975079,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.805049252228933,
+                  "tankVitality": 1.0257958287596047
+                },
+                "grade": "LOWER",
+                "weight": 0.2
+              }
+            },
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 12413,
+              "waitBps": 4472,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 272,
+              "winRate": 0.53125,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 60.056640625,
+              "account": 2026,
+              "growth": {
+                "account": 2026,
+                "score": 1.0702760367914843,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.369524480786875,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9115796663790623,
+                  "tankVitality": 1
+                },
+                "grade": "UPPER",
+                "weight": 0.2
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "floor": 92,
+      "standard": {
+        "unsealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 15335,
+          "waitBps": 6266,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 441,
+          "frontPressureDamageBps": 6000
+        },
+        "unsealedMeasurement": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 15335,
+          "waitBps": 6266,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 441,
+          "frontPressureDamageBps": 6000,
+          "trialsPerParty": 512,
+          "winRate": 0.22265625,
+          "errors": 0,
+          "oneShots": 0,
+          "parts": [
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 15335,
+              "waitBps": 6266,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 441,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 20,
+              "winRate": 0.0390625,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 25.634765625,
+              "account": 123,
+              "growth": {
+                "account": 123,
+                "score": 1.0449946500139844,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.2566830442627879,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9232955557931501,
+                  "tankVitality": 1
+                },
+                "grade": "LOWER",
+                "weight": 0.2
+              }
+            },
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 15335,
+              "waitBps": 6266,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 441,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 487,
+              "winRate": 0.951171875,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 42.728515625,
+              "account": 404,
+              "growth": {
+                "account": 404,
+                "score": 1.0533763371538467,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.2938420524697438,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9041573113795931,
+                  "tankVitality": 1.0258433079434168
+                },
+                "grade": "UPPER",
+                "weight": 0.2
+              }
+            },
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 15335,
+              "waitBps": 6266,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 441,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 21,
+              "winRate": 0.041015625,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 30.892578125,
+              "account": 2026,
+              "growth": {
+                "account": 2026,
+                "score": 1.0475897892458415,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.2790339137459021,
+                  "weaponProficiency": 0.9995322356463167,
+                  "skillMastery": 0.9116059018496739,
+                  "tankVitality": 1
+                },
+                "grade": "MIDDLE",
+                "weight": 0.6
+              }
+            }
+          ]
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11778,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealedMeasurement": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11778,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000,
+          "trialsPerParty": 512,
+          "winRate": 0.826171875,
+          "errors": 0,
+          "oneShots": 0,
+          "parts": [
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 11778,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 267,
+              "winRate": 0.521484375,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 42.662109375,
+              "account": 123,
+              "growth": {
+                "account": 123,
+                "score": 1.0701863560050113,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.3570934763383742,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9236519476816708,
+                  "tankVitality": 1
+                },
+                "grade": "UPPER",
+                "weight": 0.2
+              }
+            },
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 11778,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 511,
+              "winRate": 0.998046875,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 37.806640625,
+              "account": 404,
+              "growth": {
+                "account": 404,
+                "score": 1.053574907343742,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.2938146647593416,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9050126519120425,
+                  "tankVitality": 1.025787187839305
+                },
+                "grade": "MIDDLE",
+                "weight": 0.6
+              }
+            },
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 11778,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 315,
+              "winRate": 0.615234375,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 56.283203125,
+              "account": 2026,
+              "growth": {
+                "account": 2026,
+                "score": 1.0478673973473347,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.27901814778415,
+                  "weaponProficiency": 0.9997460707794291,
+                  "skillMastery": 0.9126037991375316,
+                  "tankVitality": 1
+                },
+                "grade": "LOWER",
+                "weight": 0.2
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "floor": 93,
+      "standard": {
+        "unsealed": {
+          "openingPartyWaitCounts": 2,
+          "damageBps": 18221,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "unsealedMeasurement": {
+          "openingPartyWaitCounts": 2,
+          "damageBps": 18221,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000,
+          "trialsPerParty": 512,
+          "winRate": 0.22734375,
+          "errors": 0,
+          "oneShots": 202,
+          "parts": [
+            {
+              "openingPartyWaitCounts": 2,
+              "damageBps": 18221,
+              "waitBps": 4472,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 38,
+              "winRate": 0.07421875,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 40.06640625,
+              "account": 123,
+              "growth": {
+                "account": 123,
+                "score": 1.0480480481799948,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.2673723919991824,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9248198007207971,
+                  "tankVitality": 1
+                },
+                "grade": "MIDDLE",
+                "weight": 0.6
+              }
+            },
+            {
+              "openingPartyWaitCounts": 2,
+              "damageBps": 18221,
+              "waitBps": 4472,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 467,
+              "winRate": 0.912109375,
+              "oneShots": 12,
+              "errors": 0,
+              "averageCounts": 30.341796875,
+              "account": 404,
+              "growth": {
+                "account": 404,
+                "score": 1.078613871799825,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.394557733241697,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9043972157444704,
+                  "tankVitality": 1.0258342303552206
+                },
+                "grade": "UPPER",
+                "weight": 0.2
+              }
+            },
+            {
+              "openingPartyWaitCounts": 2,
+              "damageBps": 18221,
+              "waitBps": 4472,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 1,
+              "winRate": 0.001953125,
+              "oneShots": 190,
+              "errors": 0,
+              "averageCounts": 11.376953125,
+              "account": 2026,
+              "growth": {
+                "account": 2026,
+                "score": 1.032266703942544,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.2174174623675897,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9116493534025865,
+                  "tankVitality": 1
+                },
+                "grade": "LOWER",
+                "weight": 0.2
+              }
+            }
+          ]
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12787,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealedMeasurement": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12787,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000,
+          "trialsPerParty": 512,
+          "winRate": 0.830859375,
+          "errors": 0,
+          "oneShots": 0,
+          "parts": [
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 12787,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 481,
+              "winRate": 0.939453125,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 61.50390625,
+              "account": 123,
+              "growth": {
+                "account": 123,
+                "score": 1.0482825970882093,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.2673389248520244,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9257914635008127,
+                  "tankVitality": 1
+                },
+                "grade": "MIDDLE",
+                "weight": 0.6
+              }
+            },
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 12787,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 512,
+              "winRate": 1,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 24.2109375,
+              "account": 404,
+              "growth": {
+                "account": 404,
+                "score": 1.078596064430881,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.3945198024516627,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9043972157444704,
+                  "tankVitality": 1.0257787325456498
+                },
+                "grade": "UPPER",
+                "weight": 0.2
+              }
+            },
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 12787,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 172,
+              "winRate": 0.3359375,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 53.662109375,
+              "account": 2026,
+              "growth": {
+                "account": 2026,
+                "score": 1.0323273704363216,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.2173862961046953,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9119231856405908,
+                  "tankVitality": 1
+                },
+                "grade": "LOWER",
+                "weight": 0.2
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "floor": 94,
+      "standard": {
+        "unsealed": {
+          "openingPartyWaitCounts": 1,
+          "damageBps": 22665,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "unsealedMeasurement": {
+          "openingPartyWaitCounts": 1,
+          "damageBps": 22665,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000,
+          "trialsPerParty": 512,
+          "winRate": 0.2203125,
+          "errors": 0,
+          "oneShots": 1278,
+          "parts": [
+            {
+              "openingPartyWaitCounts": 1,
+              "damageBps": 22665,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 0,
+              "winRate": 0,
+              "oneShots": 442,
+              "errors": 0,
+              "averageCounts": 1.458984375,
+              "account": 123,
+              "growth": {
+                "account": 123,
+                "score": 1.0845973517204475,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.4140761141903175,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9243132926914722,
+                  "tankVitality": 1
+                },
+                "grade": "UPPER",
+                "weight": 0.2
+              }
+            },
+            {
+              "openingPartyWaitCounts": 1,
+              "damageBps": 22665,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 188,
+              "winRate": 0.3671875,
+              "oneShots": 391,
+              "errors": 0,
+              "averageCounts": 20.904296875,
+              "account": 404,
+              "growth": {
+                "account": 404,
+                "score": 1.0551007980032878,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.3019842228711007,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9029237614743186,
+                  "tankVitality": 1.0258253461128861
+                },
+                "grade": "MIDDLE",
+                "weight": 0.6
+              }
+            },
+            {
+              "openingPartyWaitCounts": 1,
+              "damageBps": 22665,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 0,
+              "winRate": 0,
+              "oneShots": 445,
+              "errors": 0,
+              "averageCounts": 1.462890625,
+              "account": 2026,
+              "growth": {
+                "account": 2026,
+                "score": 1.0516482186403309,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.294980163468898,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9116127110924253,
+                  "tankVitality": 1
+                },
+                "grade": "LOWER",
+                "weight": 0.2
+              }
+            }
+          ]
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7578,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealedMeasurement": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 7578,
+          "waitBps": 4472,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000,
+          "trialsPerParty": 512,
+          "winRate": 0.8203125,
+          "errors": 0,
+          "oneShots": 0,
+          "parts": [
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 7578,
+              "waitBps": 4472,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 332,
+              "winRate": 0.6484375,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 38.27734375,
+              "account": 123,
+              "growth": {
+                "account": 123,
+                "score": 1.0846778505960817,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.4140477488211571,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.92466365356317,
+                  "tankVitality": 1
+                },
+                "grade": "UPPER",
+                "weight": 0.2
+              }
+            },
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 7578,
+              "waitBps": 4472,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 512,
+              "winRate": 1,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 28.951171875,
+              "account": 404,
+              "growth": {
+                "account": 404,
+                "score": 1.0550865890866479,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.3019603206958648,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9029237614743186,
+                  "tankVitality": 1.02577045696068
+                },
+                "grade": "MIDDLE",
+                "weight": 0.6
+              }
+            },
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 7578,
+              "waitBps": 4472,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 512,
+              "actualTrials": 512,
+              "wins": 232,
+              "winRate": 0.453125,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 44.40625,
+              "account": 2026,
+              "growth": {
+                "account": 2026,
+                "score": 1.0517310331829879,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.2949610607678284,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9119630719641231,
+                  "tankVitality": 1
+                },
+                "grade": "LOWER",
+                "weight": 0.2
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "floor": 95,
+      "standard": {
+        "unsealed": {
+          "openingPartyWaitCounts": 3,
+          "damageBps": 28529,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "unsealedMeasurement": {
+          "openingPartyWaitCounts": 3,
+          "damageBps": 28529,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000,
+          "trialsPerParty": 1024,
+          "winRate": 0.2203125,
+          "errors": 0,
+          "oneShots": 2564,
+          "parts": [
+            {
+              "openingPartyWaitCounts": 3,
+              "damageBps": 28529,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 1024,
+              "actualTrials": 1024,
+              "wins": 0,
+              "winRate": 0,
+              "oneShots": 872,
+              "errors": 0,
+              "averageCounts": 4.3740234375,
+              "account": 123,
+              "growth": {
+                "account": 123,
+                "score": 1.0513237430377256,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.2771553160800317,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9281396560708702,
+                  "tankVitality": 1
+                },
+                "grade": "LOWER",
+                "weight": 0.2
+              }
+            },
+            {
+              "openingPartyWaitCounts": 3,
+              "damageBps": 28529,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 1024,
+              "actualTrials": 1024,
+              "wins": 376,
+              "winRate": 0.3671875,
+              "oneShots": 818,
+              "errors": 0,
+              "averageCounts": 23.43359375,
+              "account": 404,
+              "growth": {
+                "account": 404,
+                "score": 1.0633288445230433,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.3329791145284866,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9048462741010943,
+                  "tankVitality": 1.0258166491043204
+                },
+                "grade": "MIDDLE",
+                "weight": 0.6
+              }
+            },
+            {
+              "openingPartyWaitCounts": 3,
+              "damageBps": 28529,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 1024,
+              "actualTrials": 1024,
+              "wins": 0,
+              "winRate": 0,
+              "oneShots": 874,
+              "errors": 0,
+              "averageCounts": 4.8701171875,
+              "account": 2026,
+              "growth": {
+                "account": 2026,
+                "score": 1.0895744316535847,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.445695676935687,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9126020496786521,
+                  "tankVitality": 1
+                },
+                "grade": "UPPER",
+                "weight": 0.2
+              }
+            }
+          ]
+        },
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11669,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealedMeasurement": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 11669,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000,
+          "trialsPerParty": 1024,
+          "winRate": 0.8322265625,
+          "errors": 0,
+          "oneShots": 0,
+          "parts": [
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 11669,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 1024,
+              "actualTrials": 1024,
+              "wins": 493,
+              "winRate": 0.4814453125,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 57.3203125,
+              "account": 123,
+              "growth": {
+                "account": 123,
+                "score": 1.054329610852817,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.2883102794369758,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9290081639742922,
+                  "tankVitality": 1
+                },
+                "grade": "LOWER",
+                "weight": 0.2
+              }
+            },
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 11669,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 1024,
+              "actualTrials": 1024,
+              "wins": 1024,
+              "winRate": 1,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 31.814453125,
+              "account": 404,
+              "growth": {
+                "account": 404,
+                "score": 1.063162146080361,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.3329528525035341,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.904238318568699,
+                  "tankVitality": 1.0257623554153523
+                },
+                "grade": "MIDDLE",
+                "weight": 0.6
+              }
+            },
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 11669,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 1024,
+              "actualTrials": 1024,
+              "wins": 696,
+              "winRate": 0.6796875,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 46.052734375,
+              "account": 2026,
+              "growth": {
+                "account": 2026,
+                "score": 1.0894134289481374,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.445659621646293,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9119940941462568,
+                  "tankVitality": 1
+                },
+                "grade": "UPPER",
+                "weight": 0.2
+              }
+            }
+          ]
+        }
+      },
+      "milestone": {
+        "unsealed": {
+          "openingPartyWaitCounts": 3,
+          "damageBps": 31789,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "unsealedMeasurement": {
+          "openingPartyWaitCounts": 3,
+          "damageBps": 31789,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000,
+          "trialsPerParty": 1024,
+          "winRate": 0.1494140625,
+          "errors": 0,
+          "oneShots": 2461,
+          "parts": [
+            {
+              "openingPartyWaitCounts": 3,
+              "damageBps": 31789,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 1024,
+              "actualTrials": 1024,
+              "wins": 0,
+              "winRate": 0,
+              "oneShots": 845,
+              "errors": 0,
+              "averageCounts": 3.3671875,
+              "account": 123,
+              "growth": {
+                "account": 123,
+                "score": 1.0513237430377256,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.2771553160800317,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9281396560708702,
+                  "tankVitality": 1
+                },
+                "grade": "LOWER",
+                "weight": 0.2
+              }
+            },
+            {
+              "openingPartyWaitCounts": 3,
+              "damageBps": 31789,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 1024,
+              "actualTrials": 1024,
+              "wins": 255,
+              "winRate": 0.2490234375,
+              "oneShots": 786,
+              "errors": 0,
+              "averageCounts": 18.1044921875,
+              "account": 404,
+              "growth": {
+                "account": 404,
+                "score": 1.0633288445230433,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.3329791145284866,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9048462741010943,
+                  "tankVitality": 1.0258166491043204
+                },
+                "grade": "MIDDLE",
+                "weight": 0.6
+              }
+            },
+            {
+              "openingPartyWaitCounts": 3,
+              "damageBps": 31789,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 1024,
+              "actualTrials": 1024,
+              "wins": 0,
+              "winRate": 0,
+              "oneShots": 830,
+              "errors": 0,
+              "averageCounts": 3.83203125,
+              "account": 2026,
+              "growth": {
+                "account": 2026,
+                "score": 1.0895744316535847,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.445695676935687,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9126020496786521,
+                  "tankVitality": 1
+                },
+                "grade": "UPPER",
+                "weight": 0.2
+              }
+            }
+          ]
+        },
+        "unsealedReduction": 0.0708984375,
+        "sealed": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12642,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000
+        },
+        "sealedMeasurement": {
+          "openingPartyWaitCounts": 0,
+          "damageBps": 12642,
+          "waitBps": 10000,
+          "frontPressureWeight": 0,
+          "gimmickWeightBps": 10000,
+          "frontPressureDamageBps": 6000,
+          "trialsPerParty": 1024,
+          "winRate": 0.7626953125,
+          "errors": 0,
+          "oneShots": 0,
+          "parts": [
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 12642,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 1024,
+              "actualTrials": 1024,
+              "wins": 359,
+              "winRate": 0.3505859375,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 54.4697265625,
+              "account": 123,
+              "growth": {
+                "account": 123,
+                "score": 1.054329610852817,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.2883102794369758,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9290081639742922,
+                  "tankVitality": 1
+                },
+                "grade": "LOWER",
+                "weight": 0.2
+              }
+            },
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 12642,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 1024,
+              "actualTrials": 1024,
+              "wins": 1024,
+              "winRate": 1,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 31.8447265625,
+              "account": 404,
+              "growth": {
+                "account": 404,
+                "score": 1.063162146080361,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.3329528525035341,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.904238318568699,
+                  "tankVitality": 1.0257623554153523
+                },
+                "grade": "MIDDLE",
+                "weight": 0.6
+              }
+            },
+            {
+              "openingPartyWaitCounts": 0,
+              "damageBps": 12642,
+              "waitBps": 10000,
+              "frontPressureWeight": 0,
+              "gimmickWeightBps": 10000,
+              "frontPressureDamageBps": 6000,
+              "trials": 1024,
+              "actualTrials": 1024,
+              "wins": 474,
+              "winRate": 0.462890625,
+              "oneShots": 0,
+              "errors": 0,
+              "averageCounts": 43.59765625,
+              "account": 2026,
+              "growth": {
+                "account": 2026,
+                "score": 1.0894134289481374,
+                "parts": {
+                  "level": 1,
+                  "attack": 1.445659621646293,
+                  "weaponProficiency": 1,
+                  "skillMastery": 0.9119940941462568,
+                  "tankVitality": 1
+                },
+                "grade": "UPPER",
+                "weight": 0.2
+              }
+            }
+          ]
+        },
+        "sealedReduction": 0.06953125000000004
+      }
+    }
+  ],
+  "failures": [],
+  "evaluations": 168
+}

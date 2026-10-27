@@ -1,0 +1,5092 @@
+{
+  "date": "2026-10-27T00:47:55.704Z",
+  "profile": "LONG_CAMPAIGN_PAIRED_GROWTH_WEIGHTED",
+  "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+  "referenceSourceSha256": "198ad365e2462297fba7b499c808b24d586f8959ecbcefa056a1971669814929",
+  "sources": [
+    {
+      "account": 123,
+      "path": "docs/verification/reachable-party-checkpoints-123-campaign.json",
+      "sha256": "e6e7f33daa6240a6485db10259af798c05228ae750f47f31c57f07aa1b836e2c"
+    },
+    {
+      "account": 404,
+      "path": "docs/verification/reachable-party-checkpoints-404-campaign.json",
+      "sha256": "411d0c0286edd7b2fbdd594e36642c248bc6ea022b957955a1d069aa52d2ba8e"
+    },
+    {
+      "account": 2026,
+      "path": "docs/verification/reachable-party-checkpoints-2026-campaign.json",
+      "sha256": "451c9afaf66499e13aa08a01cb433cb28525a9d7ff987700039aac5cda3a2d05"
+    }
+  ],
+  "growthWeightRules": {
+    "version": "1.0.0",
+    "scoreWeightsBps": {
+      "level": 2000,
+      "attack": 2500,
+      "weaponProficiency": 1500,
+      "skillMastery": 2500,
+      "tankVitality": 1500
+    },
+    "cohortWeightsBps": {
+      "LOWER": 2000,
+      "MIDDLE": 6000,
+      "UPPER": 2000
+    },
+    "referenceWeaponPlus": 5
+  },
+  "trialsPerPartyScenario": 4000,
+  "battleSeeds": [
+    42,
+    2026
+  ],
+  "totalBattles": 480000,
+  "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+  "passed": true,
+  "rows": [
+    {
+      "floor": 30,
+      "seed": 42,
+      "baselinePassed": true,
+      "reductionPassed": true,
+      "errors": 0,
+      "passed": true,
+      "reduction": {
+        "unsealed": 0.07835,
+        "sealed": 0.07694999999999985
+      },
+      "range": [
+        0.05,
+        0.1
+      ],
+      "modes": {
+        "STANDARD": {
+          "unsealed": 0.21825,
+          "sealed": 0.83165,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 30,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.09125,
+              "winRateGimmickSealed": 0.822,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 365,
+                "winRate": 0.09125,
+                "averageActions": 34.98925,
+                "averageCounts": 15.10725,
+                "averageParries": 0.514,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 3.87725,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3288,
+                "winRate": 0.822,
+                "averageActions": 69.66575,
+                "averageCounts": 29.87475,
+                "averageParries": 0.97275,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.745,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 1.0251849855256043,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2617576717823626,
+                    "weaponProficiency": 0.9814644255123187,
+                    "skillMastery": 0.850103615012664,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 1.0252002870937806,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2613526104980797,
+                    "weaponProficiency": 0.9822415381072991,
+                    "skillMastery": 0.850103615012664,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 30,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.43375,
+              "winRateGimmickSealed": 0.79275,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1735,
+                "winRate": 0.43375,
+                "averageActions": 28.9355,
+                "averageCounts": 12.83475,
+                "averageParries": 0.3305,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 2.76425,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3171,
+                "winRate": 0.79275,
+                "averageActions": 30.406,
+                "averageCounts": 12.503,
+                "averageParries": 0.28825,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 1.62425,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 0.996237954753045,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1769427687099343,
+                    "weaponProficiency": 0.9258289201013125,
+                    "skillMastery": 0.8369598587765753,
+                    "tankVitality": 1.0259197324414715
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 0.9963103541352335,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.176464567095192,
+                    "weaponProficiency": 0.9260016117890859,
+                    "skillMastery": 0.8377273773889016,
+                    "tankVitality": 1.0257475083056478
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 30,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.38375,
+              "winRateGimmickSealed": 0.8995,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1535,
+                "winRate": 0.38375,
+                "averageActions": 28.7595,
+                "averageCounts": 12.8655,
+                "averageParries": 0.35,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 2.65375,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3598,
+                "winRate": 0.8995,
+                "averageActions": 35.953,
+                "averageCounts": 14.88225,
+                "averageParries": 0.43525,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 2.429,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 1.0380777640347416,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2704187390002757,
+                    "weaponProficiency": 0.9554743265024177,
+                    "skillMastery": 0.90860772123724,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 1.0371383744206562,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2698099256510031,
+                    "weaponProficiency": 0.9543518305318904,
+                    "skillMastery": 0.9061324737124875,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            }
+          ]
+        },
+        "MILESTONE": {
+          "unsealed": 0.1399,
+          "sealed": 0.7547000000000001,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 30,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.02475,
+              "winRateGimmickSealed": 0.68,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 99,
+                "winRate": 0.02475,
+                "averageActions": 19.15475,
+                "averageCounts": 7.36,
+                "averageParries": 0.2885,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 1.7765,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 2720,
+                "winRate": 0.68,
+                "averageActions": 60.9365,
+                "averageCounts": 26.32475,
+                "averageParries": 0.77075,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 3.5955,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 1.0251849855256043,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2617576717823626,
+                    "weaponProficiency": 0.9814644255123187,
+                    "skillMastery": 0.850103615012664,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 1.0252002870937806,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2613526104980797,
+                    "weaponProficiency": 0.9822415381072991,
+                    "skillMastery": 0.850103615012664,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 30,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.345,
+              "winRateGimmickSealed": 0.8195,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1380,
+                "winRate": 0.345,
+                "averageActions": 25.84425,
+                "averageCounts": 10.74225,
+                "averageParries": 0.3215,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 2.52775,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3278,
+                "winRate": 0.8195,
+                "averageActions": 30.66125,
+                "averageCounts": 12.6135,
+                "averageParries": 0.28725,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 1.65775,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 0.996237954753045,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1769427687099343,
+                    "weaponProficiency": 0.9258289201013125,
+                    "skillMastery": 0.8369598587765753,
+                    "tankVitality": 1.0259197324414715
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 0.9963103541352335,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.176464567095192,
+                    "weaponProficiency": 0.9260016117890859,
+                    "skillMastery": 0.8377273773889016,
+                    "tankVitality": 1.0257475083056478
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 30,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.28025,
+              "winRateGimmickSealed": 0.914,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1121,
+                "winRate": 0.28025,
+                "averageActions": 25.1255,
+                "averageCounts": 10.56525,
+                "averageParries": 0.3705,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 2.39875,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3656,
+                "winRate": 0.914,
+                "averageActions": 36.0415,
+                "averageCounts": 14.934,
+                "averageParries": 0.43525,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 2.43425,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 1.0380777640347416,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2704187390002757,
+                    "weaponProficiency": 0.9554743265024177,
+                    "skillMastery": 0.90860772123724,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 1.0371383744206562,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2698099256510031,
+                    "weaponProficiency": 0.9543518305318904,
+                    "skillMastery": 0.9061324737124875,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "floor": 30,
+      "seed": 2026,
+      "baselinePassed": true,
+      "reductionPassed": true,
+      "errors": 0,
+      "passed": true,
+      "reduction": {
+        "unsealed": 0.06589999999999999,
+        "sealed": 0.06890000000000007
+      },
+      "range": [
+        0.05,
+        0.1
+      ],
+      "modes": {
+        "STANDARD": {
+          "unsealed": 0.2083,
+          "sealed": 0.82945,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 30,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.0865,
+              "winRateGimmickSealed": 0.8215,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 346,
+                "winRate": 0.0865,
+                "averageActions": 34.86925,
+                "averageCounts": 15.112,
+                "averageParries": 0.5055,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 3.92325,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3286,
+                "winRate": 0.8215,
+                "averageActions": 69.52225,
+                "averageCounts": 29.82725,
+                "averageParries": 0.97025,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.7325,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 1.0251849855256043,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2617576717823626,
+                    "weaponProficiency": 0.9814644255123187,
+                    "skillMastery": 0.850103615012664,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 1.0252002870937806,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2613526104980797,
+                    "weaponProficiency": 0.9822415381072991,
+                    "skillMastery": 0.850103615012664,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 30,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.4205,
+              "winRateGimmickSealed": 0.7845,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1682,
+                "winRate": 0.4205,
+                "averageActions": 28.6325,
+                "averageCounts": 12.8425,
+                "averageParries": 0.326,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 2.80525,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3138,
+                "winRate": 0.7845,
+                "averageActions": 30.06625,
+                "averageCounts": 12.36025,
+                "averageParries": 0.28525,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 1.56525,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 0.996237954753045,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1769427687099343,
+                    "weaponProficiency": 0.9258289201013125,
+                    "skillMastery": 0.8369598587765753,
+                    "tankVitality": 1.0259197324414715
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 0.9963103541352335,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.176464567095192,
+                    "weaponProficiency": 0.9260016117890859,
+                    "skillMastery": 0.8377273773889016,
+                    "tankVitality": 1.0257475083056478
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 30,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.3615,
+              "winRateGimmickSealed": 0.89825,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1446,
+                "winRate": 0.3615,
+                "averageActions": 28.37575,
+                "averageCounts": 12.78575,
+                "averageParries": 0.33225,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 2.639,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3593,
+                "winRate": 0.89825,
+                "averageActions": 35.9495,
+                "averageCounts": 14.894,
+                "averageParries": 0.44225,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 2.4255,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 1.0380777640347416,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2704187390002757,
+                    "weaponProficiency": 0.9554743265024177,
+                    "skillMastery": 0.90860772123724,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 1.0371383744206562,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2698099256510031,
+                    "weaponProficiency": 0.9543518305318904,
+                    "skillMastery": 0.9061324737124875,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            }
+          ]
+        },
+        "MILESTONE": {
+          "unsealed": 0.14240000000000003,
+          "sealed": 0.76055,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 30,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.02875,
+              "winRateGimmickSealed": 0.694,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 115,
+                "winRate": 0.02875,
+                "averageActions": 19.679,
+                "averageCounts": 7.637,
+                "averageParries": 0.292,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 1.86525,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 2776,
+                "winRate": 0.694,
+                "averageActions": 61.23425,
+                "averageCounts": 26.48525,
+                "averageParries": 0.7815,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 3.5955,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 1.0251849855256043,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2617576717823626,
+                    "weaponProficiency": 0.9814644255123187,
+                    "skillMastery": 0.850103615012664,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 1.0252002870937806,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2613526104980797,
+                    "weaponProficiency": 0.9822415381072991,
+                    "skillMastery": 0.850103615012664,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 30,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.339,
+              "winRateGimmickSealed": 0.81025,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1356,
+                "winRate": 0.339,
+                "averageActions": 25.45225,
+                "averageCounts": 10.6275,
+                "averageParries": 0.31875,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 2.55225,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3241,
+                "winRate": 0.81025,
+                "averageActions": 30.349,
+                "averageCounts": 12.48125,
+                "averageParries": 0.28525,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 1.60125,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 0.996237954753045,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1769427687099343,
+                    "weaponProficiency": 0.9258289201013125,
+                    "skillMastery": 0.8369598587765753,
+                    "tankVitality": 1.0259197324414715
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 0.9963103541352335,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.176464567095192,
+                    "weaponProficiency": 0.9260016117890859,
+                    "skillMastery": 0.8377273773889016,
+                    "tankVitality": 1.0257475083056478
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 30,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.28675,
+              "winRateGimmickSealed": 0.9105,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1147,
+                "winRate": 0.28675,
+                "averageActions": 25.50175,
+                "averageCounts": 10.82175,
+                "averageParries": 0.35925,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 2.45675,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3642,
+                "winRate": 0.9105,
+                "averageActions": 36.02025,
+                "averageCounts": 14.938,
+                "averageParries": 0.44175,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 2.42975,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 1.0380777640347416,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2704187390002757,
+                    "weaponProficiency": 0.9554743265024177,
+                    "skillMastery": 0.90860772123724,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 1.0371383744206562,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2698099256510031,
+                    "weaponProficiency": 0.9543518305318904,
+                    "skillMastery": 0.9061324737124875,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "floor": 35,
+      "seed": 42,
+      "baselinePassed": true,
+      "reductionPassed": true,
+      "errors": 0,
+      "passed": true,
+      "reduction": {
+        "unsealed": 0.083,
+        "sealed": 0.07865
+      },
+      "range": [
+        0.05,
+        0.1
+      ],
+      "modes": {
+        "STANDARD": {
+          "unsealed": 0.20055,
+          "sealed": 0.8143,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 35,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.092,
+              "winRateGimmickSealed": 0.71275,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 368,
+                "winRate": 0.092,
+                "averageActions": 34.8225,
+                "averageCounts": 11.95775,
+                "averageParries": 0.554,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 3.1635,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 2851,
+                "winRate": 0.71275,
+                "averageActions": 60.66225,
+                "averageCounts": 21.72525,
+                "averageParries": 1.14625,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 6.115,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 1.007940340818378,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1916114440262682,
+                    "weaponProficiency": 0.9841215504529176,
+                    "skillMastery": 0.8496769889754933,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 1.0073929121962977,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1912053121515278,
+                    "weaponProficiency": 0.9834895723614915,
+                    "skillMastery": 0.8482725932167685,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 35,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.3705,
+              "winRateGimmickSealed": 0.9615,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1482,
+                "winRate": 0.3705,
+                "averageActions": 60.8805,
+                "averageCounts": 22.7575,
+                "averageParries": 0.80975,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 6.57425,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3846,
+                "winRate": 0.9615,
+                "averageActions": 63.0725,
+                "averageCounts": 22.95225,
+                "averageParries": 1.17375,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.397,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 0.9836697718440159,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1965253668037383,
+                    "weaponProficiency": 0.9289024647145565,
+                    "skillMastery": 0.7601818692507548,
+                    "tankVitality": 1.0343839541547277
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 0.9835519986963454,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1959207904511997,
+                    "weaponProficiency": 0.929613440067411,
+                    "skillMastery": 0.7600063197809143,
+                    "tankVitality": 1.0341880341880343
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 35,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.35625,
+              "winRateGimmickSealed": 0.97175,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1425,
+                "winRate": 0.35625,
+                "averageActions": 105.62375,
+                "averageCounts": 41.22925,
+                "averageParries": 1.60225,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 8.3675,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3887,
+                "winRate": 0.97175,
+                "averageActions": 75.9305,
+                "averageCounts": 28.7845,
+                "averageParries": 1.1165,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.2615,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 1.0341301345853504,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2465075476806335,
+                    "weaponProficiency": 0.9637402570044239,
+                    "skillMastery": 0.911768836458114,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 1.0330019808295718,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.245916707813759,
+                    "weaponProficiency": 0.9630556140720455,
+                    "skillMastery": 0.908257847061302,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            }
+          ]
+        },
+        "MILESTONE": {
+          "unsealed": 0.11755,
+          "sealed": 0.73565,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 35,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.05325,
+              "winRateGimmickSealed": 0.59975,
+              "errors": 0,
+              "oneShotRiskDetected": true,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 213,
+                "winRate": 0.05325,
+                "averageActions": 29.2465,
+                "averageCounts": 9.8035,
+                "averageParries": 0.476,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 2.554,
+                "oneShots": 869,
+                "oneShotExamples": [
+                  {
+                    "trial": 6,
+                    "log": [
+                      "灼熱火山・廃坑深淵執行者の連撃：ノリインに7992",
+                      "Galeが回復薬を使用",
+                      "ノリインの通常攻撃",
+                      "灼熱火山・廃坑深淵執行者の熔岩硬化外殻：アシアスに9",
+                      "灼熱火山・廃坑深淵執行者の熔岩硬化外殻：ノリインに39",
+                      "Galeのスラント・エッジ",
+                      "ノリインの通常攻撃",
+                      "灼熱火山・廃坑深淵執行者の連撃：Galeに14595"
+                    ],
+                    "party": [
+                      {
+                        "role": "PLAYER",
+                        "maxHp": 23842,
+                        "def": 1141
+                      },
+                      {
+                        "role": "DPS",
+                        "maxHp": 18820,
+                        "def": 639
+                      },
+                      {
+                        "role": "TANK",
+                        "maxHp": 37558,
+                        "def": 2512
+                      },
+                      {
+                        "role": "HEAL",
+                        "maxHp": 25066,
+                        "def": 1263
+                      }
+                    ]
+                  },
+                  {
+                    "trial": 7,
+                    "log": [
+                      "灼熱火山・廃坑深淵執行者の崩撃：アシアスに1944",
+                      "Galeのスラント・エッジ",
+                      "Galeの通常攻撃",
+                      "ノリインの通常攻撃",
+                      "灼熱火山・廃坑深淵執行者の連撃：Galeに11676",
+                      "Galeのスラント・エッジ",
+                      "ノリインのリニア・スラスト",
+                      "灼熱火山・廃坑深淵執行者の連撃：Galeに14595"
+                    ],
+                    "party": [
+                      {
+                        "role": "PLAYER",
+                        "maxHp": 23842,
+                        "def": 1141
+                      },
+                      {
+                        "role": "DPS",
+                        "maxHp": 18820,
+                        "def": 639
+                      },
+                      {
+                        "role": "TANK",
+                        "maxHp": 37558,
+                        "def": 2512
+                      },
+                      {
+                        "role": "HEAL",
+                        "maxHp": 25066,
+                        "def": 1263
+                      }
+                    ]
+                  },
+                  {
+                    "trial": 25,
+                    "log": [
+                      "灼熱火山・廃坑深淵執行者の連撃：ノリインに7992",
+                      "ノリインが回復薬を使用",
+                      "灼熱火山・廃坑深淵執行者の連撃：Galeに10561",
+                      "灼熱火山・廃坑深淵執行者の連撃：アシアスに2314",
+                      "灼熱火山・廃坑深淵執行者の連撃：ノリインに7992",
+                      "灼熱火山・廃坑深淵執行者の連撃：Galeに10561",
+                      "灼熱火山・廃坑深淵執行者の連撃：アシアスに4208",
+                      "灼熱火山・廃坑深淵執行者の連撃：Galeに10561"
+                    ],
+                    "party": [
+                      {
+                        "role": "PLAYER",
+                        "maxHp": 23842,
+                        "def": 1141
+                      },
+                      {
+                        "role": "DPS",
+                        "maxHp": 18820,
+                        "def": 639
+                      },
+                      {
+                        "role": "TANK",
+                        "maxHp": 37558,
+                        "def": 2512
+                      },
+                      {
+                        "role": "HEAL",
+                        "maxHp": 25066,
+                        "def": 1263
+                      }
+                    ]
+                  }
+                ],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 2399,
+                "winRate": 0.59975,
+                "averageActions": 58.15025,
+                "averageCounts": 20.803,
+                "averageParries": 1.11375,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.96975,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 1.007940340818378,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1916114440262682,
+                    "weaponProficiency": 0.9841215504529176,
+                    "skillMastery": 0.8496769889754933,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 1.0073929121962977,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1912053121515278,
+                    "weaponProficiency": 0.9834895723614915,
+                    "skillMastery": 0.8482725932167685,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 35,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.20825,
+              "winRateGimmickSealed": 0.9175,
+              "errors": 0,
+              "oneShotRiskDetected": true,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 833,
+                "winRate": 0.20825,
+                "averageActions": 53.013,
+                "averageCounts": 19.43125,
+                "averageParries": 0.79275,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.91425,
+                "oneShots": 2,
+                "oneShotExamples": [
+                  {
+                    "trial": 30,
+                    "log": [
+                      "オナアンの通常攻撃",
+                      "オナアンの通常攻撃",
+                      "テオフィの通常攻撃",
+                      "オナアンのスラント・エッジ",
+                      "テオフィの通常攻撃",
+                      "オナアンの通常攻撃",
+                      "テオフィの通常攻撃",
+                      "オナアンのスラント・エッジ"
+                    ],
+                    "party": [
+                      {
+                        "role": "PLAYER",
+                        "maxHp": 25729,
+                        "def": 1137
+                      },
+                      {
+                        "role": "DPS",
+                        "maxHp": 19770,
+                        "def": 639
+                      },
+                      {
+                        "role": "TANK",
+                        "maxHp": 42360,
+                        "def": 2599
+                      },
+                      {
+                        "role": "HEAL",
+                        "maxHp": 26331,
+                        "def": 1263
+                      }
+                    ]
+                  },
+                  {
+                    "trial": 3695,
+                    "log": [
+                      "テオフィの通常攻撃",
+                      "オナアンの通常攻撃",
+                      "テオフィのクアドラプル・ペイン",
+                      "オナアンのスラント・エッジ",
+                      "オナアンの通常攻撃",
+                      "オナアンの通常攻撃",
+                      "テオフィの通常攻撃",
+                      "オナアンのスラント・エッジ"
+                    ],
+                    "party": [
+                      {
+                        "role": "PLAYER",
+                        "maxHp": 25729,
+                        "def": 1137
+                      },
+                      {
+                        "role": "DPS",
+                        "maxHp": 19770,
+                        "def": 639
+                      },
+                      {
+                        "role": "TANK",
+                        "maxHp": 42360,
+                        "def": 2599
+                      },
+                      {
+                        "role": "HEAL",
+                        "maxHp": 26331,
+                        "def": 1263
+                      }
+                    ]
+                  }
+                ],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3670,
+                "winRate": 0.9175,
+                "averageActions": 62.84225,
+                "averageCounts": 22.7845,
+                "averageParries": 1.1515,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.81025,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 0.9836697718440159,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1965253668037383,
+                    "weaponProficiency": 0.9289024647145565,
+                    "skillMastery": 0.7601818692507548,
+                    "tankVitality": 1.0343839541547277
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 0.9835519986963454,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1959207904511997,
+                    "weaponProficiency": 0.929613440067411,
+                    "skillMastery": 0.7600063197809143,
+                    "tankVitality": 1.0341880341880343
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 35,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.21975,
+              "winRateGimmickSealed": 0.9615,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 879,
+                "winRate": 0.21975,
+                "averageActions": 94.893,
+                "averageCounts": 36.59525,
+                "averageParries": 1.423,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 8.018,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3846,
+                "winRate": 0.9615,
+                "averageActions": 75.88325,
+                "averageCounts": 29.04975,
+                "averageParries": 1.094,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.26475,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 1.0341301345853504,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2465075476806335,
+                    "weaponProficiency": 0.9637402570044239,
+                    "skillMastery": 0.911768836458114,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 1.0330019808295718,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.245916707813759,
+                    "weaponProficiency": 0.9630556140720455,
+                    "skillMastery": 0.908257847061302,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "floor": 35,
+      "seed": 2026,
+      "baselinePassed": true,
+      "reductionPassed": true,
+      "errors": 0,
+      "passed": true,
+      "reduction": {
+        "unsealed": 0.06525,
+        "sealed": 0.07140000000000002
+      },
+      "range": [
+        0.05,
+        0.1
+      ],
+      "modes": {
+        "STANDARD": {
+          "unsealed": 0.192,
+          "sealed": 0.81085,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 35,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.08475,
+              "winRateGimmickSealed": 0.707,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 339,
+                "winRate": 0.08475,
+                "averageActions": 34.6055,
+                "averageCounts": 11.8675,
+                "averageParries": 0.55475,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 3.15675,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 2828,
+                "winRate": 0.707,
+                "averageActions": 60.56875,
+                "averageCounts": 21.6685,
+                "averageParries": 1.13525,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 6.13025,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 1.007940340818378,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1916114440262682,
+                    "weaponProficiency": 0.9841215504529176,
+                    "skillMastery": 0.8496769889754933,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 1.0073929121962977,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1912053121515278,
+                    "weaponProficiency": 0.9834895723614915,
+                    "skillMastery": 0.8482725932167685,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 35,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.352,
+              "winRateGimmickSealed": 0.95575,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1408,
+                "winRate": 0.352,
+                "averageActions": 60.644,
+                "averageCounts": 22.717,
+                "averageParries": 0.81325,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 6.53475,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3823,
+                "winRate": 0.95575,
+                "averageActions": 63.1525,
+                "averageCounts": 22.96775,
+                "averageParries": 1.1625,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.37275,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 0.9836697718440159,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1965253668037383,
+                    "weaponProficiency": 0.9289024647145565,
+                    "skillMastery": 0.7601818692507548,
+                    "tankVitality": 1.0343839541547277
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 0.9835519986963454,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1959207904511997,
+                    "weaponProficiency": 0.929613440067411,
+                    "skillMastery": 0.7600063197809143,
+                    "tankVitality": 1.0341880341880343
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 35,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.35375,
+              "winRateGimmickSealed": 0.9775,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1415,
+                "winRate": 0.35375,
+                "averageActions": 105.59425,
+                "averageCounts": 41.208,
+                "averageParries": 1.624,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 8.38425,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3910,
+                "winRate": 0.9775,
+                "averageActions": 76.07075,
+                "averageCounts": 28.85175,
+                "averageParries": 1.11525,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.273,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 1.0341301345853504,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2465075476806335,
+                    "weaponProficiency": 0.9637402570044239,
+                    "skillMastery": 0.911768836458114,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 1.0330019808295718,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.245916707813759,
+                    "weaponProficiency": 0.9630556140720455,
+                    "skillMastery": 0.908257847061302,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            }
+          ]
+        },
+        "MILESTONE": {
+          "unsealed": 0.12675,
+          "sealed": 0.7394499999999999,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 35,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.06175,
+              "winRateGimmickSealed": 0.60325,
+              "errors": 0,
+              "oneShotRiskDetected": true,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 247,
+                "winRate": 0.06175,
+                "averageActions": 29.45075,
+                "averageCounts": 9.92375,
+                "averageParries": 0.4725,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 2.58125,
+                "oneShots": 850,
+                "oneShotExamples": [
+                  {
+                    "trial": 7,
+                    "log": [
+                      "灼熱火山・廃坑深淵執行者の連撃：Galeに11676",
+                      "灼熱火山・廃坑深淵執行者の連撃：アシアスに1851",
+                      "灼熱火山・廃坑深淵執行者の連撃：ノリインに7992",
+                      "Galeの通常攻撃",
+                      "灼熱火山・廃坑深淵執行者の熔岩硬化外殻：アシアスに9",
+                      "Galeのスラント・エッジ",
+                      "アシアスが回復薬を使用",
+                      "灼熱火山・廃坑深淵執行者の連撃：Galeに14595"
+                    ],
+                    "party": [
+                      {
+                        "role": "PLAYER",
+                        "maxHp": 23842,
+                        "def": 1141
+                      },
+                      {
+                        "role": "DPS",
+                        "maxHp": 18820,
+                        "def": 639
+                      },
+                      {
+                        "role": "TANK",
+                        "maxHp": 37558,
+                        "def": 2512
+                      },
+                      {
+                        "role": "HEAL",
+                        "maxHp": 25066,
+                        "def": 1263
+                      }
+                    ]
+                  },
+                  {
+                    "trial": 15,
+                    "log": [
+                      "Galeの通常攻撃",
+                      "ノリインの通常攻撃",
+                      "灼熱火山・廃坑深淵執行者の熔岩硬化外殻：Galeに58",
+                      "灼熱火山・廃坑深淵執行者の熔岩硬化外殻：アシアスに9",
+                      "灼熱火山・廃坑深淵執行者の熔岩硬化外殻：ノリインに39",
+                      "Galeのスラント・エッジ",
+                      "ノリインのトライアングル・ゾーン",
+                      "灼熱火山・廃坑深淵執行者の連撃：Galeに14595"
+                    ],
+                    "party": [
+                      {
+                        "role": "PLAYER",
+                        "maxHp": 23842,
+                        "def": 1141
+                      },
+                      {
+                        "role": "DPS",
+                        "maxHp": 18820,
+                        "def": 639
+                      },
+                      {
+                        "role": "TANK",
+                        "maxHp": 37558,
+                        "def": 2512
+                      },
+                      {
+                        "role": "HEAL",
+                        "maxHp": 25066,
+                        "def": 1263
+                      }
+                    ]
+                  },
+                  {
+                    "trial": 18,
+                    "log": [
+                      "ノリインの通常攻撃",
+                      "Galeの通常攻撃",
+                      "ノリインのクアドラプル・ペイン",
+                      "Galeのスラント・エッジ",
+                      "Galeの通常攻撃",
+                      "Galeのスラント・エッジ",
+                      "ノリインの通常攻撃",
+                      "Galeの通常攻撃"
+                    ],
+                    "party": [
+                      {
+                        "role": "PLAYER",
+                        "maxHp": 23842,
+                        "def": 1141
+                      },
+                      {
+                        "role": "DPS",
+                        "maxHp": 18820,
+                        "def": 639
+                      },
+                      {
+                        "role": "TANK",
+                        "maxHp": 37558,
+                        "def": 2512
+                      },
+                      {
+                        "role": "HEAL",
+                        "maxHp": 25066,
+                        "def": 1263
+                      }
+                    ]
+                  }
+                ],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 2413,
+                "winRate": 0.60325,
+                "averageActions": 58.21125,
+                "averageCounts": 20.7945,
+                "averageParries": 1.118,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.955,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 1.007940340818378,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1916114440262682,
+                    "weaponProficiency": 0.9841215504529176,
+                    "skillMastery": 0.8496769889754933,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 1.0073929121962977,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1912053121515278,
+                    "weaponProficiency": 0.9834895723614915,
+                    "skillMastery": 0.8482725932167685,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 35,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.20825,
+              "winRateGimmickSealed": 0.924,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 833,
+                "winRate": 0.20825,
+                "averageActions": 52.91,
+                "averageCounts": 19.44625,
+                "averageParries": 0.78125,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.8885,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3696,
+                "winRate": 0.924,
+                "averageActions": 62.94825,
+                "averageCounts": 22.8685,
+                "averageParries": 1.1565,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.7635,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 0.9836697718440159,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1965253668037383,
+                    "weaponProficiency": 0.9289024647145565,
+                    "skillMastery": 0.7601818692507548,
+                    "tankVitality": 1.0343839541547277
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 0.9835519986963454,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1959207904511997,
+                    "weaponProficiency": 0.929613440067411,
+                    "skillMastery": 0.7600063197809143,
+                    "tankVitality": 1.0341880341880343
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 35,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.24025,
+              "winRateGimmickSealed": 0.9635,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 961,
+                "winRate": 0.24025,
+                "averageActions": 96.1435,
+                "averageCounts": 37.20025,
+                "averageParries": 1.465,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 8.07475,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3854,
+                "winRate": 0.9635,
+                "averageActions": 75.79575,
+                "averageCounts": 28.99775,
+                "averageParries": 1.09175,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.20125,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 1.0341301345853504,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2465075476806335,
+                    "weaponProficiency": 0.9637402570044239,
+                    "skillMastery": 0.911768836458114,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 1.0330019808295718,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.245916707813759,
+                    "weaponProficiency": 0.9630556140720455,
+                    "skillMastery": 0.908257847061302,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "floor": 40,
+      "seed": 42,
+      "baselinePassed": true,
+      "reductionPassed": true,
+      "errors": 0,
+      "passed": true,
+      "reduction": {
+        "unsealed": 0.07579999999999998,
+        "sealed": 0.07525000000000015
+      },
+      "range": [
+        0.05,
+        0.1
+      ],
+      "modes": {
+        "STANDARD": {
+          "unsealed": 0.20004999999999998,
+          "sealed": 0.82525,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 40,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.001,
+              "winRateGimmickSealed": 0.12675,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 4,
+                "winRate": 0.001,
+                "averageActions": 52.0695,
+                "averageCounts": 18.26125,
+                "averageParries": 0.18025,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 7.097,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 507,
+                "winRate": 0.12675,
+                "averageActions": 128.318,
+                "averageCounts": 43.962,
+                "averageParries": 0.478,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 9.48675,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 0.9894586734844026,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1147912719483528,
+                    "weaponProficiency": 0.9861192001553096,
+                    "skillMastery": 0.8513719018960719,
+                    "tankVitality": 1
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 0.9894077610743736,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1144873181601747,
+                    "weaponProficiency": 0.9865560085420306,
+                    "skillMastery": 0.8512101210121011,
+                    "tankVitality": 1
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 40,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.304,
+              "winRateGimmickSealed": 1,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1216,
+                "winRate": 0.304,
+                "averageActions": 68.5755,
+                "averageCounts": 24.85625,
+                "averageParries": 0.19675,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 8.622,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 4000,
+                "winRate": 1,
+                "averageActions": 67.97825,
+                "averageCounts": 22.9415,
+                "averageParries": 0.2155,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.52175,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 1.0212473667533448,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2679743024274823,
+                    "weaponProficiency": 0.9382158804115706,
+                    "skillMastery": 0.838672102504368,
+                    "tankVitality": 1.0256892230576442
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 1.0207458147294546,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2675414429891232,
+                    "weaponProficiency": 0.9378518734226364,
+                    "skillMastery": 0.8373940335209991,
+                    "tankVitality": 1.0255610972568578
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 40,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.08725,
+              "winRateGimmickSealed": 0.9995,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 349,
+                "winRate": 0.08725,
+                "averageActions": 51.02825,
+                "averageCounts": 17.3935,
+                "averageParries": 0.158,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 7.262,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3998,
+                "winRate": 0.9995,
+                "averageActions": 58.3525,
+                "averageCounts": 19.648,
+                "averageParries": 0.1835,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.44275,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 1.0395687715544475,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.256937158307352,
+                    "weaponProficiency": 0.9702727625703746,
+                    "skillMastery": 0.9191742703682133,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 1.039765063696377,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2566804579822979,
+                    "weaponProficiency": 0.9706610366919044,
+                    "skillMastery": 0.919983174788067,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            }
+          ]
+        },
+        "MILESTONE": {
+          "unsealed": 0.12425,
+          "sealed": 0.7499999999999999,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 40,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.0005,
+              "winRateGimmickSealed": 0.02125,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 2,
+                "winRate": 0.0005,
+                "averageActions": 40.907,
+                "averageCounts": 13.9985,
+                "averageParries": 0.1515,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.7755,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 85,
+                "winRate": 0.02125,
+                "averageActions": 95.87725,
+                "averageCounts": 32.758,
+                "averageParries": 0.35175,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 9.19225,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 0.9894586734844026,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1147912719483528,
+                    "weaponProficiency": 0.9861192001553096,
+                    "skillMastery": 0.8513719018960719,
+                    "tankVitality": 1
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 0.9894077610743736,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1144873181601747,
+                    "weaponProficiency": 0.9865560085420306,
+                    "skillMastery": 0.8512101210121011,
+                    "tankVitality": 1
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 40,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.191,
+              "winRateGimmickSealed": 0.957,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 764,
+                "winRate": 0.191,
+                "averageActions": 63.74875,
+                "averageCounts": 22.78075,
+                "averageParries": 0.19825,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 8.49825,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3828,
+                "winRate": 0.957,
+                "averageActions": 70.84775,
+                "averageCounts": 24.11375,
+                "averageParries": 0.21075,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 7.03025,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 1.0212473667533448,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2679743024274823,
+                    "weaponProficiency": 0.9382158804115706,
+                    "skillMastery": 0.838672102504368,
+                    "tankVitality": 1.0256892230576442
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 1.0207458147294546,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2675414429891232,
+                    "weaponProficiency": 0.9378518734226364,
+                    "skillMastery": 0.8373940335209991,
+                    "tankVitality": 1.0255610972568578
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 40,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.04775,
+              "winRateGimmickSealed": 0.85775,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 191,
+                "winRate": 0.04775,
+                "averageActions": 42.698,
+                "averageCounts": 14.66325,
+                "averageParries": 0.14375,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 6.13725,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3431,
+                "winRate": 0.85775,
+                "averageActions": 62.08125,
+                "averageCounts": 21.042,
+                "averageParries": 0.1905,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 6.85325,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 1.0395687715544475,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.256937158307352,
+                    "weaponProficiency": 0.9702727625703746,
+                    "skillMastery": 0.9191742703682133,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 1.039765063696377,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2566804579822979,
+                    "weaponProficiency": 0.9706610366919044,
+                    "skillMastery": 0.919983174788067,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "floor": 40,
+      "seed": 2026,
+      "baselinePassed": true,
+      "reductionPassed": true,
+      "errors": 0,
+      "passed": true,
+      "reduction": {
+        "unsealed": 0.0729,
+        "sealed": 0.07540000000000002
+      },
+      "range": [
+        0.05,
+        0.1
+      ],
+      "modes": {
+        "STANDARD": {
+          "unsealed": 0.1943,
+          "sealed": 0.8253999999999999,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 40,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.001,
+              "winRateGimmickSealed": 0.128,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 4,
+                "winRate": 0.001,
+                "averageActions": 51.819,
+                "averageCounts": 18.1135,
+                "averageParries": 0.17575,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 7.1005,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 512,
+                "winRate": 0.128,
+                "averageActions": 128.85925,
+                "averageCounts": 44.24,
+                "averageParries": 0.4935,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 9.49325,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 0.9894586734844026,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1147912719483528,
+                    "weaponProficiency": 0.9861192001553096,
+                    "skillMastery": 0.8513719018960719,
+                    "tankVitality": 1
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 0.9894077610743736,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1144873181601747,
+                    "weaponProficiency": 0.9865560085420306,
+                    "skillMastery": 0.8512101210121011,
+                    "tankVitality": 1
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 40,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.29375,
+              "winRateGimmickSealed": 1,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1175,
+                "winRate": 0.29375,
+                "averageActions": 68.091,
+                "averageCounts": 24.67775,
+                "averageParries": 0.20025,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 8.52075,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 4000,
+                "winRate": 1,
+                "averageActions": 67.99375,
+                "averageCounts": 22.946,
+                "averageParries": 0.21125,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.54375,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 1.0212473667533448,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2679743024274823,
+                    "weaponProficiency": 0.9382158804115706,
+                    "skillMastery": 0.838672102504368,
+                    "tankVitality": 1.0256892230576442
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 1.0207458147294546,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2675414429891232,
+                    "weaponProficiency": 0.9378518734226364,
+                    "skillMastery": 0.8373940335209991,
+                    "tankVitality": 1.0255610972568578
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 40,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.08925,
+              "winRateGimmickSealed": 0.999,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 357,
+                "winRate": 0.08925,
+                "averageActions": 51.4885,
+                "averageCounts": 17.5735,
+                "averageParries": 0.1645,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 7.288,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3996,
+                "winRate": 0.999,
+                "averageActions": 58.35425,
+                "averageCounts": 19.637,
+                "averageParries": 0.188,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.4345,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 1.0395687715544475,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.256937158307352,
+                    "weaponProficiency": 0.9702727625703746,
+                    "skillMastery": 0.9191742703682133,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 1.039765063696377,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2566804579822979,
+                    "weaponProficiency": 0.9706610366919044,
+                    "skillMastery": 0.919983174788067,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            }
+          ]
+        },
+        "MILESTONE": {
+          "unsealed": 0.1214,
+          "sealed": 0.7499999999999999,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 40,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.00025,
+              "winRateGimmickSealed": 0.027,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1,
+                "winRate": 0.00025,
+                "averageActions": 40.83925,
+                "averageCounts": 13.9365,
+                "averageParries": 0.14375,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.7815,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 108,
+                "winRate": 0.027,
+                "averageActions": 96.33825,
+                "averageCounts": 32.94225,
+                "averageParries": 0.35225,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 9.20725,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 0.9894586734844026,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1147912719483528,
+                    "weaponProficiency": 0.9861192001553096,
+                    "skillMastery": 0.8513719018960719,
+                    "tankVitality": 1
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 0.9894077610743736,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.1144873181601747,
+                    "weaponProficiency": 0.9865560085420306,
+                    "skillMastery": 0.8512101210121011,
+                    "tankVitality": 1
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 40,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.18825,
+              "winRateGimmickSealed": 0.95825,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 753,
+                "winRate": 0.18825,
+                "averageActions": 63.625,
+                "averageCounts": 22.79325,
+                "averageParries": 0.19675,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 8.52375,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3833,
+                "winRate": 0.95825,
+                "averageActions": 70.8335,
+                "averageCounts": 24.12125,
+                "averageParries": 0.21475,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 7.02775,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 1.0212473667533448,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2679743024274823,
+                    "weaponProficiency": 0.9382158804115706,
+                    "skillMastery": 0.838672102504368,
+                    "tankVitality": 1.0256892230576442
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 1.0207458147294546,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2675414429891232,
+                    "weaponProficiency": 0.9378518734226364,
+                    "skillMastery": 0.8373940335209991,
+                    "tankVitality": 1.0255610972568578
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 40,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.042,
+              "winRateGimmickSealed": 0.84825,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 168,
+                "winRate": 0.042,
+                "averageActions": 42.5855,
+                "averageCounts": 14.622,
+                "averageParries": 0.145,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 6.0885,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3393,
+                "winRate": 0.84825,
+                "averageActions": 61.964,
+                "averageCounts": 21.00175,
+                "averageParries": 0.20475,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 6.82625,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 1.0395687715544475,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.256937158307352,
+                    "weaponProficiency": 0.9702727625703746,
+                    "skillMastery": 0.9191742703682133,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 1.039765063696377,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2566804579822979,
+                    "weaponProficiency": 0.9706610366919044,
+                    "skillMastery": 0.919983174788067,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "floor": 45,
+      "seed": 42,
+      "baselinePassed": true,
+      "reductionPassed": true,
+      "errors": 0,
+      "passed": true,
+      "reduction": {
+        "unsealed": 0.07880000000000001,
+        "sealed": 0.08365000000000011
+      },
+      "range": [
+        0.05,
+        0.1
+      ],
+      "modes": {
+        "STANDARD": {
+          "unsealed": 0.21500000000000002,
+          "sealed": 0.8245,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 45,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.189,
+              "winRateGimmickSealed": 0.94725,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 756,
+                "winRate": 0.189,
+                "averageActions": 33.524,
+                "averageCounts": 18.9525,
+                "averageParries": 0.2645,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.68625,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3789,
+                "winRate": 0.94725,
+                "averageActions": 68.0145,
+                "averageCounts": 24.25725,
+                "averageParries": 1.19375,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.82625,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 1.0277715379427268,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2283528784435744,
+                    "weaponProficiency": 1,
+                    "skillMastery": 0.8827332733273328,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 1.0275508256721162,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2280700893671328,
+                    "weaponProficiency": 1,
+                    "skillMastery": 0.8821332133213321,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 45,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.1485,
+              "winRateGimmickSealed": 0.28275,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 594,
+                "winRate": 0.1485,
+                "averageActions": 61.51375,
+                "averageCounts": 36.31375,
+                "averageParries": 0.42125,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 7.35775,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 1131,
+                "winRate": 0.28275,
+                "averageActions": 126.762,
+                "averageCounts": 47.35575,
+                "averageParries": 2.01775,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 8.75975,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 1.0401429736359653,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.3308509759041132,
+                    "weaponProficiency": 0.9469396939693969,
+                    "skillMastery": 0.8461896189618963,
+                    "tankVitality": 1.0256124721603563
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 1.039719801843693,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.3304265572317098,
+                    "weaponProficiency": 0.9469396939693969,
+                    "skillMastery": 0.844989498949895,
+                    "tankVitality": 1.0254988913525498
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 45,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.3595,
+              "winRateGimmickSealed": 0.998,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1438,
+                "winRate": 0.3595,
+                "averageActions": 54.5525,
+                "averageCounts": 35.82375,
+                "averageParries": 0.34325,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.97425,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3992,
+                "winRate": 0.998,
+                "averageActions": 81.864,
+                "averageCounts": 30.2895,
+                "averageParries": 0.92775,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.49225,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 0.9951631190700864,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.0788762986625833,
+                    "weaponProficiency": 0.9715571557155716,
+                    "skillMastery": 0.918841884188419,
+                    "tankVitality": 1
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 0.9954738546433607,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.0787136003916244,
+                    "weaponProficiency": 0.9716246624662466,
+                    "skillMastery": 0.9202070207020703,
+                    "tankVitality": 1
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            }
+          ]
+        },
+        "MILESTONE": {
+          "unsealed": 0.13620000000000002,
+          "sealed": 0.7408499999999999,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 45,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.1175,
+              "winRateGimmickSealed": 0.8575,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 470,
+                "winRate": 0.1175,
+                "averageActions": 28.294,
+                "averageCounts": 14.66475,
+                "averageParries": 0.28075,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 3.84725,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3430,
+                "winRate": 0.8575,
+                "averageActions": 67.2465,
+                "averageCounts": 23.7555,
+                "averageParries": 1.17675,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.8115,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 1.0277715379427268,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2283528784435744,
+                    "weaponProficiency": 1,
+                    "skillMastery": 0.8827332733273328,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 1.0275508256721162,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2280700893671328,
+                    "weaponProficiency": 1,
+                    "skillMastery": 0.8821332133213321,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 45,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.057,
+              "winRateGimmickSealed": 0.1425,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 228,
+                "winRate": 0.057,
+                "averageActions": 48.42,
+                "averageCounts": 28.08275,
+                "averageParries": 0.377,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.749,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 570,
+                "winRate": 0.1425,
+                "averageActions": 111.095,
+                "averageCounts": 40.6965,
+                "averageParries": 1.688,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 8.965,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 1.0401429736359653,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.3308509759041132,
+                    "weaponProficiency": 0.9469396939693969,
+                    "skillMastery": 0.8461896189618963,
+                    "tankVitality": 1.0256124721603563
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 1.039719801843693,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.3304265572317098,
+                    "weaponProficiency": 0.9469396939693969,
+                    "skillMastery": 0.844989498949895,
+                    "tankVitality": 1.0254988913525498
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 45,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.2715,
+              "winRateGimmickSealed": 0.98925,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1086,
+                "winRate": 0.2715,
+                "averageActions": 46.94625,
+                "averageCounts": 27.439,
+                "averageParries": 0.3255,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.44175,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3957,
+                "winRate": 0.98925,
+                "averageActions": 83.42525,
+                "averageCounts": 30.9705,
+                "averageParries": 0.956,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.07725,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 0.9951631190700864,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.0788762986625833,
+                    "weaponProficiency": 0.9715571557155716,
+                    "skillMastery": 0.918841884188419,
+                    "tankVitality": 1
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 0.9954738546433607,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.0787136003916244,
+                    "weaponProficiency": 0.9716246624662466,
+                    "skillMastery": 0.9202070207020703,
+                    "tankVitality": 1
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "floor": 45,
+      "seed": 2026,
+      "baselinePassed": true,
+      "reductionPassed": true,
+      "errors": 0,
+      "passed": true,
+      "reduction": {
+        "unsealed": 0.08735,
+        "sealed": 0.08910000000000007
+      },
+      "range": [
+        0.05,
+        0.1
+      ],
+      "modes": {
+        "STANDARD": {
+          "unsealed": 0.2107,
+          "sealed": 0.83045,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 45,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.1805,
+              "winRateGimmickSealed": 0.953,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 722,
+                "winRate": 0.1805,
+                "averageActions": 33.4965,
+                "averageCounts": 18.894,
+                "averageParries": 0.275,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.622,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3812,
+                "winRate": 0.953,
+                "averageActions": 67.91175,
+                "averageCounts": 24.223,
+                "averageParries": 1.2075,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.81075,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 1.0277715379427268,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2283528784435744,
+                    "weaponProficiency": 1,
+                    "skillMastery": 0.8827332733273328,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 1.0275508256721162,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2280700893671328,
+                    "weaponProficiency": 1,
+                    "skillMastery": 0.8821332133213321,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 45,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.15325,
+              "winRateGimmickSealed": 0.29525,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 613,
+                "winRate": 0.15325,
+                "averageActions": 62.013,
+                "averageCounts": 36.68,
+                "averageParries": 0.43025,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 7.529,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 1181,
+                "winRate": 0.29525,
+                "averageActions": 126.9375,
+                "averageCounts": 47.40325,
+                "averageParries": 2.02175,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 8.7655,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 1.0401429736359653,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.3308509759041132,
+                    "weaponProficiency": 0.9469396939693969,
+                    "skillMastery": 0.8461896189618963,
+                    "tankVitality": 1.0256124721603563
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 1.039719801843693,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.3304265572317098,
+                    "weaponProficiency": 0.9469396939693969,
+                    "skillMastery": 0.844989498949895,
+                    "tankVitality": 1.0254988913525498
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 45,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.35875,
+              "winRateGimmickSealed": 0.998,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1435,
+                "winRate": 0.35875,
+                "averageActions": 54.7315,
+                "averageCounts": 35.85075,
+                "averageParries": 0.352,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 6.107,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3992,
+                "winRate": 0.998,
+                "averageActions": 82.04325,
+                "averageCounts": 30.34925,
+                "averageParries": 0.927,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.50775,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 0.9951631190700864,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.0788762986625833,
+                    "weaponProficiency": 0.9715571557155716,
+                    "skillMastery": 0.918841884188419,
+                    "tankVitality": 1
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 0.9954738546433607,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.0787136003916244,
+                    "weaponProficiency": 0.9716246624662466,
+                    "skillMastery": 0.9202070207020703,
+                    "tankVitality": 1
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            }
+          ]
+        },
+        "MILESTONE": {
+          "unsealed": 0.12335,
+          "sealed": 0.74135,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 45,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.10575,
+              "winRateGimmickSealed": 0.86175,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 423,
+                "winRate": 0.10575,
+                "averageActions": 28.3615,
+                "averageCounts": 14.655,
+                "averageParries": 0.27675,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 3.89325,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3447,
+                "winRate": 0.86175,
+                "averageActions": 67.1135,
+                "averageCounts": 23.71325,
+                "averageParries": 1.195,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.67975,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 1.0277715379427268,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2283528784435744,
+                    "weaponProficiency": 1,
+                    "skillMastery": 0.8827332733273328,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 1.0275508256721162,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2280700893671328,
+                    "weaponProficiency": 1,
+                    "skillMastery": 0.8821332133213321,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 45,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.052,
+              "winRateGimmickSealed": 0.137,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 208,
+                "winRate": 0.052,
+                "averageActions": 48.48225,
+                "averageCounts": 28.18075,
+                "averageParries": 0.375,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.84725,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 548,
+                "winRate": 0.137,
+                "averageActions": 110.91675,
+                "averageCounts": 40.56525,
+                "averageParries": 1.686,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 8.95425,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 1.0401429736359653,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.3308509759041132,
+                    "weaponProficiency": 0.9469396939693969,
+                    "skillMastery": 0.8461896189618963,
+                    "tankVitality": 1.0256124721603563
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 1.039719801843693,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.3304265572317098,
+                    "weaponProficiency": 0.9469396939693969,
+                    "skillMastery": 0.844989498949895,
+                    "tankVitality": 1.0254988913525498
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 45,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.2475,
+              "winRateGimmickSealed": 0.9845,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 990,
+                "winRate": 0.2475,
+                "averageActions": 45.5525,
+                "averageCounts": 26.91625,
+                "averageParries": 0.3085,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.357,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3938,
+                "winRate": 0.9845,
+                "averageActions": 83.3615,
+                "averageCounts": 30.972,
+                "averageParries": 0.94775,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.07225,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 0.9951631190700864,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.0788762986625833,
+                    "weaponProficiency": 0.9715571557155716,
+                    "skillMastery": 0.918841884188419,
+                    "tankVitality": 1
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 0.9954738546433607,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.0787136003916244,
+                    "weaponProficiency": 0.9716246624662466,
+                    "skillMastery": 0.9202070207020703,
+                    "tankVitality": 1
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "floor": 50,
+      "seed": 42,
+      "baselinePassed": true,
+      "reductionPassed": true,
+      "errors": 0,
+      "passed": true,
+      "reduction": {
+        "unsealed": 0.12404999999999998,
+        "sealed": 0.11949999999999994
+      },
+      "range": [
+        0.1,
+        0.15
+      ],
+      "modes": {
+        "STANDARD": {
+          "unsealed": 0.20279999999999998,
+          "sealed": 0.8191999999999999,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 50,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.1965,
+              "winRateGimmickSealed": 0.718,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 786,
+                "winRate": 0.1965,
+                "averageActions": 42.36825,
+                "averageCounts": 14.524,
+                "averageParries": 0.7245,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.614,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 2872,
+                "winRate": 0.718,
+                "averageActions": 67.588,
+                "averageCounts": 23.548,
+                "averageParries": 1.11675,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.9825,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 1.0480682859687631,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2860948141776762,
+                    "weaponProficiency": 1,
+                    "skillMastery": 0.9061783296973766,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 1.0470541911593014,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.285814236248774,
+                    "weaponProficiency": 1,
+                    "skillMastery": 0.902402528388432,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 50,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.255,
+              "winRateGimmickSealed": 0.993,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 1020,
+                "winRate": 0.255,
+                "averageActions": 50.87075,
+                "averageCounts": 18.54,
+                "averageParries": 0.69875,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.056,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3972,
+                "winRate": 0.993,
+                "averageActions": 81.0875,
+                "averageCounts": 28.54775,
+                "averageParries": 0.964,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 6.12525,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 1.0208772589415365,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2378894557211193,
+                    "weaponProficiency": 0.9701501929854003,
+                    "skillMastery": 0.8481988029311406,
+                    "tankVitality": 1.0255511022044088
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 1.0207166959695209,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.237719412904307,
+                    "weaponProficiency": 0.9698984728981372,
+                    "skillMastery": 0.8476394249594451,
+                    "tankVitality": 1.0259481037924152
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 50,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.1875,
+              "winRateGimmickSealed": 0.795,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": true,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 750,
+                "winRate": 0.1875,
+                "averageActions": 41.85325,
+                "averageCounts": 14.4445,
+                "averageParries": 0.66025,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.603,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3180,
+                "winRate": 0.795,
+                "averageActions": 70.795,
+                "averageCounts": 25.19775,
+                "averageParries": 1.044,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 6.23875,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 1.0392329973112846,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2356057040742479,
+                    "weaponProficiency": 0.9880013425071321,
+                    "skillMastery": 0.9285254796666107,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 1.0393659279046645,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2353501019526067,
+                    "weaponProficiency": 0.9900360798791743,
+                    "skillMastery": 0.9280919617385468,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            }
+          ]
+        },
+        "MILESTONE": {
+          "unsealed": 0.07875,
+          "sealed": 0.6997,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 50,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.0735,
+              "winRateGimmickSealed": 0.625,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 294,
+                "winRate": 0.0735,
+                "averageActions": 31,
+                "averageCounts": 12.433,
+                "averageParries": 0.568,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 3.9645,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 2500,
+                "winRate": 0.625,
+                "averageActions": 66.7,
+                "averageCounts": 23.1435,
+                "averageParries": 1.107,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 6.54825,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 1.0480682859687631,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2860948141776762,
+                    "weaponProficiency": 1,
+                    "skillMastery": 0.9061783296973766,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 1.0470541911593014,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.285814236248774,
+                    "weaponProficiency": 1,
+                    "skillMastery": 0.902402528388432,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 50,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.11775,
+              "winRateGimmickSealed": 0.98575,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 471,
+                "winRate": 0.11775,
+                "averageActions": 47.031,
+                "averageCounts": 18.70125,
+                "averageParries": 0.7695,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.521,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3943,
+                "winRate": 0.98575,
+                "averageActions": 80.945,
+                "averageCounts": 29.23925,
+                "averageParries": 0.94375,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.9055,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 1.0208772589415365,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2378894557211193,
+                    "weaponProficiency": 0.9701501929854003,
+                    "skillMastery": 0.8481988029311406,
+                    "tankVitality": 1.0255511022044088
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 1.0207166959695209,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.237719412904307,
+                    "weaponProficiency": 0.9698984728981372,
+                    "skillMastery": 0.8476394249594451,
+                    "tankVitality": 1.0259481037924152
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 50,
+              "trials": 4000,
+              "seed": 42,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.0675,
+              "winRateGimmickSealed": 0.62925,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 270,
+                "winRate": 0.0675,
+                "averageActions": 31.61175,
+                "averageCounts": 12.76375,
+                "averageParries": 0.58125,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.0345,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 2517,
+                "winRate": 0.62925,
+                "averageActions": 68.3175,
+                "averageCounts": 23.92925,
+                "averageParries": 1.02225,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 6.74025,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 1.0392329973112846,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2356057040742479,
+                    "weaponProficiency": 0.9880013425071321,
+                    "skillMastery": 0.9285254796666107,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 1.0393659279046645,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2353501019526067,
+                    "weaponProficiency": 0.9900360798791743,
+                    "skillMastery": 0.9280919617385468,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "floor": 50,
+      "seed": 2026,
+      "baselinePassed": true,
+      "reductionPassed": true,
+      "errors": 0,
+      "passed": true,
+      "reduction": {
+        "unsealed": 0.12034999999999998,
+        "sealed": 0.1107999999999999
+      },
+      "range": [
+        0.1,
+        0.15
+      ],
+      "modes": {
+        "STANDARD": {
+          "unsealed": 0.1972,
+          "sealed": 0.8171999999999999,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 50,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.174,
+              "winRateGimmickSealed": 0.728,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 696,
+                "winRate": 0.174,
+                "averageActions": 41.56175,
+                "averageCounts": 14.26575,
+                "averageParries": 0.6975,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.58075,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 2912,
+                "winRate": 0.728,
+                "averageActions": 67.712,
+                "averageCounts": 23.66825,
+                "averageParries": 1.124,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.971,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 1.0480682859687631,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2860948141776762,
+                    "weaponProficiency": 1,
+                    "skillMastery": 0.9061783296973766,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 1.0470541911593014,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.285814236248774,
+                    "weaponProficiency": 1,
+                    "skillMastery": 0.902402528388432,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 50,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.2465,
+              "winRateGimmickSealed": 0.99175,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 986,
+                "winRate": 0.2465,
+                "averageActions": 50.386,
+                "averageCounts": 18.31575,
+                "averageParries": 0.68025,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.016,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3967,
+                "winRate": 0.99175,
+                "averageActions": 80.95475,
+                "averageCounts": 28.543,
+                "averageParries": 0.9675,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 6.07275,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 1.0208772589415365,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2378894557211193,
+                    "weaponProficiency": 0.9701501929854003,
+                    "skillMastery": 0.8481988029311406,
+                    "tankVitality": 1.0255511022044088
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 1.0207166959695209,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.237719412904307,
+                    "weaponProficiency": 0.9698984728981372,
+                    "skillMastery": 0.8476394249594451,
+                    "tankVitality": 1.0259481037924152
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 50,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "STANDARD",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.1885,
+              "winRateGimmickSealed": 0.78875,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": true,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 754,
+                "winRate": 0.1885,
+                "averageActions": 42.30075,
+                "averageCounts": 14.6795,
+                "averageParries": 0.65875,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.638,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3155,
+                "winRate": 0.78875,
+                "averageActions": 70.644,
+                "averageCounts": 25.1115,
+                "averageParries": 1.04625,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 6.21425,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 1.0392329973112846,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2356057040742479,
+                    "weaponProficiency": 0.9880013425071321,
+                    "skillMastery": 0.9285254796666107,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 1.0393659279046645,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2353501019526067,
+                    "weaponProficiency": 0.9900360798791743,
+                    "skillMastery": 0.9280919617385468,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            }
+          ]
+        },
+        "MILESTONE": {
+          "unsealed": 0.07685,
+          "sealed": 0.7064,
+          "errors": 0,
+          "parties": [
+            {
+              "account": 123,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 50,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.07225,
+              "winRateGimmickSealed": 0.6455,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 289,
+                "winRate": 0.07225,
+                "averageActions": 31.3615,
+                "averageCounts": 12.597,
+                "averageParries": 0.57475,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.03275,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 2582,
+                "winRate": 0.6455,
+                "averageActions": 66.91675,
+                "averageCounts": 23.26125,
+                "averageParries": 1.12575,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 6.57125,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 123,
+                  "score": 1.0480682859687631,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2860948141776762,
+                    "weaponProficiency": 1,
+                    "skillMastery": 0.9061783296973766,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 123,
+                  "score": 1.0470541911593014,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.285814236248774,
+                    "weaponProficiency": 1,
+                    "skillMastery": 0.902402528388432,
+                    "tankVitality": 1
+                  },
+                  "grade": "UPPER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 404,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 50,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.105,
+              "winRateGimmickSealed": 0.9845,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 420,
+                "winRate": 0.105,
+                "averageActions": 46.0965,
+                "averageCounts": 18.4355,
+                "averageParries": 0.75575,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.43,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 3938,
+                "winRate": 0.9845,
+                "averageActions": 80.895,
+                "averageCounts": 29.2235,
+                "averageParries": 0.9565,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 5.912,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 404,
+                  "score": 1.0208772589415365,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2378894557211193,
+                    "weaponProficiency": 0.9701501929854003,
+                    "skillMastery": 0.8481988029311406,
+                    "tankVitality": 1.0255511022044088
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                },
+                "sealed": {
+                  "account": 404,
+                  "score": 1.0207166959695209,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.237719412904307,
+                    "weaponProficiency": 0.9698984728981372,
+                    "skillMastery": 0.8476394249594451,
+                    "tankVitality": 1.0259481037924152
+                  },
+                  "grade": "LOWER",
+                  "weight": 0.2
+                }
+              }
+            },
+            {
+              "account": 2026,
+              "mode": "MODERN_PARTY_SNAPSHOT",
+              "partySource": "SEPARATE_PRE_AND_POST_SEAL_SNAPSHOTS",
+              "reachableRulesetVersion": "1.0.0",
+              "skillRulesetVersion": "2.0.0",
+              "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+              "floor": 50,
+              "trials": 4000,
+              "seed": 2026,
+              "counterPolicy": "AUTO",
+              "campaignDifficulty": "MILESTONE",
+              "campaignBossRulesetVersion": "1.0.0",
+              "oneShotPolicy": "DIAGNOSTIC_ONLY_FRONT_TANK_EXPECTED",
+              "winRateGimmickUnsealed": 0.069,
+              "winRateGimmickSealed": 0.634,
+              "errors": 0,
+              "oneShotRiskDetected": false,
+              "balancePassed": false,
+              "unsealed": {
+                "trials": 4000,
+                "wins": 276,
+                "winRate": 0.069,
+                "averageActions": 31.97025,
+                "averageCounts": 12.909,
+                "averageParries": 0.58975,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 4.12275,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "sealed": {
+                "trials": 4000,
+                "wins": 2536,
+                "winRate": 0.634,
+                "averageActions": 68.1595,
+                "averageCounts": 23.86825,
+                "averageParries": 1.02375,
+                "averageSwitches": 0,
+                "averagePotionsUsed": 6.7,
+                "oneShots": 0,
+                "oneShotExamples": [],
+                "errors": []
+              },
+              "growth": {
+                "unsealed": {
+                  "account": 2026,
+                  "score": 1.0392329973112846,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2356057040742479,
+                    "weaponProficiency": 0.9880013425071321,
+                    "skillMastery": 0.9285254796666107,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                },
+                "sealed": {
+                  "account": 2026,
+                  "score": 1.0393659279046645,
+                  "parts": {
+                    "level": 1,
+                    "attack": 1.2353501019526067,
+                    "weaponProficiency": 0.9900360798791743,
+                    "skillMastery": 0.9280919617385468,
+                    "tankVitality": 1
+                  },
+                  "grade": "MIDDLE",
+                  "weight": 0.6
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

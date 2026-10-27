@@ -127,5 +127,74 @@
     }
   ],
   "meanMidpointHours": 386.3487962962963,
-  "humanPlayTimeVerified": false
+  "humanPlayTimeVerified": false,
+  "balanced": [
+    {
+      "account": 123,
+      "sourceMasterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+      "mainBattles": 24303,
+      "preSealBranchBattles": 22297,
+      "defeats": 70,
+      "metrics": {
+        "decisions": 148972,
+        "nodes": 25558,
+        "trips": 3181,
+        "questReports": 1162
+      },
+      "modeledHours": [
+        305.77666666666664,
+        538.4744444444444
+      ],
+      "midpointHours": 422.12555555555554,
+      "battleTraceSha256": "78abe9d3caec1453a6ff5e2312bab17e821b4159a2deaa4619884bec51af849d",
+      "finalSaveSha256": "aea28c4bc17fb2fe049d86dc0f797782e35aed91e2a7127a1dd4032db6e11ff1",
+      "completedFloors": 100,
+      "passed": true
+    },
+    {
+      "account": 404,
+      "sourceMasterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+      "mainBattles": 23726,
+      "preSealBranchBattles": 22206,
+      "defeats": 12,
+      "metrics": {
+        "decisions": 124094,
+        "nodes": 25138,
+        "trips": 3126,
+        "questReports": 1152
+      },
+      "modeledHours": [
+        263.4216666666667,
+        467.5022222222222
+      ],
+      "midpointHours": 365.46194444444444,
+      "battleTraceSha256": "d9a1efa2aa6a6e0696e00f2aa34f9153ff98c5af33172189ce5b941de6b9c10d",
+      "finalSaveSha256": "7a62706efa545e82a76b64526c5eb034e3d6ab85bac0a7f38ea900e142359706",
+      "completedFloors": 100,
+      "passed": true
+    },
+    {
+      "account": 2026,
+      "sourceMasterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+      "mainBattles": 23832,
+      "preSealBranchBattles": 21731,
+      "defeats": 63,
+      "metrics": {
+        "decisions": 126209,
+        "nodes": 25229,
+        "trips": 3180,
+        "questReports": 1156
+      },
+      "modeledHours": [
+        267.5058333333333,
+        474.5288888888889
+      ],
+      "midpointHours": 371.0173611111111,
+      "battleTraceSha256": "f235a53a27f36e80d5e9c84a4a9c418aaab4ff892024e7dc35b5dcff553c0fe4",
+      "finalSaveSha256": "241f0cadbf417f1b4582f43e43fa00a889f3d4de4e79adffacbd740edef91fc2",
+      "completedFloors": 100,
+      "passed": true
+    }
+  ],
+  "balancedMeanMidpointHours": 386.20162037037034
 }

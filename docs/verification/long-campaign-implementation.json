@@ -1,0 +1,82 @@
+{
+  "date": "2026-10-27T00:51:10.318Z",
+  "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+  "passed": true,
+  "legacyReferenceRulesUnchanged": true,
+  "questCount": 1296,
+  "requiredQuestCount": 996,
+  "combat": {
+    "path": "docs/verification/campaign-combat-weighted.json",
+    "uniqueBattles": 2880000,
+    "executedBattles": 3360000,
+    "passed": true,
+    "initialScreening": {
+      "totalBattles": 1440000,
+      "passed": false,
+      "failed": [
+        {
+          "floor": 15,
+          "seed": 2026,
+          "reduction": {
+            "unsealed": 0.06699999999999999,
+            "sealed": 0.04800000000000004
+          }
+        },
+        {
+          "floor": 50,
+          "seed": 2026,
+          "reduction": {
+            "unsealed": 0.1238,
+            "sealed": 0.08499999999999985
+          }
+        }
+      ]
+    }
+  },
+  "progression": [
+    {
+      "account": 123,
+      "path": "docs/verification/reachable-growth-123-campaign-balanced.json",
+      "sha256": "b5c6229643b91866f62d78b69caa98cdfd565e306505ae1de20234bde1565ef2",
+      "mainBattles": 24303,
+      "comparisonBattles": 22297,
+      "finalLevel": 1000,
+      "finalSaveSha256": "aea28c4bc17fb2fe049d86dc0f797782e35aed91e2a7127a1dd4032db6e11ff1",
+      "traceSha256": "78abe9d3caec1453a6ff5e2312bab17e821b4159a2deaa4619884bec51af849d"
+    },
+    {
+      "account": 404,
+      "path": "docs/verification/reachable-growth-404-campaign-balanced.json",
+      "sha256": "6f44f3343d6dec1d55d5a32069b1dc7533275e75d513b13a2f095b0040e548ec",
+      "mainBattles": 23726,
+      "comparisonBattles": 22206,
+      "finalLevel": 1000,
+      "finalSaveSha256": "7a62706efa545e82a76b64526c5eb034e3d6ab85bac0a7f38ea900e142359706",
+      "traceSha256": "d9a1efa2aa6a6e0696e00f2aa34f9153ff98c5af33172189ce5b941de6b9c10d"
+    },
+    {
+      "account": 2026,
+      "path": "docs/verification/reachable-growth-2026-campaign-balanced.json",
+      "sha256": "c1bccb2ff49a004d8393242726ecffb20efe792fa2c3c78f34047f623827cbdb",
+      "mainBattles": 23832,
+      "comparisonBattles": 21731,
+      "finalLevel": 1000,
+      "finalSaveSha256": "241f0cadbf417f1b4582f43e43fa00a889f3d4de4e79adffacbd740edef91fc2",
+      "traceSha256": "f235a53a27f36e80d5e9c84a4a9c418aaab4ff892024e7dc35b5dcff553c0fe4"
+    }
+  ],
+  "tests": {
+    "initialFullVerify": 228,
+    "finalEngineRuntimeMcpContracts": 187,
+    "latestBrowser": 30,
+    "baselineLegacyBattles": 400000
+  },
+  "humanPlayTimeVerified": false,
+  "remaining": [
+    "Human duration and pacing playtest",
+    "Natural multiweapon mastery and authority trial",
+    "Save migration and recovery",
+    "Event contracts",
+    "Runtime CI and deployment policy"
+  ]
+}
