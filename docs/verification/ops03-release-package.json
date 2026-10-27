@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-27",
+  "passed": true,
+  "scope": "Local preview packaging, not deployment",
+  "archiveBytes": 525224,
+  "entries": 25,
+  "uiFilesIdentical": true,
+  "rights": "UNLICENSED",
+  "licenseFiles": 119,
+  "lockedDependencies": 141,
+  "dirtyBuildExpectedBeforeCommit": true,
+  "remaining": [
+    "Physical mobile and human pacing validation",
+    "First remote CI and chosen public host"
+  ],
+  "staleNoticesRejected": true,
+  "checkedPreCommitArchiveSha256": "14e399e2c25400505a0e05f0243a5f7d7413463c03cc25594aeca6f741d8b03d"
+}

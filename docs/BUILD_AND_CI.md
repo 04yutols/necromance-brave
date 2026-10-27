@@ -9,7 +9,7 @@ npm run verify
 npm run check:reproducible
 ```
 
-`build` はengine、runtime、sync-server、MCPの依存順に構築し、マスタ原本・参照表・コンパイル済みprovenanceと、Tier 1の検閲済みストーリー/マニフェストを照合してからUIを構築する。古いマニフェストは自動上書きせず失敗する。正本変更時は次を実行し、差分をレビューする。
+`build` はengine、runtime、sync-server、MCPの依存順に構築し、マスタ原本・参照表・コンパイル済みprovenanceと、Tier 1の検閲済みストーリー/マニフェストを照合してからUIを構築する。古いマニフェストと依存ライセンス一覧は自動上書きせず失敗する。依存変更時は `npm run notices` で一覧を再生成する。正本変更時は次を実行し、差分をレビューする。
 
 ```sh
 npm run update:masters
@@ -23,7 +23,7 @@ npm run verify
 
 ## CIと監査頻度
 
-`.github/workflows/verify.yml` はmain更新・PR・手動実行で、固定Node/npm、`npm ci`、ロック済みPlaywrightのChromium導入、全検証（基準40万戦を含む）、二連続再ビルド、追跡ファイルの差分なしを確認する。権限はcontents:read、秘密情報不要、配備・pushは行わない。生成物ハッシュとブラウザ失敗資料を14日保存する。現時点ではローカル検証済み、GitHubでの実行は未確認。
+`.github/workflows/verify.yml` はmain更新・PR・手動実行で、固定Node/npm、`npm ci`、ロック済みPlaywrightのChromium導入、全検証（基準40万戦を含む）、二連続再ビルド、追跡ファイルの差分なしを確認する。権限はcontents:read、秘密情報不要、配備・pushは行わない。生成物ハッシュ・UIプレビュー包装とブラウザ失敗資料を14日保存する。現時点ではローカル検証済み、GitHubでの実行は未確認。
 
 ローカルは既存Google Chrome、CIは `PLAYWRIGHT_CHANNEL=chromium` のロック済みブラウザを使用する。Chrome版を固定したことにはならない。実機Safari/Androidの対応証拠はOPS-02に分ける。
 

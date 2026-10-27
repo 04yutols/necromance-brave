@@ -15,5 +15,6 @@
     "build": "tsc -p tsconfig.json",
     "test": "node --test dist/__tests__/*.test.js"
   },
-  "type": "module"
+  "type": "module",
+  "license": "UNLICENSED"
 }
