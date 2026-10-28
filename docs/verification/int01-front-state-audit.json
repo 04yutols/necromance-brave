@@ -189,5 +189,12 @@
       "wins": 64,
       "autoPromotions": 0
     }
-  ]
+  ],
+  "regression": {
+    "fullVerifyTests": 264,
+    "coreTests": 159,
+    "browserTests": 38,
+    "baselineBattles": 400000,
+    "failures": 0
+  }
 }
