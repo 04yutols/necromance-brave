@@ -77,10 +77,11 @@ export class CombatSession {
   private previousTiers: Record<string, number> = {};
   public snapshot() {
     this.validateTelemetry();
-    return { ...(this.outcomeNotified?{outcomeNotified:true}:{}), ...(this.formation.counterSupport?{counterSupport:true}:{}),playerWeakBreaks:this.playerWeakBreaks,mirrorMode:this.mirrorMode,mirrorIntent:this.mirrorIntent,mirrorTargetId:this.mirrorTargetId,skillRulesetVersion: this.skillRulesetVersion as string|undefined, legacySkills: this.legacySkills, telemetry: this.telemetry, telemetryContext: this.telemetryContext, bossRulesetVersion: CardinalBossRules.version as string | undefined, party: this.party, enemy: this.enemy, count: this.timeline.count, actions: this.actions, breaks: this.breaks, firstBreakTurn: this.firstBreakTurn, parries: this.parries, switchCount: this.switchCount, log: this.log, slots: this.formation.slots, stance: this.formation.stance, chain: this.formation.chain, chainRemaining: this.formation.chainRemaining, switchCooldown: this.formation.switchCooldown, rearTicks: this.rearTicks, auraTicks: this.auraTicks, randomState: this.rng.getState(), previousTiers: this.previousTiers, oneShotRiskDetected: this.oneShotRiskDetected, ruleState: this.rules?.state, targetId: this.targetId };
+    return { ...(this.formation.trackFront?{formationRulesetVersion:'1.1.0' as string}:{}), ...(this.outcomeNotified?{outcomeNotified:true}:{}), ...(this.formation.counterSupport?{counterSupport:true}:{}),playerWeakBreaks:this.playerWeakBreaks,mirrorMode:this.mirrorMode,mirrorIntent:this.mirrorIntent,mirrorTargetId:this.mirrorTargetId,skillRulesetVersion: this.skillRulesetVersion as string|undefined, legacySkills: this.legacySkills, telemetry: this.telemetry, telemetryContext: this.telemetryContext, bossRulesetVersion: CardinalBossRules.version as string | undefined, party: this.party, enemy: this.enemy, count: this.timeline.count, actions: this.actions, breaks: this.breaks, firstBreakTurn: this.firstBreakTurn, parries: this.parries, switchCount: this.switchCount, log: this.log, slots: this.formation.slots, stance: this.formation.stance, chain: this.formation.chain, chainRemaining: this.formation.chainRemaining, switchCooldown: this.formation.switchCooldown, rearTicks: this.rearTicks, auraTicks: this.auraTicks, randomState: this.rng.getState(), previousTiers: this.previousTiers, oneShotRiskDetected: this.oneShotRiskDetected, ruleState: this.rules?.state, targetId: this.targetId };
   }
   public static restore(snapshot: ReturnType<CombatSession['snapshot']>, events = new GlobalEventBus()): CombatSession {
     snapshot = structuredClone(snapshot);
+    if(snapshot.formationRulesetVersion!==undefined&&snapshot.formationRulesetVersion!=='1.1.0')throw new Error('Unsupported formation rules');
     if(snapshot.outcomeNotified!==undefined&&snapshot.outcomeNotified!==true)throw new Error('Invalid outcome notification checkpoint');
     if(snapshot.counterSupport!==undefined&&typeof snapshot.counterSupport!=='boolean')throw new Error('Invalid counter support checkpoint');
     const opening=snapshot.enemy.openingBreakResistanceRemaining;if(opening!==undefined&&(!Number.isInteger(opening)||opening<0||opening>(snapshot.enemy.definition.reachableCombat?.openingBreakResistanceCounts??-1)))throw new Error('Invalid opening resistance checkpoint');
@@ -100,6 +101,7 @@ export class CombatSession {
     session.timeline.count = snapshot.count;
     if (snapshot.ruleState) session.rules = new SpecialCombatRuleManager(snapshot.ruleState.rule, session.enemy.definition.floor, snapshot.ruleState);
     session.rules?.install(session.enemy);
+    session.formation.trackFront=snapshot.formationRulesetVersion==='1.1.0';
     session.formation.setCounterSupport(snapshot.counterSupport??false);
     session.targetId = snapshot.targetId;
     for (const key of ['actions', 'breaks', 'firstBreakTurn', 'parries', 'switchCount', 'log', 'rearTicks', 'auraTicks', 'previousTiers', 'oneShotRiskDetected'] as const) Object.assign(session, { [key]: snapshot[key] });
@@ -113,7 +115,7 @@ export class CombatSession {
     this.enemy = enemyOverride??createEnemy(BossBattleCompiler.compile(definition, milestoneFlags,!restoring&&party.some(a=>a.role==='PLAYER'&&a.skillMasteryRulesetVersion==='1.0.0'),!restoring&&telemetryContext.campaign===true));
     if(!restoring&&this.enemy.definition.reachableCombat){this.enemy.openingBreakResistanceRemaining=this.enemy.definition.reachableCombat.openingBreakResistanceCounts;for(const actor of party)actor.waitCount=Math.max(actor.waitCount,this.enemy.definition.reachableCombat.openingPartyWaitCounts??0);}
     this.rules?.install(this.enemy);if(rule==='RULE_D_TREASURE_HUNT')this.enemy.waitCount=Encounters.rules.escapeCounts;
-    this.formation = new PartyFormationManager(party, events);
+    this.formation = new PartyFormationManager(party, events, !restoring);
     this.timeline = new CTBTimelineEngine([...party, this.enemy], events);
     this.status = new StatusAilmentManager(rng);
     if (this.enemy.definition.environmentalAura && definition.floor >= 91) { this.enemy.atk = Math.floor(this.enemy.atk * 1.25); this.enemy.def = Math.floor(this.enemy.def * 1.25); }

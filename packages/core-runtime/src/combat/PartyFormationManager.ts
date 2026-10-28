@@ -10,7 +10,7 @@ export class PartyFormationManager {
   public stance: TacticsStance = 'HATE_DIVERT';
   public counterSupport = false;
   public setCounterSupport(enabled:boolean){if(typeof enabled!=='boolean')throw new Error('Invalid counter support order');this.counterSupport=enabled;}
-  constructor(public readonly party: CombatActor[], private readonly events = new GlobalEventBus()) {
+  constructor(public readonly party: CombatActor[], private readonly events = new GlobalEventBus(), public trackFront = true) {
     this.slots = ['PLAYER', 'TANK', 'DPS', 'HEAL','ENEMY'].flatMap(role => party.filter(a=>a.role===role).map(a=>a.id));
   }
   public isFront(actor: CombatActor): boolean { return this.slots.indexOf(actor.id) < 2; }
@@ -26,6 +26,7 @@ export class PartyFormationManager {
       const candidate = [...this.party].filter(a => a.hp > 0 && !this.isFront(a)).sort((a, b) => ['PLAYER', 'TANK', 'DPS', 'HEAL'].indexOf(a.role) - ['PLAYER', 'TANK', 'DPS', 'HEAL'].indexOf(b.role))[0];
       if (candidate) { const j = this.slots.indexOf(candidate.id); [this.slots[i], this.slots[j]] = [this.slots[j], this.slots[i]]; }
     }
+    if(this.trackFront)for(const actor of this.party)actor.tier1Front=actor.hp>0&&this.isFront(actor);
   }
   public responder(outgoing: CombatActor, enemy: RuntimeEnemy): CombatActor | undefined {
     const defensive = outgoing.hp / outgoing.maxHp < 0.4 || this.stance === 'HATE_DIVERT' || this.stance === 'DEFENSE_HEAL';

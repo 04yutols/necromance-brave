@@ -1,0 +1,193 @@
+{
+  "date": "2026-10-28",
+  "passed": true,
+  "scope": "Synthetic C6 rank 1 appended to reachable party, ACTIVE_SWITCH stance; diagnostics, not retuning weighted campaign targets",
+  "battles": 2000,
+  "autoPromotionCases": 1000,
+  "automaticPromotions": 1000,
+  "replays": 40,
+  "errors": 0,
+  "formationRulesetVersion": "1.1.0",
+  "sources": [
+    {
+      "account": 123,
+      "sha256": "e6e7f33daa6240a6485db10259af798c05228ae750f47f31c57f07aa1b836e2c",
+      "existingC6Slots": 0,
+      "checkpoints": 100
+    },
+    {
+      "account": 404,
+      "sha256": "411d0c0286edd7b2fbdd594e36642c248bc6ea022b957955a1d069aa52d2ba8e",
+      "existingC6Slots": 0,
+      "checkpoints": 100
+    },
+    {
+      "account": 2026,
+      "sha256": "451c9afaf66499e13aa08a01cb433cb28525a9d7ff987700039aac5cda3a2d05",
+      "existingC6Slots": 0,
+      "checkpoints": 100
+    }
+  ],
+  "rows": [
+    {
+      "floor": 1,
+      "sealed": false,
+      "modern": false,
+      "trials": 100,
+      "wins": 20,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 1,
+      "sealed": false,
+      "modern": true,
+      "trials": 100,
+      "wins": 20,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 1,
+      "sealed": true,
+      "modern": false,
+      "trials": 100,
+      "wins": 74,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 1,
+      "sealed": true,
+      "modern": true,
+      "trials": 100,
+      "wins": 74,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 25,
+      "sealed": false,
+      "modern": false,
+      "trials": 100,
+      "wins": 10,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 25,
+      "sealed": false,
+      "modern": true,
+      "trials": 100,
+      "wins": 10,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 25,
+      "sealed": true,
+      "modern": false,
+      "trials": 100,
+      "wins": 53,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 25,
+      "sealed": true,
+      "modern": true,
+      "trials": 100,
+      "wins": 53,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 50,
+      "sealed": false,
+      "modern": false,
+      "trials": 100,
+      "wins": 7,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 50,
+      "sealed": false,
+      "modern": true,
+      "trials": 100,
+      "wins": 7,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 50,
+      "sealed": true,
+      "modern": false,
+      "trials": 100,
+      "wins": 66,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 50,
+      "sealed": true,
+      "modern": true,
+      "trials": 100,
+      "wins": 66,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 75,
+      "sealed": false,
+      "modern": false,
+      "trials": 100,
+      "wins": 0,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 75,
+      "sealed": false,
+      "modern": true,
+      "trials": 100,
+      "wins": 0,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 75,
+      "sealed": true,
+      "modern": false,
+      "trials": 100,
+      "wins": 28,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 75,
+      "sealed": true,
+      "modern": true,
+      "trials": 100,
+      "wins": 28,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 100,
+      "sealed": false,
+      "modern": false,
+      "trials": 100,
+      "wins": 0,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 100,
+      "sealed": false,
+      "modern": true,
+      "trials": 100,
+      "wins": 0,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 100,
+      "sealed": true,
+      "modern": false,
+      "trials": 100,
+      "wins": 64,
+      "autoPromotions": 0
+    },
+    {
+      "floor": 100,
+      "sealed": true,
+      "modern": true,
+      "trials": 100,
+      "wins": 64,
+      "autoPromotions": 0
+    }
+  ]
+}
