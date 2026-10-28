@@ -28,7 +28,11 @@ export interface GameSave {
   journal: string[];
 }
 export function emptyWallet(): Wallet { return { col: 0, lowOre: 0, midOre: 0, highOre: 0, soulDust: 0 }; }
-export function createGameSave(accountId: number, inputName?: string, options:{campaign?:boolean;floorDefinitions?:AuthoredFloorDefinition[];partyQuests?:'STANDARD'|'STORY'}={}): GameSave {
+export function emptyFloorProgress(floor: number): FloorProgress {
+  CardinalFloorScaler.assertFloor(floor);
+  return { floorNumber: floor, spotExplorePct: [100, 0, 0, 0, 0, 0], exploreProgressPct: 0, soldMapMilestonePct: 0, milestoneFlags: 0, cachedBaseUniqueRate: 0, isPityActive: false, uniquePityPoints: 0, bossRoomState: 0, purchasedIntelFlags: 0, counters: {}, resolvedNodes: [] };
+}
+export function createGameSave(accountId: number, inputName?: string, options:{campaign?:boolean;floorDefinitions?:AuthoredFloorDefinition[];partyQuests?:'STANDARD'|'STORY';initialFloors?:readonly number[]}={}): GameSave {
   AuthoredFloorResolver.validate(options.floorDefinitions);
   if (!Number.isSafeInteger(accountId) || accountId < 0) throw new RangeError('Account id must be a nonnegative safe integer');
   const masterSeed = SeededPRNG.computeDeterministicSeed(accountId, 1, 0), rng = new SeededPRNG(masterSeed), names: string[] = [];
@@ -49,7 +53,7 @@ export function createGameSave(accountId: number, inputName?: string, options:{c
   [player,...allies.map(a=>a.actor)].forEach(a=>SkillMasteryManager.initialize(a));
   return { version: 2, profile: { narrative:{schemaVersion:'1.0.0',receipts:[],entries:[],weaponLore:{}}, ...(options.floorDefinitions?{floorDefinitions:structuredClone(options.floorDefinitions)}:{}), ...(options.campaign||options.partyQuests?{campaignRulesetVersion:'1.0.0'}:{}), ...(options.partyQuests?{partyQuests:PartyQuestManager.initialize('P0000',options.partyQuests)}:{}), accountId, masterSeed, playerName: name, playerLevel: 1, playerBaseStats: stats, unallocatedStatPoints: 0, highestFloorReached: 1, currentActiveFloor: 1, currentTacticsStance: 'HATE_DIVERT', proficiencyMap: Object.fromEntries(WEAPON_ROTATION_TABLE.map(w => [w.code, 0])), unlockedSkillIds: [], combatTelemetry: {}, synthesizedTier1Skills: [], recentTextRingBuffer: [] },
     inventory: { playerShieldArsenal:[], playerIngredients: { meat: 0, herb: 0, rabbit: 0 }, recoveryParcels: [], oreTier: 1, playerWallet: emptyWallet(), player, playerEquippedWeapon: weapon, playerWeaponArsenal: [], playerSoulInventory: [], allies },
-    floors: Array.from({ length: 100 }, (_, i) => ({ floorNumber: i + 1, spotExplorePct: [100, 0, 0, 0, 0, 0], exploreProgressPct: 0, soldMapMilestonePct: 0, milestoneFlags: 0, cachedBaseUniqueRate: 0, isPityActive: false, uniquePityPoints: 0, bossRoomState: 0, purchasedIntelFlags: 0, counters: {}, resolvedNodes: [] })),
+    floors: Object.assign(new Array<FloorProgress>(100),Object.fromEntries((options.initialFloors??Array.from({length:100},(_,i)=>i+1)).map(f=>[f-1,emptyFloorProgress(f)]))),
     run: { activeSpotId: SPOTS[0], currentDepth: 1, formationSlots: ['PLAYER', 'TANK', 'DPS', 'HEAL'], isAntiCrystalLocked: false, antiCrystalWaves: 0, unappraisedLoot: [], collectedOres: { lowOre: 0, midOre: 0, highOre: 0 }, collectedCol: 0, safeLootCount: 0 }, journal: [] };
 }
 export {MemorySaveAdapter,IndexedDbSaveAdapter,LocalSaveError}from './LocalSaveStorage.js';

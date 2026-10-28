@@ -92,6 +92,7 @@ export class AllyTownBatchProcessor {
     for (const k of ['lowOre', 'midOre', 'highOre'] as const) wallet[k] += save.run.collectedOres[k];
     save.inventory.playerWeaponArsenal.push(...save.run.unappraisedLoot.splice(0));
     save.run.collectedCol = 0; save.run.collectedOres = { lowOre: 0, midOre: 0, highOre: 0 };
+    save.run.safeLootCount = 0;
     const result = this.executeOnTownEnter(save.inventory.allies, save.profile.currentActiveFloor, rng);
     save.journal.push(...result.journal); save.journal = save.journal.slice(-300);
     const player = save.inventory.player;

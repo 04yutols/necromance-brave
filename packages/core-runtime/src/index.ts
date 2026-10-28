@@ -47,3 +47,9 @@ export * from './dungeon/CampaignQuestManager.js';
 export * from './narrative/NarrativeRuntime.js';
 
 export * from './dungeon/PartyQuestManager.js';
+export * from './world/WorldTypes.js';
+export * from './world/PartyDomainContext.js';
+export * from './world/CreateWorld.js';
+export * from './world/WorldSaveCodec.js';
+export * from './world/WorldRuntime.js';
+export * from './world/WorldSaveStore.js';

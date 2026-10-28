@@ -54,6 +54,7 @@ export class NarrativeRuntime {
         const state: NarrativeState = { schemaVersion: '1.0.0', receipts: [], entries: [], weaponLore: {} };
         const add = (f: number, k: Kind, t = '') => state.receipts.push(this.key(f, k, t));
         for (const f of this.save.floors) {
+            if (!f) continue;
             if (f.floorNumber < this.save.profile.highestFloorReached || f.floorNumber === this.save.profile.currentActiveFloor)
                 add(f.floorNumber, 'ARRIVAL');
             if (f.milestoneFlags & 1)
@@ -104,8 +105,8 @@ export class NarrativeRuntime {
     public arrival() { const f = this.save.profile.currentActiveFloor; return this.record(f, 'ARRIVAL', '', this.provider(f).anchor(f, 'ANC_01_ARRIVAL', this.context())); }
     public outpost() { const f = this.save.profile.currentActiveFloor; return this.record(f, 'OUTPOST', '', this.provider(f).anchor(f, 'ANC_02_OUTPOST_CRISIS', this.context())); }
     public sealed() { const f = this.save.profile.currentActiveFloor; return this.record(f, 'SEAL', '', this.provider(f).anchor(f, 'ANC_03_GIMMICK_SEAL', this.context())); }
-    public bossOpening() { const f = this.save.profile.currentActiveFloor, sealed = !!(this.save.floors[f - 1].milestoneFlags & 2); return this.record(f, 'BOSS', sealed ? 'sealed' : 'unsealed', this.provider(f).bossOpening(this.context(), sealed)); }
-    public phase2() { const f = this.save.profile.currentActiveFloor; return this.record(f, 'PHASE_2', '', this.provider(f).bossEncounter(this.context(), !!(this.save.floors[f - 1].milestoneFlags & 2), true)); }
+    public bossOpening(sealedOverride?:boolean) { const f = this.save.profile.currentActiveFloor, sealed = sealedOverride??!!(this.save.floors[f - 1].milestoneFlags & 2); return this.record(f, 'BOSS', sealed ? 'sealed' : 'unsealed', this.provider(f).bossOpening(this.context(), sealed)); }
+    public phase2(sealedOverride?:boolean) { const f = this.save.profile.currentActiveFloor; return this.record(f, 'PHASE_2', '', this.provider(f).bossEncounter(this.context(), sealedOverride??!!(this.save.floors[f - 1].milestoneFlags & 2), true)); }
     public gazette(event: 'DOOR' | 'VICTORY' | 'SURFACE') { const f = this.save.profile.currentActiveFloor, a = this.provider(f).generateGazette(event, this.context()); return this.record(f, 'GAZETTE', event, a.headline + '\n' + a.body); }
     public victory() { const f = this.save.profile.currentActiveFloor; this.record(f, 'AFTERMATH', '', this.provider(f).anchor(f, 'ANC_05_AFTERMATH_LORE', this.context())); return this.gazette(f === 100 ? 'SURFACE' : 'VICTORY'); }
     public monolith(id: string) { const f = this.save.profile.currentActiveFloor, index = parseInt(sha256(id).slice(0, 8), 16), text = this.provider(f).monolith(this.context(), index, this.rng('monolith/' + id), this.save.floors[f - 1].bossRoomState === 2); return this.record(f, 'MONOLITH', id, text); }

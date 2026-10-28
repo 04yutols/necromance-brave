@@ -12,7 +12,7 @@ export class CampaignQuestManager {
  public static validate(save:Pick<GameSave,'profile'|'floors'>){
   AuthoredFloorResolver.validate(save.profile.floorDefinitions);
   const v=save.profile.campaignRulesetVersion;if(v!==undefined&&v!==Quests.version)throw new Error('Unsupported campaign quest version');
-  for(const floor of save.floors){const ids=floor.questClaims;if(ids===undefined)continue;if(!Array.isArray(ids)||ids.length>20||new Set(ids).size!==ids.length||ids.some(id=>typeof id!=='string'))throw new Error('Invalid campaign quest claims');const allowed=new Set(Quests.generate(floor.floorNumber,save.profile.masterSeed).map(q=>q.id));if(ids.some(id=>!allowed.has(id)))throw new Error('Unknown campaign quest claim');}
+  for(const floor of save.floors){if(!floor)continue;const ids=floor.questClaims;if(ids===undefined)continue;if(!Array.isArray(ids)||ids.length>20||new Set(ids).size!==ids.length||ids.some(id=>typeof id!=='string'))throw new Error('Invalid campaign quest claims');const allowed=new Set(Quests.generate(floor.floorNumber,save.profile.masterSeed).map(q=>q.id));if(ids.some(id=>!allowed.has(id)))throw new Error('Unknown campaign quest claim');}
  }
  public progress(objective:FloorQuestObjective){
   if(objective.kind==='COUNTER')return{value:this.state.counters[objective.key]??0,required:objective.required,label:objective.label??(objective.key.startsWith('QUEST_KILL_')?'対象の討伐':objective.key==='QUEST_NORMAL_WINS'?'通常種の巡回討伐':objective.key==='QUEST_TACTICS'?'本人のパリィ・交代・弱点BREAK':objective.key==='QUEST_MEALS'?'野営料理':objective.key==='monoliths'?'石碑の解読':'調査隊の救援')};

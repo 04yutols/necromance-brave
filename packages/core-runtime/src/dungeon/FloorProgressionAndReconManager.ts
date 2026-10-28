@@ -8,7 +8,7 @@ import { GameSave } from '../store/GameSaveStore.js';
 import { DropRateManager } from '../loot/CardinalLootResolver.js';
 import { GlobalEventBus } from '../events/GlobalEventBus.js';
 export class FloorProgressionAndReconManager {
-  constructor(public readonly save: GameSave, private readonly events = new GlobalEventBus()) {}
+  constructor(public readonly save: GameSave, private readonly events = new GlobalEventBus(),private readonly competitive=false) {}
   public get state() { return this.save.floors[this.save.profile.currentActiveFloor - 1]; }
   public unlocked(spot: SpotType): boolean {
     const f = this.state;
@@ -105,7 +105,7 @@ export class FloorProgressionAndReconManager {
   public bossVictory(): void {
     if (this.state.bossRoomState !== 1) throw new Error('Boss is not being challenged');
     this.state.bossRoomState = 2;
-    this.save.profile.highestFloorReached = Math.max(this.save.profile.highestFloorReached, Math.min(100, this.state.floorNumber + 1));
+    if(!this.competitive)this.save.profile.highestFloorReached = Math.max(this.save.profile.highestFloorReached, Math.min(100, this.state.floorNumber + 1));
     this.events.emit('ON_FLOOR_BOSS_VICTORY', { floor: this.state.floorNumber });
   }
 }
