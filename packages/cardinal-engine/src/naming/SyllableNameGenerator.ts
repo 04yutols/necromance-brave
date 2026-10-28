@@ -36,7 +36,9 @@ export class SyllableNameGenerator {
     role: CombatRoleType = "PLAYER",
     existingNames: readonly string[] = []
   ): string {
-    const useGamerTag = prng.nextFloat() < 0.25;
+    const tagSelected = prng.nextFloat() < 0.25;
+    // Large persistent rosters can exhaust the finite role-specific tag pool.
+    const useGamerTag = tagSelected && GAMER_TAGS[role].some(tag => this.isNameAllowed(tag) && !existingNames.includes(tag));
     for (let attempt = 0; attempt < 100; attempt++) {
       let candidate = "";
 

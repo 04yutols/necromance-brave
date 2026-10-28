@@ -8,7 +8,7 @@ export type Digest = string;
 export type Controller = 'HUMAN' | 'CPU';
 export type Mode = 'STANDARD' | 'STORY';
 export type Snapshot = ReturnType<CombatSession['snapshot']>;
-export type LegacyProfile = Omit<GameSave['profile'], 'accountId' | 'masterSeed' | 'floorDefinitions'>;
+export type LegacyProfile = Omit<GameSave['profile'], 'accountId' | 'masterSeed' | 'floorDefinitions' | 'partyQuests'>;
 export type MetricAxis = 'mastery' | 'agency' | 'discovery' | 'novelty' | 'rewardFit' | 'pacing';
 export type Preference = 'TACTICS' | 'EXPLORATION' | 'GROWTH' | 'STORY';
 

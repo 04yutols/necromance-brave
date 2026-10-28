@@ -1,3 +1,4 @@
+import {CardinalWorldRules} from '@necromance/cardinal-engine';
 import {AuthoredFloorResolver,type AuthoredFloorDefinition} from '@necromance/cardinal-engine';
 import './style.css';
 import { bindText, CardinalFloorQuestGenerator, CardinalSwordSkillRules as SwordRules, CardinalSkillMasteryRules as MasteryRules, CardinalFloorScaler, CardinalTownEconomyGenerator, CardinalQuestAndTrialGenerator, HybridCardinalTextProvider, TIER1_STORIES, SeededPRNG, SyllableNameGenerator, SPOTS, skills, CardinalSoulRules, CardinalProgressionRules, CardinalEconomyRules as Economy, type MealGrade, CardinalTelemetryRules as TelemetryRules } from '@necromance/cardinal-engine';
@@ -133,7 +134,7 @@ function townScreen() {
 }
 function questBoard(){
  const g=game!,kind=CardinalFloorQuestGenerator.floorKind(g.floor),quests=g.quests.views(),missing=g.quests.missingForBoss(),ctx=g.textContext();
- return `<div class="panel"><h2>第${g.floor}層の依頼手帳</h2><p>${kind==='CHAPTER'?'大章の決戦':kind==='BOUNDARY'?'五層境界の攻略章':'前線を結ぶ攻略章'} / 全${quests.length}依頼</p><p class="dim">${g.quests.enabled?`決戦準備の残り ${missing.length}件。必須依頼を街で報告すると、階層主へ挑めます。`:'従来の攻略条件で進行中です。長編依頼へ参加すると、未攻略の層に決戦準備が加わります。'}</p>${!g.quests.enabled?button('長編依頼に参加する','campaign-enable'):''}</div>${quests.map(q=>`<article class="panel" data-floor-quest="${q.id}"><h3>${esc(q.title)}</h3><p class="dim">${q.requiredForBoss?'決戦準備':'任意の依頼'} / ${q.claimed?'報告済み':q.unlocked?'進行中':'前の依頼の報告待ち'}</p><p>${esc(bindText(q.briefing,ctx))}</p><ul>${q.progress.map(p=>`<li>${esc(p.label)} ${p.value} / ${p.required}</li>`).join('')}</ul><p class="dim">報酬 ${q.reward.col} Col / 下級鉱石 ${q.reward.lowOre} / 中級鉱石 ${q.reward.midOre} / 魂の粉塵 ${q.reward.soulDust}</p>${q.claimed?`<details ${questLastReportId===q.id?'open':''}><summary>報告後の記録</summary><p>${esc(bindText(q.completion,ctx))}</p></details>`:''}${button(q.claimed?'報告済み':'街で報告する','quest-claim',q.id,!q.ready||!g.atTown||!g.quests.enabled)}</article>`).join('')}`;
+ return `<div class="panel"><h2>第${g.floor}層の依頼手帳</h2><p>${kind==='CHAPTER'?'大章の決戦':kind==='BOUNDARY'?'五層境界の攻略章':'前線を結ぶ攻略章'} / 全${quests.length}依頼</p><p class="dim">${g.quests.enabled?`決戦準備の残り ${missing.length}件。必須依頼を街で報告すると、階層主へ挑めます。`:'従来の攻略条件で進行中です。長編依頼へ参加すると、未攻略の層に決戦準備が加わります。'}</p>${!g.quests.enabled?button('長編依頼に参加する','campaign-enable'):''}</div>${quests.map(q=>`<article class="panel" data-floor-quest="${q.id}"><h3>${esc(q.title)}</h3><p class="dim">${q.requiredForBoss?'決戦準備':'任意の依頼'} / ${q.claimed?'報告済み':q.unlocked?('accepted' in q&&!q.accepted?'未受注':'進行中'):'前提条件の達成待ち'}</p><p>${esc(bindText(q.briefing,ctx))}</p><ul>${q.progress.map(p=>`<li>${esc(p.label)} ${p.value} / ${p.required}</li>`).join('')}</ul><p class="dim">報酬 ${q.reward.col} Col / 下級鉱石 ${q.reward.lowOre} / 中級鉱石 ${q.reward.midOre} / 魂の粉塵 ${q.reward.soulDust}</p>${q.claimed?`<details ${questLastReportId===q.id?'open':''}><summary>報告後の記録</summary><p>${esc(bindText(q.completion,ctx))}</p></details>`:''}${'accepted' in q&&!q.accepted?button('受注する','quest-accept',q.id,!q.unlocked||!g.atTown||!!g.combat||Object.values(g.save.profile.partyQuests?.instances??{}).filter(i=>i.status==='ACCEPTED').length>=CardinalWorldRules.rules.world.maxActiveQuests):button(q.claimed?'報告済み':'街で報告する','quest-claim',q.id,!q.ready||!g.atTown||!g.quests.enabled)}</article>`).join('')}`;
 }
 function milestoneList(){
  const g=game!,counters=g.state.counters;
@@ -216,7 +217,7 @@ async function handle(action: string, value: string) {
   }
   if(['recovery','local-conflict'].includes(screen)||store.storageIssue?.code==='CONFLICT')throw new Error('最新の端末保存を読み直してください');
   if (action === 'reroll-player') { suggestedName = SyllableNameGenerator.generateCharacterName(nameRng); return; }
-  if (action === 'register') { if(catalogError)throw new Error(catalogError); const name = document.querySelector<HTMLInputElement>('#player-name')!.value.trim(); if (name !== suggestedName && (name.length < 4 || name.length > 6)) throw new Error('名前は4〜6文字で入力してください'); draft = createGameSave(crypto.getRandomValues(new Uint32Array(1))[0], name, {campaign:true,floorDefinitions:floorCatalog}); screen = 'scout'; return; }
+  if (action === 'register') { if(catalogError)throw new Error(catalogError); const name = document.querySelector<HTMLInputElement>('#player-name')!.value.trim(); if (name !== suggestedName && (name.length < 4 || name.length > 6)) throw new Error('名前は4〜6文字で入力してください'); draft = createGameSave(crypto.getRandomValues(new Uint32Array(1))[0], name, {campaign:true,floorDefinitions:floorCatalog,partyQuests:'STANDARD'}); screen = 'scout'; return; }
   if (action === 'reroll-ally') { const a = draft!.inventory.allies[Number(value)]; a.actor.name = SyllableNameGenerator.generateCharacterName(nameRng, a.actor.role as 'DPS' | 'TANK' | 'HEAL', [draft!.profile.playerName, ...draft!.inventory.allies.map(x => x.actor.name)]); return; }
   if (action === 'confirm-party') { game = new GameRuntime(draft!, store); connectNarrative(game); game.events.emit('ON_GAME_INITIALIZED', { accountId: draft!.profile.accountId }); game.events.emit('ON_TAVERN_SCOUT_INIT', { masterSeed: draft!.profile.masterSeed, floor: 1 }); screen = 'town'; notice(game.narrative.arrival()); await game.persist(); return; }
   const g = game!;
@@ -233,6 +234,7 @@ async function handle(action: string, value: string) {
   switch (action) {
     case 'counter-support':g.setCounterSupport(value==='1');break;
     case 'move-floor':g.moveFloor(Number(document.querySelector<HTMLSelectElement>('#return-floor')!.value));questLastReportId=undefined;notice(`第${g.floor}層の街へ移動した`);break;
+    case 'quest-accept':g.acceptQuest(value);notice('パーティーで依頼を受注した');break;
     case 'quest-claim': {const result=g.claimQuest(value);questLastReportId=result.quest.id;notice('依頼を報告し、手帳へ記録を残した');break;}
     case 'campaign-enable':g.enableCampaign();notice('この層から長編の依頼に参加した');break;
     case 'claim-quest-supplies':notice(`浄化薬 ${g.claimMilestoneSupplies()}個を受け取った`);break;

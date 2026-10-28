@@ -4,6 +4,9 @@ const floor = z.number().int().min(1).max(100), seed = z.number().int().min(0).m
 const skeletons = z.object({ fieldMobs: z.array(z.string()).length(2), subDungeonMob: z.string(), labyrinthMob: z.string(), eliteA: z.string(), eliteB: z.string(), subBoss: z.string(), floorBoss: z.string() });
 const intent = z.object({ floor, masterSeed: seed, storyThemeTitle: z.string().min(1), spotNames: z.array(z.string().min(1)).length(6), selectedSkeletons: skeletons, subDungeonCombatRule: z.enum(['RULE_A_SEAL_CORE', 'RULE_B_PART_BREAK', 'RULE_C_VIP_RESCUE', 'RULE_D_TREASURE_HUNT', 'RULE_E_MIRROR_DUEL']), bossPhase2Concept: z.string().min(1) });
 const schemas: Record<string, z.ZodType> = {
+  cardinal_generate_world_roster: z.object({ masterSeed: z.number().int().min(0).max(0xffffffff), cpuParties: z.number().int().min(1).max(64).optional(), mode: z.enum(['STANDARD','STORY']).optional() }).strict(),
+  cardinal_generate_party_quests: z.object({ floor, masterSeed: z.number().int().min(0).max(0xffffffff), mode: z.enum(['STANDARD','STORY']).optional(), floorDefinition: z.unknown().optional() }).strict(),
+  cardinal_audit_quest_experience: z.object({ floor, masterSeed: z.number().int().min(0).max(0xffffffff), mode: z.enum(['STANDARD','STORY']).optional(), floorDefinition: z.unknown().optional(), history: z.array(z.unknown()).max(1000).optional(), evidence: z.record(z.string().max(256),z.unknown()).refine(v=>Object.keys(v).length<=20,'Too many quest observations').optional() }).strict(),
   cardinal_compute_floor_scaling: z.object({ floorStart: floor, floorEnd: floor }),
   cardinal_compile_semantic_intent: intent,
   cardinal_generate_unique_weapon: z.object({ floor, customMythicNameOverride: z.string().min(1).optional(), customLoreOverride: z.string().optional() }),
@@ -13,5 +16,7 @@ const schemas: Record<string, z.ZodType> = {
 };
 export function validateToolArguments(name: string, args: unknown): Record<string, unknown> {
   if (!schemas[name]) throw new Error(`Unknown tool: ${name}`);
-  return schemas[name].parse(args) as Record<string, unknown>;
+  const parsed = schemas[name].parse(args) as Record<string, unknown>;
+  if (['cardinal_generate_world_roster', 'cardinal_generate_party_quests', 'cardinal_audit_quest_experience'].includes(name) && Buffer.byteLength(JSON.stringify(parsed), 'utf8') > 1024 * 1024) throw new Error('World authoring input exceeds the request budget');
+  return parsed;
 }

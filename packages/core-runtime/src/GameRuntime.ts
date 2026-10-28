@@ -1,3 +1,4 @@
+import {PartyQuestManager} from './dungeon/PartyQuestManager.js';
 import {NarrativeRuntime} from './narrative/NarrativeRuntime.js';
 import {AuthoredFloorResolver} from '@necromance/cardinal-engine';
 import {savedFloorDefinition,savedFloorEcosystem} from './store/ResolvedFloor.js';
@@ -44,7 +45,7 @@ export class GameRuntime {
     this.events.on('ON_TOWN_ENTER',()=>this.narrative.observe(()=>{for(const role of ['DPS','TANK','HEAL'] as const)this.narrative.dialogue(role);}));
     AuthoredFloorResolver.validate(save.profile.floorDefinitions);
     this.progression = new FloorProgressionAndReconManager(save, this.events);
-    CampaignQuestManager.validate(save);
+    CampaignQuestManager.validate(save); PartyQuestManager.validate(save);
     this.validateTrapQueue();
     TelemetryRuntime.validateCursor(save);
     if (save.run.pendingCamp) this.validateCamp();
@@ -189,7 +190,8 @@ export class GameRuntime {
     const ecosystem=definition.floor===this.floor?AuthoredFloorResolver.ecosystem(this.floor,this.save.profile.masterSeed,definition):undefined;
     this.save.profile.floorDefinitions=next;if(ecosystem)this.ecosystem=ecosystem;return definition;
   }
-  public get quests(){return new CampaignQuestManager(this.save);}
+  public get quests(){return this.save.profile.partyQuests?new PartyQuestManager(this.save):new CampaignQuestManager(this.save);}
+  public acceptQuest(id:string){if(!this.atTown||this.combat)throw new Error('Accept quests in town');if(!this.save.profile.partyQuests)throw new Error('Party quests are not enabled');return new PartyQuestManager(this.save).accept(id);}
   public enableCampaign(){if(!this.atTown||this.combat)throw new Error('Enable the campaign in town');this.save.profile.campaignRulesetVersion='1.0.0';}
   public claimQuest(id:string){if(!this.atTown||this.combat)throw new Error('Report quests in town');return this.quests.claim(id);}
   public get state() { return this.progression.state; }

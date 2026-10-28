@@ -37,6 +37,18 @@
         "name": "7 Weapon Sword Skill Trees & Mutation Rules",
         "mimeType": "application/json",
         "description": "42 base Sword Skills and 840 procedural skill mutations based on Dominant Stat (STR/VIT/AGI/DEX) and Soul Element."
+      },
+      {
+        "uri": "cardinal://world/rules",
+        "name": "World Simulation Rules",
+        "mimeType": "application/json",
+        "description": "Versioned world generation, party quest and CPU policy settings with canonical provenance."
+      },
+      {
+        "uri": "cardinal://experience/rules",
+        "name": "Quest Experience Rules",
+        "mimeType": "application/json",
+        "description": "Versioned experience normalizers and preference weights."
       }
     ],
     "tools": [
@@ -336,6 +348,115 @@
             },
             "validatedNarrative": {
               "type": "object"
+            }
+          }
+        }
+      },
+      {
+        "name": "cardinal_generate_world_roster",
+        "description": "Generate deterministic independent adventurer parties with stable population prefixes. This does not advance a world simulation.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "masterSeed"
+          ],
+          "properties": {
+            "masterSeed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "STANDARD",
+                "STORY"
+              ]
+            },
+            "cpuParties": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            }
+          }
+        }
+      },
+      {
+        "name": "cardinal_generate_party_quests",
+        "description": "Generate canonical party-local quest contracts, optionally using a validated authored floor definition.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "floor",
+            "masterSeed"
+          ],
+          "properties": {
+            "floor": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "masterSeed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "STANDARD",
+                "STORY"
+              ]
+            },
+            "floorDefinition": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      {
+        "name": "cardinal_audit_quest_experience",
+        "description": "Audit quest structure and referenced experience observations. Missing evidence remains unavailable and human satisfaction prediction remains untrained.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "floor",
+            "masterSeed"
+          ],
+          "properties": {
+            "floor": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "masterSeed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "STANDARD",
+                "STORY"
+              ]
+            },
+            "floorDefinition": {
+              "type": "object"
+            },
+            "history": {
+              "type": "array",
+              "maxItems": 1000,
+              "items": {
+                "type": "object"
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "maxProperties": 20
             }
           }
         }

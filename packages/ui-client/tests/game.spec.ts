@@ -367,6 +367,26 @@ test('new registrations use long campaign quests and the quest book retains repo
  const quest=page.locator('[data-floor-quest="Q_F001_SUPPLY_1"]');await quest.getByRole('button',{name:'街で報告する',exact:true}).click();await expect(quest.getByText('報告後の記録',{exact:true})).toBeVisible();await expect(quest.getByRole('button',{name:'報告済み',exact:true})).toBeDisabled();
  await page.reload();await page.getByRole('button',{name:'依頼手帳',exact:true}).click();await expect(quest).toContainText('報告済み');const stored=await readEconomySave(page);expect(stored.floors[0].questClaims).toEqual(['Q_F001_SUPPLY_1']);
 });
+
+test('party quest acceptance is required and persists independently from reporting', async ({ page }) => {
+  const save = createGameSave(42110, undefined, { partyQuests: 'STANDARD' });
+  save.floors[0].spotExplorePct[1] = 80;
+  save.floors[0].counters.QUEST_NORMAL_WINS = 100;
+  await installEconomySave(page, save);
+  await page.getByRole('button', { name: '依頼手帳', exact: true }).click();
+  const quest = page.locator('[data-floor-quest="Q_F001_SUPPLY_1"]');
+  await expect(quest).toContainText('未受注');
+  await quest.getByRole('button', { name: '受注する', exact: true }).click();
+  await expect(page.getByRole('main')).toHaveAttribute('aria-busy', 'false');
+  await expect(quest).toContainText('進行中');
+  await page.reload();
+  await page.getByRole('button', { name: '依頼手帳', exact: true }).click();
+  await expect(quest).toContainText('進行中');
+  await quest.getByRole('button', { name: '街で報告する', exact: true }).click();
+  await expect(quest).toContainText('報告済み');
+  const restored = await readEconomySave(page);
+  expect(restored.profile.partyQuests!.instances.Q_F001_SUPPLY_1.status).toBe('CLAIMED');
+});
 test('legacy campaigns opt in explicitly and unexplored campaign preparations keep the boss button disabled',async({page})=>{
  const save=createGameSave(99102);save.floors[0].milestoneFlags=256;await installEconomySave(page,save);await page.getByRole('button',{name:'依頼手帳',exact:true}).click();await page.getByRole('button',{name:'長編依頼に参加する',exact:true}).click();await page.getByRole('button',{name:'地図',exact:true}).click();await expect(page.getByRole('button',{name:'階層主の大扉',exact:true})).toBeDisabled();await expect(page.getByText('決戦準備の依頼が残っています。街の依頼手帳で進捗を確かめよう。',{exact:true})).toBeVisible();
 });

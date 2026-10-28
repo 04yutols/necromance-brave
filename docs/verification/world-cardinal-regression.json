@@ -1,0 +1,64 @@
+{
+  "date": "2026-10-28",
+  "scope": "CARDINAL_FOUNDATION_AND_PARTY_QUEST_ACCEPTANCE_REGRESSION",
+  "branch": "codex/world-cardinal-foundation",
+  "baseCommit": "cbccf58",
+  "passed": true,
+  "masterDataDigest": "0ddc645db8c71079cdf28924cd2621846c54a90d7cdc3ea8bec1c4d666ecd3f3",
+  "worldRulesDigest": "9fbede3866baa0e35a7cad6fb8e7dd6facad2a093c607619cf0b5848fbce55ef",
+  "commands": [
+    {
+      "command": "npm run verify",
+      "exitCode": 0,
+      "tests": {
+        "engine": 53,
+        "cardinalMcp": 17,
+        "coreRuntime": 177,
+        "syncServer": 7,
+        "browser": 44,
+        "scripts": 2,
+        "total": 300
+      },
+      "legacyCombatRegression": {
+        "floors": 100,
+        "battles": 400000,
+        "passed": true
+      }
+    },
+    {
+      "command": "npm run audit:world-foundation",
+      "exitCode": 0,
+      "report": "world-cardinal-foundation.json"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit --strict --skipLibCheck --module NodeNext --moduleResolution NodeNext --target ES2022 --resolveJsonModule docs/specs/world_simulation_detail/contracts.ts",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "preWorldAuthoredData": {
+    "fixture": "fixtures/pre-world-authored-floor.json",
+    "sourceCommit": "cbccf58",
+    "canonicalPackageUnchanged": true,
+    "localAndCloudRestorePassed": true,
+    "unknownMastersAndAlteredNumbersRejected": true
+  },
+  "governance": {
+    "changedFilesScanned": 55,
+    "localMarkdownLinksChecked": 218,
+    "emojiViolations": 0,
+    "forbiddenTerms": 0,
+    "brokenLocalLinks": 0
+  },
+  "limitations": [
+    "WorldSaveV3 and world scheduler",
+    "Autonomous party expedition driver",
+    "Shared boss contention and global progression",
+    "Live population performance measurements",
+    "Narrative world-state variants and trace evidence metadata",
+    "Complete STORY combat assistance"
+  ]
+}

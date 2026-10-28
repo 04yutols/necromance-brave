@@ -45,6 +45,7 @@
     "audit:val01": "node scripts/audit-val01-matrix.mjs",
     "audit:campaign": "node scripts/audit-campaign-combat.mjs",
     "audit:campaign-quests": "node scripts/audit-campaign-quests.mjs",
+    "audit:world-foundation": "node scripts/audit-world-foundation.mjs",
     "calibrate:campaign": "node scripts/calibrate-campaign-combat.mjs",
     "calibrate:campaign:finalize": "node scripts/finalize-campaign-calibration.mjs",
     "audit:campaign:combine": "node scripts/combine-campaign-audits.mjs",

@@ -1,6 +1,14 @@
 # 02 パーティ別受注とCPUの詳細契約
 
-参照: [型](contracts.ts)、[初期規則](initial_rules.json)、[世界実行基盤](01_world_runtime.md)。この文書のAPIは追加予定であり、既存公開APIとして利用できるものではない。
+参照: [型](contracts.ts)、[初期規則](initial_rules.json)、[世界実行基盤](01_world_runtime.md)。以下は新世界の契約であり、現在公開している基盤APIは次節に区別する。
+
+### 段階実装: version 2への受注機能の接続
+
+現在は `createGameSave(..., {partyQuests:'STANDARD'})`、`PartyQuestManager`、`GameRuntime.acceptQuest()` を実装済み。既存の個人攻略の保存構造を維持し、`profile.partyQuests` に受注状態を追加する。未指定の既存呼出しと旧セーブは従来方式のまま。新規UI登録では受注方式を使い、受注・報告・ローカル/クラウド復元を通す。
+
+この接続ではparty ID、アカウント、個人seed、定義IDと版からinstance IDを作り、実際の受注日時を `acceptedAtMs` に保存する。世界tickを持たない保存へ架空の世界時刻を追加しない。依頼の参照方式は生成器の累積/所持状態を使う。共有ボスの事実はManagerの読み取り専用callbackで渡せるが、現行の個人攻略では本人の討伐状態を使う。
+
+version 3への移行時は、上記の受注を `PartyState.quests` へ統合し、profileと二重に保存しない。新世界の生成/移行は別工程であり、この接続だけでは複数パーティの自律世界は起動しない。
 
 ## 1. 依頼定義と受注インスタンス
 

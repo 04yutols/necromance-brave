@@ -1,4 +1,5 @@
 import {CardinalCampaignBossRules} from '../ecosystem/CardinalCampaignBossRules.js';
+import {CardinalWorldRules} from '../world/CardinalWorldRules.js';
 import {CardinalFloorQuestGenerator} from '../quests/CardinalFloorQuestGenerator.js';
 import { CardinalReachableCombatRules } from '../ecosystem/CardinalReachableCombatRules.js';
 import { CardinalSkillMasteryRules } from '../skills/CardinalSkillMasteryRules.js';
@@ -22,7 +23,7 @@ export interface MasterDataDrift { floor: number; field: string; originalMaster:
 
 /** Numeric fields in authored masters are materialized views of the scaling rules. */
 export function validateCardinalMasters(master = tier1) {
-  CardinalFloorQuestGenerator.validate();CardinalCampaignBossRules.validate();
+  CardinalFloorQuestGenerator.validate();CardinalCampaignBossRules.validate();CardinalWorldRules.validate();
   const drift: MasterDataDrift[] = [];
   let checkedFields = 0;
   const compare = (floor: number, field: string, actual: unknown, expected: unknown) => {

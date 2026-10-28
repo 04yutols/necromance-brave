@@ -1,0 +1,95 @@
+{
+  "date": "2026-10-28",
+  "scope": "CARDINAL_FOUNDATION_AND_PARTY_QUEST_ACCEPTANCE",
+  "passed": true,
+  "masterDataDigest": "0ddc645db8c71079cdf28924cd2621846c54a90d7cdc3ea8bec1c4d666ecd3f3",
+  "worldRulesDigest": "9fbede3866baa0e35a7cad6fb8e7dd6facad2a093c607619cf0b5848fbce55ef",
+  "sources": {
+    "packages/cardinal-engine/src/floors/FloorDefinition.ts": "138681889f9487508e955c84cd90ae8ca569e546ca4b5b2bf2e80e0700f33e7c",
+    "packages/cardinal-engine/src/floors/AuthoredFloorResolver.ts": "c798b7689df84acb3fe54bb3c1725ef6759e8d5e3c966b49965959f3273b80b8",
+    "scripts/sync-masters.mjs": "b7a0dfca59e8bf16b97dc441a3c414a9e5d02522625ffbfe1e6297010537877f",
+    "packages/core-runtime/src/dungeon/PartyQuestManager.ts": "8301294cfec2c870fce27287de181183f77185807cb57531ace3e4a260c5d16e",
+    "packages/cardinal-mcp/src/tools.ts": "c326554b49b7ec13d178dce2613c68c02f3ee9f4c723ca55ef0a4a0b6372dd3a",
+    "packages/cardinal-mcp/src/validation.ts": "8b338521ffd8e422eb0fc77f805a9877e2e4194b348eeaabb4ce1a3638085926",
+    "packages/ui-client/src/main.ts": "4848b08623c12f440880dca16e7a460d0effd73fc1499392297b40104ef527a2"
+  },
+  "rosterGeneration": {
+    "cases": 12,
+    "cpuParties": [
+      4,
+      16,
+      32,
+      64
+    ],
+    "prefixStable": true,
+    "liveSimulation": false
+  },
+  "partyQuestDefinitions": {
+    "floors": 100,
+    "standardCount": 1296,
+    "modes": [
+      "STANDARD",
+      "STORY"
+    ],
+    "consumesSharedBoss": false
+  },
+  "integration": {
+    "engineMcpParityFloors": [
+      1,
+      5,
+      25,
+      100
+    ],
+    "independentAcceptanceAndRewardFixture": true,
+    "cloudRoundTrip": true,
+    "preWorldAuthoredSavePreserved": true,
+    "fixtureType": "UNIT_SETTLEMENT_NOT_REACHABLE_GROWTH"
+  },
+  "model": {
+    "humanPrediction": "UNTRAINED",
+    "missingEvidencePreserved": true,
+    "measuredHumanPlayers": 0
+  },
+  "combat": {
+    "progressionRulesetVersion": "1.0.0",
+    "scalingRulesetVersion": "2.2.0",
+    "soulRulesetVersion": "1.0.0",
+    "equipmentProfile": "BASELINE_LEGACY_SKILL_PACKETS_NO_SOULS",
+    "masterDataDigest": "0ddc645db8c71079cdf28924cd2621846c54a90d7cdc3ea8bec1c4d666ecd3f3",
+    "floor": 1,
+    "trials": 1000,
+    "seed": 42,
+    "winRateGimmickUnsealed": 0.217,
+    "winRateGimmickSealed": 0.799,
+    "averageTurnsToBreak": 8.489,
+    "oneShotRiskDetected": false,
+    "errors": 0,
+    "balancePassed": true,
+    "unsealed": {
+      "trials": 1000,
+      "wins": 217,
+      "winRate": 0.217,
+      "averageActions": 41.737,
+      "averageCounts": 100.81,
+      "averageTurnsToBreak": 11.897225077081192,
+      "errors": []
+    },
+    "sealed": {
+      "trials": 1000,
+      "wins": 799,
+      "winRate": 0.799,
+      "averageActions": 43.446,
+      "averageCounts": 90.253,
+      "averageTurnsToBreak": 8.489,
+      "errors": []
+    }
+  },
+  "remaining": [
+    "WorldSaveV3 and world scheduler",
+    "Autonomous party expedition driver",
+    "Shared boss contention and global progression",
+    "Live population performance measurements",
+    "Narrative world-state variants and trace evidence metadata",
+    "Complete STORY combat assistance"
+  ]
+}

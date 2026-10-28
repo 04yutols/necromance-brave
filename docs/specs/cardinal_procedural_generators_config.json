@@ -6421,5 +6421,195 @@
         }
       }
     ]
+  },
+  "worldSimulationRules": {
+    "version": "1.0.0",
+    "world": {
+      "tickMs": 1000,
+      "cpuParties": 4,
+      "maxCpuParties": 64,
+      "benchmarkCpuParties": [
+        4,
+        16,
+        32,
+        64
+      ],
+      "memberCount": 4,
+      "maxHeartbeatGapMs": 2000,
+      "maxEventsPerSlice": 32,
+      "maxPartyCandidates": 20,
+      "maxActiveQuests": 6,
+      "maxCombatOperationsPerSlice": 64,
+      "maxCombatOperationsPerEncounter": 10000,
+      "decisionTicks": 2,
+      "travelTicks": 6,
+      "nodeTicks": 4,
+      "reportTicks": 2,
+      "townBatchTicks": 2,
+      "combatOperationTicks": 1,
+      "cpuBossRetreatOperations": 200,
+      "maxRecentEvents": 1000,
+      "maxRecentReceipts": 128,
+      "maxFullTraceOperations": 20000,
+      "maxCloudRequestBytes": 5242880,
+      "maxLocalBytes": 33554432
+    },
+    "policies": {
+      "CAUTIOUS": {
+        "weights": {
+          "quest": 30,
+          "growth": 20,
+          "discovery": 10,
+          "cooperation": 0,
+          "risk": 30,
+          "time": 5,
+          "cost": 5
+        },
+        "utilityFloor": -10000,
+        "switchMargin": 1500,
+        "minimumLeaderHpBps": 7000,
+        "minimumPartyHpBps": 6000,
+        "desiredHpPotions": 3,
+        "allocationOrder": [
+          "VIT",
+          "VIT",
+          "STR"
+        ]
+      },
+      "EXPLORER": {
+        "weights": {
+          "quest": 25,
+          "growth": 15,
+          "discovery": 35,
+          "cooperation": 0,
+          "risk": 10,
+          "time": 10,
+          "cost": 5
+        },
+        "utilityFloor": -10000,
+        "switchMargin": 1000,
+        "minimumLeaderHpBps": 6000,
+        "minimumPartyHpBps": 5000,
+        "desiredHpPotions": 2,
+        "allocationOrder": [
+          "DEX",
+          "AGI",
+          "VIT"
+        ]
+      },
+      "BUILDER": {
+        "weights": {
+          "quest": 25,
+          "growth": 40,
+          "discovery": 5,
+          "cooperation": 0,
+          "risk": 15,
+          "time": 5,
+          "cost": 10
+        },
+        "utilityFloor": -10000,
+        "switchMargin": 1500,
+        "minimumLeaderHpBps": 6500,
+        "minimumPartyHpBps": 5500,
+        "desiredHpPotions": 3,
+        "allocationOrder": [
+          "STR",
+          "STR",
+          "VIT"
+        ]
+      },
+      "CHALLENGER": {
+        "weights": {
+          "quest": 35,
+          "growth": 20,
+          "discovery": 10,
+          "cooperation": 0,
+          "risk": 10,
+          "time": 20,
+          "cost": 5
+        },
+        "utilityFloor": -10000,
+        "switchMargin": 1000,
+        "minimumLeaderHpBps": 5500,
+        "minimumPartyHpBps": 4500,
+        "desiredHpPotions": 2,
+        "allocationOrder": [
+          "STR",
+          "DEX",
+          "AGI"
+        ]
+      }
+    },
+    "presets": {
+      "STANDARD": {
+        "autoCounter": false,
+        "autoLeaderAction": false,
+        "questCounterRequirementBps": 10000,
+        "pauseOnNarrative": true,
+        "pauseOnSettings": true
+      },
+      "STORY": {
+        "autoCounter": true,
+        "autoLeaderAction": true,
+        "questCounterRequirementBps": 5000,
+        "pauseOnNarrative": true,
+        "pauseOnSettings": true
+      }
+    },
+    "partyQuests": {
+      "version": "COMPETITIVE_QUEST_1",
+      "debriefExplorePct": 80,
+      "debriefMonoliths": 2
+    }
+  },
+  "questExperienceRules": {
+    "version": "1.0.0",
+    "noveltyWindow": 10,
+    "minimumEvidencePerExperience": 1,
+    "profileWeightsBps": {
+      "TACTICS": {
+        "mastery": 3000,
+        "agency": 2500,
+        "discovery": 500,
+        "novelty": 1000,
+        "rewardFit": 1500,
+        "pacing": 1500
+      },
+      "EXPLORATION": {
+        "mastery": 1000,
+        "agency": 1500,
+        "discovery": 3000,
+        "novelty": 2500,
+        "rewardFit": 500,
+        "pacing": 1500
+      },
+      "GROWTH": {
+        "mastery": 2000,
+        "agency": 1000,
+        "discovery": 500,
+        "novelty": 1000,
+        "rewardFit": 4000,
+        "pacing": 1500
+      },
+      "STORY": {
+        "mastery": 500,
+        "agency": 2000,
+        "discovery": 4500,
+        "novelty": 1000,
+        "rewardFit": 500,
+        "pacing": 1500
+      }
+    },
+    "challengeTrapezoidBps": [
+      1000,
+      4000,
+      8500,
+      9800
+    ],
+    "strategyEffectFullScaleBps": 2000,
+    "pacingRoutineGrace": 3,
+    "pacingRoutineSpan": 12,
+    "pacingExtraReturnsSpan": 3,
+    "axisFloorBps": 3000
   }
 }

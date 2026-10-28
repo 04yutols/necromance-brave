@@ -1,3 +1,4 @@
+import {PartyQuestManager} from '../dungeon/PartyQuestManager.js';
 import {NarrativeRuntime} from '../narrative/NarrativeRuntime.js';
 import {CampaignQuestManager} from '../dungeon/CampaignQuestManager.js';
 import { SkillMasteryManager } from '../combat/SkillMasteryManager.js';
@@ -78,7 +79,7 @@ function normalize(checkpoint: CloudCheckpoint): GameSave {
     if(!Array.isArray(f.spotExplorePct)||f.spotExplorePct.length!==6||[...f.spotExplorePct,f.exploreProgressPct,f.soldMapMilestonePct].some(v=>!Number.isFinite(v)||v<0||v>100)||typeof f.counters!=='object'||!f.counters||!Array.isArray(f.resolvedNodes))throw new Error('Invalid cloud progress');
     for(const n of Object.values(f.counters))integer(n);
   });
-  CampaignQuestManager.validate({profile:p,floors:c.floors});
+  CampaignQuestManager.validate({profile:p,floors:c.floors}); PartyQuestManager.validate({profile:p,floors:c.floors});
   for(const k of ['STR','VIT','AGI','DEX'] as const)integer(p.playerBaseStats?.[k],0,10000000);
   if(!Array.isArray(p.unlockedSkillIds)||p.unlockedSkillIds.some(v=>typeof v!=='string')||!Array.isArray(p.synthesizedTier1Skills)||!Array.isArray(p.recentTextRingBuffer))throw new Error('Invalid cloud profile lists');
   if(!Array.isArray(inv.playerWeaponArsenal)||inv.playerWeaponArsenal.length>10000||inv.playerShieldArsenal&&!Array.isArray(inv.playerShieldArsenal)||inv.recoveryParcels&&!Array.isArray(inv.recoveryParcels))throw new Error('Invalid cloud inventory');

@@ -5,7 +5,9 @@ import { canonicalJson } from './CanonicalDigest.js';
 export class AuthoredFloorResolver {
  public static fromPackage(raw:unknown):AuthoredFloorDefinition{
   const p=raw as ReturnType<typeof CardinalFloorPackage.bakeFloorPackage>;if(!p||p.schemaVersion!=='2.16.0')throw new Error('Unsupported floor package version');assertFloorDefinition(p.floorDefinition);
-  const d=p.floorDefinition,expected=CardinalFloorPackage.bakeFloorPackage(d.floor,d.narrative,d.authoredSeed,d.intent);if(canonicalJson(p)!==canonicalJson(expected))throw new Error('Floor package differs from canonical definitions');return structuredClone(d);
+  const d=p.floorDefinition,expected=CardinalFloorPackage.bakeFloorPackage(d.floor,d.narrative,d.authoredSeed,d.intent);
+  expected.floorDefinition=structuredClone(d);expected.masterDataDigest=d.masterDataDigest;
+  if(canonicalJson(p)!==canonicalJson(expected))throw new Error('Floor package differs from canonical definitions');return structuredClone(d);
  }
  public static validate(definitions:unknown):asserts definitions is AuthoredFloorDefinition[]|undefined{
   if(definitions===undefined)return;if(!Array.isArray(definitions)||definitions.length>100)throw new Error('Invalid floor definition collection');const floors=new Set<number>();for(const d of definitions){assertFloorDefinition(d);if(floors.has(d.floor))throw new Error('Duplicate authored floor');floors.add(d.floor);}

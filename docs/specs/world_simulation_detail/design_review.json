@@ -1,8 +1,8 @@
 {
   "date": "2026-10-28",
-  "scope": "DESIGN_CONTRACTS_AND_RULE_ARITHMETIC_ONLY",
+  "scope": "DESIGN_CONTRACTS_AND_CARDINAL_FOUNDATION",
   "runtimeImplemented": false,
-  "runtimeAcceptanceTests": "NOT_RUN_NO_NEW_RUNTIME_IMPLEMENTATION",
+  "runtimeAcceptanceTests": "PARTY_QUEST_FOUNDATION_ONLY_SEE_WORLD_CARDINAL_FOUNDATION_REPORT",
   "checks": {
     "existingPublicTypeCompatibility": "PASS",
     "rulesJsonAndCrossConstraints": "PASS",
@@ -70,18 +70,18 @@
     }
   },
   "files": {
-    "README.md": "14eb7a12cd05db4265e308617fe60613af3cb005e4b07b7f687f7f346ad35df2",
+    "README.md": "6578bce768bd0b07c69b1ab7baa2846e0b9fbca8aa3975ef0cbef32f72cf9049",
     "01_world_runtime.md": "f34acbc336efcf9c6c9e2aba499bd6c62c2dfafde042a913f5011a62f0cb31db",
-    "02_quests_and_cpu.md": "42f1ebd99c7559327017f21bc4f943c2e9a2a247fa3fe8085fa151a67aea2d2d",
-    "03_experience_and_delivery.md": "820815bff7ca69684a23eee4192c47b93cfd92b54ac7c620fa39c56479f7b8fa",
+    "02_quests_and_cpu.md": "0572508e5d444d792463473e389e29395de4fe482941fad8cc419a6a8a59a71f",
+    "03_experience_and_delivery.md": "55202cc3c46da5d309ec33cba727d6b4702edfb9c64df00c0b788262c415c924",
     "04_population_and_validation_plan.md": "29c7cea131843a666e20b9a5e13f7c964d0aa1753d836ec6770399793e2bbf4a",
-    "contracts.ts": "70584cfad42b56935284b77b518fa312d626c7ea80954fceb08f110575c4e075",
+    "contracts.ts": "86f1823f8902b749f4eef54bf72b07a78523149c77030ed03e043b437fa19573",
     "initial_rules.json": "df9f2191b46b1f63ea0be4044ba7c6da11e8440464b8b1f594429ee702bab417"
   },
   "arithmeticChecks": 512,
   "typeCheckCommand": "node node_modules/typescript/bin/tsc --noEmit --strict --skipLibCheck --module NodeNext --moduleResolution NodeNext --target ES2022 --resolveJsonModule docs/specs/world_simulation_detail/contracts.ts",
   "remainingValidation": [
-    "Runtime acceptance matrix not executed",
+    "Full world-runtime acceptance matrix not executed",
     "CPU progression and first-clear balance not measured",
     "Mobile device performance not measured",
     "Narrative variants and evidence metadata not authored",
@@ -105,8 +105,11 @@
     ]
   },
   "cardinalIntegrationAcceptance": {
-    "I01": "NOT_RUN_NO_IMPLEMENTATION",
-    "I02": "NOT_RUN_NO_IMPLEMENTATION",
-    "I03": "NOT_RUN_NO_IMPLEMENTATION"
-  }
+    "I01": "FOUNDATION_GENERATION_AND_EVALUATION_PROTOCOL_PARITY_PASS",
+    "I02": "PARTIAL_AUTHORED_DEFINITION_AND_SETTLEMENT_FIXTURE_NO_WORLD_EXPEDITION",
+    "I03": "PARTIAL_PROVENANCE_AND_RULES_RESOURCES_NO_WORLD_RULES_MIGRATION"
+  },
+  "foundationImplemented": true,
+  "worldSimulationImplemented": false,
+  "foundationEvidence": "../../verification/world-cardinal-foundation.json"
 }

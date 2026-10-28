@@ -44,10 +44,27 @@ const floorPackageSourceSha256=digest(await readFile(new URL('packages/cardinal-
 const floorDefinitionSourceSha256=digest(await readFile(new URL('packages/cardinal-engine/src/floors/FloorDefinition.ts',root)));
 const canonicalDigestSourceSha256=digest(await readFile(new URL('packages/cardinal-engine/src/floors/CanonicalDigest.ts',root)));
 const authoredResolverSourceSha256=digest(await readFile(new URL('packages/cardinal-engine/src/floors/AuthoredFloorResolver.ts',root)));
+const worldSourceFiles = ['naming/SyllableNameGenerator.ts', 'world/CardinalWorldRules.ts', 'world/CardinalAdventurerGenerator.ts', 'world/CardinalCpuPlanner.ts', 'quests/CardinalPartyQuestGenerator.ts', 'experience/QuestExperienceAnalyzer.ts'];
+const worldSourceSha256 = digest(JSON.stringify(await Promise.all(worldSourceFiles.map(async name => [name, digest(await readFile(new URL(`packages/cardinal-engine/src/${name}`, root)))]))));
+const floorMathSources = { scalerSourceSha256, soulRulesSourceSha256, progressionSourceSha256, trapSourceSha256, economySourceSha256, bossSourceSha256, balanceSourceSha256, authoritySourceSha256, authoritySynthesisSourceSha256, telemetrySourceSha256, telemetrySynthesisSourceSha256, equipmentSourceSha256, swordSkillSourceSha256, skillMasterySourceSha256, campaignBossSourceSha256, campaignQuestSourceSha256, reachableCombatSourceSha256, milestoneSourceSha256, dungeonSourceSha256, encounterSourceSha256 };
+// Reconstruct the pre-world identity from the current math, never from a blanket allowlist.
+// Any unrelated master or protected calculation change invalidates this compatibility identity.
+const preWorldFiles = { ...files };
+for (const name of MASTER_FILES.slice(0, 2)) {
+  const source = JSON.parse(await readFile(new URL(`docs/specs/${name}`, root), 'utf8'));
+  if (name === 'cardinal_procedural_generators_config.json') {
+    delete source.worldSimulationRules; delete source.questExperienceRules;
+  } else {
+    source.mcpServerManifest.tools = source.mcpServerManifest.tools.filter(t => !['cardinal_generate_world_roster', 'cardinal_generate_party_quests', 'cardinal_audit_quest_experience'].includes(t.name));
+    source.mcpServerManifest.resources = source.mcpServerManifest.resources.filter(r => !['cardinal://world/rules', 'cardinal://experience/rules'].includes(r.uri));
+  }
+  preWorldFiles[name] = digest(JSON.stringify(source, null, 2) + '\n');
+}
 const provenance = {
-  source: 'docs/specs/', files,
+  source: 'docs/specs/', files, worldSourceSha256,
+  preWorldMasterDataDigest: digest(JSON.stringify({ files: preWorldFiles, ...floorMathSources })),
   authoredResolverSourceSha256, floorPackageSourceSha256, floorDefinitionSourceSha256, canonicalDigestSourceSha256, scalerSourceSha256, soulRulesSourceSha256, progressionSourceSha256, trapSourceSha256, economySourceSha256, bossSourceSha256, balanceSourceSha256, authoritySourceSha256, authoritySynthesisSourceSha256, telemetrySourceSha256, telemetrySynthesisSourceSha256, equipmentSourceSha256, swordSkillSourceSha256, skillMasterySourceSha256, campaignBossSourceSha256, campaignQuestSourceSha256, reachableCombatSourceSha256, milestoneSourceSha256, dungeonSourceSha256, encounterSourceSha256,
-  masterDataDigest: digest(JSON.stringify({ files, scalerSourceSha256, soulRulesSourceSha256, progressionSourceSha256, trapSourceSha256, economySourceSha256, bossSourceSha256, balanceSourceSha256, authoritySourceSha256, authoritySynthesisSourceSha256, telemetrySourceSha256, telemetrySynthesisSourceSha256, equipmentSourceSha256, swordSkillSourceSha256, skillMasterySourceSha256, campaignBossSourceSha256, campaignQuestSourceSha256, reachableCombatSourceSha256, milestoneSourceSha256, dungeonSourceSha256, encounterSourceSha256 }))
+  masterDataDigest: digest(JSON.stringify({ files, worldSourceSha256, ...floorMathSources }))
 };
 const content = JSON.stringify(provenance, null, 2) + '\n';
 if (check) {

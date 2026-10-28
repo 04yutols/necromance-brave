@@ -1,3 +1,4 @@
+import {PartyQuestManager} from './PartyQuestManager.js';
 import {savedFloorDefinition,savedFloorEcosystem} from '../store/ResolvedFloor.js';
 import {CampaignQuestManager} from './CampaignQuestManager.js';
 import type { CombatSession } from '../combat/CombatSession.js';
@@ -98,7 +99,7 @@ export class FloorProgressionAndReconManager {
   }
   public beginBoss(): void {
     if (!(this.state.milestoneFlags & 256) || this.state.bossRoomState === 2) throw new Error('Boss room is unavailable');
-    if(new CampaignQuestManager(this.save).missingForBoss().length)throw new Error('Complete the floor campaign quests before the boss');
+    if((this.save.profile.partyQuests?new PartyQuestManager(this.save):new CampaignQuestManager(this.save)).missingForBoss().length)throw new Error('Complete the floor campaign quests before the boss');
     this.state.bossRoomState = 1; this.events.emit('ON_BOSS_BATTLE_INIT', { floor: this.state.floorNumber });
   }
   public bossVictory(): void {

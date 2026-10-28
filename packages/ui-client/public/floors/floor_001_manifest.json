@@ -3,7 +3,7 @@
   "floorDefinition": {
     "schemaVersion": "1.0.0",
     "floor": 1,
-    "masterDataDigest": "915c344c297fa08f7e75862cd649d1038f2e3d9ac6ff16024b1c1568da0ec498",
+    "masterDataDigest": "0ddc645db8c71079cdf28924cd2621846c54a90d7cdc3ea8bec1c4d666ecd3f3",
     "authoredSeed": 42,
     "narrative": {
       "floor": 1,
@@ -37,7 +37,7 @@
         "HEAL": "{ally_heal}「薬は各自で補充しておきました。出発前に一度、全員の顔を見ておきたいです」"
       }
     },
-    "definitionId": "0d91fe9c647fff513266b3708f2e29fc13f575e2527de40af6da4020255a7c0c"
+    "definitionId": "fe14bac5d9e56a391bc7324a8923e9c20b0ca8058d12709e7182629fbfc3b6a3"
   },
   "campaignBossRules": {
     "version": "1.0.0",
@@ -4606,7 +4606,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "915c344c297fa08f7e75862cd649d1038f2e3d9ac6ff16024b1c1568da0ec498",
+  "masterDataDigest": "0ddc645db8c71079cdf28924cd2621846c54a90d7cdc3ea8bec1c4d666ecd3f3",
   "floor": 1,
   "masterSeed": 42,
   "ecosystem": {
