@@ -1,3 +1,4 @@
+import {savedFloorEcosystem} from './ResolvedFloor.js';
 import { getFloorContext, CardinalMonsterAndSoulGenerator, CardinalUniqueGenerator, WEAPON_ROTATION_TABLE, TextContextVariables } from '@necromance/cardinal-engine';
 import { GameSave } from './GameSaveStore.js';
 const ores = [
@@ -5,8 +6,8 @@ const ores = [
 ];
 export class CardinalTextContextBuilder {
   public static buildSnapshot(save: GameSave): TextContextVariables {
-    const floor = save.profile.currentActiveFloor, biome = getFloorContext(floor), inv = save.inventory;
-    const boss = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(floor, save.profile.masterSeed).monsters[7];
+    const floor = save.profile.currentActiveFloor, biome = savedFloorEcosystem(save).context, inv = save.inventory;
+    const boss = savedFloorEcosystem(save).monsters[7];
     return { player_name: save.profile.playerName, player_weapon: `${inv.playerEquippedWeapon.name}+${inv.playerEquippedWeapon.plusLevel}`, player_weapon_type: WEAPON_ROTATION_TABLE.find(w => w.code === inv.playerEquippedWeapon.weaponType)!.nameJp,
       ally_dps: inv.allies[0].actor.name, ally_dps_weapon: `${inv.allies[0].equippedWeapon.name}+${inv.allies[0].equippedWeapon.plusLevel}`, ally_tank: inv.allies[1].actor.name, ally_tank_weapon: `${inv.allies[1].equippedWeapon.name}+${inv.allies[1].equippedWeapon.plusLevel}`, ally_heal: inv.allies[2].actor.name,
       floor, tier_theme: biome.theme, boss_name: boss.name, gimmick_name: biome.gimmick.name, sub_dungeon_name: biome.spots.subDungeon, unique_weapon: CardinalUniqueGenerator.getFloorUniqueManifest(floor).displayName, tier_low_ore: ores[biome.tier - 1][0], tier_high_ore: ores[biome.tier - 1][1] };

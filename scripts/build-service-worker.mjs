@@ -1,8 +1,8 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 const base = new URL('../packages/ui-client/dist/', import.meta.url);
-const entries = ['/','/index.html', ... (await readdir(new URL('assets/', base))).map(f => `/assets/${f}`)];
-const hash = createHash('sha256').update(await readFile(new URL('index.html', base))).digest('hex').slice(0, 12);
+const entries = ['/','/index.html', ... (await readdir(new URL('assets/', base))).map(f => `/assets/${f}`), ...(await readdir(new URL('floors/',base))).filter(f=>f.endsWith('.json')).sort().map(f=>`/floors/${f}`)];
+const hash = createHash('sha256').update(await readFile(new URL('index.html', base))).update(await Promise.all(entries.filter(p=>p.startsWith('/floors/')).map(async p=>createHash('sha256').update(await readFile(new URL('.'+p,base))).digest('hex'))).then(parts=>parts.join(''))).digest('hex').slice(0, 12);
 const source = `const CACHE = 'necromance-${hash}';
 const ASSETS = ${JSON.stringify(entries)};
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS))));

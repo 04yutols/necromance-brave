@@ -1,3 +1,4 @@
+import type {FloorEcosystemBundle} from '../ecosystem/CardinalMonsterAndSoulGenerator.js';
 import {config} from '../data/masters.js';
 import {CardinalFloorScaler as Scale} from '../scaling/CardinalFloorScaler.js';
 import {CardinalMonsterAndSoulGenerator as Ecosystem} from '../ecosystem/CardinalMonsterAndSoulGenerator.js';
@@ -11,8 +12,8 @@ export class CardinalFloorQuestGenerator {
  public static readonly version=this.rules.version;
  public static floorKind(floor:number):CampaignFloorKind{Scale.assertFloor(floor);return floor%25===0?'CHAPTER':floor%5===0?'BOUNDARY':'NORMAL';}
  public static durationPlan(){let low=0,high=0;const floors=[];for(let floor=1;floor<=100;floor++){const kind=this.floorKind(floor),minutes=this.rules.floorMinutes[kind];low+=minutes[0];high+=minutes[1];floors.push({floor,kind,minutes});}return{targetHours:this.rules.targetHours,plannedHours:[low/60,high/60],scope:'DESIGN_BUDGET_NOT_MEASURED_PLAY_TIME',floors};}
- public static generate(floor:number,seed:number):FloorQuestDef[]{
-  Scale.assertFloor(floor);const cacheKey=`${floor}/${seed}/${this.version}`,cached=this.cache.get(cacheKey);if(cached)return structuredClone(cached);const e=Ecosystem.generateFloorEcosystem(floor,seed),kind=this.floorKind(floor),r=this.rules.groups[kind],tier=Scale.getTier(floor),[place,device]=scenery[tier-1],col=Scale.getBaseCol(floor),q:FloorQuestDef[]=[];
+ public static generate(floor:number,seed:number,suppliedEcosystem?:FloorEcosystemBundle):FloorQuestDef[]{
+  Scale.assertFloor(floor);const cacheKey=`${floor}/${seed}/${this.version}`,cached=this.cache.get(cacheKey);if(cached&&!suppliedEcosystem)return structuredClone(cached);if(suppliedEcosystem&&suppliedEcosystem.floor!==floor)throw new Error('Campaign ecosystem floor mismatch');const e=suppliedEcosystem??Ecosystem.generateFloorEcosystem(floor,seed),kind=this.floorKind(floor),r=this.rules.groups[kind],tier=Scale.getTier(floor),[place,device]=scenery[tier-1],col=Scale.getBaseCol(floor),q:FloorQuestDef[]=[];
   const counter=(key:string,required:number):FloorQuestObjective=>({kind:'COUNTER',key,required,...(key.startsWith('QUEST_KILL_')?{label:e.monsters.find(m=>m.id===key.slice('QUEST_KILL_'.length))?.name}: {})}),explore=(spot:number,required:number):FloorQuestObjective=>({kind:'EXPLORE',spot,required});
   const add=(chain:string,step:number,title:string,briefing:string,completion:string,objectives:FloorQuestObjective[],requiredForBoss=true)=>{
    const story=this.rules.floorIncidents[floor-1];if(chain==='SUPPLY'&&step===1){title=story.title+'：'+title;briefing=story.incident+'\n'+briefing;}if(chain==='ARCHIVE'&&step===3)completion+='\n'+story.resolution;
@@ -43,7 +44,7 @@ export class CardinalFloorQuestGenerator {
    add('CHAPTER',3,'記録を一つに結ぶ',`四つの生態調査と碑文を照合し、主が守り続けたものを推測する。まだ結論の出ない断片も、欠けたまま記録へ残そう。`,`記録係は、答えの出なかった箇所も消さずに残した。後から歩く誰かが、その続きへ辿り着けるように。`,[counter('monoliths',2),counter('QUEST_NORMAL_WINS',r.patrol)]);
    add('CHAPTER',4,'決戦前夜の誓い',`{boss_name}へ挑む前に、巡回、補給、実戦の手順を最後に確かめる。四人はそれぞれの判断を持ったまま、同じ門の前へ集まる。`,`私は{player_weapon}を確かめた。{ally_dps}、{ally_tank}、{ally_heal}も準備を終える。ここまでの道のりを背負って、四人で扉へ向かう。`,[{kind:'WEAPON',required:r.weaponPlus},counter('QUEST_TACTICS',60+tier*4)]);
   }
-  if(this.cache.size>=512)this.cache.delete(this.cache.keys().next().value!);this.cache.set(cacheKey,structuredClone(q));return q;
+  if(!suppliedEcosystem){if(this.cache.size>=512)this.cache.delete(this.cache.keys().next().value!);this.cache.set(cacheKey,structuredClone(q));}return q;
  }
  public static validate(){const r=this.rules;if(r.floorIncidents.length!==100||new Set(r.floorIncidents.map(s=>s.title)).size!==100||r.floorIncidents.some((s,i)=>s.floor!==i+1||!s.incident||!s.resolution))throw new Error('Invalid floor incidents');if(r.version!=='1.0.0'||r.rewardColMultipliers.length!==20||r.rewardColMultipliers.some(v=>!Number.isSafeInteger(v)||v<0))throw new Error('Invalid campaign quest rules');for(const group of Object.values(r.groups))if(Object.values(group).some(v=>!Number.isSafeInteger(v)||v<1))throw new Error('Invalid campaign requirement');}
 }

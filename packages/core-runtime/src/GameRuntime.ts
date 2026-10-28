@@ -1,3 +1,5 @@
+import {AuthoredFloorResolver} from '@necromance/cardinal-engine';
+import {savedFloorDefinition,savedFloorEcosystem} from './store/ResolvedFloor.js';
 import {CampaignQuestManager} from './dungeon/CampaignQuestManager.js';
 import { SkillMasteryManager } from './combat/SkillMasteryManager.js';
 import { CardinalEncounterRules as Encounters, SyllableNameGenerator } from '@necromance/cardinal-engine';
@@ -31,6 +33,7 @@ export class GameRuntime {
   public message = '';
   constructor(public readonly save: GameSave, private readonly store?: GameSaveStore) {
     if(save.profile.counterSupport!==undefined&&typeof save.profile.counterSupport!=='boolean')throw new Error('Invalid counter support order');
+    AuthoredFloorResolver.validate(save.profile.floorDefinitions);
     this.progression = new FloorProgressionAndReconManager(save, this.events);
     CampaignQuestManager.validate(save);
     this.validateTrapQueue();
@@ -42,7 +45,7 @@ export class GameRuntime {
       if (save.run.combatSnapshot) throw new Error('A chest choice cannot coexist with combat');
       this.validateChest();
     }
-    this.ecosystem = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(save.profile.currentActiveFloor, save.profile.masterSeed);
+    this.ecosystem = savedFloorEcosystem(save);
     this.rng = new SeededPRNG(save.run.randomState ?? SeededPRNG.computeDeterministicSeed(save.profile.masterSeed, save.profile.currentActiveFloor, 0));
     for (const event of ['ON_PARRY_SUCCESS', 'ON_SWITCH_ENTRY', 'ON_SKILL_CAST'] as const) this.events.on(event, payload => {
       if (!this.isAuthorityTrial && !this.save.inventory.player.tier1Skills && (payload.actorId === this.save.inventory.player.id || event === 'ON_SWITCH_ENTRY' && 'outgoingId' in payload && payload.outgoingId === this.save.inventory.player.id)) TelemetryRuntime.trigger(this.save, event, this.save.inventory.player);
@@ -165,6 +168,18 @@ export class GameRuntime {
   public get isAuthorityTrial(){return this.save.profile.authorityTrial?.status==='ACTIVE'&&!!this.combat?.mirrorMode;}
   public get party() { if(this.isAuthorityTrial)return this.combat!.party;return [this.save.inventory.player, ...this.save.inventory.allies.map(a => a.actor)]; }
   public get floor() { return this.save.profile.currentActiveFloor; }
+  public get floorDefinition(){return savedFloorDefinition(this.save);}
+  public get market(){return CardinalTownEconomyGenerator.generateTownMarketAndRecipes(this.floor,this.state.milestoneFlags,this.save.profile.masterSeed,this.ecosystem);}
+  public installFloorPackage(raw:unknown){
+    if(!this.atTown||this.combat)throw new Error('階層パックは街で読み込んでください');
+    const definition=AuthoredFloorResolver.fromPackage(raw),previous=this.save.profile.floorDefinitions?.find(d=>d.floor===definition.floor);
+    if(previous?.definitionId===definition.definitionId)return definition;
+    const state=this.save.floors[definition.floor-1];
+    if(state.milestoneFlags||state.bossRoomState||state.purchasedIntelFlags||state.soldMapMilestonePct||state.uniquePityPoints||state.resolvedNodes.length||Object.keys(state.counters).length||state.questClaims?.length||state.spotExplorePct.slice(1).some(n=>n>0))throw new Error('進行済みの階層は差し替えできません');
+    const next=[...(this.save.profile.floorDefinitions??[]).filter(d=>d.floor!==definition.floor),definition].sort((a,b)=>a.floor-b.floor);AuthoredFloorResolver.validate(next);
+    const ecosystem=definition.floor===this.floor?AuthoredFloorResolver.ecosystem(this.floor,this.save.profile.masterSeed,definition):undefined;
+    this.save.profile.floorDefinitions=next;if(ecosystem)this.ecosystem=ecosystem;return definition;
+  }
   public get quests(){return new CampaignQuestManager(this.save);}
   public enableCampaign(){if(!this.atTown||this.combat)throw new Error('Enable the campaign in town');this.save.profile.campaignRulesetVersion='1.0.0';}
   public claimQuest(id:string){if(!this.atTown||this.combat)throw new Error('Report quests in town');return this.quests.claim(id);}
@@ -207,7 +222,7 @@ export class GameRuntime {
     T1.freeze(this.save.inventory.player,this.save.profile.synthesizedTier1Skills);
     this.party.forEach(a=>SkillMasteryManager.initialize(a));
     this.combat = new CombatSession(this.party, definition, this.state.milestoneFlags, this.rng, this.events, rule, { campaign:!!this.save.profile.campaignRulesetVersion, rank5SoulCount: this.save.inventory.playerSoulInventory.filter(s=>s.rank===5).length });
-    if(rule==='RULE_E_MIRROR_DUEL'){const copy=structuredClone(this.save.inventory.player);copy.id=`RED_MIRROR_${this.save.run.combatSerial}`;copy.name=SyllableNameGenerator.generateCharacterName(new SeededPRNG(SeededPRNG.computeDeterministicSeed(this.save.profile.masterSeed,this.floor,this.save.run.combatSerial!)),'DPS',this.party.map(a=>a.name));this.combat.enableMirror(copy);this.combat.enemy.definition.encounterKind='RED_MIRROR';}
+    if(rule==='RULE_E_MIRROR_DUEL'){const red=this.save.run.pendingNode?.type==='NODE_07_RED_AMBUSH';const copy=structuredClone(this.save.inventory.player);copy.id=red?`RED_MIRROR_${this.save.run.combatSerial}`:definition.id;copy.name=SyllableNameGenerator.generateCharacterName(new SeededPRNG(SeededPRNG.computeDeterministicSeed(this.save.profile.masterSeed,this.floor,this.save.run.combatSerial!)),'DPS',this.party.map(a=>a.name));this.combat.enableMirror(copy);if(red)this.combat.enemy.definition.encounterKind='RED_MIRROR';else delete this.combat.enemy.definition.encounterKind;}
     this.combat.formation.stance=this.save.profile.currentTacticsStance;
     this.combat.formation.setCounterSupport(this.save.profile.counterSupport??false);
     const pending = this.save.run.pendingTrapEffects;
@@ -223,7 +238,7 @@ export class GameRuntime {
     const node = card.node, run = this.save.run;
     const visits=this.state.counters[`VISIT_${node.id}`]??0;if(!Number.isSafeInteger(visits+1))throw new Error('Route visit counter overflow');this.state.counters[`VISIT_${node.id}`]=visits+1;
     run.pendingNode = node;
-    if (node.terminal && run.activeSpotId === SPOTS[3]) { this.encounter(this.ecosystem.monsters[6], 'RULE_B_PART_BREAK'); return; }
+    if (node.terminal && run.activeSpotId === SPOTS[3]) { this.encounter(this.ecosystem.monsters[6], this.floorDefinition?.intent?.subDungeonCombatRule??'RULE_B_PART_BREAK'); return; }
     if (node.terminal && run.activeSpotId === SPOTS[2]) { this.encounter(this.ecosystem.monsters[4]); return; }
     if (node.type === 'NODE_05_SAFE_CAMP') {
       run.pendingCamp = { rulesetVersion: Economy.version, floor: this.floor, nodeId: node.id, spotId: run.activeSpotId, depth: run.currentDepth };
@@ -343,7 +358,7 @@ export class GameRuntime {
     }
   }
   private addRandomWeapon(rare = false, recipient = 0,affix?:string) {
-    const stock = CardinalTownEconomyGenerator.generateTownMarketAndRecipes(this.floor, rare ? 1 : this.state.milestoneFlags, this.rng.getState()).stock;
+    const stock = CardinalTownEconomyGenerator.generateTownMarketAndRecipes(this.floor, rare ? 1 : this.state.milestoneFlags, this.rng.getState(),this.ecosystem).stock;
     const w = structuredClone(rare ? stock[stock.length - 1] : this.rng.pick(stock)); w.id += `_${this.rng.nextInt(0, 0xffffffff)}`;
     if(affix)w.affixes=[...new Set([...w.affixes,affix])];
     if (recipient === 0) this.save.run.unappraisedLoot.push(w);
@@ -369,7 +384,7 @@ export class GameRuntime {
     const fromTier = this.save.inventory.oreTier, toTier = CardinalFloorScaler.getTier(floor);
     if (toTier > fromTier) for (const wallet of [this.save.inventory.playerWallet, ...this.save.inventory.allies.map(a => a.wallet)]) Forge.convertTier(wallet, fromTier, toTier);
     this.save.inventory.oreTier = Math.max(fromTier, toTier);
-    this.save.profile.currentActiveFloor = floor; this.ecosystem = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(floor, this.save.profile.masterSeed);
+    this.save.profile.currentActiveFloor = floor; this.ecosystem = savedFloorEcosystem(this.save,floor);
     this.events.emit('ON_FLOOR_UNLOCKED', { floor });
   }
   public sellWeapon(id:string){
@@ -380,7 +395,7 @@ export class GameRuntime {
   }
   public purchase(weapon: WeaponItem) {
     if (!this.atTown || this.combat) throw new Error('Shop unavailable');
-    const quote = CardinalTownEconomyGenerator.generateTownMarketAndRecipes(this.floor, this.state.milestoneFlags, this.save.profile.masterSeed).stock.find(w => w.id === weapon.id);
+    const quote = CardinalTownEconomyGenerator.generateTownMarketAndRecipes(this.floor, this.state.milestoneFlags, this.save.profile.masterSeed,this.ecosystem).stock.find(w => w.id === weapon.id);
     if (!quote || JSON.stringify(quote) !== JSON.stringify(weapon)) throw new Error('Invalid shop quote');
     const item = structuredClone(quote);
     if (!Assets.afford(this.save.inventory.playerWallet, { col: quote.price })) throw new Error('Insufficient Col');

@@ -37,7 +37,7 @@ test('trap resources and baked chest context include the canonical mimic and cur
   const context = readCardinalResource('cardinal://floor/100/context-snapshot') as { trap: { dc: number } };
   assert.equal(context.trap.dc, 2010);
   const baked = CardinalMcpToolkit.bakeFloorPackage(1, TIER1_STORIES[0], 42);
-  assert.equal(baked.trapRulesetVersion, '1.0.0'); assert.equal(baked.schemaVersion, '2.15.0'); assert.equal(baked.economyRulesetVersion, '1.0.0'); assert.equal(baked.facilities.meals.MID.cost.meat, 2);
+  assert.equal(baked.trapRulesetVersion, '1.0.0'); assert.equal(baked.schemaVersion, '2.16.0'); assert.equal(baked.economyRulesetVersion, '1.0.0'); assert.equal(baked.facilities.meals.MID.cost.meat, 2);
   assert.deepEqual(baked.trap.mimic, CardinalTrapRules.generateMimic(1, 42));
   assert.equal(baked.trap.context.effect, 'POISON');
 });

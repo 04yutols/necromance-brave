@@ -1,3 +1,4 @@
+import {savedFloorDefinition,savedFloorEcosystem} from '../store/ResolvedFloor.js';
 import {CampaignQuestManager} from './CampaignQuestManager.js';
 import type { CombatSession } from '../combat/CombatSession.js';
 import { AssetTransaction } from '../town/AssetTransaction.js';
@@ -19,7 +20,7 @@ export class FloorProgressionAndReconManager {
     this.save.run.activeSpotId = spot; this.save.run.currentDepth = depth;
   }
   private questCache?:{key:string;quests:ReturnType<typeof CardinalQuestAndTrialGenerator.generateFloorMilestones>};
-  public milestones(){const key=`${this.state.floorNumber}/${this.save.profile.masterSeed}`;if(this.questCache?.key!==key)this.questCache={key,quests:CardinalQuestAndTrialGenerator.generateFloorMilestones(this.state.floorNumber,CardinalMonsterAndSoulGenerator.generateFloorEcosystem(this.state.floorNumber,this.save.profile.masterSeed))};return this.questCache.quests;}
+  public milestones(){const key=`${this.state.floorNumber}/${this.save.profile.masterSeed}/${savedFloorDefinition(this.save)?.definitionId??"DEFAULT"}`;if(this.questCache?.key!==key)this.questCache={key,quests:CardinalQuestAndTrialGenerator.generateFloorMilestones(this.state.floorNumber,savedFloorEcosystem(this.save))};return this.questCache.quests;}
   public conditionSatisfied(index:number,counters=this.state.counters):boolean{
     if(!Number.isInteger(index)||index<0||index>9)throw new RangeError('Invalid milestone');
     const q=this.milestones()[index],c=q.condition;
@@ -56,9 +57,10 @@ export class FloorProgressionAndReconManager {
     const add=(key:string,n=1)=>{if(!Number.isSafeInteger(n)||n<0)throw new Error('Invalid milestone count');counters[key]=(counters[key]??0)+n;};
     if(!enemy.encounterKind&&combat.rules?.state.rule!=='RULE_E_MIRROR_DUEL'&&combat.rules?.state.rule!=='RULE_A_SEAL_CORE'){
       if(spot===SPOTS[2]&&node?.terminal&&node.depth>=quests[0].condition.required)counters.outpostDefenseDepth=Math.max(counters.outpostDefenseDepth??0,node.depth);
-      if(spot===SPOTS[3]&&node?.terminal&&node.depth>=(quests[1].condition.depthRequired??10)&&enemy.id===quests[1].condition.targetId)add(`KILL_${enemy.id}`);
+
       if(spot===SPOTS[1]&&enemy.id===quests[3].condition.targetId||spot===SPOTS[5]&&enemy.id===quests[4].condition.targetId)add(`KILL_${enemy.id}`);
     }
+    if(!enemy.encounterKind&&spot===SPOTS[3]&&node?.terminal&&node.depth>=(quests[1].condition.depthRequired??10)&&enemy.id===quests[1].condition.targetId)add(`KILL_${enemy.id}`);
     if(enemy.rank==='NORMAL'&&!enemy.encounterKind)add('QUEST_NORMAL_WINS');
     if(!enemy.encounterKind&&(enemy.id!==quests[3].condition.targetId||spot===SPOTS[1])&&(enemy.id!==quests[4].condition.targetId||spot===SPOTS[5]))add(`QUEST_KILL_${enemy.id}`);
     add('QUEST_TACTICS',(combat.telemetry.counts.PARRY_MASTER??0)+(combat.telemetry.counts.SWITCH_CHAIN??0)+combat.playerWeakBreaks);

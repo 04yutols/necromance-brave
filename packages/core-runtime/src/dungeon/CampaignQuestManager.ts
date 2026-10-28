@@ -1,3 +1,5 @@
+import {AuthoredFloorResolver} from '@necromance/cardinal-engine';
+import {savedFloorDefinition,savedFloorEcosystem} from '../store/ResolvedFloor.js';
 import {CardinalFloorQuestGenerator as Quests,FloorQuestDef,FloorQuestObjective,bindText} from '@necromance/cardinal-engine';
 import type {GameSave} from '../store/GameSaveStore.js';
 import {CardinalTextContextBuilder} from '../store/CardinalTextContextBuilder.js';
@@ -5,9 +7,10 @@ import {AssetTransaction} from '../town/AssetTransaction.js';
 export class CampaignQuestManager {
  constructor(private readonly save:GameSave){}
  public get enabled(){return this.save.profile.campaignRulesetVersion===Quests.version;}
- public definitions(){return Quests.generate(this.save.profile.currentActiveFloor,this.save.profile.masterSeed);}
+ public definitions(){return Quests.generate(this.save.profile.currentActiveFloor,this.save.profile.masterSeed,savedFloorDefinition(this.save)?savedFloorEcosystem(this.save):undefined);}
  private get state(){return this.save.floors[this.save.profile.currentActiveFloor-1];}
  public static validate(save:Pick<GameSave,'profile'|'floors'>){
+  AuthoredFloorResolver.validate(save.profile.floorDefinitions);
   const v=save.profile.campaignRulesetVersion;if(v!==undefined&&v!==Quests.version)throw new Error('Unsupported campaign quest version');
   for(const floor of save.floors){const ids=floor.questClaims;if(ids===undefined)continue;if(!Array.isArray(ids)||ids.length>20||new Set(ids).size!==ids.length||ids.some(id=>typeof id!=='string'))throw new Error('Invalid campaign quest claims');const allowed=new Set(Quests.generate(floor.floorNumber,save.profile.masterSeed).map(q=>q.id));if(ids.some(id=>!allowed.has(id)))throw new Error('Unknown campaign quest claim');}
  }

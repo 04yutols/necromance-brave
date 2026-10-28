@@ -1,5 +1,44 @@
 {
-  "schemaVersion": "2.15.0",
+  "schemaVersion": "2.16.0",
+  "floorDefinition": {
+    "schemaVersion": "1.0.0",
+    "floor": 6,
+    "masterDataDigest": "915c344c297fa08f7e75862cd649d1038f2e3d9ac6ff16024b1c1568da0ec498",
+    "authoredSeed": 42,
+    "narrative": {
+      "floor": 6,
+      "anchors": {
+        "ANC_01_ARRIVAL": "石橋の先に青い放電が走り、街の屋根から垂らされた鎖が乾いた音を立てる。 {player_name}は{player_weapon}を確かめる。{ally_dps}、{ally_tank}、{ally_heal}もそれぞれの荷を背負い直した。ここが第{floor}層、{tier_theme}だ。",
+        "ANC_02_OUTPOST_CRISIS": "避雷塔が沈黙してから、伝令は橋を渡れずにいる。薬も包帯も対岸に残った。 {ally_tank}「ここは俺が支える。{player_name}、{sub_dungeon_name}へ進む道を一緒に探そう」",
+        "ANC_03_GIMMICK_SEAL": "絶縁核が定位置へ収まり、空間を切り裂いていた雷が塔の先端へ吸い込まれる。 {ally_heal}「{gimmick_name}の気配が消えました。準備を整えてから、{boss_name}へ向かいましょう」",
+        "ANC_04_BOSS_ENCOUNTER": "{boss_name}が大扉の奥で待ち受ける。{ally_dps}「予兆は私も見る。大技のあとはスイッチで繋ごう」",
+        "ANC_05_AFTERMATH_LORE": "伝令は最初に薬箱を運んだ。橋の両端で待つ者たちが、足音の数を確かめ合う。 {player_name}は{ally_tank}と拳を合わせ、{ally_dps}の呼吸が戻るのを待った。{ally_heal}も座り込み、次に進む時刻をみんなで決める。"
+      },
+      "bossEncounter": {
+        "sealed": "{gimmick_name}はもう流れ込まない。{boss_name}が失われた力の源へ目を向けた隙に、{player_name}たちは陣形を取る。",
+        "unsealed": "{gimmick_name}が視界を奪う。{ally_tank}「まだ源が動いている。退く判断も任せるが、戦うなら一人で受けるな」",
+        "phase2": "石像の輪郭が砕け、鎚の周囲を稲妻の輪が回り始める。 {ally_dps}「来るよ、{player_name}！ 受け流すなら今、繋ぐなら私たちが合わせる！」"
+      },
+      "rumors": [
+        "第{floor}層の街から届いた報告だ。避雷塔が沈黙してから、伝令は橋を渡れずにいる。薬も包帯も対岸に残った。 {sub_dungeon_name}を調べれば、{gimmick_name}を止める手掛かりがある。",
+        "{tier_low_ore}は普段の探索で集めよう。{tier_high_ore}が必要になったら、中ボスか封印密室を狙うといい。",
+        "{player_weapon_type}を鍛えるのもいいが、{ally_dps_weapon}や{ally_tank_weapon}を使う仲間の判断も聞いてみよう。{unique_weapon}を探すなら、前線の確保と依頼を忘れずに。"
+      ],
+      "gazette": {
+        "headline": "黒鉄新聞 第6層攻略号外：双牙の暗殺王・シャドウファング討伐",
+        "body": "伝令は最初に薬箱を運んだ。橋の両端で待つ者たちが、足音の数を確かめ合う。 {player_name}、{ally_dps}、{ally_tank}、{ally_heal}の共同報告として、迷宮の変化と補給路の安全が記録された。"
+      },
+      "monoliths": [
+        "石碑の星図には、地下で観測できないはずの方角が記されている。"
+      ],
+      "allyDialogue": {
+        "DPS": "{ally_dps}「{ally_dps_weapon}は自分で仕上げてきた。次の連携も相談しよう」",
+        "TANK": "{ally_tank}「{ally_tank_weapon}の具合はいい。{gimmick_name}を封じる順番を考えよう」",
+        "HEAL": "{ally_heal}「薬は各自で補充しておきました。出発前に一度、全員の顔を見ておきたいです」"
+      }
+    },
+    "definitionId": "f0d819f9a3e0076d1139b118dcb696b5f8a4bb15da9526f250c012349c4d4a5d"
+  },
   "campaignBossRules": {
     "version": "1.0.0",
     "kind": "NORMAL",
@@ -4567,7 +4606,7 @@
   "progressionRulesetVersion": "1.0.0",
   "scalingRulesetVersion": "2.2.0",
   "soulRulesetVersion": "1.0.0",
-  "masterDataDigest": "c610fa9844115c2dc9a66e0503920da200a36a5d32f250c9de6b0d9493968600",
+  "masterDataDigest": "915c344c297fa08f7e75862cd649d1038f2e3d9ac6ff16024b1c1568da0ec498",
   "floor": 6,
   "masterSeed": 42,
   "ecosystem": {

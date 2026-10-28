@@ -292,3 +292,5 @@ description: エネミーの行動木（Behavior Tree）、状態異常シナジ
   7. Call Tool: `cardinal_bake_floor_package(11)`
      --> `floor_011_manifest.json` を出力して完了！
 ```
+
+階層パッケージ2.16.0と作者定義1.0.0の共通入力、個人seed、受入検証、旧保存と差し替え規約は [INT-02追補](int02_authored_floor_package_spec.md) を正本とする。作者定義なしの旧保存は既定生成を維持する。
