@@ -149,3 +149,7 @@
    * 大扉発見・階層主討伐・ユニーク武具獲得・100層制覇のイベントトリガーを受け取り、生成名が組み込まれた新聞記事オブジェクトを返す。
 4. **`MockCardinalTextProvider.generateWeaponLore(item: WeaponItem, ctx: TextContextVariables, prng: SeededPRNG) -> string`**
    * 武具の獲得階層・Affix一覧と $P_{\text{spire}}(F)$ の伏線判定を合成し、武具固有のフレーバーテキストを返す。
+
+## INT-03 物語配信・保存追補（2026-10-28）
+
+物語の発火時点、対象アイテムの変数置換、新聞の獲得確定、一度限りの記録、旧保存・独立乱数・表示エラー隔離は [INT-03追補](int03_narrative_delivery_spec.md) を正本とする。MCP検閲は `narrativeBundle` と同等の入口として `textPayload` にも対応する。

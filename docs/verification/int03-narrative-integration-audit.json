@@ -1,0 +1,442 @@
+{
+  "date": "2026-10-28",
+  "passed": true,
+  "masterDataDigest": "915c344c297fa08f7e75862cd649d1038f2e3d9ac6ff16024b1c1568da0ec498",
+  "sourceSha256": {
+    "packages/cardinal-engine/src/text/HybridCardinalTextProvider.ts": "0f254f605ad918c4c31db71fc943888f7750f27e46fc04b26ee64d1dfeb5430e",
+    "packages/core-runtime/src/narrative/NarrativeRuntime.ts": "0fdbc870929ad0efd093ea717aece88465457e45ea778e0aad33cf0d0fc0ffaa",
+    "packages/core-runtime/src/GameRuntime.ts": "a72ccba4ff8c681fb5826363d64668a12f2c18535bdcaecfc099837bcced078f",
+    "packages/core-runtime/src/store/GameSaveStore.ts": "d518c0c3638caddc6c951eb6d091be1f11c986de1cff31cb969e75e25a90d236",
+    "packages/core-runtime/src/cloud/CloudCheckpoint.ts": "13033558b54bd2250f9e57a3b67b0e7de5cc69906b85ac6e5d22711b73cf8e4b",
+    "packages/cardinal-mcp/src/toolDefinitions.ts": "e24040388cf7d74d739ee935274e069ee3ce0f52488397aeeadaa248474cc414",
+    "packages/ui-client/src/main.ts": "5c9cf309cab91a7e2872fbcdc5bbd9a574fa0f59404a29cbd22e0b41abdd54ad"
+  },
+  "scope": "Text generation/validation fixtures and optional legacy save round trips; not a natural-growth time study",
+  "checkedTexts": 1100,
+  "gameRngUnchanged": true,
+  "phases": [
+    {
+      "floor": 1,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 2,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 3,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 4,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 5,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 6,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 7,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 8,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 9,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 10,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 11,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 12,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 13,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 14,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 15,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 16,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 17,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 18,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 19,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 20,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 21,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 22,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 23,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 24,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 25,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 26,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 27,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 28,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 29,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 30,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 31,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 32,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 33,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 34,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 35,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 36,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 37,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 38,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 39,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 40,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 41,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 42,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 43,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 44,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 45,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 46,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 47,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 48,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 49,
+      "forcedLoreDialogue": false
+    },
+    {
+      "floor": 50,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 51,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 52,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 53,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 54,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 55,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 56,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 57,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 58,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 59,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 60,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 61,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 62,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 63,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 64,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 65,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 66,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 67,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 68,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 69,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 70,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 71,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 72,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 73,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 74,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 75,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 76,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 77,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 78,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 79,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 80,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 81,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 82,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 83,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 84,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 85,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 86,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 87,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 88,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 89,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 90,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 91,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 92,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 93,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 94,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 95,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 96,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 97,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 98,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 99,
+      "forcedLoreDialogue": true
+    },
+    {
+      "floor": 100,
+      "forcedLoreDialogue": true
+    }
+  ],
+  "largeSaves": [
+    {
+      "account": 123,
+      "sourceSha256": "aa6e3d5006bece5e87dc67c4305557c332e259bc3f5ca72674e50772b9b81441",
+      "bytes": 2095077,
+      "exactRoundTrip": true,
+      "narrativeStateManufactured": false
+    },
+    {
+      "account": 404,
+      "sourceSha256": "562a0add4aead8301d34355f65047b64d0f72a98eebeb8fe6337b30d3445a8e4",
+      "bytes": 2214789,
+      "exactRoundTrip": true,
+      "narrativeStateManufactured": false
+    },
+    {
+      "account": 2026,
+      "sourceSha256": "ec05bd0bddb7f7f4d03ae5cee6839b7d25a6a4be89a2e4be05224f6747456651",
+      "bytes": 2231086,
+      "exactRoundTrip": true,
+      "narrativeStateManufactured": false
+    }
+  ]
+}

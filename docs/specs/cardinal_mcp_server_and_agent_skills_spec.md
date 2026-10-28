@@ -294,3 +294,7 @@ description: エネミーの行動木（Behavior Tree）、状態異常シナジ
 ```
 
 階層パッケージ2.16.0と作者定義1.0.0の共通入力、個人seed、受入検証、旧保存と差し替え規約は [INT-02追補](int02_authored_floor_package_spec.md) を正本とする。作者定義なしの旧保存は既定生成を維持する。
+
+## INT-03 物語配信・保存追補（2026-10-28）
+
+物語の発火時点、対象アイテムの変数置換、新聞の獲得確定、一度限りの記録、旧保存・独立乱数・表示エラー隔離は [INT-03追補](int03_narrative_delivery_spec.md) を正本とする。MCP検閲は `narrativeBundle` と同等の入口として `textPayload` にも対応する。

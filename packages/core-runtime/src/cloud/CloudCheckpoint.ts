@@ -1,3 +1,4 @@
+import {NarrativeRuntime} from '../narrative/NarrativeRuntime.js';
 import {CampaignQuestManager} from '../dungeon/CampaignQuestManager.js';
 import { SkillMasteryManager } from '../combat/SkillMasteryManager.js';
 import {config, CardinalFloorScaler, MASTER_PROVENANCE, CardinalSoulRules, CardinalEquipmentRules, WEAPON_ROTATION_TABLE, SPOTS, SyllableNameGenerator, type WeaponItem, type ShieldItem, type SoulItem } from '@necromance/cardinal-engine';
@@ -67,6 +68,7 @@ function normalize(checkpoint: CloudCheckpoint): GameSave {
   if(typeof checkpoint.masterDataDigest!=='string'||! /^[0-9a-f]{64}$/.test(checkpoint.masterDataDigest))throw new Error('Invalid cloud master digest');
   const c=structuredClone(checkpoint), p=c.profile, inv=c.inventory;
   integer(p.accountId);integer(p.masterSeed,0,0xffffffff);integer(p.playerLevel,1,1000);integer(p.unallocatedStatPoints);integer(p.highestFloorReached,1,100);integer(p.currentActiveFloor,1,p.highestFloorReached);
+  NarrativeRuntime.validate(p.narrative);
   if(p.counterSupport!==undefined&&typeof p.counterSupport!=='boolean')throw new Error('Invalid counter support order');
   if(typeof p.playerName!=='string'||!SyllableNameGenerator.isNameAllowed(p.playerName)||!STANCES.includes(p.currentTacticsStance))throw new Error('Invalid cloud profile');
   if(p.authorityTrial)throw new Error('Trial checkpoints are local only');

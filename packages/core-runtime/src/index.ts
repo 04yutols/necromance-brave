@@ -43,3 +43,5 @@ export * from './cloud/CloudSyncController.js';
 export * from './combat/SkillMasteryManager.js';
 
 export * from './dungeon/CampaignQuestManager.js';
+
+export * from './narrative/NarrativeRuntime.js';

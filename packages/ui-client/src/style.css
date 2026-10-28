@@ -12,3 +12,5 @@
 
 #app-viewport{grid-template-columns:minmax(0,1fr)}
 #zone-header,#zone-stage,#zone-console{min-width:0}
+
+.story-text{white-space:pre-line}

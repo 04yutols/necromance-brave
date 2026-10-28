@@ -22,6 +22,9 @@ let cloudStatus:CloudStatus={connected:false,pending:false,hasBackup:false};
 let game: GameRuntime | undefined, draft: GameSave | undefined, screen = 'registration', townTab = 'hub', message = '', toastTimer: ReturnType<typeof setTimeout> | undefined, busy = false;
 let floorCatalog:AuthoredFloorDefinition[]=[];
 let catalogError='';
+let storyPage=0,lorePage=0;
+let selectedLoreId:string|undefined;
+let disconnectNarrative=()=>{};
 let questLastReportId:string|undefined;
 let labWeaponId:string|undefined,trialSubId:string|undefined,smithWeaponId:string|undefined;
 let targetCombat:GameRuntime['combat'];
@@ -108,6 +111,7 @@ function townScreen() {
     const cost = w.plusLevel < w.maxPlusLevel ? Forge.getUpgradeRequirement(w.floor, w.plusLevel) : undefined;
     body = `<label>鍛冶対象<select id="smith-weapon">${g.ownedPlayerWeapons().map(i=>`<option value="${esc(i.id)}" ${i.id===w.id?'selected':''}>${esc(i.name)} / ${i===save.inventory.playerOffHand?'副武器':i===save.inventory.playerEquippedWeapon?'主武器':'収納'}</option>`).join('')}</select></label><div class="panel"><div class="weapon-row">${Art.weapon(w.weaponType, w.floor, 45)}<div><h3>${esc(w.name)} +${w.plusLevel}</h3><p>ATK ${w.atk} / 強化上限 +${w.maxPlusLevel}</p></div></div>${cost ? `<p>${esc(cost.oreType)} ×${cost.oreCount} / ${cost.col} Col<br>成功率 ${Math.round(cost.probability * 100)}%</p>${button('武器を強化する', 'upgrade', '', wallet.col < cost.col || wallet[cost.oreType] < cost.oreCount, 'full primary')}` : '<p>この武器は強化上限です。</p>'}</div><div class="two-col">${button('低級5 → 中級1', 'refine', 'midOre', wallet.lowOre < 5)}${button('中級5 → 上級1', 'refine', 'highOre', wallet.midOre < 5)}</div><div class="divider"></div><h3 class="dim">所持武器</h3>${save.inventory.playerWeaponArsenal.map(item => `<div class="panel weapon-row">${Art.weapon(item.weaponType, item.floor, 42)}<div><span class="dim">${esc(item.name)} +${item.plusLevel}<br>ATK ${item.atk} / ${item.rarity}</span></div>${button('装備', 'equip', item.id)}</div>`).join('')}`;
   }
+  if(townTab==='forge')body+=button('武具の記録を読む','item-lore',w.id);
   if(townTab==='forge'&&save.profile.authority)body+=`<div class="panel"><h3>副装備</h3><p>${esc(save.inventory.playerOffHand?.name??'空手')}</p>${[...save.inventory.playerWeaponArsenal,...(save.inventory.playerShieldArsenal??[])].filter(i=>i.weaponType===save.profile.authority?.subEquipment).map(i=>button(`${i.name}を副装備`,'equip-offhand',i.id)).join('')}${save.profile.authority?.topology==='TOPOLOGY_IAI'?button('副装備なし','equip-offhand','EMPTY'):''}</div>`;
   if(townTab==='quests')body=questBoard();
   if(townTab==='skills')body=skillBook();
@@ -123,6 +127,8 @@ function townScreen() {
     return `<div class="panel"><h3>${esc(item.name)}</h3><p>${quote.col} Col / ${item.id === 'RECON' ? '索敵率 +35%、祠の道標を含む' : item.id === 'SUB_ROUTE' ? 'サブダンジョンを開放' : '祠を開放'}</p>${button(owned ? '購入済' : '情報を購入', 'buy-intel', item.id, owned || wallet.col < quote.col)}</div>`;
   }).join('')}<h3>救援回収</h3>${(save.inventory.recoveryParcels ?? []).map(p => `<div class="panel"><h3>第${p.floor}層の未鑑定品 ${p.items.length}点</h3><p>${Economy.recovery(p.floor, p.items.length)} Col / 一括回収・期限なし</p>${button('回収を依頼', 'recover', p.id, wallet.col < Economy.recovery(p.floor, p.items.length))}</div>`).join('') || '<p>未回収の武具はありません。</p>'}`;
   if(townTab==='broker')body+=authorityPanel();
+  if(townTab==='hub')body+='<div class="panel"><h3>四人の会話と武具</h3>'+button('主武器の記録を読む','item-lore',save.inventory.playerEquippedWeapon.id)+save.inventory.allies.map(a=>button(a.actor.name+'と話す','talk',a.actor.role)+button(a.actor.name+'の武具を読む','item-lore',a.equippedWeapon.id)).join('')+'</div>';
+  if(selectedLoreId&&Object.hasOwn(g.narrative.lores,selectedLoreId)){const lore=g.narrative.lores[selectedLoreId];body+='<section class="panel" aria-label="武具の記録"><h3>'+esc(lore.name)+'</h3><p>'+esc(lore.text)+'</p>'+button('記録を閉じる','close-lore')+'</section>';}
   return `${hero('TOWN / THE BLACK IRON QUARTER', save.inventory.playerEquippedWeapon.weaponType)}<div class="content"><div class="eyebrow">A MOMENT OF RESPITE</div><h1 class="title">${esc(g.ecosystem.context.spots.town)}</h1><p class="resource">低級鉱石 ${wallet.lowOre} / 中級 ${wallet.midOre} / 上級 ${wallet.highOre}<br>魂の粉塵 ${wallet.soulDust} / 携帯回復薬 ${save.inventory.player.potions.hp}</p><div class="tabs">${tabs.map(([id, label]) => button(label, 'town-tab', id, false, townTab === id ? 'active' : '')).join('')}</div>${g.atTown&&save.profile.highestFloorReached>1?`<div class="panel"><label>到達済み階層<select id="return-floor">${Array.from({length:save.profile.highestFloorReached},(_,i)=>`<option value="${i+1}" ${g.floor===i+1?'selected':''}>第${i+1}層${save.floors[i].bossRoomState===2?' / 守護者討伐済':''}</option>`).join('')}</select></label>${button('この階層の街へ','move-floor')}</div>`:''}${g.atTown&&save.floors[99].bossRoomState===2?'<div class="panel"><h2>第100層攻略記録</h2><p>現バージョンの攻略はここで完結です。到達済み階層で探索・育成・残る依頼を続けられます。階層主の再討伐はできません。天空の巨塔は次版の範囲です。</p></div>':''}${g.atTown ? body : `<p class="prose">街の施設は帰還後に利用できます。</p>${button('街へ帰還', 'return', '', !!g.combat || save.run.isAntiCrystalLocked)}`}</div>`;
 }
 function questBoard(){
@@ -149,10 +155,10 @@ function soulLab() {
   const g = game!, inv = g.save.inventory, w = labWeapon();
   return `<div class="content"><div class="eyebrow">SOUL LABORATORY</div><h1 class="title">魂を、刃に宿す。</h1><p class="subtitle">主武器の第一ソケットが解放技と属性を授ける。<br>副武器は補正と固有効果を加える。抽出は無料。階層主の魂は分解できない。</p><label>対象武器 <select id="lab-weapon">${g.ownedPlayerWeapons().map(i=>`<option value="${esc(i.id)}" ${i.id===w.id?'selected':''}>${esc(i.name)} / ${i===inv.playerOffHand?'副武器':i===inv.playerEquippedWeapon?'主武器':'収納'}</option>`).join('')}</select></label><div class="panel"><h3>${esc(w.name)}</h3><div class="stack">${w.sockets.map((id, i) => `<div class="row"><span class="dim">Slot ${i + 1} / ${esc(inv.playerSoulInventory.find(s => s.id === id)?.name ?? '空き')}</span>${button('抽出', 'extract', String(i), !id || !g.atTown)}</div>`).join('')}</div>${button('ソケットを拡張', 'expand', '', w.sockets.length >= 3 || !['RARE', 'EPIC'].includes(w.rarity) || !g.atTown, 'full subtle')}</div><p class="resource">所持粉塵 ${inv.playerWallet.soulDust} / ソウル ${inv.playerSoulInventory.length}</p>${inv.playerSoulInventory.map(s => `<div class="panel"><div class="row"><h3>${esc(s.name)}</h3><span class="tag">RANK ${s.rank}</span></div><p>${esc(s.grade)} / ${s.element}<br>${esc(CardinalSoulRules.describe(s))}<br>解放倍率 ${CardinalSoulRules.resolve(s).burst.damageMult.toFixed(2)} / SP 40<br>${s.rank < 5 ? `${Economy.soulUpgrade(s).col} Col / ${s.grade === 'BOSS_UNIQUE_SOUL' ? `${Economy.soulUpgrade(s).soulDust} 粉塵` : '同種・同ランクの未装着魂1個'}` : 'ランク上限'}</p><div class="two-col">${button('憑依', 'socket', s.id, !w.sockets.includes(null) || w.sockets.includes(s.id) || !g.atTown)}${button(s.grade === 'BOSS_UNIQUE_SOUL' ? '限界突破' : '同種魂を融合', 'limit', s.id, s.rank >= 5 || !g.atTown)}${button('粉塵へ分解', 'salvage', s.id, s.grade === 'BOSS_UNIQUE_SOUL' || w.sockets.includes(s.id) || !g.atTown)}</div></div>`).join('') || '<div class="empty">魔獣を倒し、ソウル結晶を集めよう。</div>'}</div>`;
 }
-function journal() { const g = game!; return `<div class="content"><div class="eyebrow">ADVENTURER JOURNAL</div><h1 class="title">四人の足跡</h1><div class="panel"><h3>旅の記録</h3><p>最高到達 第${g.save.profile.highestFloorReached}層<br>ユニーク天井 ${g.state.uniquePityPoints} / 20,000<br>熟練度 ${g.save.inventory.player.proficiency.toFixed(2)}</p></div><div class="panel"><h3>戦技の積み重ね</h3>${TelemetryRules.rules.triggers.map(t => {
- const value = g.save.profile.combatTelemetry[t.id] ?? 0, next = [1,2,3].map(rank=>({rank,count:TelemetryRules.threshold(t.id,rank)})).find(r=>value<r.count);
- return `<div class="row"><span class="dim">${esc(t.label)}</span><span class="dim">${value} / ${next?.count ?? '全ランク達成'}</span></div>`;
-}).join('')}<p class="dim">極限戦技勝利 ${g.save.profile.flawlessLateWins ?? 0} / 30</p>${g.save.profile.authority ? `<p>${esc(g.save.profile.authority.displayName)}</p>` : ''}</div>${g.save.inventory.allies.map(a => `<div class="panel"><h3>${esc(a.actor.name)} / ${a.actor.role}</h3><p>${esc(a.equippedWeapon.name)} +${a.equippedWeapon.plusLevel}<br>個人資産 ${a.wallet.col} Col / 鉱石 ${a.wallet.lowOre}・${a.wallet.midOre}・${a.wallet.highOre}</p></div>`).join('')}<div class="divider"></div>${g.save.journal.slice(-30).reverse().map(line => `<p class="prose">${esc(line)}</p>`).join('') || '<p class="prose">これからの冒険を、ここへ記していく。</p>'}</div>`; }
+function journal() {
+ const g=game!,entries=g.narrative.entries;storyPage=Math.min(storyPage,Math.max(0,Math.ceil(entries.length/20)-1));const lores=Object.values(g.narrative.lores);lorePage=Math.min(lorePage,Math.max(0,Math.ceil(lores.length/20)-1));const recorded=new Set(entries.map(e=>e.text)),labels={ARRIVAL:'到着',OUTPOST:'前線の危機',SEAL:'封印',BOSS:'決戦',PHASE_2:'形態変化',AFTERMATH:'労い',GAZETTE:'黒鉄新聞',MONOLITH:'碑文',DIALOGUE:'仲間の会話'};
+ return '<div class="content"><div class="eyebrow">ADVENTURER JOURNAL</div><h1 class="title">四人の足跡</h1><div class="panel"><h3>旅の記録</h3><p>最高到達 第'+g.save.profile.highestFloorReached+'層 / ユニーク天井 '+g.state.uniquePityPoints+' / 20,000</p></div><div class="panel"><h3>戦技の積み重ね</h3>'+TelemetryRules.rules.triggers.map(t=>{const value=g.save.profile.combatTelemetry[t.id]??0,next=[1,2,3].map(rank=>({rank,count:TelemetryRules.threshold(t.id,rank)})).find(r=>value<r.count);return '<div class="row"><span class="dim">'+esc(t.label)+'</span><span class="dim">'+value+' / '+(next?.count??'全ランク達成')+'</span></div>';}).join('')+'<p class="dim">極限戦技勝利 '+(g.save.profile.flawlessLateWins??0)+' / 30</p>'+(g.save.profile.authority?'<p>'+esc(g.save.profile.authority.displayName)+'</p>':'')+'</div>'+g.save.inventory.allies.map(a=>'<div class="panel"><h3>'+esc(a.actor.name)+' / '+a.actor.role+'</h3><p>'+esc(a.equippedWeapon.name)+' +'+a.equippedWeapon.plusLevel+'<br>個人資産 '+a.wallet.col+' Col / 鉱石 '+a.wallet.lowOre+'・'+a.wallet.midOre+'・'+a.wallet.highOre+'</p></div>').join('')+'<section aria-label="物語の記録">'+button('新しい物語','story-newer','',storyPage===0)+button('古い物語','story-older','',(storyPage+1)*20>=entries.length)+[...entries].reverse().slice(storyPage*20,(storyPage+1)*20).map(e=>'<article class="panel" data-story-kind="'+e.kind+'" data-story-id="'+esc(e.id)+'"><h3>第'+e.floor+'層 / '+labels[e.kind]+'</h3><p class="story-text">'+esc(e.text)+'</p></article>').join('')+'</section><section aria-label="武具の記録">'+button('新しい武具','lore-newer','',lorePage===0)+button('古い武具','lore-older','',(lorePage+1)*20>=lores.length)+[...lores].reverse().slice(lorePage*20,(lorePage+1)*20).map(l=>'<article class="panel"><h3>'+esc(l.name)+' / 第'+l.floor+'層</h3><p>'+esc(l.text)+'</p></article>').join('')+'</section>'+g.save.journal.filter(t=>!recorded.has(t)).slice(-30).reverse().map(t=>'<p class="prose">'+esc(t)+'</p>').join('')+'</div>';
+}
 function localFileInput(){return '<label>保存ファイルを採用（現在の端末保存は保管）<input id="local-save-file" type="file" accept="application/json,.json" /></label>';}
 function localPanel(){return `<div class="panel"><h3>この端末の保存</h3><p class="dim">ファイルへ退避する内容に認証トークンは含みません。復元時は資産を合算せず、選んだ進行へ置き換えます。</p>${button('この画面の進行を退避','local-export','',!game)}${button('最新の端末保存を読み直す','local-reload')}${button('端末バックアップを確認','local-backups')}${store.localBackups.map(b=>button(`保存版${b.id}を復元`,'local-restore',String(b.id))).join('')}${localFileInput()}<label>未探索の階層パックを読み込む<input id="floor-package-file" type="file" accept="application/json,.json" /></label></div>`;}
 function localRecoveryScreen(){const r=store.recovery,conflict=screen==='local-conflict';return `<div class="content"><h1 class="title">${conflict?'別のタブで進行が更新されました':'端末保存を確認してください'}</h1><p role="alert">${esc(conflict?'この画面の進行を上書きせず保持しています。最新の端末保存を読み直すか、ファイルへ退避してください。':r?.reason??message)}</p>${button('最新の端末保存を読み直す','local-reload','',false,'full primary')}${button(conflict?'この画面の進行を退避':'保存原本を退避','local-export','',!game&&!store.hasOriginal,'full')}${!conflict&&game?button('この画面の未保存進行を退避','local-export-live'):''}${!conflict?r?.backups.map(b=>button(`保存版${b.id}を復元`,'local-restore',String(b.id),!r.canReplace)).join('')??'':''}${!conflict&&r?.canAdopt?button('原本を検証して採用','local-adopt','',!r.canReplace,'full'):''}${!conflict&&r?.canReplace?button('原本を保管して新規開始','local-new','',false,'full subtle'):''}${!conflict&&r?.canReplace?localFileInput():''}</div>`;}
@@ -183,26 +189,19 @@ function render() {
   if(['recovery','local-conflict'].includes(screen)){stage.innerHTML=localRecoveryScreen();navigation();if(message)showToast(message);restoreFocus();return;}
   stage.innerHTML = screen === 'registration' ? registration() : screen === 'scout' ? scout() : game?.combat ? combatScreen() : screen === 'map' ? mapScreen() : screen === 'explore' ? exploration() : screen === 'lab' ? soulLab() : screen === 'journal' ? journal() : townScreen();
   if(store.storageIssue&&store.storageIssue.code!=='CONFLICT')stage.insertAdjacentHTML('afterbegin',`<div class="panel error" role="alert">${esc(store.storageIssue.message)}${button('この画面の進行を退避','local-export')}</div>`);
+  if(game?.narrative.lastError)stage.insertAdjacentHTML('afterbegin','<aside class="panel error" role="alert">一部の物語を記録できませんでした。</aside>');
   if(!globalThis.indexedDB)stage.insertAdjacentHTML('afterbegin','<aside class="panel error" role="alert">この環境では端末への保存を使えません。終了前に保存同期からファイルへ退避してください。</aside>');
   if(updateReady)stage.insertAdjacentHTML('afterbegin','<aside class="panel" aria-label="更新の準備">更新を準備しました。保存が完了してから、このゲームのタブをすべて閉じ、開き直すと更新されます。</aside>');
+  if(game?.floorDefinition?.intent?.storyThemeTitle)stage.insertAdjacentHTML('afterbegin','<p class="panel">'+esc(game.floorDefinition.intent.storyThemeTitle)+'</p>');
   void Art.mountPaperDolls(stage).catch(() => showToast('キャラクター画像を描画できませんでした'));
   navigation();
   if (message && screen !== 'registration' && townTab !== 'broker') showToast(message);
   restoreFocus();
 }
 function connectNarrative(g: GameRuntime) {
-  provider=new HybridCardinalTextProvider();TIER1_STORIES.forEach(pack=>provider.register(pack));g.save.profile.floorDefinitions?.forEach(d=>provider.register(d.narrative));
-  g.events.on('ON_MILESTONE_UPDATED', payload => {
-    const id = payload.milestoneIdx === 0 ? 'ANC_02_OUTPOST_CRISIS' : payload.milestoneIdx === 1 ? 'ANC_03_GIMMICK_SEAL' : undefined;
-    if (id) { const text = provider.anchor(g.floor, id, g.textContext()); g.save.journal.push(text); notice(text); }
-    if (payload.milestoneIdx === 8) { const article = provider.generateGazette('DOOR', g.textContext()); g.save.journal.push(article.headline, article.body); }
-  });
-  g.events.on('ON_FLOOR_BOSS_VICTORY', () => {
-    const text = provider.anchor(g.floor, 'ANC_05_AFTERMATH_LORE', g.textContext());
-    const article = provider.generateGazette(g.floor === 100 ? 'SURFACE' : 'VICTORY', g.textContext());
-    g.save.journal.push(text, article.headline, article.body); notice(text);
-  });
-  g.events.on('ON_BOSS_PHASE_2', () => { const text = provider.bossEncounter(g.textContext(), !!(g.state.milestoneFlags & 2), true); g.save.journal.push(text); notice(text); });
+  disconnectNarrative();provider=new HybridCardinalTextProvider();TIER1_STORIES.forEach(pack=>provider.register(pack));g.save.profile.floorDefinitions?.forEach(d=>provider.register(d.narrative));
+  const subscriptions=(['ON_MILESTONE_UPDATED','ON_FLOOR_BOSS_VICTORY','ON_BOSS_PHASE_2'] as const).map(event=>g.events.on(event,()=>{if(g.narrative.lastText&&!g.narrative.lastError)notice(g.narrative.lastText);}));
+  disconnectNarrative=()=>subscriptions.forEach(off=>off());
 }
 async function handle(action: string, value: string) {
   message = '';
@@ -219,7 +218,7 @@ async function handle(action: string, value: string) {
   if (action === 'reroll-player') { suggestedName = SyllableNameGenerator.generateCharacterName(nameRng); return; }
   if (action === 'register') { if(catalogError)throw new Error(catalogError); const name = document.querySelector<HTMLInputElement>('#player-name')!.value.trim(); if (name !== suggestedName && (name.length < 4 || name.length > 6)) throw new Error('名前は4〜6文字で入力してください'); draft = createGameSave(crypto.getRandomValues(new Uint32Array(1))[0], name, {campaign:true,floorDefinitions:floorCatalog}); screen = 'scout'; return; }
   if (action === 'reroll-ally') { const a = draft!.inventory.allies[Number(value)]; a.actor.name = SyllableNameGenerator.generateCharacterName(nameRng, a.actor.role as 'DPS' | 'TANK' | 'HEAL', [draft!.profile.playerName, ...draft!.inventory.allies.map(x => x.actor.name)]); return; }
-  if (action === 'confirm-party') { game = new GameRuntime(draft!, store); connectNarrative(game); game.events.emit('ON_GAME_INITIALIZED', { accountId: draft!.profile.accountId }); game.events.emit('ON_TAVERN_SCOUT_INIT', { masterSeed: draft!.profile.masterSeed, floor: 1 }); screen = 'town'; notice(provider.anchor(1, 'ANC_01_ARRIVAL', game.textContext())); await game.persist(); return; }
+  if (action === 'confirm-party') { game = new GameRuntime(draft!, store); connectNarrative(game); game.events.emit('ON_GAME_INITIALIZED', { accountId: draft!.profile.accountId }); game.events.emit('ON_TAVERN_SCOUT_INIT', { masterSeed: draft!.profile.masterSeed, floor: 1 }); screen = 'town'; notice(game.narrative.arrival()); await game.persist(); return; }
   const g = game!;
   if(action.startsWith('cloud-')){
     if(['cloud-connect','cloud-local','cloud-remote','cloud-backup'].includes(action)&&(!g.atTown||g.combat))throw new Error('Return to town before restoring cloud data');
@@ -245,15 +244,22 @@ async function handle(action: string, value: string) {
     case 'equip-offhand':g.equipOffHand(value);break;
     case 'navigate': screen = value; if (value === 'town') townTab = 'hub'; break;
     case 'town-tab': screen = 'town'; townTab = value; break;
-    case 'spot': if (value === '0') screen = 'town'; else { g.startSpot(SPOTS[Number(value)]); screen = 'explore'; } break;
+    case 'spot': if (value === '0') screen = 'town'; else { g.startSpot(SPOTS[Number(value)]); screen = 'explore';notice(g.message); } break;
     case 'shortcut': g.startSpot(SPOTS[5], Number(value)); screen = 'explore'; break;
     case 'cook': g.cook(value as MealGrade); screen = 'explore'; notice(g.message); break;
     case 'buy-intel': g.purchaseIntel(value); notice('階層情報を購入した'); break;
     case 'buy-potion': g.purchasePotion(value as 'hp' | 'cleanse'); break;
     case 'recover': g.recover(value); notice('未回収の武具を一括で引き取った'); break;
     case 'chest': g.resolveChest(value as 'DISARM' | 'OPEN'); screen = 'explore'; notice(g.message); break;
+    case 'story-older': storyPage++;break;
+    case 'story-newer': storyPage=Math.max(0,storyPage-1);break;
+    case 'lore-older': lorePage++;break;
+    case 'lore-newer': lorePage=Math.max(0,lorePage-1);break;
+    case 'talk': notice(g.narrative.dialogue(value as 'DPS'|'TANK'|'HEAL'));break;
+    case 'item-lore': selectedLoreId=value;notice(g.narrative.weaponLore(value));break;
+    case 'close-lore': selectedLoreId=undefined;break;
     case 'node': g.chooseNode(Number(value)); screen = 'explore'; notice(g.message); break;
-    case 'boss': g.startBoss(); screen = 'combat'; notice(provider.bossEncounter(g.textContext(), !!(g.state.milestoneFlags & 2))); break;
+    case 'boss': g.startBoss(); screen = 'combat'; notice(g.narrative.lastText); break;
     case 'skill': g.advance({kind:'SKILL',skillId:value,targetRow});if(!g.combat){screen=g.atTown?'town':'explore';notice(g.message);}break;
     case 'act': g.advance({ kind: value as AllyAction['kind'] }); if (!g.combat) { screen = g.atTown ? 'town' : 'explore'; notice(g.message); } break;
     case 'wait': g.advance(); break;
@@ -262,7 +268,7 @@ async function handle(action: string, value: string) {
     case 'target': if(g.combat){g.combat.targetId=value;targetRow=g.combat.rules?.state.targets.find(t=>t.id===value)?.row??g.combat.enemy.definition.row??'FRONT';}break;
     case 'switch': g.switch(); if (!g.combat) screen = 'explore'; break;
     case 'return': { const result = g.returnToTown(); notice(result.banner.join(' / ') || '街へ帰還。全員のHP/SPが回復した'); screen = 'town'; await g.persist('ON_TOWN_ENTER'); break; }
-    case 'next-floor': g.moveFloor(g.floor + 1); screen = 'town'; notice(provider.anchor(g.floor, 'ANC_01_ARRIVAL', g.textContext())); break;
+    case 'next-floor': g.moveFloor(g.floor + 1); screen = 'town'; notice(g.narrative.lastText); break;
     case 'imprint': { const inv = g.save.inventory; const recipe = g.market.recipes[Number(value)]; Forge.imprint(smithWeapon(), recipe, inv.playerSoulInventory, inv.playerWallet, g.ownedPlayerWeapons()); notice('刻印が武器へ宿った'); break; }
     case 'upgrade': notice(Forge.upgrade(smithWeapon(), g.save.inventory.playerWallet, g.random) ? '鍛冶強化に成功した' : '強化は失敗。武器の強化値は維持された'); break;
     case 'refine': Forge.refineUpperOre(g.save.inventory.playerWallet, value as 'midOre' | 'highOre', 1); break;

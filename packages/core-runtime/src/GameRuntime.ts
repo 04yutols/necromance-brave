@@ -1,3 +1,4 @@
+import {NarrativeRuntime} from './narrative/NarrativeRuntime.js';
 import {AuthoredFloorResolver} from '@necromance/cardinal-engine';
 import {savedFloorDefinition,savedFloorEcosystem} from './store/ResolvedFloor.js';
 import {CampaignQuestManager} from './dungeon/CampaignQuestManager.js';
@@ -25,6 +26,7 @@ import { ExperienceProgressionManager } from './combat/ExperienceProgressionMana
 import { TrapConditionManager } from './combat/TrapConditionManager.js';
 import { SoulEquipmentResolver } from './combat/SoulEquipmentResolver.js';
 export class GameRuntime {
+  public readonly narrative:NarrativeRuntime;
   public readonly events = new GlobalEventBus();
   public readonly progression: FloorProgressionAndReconManager;
   public combat?: CombatSession;
@@ -33,6 +35,13 @@ export class GameRuntime {
   public message = '';
   constructor(public readonly save: GameSave, private readonly store?: GameSaveStore) {
     if(save.profile.counterSupport!==undefined&&typeof save.profile.counterSupport!=='boolean')throw new Error('Invalid counter support order');
+    NarrativeRuntime.validate(save.profile.narrative);this.narrative=new NarrativeRuntime(save);
+    this.events.on('ON_MILESTONE_UPDATED',p=>this.narrative.observe(()=>{if(p.milestoneIdx===1)this.narrative.sealed();if(p.milestoneIdx===8)this.narrative.gazette('DOOR');}));
+    this.events.on('ON_BOSS_BATTLE_INIT',()=>this.narrative.observe(()=>this.narrative.bossOpening()));
+    this.events.on('ON_BOSS_PHASE_2',()=>{if(!this.isAuthorityTrial&&this.combat?.enemy.definition.rank==='FLOOR_BOSS')this.narrative.observe(()=>this.narrative.phase2());});
+    this.events.on('ON_FLOOR_BOSS_VICTORY',()=>this.narrative.observe(()=>this.narrative.victory()));
+    this.events.on('ON_FLOOR_UNLOCKED',()=>this.narrative.observe(()=>this.narrative.arrival()));
+    this.events.on('ON_TOWN_ENTER',()=>this.narrative.observe(()=>{for(const role of ['DPS','TANK','HEAL'] as const)this.narrative.dialogue(role);}));
     AuthoredFloorResolver.validate(save.profile.floorDefinitions);
     this.progression = new FloorProgressionAndReconManager(save, this.events);
     CampaignQuestManager.validate(save);
@@ -211,8 +220,9 @@ export class GameRuntime {
   }
   public startSpot(spot: SpotType, depth = 1) {
     if (this.combat || !this.atTown) throw new Error('Return to town before changing routes');
-    this.progression.start(spot, depth); this.save.run.safeLootCount = this.save.run.unappraisedLoot.length;
+    this.progression.start(spot, depth);this.narrative.prepare(); this.save.run.safeLootCount = this.save.run.unappraisedLoot.length;
     this.message = `${this.ecosystem.context.spots[(['town', 'field', 'outpost', 'subDungeon', 'shrine', 'labyrinth'] as const)[SPOTS.indexOf(spot)]]}へ出発`;
+    if(spot===SPOTS[2])this.narrative.observe(()=>{this.message=this.narrative.outpost();});
   }
   private encounter(definition: MonsterDef, rule?: CombatRule) {
     this.validateTrapQueue();
@@ -235,6 +245,7 @@ export class GameRuntime {
     if (this.combat || this.save.run.pendingChest || this.save.run.pendingCamp) throw new Error('Resolve the current encounter first');
     const card = this.routeCards().find(c => c.node.lane === lane);
     if (!card) throw new Error('Route card unavailable');
+    this.narrative.prepare();
     const node = card.node, run = this.save.run;
     const visits=this.state.counters[`VISIT_${node.id}`]??0;if(!Number.isSafeInteger(visits+1))throw new Error('Route visit counter overflow');this.state.counters[`VISIT_${node.id}`]=visits+1;
     run.pendingNode = node;
@@ -245,7 +256,7 @@ export class GameRuntime {
       this.message = '野営で料理を選ぼう。無料の食事も用意できる'; return;
     }
     if(card.encounterKind){this.encounter(Encounters.rareEnemy(this.floor,this.save.profile.masterSeed,card.encounterKind),'RULE_D_TREASURE_HUNT');return;}
-    if (node.type === 'NODE_08_MONOLITH') { run.environmentWard=true;for(const actor of this.party)actor.environmentWard=true;this.resolvePending(); this.message = '古代石碑を解読した。探索の記録に碑文を残す'; return; }
+    if (node.type === 'NODE_08_MONOLITH') { run.environmentWard=true;for(const actor of this.party)actor.environmentWard=true;this.resolvePending(); this.narrative.observe(()=>{this.message=this.narrative.monolith(node.id);}); return; }
     if (node.type === 'NODE_04_ANTI_CRYSTAL') { run.isAntiCrystalLocked = true; run.antiCrystalWaves = 3;this.encounter(this.ecosystem.monsters[4]);return; }
     if (node.type === 'NODE_03_TRAP_CHEST') {
       run.pendingChest = { rulesetVersion: Traps.version, floor: this.floor, nodeId: node.id, spotId: run.activeSpotId, depth: run.currentDepth };
@@ -266,6 +277,7 @@ export class GameRuntime {
   public changeStance(stance: TacticsStance) { if(this.isAuthorityTrial){this.combat!.formation.setStance(stance);return;}this.save.profile.currentTacticsStance = stance; if(this.combat)this.combat.formation.setStance(stance);else this.events.emit('ON_TACTICS_CHANGED',{stance,counterSupport:this.save.profile.counterSupport??false}); }
   public advance(action?: AllyAction) {
     if (!this.combat) return;
+    if(!this.isAuthorityTrial){this.narrative.prepare();this.narrative.lastText='';}
     const manualPlayerAction=!!action&&this.combat.nextActor()?.role==='PLAYER';
     if (action?.kind === 'PARRY' && this.combat.canPlayerParry) this.combat.execute(this.combat.party.find(p=>p.role==='PLAYER')!, action);
     else if (action && this.combat.nextActor()?.role === 'PLAYER') this.combat.step(action);
@@ -284,12 +296,14 @@ export class GameRuntime {
   }
   public switch() {
     if (!this.combat) return;
+    if(!this.isAuthorityTrial)this.narrative.prepare();
     const outgoing = this.combat.party.find(a => this.combat!.formation.isFront(a) && a.activePostDelay > 0);
     if (outgoing) this.combat.switch(outgoing);
     this.syncTelemetry();
     if (this.combat.finished) this.finishCombat();
   }
   private finishCombat() {
+    this.narrative.prepare();
     this.syncTelemetry();
     const combat = this.combat!;
     if ((this.save.run.combatSerial ?? 0) <= (this.save.run.lastSettledCombatSerial ?? 0)) { for (const actor of this.party) TrapConditionManager.clear(actor); this.save.run.formationSlots = [...combat.formation.slots]; this.combat = undefined; delete this.save.run.combatSnapshot; return; }
@@ -306,7 +320,7 @@ export class GameRuntime {
       if (mimic) this.awardChest(true); else { this.materials(enemy.rank); this.awardIngredients(enemy.encounterKind === 'RARE_RABBIT' ? 'RARE_RABBIT' : enemy.rank); }
       this.awardSpecialVictory(combat);
       const unique = mimic ? [false, false, false, false] : CardinalLootResolver.resolveEnemyDrop(this.state, enemy.rank, this.rng, this.save.run.activeCampMealBuff ? Economy.meal(this.save.run.activeCampMealBuff).lootMultiplier : 1);
-      unique.forEach((won, i) => { if (!won) return; const w = uniqueWeaponItem(this.floor, `${this.rng.nextInt(0, 0xffffffff)}_${i}`); if (i === 0) this.save.run.unappraisedLoot.push(w); else this.save.inventory.allies[i - 1].pendingLoot.push(w); });
+      unique.forEach((won, i) => { if (!won) return; const w = uniqueWeaponItem(this.floor, `${this.rng.nextInt(0, 0xffffffff)}_${i}`); if (i === 0) this.save.run.unappraisedLoot.push(w); else this.save.inventory.allies[i - 1].pendingLoot.push(w);this.narrative.observe(()=>this.narrative.unique(w,i===0?'PLAYER':this.save.inventory.allies[i-1].actor.role as 'DPS'|'TANK'|'HEAL')); });
       for (let i = 0; i < 4; i++) if (this.rng.nextFloat() < enemy.soulDropRate) {
         const soul = { ...structuredClone(enemy.soul), id: `${enemy.soul.id}_${this.rng.nextInt(0, 0xffffffff)}_${i}` };
         if (!i) this.save.inventory.playerSoulInventory.push(soul); else this.save.inventory.allies[i - 1].souls.push(soul);
@@ -381,6 +395,7 @@ export class GameRuntime {
   public moveFloor(floor: number) {
     CardinalFloorScaler.assertFloor(floor);
     if (!this.atTown || this.combat || floor > this.save.profile.highestFloorReached) throw new Error('Floor unavailable');
+    this.narrative.prepare();
     const fromTier = this.save.inventory.oreTier, toTier = CardinalFloorScaler.getTier(floor);
     if (toTier > fromTier) for (const wallet of [this.save.inventory.playerWallet, ...this.save.inventory.allies.map(a => a.wallet)]) Forge.convertTier(wallet, fromTier, toTier);
     this.save.inventory.oreTier = Math.max(fromTier, toTier);
