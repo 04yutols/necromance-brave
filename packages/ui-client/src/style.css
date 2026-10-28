@@ -14,3 +14,8 @@
 #zone-header,#zone-stage,#zone-console{min-width:0}
 
 .story-text{white-space:pre-line}
+#zone-console[data-layout="world"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-world-screen] h2{font-size:1rem;line-height:1.6;margin:0 0 10px}
+[data-world-screen]>.panel>button{margin:4px 4px 4px 0;max-width:100%}
+[data-world-screen] article{border-top:1px solid var(--edge);padding-block:12px}
+[data-world-screen]>p{font-size:.75rem;line-height:1.85}

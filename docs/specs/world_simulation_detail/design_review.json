@@ -1,8 +1,8 @@
 {
   "date": "2026-10-28",
-  "scope": "DESIGN_CONTRACTS_AND_CARDINAL_FOUNDATION",
-  "runtimeImplemented": false,
-  "runtimeAcceptanceTests": "PARTY_QUEST_FOUNDATION_ONLY_SEE_WORLD_CARDINAL_FOUNDATION_REPORT",
+  "scope": "DESIGN_AND_INITIAL_WORLD_RUNTIME_SLICE",
+  "runtimeImplemented": true,
+  "runtimeAcceptanceTests": "CLOCK_EXPEDITION_SHARED_BOSS_LOCAL_SAVE_AND_BROWSER_SLICE",
   "checks": {
     "existingPublicTypeCompatibility": "PASS",
     "rulesJsonAndCrossConstraints": "PASS",
@@ -70,21 +70,22 @@
     }
   },
   "files": {
-    "README.md": "6578bce768bd0b07c69b1ab7baa2846e0b9fbca8aa3975ef0cbef32f72cf9049",
-    "01_world_runtime.md": "f34acbc336efcf9c6c9e2aba499bd6c62c2dfafde042a913f5011a62f0cb31db",
-    "02_quests_and_cpu.md": "0572508e5d444d792463473e389e29395de4fe482941fad8cc419a6a8a59a71f",
-    "03_experience_and_delivery.md": "55202cc3c46da5d309ec33cba727d6b4702edfb9c64df00c0b788262c415c924",
-    "04_population_and_validation_plan.md": "29c7cea131843a666e20b9a5e13f7c964d0aa1753d836ec6770399793e2bbf4a",
+    "README.md": "417ea42962303c4a24f1225354fecdc5942b40554342ee4f44df54bad068a05c",
+    "01_world_runtime.md": "7e3a6d217821c4bd27113ba11a4fc90275b75551ed8c551357aaab9a9f108b5d",
+    "02_quests_and_cpu.md": "c30d0fc8625738411f80b77d0ad4317284c7003c1ff1fafdf8921ee373706944",
+    "03_experience_and_delivery.md": "8bac57aaba0e2320cea88bcf14e455b644ced9b49acc6e8c123c56c4a1d6527a",
+    "04_population_and_validation_plan.md": "76f1e874e7f398e317031dc264fcce214a86307fb423f16bb6d95546a9dbd8fb",
     "contracts.ts": "86f1823f8902b749f4eef54bf72b07a78523149c77030ed03e043b437fa19573",
     "initial_rules.json": "df9f2191b46b1f63ea0be4044ba7c6da11e8440464b8b1f594429ee702bab417"
   },
   "arithmeticChecks": 512,
   "typeCheckCommand": "node node_modules/typescript/bin/tsc --noEmit --strict --skipLibCheck --module NodeNext --moduleResolution NodeNext --target ES2022 --resolveJsonModule docs/specs/world_simulation_detail/contracts.ts",
   "remainingValidation": [
-    "Full world-runtime acceptance matrix not executed",
-    "CPU progression and first-clear balance not measured",
-    "Mobile device performance not measured",
-    "Narrative variants and evidence metadata not authored",
+    "World HTTP synchronization not connected",
+    "Natural progression beyond floor 3 and all 100 floors not audited",
+    "Mobile IndexedDB/render/input performance not measured",
+    "Full world-state narrative variants and evidence metadata not authored",
+    "All facilities and STORY settings UI not connected",
     "Satisfaction model not calibrated against human responses"
   ],
   "designVersion": "1.0.0-draft.2",
@@ -96,7 +97,7 @@
       64
     ],
     "defaultCpuParties": 4,
-    "measuredRuntimeResults": "NOT_RUN",
+    "measuredRuntimeResults": "LOCAL_NODE_4_16_32_64_100_TICKS_FUNCTIONAL_ONLY",
     "maxSameTickEvents": 65,
     "slicesAtEventBudget32": [
       32,
@@ -105,11 +106,12 @@
     ]
   },
   "cardinalIntegrationAcceptance": {
-    "I01": "FOUNDATION_GENERATION_AND_EVALUATION_PROTOCOL_PARITY_PASS",
-    "I02": "PARTIAL_AUTHORED_DEFINITION_AND_SETTLEMENT_FIXTURE_NO_WORLD_EXPEDITION",
-    "I03": "PARTIAL_PROVENANCE_AND_RULES_RESOURCES_NO_WORLD_RULES_MIGRATION"
+    "I01": "PASS_ENGINE_MCP_GENERATION_EVALUATION_AND_REAL_WORLD_PROTOCOL_PARITY",
+    "I02": "PARTIAL_AUTHORED_LEGACY_SETTLEMENT_AND_TIER1_WORLD_PACK_NATURAL_PROGRESSION",
+    "I03": "PASS_CURRENT_MASTER_PROVENANCE_AND_KNOWN_AUTHOR_DEFINITION_COMPATIBILITY_UNKNOWN_WORLD_RULES_REJECTED"
   },
   "foundationImplemented": true,
-  "worldSimulationImplemented": false,
-  "foundationEvidence": "../../verification/world-cardinal-foundation.json"
+  "worldSimulationImplemented": true,
+  "foundationEvidence": "../../verification/world-cardinal-foundation.json",
+  "worldRuntimeEvidence": "../../verification/autonomous-world-runtime.json"
 }

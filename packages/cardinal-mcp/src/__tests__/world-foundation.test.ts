@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { CardinalAdventurerGenerator, CardinalPartyQuestGenerator, CardinalWorldRules, CardinalMonsterAndSoulGenerator, QuestExperienceAnalyzer, AuthoredFloorResolver, TIER1_STORIES } from '@necromance/cardinal-engine';
-import { createGameSave, GameRuntime, createCloudCheckpoint, restoreCloudCheckpoint } from '@necromance/core-runtime';
+import { CardinalAdventurerGenerator, CardinalPartyQuestGenerator, CardinalWorldRules, CardinalMonsterAndSoulGenerator, QuestExperienceAnalyzer, AuthoredFloorResolver, TIER1_STORIES,canonicalJson,sha256 } from '@necromance/cardinal-engine';
+import { createGameSave, GameRuntime, createCloudCheckpoint, restoreCloudCheckpoint,createWorldSave,WorldRuntime } from '@necromance/core-runtime';
 import { callCardinalTool, CardinalMcpToolkit, readCardinalResource } from '../index.js';
 
 test('world generation and experience tools use canonical engine functions and reject excess arguments', async () => {
@@ -36,21 +36,27 @@ test('authored Cardinal quests are identical in MCP, game acceptance and restore
   assert.equal(restored.profile.partyQuests!.instances[generated[0].id].status, 'CLAIMED');
 });
 
-test('actual stdio protocol exposes canonical world tools without advertising an unimplemented simulator', () => {
+test('actual stdio protocol exposes canonical generators and the live world simulator', async () => {
   const requests = [
     { method: 'initialize', params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'world-foundation', version: '1' } } },
     { method: 'tools/list' },
     { method: 'tools/call', params: { name: 'cardinal_generate_world_roster', arguments: { masterSeed: 42, cpuParties: 4 } } },
     { method: 'tools/call', params: { name: 'cardinal_generate_party_quests', arguments: { floor: 1, masterSeed: 42 } } },
     { method: 'tools/call', params: { name: 'cardinal_audit_quest_experience', arguments: { floor: 1, masterSeed: 42 } } },
+    { method: 'tools/call', params: { name: 'cardinal_audit_world_simulation', arguments: { accountId: 42, cpuParties: 1, ticks: 12 } } },
   ];
   const child = spawnSync(process.execPath, [new URL('../index.js', import.meta.url).pathname], { input: requests.map((request, id) => JSON.stringify({ jsonrpc: '2.0', id, ...request })).join('\n') + '\n', encoding: 'utf8' });
   assert.equal(child.status, 0, child.stderr);
   const responses = child.stdout.trim().split('\n').map(line => JSON.parse(line));
   const tools = responses.find(r => r.id === 1).result.tools;
   assert.ok(tools.some((t: { name: string }) => t.name === 'cardinal_audit_quest_experience'));
-  assert.ok(!tools.some((t: { name: string }) => t.name === 'cardinal_audit_world_simulation'));
+  assert.ok(tools.some((t: { name: string }) => t.name === 'cardinal_audit_world_simulation'));
   assert.deepEqual(JSON.parse(responses.find(r => r.id === 2).result.content[0].text), CardinalAdventurerGenerator.generate(42, 4));
   assert.deepEqual(JSON.parse(responses.find(r => r.id === 3).result.content[0].text), CardinalPartyQuestGenerator.generate(1, 42));
   assert.deepEqual(JSON.parse(responses.find(r => r.id === 4).result.content[0].text), QuestExperienceAnalyzer.analyze({ floor: 1, seed: 42, mode: 'STANDARD' }));
+  const runtime=new WorldRuntime(createWorldSave(42,{cpuParties:1,worldId:'AUDIT_42'}));await runtime.advanceTicks(12);
+  const audited=JSON.parse(responses.find(r=>r.id===5).result.content[0].text);
+  assert.equal(audited.passed,true);assert.equal(audited.liveSimulation,true);assert.equal(audited.stateDigest,sha256(canonicalJson(runtime.snapshot())));
+  await assert.rejects(callCardinalTool('cardinal_audit_world_simulation',{accountId:42,ticks:1001}));
+  await assert.rejects(callCardinalTool('cardinal_audit_world_simulation',{accountId:42,grantXp:100}));
 });

@@ -139,9 +139,9 @@ UIは9:16の3ゾーンを維持し、街の手帳に「自分の依頼」「冒�
 
 ## 6. カーディナル/MCPへの追加
 
-基盤段階では `cardinal_generate_world_roster`、`cardinal_generate_party_quests`、`cardinal_audit_quest_experience` と二つの規則リソースを実装した。既存6ツールと合わせて9ツール。後述の `cardinal_audit_world_simulation` は世界実行基盤の接続後に実装する予定で、現在のツール一覧には公開しない。
+基盤段階では `cardinal_generate_world_roster`、`cardinal_generate_party_quests`、`cardinal_audit_quest_experience` と二つの規則リソースを実装した。世界実行基盤の接続後に `cardinal_audit_world_simulation` を追加し、現在は全10ツール。実装済みの世界監査入力はaccountId、cpuParties=1..64、ticks=1..1000で、後述の全層・複数試行の案とは区別する。
 
-製品実装時、`initial_rules.json` のworld/policies/presetsを既存の正本configの `worldSimulationRules` へ、evaluationを `questExperienceRules` へ移す。statusは正本へ入れない。版とcanonical digestを生成し、実行時には両設定とmasterDataDigestを束ねて `RulesBundle` として保存する。今回の設計ファイルは実行時importしない。
+`initial_rules.json` のworld/policies/presetsは正本configの `worldSimulationRules` へ、evaluationは `questExperienceRules` へ移設済み。statusは正本へ入れない。現行の世界保存は規則/正本のdigestで識別し、ドラフトのRulesBundle全文保存は採用していない。設計ファイルは実行時importしない。
 
 連携の責務と経路は次のように固定する。
 

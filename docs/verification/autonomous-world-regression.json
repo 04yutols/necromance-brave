@@ -1,0 +1,93 @@
+{
+  "date": "2026-10-28",
+  "scope": "AUTONOMOUS_WORLD_RUNTIME_AND_CARDINAL_UI_INTEGRATION",
+  "branch": "codex/autonomous-world-runtime",
+  "baseCommit": "bb31e14",
+  "runtimeCommit": "1b6d1e7",
+  "passed": true,
+  "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+  "rulesDigest": "9fbede3866baa0e35a7cad6fb8e7dd6facad2a093c607619cf0b5848fbce55ef",
+  "fullRegression": {
+    "command": "npm run verify",
+    "exitCode": 0,
+    "tests": {
+      "engine": 53,
+      "cardinalMcp": 17,
+      "coreRuntime": 186,
+      "syncServer": 7,
+      "browser": 46,
+      "scripts": 2,
+      "total": 311
+    },
+    "legacyCombatBattles": 400000
+  },
+  "finalAffectedChecks": {
+    "scope": "After final world arrival, read-model isolation and input/save validation refinements",
+    "coreRuntimeTests": 186,
+    "actualMcpProtocolAndIntegrationTests": 3,
+    "worldBrowserTests": 2,
+    "allPassed": true
+  },
+  "worldRuntimeAudit": {
+    "command": "npm run audit:world-runtime",
+    "exitCode": 0,
+    "report": "autonomous-world-runtime.json",
+    "operationTrials": 1000,
+    "operationErrors": 0,
+    "naturalProgressionIntoFloor": 3,
+    "cpuParties": 4,
+    "completedTick": 13000,
+    "populations": [
+      4,
+      16,
+      32,
+      64
+    ]
+  },
+  "sourceSha256": {
+    "packages/cardinal-engine/src/__tests__/world-foundation.test.ts": "82ad24d1d9f730338fe63a7871e45d5978760326e5721dae6d4321e65cbb7cc2",
+    "packages/cardinal-engine/src/floors/FloorDefinition.ts": "67f5f3e05880fdd48525ce354348371901b653b5a3fe3c6bf5abfe3303fb5e6e",
+    "packages/cardinal-mcp/src/__tests__/mcp.test.ts": "f4c7f4467b23acf75d92656d18202b7fe163ee049e0ccf2574e5af9ecafd01db",
+    "packages/cardinal-mcp/src/__tests__/world-foundation.test.ts": "dde608fc8b7f0c67b9e427dc0fbf4ea5913a6b785ae3880d2110a7333ea1ea4c",
+    "packages/cardinal-mcp/src/index.ts": "0fdfcadcd76d3f5b6189dd9df58990cdfa3d9bd52ca2df39ff344583295226d2",
+    "packages/cardinal-mcp/src/validation.ts": "a5a78f7ede320440b8965fc622c756e2aa4ccf559a910e892dd940a7021eb503",
+    "packages/core-runtime/src/GameRuntime.ts": "40d955944ae6c642ceda48dfdb8fb6fbf87158dc761a126a5d71c1df46d1fcd9",
+    "packages/core-runtime/src/__tests__/world-runtime.test.ts": "f6ae72ab20842e6f10ccbdaa2016148e52f3779195f00799977d32031643bb70",
+    "packages/core-runtime/src/dungeon/CampaignQuestManager.ts": "49397eed40aac792a46128b03ec2a0b3e244c8fcd07685a0ba7f796af39b6258",
+    "packages/core-runtime/src/dungeon/FloorProgressionAndReconManager.ts": "c20cba7a6f58bfa8a7e8c3b13478bb1620e873b2e57a1191eb1e8277caf0cd61",
+    "packages/core-runtime/src/dungeon/PartyQuestManager.ts": "61f70bb628af2f371266d8029315085b5535ac86a070a792b4603f97d11a97a8",
+    "packages/core-runtime/src/index.ts": "28f8a8d822a64a7fc542958da55028d3d2b5e60136bc2cb212b6f9116eaef035",
+    "packages/core-runtime/src/narrative/NarrativeRuntime.ts": "55a2aa8e88efa331c754dbc6ea76d3693dfc9b297ab44a91862fae32874e773a",
+    "packages/core-runtime/src/store/GameSaveStore.ts": "01b669b0cf90a190a139add93ee1987f52e3d469e6c327e1ddc0bbc2b56c4ae0",
+    "packages/core-runtime/src/store/LocalSaveStorage.ts": "b3a5d5094e1ef916e237f9518ab810a2b63f24a32eea95287f118103aedd07e6",
+    "packages/core-runtime/src/town/AllyTownBatchProcessor.ts": "87b04f803f699544a9177e130cd6c74ad4c8a56c448631f3be67c3fd149d7a2f",
+    "packages/core-runtime/src/world/CpuExpeditionPlanner.ts": "acd352a251f89fc87fe2f4d110f06e2cfcf90b84ab00ac777ea41960dc1f90a8",
+    "packages/core-runtime/src/world/CreateWorld.ts": "d3bf08c17da3f01d8e67e31c66630e33a28b590d0d6b46c3cd63ecf08929aee4",
+    "packages/core-runtime/src/world/PartyDomainContext.ts": "600357206c7977be8e815ca9a7aff4ff204eb594d67ddbbc72db1e083507500b",
+    "packages/core-runtime/src/world/WorldCommandValidation.ts": "220dd1f058c03266c95c1c683fdb3cfc294b79fa56a93cd89f4a59381eb3b95d",
+    "packages/core-runtime/src/world/WorldRuntime.ts": "5bf21e5bf45dfd984bd95bbd21a71899f3f52a7a3776532f29c7397ec2403ce8",
+    "packages/core-runtime/src/world/WorldSaveCodec.ts": "daa1cda81da98b59a3416c851a453a4245bb4e42b2d066c83ae7161392dd11fc",
+    "packages/core-runtime/src/world/WorldSaveStore.ts": "3d97f8bbe37a429cacc046f47ffdb8abe1c79b488009b64e3e9afd923bad834b",
+    "packages/core-runtime/src/world/WorldTypes.ts": "db9c80d6d5efa93dbd2e4ef8043050ebcae9760a05895b0f97735b69f539468f",
+    "packages/ui-client/src/main.ts": "36ecc81bbf73b32a0b9a4cf819977843908eddb7d6579d7233d7a22e0ea26201",
+    "packages/ui-client/src/style.css": "c63e5e8a96568483a4d901a53034dc1dcd3c35b501062fe2f8794dbea2530afb",
+    "scripts/sync-masters.mjs": "5775b69804f38b7c26f6d05c0e3341461f6b954297567bfc662a34cae6e6ccb4",
+    "packages/cardinal-mcp/src/simulator/WorldSimulationAuditor.ts": "cd7f4677343b5217f4abb7cd217d1d9153a25325311b13dc69c975a3d50102dd",
+    "packages/ui-client/src/WorldScreen.ts": "1c4eee0ad30c59ffda5c3883eaaa8caf56112d62902ceecf2fe22553b56a80b2",
+    "scripts/audit-autonomous-world.mjs": "cd63cd31ab349e728d8ca98b3360e7f6da23a5d395f276bbfd319d0cdfeb8ad2",
+    "scripts/lib/world-operation-audit.mjs": "f31a84138b4af050c459779f88e2121c9c8025d89c7a0c1f11ec9c0fa76c1b52"
+  },
+  "limits": [
+    "The CTB driver fixture tests termination, not natural growth or boss win-rate acceptance",
+    "Natural progression covers one world seed into floor 3, not all 100 floors",
+    "64 CPU parties were measured headlessly on local Node, not certified on iOS or Android",
+    "World cloud checkpoints round-trip through the API; HTTP synchronization of version 3 worlds is not connected",
+    "World-state narrative variants and satisfaction calibration remain separate work"
+  ],
+  "governance": {
+    "files": 61,
+    "localMarkdownLinks": 256,
+    "emojiOrForbiddenTermViolations": 0,
+    "brokenLocalLinks": 0
+  }
+}

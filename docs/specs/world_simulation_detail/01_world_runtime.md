@@ -1,6 +1,6 @@
 # 01 世界状態・実行・保存の詳細契約
 
-適用先: 新規の `COMPETITIVE` 世界。型は [contracts.ts](contracts.ts)、具体値は [initial_rules.json](initial_rules.json)。既存のversion 1/2個人攻略の動作は維持する。
+適用先: 新規の `COMPETITIVE` 世界。本書は詳細設計の全体契約であり、現在のAPI・保存形・未接続範囲は [実装契約](../world_runtime_implementation_spec.md) を優先する。型は [contracts.ts](contracts.ts)、具体値は [initial_rules.json](initial_rules.json)。既存のversion 1/2個人攻略の動作は維持する。
 
 ## 1. 所有者と参照
 

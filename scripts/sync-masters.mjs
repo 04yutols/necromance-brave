@@ -55,14 +55,19 @@ for (const name of MASTER_FILES.slice(0, 2)) {
   if (name === 'cardinal_procedural_generators_config.json') {
     delete source.worldSimulationRules; delete source.questExperienceRules;
   } else {
-    source.mcpServerManifest.tools = source.mcpServerManifest.tools.filter(t => !['cardinal_generate_world_roster', 'cardinal_generate_party_quests', 'cardinal_audit_quest_experience'].includes(t.name));
+    source.mcpServerManifest.tools = source.mcpServerManifest.tools.filter(t => !['cardinal_generate_world_roster', 'cardinal_generate_party_quests', 'cardinal_audit_quest_experience','cardinal_audit_world_simulation'].includes(t.name));
     source.mcpServerManifest.resources = source.mcpServerManifest.resources.filter(r => !['cardinal://world/rules', 'cardinal://experience/rules'].includes(r.uri));
   }
   preWorldFiles[name] = digest(JSON.stringify(source, null, 2) + '\n');
 }
+const foundationManifest=JSON.parse(await readFile(new URL('docs/specs/cardinal_mcp_and_codex_skills_manifest.json',root),'utf8'));
+foundationManifest.mcpServerManifest.tools=foundationManifest.mcpServerManifest.tools.filter(t=>t.name!=='cardinal_audit_world_simulation');
+const foundationFiles={...files};
+foundationFiles['cardinal_mcp_and_codex_skills_manifest.json']=digest(JSON.stringify(foundationManifest,null,2)+'\n');
 const provenance = {
   source: 'docs/specs/', files, worldSourceSha256,
   preWorldMasterDataDigest: digest(JSON.stringify({ files: preWorldFiles, ...floorMathSources })),
+  foundationMasterDataDigest:digest(JSON.stringify({files:foundationFiles,worldSourceSha256,...floorMathSources})),
   authoredResolverSourceSha256, floorPackageSourceSha256, floorDefinitionSourceSha256, canonicalDigestSourceSha256, scalerSourceSha256, soulRulesSourceSha256, progressionSourceSha256, trapSourceSha256, economySourceSha256, bossSourceSha256, balanceSourceSha256, authoritySourceSha256, authoritySynthesisSourceSha256, telemetrySourceSha256, telemetrySynthesisSourceSha256, equipmentSourceSha256, swordSkillSourceSha256, skillMasterySourceSha256, campaignBossSourceSha256, campaignQuestSourceSha256, reachableCombatSourceSha256, milestoneSourceSha256, dungeonSourceSha256, encounterSourceSha256,
   masterDataDigest: digest(JSON.stringify({ files, worldSourceSha256, ...floorMathSources }))
 };

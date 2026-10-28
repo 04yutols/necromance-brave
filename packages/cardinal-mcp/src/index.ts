@@ -6,6 +6,8 @@ import { startStdioServer, startSseServer } from './server.js';
 import { validateToolArguments } from './validation.js';
 import { CombatRule, CardinalFloorScaler, manifest } from '@necromance/cardinal-engine';
 import { MonteCarloCTBSimulator } from './simulator/MonteCarloCTBSimulator.js';
+import {auditWorldSimulation} from './simulator/WorldSimulationAuditor.js';
+export {auditWorldSimulation} from './simulator/WorldSimulationAuditor.js';
 export { MonteCarloCTBSimulator } from './simulator/MonteCarloCTBSimulator.js';
 import { CardinalMcpToolkit, SemanticFloorIntent } from './tools.js';
 import { readCardinalResource, RESOURCE_URIS } from './resources.js';
@@ -16,6 +18,7 @@ export async function callCardinalTool(name: string, args: Record<string, unknow
   args = validateToolArguments(name, args);
   const floor = args.floor as number;
   switch (name) {
+    case 'cardinal_audit_world_simulation': return auditWorldSimulation(args.accountId as number,args.cpuParties as number|undefined,args.ticks as number|undefined);
     case 'cardinal_generate_world_roster': return CardinalMcpToolkit.generateWorldRoster(args.masterSeed as number, args.cpuParties as number | undefined, args.mode as Parameters<typeof CardinalMcpToolkit.generateWorldRoster>[2]);
     case 'cardinal_generate_party_quests': return CardinalMcpToolkit.generatePartyQuests(floor, args.masterSeed as number, args.mode as Parameters<typeof CardinalMcpToolkit.generatePartyQuests>[2], args.floorDefinition as Parameters<typeof CardinalMcpToolkit.generatePartyQuests>[3]);
     case 'cardinal_audit_quest_experience': return CardinalMcpToolkit.auditQuestExperience(floor, args.masterSeed as number, args.mode as Parameters<typeof CardinalMcpToolkit.auditQuestExperience>[2], args.floorDefinition as Parameters<typeof CardinalMcpToolkit.auditQuestExperience>[3], args.history as Parameters<typeof CardinalMcpToolkit.auditQuestExperience>[4], args.evidence as Parameters<typeof CardinalMcpToolkit.auditQuestExperience>[5]);

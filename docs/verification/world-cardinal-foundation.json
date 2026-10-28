@@ -2,16 +2,16 @@
   "date": "2026-10-28",
   "scope": "CARDINAL_FOUNDATION_AND_PARTY_QUEST_ACCEPTANCE",
   "passed": true,
-  "masterDataDigest": "0ddc645db8c71079cdf28924cd2621846c54a90d7cdc3ea8bec1c4d666ecd3f3",
+  "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
   "worldRulesDigest": "9fbede3866baa0e35a7cad6fb8e7dd6facad2a093c607619cf0b5848fbce55ef",
   "sources": {
-    "packages/cardinal-engine/src/floors/FloorDefinition.ts": "138681889f9487508e955c84cd90ae8ca569e546ca4b5b2bf2e80e0700f33e7c",
+    "packages/cardinal-engine/src/floors/FloorDefinition.ts": "67f5f3e05880fdd48525ce354348371901b653b5a3fe3c6bf5abfe3303fb5e6e",
     "packages/cardinal-engine/src/floors/AuthoredFloorResolver.ts": "c798b7689df84acb3fe54bb3c1725ef6759e8d5e3c966b49965959f3273b80b8",
-    "scripts/sync-masters.mjs": "b7a0dfca59e8bf16b97dc441a3c414a9e5d02522625ffbfe1e6297010537877f",
-    "packages/core-runtime/src/dungeon/PartyQuestManager.ts": "8301294cfec2c870fce27287de181183f77185807cb57531ace3e4a260c5d16e",
+    "scripts/sync-masters.mjs": "5775b69804f38b7c26f6d05c0e3341461f6b954297567bfc662a34cae6e6ccb4",
+    "packages/core-runtime/src/dungeon/PartyQuestManager.ts": "61f70bb628af2f371266d8029315085b5535ac86a070a792b4603f97d11a97a8",
     "packages/cardinal-mcp/src/tools.ts": "c326554b49b7ec13d178dce2613c68c02f3ee9f4c723ca55ef0a4a0b6372dd3a",
-    "packages/cardinal-mcp/src/validation.ts": "8b338521ffd8e422eb0fc77f805a9877e2e4194b348eeaabb4ce1a3638085926",
-    "packages/ui-client/src/main.ts": "4848b08623c12f440880dca16e7a460d0effd73fc1499392297b40104ef527a2"
+    "packages/cardinal-mcp/src/validation.ts": "a5a78f7ede320440b8965fc622c756e2aa4ccf559a910e892dd940a7021eb503",
+    "packages/ui-client/src/main.ts": "36ecc81bbf73b32a0b9a4cf819977843908eddb7d6579d7233d7a22e0ea26201"
   },
   "rosterGeneration": {
     "cases": 12,
@@ -55,7 +55,7 @@
     "scalingRulesetVersion": "2.2.0",
     "soulRulesetVersion": "1.0.0",
     "equipmentProfile": "BASELINE_LEGACY_SKILL_PACKETS_NO_SOULS",
-    "masterDataDigest": "0ddc645db8c71079cdf28924cd2621846c54a90d7cdc3ea8bec1c4d666ecd3f3",
+    "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
     "floor": 1,
     "trials": 1000,
     "seed": 42,

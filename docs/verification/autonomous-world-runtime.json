@@ -1,0 +1,221 @@
+{
+  "date": "2026-10-28",
+  "scope": "WORLD_CLOCK_CPU_EXPEDITION_SHARED_BOSS_RUNTIME",
+  "passed": true,
+  "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+  "rulesDigest": "9fbede3866baa0e35a7cad6fb8e7dd6facad2a093c607619cf0b5848fbce55ef",
+  "sources": {
+    "packages/core-runtime/src/world/WorldRuntime.ts": "5bf21e5bf45dfd984bd95bbd21a71899f3f52a7a3776532f29c7397ec2403ce8",
+    "packages/core-runtime/src/world/WorldSaveCodec.ts": "daa1cda81da98b59a3416c851a453a4245bb4e42b2d066c83ae7161392dd11fc",
+    "packages/core-runtime/src/world/PartyDomainContext.ts": "600357206c7977be8e815ca9a7aff4ff204eb594d67ddbbc72db1e083507500b",
+    "packages/core-runtime/src/world/CpuExpeditionPlanner.ts": "acd352a251f89fc87fe2f4d110f06e2cfcf90b84ab00ac777ea41960dc1f90a8",
+    "packages/cardinal-mcp/src/simulator/WorldSimulationAuditor.ts": "cd7f4677343b5217f4abb7cd217d1d9153a25325311b13dc69c975a3d50102dd",
+    "packages/ui-client/src/WorldScreen.ts": "1c4eee0ad30c59ffda5c3883eaaa8caf56112d62902ceecf2fe22553b56a80b2"
+  },
+  "operationDriver": {
+    "scope": "ONE_OPERATION_CTB_DRIVER_SYNTHETIC_DOOR_NOT_REACHABLE_GROWTH",
+    "trials": 1000,
+    "sealedTrials": 500,
+    "unsealedTrials": 500,
+    "errors": 0,
+    "wins": 0,
+    "operations": 16283,
+    "elapsedMs": 8062,
+    "failures": []
+  },
+  "naturalProgression": {
+    "accountId": 42,
+    "cpuParties": 4,
+    "start": "NORMAL_INITIAL_ASSETS",
+    "grantingXpWinsAssetsOrQuestCredit": false,
+    "completedTick": 13000,
+    "globalMaxOpenFloor": 3,
+    "partySummary": [
+      {
+        "id": "P0000",
+        "floor": 1,
+        "level": 1,
+        "reportedQuests": 0
+      },
+      {
+        "id": "P0001",
+        "floor": 2,
+        "level": 20,
+        "reportedQuests": 20
+      },
+      {
+        "id": "P0002",
+        "floor": 2,
+        "level": 18,
+        "reportedQuests": 22
+      },
+      {
+        "id": "P0003",
+        "floor": 2,
+        "level": 18,
+        "reportedQuests": 17
+      },
+      {
+        "id": "P0004",
+        "floor": 3,
+        "level": 28,
+        "reportedQuests": 25
+      }
+    ],
+    "firstClears": [
+      {
+        "floor": 1,
+        "partyId": "P0004",
+        "tick": 6391,
+        "attempts": 23,
+        "compiledDigest": "2bc5b830beb8f1e9816ad4b48195a08dbf6db76768f070a1ad375e577d60903a"
+      },
+      {
+        "floor": 2,
+        "partyId": "P0004",
+        "tick": 12057,
+        "attempts": 2,
+        "compiledDigest": "0e3cc35d52c664b3772d7db27926773183b87f732ccbeeee0e281af6b6f52693"
+      }
+    ],
+    "humanAssetsAndProgressUnchanged": true,
+    "stateDigest": "40aa13acf7fba64b86e2aa3d632e8369fd24f9de6cae23dfac5b77c613d94207",
+    "samples": [
+      {
+        "tick": 1000,
+        "openFloor": 1,
+        "firstClears": 0
+      },
+      {
+        "tick": 2000,
+        "openFloor": 1,
+        "firstClears": 0
+      },
+      {
+        "tick": 3000,
+        "openFloor": 1,
+        "firstClears": 0
+      },
+      {
+        "tick": 4000,
+        "openFloor": 1,
+        "firstClears": 0
+      },
+      {
+        "tick": 5000,
+        "openFloor": 1,
+        "firstClears": 0
+      },
+      {
+        "tick": 6000,
+        "openFloor": 1,
+        "firstClears": 0
+      },
+      {
+        "tick": 7000,
+        "openFloor": 2,
+        "firstClears": 1
+      },
+      {
+        "tick": 8000,
+        "openFloor": 2,
+        "firstClears": 1
+      },
+      {
+        "tick": 9000,
+        "openFloor": 2,
+        "firstClears": 1
+      },
+      {
+        "tick": 10000,
+        "openFloor": 2,
+        "firstClears": 1
+      },
+      {
+        "tick": 11000,
+        "openFloor": 2,
+        "firstClears": 1
+      },
+      {
+        "tick": 12000,
+        "openFloor": 2,
+        "firstClears": 1
+      },
+      {
+        "tick": 13000,
+        "openFloor": 3,
+        "firstClears": 2
+      }
+    ]
+  },
+  "resumeCases": [
+    {
+      "tick": 1000,
+      "activeBattles": 3,
+      "identical": true
+    },
+    {
+      "tick": 2000,
+      "activeBattles": 3,
+      "identical": true
+    },
+    {
+      "tick": 3000,
+      "activeBattles": 1,
+      "identical": true
+    }
+  ],
+  "populations": [
+    {
+      "cpuParties": 4,
+      "completedTick": 100,
+      "headlessElapsedMs": 885.297125000041,
+      "p95PulseMs": 19.03008299996145,
+      "maximumPulseMs": 35.22229200002039,
+      "saveBytes": 99776,
+      "allPartiesScheduled": true
+    },
+    {
+      "cpuParties": 16,
+      "completedTick": 100,
+      "headlessElapsedMs": 3539.5652080000145,
+      "p95PulseMs": 68.87062499998137,
+      "maximumPulseMs": 102.7119160000002,
+      "saveBytes": 407235,
+      "allPartiesScheduled": true
+    },
+    {
+      "cpuParties": 32,
+      "completedTick": 100,
+      "headlessElapsedMs": 7207.292875000043,
+      "p95PulseMs": 137.2306249999674,
+      "maximumPulseMs": 273.4354169999715,
+      "saveBytes": 859861,
+      "allPartiesScheduled": true
+    },
+    {
+      "cpuParties": 64,
+      "completedTick": 100,
+      "headlessElapsedMs": 14428.755333999987,
+      "p95PulseMs": 206.854541000037,
+      "maximumPulseMs": 379.8720420000027,
+      "saveBytes": 1924732,
+      "allPartiesScheduled": true
+    }
+  ],
+  "populationMeasurementScope": "LOCAL_NODE_HEADLESS_EXCLUDES_INDEXEDDB_RENDER_AND_MOBILE_DEVICE_COST",
+  "mcpParity": {
+    "accountId": 42,
+    "cpuParties": 4,
+    "ticks": 100,
+    "stateDigest": "5f078ed2e0d1bb1703619366a25f71ef2d70eea57f5b18a3984d9432874544fb",
+    "passed": true
+  },
+  "limitations": [
+    "The CTB driver fixture tests termination, not natural growth or boss win-rate acceptance",
+    "Natural progression covers one world seed into floor 3, not all 100 floors",
+    "64 CPU parties were measured headlessly on local Node, not certified on iOS or Android",
+    "World cloud checkpoints round-trip through the API; HTTP synchronization of version 3 worlds is not connected",
+    "World-state narrative variants and satisfaction calibration remain separate work"
+  ]
+}

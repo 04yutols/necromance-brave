@@ -27,6 +27,10 @@ npm run preview --workspace=@necromance/ui-client -- --port 4173 --strictPort
 
 セーブはブラウザと接続先URLのオリジンごとに保存されます。開発用の5173番とプレビュー用の4173番では別のセーブになります。ゲーム内の端末保存の書き出し・取込で移せます。ローカルで遊ぶ場合、MCPサーバーやクラウド同期サーバーの起動は不要です。
 
+自律する冒険者と攻略を競う場合は、登録画面か個人攻略の街にある「競争世界」を開きます。標準はユーザー1組とCPU4組で、全員が第1層から始まります。CPUも同じ時間で探索・育成・依頼を進め、階層主を先に倒すことがあります。依頼は各パーティーに残り、他者の達成で終了しません。世界画面の下部で一時停止・再開でき、記録を読む間や画面を離れている間も全世界が停止します。
+
+個人攻略のセーブは保持し、競争世界を別保存します。競争世界は端末保存と世界ファイルの書き出し・取込に対応しています。世界のHTTPクラウド同期は未接続です。[実装範囲と世界の保存契約](docs/specs/world_runtime_implementation_spec.md) を参照してください。
+
 実装を検証する場合は、起動とは別に `npm run verify` を実行してください。
 
 `verify` は依存順のビルド、Node の単体・結合テスト、Chrome でのブラウザテストを実行します。ローカルのブラウザテストにはGoogle Chromeを使用します。CI用Chromiumと固定環境・再生成手順は [ビルドとCI](docs/BUILD_AND_CI.md) を参照してください。
@@ -35,11 +39,13 @@ npm run preview --workspace=@necromance/ui-client -- --port 4173 --strictPort
 npm run mcp:start
 node packages/cardinal-mcp/dist/index.js --sse
 node packages/cardinal-mcp/dist/index.js --call cardinal_compute_floor_scaling '{"floorStart":1,"floorEnd":100}'
+node packages/cardinal-mcp/dist/index.js --call cardinal_audit_world_simulation '{"accountId":42,"cpuParties":4,"ticks":100}'
 npm run bake:tier1
 npm run audit:all
 npm run audit:strict
 npm run audit:balance
 npm run audit:balance:all
+npm run audit:world-runtime
 ```
 
 MCP は stdio とローカルホストの SSE（既定ポート3100）に対応します。`PORT` でポートを変更できます。インポートだけではサーバーを起動しません。

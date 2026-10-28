@@ -97,9 +97,10 @@ test('six observed axes reproduce the four independently specified preference sc
 });
 
 test('pre-world authored packages retain their exact data while unknown masters and altered math are rejected', async () => {
-  const fixture = JSON.parse(await readFile(new URL('../../../../docs/verification/fixtures/pre-world-authored-floor.json', import.meta.url), 'utf8'));
+ for(const [file,key]of [['pre-world-authored-floor.json','preWorldMasterDataDigest'],['pre-runtime-authored-floor.json','foundationMasterDataDigest']]as const){
+  const fixture = JSON.parse(await readFile(new URL('../../../../docs/verification/fixtures/'+file, import.meta.url), 'utf8'));
   const d = fixture.definition;
-  assert.equal(MASTER_PROVENANCE.preWorldMasterDataDigest, d.masterDataDigest);
+  assert.equal(MASTER_PROVENANCE[key], d.masterDataDigest);
   AuthoredFloorResolver.validate([d]);
   const pack = CardinalFloorPackage.bakeFloorPackage(d.floor, d.narrative, d.authoredSeed, d.intent);
   pack.floorDefinition = structuredClone(d); pack.masterDataDigest = d.masterDataDigest;
@@ -110,4 +111,5 @@ test('pre-world authored packages retain their exact data while unknown masters 
   const unknown = { ...d, masterDataDigest: '0'.repeat(64) };
   const { definitionId: _, ...body } = unknown; unknown.definitionId = sha256(canonicalJson(body));
   assert.throws(() => AuthoredFloorResolver.validate([unknown]), /master digest/);
+ }
 });

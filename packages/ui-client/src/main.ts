@@ -1,3 +1,5 @@
+import {worldScreen,worldNavigation} from './WorldScreen.js';
+import {WorldRuntime,WorldSaveStore,createWorldSave,decodeWorldSave,type WorldSaveV3,type WorldCommand} from '@necromance/core-runtime';
 import {CardinalWorldRules} from '@necromance/cardinal-engine';
 import {AuthoredFloorResolver,type AuthoredFloorDefinition} from '@necromance/cardinal-engine';
 import './style.css';
@@ -18,6 +20,9 @@ let provider = new HybridCardinalTextProvider(); TIER1_STORIES.forEach(pack => p
 const nameRng = new SeededPRNG(crypto.getRandomValues(new Uint32Array(1))[0]);
 const stage = document.querySelector<HTMLElement>('#zone-stage')!, consoleZone = document.querySelector<HTMLElement>('#zone-console')!;
 const saveAdapter=globalThis.indexedDB?new IndexedDbSaveAdapter(indexedDB):new MemorySaveAdapter();
+const worldAdapter=globalThis.indexedDB?new IndexedDbSaveAdapter<WorldSaveV3>(indexedDB,'necromance-brave-world',decodeWorldSave):new MemorySaveAdapter<WorldSaveV3>(undefined,decodeWorldSave);
+const worldStore=new WorldSaveStore(worldAdapter);
+let world:WorldRuntime|undefined,worldAvailable=false,worldError='',worldReading=false,worldPulseBusy=false,lastWorldTime=performance.now();
 const store=new GameSaveStore(saveAdapter),cloud=new CloudSyncController(saveAdapter);store.attachCloud(cloud);
 let cloudStatus:CloudStatus={connected:false,pending:false,hasBackup:false};
 let game: GameRuntime | undefined, draft: GameSave | undefined, screen = 'registration', townTab = 'hub', message = '', toastTimer: ReturnType<typeof setTimeout> | undefined, busy = false;
@@ -58,11 +63,12 @@ function showToast(text: string) {
   toastTimer = setTimeout(() => toast.remove(), 3000);
 }
 function navigation() {
+  delete consoleZone.dataset.layout;
   const items = [['town', '主街'], ['map', '地図'], ['explore', '探索'], ['lab', 'ソウル'], ['journal', '手帳']] as const;
   consoleZone.innerHTML = items.map(([id, label]) => `<button data-action="navigate" data-value="${id}" aria-current="${screen === id ? 'page' : 'false'}" ${game&&!['recovery','local-conflict'].includes(screen) ? '' : 'disabled'} class="${screen === id ? 'active' : ''}">${icon(id)}<span>${label}</span></button>`).join('');
 }
 function registration() {
-  return `${hero('ADVENTURER REGISTRATION')}<div class="content"><div class="eyebrow">NECROMANCE BRAVE / CHAPTER I</div><h1 class="title">冥府へ、名を刻め。</h1><p class="subtitle">黒鉄の街から、まだ見ぬ天蓋へ。<br>あなただけの武器と、三人の相棒と。</p><div class="divider"></div><label class="dim" for="player-name">冒険者名</label><input id="player-name" maxlength="12" value="${esc(suggestedName)}" aria-describedby="name-hint"/><p id="name-hint" class="dim">候補を選ぶか、4〜6文字で名前を入力してください。</p><div class="stack">${button('名前を再生成', 'reroll-player', '', false, 'subtle')}${button('この名前で登録する', 'register', '', false, 'primary')}</div><p class="prose error" role="status">${esc(message)}</p>${localFileInput()}</div>`;
+  return `${hero('ADVENTURER REGISTRATION')}<div class="content"><div class="eyebrow">NECROMANCE BRAVE / CHAPTER I</div><h1 class="title">冥府へ、名を刻め。</h1><p class="subtitle">黒鉄の街から、まだ見ぬ天蓋へ。<br>あなただけの武器と、三人の相棒と。</p><div class="divider"></div><label class="dim" for="player-name">冒険者名</label><input id="player-name" maxlength="12" value="${esc(suggestedName)}" aria-describedby="name-hint"/><p id="name-hint" class="dim">候補を選ぶか、4〜6文字で名前を入力してください。</p><div class="stack">${button('名前を再生成', 'reroll-player', '', false, 'subtle')}${button('この名前で登録する', 'register', '', false, 'primary')}</div><p class="prose error" role="status">${esc(message)}</p>${localFileInput()}${worldEntry()}</div>`;
 }
 function scout() {
   return `${hero('THE TAVERN / PARTY FORMATION')}<div class="content"><div class="eyebrow">YOUR COMPANIONS</div><h1 class="title">道を拓く、四人。</h1><p class="subtitle">互いの得物と財布は、それぞれのもの。<br>指揮を交わし、肩を並べて進もう。</p>${draft!.inventory.allies.map((a, i) => `<div class="panel ally">${Art.paperDoll(a.equippedWeapon.weaponType, a.equippedWeapon.floor, a.actor.role)}<div><div class="role">${a.actor.role}</div><div class="ally-name">${esc(a.actor.name)}</div><p class="dim">${esc(a.equippedWeapon.name)}</p></div>${button('別の冒険者', 'reroll-ally', String(i))}</div>`).join('')}${button('この三人と出発する', 'confirm-party', '', false, 'full primary')}</div>`;
@@ -183,11 +189,20 @@ function render() {
     renderedScene=scene;actionFocus=null;
   };
 
+  if(world&&screen==='world'){
+    const model=world.getPartyView(),selected=stage.querySelector<HTMLSelectElement>('#world-floor')?.value;
+    stage.setAttribute('aria-busy',String(busy));
+    document.querySelector('#hdr-floor')!.textContent=`競争世界 / 第${model.runtime.floor}層`;
+    document.querySelector('#hdr-wallet')!.textContent=`${model.party.inventory.playerWallet.col} Col`;
+    stage.innerHTML=worldScreen(world,worldReading)+(message?`<p class="panel" role="status">${esc(message)}</p>`:'');
+    const floorSelect=stage.querySelector<HTMLSelectElement>('#world-floor');if(floorSelect&&selected&&Array.from(floorSelect.options).some(o=>o.value===selected))floorSelect.value=selected;
+    consoleZone.dataset.layout='world';consoleZone.innerHTML=worldNavigation(world,worldReading);restoreFocus();return;
+  }
   if(store.storageIssue?.code==='CONFLICT')screen='local-conflict';
   stage.setAttribute('aria-busy', String(busy));
   document.querySelector('#hdr-floor')!.textContent = game ? `第${game.floor}層 / ${game.ecosystem.context.spots.town}` : 'NECROMANCE BRAVE';
   document.querySelector('#hdr-wallet')!.textContent = `${game?.save.inventory.playerWallet.col ?? 0} Col`;
-  if(['recovery','local-conflict'].includes(screen)){stage.innerHTML=localRecoveryScreen();navigation();if(message)showToast(message);restoreFocus();return;}
+  if(['recovery','local-conflict'].includes(screen)){stage.innerHTML=localRecoveryScreen()+worldEntry();navigation();if(message)showToast(message);restoreFocus();return;}
   stage.innerHTML = screen === 'registration' ? registration() : screen === 'scout' ? scout() : game?.combat ? combatScreen() : screen === 'map' ? mapScreen() : screen === 'explore' ? exploration() : screen === 'lab' ? soulLab() : screen === 'journal' ? journal() : townScreen();
   if(store.storageIssue&&store.storageIssue.code!=='CONFLICT')stage.insertAdjacentHTML('afterbegin',`<div class="panel error" role="alert">${esc(store.storageIssue.message)}${button('この画面の進行を退避','local-export')}</div>`);
   if(game?.narrative.lastError)stage.insertAdjacentHTML('afterbegin','<aside class="panel error" role="alert">一部の物語を記録できませんでした。</aside>');
@@ -195,6 +210,7 @@ function render() {
   if(updateReady)stage.insertAdjacentHTML('afterbegin','<aside class="panel" aria-label="更新の準備">更新を準備しました。保存が完了してから、このゲームのタブをすべて閉じ、開き直すと更新されます。</aside>');
   if(game?.floorDefinition?.intent?.storyThemeTitle)stage.insertAdjacentHTML('afterbegin','<p class="panel">'+esc(game.floorDefinition.intent.storyThemeTitle)+'</p>');
   void Art.mountPaperDolls(stage).catch(() => showToast('キャラクター画像を描画できませんでした'));
+  if(screen==='town'&&townTab==='hub')stage.insertAdjacentHTML('beforeend',worldEntry());
   navigation();
   if (message && screen !== 'registration' && townTab !== 'broker') showToast(message);
   restoreFocus();
@@ -206,6 +222,7 @@ function connectNarrative(g: GameRuntime) {
 }
 async function handle(action: string, value: string) {
   message = '';
+  if(action.startsWith('world-')){await handleWorld(action,value);return;}
   if(action.startsWith('local-')){
     if(action==='local-export'){downloadLocalSave();return;}if(action==='local-export-live'){downloadLocalSave(true);return;}
     if(action==='local-reload'){try{await useLocalSave(await store.load());void cloud.flush();}catch(error){screen='recovery';throw error;}return;}
@@ -298,12 +315,59 @@ document.addEventListener('change',async event=>{const target=event.target as HT
 document.addEventListener('change', async event => {const id=(event.target as Element).id;if(id==='skill-tier'){skillTierFilter=Number((event.target as HTMLSelectElement).value);render();}if(id==='skillbook-weapon'){bookWeapon=(event.target as HTMLSelectElement).value as typeof bookWeapon;render();}if(id==='smith-weapon'){smithWeaponId=(event.target as HTMLSelectElement).value;render();}if(id==='trial-sub'){trialSubId=(event.target as HTMLSelectElement).value;render();}if(id==='lab-weapon'){labWeaponId=(event.target as HTMLSelectElement).value;render();} if ((event.target as Element).id === 'target-row') targetRow=(event.target as HTMLSelectElement).value as 'FRONT'|'BACK'; if ((event.target as Element).id === 'stance-select') { if(busy)return;beginAction();try{game!.changeStance((event.target as HTMLSelectElement).value as TacticsStance);await game!.persist();}catch(error){notice(error instanceof Error?error.message:String(error));}finally{busy=false;render();} } });
 cloud.onChange=()=>{void cloud.status().then(status=>{const changed=JSON.stringify(cloudStatus)!==JSON.stringify(status);cloudStatus=status;if(changed&&screen==='town'&&townTab==='cloud'&&!busy&&!(document.activeElement instanceof HTMLInputElement))render();}).catch(()=>{});};
 window.addEventListener('online',()=>{if(!['recovery','local-conflict'].includes(screen))void cloud.flush();});
-async function boot() {try{cloudStatus=await cloud.status();}catch{notice('同期設定を読み込めませんでした');}try{for(let floor=1;floor<=10;floor++){const response=await fetch('/floors/floor_'+String(floor).padStart(3,'0')+'_manifest.json');if(response.status===404)continue;if(!response.ok)throw new Error('階層データを読み込めませんでした');floorCatalog.push(AuthoredFloorResolver.fromPackage(await response.json()));}}catch(error){catalogError=error instanceof Error?error.message:String(error);notice(catalogError);}try{await useLocalSave(await store.load());}catch(error){screen='recovery';notice(error instanceof Error?error.message:'保存データを読み込めませんでした');}render();}
+async function boot() {try{cloudStatus=await cloud.status();}catch{notice('同期設定を読み込めませんでした');}try{for(let floor=1;floor<=10;floor++){const response=await fetch('/floors/floor_'+String(floor).padStart(3,'0')+'_manifest.json');if(response.status===404)continue;if(!response.ok)throw new Error('階層データを読み込めませんでした');floorCatalog.push(AuthoredFloorResolver.fromPackage(await response.json()));}}catch(error){catalogError=error instanceof Error?error.message:String(error);notice(catalogError);}try{await useLocalSave(await store.load());}catch(error){screen='recovery';notice(error instanceof Error?error.message:'保存データを読み込めませんでした');}try{const saved=await worldStore.load();worldAvailable=!!saved;if(saved&&sessionStorage.getItem('necromance-world-active')==='1')activateWorld(saved);}catch(error){worldError=error instanceof Error?error.message:String(error);}render();}
 document.addEventListener('change',async event=>{
  const target=event.target as HTMLInputElement;if(target.id!=='floor-package-file'||!target.files?.[0]||busy)return;beginAction();
  try{if(!game)throw new Error('街で読み込んでください');if(target.files[0].size>32*1024*1024)throw new Error('階層パックが大きすぎます');const definition=game.installFloorPackage(JSON.parse(await target.files[0].text()));connectNarrative(game);await game.persist();notice('第'+definition.floor+'層のパックを読み込みました');}
  catch(error){notice(error instanceof Error?error.message:String(error));}finally{busy=false;render();}
 });
+function worldEntry(){return `<div class="panel"><h2>冒険者たちと歩く競争世界</h2><p>4組のCPUパーティーも探索・育成・攻略を進めます。依頼は各パーティーで受注し、階層主の初討伐を競います。個人攻略の保存はそのまま残ります。</p>${button(worldAvailable?'競争世界を再開する':'生成した四人で競争世界を始める','world-open','',!!worldError,'full primary')}${worldError?`<p class="error">${esc(worldError)}</p>${button('世界の保存原本を退避','world-export-original')}<label>世界の保存を復元<input id="world-save-file" type="file" accept="application/json,.json" /></label>`:''}</div>`;}
+function worldModeFlag(active:boolean){try{if(active)sessionStorage.setItem('necromance-world-active','1');else sessionStorage.removeItem('necromance-world-active');}catch{}}
+function activateWorld(save:WorldSaveV3){
+  world=new WorldRuntime(save,next=>worldStore.persist(next));worldAvailable=true;worldError='';worldReading=false;screen='world';lastWorldTime=performance.now();
+  if(document.hidden)world.pause('HIDDEN');worldModeFlag(true);
+}
+function downloadWorld(value:unknown){const blob=new Blob([JSON.stringify(value,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='necromance-world.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+async function handleWorld(action:string,value:string){
+  if(action==='world-open'){
+    const saved=await worldStore.load();
+    if(saved)activateWorld(saved);
+    else{if(catalogError)throw new Error(catalogError);const initial=createWorldSave(crypto.getRandomValues(new Uint32Array(1))[0],{floorDefinitions:floorCatalog});await worldStore.persist(initial);activateWorld(initial);}
+    return;
+  }
+  if(action==='world-export-original'){downloadWorld((await worldAdapter.inspect?.(true))?.data);return;}
+  const current=world;if(!current)throw new Error('競争世界を開いてください');
+  switch(action){
+    case'world-pause':if(current.pauseReasons.includes('MANUAL'))current.resume('MANUAL');else current.pause('MANUAL');lastWorldTime=performance.now();return;
+    case'world-reading':worldReading=!worldReading;if(worldReading)current.pause('NARRATIVE');else current.resume('NARRATIVE');lastWorldTime=performance.now();return;
+    case'world-exit':current.pause('MANUAL');world=undefined;worldReading=false;worldModeFlag(false);screen=game?'town':'registration';return;
+    case'world-export':downloadWorld(current.snapshot());return;
+    case'world-retry':await current.retrySave();lastWorldTime=performance.now();return;
+    case'world-reload':{const saved=await worldStore.load();if(!saved)throw new Error('世界の保存がありません');activateWorld(saved);return;}
+    case'world-command':case'world-move-floor':{
+      const snapshot=current.snapshot(),party=snapshot.parties[snapshot.humanPartyId];
+      const command=action==='world-move-floor'?{kind:'MOVE_FLOOR',floor:Number(document.querySelector<HTMLSelectElement>('#world-floor')!.value)} as WorldCommand:JSON.parse(value) as WorldCommand;
+      try{const receipt=await current.dispatch({worldId:current.worldId,partyId:party.id,clientCommandId:crypto.randomUUID(),expectedRevision:current.revision,expectedPartyActionSeq:party.actionSeq,command});notice(receipt.status==='SETTLED'?'行動を完了しました。':'行動を始めました。');}
+      catch(error){const messages:Record<string,string>={BUSY:'行動が終わるまで待ってください。',BOSS_BUSY:'別のパーティーが階層主に挑戦しています。',TARGET_UNAVAILABLE:'今はその行動を選べません。',PARTY_GATE_INCOMPLETE:'私たち自身の決戦準備が残っています。',INSUFFICIENT_ASSETS:'必要な資産が足りません。',QUEST_LIMIT:'受注中の依頼を先に報告してください。',STALE_PARTY_ACTION:'状況が変わりました。行動を選び直してください。'};throw new Error(messages[(error as{code:string}).code]??(error instanceof Error?error.message:String(error)));}
+      return;
+    }
+  }
+}
+document.addEventListener('visibilitychange',()=>{lastWorldTime=performance.now();if(document.hidden)world?.pause('HIDDEN');else world?.resume('HIDDEN');});
+document.addEventListener('click',event=>{if((event.target as Element)?.id==='world-save-file')world?.pause('SETTINGS');});
+document.addEventListener('cancel',event=>{if((event.target as Element)?.id==='world-save-file'){world?.resume('SETTINGS');lastWorldTime=performance.now();}},true);
+document.addEventListener('change',async event=>{
+  const target=event.target as HTMLInputElement;if(target.id!=='world-save-file'||!target.files?.[0]||busy)return;beginAction();
+  try{if(target.files[0].size>CardinalWorldRules.rules.world.maxLocalBytes)throw new Error('世界の保存ファイルが大きすぎます');const restored=await worldStore.replace(JSON.parse(await target.files[0].text()));activateWorld(restored);notice('元の保存を保管し、世界を復元しました。');}
+  catch(error){notice(error instanceof Error?error.message:String(error));}
+  finally{world?.resume('SETTINGS');lastWorldTime=performance.now();busy=false;render();}
+});
+setInterval(()=>{
+  const now=performance.now(),delta=Math.floor(now-lastWorldTime);lastWorldTime+=delta;
+  const current=world;if(!current||screen!=='world'||busy||worldPulseBusy||current.paused)return;
+  worldPulseBusy=true;
+  void current.advanceForeground(delta).then(()=>{if(current===world&&!busy&&!worldReading&&!(document.activeElement instanceof HTMLInputElement)&&!(document.activeElement instanceof HTMLSelectElement))render();}).catch(error=>{notice(error instanceof Error?error.message:String(error));if(current===world&&!busy)render();}).finally(()=>{worldPulseBusy=false;});
+},250);
 void boot();
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   void navigator.serviceWorker.register('/sw.js').then(registration=>{
