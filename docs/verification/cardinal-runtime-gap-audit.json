@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-28",
+  "sourceCommit": "a2fe5899e004bd439fad858fcad7a0d133bf3919",
+  "status": "OPEN_IMPLEMENTATION_GAPS",
+  "scope": "Focused boundary probes and source inspection; no full new Monte Carlo audit or claim of exhaustive coverage",
+  "sourceSha256": {
+    "packages/core-runtime/src/combat/PartyFormationManager.ts": "06b5357fb1afa3df97a7fb37c8fe09291b427e5a6e82db0c19a510c42947aeee",
+    "packages/core-runtime/src/combat/CombatSession.ts": "229cb8e22e4f1774fb53822add0b80d90c32c4d2c751e5f490c8e9520131f9d1",
+    "packages/core-runtime/src/combat/TelemetryEffectResolver.ts": "9c58df76e4bcad4846ede99964b2b3a484f4a299ddabacbe64d6749b5b101085",
+    "packages/core-runtime/src/GameRuntime.ts": "73d9338698efa4a3f619620e8f5a35aae120980e3fea603b99afd55e06ca01ca",
+    "packages/cardinal-mcp/src/tools.ts": "6fecdec04920455cee956af2108a6207a83de61761fc621bbb28beb13be11f9f",
+    "packages/cardinal-engine/src/text/HybridCardinalTextProvider.ts": "6c3a464854d8b2833c6778669795d794ace59924a55a963d47af333497f375c5",
+    "packages/ui-client/src/main.ts": "6656136c75f6499486335dc373e16ce2b90686b47f9b1fd6decbcd66a1f66f21",
+    "scripts/bake-tier1.mjs": "b98e0d08eec4efb9deac81370dbc98f37d870b6ad71e8c2164d0ece9d1ccbbde"
+  },
+  "findings": [
+    {
+      "id": "INT-01",
+      "confirmation": "CONTROLLED_STATE_PROBE",
+      "fixture": "Successful player switch to rear, simulated front ally defeat and recovery counts, autoShift",
+      "playerIsFront": true,
+      "cachedFront": false,
+      "actualAtkMultiplier": 1,
+      "expectedWithCurrentFormation": 1.01
+    },
+    {
+      "id": "INT-02",
+      "confirmation": "MCP_BAKE_AND_DEFAULT_RUNTIME_COMPARISON",
+      "accountId": 123,
+      "customTown": "監査用の街",
+      "runtimeTown": "自由都市はじまりの街",
+      "customPhase2": "監査用の形態変化",
+      "runtimePhase2": "大盾破棄・野太刀抜刀",
+      "requestedSubDungeonRule": "RULE_C_VIP_RESCUE",
+      "bakedContainsIntent": false,
+      "bakedContainsSubDungeonRule": false,
+      "runtimeTerminalSubDungeonRule": "RULE_B_PART_BREAK",
+      "note": "Runtime has no manifest input path; comparison does not represent a supported import invocation"
+    },
+    {
+      "id": "INT-03",
+      "confirmation": "SOURCE_DATA_FLOW_INSPECTION",
+      "missingConsumers": [
+        "Baked monoliths",
+        "Baked allyDialogue",
+        "generateWeaponLore from game/UI",
+        "generateGazette UNIQUE from game/UI"
+      ],
+      "additionalContractReview": [
+        "ANC_02 timing after outpost completion",
+        "ANC_04 anchor vs bossEncounter precedence"
+      ]
+    }
+  ],
+  "implementationFixed": false
+}
