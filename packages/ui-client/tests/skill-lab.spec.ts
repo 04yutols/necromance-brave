@@ -39,11 +39,3 @@ test('the game service worker can reopen signature skills offline after their fi
  await page.goto('/');await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise<void>(resolve=>navigator.serviceWorker.addEventListener('controllerchange',()=>resolve(),{once:true}));});await page.goto('/skill-lab.html');await ready(page);await page.selectOption('#signature','HEAVY_CLEAVE');await scrub(page,700);
  await context.setOffline(true);await page.reload();await ready(page);await page.selectOption('#signature','THUNDER_THRUST');await scrub(page,280);await expect(page.locator('#phase')).toHaveText('命中');
 });
-
-test('full body motion compares exact frames and imports archived recipes with their original motion',async({page})=>{
- await page.goto('/skill-lab.html');await ready(page);await expect(page.locator('#edition')).toHaveValue('FULL_BODY');await page.locator('#effects').uncheck();await scrub(page,820);
- const images=await page.evaluate(()=>['actor','before','after'].map(id=>(document.getElementById(id) as HTMLCanvasElement).toDataURL()));expect(images[0]).toBe(images[2]);expect(images[1]).not.toBe(images[2]);
- const archived=JSON.parse(await readFile(fileURLToPath(new URL('../../../docs/design/skill-director/v1/recipes.json',import.meta.url)),'utf8')),view={version:'signature-view-1',recipe:archived.clips[0].recipe,time:500,effects:true,speed:.5};
- await page.locator('#recipe-file').setInputFiles({name:'archived.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(view))});await expect(page.locator('#edition')).toHaveValue('ORIGINAL');await expect(page.locator('#digest')).toHaveText(archived.clips[0].hashes.find((f:{time:number})=>f.time===500).sha256);
- await page.selectOption('#edition','FULL_BODY');await scrub(page,820);await expect(page.locator('#recipe')).toContainText('sword-motion-4.0.0');await page.setViewportSize({width:1280,height:1000});await page.locator('.skill-compare').screenshot({path:fileURLToPath(new URL('../../../docs/verification/skill-body-comparison.png',import.meta.url))});
-});

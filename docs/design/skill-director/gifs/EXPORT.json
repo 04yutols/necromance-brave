@@ -1,8 +1,8 @@
 {
   "signatureRecipes": [
     {
-      "version": "skill-director-2.0.0",
-      "libraryDigest": "aaceb9fdf791aa31927562e5a3879fdf8e1af4612c44dc18ed5f030b24cfbb45",
+      "version": "skill-director-1.0.0",
+      "libraryDigest": "45e6a98fd135833dec91783d7d4f324bc20107c2a3e95c048e7c42ddfc66b536",
       "skill": "FIRE_SWEEP",
       "tier": 2,
       "motion": {
@@ -24,9 +24,9 @@
           "sparkSeed": 1463699278
         },
         "motion": {
-          "version": "sword-motion-4.0.0",
+          "version": "sword-motion-3.0.0",
           "style": "SWEEP",
-          "digest": "59df9331b683c627ae882fb5bcac74ebf3b3a96667cb079db9e9b4712328c35a"
+          "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
         }
       },
       "duration": 1120,
@@ -124,8 +124,8 @@
       ]
     },
     {
-      "version": "skill-director-2.0.0",
-      "libraryDigest": "aaceb9fdf791aa31927562e5a3879fdf8e1af4612c44dc18ed5f030b24cfbb45",
+      "version": "skill-director-1.0.0",
+      "libraryDigest": "45e6a98fd135833dec91783d7d4f324bc20107c2a3e95c048e7c42ddfc66b536",
       "skill": "THUNDER_THRUST",
       "tier": 2,
       "motion": {
@@ -148,9 +148,9 @@
         },
         "layout": "FIT_SCENE_1",
         "motion": {
-          "version": "sword-motion-4.0.0",
+          "version": "sword-motion-2.0.0",
           "style": "THRUST",
-          "digest": "59df9331b683c627ae882fb5bcac74ebf3b3a96667cb079db9e9b4712328c35a"
+          "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
         }
       },
       "duration": 760,
@@ -248,8 +248,8 @@
       ]
     },
     {
-      "version": "skill-director-2.0.0",
-      "libraryDigest": "aaceb9fdf791aa31927562e5a3879fdf8e1af4612c44dc18ed5f030b24cfbb45",
+      "version": "skill-director-1.0.0",
+      "libraryDigest": "45e6a98fd135833dec91783d7d4f324bc20107c2a3e95c048e7c42ddfc66b536",
       "skill": "HEAVY_CLEAVE",
       "tier": 2,
       "motion": {
@@ -271,9 +271,9 @@
           "sparkSeed": 1463699278
         },
         "motion": {
-          "version": "sword-motion-4.0.0",
+          "version": "sword-motion-2.0.0",
           "style": "OVERHEAD",
-          "digest": "59df9331b683c627ae882fb5bcac74ebf3b3a96667cb079db9e9b4712328c35a"
+          "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
         }
       },
       "duration": 1480,
@@ -371,8 +371,8 @@
       ]
     },
     {
-      "version": "skill-director-2.0.0",
-      "libraryDigest": "aaceb9fdf791aa31927562e5a3879fdf8e1af4612c44dc18ed5f030b24cfbb45",
+      "version": "skill-director-1.0.0",
+      "libraryDigest": "45e6a98fd135833dec91783d7d4f324bc20107c2a3e95c048e7c42ddfc66b536",
       "skill": "THUNDER_THRUST",
       "tier": 2,
       "motion": {
@@ -395,9 +395,9 @@
         },
         "layout": "FIT_SCENE_1",
         "motion": {
-          "version": "sword-motion-4.0.0",
+          "version": "sword-motion-2.0.0",
           "style": "THRUST",
-          "digest": "59df9331b683c627ae882fb5bcac74ebf3b3a96667cb079db9e9b4712328c35a"
+          "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
         }
       },
       "duration": 760,
@@ -493,252 +493,6 @@
           "limit": 10
         }
       ]
-    },
-    {
-      "version": "skill-director-2.0.0",
-      "libraryDigest": "aaceb9fdf791aa31927562e5a3879fdf8e1af4612c44dc18ed5f030b24cfbb45",
-      "skill": "FIRE_SWEEP",
-      "tier": 2,
-      "motion": {
-        "version": "sword-study-1.0.0",
-        "rigDigest": "ab1ceef79c86b71a52be9d299f26fc0491b3880c640e7898da53f2d1863630ac",
-        "scene": {
-          "version": "pixel-studio-1.0.0",
-          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
-          "seed": 7,
-          "actor": "PLAYER",
-          "enemy": "WOLF",
-          "weapon": "SWORD_1H",
-          "subjectId": "PLAYER/pixel-studio",
-          "itemId": "studio/SWORD_1H",
-          "enemyId": "studio/WOLF",
-          "cloth": 0,
-          "gem": 1,
-          "enemyTone": 0,
-          "sparkSeed": 1463699278
-        },
-        "motion": {
-          "version": "sword-motion-4.0.0",
-          "style": "SWEEP",
-          "digest": "59df9331b683c627ae882fb5bcac74ebf3b3a96667cb079db9e9b4712328c35a"
-        }
-      },
-      "duration": 1120,
-      "impactAt": 500,
-      "stop": 48,
-      "clock": [
-        [
-          0,
-          0
-        ],
-        [
-          100,
-          90
-        ],
-        [
-          240,
-          200
-        ],
-        [
-          420,
-          248
-        ],
-        [
-          500,
-          320
-        ],
-        [
-          548,
-          368
-        ],
-        [
-          720,
-          450
-        ],
-        [
-          950,
-          620
-        ],
-        [
-          1120,
-          760
-        ]
-      ],
-      "cues": [
-        {
-          "id": "FIRE_SWEEP/TELL/1",
-          "role": "TELL",
-          "anchor": "BLADE",
-          "layer": "BEHIND_ACTOR",
-          "start": 0,
-          "end": 180,
-          "seed": 3931597390,
-          "limit": 8
-        },
-        {
-          "id": "FIRE_SWEEP/COAT/1",
-          "role": "COAT",
-          "anchor": "BLADE",
-          "layer": "BEHIND_ACTOR",
-          "start": 100,
-          "end": 608,
-          "seed": 1674306527,
-          "limit": 7
-        },
-        {
-          "id": "FIRE_SWEEP/TRAIL/1",
-          "role": "TRAIL",
-          "anchor": "BLADE_PATH",
-          "layer": "BEHIND_ACTOR",
-          "start": 420,
-          "end": 648,
-          "seed": 2589209031,
-          "limit": 2
-        },
-        {
-          "id": "FIRE_SWEEP/CONTACT/1",
-          "role": "CONTACT",
-          "anchor": "TARGET",
-          "layer": "FRONT",
-          "start": 500,
-          "end": 680,
-          "seed": 930330791,
-          "limit": 9
-        },
-        {
-          "id": "FIRE_SWEEP/RESIDUE/1",
-          "role": "RESIDUE",
-          "anchor": "TARGET",
-          "layer": "FRONT",
-          "start": 520,
-          "end": 860,
-          "seed": 2906355985,
-          "limit": 10
-        }
-      ]
-    },
-    {
-      "version": "skill-director-2.0.0",
-      "libraryDigest": "aaceb9fdf791aa31927562e5a3879fdf8e1af4612c44dc18ed5f030b24cfbb45",
-      "skill": "FIRE_SWEEP",
-      "tier": 2,
-      "motion": {
-        "version": "sword-study-1.0.0",
-        "rigDigest": "ab1ceef79c86b71a52be9d299f26fc0491b3880c640e7898da53f2d1863630ac",
-        "scene": {
-          "version": "pixel-studio-1.0.0",
-          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
-          "seed": 7,
-          "actor": "PLAYER",
-          "enemy": "WOLF",
-          "weapon": "SWORD_1H",
-          "subjectId": "PLAYER/pixel-studio",
-          "itemId": "studio/SWORD_1H",
-          "enemyId": "studio/WOLF",
-          "cloth": 0,
-          "gem": 1,
-          "enemyTone": 0,
-          "sparkSeed": 1463699278
-        },
-        "motion": {
-          "version": "sword-motion-4.0.0",
-          "style": "SWEEP",
-          "digest": "59df9331b683c627ae882fb5bcac74ebf3b3a96667cb079db9e9b4712328c35a"
-        }
-      },
-      "duration": 1120,
-      "impactAt": 500,
-      "stop": 48,
-      "clock": [
-        [
-          0,
-          0
-        ],
-        [
-          100,
-          90
-        ],
-        [
-          240,
-          200
-        ],
-        [
-          420,
-          248
-        ],
-        [
-          500,
-          320
-        ],
-        [
-          548,
-          368
-        ],
-        [
-          720,
-          450
-        ],
-        [
-          950,
-          620
-        ],
-        [
-          1120,
-          760
-        ]
-      ],
-      "cues": [
-        {
-          "id": "FIRE_SWEEP/TELL/1",
-          "role": "TELL",
-          "anchor": "BLADE",
-          "layer": "BEHIND_ACTOR",
-          "start": 0,
-          "end": 180,
-          "seed": 3931597390,
-          "limit": 8
-        },
-        {
-          "id": "FIRE_SWEEP/COAT/1",
-          "role": "COAT",
-          "anchor": "BLADE",
-          "layer": "BEHIND_ACTOR",
-          "start": 100,
-          "end": 608,
-          "seed": 1674306527,
-          "limit": 7
-        },
-        {
-          "id": "FIRE_SWEEP/TRAIL/1",
-          "role": "TRAIL",
-          "anchor": "BLADE_PATH",
-          "layer": "BEHIND_ACTOR",
-          "start": 420,
-          "end": 648,
-          "seed": 2589209031,
-          "limit": 2
-        },
-        {
-          "id": "FIRE_SWEEP/CONTACT/1",
-          "role": "CONTACT",
-          "anchor": "TARGET",
-          "layer": "FRONT",
-          "start": 500,
-          "end": 680,
-          "seed": 930330791,
-          "limit": 9
-        },
-        {
-          "id": "FIRE_SWEEP/RESIDUE/1",
-          "role": "RESIDUE",
-          "anchor": "TARGET",
-          "layer": "FRONT",
-          "start": 520,
-          "end": 860,
-          "seed": 2906355985,
-          "limit": 10
-        }
-      ]
     }
   ],
   "sharedPalette": 256,
@@ -756,8 +510,8 @@
       "path": "/Users/yuto/workspace/necromance-brave/docs/design/skill-director/gifs/fire-sweep.gif",
       "width": 720,
       "durationMs": 1440,
-      "bytes": 579189,
-      "sha256": "85403ac05c9523e1a9db68ce5423d5c856715ec0d6d1373be55086b349d1729c"
+      "bytes": 552397,
+      "sha256": "ef2a145dbbe8493d7f55b79c0b3b718650026fc5bf65a947d9f6b06d72455cac"
     },
     {
       "frames": 54,
@@ -765,8 +519,8 @@
       "path": "/Users/yuto/workspace/necromance-brave/docs/design/skill-director/gifs/thunder-thrust.gif",
       "width": 720,
       "durationMs": 1080,
-      "bytes": 510121,
-      "sha256": "25d5a8b41daf6a0b21e7bbb7f2e8627b66daea20ed663c0293c6503ed697c96d"
+      "bytes": 473387,
+      "sha256": "317d52c3c1c0d64ff22f17b1b19bdf158e0c83401e92487f65ac44769226a3b4"
     },
     {
       "frames": 90,
@@ -774,8 +528,8 @@
       "path": "/Users/yuto/workspace/necromance-brave/docs/design/skill-director/gifs/heavy-cleave.gif",
       "width": 720,
       "durationMs": 1800,
-      "bytes": 807876,
-      "sha256": "c0b434ba2b048462635a167726550a10d5e7b8874e7319bd6a8b0d84ca83bdb2"
+      "bytes": 760712,
+      "sha256": "5d658cf58f0469a010550da1f94165cc612ab7d8337d98927ec9847ad9dc8797"
     },
     {
       "frames": 54,
@@ -783,26 +537,8 @@
       "path": "/Users/yuto/workspace/necromance-brave/docs/design/skill-director/gifs/thunder-thrust-slow.gif",
       "width": 720,
       "durationMs": 2160,
-      "bytes": 510121,
-      "sha256": "fb5e3316f2b2551633af4763d53d1011b3e6b63dad41aa19e03facc2c1c1d36b"
-    },
-    {
-      "frames": 72,
-      "height": 384,
-      "path": "/Users/yuto/workspace/necromance-brave/docs/design/skill-director/gifs/fire-sweep-slow.gif",
-      "width": 720,
-      "durationMs": 2880,
-      "bytes": 579189,
-      "sha256": "9b0bfe19baabed554e10403182a830300dfdfd7325260e0d29761ab8b86563f5"
-    },
-    {
-      "frames": 72,
-      "height": 768,
-      "path": "/Users/yuto/workspace/necromance-brave/docs/design/skill-director/gifs/body-before-after.gif",
-      "width": 720,
-      "durationMs": 2880,
-      "bytes": 1098170,
-      "sha256": "82393e0d937b34cb11b1bcd095502f520909694ce81616ace91b8b3ab54be741"
+      "bytes": 473387,
+      "sha256": "35e62ee24fbaf05723e4e8a731549a2371d83a89e11400b23f8f6576ffa03920"
     }
   ]
 }
