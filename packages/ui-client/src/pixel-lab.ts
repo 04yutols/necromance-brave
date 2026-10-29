@@ -1,5 +1,6 @@
 import { CardinalPixelStudio, CardinalSwordStudy, CardinalSkillVfx, SWORD_MOTIONS, POLISHED_SWORD_MOTIONS, ALL_SWORD_MOTIONS, type SwordMotion, canonicalJson, VFX_FAMILIES, type VfxFamily, type SkillVfxRecipe, SWORD_DURATION, SWORD_IMPACT, STUDIO_POSES, STUDIO_ENEMY_POSES, type StudioCatalog, type StudioRecipe, type StudioPose, type PixelWeapon, type SwordRig } from '@necromance/cardinal-engine';
 import './pixel-lab.css';
+import './skill-lab.css';
 
 const root = document.querySelector<HTMLElement>('#pixel-lab')!;
 const motionLabels:Record<SwordMotion,string>={REFERENCE:'基準の斬り',THRUST:'突き',CROSSCUT:'斜め薙ぎ（前版）',OVERHEAD:'振り下ろし',TRIPLE:'三連撃',SWEEP:'横薙ぎ（新）'};
@@ -7,7 +8,7 @@ const poseLabels = ['待機','溜め始め','振りかぶり','踏み込み','�
 const weaponLabels:Record<PixelWeapon,string> = {SWORD_1H:'片手剣',AXE_2H:'両手斧',SCYTHE:'鎌'};
 const actorLabels:Record<string,string> = {PLAYER:'PLAYER / 冒険者',DPS:'DPS / 軽装の剣士',TANK:'TANK / 重装の守り手'};
 const enemyLabels:Record<string,string> = {SLIME:'スライム',WOLF:'灰色の狼',GOLEM:'石鉄のゴーレム'};
-root.innerHTML = `<header><span>NECROMANCE BRAVE / ART STUDY 07</span><h1>黒鉄の冒険者</h1><p>胴体の前を横に払う。剣の奥行きまでつなぐ一振り。</p></header>
+root.innerHTML = `<header><span>NECROMANCE BRAVE / ART STUDY 07</span><h1>黒鉄の冒険者</h1><p>胴体の前を横に払う。剣の奥行きまでつなぐ一振り。</p>${location.protocol.startsWith('http')?'<a class="lab-link" href="skill-lab.html">代表スキルの確認へ</a>':''}</header>
 <section class="workbench"><div class="stage"><canvas id="actor" width="384" height="256" aria-label="キャラクターと敵の動作プレビュー"></canvas><div class="stage-meta"><span id="phase">待機</span><span id="timing"></span></div></div>
 <div class="controls"><div class="control-pair"><label>キャラクター<select id="character"></select></label><label>相手<select id="enemy"></select></label></div>
 <div class="control-pair"><label>武器<select id="weapon"></select></label><label>ポーズ<select id="pose">${STUDIO_POSES.map((p,i)=>`<option value="${p}">${poseLabels[i]}</option>`).join('')}</select></label></div>

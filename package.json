@@ -80,7 +80,10 @@
     "package:sword-polish-v2": "node scripts/package-pixel-pilot.mjs",
     "audit:sword-horizontal": "node scripts/audit-sword-horizontal.mjs",
     "export:sword-horizontal": "node scripts/export-sword-horizontal.mjs",
-    "package:sword-horizontal": "node scripts/package-pixel-pilot.mjs"
+    "package:sword-horizontal": "node scripts/package-pixel-pilot.mjs",
+    "audit:skill-director": "node scripts/audit-skill-director.mjs",
+    "export:skill-director": "node scripts/export-skill-director.mjs",
+    "package:skill-director": "node scripts/package-skill-director.mjs"
   },
   "engines": {
     "node": ">=22.22.0 <23",

@@ -1,0 +1,15 @@
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import { readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+const require=createRequire(new URL('../packages/ui-client/package.json',import.meta.url));
+const {build}=await import(pathToFileURL(require.resolve('vite')));
+const bundle=await build({configFile:false,logLevel:'silent',build:{write:false,lib:{entry:resolve('packages/ui-client/src/skill-lab.ts'),formats:['es'],fileName:'pixel-pilot'},minify:true}});
+const output=(Array.isArray(bundle)?bundle[0]:bundle).output;
+const script=output.find(o=>o.type==='chunk'&&o.isEntry).code;
+const style=output.filter(o=>o.type==='asset'&&o.fileName.endsWith('.css')).map(o=>o.source).join('\n');
+const catalog=await readFile('packages/ui-client/public/pixel-studio/catalog.json','utf8');
+const polish=await readFile('packages/ui-client/public/pixel-studio/sword/polish-rig.json','utf8');
+const html=`<!doctype html><html lang="ja"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>黒鉄の冒険者 / Skill director</title><style>${style}</style><main id="skill-lab"></main><script id="pixel-catalog" type="application/json">${catalog.replaceAll('<','\\u003c')}</script><script id="polish-catalog" type="application/json">${polish.replaceAll('<','\\u003c')}</script><script type="module">${script.replaceAll('</script','<\\/script')}</script></html>`;
+await writeFile('docs/design/skill-director/preview.html',html);
+console.log(JSON.stringify({path:'docs/design/skill-director/preview.html',bytes:Buffer.byteLength(html)}));

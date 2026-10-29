@@ -1,0 +1,19 @@
+import{createRequire}from'node:module';
+import{readFile,writeFile}from'node:fs/promises';
+import{createHash}from'node:crypto';
+import{pathToFileURL}from'node:url';
+import{resolve}from'node:path';
+import{CardinalSkillDirector,SIGNATURE_SKILLS}from'../packages/cardinal-engine/dist/index.js';
+const require=createRequire(new URL('../packages/ui-client/package.json',import.meta.url)),{chromium}=require('@playwright/test'),{build}=await import(pathToFileURL(require.resolve('vite'))),hash=p=>createHash('sha256').update(p).digest('hex');
+const catalog=JSON.parse(await readFile('packages/ui-client/public/pixel-studio/catalog.json')),rig=JSON.parse(await readFile('packages/ui-client/public/pixel-studio/sword/polish-rig.json')),director=new CardinalSkillDirector(catalog,rig),cases=[];
+for(const skill of SIGNATURE_SKILLS)for(const enemy of ['SLIME','WOLF','GOLEM'])for(const tier of [1,2,3]){
+ const recipe=director.recipe({seed:tier===3?9001:7,actor:'PLAYER',enemy,weapon:'SWORD_1H',subjectId:'PLAYER/pixel-studio',itemId:'studio/SWORD_1H',enemyId:`studio/${enemy}`},skill,tier);
+ const times=[...new Set([0,40,recipe.impactAt-1,recipe.impactAt,recipe.impactAt+Math.floor(recipe.stop/2),recipe.impactAt+recipe.stop-1,recipe.impactAt+recipe.stop,recipe.impactAt+recipe.stop+80,recipe.duration-1,recipe.duration,recipe.duration+320,...recipe.cues.flatMap(c=>[Math.max(0,c.start-1),c.start,c.end-1,c.end])])].sort((a,b)=>a-b);
+ for(const time of times){const frame=director.renderFrame(recipe,time),off=director.renderFrame(recipe,time,false).pixels;let borderDifferences=0;for(let y=0;y<256;y++)for(let x=0;x<384;x++)if(x===0||x===383||y===0||y===255){const n=(y*384+x)*4;for(let c=0;c<4;c++)if(frame.pixels[n+c]!==off[n+c])borderDifferences++;}const b=frame.enemyBounds,enemyClipped=!b||b.left<1||b.right>382||b.top<1||b.bottom>254;cases.push({recipe,time,sha256:hash(frame.pixels),stage:frame.stage,cues:frame.cues,borderDifferences,enemyBounds:b,enemyClipped});}
+}
+const bundle=await build({configFile:false,logLevel:'silent',build:{write:false,lib:{entry:resolve('packages/cardinal-engine/src/visual/CardinalSkillDirector.ts'),formats:['es']},minify:false}}),code=(Array.isArray(bundle)?bundle[0]:bundle).output.find(o=>o.type==='chunk'&&o.isEntry).code;
+const browser=await chromium.launch({channel:'chrome',headless:true});try{
+ const page=await browser.newPage();await page.goto(pathToFileURL(resolve('docs/design/skill-director/preview.html')).href);
+ const rows=await page.evaluate(async({catalog,rig,code,cases})=>{const{CardinalSkillDirector}=await import(URL.createObjectURL(new Blob([code],{type:'text/javascript'}))),director=new CardinalSkillDirector(catalog,rig),rows=[];for(const c of cases){const f=director.renderFrame(c.recipe,c.time),sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',f.pixels)),n=>n.toString(16).padStart(2,'0')).join('');rows.push({sha,stage:f.stage,cues:f.cues});}return rows;},{catalog,rig,code,cases});
+ const report={version:CardinalSkillDirector.version,libraryDigest:director.libraryDigest,cases:cases.length,passed:cases.every((c,i)=>c.sha256===rows[i].sha&&c.stage===rows[i].stage&&JSON.stringify(c.cues)===JSON.stringify(rows[i].cues)&&!c.enemyClipped&&!c.borderDifferences),rows:cases.map((c,i)=>({skill:c.recipe.skill,enemy:c.recipe.motion.scene.enemy,tier:c.recipe.tier,time:c.time,stage:c.stage,sha256:c.sha256,nodeChromeMatch:c.sha256===rows[i].sha&&c.stage===rows[i].stage&&JSON.stringify(c.cues)===JSON.stringify(rows[i].cues),borderDifferences:c.borderDifferences,enemyBounds:c.enemyBounds,enemyClipped:c.enemyClipped}))};await writeFile('docs/verification/skill-director-audit.json',JSON.stringify(report,null,2)+'\n');if(!report.passed)throw new Error('Signature replay or bounds audit failed');console.log(JSON.stringify({cases:report.cases,passed:report.passed}));
+}finally{await browser.close();}

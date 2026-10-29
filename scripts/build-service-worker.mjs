@@ -1,9 +1,9 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 const base = new URL('../packages/ui-client/dist/', import.meta.url);
-const entries = ['/','/index.html','/pixel-lab.html','/pixel-pilot/catalog.json', ... (await readdir(new URL('assets/', base))).map(f => `/assets/${f}`), ...(await readdir(new URL('floors/',base))).filter(f=>f.endsWith('.json')).sort().map(f=>`/floors/${f}`)];
+const entries = ['/','/index.html','/pixel-lab.html','/skill-lab.html','/pixel-pilot/catalog.json', ... (await readdir(new URL('assets/', base))).map(f => `/assets/${f}`), ...(await readdir(new URL('floors/',base))).filter(f=>f.endsWith('.json')).sort().map(f=>`/floors/${f}`)];
 const optional = ['/pixel-studio/catalog.json','/pixel-studio/sword/rig.json','/pixel-studio/sword/combat-rig.json','/pixel-studio/sword/polish-rig.json'];
-const hash = createHash('sha256').update(await readFile(new URL('index.html', base))).update(await Promise.all([...entries.filter(p=>p.startsWith('/floors/') || p.startsWith('/pixel-')), ...optional].map(async p=>createHash('sha256').update(await readFile(new URL('.'+p,base))).digest('hex'))).then(parts=>parts.join(''))).digest('hex').slice(0, 12);
+const hash = createHash('sha256').update(await readFile(new URL('index.html', base))).update(await Promise.all([...entries.filter(p=>p.startsWith('/floors/') || p.startsWith('/pixel-') || p === '/skill-lab.html'), ...optional].map(async p=>createHash('sha256').update(await readFile(new URL('.'+p,base))).digest('hex'))).then(parts=>parts.join(''))).digest('hex').slice(0, 12);
 const source = `const CACHE = 'necromance-${hash}';
 const ASSETS = ${JSON.stringify(entries)};
 const OPTIONAL = ${JSON.stringify(optional)};
