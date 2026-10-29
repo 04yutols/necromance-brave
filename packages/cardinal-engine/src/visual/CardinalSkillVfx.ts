@@ -1,3 +1,4 @@
+import {SWORD_MOTION_DIGEST,swordMotionDuration} from './SwordMotionTemplates.js';
 import {canonicalJson,sha256} from '../floors/CanonicalDigest.js';
 import {SeededPRNG} from '../prng/SeededPRNG.js';
 import {CardinalSwordStudy,type SwordStudyRecipe} from './CardinalSwordStudy.js';
@@ -31,17 +32,18 @@ const over=(s:Surface,p:Uint8ClampedArray,width=384,dy=0)=>{for(let n=0;n<p.leng
 /** Curated part grammar: family, attachment and lifespan are pinned in the recipe. */
 export class CardinalSkillVfx {
  public static readonly version='skill-vfx-1.0.0' as const;
- public readonly libraryDigest=sha256(canonicalJson({version:CardinalSkillVfx.version,parts:VFX_PARTS,colors:COLORS,timing:TIMING}));
- public constructor(public readonly study:CardinalSwordStudy){}
+ public readonly libraryDigest:string;
+ public constructor(public readonly study:CardinalSwordStudy){this.libraryDigest=sha256(canonicalJson({version:CardinalSkillVfx.version,parts:VFX_PARTS,colors:COLORS,timing:TIMING,...(study.motion==='REFERENCE'?{}:{motionDigest:SWORD_MOTION_DIGEST,motion:study.motion})}));}
+ private timing(family:VfxFamily){const base=TIMING[family],scale=swordMotionDuration(this.study.motion)/760;return{duration:Math.round(base.duration*scale),impactAt:Math.round(base.impactAt*scale),knots:base.knots.map(([t,v])=>[Math.round(t*scale),v] as const)};}
  public recipe(sword:SwordStudyRecipe,family:VfxFamily='NORMAL',intensity:1|2|3=2):SkillVfxRecipe{
   this.study.sample(sword,0);if(!VFX_FAMILIES.includes(family)||![1,2,3].includes(intensity))throw new RangeError('Unsupported VFX selection');
-  const timing=TIMING[family],random=new SeededPRNG(sword.scene.sparkSeed^0x56465831),parts=family==='NORMAL'?[]:VFX_PARTS.filter(p=>p.family===family).map(p=>({id:p.id,start:p.role==='AURA'?40:p.role==='SWEEP'?timing.impactAt-72:timing.impactAt,end:p.role==='AURA'?timing.impactAt+96:p.role==='SWEEP'?timing.impactAt+144:p.role==='IMPACT'?timing.impactAt+128:timing.impactAt+240,seed:random.nextInt(0,0xffffffff)}));
+  const timing=this.timing(family),random=new SeededPRNG(sword.scene.sparkSeed^0x56465831),parts=family==='NORMAL'?[]:VFX_PARTS.filter(p=>p.family===family).map(p=>({id:p.id,start:p.role==='AURA'?40:p.role==='SWEEP'?timing.impactAt-72:timing.impactAt,end:p.role==='AURA'?timing.impactAt+96:p.role==='SWEEP'?timing.impactAt+144:p.role==='IMPACT'?timing.impactAt+128:timing.impactAt+240,seed:random.nextInt(0,0xffffffff)}));
   return{version:CardinalSkillVfx.version,libraryDigest:this.libraryDigest,sword,family,intensity,duration:timing.duration,impactAt:timing.impactAt,parts};
  }
  private validate(r:SkillVfxRecipe){if(canonicalJson(r)!==canonicalJson(this.recipe(r.sword,r.family,r.intensity)))throw new Error('Skill VFX recipe or library digest does not match');}
  public baseTime(r:SkillVfxRecipe,time:number):number{
-  this.validate(r);if(!Number.isSafeInteger(time)||time<0)throw new RangeError('Invalid VFX time');const knots=TIMING[r.family].knots;if(time>=r.duration)return 760;
-  for(let i=1;i<knots.length;i++)if(time<=knots[i][0]){const[a,b]=knots[i-1],[c,d]=knots[i];return Math.round(b+(d-b)*(time-a)/(c-a));}return 760;
+  this.validate(r);if(!Number.isSafeInteger(time)||time<0)throw new RangeError('Invalid VFX time');const knots=this.timing(r.family).knots;if(time>=r.duration)return 760;
+  for(let i=1;i<knots.length;i++)if(time<=knots[i][0]){const[a,b]=knots[i-1],[c,d]=knots[i],value=Math.round(b+(d-b)*(time-a)/(c-a));return Math.max(time>=r.impactAt?320:0,Math.min(time<r.impactAt?319:759,value));}return 760;
  }
  public generationBrief(family:Element,role:Role):{part:VfxPart;prompt:string}{
   const part=VFX_PARTS.find(p=>p.family===family&&p.role===role);if(!part)throw new RangeError('Unsupported part');
@@ -67,6 +69,10 @@ export class CardinalSkillVfx {
     // The ribbon is swept by the actual blade, including the shared hitstop.
     if(baseTime<254||baseTime>445)continue;const t=baseTime>=320&&baseTime<368?320:baseTime,fade=baseTime>410?(445-baseTime)/35:1;
     const points=Array.from({length:9},(_,i)=>this.study.sample(r.sword,Math.max(248,t-32+i*4))),width=(family==='POWER'?15+scale*3:6+scale*2)*fade;
+    if(this.study.motion==='THRUST'){
+     const a=at(points[0].tip),b=at(points[8].tip),dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy)||1,n:SwordPoint=[-dy/length*width*.3,dx/length*width*.3];
+     triangle(back,a,[b[0]+n[0],b[1]+n[1]],[b[0]-n[0],b[1]-n[1]],colors[1]);line(back,a,b,colors[3]);continue;
+    }
     for(let i=0;i<8;i++)for(const [fraction,color]of [[1,colors[1]],[.55,colors[2]],[.15,colors[3]]] as const){const a=points[i],b=points[i+1],inner=(p:typeof a,u:number):SwordPoint=>{const dx=p.tip[0]-p.hand[0],dy=p.tip[1]-p.hand[1],l=Math.hypot(dx,dy),w=width*fraction*u;return[p.tip[0]-dx/l*w,p.tip[1]-dy/l*w+32];},aa=at(a.tip),bb=at(b.tip),ai=inner(a,i/8),bi=inner(b,(i+1)/8);triangle(back,aa,bb,bi,color);triangle(back,aa,bi,ai,color);}
    }else if(part.role==='IMPACT'){
     const u=local/(instance.end-instance.start),size=(1-u)*(8+scale*3);

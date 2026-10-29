@@ -59,3 +59,5 @@ export * from './floors/CanonicalDigest.js';
 export * from './floors/FloorDefinition.js';
 export * from './floors/CardinalFloorPackage.js';
 export * from './floors/AuthoredFloorResolver.js';
+
+export * from './visual/SwordMotionTemplates.js';
