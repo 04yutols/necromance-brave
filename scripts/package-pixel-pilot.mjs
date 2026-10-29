@@ -19,4 +19,5 @@ await writeFile('docs/design/sword-polish/preview.html',html);
 await writeFile('docs/design/skill-vfx/preview.html',html);
 await writeFile('docs/design/sword-motions/preview.html',html);
 await writeFile('docs/design/sword-polish-v2/preview.html',html);
+await writeFile('docs/design/sword-horizontal/preview.html',html);
 console.log(JSON.stringify({path:'docs/design/pixel-studio/preview.html',bytes:Buffer.byteLength(html)}));

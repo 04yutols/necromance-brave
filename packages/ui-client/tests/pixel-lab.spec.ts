@@ -126,3 +126,19 @@ test('polished triple attack has three holds, portable replay and an intact clas
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.selectOption('#motion','TRIPLE');await page.selectOption('#skill','NORMAL');await scrub(1060);
   await page.setViewportSize({width:1280,height:1000});await page.locator('.workbench').screenshot({path:fileURLToPath(new URL('../../../docs/verification/sword-polish-v2-lab.png',import.meta.url))});
 });
+
+test('horizontal sweep restores its projection and remains readable in a small mobile preview',async({page})=>{
+  await page.goto('/pixel-lab.html');await ready(page);await page.selectOption('#motion','SWEEP');await expect(page.locator('#motion-polish')).toBeChecked();
+  const scrub=async(time:number)=>page.locator('#time').evaluate((e,t)=>{const input=e as HTMLInputElement;input.value=String(t);input.dispatchEvent(new Event('input',{bubbles:true}));},time);
+  const pixels=(id:string)=>page.locator(id).evaluate(node=>(node as HTMLCanvasElement).toDataURL());
+  for(const enemy of ['SLIME','WOLF','GOLEM'])for(const family of ['NORMAL','FIRE','LIGHTNING','POWER']){
+    await page.selectOption('#enemy',enemy);await page.selectOption('#skill',family);const view=JSON.parse((await page.locator('#recipe').textContent())!);expect(view.version).toBe('pixel-studio-view-6');expect(view.vfx.sword.motion.version).toBe('sword-motion-3.0.0');const hit=view.vfx.hits[0];
+    await scrub(hit.at);await expect(page.locator('#phase')).toHaveText('命中');expect(await pixels('#compact')).toBe(await pixels('#actor'));const native=await pixels('#native');await scrub(hit.at+hit.stop-1);expect(await pixels('#native')).toBe(native);
+  }
+  const view=JSON.parse((await page.locator('#recipe').textContent())!),digest=await page.locator('#digest').textContent();await page.selectOption('#motion','OVERHEAD');await page.locator('#recipe-file').setInputFiles({name:'sweep.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(view))});await expect(page.locator('#motion')).toHaveValue('SWEEP');await expect(page.locator('#digest')).toHaveText(digest!);
+  await page.locator('#recipe-file').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...view,motion:'CROSSCUT'}))});await expect(page.locator('#status')).toContainText('未対応');await expect(page.locator('#digest')).toHaveText(digest!);
+  await page.selectOption('#enemy','WOLF');await page.selectOption('#skill','NORMAL');await scrub(340);await expect(page.locator('#comparison figcaption')).toHaveText(['斜め薙ぎ（前版）','横薙ぎ（新）']);
+  const box=await page.locator('#compact').boundingBox();expect(box!.width).toBe(194);expect(box!.height).toBe(130);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.locator('#compact-review').screenshot({path:fileURLToPath(new URL('../../../docs/verification/sword-horizontal-small.png',import.meta.url))});
+  await page.setViewportSize({width:1280,height:1000});await page.locator('.workbench').screenshot({path:fileURLToPath(new URL('../../../docs/verification/sword-horizontal-lab.png',import.meta.url))});
+});

@@ -3,3 +3,5 @@
 .comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.comparison-grid figure{border:1px solid #354145}.comparison-grid figcaption{font-size:12px;padding:10px}[hidden]{display:none!important}@media(max-width:600px){.comparison-grid{grid-template-columns:1fr}}
 
 .hit-points{font-size:10px;color:#c4ad80;line-height:1.8;margin:0 0 12px;overflow-wrap:anywhere}
+
+#compact{box-sizing:content-box;display:block;width:192px;height:128px;max-width:100%;border:1px solid #354145;image-rendering:pixelated}

@@ -1,18 +1,18 @@
-import { CardinalPixelStudio, CardinalSwordStudy, CardinalSkillVfx, SWORD_MOTIONS, POLISHED_SWORD_MOTIONS, type SwordMotion, canonicalJson, VFX_FAMILIES, type VfxFamily, type SkillVfxRecipe, SWORD_DURATION, SWORD_IMPACT, STUDIO_POSES, STUDIO_ENEMY_POSES, type StudioCatalog, type StudioRecipe, type StudioPose, type PixelWeapon, type SwordRig } from '@necromance/cardinal-engine';
+import { CardinalPixelStudio, CardinalSwordStudy, CardinalSkillVfx, SWORD_MOTIONS, POLISHED_SWORD_MOTIONS, ALL_SWORD_MOTIONS, type SwordMotion, canonicalJson, VFX_FAMILIES, type VfxFamily, type SkillVfxRecipe, SWORD_DURATION, SWORD_IMPACT, STUDIO_POSES, STUDIO_ENEMY_POSES, type StudioCatalog, type StudioRecipe, type StudioPose, type PixelWeapon, type SwordRig } from '@necromance/cardinal-engine';
 import './pixel-lab.css';
 
 const root = document.querySelector<HTMLElement>('#pixel-lab')!;
-const motionLabels:Record<SwordMotion,string>={REFERENCE:'基準の斬り',THRUST:'突き',CROSSCUT:'横薙ぎ',OVERHEAD:'振り下ろし',TRIPLE:'三連撃'};
+const motionLabels:Record<SwordMotion,string>={REFERENCE:'基準の斬り',THRUST:'突き',CROSSCUT:'斜め薙ぎ（前版）',OVERHEAD:'振り下ろし',TRIPLE:'三連撃',SWEEP:'横薙ぎ（新）'};
 const poseLabels = ['待機','溜め始め','振りかぶり','踏み込み','命中','振り抜き','戻り','姿勢を整える','防御','被弾'];
 const weaponLabels:Record<PixelWeapon,string> = {SWORD_1H:'片手剣',AXE_2H:'両手斧',SCYTHE:'鎌'};
 const actorLabels:Record<string,string> = {PLAYER:'PLAYER / 冒険者',DPS:'DPS / 軽装の剣士',TANK:'TANK / 重装の守り手'};
 const enemyLabels:Record<string,string> = {SLIME:'スライム',WOLF:'灰色の狼',GOLEM:'石鉄のゴーレム'};
-root.innerHTML = `<header><span>NECROMANCE BRAVE / ART STUDY 06</span><h1>黒鉄の冒険者</h1><p>腰から振り、髪まで追従する。三連撃へつながる攻撃。</p></header>
+root.innerHTML = `<header><span>NECROMANCE BRAVE / ART STUDY 07</span><h1>黒鉄の冒険者</h1><p>胴体の前を横に払う。剣の奥行きまでつなぐ一振り。</p></header>
 <section class="workbench"><div class="stage"><canvas id="actor" width="384" height="256" aria-label="キャラクターと敵の動作プレビュー"></canvas><div class="stage-meta"><span id="phase">待機</span><span id="timing"></span></div></div>
 <div class="controls"><div class="control-pair"><label>キャラクター<select id="character"></select></label><label>相手<select id="enemy"></select></label></div>
 <div class="control-pair"><label>武器<select id="weapon"></select></label><label>ポーズ<select id="pose">${STUDIO_POSES.map((p,i)=>`<option value="${p}">${poseLabels[i]}</option>`).join('')}</select></label></div>
 <div class="control-pair"><label>生成シード<input id="seed" type="number" min="0" max="4294967295" step="1" value="7"></label><label>再生速度<select id="speed"><option value="0.5">0.5倍</option><option value="1" selected>1倍</option><option value="2">2倍</option></select></label></div>
-<label>動きの型<select id="motion">${POLISHED_SWORD_MOTIONS.map(m=>`<option value="${m}">${motionLabels[m]}</option>`).join('')}</select></label>
+<label>動きの型<select id="motion">${ALL_SWORD_MOTIONS.map(m=>`<option value="${m}">${motionLabels[m]}</option>`).join('')}</select></label>
 <div class="control-pair"><label>エフェクト系統<select id="skill"><option value="NORMAL">通常攻撃</option><option value="FIRE">炎を纏う</option><option value="LIGHTNING">雷撃</option><option value="POWER">強斬撃</option></select></label><label>演出の強さ<select id="intensity"><option value="1">控えめ</option><option value="2" selected>標準</option><option value="3">強め</option></select></label></div>
 <label class="time-label" for="time">攻撃の時間 <span id="time-label">0 ms</span></label><input id="time" aria-label="攻撃の時間" type="range" min="0" max="960" step="1" value="0">
 <div id="hit-points" class="hit-points"></div><label class="check"><input id="motion-polish" type="checkbox" checked>動きの磨き込み（肩・髪・手応え）</label>
@@ -22,12 +22,13 @@ root.innerHTML = `<header><span>NECROMANCE BRAVE / ART STUDY 06</span><h1>黒鉄
 <p class="note">改良版は、腕と手首をつなぎ、刃先の動きから軌跡を描画。技ごとに腰・踏み込み・剣の軌道を変え、顔とマフラーの追従を加えています。</p><output id="status" aria-live="polite"></output></div></section>
 <section id="skill-parts"><h2>スキルの部品レシピ</h2><p>刀身への付着・実際の刃先の軌跡・敵への着弾・残留粒子。系統ごとに4部品、合計12部品を手続き描画します。</p><output id="parts-summary"></output><details><summary>部品を追加する生成指示</summary><pre id="part-brief"></pre></details></section>
 <section id="comparison"><h2>片手剣の動きを比較</h2><p>磨き込み時は同じ型の前版と比較。腰・肩・腕の順番と、振り抜き後の追従を確認できます。</p><div class="comparison-grid"><figure><canvas id="before" width="384" height="256" aria-label="従来の攻撃"></canvas><figcaption>従来</figcaption></figure><figure><canvas id="after" width="384" height="256" aria-label="改良した攻撃"></canvas><figcaption>改良版</figcaption></figure></div></section>
+<section id="compact-review"><h2>小さく表示したときの見え方</h2><p>同じシーンを幅192pxで表示。構え・刃の方向・着弾が読めるか確認します。</p><canvas id="compact" width="384" height="256" aria-label="小さい表示での戦闘プレビュー"></canvas></section>
 <section><h2>仲間と敵の生成テスト</h2><p>体格と装備の異なる3人。形の異なる3種の敵。</p><div id="cast" class="cast-grid"></div><details><summary>敵の待機・溜め・攻撃・戻り・被弾</summary><div id="enemy-matrix"></div></details></section>
 <section><h2>武器ごとの攻撃エフェクト</h2><p>片手剣の鋼の軌跡、斧の火花、鎌の魂の弧。発生から消えるまでを短くまとめています。</p><div id="effects-matrix" class="effects-grid"></div></section>
 <section class="proof"><details><summary>原寸と再現性の確認</summary><p>キャラクターの1倍表示と、現在のシーン出力のSHA-256。</p><div class="proof-row"><canvas id="native" width="256" height="224" aria-label="原寸表示"></canvas><code id="digest"></code></div><pre id="recipe"></pre></details></section>
 <section><details id="pose-sheet"><summary id="matrix-title">全ポーズの合成結果</summary><p>選んだキャラクターで使用できる武器と、10ポーズの一覧。</p><div id="matrix"></div></details></section>`;
 
-interface ViewSnapshot {version:'pixel-studio-view-2'|'pixel-studio-view-3'|'pixel-studio-view-4'|'pixel-studio-view-5';motion?:SwordMotion;vfx?:SkillVfxRecipe;recipe:StudioRecipe;pose:StudioPose;mode:'POSE'|'ATTACK';time:number;effects:boolean;study:{version:string;rigDigest:string}|null}
+interface ViewSnapshot {version:'pixel-studio-view-2'|'pixel-studio-view-3'|'pixel-studio-view-4'|'pixel-studio-view-5'|'pixel-studio-view-6';motion?:SwordMotion;vfx?:SkillVfxRecipe;recipe:StudioRecipe;pose:StudioPose;mode:'POSE'|'ATTACK';time:number;effects:boolean;study:{version:string;rigDigest:string}|null}
 try {
   const embedded = document.querySelector<HTMLScriptElement>('#pixel-catalog');
   const catalog:StudioCatalog = embedded ? JSON.parse(embedded.textContent!) : await (async()=>{
@@ -42,6 +43,7 @@ try {
   const embeddedPolish=document.querySelector<HTMLScriptElement>('#polish-catalog');
   const polishRig:SwordRig=embeddedPolish?JSON.parse(embeddedPolish.textContent!):await(async()=>{const r=await fetch(`${import.meta.env.BASE_URL}pixel-studio/sword/polish-rig.json`);if(!r.ok)throw new Error('髪の動作素材を読み込めません');return r.json();})();
   const polishedStudies=new Map(POLISHED_SWORD_MOTIONS.map(m=>[m,new CardinalSwordStudy(catalog,m==='REFERENCE'?combatRig:polishRig,m,'POLISHED')]));
+  const sweepStudy=new CardinalSwordStudy(catalog,polishRig,'SWEEP','HORIZONTAL');
   const studies=new Map(SWORD_MOTIONS.map(m=>[m,new CardinalSwordStudy(catalog,combatRig,m)]));
   const combatStudy=studies.get('REFERENCE')!;let study=combatStudy;
   let vfx=new CardinalSkillVfx(study);
@@ -59,25 +61,26 @@ try {
   const isStudy=()=>studyToggle.checked&&actor.value==='PLAYER'&&weapon.value==='SWORD_1H';
   const make=(a=actor.value,w=weapon.value as PixelWeapon,e=enemy.value)=>engine.recipe({seed:Number(seed.value),actor:a,enemy:e,weapon:w,subjectId:`${a}/pixel-studio`,itemId:`studio/${w}`,enemyId:`studio/${e}`});
   const draw=(canvas:HTMLCanvasElement,pixels:Uint8ClampedArray,width:number,height:number)=>canvas.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(pixels),width,height),0,0);
-  const snapshot=():ViewSnapshot=>({version:study===legacyStudy?'pixel-studio-view-2':isStudy()&&study.polished?'pixel-studio-view-5':isStudy()&&study.motion!=='REFERENCE'?'pixel-studio-view-4':'pixel-studio-view-3',...(isStudy()&&study!==legacyStudy?{vfx:skillRecipe(),...(study.motion==='REFERENCE'?{}:{motion:study.motion})}:{}),recipe:active,pose:pose.value as StudioPose,mode,time:playhead,effects:effects.checked,study:isStudy()?{version:CardinalSwordStudy.version,rigDigest:study.digest}:null});
+  const snapshot=():ViewSnapshot=>({version:study===legacyStudy?'pixel-studio-view-2':isStudy()&&study.motion==='SWEEP'?'pixel-studio-view-6':isStudy()&&study.polished?'pixel-studio-view-5':isStudy()&&study.motion!=='REFERENCE'?'pixel-studio-view-4':'pixel-studio-view-3',...(isStudy()&&study!==legacyStudy?{vfx:skillRecipe(),...(study.motion==='REFERENCE'?{}:{motion:study.motion})}:{}),recipe:active,pose:pose.value as StudioPose,mode,time:playhead,effects:effects.checked,study:isStudy()?{version:CardinalSwordStudy.version,rigDigest:study.digest}:null});
   const period=()=>isStudy()?vfx.recipe(study.recipe(make()),skill.value as VfxFamily,Number(intensity.value) as 1|2|3).duration+320:CardinalPixelStudio.sampleAttack(weapon.value as PixelWeapon,0).duration+320;
   const update=()=>{
     const request=++serial;
     try{
       active=make();time.max=String(period());time.value=String(playhead);el('time-label').textContent=`${playhead} ms`;
       for(const id of ['play','attack','export'])(el<HTMLButtonElement>(id)).disabled=false;
-      studyToggle.disabled=actor.value!=='PLAYER'||weapon.value!=='SWORD_1H';el('comparison').hidden=studyToggle.disabled||study.motion==='TRIPLE';skill.disabled=studyToggle.disabled||!studyToggle.checked;motion.disabled=skill.disabled;polish.disabled=skill.disabled||motion.value==='REFERENCE'||motion.value==='TRIPLE';(motion.querySelector('option[value=TRIPLE]') as HTMLOptionElement).disabled=!polish.checked;intensity.disabled=skill.disabled||skill.value==='NORMAL';el('skill-parts').hidden=skill.disabled;el('hit-points').hidden=skill.disabled;
+      studyToggle.disabled=actor.value!=='PLAYER'||weapon.value!=='SWORD_1H';el('comparison').hidden=studyToggle.disabled||study.motion==='TRIPLE';skill.disabled=studyToggle.disabled||!studyToggle.checked;motion.disabled=skill.disabled;polish.disabled=skill.disabled||motion.value==='REFERENCE'||motion.value==='TRIPLE'||motion.value==='SWEEP';for(const id of ['TRIPLE','SWEEP'])(motion.querySelector(`option[value=${id}]`) as HTMLOptionElement).disabled=!polish.checked;intensity.disabled=skill.disabled||skill.value==='NORMAL';el('skill-parts').hidden=skill.disabled;el('hit-points').hidden=skill.disabled;
       const override=mode==='POSE'?pose.value as StudioPose:undefined;
       const polished=isStudy()?vfx.renderFrame(skillRecipe(),playhead,effects.checked,override):null;
       const legacy=polished?null:engine.renderScene(active,playhead,effects.checked,override);
       const pixels=polished?.pixels??legacy!.pixels;
       if(mode==='ATTACK')pose.value=polished?polished.geometry.phase:legacy!.motion.pose;
-      draw(el<HTMLCanvasElement>('actor'),pixels,384,256);draw(el<HTMLCanvasElement>('native'),polished?.actor??engine.renderActor(active,pose.value as StudioPose),256,224);
+      draw(el<HTMLCanvasElement>('actor'),pixels,384,256);draw(el<HTMLCanvasElement>('compact'),pixels,384,256);draw(el<HTMLCanvasElement>('native'),polished?.actor??engine.renderActor(active,pose.value as StudioPose),256,224);
       el('phase').textContent=poseLabels[STUDIO_POSES.indexOf(pose.value as StudioPose)];el('timing').textContent=`${weaponLabels[active.weapon]} / ${polished?polished.duration:legacy!.motion.duration} ms`;
       if(!studyToggle.disabled){
         const beforeMotion=CardinalPixelStudio.sampleAttack('SWORD_1H',0),newTime=isStudy()?polished!.baseTime:Math.round(playhead<=beforeMotion.impactAt?playhead*SWORD_IMPACT/beforeMotion.impactAt:SWORD_IMPACT+(playhead-beforeMotion.impactAt)*(SWORD_DURATION-SWORD_IMPACT)/(beforeMotion.duration-beforeMotion.impactAt));
         const oldTime=Math.max(0,Math.round(newTime<=SWORD_IMPACT?newTime*beforeMotion.impactAt/SWORD_IMPACT:beforeMotion.impactAt+(newTime-SWORD_IMPACT)*(beforeMotion.duration-beforeMotion.impactAt)/(SWORD_DURATION-SWORD_IMPACT)));
-        const prior=study.polished&&study.motion!=='TRIPLE'?studies.get(study.motion as typeof SWORD_MOTIONS[number])!:null;
+        const prior=study.motion==='SWEEP'?polishedStudies.get('CROSSCUT')!:study.polished&&study.motion!=='TRIPLE'?studies.get(study.motion as typeof SWORD_MOTIONS[number])!:null;
+        el('comparison').querySelectorAll('figcaption').forEach((caption,i)=>caption.textContent=study.motion==='SWEEP'?(i?'横薙ぎ（新）':'斜め薙ぎ（前版）'):(i?'改良版':'従来'));
         draw(el<HTMLCanvasElement>('before'),prior?prior.renderFrame(prior.recipe(active),newTime,effects.checked,override).pixels:legacy?.pixels??engine.renderScene(active,oldTime,effects.checked,override).pixels,384,256);
         draw(el<HTMLCanvasElement>('after'),polished?.pixels??study.renderFrame(study.recipe(active),newTime,effects.checked,override).pixels,384,256);
       }
@@ -111,7 +114,7 @@ try {
     if(raf!==undefined)raf=requestAnimationFrame(animate);
   };
   const start=(loop:boolean)=>{stop();mode='ATTACK';runLoop=loop;if(playhead>=period()||!loop)playhead=0;lastNow=0;fraction=0;play.textContent='停止';raf=requestAnimationFrame(animate);};
-  for(const control of [actor,enemy,weapon,seed,skill,intensity,motion,polish])control.addEventListener('change',()=>{stop();if(!polish.checked&&motion.value==='TRIPLE')motion.value='OVERHEAD';study=polish.checked?polishedStudies.get(motion.value as SwordMotion)!:studies.get(motion.value as typeof SWORD_MOTIONS[number])!;vfx=new CardinalSkillVfx(study);if(control===actor)syncWeapons();playhead=0;mode='POSE';pose.value='IDLE';update();try{matrix();galleries();}catch{/* update reports invalid input. */}});
+  for(const control of [actor,enemy,weapon,seed,skill,intensity,motion,polish])control.addEventListener('change',()=>{stop();if(!polish.checked&&['TRIPLE','SWEEP'].includes(motion.value))motion.value='OVERHEAD';study=motion.value==='SWEEP'?sweepStudy:polish.checked?polishedStudies.get(motion.value as typeof POLISHED_SWORD_MOTIONS[number])!:studies.get(motion.value as typeof SWORD_MOTIONS[number])!;vfx=new CardinalSkillVfx(study);if(control===actor)syncWeapons();playhead=0;mode='POSE';pose.value='IDLE';update();try{matrix();galleries();}catch{/* update reports invalid input. */}});
   pose.addEventListener('change',()=>{stop();mode='POSE';playhead=0;update();});
   effects.addEventListener('change',update);
   studyToggle.addEventListener('change',()=>{stop();mode='POSE';playhead=0;pose.value='IDLE';update();matrix();galleries();});
@@ -127,12 +130,13 @@ try {
   file.addEventListener('change',async()=>{
     stop();try{
       const selected=file.files?.[0];if(!selected)return;const view=JSON.parse(await selected.text()) as Omit<ViewSnapshot,'version'>&{version:string};
-      if(!['pixel-studio-view-1','pixel-studio-view-2','pixel-studio-view-3','pixel-studio-view-4','pixel-studio-view-5'].includes(view.version)||!STUDIO_POSES.includes(view.pose)||!['POSE','ATTACK'].includes(view.mode)||!Number.isSafeInteger(view.time)||view.time<0||typeof view.effects!=='boolean')throw new Error('未対応の表示レシピです');
+      if(!['pixel-studio-view-1','pixel-studio-view-2','pixel-studio-view-3','pixel-studio-view-4','pixel-studio-view-5','pixel-studio-view-6'].includes(view.version)||!STUDIO_POSES.includes(view.pose)||!['POSE','ATTACK'].includes(view.mode)||!Number.isSafeInteger(view.time)||view.time<0||typeof view.effects!=='boolean')throw new Error('未対応の表示レシピです');
       engine.renderActor(view.recipe,view.pose);
       const polished=view.version!=='pixel-studio-view-1'&&view.study!==null;
       if((view.version==='pixel-studio-view-4'||view.version==='pixel-studio-view-5')&&(!view.motion||view.motion==='REFERENCE'||!(view.version==='pixel-studio-view-5'?POLISHED_SWORD_MOTIONS:SWORD_MOTIONS as readonly SwordMotion[]).includes(view.motion)))throw new Error('未対応の動きの型です');
-      const modern=['pixel-studio-view-3','pixel-studio-view-4','pixel-studio-view-5'].includes(view.version);
-      const importedStudy=view.version==='pixel-studio-view-5'?polishedStudies.get(view.motion!)!:view.version==='pixel-studio-view-4'?studies.get(view.motion! as typeof SWORD_MOTIONS[number])!:modern?combatStudy:legacyStudy,importedVfx=new CardinalSkillVfx(importedStudy);
+      if(view.version==='pixel-studio-view-6'&&view.motion!=='SWEEP')throw new Error('未対応の動きの型です');
+      const modern=['pixel-studio-view-3','pixel-studio-view-4','pixel-studio-view-5','pixel-studio-view-6'].includes(view.version);
+      const importedStudy=view.version==='pixel-studio-view-6'?sweepStudy:view.version==='pixel-studio-view-5'?polishedStudies.get(view.motion! as typeof POLISHED_SWORD_MOTIONS[number])!:view.version==='pixel-studio-view-4'?studies.get(view.motion! as typeof SWORD_MOTIONS[number])!:modern?combatStudy:legacyStudy,importedVfx=new CardinalSkillVfx(importedStudy);
       if(polished){if(!view.study||view.study.version!==CardinalSwordStudy.version||view.study.rigDigest!==importedStudy.digest)throw new Error('Sword recipe version or asset digest do not match');importedStudy.recipe(view.recipe);}
       if(modern&&polished){
         if(!view.vfx||canonicalJson(view.vfx.sword.scene)!==canonicalJson(view.recipe))throw new Error('スキルとキャラクターのレシピが一致しません');
