@@ -1,5 +1,3 @@
-import {SWORD_FULL_BODY_DIGEST} from './SwordFullBodyMotion.js';
-import {SWORD_FACING_DIGEST} from './SwordFacingParts.js';
 import {canonicalJson,sha256} from '../floors/CanonicalDigest.js';
 import {SeededPRNG} from '../prng/SeededPRNG.js';
 import {CardinalPixelStudio,type StudioCatalog} from './CardinalPixelStudio.js';
@@ -19,12 +17,10 @@ const DEFINITIONS={
  THUNDER_THRUST:{motion:'THRUST',layout:'FIT_SCENE_1',family:'LIGHTNING',duration:760,impactAt:280,stop:20,flash:12,release:210,charge:60,settle:600,residueEnd:440,clock:[[0,0],[60,90],[150,200],[210,248],[280,320],[300,368],[390,450],[600,620],[760,760]],palette:[[45,62,112,255],[88,124,205,255],[170,220,252,255],[253,252,225,255]]},
  HEAVY_CLEAVE:{motion:'OVERHEAD',family:'POWER',duration:1480,impactAt:700,stop:100,flash:20,release:600,charge:160,settle:1320,residueEnd:1100,clock:[[0,0],[160,90],[430,200],[600,248],[700,320],[800,368],[1060,450],[1320,620],[1480,760]],palette:[[52,70,79,255],[111,141,152,255],[200,196,164,255],[255,246,213,255]]}
 } as const;
-export const SIGNATURE_SKILL_VERSION='skill-director-2.0.0';
-export type SignatureEdition='ORIGINAL'|'FULL_BODY';
+export const SIGNATURE_SKILL_VERSION='skill-director-1.0.0';
 const LIMITS={TELL:8,COAT:7,TRAIL:2,CONTACT:9,RESIDUE:10} as const;
-const ORIGINAL_LIBRARY=sha256(canonicalJson({version:'skill-director-1.0.0',definitions:DEFINITIONS,roles:ROLES,limits:LIMITS,motions:[SWORD_SWEEP_DIGEST,SWORD_POLISH_DIGEST]}));
-const LIBRARY=sha256(canonicalJson({version:SIGNATURE_SKILL_VERSION,original:ORIGINAL_LIBRARY,motion:SWORD_FULL_BODY_DIGEST,facing:SWORD_FACING_DIGEST}));
-export interface SignatureRecipe {version:typeof SIGNATURE_SKILL_VERSION|'skill-director-1.0.0';libraryDigest:string;skill:SignatureSkill;tier:1|2|3;motion:SwordStudyRecipe;duration:number;impactAt:number;stop:number;clock:readonly(readonly[number,number])[];cues:SkillCue[]}
+const LIBRARY=sha256(canonicalJson({version:SIGNATURE_SKILL_VERSION,definitions:DEFINITIONS,roles:ROLES,limits:LIMITS,motions:[SWORD_SWEEP_DIGEST,SWORD_POLISH_DIGEST]}));
+export interface SignatureRecipe {version:typeof SIGNATURE_SKILL_VERSION;libraryDigest:string;skill:SignatureSkill;tier:1|2|3;motion:SwordStudyRecipe;duration:number;impactAt:number;stop:number;clock:readonly(readonly[number,number])[];cues:SkillCue[]}
 const surface=()=>({pixels:new Uint8ClampedArray(384*256*4),width:384,height:256});
 type Surface=ReturnType<typeof surface>;
 const put=(s:Surface,x:number,y:number,c:ArrayLike<number>)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<384&&y<256&&c[3])s.pixels.set(c,(y*384+x)*4);};
@@ -36,19 +32,18 @@ const polygon=(s:Surface,points:SwordPoint[],color:readonly number[])=>{for(let 
 /** Accepted motion plus a curated sequence of tell, coating, trail, contact and residue. */
 export class CardinalSkillDirector {
  public static readonly version=SIGNATURE_SKILL_VERSION;
- public readonly libraryDigest:string;
+ public readonly libraryDigest=LIBRARY;
  private readonly baseline:CardinalPixelStudio;
  private readonly studies:Record<SignatureSkill,CardinalSwordStudy>;
- public constructor(catalog:StudioCatalog,rig:SwordRig,public readonly edition:SignatureEdition='FULL_BODY'){
-  if(!['FULL_BODY','ORIGINAL'].includes(edition))throw new RangeError('Unsupported signature edition');this.libraryDigest=edition==='FULL_BODY'?LIBRARY:ORIGINAL_LIBRARY;
-  this.baseline=new CardinalPixelStudio(catalog);this.studies={FIRE_SWEEP:new CardinalSwordStudy(catalog,rig,'SWEEP',edition==='FULL_BODY'?'FULL_BODY':'HORIZONTAL'),THUNDER_THRUST:new CardinalSwordStudy(catalog,rig,'THRUST',edition==='FULL_BODY'?'FULL_BODY':'POLISHED',true),HEAVY_CLEAVE:new CardinalSwordStudy(catalog,rig,'OVERHEAD',edition==='FULL_BODY'?'FULL_BODY':'POLISHED')};
+ public constructor(catalog:StudioCatalog,rig:SwordRig){
+  this.baseline=new CardinalPixelStudio(catalog);this.studies={FIRE_SWEEP:new CardinalSwordStudy(catalog,rig,'SWEEP','HORIZONTAL'),THUNDER_THRUST:new CardinalSwordStudy(catalog,rig,'THRUST','POLISHED',true),HEAVY_CLEAVE:new CardinalSwordStudy(catalog,rig,'OVERHEAD','POLISHED')};
  }
  public recipe(input:Parameters<CardinalPixelStudio['recipe']>[0],skill:SignatureSkill,tier:1|2|3=2):SignatureRecipe{
   if(!SIGNATURE_SKILLS.includes(skill)||![1,2,3].includes(tier))throw new RangeError('Unsupported signature skill');
   const scene=this.baseline.recipe(input),d=DEFINITIONS[skill],motion=this.studies[skill].recipe(scene),random=new SeededPRNG(scene.sparkSeed^0x534b4c31);
   const ranges={TELL:[0,d.charge+80],COAT:[d.charge,d.impactAt+d.stop+60],TRAIL:[d.release,d.impactAt+d.stop+100],CONTACT:[d.impactAt,d.impactAt+(skill==='THUNDER_THRUST'?120:180)],RESIDUE:[d.impactAt+20,d.residueEnd]} as const;
   const cues=ROLES.map(role=>({id:`${skill}/${role}/1`,role,anchor:role==='TELL'?(skill==='HEAVY_CLEAVE'?'FRONT_FOOT':'BLADE'):role==='COAT'?'BLADE':role==='TRAIL'?'BLADE_PATH':role==='RESIDUE'&&skill==='HEAVY_CLEAVE'?'GROUND':'TARGET',layer:role==='CONTACT'||role==='RESIDUE'?'FRONT':'BEHIND_ACTOR',start:ranges[role][0],end:ranges[role][1],seed:random.nextInt(0,0xffffffff),limit:LIMITS[role]}) as SkillCue);
-  return{version:this.edition==='FULL_BODY'?SIGNATURE_SKILL_VERSION:'skill-director-1.0.0',libraryDigest:this.libraryDigest,skill,tier,motion,duration:d.duration,impactAt:d.impactAt,stop:d.stop,clock:structuredClone(d.clock),cues};
+  return{version:SIGNATURE_SKILL_VERSION,libraryDigest:this.libraryDigest,skill,tier,motion,duration:d.duration,impactAt:d.impactAt,stop:d.stop,clock:structuredClone(d.clock),cues};
  }
  private validate(r:SignatureRecipe){if(canonicalJson(r)!==canonicalJson(this.recipe(r.motion.scene,r.skill,r.tier)))throw new Error('Signature recipe, timing or library digest does not match');}
  private clock(r:SignatureRecipe,time:number):number{
@@ -62,14 +57,6 @@ export class CardinalSkillDirector {
   const d=DEFINITIONS[skill],colors=d.palette.map(c=>'#'+c.slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('')).join(',');
   const nativeSize=role==='TRAIL'?[64,32]:[48,48],pivot=role==='TRAIL'?[0,16]:role==='TELL'&&skill==='HEAVY_CLEAVE'?[24,42]:[24,24],anchor=role==='TELL'?(skill==='HEAVY_CLEAVE'?'FRONT_FOOT':'BLADE'):role==='COAT'?'BLADE':role==='TRAIL'?'BLADE_PATH':role==='RESIDUE'&&skill==='HEAVY_CLEAVE'?'GROUND':'TARGET';
   return{id:`${skill}/${role}/1`,role,frames:4,nativeSize,pivot,anchor,layer:role==='CONTACT'||role==='RESIDUE'?'FRONT':'BEHIND_ACTOR',maxInstances:LIMITS[role],prompt:`Japanese fantasy RPG pixel effect for ${skill}, role ${role}. Four lifetime frames in one strip; each ${nativeSize.join('x')} native pixels, fixed pivot ${pivot.join(',')}, right-facing local orientation, attachment ${anchor}. True transparent background, binary alpha, palette ${colors}, crisp clustered pixels. No character, weapon, text, soft glow or camera motion. The recipe controls attachment and time. Separate the tell, release, contact and residue silhouettes.`,motion:d.motion};
- }
- public motionBrief(skill:SignatureSkill){
-  if(!SIGNATURE_SKILLS.includes(skill))throw new RangeError('Unsupported signature motion');
-  return{skill,edition:this.edition,motionVersion:this.edition==='FULL_BODY'?'sword-motion-4.0.0':skill==='FIRE_SWEEP'?'sword-motion-3.0.0':'sword-motion-2.0.0',
-   facingParts:skill==='FIRE_SWEEP'?['FRONT','SIDE','BACK']:['FRONT'],
-   pivots:['HIPS','SHOULDER','ELBOW','WRIST','HEAD','REAR_FOOT','FRONT_FOOT'],
-   action:skill==='FIRE_SWEEP'?'Lead with the pelvis, turn the chest and then the head. Plant the front foot through contact. Step the rear foot through the turn. Finish with the back toward the viewer and the blade across the far hip. Hold the advanced stance before lifting the feet to recover.':skill==='THUNDER_THRUST'?'Load the rear leg. Drive the hips forward into a long low front step. Keep the blade on the target line. Let the head and scarf follow the chest. Recover the front foot after the recoil.':'Sink into the windup, lift the blade above the crown, and drive from the hips. Compress the whole body through the downward cut. Hold the low follow-through before recovering.',
-   constraints:['Preserve character proportions, costume palette and pixel clusters in every facing.','Use rear hair and back costume seams in the back view; do not mirror the face or front buckle.','Keep the weapon pivot at the wrist and each arm segment connected.','Keep planted feet fixed during impact and lift them before recovery.','Do not reset the torso to the initial pose at contact. Effects follow the actual blade history.']};
  }
  private flame(out:Surface,root:SwordPoint,height:number,palette:readonly(readonly number[])[],lean:number){
   const[x,y]=root;polygon(out,[[x-3,y+2],[x-4,y-3],[x+lean-1,y-height],[x+lean+1,y-height*.42],[x+4,y-2],[x+2,y+2]],palette[1]);polygon(out,[[x-2,y+1],[x-2,y-2],[x+lean*.6,y-height*.68],[x+2,y-1],[x+1,y+1]],palette[2]);line(out,[x,y],[x,y-2],palette[3]);
