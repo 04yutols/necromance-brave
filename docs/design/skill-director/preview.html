@@ -5575,11 +5575,11 @@ var y = [
 		10,
 		0
 	]
-}, ee = (e) => typeof e == "string" && e.length > 0 && e.length <= 512, D = (t, n, r) => {
+}, D = (e) => typeof e == "string" && e.length > 0 && e.length <= 512, O = (t, n, r) => {
 	let i = 2166136261;
 	for (let e of `pixel-studio-1/${r}/${n}`) i = Math.imul(i ^ e.codePointAt(0), 16777619) >>> 0;
 	return new e(e.computeDeterministicSeed(t, 1, i));
-}, O = class t {
+}, ee = class t {
 	static version = "pixel-studio-1.0.0";
 	catalog;
 	pixelCache = /* @__PURE__ */ new Map();
@@ -5647,7 +5647,7 @@ var y = [
 			e.subjectId,
 			e.itemId,
 			e.enemyId
-		].every(ee)) throw RangeError("Invalid studio identity");
+		].every(D)) throw RangeError("Invalid studio identity");
 		if (!Object.hasOwn(this.catalog.actors, e.actor) || !Object.hasOwn(this.catalog.enemies, e.enemy) || !this.supportedWeapons(e.actor).includes(e.weapon)) throw RangeError("Unsupported studio combination");
 		return {
 			version: t.version,
@@ -5659,10 +5659,10 @@ var y = [
 			subjectId: e.subjectId,
 			itemId: e.itemId,
 			enemyId: e.enemyId,
-			cloth: D(e.seed, e.subjectId, "cloth").nextInt(0, 2),
-			gem: D(e.seed, e.itemId, "gem").nextInt(0, 2),
-			enemyTone: D(e.seed, e.enemyId, "enemy").nextInt(0, 2),
-			sparkSeed: D(e.seed, e.itemId, "sparks").nextInt(0, 4294967295)
+			cloth: O(e.seed, e.subjectId, "cloth").nextInt(0, 2),
+			gem: O(e.seed, e.itemId, "gem").nextInt(0, 2),
+			enemyTone: O(e.seed, e.enemyId, "enemy").nextInt(0, 2),
+			sparkSeed: O(e.seed, e.itemId, "sparks").nextInt(0, 4294967295)
 		};
 	}
 	validate(e) {
@@ -5936,7 +5936,7 @@ var y = [
 			enemyPose: l
 		};
 	}
-}, te = [
+}, k = [
 	0,
 	36,
 	71,
@@ -6118,40 +6118,194 @@ var y = [
 	4095,
 	4096,
 	4096
-], k = 4096, A = (e) => Math.round(e * 256) / 256;
-function j(e) {
+], A = 4096, j = (e) => Math.round(e * 256) / 256;
+function M(e) {
 	let t = (e) => {
 		let t = (Math.round(e * 2) % 720 + 720) % 720, n = t % 180, r = Math.floor(t / 180);
-		return r === 0 ? te[n] : r === 1 ? te[180 - n] : r === 2 ? -te[n] : -te[180 - n];
+		return r === 0 ? k[n] : r === 1 ? k[180 - n] : r === 2 ? -k[n] : -k[180 - n];
 	};
 	return [t(e + 90), t(e)];
 }
-function M(e, t) {
-	let [n, r] = j(t);
-	return [A((e[0] * n - e[1] * r) / k), A((e[0] * r + e[1] * n) / k)];
+function N(e, t) {
+	let [n, r] = M(t);
+	return [j((e[0] * n - e[1] * r) / A), j((e[0] * r + e[1] * n) / A)];
 }
-var N = (e, t, n) => e + (t - e) * n, ne = (e) => e * e * (3 - 2 * e), P = (e, t, n) => Math.max(t, Math.min(n, e));
-function F(e, t) {
+var P = (e, t, n) => e + (t - e) * n, te = (e) => e * e * (3 - 2 * e), F = (e, t, n) => Math.max(t, Math.min(n, e));
+function I(e, t) {
 	let n = 0;
 	for (; n < t.length - 2 && e > t[n + 1][0];) n++;
 	let [r, i] = t[n], [a, o] = t[n + 1];
-	return A(N(i, o, ne(P((e - r) / (a - r), 0, 1))));
+	return j(P(i, o, te(F((e - r) / (a - r), 0, 1))));
 }
-function I(e, t) {
-	let n = t[0] - e[0], r = t[1] - e[1], i = Math.hypot(n, r), a = P(i, 1, 34.95), o = n / (i || 1), s = r / (i || 1), c = (-35 + a * a) / (2 * a), l = Math.sqrt(Math.max(0, 289 - c * c));
+function L(e, t) {
+	let n = t[0] - e[0], r = t[1] - e[1], i = Math.hypot(n, r), a = F(i, 1, 34.95), o = n / (i || 1), s = r / (i || 1), c = (-35 + a * a) / (2 * a), l = Math.sqrt(Math.max(0, 289 - c * c));
 	return {
-		elbow: [A(e[0] + o * c - s * l), A(e[1] + s * c + o * l)],
-		hand: [A(e[0] + o * a), A(e[1] + s * a)]
+		elbow: [j(e[0] + o * c - s * l), j(e[1] + s * c + o * l)],
+		hand: [j(e[0] + o * a), j(e[1] + s * a)]
 	};
 }
-var re = [
+// packages/cardinal-engine/dist/visual/SwordSkillAccent.js
+var ne = [
+	"FIRE_FINISH",
+	"THUNDER_STEP",
+	"HEAVY_LOAD"
+], re = {
+	FIRE_FINISH: {
+		x: [
+			[0, 0],
+			[368, 0],
+			[450, 3],
+			[520, 3],
+			[620, 0],
+			[760, 0]
+		],
+		y: [
+			[0, 0],
+			[368, 0],
+			[450, 1],
+			[520, 1],
+			[620, 0],
+			[760, 0]
+		],
+		lean: [
+			[0, 0],
+			[368, 0],
+			[450, 4],
+			[520, 4],
+			[620, 0],
+			[760, 0]
+		],
+		handX: [
+			[0, 0],
+			[368, 0],
+			[450, -4],
+			[520, -4],
+			[620, 0],
+			[760, 0]
+		],
+		handY: [
+			[0, 0],
+			[368, 0],
+			[450, 3],
+			[520, 3],
+			[620, 0],
+			[760, 0]
+		],
+		foot: 0
+	},
+	THUNDER_STEP: {
+		x: [
+			[0, 0],
+			[200, -1],
+			[248, -1],
+			[320, 4],
+			[368, 4],
+			[450, 3],
+			[620, 0],
+			[760, 0]
+		],
+		y: [[0, 0], [760, 0]],
+		lean: [
+			[0, 0],
+			[248, 0],
+			[320, 3],
+			[368, 3],
+			[450, 1],
+			[620, 0],
+			[760, 0]
+		],
+		handX: [
+			[0, 0],
+			[248, 0],
+			[320, 2],
+			[368, 2],
+			[450, 1],
+			[620, 0],
+			[760, 0]
+		],
+		handY: [[0, 0], [760, 0]],
+		foot: 4
+	},
+	HEAVY_LOAD: {
+		x: [
+			[0, 0],
+			[200, -2],
+			[248, -2],
+			[320, 1],
+			[368, 1],
+			[450, 2],
+			[620, 0],
+			[760, 0]
+		],
+		y: [
+			[0, 0],
+			[200, 3],
+			[248, 3],
+			[320, 0],
+			[368, 0],
+			[450, 2],
+			[620, 0],
+			[760, 0]
+		],
+		lean: [
+			[0, 0],
+			[200, -3],
+			[248, -3],
+			[320, 0],
+			[368, 0],
+			[450, 2],
+			[620, 0],
+			[760, 0]
+		],
+		handX: [[0, 0], [760, 0]],
+		handY: [
+			[0, 0],
+			[200, -3],
+			[248, -3],
+			[320, 0],
+			[368, 0],
+			[450, 1],
+			[620, 0],
+			[760, 0]
+		],
+		foot: 0
+	}
+}, ie = v(_({
+	version: "sword-skill-accent-1",
+	curves: re
+})), R = (e, t) => [j(e[0] + t[0]), j(e[1] + t[1])];
+function ae(e, t, n) {
+	let r = re[n], i = e.effectiveTime, a = [I(i, r.x), I(i, r.y)], o = I(i, r.lean), s = R(e.hand, [I(i, r.handX), I(i, r.handY)]);
+	e.hips = R(e.hips, a), e.head = R(e.head, a), e.lean += o, e.headAngle = (e.headAngle ?? 0) + o * .25, e.waistLean = (e.waistLean ?? 0) + o * .3, e.shoulder = R(e.hips, N([14 * (e.torsoScaleX ?? 1), -21], e.lean));
+	let c = L(e.shoulder, s);
+	e.elbow = c.elbow, e.hand = c.hand, r.foot && (e.frontFoot = R(e.frontFoot, [I(i, [
+		[0, 0],
+		[248, 0],
+		[320, r.foot],
+		[368, r.foot],
+		[450, r.foot],
+		[620, 0],
+		[760, 0]
+	]), 0]));
+	let [l, u] = M(e.bladeAngle), d = e.bladeBasis ?? [
+		l / 4096,
+		u / 4096,
+		-u / 4096 * (e.bladeScale ?? 1),
+		l / 4096 * (e.bladeScale ?? 1)
+	], f = (n) => {
+		let r = t.tip[0] - t.pivot[0], i = (t.tip[1] - t.pivot[1]) * n;
+		return R(e.hand, [d[0] * r + d[2] * i, d[1] * r + d[3] * i]);
+	};
+	return e.tip = f(1), e.inner = f(.45), e;
+}
+var oe = [
 	"REFERENCE",
 	"THRUST",
 	"CROSSCUT",
 	"OVERHEAD",
 	"TRIPLE",
 	"SWEEP"
-], ie = "sword-motion-1.0.0", ae = [
+], se = "sword-motion-1.0.0", ce = [
 	0,
 	90,
 	200,
@@ -6161,7 +6315,7 @@ var re = [
 	450,
 	620,
 	760
-], oe = {
+], le = {
 	THRUST: {
 		duration: 620,
 		hips: [
@@ -6570,36 +6724,36 @@ var re = [
 		],
 		reaction: [5, -4]
 	}
-}, se = v(_({
-	version: ie,
-	times: ae,
-	templates: oe
-})), L = (e, t) => F(t, ae.map((t, n) => [t, e[n]])), ce = (e, t) => [L(e.map((e) => e[0]), t), L(e.map((e) => e[1]), t)];
-function le(e, t, n, r) {
-	let i = oe[e], a = t >= 760, o = a ? 0 : t >= 320 && t < 368 ? 320 : t, s = ce(i.hips, o), c = L(i.lean, o), l = L(i.torsoScale, o), u = M([14 * l, -21], c), d = [A(s[0] + u[0]), A(s[1] + u[1])], f = ce(i.hand, o);
+}, ue = v(_({
+	version: se,
+	times: ce,
+	templates: le
+})), z = (e, t) => I(t, ce.map((t, n) => [t, e[n]])), de = (e, t) => [z(e.map((e) => e[0]), t), z(e.map((e) => e[1]), t)];
+function fe(e, t, n, r) {
+	let i = le[e], a = t >= 760, o = a ? 0 : t >= 320 && t < 368 ? 320 : t, s = de(i.hips, o), c = z(i.lean, o), l = z(i.torsoScale, o), u = N([14 * l, -21], c), d = [j(s[0] + u[0]), j(s[1] + u[1])], f = de(i.hand, o);
 	if (o >= 248 && o <= 320) {
 		let t = ((o - 248) / 72) ** (e === "THRUST" ? 1.65 : 2), n = i.hand[3], r = i.hand[4];
-		f = [A(N(n[0], r[0], t)), A(N(n[1], r[1], t) + (e === "THRUST" ? 0 : -8) * 4 * t * (1 - t))];
+		f = [j(P(n[0], r[0], t)), j(P(n[1], r[1], t) + (e === "THRUST" ? 0 : -8) * 4 * t * (1 - t))];
 	}
-	let { elbow: p, hand: m } = I(d, f), h = i.lean[4], g = i.hips[4], _ = M([14 * i.torsoScale[4], -21], h), v = I([g[0] + _[0], g[1] + _[1]], i.hand[4]).hand, y = (e, t, n, i = 1) => {
-		let a = M([r.tip[0] - r.pivot[0], (r.tip[1] - r.pivot[1]) * n * i], t);
-		return [A(e[0] + a[0]), A(e[1] + a[1])];
+	let { elbow: p, hand: m } = L(d, f), h = i.lean[4], g = i.hips[4], _ = N([14 * i.torsoScale[4], -21], h), v = L([g[0] + _[0], g[1] + _[1]], i.hand[4]).hand, y = (e, t, n, i = 1) => {
+		let a = N([r.tip[0] - r.pivot[0], (r.tip[1] - r.pivot[1]) * n * i], t);
+		return [j(e[0] + a[0]), j(e[1] + a[1])];
 	}, b = 90, x = Infinity;
 	for (let e = 65; e <= 110; e += .5) {
 		let t = Math.abs(y(v, e, 1)[1] - n);
 		t < x && (x = t, b = e);
 	}
-	let S = L(i.blade.map((e, t) => t === 4 || t === 5 ? b : e), o), C = L(i.bladeScale, o);
+	let S = z(i.blade.map((e, t) => t === 4 || t === 5 ? b : e), o), C = z(i.bladeScale, o);
 	if (o >= 248 && o <= 320) {
 		let t = (o - 248) / 72;
-		e === "CROSSCUT" ? (S = N(i.blade[3], b, t * t), C = F(o, [
+		e === "CROSSCUT" ? (S = P(i.blade[3], b, t * t), C = I(o, [
 			[248, .65],
 			[280, .24],
 			[320, 1]
-		])) : S = N(i.blade[3], b, t * t);
+		])) : S = P(i.blade[3], b, t * t);
 	}
 	for (; S > 90 && y(m, S, C)[1] > 206;) S -= .5;
-	let w = ae.findIndex((e, n) => n < 8 && t >= e && t < ae[n + 1]), T = a ? 0 : Math.max(0, w), E = [
+	let w = ce.findIndex((e, n) => n < 8 && t >= e && t < ce[n + 1]), T = a ? 0 : Math.max(0, w), E = [
 		"IDLE",
 		"ANTICIPATE",
 		"WINDUP",
@@ -6608,7 +6762,7 @@ function le(e, t, n, r) {
 		"FOLLOWTHROUGH",
 		"RECOVER",
 		"SETTLE"
-	], ee = a ? 0 : Math.max(0, o - 24), D = L(i.headAngle, ee), O = L(i.scarf, a ? 0 : Math.max(0, o - 36));
+	], D = a ? 0 : Math.max(0, o - 24), O = z(i.headAngle, D), ee = z(i.scarf, a ? 0 : Math.max(0, o - 36));
 	return {
 		time: t,
 		effectiveTime: o,
@@ -6619,26 +6773,26 @@ function le(e, t, n, r) {
 		impactAge: t - 320,
 		ended: a,
 		hips: s,
-		head: ce(i.head, o),
+		head: de(i.head, o),
 		shoulder: d,
 		elbow: p,
 		hand: m,
 		lean: c,
-		headAngle: D,
-		scarfAngle: O,
-		freeArmAngle: L(i.freeArm, o),
+		headAngle: O,
+		scarfAngle: ee,
+		freeArmAngle: z(i.freeArm, o),
 		bladeAngle: S,
 		bladeScale: C,
 		torsoScaleX: l,
 		reaction: [...i.reaction],
 		rearFoot: [75, 208],
-		frontFoot: [L(i.frontX, o), P(L(i.frontY, o), 0, 208)],
+		frontFoot: [z(i.frontX, o), F(z(i.frontY, o), 0, 208)],
 		tip: y(m, S, C),
 		inner: y(m, S, C, .45)
 	};
 }
 // packages/cardinal-engine/dist/visual/SwordPolishMotion.js
-var ue = "sword-motion-2.0.0", de = [
+var pe = "sword-motion-2.0.0", me = [
 	[0, 0],
 	[180, 195],
 	[220, 250],
@@ -6648,7 +6802,7 @@ var ue = "sword-motion-2.0.0", de = [
 	[450, 466],
 	[620, 604],
 	[760, 760]
-], fe = [
+], he = [
 	[0, 0],
 	[200, 200],
 	[228, 235],
@@ -6658,7 +6812,7 @@ var ue = "sword-motion-2.0.0", de = [
 	[450, 438],
 	[620, 598],
 	[760, 760]
-], pe = [
+], ge = [
 	[0, 0],
 	[200, 200],
 	[248, 248],
@@ -6670,7 +6824,7 @@ var ue = "sword-motion-2.0.0", de = [
 	[450, 424],
 	[620, 610],
 	[760, 760]
-], me = [
+], _e = [
 	[0, 0],
 	[190, -1],
 	[248, -3],
@@ -6682,7 +6836,7 @@ var ue = "sword-motion-2.0.0", de = [
 	[540, -1],
 	[640, 0],
 	[760, 0]
-], he = [
+], ve = [
 	[0, 0],
 	[190, 1],
 	[248, 3],
@@ -6694,7 +6848,7 @@ var ue = "sword-motion-2.0.0", de = [
 	[550, 1],
 	[660, 0],
 	[760, 0]
-], ge = {
+], ye = {
 	THRUST: {
 		duration: 600,
 		impactAt: 230,
@@ -6728,15 +6882,15 @@ var ue = "sword-motion-2.0.0", de = [
 		squash: .94,
 		recoil: [5, 0]
 	}
-}, R = [
+}, B = [
 	280,
 	650,
 	1060
-], _e = 1600, ve = [
+], be = 1600, xe = [
 	22,
 	38,
 	76
-], ye = [
+], Se = [
 	[
 		[0, 0],
 		[95, 90],
@@ -6759,48 +6913,48 @@ var ue = "sword-motion-2.0.0", de = [
 		[1460, 620],
 		[1600, 760]
 	]
-], be = v(_({
-	version: ue,
-	baseMotionDigest: se,
-	hipClock: de,
-	chestClock: fe,
-	handClock: pe,
-	crown: me,
-	back: he,
-	impacts: ge,
-	comboHits: R,
-	comboEnd: _e,
-	comboStops: ve,
-	comboClocks: ye
-})), xe = (e, t) => {
+], Ce = v(_({
+	version: pe,
+	baseMotionDigest: ue,
+	hipClock: me,
+	chestClock: he,
+	handClock: ge,
+	crown: _e,
+	back: ve,
+	impacts: ye,
+	comboHits: B,
+	comboEnd: be,
+	comboStops: xe,
+	comboClocks: Se
+})), we = (e, t) => {
 	let n = 0;
 	for (; n < t.length - 2 && e > t[n + 1][0];) n++;
 	let [r, i] = t[n], [a, o] = t[n + 1];
-	return A(N(i, o, P((e - r) / (a - r), 0, 1)));
-}, Se = (e, t) => [A(e[0] + t[0]), A(e[1] + t[1])], Ce = (e, t, n) => [A(N(e[0], t[0], n)), A(N(e[1], t[1], n))];
-function we(e, t) {
-	let n = (n) => Se(e.hand, M([t.tip[0] - t.pivot[0], (t.tip[1] - t.pivot[1]) * (e.bladeScale ?? 1) * n], e.bladeAngle));
+	return j(P(i, o, F((e - r) / (a - r), 0, 1)));
+}, Te = (e, t) => [j(e[0] + t[0]), j(e[1] + t[1])], Ee = (e, t, n) => [j(P(e[0], t[0], n)), j(P(e[1], t[1], n))];
+function De(e, t) {
+	let n = (n) => Te(e.hand, N([t.tip[0] - t.pivot[0], (t.tip[1] - t.pivot[1]) * (e.bladeScale ?? 1) * n], e.bladeAngle));
 	for (; e.bladeAngle > 90 && n(1)[1] > 206;) e.bladeAngle -= .5;
 	e.tip = n(1), e.inner = n(.45);
 }
-function Te(e, t) {
-	let n = M([14 * (e.torsoScaleX ?? 1), -21], e.lean);
-	e.shoulder = Se(e.hips, n);
-	let r = I(e.shoulder, t);
+function Oe(e, t) {
+	let n = N([14 * (e.torsoScaleX ?? 1), -21], e.lean);
+	e.shoulder = Te(e.hips, n);
+	let r = L(e.shoulder, t);
 	e.elbow = r.elbow, e.hand = r.hand;
 }
-function z(e, t, n, r) {
-	let i = t >= 760, a = i ? 0 : t >= 320 && t < 368 ? 320 : t, o = (t) => le(e, A(t), n, r), s = o(a), c = o(F(a, de)), l = o(F(a, fe)), u = o(xe(a, pe)), d = a < 368 ? a : a - 48 * Math.max(0, 1 - (a - 368) / 200), f = o(Math.max(0, d - 18));
-	return s.hips = c.hips, s.lean = l.lean, s.torsoScaleX = l.torsoScaleX, s.waistLean = c.lean * .3, e === "OVERHEAD" && (s.hips[1] += F(a, [
+function V(e, t, n, r) {
+	let i = t >= 760, a = i ? 0 : t >= 320 && t < 368 ? 320 : t, o = (t) => fe(e, j(t), n, r), s = o(a), c = o(I(a, me)), l = o(I(a, he)), u = o(we(a, ge)), d = a < 368 ? a : a - 48 * Math.max(0, 1 - (a - 368) / 200), f = o(Math.max(0, d - 18));
+	return s.hips = c.hips, s.lean = l.lean, s.torsoScaleX = l.torsoScaleX, s.waistLean = c.lean * .3, e === "OVERHEAD" && (s.hips[1] += I(a, [
 		[0, 0],
 		[368, 0],
 		[430, 2],
 		[510, 1],
 		[620, 0],
 		[760, 0]
-	])), Te(s, u.hand), s.bladeAngle = u.bladeAngle, s.bladeScale = u.bladeScale, s.head = Se(s.hips, [f.head[0] - f.hips[0], f.head[1] - f.hips[1]]), s.headAngle = f.headAngle, s.scarfAngle = o(Math.max(0, d - 38)).scarfAngle, s.freeArmAngle = o(Math.max(0, a - 12)).freeArmAngle, s.hairCrown = F(d, me) * (e === "OVERHEAD" ? 1 : .7), s.hairBack = F(d, he) * (e === "OVERHEAD" ? 1 : .7), s.time = t, s.effectiveTime = a, s.ended = i, s.impactAge = t - 320, s.stopDuration = 48, s.strikeIndex = 0, s.strikeMotion = e, s.swingTime = t, s.reaction = [...ge[e].recoil], we(s, r), s;
+	])), Oe(s, u.hand), s.bladeAngle = u.bladeAngle, s.bladeScale = u.bladeScale, s.head = Te(s.hips, [f.head[0] - f.hips[0], f.head[1] - f.hips[1]]), s.headAngle = f.headAngle, s.scarfAngle = o(Math.max(0, d - 38)).scarfAngle, s.freeArmAngle = o(Math.max(0, a - 12)).freeArmAngle, s.hairCrown = I(d, _e) * (e === "OVERHEAD" ? 1 : .7), s.hairBack = I(d, ve) * (e === "OVERHEAD" ? 1 : .7), s.time = t, s.effectiveTime = a, s.ended = i, s.impactAge = t - 320, s.stopDuration = 48, s.strikeIndex = 0, s.strikeMotion = e, s.swingTime = t, s.reaction = [...ye[e].recoil], De(s, r), s;
 }
-function Ee(e, t) {
+function ke(e, t) {
 	for (let n of [
 		"hips",
 		"head",
@@ -6811,41 +6965,41 @@ function Ee(e, t) {
 		"frontFoot",
 		"tip",
 		"inner"
-	]) e[n] = Se(e[n], [t, 0]);
+	]) e[n] = Te(e[n], [t, 0]);
 	return e;
 }
-function B(e, t, n, r, i) {
+function H(e, t, n, r, i) {
 	let a = [
 		"THRUST",
 		"CROSSCUT",
 		"OVERHEAD"
-	][e], o = z(a, t, n, r), s = i - z(a, 320, n, r).tip[0], c = s;
-	if (e === 0 && (c = F(t, [
+	][e], o = V(a, t, n, r), s = i - V(a, 320, n, r).tip[0], c = s;
+	if (e === 0 && (c = I(t, [
 		[0, 0],
 		[200, 0],
 		[320, s],
 		[760, s]
-	])), e === 2 && (c = F(t, [
+	])), e === 2 && (c = I(t, [
 		[0, s],
 		[620, s],
 		[760, 0]
-	])), Ee(o, c), e === 0 && (o.rearFoot = [75, 208]), e === 2) {
-		let e = 75 + (i - z("CROSSCUT", 320, n, r).tip[0]);
-		o.rearFoot = [F(t, [
+	])), ke(o, c), e === 0 && (o.rearFoot = [75, 208]), e === 2) {
+		let e = 75 + (i - V("CROSSCUT", 320, n, r).tip[0]);
+		o.rearFoot = [I(t, [
 			[0, e],
 			[700, e],
 			[760, 75]
-		]), 208 - F(t, [
+		]), 208 - I(t, [
 			[0, 0],
 			[700, 0],
 			[730, 4],
 			[760, 0]
-		])], t >= 450 && (o.frontFoot = [F(t, [
+		])], t >= 450 && (o.frontFoot = [I(t, [
 			[450, 144 + s],
 			[520, 144 + s],
 			[700, 119],
 			[760, 119]
-		]), 208 - F(t, [
+		]), 208 - I(t, [
 			[450, 0],
 			[520, 0],
 			[600, 7],
@@ -6855,8 +7009,8 @@ function B(e, t, n, r, i) {
 	}
 	return o;
 }
-function De(e, t, n, r, i, a, o) {
-	let s = P((n - r) / (i - r), 0, 1), c = s * s * (3 - 2 * s), l = structuredClone(e);
+function Ae(e, t, n, r, i, a, o) {
+	let s = F((n - r) / (i - r), 0, 1), c = s * s * (3 - 2 * s), l = structuredClone(e);
 	for (let n of [
 		"hips",
 		"head",
@@ -6865,7 +7019,7 @@ function De(e, t, n, r, i, a, o) {
 		"hand",
 		"rearFoot",
 		"frontFoot"
-	]) l[n] = Ce(e[n], t[n], c);
+	]) l[n] = Ee(e[n], t[n], c);
 	for (let n of [
 		"lean",
 		"headAngle",
@@ -6877,25 +7031,25 @@ function De(e, t, n, r, i, a, o) {
 		"torsoScaleX",
 		"hairCrown",
 		"hairBack"
-	]) l[n] = A(N(e[n] ?? 0, t[n] ?? 0, c));
+	]) l[n] = j(P(e[n] ?? 0, t[n] ?? 0, c));
 	let u = a ? l.rearFoot : l.frontFoot;
-	return u[1] -= A(4 * s * (1 - s) * (a ? 5 : 7)), Te(l, l.hand), we(l, o), l.weaponBehind = !0, l.handBehind = !0, l.phase = "ANTICIPATE", l.swingTime = 500, l;
+	return u[1] -= j(4 * s * (1 - s) * (a ? 5 : 7)), Oe(l, l.hand), De(l, o), l.weaponBehind = !0, l.handBehind = !0, l.phase = "ANTICIPATE", l.swingTime = 500, l;
 }
-function Oe(e, t, n, r, i = 242) {
-	if (e !== "TRIPLE") return z(e, t, n, r);
+function je(e, t, n, r, i = 242) {
+	if (e !== "TRIPLE") return V(e, t, n, r);
 	if (t >= 1600) return {
-		...z("THRUST", 760, n, r),
+		...V("THRUST", 760, n, r),
 		time: t,
 		effectiveTime: 0,
-		duration: _e,
-		impactAt: R[2],
-		impactAge: t - R[2],
+		duration: be,
+		impactAt: B[2],
+		impactAge: t - B[2],
 		strikeIndex: 2,
 		ended: !0
 	};
 	let a, o, s;
-	t <= 390 ? (o = 0, s = xe(t, ye[0]), a = B(o, s, n, r, i)) : t < 530 ? (o = 0, s = 500, a = De(B(0, 450, n, r, i), B(1, 248, n, r, i), t, 390, 530, !0, r)) : t <= 768 ? (o = 1, s = xe(t, ye[1]), a = B(o, s, n, r, i)) : t < 940 ? (o = 1, s = 500, a = De(B(1, 450, n, r, i), B(2, 248, n, r, i), t, 768, 940, !1, r)) : (o = 2, s = xe(t, ye[2]), a = B(o, s, n, r, i));
-	let c = t < R[1] ? 0 : t < R[2] ? 1 : 2, l = t - R[c], u = l >= 0 && l < ve[c], d = [
+	t <= 390 ? (o = 0, s = we(t, Se[0]), a = H(o, s, n, r, i)) : t < 530 ? (o = 0, s = 500, a = Ae(H(0, 450, n, r, i), H(1, 248, n, r, i), t, 390, 530, !0, r)) : t <= 768 ? (o = 1, s = we(t, Se[1]), a = H(o, s, n, r, i)) : t < 940 ? (o = 1, s = 500, a = Ae(H(1, 450, n, r, i), H(2, 248, n, r, i), t, 768, 940, !1, r)) : (o = 2, s = we(t, Se[2]), a = H(o, s, n, r, i));
+	let c = t < B[1] ? 0 : t < B[2] ? 1 : 2, l = t - B[c], u = l >= 0 && l < xe[c], d = [
 		"THRUST",
 		"CROSSCUT",
 		"OVERHEAD"
@@ -6903,11 +7057,11 @@ function Oe(e, t, n, r, i = 242) {
 	return {
 		...a,
 		time: t,
-		effectiveTime: u ? R[c] : t,
-		duration: _e,
-		impactAt: R[c],
+		effectiveTime: u ? B[c] : t,
+		duration: be,
+		impactAt: B[c],
 		impactAge: l,
-		stopDuration: ve[c],
+		stopDuration: xe[c],
 		strikeIndex: c,
 		swingIndex: o,
 		strikeMotion: d,
@@ -6922,7 +7076,7 @@ function Oe(e, t, n, r, i = 242) {
 	};
 }
 // packages/cardinal-engine/dist/visual/SwordHorizontalMotion.js
-var ke = "sword-motion-3.0.0", Ae = {
+var Me = "sword-motion-3.0.0", Ne = {
 	duration: 780,
 	impactAt: 340,
 	stop: 34,
@@ -6932,7 +7086,7 @@ var ke = "sword-motion-3.0.0", Ae = {
 	tilt: 7,
 	squash: .99,
 	recoil: [10, 0]
-}, je = [
+}, Pe = [
 	[0, 104],
 	[90, 103],
 	[200, 101],
@@ -6943,7 +7097,7 @@ var ke = "sword-motion-3.0.0", Ae = {
 	[450, 114],
 	[620, 108],
 	[760, 104]
-], Me = [
+], Fe = [
 	[0, 171],
 	[90, 173],
 	[200, 174],
@@ -6953,7 +7107,7 @@ var ke = "sword-motion-3.0.0", Ae = {
 	[450, 175],
 	[620, 173],
 	[760, 171]
-], Ne = [
+], Ie = [
 	[0, 0],
 	[200, -4],
 	[248, -4],
@@ -6963,7 +7117,7 @@ var ke = "sword-motion-3.0.0", Ae = {
 	[450, 5],
 	[620, -1],
 	[760, 0]
-], Pe = [
+], Le = [
 	[0, 1],
 	[200, .79],
 	[248, .78],
@@ -6973,7 +7127,7 @@ var ke = "sword-motion-3.0.0", Ae = {
 	[450, .8],
 	[620, .9],
 	[760, 1]
-], Fe = [
+], Re = [
 	[0, 128],
 	[90, 120],
 	[200, 112],
@@ -6986,7 +7140,7 @@ var ke = "sword-motion-3.0.0", Ae = {
 	[520, 122],
 	[620, 126],
 	[760, 128]
-], Ie = [
+], ze = [
 	[0, 177],
 	[90, 168],
 	[200, 161],
@@ -6998,7 +7152,7 @@ var ke = "sword-motion-3.0.0", Ae = {
 	[520, 173],
 	[620, 177],
 	[760, 177]
-], Le = [
+], Be = [
 	[0, -145],
 	[200, -145],
 	[248, -145],
@@ -7010,7 +7164,7 @@ var ke = "sword-motion-3.0.0", Ae = {
 	[520, 150],
 	[620, 160],
 	[760, 160]
-], Re = [
+], Ve = [
 	[0, 9],
 	[200, -36],
 	[248, -36],
@@ -7022,7 +7176,7 @@ var ke = "sword-motion-3.0.0", Ae = {
 	[520, 44],
 	[620, 12],
 	[760, 9]
-], ze = [
+], He = [
 	[0, 119],
 	[200, 119],
 	[248, 121],
@@ -7032,7 +7186,7 @@ var ke = "sword-motion-3.0.0", Ae = {
 	[530, 141],
 	[640, 119],
 	[760, 119]
-], Be = [
+], Ue = [
 	[0, 208],
 	[200, 208],
 	[248, 204],
@@ -7042,46 +7196,55 @@ var ke = "sword-motion-3.0.0", Ae = {
 	[585, 201],
 	[640, 208],
 	[760, 208]
-], Ve = 9, He = v(_({
-	version: ke,
-	baseMotionDigest: be,
-	hipX: je,
-	hipY: Me,
-	lean: Ne,
-	torso: Pe,
-	handX: Fe,
-	handY: Ie,
-	yaw: Le,
-	grip: Re,
-	frontX: ze,
-	frontY: Be,
-	depth: Ve,
-	impact: Ae
-})), Ue = (e) => e === "SWEEP" ? Ae : ge[e], V = (e, t) => [A(e[0] + t[0]), A(e[1] + t[1])], We = () => {
-	let [e, t] = j(20);
+], We = 9, Ge = v(_({
+	version: Me,
+	baseMotionDigest: Ce,
+	hipX: Pe,
+	hipY: Fe,
+	lean: Ie,
+	torso: Le,
+	handX: Re,
+	handY: ze,
+	yaw: Be,
+	grip: Ve,
+	frontX: He,
+	frontY: Ue,
+	depth: We,
+	impact: Ne
+})), Ke = (e) => e === "SWEEP" ? Ne : ye[e], U = (e, t) => [j(e[0] + t[0]), j(e[1] + t[1])], qe = () => {
+	let [e, t] = M(20);
 	return [
-		e / k,
-		t / k,
-		-t / k,
-		e / k
+		e / A,
+		t / A,
+		-t / A,
+		e / A
 	];
 };
-function Ge(e, t, n, r) {
-	let i = e >= 760, a = i ? 0 : e >= 320 && e < 368 ? 320 : e, o = Oe("CROSSCUT", a, t, n), s = [F(a, je), F(a, Me)], c = F(a, Ne), l = F(a, Pe), u = V(s, M([14 * l, -21], c)), d = I(u, [F(a, Fe), F(a, Ie)]), f = I(V([112, 171], M([14 * .98, -21], 9)), [161, 159]).hand, p = n.pivot[1] - n.tip[1], m = t - f[1], [h, g] = j(F(a, Le)), _ = p * h / k, v = m * h / k - Ve * g / k, y = Math.hypot(_, v), b = P(.72 + .28 * Math.abs(h / k), .72, 1), x = [
-		-v / y * b,
-		_ / y * b,
-		-_ / p,
-		-v / p
-	], S = We(), C = a < 200 ? F(a, [[0, 0], [200, 1]]) : a > 620 ? F(a, [[620, 1], [760, 0]]) : 1, w = x.map((e, t) => A(N(S[t], e, C))), T = Math.min(0, r - (f[0] + p)), E = F(a, [
+function Je(e, t, n, r) {
+	let i = e >= 760, a = i ? 0 : e >= 320 && e < 368 ? 320 : e, o = je("CROSSCUT", a, t, n), s = [I(a, Pe), I(a, Fe)], c = I(a, Ie), l = I(a, Le), u = U(s, N([14 * l, -21], c)), d = L(u, [I(a, Re), I(a, ze)]), f = L(U([112, 171], N([14 * .98, -21], 9)), [161, 159]).hand, p = n.pivot[1] - n.tip[1], m = n.tip[0] - n.pivot[0], h = t - f[1], g = h;
+	if (m) {
+		let e = -128, t = 128;
+		for (let n = 0; n < 16; n++) {
+			let n = (e + t) / 2;
+			n + p / Math.hypot(p, n) * m < h ? e = n : t = n;
+		}
+		g = (e + t) / 2;
+	}
+	let [_, v] = M(I(a, Be)), y = p * _ / A, b = g * _ / A - We * v / A, x = Math.hypot(y, b), S = F(.72 + .28 * Math.abs(_ / A), .72, 1), C = [
+		-b / x * S,
+		y / x * S,
+		-y / p,
+		-b / p
+	], w = qe(), T = a < 200 ? I(a, [[0, 0], [200, 1]]) : a > 620 ? I(a, [[620, 1], [760, 0]]) : 1, E = C.map((e, t) => j(P(w[t], e, T))), D = Math.min(0, r - (f[0] + p)), O = I(a, [
 		[0, 0],
 		[200, 0],
-		[320, T],
-		[368, T],
-		[530, T],
+		[320, D],
+		[368, D],
+		[530, D],
 		[640, 0],
 		[760, 0]
 	]);
-	o.hips = V(s, [E, 0]), o.lean = c, o.waistLean = F(a, [
+	o.hips = U(s, [O, 0]), o.lean = c, o.waistLean = I(a, [
 		[0, 0],
 		[200, -5],
 		[248, -5],
@@ -7091,9 +7254,9 @@ function Ge(e, t, n, r) {
 		[450, 8],
 		[620, 0],
 		[760, 0]
-	]), o.torsoScaleX = l, o.shoulder = V(u, [E, 0]), o.elbow = V(d.elbow, [E, 0]), o.hand = V(d.hand, [E, 0]);
-	let ee = a < 368 ? a : a - 48 * Math.max(0, 1 - (a - 368) / 200), D = Oe("CROSSCUT", Math.max(0, ee - 16), t, n);
-	o.head = V(o.hips, [D.head[0] - D.hips[0], D.head[1] - D.hips[1]]), o.headAngle = D.headAngle, o.freeArmAngle = F(a, [
+	]), o.torsoScaleX = l, o.shoulder = U(u, [O, 0]), o.elbow = U(d.elbow, [O, 0]), o.hand = U(d.hand, [O, 0]);
+	let ee = a < 368 ? a : a - 48 * Math.max(0, 1 - (a - 368) / 200), k = je("CROSSCUT", Math.max(0, ee - 16), t, n);
+	o.head = U(o.hips, [k.head[0] - k.hips[0], k.head[1] - k.hips[1]]), o.headAngle = k.headAngle, o.freeArmAngle = I(a, [
 		[0, 0],
 		[200, 32],
 		[248, 32],
@@ -7102,15 +7265,15 @@ function Ge(e, t, n, r) {
 		[450, -38],
 		[620, 4],
 		[760, 0]
-	]), o.rearFoot = [75, 208], o.frontFoot = [A(F(a, ze) + E), F(a, Be)], o.bladeBasis = w, o.gripAngle = F(a, Re), o.weaponBehind = a >= 90 && a < 284, o.handBehind = !1, o.sweepRibbon = !0;
-	let O = (e) => {
+	]), o.rearFoot = [75, 208], o.frontFoot = [j(I(a, He) + O), I(a, Ue)], o.bladeBasis = E, o.gripAngle = I(a, Ve), o.weaponBehind = a >= 90 && a < 284, o.handBehind = !1, o.sweepRibbon = !0;
+	let te = (e) => {
 		let t = n.tip[0] - n.pivot[0], r = (n.tip[1] - n.pivot[1]) * e;
-		return V(o.hand, [w[0] * t + w[2] * r, w[1] * t + w[3] * r]);
+		return U(o.hand, [E[0] * t + E[2] * r, E[1] * t + E[3] * r]);
 	};
-	return o.tip = O(1), o.inner = O(.45), o.bladeScale = y / p, o.bladeAngle = o.tip[0] >= o.hand[0] ? 90 : -90, o.time = e, o.effectiveTime = a, o.impactAge = e - 320, o.duration = 760, o.impactAt = 320, o.ended = i, o.phase = i ? "IDLE" : o.phase, o.strikeMotion = "SWEEP", o.swingTime = e, o.reaction = [...Ae.recoil], o;
+	return o.tip = te(1), o.inner = te(.45), o.bladeScale = x / p, o.bladeAngle = o.tip[0] >= o.hand[0] ? 90 : -90, o.time = e, o.effectiveTime = a, o.impactAge = e - 320, o.duration = 760, o.impactAt = 320, o.ended = i, o.phase = i ? "IDLE" : o.phase, o.strikeMotion = "SWEEP", o.swingTime = e, o.reaction = [...Ne.recoil], o;
 }
 // packages/cardinal-engine/dist/visual/CardinalSwordStudy.js
-var Ke = {
+var Ye = {
 	IDLE: 0,
 	ANTICIPATE: 145,
 	WINDUP: 240,
@@ -7121,7 +7284,7 @@ var Ke = {
 	SETTLE: 690,
 	GUARD: 0,
 	HURT: 0
-}, qe = [
+}, Xe = [
 	"IDLE",
 	"ANTICIPATE",
 	"WINDUP",
@@ -7130,7 +7293,7 @@ var Ke = {
 	"FOLLOWTHROUGH",
 	"RECOVER",
 	"SETTLE"
-], Je = [
+], Ze = [
 	0,
 	90,
 	200,
@@ -7140,7 +7303,7 @@ var Ke = {
 	450,
 	620,
 	760
-], Ye = [
+], Qe = [
 	"TORSO",
 	"HIPS",
 	"REAR_LEG",
@@ -7151,18 +7314,19 @@ var Ke = {
 	"FREE_ARM",
 	"SCARF",
 	"HEAD"
-], H = (e = 256, t = 224) => ({
+], W = (e = 256, t = 224) => ({
 	width: e,
 	height: t,
 	pixels: new Uint8ClampedArray(e * t * 4)
-}), U = (e, t, n, r) => {
+}), G = (e, t, n, r) => {
 	t >= 0 && n >= 0 && t < e.width && n < e.height && r[3] && e.pixels.set(r, (n * e.width + t) * 4);
-}, W = (e, t, n, r, i) => {
-	for (let a = 0; a < t.length / 4; a++) t[a * 4 + 3] && U(e, a % n + r, Math.floor(a / n) + i, t.subarray(a * 4, a * 4 + 4));
-}, G = (e, t) => [A(e), A(t)], Xe = (e, t) => G(e[0] + t[0], e[1] + t[1]), K = (e, t, n) => G(N(e[0], t[0], n), N(e[1], t[1], n)), Ze = (e) => Number.isSafeInteger(e) && e >= 0, Qe = class t {
+}, K = (e, t, n, r, i) => {
+	for (let a = 0; a < t.length / 4; a++) t[a * 4 + 3] && G(e, a % n + r, Math.floor(a / n) + i, t.subarray(a * 4, a * 4 + 4));
+}, q = (e, t) => [j(e), j(t)], J = (e, t) => q(e[0] + t[0], e[1] + t[1]), Y = (e, t, n) => q(P(e[0], t[0], n), P(e[1], t[1], n)), $e = (e) => Number.isSafeInteger(e) && e >= 0, et = class t {
 	motion;
 	edition;
 	fitScene;
+	accent;
 	static version = "sword-study-1.0.0";
 	digest;
 	rig;
@@ -7172,18 +7336,22 @@ var Ke = {
 	clothMasks = /* @__PURE__ */ new Map();
 	colors = /* @__PURE__ */ new Map();
 	backdrop;
-	constructor(e, t, n = "REFERENCE", r = n === "SWEEP" ? "HORIZONTAL" : n === "TRIPLE" ? "POLISHED" : "CLASSIC", i = !1) {
-		if (this.motion = n, this.edition = r, this.fitScene = i, typeof i != "boolean" || i && n === "TRIPLE" || !re.includes(n) || ![
+	constructor(e, t, n = "REFERENCE", r = n === "SWEEP" ? "HORIZONTAL" : n === "TRIPLE" ? "POLISHED" : "CLASSIC", i = !1, a) {
+		if (this.motion = n, this.edition = r, this.fitScene = i, this.accent = a, a !== void 0 && !ne.includes(a) || a !== void 0 && ![
+			"SWEEP",
+			"THRUST",
+			"OVERHEAD"
+		].includes(n) || typeof i != "boolean" || i && n === "TRIPLE" || !oe.includes(n) || ![
 			"CLASSIC",
 			"POLISHED",
 			"HORIZONTAL"
 		].includes(r) || n === "TRIPLE" && r !== "POLISHED" || n === "SWEEP" && r !== "HORIZONTAL" || r === "HORIZONTAL" && n !== "SWEEP") throw RangeError("Unsupported sword motion");
-		if (this.catalog = structuredClone(e), this.baseline = new O(e), this.rig = structuredClone(t), t.version !== "sword-rig-assets-1" || t.width !== 256 || t.height !== 224 || t.ground !== 208) throw Error("Unsupported sword rig");
-		let a = (e) => {
+		if (this.catalog = structuredClone(e), this.baseline = new ee(e), this.rig = structuredClone(t), t.version !== "sword-rig-assets-1" || t.width !== 256 || t.height !== 224 || t.ground !== 208) throw Error("Unsupported sword rig");
+		let o = (e) => {
 			if (!Array.isArray(e) || e.length < 2 || e.length > 256 || e[0].some((e) => e !== 0) || e.some((e) => e.length !== 4 || e.some((e) => !Number.isInteger(e) || e < 0 || e > 255) || e[3] !== 0 && e[3] !== 255)) throw Error("Invalid sword palette");
 		};
-		a(t.palette), a(t.headPalette), a(t.weapon.palette);
-		for (let e of Ye) {
+		o(t.palette), o(t.headPalette), o(t.weapon.palette);
+		for (let e of Qe) {
 			let n = t.parts[e];
 			if (!n || !["MAIN", "HEAD"].includes(n.palette) || !Number.isInteger(n.width) || !Number.isInteger(n.height) || n.width < 1 || n.width > 80 || n.height < 1 || n.height > 80 || n.pixels.length !== n.width * n.height || n.pixels.some((e) => !Number.isInteger(e) || e < 0 || e >= (n.palette === "HEAD" ? t.headPalette : t.palette).length) || n.pivot.length !== 2 || !n.pivot.every(Number.isFinite) || n.pivot[0] < 0 || n.pivot[0] >= n.width || n.pivot[1] < 0 || n.pivot[1] >= n.height || n.clothPixels.some((e) => !Number.isInteger(e) || e < 0 || e >= n.pixels.length)) throw Error("Invalid sword rig part");
 			this.clothMasks.set(e, new Set(n.clothPixels));
@@ -7192,21 +7360,27 @@ var Ke = {
 			let n = t.secondary[e], r = n?.part;
 			if (!r || r.palette !== "HEAD" || !Number.isInteger(r.width) || !Number.isInteger(r.height) || r.width < 1 || r.width > 80 || r.height < 1 || r.height > 80 || r.pixels.length !== r.width * r.height || r.pixels.some((e) => !Number.isInteger(e) || e < 0 || e >= t.headPalette.length) || r.pivot.length !== 2 || r.pivot.some((e, t) => !Number.isFinite(e) || e < 0 || e >= (t ? r.height : r.width)) || n.headPivot.length !== 2 || n.headPivot.some((e) => !Number.isFinite(e))) throw Error("Invalid secondary hair part");
 		}
-		let o = t.weapon;
-		if (o.pixels.length !== o.width * o.height || o.pixels.some((e) => !Number.isInteger(e) || e < 0 || e >= o.palette.length) || o.tip[1] >= o.pivot[1] || o.pivot.some((e) => !Number.isFinite(e))) throw Error("Invalid sword blade");
+		let s = t.weapon;
+		if (s.pixels.length !== s.width * s.height || s.pixels.some((e) => !Number.isInteger(e) || e < 0 || e >= s.palette.length) || s.tip[1] >= s.pivot[1] || s.pivot.some((e) => !Number.isFinite(e))) throw Error("Invalid sword blade");
+		if (t.offhand && (t.offhand.length !== 2 || t.offhand.some((e, t) => !Number.isInteger(e) || e < 0 || e >= (t ? s.height : s.width)) || !s.palette[s.pixels[t.offhand[1] * s.width + t.offhand[0]]][3])) throw Error("Offhand grip must lie on the weapon shaft");
 		this.digest = v(_(this.rig));
 	}
 	recipe(e) {
-		if (e.actor !== "PLAYER" || e.weapon !== "SWORD_1H") throw RangeError("Sword study supports PLAYER with SWORD_1H");
+		if (e.actor !== (this.rig.binding?.actor ?? "PLAYER") || e.weapon !== (this.rig.binding?.weapon ?? "SWORD_1H")) throw RangeError("Sword study supports PLAYER with SWORD_1H");
 		return {
 			version: t.version,
 			rigDigest: this.digest,
 			scene: this.baseline.recipe(e),
+			...this.accent ? { accent: {
+				version: "sword-skill-accent-1",
+				style: this.accent,
+				digest: ie
+			} } : {},
 			...this.fitScene ? { layout: "FIT_SCENE_1" } : {},
 			...this.motion === "REFERENCE" ? {} : { motion: {
-				version: this.motion === "SWEEP" ? ke : this.polished ? ue : ie,
+				version: this.motion === "SWEEP" ? Me : this.polished ? pe : se,
 				style: this.motion,
-				digest: this.motion === "SWEEP" ? He : this.polished ? be : se
+				digest: this.motion === "SWEEP" ? Ge : this.polished ? Ce : ue
 			} }
 		};
 	}
@@ -7214,19 +7388,19 @@ var Ke = {
 		return this.edition !== "CLASSIC" && this.motion !== "REFERENCE";
 	}
 	get nativeDuration() {
-		return this.motion === "TRIPLE" ? _e : 760;
+		return this.motion === "TRIPLE" ? be : 760;
 	}
 	get impactTimes() {
-		return this.motion === "TRIPLE" ? R : [320];
+		return this.motion === "TRIPLE" ? B : [320];
 	}
 	validate(e) {
 		if (_(e) !== _(this.recipe(e.scene))) throw Error("Sword recipe version, asset digest or selections do not match");
 	}
 	bladePoint(e, t, n) {
-		return Xe(e, M([n[0] - this.rig.weapon.pivot[0], n[1] - this.rig.weapon.pivot[1]], t));
+		return J(e, N([n[0] - this.rig.weapon.pivot[0], n[1] - this.rig.weapon.pivot[1]], t));
 	}
 	aim(e) {
-		let t = this.catalog.enemies[e].poses.IDLE, n = P(t.y + t.height * .45, 145, 177), r = this.rig.weapon, i = 90, a = Infinity;
+		let t = this.catalog.enemies[e].poses.IDLE, n = F(t.y + t.height * .45, 145, 177), r = this.rig.weapon, i = 90, a = Infinity;
 		for (let e = 60; e <= 110; e += .5) {
 			let t = this.bladePoint([158, 153], e, r.tip), o = Math.abs(t[1] - n);
 			o < a && (i = e, a = o);
@@ -7234,19 +7408,19 @@ var Ke = {
 		return i;
 	}
 	sample(e, t) {
-		if (this.validate(e), !Ze(t)) throw RangeError("Invalid sword time");
+		if (this.validate(e), !$e(t)) throw RangeError("Invalid sword time");
 		return this.geometry(e, t);
 	}
 	geometry(e, t) {
-		let n = this.rawGeometry(e, t);
-		if (!this.fitScene) return n;
-		let r = t === 320 ? n : this.rawGeometry(e, 320), i = this.catalog.enemies[e.scene.enemy], a = 370 - (Math.max(...[
+		let n = this.rawGeometry(e, t), r = this.accent ? ae(n, this.rig.weapon, this.accent) : n;
+		if (!this.fitScene) return this.offhandGeometry(r);
+		let i = t === 320 ? r : this.accent ? ae(this.rawGeometry(e, 320), this.rig.weapon, this.accent) : this.rawGeometry(e, 320), a = this.catalog.enemies[e.scene.enemy], o = 370 - (Math.max(...[
 			"IDLE",
 			"HURT",
 			"RECOVER"
-		].map((e) => i.poses[e].x + i.poses[e].width - 1)) - this.frontAt(e, "IDLE", Math.round(r.tip[1]))), o = Math.min(0, a - r.tip[0]);
-		if (o) {
-			let e = o * F(n.effectiveTime, [
+		].map((e) => a.poses[e].x + a.poses[e].width - 1)) - this.frontAt(e, "IDLE", Math.round(i.tip[1]))), s = Math.min(0, o - i.tip[0]);
+		if (s) {
+			let e = s * I(r.effectiveTime, [
 				[0, 0],
 				[200, 0],
 				[320, 1],
@@ -7264,18 +7438,28 @@ var Ke = {
 				"frontFoot",
 				"tip",
 				"inner"
-			]) n[t] = G(n[t][0] + e, n[t][1]);
+			]) r[t] = q(r[t][0] + e, r[t][1]);
 		}
-		return n;
+		return this.offhandGeometry(r);
+	}
+	offhandGeometry(e) {
+		if (!this.rig.offhand) return e;
+		let t = this.rig.weapon, [n, r] = M(e.bladeAngle), i = e.bladeBasis ?? [
+			n / 4096,
+			r / 4096,
+			-r / 4096 * (e.bladeScale ?? 1),
+			n / 4096 * (e.bladeScale ?? 1)
+		], a = this.rig.offhand[0] - t.pivot[0], o = this.rig.offhand[1] - t.pivot[1];
+		return e.offShoulder = J(e.hips, N([8, -16], e.lean)), e.offHand = J(e.hand, [i[0] * a + i[2] * o, i[1] * a + i[3] * o]), e.offElbow = L(e.offShoulder, e.offHand).elbow, e;
 	}
 	rawGeometry(e, t) {
 		if (this.motion !== "REFERENCE") {
-			let n = this.catalog.enemies[e.scene.enemy].poses.IDLE, r = P(n.y + n.height * .45, 145, 177);
-			return this.motion === "SWEEP" ? Ge(t, r, this.rig.weapon, Math.min(242, 368 - (n.x + n.width - 1 - this.frontAt(e, "IDLE", Math.round(r))))) : this.polished ? Oe(this.motion, t, r, this.rig.weapon, Math.min(242, 368 - (n.x + n.width - 1 - this.frontAt(e, "IDLE", Math.round(r))))) : le(this.motion, t, r, this.rig.weapon);
+			let n = this.catalog.enemies[e.scene.enemy].poses.IDLE, r = F(n.y + n.height * .45, 145, 177);
+			return this.motion === "SWEEP" ? Je(t, r, this.rig.weapon, Math.min(242, 368 - (n.x + n.width - 1 - this.frontAt(e, "IDLE", Math.round(r))))) : this.polished ? je(this.motion, t, r, this.rig.weapon, Math.min(242, 368 - (n.x + n.width - 1 - this.frontAt(e, "IDLE", Math.round(r))))) : fe(this.motion, t, r, this.rig.weapon);
 		}
 		let n = t >= 760, r = n ? 0 : t >= 320 && t < 368 ? 320 : t, i = this.aim(e.scene.enemy), a = 0;
-		for (; a < 7 && t >= Je[a + 1];) a++;
-		let o = [F(r, [
+		for (; a < 7 && t >= Ze[a + 1];) a++;
+		let o = [I(r, [
 			[0, 104],
 			[90, 102],
 			[200, 100],
@@ -7285,7 +7469,7 @@ var Ke = {
 			[450, 110],
 			[620, 102],
 			[760, 104]
-		]), F(r, [
+		]), I(r, [
 			[0, 171],
 			[90, 172],
 			[200, 173],
@@ -7295,7 +7479,7 @@ var Ke = {
 			[450, 174],
 			[620, 172],
 			[760, 171]
-		])], s = F(r, [
+		])], s = I(r, [
 			[0, 0],
 			[90, -5],
 			[200, -11],
@@ -7305,7 +7489,7 @@ var Ke = {
 			[450, 6],
 			[620, -2],
 			[760, 0]
-		]), c = [F(r, [
+		]), c = [I(r, [
 			[0, 106],
 			[90, 104],
 			[200, 100],
@@ -7315,7 +7499,7 @@ var Ke = {
 			[450, 116],
 			[620, 108],
 			[760, 106]
-		]), F(r, [
+		]), I(r, [
 			[0, 159],
 			[90, 160],
 			[200, 161],
@@ -7325,11 +7509,11 @@ var Ke = {
 			[450, 160],
 			[620, 160],
 			[760, 159]
-		])], l = Xe(o, M([14, -21], s)), u;
+		])], l = J(o, N([14, -21], s)), u;
 		if (r >= 248 && r <= 320) {
-			let e = ((r - 248) / 72) ** 2, t = K([132, 123], [138, 116], e), n = K([138, 116], [158, 137], e), i = K([158, 137], [158, 153], e);
-			u = K(K(t, n, e), K(n, i, e), e);
-		} else u = [F(r, [
+			let e = ((r - 248) / 72) ** 2, t = Y([132, 123], [138, 116], e), n = Y([138, 116], [158, 137], e), i = Y([158, 137], [158, 153], e);
+			u = Y(Y(t, n, e), Y(n, i, e), e);
+		} else u = [I(r, [
 			[0, 128],
 			[90, 130],
 			[200, 132],
@@ -7339,7 +7523,7 @@ var Ke = {
 			[450, 155],
 			[620, 128],
 			[760, 128]
-		]), F(r, [
+		]), I(r, [
 			[0, 177],
 			[90, 165],
 			[200, 123],
@@ -7350,7 +7534,7 @@ var Ke = {
 			[620, 176],
 			[760, 177]
 		])];
-		let { elbow: d, hand: f } = I(l, u), p = r >= 248 && r <= 320 ? N(-65, i, ((r - 248) / 72) ** 2) : F(r, [
+		let { elbow: d, hand: f } = L(l, u), p = r >= 248 && r <= 320 ? P(-65, i, ((r - 248) / 72) ** 2) : I(r, [
 			[0, 20],
 			[90, 5],
 			[200, -65],
@@ -7367,7 +7551,7 @@ var Ke = {
 		return {
 			time: t,
 			effectiveTime: r,
-			phase: n ? "IDLE" : qe[a],
+			phase: n ? "IDLE" : Xe[a],
 			index: n ? 0 : a,
 			duration: 760,
 			impactAt: 320,
@@ -7379,7 +7563,7 @@ var Ke = {
 			elbow: d,
 			hand: f,
 			lean: s,
-			scarfAngle: F(r, [
+			scarfAngle: I(r, [
 				[0, -12],
 				[90, -18],
 				[200, -5],
@@ -7390,7 +7574,7 @@ var Ke = {
 				[620, -16],
 				[760, -12]
 			]),
-			freeArmAngle: F(r, [
+			freeArmAngle: I(r, [
 				[0, 0],
 				[90, 10],
 				[200, 28],
@@ -7403,7 +7587,7 @@ var Ke = {
 			]),
 			bladeAngle: p,
 			rearFoot: [75, 208],
-			frontFoot: [F(r, [
+			frontFoot: [I(r, [
 				[0, 119],
 				[200, 119],
 				[248, 121],
@@ -7413,7 +7597,7 @@ var Ke = {
 				[560, 131],
 				[620, 119],
 				[760, 119]
-			]), F(r, [
+			]), I(r, [
 				[0, 208],
 				[200, 208],
 				[248, 204],
@@ -7478,16 +7662,16 @@ var Ke = {
 			let h = m - i[0], g = a - i[1], _ = Math.round((f * h - d * g) / p + r[0]), v = Math.round((-u * h + l * g) / p + r[1]);
 			if (_ < 0 || v < o || _ >= t.width || v >= s) continue;
 			let y = v * t.width + _, b = t.pixels[y], x = c && !c.has(y) ? this.rig.palette[b] : n[b];
-			U(e, m, a, x);
+			G(e, m, a, x);
 		}
 	}
 	stamp(e, t, n, r, i, a = 1) {
-		let o = this.rig.parts[t], [s, c] = j(r);
+		let o = this.rig.parts[t], [s, c] = M(r);
 		this.affine(e, o, this.palette(t, i), o.pivot, n, [
-			s / k * a,
-			c / k * a,
-			-c / k,
-			s / k
+			s / A * a,
+			c / A * a,
+			-c / A,
+			s / A
 		], 0, o.height, o.palette === "MAIN" ? this.clothMasks.get(t) : void 0);
 	}
 	segment(e, t, n, r, i, a, o, s = 0, c = this.rig.parts[t].height) {
@@ -7497,7 +7681,7 @@ var Ke = {
 			x * g + C * v,
 			b * _ + S * y,
 			x * _ + C * y
-		].map((e) => Math.round(e * k) / k), s, c, this.clothMasks.get(t));
+		].map((e) => Math.round(e * A) / A), s, c, this.clothMasks.get(t));
 	}
 	leg(e, t, n, r, i) {
 		let a = this.rig.parts[t], o = [r[0], r[1] - 10], s = [t === "REAR_LEG" ? 12 : 9, 2];
@@ -7511,12 +7695,12 @@ var Ke = {
 	actorPixels(e, t) {
 		let n = `${e.scene.cloth}/${e.scene.gem}/${e.scene.enemy}/${t.effectiveTime}`, r = this.actorCache.get(n);
 		if (r) return r;
-		let i = H(), a = e.scene.cloth, o = t.hips, s = t.weaponBehind ?? t.bladeAngle < 0;
+		let i = W(), a = e.scene.cloth, o = t.hips, s = t.weaponBehind ?? t.bladeAngle < 0;
 		this.leg(i, "REAR_LEG", [o[0] - 10, o[1] + 4], t.rearFoot, a);
-		let c = Xe(o, M([-17, -20], t.lean));
-		this.stamp(i, "FREE_ARM", c, t.freeArmAngle, a), this.stamp(i, "SCARF", [t.head[0] - 15, t.head[1] - 6], t.scarfAngle, a);
+		let c = J(o, N([-17, -20], t.lean));
+		t.offShoulder && t.offElbow && t.offHand ? (this.segment(i, "UPPER_ARM", t.offShoulder, t.offElbow, [2, 5], [16, 5], a), this.segment(i, "FOREARM", t.offElbow, t.offHand, [2, 5], [15, 5], a)) : this.stamp(i, "FREE_ARM", c, t.freeArmAngle, a), this.stamp(i, "SCARF", [t.head[0] - 15, t.head[1] - 6], t.scarfAngle, a);
 		let l = () => {
-			let n = this.rig.weapon, [r, a] = j(t.bladeAngle), o = {
+			let n = this.rig.weapon, [r, a] = M(t.bladeAngle), o = {
 				...n,
 				palette: "MAIN",
 				clothPixels: []
@@ -7536,15 +7720,15 @@ var Ke = {
 		let m = (e, n) => {
 			let r = this.rig.secondary?.[e];
 			if (!r || !this.polished) return;
-			let a = [r.headPivot[0] - this.rig.parts.HEAD.pivot[0], r.headPivot[1] - this.rig.parts.HEAD.pivot[1]], o = Xe(t.head, M(a, t.headAngle ?? 0)), [s, c] = j((t.headAngle ?? 0) + n);
+			let a = [r.headPivot[0] - this.rig.parts.HEAD.pivot[0], r.headPivot[1] - this.rig.parts.HEAD.pivot[1]], o = J(t.head, N(a, t.headAngle ?? 0)), [s, c] = M((t.headAngle ?? 0) + n);
 			this.affine(i, r.part, this.rig.headPalette, r.part.pivot, o, [
-				s / k,
-				c / k,
-				-c / k,
-				s / k
+				s / A,
+				c / A,
+				-c / A,
+				s / A
 			]);
 		};
-		return m("BACK", t.hairBack ?? 0), this.stamp(i, "HEAD", t.head, t.headAngle ?? 0, a), m("CROWN", t.hairCrown ?? 0), s || p(), s || l(), t.handBehind || this.stamp(i, "HAND", t.hand, t.gripAngle ?? t.bladeAngle * .45, a), this.actorCache.size >= 96 && this.actorCache.delete(this.actorCache.keys().next().value), this.actorCache.set(n, i.pixels), i.pixels;
+		return m("BACK", t.hairBack ?? 0), this.stamp(i, "HEAD", t.head, t.headAngle ?? 0, a), m("CROWN", t.hairCrown ?? 0), s || p(), s || l(), t.handBehind || this.stamp(i, "HAND", t.hand, t.gripAngle ?? t.bladeAngle * .45, a), t.offHand && this.stamp(i, "HAND", t.offHand, t.gripAngle ?? t.bladeAngle * .45, a), this.actorCache.size >= 96 && this.actorCache.delete(this.actorCache.keys().next().value), this.actorCache.set(n, i.pixels), i.pixels;
 	}
 	renderActor(e, t) {
 		let n = this.sample(e, t);
@@ -7562,17 +7746,17 @@ var Ke = {
 			SETTLE: 1500,
 			GUARD: 0,
 			HURT: 0
-		}[e] : Ke[e];
+		}[e] : Ye[e];
 	}
 	renderPose(e, t) {
-		if (this.validate(e), !Object.hasOwn(Ke, t)) throw RangeError("Unsupported sword pose");
+		if (this.validate(e), !Object.hasOwn(Ye, t)) throw RangeError("Unsupported sword pose");
 		return t === "GUARD" || t === "HURT" ? this.baseline.renderActor(e.scene, t) : this.renderActor(e, this.poseTime(t));
 	}
 	triangle(e, t, n, r, i) {
 		let a = (e, t, n, r) => (t[0] - e[0]) * (r - e[1]) - (t[1] - e[1]) * (n - e[0]);
 		if (!(Math.abs(a(t, n, ...r)) < .05)) {
 			a(t, n, ...r) < 0 && ([n, r] = [r, n]);
-			for (let o = Math.max(0, Math.floor(Math.min(t[1], n[1], r[1]))); o <= Math.min(e.height - 1, Math.ceil(Math.max(t[1], n[1], r[1]))); o++) for (let s = Math.max(0, Math.floor(Math.min(t[0], n[0], r[0]))); s <= Math.min(e.width - 1, Math.ceil(Math.max(t[0], n[0], r[0]))); s++) a(t, n, s + .5, o + .5) >= 0 && a(n, r, s + .5, o + .5) >= 0 && a(r, t, s + .5, o + .5) >= 0 && U(e, s, o, i);
+			for (let o = Math.max(0, Math.floor(Math.min(t[1], n[1], r[1]))); o <= Math.min(e.height - 1, Math.ceil(Math.max(t[1], n[1], r[1]))); o++) for (let s = Math.max(0, Math.floor(Math.min(t[0], n[0], r[0]))); s <= Math.min(e.width - 1, Math.ceil(Math.max(t[0], n[0], r[0]))); s++) a(t, n, s + .5, o + .5) >= 0 && a(n, r, s + .5, o + .5) >= 0 && a(r, t, s + .5, o + .5) >= 0 && G(e, s, o, i);
 		}
 	}
 	renderSweepTrail(e, t, n = [[
@@ -7586,8 +7770,8 @@ var Ke = {
 		217,
 		255
 	]], r = 1) {
-		if (this.validate(e), this.motion !== "SWEEP" || !Ze(t) || !Number.isFinite(r) || r < .25 || r > 3) throw RangeError("Invalid horizontal trail");
-		let i = H(), a = this.geometry(e, t), o = a.swingTime ?? t;
+		if (this.validate(e), this.motion !== "SWEEP" || !$e(t) || !Number.isFinite(r) || r < .25 || r > 3) throw RangeError("Invalid horizontal trail");
+		let i = W(), a = this.geometry(e, t), o = a.swingTime ?? t;
 		if (a.ended || o < 254 || o > 445) return i.pixels;
 		let s = a.effectiveTime, c = o >= 320 && o < 368 ? Math.max(.15, 1 - (o - 320) / 58) : o > 405 ? Math.max(0, (445 - o) / 40) : 1, l = Array.from({ length: 11 }, (t, n) => this.geometry(e, Math.max(248, s - 40 + n * 4)).tip), u = [
 			0,
@@ -7614,9 +7798,9 @@ var Ke = {
 	}
 	ribbon(e, t) {
 		if (this.motion === "SWEEP") return this.renderSweepTrail(e, t);
-		let n = H(), r = this.geometry(e, t), i = r.swingTime ?? t;
+		let n = W(), r = this.geometry(e, t), i = r.swingTime ?? t;
 		if (i < 254 || i > 445 || r.ended) return n.pixels;
-		let a = this.polished ? r.effectiveTime : t >= 320 && t < 368 ? 320 : t, o = this.geometry(e, a), s = this.geometry(e, Math.max(o.trailStart ?? 248, a - 8)), c = Math.hypot(o.tip[0] - s.tip[0], o.tip[1] - s.tip[1]) / 8, l = P(2 + c * 3, 2, 12), u = [
+		let a = this.polished ? r.effectiveTime : t >= 320 && t < 368 ? 320 : t, o = this.geometry(e, a), s = this.geometry(e, Math.max(o.trailStart ?? 248, a - 8)), c = Math.hypot(o.tip[0] - s.tip[0], o.tip[1] - s.tip[1]) / 8, l = F(2 + c * 3, 2, 12), u = [
 			0,
 			.35,
 			.8,
@@ -7643,10 +7827,10 @@ var Ke = {
 			}
 			return n.pixels;
 		}
-		let d = i >= 320 && i < 368 ? 1 - (i - 320) / 65 : i > 410 ? P((445 - i) / 35, 0, 1) : 1, f = [], p = [], m = [];
+		let d = i >= 320 && i < 368 ? 1 - (i - 320) / 65 : i > 410 ? F((445 - i) / 35, 0, 1) : 1, f = [], p = [], m = [];
 		for (let t = 0; t < 7; t++) {
 			let n = this.geometry(e, Math.max(o.trailStart ?? 248, a - 24 + t * 4)), r = n.tip[0] - n.hand[0], i = n.tip[1] - n.hand[1], s = Math.hypot(r, i), c = l * u[t] * d;
-			f.push(n.tip), p.push(G(n.tip[0] - r / s * c, n.tip[1] - i / s * c)), m.push(G(n.tip[0] - r / s * Math.min(c, 2.5 * d), n.tip[1] - i / s * Math.min(c, 2.5 * d)));
+			f.push(n.tip), p.push(q(n.tip[0] - r / s * c, n.tip[1] - i / s * c)), m.push(q(n.tip[0] - r / s * Math.min(c, 2.5 * d), n.tip[1] - i / s * Math.min(c, 2.5 * d)));
 		}
 		let h = d > .5 ? [
 			111,
@@ -7685,7 +7869,7 @@ var Ke = {
 		return [Math.round(n.tip[0]), Math.round(n.tip[1])];
 	}
 	impact(t, n) {
-		let r = H(this.polished ? 384 : 256, 224), i = this.geometry(t, n), a = i.impactAge;
+		let r = W(this.polished ? 384 : 256, 224), i = this.geometry(t, n), a = i.impactAge;
 		if (a < 0 || a > (this.polished ? 220 : 160)) return r.pixels;
 		let o = this.geometry(t, i.impactAt), s = [Math.round(o.tip[0]), Math.round(o.tip[1])], c = new e(t.scene.sparkSeed ^ (this.polished ? (i.strikeIndex ?? 0) * 997 : 0)), l = [
 			255,
@@ -7704,19 +7888,19 @@ var Ke = {
 			255
 		], f = (e, t, n) => {
 			let i = Math.round(e[0]), a = Math.round(e[1]), o = Math.round(t[0]), s = Math.round(t[1]), c = Math.abs(o - i), l = -Math.abs(s - a), u = i < o ? 1 : -1, d = a < s ? 1 : -1, f = c + l;
-			for (; U(r, i, a, n), i !== o || a !== s;) {
+			for (; G(r, i, a, n), i !== o || a !== s;) {
 				let e = 2 * f;
 				e >= l && (f += l, i += u), e <= c && (f += c, a += d);
 			}
 		};
 		if (this.polished) {
-			let e = o.strikeMotion ?? "OVERHEAD", t = Ue(e), n = j(t.angle), i = n[0] / k, p = n[1] / k;
+			let e = o.strikeMotion ?? "OVERHEAD", t = Ke(e), n = M(t.angle), i = n[0] / A, p = n[1] / A;
 			if (a < 32) {
 				let t = a < 10 ? 9 : a < 20 ? 6 : 3, n = e === "THRUST" ? 1.8 : 1.2, o = e === "THRUST" ? .35 : .7, c = [s[0] - i * t * n, s[1] - p * t * n], u = [s[0] + i * t * n, s[1] + p * t * n], d = [s[0] - p * t * o, s[1] + i * t * o], f = [s[0] + p * t * o, s[1] - i * t * o];
 				this.triangle(r, c, d, u, l), this.triangle(r, c, u, f, l);
 			}
 			for (let n = 0; n < t.sparks; n++) {
-				let [r, i] = j(t.angle - t.spread / 2 + n * t.spread / (t.sparks - 1) + c.nextInt(-8, 8)), o = r / k, p = i / k, m = c.nextInt(17, 31) / 10, h = a / 11 * m / (1 + a / 85), g = s[0] + o * h, _ = s[1] + p * h + a * a * (e === "OVERHEAD" ? 9e-4 : 35e-5);
+				let [r, i] = M(t.angle - t.spread / 2 + n * t.spread / (t.sparks - 1) + c.nextInt(-8, 8)), o = r / A, p = i / A, m = c.nextInt(17, 31) / 10, h = a / 11 * m / (1 + a / 85), g = s[0] + o * h, _ = s[1] + p * h + a * a * (e === "OVERHEAD" ? 9e-4 : 35e-5);
 				if (_ > 207 && (_ = 207 - (_ - 207) * .35), a > 170 && n % 2) continue;
 				let v = Math.max(1, 5 - a / 38);
 				f([g - o * v, _ - p * v], [g, _], a < 24 ? l : a < 115 ? u : d);
@@ -7746,11 +7930,11 @@ var Ke = {
 	}
 	renderEffects(e, t) {
 		this.sample(e, t);
-		let n = H();
-		return W(n, this.ribbon(e, t), 256, 0, 0), W(n, this.impact(e, t), this.polished ? 384 : 256, 0, 0), n.pixels;
+		let n = W();
+		return K(n, this.ribbon(e, t), 256, 0, 0), K(n, this.impact(e, t), this.polished ? 384 : 256, 0, 0), n.pixels;
 	}
 	enemyReaction(e, t, n) {
-		let r = new Uint8ClampedArray(e.length), [i, a] = j(t), o = i / k, s = a / k;
+		let r = new Uint8ClampedArray(e.length), [i, a] = M(t), o = i / A, s = a / A;
 		for (let t = 0; t < 224; t++) for (let i = 0; i < 256; i++) {
 			let a = i - 128, c = t - 208, l = Math.round(a * o + c * s + 128), u = Math.round((-a * s + c * o) / n + 208);
 			if (l < 0 || u < 0 || l >= 256 || u >= 224) continue;
@@ -7761,10 +7945,10 @@ var Ke = {
 	}
 	background() {
 		if (this.backdrop) return this.backdrop;
-		let e = H(384, 256);
+		let e = W(384, 256);
 		for (let t = 0; t < 256; t++) for (let n = 0; n < 384; n++) {
 			let r = t > 207, i = r && (t % 16 == 0 || (n + Math.floor(t / 16) % 2 * 24) % 48 == 0);
-			U(e, n, t, r ? i ? [
+			G(e, n, t, r ? i ? [
 				37,
 				46,
 				47,
@@ -7789,7 +7973,7 @@ var Ke = {
 		return this.backdrop = e.pixels, e.pixels;
 	}
 	renderFrame(e, t, n = !0, r) {
-		if (this.validate(e), !Ze(t)) throw RangeError("Invalid sword time");
+		if (this.validate(e), !$e(t)) throw RangeError("Invalid sword time");
 		if (r && (r === "GUARD" || r === "HURT")) return {
 			pixels: this.baseline.renderScene(e.scene, 0, !1, r).pixels,
 			actor: this.baseline.renderActor(e.scene, r),
@@ -7798,11 +7982,11 @@ var Ke = {
 			enemyOffset: [152, 32],
 			enemyPose: "IDLE"
 		};
-		if (r && !Object.hasOwn(Ke, r)) throw RangeError("Unsupported sword pose");
-		let i = r ? this.poseTime(r) : t, a = this.geometry(e, i), o = H(384, 256);
+		if (r && !Object.hasOwn(Ye, r)) throw RangeError("Unsupported sword pose");
+		let i = r ? this.poseTime(r) : t, a = this.geometry(e, i), o = W(384, 256);
 		o.pixels.set(this.background());
-		let s = this.geometry(e, a.impactAt), c = [Math.round(s.tip[0]), Math.round(s.tip[1])], l = r ? -1 : a.impactAge, u = this.polished ? l >= (a.stopDuration ?? 48) && l < (a.stopDuration ?? 48) + 120 ? "HURT" : l >= (a.stopDuration ?? 48) + 120 && l < (a.stopDuration ?? 48) + 240 ? "RECOVER" : "IDLE" : l >= 16 && l < 120 ? "HURT" : l >= 120 && l < 240 ? "RECOVER" : "IDLE", d = this.baseline.renderEnemy(e.scene, this.motion === "SWEEP" ? "IDLE" : u), f = this.polished ? l - (a.stopDuration ?? 48) : l, p = f < 0 ? 0 : f < 48 ? N(0, 4, f / 48) : f < 160 ? N(4, 0, (f - 48) / 112) : 0, m = this.motion === "SWEEP" ? Math.min(1, 96 / this.catalog.enemies[e.scene.enemy].poses.IDLE.width) : 1, h = (s.reaction ?? [4, 0]).map((e) => e * m), g = c[0] - this.frontAt(e, "IDLE", c[1]) + Math.round(p * h[0] / 4), _ = 32 + Math.round(p * h[1] / 4);
-		for (let [e, t] of [[(a.rearFoot[0] + a.frontFoot[0]) / 2, 43], [128 + g, 36]]) for (let n = 234; n <= 244; n++) for (let r = Math.floor(e - t); r <= e + t; r++) (r - e) ** 2 / t ** 2 + (n - 239) ** 2 / 25 < 1 && U(o, r, n, [
+		let s = this.geometry(e, a.impactAt), c = [Math.round(s.tip[0]), Math.round(s.tip[1])], l = r ? -1 : a.impactAge, u = this.polished ? l >= (a.stopDuration ?? 48) && l < (a.stopDuration ?? 48) + 120 ? "HURT" : l >= (a.stopDuration ?? 48) + 120 && l < (a.stopDuration ?? 48) + 240 ? "RECOVER" : "IDLE" : l >= 16 && l < 120 ? "HURT" : l >= 120 && l < 240 ? "RECOVER" : "IDLE", d = this.baseline.renderEnemy(e.scene, this.motion === "SWEEP" ? "IDLE" : u), f = this.polished ? l - (a.stopDuration ?? 48) : l, p = f < 0 ? 0 : f < 48 ? P(0, 4, f / 48) : f < 160 ? P(4, 0, (f - 48) / 112) : 0, m = this.motion === "SWEEP" ? Math.min(1, 96 / this.catalog.enemies[e.scene.enemy].poses.IDLE.width) : 1, h = (s.reaction ?? [4, 0]).map((e) => e * m), g = c[0] - this.frontAt(e, "IDLE", c[1]) + Math.round(p * h[0] / 4), _ = 32 + Math.round(p * h[1] / 4);
+		for (let [e, t] of [[(a.rearFoot[0] + a.frontFoot[0]) / 2, 43], [128 + g, 36]]) for (let n = 234; n <= 244; n++) for (let r = Math.floor(e - t); r <= e + t; r++) (r - e) ** 2 / t ** 2 + (n - 239) ** 2 / 25 < 1 && G(o, r, n, [
 			29,
 			39,
 			40,
@@ -7811,7 +7995,7 @@ var Ke = {
 		if (n && l >= 0 && l < 16) {
 			for (let e = 0; e < d.length; e += 4) if (d[e + 3]) for (let t = 0; t < 3; t++) d[e + t] = Math.round(d[e + t] * .7 + 76.5);
 		}
-		let v = this.polished ? Ue(s.strikeMotion ?? "OVERHEAD") : null, y = v ? this.enemyReaction(d, v.tilt * p / 4 * m, 1 + (v.squash - 1) * p / 4) : d, b;
+		let v = this.polished ? Ke(s.strikeMotion ?? "OVERHEAD") : null, y = v ? this.enemyReaction(d, v.tilt * p / 4 * m, 1 + (v.squash - 1) * p / 4) : d, b;
 		if (this.polished) {
 			b = {
 				left: 999,
@@ -7824,9 +8008,9 @@ var Ke = {
 				b.left = Math.min(b.left, t), b.right = Math.max(b.right, t), b.top = Math.min(b.top, n), b.bottom = Math.max(b.bottom, n);
 			}
 		}
-		W(o, y, 256, g, _), n && !r && W(o, this.ribbon(e, t), 256, 0, 32);
+		K(o, y, 256, g, _), n && !r && K(o, this.ribbon(e, t), 256, 0, 32);
 		let x = this.actorPixels(e, a);
-		return W(o, x, 256, 0, 32), n && !r && W(o, this.impact(e, t), this.polished ? 384 : 256, 0, 32), {
+		return K(o, x, 256, 0, 32), n && !r && K(o, this.impact(e, t), this.polished ? 384 : 256, 0, 32), {
 			pixels: o.pixels,
 			actor: new Uint8ClampedArray(x),
 			geometry: a,
@@ -7836,12 +8020,12 @@ var Ke = {
 			...b ? { enemyBounds: b } : {}
 		};
 	}
-}, $e = [
+}, tt = [
 	"AURA",
 	"SWEEP",
 	"IMPACT",
 	"RESIDUE"
-], et = {
+], nt = {
 	AURA: {
 		anchor: "BLADE",
 		layer: "BEHIND_ACTOR",
@@ -7875,17 +8059,17 @@ var Ke = {
 	"FIRE",
 	"LIGHTNING",
 	"POWER"
-].flatMap((e) => $e.map((t) => ({
+].flatMap((e) => tt.map((t) => ({
 	id: `${e}/${t}/1`,
 	family: e,
 	role: t,
-	...et[t],
+	...nt[t],
 	...t === "RESIDUE" && e !== "POWER" ? { anchor: "TARGET" } : {},
 	orientation: "RIGHT",
 	frames: 4
 })));
 // packages/cardinal-engine/dist/text/NarrativeGovernance.js
-var tt = /* @__PURE__ */ "キリト.アスナ.クライン.シリカ.リズベット.エギル.ヒースクリフ.リーファ.シノン.ユージオ.アリス.kirito.asuna.klein.silica.lisbeth.agil.heathcliff.leafa.sinon.eugeo.alice.スターバースト・ストリーム.ジ・イクリプス.マザーズ・ロザリオ.starburst stream.the eclipse.mother's rosario".split("."), nt = [
+var rt = /* @__PURE__ */ "キリト.アスナ.クライン.シリカ.リズベット.エギル.ヒースクリフ.リーファ.シノン.ユージオ.アリス.kirito.asuna.klein.silica.lisbeth.agil.heathcliff.leafa.sinon.eugeo.alice.スターバースト・ストリーム.ジ・イクリプス.マザーズ・ロザリオ.starburst stream.the eclipse.mother's rosario".split("."), it = [
 	"player_name",
 	"player_weapon",
 	"player_weapon_type",
@@ -7902,37 +8086,37 @@ var tt = /* @__PURE__ */ "キリト.アスナ.クライン.シリカ.リズベ�
 	"unique_weapon",
 	"tier_low_ore",
 	"tier_high_ore"
-], rt = [
+], at = [
 	"ANC_01_ARRIVAL",
 	"ANC_02_OUTPOST_CRISIS",
 	"ANC_03_GIMMICK_SEAL",
 	"ANC_04_BOSS_ENCOUNTER",
 	"ANC_05_AFTERMATH_LORE"
 ];
-function it(e) {
+function ot(e) {
 	return /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3|\ufe0f/u.test(e);
 }
-function at(e) {
+function st(e) {
 	let t = e.normalize("NFKC").toLowerCase();
-	return tt.filter((e) => t.includes(e));
+	return rt.filter((e) => t.includes(e));
 }
-function ot(e, t = !1) {
+function ct(e, t = !1) {
 	return l.assertFloor(e), e === 100 && t ? 1 : e >= 90 ? .4 : e >= 50 ? .15 : .03;
 }
-function st(e, t, n = !1) {
+function lt(e, t, n = !1) {
 	l.assertFloor(e);
 	let r = [], i = [], a = [], o = [], s = /* @__PURE__ */ new Set();
 	function c(e, t) {
 		if (typeof e == "string") {
-			it(e) && r.push(t), at(e).length && i.push(t);
-			for (let n of e.matchAll(/\{([^{}]+)\}/g)) nt.includes(n[1]) ? s.add(n[1]) : a.push(`${t}: unknown {${n[1]}}`);
+			ot(e) && r.push(t), st(e).length && i.push(t);
+			for (let n of e.matchAll(/\{([^{}]+)\}/g)) it.includes(n[1]) ? s.add(n[1]) : a.push(`${t}: unknown {${n[1]}}`);
 			/[{}]/.test(e.replace(/\{[^{}]+\}/g, "")) && a.push(`${t}: malformed placeholder`);
 		} else Array.isArray(e) ? e.forEach((e, n) => c(e, `${t}[${n}]`)) : e && typeof e == "object" && Object.entries(e).forEach(([e, n]) => c(n, `${t}.${e}`));
 	}
 	if (c(t, "$"), n) {
 		let n = (e) => typeof e == "string" && e.trim().length > 0, r = t;
 		r && r.floor === e || o.push("Narrative floor mismatch");
-		for (let e of rt) n(r?.anchors?.[e]) || o.push(`Missing ${e}`);
+		for (let e of at) n(r?.anchors?.[e]) || o.push(`Missing ${e}`);
 		for (let e of [
 			"sealed",
 			"unsealed",
@@ -7962,34 +8146,34 @@ function st(e, t, n = !1) {
 		missingPlaceholders: a,
 		structuralViolations: o,
 		usedPlaceholders: [...s],
-		loreProbability: ot(e)
+		loreProbability: ct(e)
 	};
 }
 // packages/cardinal-engine/dist/world/CardinalWorldRules.js
-var ct = [
+var ut = [
 	"mastery",
 	"agency",
 	"discovery",
 	"novelty",
 	"rewardFit",
 	"pacing"
-], lt = [
+], dt = [
 	"TACTICS",
 	"EXPLORATION",
 	"GROWTH",
 	"STORY"
-], ut = [
+], ft = [
 	"CAUTIOUS",
 	"EXPLORER",
 	"BUILDER",
 	"CHALLENGER"
 ];
-function dt(e) {
-	return e && typeof e == "object" && (Object.values(e).forEach((e) => dt(e)), Object.freeze(e)), e;
+function pt(e) {
+	return e && typeof e == "object" && (Object.values(e).forEach((e) => pt(e)), Object.freeze(e)), e;
 }
-var q = class {
-	static rules = dt(structuredClone(t.worldSimulationRules));
-	static experience = dt(structuredClone(t.questExperienceRules));
+var X = class {
+	static rules = pt(structuredClone(t.worldSimulationRules));
+	static experience = pt(structuredClone(t.questExperienceRules));
 	static version = this.rules.version;
 	static digest = v(_({
 		world: this.rules,
@@ -8026,7 +8210,7 @@ var q = class {
 			if (t !== "benchmarkCpuParties" || n.join(",") !== "4,16,32,64") throw Error("Invalid population benchmarks");
 		} else if (!Number.isSafeInteger(n) || n <= 0) throw Error(`Invalid world setting: ${t}`);
 		if (e.world.memberCount !== 4 || e.world.cpuParties > e.world.maxCpuParties || e.world.cpuBossRetreatOperations >= e.world.maxCombatOperationsPerEncounter) throw Error("Invalid world bounds");
-		for (let t of ut) {
+		for (let t of ft) {
 			let n = e.policies[t];
 			if (Object.values(n.weights).some((e) => !Number.isSafeInteger(e) || e < 0) || Object.values(n.weights).reduce((e, t) => e + t, 0) !== 100) throw Error("Invalid CPU weights");
 			if (!Number.isSafeInteger(n.utilityFloor) || !Number.isSafeInteger(n.switchMargin) || n.switchMargin < 0) throw Error("Invalid CPU decision threshold");
@@ -8038,9 +8222,9 @@ var q = class {
 				"DEX"
 			].includes(e))) throw Error("Invalid CPU allocation");
 		}
-		for (let e of lt) {
+		for (let e of dt) {
 			let n = t.profileWeightsBps[e];
-			if (Object.keys(n).sort().join(",") !== [...ct].sort().join(",") || Object.values(n).some((e) => !Number.isSafeInteger(e) || e < 0) || Object.values(n).reduce((e, t) => e + t, 0) !== 1e4) throw Error("Invalid experience weights");
+			if (Object.keys(n).sort().join(",") !== [...ut].sort().join(",") || Object.values(n).some((e) => !Number.isSafeInteger(e) || e < 0) || Object.values(n).reduce((e, t) => e + t, 0) !== 1e4) throw Error("Invalid experience weights");
 		}
 		let [n, r, i, a] = t.challengeTrapezoidBps;
 		if (!(0 <= n && n < r && r <= i && i < a && a <= 1e4)) throw Error("Invalid challenge boundaries");
@@ -8140,7 +8324,7 @@ var q = class {
 	}
 });
 // packages/cardinal-engine/dist/ecosystem/CardinalBossRules.js
-var ft = class {
+var mt = class {
 	static version = "1.0.0";
 	static aura(e) {
 		l.assertFloor(e);
@@ -8190,7 +8374,7 @@ var ft = class {
 			for (let e of n.ailments) if (!/^AIL_0[1-6]_/.test(e.id) || !Number.isInteger(e.stacks) || e.stacks < 1 || e.stacks > 3 || e.chance < 0 || e.chance > 1 || !Number.isFinite(e.chance)) throw Error("Invalid boss ailment");
 		}
 	}
-}, pt = {
+}, ht = {
 	schemaVersion: "1.1.0",
 	scope: "ALL_FLOORS",
 	profiles: [
@@ -10552,8 +10736,8 @@ var ft = class {
 		}
 	]
 };
-function mt(e, t) {
-	let n = pt.profiles.find((t) => t.floor === e);
+function gt(e, t) {
+	let n = ht.profiles.find((t) => t.floor === e);
 	if (!n) return;
 	let r = n.mainFactors ?? [
 		1,
@@ -10563,7 +10747,7 @@ function mt(e, t) {
 	for (let [e, i] of t.entries()) i.damageMult = n.multiplier * (i.sealMilestone ? n.gimmickMultiplier : r[e]), i.targetRule = "ALL", i.baseDelay = 4, i.postDelay = 0, n.clearInnateAilments && (delete i.ailment, delete i.ailmentChance, delete i.additionalAilments), i.sealMilestone ? (i.weight = n.gimmickWeight, i.cooldown = n.gimmickCooldown, i.ailment = n.ailment, i.ailmentChance = n.ailmentChance, i.additionalAilments = structuredClone(n.additionalAilments ?? []), n.gimmickTelegraphed === !1 && (i.isTelegraphedSkill = !1, i.telegraphCounts = 0)) : n.mainWeights && (i.weight = n.mainWeights[e]);
 }
 // packages/cardinal-engine/dist/scaling/CardinalProgressionRules.js
-var ht = class {
+var _t = class {
 	static version = t.progressionRules.version;
 	static rules = t.progressionRules;
 	static assertLevel(e) {
@@ -10628,14 +10812,14 @@ var ht = class {
 		if (!Number.isSafeInteger(t.initialStat) || t.initialStat < 1 || !Number.isSafeInteger(t.statPerFloor) || t.statPerFloor < 0 || !Number.isFinite(t.defPerStat) || t.defPerStat <= 0) throw Error("Invalid enemy baseline");
 		if (!Number.isSafeInteger(this.cumulativeXp(1e3)) || !Number.isSafeInteger(this.enemyXp(100, "FLOOR_BOSS"))) throw Error("Progression exceeds integer range");
 	}
-}, gt = /* @__PURE__ */ "STR.VIT.AGI.DEX.allStatsBps.weaponAtkBps.maxHpBps.maxSp.defBps.critDamageBps.defIgnoreBps.ailmentChanceBps.ailmentResistBps.evadeBps.switchDamageBps.breakDamageBps.elementDamageBps.lifeStealBps.turnHpRegenBps.turnSpRegen.parryBreakFlat.guardReductionBps.critRateBps.bleedChanceBps.skillDamageBps.skillSpReductionBps.postDelayReductionBps.afflictedDamageBps.castReductionBps.fireOrStrikeDamageBps.shatterDamageBps.tripleSwitchDamageBps".split("."), _t = class {
+}, vt = /* @__PURE__ */ "STR.VIT.AGI.DEX.allStatsBps.weaponAtkBps.maxHpBps.maxSp.defBps.critDamageBps.defIgnoreBps.ailmentChanceBps.ailmentResistBps.evadeBps.switchDamageBps.breakDamageBps.elementDamageBps.lifeStealBps.turnHpRegenBps.turnSpRegen.parryBreakFlat.guardReductionBps.critRateBps.bleedChanceBps.skillDamageBps.skillSpReductionBps.postDelayReductionBps.afflictedDamageBps.castReductionBps.fireOrStrikeDamageBps.shatterDamageBps.tripleSwitchDamageBps".split("."), yt = class {
 	static version = t.soulRules.version;
 	static rankMultiplier(e) {
 		if (!Number.isInteger(e) || e < 1 || e > 5) throw RangeError("Soul rank must be 1..5");
 		return 1 + .25 * (e - 1);
 	}
 	static bonus(e, t, n) {
-		if (l.assertFloor(e), !gt.includes(n.stat) || !Number.isFinite(n.base) || !Number.isFinite(n.growth) || n.base < 0 || n.growth < 0) throw RangeError("Invalid soul coefficient");
+		if (l.assertFloor(e), !vt.includes(n.stat) || !Number.isFinite(n.base) || !Number.isFinite(n.growth) || n.base < 0 || n.growth < 0) throw RangeError("Invalid soul coefficient");
 		let r = Math.round(n.base * 100), i = Math.round(n.growth * 100);
 		if (Math.abs(r / 100 - n.base) > 1e-9 || Math.abs(i / 100 - n.growth) > 1e-9) throw RangeError("Soul coefficients require at most two decimals");
 		let a = (r + e * i) * (t + 3);
@@ -10733,7 +10917,7 @@ var ht = class {
 			}
 		};
 		(t.soulRules.version !== "1.0.0" || t.schemaVersion !== "1.1.0") && n.push("Unsupported soul configuration schema"), (!Number.isSafeInteger(t.soulRules.genericBossWeaponAtkBps) || t.soulRules.genericBossWeaponAtkBps < 0) && n.push("Invalid generic boss soul attack");
-		for (let [e, r] of Object.entries(t.soulRules.caps)) (!gt.includes(e) || !Number.isSafeInteger(r) || r < 0 || r >= 1e4) && n.push(`Invalid soul cap: ${e}`);
+		for (let [e, r] of Object.entries(t.soulRules.caps)) (!vt.includes(e) || !Number.isSafeInteger(r) || r < 0 || r >= 1e4) && n.push(`Invalid soul cap: ${e}`);
 		let i = t.monsterAndSoulGenerator.speciesSkeletons.map((e) => e.code).sort();
 		JSON.stringify(Object.keys(t.soulRules.effects).sort()) !== JSON.stringify(i) && n.push("Soul coefficients must cover exactly the 14 skeletons");
 		for (let [e, n] of Object.entries(t.soulRules.effects)) r(e, n);
@@ -10757,7 +10941,7 @@ var ht = class {
 			fixedBosses: e.floors.length
 		};
 	}
-}, J = class {
+}, Z = class {
 	static generateFloorEcosystem(n, r, i) {
 		let o = g(n), s = a.floors.find((e) => e.floor === n);
 		if (i && i.fieldMobs.length !== 2) throw Error("Exactly two field mobs required");
@@ -10820,7 +11004,7 @@ var ht = class {
 				weight: 20,
 				sealMilestone: "M02_SUB_BOSS",
 				ailment: "AIL_01_POISON"
-			}), g && mt(n, y), g && s) {
+			}), g && gt(n, y), g && s) {
 				y[0].name = s.floorBoss.phase1Skills[0], y[1].name = s.floorBoss.phase1Skills[2].replace(/\(.*\)/, ""), y[1].telegraphCounts = Math.max(6, Math.min(8, Number(/予兆(\d+)c/.exec(s.floorBoss.phase1Skills[2])?.[1] ?? 6)));
 				let e = {
 					...structuredClone(y[0]),
@@ -10842,21 +11026,21 @@ var ht = class {
 				effectMultiplier: 1,
 				craftCategory: d.craftCategory,
 				skeleton: d.code,
-				rulesetVersion: _t.version,
+				rulesetVersion: yt.version,
 				burst: {
 					spCost: 40,
 					damageMult: 2.4 + .01 * n,
 					element: _
 				}
 			};
-			return s && g && (x.name = s.floorBoss.bossUniqueSoul.name), x.burst = _t.resolve(x).burst, {
+			return s && g && (x.name = s.floorBoss.bossUniqueSoul.name), x.burst = yt.resolve(x).burst, {
 				id: h,
 				name: v,
 				floor: n,
 				rank: f,
 				mutationId: p?.prefixId,
-				xpReward: ht.enemyXp(n, f),
-				progressionRulesetVersion: ht.version,
+				xpReward: _t.enemyXp(n, f),
+				progressionRulesetVersion: _t.version,
 				skeleton: d.code,
 				ai: f === "SUB_BOSS" || g ? "AI_04_GUARDIAN" : d.ai,
 				hp: g ? b.floorBossHp : f === "SUB_BOSS" ? b.subBossHp : Math.floor(b.enemyBaseHp * d.hpMod * (f === "ELITE" ? 2.4 : 1) * (1 + (m?.hpBonus ?? 0))),
@@ -10871,7 +11055,7 @@ var ht = class {
 				behaviorNodes: y,
 				environmentalAura: g ? {
 					...o.gimmick,
-					opcodes: ft.aura(n)
+					opcodes: mt.aura(n)
 				} : void 0,
 				phase2Concept: s && g ? s.floorBoss.phase2Transition : "武装変形",
 				soul: x,
@@ -10885,7 +11069,7 @@ var ht = class {
 			souls: u.map((e) => e.soul)
 		};
 	}
-}, vt = [
+}, bt = [
 	["崩れた坑道", "防毒幕"],
 	["沈んだ街道", "水位計"],
 	["根に覆われた渡し場", "胞子避けの帆"],
@@ -10896,7 +11080,7 @@ var ht = class {
 	["結晶に閉ざされた通路", "屈折鏡"],
 	["宙に浮いた架橋", "重力錘"],
 	["紅玉に覆われた回廊", "終幕の階梯"]
-], Y = class {
+], xt = class {
 	static cache = /* @__PURE__ */ new Map();
 	static rules = t.campaignQuestRules;
 	static version = this.rules.version;
@@ -10925,7 +11109,7 @@ var ht = class {
 		let r = `${e}/${t}/${this.version}`, i = this.cache.get(r);
 		if (i && !n) return structuredClone(i);
 		if (n && n.floor !== e) throw Error("Campaign ecosystem floor mismatch");
-		let a = n ?? J.generateFloorEcosystem(e, t), o = this.floorKind(e), s = this.rules.groups[o], c = l.getTier(e), [u, d] = vt[c - 1], f = l.getBaseCol(e), p = [], m = (e, t) => ({
+		let a = n ?? Z.generateFloorEcosystem(e, t), o = this.floorKind(e), s = this.rules.groups[o], c = l.getTier(e), [u, d] = bt[c - 1], f = l.getBaseCol(e), p = [], m = (e, t) => ({
 			kind: "COUNTER",
 			key: e,
 			required: t,
@@ -11002,23 +11186,23 @@ var ht = class {
 	}
 };
 (class {
-	static version = q.rules.partyQuests.version;
+	static version = X.rules.partyQuests.version;
 	static generate(e, t, n = "STANDARD", r) {
-		q.assertSeed(t), q.assertMode(n);
-		let i = r ?? J.generateFloorEcosystem(e, t), a = v(_(i));
-		return Y.generate(e, t, i).map((t) => {
+		X.assertSeed(t), X.assertMode(n);
+		let i = r ?? Z.generateFloorEcosystem(e, t), a = v(_(i));
+		return xt.generate(e, t, i).map((t) => {
 			let r = t.chain === "COMPANION" && t.step === 3, o = r ? [{
 				kind: "EXPLORE",
 				spot: 5,
-				required: q.rules.partyQuests.debriefExplorePct
+				required: X.rules.partyQuests.debriefExplorePct
 			}, {
 				kind: "COUNTER",
 				key: "monoliths",
-				required: q.rules.partyQuests.debriefMonoliths
+				required: X.rules.partyQuests.debriefMonoliths
 			}] : t.objectives.map((e) => {
 				if (e.kind === "BOSS") throw Error("Shared unique targets cannot be party quest conditions");
 				let t = structuredClone(e);
-				return t.kind === "COUNTER" && (t.key === "QUEST_NORMAL_WINS" || t.key === "QUEST_TACTICS" || t.key.startsWith("QUEST_KILL_")) && (t.required = Math.max(1, Math.ceil(t.required * q.rules.presets[n].questCounterRequirementBps / 1e4))), t;
+				return t.kind === "COUNTER" && (t.key === "QUEST_NORMAL_WINS" || t.key === "QUEST_TACTICS" || t.key.startsWith("QUEST_KILL_")) && (t.required = Math.max(1, Math.ceil(t.required * X.rules.presets[n].questCounterRequirementBps / 1e4))), t;
 			}), s = {
 				id: t.id,
 				version: this.version,
@@ -11053,7 +11237,7 @@ var ht = class {
 				beneficiary: "LEADER",
 				sourceEcosystemDigest: a
 			};
-			if (!st(e, [
+			if (!lt(e, [
 				s.title,
 				s.briefing,
 				s.completion
@@ -11080,7 +11264,7 @@ var ht = class {
 	}
 });
 // packages/cardinal-engine/dist/ecosystem/CardinalReachableCombatRules.js
-var yt = class {
+var St = class {
 	static rules = t.reachableCombatRules;
 	static version = this.rules.version;
 	static profile(e, t) {
@@ -11152,8 +11336,8 @@ var yt = class {
 	static rules = t.campaignCombatRules;
 	static version = this.rules.version;
 	static reductionRange(e) {
-		let t = Y.floorKind(e);
-		return t === "NORMAL" ? [0, 0] : Y.rules.bossReductionBps[t];
+		let t = xt.floorKind(e);
+		return t === "NORMAL" ? [0, 0] : xt.rules.bossReductionBps[t];
 	}
 	static profile(e, t, n = "MILESTONE") {
 		if (l.assertFloor(e), !["STANDARD", "MILESTONE"].includes(n)) throw Error("Unknown campaign boss difficulty");
@@ -11165,18 +11349,18 @@ var yt = class {
 		if (e.rank !== "FLOOR_BOSS") return structuredClone(e);
 		if (e.campaignCombat) return this.assertCompiled(e), structuredClone(e);
 		if (e.reachableCombat) throw Error("Compile campaign bosses from the original definition");
-		let r = yt.apply(e, t, this.profile(e.floor, t, n));
+		let r = St.apply(e, t, this.profile(e.floor, t, n));
 		return r.campaignCombat = {
 			rulesetVersion: this.version,
 			difficulty: n,
-			kind: Y.floorKind(e.floor)
+			kind: xt.floorKind(e.floor)
 		}, r;
 	}
 	static assertCompiled(e) {
 		let t = e.campaignCombat;
 		if (t) {
-			if (t.rulesetVersion !== this.version || e.rank !== "FLOOR_BOSS" || !["STANDARD", "MILESTONE"].includes(t.difficulty) || t.kind !== Y.floorKind(e.floor) || !e.reachableCombat) throw Error("Invalid campaign combat checkpoint");
-			yt.assertProfile(e.reachableCombat);
+			if (t.rulesetVersion !== this.version || e.rank !== "FLOOR_BOSS" || !["STANDARD", "MILESTONE"].includes(t.difficulty) || t.kind !== xt.floorKind(e.floor) || !e.reachableCombat) throw Error("Invalid campaign combat checkpoint");
+			St.assertProfile(e.reachableCombat);
 		}
 	}
 	static validate() {
@@ -11189,12 +11373,12 @@ var yt = class {
 		].includes(e.account) || e.path !== `docs/verification/reachable-party-checkpoints-${e.account}-campaign.json` || !/^[0-9a-f]{64}$/.test(e.sha256) || /^0+$/.test(e.sha256))) throw Error("Missing frozen campaign references");
 		for (let [t, n] of [e.baselineProfiles, e.milestoneProfiles].entries()) for (let e of n) {
 			if (l.assertFloor(e.floor), t === 1 && e.floor % 5 != 0) throw Error("Milestone profiles must be multiples of five");
-			yt.assertProfile(e.sealed), yt.assertProfile(e.unsealed);
+			St.assertProfile(e.sealed), St.assertProfile(e.unsealed);
 		}
 	}
 });
 // packages/cardinal-engine/dist/skills/CardinalSwordSkillRules.js
-var bt = class {
+var Ct = class {
 	static version = "2.0.0";
 	static table = r.weaponArchetypes.flatMap((e) => e.skills.map((t) => ({
 		...t,
@@ -11260,7 +11444,7 @@ var bt = class {
 	}
 	static validateMap(e) {
 		if (!e || typeof e != "object" || Array.isArray(e)) throw Error("Invalid skill mastery map");
-		for (let [t, n] of Object.entries(e)) if (!bt.find(t) || !Number.isFinite(n) || n < 0 || n > this.rules.maxCap || Math.abs(Math.round(n * 10) - n * 10) > 1e-7) throw Error("Invalid skill mastery progress");
+		for (let [t, n] of Object.entries(e)) if (!Ct.find(t) || !Number.isFinite(n) || n < 0 || n > this.rules.maxCap || Math.abs(Math.round(n * 10) - n * 10) > 1e-7) throw Error("Invalid skill mastery progress");
 	}
 	static value(e, t) {
 		let n = e?.[t] ?? 0;
@@ -11287,7 +11471,7 @@ var bt = class {
 		};
 	}
 	static gain(e, t, n) {
-		let r = bt.find(t);
+		let r = Ct.find(t);
 		if (!r) throw Error("Unknown mastery skill");
 		return this.value({ current: n }, "current"), Math.max(n, Math.min(this.cap(e), Math.round((n + this.rules.gainPerHitCast[String(r.tier)]) * 10) / 10));
 	}
@@ -11309,7 +11493,7 @@ var bt = class {
 	}
 });
 // packages/cardinal-engine/dist/economy/CardinalEconomyRules.js
-var xt = class {
+var wt = class {
 	static rules = t.economyRules;
 	static version = this.rules.version;
 	static emptyIngredients() {
@@ -11369,7 +11553,7 @@ var xt = class {
 		return r;
 	}
 	static rareRabbit(e, t) {
-		let n = structuredClone(J.generateFloorEcosystem(e, t).monsters[0]);
+		let n = structuredClone(Z.generateFloorEcosystem(e, t).monsters[0]);
 		return n.id = `ENEMY_F${String(e).padStart(3, "0")}_RARE_RABBIT`, n.name = "ラグー・ラビット", n.encounterKind = "RARE_RABBIT", n.soul.id = `SOUL_${n.id}`, n.soul.monsterId = n.id, n.soul.name = `${n.name}の魂`, n;
 	}
 	static validate() {
@@ -11406,14 +11590,14 @@ var xt = class {
 		let o = 2166136261;
 		for (let e of `${n}/${r.id}/${a}`) o = Math.imul(o ^ e.charCodeAt(0), 16777619) >>> 0;
 		let s = new e(e.computeDeterministicSeed(i, t, o)).nextFloat();
-		return s < xt.rules.rareRabbitNodeChance ? "RARE_RABBIT" : s < xt.rules.rareRabbitNodeChance + this.rules.goldenBugChance ? "GOLDEN_BUG" : void 0;
+		return s < wt.rules.rareRabbitNodeChance ? "RARE_RABBIT" : s < wt.rules.rareRabbitNodeChance + this.rules.goldenBugChance ? "GOLDEN_BUG" : void 0;
 	}
 	static rareEnemy(e, t, n) {
 		let r;
-		if (n === "RARE_RABBIT") r = xt.rareRabbit(e, t);
+		if (n === "RARE_RABBIT") r = wt.rareRabbit(e, t);
 		else if (n === "GOLDEN_BUG") {
-			let i = J.generateFloorEcosystem(e, t).monsters.map((e) => e.skeleton);
-			i[0] = this.rules.goldenBugSkeleton, r = J.generateFloorEcosystem(e, t, {
+			let i = Z.generateFloorEcosystem(e, t).monsters.map((e) => e.skeleton);
+			i[0] = this.rules.goldenBugSkeleton, r = Z.generateFloorEcosystem(e, t, {
 				fieldMobs: [i[0], i[1]],
 				subDungeonMob: i[2],
 				labyrinthMob: i[3],
@@ -11454,7 +11638,7 @@ var xt = class {
 	}
 	static validate() {
 		let e = this.rules;
-		if (e.version !== "1.0.0" || e.escapeCounts !== 25 || e.rareEvadeBps < 0 || e.rareEvadeBps > 1e4 || e.rareDefMultiplier < 1 || e.rareAgiMultiplier < 1 || e.goldenBugChance < 0 || e.goldenBugChance + xt.rules.rareRabbitNodeChance > 1 || e.parts.length !== 2 || !t.equipmentRules.affixes[e.redAffix] || !t.equipmentRules.affixes[e.blackChestAffix]) throw Error("Invalid encounter rules");
+		if (e.version !== "1.0.0" || e.escapeCounts !== 25 || e.rareEvadeBps < 0 || e.rareEvadeBps > 1e4 || e.rareDefMultiplier < 1 || e.rareAgiMultiplier < 1 || e.goldenBugChance < 0 || e.goldenBugChance + wt.rules.rareRabbitNodeChance > 1 || e.parts.length !== 2 || !t.equipmentRules.affixes[e.redAffix] || !t.equipmentRules.affixes[e.blackChestAffix]) throw Error("Invalid encounter rules");
 		if (!t.monsterAndSoulGenerator.speciesSkeletons.some((t) => t.code === e.goldenBugSkeleton) || e.rareSpots.some((e) => !["SPOT_02_FIELD", "SPOT_06_LABYRINTH"].includes(e)) || new Set(e.parts.map((e) => e.id)).size !== 2 || !Number.isSafeInteger(e.partHighOreReward) || e.partHighOreReward < 0 || e.vipInitialHpBps < 0 || e.vipInitialHpBps > 1e4 || !Number.isSafeInteger(e.vipReconDepths) || e.vipReconDepths < 1) throw Error("Invalid special encounter configuration");
 		for (let t of e.parts) if ([
 			t.weight,
@@ -11605,7 +11789,7 @@ var xt = class {
 	}
 };
 // packages/cardinal-engine/dist/skills/CardinalTelemetryRules.js
-var St = class {
+var Tt = class {
 	static rules = t.telemetryRules;
 	static version = this.rules.version;
 	static assertTrigger(e) {
@@ -11635,7 +11819,7 @@ var St = class {
 			e.trialIntelColMultiplier
 		]) if (!Number.isSafeInteger(t) || t < 1) throw Error("Invalid trial boundary");
 	}
-}, Ct = [
+}, Et = [
 	"POISON",
 	"PARALYSIS",
 	"FREEZE",
@@ -11674,7 +11858,7 @@ var St = class {
 		};
 	}
 	static generateMimic(e, n) {
-		let r = t.monsterAndSoulGenerator.speciesSkeletons.find((e) => e.code === this.rules.mimic.skeleton), i = t.monsterAndSoulGenerator.eliteMutationPrefixes.find((e) => e.prefixId === this.rules.mimic.mutation), a = r.code, o = J.generateFloorEcosystem(e, n, {
+		let r = t.monsterAndSoulGenerator.speciesSkeletons.find((e) => e.code === this.rules.mimic.skeleton), i = t.monsterAndSoulGenerator.eliteMutationPrefixes.find((e) => e.prefixId === this.rules.mimic.mutation), a = r.code, o = Z.generateFloorEcosystem(e, n, {
 			fieldMobs: [a, a],
 			subDungeonMob: a,
 			labyrinthMob: a,
@@ -11694,7 +11878,7 @@ var St = class {
 			monsterId: s.id,
 			name: "アビス・ミミックの魂",
 			element: s.element
-		}, s.soul.burst = _t.resolve(s.soul).burst, s;
+		}, s.soul.burst = yt.resolve(s.soul).burst, s;
 	}
 	static validate() {
 		let e = this.rules;
@@ -11709,7 +11893,7 @@ var St = class {
 			e.poisonHpPct,
 			e.darknessAccuracyPenalty
 		]) if (!Number.isFinite(t) || t < 0 || t > 1) throw Error("Invalid trap probability");
-		if (e.minDisarmChance > e.maxDisarmChance || e.tierEffects.length !== 10 || e.tierEffects.some((e) => !Ct.includes(e))) throw Error("Invalid trap effects");
+		if (e.minDisarmChance > e.maxDisarmChance || e.tierEffects.length !== 10 || e.tierEffects.some((e) => !Et.includes(e))) throw Error("Invalid trap effects");
 		for (let t of [
 			e.openingCounts,
 			e.poisonPeriod,
@@ -11719,19 +11903,19 @@ var St = class {
 		]) if (!Number.isSafeInteger(t) || t < 1) throw Error("Invalid trap duration or reward");
 		if (e.mimic.maxBreak <= t.monsterAndSoulGenerator.rankMultipliers.ELITE.maxBreak || e.mimic.treasureMultiplier !== 2 || e.freezeWaitCounts > e.openingCounts || e.poisonPeriod > e.openingCounts || !Number.isFinite(e.poisonHealingMultiplier) || e.poisonHealingMultiplier <= 0 || e.poisonHealingMultiplier > 1 || !Number.isFinite(e.paralysisPostMultiplier) || e.paralysisPostMultiplier < 1 || !t.monsterAndSoulGenerator.speciesSkeletons.some((t) => t.code === e.mimic.skeleton) || !t.monsterAndSoulGenerator.eliteMutationPrefixes.some((t) => t.prefixId === e.mimic.mutation)) throw Error("Invalid mimic or trap mechanics");
 	}
-}), St.rules.triggers.map((e) => e.rank1Threshold), St.rules.triggers.map((e) => e.hook);
+}), Tt.rules.triggers.map((e) => e.rank1Threshold), Tt.rules.triggers.map((e) => e.hook);
 // packages/cardinal-engine/dist/visual/CardinalSkillDirector.js
-var wt = [
+var Dt = [
 	"FIRE_SWEEP",
 	"THUNDER_THRUST",
 	"HEAVY_CLEAVE"
-], Tt = [
+], Ot = [
 	"TELL",
 	"COAT",
 	"TRAIL",
 	"CONTACT",
 	"RESIDUE"
-], X = {
+], kt = {
 	FIRE_SWEEP: {
 		motion: "SWEEP",
 		family: "FIRE",
@@ -11880,67 +12064,67 @@ var wt = [
 			]
 		]
 	}
-}, Et = "skill-director-1.0.0", Dt = {
+}, At = "skill-director-1.0.0", jt = {
 	TELL: 8,
 	COAT: 7,
 	TRAIL: 2,
 	CONTACT: 9,
 	RESIDUE: 10
-}, Ot = v(_({
-	version: Et,
-	definitions: X,
-	roles: Tt,
-	limits: Dt,
-	motions: [He, be]
-})), kt = () => ({
+}, Mt = v(_({
+	version: At,
+	definitions: kt,
+	roles: Ot,
+	limits: jt,
+	motions: [Ge, Ce]
+})), Nt = () => ({
 	pixels: /* @__PURE__ */ new Uint8ClampedArray(393216),
 	width: 384,
 	height: 256
-}), Z = (e, t, n, r) => {
+}), Pt = (e, t, n, r) => {
 	t = Math.round(t), n = Math.round(n), t >= 0 && n >= 0 && t < 384 && n < 256 && r[3] && e.pixels.set(r, (n * 384 + t) * 4);
-}, At = (e, t, n = 384, r = 0) => {
-	for (let i = 0; i < t.length / 4; i++) t[i * 4 + 3] && Z(e, i % n, Math.floor(i / n) + r, t.subarray(i * 4, i * 4 + 4));
+}, Ft = (e, t, n = 384, r = 0) => {
+	for (let i = 0; i < t.length / 4; i++) t[i * 4 + 3] && Pt(e, i % n, Math.floor(i / n) + r, t.subarray(i * 4, i * 4 + 4));
 }, Q = (e, t, n, r, i = 0) => {
 	let a = Math.round(t[0]), o = Math.round(t[1]), s = Math.round(n[0]), c = Math.round(n[1]), l = Math.abs(s - a), u = -Math.abs(c - o), d = a < s ? 1 : -1, f = o < c ? 1 : -1, p = l + u;
 	for (;;) {
-		for (let t = -i; t <= i; t++) for (let n = -i; n <= i; n++) Math.abs(n) + Math.abs(t) <= i && Z(e, a + n, o + t, r);
+		for (let t = -i; t <= i; t++) for (let n = -i; n <= i; n++) Math.abs(n) + Math.abs(t) <= i && Pt(e, a + n, o + t, r);
 		if (a === s && o === c) break;
 		let t = 2 * p;
 		t >= u && (p += u, a += d), t <= l && (p += l, o += f);
 	}
-}, jt = (e, t, n, r, i) => {
+}, It = (e, t, n, r, i) => {
 	let a = (e, t, n, r) => (t[0] - e[0]) * (r - e[1]) - (t[1] - e[1]) * (n - e[0]);
 	if (!(Math.abs(a(t, n, ...r)) < .05)) {
 		a(t, n, ...r) < 0 && ([n, r] = [r, n]);
-		for (let o = Math.max(0, Math.floor(Math.min(t[1], n[1], r[1]))); o <= Math.min(255, Math.ceil(Math.max(t[1], n[1], r[1]))); o++) for (let s = Math.max(0, Math.floor(Math.min(t[0], n[0], r[0]))); s <= Math.min(383, Math.ceil(Math.max(t[0], n[0], r[0]))); s++) a(t, n, s + .5, o + .5) >= 0 && a(n, r, s + .5, o + .5) >= 0 && a(r, t, s + .5, o + .5) >= 0 && Z(e, s, o, i);
+		for (let o = Math.max(0, Math.floor(Math.min(t[1], n[1], r[1]))); o <= Math.min(255, Math.ceil(Math.max(t[1], n[1], r[1]))); o++) for (let s = Math.max(0, Math.floor(Math.min(t[0], n[0], r[0]))); s <= Math.min(383, Math.ceil(Math.max(t[0], n[0], r[0]))); s++) a(t, n, s + .5, o + .5) >= 0 && a(n, r, s + .5, o + .5) >= 0 && a(r, t, s + .5, o + .5) >= 0 && Pt(e, s, o, i);
 	}
-}, Mt = (e, t, n) => {
-	for (let r = 1; r < t.length - 1; r++) jt(e, t[0], t[r], t[r + 1], n);
-}, Nt = class {
-	static version = Et;
-	libraryDigest = Ot;
+}, Lt = (e, t, n) => {
+	for (let r = 1; r < t.length - 1; r++) It(e, t[0], t[r], t[r + 1], n);
+}, Rt = class {
+	static version = At;
+	libraryDigest = Mt;
 	baseline;
 	studies;
 	constructor(e, t) {
-		this.baseline = new O(e), this.studies = {
-			FIRE_SWEEP: new Qe(e, t, "SWEEP", "HORIZONTAL"),
-			THUNDER_THRUST: new Qe(e, t, "THRUST", "POLISHED", !0),
-			HEAVY_CLEAVE: new Qe(e, t, "OVERHEAD", "POLISHED")
+		this.baseline = new ee(e), this.studies = {
+			FIRE_SWEEP: new et(e, t, "SWEEP", "HORIZONTAL"),
+			THUNDER_THRUST: new et(e, t, "THRUST", "POLISHED", !0),
+			HEAVY_CLEAVE: new et(e, t, "OVERHEAD", "POLISHED")
 		};
 	}
 	recipe(t, n, r = 2) {
-		if (!wt.includes(n) || ![
+		if (!Dt.includes(n) || ![
 			1,
 			2,
 			3
 		].includes(r)) throw RangeError("Unsupported signature skill");
-		let i = this.baseline.recipe(t), a = X[n], o = this.studies[n].recipe(i), s = new e(i.sparkSeed ^ 1397443633), c = {
+		let i = this.baseline.recipe(t), a = kt[n], o = this.studies[n].recipe(i), s = new e(i.sparkSeed ^ 1397443633), c = {
 			TELL: [0, a.charge + 80],
 			COAT: [a.charge, a.impactAt + a.stop + 60],
 			TRAIL: [a.release, a.impactAt + a.stop + 100],
 			CONTACT: [a.impactAt, a.impactAt + (n === "THUNDER_THRUST" ? 120 : 180)],
 			RESIDUE: [a.impactAt + 20, a.residueEnd]
-		}, l = Tt.map((e) => ({
+		}, l = Ot.map((e) => ({
 			id: `${n}/${e}/1`,
 			role: e,
 			anchor: e === "TELL" ? n === "HEAVY_CLEAVE" ? "FRONT_FOOT" : "BLADE" : e === "COAT" ? "BLADE" : e === "TRAIL" ? "BLADE_PATH" : e === "RESIDUE" && n === "HEAVY_CLEAVE" ? "GROUND" : "TARGET",
@@ -11948,10 +12132,10 @@ var wt = [
 			start: c[e][0],
 			end: c[e][1],
 			seed: s.nextInt(0, 4294967295),
-			limit: Dt[e]
+			limit: jt[e]
 		}));
 		return {
-			version: Et,
+			version: At,
 			libraryDigest: this.libraryDigest,
 			skill: n,
 			tier: r,
@@ -11971,7 +12155,7 @@ var wt = [
 		let n = 0;
 		for (; n < e.clock.length - 2 && t > e.clock[n + 1][0];) n++;
 		let [r, i] = e.clock[n], [a, o] = e.clock[n + 1], s = Math.round(i + (o - i) * (t - r) / (a - r));
-		return s = t < e.impactAt ? Math.min(319, s) : t === e.impactAt ? 320 : t < e.impactAt + e.stop ? Math.max(320, Math.min(367, s)) : Math.max(368, s), P(s, 0, 759);
+		return s = t < e.impactAt ? Math.min(319, s) : t === e.impactAt ? 320 : t < e.impactAt + e.stop ? Math.max(320, Math.min(367, s)) : Math.max(368, s), F(s, 0, 759);
 	}
 	baseTime(e, t) {
 		if (this.validate(e), !Number.isSafeInteger(t) || t < 0) throw RangeError("Invalid signature time");
@@ -11979,12 +12163,12 @@ var wt = [
 	}
 	stage(e, t) {
 		this.baseTime(e, t);
-		let n = X[e.skill];
+		let n = kt[e.skill];
 		return t >= e.duration ? "DONE" : t >= n.settle ? "SETTLE" : t >= e.impactAt + e.stop ? "AFTERMATH" : t >= e.impactAt ? "HIT" : t >= n.release ? "RELEASE" : t >= n.charge ? "CHARGE" : "TELL";
 	}
 	generationBrief(e, t) {
-		if (!wt.includes(e) || !Tt.includes(t)) throw RangeError("Unsupported signature part");
-		let n = X[e], r = n.palette.map((e) => "#" + e.slice(0, 3).map((e) => e.toString(16).padStart(2, "0")).join("")).join(","), i = t === "TRAIL" ? [64, 32] : [48, 48], a = t === "TRAIL" ? [0, 16] : t === "TELL" && e === "HEAVY_CLEAVE" ? [24, 42] : [24, 24], o = t === "TELL" ? e === "HEAVY_CLEAVE" ? "FRONT_FOOT" : "BLADE" : t === "COAT" ? "BLADE" : t === "TRAIL" ? "BLADE_PATH" : t === "RESIDUE" && e === "HEAVY_CLEAVE" ? "GROUND" : "TARGET";
+		if (!Dt.includes(e) || !Ot.includes(t)) throw RangeError("Unsupported signature part");
+		let n = kt[e], r = n.palette.map((e) => "#" + e.slice(0, 3).map((e) => e.toString(16).padStart(2, "0")).join("")).join(","), i = t === "TRAIL" ? [64, 32] : [48, 48], a = t === "TRAIL" ? [0, 16] : t === "TELL" && e === "HEAVY_CLEAVE" ? [24, 42] : [24, 24], o = t === "TELL" ? e === "HEAVY_CLEAVE" ? "FRONT_FOOT" : "BLADE" : t === "COAT" ? "BLADE" : t === "TRAIL" ? "BLADE_PATH" : t === "RESIDUE" && e === "HEAVY_CLEAVE" ? "GROUND" : "TARGET";
 		return {
 			id: `${e}/${t}/1`,
 			role: t,
@@ -11993,21 +12177,21 @@ var wt = [
 			pivot: a,
 			anchor: o,
 			layer: t === "CONTACT" || t === "RESIDUE" ? "FRONT" : "BEHIND_ACTOR",
-			maxInstances: Dt[t],
+			maxInstances: jt[t],
 			prompt: `Japanese fantasy RPG pixel effect for ${e}, role ${t}. Four lifetime frames in one strip; each ${i.join("x")} native pixels, fixed pivot ${a.join(",")}, right-facing local orientation, attachment ${o}. True transparent background, binary alpha, palette ${r}, crisp clustered pixels. No character, weapon, text, soft glow or camera motion. The recipe controls attachment and time. Separate the tell, release, contact and residue silhouettes.`,
 			motion: n.motion
 		};
 	}
 	flame(e, t, n, r, i) {
 		let [a, o] = t;
-		Mt(e, [
+		Lt(e, [
 			[a - 3, o + 2],
 			[a - 4, o - 3],
 			[a + i - 1, o - n],
 			[a + i + 1, o - n * .42],
 			[a + 4, o - 2],
 			[a + 2, o + 2]
-		], r[1]), Mt(e, [
+		], r[1]), Lt(e, [
 			[a - 2, o + 1],
 			[a - 2, o - 2],
 			[a + i * .6, o - n * .68],
@@ -12022,20 +12206,20 @@ var wt = [
 		for (let e = 0; e < c.length - 1; e++) Q(t, c[e], c[e + 1], a[1], 1), Q(t, c[e], c[e + 1], a[3]);
 	}
 	renderFrame(t, n, r = !0) {
-		let i = this.baseTime(t, n), a = this.studies[t.skill], o = a.renderFrame(t.motion, i, !1), s = X[t.skill], c = s.palette, l = o.geometry, u = kt(), d = kt(), f = (e) => [e[0], e[1] + 32], p = f(l.hand), m = f(l.tip), h = f(o.contact), g = m[0] - p[0], _ = m[1] - p[1], v = Math.hypot(g, _) || 1, y = n - t.impactAt;
+		let i = this.baseTime(t, n), a = this.studies[t.skill], o = a.renderFrame(t.motion, i, !1), s = kt[t.skill], c = s.palette, l = o.geometry, u = Nt(), d = Nt(), f = (e) => [e[0], e[1] + 32], p = f(l.hand), m = f(l.tip), h = f(o.contact), g = m[0] - p[0], _ = m[1] - p[1], v = Math.hypot(g, _) || 1, y = n - t.impactAt;
 		if (r && n < t.duration) for (let r of t.cues) {
 			if (n < r.start || n >= r.end) continue;
 			let o = n - r.start, y = new e(r.seed), b = Math.floor(o / 36), x = t.tier;
 			if (r.role === "TELL") {
 				let e = t.skill === "HEAVY_CLEAVE" ? [l.frontFoot[0], 239] : [p[0] + g * .35, p[1] + _ * .35], n = 12 * (1 - o / (r.end - r.start)) + 3;
 				for (let t = 0; t < Math.min(r.limit, 4 + x); t++) {
-					let [r, i] = j(t * 360 / (4 + x) + y.nextInt(-12, 12)), a = [e[0] + r / k * n, e[1] + i / k * n * .65];
-					Q(u, a, [a[0] - r / k * 2, a[1] - i / k * 2], c[1]);
+					let [r, i] = M(t * 360 / (4 + x) + y.nextInt(-12, 12)), a = [e[0] + r / A * n, e[1] + i / A * n * .65];
+					Q(u, a, [a[0] - r / A * 2, a[1] - i / A * 2], c[1]);
 				}
 			} else if (r.role === "COAT") {
 				let e = t.skill === "FIRE_SWEEP" ? Math.min(r.limit, Math.max(2, Math.floor(v / 12))) : 5;
 				for (let n = 0; n < e; n++) {
-					let i = .22 + n * .65 / Math.max(1, e - 1), a = [p[0] + g * i, p[1] + _ * i], s = F((o + y.nextInt(0, 120)) % 160, [
+					let i = .22 + n * .65 / Math.max(1, e - 1), a = [p[0] + g * i, p[1] + _ * i], s = I((o + y.nextInt(0, 120)) % 160, [
 						[0, .45],
 						[40, .9],
 						[80, 1],
@@ -12056,14 +12240,14 @@ var wt = [
 					Q(u, [t, n], [t + 1, n - 1], c[0]);
 				}
 			} else if (r.role === "TRAIL") {
-				if (t.skill === "FIRE_SWEEP") At(u, a.renderSweepTrail(t.motion, i, [[...c[1]], [...c[3]]], 1.3), 256, 32);
+				if (t.skill === "FIRE_SWEEP") Ft(u, a.renderSweepTrail(t.motion, i, [[...c[1]], [...c[3]]], 1.3), 256, 32);
 				else if (t.skill === "THUNDER_THRUST") {
 					if (n < t.impactAt + t.stop) {
 						for (let e of [44, 24]) {
 							let r = a.renderActor(t.motion, this.clock(t, Math.max(s.release, n - e)));
 							for (let t = 145; t < 224; t++) for (let n = 1; n < 255; n++) {
 								let i = (t * 256 + n) * 4;
-								!r[i + 3] || r[i - 4 + 3] && r[i + 4 + 3] && r[i - 1024 + 3] || (n + t + e) % 2 != 0 || Z(u, n, t + 32, c[0]);
+								!r[i + 3] || r[i - 4 + 3] && r[i + 4 + 3] && r[i - 1024 + 3] || (n + t + e) % 2 != 0 || Pt(u, n, t + 32, c[0]);
 							}
 						}
 						let e = f(a.sample(t.motion, this.clock(t, Math.max(s.release, n - 32))).tip);
@@ -12084,14 +12268,14 @@ var wt = [
 							let i = e.tip[0] - e.hand[0], a = e.tip[1] - e.hand[1], o = Math.hypot(i, a) || 1, s = (15 + x * 2) * t * n * r;
 							return [e.tip[0] - i / o * s, e.tip[1] - a / o * s + 32];
 						}, c = f(a.tip), l = f(o.tip), d = s(a, e / 8), p = s(o, (e + 1) / 8);
-						jt(u, c, l, p, i), jt(u, c, p, d, i);
+						It(u, c, l, p, i), It(u, c, p, d, i);
 					}
 				}
 			} else if (r.role === "CONTACT") {
 				let e = o / (r.end - r.start);
 				if (o < 24) {
 					let e = o < 12 ? 8 : 5;
-					Mt(d, [
+					Lt(d, [
 						[h[0] - e * 1.5, h[1]],
 						[h[0], h[1] - e * .5],
 						[h[0] + e * 1.5, h[1]],
@@ -12099,7 +12283,7 @@ var wt = [
 					], c[3]);
 				}
 				if (t.skill === "FIRE_SWEEP") for (let t = 0; t < 5; t++) {
-					let [n, r] = j(-110 + t * 48), i = 4 + e * 17, a = [h[0] + n / k * i, h[1] + r / k * i * .7];
+					let [n, r] = M(-110 + t * 48), i = 4 + e * 17, a = [h[0] + n / A * i, h[1] + r / A * i * .7];
 					this.flame(d, a, Math.max(2, (1 - e) * (11 + x * 2)), c, -3);
 				}
 				else if (t.skill === "THUNDER_THRUST") {
@@ -12109,8 +12293,8 @@ var wt = [
 					}
 				} else {
 					for (let t = 0; t < 7; t++) {
-						let [n, r] = j(-40 + t * 26), i = (1 - e) * (12 + x * 3);
-						Q(d, h, [h[0] + n / k * i, h[1] + r / k * i], o < 30 ? c[3] : c[2]);
+						let [n, r] = M(-40 + t * 26), i = (1 - e) * (12 + x * 3);
+						Q(d, h, [h[0] + n / A * i, h[1] + r / A * i], o < 30 ? c[3] : c[2]);
 					}
 					let t = 8 + o / 7, n = 1 - e;
 					o < 140 && (Q(d, [h[0] - t, 239], [h[0] - t * .4, 239 - 3 * n], c[1]), Q(d, [h[0] + t * .4, 239 - 3 * n], [h[0] + t, 239], c[1]));
@@ -12128,7 +12312,7 @@ var wt = [
 				}
 			}
 		}
-		let b = kt();
+		let b = Nt();
 		if (b.pixels.set(o.pixels), r) {
 			if (y >= 0 && y < s.flash) {
 				let e = this.baseline.renderEnemy(t.motion.scene, "IDLE");
@@ -12136,14 +12320,14 @@ var wt = [
 					let e = t % 256 + o.enemyOffset[0], n = Math.floor(t / 256) + o.enemyOffset[1];
 					if (e < 0 || n < 0 || e >= 384 || n >= 256) continue;
 					let r = (n * 384 + e) * 4;
-					Z(b, e, n, [
+					Pt(b, e, n, [
 						0,
 						1,
 						2
 					].map((e) => Math.round(b.pixels[r + e] * .72 + c[3][e] * .28)).concat(255));
 				}
 			}
-			At(b, u.pixels), At(b, o.actor, 256, 32), At(b, d.pixels);
+			Ft(b, u.pixels), Ft(b, o.actor, 256, 32), Ft(b, d.pixels);
 		}
 		return {
 			...o,
@@ -12155,15 +12339,185 @@ var wt = [
 			cues: r ? t.cues.filter((e) => n >= e.start && n < e.end).map((e) => e.id) : []
 		};
 	}
-}, Pt = document.querySelector("#skill-lab"), Ft = {
+};
+v(_({
+	version: "combat-presentation-1.0.0",
+	policies: {
+		FIRE_SWEEP: {
+			accent: "FIRE_FINISH",
+			duration: 1180,
+			impactAt: 500,
+			stop: 52,
+			release: 410,
+			settle: 1e3,
+			push: 9,
+			tilt: 6,
+			squash: .99,
+			shake: 1,
+			clock: [
+				[0, 0],
+				[100, 90],
+				[250, 200],
+				[410, 248],
+				[500, 320],
+				[552, 368],
+				[700, 450],
+				[820, 520],
+				[1e3, 620],
+				[1180, 760]
+			]
+		},
+		THUNDER_THRUST: {
+			accent: "THUNDER_STEP",
+			duration: 800,
+			impactAt: 280,
+			stop: 18,
+			release: 215,
+			settle: 650,
+			push: 8,
+			tilt: 3,
+			squash: 1,
+			shake: 1,
+			clock: [
+				[0, 0],
+				[60, 90],
+				[155, 200],
+				[215, 248],
+				[280, 320],
+				[298, 368],
+				[365, 450],
+				[650, 620],
+				[800, 760]
+			]
+		},
+		HEAVY_CLEAVE: {
+			accent: "HEAVY_LOAD",
+			duration: 1580,
+			impactAt: 760,
+			stop: 88,
+			release: 650,
+			settle: 1400,
+			push: 5,
+			tilt: 4,
+			squash: .94,
+			shake: 2,
+			clock: [
+				[0, 0],
+				[160, 90],
+				[430, 200],
+				[650, 248],
+				[760, 320],
+				[848, 368],
+				[1080, 450],
+				[1260, 520],
+				[1400, 620],
+				[1580, 760]
+			]
+		}
+	},
+	colors: {
+		FIRE_SWEEP: [
+			[
+				94,
+				32,
+				35,
+				255
+			],
+			[
+				203,
+				58,
+				31,
+				255
+			],
+			[
+				255,
+				142,
+				37,
+				255
+			],
+			[
+				255,
+				238,
+				174,
+				255
+			]
+		],
+		THUNDER_THRUST: [
+			[
+				39,
+				49,
+				95,
+				255
+			],
+			[
+				79,
+				108,
+				181,
+				255
+			],
+			[
+				150,
+				211,
+				248,
+				255
+			],
+			[
+				250,
+				253,
+				223,
+				255
+			]
+		],
+		HEAVY_CLEAVE: [
+			[
+				49,
+				67,
+				75,
+				255
+			],
+			[
+				105,
+				135,
+				146,
+				255
+			],
+			[
+				200,
+				199,
+				169,
+				255
+			],
+			[
+				255,
+				246,
+				214,
+				255
+			]
+		]
+	},
+	effects: "combat-effects-1",
+	accents: ie,
+	loadouts: [
+		["PLAYER", "SWORD_1H"],
+		["DPS", "SWORD_1H"],
+		["PLAYER", "AXE_2H"],
+		["TANK", "AXE_2H"],
+		["PLAYER", "SCYTHE"],
+		["TANK", "SCYTHE"]
+	],
+	budget: "focus-and-face-mask-1",
+	rig: "catalog-head-and-two-grip-1"
+}));
+// packages/ui-client/src/skill-lab.ts
+var zt = document.querySelector("#skill-lab"), Bt = {
 	FIRE_SWEEP: "炎の横薙ぎ",
 	THUNDER_THRUST: "雷の突き",
 	HEAVY_CLEAVE: "重い叩き斬り"
-}, It = {
+}, Vt = {
 	FIRE_SWEEP: "刀身に炎を集め、横薙ぎの接点から火の粉を散らす。",
 	THUNDER_THRUST: "短く力を集め、素早い踏み込みから敵へ電流を走らせる。",
 	HEAVY_CLEAVE: "深く溜めて振り下ろし、長い停止から地面への衝撃へつなぐ。"
-}, Lt = {
+}, Ht = {
 	TELL: "予兆",
 	CHARGE: "溜め",
 	RELEASE: "発動",
@@ -12172,9 +12526,9 @@ var wt = [
 	SETTLE: "姿勢を戻す",
 	DONE: "待機"
 };
-Pt.innerHTML = `<header><span>NECROMANCE BRAVE / ART STUDY 08</span><h1>動作からつながるスキル</h1><p>予兆・溜め・発動・命中・余韻を、ひとつの技として組む。</p>${location.protocol.startsWith("http") ? "<a class=\"lab-link\" href=\"pixel-lab.html\">基本動作と部品の確認へ</a>" : ""}</header>
+zt.innerHTML = `<header><span>NECROMANCE BRAVE / ART STUDY 08</span><h1>動作からつながるスキル</h1><p>予兆・溜め・発動・命中・余韻を、ひとつの技として組む。</p>${location.protocol.startsWith("http") ? "<a class=\"lab-link\" href=\"combat-lab.html\">戦闘演出の調整へ</a><a class=\"lab-link\" href=\"pixel-lab.html\">基本動作と部品の確認へ</a>" : ""}</header>
 <section class="workbench"><div class="stage"><canvas id="actor" width="384" height="256" aria-label="代表スキルのプレビュー"></canvas><div class="stage-meta"><span id="phase">予兆</span><span id="timing"></span></div></div>
-<div class="controls"><label>代表スキル<select id="signature">${wt.map((e) => `<option value="${e}">${Ft[e]}</option>`).join("")}</select></label><p id="description"></p>
+<div class="controls"><label>代表スキル<select id="signature">${Dt.map((e) => `<option value="${e}">${Bt[e]}</option>`).join("")}</select></label><p id="description"></p>
 <div class="control-pair"><label>相手<select id="enemy"><option value="SLIME">スライム</option><option value="WOLF" selected>灰色の狼</option><option value="GOLEM">石鉄のゴーレム</option></select></label><label>演出の強さ<select id="tier"><option value="1">控えめ</option><option value="2" selected>標準</option><option value="3">強め</option></select></label></div>
 <div class="control-pair"><label>生成シード<input id="seed" type="number" min="0" max="4294967295" step="1" value="7"></label><label>再生速度<select id="speed"><option value="0.5">0.5倍</option><option value="1" selected>1倍</option><option value="2">2倍</option></select></label></div>
 <label class="time-label" for="time">スキルの時間 <span id="time-label">0 ms</span></label><input id="time" aria-label="スキルの時間" type="range" min="0" max="1440" step="1" value="0"><div id="cue-times" class="hit-points"></div>
@@ -12187,10 +12541,10 @@ Pt.innerHTML = `<header><span>NECROMANCE BRAVE / ART STUDY 08</span><h1>動作�
 	"HIT",
 	"AFTERMATH",
 	"SETTLE"
-].map((e) => `<span data-stage="${e}">${Lt[e]}</span>`).join("")}</div></section>
+].map((e) => `<span data-stage="${e}">${Ht[e]}</span>`).join("")}</div></section>
 <section><h2>小さい表示で確認</h2><p>同じシーンを幅192pxで表示。溜めと命中の区別を確認できます。</p><canvas id="compact" width="384" height="256" aria-label="代表スキルの小さい表示"></canvas></section>
 <section><details><summary>演出レシピと再現性</summary><p>現在の画素出力のSHA-256と、動作・接続先・時間・シードを含むレシピ。</p><code id="digest"></code><pre id="recipe"></pre></details><details><summary>部品を追加する生成指示</summary><pre id="brief"></pre></details></section>`;
-var $ = (e) => Pt.querySelector(`#${e}`);
+var $ = (e) => zt.querySelector(`#${e}`);
 try {
 	let e = async (e, t) => {
 		let n = document.querySelector(`#${e}`);
@@ -12198,7 +12552,7 @@ try {
 		let r = await fetch(`/${t}`);
 		if (!r.ok) throw Error("スキル素材を読み込めません");
 		return r.json();
-	}, t = new Nt(await e("pixel-catalog", "pixel-studio/catalog.json"), await e("polish-catalog", "pixel-studio/sword/polish-rig.json")), n = $("signature"), r = $("enemy"), i = $("tier"), a = $("seed"), o = $("speed"), s = $("time"), c = $("effects"), l = $("play"), u = $("status"), d, f = 0, p, m = !1, h = 0, g = 0, v = 0, y = () => ({
+	}, t = new Rt(await e("pixel-catalog", "pixel-studio/catalog.json"), await e("polish-catalog", "pixel-studio/sword/polish-rig.json")), n = $("signature"), r = $("enemy"), i = $("tier"), a = $("seed"), o = $("speed"), s = $("time"), c = $("effects"), l = $("play"), u = $("status"), d, f = 0, p, m = !1, h = 0, g = 0, v = 0, y = () => ({
 		seed: Number(a.value),
 		actor: "PLAYER",
 		enemy: r.value,
@@ -12220,7 +12574,7 @@ try {
 		let e = ++v;
 		try {
 			let r = t.recipe(y(), n.value, Number(i.value)), a = t.renderFrame(r, f, c.checked);
-			d = r, s.max = String(d.duration + 320), s.value = String(f), $("time-label").textContent = `${f} ms`, x("actor", a.pixels), x("compact", a.pixels), $("phase").textContent = Lt[a.stage], $("timing").textContent = `${Ft[d.skill]} / ${d.duration} ms`, $("description").textContent = It[d.skill], $("cue-times").textContent = `命中 ${d.impactAt} ms / 停止 ${d.stop} ms`, Pt.querySelectorAll("[data-stage]").forEach((e) => e.dataset.active = String(e.dataset.stage === a.stage)), $("recipe").textContent = JSON.stringify(b(), null, 2), $("brief").textContent = JSON.stringify([
+			d = r, s.max = String(d.duration + 320), s.value = String(f), $("time-label").textContent = `${f} ms`, x("actor", a.pixels), x("compact", a.pixels), $("phase").textContent = Ht[a.stage], $("timing").textContent = `${Bt[d.skill]} / ${d.duration} ms`, $("description").textContent = Vt[d.skill], $("cue-times").textContent = `命中 ${d.impactAt} ms / 停止 ${d.stop} ms`, zt.querySelectorAll("[data-stage]").forEach((e) => e.dataset.active = String(e.dataset.stage === a.stage)), $("recipe").textContent = JSON.stringify(b(), null, 2), $("brief").textContent = JSON.stringify([
 				"TELL",
 				"COAT",
 				"TRAIL",

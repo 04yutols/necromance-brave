@@ -5,7 +5,7 @@ const root=document.querySelector<HTMLElement>('#skill-lab')!;
 const labels:Record<SignatureSkill,string>={FIRE_SWEEP:'炎の横薙ぎ',THUNDER_THRUST:'雷の突き',HEAVY_CLEAVE:'重い叩き斬り'};
 const descriptions:Record<SignatureSkill,string>={FIRE_SWEEP:'刀身に炎を集め、横薙ぎの接点から火の粉を散らす。',THUNDER_THRUST:'短く力を集め、素早い踏み込みから敵へ電流を走らせる。',HEAVY_CLEAVE:'深く溜めて振り下ろし、長い停止から地面への衝撃へつなぐ。'};
 const stages:Record<SkillStage,string>={TELL:'予兆',CHARGE:'溜め',RELEASE:'発動',HIT:'命中',AFTERMATH:'余韻',SETTLE:'姿勢を戻す',DONE:'待機'};
-root.innerHTML=`<header><span>NECROMANCE BRAVE / ART STUDY 08</span><h1>動作からつながるスキル</h1><p>予兆・溜め・発動・命中・余韻を、ひとつの技として組む。</p>${location.protocol.startsWith('http')?'<a class="lab-link" href="pixel-lab.html">基本動作と部品の確認へ</a>':''}</header>
+root.innerHTML=`<header><span>NECROMANCE BRAVE / ART STUDY 08</span><h1>動作からつながるスキル</h1><p>予兆・溜め・発動・命中・余韻を、ひとつの技として組む。</p>${location.protocol.startsWith('http')?'<a class="lab-link" href="combat-lab.html">戦闘演出の調整へ</a><a class="lab-link" href="pixel-lab.html">基本動作と部品の確認へ</a>':''}</header>
 <section class="workbench"><div class="stage"><canvas id="actor" width="384" height="256" aria-label="代表スキルのプレビュー"></canvas><div class="stage-meta"><span id="phase">予兆</span><span id="timing"></span></div></div>
 <div class="controls"><label>代表スキル<select id="signature">${SIGNATURE_SKILLS.map(id=>`<option value="${id}">${labels[id]}</option>`).join('')}</select></label><p id="description"></p>
 <div class="control-pair"><label>相手<select id="enemy"><option value="SLIME">スライム</option><option value="WOLF" selected>灰色の狼</option><option value="GOLEM">石鉄のゴーレム</option></select></label><label>演出の強さ<select id="tier"><option value="1">控えめ</option><option value="2" selected>標準</option><option value="3">強め</option></select></label></div>

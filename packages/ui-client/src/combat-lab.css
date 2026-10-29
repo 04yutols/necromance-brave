@@ -1,0 +1,1 @@
+.party-workbench{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:#1a2225;border:1px solid #424238}.party-workbench canvas{width:100%;height:auto;display:block}#party-status{display:block;margin-top:16px}#combat-lab #status{display:block;margin-top:14px}@media(max-width:780px){.party-workbench{grid-template-columns:1fr}}

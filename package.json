@@ -83,7 +83,10 @@
     "package:sword-horizontal": "node scripts/package-pixel-pilot.mjs",
     "audit:skill-director": "node scripts/audit-skill-director.mjs",
     "export:skill-director": "node scripts/export-skill-director.mjs",
-    "package:skill-director": "node scripts/package-skill-director.mjs"
+    "package:skill-director": "node scripts/package-skill-director.mjs",
+    "audit:combat-presentation": "node scripts/audit-combat-presentation.mjs",
+    "export:combat-presentation": "node scripts/export-combat-presentation.mjs",
+    "package:combat-presentation": "node scripts/package-combat-presentation.mjs"
   },
   "engines": {
     "node": ">=22.22.0 <23",
