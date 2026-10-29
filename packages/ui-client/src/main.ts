@@ -82,12 +82,12 @@ function showToast(text: string) {
   toastTimer = setTimeout(() => toast.remove(), 3000);
 }
 function navigation() {
-  delete consoleZone.dataset.layout;
+  delete consoleZone.dataset.layout;delete consoleZone.dataset.turn;
   if(game?.combat){
     const c=game.combat,p=c.party.find(a=>a.role==='PLAYER')!,playerReady=c.nextActor()?.role==='PLAYER';
     const outgoing=c.party.find(a=>c.formation.isFront(a)&&a.activePostDelay>0);
     const canSwitch=!!outgoing&&c.formation.switchCooldown===0&&!!c.formation.responder(outgoing,c.enemy);
-    consoleZone.dataset.layout='combat';consoleZone.setAttribute('aria-label','戦闘コマンド');
+    consoleZone.dataset.layout='combat';consoleZone.dataset.turn=c.canPlayerParry?'counter':playerReady?'ready':'waiting';consoleZone.setAttribute('aria-label','戦闘コマンド');
     const command=(label:string,action:string,value:string,disabled:boolean,icon:Parameters<typeof battleIcon>[0],hint:string,cls='')=>`<button class="${cls}" aria-label="${label}" data-action="${action}" data-value="${value}" ${disabled?'disabled':''}>${battleIcon(icon)}<span><strong>${label}</strong><small>${hint}</small></span></button>`;
     consoleZone.innerHTML=command('通常連斬','act','NORMAL',!playerReady,'sword',`SP +${p.authority?.topology==='TOPOLOGY_DUAL'?22:15}`,'primary')+command('受け流し','act','PARRY',!c.canPlayerParry,'shield',c.canPlayerParry?'今、受け流せる':'敵の攻撃に合わせる',c.canPlayerParry?'pulse':'')+command(c.formation.chain?'チェイン継続':'スイッチ','switch','',!canSwitch,'switch',c.formation.chain?`${c.formation.chain}段チェイン`:'硬直中の仲間と交代',canSwitch?'pulse':'');
     return;
