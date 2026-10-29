@@ -65,3 +65,5 @@ export * from './visual/SwordMotionTemplates.js';
 export * from './visual/SwordPolishMotion.js';
 
 export * from './visual/SwordHorizontalMotion.js';
+
+export * from './visual/CardinalSkillDirector.js';
