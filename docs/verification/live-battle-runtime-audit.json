@@ -1,0 +1,8 @@
+{
+  "trials": 1000,
+  "replays": 1000,
+  "observedEvents": 27170,
+  "errors": [],
+  "passed": true,
+  "acceptance": "OBSERVATION_DOES_NOT_CHANGE_DAMAGE_CTB_RNG_OR_TERMINATION"
+}

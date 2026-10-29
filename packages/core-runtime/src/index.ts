@@ -53,3 +53,5 @@ export * from './world/CreateWorld.js';
 export * from './world/WorldSaveCodec.js';
 export * from './world/WorldRuntime.js';
 export * from './world/WorldSaveStore.js';
+
+export * from './combat/CombatPresentationJournal.js';
