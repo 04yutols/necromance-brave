@@ -29,7 +29,7 @@ export function sampleHorizontalSword(elapsed:number,targetY:number,weapon:Sword
  const ended=elapsed>=760,t=ended?0:elapsed>=320&&elapsed<368?320:elapsed,g=samplePolishedSwordMotion('CROSSCUT',t,targetY,weapon);
  const hips:SwordPoint=[track(t,HIP_X),track(t,HIP_Y)],lean=track(t,LEAN),torsoScaleX=track(t,TORSO),shoulder=add(hips,rotate([14*torsoScaleX,-21],lean)),target:SwordPoint=[track(t,HAND_X),track(t,HAND_Y)],arm=solveArm(shoulder,target);
  const impactHips:SwordPoint=[112,171],impactShoulder=add(impactHips,rotate([14*.98,-21],9)),impactHand=solveArm(impactShoulder,[161,159]).hand;
- const length=weapon.pivot[1]-weapon.tip[1],pitch=targetY-impactHand[1],[cos,sin]=rotation(track(t,YAW)),vx=length*cos/Q,vy=pitch*cos/Q-DEPTH*sin/Q,projectedLength=Math.hypot(vx,vy),side=clamp(.72+.28*Math.abs(cos/Q),.72,1);
+ const length=weapon.pivot[1]-weapon.tip[1],offset=weapon.tip[0]-weapon.pivot[0],targetPitch=targetY-impactHand[1];let pitch=targetPitch;if(offset){let lo=-128,hi=128;for(let n=0;n<16;n++){const mid=(lo+hi)/2;if(mid+length/Math.hypot(length,mid)*offset<targetPitch)lo=mid;else hi=mid;}pitch=(lo+hi)/2;}const[cos,sin]=rotation(track(t,YAW)),vx=length*cos/Q,vy=pitch*cos/Q-DEPTH*sin/Q,projectedLength=Math.hypot(vx,vy),side=clamp(.72+.28*Math.abs(cos/Q),.72,1);
  const projected:Basis=[-vy/projectedLength*side,vx/projectedLength*side,-vx/length,-vy/length],idle=idleBasis();
  const blend=t<200?track(t,[[0,0],[200,1]]):t>620?track(t,[[620,1],[760,0]]):1,basis=projected.map((v,i)=>quant(mix(idle[i],v,blend))) as Basis;
  const advance=Math.min(0,contactLimit-(impactHand[0]+length)),shift=track(t,[[0,0],[200,0],[320,advance],[368,advance],[530,advance],[640,0],[760,0]]);
