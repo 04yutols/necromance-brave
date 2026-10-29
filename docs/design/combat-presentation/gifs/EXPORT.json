@@ -1,8 +1,8 @@
 {
   "signatureRecipes": [
     {
-      "version": "combat-presentation-1.0.0",
-      "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+      "version": "combat-presentation-1.0.1",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
       "scene": {
         "version": "pixel-studio-1.0.0",
         "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -134,8 +134,8 @@
       ]
     },
     {
-      "version": "combat-presentation-1.0.0",
-      "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+      "version": "combat-presentation-1.0.1",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
       "scene": {
         "version": "pixel-studio-1.0.0",
         "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -263,8 +263,8 @@
       ]
     },
     {
-      "version": "combat-presentation-1.0.0",
-      "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+      "version": "combat-presentation-1.0.1",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
       "scene": {
         "version": "pixel-studio-1.0.0",
         "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -396,8 +396,8 @@
       ]
     },
     {
-      "version": "combat-presentation-1.0.0",
-      "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+      "version": "combat-presentation-1.0.1",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
       "scene": {
         "version": "pixel-studio-1.0.0",
         "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -417,7 +417,7 @@
       "tier": 2,
       "motion": {
         "version": "sword-study-1.0.0",
-        "rigDigest": "05dc3055b6fd9f38b2c0ea6c621c1c6e87a7e92e51502d78a46b165b496969a3",
+        "rigDigest": "cc1ebb0da63deccdbdd4ebfc2a9c07a70596dfff10d2bde8580bdae906485418",
         "scene": {
           "version": "pixel-studio-1.0.0",
           "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -525,8 +525,8 @@
       ]
     },
     {
-      "version": "combat-presentation-1.0.0",
-      "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+      "version": "combat-presentation-1.0.1",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
       "scene": {
         "version": "pixel-studio-1.0.0",
         "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -546,7 +546,7 @@
       "tier": 2,
       "motion": {
         "version": "sword-study-1.0.0",
-        "rigDigest": "00cbfd98491367958d9bdd49484f0bc34b9cae75334f761cf8fda65cfe6f71ba",
+        "rigDigest": "c0ef7aa1e5fc430a0aa5cd5cd409ed1d1c83335624dfa07a241bc51f1033bc08",
         "scene": {
           "version": "pixel-studio-1.0.0",
           "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -658,8 +658,8 @@
       ]
     },
     {
-      "version": "combat-presentation-1.0.0",
-      "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+      "version": "combat-presentation-1.0.1",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
       "scene": {
         "version": "pixel-studio-1.0.0",
         "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -679,7 +679,7 @@
       "tier": 2,
       "motion": {
         "version": "sword-study-1.0.0",
-        "rigDigest": "1fcce97750cc64338a7917262ccc87f038018aec34cce4130c4d4099194ed7b9",
+        "rigDigest": "e9a99d7925c36ccb3a3a34c0c00665c0784651288a8c833458568e2edb75ae3f",
         "scene": {
           "version": "pixel-studio-1.0.0",
           "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -792,7 +792,7 @@
     },
     {
       "version": "combat-encounter-1",
-      "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
       "focus": "F0",
       "casts": [
         {
@@ -800,8 +800,8 @@
           "start": 0,
           "lane": 0,
           "recipe": {
-            "version": "combat-presentation-1.0.0",
-            "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
             "scene": {
               "version": "pixel-studio-1.0.0",
               "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -938,8 +938,8 @@
           "start": 260,
           "lane": 1,
           "recipe": {
-            "version": "combat-presentation-1.0.0",
-            "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
             "scene": {
               "version": "pixel-studio-1.0.0",
               "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -959,7 +959,7 @@
             "tier": 2,
             "motion": {
               "version": "sword-study-1.0.0",
-              "rigDigest": "05dc3055b6fd9f38b2c0ea6c621c1c6e87a7e92e51502d78a46b165b496969a3",
+              "rigDigest": "cc1ebb0da63deccdbdd4ebfc2a9c07a70596dfff10d2bde8580bdae906485418",
               "scene": {
                 "version": "pixel-studio-1.0.0",
                 "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -1072,8 +1072,8 @@
           "start": 360,
           "lane": 2,
           "recipe": {
-            "version": "combat-presentation-1.0.0",
-            "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
             "scene": {
               "version": "pixel-studio-1.0.0",
               "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -1093,7 +1093,7 @@
             "tier": 2,
             "motion": {
               "version": "sword-study-1.0.0",
-              "rigDigest": "00cbfd98491367958d9bdd49484f0bc34b9cae75334f761cf8fda65cfe6f71ba",
+              "rigDigest": "c0ef7aa1e5fc430a0aa5cd5cd409ed1d1c83335624dfa07a241bc51f1033bc08",
               "scene": {
                 "version": "pixel-studio-1.0.0",
                 "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -1210,8 +1210,8 @@
           "start": 1800,
           "lane": 0,
           "recipe": {
-            "version": "combat-presentation-1.0.0",
-            "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
             "scene": {
               "version": "pixel-studio-1.0.0",
               "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -1348,8 +1348,8 @@
           "start": 1820,
           "lane": 1,
           "recipe": {
-            "version": "combat-presentation-1.0.0",
-            "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
             "scene": {
               "version": "pixel-studio-1.0.0",
               "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -1369,7 +1369,7 @@
             "tier": 2,
             "motion": {
               "version": "sword-study-1.0.0",
-              "rigDigest": "05dc3055b6fd9f38b2c0ea6c621c1c6e87a7e92e51502d78a46b165b496969a3",
+              "rigDigest": "cc1ebb0da63deccdbdd4ebfc2a9c07a70596dfff10d2bde8580bdae906485418",
               "scene": {
                 "version": "pixel-studio-1.0.0",
                 "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -1482,8 +1482,8 @@
           "start": 2100,
           "lane": 2,
           "recipe": {
-            "version": "combat-presentation-1.0.0",
-            "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
             "scene": {
               "version": "pixel-studio-1.0.0",
               "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -1503,7 +1503,7 @@
             "tier": 2,
             "motion": {
               "version": "sword-study-1.0.0",
-              "rigDigest": "00cbfd98491367958d9bdd49484f0bc34b9cae75334f761cf8fda65cfe6f71ba",
+              "rigDigest": "c0ef7aa1e5fc430a0aa5cd5cd409ed1d1c83335624dfa07a241bc51f1033bc08",
               "scene": {
                 "version": "pixel-studio-1.0.0",
                 "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -1620,7 +1620,7 @@
     },
     {
       "version": "combat-encounter-1",
-      "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
       "focus": "F0",
       "casts": [
         {
@@ -1628,8 +1628,8 @@
           "start": 260,
           "lane": 0,
           "recipe": {
-            "version": "combat-presentation-1.0.0",
-            "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
             "scene": {
               "version": "pixel-studio-1.0.0",
               "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -1766,8 +1766,8 @@
           "start": 480,
           "lane": 1,
           "recipe": {
-            "version": "combat-presentation-1.0.0",
-            "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
             "scene": {
               "version": "pixel-studio-1.0.0",
               "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -1787,7 +1787,7 @@
             "tier": 2,
             "motion": {
               "version": "sword-study-1.0.0",
-              "rigDigest": "05dc3055b6fd9f38b2c0ea6c621c1c6e87a7e92e51502d78a46b165b496969a3",
+              "rigDigest": "cc1ebb0da63deccdbdd4ebfc2a9c07a70596dfff10d2bde8580bdae906485418",
               "scene": {
                 "version": "pixel-studio-1.0.0",
                 "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -1900,8 +1900,8 @@
           "start": 0,
           "lane": 2,
           "recipe": {
-            "version": "combat-presentation-1.0.0",
-            "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
             "scene": {
               "version": "pixel-studio-1.0.0",
               "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -1921,7 +1921,7 @@
             "tier": 2,
             "motion": {
               "version": "sword-study-1.0.0",
-              "rigDigest": "00cbfd98491367958d9bdd49484f0bc34b9cae75334f761cf8fda65cfe6f71ba",
+              "rigDigest": "c0ef7aa1e5fc430a0aa5cd5cd409ed1d1c83335624dfa07a241bc51f1033bc08",
               "scene": {
                 "version": "pixel-studio-1.0.0",
                 "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -2038,8 +2038,8 @@
           "start": 2060,
           "lane": 0,
           "recipe": {
-            "version": "combat-presentation-1.0.0",
-            "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
             "scene": {
               "version": "pixel-studio-1.0.0",
               "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -2176,8 +2176,8 @@
           "start": 2280,
           "lane": 1,
           "recipe": {
-            "version": "combat-presentation-1.0.0",
-            "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
             "scene": {
               "version": "pixel-studio-1.0.0",
               "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -2197,7 +2197,7 @@
             "tier": 2,
             "motion": {
               "version": "sword-study-1.0.0",
-              "rigDigest": "05dc3055b6fd9f38b2c0ea6c621c1c6e87a7e92e51502d78a46b165b496969a3",
+              "rigDigest": "cc1ebb0da63deccdbdd4ebfc2a9c07a70596dfff10d2bde8580bdae906485418",
               "scene": {
                 "version": "pixel-studio-1.0.0",
                 "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -2310,8 +2310,8 @@
           "start": 1800,
           "lane": 2,
           "recipe": {
-            "version": "combat-presentation-1.0.0",
-            "libraryDigest": "c7ac792df3be03683995c2f2066e2d4edb06b234afda50383eaeabfe461d150c",
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
             "scene": {
               "version": "pixel-studio-1.0.0",
               "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -2331,7 +2331,7 @@
             "tier": 2,
             "motion": {
               "version": "sword-study-1.0.0",
-              "rigDigest": "00cbfd98491367958d9bdd49484f0bc34b9cae75334f761cf8fda65cfe6f71ba",
+              "rigDigest": "c0ef7aa1e5fc430a0aa5cd5cd409ed1d1c83335624dfa07a241bc51f1033bc08",
               "scene": {
                 "version": "pixel-studio-1.0.0",
                 "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
@@ -2462,8 +2462,8 @@
       "path": "/Users/yuto/workspace/necromance-brave/docs/design/combat-presentation/gifs/fire-sweep.gif",
       "width": 720,
       "durationMs": 1420,
-      "bytes": 527814,
-      "sha256": "0bd2a9e2a74ec627622392b35f4726ff7b84f5cb0d40a21abb640f965d15c809"
+      "bytes": 529973,
+      "sha256": "92356fef31790aa09d32a755e3d53ac9c0b298078c7732345296a6b585ee8093"
     },
     {
       "frames": 52,
@@ -2471,8 +2471,8 @@
       "path": "/Users/yuto/workspace/necromance-brave/docs/design/combat-presentation/gifs/thunder-thrust.gif",
       "width": 720,
       "durationMs": 1040,
-      "bytes": 463654,
-      "sha256": "72b8c4de7b6e1164313aba7b027627e862e8c3fc5edd2521476f01190e65fc44"
+      "bytes": 465880,
+      "sha256": "7f5dbc251382ac9d380d97e1f05807b8211fa2b0b85f2fb865568a44343ac66b"
     },
     {
       "frames": 91,
@@ -2480,8 +2480,8 @@
       "path": "/Users/yuto/workspace/necromance-brave/docs/design/combat-presentation/gifs/heavy-cleave.gif",
       "width": 720,
       "durationMs": 1820,
-      "bytes": 764238,
-      "sha256": "7622fdd947a710d0f3d610f7dbfd325035cef9732991ab24c3751495ef81eb48"
+      "bytes": 765827,
+      "sha256": "c60107ecb8d03cc7fa5f60122b8124588a11da06e8f96e354d4a1d7df52977cd"
     },
     {
       "frames": 52,
@@ -2489,8 +2489,8 @@
       "path": "/Users/yuto/workspace/necromance-brave/docs/design/combat-presentation/gifs/dps-thunder.gif",
       "width": 720,
       "durationMs": 1040,
-      "bytes": 443959,
-      "sha256": "a7aa9e60eadffa23346ce0c2e3a25f0436a4d3e4f9e141306a9bd4bad4b78a21"
+      "bytes": 439690,
+      "sha256": "8da8352916eabae21857b5326eed9ddd24a8071c12ea7a0cb215f82395cb2b1a"
     },
     {
       "frames": 91,
@@ -2498,8 +2498,8 @@
       "path": "/Users/yuto/workspace/necromance-brave/docs/design/combat-presentation/gifs/tank-axe.gif",
       "width": 720,
       "durationMs": 1820,
-      "bytes": 1182392,
-      "sha256": "44014fd004a63800702eae48c1cbc71ffc890b21a6b67ba0f156fc1a855d9b9e"
+      "bytes": 1097189,
+      "sha256": "31608e4b1f4c4804f713280dcfc5608be06f490bc1c2c24ff70063bbfd2a432e"
     },
     {
       "frames": 71,
@@ -2507,8 +2507,8 @@
       "path": "/Users/yuto/workspace/necromance-brave/docs/design/combat-presentation/gifs/tank-scythe.gif",
       "width": 720,
       "durationMs": 1420,
-      "bytes": 580838,
-      "sha256": "c30ffecd3e7bf927acd0e7524429fb7f650be18456cf54bc9d7a2a4568014222"
+      "bytes": 517794,
+      "sha256": "fc7e3621e0d04e9caa9725b0fd652e5a2c1991e275d687583deea700bfa2d988"
     },
     {
       "frames": 194,
@@ -2516,8 +2516,8 @@
       "path": "/Users/yuto/workspace/necromance-brave/docs/design/combat-presentation/gifs/party-chain.gif",
       "width": 768,
       "durationMs": 3880,
-      "bytes": 4878544,
-      "sha256": "347d83fe8a98b1eb0526ee4898782f6b4a4c830b7eba10d94cc4d0d7d576bd52"
+      "bytes": 4700304,
+      "sha256": "1316640a060c58b54bb6f492cd6ac3294691ccf46015ab7fa4080e816fb2dc03"
     },
     {
       "frames": 179,
@@ -2525,8 +2525,8 @@
       "path": "/Users/yuto/workspace/necromance-brave/docs/design/combat-presentation/gifs/party-simultaneous.gif",
       "width": 768,
       "durationMs": 3580,
-      "bytes": 4317353,
-      "sha256": "1ba23cff3faa2313b4db6cb91c1dfb4b761e20542f4db3fc5174eb07952b23c1"
+      "bytes": 4144406,
+      "sha256": "c45855c9673916ad48cc60e9a40a8f0a9668888061e3e95a1ddb76914db69926"
     }
   ]
 }

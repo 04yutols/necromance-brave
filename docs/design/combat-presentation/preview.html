@@ -6273,12 +6273,12 @@ var ee = [
 }, ne = v(_({
 	version: "sword-skill-accent-1",
 	curves: te
-})), re = (e, t) => [M(e[0] + t[0]), M(e[1] + t[1])];
-function ie(e, t, n) {
-	let r = te[n], i = e.effectiveTime, a = [R(i, r.x), R(i, r.y)], o = R(i, r.lean), s = re(e.hand, [R(i, r.handX), R(i, r.handY)]);
-	e.hips = re(e.hips, a), e.head = re(e.head, a), e.lean += o, e.headAngle = (e.headAngle ?? 0) + o * .25, e.waistLean = (e.waistLean ?? 0) + o * .3, e.shoulder = re(e.hips, P([14 * (e.torsoScaleX ?? 1), -21], e.lean));
+})), B = (e, t) => [M(e[0] + t[0]), M(e[1] + t[1])];
+function re(e, t, n) {
+	let r = te[n], i = e.effectiveTime, a = [R(i, r.x), R(i, r.y)], o = R(i, r.lean), s = B(e.hand, [R(i, r.handX), R(i, r.handY)]);
+	e.hips = B(e.hips, a), e.head = B(e.head, a), e.lean += o, e.headAngle = (e.headAngle ?? 0) + o * .25, e.waistLean = (e.waistLean ?? 0) + o * .3, e.shoulder = B(e.hips, P([14 * (e.torsoScaleX ?? 1), -21], e.lean));
 	let c = z(e.shoulder, s);
-	e.elbow = c.elbow, e.hand = c.hand, r.foot && (e.frontFoot = re(e.frontFoot, [R(i, [
+	e.elbow = c.elbow, e.hand = c.hand, r.foot && (e.frontFoot = B(e.frontFoot, [R(i, [
 		[0, 0],
 		[248, 0],
 		[320, r.foot],
@@ -6294,18 +6294,18 @@ function ie(e, t, n) {
 		l / 4096 * (e.bladeScale ?? 1)
 	], f = (n) => {
 		let r = t.tip[0] - t.pivot[0], i = (t.tip[1] - t.pivot[1]) * n;
-		return re(e.hand, [d[0] * r + d[2] * i, d[1] * r + d[3] * i]);
+		return B(e.hand, [d[0] * r + d[2] * i, d[1] * r + d[3] * i]);
 	};
 	return e.tip = f(1), e.inner = f(.45), e;
 }
-var ae = [
+var ie = [
 	"REFERENCE",
 	"THRUST",
 	"CROSSCUT",
 	"OVERHEAD",
 	"TRIPLE",
 	"SWEEP"
-], oe = "sword-motion-1.0.0", se = [
+], ae = "sword-motion-1.0.0", oe = [
 	0,
 	90,
 	200,
@@ -6315,7 +6315,7 @@ var ae = [
 	450,
 	620,
 	760
-], ce = {
+], se = {
 	THRUST: {
 		duration: 620,
 		hips: [
@@ -6724,13 +6724,13 @@ var ae = [
 		],
 		reaction: [5, -4]
 	}
-}, le = v(_({
-	version: oe,
-	times: se,
-	templates: ce
-})), B = (e, t) => R(t, se.map((t, n) => [t, e[n]])), ue = (e, t) => [B(e.map((e) => e[0]), t), B(e.map((e) => e[1]), t)];
-function de(e, t, n, r) {
-	let i = ce[e], a = t >= 760, o = a ? 0 : t >= 320 && t < 368 ? 320 : t, s = ue(i.hips, o), c = B(i.lean, o), l = B(i.torsoScale, o), u = P([14 * l, -21], c), d = [M(s[0] + u[0]), M(s[1] + u[1])], f = ue(i.hand, o);
+}, ce = v(_({
+	version: ae,
+	times: oe,
+	templates: se
+})), V = (e, t) => R(t, oe.map((t, n) => [t, e[n]])), le = (e, t) => [V(e.map((e) => e[0]), t), V(e.map((e) => e[1]), t)];
+function ue(e, t, n, r) {
+	let i = se[e], a = t >= 760, o = a ? 0 : t >= 320 && t < 368 ? 320 : t, s = le(i.hips, o), c = V(i.lean, o), l = V(i.torsoScale, o), u = P([14 * l, -21], c), d = [M(s[0] + u[0]), M(s[1] + u[1])], f = le(i.hand, o);
 	if (o >= 248 && o <= 320) {
 		let t = ((o - 248) / 72) ** (e === "THRUST" ? 1.65 : 2), n = i.hand[3], r = i.hand[4];
 		f = [M(F(n[0], r[0], t)), M(F(n[1], r[1], t) + (e === "THRUST" ? 0 : -8) * 4 * t * (1 - t))];
@@ -6743,7 +6743,7 @@ function de(e, t, n, r) {
 		let t = Math.abs(y(v, e, 1)[1] - n);
 		t < x && (x = t, b = e);
 	}
-	let S = B(i.blade.map((e, t) => t === 4 || t === 5 ? b : e), o), C = B(i.bladeScale, o);
+	let S = V(i.blade.map((e, t) => t === 4 || t === 5 ? b : e), o), C = V(i.bladeScale, o);
 	if (o >= 248 && o <= 320) {
 		let t = (o - 248) / 72;
 		e === "CROSSCUT" ? (S = F(i.blade[3], b, t * t), C = R(o, [
@@ -6753,7 +6753,7 @@ function de(e, t, n, r) {
 		])) : S = F(i.blade[3], b, t * t);
 	}
 	for (; S > 90 && y(m, S, C)[1] > 206;) S -= .5;
-	let w = se.findIndex((e, n) => n < 8 && t >= e && t < se[n + 1]), T = a ? 0 : Math.max(0, w), E = [
+	let w = oe.findIndex((e, n) => n < 8 && t >= e && t < oe[n + 1]), T = a ? 0 : Math.max(0, w), E = [
 		"IDLE",
 		"ANTICIPATE",
 		"WINDUP",
@@ -6762,7 +6762,7 @@ function de(e, t, n, r) {
 		"FOLLOWTHROUGH",
 		"RECOVER",
 		"SETTLE"
-	], D = a ? 0 : Math.max(0, o - 24), O = B(i.headAngle, D), k = B(i.scarf, a ? 0 : Math.max(0, o - 36));
+	], D = a ? 0 : Math.max(0, o - 24), O = V(i.headAngle, D), k = V(i.scarf, a ? 0 : Math.max(0, o - 36));
 	return {
 		time: t,
 		effectiveTime: o,
@@ -6773,26 +6773,26 @@ function de(e, t, n, r) {
 		impactAge: t - 320,
 		ended: a,
 		hips: s,
-		head: ue(i.head, o),
+		head: le(i.head, o),
 		shoulder: d,
 		elbow: p,
 		hand: m,
 		lean: c,
 		headAngle: O,
 		scarfAngle: k,
-		freeArmAngle: B(i.freeArm, o),
+		freeArmAngle: V(i.freeArm, o),
 		bladeAngle: S,
 		bladeScale: C,
 		torsoScaleX: l,
 		reaction: [...i.reaction],
 		rearFoot: [75, 208],
-		frontFoot: [B(i.frontX, o), L(B(i.frontY, o), 0, 208)],
+		frontFoot: [V(i.frontX, o), L(V(i.frontY, o), 0, 208)],
 		tip: y(m, S, C),
 		inner: y(m, S, C, .45)
 	};
 }
 // packages/cardinal-engine/dist/visual/SwordPolishMotion.js
-var fe = "sword-motion-2.0.0", pe = [
+var de = "sword-motion-2.0.0", fe = [
 	[0, 0],
 	[180, 195],
 	[220, 250],
@@ -6802,7 +6802,7 @@ var fe = "sword-motion-2.0.0", pe = [
 	[450, 466],
 	[620, 604],
 	[760, 760]
-], me = [
+], pe = [
 	[0, 0],
 	[200, 200],
 	[228, 235],
@@ -6812,7 +6812,7 @@ var fe = "sword-motion-2.0.0", pe = [
 	[450, 438],
 	[620, 598],
 	[760, 760]
-], he = [
+], me = [
 	[0, 0],
 	[200, 200],
 	[248, 248],
@@ -6824,7 +6824,7 @@ var fe = "sword-motion-2.0.0", pe = [
 	[450, 424],
 	[620, 610],
 	[760, 760]
-], ge = [
+], he = [
 	[0, 0],
 	[190, -1],
 	[248, -3],
@@ -6836,7 +6836,7 @@ var fe = "sword-motion-2.0.0", pe = [
 	[540, -1],
 	[640, 0],
 	[760, 0]
-], _e = [
+], ge = [
 	[0, 0],
 	[190, 1],
 	[248, 3],
@@ -6848,7 +6848,7 @@ var fe = "sword-motion-2.0.0", pe = [
 	[550, 1],
 	[660, 0],
 	[760, 0]
-], ve = {
+], _e = {
 	THRUST: {
 		duration: 600,
 		impactAt: 230,
@@ -6882,15 +6882,15 @@ var fe = "sword-motion-2.0.0", pe = [
 		squash: .94,
 		recoil: [5, 0]
 	}
-}, V = [
+}, H = [
 	280,
 	650,
 	1060
-], ye = 1600, be = [
+], ve = 1600, ye = [
 	22,
 	38,
 	76
-], xe = [
+], be = [
 	[
 		[0, 0],
 		[95, 90],
@@ -6913,38 +6913,38 @@ var fe = "sword-motion-2.0.0", pe = [
 		[1460, 620],
 		[1600, 760]
 	]
-], Se = v(_({
-	version: fe,
-	baseMotionDigest: le,
-	hipClock: pe,
-	chestClock: me,
-	handClock: he,
-	crown: ge,
-	back: _e,
-	impacts: ve,
-	comboHits: V,
-	comboEnd: ye,
-	comboStops: be,
-	comboClocks: xe
-})), Ce = (e, t) => {
+], xe = v(_({
+	version: de,
+	baseMotionDigest: ce,
+	hipClock: fe,
+	chestClock: pe,
+	handClock: me,
+	crown: he,
+	back: ge,
+	impacts: _e,
+	comboHits: H,
+	comboEnd: ve,
+	comboStops: ye,
+	comboClocks: be
+})), Se = (e, t) => {
 	let n = 0;
 	for (; n < t.length - 2 && e > t[n + 1][0];) n++;
 	let [r, i] = t[n], [a, o] = t[n + 1];
 	return M(F(i, o, L((e - r) / (a - r), 0, 1)));
-}, we = (e, t) => [M(e[0] + t[0]), M(e[1] + t[1])], Te = (e, t, n) => [M(F(e[0], t[0], n)), M(F(e[1], t[1], n))];
-function Ee(e, t) {
-	let n = (n) => we(e.hand, P([t.tip[0] - t.pivot[0], (t.tip[1] - t.pivot[1]) * (e.bladeScale ?? 1) * n], e.bladeAngle));
+}, Ce = (e, t) => [M(e[0] + t[0]), M(e[1] + t[1])], we = (e, t, n) => [M(F(e[0], t[0], n)), M(F(e[1], t[1], n))];
+function Te(e, t) {
+	let n = (n) => Ce(e.hand, P([t.tip[0] - t.pivot[0], (t.tip[1] - t.pivot[1]) * (e.bladeScale ?? 1) * n], e.bladeAngle));
 	for (; e.bladeAngle > 90 && n(1)[1] > 206;) e.bladeAngle -= .5;
 	e.tip = n(1), e.inner = n(.45);
 }
-function De(e, t) {
+function Ee(e, t) {
 	let n = P([14 * (e.torsoScaleX ?? 1), -21], e.lean);
-	e.shoulder = we(e.hips, n);
+	e.shoulder = Ce(e.hips, n);
 	let r = z(e.shoulder, t);
 	e.elbow = r.elbow, e.hand = r.hand;
 }
-function Oe(e, t, n, r) {
-	let i = t >= 760, a = i ? 0 : t >= 320 && t < 368 ? 320 : t, o = (t) => de(e, M(t), n, r), s = o(a), c = o(R(a, pe)), l = o(R(a, me)), u = o(Ce(a, he)), d = a < 368 ? a : a - 48 * Math.max(0, 1 - (a - 368) / 200), f = o(Math.max(0, d - 18));
+function De(e, t, n, r) {
+	let i = t >= 760, a = i ? 0 : t >= 320 && t < 368 ? 320 : t, o = (t) => ue(e, M(t), n, r), s = o(a), c = o(R(a, fe)), l = o(R(a, pe)), u = o(Se(a, me)), d = a < 368 ? a : a - 48 * Math.max(0, 1 - (a - 368) / 200), f = o(Math.max(0, d - 18));
 	return s.hips = c.hips, s.lean = l.lean, s.torsoScaleX = l.torsoScaleX, s.waistLean = c.lean * .3, e === "OVERHEAD" && (s.hips[1] += R(a, [
 		[0, 0],
 		[368, 0],
@@ -6952,9 +6952,9 @@ function Oe(e, t, n, r) {
 		[510, 1],
 		[620, 0],
 		[760, 0]
-	])), De(s, u.hand), s.bladeAngle = u.bladeAngle, s.bladeScale = u.bladeScale, s.head = we(s.hips, [f.head[0] - f.hips[0], f.head[1] - f.hips[1]]), s.headAngle = f.headAngle, s.scarfAngle = o(Math.max(0, d - 38)).scarfAngle, s.freeArmAngle = o(Math.max(0, a - 12)).freeArmAngle, s.hairCrown = R(d, ge) * (e === "OVERHEAD" ? 1 : .7), s.hairBack = R(d, _e) * (e === "OVERHEAD" ? 1 : .7), s.time = t, s.effectiveTime = a, s.ended = i, s.impactAge = t - 320, s.stopDuration = 48, s.strikeIndex = 0, s.strikeMotion = e, s.swingTime = t, s.reaction = [...ve[e].recoil], Ee(s, r), s;
+	])), Ee(s, u.hand), s.bladeAngle = u.bladeAngle, s.bladeScale = u.bladeScale, s.head = Ce(s.hips, [f.head[0] - f.hips[0], f.head[1] - f.hips[1]]), s.headAngle = f.headAngle, s.scarfAngle = o(Math.max(0, d - 38)).scarfAngle, s.freeArmAngle = o(Math.max(0, a - 12)).freeArmAngle, s.hairCrown = R(d, he) * (e === "OVERHEAD" ? 1 : .7), s.hairBack = R(d, ge) * (e === "OVERHEAD" ? 1 : .7), s.time = t, s.effectiveTime = a, s.ended = i, s.impactAge = t - 320, s.stopDuration = 48, s.strikeIndex = 0, s.strikeMotion = e, s.swingTime = t, s.reaction = [..._e[e].recoil], Te(s, r), s;
 }
-function ke(e, t) {
+function Oe(e, t) {
 	for (let n of [
 		"hips",
 		"head",
@@ -6965,15 +6965,15 @@ function ke(e, t) {
 		"frontFoot",
 		"tip",
 		"inner"
-	]) e[n] = we(e[n], [t, 0]);
+	]) e[n] = Ce(e[n], [t, 0]);
 	return e;
 }
-function H(e, t, n, r, i) {
+function U(e, t, n, r, i) {
 	let a = [
 		"THRUST",
 		"CROSSCUT",
 		"OVERHEAD"
-	][e], o = Oe(a, t, n, r), s = i - Oe(a, 320, n, r).tip[0], c = s;
+	][e], o = De(a, t, n, r), s = i - De(a, 320, n, r).tip[0], c = s;
 	if (e === 0 && (c = R(t, [
 		[0, 0],
 		[200, 0],
@@ -6983,8 +6983,8 @@ function H(e, t, n, r, i) {
 		[0, s],
 		[620, s],
 		[760, 0]
-	])), ke(o, c), e === 0 && (o.rearFoot = [75, 208]), e === 2) {
-		let e = 75 + (i - Oe("CROSSCUT", 320, n, r).tip[0]);
+	])), Oe(o, c), e === 0 && (o.rearFoot = [75, 208]), e === 2) {
+		let e = 75 + (i - De("CROSSCUT", 320, n, r).tip[0]);
 		o.rearFoot = [R(t, [
 			[0, e],
 			[700, e],
@@ -7009,7 +7009,7 @@ function H(e, t, n, r, i) {
 	}
 	return o;
 }
-function Ae(e, t, n, r, i, a, o) {
+function ke(e, t, n, r, i, a, o) {
 	let s = L((n - r) / (i - r), 0, 1), c = s * s * (3 - 2 * s), l = structuredClone(e);
 	for (let n of [
 		"hips",
@@ -7019,7 +7019,7 @@ function Ae(e, t, n, r, i, a, o) {
 		"hand",
 		"rearFoot",
 		"frontFoot"
-	]) l[n] = Te(e[n], t[n], c);
+	]) l[n] = we(e[n], t[n], c);
 	for (let n of [
 		"lean",
 		"headAngle",
@@ -7033,23 +7033,23 @@ function Ae(e, t, n, r, i, a, o) {
 		"hairBack"
 	]) l[n] = M(F(e[n] ?? 0, t[n] ?? 0, c));
 	let u = a ? l.rearFoot : l.frontFoot;
-	return u[1] -= M(4 * s * (1 - s) * (a ? 5 : 7)), De(l, l.hand), Ee(l, o), l.weaponBehind = !0, l.handBehind = !0, l.phase = "ANTICIPATE", l.swingTime = 500, l;
+	return u[1] -= M(4 * s * (1 - s) * (a ? 5 : 7)), Ee(l, l.hand), Te(l, o), l.weaponBehind = !0, l.handBehind = !0, l.phase = "ANTICIPATE", l.swingTime = 500, l;
 }
-function je(e, t, n, r, i = 242) {
-	if (e !== "TRIPLE") return Oe(e, t, n, r);
+function Ae(e, t, n, r, i = 242) {
+	if (e !== "TRIPLE") return De(e, t, n, r);
 	if (t >= 1600) return {
-		...Oe("THRUST", 760, n, r),
+		...De("THRUST", 760, n, r),
 		time: t,
 		effectiveTime: 0,
-		duration: ye,
-		impactAt: V[2],
-		impactAge: t - V[2],
+		duration: ve,
+		impactAt: H[2],
+		impactAge: t - H[2],
 		strikeIndex: 2,
 		ended: !0
 	};
 	let a, o, s;
-	t <= 390 ? (o = 0, s = Ce(t, xe[0]), a = H(o, s, n, r, i)) : t < 530 ? (o = 0, s = 500, a = Ae(H(0, 450, n, r, i), H(1, 248, n, r, i), t, 390, 530, !0, r)) : t <= 768 ? (o = 1, s = Ce(t, xe[1]), a = H(o, s, n, r, i)) : t < 940 ? (o = 1, s = 500, a = Ae(H(1, 450, n, r, i), H(2, 248, n, r, i), t, 768, 940, !1, r)) : (o = 2, s = Ce(t, xe[2]), a = H(o, s, n, r, i));
-	let c = t < V[1] ? 0 : t < V[2] ? 1 : 2, l = t - V[c], u = l >= 0 && l < be[c], d = [
+	t <= 390 ? (o = 0, s = Se(t, be[0]), a = U(o, s, n, r, i)) : t < 530 ? (o = 0, s = 500, a = ke(U(0, 450, n, r, i), U(1, 248, n, r, i), t, 390, 530, !0, r)) : t <= 768 ? (o = 1, s = Se(t, be[1]), a = U(o, s, n, r, i)) : t < 940 ? (o = 1, s = 500, a = ke(U(1, 450, n, r, i), U(2, 248, n, r, i), t, 768, 940, !1, r)) : (o = 2, s = Se(t, be[2]), a = U(o, s, n, r, i));
+	let c = t < H[1] ? 0 : t < H[2] ? 1 : 2, l = t - H[c], u = l >= 0 && l < ye[c], d = [
 		"THRUST",
 		"CROSSCUT",
 		"OVERHEAD"
@@ -7057,11 +7057,11 @@ function je(e, t, n, r, i = 242) {
 	return {
 		...a,
 		time: t,
-		effectiveTime: u ? V[c] : t,
-		duration: ye,
-		impactAt: V[c],
+		effectiveTime: u ? H[c] : t,
+		duration: ve,
+		impactAt: H[c],
 		impactAge: l,
-		stopDuration: be[c],
+		stopDuration: ye[c],
 		strikeIndex: c,
 		swingIndex: o,
 		strikeMotion: d,
@@ -7076,7 +7076,7 @@ function je(e, t, n, r, i = 242) {
 	};
 }
 // packages/cardinal-engine/dist/visual/SwordHorizontalMotion.js
-var Me = "sword-motion-3.0.0", Ne = {
+var je = "sword-motion-3.0.0", Me = {
 	duration: 780,
 	impactAt: 340,
 	stop: 34,
@@ -7086,7 +7086,7 @@ var Me = "sword-motion-3.0.0", Ne = {
 	tilt: 7,
 	squash: .99,
 	recoil: [10, 0]
-}, Pe = [
+}, Ne = [
 	[0, 104],
 	[90, 103],
 	[200, 101],
@@ -7097,7 +7097,7 @@ var Me = "sword-motion-3.0.0", Ne = {
 	[450, 114],
 	[620, 108],
 	[760, 104]
-], Fe = [
+], Pe = [
 	[0, 171],
 	[90, 173],
 	[200, 174],
@@ -7107,7 +7107,7 @@ var Me = "sword-motion-3.0.0", Ne = {
 	[450, 175],
 	[620, 173],
 	[760, 171]
-], Ie = [
+], Fe = [
 	[0, 0],
 	[200, -4],
 	[248, -4],
@@ -7117,7 +7117,7 @@ var Me = "sword-motion-3.0.0", Ne = {
 	[450, 5],
 	[620, -1],
 	[760, 0]
-], Le = [
+], Ie = [
 	[0, 1],
 	[200, .79],
 	[248, .78],
@@ -7127,7 +7127,7 @@ var Me = "sword-motion-3.0.0", Ne = {
 	[450, .8],
 	[620, .9],
 	[760, 1]
-], Re = [
+], Le = [
 	[0, 128],
 	[90, 120],
 	[200, 112],
@@ -7140,7 +7140,7 @@ var Me = "sword-motion-3.0.0", Ne = {
 	[520, 122],
 	[620, 126],
 	[760, 128]
-], ze = [
+], Re = [
 	[0, 177],
 	[90, 168],
 	[200, 161],
@@ -7152,7 +7152,7 @@ var Me = "sword-motion-3.0.0", Ne = {
 	[520, 173],
 	[620, 177],
 	[760, 177]
-], Be = [
+], ze = [
 	[0, -145],
 	[200, -145],
 	[248, -145],
@@ -7164,7 +7164,7 @@ var Me = "sword-motion-3.0.0", Ne = {
 	[520, 150],
 	[620, 160],
 	[760, 160]
-], Ve = [
+], Be = [
 	[0, 9],
 	[200, -36],
 	[248, -36],
@@ -7176,7 +7176,7 @@ var Me = "sword-motion-3.0.0", Ne = {
 	[520, 44],
 	[620, 12],
 	[760, 9]
-], He = [
+], Ve = [
 	[0, 119],
 	[200, 119],
 	[248, 121],
@@ -7186,7 +7186,7 @@ var Me = "sword-motion-3.0.0", Ne = {
 	[530, 141],
 	[640, 119],
 	[760, 119]
-], Ue = [
+], He = [
 	[0, 208],
 	[200, 208],
 	[248, 204],
@@ -7196,22 +7196,22 @@ var Me = "sword-motion-3.0.0", Ne = {
 	[585, 201],
 	[640, 208],
 	[760, 208]
-], We = 9, Ge = v(_({
-	version: Me,
-	baseMotionDigest: Se,
-	hipX: Pe,
-	hipY: Fe,
-	lean: Ie,
-	torso: Le,
-	handX: Re,
-	handY: ze,
-	yaw: Be,
-	grip: Ve,
-	frontX: He,
-	frontY: Ue,
-	depth: We,
-	impact: Ne
-})), Ke = (e) => e === "SWEEP" ? Ne : ve[e], U = (e, t) => [M(e[0] + t[0]), M(e[1] + t[1])], qe = () => {
+], Ue = 9, We = v(_({
+	version: je,
+	baseMotionDigest: xe,
+	hipX: Ne,
+	hipY: Pe,
+	lean: Fe,
+	torso: Ie,
+	handX: Le,
+	handY: Re,
+	yaw: ze,
+	grip: Be,
+	frontX: Ve,
+	frontY: He,
+	depth: Ue,
+	impact: Me
+})), Ge = (e) => e === "SWEEP" ? Me : _e[e], W = (e, t) => [M(e[0] + t[0]), M(e[1] + t[1])], Ke = () => {
 	let [e, t] = N(20);
 	return [
 		e / j,
@@ -7220,8 +7220,8 @@ var Me = "sword-motion-3.0.0", Ne = {
 		e / j
 	];
 };
-function Je(e, t, n, r) {
-	let i = e >= 760, a = i ? 0 : e >= 320 && e < 368 ? 320 : e, o = je("CROSSCUT", a, t, n), s = [R(a, Pe), R(a, Fe)], c = R(a, Ie), l = R(a, Le), u = U(s, P([14 * l, -21], c)), d = z(u, [R(a, Re), R(a, ze)]), f = z(U([112, 171], P([14 * .98, -21], 9)), [161, 159]).hand, p = n.pivot[1] - n.tip[1], m = n.tip[0] - n.pivot[0], h = t - f[1], g = h;
+function qe(e, t, n, r) {
+	let i = e >= 760, a = i ? 0 : e >= 320 && e < 368 ? 320 : e, o = Ae("CROSSCUT", a, t, n), s = [R(a, Ne), R(a, Pe)], c = R(a, Fe), l = R(a, Ie), u = W(s, P([14 * l, -21], c)), d = z(u, [R(a, Le), R(a, Re)]), f = z(W([112, 171], P([14 * .98, -21], 9)), [161, 159]).hand, p = n.pivot[1] - n.tip[1], m = n.tip[0] - n.pivot[0], h = t - f[1], g = h;
 	if (m) {
 		let e = -128, t = 128;
 		for (let n = 0; n < 16; n++) {
@@ -7230,12 +7230,12 @@ function Je(e, t, n, r) {
 		}
 		g = (e + t) / 2;
 	}
-	let [_, v] = N(R(a, Be)), y = p * _ / j, b = g * _ / j - We * v / j, x = Math.hypot(y, b), S = L(.72 + .28 * Math.abs(_ / j), .72, 1), C = [
+	let [_, v] = N(R(a, ze)), y = p * _ / j, b = g * _ / j - Ue * v / j, x = Math.hypot(y, b), S = L(.72 + .28 * Math.abs(_ / j), .72, 1), C = [
 		-b / x * S,
 		y / x * S,
 		-y / p,
 		-b / p
-	], w = qe(), T = a < 200 ? R(a, [[0, 0], [200, 1]]) : a > 620 ? R(a, [[620, 1], [760, 0]]) : 1, E = C.map((e, t) => M(F(w[t], e, T))), D = Math.min(0, r - (f[0] + p)), O = R(a, [
+	], w = Ke(), T = a < 200 ? R(a, [[0, 0], [200, 1]]) : a > 620 ? R(a, [[620, 1], [760, 0]]) : 1, E = C.map((e, t) => M(F(w[t], e, T))), D = Math.min(0, r - (f[0] + p)), O = R(a, [
 		[0, 0],
 		[200, 0],
 		[320, D],
@@ -7244,7 +7244,7 @@ function Je(e, t, n, r) {
 		[640, 0],
 		[760, 0]
 	]);
-	o.hips = U(s, [O, 0]), o.lean = c, o.waistLean = R(a, [
+	o.hips = W(s, [O, 0]), o.lean = c, o.waistLean = R(a, [
 		[0, 0],
 		[200, -5],
 		[248, -5],
@@ -7254,9 +7254,9 @@ function Je(e, t, n, r) {
 		[450, 8],
 		[620, 0],
 		[760, 0]
-	]), o.torsoScaleX = l, o.shoulder = U(u, [O, 0]), o.elbow = U(d.elbow, [O, 0]), o.hand = U(d.hand, [O, 0]);
-	let k = a < 368 ? a : a - 48 * Math.max(0, 1 - (a - 368) / 200), A = je("CROSSCUT", Math.max(0, k - 16), t, n);
-	o.head = U(o.hips, [A.head[0] - A.hips[0], A.head[1] - A.hips[1]]), o.headAngle = A.headAngle, o.freeArmAngle = R(a, [
+	]), o.torsoScaleX = l, o.shoulder = W(u, [O, 0]), o.elbow = W(d.elbow, [O, 0]), o.hand = W(d.hand, [O, 0]);
+	let k = a < 368 ? a : a - 48 * Math.max(0, 1 - (a - 368) / 200), A = Ae("CROSSCUT", Math.max(0, k - 16), t, n);
+	o.head = W(o.hips, [A.head[0] - A.hips[0], A.head[1] - A.hips[1]]), o.headAngle = A.headAngle, o.freeArmAngle = R(a, [
 		[0, 0],
 		[200, 32],
 		[248, 32],
@@ -7265,15 +7265,15 @@ function Je(e, t, n, r) {
 		[450, -38],
 		[620, 4],
 		[760, 0]
-	]), o.rearFoot = [75, 208], o.frontFoot = [M(R(a, He) + O), R(a, Ue)], o.bladeBasis = E, o.gripAngle = R(a, Ve), o.weaponBehind = a >= 90 && a < 284, o.handBehind = !1, o.sweepRibbon = !0;
+	]), o.rearFoot = [75, 208], o.frontFoot = [M(R(a, Ve) + O), R(a, He)], o.bladeBasis = E, o.gripAngle = R(a, Be), o.weaponBehind = a >= 90 && a < 284, o.handBehind = !1, o.sweepRibbon = !0;
 	let I = (e) => {
 		let t = n.tip[0] - n.pivot[0], r = (n.tip[1] - n.pivot[1]) * e;
-		return U(o.hand, [E[0] * t + E[2] * r, E[1] * t + E[3] * r]);
+		return W(o.hand, [E[0] * t + E[2] * r, E[1] * t + E[3] * r]);
 	};
-	return o.tip = I(1), o.inner = I(.45), o.bladeScale = x / p, o.bladeAngle = o.tip[0] >= o.hand[0] ? 90 : -90, o.time = e, o.effectiveTime = a, o.impactAge = e - 320, o.duration = 760, o.impactAt = 320, o.ended = i, o.phase = i ? "IDLE" : o.phase, o.strikeMotion = "SWEEP", o.swingTime = e, o.reaction = [...Ne.recoil], o;
+	return o.tip = I(1), o.inner = I(.45), o.bladeScale = x / p, o.bladeAngle = o.tip[0] >= o.hand[0] ? 90 : -90, o.time = e, o.effectiveTime = a, o.impactAge = e - 320, o.duration = 760, o.impactAt = 320, o.ended = i, o.phase = i ? "IDLE" : o.phase, o.strikeMotion = "SWEEP", o.swingTime = e, o.reaction = [...Me.recoil], o;
 }
 // packages/cardinal-engine/dist/visual/CardinalSwordStudy.js
-var Ye = {
+var Je = {
 	IDLE: 0,
 	ANTICIPATE: 145,
 	WINDUP: 240,
@@ -7284,7 +7284,7 @@ var Ye = {
 	SETTLE: 690,
 	GUARD: 0,
 	HURT: 0
-}, Xe = [
+}, Ye = [
 	"IDLE",
 	"ANTICIPATE",
 	"WINDUP",
@@ -7293,7 +7293,7 @@ var Ye = {
 	"FOLLOWTHROUGH",
 	"RECOVER",
 	"SETTLE"
-], Ze = [
+], Xe = [
 	0,
 	90,
 	200,
@@ -7303,7 +7303,7 @@ var Ye = {
 	450,
 	620,
 	760
-], Qe = [
+], Ze = [
 	"TORSO",
 	"HIPS",
 	"REAR_LEG",
@@ -7314,14 +7314,14 @@ var Ye = {
 	"FREE_ARM",
 	"SCARF",
 	"HEAD"
-], W = (e = 256, t = 224) => ({
+], G = (e = 256, t = 224) => ({
 	width: e,
 	height: t,
 	pixels: new Uint8ClampedArray(e * t * 4)
-}), G = (e, t, n, r) => {
+}), K = (e, t, n, r) => {
 	t >= 0 && n >= 0 && t < e.width && n < e.height && r[3] && e.pixels.set(r, (n * e.width + t) * 4);
-}, K = (e, t, n, r, i) => {
-	for (let a = 0; a < t.length / 4; a++) t[a * 4 + 3] && G(e, a % n + r, Math.floor(a / n) + i, t.subarray(a * 4, a * 4 + 4));
+}, Qe = (e, t, n, r, i) => {
+	for (let a = 0; a < t.length / 4; a++) t[a * 4 + 3] && K(e, a % n + r, Math.floor(a / n) + i, t.subarray(a * 4, a * 4 + 4));
 }, $e = (e, t) => [M(e), M(t)], q = (e, t) => $e(e[0] + t[0], e[1] + t[1]), et = (e, t, n) => $e(F(e[0], t[0], n), F(e[1], t[1], n)), tt = (e) => Number.isSafeInteger(e) && e >= 0, nt = class t {
 	motion;
 	edition;
@@ -7341,7 +7341,7 @@ var Ye = {
 			"SWEEP",
 			"THRUST",
 			"OVERHEAD"
-		].includes(n) || typeof i != "boolean" || i && n === "TRIPLE" || !ae.includes(n) || ![
+		].includes(n) || typeof i != "boolean" || i && n === "TRIPLE" || !ie.includes(n) || ![
 			"CLASSIC",
 			"POLISHED",
 			"HORIZONTAL"
@@ -7351,7 +7351,7 @@ var Ye = {
 			if (!Array.isArray(e) || e.length < 2 || e.length > 256 || e[0].some((e) => e !== 0) || e.some((e) => e.length !== 4 || e.some((e) => !Number.isInteger(e) || e < 0 || e > 255) || e[3] !== 0 && e[3] !== 255)) throw Error("Invalid sword palette");
 		};
 		o(t.palette), o(t.headPalette), o(t.weapon.palette);
-		for (let e of Qe) {
+		for (let e of Ze) {
 			let n = t.parts[e];
 			if (!n || !["MAIN", "HEAD"].includes(n.palette) || !Number.isInteger(n.width) || !Number.isInteger(n.height) || n.width < 1 || n.width > 80 || n.height < 1 || n.height > 80 || n.pixels.length !== n.width * n.height || n.pixels.some((e) => !Number.isInteger(e) || e < 0 || e >= (n.palette === "HEAD" ? t.headPalette : t.palette).length) || n.pivot.length !== 2 || !n.pivot.every(Number.isFinite) || n.pivot[0] < 0 || n.pivot[0] >= n.width || n.pivot[1] < 0 || n.pivot[1] >= n.height || n.clothPixels.some((e) => !Number.isInteger(e) || e < 0 || e >= n.pixels.length)) throw Error("Invalid sword rig part");
 			this.clothMasks.set(e, new Set(n.clothPixels));
@@ -7378,9 +7378,9 @@ var Ye = {
 			} } : {},
 			...this.fitScene ? { layout: "FIT_SCENE_1" } : {},
 			...this.motion === "REFERENCE" ? {} : { motion: {
-				version: this.motion === "SWEEP" ? Me : this.polished ? fe : oe,
+				version: this.motion === "SWEEP" ? je : this.polished ? de : ae,
 				style: this.motion,
-				digest: this.motion === "SWEEP" ? Ge : this.polished ? Se : le
+				digest: this.motion === "SWEEP" ? We : this.polished ? xe : ce
 			} }
 		};
 	}
@@ -7388,10 +7388,10 @@ var Ye = {
 		return this.edition !== "CLASSIC" && this.motion !== "REFERENCE";
 	}
 	get nativeDuration() {
-		return this.motion === "TRIPLE" ? ye : 760;
+		return this.motion === "TRIPLE" ? ve : 760;
 	}
 	get impactTimes() {
-		return this.motion === "TRIPLE" ? V : [320];
+		return this.motion === "TRIPLE" ? H : [320];
 	}
 	validate(e) {
 		if (_(e) !== _(this.recipe(e.scene))) throw Error("Sword recipe version, asset digest or selections do not match");
@@ -7412,9 +7412,9 @@ var Ye = {
 		return this.geometry(e, t);
 	}
 	geometry(e, t) {
-		let n = this.rawGeometry(e, t), r = this.accent ? ie(n, this.rig.weapon, this.accent) : n;
+		let n = this.rawGeometry(e, t), r = this.accent ? re(n, this.rig.weapon, this.accent) : n;
 		if (!this.fitScene) return this.offhandGeometry(r);
-		let i = t === 320 ? r : this.accent ? ie(this.rawGeometry(e, 320), this.rig.weapon, this.accent) : this.rawGeometry(e, 320), a = this.catalog.enemies[e.scene.enemy], o = 370 - (Math.max(...[
+		let i = t === 320 ? r : this.accent ? re(this.rawGeometry(e, 320), this.rig.weapon, this.accent) : this.rawGeometry(e, 320), a = this.catalog.enemies[e.scene.enemy], o = 370 - (Math.max(...[
 			"IDLE",
 			"HURT",
 			"RECOVER"
@@ -7457,10 +7457,10 @@ var Ye = {
 	rawGeometry(e, t) {
 		if (this.motion !== "REFERENCE") {
 			let n = this.catalog.enemies[e.scene.enemy].poses.IDLE, r = L(n.y + n.height * .45, 145, 177);
-			return this.motion === "SWEEP" ? Je(t, r, this.rig.weapon, Math.min(242, 368 - (n.x + n.width - 1 - this.frontAt(e, "IDLE", Math.round(r))))) : this.polished ? je(this.motion, t, r, this.rig.weapon, Math.min(242, 368 - (n.x + n.width - 1 - this.frontAt(e, "IDLE", Math.round(r))))) : de(this.motion, t, r, this.rig.weapon);
+			return this.motion === "SWEEP" ? qe(t, r, this.rig.weapon, Math.min(242, 368 - (n.x + n.width - 1 - this.frontAt(e, "IDLE", Math.round(r))))) : this.polished ? Ae(this.motion, t, r, this.rig.weapon, Math.min(242, 368 - (n.x + n.width - 1 - this.frontAt(e, "IDLE", Math.round(r))))) : ue(this.motion, t, r, this.rig.weapon);
 		}
 		let n = t >= 760, r = n ? 0 : t >= 320 && t < 368 ? 320 : t, i = this.aim(e.scene.enemy), a = 0;
-		for (; a < 7 && t >= Ze[a + 1];) a++;
+		for (; a < 7 && t >= Xe[a + 1];) a++;
 		let o = [R(r, [
 			[0, 104],
 			[90, 102],
@@ -7553,7 +7553,7 @@ var Ye = {
 		return {
 			time: t,
 			effectiveTime: r,
-			phase: n ? "IDLE" : Xe[a],
+			phase: n ? "IDLE" : Ye[a],
 			index: n ? 0 : a,
 			duration: 760,
 			impactAt: 320,
@@ -7664,7 +7664,7 @@ var Ye = {
 			let h = m - i[0], g = a - i[1], _ = Math.round((f * h - d * g) / p + r[0]), v = Math.round((-u * h + l * g) / p + r[1]);
 			if (_ < 0 || v < o || _ >= t.width || v >= s) continue;
 			let y = v * t.width + _, b = t.pixels[y], x = c && !c.has(y) ? this.rig.palette[b] : n[b];
-			G(e, m, a, x);
+			K(e, m, a, x);
 		}
 	}
 	stamp(e, t, n, r, i, a = 1) {
@@ -7697,7 +7697,7 @@ var Ye = {
 	actorPixels(e, t) {
 		let n = `${e.scene.cloth}/${e.scene.gem}/${e.scene.enemy}/${t.effectiveTime}`, r = this.actorCache.get(n);
 		if (r) return r;
-		let i = W(), a = e.scene.cloth, o = t.hips, s = t.weaponBehind ?? t.bladeAngle < 0;
+		let i = G(), a = e.scene.cloth, o = t.hips, s = t.weaponBehind ?? t.bladeAngle < 0;
 		this.leg(i, "REAR_LEG", [o[0] - 10, o[1] + 4], t.rearFoot, a);
 		let c = q(o, P([-17, -20], t.lean));
 		t.offShoulder && t.offElbow && t.offHand ? (this.segment(i, "UPPER_ARM", t.offShoulder, t.offElbow, [2, 5], [16, 5], a), this.segment(i, "FOREARM", t.offElbow, t.offHand, [2, 5], [15, 5], a)) : this.stamp(i, "FREE_ARM", c, t.freeArmAngle, a), this.stamp(i, "SCARF", [t.head[0] - 15, t.head[1] - 6], t.scarfAngle, a);
@@ -7748,17 +7748,17 @@ var Ye = {
 			SETTLE: 1500,
 			GUARD: 0,
 			HURT: 0
-		}[e] : Ye[e];
+		}[e] : Je[e];
 	}
 	renderPose(e, t) {
-		if (this.validate(e), !Object.hasOwn(Ye, t)) throw RangeError("Unsupported sword pose");
+		if (this.validate(e), !Object.hasOwn(Je, t)) throw RangeError("Unsupported sword pose");
 		return t === "GUARD" || t === "HURT" ? this.baseline.renderActor(e.scene, t) : this.renderActor(e, this.poseTime(t));
 	}
 	triangle(e, t, n, r, i) {
 		let a = (e, t, n, r) => (t[0] - e[0]) * (r - e[1]) - (t[1] - e[1]) * (n - e[0]);
 		if (!(Math.abs(a(t, n, ...r)) < .05)) {
 			a(t, n, ...r) < 0 && ([n, r] = [r, n]);
-			for (let o = Math.max(0, Math.floor(Math.min(t[1], n[1], r[1]))); o <= Math.min(e.height - 1, Math.ceil(Math.max(t[1], n[1], r[1]))); o++) for (let s = Math.max(0, Math.floor(Math.min(t[0], n[0], r[0]))); s <= Math.min(e.width - 1, Math.ceil(Math.max(t[0], n[0], r[0]))); s++) a(t, n, s + .5, o + .5) >= 0 && a(n, r, s + .5, o + .5) >= 0 && a(r, t, s + .5, o + .5) >= 0 && G(e, s, o, i);
+			for (let o = Math.max(0, Math.floor(Math.min(t[1], n[1], r[1]))); o <= Math.min(e.height - 1, Math.ceil(Math.max(t[1], n[1], r[1]))); o++) for (let s = Math.max(0, Math.floor(Math.min(t[0], n[0], r[0]))); s <= Math.min(e.width - 1, Math.ceil(Math.max(t[0], n[0], r[0]))); s++) a(t, n, s + .5, o + .5) >= 0 && a(n, r, s + .5, o + .5) >= 0 && a(r, t, s + .5, o + .5) >= 0 && K(e, s, o, i);
 		}
 	}
 	renderSweepTrail(e, t, n = [[
@@ -7773,7 +7773,7 @@ var Ye = {
 		255
 	]], r = 1) {
 		if (this.validate(e), this.motion !== "SWEEP" || !tt(t) || !Number.isFinite(r) || r < .25 || r > 3) throw RangeError("Invalid horizontal trail");
-		let i = W(), a = this.geometry(e, t), o = a.swingTime ?? t;
+		let i = G(), a = this.geometry(e, t), o = a.swingTime ?? t;
 		if (a.ended || o < 254 || o > 445) return i.pixels;
 		let s = a.effectiveTime, c = o >= 320 && o < 368 ? Math.max(.15, 1 - (o - 320) / 58) : o > 405 ? Math.max(0, (445 - o) / 40) : 1, l = Array.from({ length: 11 }, (t, n) => this.geometry(e, Math.max(248, s - 40 + n * 4)).tip), u = [
 			0,
@@ -7800,7 +7800,7 @@ var Ye = {
 	}
 	ribbon(e, t) {
 		if (this.motion === "SWEEP") return this.renderSweepTrail(e, t);
-		let n = W(), r = this.geometry(e, t), i = r.swingTime ?? t;
+		let n = G(), r = this.geometry(e, t), i = r.swingTime ?? t;
 		if (i < 254 || i > 445 || r.ended) return n.pixels;
 		let a = this.polished ? r.effectiveTime : t >= 320 && t < 368 ? 320 : t, o = this.geometry(e, a), s = this.geometry(e, Math.max(o.trailStart ?? 248, a - 8)), c = Math.hypot(o.tip[0] - s.tip[0], o.tip[1] - s.tip[1]) / 8, l = L(2 + c * 3, 2, 12), u = [
 			0,
@@ -7871,7 +7871,7 @@ var Ye = {
 		return [Math.round(n.tip[0]), Math.round(n.tip[1])];
 	}
 	impact(t, n) {
-		let r = W(this.polished ? 384 : 256, 224), i = this.geometry(t, n), a = i.impactAge;
+		let r = G(this.polished ? 384 : 256, 224), i = this.geometry(t, n), a = i.impactAge;
 		if (a < 0 || a > (this.polished ? 220 : 160)) return r.pixels;
 		let o = this.geometry(t, i.impactAt), s = [Math.round(o.tip[0]), Math.round(o.tip[1])], c = new e(t.scene.sparkSeed ^ (this.polished ? (i.strikeIndex ?? 0) * 997 : 0)), l = [
 			255,
@@ -7890,13 +7890,13 @@ var Ye = {
 			255
 		], f = (e, t, n) => {
 			let i = Math.round(e[0]), a = Math.round(e[1]), o = Math.round(t[0]), s = Math.round(t[1]), c = Math.abs(o - i), l = -Math.abs(s - a), u = i < o ? 1 : -1, d = a < s ? 1 : -1, f = c + l;
-			for (; G(r, i, a, n), i !== o || a !== s;) {
+			for (; K(r, i, a, n), i !== o || a !== s;) {
 				let e = 2 * f;
 				e >= l && (f += l, i += u), e <= c && (f += c, a += d);
 			}
 		};
 		if (this.polished) {
-			let e = o.strikeMotion ?? "OVERHEAD", t = Ke(e), n = N(t.angle), i = n[0] / j, p = n[1] / j;
+			let e = o.strikeMotion ?? "OVERHEAD", t = Ge(e), n = N(t.angle), i = n[0] / j, p = n[1] / j;
 			if (a < 32) {
 				let t = a < 10 ? 9 : a < 20 ? 6 : 3, n = e === "THRUST" ? 1.8 : 1.2, o = e === "THRUST" ? .35 : .7, c = [s[0] - i * t * n, s[1] - p * t * n], u = [s[0] + i * t * n, s[1] + p * t * n], d = [s[0] - p * t * o, s[1] + i * t * o], f = [s[0] + p * t * o, s[1] - i * t * o];
 				this.triangle(r, c, d, u, l), this.triangle(r, c, u, f, l);
@@ -7932,8 +7932,8 @@ var Ye = {
 	}
 	renderEffects(e, t) {
 		this.sample(e, t);
-		let n = W();
-		return K(n, this.ribbon(e, t), 256, 0, 0), K(n, this.impact(e, t), this.polished ? 384 : 256, 0, 0), n.pixels;
+		let n = G();
+		return Qe(n, this.ribbon(e, t), 256, 0, 0), Qe(n, this.impact(e, t), this.polished ? 384 : 256, 0, 0), n.pixels;
 	}
 	enemyReaction(e, t, n) {
 		let r = new Uint8ClampedArray(e.length), [i, a] = N(t), o = i / j, s = a / j;
@@ -7947,10 +7947,10 @@ var Ye = {
 	}
 	background() {
 		if (this.backdrop) return this.backdrop;
-		let e = W(384, 256);
+		let e = G(384, 256);
 		for (let t = 0; t < 256; t++) for (let n = 0; n < 384; n++) {
 			let r = t > 207, i = r && (t % 16 == 0 || (n + Math.floor(t / 16) % 2 * 24) % 48 == 0);
-			G(e, n, t, r ? i ? [
+			K(e, n, t, r ? i ? [
 				37,
 				46,
 				47,
@@ -7984,11 +7984,11 @@ var Ye = {
 			enemyOffset: [152, 32],
 			enemyPose: "IDLE"
 		};
-		if (r && !Object.hasOwn(Ye, r)) throw RangeError("Unsupported sword pose");
-		let i = r ? this.poseTime(r) : t, a = this.geometry(e, i), o = W(384, 256);
+		if (r && !Object.hasOwn(Je, r)) throw RangeError("Unsupported sword pose");
+		let i = r ? this.poseTime(r) : t, a = this.geometry(e, i), o = G(384, 256);
 		o.pixels.set(this.background());
 		let s = this.geometry(e, a.impactAt), c = [Math.round(s.tip[0]), Math.round(s.tip[1])], l = r ? -1 : a.impactAge, u = this.polished ? l >= (a.stopDuration ?? 48) && l < (a.stopDuration ?? 48) + 120 ? "HURT" : l >= (a.stopDuration ?? 48) + 120 && l < (a.stopDuration ?? 48) + 240 ? "RECOVER" : "IDLE" : l >= 16 && l < 120 ? "HURT" : l >= 120 && l < 240 ? "RECOVER" : "IDLE", d = this.baseline.renderEnemy(e.scene, this.motion === "SWEEP" ? "IDLE" : u), f = this.polished ? l - (a.stopDuration ?? 48) : l, p = f < 0 ? 0 : f < 48 ? F(0, 4, f / 48) : f < 160 ? F(4, 0, (f - 48) / 112) : 0, m = this.motion === "SWEEP" ? Math.min(1, 96 / this.catalog.enemies[e.scene.enemy].poses.IDLE.width) : 1, h = (s.reaction ?? [4, 0]).map((e) => e * m), g = c[0] - this.frontAt(e, "IDLE", c[1]) + Math.round(p * h[0] / 4), _ = 32 + Math.round(p * h[1] / 4);
-		for (let [e, t] of [[(a.rearFoot[0] + a.frontFoot[0]) / 2, 43], [128 + g, 36]]) for (let n = 234; n <= 244; n++) for (let r = Math.floor(e - t); r <= e + t; r++) (r - e) ** 2 / t ** 2 + (n - 239) ** 2 / 25 < 1 && G(o, r, n, [
+		for (let [e, t] of [[(a.rearFoot[0] + a.frontFoot[0]) / 2, 43], [128 + g, 36]]) for (let n = 234; n <= 244; n++) for (let r = Math.floor(e - t); r <= e + t; r++) (r - e) ** 2 / t ** 2 + (n - 239) ** 2 / 25 < 1 && K(o, r, n, [
 			29,
 			39,
 			40,
@@ -7997,7 +7997,7 @@ var Ye = {
 		if (n && l >= 0 && l < 16) {
 			for (let e = 0; e < d.length; e += 4) if (d[e + 3]) for (let t = 0; t < 3; t++) d[e + t] = Math.round(d[e + t] * .7 + 76.5);
 		}
-		let v = this.polished ? Ke(s.strikeMotion ?? "OVERHEAD") : null, y = v ? this.enemyReaction(d, v.tilt * p / 4 * m, 1 + (v.squash - 1) * p / 4) : d, b;
+		let v = this.polished ? Ge(s.strikeMotion ?? "OVERHEAD") : null, y = v ? this.enemyReaction(d, v.tilt * p / 4 * m, 1 + (v.squash - 1) * p / 4) : d, b;
 		if (this.polished) {
 			b = {
 				left: 999,
@@ -8010,9 +8010,9 @@ var Ye = {
 				b.left = Math.min(b.left, t), b.right = Math.max(b.right, t), b.top = Math.min(b.top, n), b.bottom = Math.max(b.bottom, n);
 			}
 		}
-		K(o, y, 256, g, _), n && !r && K(o, this.ribbon(e, t), 256, 0, 32);
+		Qe(o, y, 256, g, _), n && !r && Qe(o, this.ribbon(e, t), 256, 0, 32);
 		let x = this.actorPixels(e, a);
-		return K(o, x, 256, 0, 32), n && !r && K(o, this.impact(e, t), this.polished ? 384 : 256, 0, 32), {
+		return Qe(o, x, 256, 0, 32), n && !r && Qe(o, this.impact(e, t), this.polished ? 384 : 256, 0, 32), {
 			pixels: o.pixels,
 			actor: new Uint8ClampedArray(x),
 			geometry: a,
@@ -12077,7 +12077,7 @@ var jt = [
 	definitions: Nt,
 	roles: Mt,
 	limits: Ft,
-	motions: [Ge, Se]
+	motions: [We, xe]
 })), Lt = () => ({
 	pixels: /* @__PURE__ */ new Uint8ClampedArray(393216),
 	width: 384,
@@ -12341,7 +12341,80 @@ var jt = [
 			cues: r ? t.cues.filter((e) => n >= e.start && n < e.end).map((e) => e.id) : []
 		};
 	}
-}, Ut = [
+}, Ut = {
+	DPS: {
+		rig: "ONE_HAND",
+		pose: "STRIKE",
+		crop: [
+			28,
+			0,
+			66,
+			62
+		],
+		pivot: [37, 58],
+		outline: [
+			[0, 0],
+			[66, 0],
+			[66, 39],
+			[57, 43],
+			[54, 48],
+			[32, 48],
+			[23, 42],
+			[0, 42]
+		]
+	},
+	TANK: {
+		rig: "TWO_HAND",
+		pose: "STRIKE",
+		crop: [
+			9,
+			-8,
+			66,
+			62
+		],
+		pivot: [37, 58],
+		outline: [
+			[0, 0],
+			[66, 0],
+			[66, 36],
+			[60, 40],
+			[55, 48],
+			[36, 48],
+			[29, 40],
+			[22, 37],
+			[0, 37]
+		]
+	}
+}, Wt = v(_({
+	version: "combat-heads-1",
+	sources: Ut,
+	facing: "RIGHT",
+	expression: "OPEN_EYES"
+}));
+function Gt(e, t) {
+	let n = Ut[t], r = e.actors[t]?.rigs[n.rig]?.[n.pose];
+	if (!r) throw Error(`Missing reviewed combat head for ${t}`);
+	let [i, a, o, s] = n.crop, c = [];
+	for (let e = 0; e < s; e++) for (let t = 0; t < o; t++) {
+		let o = !1;
+		for (let r = 0, i = n.outline.length - 1; r < n.outline.length; i = r++) {
+			let [a, s] = n.outline[r], [c, l] = n.outline[i];
+			s > e != l > e && t < (c - a) * (e - s) / (l - s) + a && (o = !o);
+		}
+		let s = i + t, l = a + e;
+		c.push(o && s >= 0 && l >= 0 && s < r.width && l < r.height ? r.pixels[l * r.width + s] : 0);
+	}
+	return {
+		width: o,
+		height: s,
+		pivot: [...n.pivot],
+		palette: "HEAD",
+		pixels: c,
+		clothPixels: []
+	};
+}
+// packages/cardinal-engine/dist/visual/CardinalCombatRigFactory.js
+var Kt = [
 	["PLAYER", "SWORD_1H"],
 	["DPS", "SWORD_1H"],
 	["PLAYER", "AXE_2H"],
@@ -12349,7 +12422,7 @@ var jt = [
 	["PLAYER", "SCYTHE"],
 	["TANK", "SCYTHE"]
 ];
-function Wt(e, t, n, r) {
+function qt(e, t, n, r) {
 	let i = e.actors[n];
 	if (!i || !i.weapons.includes(r)) throw RangeError("Unsupported combat loadout");
 	let a = structuredClone(t);
@@ -12357,30 +12430,22 @@ function Wt(e, t, n, r) {
 		actor: n,
 		weapon: r
 	}, n !== "PLAYER") {
-		a.palette = a.palette.map((e, t) => {
+		if (a.palette = a.palette.map((e, t) => {
 			if (!t) return [
 				0,
 				0,
 				0,
 				0
 			];
-			let n = e, r = Infinity;
+			let n = e[0] > e[1] * 2 && e[0] > e[2] * 1.6, r = e, a = Infinity;
 			for (let t of i.palette) {
-				if (!t[3]) continue;
+				if (!t[3] || n && !(t[2] > t[0] * 1.4 && t[2] > t[1] * 1.1)) continue;
 				let i = (e[0] - t[0]) ** 2 + (e[1] - t[1]) ** 2 + (e[2] - t[2]) ** 2;
-				i < r && (r = i, n = t);
+				i < a && (a = i, r = t);
 			}
-			return [...n];
-		});
-		let e = i.rigs.ONE_HAND?.IDLE ?? i.rigs.TWO_HAND.HURT, t = a.parts.HEAD, n = [], r = (t, n) => {
-			let r = i.palette[e.pixels[n * e.width + t] ?? 0];
-			return !!r[3] && (r[0] > r[1] * 2 && r[0] > r[2] * 1.6 || r[2] > r[0] * 1.4);
-		};
-		for (let i = 0; i < t.height; i++) for (let a = 0; a < t.width; a++) {
-			let t = a + 8, o = i < 48 && (i < 44 || t >= 30);
-			i >= 48 && t >= 30 && t <= 66 && (o = r(t, i)), n.push(o ? e.pixels[i * e.width + t] ?? 0 : 0);
-		}
-		t.pixels = n, a.headPalette = structuredClone(i.palette), delete a.secondary;
+			return [...r];
+		}), n !== "DPS" && n !== "TANK") throw RangeError("Missing reviewed combat head");
+		a.parts.HEAD = Gt(e, n), a.headPalette = structuredClone(i.palette), delete a.secondary;
 	}
 	if (r !== "SWORD_1H") {
 		let t = e.weapons.layers[r], n = [];
@@ -12408,32 +12473,32 @@ var Y = (e = 384, t = 256) => ({
 	height: t,
 	pixels: new Uint8ClampedArray(e * t * 4)
 });
-function Gt(e, t, n, r) {
+function Jt(e, t, n, r) {
 	t = Math.round(t), n = Math.round(n), t >= 0 && n >= 0 && t < e.width && n < e.height && r[3] && e.pixels.set(r, (n * e.width + t) * 4);
 }
 function X(e, t, n = 384, r = 0, i = 0) {
-	for (let a = 0; a < t.length / 4; a++) t[a * 4 + 3] && Gt(e, a % n + r, Math.floor(a / n) + i, t.subarray(a * 4, a * 4 + 4));
+	for (let a = 0; a < t.length / 4; a++) t[a * 4 + 3] && Jt(e, a % n + r, Math.floor(a / n) + i, t.subarray(a * 4, a * 4 + 4));
 }
 function Z(e, t, n, r, i = 0) {
 	let a = Math.round(t[0]), o = Math.round(t[1]), s = Math.round(n[0]), c = Math.round(n[1]), l = Math.abs(s - a), u = -Math.abs(c - o), d = a < s ? 1 : -1, f = o < c ? 1 : -1, p = l + u;
 	for (;;) {
-		for (let t = -i; t <= i; t++) for (let n = -i; n <= i; n++) Math.abs(n) + Math.abs(t) <= i && Gt(e, a + n, o + t, r);
+		for (let t = -i; t <= i; t++) for (let n = -i; n <= i; n++) Math.abs(n) + Math.abs(t) <= i && Jt(e, a + n, o + t, r);
 		if (a === s && o === c) break;
 		let t = p * 2;
 		t >= u && (p += u, a += d), t <= l && (p += l, o += f);
 	}
 }
-function Kt(e, t, n, r, i) {
+function Yt(e, t, n, r, i) {
 	let a = (e, t, n, r) => (t[0] - e[0]) * (r - e[1]) - (t[1] - e[1]) * (n - e[0]);
 	if (!(Math.abs(a(t, n, ...r)) < .05)) {
 		a(t, n, ...r) < 0 && ([n, r] = [r, n]);
-		for (let o = Math.max(0, Math.floor(Math.min(t[1], n[1], r[1]))); o <= Math.min(e.height - 1, Math.ceil(Math.max(t[1], n[1], r[1]))); o++) for (let s = Math.max(0, Math.floor(Math.min(t[0], n[0], r[0]))); s <= Math.min(e.width - 1, Math.ceil(Math.max(t[0], n[0], r[0]))); s++) a(t, n, s + .5, o + .5) >= 0 && a(n, r, s + .5, o + .5) >= 0 && a(r, t, s + .5, o + .5) >= 0 && Gt(e, s, o, i);
+		for (let o = Math.max(0, Math.floor(Math.min(t[1], n[1], r[1]))); o <= Math.min(e.height - 1, Math.ceil(Math.max(t[1], n[1], r[1]))); o++) for (let s = Math.max(0, Math.floor(Math.min(t[0], n[0], r[0]))); s <= Math.min(e.width - 1, Math.ceil(Math.max(t[0], n[0], r[0]))); s++) a(t, n, s + .5, o + .5) >= 0 && a(n, r, s + .5, o + .5) >= 0 && a(r, t, s + .5, o + .5) >= 0 && Jt(e, s, o, i);
 	}
 }
-function qt(e, t, n) {
-	for (let r = 1; r < t.length - 1; r++) Kt(e, t[0], t[r], t[r + 1], n);
+function Xt(e, t, n) {
+	for (let r = 1; r < t.length - 1; r++) Yt(e, t[0], t[r], t[r + 1], n);
 }
-function Jt(e, t) {
+function Zt(e, t) {
 	let n = Infinity, r = -1, i = Infinity, a = -1;
 	for (let o = 0; o < e.length / 4; o++) if (e[o * 4 + 3]) {
 		let e = o % t, s = Math.floor(o / t);
@@ -12446,11 +12511,11 @@ function Jt(e, t) {
 		bottom: a
 	};
 }
-function Yt(e = 384, t = 256, n = 207) {
+function Qt(e = 384, t = 256, n = 207) {
 	let r = Y(e, t);
 	for (let i = 0; i < t; i++) for (let t = 0; t < e; t++) {
 		let e = i > n, a = e && (i % 16 == 0 || (t + Math.floor(i / 16) % 2 * 24) % 48 == 0);
-		Gt(r, t, i, e ? a ? [
+		Jt(r, t, i, e ? a ? [
 			37,
 			46,
 			47,
@@ -12475,7 +12540,7 @@ function Yt(e = 384, t = 256, n = 207) {
 	return r;
 }
 // packages/cardinal-engine/dist/visual/CombatEffectParts.js
-var Xt = {
+var $t = {
 	FIRE_SWEEP: [
 		[
 			94,
@@ -12554,10 +12619,10 @@ var Xt = {
 			255
 		]
 	]
-}, Zt = "combat-effects-1", Qt = (e) => [e[0], e[1] + 32];
-function $t(e, t, n, r, i = 5) {
+}, en = "combat-effects-1", tn = (e) => [e[0], e[1] + 32];
+function nn(e, t, n, r, i = 5) {
 	let [a, o] = t;
-	qt(e, [
+	Xt(e, [
 		[a - i, o + 2],
 		[a - i - 1, o - n * .35],
 		[a - 2, o - n * .58],
@@ -12565,7 +12630,7 @@ function $t(e, t, n, r, i = 5) {
 		[a + 4, o - n * .48],
 		[a + i, o - 2],
 		[a + 2, o + 2]
-	], r[1]), qt(e, [
+	], r[1]), Xt(e, [
 		[a - 2, o + 1],
 		[a - 3, o - n * .28],
 		[a, o - n * .65],
@@ -12573,11 +12638,11 @@ function $t(e, t, n, r, i = 5) {
 		[a + 3, o]
 	], r[2]), Z(e, [a, o], [a, o - 3], r[3]);
 }
-function en(e, t, n, r) {
+function rn(e, t, n, r) {
 	for (let i = 0; i < t.length - 1; i++) r && Z(e, t[i], t[i + 1], n[1], 2), Z(e, t[i], t[i + 1], n[r ? 2 : 1], +!!r), r && Z(e, t[i], t[i + 1], n[3]);
 }
-function tn(t) {
-	let n = Y(), r = Y(), i = Xt[t.skill], a = t.geometry, o = Qt(a.hand), s = Qt(a.tip), c = t.contact, l = s[0] - o[0], u = s[1] - o[1], d = Math.hypot(l, u) || 1, f = t.time - t.impactAt, p = new e(t.seed), m = t.secondary;
+function an(t) {
+	let n = Y(), r = Y(), i = $t[t.skill], a = t.geometry, o = tn(a.hand), s = tn(a.tip), c = t.contact, l = s[0] - o[0], u = s[1] - o[1], d = Math.hypot(l, u) || 1, f = t.time - t.impactAt, p = new e(t.seed), m = t.secondary;
 	if (t.time >= t.end) return {
 		back: n.pixels,
 		front: r.pixels
@@ -12586,11 +12651,11 @@ function tn(t) {
 		let e = Math.min(1, (t.time - 60) / Math.max(1, t.release - 60));
 		if (t.skill === "FIRE_SWEEP") for (let r = 0; r < 3; r++) {
 			let a = .32 + r * .25, s = [o[0] + l * a, o[1] + u * a], c = .8 + (Math.floor(t.time / 48) + r) % 3 * .1;
-			$t(n, s, (r === 2 ? 13 : r === 1 ? 8 : 5) * c * e * Math.min(1, d / 45), i, r === 2 ? 5 : 3);
+			nn(n, s, (r === 2 ? 13 : r === 1 ? 8 : 5) * c * e * Math.min(1, d / 45), i, r === 2 ? 5 : 3);
 		}
 		else if (t.skill === "THUNDER_THRUST") {
 			let e = .22;
-			en(n, [
+			rn(n, [
 				[o[0] + l * e, o[1] + u * e],
 				[o[0] + l * .45, o[1] + u * .45 - 3],
 				[o[0] + l * .65, o[1] + u * .65 + 2],
@@ -12607,7 +12672,7 @@ function tn(t) {
 	if (t.time >= t.release && t.time < t.impactAt + t.stop + 95) {
 		if (t.skill === "FIRE_SWEEP") X(n, t.study.renderSweepTrail(t.motion, t.native, [[...i[1]], [...i[3]]], m ? .8 : 1.65), 256, 0, 32);
 		else if (t.skill === "THUNDER_THRUST") {
-			let e = Qt(t.study.sample(t.motion, Math.max(248, a.effectiveTime - 28)).tip);
+			let e = tn(t.study.sample(t.motion, Math.max(248, a.effectiveTime - 28)).tip);
 			if (Z(n, e, s, i[1], m ? 0 : 2), Z(n, e, s, i[3]), !m) for (let e = 0; e < 2; e++) Z(n, [a.rearFoot[0] - 12 - e * 9, 237 - e * 4], [a.rearFoot[0] - 3 - e * 9, 237 - e * 4], i[1]);
 		} else if (t.native >= 254 && t.native <= 445) {
 			let e = t.native > 405 ? (445 - t.native) / 40 : 1, r = Array.from({ length: 9 }, (e, n) => t.study.sample(t.motion, Math.max(248, a.effectiveTime - 32 + n * 4)));
@@ -12620,14 +12685,14 @@ function tn(t) {
 					let i = n.tip[0] - n.hand[0], a = n.tip[1] - n.hand[1], s = Math.hypot(i, a) || 1, c = (m ? 10 : 18 + t.tier) * o * r * e;
 					return [n.tip[0] - i / s * c, n.tip[1] - a / s * c + 32];
 				};
-				Kt(n, Qt(i.tip), Qt(c.tip), l(c, (a + 1) / 8), s), Kt(n, Qt(i.tip), l(c, (a + 1) / 8), l(i, a / 8), s);
+				Yt(n, tn(i.tip), tn(c.tip), l(c, (a + 1) / 8), s), Yt(n, tn(i.tip), l(c, (a + 1) / 8), l(i, a / 8), s);
 			}
 		}
 	}
 	if (f >= 0 && f < 150) {
 		if (f < 18) {
 			let e = f < 8 ? 7 : 4;
-			qt(r, [
+			Xt(r, [
 				[c[0] - e, c[1]],
 				[c[0], c[1] - 3],
 				[c[0] + e + 3, c[1]],
@@ -12635,7 +12700,7 @@ function tn(t) {
 			], i[3]);
 		}
 		let e = f / 150;
-		if (t.skill === "FIRE_SWEEP") $t(r, [c[0] + e * 15, c[1] - e * 4], Math.max(2, (1 - e) * (m ? 12 : 21)), i, m ? 4 : 7), m || $t(r, [c[0] - 4 + e * 6, c[1] + 5 - e * 9], Math.max(2, (1 - e) * 10), i, 3);
+		if (t.skill === "FIRE_SWEEP") nn(r, [c[0] + e * 15, c[1] - e * 4], Math.max(2, (1 - e) * (m ? 12 : 21)), i, m ? 4 : 7), m || nn(r, [c[0] - 4 + e * 6, c[1] + 5 - e * 9], Math.max(2, (1 - e) * 10), i, 3);
 		else if (t.skill === "THUNDER_THRUST" && f < 90) {
 			let e = Math.floor(f / 30) % 2 ? 2 : -2, n = m ? 30 : 43 + t.tier * 3, a = [
 				c,
@@ -12644,11 +12709,11 @@ function tn(t) {
 				[c[0] + 29, c[1] - 3],
 				[c[0] + n, c[1] + 1]
 			];
-			en(r, a, i, !0), m || (en(r, [
+			rn(r, a, i, !0), m || (rn(r, [
 				a[2],
 				[c[0] + 23, c[1] - 12],
 				[c[0] + 32, c[1] - 18]
-			], i, !1), en(r, [a[3], [c[0] + 34, c[1] + 12]], i, !1));
+			], i, !1), rn(r, [a[3], [c[0] + 34, c[1] + 12]], i, !1));
 		} else if (t.skill === "HEAVY_CLEAVE") {
 			let t = (1 - e) * 16;
 			for (let e of [
@@ -12657,7 +12722,7 @@ function tn(t) {
 				106
 			]) {
 				let [n, a] = N(e), o = [c[0] + n / j * t * 1.7, c[1] + a / j * t];
-				Kt(r, [c[0] - 3, c[1]], [c[0] + 3, c[1]], o, i[f < 20 ? 3 : 2]);
+				Yt(r, [c[0] - 3, c[1]], [c[0] + 3, c[1]], o, i[f < 20 ? 3 : 2]);
 			}
 			if (!m && f > 20 && f < 130) {
 				let e = 8 + f / 6;
@@ -12750,24 +12815,25 @@ var Q = {
 			[1580, 760]
 		]
 	}
-}, nn = "combat-presentation-1.0.0", rn = v(_({
-	version: nn,
+}, on = "combat-presentation-1.0.1", sn = v(_({
+	version: on,
 	policies: Q,
-	colors: Xt,
-	effects: Zt,
+	colors: $t,
+	effects: en,
 	accents: ne,
-	loadouts: Ut,
+	loadouts: Kt,
 	budget: "focus-and-face-mask-1",
 	rig: "catalog-head-and-two-grip-1",
+	heads: Wt,
 	encounterLayout: {
 		width: 384,
 		height: 448,
 		pitch: 142,
 		offset: -108
 	}
-})), an = class {
-	static version = nn;
-	libraryDigest = rn;
+})), cn = class {
+	static version = on;
+	libraryDigest = sn;
 	studio;
 	reference;
 	catalog;
@@ -12783,7 +12849,7 @@ var Q = {
 		let r = `${e}/${t}/${n}`, i = this.studies.get(r);
 		if (!i) {
 			let a = n === "FIRE_SWEEP" ? "SWEEP" : n === "THUNDER_THRUST" ? "THRUST" : "OVERHEAD";
-			i = new nt(this.catalog, Wt(this.catalog, this.rig, e, t), a, a === "SWEEP" ? "HORIZONTAL" : "POLISHED", !0, Q[n].accent), this.studies.set(r, i);
+			i = new nt(this.catalog, qt(this.catalog, this.rig, e, t), a, a === "SWEEP" ? "HORIZONTAL" : "POLISHED", !0, Q[n].accent), this.studies.set(r, i);
 		}
 		return i;
 	}
@@ -12806,8 +12872,8 @@ var Q = {
 			[i.impactAt + 35, i.impactAt + (t === "FIRE_SWEEP" ? 300 : 190)]
 		];
 		return {
-			version: nn,
-			libraryDigest: rn,
+			version: on,
+			libraryDigest: sn,
 			scene: r,
 			skill: t,
 			tier: n,
@@ -12850,7 +12916,7 @@ var Q = {
 			secondaryLimit: 2,
 			residueLimit: 5,
 			crowdPolicy: "Protect all actor faces and the focused target. Keep full effects on the focused cast; reduce other coating, branches and debris. Apply one camera impulse for the whole scene.",
-			rigContract: "Fixed part dimensions and palettes. The character head is sourced from its own catalog. Two-handed weapons require a second visible shaft grip and a reachable offhand IK chain. Validate contact, ground, silhouette bounds and source digests for every loadout."
+			rigContract: "Fixed part dimensions and palettes. DPS and TANK heads use reviewed right-facing STRIKE artwork with open eyes; never fall back to IDLE or HURT expressions. The character head is sourced from its own catalog. Two-handed weapons require a second visible shaft grip and a reachable offhand IK chain. Validate contact, ground, silhouette bounds and source digests for every loadout."
 		};
 	}
 	renderFrame(e, t, n = {}) {
@@ -12871,11 +12937,11 @@ var Q = {
 			let n = t - 128, r = e - 208, i = Math.round(n * y / j + r * b / j + 128), a = Math.round((-n * b / j + r * y / j) / x + 208);
 			if (i < 0 || a < 0 || i >= 256 || a >= 224) continue;
 			let o = (a * 256 + i) * 4;
-			u[o + 3] && Gt(S, t, e, u.subarray(o, o + 4));
+			u[o + 3] && Jt(S, t, e, u.subarray(o, o + 4));
 		}
-		let C = Jt(S.pixels, 256), w = c[0] - g, T = Math.min(w + Math.round(l.push * v * _), 378 - C.right), E = Y(), D = Y(), O = Y(), k = Y(), A = Yt();
+		let C = Zt(S.pixels, 256), w = c[0] - g, T = Math.min(w + Math.round(l.push * v * _), 378 - C.right), E = Y(), D = Y(), O = Y(), k = Y(), A = Qt();
 		X(E, S.pixels, 256, T, 32), X(D, o, 256, 0, 32);
-		let M = n.effects ?? !0, P = M ? tn({
+		let M = n.effects ?? !0, P = M ? an({
 			skill: e.skill,
 			tier: e.tier,
 			seed: e.scene.sparkSeed,
@@ -12896,9 +12962,9 @@ var Q = {
 		};
 		for (let e = 0; e < D.pixels.length; e += 4) D.pixels[e + 3] && (P.back.fill(0, e, e + 4), P.front.fill(0, e, e + 4));
 		if (M && d >= 0 && d < 12) {
-			for (let t = 0; t < E.pixels.length; t += 4) if (E.pixels[t + 3]) for (let n = 0; n < 3; n++) E.pixels[t + n] = Math.round(E.pixels[t + n] * .82 + Xt[e.skill][3][n] * .18);
+			for (let t = 0; t < E.pixels.length; t += 4) if (E.pixels[t + 3]) for (let n = 0; n < 3; n++) E.pixels[t + n] = Math.round(E.pixels[t + n] * .82 + $t[e.skill][3][n] * .18);
 		}
-		for (let [e, t] of [[(a.rearFoot[0] + a.frontFoot[0]) / 2, 36], [T + 128, Math.min(44, m.width * .35)]]) for (let n = 235; n <= 242; n++) for (let r = Math.floor(e - t); r <= e + t; r++) (r - e) ** 2 / t ** 2 + (n - 239) ** 2 / 12 < 1 && Gt(k, r, n, [
+		for (let [e, t] of [[(a.rearFoot[0] + a.frontFoot[0]) / 2, 36], [T + 128, Math.min(44, m.width * .35)]]) for (let n = 235; n <= 242; n++) for (let r = Math.floor(e - t); r <= e + t; r++) (r - e) ** 2 / t ** 2 + (n - 239) ** 2 / 12 < 1 && Jt(k, r, n, [
 			26,
 			36,
 			38,
@@ -12948,7 +13014,7 @@ var Q = {
 		}
 		return {
 			version: "combat-encounter-1",
-			libraryDigest: rn,
+			libraryDigest: sn,
 			focus: t,
 			casts: structuredClone(e),
 			duration: Math.max(...e.map((e) => e.start + e.recipe.duration)) + 200
@@ -12956,7 +13022,7 @@ var Q = {
 	}
 	renderEncounter(e, t, n = {}) {
 		if (!Number.isSafeInteger(t) || t < 0 || _(e) !== _(this.encounter(e.casts, e.focus))) throw Error("Encounter recipe does not match");
-		let r = Yt(384, 448, 56), i = [], a = /* @__PURE__ */ new Uint8Array(172032), o = /* @__PURE__ */ new Uint8Array(172032), s = e.casts.find((t) => t.id === e.focus).lane, c = [0, 0];
+		let r = Qt(384, 448, 56), i = [], a = /* @__PURE__ */ new Uint8Array(172032), o = /* @__PURE__ */ new Uint8Array(172032), s = e.casts.find((t) => t.id === e.focus).lane, c = [0, 0];
 		for (let r = 0; r < 3; r++) {
 			let l = e.casts.filter((e) => e.lane === r).sort((e, t) => e.start - t.start), u = l.filter((e) => e.start <= t).at(-1) ?? l[0];
 			if (!u) continue;
@@ -13023,15 +13089,15 @@ var Q = {
 			layers: i
 		};
 	}
-}, on = {
+}, ln = {
 	FIRE_SWEEP: "炎の横薙ぎ",
 	THUNDER_THRUST: "雷の突き",
 	HEAVY_CLEAVE: "重い叩き斬り"
-}, sn = {
+}, un = {
 	SWORD_1H: "片手剣",
 	AXE_2H: "両手斧",
 	SCYTHE: "鎌"
-}, cn = {
+}, dn = {
 	TELL: "予兆",
 	CHARGE: "溜め",
 	RELEASE: "発動",
@@ -13039,15 +13105,15 @@ var Q = {
 	AFTERMATH: "余韻",
 	SETTLE: "姿勢を戻す",
 	DONE: "待機"
-}, ln = document.querySelector("#combat-lab");
-ln.innerHTML = `<header><span>NECROMANCE BRAVE / COMBAT PRESENTATION</span><h1>技の輪郭と当たる感触</h1><p>前版の構えを土台に、技の個性、武器の接点、複数人での見やすさを確認する。</p>${location.protocol.startsWith("http") ? "<a class=\"lab-link\" href=\"skill-lab.html\">復帰した前版へ</a>" : ""}</header>
+}, fn = document.querySelector("#combat-lab");
+fn.innerHTML = `<header><span>NECROMANCE BRAVE / COMBAT PRESENTATION</span><h1>技の輪郭と当たる感触</h1><p>前版の構えを土台に、技の個性、武器の接点、複数人での見やすさを確認する。</p>${location.protocol.startsWith("http") ? "<a class=\"lab-link\" href=\"skill-lab.html\">復帰した前版へ</a>" : ""}</header>
 <section class="workbench"><div class="stage"><canvas id="actor" width="384" height="256" aria-label="調整したスキル"></canvas><div class="stage-meta"><span id="phase"></span><span id="timing"></span></div></div><div class="controls">
-<label>キャラクターと武器<select id="loadout">${Ut.map(([e, t], n) => `<option value="${n}">${e} / ${sn[t]}</option>`).join("")}</select></label><label>技<select id="signature"></select></label><div class="control-pair"><label>敵<select id="enemy"><option value="SLIME">スライム</option><option value="WOLF" selected>灰色の狼</option><option value="GOLEM">石鉄のゴーレム</option></select></label><label>強さ<select id="tier"><option value="1">控えめ</option><option value="2" selected>標準</option><option value="3">強め</option></select></label></div>
+<label>キャラクターと武器<select id="loadout">${Kt.map(([e, t], n) => `<option value="${n}">${e} / ${un[t]}</option>`).join("")}</select></label><label>技<select id="signature"></select></label><div class="control-pair"><label>敵<select id="enemy"><option value="SLIME">スライム</option><option value="WOLF" selected>灰色の狼</option><option value="GOLEM">石鉄のゴーレム</option></select></label><label>強さ<select id="tier"><option value="1">控えめ</option><option value="2" selected>標準</option><option value="3">強め</option></select></label></div>
 <div class="control-pair"><label>生成シード<input id="seed" type="number" min="0" max="4294967295" value="7"></label><label>再生速度<select id="speed"><option value="0.5">0.5倍</option><option value="1" selected>1倍</option><option value="2">2倍</option></select></label></div><label class="time-label" for="time">技の時間 <span id="time-label"></span></label><input id="time" type="range" min="0" max="1500" step="1" value="0"><p id="cue-times" class="hit-points"></p><div class="control-pair"><label class="check"><input id="effects" type="checkbox" checked>エフェクト</label><label class="check"><input id="shake" type="checkbox" checked>控えめな画面揺れ</label></div><div class="buttons"><button id="attack">1回発動</button><button id="play">連続再生</button><button id="reset" class="secondary">最初へ</button></div><div class="buttons file-buttons"><button id="export" class="secondary">レシピを保存</button><button id="import" class="secondary">読込</button><input id="recipe-file" type="file" accept="application/json" hidden></div><output id="status" aria-live="polite"></output></div></section>
 <section><h2>小さい表示</h2><p>同じ画素を幅192pxで表示。炎・雷・重撃の形と、握りや敵との接点を確認できます。</p><canvas id="compact" width="384" height="256" aria-label="小さいスキル表示"></canvas></section>
 <section><h2>3人で連続発動</h2><p>選択した対象の技を主役にし、他の技の付着・枝・破片を抑えます。キャラクターの輪郭を守り、画面揺れは場全体で一つにまとめます。</p><div class="party-workbench"><canvas id="encounter" width="384" height="448" aria-label="3人の戦闘演出"></canvas><div class="controls"><label>発動パターン<select id="party-mode"><option value="CHAIN">連続発動</option><option value="TOGETHER">同時命中</option><option value="IMPORTED" disabled hidden>読込した配置</option></select></label><label>注目する対象<select id="focus"><option value="F0">PLAYERの相手</option><option value="D0">DPSの相手</option><option value="T0">TANKの相手</option></select></label><label class="time-label" for="party-time">戦闘の時間 <span id="party-label"></span></label><input id="party-time" type="range" min="0" max="4000" value="0" step="1"><div class="buttons"><button id="party-play">戦闘を再生</button><button id="party-export" class="secondary">戦闘レシピを保存</button></div><output id="party-status"></output></div></div></section>
 <section><details><summary>再現性と生成指示</summary><code id="digest"></code><pre id="recipe"></pre><pre id="brief"></pre><pre id="party-recipe"></pre></details></section>`;
-var $ = (e) => ln.querySelector(`#${e}`);
+var $ = (e) => fn.querySelector(`#${e}`);
 try {
 	let e = async (e, t) => {
 		let n = document.querySelector(`#${e}`);
@@ -13055,9 +13121,9 @@ try {
 		let r = await fetch(`/${t}`);
 		if (!r.ok) throw Error("素材を読み込めません");
 		return r.json();
-	}, t = new an(await e("pixel-catalog", "pixel-studio/catalog.json"), await e("polish-catalog", "pixel-studio/sword/polish-rig.json")), n = $("loadout"), r = $("signature"), i = $("enemy"), a = $("tier"), o = $("seed"), s = $("speed"), c = $("time"), l = $("effects"), u = $("shake"), d = $("play"), f = $("party-play");
+	}, t = new cn(await e("pixel-catalog", "pixel-studio/catalog.json"), await e("polish-catalog", "pixel-studio/sword/polish-rig.json")), n = $("loadout"), r = $("signature"), i = $("enemy"), a = $("tier"), o = $("seed"), s = $("speed"), c = $("time"), l = $("effects"), u = $("shake"), d = $("play"), f = $("party-play");
 	matchMedia("(prefers-reduced-motion: reduce)").matches && (u.checked = !1);
-	let p, m, h = 0, g = 0, _, v, y = !1, b = 0, x = 0, S = 0, C = 0, w = 0, T = () => Ut[Number(n.value)], E = (e = T()[0], t = T()[1], n = i.value) => ({
+	let p, m, h = 0, g = 0, _, v, y = !1, b = 0, x = 0, S = 0, C = 0, w = 0, T = () => Kt[Number(n.value)], E = (e = T()[0], t = T()[1], n = i.value) => ({
 		seed: Number(o.value),
 		actor: e,
 		weapon: t,
@@ -13081,7 +13147,7 @@ try {
 	}
 	function j() {
 		let e = r.value;
-		r.innerHTML = t.skills(T()[0], T()[1]).map((e) => `<option value="${e}">${on[e]}</option>`).join(""), Array.from(r.options).some((t) => t.value === e) && (r.value = e);
+		r.innerHTML = t.skills(T()[0], T()[1]).map((e) => `<option value="${e}">${ln[e]}</option>`).join(""), Array.from(r.options).some((t) => t.value === e) && (r.value = e);
 	}
 	function M() {
 		let e = ++w;
@@ -13090,7 +13156,7 @@ try {
 				effects: l.checked,
 				shake: u.checked
 			});
-			p = n, c.max = String(n.duration + 240), c.value = String(h), $("time-label").textContent = `${h} ms`, D("actor", i.pixels), D("compact", i.pixels), $("phase").textContent = cn[i.stage], $("timing").textContent = on[n.skill], $("cue-times").textContent = `命中 ${n.impactAt} ms / 停止 ${n.stop} ms`, $("recipe").textContent = JSON.stringify(O(), null, 2), $("brief").textContent = JSON.stringify(t.generationBrief(n.skill), null, 2), crypto.subtle.digest("SHA-256", new Uint8Array(i.pixels)).then((t) => {
+			p = n, c.max = String(n.duration + 240), c.value = String(h), $("time-label").textContent = `${h} ms`, D("actor", i.pixels), D("compact", i.pixels), $("phase").textContent = dn[i.stage], $("timing").textContent = ln[n.skill], $("cue-times").textContent = `命中 ${n.impactAt} ms / 停止 ${n.stop} ms`, $("recipe").textContent = JSON.stringify(O(), null, 2), $("brief").textContent = JSON.stringify(t.generationBrief(n.skill), null, 2), crypto.subtle.digest("SHA-256", new Uint8Array(i.pixels)).then((t) => {
 				e === w && ($("digest").textContent = [...new Uint8Array(t)].map((e) => e.toString(16).padStart(2, "0")).join(""));
 			}), $("status").textContent = "同じ素材・レシピ・時刻で再現できます";
 			for (let e of [
@@ -13240,7 +13306,7 @@ try {
 				2
 			].includes(c.speed)) throw Error("未対応の表示レシピです");
 			t.renderFrame(c.recipe, c.time);
-			let d = c.recipe.scene, f = Ut.findIndex(([e, t]) => e === d.actor && t === d.weapon);
+			let d = c.recipe.scene, f = Kt.findIndex(([e, t]) => e === d.actor && t === d.weapon);
 			if (f < 0 || d.subjectId !== `${d.actor}/pixel-studio` || d.itemId !== `studio/${d.weapon}` || d.enemyId !== `studio/${d.enemy}`) throw Error("確認画面のレシピを選んでください");
 			n.value = String(f), j(), r.value = c.recipe.skill, i.value = d.enemy, a.value = String(c.recipe.tier), o.value = String(d.seed), s.value = String(c.speed), l.checked = c.effects, u.checked = c.shake, h = c.time, M();
 		} catch (e) {

@@ -24,6 +24,14 @@
 
 DPS/TANKは各カタログから頭部とパレットを取得する、共通の人型リグの外見バリエーション。全身の骨格・部品形状は共通で、元の全身衣装を丸ごと分解した専用リグではない。斧・鎌はカタログの武器画素を使う。両手の間隔は柄の10px、腕の届かない構えでは肩を小さく追従させる。別の骨格や衣装形状を追加する場合は、部品と握り位置の契約を満たす調整が必要。
 
+## 頭部・表情の修正
+
+DPSの頭部をONE_HAND/STRIKE、TANKをTWO_HAND/STRIKEの確認済みの攻撃用画素へ変更した。待機顔や被弾時の閉じた目を攻撃用に流用しない。切り出す範囲と首のピボットをロールごとに明示し、肩・腕・胸の画素を頭部へ含めない。青いマフラーは胴体側のSCARF部品で描く。攻撃中も同じ顔を使い、身体からの追従は既存の角度曲線で行う。PLAYERの頭部とモーションは変更しない。
+
+CombatHeadParts.tsの素材選択・輪郭をlibraryDigestへ含める。古い頭部版のcombatレシピは読込時に拒否する。以前のsignatureレシピは従来どおり再生できる。heads/before-after.pngは左が修正前、右が修正後、上がDPS、下がTANK。heads/motion-review.pngは待機・命中・戻り。heads/REVIEW.jsonに出典、切り出し、ピボット、画素SHAを記録する。
+
+`node scripts/review-combat-heads.mjs`で比較を再作成できる。テストは視認した頭部のSHAを固定し、IDLE/HURTを空にしても攻撃用頭部が変わらないこと、STRIKEがなければ別の表情へフォールバックしないこと、エフェクトで顔が隠れないことを確認する。
+
 ## 技の時間
 
 | 技 | 全長 | 命中 | 停止 | 意図 |
@@ -36,7 +44,7 @@ DPS/TANKは各カタログから頭部とパレットを取得する、共通の
 
 ## 再現性と確認画面
 
-- 演出レシピ: `combat-presentation-1.0.0`。実際のscene、rigのdigest、技、強さ、アクセント、時間曲線、部品の寿命とseedを保存する。
+- 演出レシピ: `combat-presentation-1.0.1`。実際のscene、rigのdigest、技、強さ、アクセント、時間曲線、部品の寿命とseedを保存する。
 - 表示: `combat-view-1`。演出レシピ、時刻、エフェクト、揺れ、速度を保存する。
 - 複数人: `combat-encounter-1`。キャストID、レーン、開始時刻、各技、注目対象を保存する。同じレーンの未完了の技に次の技を重ねる入力は拒否する。
 - 戦闘表示: `combat-encounter-view-1`。配置に加えて時刻、速度、発動パターンと表示設定を保存する。注目対象を変えても配置と時刻を保つ。
@@ -53,7 +61,7 @@ DPS/TANKは各カタログから頭部とパレットを取得する、共通の
 ## 検証
 
 - `npm run compile -w @necromance/cardinal-engine`
-- `npm test -w @necromance/cardinal-engine`: 97件。前版画素互換、全対応装備の接点、両手の接続、停止、敵境界、顔の保護、シーク、入力改変の拒否を含む。
+- `npm test -w @necromance/cardinal-engine`: 100件。前版画素互換、全対応装備の接点、両手の接続、停止、敵境界、顔の保護、シーク、入力改変の拒否を含む。
 - `npm test -w @necromance/ui-client -- tests/pixel-lab.spec.ts tests/skill-lab.spec.ts tests/combat-lab.spec.ts`: 21件。保存復元、速度と配置、モバイル幅、単体HTML、オフライン、軽減設定を含む。
 - `npm run audit:combat-presentation`: 単体2,340条件と複数人54条件で、Node/Chromeの画素一致、敵の境界、外周、粒子画素の上限を確認する。機械的な上限は画面の12%で、美的品質を点数化するものではない。
 - `npm run export:combat-presentation`
