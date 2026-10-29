@@ -92,7 +92,7 @@ test('elemental parts replay their own timing, strength and asset versions',asyn
 });
 
 test('authored sword motions restore exact curves and reject a mismatched motion recipe',async({page})=>{
-  await page.goto('/pixel-lab.html');await ready(page);
+  await page.goto('/pixel-lab.html');await ready(page);await page.selectOption('#motion','THRUST');await page.locator('#motion-polish').uncheck();
   const scrub=async(time:number)=>page.locator('#time').evaluate((e,t)=>{const input=e as HTMLInputElement;input.value=String(t);input.dispatchEvent(new Event('input',{bubbles:true}));},time);
   const views=[];
   for(const motion of ['THRUST','CROSSCUT','OVERHEAD']){
@@ -109,4 +109,20 @@ test('authored sword motions restore exact curves and reject a mismatched motion
   await page.selectOption('#character','DPS');await expect(page.locator('#motion')).toBeDisabled();await expect(page.locator('#sword-study')).toBeDisabled();
   await page.selectOption('#character','PLAYER');await page.selectOption('#motion','OVERHEAD');await page.selectOption('#skill','NORMAL');const final=JSON.parse((await page.locator('#recipe').textContent())!);await scrub(final.vfx.impactAt);
   await page.setViewportSize({width:1280,height:1000});await page.locator('.workbench').screenshot({path:fileURLToPath(new URL('../../../docs/verification/sword-motions-lab.png',import.meta.url))});
+});
+
+test('polished triple attack has three holds, portable replay and an intact classic comparison',async({page})=>{
+  await page.goto('/pixel-lab.html');await ready(page);await page.selectOption('#motion','TRIPLE');await expect(page.locator('#motion-polish')).toBeChecked();
+  const scrub=async(time:number)=>page.locator('#time').evaluate((e,t)=>{const input=e as HTMLInputElement;input.value=String(t);input.dispatchEvent(new Event('input',{bubbles:true}));},time);
+  const native=()=>page.locator('#native').evaluate(node=>(node as HTMLCanvasElement).toDataURL());
+  for(const family of ['NORMAL','FIRE','LIGHTNING','POWER']){
+    await page.selectOption('#skill',family);const view=JSON.parse((await page.locator('#recipe').textContent())!);expect(view.version).toBe('pixel-studio-view-5');expect(view.vfx.hits).toHaveLength(3);expect(view.vfx.sword.motion.version).toBe('sword-motion-2.0.0');
+    for(const hit of view.vfx.hits){await scrub(hit.at-1);await expect(page.locator('#phase')).not.toHaveText('命中');await scrub(hit.at);await expect(page.locator('#phase')).toHaveText('命中');const first=await native();await scrub(hit.at+hit.stop-1);expect(await native()).toBe(first);}
+  }
+  const view=JSON.parse((await page.locator('#recipe').textContent())!),digest=await page.locator('#digest').textContent();await page.selectOption('#motion','THRUST');await page.locator('#motion-polish').uncheck();
+  await page.locator('#recipe-file').setInputFiles({name:'polished.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(view))});await expect(page.locator('#motion')).toHaveValue('TRIPLE');await expect(page.locator('#motion-polish')).toBeChecked();await expect(page.locator('#digest')).toHaveText(digest!);
+  await page.locator('#recipe-file').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...view,vfx:{...view.vfx,hits:[]}}))});await expect(page.locator('#status')).toContainText('does not match');await expect(page.locator('#digest')).toHaveText(digest!);
+  await page.selectOption('#motion','OVERHEAD');await page.selectOption('#skill','NORMAL');await expect(page.locator('#comparison')).toBeVisible();const r=JSON.parse((await page.locator('#recipe').textContent())!).vfx;await scrub(r.impactAt+100);await page.locator('#motion-polish').uncheck();expect(JSON.parse((await page.locator('#recipe').textContent())!).version).toBe('pixel-studio-view-4');await page.locator('#motion-polish').check();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.selectOption('#motion','TRIPLE');await page.selectOption('#skill','NORMAL');await scrub(1060);
+  await page.setViewportSize({width:1280,height:1000});await page.locator('.workbench').screenshot({path:fileURLToPath(new URL('../../../docs/verification/sword-polish-v2-lab.png',import.meta.url))});
 });

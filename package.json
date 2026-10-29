@@ -73,7 +73,11 @@
     "package:skill-vfx": "node scripts/package-pixel-pilot.mjs",
     "audit:sword-motions": "node scripts/audit-sword-motions.mjs",
     "export:sword-motions": "node scripts/export-sword-motions.mjs",
-    "package:sword-motions": "node scripts/package-pixel-pilot.mjs"
+    "package:sword-motions": "node scripts/package-pixel-pilot.mjs",
+    "bake:sword-secondary": "node scripts/bake-sword-secondary.mjs",
+    "audit:sword-polish-v2": "node scripts/audit-sword-polish-v2.mjs",
+    "export:sword-polish-v2": "node scripts/export-sword-polish-v2.mjs",
+    "package:sword-polish-v2": "node scripts/package-pixel-pilot.mjs"
   },
   "engines": {
     "node": ">=22.22.0 <23",

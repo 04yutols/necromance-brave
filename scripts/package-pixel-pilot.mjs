@@ -11,10 +11,12 @@ const style=output.filter(o=>o.type==='asset'&&o.fileName.endsWith('.css')).map(
 const catalog=await readFile('packages/ui-client/public/pixel-studio/catalog.json','utf8');
 const sword=await readFile('packages/ui-client/public/pixel-studio/sword/rig.json','utf8');
 const combat=await readFile('packages/ui-client/public/pixel-studio/sword/combat-rig.json','utf8');
-const html=`<!doctype html><html lang="ja"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>黒鉄の冒険者 / Pixel pilot</title><style>${style}</style><main id="pixel-lab"></main><script id="pixel-catalog" type="application/json">${catalog.replaceAll('<','\\u003c')}</script><script id="sword-catalog" type="application/json">${sword.replaceAll('<','\\u003c')}</script><script id="combat-catalog" type="application/json">${combat.replaceAll('<','\\u003c')}</script><script type="module">${script.replaceAll('</script','<\\/script')}</script></html>`;
+const polish=await readFile('packages/ui-client/public/pixel-studio/sword/polish-rig.json','utf8');
+const html=`<!doctype html><html lang="ja"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>黒鉄の冒険者 / Pixel pilot</title><style>${style}</style><main id="pixel-lab"></main><script id="pixel-catalog" type="application/json">${catalog.replaceAll('<','\\u003c')}</script><script id="sword-catalog" type="application/json">${sword.replaceAll('<','\\u003c')}</script><script id="combat-catalog" type="application/json">${combat.replaceAll('<','\\u003c')}</script><script id="polish-catalog" type="application/json">${polish.replaceAll('<','\\u003c')}</script><script type="module">${script.replaceAll('</script','<\\/script')}</script></html>`;
 await writeFile('docs/design/pixel-pilot/preview.html',html);
 await writeFile('docs/design/pixel-studio/preview.html',html);
 await writeFile('docs/design/sword-polish/preview.html',html);
 await writeFile('docs/design/skill-vfx/preview.html',html);
 await writeFile('docs/design/sword-motions/preview.html',html);
+await writeFile('docs/design/sword-polish-v2/preview.html',html);
 console.log(JSON.stringify({path:'docs/design/pixel-studio/preview.html',bytes:Buffer.byteLength(html)}));
