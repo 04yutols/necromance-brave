@@ -122,8 +122,8 @@
 .battle-sheet-title svg{width:20px;height:20px}
 .battle-deck-head{display:flex;align-items:center;gap:8px;border-bottom:1px solid #8d94824d;margin-bottom:8px;flex-shrink:0;min-height:35px}
 .battle-deck [role="tablist"]{display:flex;flex:1;min-width:0;height:35px;gap:3px}
-.battle-deck [role="tab"]{display:flex;align-items:center;justify-content:center;gap:4px;min-height:32px;padding:4px 7px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:#63726b;font-size:12px}
-.battle-deck [role="tab"] svg{width:12px;height:15px}
+.battle-deck [role="tab"]{display:flex;flex-shrink:0;white-space:nowrap;align-items:center;justify-content:center;gap:0;min-height:32px;padding:4px 5px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:#63726b;font-size:12px}
+.battle-deck [role="tab"] svg{display:none}
 .battle-deck [role="tab"][aria-selected="true"]{border-bottom-color:#876b3b;color:#263e41;background:#b9ac7f1f}
 .deck-sp{display:flex;align-items:baseline;gap:3px;white-space:nowrap;color:#315d61}
 .deck-sp b{font:20px Georgia,serif}
@@ -212,7 +212,7 @@
  .battle-sheet-title h2{font-size:18px}
  .battle-sheet-title span{display:none}
  .battle-deck-head{gap:5px;margin-bottom:5px}
- .battle-deck [role="tab"]{font-size:12px;padding-inline:7px;gap:0}
+ .battle-deck [role="tab"]{font-size:12px;padding-inline:4px;gap:0}
  .battle-deck [role="tab"] svg{display:none}
  .deck-sp b{font-size:17px}
  .battle-deck .battle-guard{padding:3px 4px}
@@ -227,3 +227,87 @@
 }
 
 #zone-stage[data-scene="combat"]>[aria-label="更新の準備"]{position:absolute;z-index:35;top:84px;left:12px;right:12px;margin:0;max-height:45%;overflow:auto;background:#1b333eee}
+/* A restrained engraved finish, with Japanese labels and attribute-specific seals. */
+.battle-enemy{border-right:0;background:linear-gradient(90deg,#0a1b2510,#0a1b2580 60%);padding-right:13px}
+.battle-enemy:before{content:'';position:absolute;right:1px;top:2px;bottom:3px;width:6px;border-right:1px solid #cfbd886b;border-block:1px solid #cfbd886b;pointer-events:none}
+.battle-enemy:after{content:'';position:absolute;right:-1px;top:-1px;width:5px;height:5px;transform:rotate(45deg);background:#c9bb8e;box-shadow:0 0 8px #d9bb6c33;pointer-events:none}
+.battle-eyeline>span:empty{display:none}
+.battle-mechanic small{display:block;font-size:9px;color:#c7cdbb;line-height:1.45;margin-top:2px}
+.battle-turns li>span:empty{display:none}
+.battle-turns li svg{width:12px;height:15px;color:#b6c7be;flex-shrink:0}
+.battle-turns li.current svg{color:#e4c98e}
+.battle-turns li.enemy-turn svg{color:#d5aa91}
+.battle-turns li>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.battle-turns li.current{flex:1.25}
+#zone-console .dock-skills small{font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-size:9px;letter-spacing:.04em}
+#zone-console .dock-skills strong{font-size:21px;letter-spacing:.1em}
+#zone-console .dock-utilities .dock-switch .command-copy{display:flex;flex-direction:row;align-items:baseline;gap:5px}
+#zone-console .dock-utilities .dock-switch small{display:inline;font:9px sans-serif;color:#c9b98e}
+#zone-console .dock-utilities .dock-switch:not(:disabled){color:#ead49e}
+#zone-console[data-layout="combat"] .dock-attack{width:88px;height:88px;background:radial-gradient(ellipse at 32% 22%,#6e7563,#233c44 60%,#102733);border-color:#e7ce94;box-shadow:inset 0 0 0 4px #101f2977,inset 0 0 0 5px #ceb87955,0 5px 12px #0007}
+#zone-console .dock-attack strong{font-size:16px;letter-spacing:.1em}
+#zone-console .dock-attack>svg{width:30px;height:32px}
+.battle-deck{background:repeating-linear-gradient(112deg,#78806304 0,#78806304 1px,transparent 1px,transparent 5px),linear-gradient(130deg,#f4eedc,#d9d0b9);border-color:#dfcfa5;box-shadow:inset 0 0 0 4px #a99e7f26,0 8px 45px #03111caa}
+.battle-deck:before{content:'';position:absolute;inset:5px;border:1px solid #97875b33;pointer-events:none}
+.battle-deck:after{content:'';position:absolute;left:9px;top:9px;width:7px;height:7px;border-left:1px solid #9c804e;border-top:1px solid #9c804e;pointer-events:none}
+.battle-sheet-title>div{min-width:0}
+.battle-sheet-title h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:21px}
+.battle-sheet-title span{font-family:'Yu Mincho','Hiragino Mincho ProN',serif;letter-spacing:.06em;font-size:9px;white-space:nowrap}
+.battle-screen .battle-actions:has(>.skill-entry){grid-template-columns:minmax(0,1fr)}
+.skill-entry{min-width:0;border:1px solid #9a9e8550;background:#f7f2e64a;box-shadow:inset 0 1px #fff8df80}
+.battle-screen .battle-actions .skill-entry>.skill-command{width:100%;min-height:67px;border:0;border-left:2px solid #8c855c;background:none;padding:9px 8px;gap:7px}
+.skill-entry .skill-mark{width:27px;height:33px;padding:4px;background:#b7ae8226;border:1px solid #9b956345;border-radius:2px;transform:rotate(-2deg)}
+.skill-entry .skill-mark svg{width:20px;height:26px;transform:rotate(2deg)}
+.skill-entry[data-affinity="fire"] .skill-mark{color:#a66138;background:#c9946c20;border-color:#b6845f44}
+.skill-entry[data-affinity="bolt"] .skill-mark{color:#a18a29;background:#c3b36620;border-color:#a69c5244}
+.skill-entry[data-affinity="ice"] .skill-mark{color:#438398;background:#8eb5b520;border-color:#779eac44}
+.skill-entry[data-affinity="dark"] .skill-mark{color:#776181;background:#a28ca120;border-color:#92799344}
+.skill-entry .command-copy strong{font-family:'Yu Mincho','Hiragino Mincho ProN',serif;font-size:16px;font-weight:600;letter-spacing:.02em}
+.skill-entry .command-copy small{font-size:10px;line-height:1.4}
+.skill-caption{display:flex;justify-content:space-between;align-items:center;padding:0 8px 4px 10px;gap:5px;min-height:33px;border-top:1px solid #8f947d20}
+.skill-caption>span{font-size:9px;line-height:1.2;color:#768779}
+.battle-screen .battle-actions .skill-caption button{display:flex;align-items:center;justify-content:flex-end;min-height:32px;padding:5px 0 5px 12px;border:0;background:none;box-shadow:none;font-size:10px;color:#576e62;gap:3px}
+.skill-caption button svg{width:9px;height:12px}
+.battle-screen .battle-actions .skill-entry:only-child>.skill-command{min-height:84px;padding:12px 14px;gap:12px}
+.skill-entry:only-child .command-copy strong{font-size:20px;letter-spacing:.05em}
+.skill-entry:only-child .skill-mark{width:33px;height:42px}
+.skill-entry:only-child .skill-mark svg{width:27px;height:34px}
+.skill-entry:only-child .skill-cost{font-size:31px}
+.skill-entry .skill-command:disabled{opacity:1;border-left-color:#a2ab9a!important;background:#b6beab1f!important}
+.skill-entry .skill-command:disabled .skill-mark{filter:grayscale(.7);opacity:.65}
+.skill-entry .skill-command:disabled .command-copy strong{color:#7a8c7d}
+.battle-deck[data-detail] .battle-deck-head,.battle-deck[data-detail] .battle-panel{display:none}
+.battle-skill-detail{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#82908a #d5cdbd;padding-right:3px}
+.skill-back{min-height:29px;border:0!important;background:none!important;box-shadow:none;font-size:11px;color:#7b785e;padding:2px 0 7px}
+.skill-facts{display:flex;align-items:baseline;gap:17px;margin:8px 0 14px;padding:9px 0 12px;border-block:1px solid #8e967b55}
+.skill-facts>div{min-width:0}
+.skill-facts dt{font-size:10px;color:#7b886e;margin-bottom:5px}
+.skill-facts dd{margin:0;font:13px 'Yu Mincho','Hiragino Mincho ProN',serif;color:#365853}
+.skill-facts>div:first-child dd{font:26px Georgia,serif;color:#315a5e}
+.skill-effect-text p{font-size:12px;line-height:1.85;color:#405d53;margin:5px 0}
+.skill-detail-note{font-size:10px;line-height:1.6;color:#7a8776;margin:12px 0}
+.battle-screen .battle-skill-detail .skill-cast{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;margin-top:10px;border:1px solid #879980;background:linear-gradient(100deg,#597766,#354e50);color:#f1ecd8}
+.skill-cast svg{width:18px;height:23px;color:#dfd2a2}
+.skill-cast .command-copy{align-items:center}
+.skill-cast .command-copy small{color:#d4dcc9}
+@media(max-height:720px){
+ #zone-console .dock-skills small{font-size:8px}
+ #zone-console .dock-skills strong{font-size:18px}
+ #zone-console[data-layout="combat"] .dock-attack{width:76px;height:76px}
+ #zone-console .dock-attack strong{font-size:14px}
+ #zone-console .dock-attack>svg{width:26px;height:28px}
+ .battle-sheet-title h2{font-size:18px}
+ .skill-entry .command-copy strong{font-size:14px;line-height:1.45}
+ .battle-screen .battle-actions .skill-entry>.skill-command{padding:7px 6px;gap:5px;min-height:65px}
+ .skill-entry .skill-mark{width:20px;height:29px;padding:2px}
+ .skill-entry .skill-mark svg{width:16px;height:24px}
+ .skill-caption{padding:0 6px 3px 8px;gap:4px}
+ .battle-screen .battle-actions .skill-entry:only-child>.skill-command{min-height:75px;padding:10px;gap:10px}
+ .skill-entry:only-child .command-copy strong{font-size:18px}
+ .skill-entry:only-child .skill-mark{width:28px;height:37px}
+ .skill-entry:only-child .skill-mark svg{width:23px;height:31px}
+ .skill-facts{gap:12px}
+ .skill-facts dd{font-size:12px}
+ .skill-effect-text p{font-size:12px;line-height:1.75}
+ .skill-facts>div:first-child dd{font-size:24px}
+}

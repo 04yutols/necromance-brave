@@ -1,3 +1,4 @@
+import {LEGACY_SKILLS} from '../BattleText.js';
 import {CardinalSwordSkillRules,type PixelWeapon,type SignatureSkill} from '@necromance/cardinal-engine';
 import type {BattleViewState,BattleVisualEvent,BattleViewActor} from '@necromance/core-runtime';
 export function battleEnemyAsset(state:BattleViewState):'SLIME'|'WOLF'|'GOLEM'|undefined{
@@ -15,5 +16,5 @@ export function battleVisualPolicy(state:BattleViewState,event:BattleVisualEvent
  const thrust=skill?.tags.includes('THRUST'),heavy=event.weight==='HEAVY'||skill?.tier===3||asset?.weapon==='AXE_2H',signature:SignatureSkill=asset?.weapon==='SCYTHE'?'FIRE_SWEEP':heavy?'HEAVY_CLEAVE':thrust?'THUNDER_THRUST':'FIRE_SWEEP';
  const element=skill?.tags.find(t=>['FIRE','BOLT','ICE','DARK'].includes(t))??actor?.element??'NONE';
  const elemental=element==='FIRE'&&signature==='FIRE_SWEEP'||element==='BOLT'&&signature==='THUNDER_THRUST',power=signature==='HEAVY_CLEAVE'&&event.weight!=='NORMAL';
- return{asset,enemy,signature,elemental,power,normal:!elemental&&!power,label:event.label??skill?.nameJa??({NORMAL:'通常攻撃',LIGHT:'軽剣技',MID:'中剣技',HEAVY:'重剣技'}[event.weight]),detailed:event.kind==='ATTACK'&&!event.label&&(!event.skillId||!!skill)&&!!asset&&!!enemy};
+ return{asset,enemy,signature,elemental,power,normal:!elemental&&!power,label:event.label??skill?.nameJa??LEGACY_SKILLS[event.weight],detailed:event.kind==='ATTACK'&&!event.label&&(!event.skillId||!!skill)&&!!asset&&!!enemy};
 }

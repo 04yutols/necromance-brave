@@ -5,8 +5,8 @@ import { CardinalReachableCombatRules, CardinalEncounterRules, CardinalMonsterAn
 // Domain flow checks use reduced motion; live-battle.spec.ts verifies full playback.
 test.use({reducedMotion:'reduce'});
 
-async function openBattleTab(page:Page,label:'剣技'|'道具'|'戦術'|'戦況'){
- const key={剣技:'skills',道具:'items',戦術:'tactics',戦況:'log'}[label],tab=page.getByRole('tab',{name:label,exact:true});if(await tab.isVisible())await tab.click();else await page.locator(`[data-battle-open="${key}"]`).click();await expect(page.getByRole('dialog')).toBeVisible();
+async function openBattleTab(page:Page,label:'スキル'|'道具'|'作戦'|'記録'){
+ const key={スキル:'skills',道具:'items',作戦:'tactics',記録:'log'}[label],tab=page.getByRole('tab',{name:label,exact:true});if(await tab.isVisible())await tab.click();else await page.locator(`[data-battle-open="${key}"]`).click();await expect(page.getByRole('dialog')).toBeVisible();
 }
 
 async function finishCombat(page: Page) {
@@ -159,8 +159,8 @@ for (const { floor, effect } of [{ floor: 31, effect: '暗闇' }, { floor: 11, e
   await page.reload(); await expect(page.locator('.actor-card').first()).toContainText(`${effect} 30c`);
   const after = await read(); expect(after.run.pendingTrapEffects).toBeUndefined(); expect(after.run.unappraisedLoot).toHaveLength(1); expect(after.inventory.player.trapConditions.remaining).toBe(30);
   if (effect === '凍結') {
-    await expect(page.getByRole('button', { name: '戦況を進める', exact: true })).toBeEnabled();
-    await page.getByRole('button', { name: '戦況を進める', exact: true }).click();
+    await expect(page.getByRole('button', { name: '次の行動へ', exact: true })).toBeEnabled();
+    await page.getByRole('button', { name: '次の行動へ', exact: true }).click();
     await expect(page.getByRole('main')).toHaveAttribute('aria-busy', 'false');
     expect((await read()).run.combatSnapshot.count).toBeGreaterThan(0);
   }
@@ -192,17 +192,17 @@ test('saved counter window accepts out-of-turn parry during BREAK resistance and
     db.close();
   }, game.save);
   await page.reload();
-  await expect(page.getByText('BREAK耐性 15c', { exact: true })).toBeVisible();
+  await expect(page.getByText('崩し耐性 15カウント', { exact: true })).toBeVisible();
   await expect(page.locator('[data-value="NORMAL"]')).toBeDisabled();
-  await expect(page.getByRole('button', { name: '構えず進む', exact: true })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'そのまま進む', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: '受け流し', exact: true }).click();
-  await expect(page.getByText('BREAK耐性 10c', { exact: true })).toBeVisible();
+  await expect(page.getByText('崩し耐性 10カウント', { exact: true })).toBeVisible();
   const player = page.locator('.actor-card').filter({ hasText: 'PLAYER' });
   await expect(player).toContainText(`HP ${hp} / ${hp} ・ SP 75`);
-  await openBattleTab(page,'戦況');await expect(page.getByRole('log')).toContainText('ジャストパリィ');
+  await openBattleTab(page,'記録');await expect(page.getByRole('log')).toContainText('受け流しに成功');
   await expect(page.locator('[data-value="NORMAL"]')).toBeEnabled();
   await page.reload();
-  await expect(page.getByText('BREAK耐性 10c', { exact: true })).toBeVisible();
+  await expect(page.getByText('崩し耐性 10カウント', { exact: true })).toBeVisible();
   await expect(player).toContainText(`HP ${hp} / ${hp} ・ SP 75`);
 });
 
@@ -277,9 +277,9 @@ test('all twelve learned sword skills are individually selectable and survive a 
  const enemy=structuredClone(g.ecosystem.monsters[0]);enemy.hp=1000000;enemy.maxBreak=1000000;
  const combat=new CombatSession(g.party,enemy,2,new SeededPRNG(50));g.party.forEach(a=>a.waitCount=a===p?0:100);
  g.combat=combat;save.run.activeSpotId='SPOT_02_FIELD';save.profile.proficiencyMap[p.weaponType]=1000;save.run.combatSerial=1;await g.persist();
- await installEconomySave(page,save);await openBattleTab(page,'剣技');const buttons=page.locator('[data-action="skill"]');await expect(buttons).toHaveCount(12);await page.locator('#skill-tier').selectOption('1');await expect(buttons).toHaveCount(4);await page.locator('#skill-tier').selectOption('0');await expect(buttons).toHaveCount(12);
+ await installEconomySave(page,save);await openBattleTab(page,'スキル');const buttons=page.locator('[data-action="skill"]');await expect(buttons).toHaveCount(12);await page.locator('#skill-tier').selectOption('1');await expect(buttons).toHaveCount(4);await page.locator('#skill-tier').selectOption('0');await expect(buttons).toHaveCount(12);
  const id=await buttons.last().getAttribute('data-value');await buttons.last().click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
- await expect(page.getByRole('dialog')).toBeHidden();await openBattleTab(page,'剣技');expect(await page.locator('#battle-panel-skills').evaluate(el=>el.scrollTop)).toBeGreaterThan(0);const loaded=await readEconomySave(page);expect(loaded.run.combatSnapshot?.log.join(' ')).toContain('の');expect(loaded.inventory.player.sp).toBeLessThan(1000);expect(loaded.inventory.player.skillMastery?.[id!]).toBeGreaterThan(0);
+ await expect(page.getByRole('dialog')).toBeHidden();await openBattleTab(page,'スキル');expect(await page.locator('#battle-panel-skills').evaluate(el=>el.scrollTop)).toBeGreaterThan(0);const loaded=await readEconomySave(page);expect(loaded.run.combatSnapshot?.log.join(' ')).toContain('の');expect(loaded.inventory.player.sp).toBeLessThan(1000);expect(loaded.inventory.player.skillMastery?.[id!]).toBeGreaterThan(0);
  await page.reload();await expect(page.locator(`[data-action="skill"][data-value="${id}"]`)).toHaveCount(1);
 });
 
@@ -287,9 +287,9 @@ test('the broker opens an isolated solo trial and its ultimate, saved SP and ret
  const save=createGameSave(40404),stats={STR:700,VIT:700,AGI:1000,DEX:700};save.profile.currentActiveFloor=100;save.profile.highestFloorReached=100;save.profile.playerLevel=save.inventory.player.level=1000;save.profile.playerBaseStats=stats;save.inventory.player.baseStats={...stats};save.profile.proficiencyMap=Object.fromEntries(Object.keys(save.profile.proficiencyMap).map(w=>[w,1000]));save.profile.flawlessLateWins=30;save.profile.combatTelemetry={PARRY_MASTER:3000};save.profile.synthesizedTier1Skills=(['CLUTCH_HP10','PARRY_MASTER','SWITCH_CHAIN','BREAK_CRUSHER','SKILL_SEEKER','CRISIS_EDGE'] as const).map(t=>CardinalTelemetrySynthesizer.synthesizeTier1(t,'STR',1));save.inventory.playerWallet.col=1e9;
  const g=new GameRuntime(save);g.refreshEquipment();const hp=save.inventory.player.hp;await installEconomySave(page,save);
  await page.getByRole('button',{name:'情報屋',exact:true}).click();await page.getByRole('button',{name:'権能候補を準備',exact:true}).click();await page.getByRole('button',{name:'秘匿道標を購入',exact:true}).click();await page.getByRole('button',{name:'古祠へ転移して試練に挑む',exact:true}).click();
- await expect(page.locator('.actor-card')).toHaveCount(1);await openBattleTab(page,'剣技');await expect(page.locator('[data-value="ULTIMATE"]')).toBeEnabled();await page.locator('[data-value="ULTIMATE"]').click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
+ await expect(page.locator('.actor-card')).toHaveCount(1);await openBattleTab(page,'スキル');await expect(page.locator('[data-value="ULTIMATE"]')).toBeEnabled();await page.locator('[data-value="ULTIMATE"]').click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
  const mid=await readEconomySave(page);expect(mid.inventory.player.hp).toBe(hp);expect(mid.inventory.player.sp).toBe(100);expect(mid.profile.authorityTrial?.battle?.party[0].sp).toBeLessThan(100);expect(mid.run.combatSnapshot).toBeUndefined();
- await page.reload();await expect(page.locator('.actor-card')).toHaveCount(1);await openBattleTab(page,'戦術');await page.getByRole('button',{name:'試練を中断して帰還',exact:true}).click();const ended=await readEconomySave(page);expect(ended.profile.authority).toBeUndefined();expect(ended.profile.authorityTrial?.status).toBe('FAILED');expect(ended.inventory.player.hp).toBe(hp);
+ await page.reload();await expect(page.locator('.actor-card')).toHaveCount(1);await openBattleTab(page,'作戦');await page.getByRole('button',{name:'試練を中断して帰還',exact:true}).click();const ended=await readEconomySave(page);expect(ended.profile.authority).toBeUndefined();expect(ended.profile.authorityTrial?.status).toBe('FAILED');expect(ended.inventory.player.hp).toBe(hp);
 });
 test('an awarded dual off-hand accepts a soul and forge upgrades through its selected weapon controls',async({page})=>{
  const save=createGameSave(40405),stock=CardinalTownEconomyGenerator.generateTownMarketAndRecipes(1,0,42).stock,sub=structuredClone(stock.find(w=>w.weaponType==='RAPIER')!);sub.id='browser_dual_sub';save.inventory.playerOffHand=sub;
@@ -316,13 +316,13 @@ async function specialRouteSave(type:string,floor=1){
 }
 test('recon reveals a fixed golden-bug encounter and its escape clock survives reload',async({page})=>{
  let chosen:{seed:number;lane:number}|undefined;for(let seed=0;seed<2000&&!chosen;seed++)for(const node of CardinalDungeonDAGGenerator.generate(1,'SPOT_02_FIELD',seed)[0])if(CardinalEncounterRules.plan(1,'SPOT_02_FIELD',node,seed,0)==='GOLDEN_BUG'){chosen={seed,lane:node.lane};break;}expect(chosen).toBeDefined();
- const save=createGameSave(60602);save.profile.masterSeed=chosen!.seed;save.inventory.player.baseStats={...save.inventory.player.stats,DEX:1000};save.profile.playerBaseStats={...save.inventory.player.baseStats};const g=new GameRuntime(save);g.refreshEquipment();g.startSpot('SPOT_02_FIELD');await g.persist();await installEconomySave(page,save);const card=page.locator(`[data-action="node"][data-value="${chosen!.lane}"]`);await expect(card).toContainText('黄金結晶虫の気配');await page.reload();await expect(card).toContainText('黄金結晶虫の気配');await card.click();await expect(page.getByRole('heading',{name:'黄金結晶虫',exact:true})).toBeVisible();await expect(page.getByText('逃走まで 25c',{exact:true})).toBeVisible();await page.reload();await expect(page.getByText('逃走まで 25c',{exact:true})).toBeVisible();
+ const save=createGameSave(60602);save.profile.masterSeed=chosen!.seed;save.inventory.player.baseStats={...save.inventory.player.stats,DEX:1000};save.profile.playerBaseStats={...save.inventory.player.baseStats};const g=new GameRuntime(save);g.refreshEquipment();g.startSpot('SPOT_02_FIELD');await g.persist();await installEconomySave(page,save);const card=page.locator(`[data-action="node"][data-value="${chosen!.lane}"]`);await expect(card).toContainText('黄金結晶虫の気配');await page.reload();await expect(card).toContainText('黄金結晶虫の気配');await card.click();await expect(page.getByRole('heading',{name:'黄金結晶虫',exact:true})).toBeVisible();await expect(page.getByText('逃走まであと25カウント',{exact:true})).toBeVisible();await page.reload();await expect(page.getByText('逃走まであと25カウント',{exact:true})).toBeVisible();
 });
 test('the back-row seal core disables front-only skills while normal attacks damage the selected core',async({page})=>{
- const save=createGameSave(60603),g=new GameRuntime(save);save.run.activeSpotId='SPOT_02_FIELD';save.run.combatSerial=1;const c=new CombatSession(g.party,g.ecosystem.monsters[4],0,g.random,undefined,'RULE_A_SEAL_CORE');c.rules!.state.targets[0].hp=c.rules!.state.targets[0].maxHp=1000000;g.combat=c;await g.persist();await installEconomySave(page,save);await openBattleTab(page,'剣技');await expect(page.locator('[data-action="target"][data-value="SEAL_CORE"]')).toContainText('後衛');await expect(page.locator('[data-action="skill"][data-value="SK_SW1_01"]')).toBeDisabled();await page.keyboard.press('Escape');await page.locator('[data-action="act"][data-value="NORMAL"]').click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');const saved=await readEconomySave(page);expect(saved.run.combatSnapshot?.ruleState?.targets[0].hp).toBeLessThan(1000000);expect(saved.run.combatSnapshot?.enemy.damageImmune).toBe(true);await page.reload();await expect(page.locator('[data-action="target"][data-value="SEAL_CORE"]')).toContainText('後衛');
+ const save=createGameSave(60603),g=new GameRuntime(save);save.run.activeSpotId='SPOT_02_FIELD';save.run.combatSerial=1;const c=new CombatSession(g.party,g.ecosystem.monsters[4],0,g.random,undefined,'RULE_A_SEAL_CORE');c.rules!.state.targets[0].hp=c.rules!.state.targets[0].maxHp=1000000;g.combat=c;await g.persist();await installEconomySave(page,save);await openBattleTab(page,'スキル');await expect(page.locator('[data-action="target"][data-value="SEAL_CORE"]')).toContainText('後衛');await expect(page.locator('[data-action="skill"][data-value="SK_SW1_01"]')).toBeDisabled();await page.keyboard.press('Escape');await page.locator('[data-action="act"][data-value="NORMAL"]').click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');const saved=await readEconomySave(page);expect(saved.run.combatSnapshot?.ruleState?.targets[0].hp).toBeLessThan(1000000);expect(saved.run.combatSnapshot?.enemy.damageImmune).toBe(true);await page.reload();await expect(page.locator('[data-action="target"][data-value="SEAL_CORE"]')).toContainText('後衛');
 });
 test('the normal ambush uses a player paper doll and preserves its visible parry stance',async({page})=>{
- const{g,node}=await specialRouteSave('NODE_07_RED_AMBUSH');g.chooseNode(node.lane);g.combat!.enemy.parryRemaining=6;await g.persist();await installEconomySave(page,g.save);await expect(page.locator('.enemy-stage .paper-doll')).toHaveCount(1);await expect(page.getByText('受け流し構え 6c',{exact:true})).toBeVisible();await expect(page.locator('.actor-card')).toHaveCount(4);await page.reload();await expect(page.locator('.enemy-stage .paper-doll')).toHaveCount(1);await expect(page.getByText('受け流し構え 6c',{exact:true})).toBeVisible();
+ const{g,node}=await specialRouteSave('NODE_07_RED_AMBUSH');g.chooseNode(node.lane);g.combat!.enemy.parryRemaining=6;await g.persist();await installEconomySave(page,g.save);await expect(page.locator('.enemy-stage .paper-doll')).toHaveCount(1);await expect(page.getByText('敵が受け流しの構え（あと6カウント）',{exact:true})).toBeVisible();await expect(page.locator('.actor-card')).toHaveCount(4);await page.reload();await expect(page.locator('.enemy-stage .paper-doll')).toHaveCount(1);await expect(page.getByText('敵が受け流しの構え（あと6カウント）',{exact:true})).toBeVisible();
 });
 test('monolith environmental protection persists during exploration and clears on town return',async({page})=>{
  const{g,node}=await specialRouteSave('NODE_08_MONOLITH');g.chooseNode(node.lane);await g.persist();await installEconomySave(page,g.save);await expect(page.getByText('石碑の加護',{exact:true})).toBeVisible();await page.reload();await expect(page.getByText('石碑の加護',{exact:true})).toBeVisible();await page.getByRole('button',{name:'街へ帰還する',exact:true}).click();const saved=await readEconomySave(page);expect(saved.run.environmentWard).toBeUndefined();expect(saved.inventory.player.environmentWard).toBeUndefined();
@@ -382,17 +382,17 @@ test('modern opening resistance and its chain counter remain visible after resto
  game.combat=new CombatSession(game.party,CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1,42).monsters[7],2,new SeededPRNG(42));
  game.save.run.activeSpotId='SPOT_06_LABYRINTH';await game.persist();
  await installEconomySave(page,game.save);
- await expect(page.getByText('開幕体幹耐性 20c / 3段スイッチで突破',{exact:true})).toBeVisible();
+ await expect(page.getByText('体幹を守っている（あと20カウント）',{exact:true})).toBeVisible();
  await page.reload();
- await expect(page.getByText('開幕体幹耐性 20c / 3段スイッチで突破',{exact:true})).toBeVisible();
+ await expect(page.getByText('体幹を守っている（あと20カウント）',{exact:true})).toBeVisible();
 });
 
 test('authored enemy initiative is announced and player input stays disabled across reload',async({page})=>{
  const game=new GameRuntime(createGameSave(99009));
  const definition=CardinalReachableCombatRules.apply(CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1,42).monsters[7],true,{damageBps:10000,waitBps:10000,openingPartyWaitCounts:1});
  game.combat=new CombatSession(game.party,definition,2,new SeededPRNG(42));game.save.run.activeSpotId='SPOT_06_LABYRINTH';await game.persist();
- await installEconomySave(page,game.save);await expect(page.getByText('敵の先制態勢',{exact:true})).toBeVisible();await expect(page.locator('[data-value="NORMAL"]')).toBeDisabled();
- await page.reload();await expect(page.getByText('敵の先制態勢',{exact:true})).toBeVisible();await expect(page.locator('[data-value="NORMAL"]')).toBeDisabled();
+ await installEconomySave(page,game.save);await expect(page.getByText('敵が先制',{exact:true})).toBeVisible();await expect(page.locator('[data-value="NORMAL"]')).toBeDisabled();
+ await page.reload();await expect(page.getByText('敵が先制',{exact:true})).toBeVisible();await expect(page.locator('[data-value="NORMAL"]')).toBeDisabled();
 });
 
 test('new registrations use long campaign quests and the quest book retains reports after reload',async({page})=>{
@@ -432,8 +432,8 @@ test('cleared campaigns revisit earlier quest books and keep bosses defeated thr
 });
 test('counter support and the manual recovery window allow a saved three-stage player chain',async({page})=>{
  const game=new GameRuntime(createGameSave(99204));game.save.run.activeSpotId='SPOT_06_LABYRINTH';game.combat=new CombatSession(game.party,CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1,42).monsters[7],2,new SeededPRNG(42));await game.persist();await installEconomySave(page,game.save);
- await openBattleTab(page,'戦術');await expect(page.getByRole('button',{name:'防御',exact:true})).toBeEnabled();await openBattleTab(page,'戦術');await page.getByRole('button',{name:'反撃支援を依頼',exact:true}).click();await openBattleTab(page,'剣技');await page.locator('[data-action="skill"][data-value="SK_SW1_01"]').click();await expect(page.getByRole('button',{name:'スイッチ',exact:true})).toBeEnabled();await page.getByRole('button',{name:'スイッチ',exact:true}).click();await page.getByRole('button',{name:'チェイン継続',exact:true}).click();await page.getByRole('button',{name:'チェイン継続',exact:true}).click();
- const stored=await readEconomySave(page);expect(stored.run.combatSnapshot?.telemetry.tripleChains).toBe(1);expect(stored.profile.counterSupport).toBe(true);expect(stored.profile.flawlessLateWins).toBeUndefined();await page.reload();await openBattleTab(page,'戦術');await expect(page.getByRole('button',{name:'反撃支援を解除',exact:true})).toBeVisible();await page.getByRole('button',{name:'反撃支援を解除',exact:true}).click();expect((await readEconomySave(page)).profile.counterSupport).toBeUndefined();
+ await openBattleTab(page,'作戦');await expect(page.getByRole('button',{name:'防御',exact:true})).toBeEnabled();await openBattleTab(page,'作戦');await page.getByRole('button',{name:'反撃支援を頼む',exact:true}).click();await openBattleTab(page,'スキル');await page.locator('[data-action="skill"][data-value="SK_SW1_01"]').click();await expect(page.getByRole('button',{name:'交代',exact:true})).toBeEnabled();await page.getByRole('button',{name:'交代',exact:true}).click();await page.getByRole('button',{name:'連携をつなぐ',exact:true}).click();await page.getByRole('button',{name:'連携をつなぐ',exact:true}).click();
+ const stored=await readEconomySave(page);expect(stored.run.combatSnapshot?.telemetry.tripleChains).toBe(1);expect(stored.profile.counterSupport).toBe(true);expect(stored.profile.flawlessLateWins).toBeUndefined();await page.reload();await openBattleTab(page,'作戦');await expect(page.getByRole('button',{name:'反撃支援をやめる',exact:true})).toBeVisible();await page.getByRole('button',{name:'反撃支援をやめる',exact:true}).click();expect((await readEconomySave(page)).profile.counterSupport).toBeUndefined();
 });
 
 async function localArchives(page:Page){return page.evaluate(async()=>{const db=await new Promise<IDBDatabase>(resolve=>{const r=indexedDB.open('necromance-brave',1);r.onsuccess=()=>resolve(r.result);});try{return await new Promise<any[]>(resolve=>{const s=db.transaction('save').objectStore('save'),keys=s.getAllKeys(),values=s.getAll();values.onsuccess=()=>resolve(values.result.filter((_,i)=>String(keys.result[i]).startsWith('archive:')));});}finally{db.close();}});}
