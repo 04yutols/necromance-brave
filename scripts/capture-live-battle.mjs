@@ -22,6 +22,7 @@ try{
    const sample=now=>{const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;let raw='';for(let n=0;n<data.length;n+=8192)raw+=String.fromCharCode(...data.subarray(n,n+8192));window.battleCapture.frames.push({time:now-start,data:btoa(raw),phase:host.dataset.visualPhase??'IDLE'});last=now;};
    const tick=now=>{if(host.dataset.playing==='true'){if(!begun){begun=true;start=now;}if(now-last>=45)sample(now);}else if(begun){sample(now);window.battleCapture.done=true;return;}requestAnimationFrame(tick);};requestAnimationFrame(tick);
   });
+  if(axe)await page.locator('[data-battle-open="skills"]').click();
   await page.locator(`[data-action="act"][data-value="${action}"]`).click();await page.waitForFunction(()=>window.battleCapture.done);const dimensions=await page.locator('.live-battle-canvas').evaluate(c=>({width:c.width,height:c.height}));const capture=await page.evaluate(()=>window.battleCapture.frames);sources.push({name,...dimensions,frames:capture.map(f=>({...f,rgba:Buffer.from(f.data,'base64')}))});await context.close();
  }
  // One weighted palette for both real browser captures keeps small sprite colors stable.

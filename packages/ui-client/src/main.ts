@@ -1,4 +1,4 @@
-import {battleScreen,battleIcon,type BattleTab} from './BattleScreen.js';
+import {battleScreen,battleDock,type BattleTab} from './BattleScreen.js';
 import {LiveBattleScene,type BattleArtContext} from './renderer/LiveBattleScene.js';
 import {CombatPresentationJournal,type AllyAction as PresentationAction} from '@necromance/core-runtime';
 import {worldScreen,worldNavigation} from './WorldScreen.js';
@@ -40,7 +40,8 @@ let questLastReportId:string|undefined;
 let labWeaponId:string|undefined,trialSubId:string|undefined,smithWeaponId:string|undefined;
 const liveBattle=new LiveBattleScene();let battleJournal:CombatPresentationJournal|undefined;
 let targetCombat:GameRuntime['combat'];
-let battleTab:BattleTab='skills';
+let battleTab:BattleTab='skills',battleSheetOpen=false,battleOpener:BattleTab='skills';
+let battlePanelOffsets=new Map<string,number>();
 let targetRow: 'FRONT'|'BACK' = 'FRONT';
 let skillTierFilter=0,bookWeapon:Parameters<typeof Art.paperDoll>[0]='SWORD_1H';
 let suggestedName = bootstrapClient().playerName;
@@ -85,11 +86,7 @@ function navigation() {
   delete consoleZone.dataset.layout;delete consoleZone.dataset.turn;
   if(game?.combat){
     const c=game.combat,p=c.party.find(a=>a.role==='PLAYER')!,playerReady=c.nextActor()?.role==='PLAYER';
-    const outgoing=c.party.find(a=>c.formation.isFront(a)&&a.activePostDelay>0);
-    const canSwitch=!!outgoing&&c.formation.switchCooldown===0&&!!c.formation.responder(outgoing,c.enemy);
-    consoleZone.dataset.layout='combat';consoleZone.dataset.turn=c.canPlayerParry?'counter':playerReady?'ready':'waiting';consoleZone.setAttribute('aria-label','戦闘コマンド');
-    const command=(label:string,action:string,value:string,disabled:boolean,icon:Parameters<typeof battleIcon>[0],hint:string,cls='')=>`<button class="${cls}" aria-label="${label}" data-action="${action}" data-value="${value}" ${disabled?'disabled':''}>${battleIcon(icon)}<span><strong>${label}</strong><small>${hint}</small></span></button>`;
-    consoleZone.innerHTML=command('通常連斬','act','NORMAL',!playerReady,'sword',`SP +${p.authority?.topology==='TOPOLOGY_DUAL'?22:15}`,'primary')+command('受け流し','act','PARRY',!c.canPlayerParry,'shield',c.canPlayerParry?'今、受け流せる':'敵の攻撃に合わせる',c.canPlayerParry?'pulse':'')+command(c.formation.chain?'チェイン継続':'スイッチ','switch','',!canSwitch,'switch',c.formation.chain?`${c.formation.chain}段チェイン`:'硬直中の仲間と交代',canSwitch?'pulse':'');
+    consoleZone.dataset.layout='combat';consoleZone.dataset.turn=c.canPlayerParry?'counter':playerReady?'ready':'waiting';consoleZone.setAttribute('aria-label','戦闘コマンド');consoleZone.innerHTML=battleDock(game);
     return;
   }
   consoleZone.setAttribute('aria-label','主要画面');
@@ -127,9 +124,9 @@ function exploration() {
 }
 function combatScreen() {
  const g=game!,c=g.combat!,p=c.party.find(a=>a.role==='PLAYER')!;
- if(targetCombat!==c){targetCombat=c;targetRow=c.rules?.state.targets.find(t=>t.id===c.targetId)?.row??c.enemy.definition.row??'FRONT';battleTab='skills';}
+ if(targetCombat!==c){targetCombat=c;targetRow=c.rules?.state.targets.find(t=>t.id===c.targetId)?.row??c.enemy.definition.row??'FRONT';battleTab='skills';battleSheetOpen=false;battlePanelOffsets.clear();}
  const art=actorArtwork(p,g),enemy=c.mirrorMode?Art.paperDoll(c.enemy.weaponType,art.floor,'ENEMY',c.enemy.authority?.subEquipment??'EMPTY',art.subFloor,art.identity):Art.enemy(c.enemy.definition,g.save.profile.masterSeed);
- return battleScreen(g,{targetRow,tier:skillTierFilter,tab:battleTab,playerArt:actorDoll(p),enemyArt:enemy});
+ return battleScreen(g,{open:battleSheetOpen,targetRow,tier:skillTierFilter,tab:battleTab,playerArt:actorDoll(p),enemyArt:enemy});
 }
 function smithWeapon(){return game!.ownedPlayerWeapons().find(w=>w.id===smithWeaponId)??game!.save.inventory.playerEquippedWeapon;}
 function townScreen() {
@@ -204,10 +201,10 @@ function render() {
   const scene=game?.combat?'combat':`${screen}/${townTab}`;
   const sameScene=scene===renderedScene;
   const scroll=stage.scrollTop;
-  const panelScroll=new Map(Array.from(stage.querySelectorAll<HTMLElement>('.battle-panel'),panel=>[panel.id,panel.scrollTop]));
+  const panelScroll=battleSheetOpen?new Map(Array.from(stage.querySelectorAll<HTMLElement>('.battle-panel'),panel=>[panel.id,panel.scrollTop])):battlePanelOffsets;
   const restoreFocus=()=>{
     const replacement=focusId?document.getElementById(focusId):focusAction?document.querySelector<HTMLElement>(`[data-action="${CSS.escape(focusAction)}"][data-value="${CSS.escape(focusValue??'')}"]`):null;
-    if(sameScene&&replacement&&!(replacement as HTMLButtonElement).disabled)replacement.focus({preventScroll:true});
+    if(sameScene&&replacement&&replacement.getClientRects().length&&!(replacement as HTMLButtonElement).disabled)replacement.focus({preventScroll:true});
     else if(active&&active!==document.body)stage.focus({preventScroll:true});
     stage.scrollTop=sameScene?scroll:0;
     if(sameScene)for(const[id,top]of panelScroll){const panel=document.getElementById(id);if(panel)panel.scrollTop=top;}
@@ -216,6 +213,7 @@ function render() {
 
   liveBattle.clear();
   stage.dataset.scene=game?.combat&&!['world','recovery','local-conflict'].includes(screen)&&store.storageIssue?.code!=='CONFLICT'?'combat':'other';
+  const app=document.querySelector<HTMLElement>('#app-viewport')!;app.dataset.mode=stage.dataset.scene==='combat'?'combat':'other';app.dataset.command=battleSheetOpen?'open':'closed';
   if(world&&screen==='world'){
     const model=world.getPartyView(),selected=stage.querySelector<HTMLSelectElement>('#world-floor')?.value;
     stage.setAttribute('aria-busy',String(busy));
@@ -235,7 +233,7 @@ function render() {
   if(game?.narrative.lastError)stage.insertAdjacentHTML('afterbegin','<aside class="panel error" role="alert">一部の物語を記録できませんでした。</aside>');
   if(!globalThis.indexedDB)stage.insertAdjacentHTML('afterbegin','<aside class="panel error" role="alert">この環境では端末への保存を使えません。終了前に保存同期からファイルへ退避してください。</aside>');
   if(updateReady)stage.insertAdjacentHTML('afterbegin','<aside class="panel" aria-label="更新の準備">更新を準備しました。保存が完了してから、このゲームのタブをすべて閉じ、開き直すと更新されます。</aside>');
-  if(game?.floorDefinition?.intent?.storyThemeTitle)stage.insertAdjacentHTML('afterbegin','<p class="panel">'+esc(game.floorDefinition.intent.storyThemeTitle)+'</p>');
+  if(!game?.combat&&game?.floorDefinition?.intent?.storyThemeTitle)stage.insertAdjacentHTML('afterbegin','<p class="panel">'+esc(game.floorDefinition.intent.storyThemeTitle)+'</p>');
   void Art.mountPaperDolls(stage).catch(() => showToast('キャラクター画像を描画できませんでした'));
   if(screen==='town'&&townTab==='hub')stage.insertAdjacentHTML('beforeend',worldEntry());
   navigation();
@@ -333,10 +331,13 @@ async function handle(action: string, value: string) {
   await g.persist(g.state.bossRoomState === 2 && action === 'act' ? 'ON_FLOOR_BOSS_VICTORY' : undefined);
 }
 function selectBattleTab(tab:BattleTab,focus=false){
- battleTab=tab;const deck=stage.querySelector<HTMLElement>('.battle-deck');if(!deck)return;deck.dataset.battleTab=tab;
+ if(battleSheetOpen)stage.querySelectorAll<HTMLElement>('.battle-panel:not([hidden])').forEach(panel=>battlePanelOffsets.set(panel.id,panel.scrollTop));battleTab=tab;battleSheetOpen=true;document.querySelector<HTMLElement>('#app-viewport')!.dataset.command='open';const deck=stage.querySelector<HTMLElement>('.battle-deck');if(!deck)return;deck.hidden=false;deck.dataset.battleTab=tab;stage.querySelector<HTMLButtonElement>('.battle-sheet-scrim')!.hidden=false;
  deck.querySelectorAll<HTMLButtonElement>('[role="tab"]').forEach(button=>{const selected=button.dataset.battleTab===tab;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;if(selected&&focus)button.focus();});
- deck.querySelectorAll<HTMLElement>('[role="tabpanel"]').forEach(panel=>panel.hidden=panel.id!==`battle-panel-${tab}`);
+ deck.querySelectorAll<HTMLElement>('[role="tabpanel"]').forEach(panel=>{panel.hidden=panel.id!==`battle-panel-${tab}`;if(!panel.hidden)panel.scrollTop=battlePanelOffsets.get(panel.id)??panel.scrollTop;});
 }
+function closeBattleSheet(focus=false){if(battleSheetOpen)battlePanelOffsets=new Map(Array.from(stage.querySelectorAll<HTMLElement>('.battle-panel'),panel=>[panel.id,panel.scrollTop]));battleSheetOpen=false;document.querySelector<HTMLElement>('#app-viewport')!.dataset.command='closed';const deck=stage.querySelector<HTMLElement>('.battle-deck');if(deck)deck.hidden=true;const scrim=stage.querySelector<HTMLButtonElement>('.battle-sheet-scrim');if(scrim)scrim.hidden=true;if(focus)document.querySelector<HTMLButtonElement>(`[data-battle-open="${battleOpener}"]`)?.focus();}
+document.addEventListener('click',event=>{const open=(event.target as Element).closest<HTMLButtonElement>('[data-battle-open]'),close=(event.target as Element).closest('[data-battle-close]');if(busy)return;if(open){battleOpener=open.dataset.battleOpen as BattleTab;selectBattleTab(battleOpener);stage.querySelector<HTMLButtonElement>('.battle-sheet-title button')?.focus();}if(close)closeBattleSheet(true);});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&battleSheetOpen&&!busy){event.preventDefault();closeBattleSheet(true);}});
 document.addEventListener('click',event=>{const tab=(event.target as Element).closest<HTMLButtonElement>('button[data-battle-tab]');if(tab&&!busy)selectBattleTab(tab.dataset.battleTab as BattleTab);});
 document.addEventListener('keydown',event=>{const tab=(event.target as Element).closest<HTMLButtonElement>('button[data-battle-tab]');if(!tab||busy)return;const tabs:BattleTab[]=['skills','items','tactics','log'],index=tabs.indexOf(battleTab);let next:number|undefined;if(event.key==='ArrowRight')next=(index+1)%4;if(event.key==='ArrowLeft')next=(index+3)%4;if(event.key==='Home')next=0;if(event.key==='End')next=3;if(next!==undefined){event.preventDefault();selectBattleTab(tabs[next],true);}});
 document.addEventListener('click', async event => {
@@ -345,7 +346,7 @@ document.addEventListener('click', async event => {
   stage.setAttribute('aria-busy', 'true');
   const journal=battleJournal,combat=game?.combat,action=target.dataset.action!,value=target.dataset.value??'';
   const planned:PresentationAction|undefined=action==='act'?{kind:value as PresentationAction['kind']}:action==='skill'?{kind:'SKILL',skillId:value}:undefined;
-  if(combat&&screen!=='world')journal?.begin(combat,planned);
+  if(combat&&screen!=='world'){journal?.begin(combat,planned);if(['act','skill','potion','cleanse','switch','wait','abandon-trial'].includes(action))closeBattleSheet();}
   try { await handle(action,value);const batch=journal?.finish();await liveBattle.play(batch); } catch (error) { journal?.cancel();notice(error instanceof Error ? error.message : String(error)); }
   finally { busy = false; render(); }
 });
