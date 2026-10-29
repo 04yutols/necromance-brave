@@ -3,7 +3,7 @@ import {SWORD_MOTION_DIGEST,sampleSwordMotion,type SwordCut,type SwordMotion} fr
 import {clamp,mix,quant,rotate,solveArm,track,type SwordPoint} from './SwordMath.js';
 import type {SwordGeometry,SwordRig} from './CardinalSwordStudy.js';
 
-export type SwordEdition='CLASSIC'|'POLISHED'|'HORIZONTAL';
+export type SwordEdition='CLASSIC'|'POLISHED'|'HORIZONTAL'|'FULL_BODY';
 export const SWORD_POLISH_VERSION='sword-motion-2.0.0';
 const HIP_CLOCK=[[0,0],[180,195],[220,250],[280,298],[320,320],[368,368],[450,466],[620,604],[760,760]] as const;
 const CHEST_CLOCK=[[0,0],[200,200],[228,235],[280,284],[320,320],[368,368],[450,438],[620,598],[760,760]] as const;

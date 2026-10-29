@@ -29,7 +29,7 @@ test('each signature keeps the real contact and hitstop across enemy shapes and 
 });
 
 test('effects preserve the face, scene borders and exact off-mode motion while remaining seekable',()=>{
- for(const skill of SIGNATURE_SKILLS){const r=director.recipe(input,skill),style=r.motion.motion!.style,study=new CardinalSwordStudy(catalog,rig,style,style==='SWEEP'?'HORIZONTAL':'POLISHED',Boolean(r.motion.layout));
+ for(const skill of SIGNATURE_SKILLS){const r=director.recipe(input,skill),style=r.motion.motion!.style,study=new CardinalSwordStudy(catalog,rig,style,r.motion.motion!.version==='sword-motion-4.0.0'?'FULL_BODY':style==='SWEEP'?'HORIZONTAL':'POLISHED',Boolean(r.motion.layout));
   const times=[0,40,r.cues[1].start+40,r.cues[2].start,r.impactAt-20,r.impactAt,r.impactAt+r.stop-1,r.impactAt+r.stop+60,r.duration-1,r.duration,r.duration+320];
   for(const time of times){const on=director.renderFrame(r,time),off=director.renderFrame(r,time,false);assert.equal(hash(off.pixels),hash(study.renderFrame(r.motion,director.baseTime(r,time),false).pixels));
    for(let y=0;y<256;y++)for(let x=0;x<384;x++)if(y===0||y===255||x===0||x===383){const n=(y*384+x)*4;assert.deepEqual(Array.from(on.pixels.subarray(n,n+4)),Array.from(off.pixels.subarray(n,n+4)));}
