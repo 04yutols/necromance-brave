@@ -1,0 +1,50 @@
+{
+  "libraryDigest": "42584c16eb7ce3c0c5f66ba83ea24d17d56d273562a63b67899722b7c9771ada",
+  "rigDigest": "2bede7a80e8fc76aa9e8e56e6575b30c28d5961b4d6ff32b4e76099149ef8c8e",
+  "sharedPalette": 256,
+  "integerScale": 2,
+  "crop": [
+    32,
+    64,
+    320,
+    192
+  ],
+  "clips": [
+    {
+      "frames": 34,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/skill-vfx/gifs/normal.gif",
+      "width": 640,
+      "durationMs": 1090,
+      "bytes": 301025,
+      "sha256": "208bee815b1fea98c98c8234fd191ce94f4ad37651a57996eec79529ffab00c4"
+    },
+    {
+      "frames": 40,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/skill-vfx/gifs/fire.gif",
+      "width": 640,
+      "durationMs": 1280,
+      "bytes": 352334,
+      "sha256": "c0c74a58998b81c34010e55dde1c175d9eca7a36d6fb28bf05a8c3904045dc10"
+    },
+    {
+      "frames": 27,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/skill-vfx/gifs/lightning.gif",
+      "width": 640,
+      "durationMs": 860,
+      "bytes": 243705,
+      "sha256": "93d87bf58b7d326065af7344e32fc9bfdb09581d59a0b605a0ea0abd6d4050f6"
+    },
+    {
+      "frames": 49,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/skill-vfx/gifs/power.gif",
+      "width": 640,
+      "durationMs": 1570,
+      "bytes": 402324,
+      "sha256": "f814afa803c353009107fae302cd5104d85d3979c77fd4c06db39aedff6c25d4"
+    }
+  ]
+}

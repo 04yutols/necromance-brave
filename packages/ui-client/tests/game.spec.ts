@@ -62,6 +62,22 @@ test('mobile fixed zones fit short and tall viewports and preserve 6/80/14 ratio
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: 'test-results/registration-mobile.png', fullPage: true });
 });
+test('primary battle commands stay reachable while scrolling a short mobile stage',async({page})=>{
+ const g=new GameRuntime(createGameSave(76544));g.save.run.activeSpotId='SPOT_02_FIELD';
+ g.combat=new CombatSession(g.party,g.ecosystem.monsters[0],0,new SeededPRNG(76544));
+ g.combat.party.forEach((a,i)=>{a.waitCount=i*30;});g.combat.enemy.waitCount=200;await g.persist();
+ await page.setViewportSize({width:320,height:568});await installEconomySave(page,g.save);
+ const commands=page.locator('#zone-console');await expect(commands).toHaveAttribute('data-layout','combat');
+ await expect(page.locator('[data-action="act"][data-value="NORMAL"]')).toHaveCount(1);
+ for(const bottom of [false,true]){
+  await page.locator('#zone-stage').evaluate((el,bottom)=>{el.scrollTop=bottom?el.scrollHeight:0;},bottom);
+  for(const command of ['[data-value="NORMAL"]','[data-value="PARRY"]','[data-action="switch"]'])await expect(commands.locator(command)).toBeInViewport({ratio:1});
+ }
+ const before=(await readEconomySave(page)).run.combatSnapshot!.actions;
+ await commands.locator('[data-value="NORMAL"]').click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
+ expect((await readEconomySave(page)).run.combatSnapshot!.actions).toBeGreaterThan(before);
+});
+
 test('soul lab displays real effects and socket, rank and extraction survive IndexedDB reload without stacking', async ({ page }) => {
   const save = createGameSave(33);
   const soul = structuredClone(CardinalMonsterAndSoulGenerator.generateFloorEcosystem(6, 42).souls[7]);
@@ -308,15 +324,27 @@ test('a saved VIP defeat returns safely without completing the rescue milestone'
  const{g,node}=await specialRouteSave('NODE_06_VIP_RESCUE');g.chooseNode(node.lane);g.combat!.rules!.state.vip!.hp=0;await g.persist();await installEconomySave(page,g.save);await page.reload();await page.locator('[data-action="act"][data-value="NORMAL"]').click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');const saved=await readEconomySave(page);expect(saved.floors[0].milestoneFlags&32).toBe(0);expect(saved.run.activeSpotId).toBe('SPOT_01_TOWN');expect(saved.inventory.player.hp).toBe(saved.inventory.player.maxHp);
 });
 
-test('all paper dolls use transparent 64px rasters and retain the actual main and off-hand floors',async({page})=>{
+test('engraved paper dolls retain equipment floors, identity and smooth transparent rasters',async({page})=>{
  const save=createGameSave(70707),sub=structuredClone(CardinalTownEconomyGenerator.generateTownMarketAndRecipes(21,0,42).stock.find(w=>w.weaponType==='RAPIER')!);sub.id='raster_sub';save.inventory.playerOffHand=sub;
  save.profile.authority=CardinalUniqueSkillSynthesizer.synthesizeTier2Authority('SWORD_1H','RAPIER',{STR:700,AGI:1000,VIT:700,DEX:700});
  await installEconomySave(page,save);
  const hero=page.locator('.hero canvas.paper-doll');await expect(hero).toHaveAttribute('data-rendered','true');await expect(hero).toHaveAttribute('data-floor','1');await expect(hero).toHaveAttribute('data-sub-floor','21');await expect(hero).toHaveAttribute('data-sub','RAPIER');
  await expect(page.locator('svg.paper-doll')).toHaveCount(0);await expect(page.locator('canvas.paper-doll[data-rendered="true"]')).toHaveCount(4);
- const pixels=await hero.evaluate((c:HTMLCanvasElement)=>{const data=c.getContext('2d')!.getImageData(0,0,64,64).data,colors=new Set();let transparent=0,partial=0;for(let i=0;i<data.length;i+=4){if(data[i+3]===0)transparent++;else if(data[i+3]!==255)partial++;else colors.add(Array.from(data.slice(i,i+3)).join(','));}return{colors:colors.size,transparent,partial,smoothing:getComputedStyle(c).imageRendering};});
- expect(pixels.colors).toBeLessThanOrEqual(16);expect(pixels.transparent).toBeGreaterThan(2000);expect(pixels.partial).toBe(0);expect(pixels.smoothing).toBe('pixelated');
+ const pixels=await hero.evaluate((c:HTMLCanvasElement)=>{const data=c.getContext('2d')!.getImageData(0,0,c.width,c.height).data,colors=new Set();let transparent=0,partial=0;for(let i=0;i<data.length;i+=4){if(data[i+3]===0)transparent++;else if(data[i+3]!==255)partial++;else colors.add(Array.from(data.slice(i,i+3)).join(','));}return{width:c.width,height:c.height,colors:colors.size,transparent,partial,smoothing:getComputedStyle(c).imageRendering};});
+ expect(pixels.width).toBe(240);expect(pixels.height).toBe(320);expect(pixels.colors).toBeGreaterThan(16);expect(pixels.transparent).toBeGreaterThan(30000);expect(pixels.partial).toBeGreaterThan(0);expect(pixels.smoothing).toBe('auto');
+ const identity=JSON.parse((await hero.getAttribute('data-identity'))!);expect(identity.seed).toBe(save.profile.masterSeed);expect(identity.mainItemId).toBe(save.inventory.playerEquippedWeapon.id);expect(identity.subItemId).toBe(sub.id);
  await page.reload();await expect(hero).toHaveAttribute('data-rendered','true');await expect(hero).toHaveAttribute('data-sub-floor','21');
+});
+
+test('equipping another weapon keeps the actual weapon in town and map portraits after reload',async({page})=>{
+ const save=createGameSave(76543),weapon=structuredClone(CardinalTownEconomyGenerator.generateTownMarketAndRecipes(1,0,76543).stock.find(w=>w.weaponType==='KATANA')!);
+ save.inventory.playerWeaponArsenal.push(weapon);await installEconomySave(page,save);
+ await page.locator('[data-action="town-tab"][data-value="forge"]').click();
+ await page.locator(`[data-action="equip"][data-value="${weapon.id}"]`).click();
+ const hero=page.locator('.hero canvas.paper-doll');await expect(hero).toHaveAttribute('data-main','KATANA');
+ await page.getByRole('button',{name:'地図',exact:true}).click();await expect(hero).toHaveAttribute('data-main','KATANA');
+ expect(JSON.parse((await hero.getAttribute('data-identity'))!).mainItemId).toBe(weapon.id);
+ await page.reload();await expect(hero).toHaveAttribute('data-main','KATANA');await expect(hero).toHaveAttribute('data-rendered','true');
 });
 
 test('authenticated HTTP sync reconnects offline changes and lets a second device restore with a local backup',async({page,browser})=>{

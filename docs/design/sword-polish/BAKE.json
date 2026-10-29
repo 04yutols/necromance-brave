@@ -1,0 +1,88 @@
+{
+  "version": "sword-rig-assets-1",
+  "sourceSha256": "77bb9110c142f66bccf9eda168af704e7e047baf4027531bc105de90e7297ea9",
+  "headSourceCatalogDigest": "61a9371443f8f3f196cadb27a55949c72312fa7b2525e8f9a2cde4463104f6d2",
+  "rigSha256": "63deb47bfd5c948f5628a853bdccaa9f6bca73af29515e2c78ecf7b2d6599fb0",
+  "parts": {
+    "TORSO": {
+      "width": 36,
+      "height": 32,
+      "pivot": [
+        18,
+        30
+      ]
+    },
+    "HIPS": {
+      "width": 40,
+      "height": 20,
+      "pivot": [
+        20,
+        9
+      ]
+    },
+    "REAR_LEG": {
+      "width": 22,
+      "height": 36,
+      "pivot": [
+        11,
+        2
+      ]
+    },
+    "FRONT_LEG": {
+      "width": 22,
+      "height": 36,
+      "pivot": [
+        11,
+        2
+      ]
+    },
+    "UPPER_ARM": {
+      "width": 18,
+      "height": 11,
+      "pivot": [
+        2,
+        5
+      ]
+    },
+    "FOREARM": {
+      "width": 17,
+      "height": 10,
+      "pivot": [
+        2,
+        5
+      ]
+    },
+    "HAND": {
+      "width": 11,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ]
+    },
+    "FREE_ARM": {
+      "width": 17,
+      "height": 32,
+      "pivot": [
+        10,
+        3
+      ]
+    },
+    "SCARF": {
+      "width": 32,
+      "height": 22,
+      "pivot": [
+        29,
+        4
+      ]
+    },
+    "HEAD": {
+      "width": 66,
+      "height": 62,
+      "pivot": [
+        39,
+        58
+      ]
+    }
+  }
+}

@@ -1,91 +1,101 @@
-import { getFloorContext, WeaponCategory } from '@necromance/cardinal-engine';
+import { CardinalVisualGenerator as Visuals, getFloorContext, type MonsterDef, type WeaponCategory, type VisualIdentity, type VisualRole, type VisualEquipment } from '@necromance/cardinal-engine';
+import { ironCharacter, ironDefs, ironWeapon, ironMonster } from './BlackIronArt.js';
+
+export const PAPER_DOLL_SIZE = { width: 240, height: 320 } as const;
+type SubEquipment = VisualEquipment;
+const mainTypes: readonly WeaponCategory[] = ['SWORD_1H', 'RAPIER', 'DAGGER', 'KATANA', 'AXE_2H', 'SCYTHE', 'MACE_2H'];
+const roles: readonly VisualRole[] = ['PLAYER', 'DPS', 'TANK', 'HEAL', 'ENEMY'];
+const safeRole = (role: string): VisualRole => roles.includes(role as VisualRole) ? role as VisualRole : 'PLAYER';
+const escapeAttribute = (value: string) => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+let nextId = 0;
+
 export class ProceduralWeaponAndPaperDollRenderer {
-  public static weapon(type: WeaponCategory, floor: number, size = 100): string {
-    const [blade, aura] = getFloorContext(floor).palette;
-    const shapes: Record<WeaponCategory, string> = {
-      SWORD_1H: 'M29 45L27 12L32 3L37 12L35 45Z', RAPIER: 'M31 47L32 2L34 47Z',
-      AXE_2H: 'M29 14Q8 4 8 27Q18 39 29 24L35 24Q48 36 55 25Q57 4 35 14Z',
-      SCYTHE: 'M30 17Q51 2 59 30Q50 14 33 24Z', KATANA: 'M29 46Q38 18 45 4Q45 26 33 48Z',
-      DAGGER: 'M28 43L27 25L32 13L37 25L36 43Z', MACE_2H: 'M17 8H47V28H17Z'
-    };
-    return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 64 64" class="weapon-art"><path d="${shapes[type]}" fill="${blade}" stroke="${aura}" stroke-width="1.5"/><path d="M32 28V59M23 46H41" fill="none" stroke="#C9A66B" stroke-width="3"/><path d="M32 12V40" stroke="${aura}" opacity=".6"/></svg>`;
+  public static weapon(type: WeaponCategory, floor: number, size = 100, identity: VisualIdentity = {}): string {
+    validate(type, floor, 'EMPTY', floor);
+    if (!Number.isFinite(size) || size <= 0 || size > 1024) throw new RangeError('Invalid weapon size');
+    const r = Visuals.weapon(type, floor, identity.seed, identity.mainItemId, identity.mainRarity), id = `iron${++nextId}`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="${size}" height="${size * 7 / 3}" viewBox="0 0 120 280" class="weapon-art">${ironDefs(id, r.aura, r.cloth)}${ironWeapon(r, id)}</svg>`;
   }
-  public static paperDollSvg(type: WeaponCategory, floor: number, role = 'PLAYER',sub:WeaponCategory|'SHIELD'|'EMPTY'='EMPTY',subFloor=floor): string {
-    const aura = getFloorContext(floor).palette[1];
-    const robe = role === 'TANK' ? '#64748B' : role === 'HEAL' ? '#397F70' : '#334155';
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" aria-hidden="true" viewBox="0 0 64 64" class="paper-doll" shape-rendering="crispEdges">
-      <g data-layer="body"><path d="M25 38H31V57H22V53H25ZM34 38H40V53H43V57H34Z" fill="#111827"/><path d="M25 12H40V26H25Z" fill="#C9A66B"/><path d="M24 10H41V17H24Z" fill="#1C222D"/></g>
-      <g data-layer="armor"><path d="M23 27H42V44H21V30H17V40H12V28H21Z" fill="${robe}"/><path d="M23 28H40V31H23ZM27 35H37V38H27Z" fill="${aura}" opacity=".6"/></g>
-      <g data-layer="main-weapon" transform="translate(19 5) scale(.62)">${this.weapon(type, floor, 64).replace(/<svg[^>]*>|<\/svg>/g, '')}</g>
-      <g data-layer="sub-hand">${sub==='SHIELD'?`<path d="M5 26H18V43L12 48L5 43Z" fill="#94A3B8"/><path d="M8 29H15V40H8Z" fill="${aura}"/>`:sub==='EMPTY'?'':`<g transform="translate(0 8) scale(.5)">${this.weapon(sub,subFloor,64).replace(/<svg[^>]*>|<\/svg>/g,'')}</g>`}</g></svg>`;
-  }
-  public static paperDoll(type: WeaponCategory, floor: number, role = 'PLAYER', sub: WeaponCategory|'SHIELD'|'EMPTY' = 'EMPTY', subFloor = floor): string {
+
+  public static paperDollSvg(type: WeaponCategory, floor: number, role = 'PLAYER', sub: SubEquipment = 'EMPTY', subFloor = floor, identity: VisualIdentity = {}): string {
     validate(type, floor, sub, subFloor);
-    const safeRole = role === 'TANK' || role === 'HEAL' ? role : 'PLAYER';
-    return `<canvas aria-hidden="true" width="64" height="64" class="paper-doll" data-main="${type}" data-floor="${floor}" data-role="${safeRole}" data-sub="${sub}" data-sub-floor="${subFloor}"></canvas>`;
+    const r = Visuals.character(safeRole(role), identity);
+    const main = Visuals.weapon(type, floor, identity.seed, identity.mainItemId, identity.mainRarity);
+    const off = sub === 'EMPTY' ? undefined : Visuals.weapon(sub, subFloor, identity.seed, identity.subItemId, identity.subRarity);
+    // Rasters are isolated SVG documents; stable IDs keep identical inputs byte-identical.
+    const id = 'doll';
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320" viewBox="0 0 240 320">${ironDefs(id, main.aura, r.cloth)}${ironCharacter(r, id, main, off)}</svg>`;
   }
+
+  public static paperDoll(type: WeaponCategory, floor: number, role = 'PLAYER', sub: SubEquipment = 'EMPTY', subFloor = floor, identity: VisualIdentity = {}): string {
+    validate(type, floor, sub, subFloor);
+    Visuals.character(safeRole(role), identity);
+    const encoded = escapeAttribute(JSON.stringify(identity));
+    return `<canvas aria-hidden="true" width="240" height="320" class="paper-doll" data-main="${type}" data-floor="${floor}" data-role="${safeRole(role)}" data-sub="${sub}" data-sub-floor="${subFloor}" data-identity="${encoded}"></canvas>`;
+  }
+
   public static async mountPaperDolls(root: ParentNode): Promise<void> {
     await Promise.all(Array.from(root.querySelectorAll<HTMLCanvasElement>('canvas.paper-doll')).map(async canvas => {
       const d = canvas.dataset;
-      const pixels = await cachedRaster(d.main as WeaponCategory, Number(d.floor), d.role!, d.sub as SubEquipment, Number(d.subFloor));
+      const pixels = await cachedRaster(d.main as WeaponCategory, Number(d.floor), d.role!, d.sub as SubEquipment, Number(d.subFloor), JSON.parse(d.identity ?? '{}') as VisualIdentity);
       if (!canvas.isConnected) return;
       const context = canvas.getContext('2d');
       if (!context) throw new Error('Paper Doll canvas unavailable');
-      context.imageSmoothingEnabled = false;
       context.putImageData(pixels, 0, 0);
       canvas.dataset.rendered = 'true';
     }));
   }
+
+  public static backdrop(floor: number): string {
+    const aura = getFloorContext(floor).palette[1];
+    const arches = Array.from({ length: 4 }, (_, i) => {
+      const x = 16 + i * 98;
+      return `<path d="M${x} 245V95Q${x + 32} 19 ${x + 64} 95V245H${x + 56}V96Q${x + 32} 40 ${x + 8} 96V245Z" fill="#243236" stroke="#536567" stroke-width=".7"/>`;
+    }).join('');
+    const tiles = Array.from({ length: 7 }, (_, i) => `<path d="M${i * 65} 320L195 231"/>`).join('');
+    return `<svg class="iron-backdrop" viewBox="0 0 390 320" preserveAspectRatio="none" aria-hidden="true">${arches}<circle cx="279" cy="138" r="51" fill="none" stroke="${aura}" stroke-opacity=".2"/><path d="M0 244H390V320H0Z" fill="#182326"/><g stroke="#536567" stroke-width=".6" opacity=".5">${tiles}<path d="M0 262H390M0 287H390M0 318H390"/></g></svg>`;
+  }
+
+  public static enemy(enemy: Pick<MonsterDef, 'id' | 'floor' | 'skeleton' | 'encounterKind'>, seed: number): string {
+    const r = Visuals.character('ENEMY', { seed, subjectId: enemy.id }), aura = getFloorContext(enemy.floor).palette[1], id = `enemy${++nextId}`;
+    const weapon = Visuals.weapon('SWORD_1H', enemy.floor, seed, `${enemy.id}/weapon`, 'RARE');
+    const skeleton = enemy.encounterKind === 'RARE_RABBIT' ? 'SKEL_RABBIT' : enemy.id.endsWith('_TRAP_MIMIC') ? 'SKEL_MIMIC' : enemy.skeleton;
+    return `<svg xmlns="http://www.w3.org/2000/svg" class="enemy-art" viewBox="0 0 240 320" aria-hidden="true">${ironDefs(id, aura, r.cloth)}${ironMonster(skeleton, r, id, aura, weapon)}</svg>`;
+  }
 }
 
-type SubEquipment = WeaponCategory|'SHIELD'|'EMPTY';
-const weaponTypes: WeaponCategory[] = ['SWORD_1H','RAPIER','AXE_2H','SCYTHE','KATANA','DAGGER','MACE_2H'];
-function validate(type: WeaponCategory, floor: number, sub: SubEquipment, subFloor: number) {
-  if (!weaponTypes.includes(type) || ![...weaponTypes,'SHIELD','EMPTY'].includes(sub) || ![floor,subFloor].every(f => Number.isInteger(f) && f >= 1 && f <= 100)) throw new RangeError('Invalid Paper Doll equipment');
+function validate(type: WeaponCategory, floor: number, sub: SubEquipment, subFloor: number): void {
+  if (!mainTypes.includes(type)) throw new RangeError('Invalid Paper Doll main weapon');
+  Visuals.assertEquipment(type, floor);
+  Visuals.assertEquipment(sub, subFloor);
 }
 const cache = new Map<string, Promise<ImageData>>();
-function cachedRaster(type: WeaponCategory, floor: number, role: string, sub: SubEquipment, subFloor: number): Promise<ImageData> {
-  const key = JSON.stringify([type,floor,role,sub,subFloor]);
+function cachedRaster(type: WeaponCategory, floor: number, role: string, sub: SubEquipment, subFloor: number, identity: VisualIdentity): Promise<ImageData> {
+  const key = JSON.stringify([Visuals.version, type, floor, role, sub, subFloor, identity]);
   const existing = cache.get(key);
   if (existing) { cache.delete(key); cache.set(key, existing); return existing; }
-  const task = rasterizePaperDoll(type,floor,role,sub,subFloor).then(c => c.getContext('2d')!.getImageData(0,0,64,64));
-  cache.set(key,task);
-  if (cache.size > 256) cache.delete(cache.keys().next().value!);
+  const task = rasterizePaperDoll(type, floor, role, sub, subFloor, identity).then(c => c.getContext('2d')!.getImageData(0, 0, c.width, c.height));
+  cache.set(key, task);
+  if (cache.size > 128) cache.delete(cache.keys().next().value!);
   void task.catch(() => { if (cache.get(key) === task) cache.delete(key); });
   return task;
 }
 
-async function raster(source: string, colors: string[]): Promise<OffscreenCanvas> {
+async function raster(source: string, width: number, height: number): Promise<OffscreenCanvas> {
   const url = URL.createObjectURL(new Blob([source], { type: 'image/svg+xml' }));
-  const bitmap = new Image(); bitmap.src = url;
+  const bitmap = new Image();
   try {
+    bitmap.src = url;
     await bitmap.decode();
-    const canvas = new OffscreenCanvas(64,64), ctx = canvas.getContext('2d');
+    const canvas = new OffscreenCanvas(width, height), ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Paper Doll rasterizer unavailable');
-    ctx.imageSmoothingEnabled = false; ctx.drawImage(bitmap,0,0,64,64);
-    const palette = [...new Set(colors)].map(hex => [1,3,5].map(offset => parseInt(hex.slice(offset,offset+2),16)));
-    if (palette.length > 16) throw new Error('Paper Doll palette exceeds 16 colors');
-    const pixels = ctx.getImageData(0,0,64,64);
-    for (let i=0; i<pixels.data.length; i+=4) {
-      if (pixels.data[i+3] < 128) { pixels.data.fill(0,i,i+4); continue; }
-      let nearest=palette[0], distance=Infinity;
-      for (const color of palette) {
-        const d=color.reduce((sum,channel,c) => sum+(pixels.data[i+c]-channel)**2,0);
-        if (d<distance) { distance=d; nearest=color; }
-      }
-      pixels.data.set(nearest,i); pixels.data[i+3]=255;
-    }
-    ctx.putImageData(pixels,0,0); return canvas;
+    ctx.drawImage(bitmap, 0, 0, width, height);
+    return canvas;
   } finally { URL.revokeObjectURL(url); }
 }
-export async function rasterizePaperDoll(type: WeaponCategory, floor: number, role='PLAYER', sub: SubEquipment='EMPTY', subFloor=floor): Promise<OffscreenCanvas> {
-  validate(type,floor,sub,subFloor);
-  return raster(ProceduralWeaponAndPaperDollRenderer.paperDollSvg(type,floor,role,sub,subFloor), [
-    '#111827','#C9A66B','#1C222D','#64748B','#397F70','#334155','#94A3B8',
-    ...getFloorContext(floor).palette.slice(0,2),...getFloorContext(subFloor).palette.slice(0,2)
-  ]);
+export async function rasterizePaperDoll(type: WeaponCategory, floor: number, role = 'PLAYER', sub: SubEquipment = 'EMPTY', subFloor = floor, identity: VisualIdentity = {}): Promise<OffscreenCanvas> {
+  return raster(ProceduralWeaponAndPaperDollRenderer.paperDollSvg(type, floor, role, sub, subFloor, identity), PAPER_DOLL_SIZE.width, PAPER_DOLL_SIZE.height);
 }
-export async function rasterizeWeaponLayer(type: WeaponCategory, floor: number): Promise<OffscreenCanvas> {
-  validate(type,floor,'EMPTY',floor);
-  return raster(ProceduralWeaponAndPaperDollRenderer.weapon(type,floor,64).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '), [...getFloorContext(floor).palette.slice(0,2),'#C9A66B']);
+export async function rasterizeWeaponLayer(type: WeaponCategory, floor: number, identity: VisualIdentity = {}): Promise<OffscreenCanvas> {
+  return raster(ProceduralWeaponAndPaperDollRenderer.weapon(type, floor, 120, identity), 120, 280);
 }

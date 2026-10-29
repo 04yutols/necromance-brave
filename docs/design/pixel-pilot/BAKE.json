@@ -1,0 +1,11 @@
+{
+  "version": "pixel-assets-1",
+  "alphaThreshold": 128,
+  "bodyScale": 0.225,
+  "weaponScale": 0.13,
+  "sourceHashes": {
+    "hero": "72670ed810f4e5e9a3a74da77dead046fad7ebac455630e786a679fd0805184b",
+    "weapons": "cdfa0260ffa7b05a9987fecc0864873771394eb923cb1c60d7def88c597c7c4d"
+  },
+  "catalogFileSha256": "315f5280d9a9e9668d35355a3f07effc65c40e55471af9dd5f0bd55379f7fd14"
+}

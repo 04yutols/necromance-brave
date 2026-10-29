@@ -1,0 +1,134 @@
+{
+  "errors": [],
+  "layouts": [
+    {
+      "screen": "registration",
+      "width": 320,
+      "height": 568,
+      "body": 320,
+      "stageWidth": 318,
+      "stageScroll": 318,
+      "appHeight": 568,
+      "art": 1
+    },
+    {
+      "screen": "registration",
+      "width": 390,
+      "height": 844,
+      "body": 390,
+      "stageWidth": 388,
+      "stageScroll": 388,
+      "appHeight": 844,
+      "art": 1
+    },
+    {
+      "screen": "registration",
+      "width": 430,
+      "height": 932,
+      "body": 430,
+      "stageWidth": 428,
+      "stageScroll": 428,
+      "appHeight": 932,
+      "art": 1
+    },
+    {
+      "screen": "registration",
+      "width": 1440,
+      "height": 900,
+      "body": 1440,
+      "stageWidth": 504,
+      "stageScroll": 504,
+      "appHeight": 900,
+      "art": 1
+    },
+    {
+      "screen": "scout",
+      "width": 320,
+      "height": 568,
+      "body": 320,
+      "stageWidth": 318,
+      "stageScroll": 318,
+      "appHeight": 568,
+      "art": 4
+    },
+    {
+      "screen": "scout",
+      "width": 390,
+      "height": 844,
+      "body": 390,
+      "stageWidth": 388,
+      "stageScroll": 388,
+      "appHeight": 844,
+      "art": 4
+    },
+    {
+      "screen": "forge",
+      "width": 390,
+      "height": 844,
+      "body": 390,
+      "stageWidth": 388,
+      "stageScroll": 388,
+      "appHeight": 844,
+      "art": 1
+    },
+    {
+      "screen": "shop",
+      "width": 390,
+      "height": 844,
+      "body": 390,
+      "stageWidth": 388,
+      "stageScroll": 388,
+      "appHeight": 844,
+      "art": 1
+    },
+    {
+      "screen": "combat",
+      "width": 320,
+      "height": 568,
+      "body": 320,
+      "stageWidth": 318,
+      "stageScroll": 318,
+      "appHeight": 568,
+      "art": 5
+    },
+    {
+      "screen": "combat",
+      "width": 390,
+      "height": 844,
+      "body": 390,
+      "stageWidth": 388,
+      "stageScroll": 388,
+      "appHeight": 844,
+      "art": 5
+    },
+    {
+      "screen": "combat",
+      "width": 430,
+      "height": 932,
+      "body": 430,
+      "stageWidth": 428,
+      "stageScroll": 428,
+      "appHeight": 932,
+      "art": 5
+    },
+    {
+      "screen": "combat",
+      "width": 1440,
+      "height": 900,
+      "body": 1440,
+      "stageWidth": 504,
+      "stageScroll": 504,
+      "appHeight": 900,
+      "art": 5
+    }
+  ],
+  "screens": [
+    "registration",
+    "scout",
+    "town",
+    "forge",
+    "shop",
+    "combat"
+  ],
+  "passed": true
+}

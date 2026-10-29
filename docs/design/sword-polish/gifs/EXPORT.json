@@ -1,0 +1,63 @@
+{
+  "sourceHashes": {
+    "attack": "cb695a966eae67f642585dc2f6906c026f72ea8c221ad2b9335e0109ae9121be",
+    "comparison": "7aba2c109798b8557f3f32e78a96dc2279144d4f57a6b3eff5535d4e3f2fd790"
+  },
+  "rendererRecipe": {
+    "version": "sword-study-1.0.0",
+    "rigDigest": "35748cd97c7e1b7a0e0a0ea4fb69ad2d4d0183eace54ab196c9c6d961f4f6662",
+    "scene": {
+      "version": "pixel-studio-1.0.0",
+      "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+      "seed": 7,
+      "actor": "PLAYER",
+      "enemy": "WOLF",
+      "weapon": "SWORD_1H",
+      "subjectId": "PLAYER/pixel-studio",
+      "itemId": "studio/SWORD_1H",
+      "enemyId": "studio/WOLF",
+      "cloth": 0,
+      "gem": 1,
+      "enemyTone": 0,
+      "sparkSeed": 1463699278
+    }
+  },
+  "sharedPalette": 256,
+  "integerScale": 2,
+  "crop": [
+    32,
+    64,
+    320,
+    192
+  ],
+  "comparisonLayout": "TOP_BEFORE_BOTTOM_AFTER",
+  "clips": [
+    {
+      "frames": 34,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/sword-polish/gifs/sword-normal.gif",
+      "width": 640,
+      "durationMs": 1090,
+      "bytes": 316554,
+      "sha256": "09dc03a282861584cc42d1584c56b6ee73c450d90bb14b201e9feec274020284"
+    },
+    {
+      "frames": 68,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/sword-polish/gifs/sword-slow.gif",
+      "width": 640,
+      "durationMs": 2180,
+      "bytes": 471581,
+      "sha256": "65b56d3653570d4a7edfc8f855cebedd9c41723639c95fc32acf025ba1955137"
+    },
+    {
+      "frames": 34,
+      "height": 768,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/sword-polish/gifs/sword-before-after.gif",
+      "width": 640,
+      "durationMs": 1090,
+      "bytes": 494386,
+      "sha256": "a5d7772f75cad1ef8463681828aa2bfac283fc7c56186cf307aa96d30a119641"
+    }
+  ]
+}

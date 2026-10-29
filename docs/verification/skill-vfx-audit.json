@@ -1,0 +1,1953 @@
+{
+  "version": "skill-vfx-1.0.0",
+  "libraryDigest": "42584c16eb7ce3c0c5f66ba83ea24d17d56d273562a63b67899722b7c9771ada",
+  "rigDigest": "2bede7a80e8fc76aa9e8e56e6575b30c28d5961b4d6ff32b4e76099149ef8c8e",
+  "cases": 216,
+  "passed": true,
+  "rows": [
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 288,
+      "sha256": "921af2062e35fabb574c33f0504a508811380a64ffe4b87bc259142ed316c7de",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 320,
+      "sha256": "916f4f09e3fbd5dd154e6f6a5a5892344138847fe17871571f0b817ae485fc6f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 352,
+      "sha256": "ae9fa0c2069ba95b2bd19d78328648a8b76da4afe935710d4e1b7211262a2c8b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 760,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1080,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 288,
+      "sha256": "921af2062e35fabb574c33f0504a508811380a64ffe4b87bc259142ed316c7de",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 320,
+      "sha256": "916f4f09e3fbd5dd154e6f6a5a5892344138847fe17871571f0b817ae485fc6f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 352,
+      "sha256": "ae9fa0c2069ba95b2bd19d78328648a8b76da4afe935710d4e1b7211262a2c8b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 760,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1080,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "1a05b3a7bf5487b6bf4ad658afe4cc036c44542a6b00b8aa32787172202cfc96",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 288,
+      "sha256": "001f014a69622dac91176d7f0a2147170ff29982f128484b14484f7c16775746",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 320,
+      "sha256": "ef9be98905d175bf752f945d8b162dc900b67adac2b3ec3c1ec608dbdeef0181",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 352,
+      "sha256": "17fbd8779075324f7dd9bedb983f812cc8351bb9844ab1c90747dcd881e7150a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 760,
+      "sha256": "1a05b3a7bf5487b6bf4ad658afe4cc036c44542a6b00b8aa32787172202cfc96",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1080,
+      "sha256": "1a05b3a7bf5487b6bf4ad658afe4cc036c44542a6b00b8aa32787172202cfc96",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 288,
+      "sha256": "b36c23d64f7e0a3fedcc51fb95449b395c90ed7f974fcaa950437c65489a60b0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 320,
+      "sha256": "2ce6fe644138e97bba4d213d64d10e5284af50927b0b7256fb801623ef41bfae",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 352,
+      "sha256": "be8ab80e11b838aec051398289f66a6cb60dea53be6338c77ceb35366437c048",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 760,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1080,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 288,
+      "sha256": "b36c23d64f7e0a3fedcc51fb95449b395c90ed7f974fcaa950437c65489a60b0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 320,
+      "sha256": "2ce6fe644138e97bba4d213d64d10e5284af50927b0b7256fb801623ef41bfae",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 352,
+      "sha256": "be8ab80e11b838aec051398289f66a6cb60dea53be6338c77ceb35366437c048",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 760,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1080,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "6d9e83a4b806986427f999df5a3d6ae191a0497376f1e82aa9e45ef2eac2316c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 288,
+      "sha256": "5b7fe79f4c668848293ca5139f42f82f2c8c123aae8747229db00a59a2a76c9f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 320,
+      "sha256": "25b85a7865ee6eb0e077c6d846ab42d25a65e1dd21b29a792529cf5d7b8790cf",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 352,
+      "sha256": "9d88de547839766d0b0b0c0536bec842b805ef11f22889e48a77ad524f1db74a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 760,
+      "sha256": "6d9e83a4b806986427f999df5a3d6ae191a0497376f1e82aa9e45ef2eac2316c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1080,
+      "sha256": "6d9e83a4b806986427f999df5a3d6ae191a0497376f1e82aa9e45ef2eac2316c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 288,
+      "sha256": "ece696d0f014d9118f9ab93e92ebf27d42a83d6178e366a1c97f9840aa88346c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 320,
+      "sha256": "1ebc468433509daaa0da72e31c938d6f3743f2fe2797890c5d157687a2d76c3f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 352,
+      "sha256": "d61b9bba8f226311a7608746b8618f660e2c080564e16101a032a69cba2e75e3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 760,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1080,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 288,
+      "sha256": "ece696d0f014d9118f9ab93e92ebf27d42a83d6178e366a1c97f9840aa88346c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 320,
+      "sha256": "1ebc468433509daaa0da72e31c938d6f3743f2fe2797890c5d157687a2d76c3f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 352,
+      "sha256": "d61b9bba8f226311a7608746b8618f660e2c080564e16101a032a69cba2e75e3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 760,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1080,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "816da1c2b4825b9a1139bd47da91ef0184b9419272cdab4402728e4757f72784",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 288,
+      "sha256": "166b4bfb32c682c204c4c0aa84abac16a7a499fd5d55ddcbc1460697c4c85131",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 320,
+      "sha256": "df7d5bfcad8338c0416267a26a03e9242cccaa7a26ff52d49c6059af9b26efe7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 352,
+      "sha256": "991e927ca868de77b07f1b10d48dfbd179861ba931228971ddaa848a3e663ec8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 760,
+      "sha256": "816da1c2b4825b9a1139bd47da91ef0184b9419272cdab4402728e4757f72784",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1080,
+      "sha256": "816da1c2b4825b9a1139bd47da91ef0184b9419272cdab4402728e4757f72784",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 380,
+      "sha256": "4925c6388f492fca5587dda0b73a4b378a39883d4a7a684449d82683bfc3f0f7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 412,
+      "sha256": "f83ef421dadf5b5d7ba0f00b32172c3f7ac8beeabab4280a0daf6343369218e3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 444,
+      "sha256": "6336cbe433cd6edd0d309a775af93508d298ea693521c1c9f84244227bff728c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 960,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1280,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 380,
+      "sha256": "a695e55b12b83fb606e4efa405e9593ee0f02206fdd08eaececba7a4992f13e3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 412,
+      "sha256": "ab5c95da109090b645e7f2ecc5e6c3707d563acebc83ce36877ef3788d93ed18",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 444,
+      "sha256": "417d9a6dface5d9bf6120df2f3bf34b14332c664ed58beb9aef0b5789d5f8cbb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 960,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1280,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "1a05b3a7bf5487b6bf4ad658afe4cc036c44542a6b00b8aa32787172202cfc96",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 380,
+      "sha256": "c96a51659a3cb74f91263d76020fd0e027bcb4e1b745e895cde32460ee86d76a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 412,
+      "sha256": "26d303769e7c61418f2223e73d04dbc86fb8c568dfe5e0d581488c39fccbf0d2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 444,
+      "sha256": "c159dd9e601f8a4e50686b5f2aafd9691e2073cccc8595ac5b9892b880621132",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 960,
+      "sha256": "1a05b3a7bf5487b6bf4ad658afe4cc036c44542a6b00b8aa32787172202cfc96",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1280,
+      "sha256": "1a05b3a7bf5487b6bf4ad658afe4cc036c44542a6b00b8aa32787172202cfc96",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 380,
+      "sha256": "5d82307cfe03a4027f8687d2800ec296f19c19e784f76b0b6908228e88eb70c1",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 412,
+      "sha256": "fb395985e8b43f6536d536a7aab93ae81c2aad0801873d68acc8c69e76b0c9fa",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 444,
+      "sha256": "239c53c6797a76189cc889af216a11b39111d4bdc6d0611e225734aa3c78be21",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 960,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1280,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 380,
+      "sha256": "5261b5b5c8853386ecd80cad21b11e3bae42daa1ffc0d96bc7f5446c1455cb4f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 412,
+      "sha256": "7d43129f12ab3168969fc34d7e206aa3c103b5f350ab8c535459e0fbf75cf725",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 444,
+      "sha256": "0db13f9a35565d38894769c3f9dc0342d579c074bb7bb47bc48bbf2bc14b0ac8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 960,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1280,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "6d9e83a4b806986427f999df5a3d6ae191a0497376f1e82aa9e45ef2eac2316c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 380,
+      "sha256": "feeead96d38cd687576000ad8d1561a5c52bd9aa347031758bb0197b6e00d0d7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 412,
+      "sha256": "1ba01cde69e7453cd990302bf6e74fc921cf0a43993fc50e7567b1ca7fec59af",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 444,
+      "sha256": "b98eaf6780807261c6e87b04e426003ac45250321faa0d3c4cc1d622d936b8e6",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 960,
+      "sha256": "6d9e83a4b806986427f999df5a3d6ae191a0497376f1e82aa9e45ef2eac2316c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1280,
+      "sha256": "6d9e83a4b806986427f999df5a3d6ae191a0497376f1e82aa9e45ef2eac2316c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 380,
+      "sha256": "8a50529498838b57f1960af63bb30baaee6a97a1fac73d74b319d08564a57357",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 412,
+      "sha256": "4dd6cff0db6f63bb0ae44bb735f3c849ff2dc5d9bd3b3165db5d4a8fd44c9bf4",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 444,
+      "sha256": "901b32a9dabb354292048da1ad8c34067e70ea60537c081a6792693d10ad7eea",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 960,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1280,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 380,
+      "sha256": "b889d16acfaba9440e7223b1c8fd5fdc9e39df6b688369cf6402896f92f9b1e4",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 412,
+      "sha256": "dff4cf9a98182c057288d61c9b74313a529e4d6860d56c9f871eb21838926c1f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 444,
+      "sha256": "81d4c2e5c549522da677bf83db090bc754549ac722da44d58f0d0560bb7ee5eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 960,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1280,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "816da1c2b4825b9a1139bd47da91ef0184b9419272cdab4402728e4757f72784",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 380,
+      "sha256": "fb770c66466dc631e7eb3c8f3bd4eb24a2e6306f3715c3f8d58d53e53ea4e490",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 412,
+      "sha256": "29b5670d359e1f48ea86eecc44b1bf7cb0485cb7b46193ac0bc5e6b72c63c2d7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 444,
+      "sha256": "6b7d3c9e0b18734cba0b45490c2e2c6c051a459c5841f6e289cc5af29306a607",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 960,
+      "sha256": "816da1c2b4825b9a1139bd47da91ef0184b9419272cdab4402728e4757f72784",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1280,
+      "sha256": "816da1c2b4825b9a1139bd47da91ef0184b9419272cdab4402728e4757f72784",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 162,
+      "sha256": "9fe97d77de4a3ec9e63a7f1118794fcc2a56aa56a96e53e47aa8174b36b1da4d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 194,
+      "sha256": "239c09c78ae2a085417f696c878e84c693daace9535efda9c52531bd137a5a88",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 226,
+      "sha256": "c07fd41d2904e0afe6c614b0aca87a88c4ce41d6420f2a27d6ac06447b418e7f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 520,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 840,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 162,
+      "sha256": "ce375501a33e322efa7de7aebf13596a375a5d958e9543d492a900649945ccf1",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 194,
+      "sha256": "c3084384c7c3ea2261fffb1ef731081946fd297df5f571c0cbf7941365766f64",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 226,
+      "sha256": "6b8435161a1c9c42d062ed1399a99edef5fa3a4197817d973a4d08c2b0a1b0ad",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 520,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 840,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "1a05b3a7bf5487b6bf4ad658afe4cc036c44542a6b00b8aa32787172202cfc96",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 162,
+      "sha256": "ede2a1698c6f6dfb8982a56813db8b094a6590ad79c2f9b4e58cde6f8188c1d7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 194,
+      "sha256": "e91494e2b72dd798a2b83a3fd6c0a69e32a51a0ef62b4c36bc43ccf797d1caa9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 226,
+      "sha256": "08f10707cfb61156a7e7c995002a7401ececf3a77f5dcde9b24cd5c113ef002e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 520,
+      "sha256": "1a05b3a7bf5487b6bf4ad658afe4cc036c44542a6b00b8aa32787172202cfc96",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 840,
+      "sha256": "1a05b3a7bf5487b6bf4ad658afe4cc036c44542a6b00b8aa32787172202cfc96",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 162,
+      "sha256": "ab3628827a4f56fc903d08f23318422470b60a1594aa4511e55c8a33d52be554",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 194,
+      "sha256": "5aa4f66f353b714e440451d742aee3dc6c762398f45312e5f995ba3c06f9020a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 226,
+      "sha256": "e462efb8921565e839834a4af8882a8aa1331e4f44be7de9ca56de8702ad9d97",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 520,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 840,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 162,
+      "sha256": "5f284b25a09f8cfcd9b3d9f48c46250bad73985bd011df07a427655171062b13",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 194,
+      "sha256": "202e3765bd05c6b524bbd05962a8a77fed6e3dee27f038749f444b7fde07e0eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 226,
+      "sha256": "371d190573859d742346c5873042f93f946e07f8b4c670a3af4261d581f5cbc6",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 520,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 840,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "6d9e83a4b806986427f999df5a3d6ae191a0497376f1e82aa9e45ef2eac2316c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 162,
+      "sha256": "04fc1019eff58c86409e386ac5fc1de586eab804a1a940b44f4c216704e3d01b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 194,
+      "sha256": "d7881d48390a2c6b185930b8c75b12686594238d803a3d4b342d4a73a44e8f57",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 226,
+      "sha256": "0303b57be866c2e74e0dbe9179586cb83f2a540eac950475ba389e95c99f43ee",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 520,
+      "sha256": "6d9e83a4b806986427f999df5a3d6ae191a0497376f1e82aa9e45ef2eac2316c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 840,
+      "sha256": "6d9e83a4b806986427f999df5a3d6ae191a0497376f1e82aa9e45ef2eac2316c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 162,
+      "sha256": "0d275d883fb7746b322fccd6e36ba6f5918660e7a22a10fc0c7b5f057da73736",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 194,
+      "sha256": "2f6c0062759b98a8d499439c76c15a746ab9e90628b22020238f255baaeccdb8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 226,
+      "sha256": "a78aaba0507ecaa171c1291928dbe62b28d187d036c382dbbf202def5a062a89",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 520,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 840,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 162,
+      "sha256": "1664f70573aa4433ab66ad70b01854183d730314847bff87687d34e6913be68e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 194,
+      "sha256": "22d504cace097cc14367e63b0a66d28e2bc70ac1221373b48f97db6308e33774",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 226,
+      "sha256": "533fd5e69e2d4b2a40bcf673772c001a1d1cbda8d4a6b8ae30a75ce553842a08",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 520,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 840,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "816da1c2b4825b9a1139bd47da91ef0184b9419272cdab4402728e4757f72784",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 162,
+      "sha256": "d9ca13ff5b1917d7539faa14ef29e84a78ec0eee75255eee3764728d8d806e27",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 194,
+      "sha256": "946c6f54ffa356ef4ac433d7532929a6e478811a1246a9b48e00b22e83745be6",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 226,
+      "sha256": "95704819d766efc8468fd4b311e186fe7ea212a17d5a3882363f2cc5a52d590a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 520,
+      "sha256": "816da1c2b4825b9a1139bd47da91ef0184b9419272cdab4402728e4757f72784",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 840,
+      "sha256": "816da1c2b4825b9a1139bd47da91ef0184b9419272cdab4402728e4757f72784",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 508,
+      "sha256": "2f3f47f119e96fed71398e4b533ab81711a2517df7e16685909439e07219eb5d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 540,
+      "sha256": "cc49ef93ad8f804e83e27eba2d534244afed191e1911387265563e59ba979cd2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 572,
+      "sha256": "768270df69ce04e7017ff768a9bda96483c88263814fa49bbe80851049991d0a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1220,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1540,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 508,
+      "sha256": "8a75cf6da5c79686c8d61aca7c185c3190c93d2bd1a351d4151e4625671d5377",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 540,
+      "sha256": "6a4835d14db37a17579cef742ce62da6fb16667f018d9c2631817ab7ebabe114",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 572,
+      "sha256": "f263fd8fa5da3be74fc13a81eac777ecceac92f7db6c0ed064403447b0951965",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1220,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1540,
+      "sha256": "fcd023534857f9459a51de56f3f96de596ff0d46cd43da8882096fd16fc08c74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "1a05b3a7bf5487b6bf4ad658afe4cc036c44542a6b00b8aa32787172202cfc96",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 508,
+      "sha256": "36281fe2c3a56b56557a87c662d64789425b3db2cf4350389798ebebe45f2920",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 540,
+      "sha256": "6dd5e270b5687d77d66b3c4c97d4882b9a6969e10b65f5c89a8e65a28cfe57af",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 572,
+      "sha256": "3882e3aab822640297b0188cf038c87cead729080dc463c803a0b071630ca129",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1220,
+      "sha256": "1a05b3a7bf5487b6bf4ad658afe4cc036c44542a6b00b8aa32787172202cfc96",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1540,
+      "sha256": "1a05b3a7bf5487b6bf4ad658afe4cc036c44542a6b00b8aa32787172202cfc96",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 508,
+      "sha256": "1aeaf0c4e49c6ea9fafea38aa820b06ca16e86187c1af80c200ad88fd64592bb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 540,
+      "sha256": "13b100b5309cbafc05b248eae94211743d03e4b3e6a9f139cc99fcb612349ecb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 572,
+      "sha256": "958995455934e289d845ea688afd9df0d8e3634c69f9cd09ed9b8227f79fe40d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1220,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1540,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 508,
+      "sha256": "cc9ad2902da91877c2423dabaec577f9085355d3436323170b351cda3546bafa",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 540,
+      "sha256": "3383cdbd875b7f7b7458f8ecd0f2c6da06b617d8e8ef792031c46cc4bd8f2a6c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 572,
+      "sha256": "e299bf681f601ef2c1ea3a804550fbf6a98b5a8c00c9c6f45a16c8fb7b47670e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1220,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1540,
+      "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "6d9e83a4b806986427f999df5a3d6ae191a0497376f1e82aa9e45ef2eac2316c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 508,
+      "sha256": "bd010c66e8f6b076097c09a9a28f7625507ec08ff93901faecdedce351aa815b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 540,
+      "sha256": "4c521da7bb062b197eb918df2fab13c06781bc49bbb48fa05107b2cda2d4acca",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 572,
+      "sha256": "12da8b4fbdc6bac534478504cafc6b8de8572836160faef0d45915e409a69267",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1220,
+      "sha256": "6d9e83a4b806986427f999df5a3d6ae191a0497376f1e82aa9e45ef2eac2316c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1540,
+      "sha256": "6d9e83a4b806986427f999df5a3d6ae191a0497376f1e82aa9e45ef2eac2316c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 508,
+      "sha256": "6af81b6180ec983c5a6817dcd18d4756d85e6d819bf389701ba092b56d836c22",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 540,
+      "sha256": "797043c69029534b30ba3a9b960210130184f7f77bdd00461cd88f3a6d07f29b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 572,
+      "sha256": "d7843b98a1be8fb503046941782b9c771a6e802a82a0c5a365a06c32b4e6f617",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1220,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1540,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 508,
+      "sha256": "86832ab261d9bfc805dd4b714cd9b6790f27295e891d8fc79a109378ee25d971",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 540,
+      "sha256": "d172da3378aa5fe727239c2e8662750d50871ff26787ae8da7229ed93fd6ffe8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 572,
+      "sha256": "e47463c41466db43618910bcb167d3a03bd58f6058beb23e4774a96773f96288",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1220,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1540,
+      "sha256": "4df0036b27b06d81057d64b05f665eba3c3d8dce3c0506e9eb535e213c170c02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "816da1c2b4825b9a1139bd47da91ef0184b9419272cdab4402728e4757f72784",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 508,
+      "sha256": "b5662b6263225fc4d4200680b6f6346da6acb79e62f47f076ea634a6fc9e5234",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 540,
+      "sha256": "6d82e3d6cb809f654bbce9c7ffdcdfcf27c92a19daa9b1bc8588d59b2300b61f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 572,
+      "sha256": "a89a9793190bde5598a56200755448855f3aad4fc20bf2a3d49c42e54e3838c6",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1220,
+      "sha256": "816da1c2b4825b9a1139bd47da91ef0184b9419272cdab4402728e4757f72784",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1540,
+      "sha256": "816da1c2b4825b9a1139bd47da91ef0184b9419272cdab4402728e4757f72784",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    }
+  ]
+}

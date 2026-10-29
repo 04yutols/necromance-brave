@@ -19,3 +19,68 @@
 [data-world-screen]>.panel>button{margin:4px 4px 4px 0;max-width:100%}
 [data-world-screen] article{border-top:1px solid var(--edge);padding-block:12px}
 [data-world-screen]>p{font-size:.75rem;line-height:1.85}
+
+/* Black iron engraving: material contrast, readable labels, and stable art bounds. */
+:root{--ink:#101719;--edge:#394748;--muted:#b0b7ae;--gold:#c5ad77;--cyan:#9dd9ca;color:#e3e2d2;background:#080d10}
+body{background:radial-gradient(ellipse at center,#263337,#080d10 72%)}
+#app-viewport{position:relative;border-color:var(--edge)}
+#zone-header,#zone-console button{font-size:11px}
+#zone-header{gap:10px}
+#zone-console{background:#152023;border-color:var(--edge)}
+button{background:#1b292d;border-color:#465654;border-radius:3px;font-size:13px;overflow-wrap:anywhere;white-space:normal}
+button:hover{background:#2c3c3c}
+button.primary{background:#bda36e;border-color:#d4c18e;color:#111b1d}
+input,select{min-width:0;max-width:100%;font-size:16px;border-color:#465654;background:#0d1518}
+.content{padding-inline:16px}
+.eyebrow,.role,.tag{font-size:11px;letter-spacing:.12em}
+.title{font-family:'Yu Mincho','Hiragino Mincho ProN',serif;font-size:24px;color:#e9e6d6}
+.subtitle,.panel p,.prose{font-size:12px;line-height:1.85}
+.dim,.resource,.quest,.empty,.map-node small,.route-card p,.actor-card .dim,.timeline span,.combat-log{font-size:11px}
+.panel{background:#182326;border-color:var(--edge);border-radius:3px}
+.panel h3{color:#d4c195;font-size:14px}
+.row{flex-wrap:wrap}
+.row>*{max-width:100%}
+.paper-doll{display:block;width:72px;height:96px;image-rendering:auto;object-fit:contain;flex-shrink:0}
+.hero{height:218px;background:radial-gradient(ellipse at 50% 85%,#344748,#101719 70%)}
+.hero:before{content:none}
+.hero:after{height:18px;background:linear-gradient(transparent,#101719)}
+.hero .paper-doll{width:132px;height:176px;filter:drop-shadow(0 7px 5px #0008)}
+.hero-label{z-index:2;top:14px;left:16px;right:16px;max-width:100%;font-size:11px;letter-spacing:.1em;color:#b9c3ba;overflow-wrap:anywhere}
+.hero-caption{top:36px;bottom:auto;left:16px;right:auto;font-size:11px;letter-spacing:.08em;color:#a6b2a8}
+.iron-backdrop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.68}
+.ally{grid-template-columns:68px minmax(0,1fr) auto;gap:8px;padding:12px}
+.ally>.paper-doll{width:68px;height:91px}
+.ally-name{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.ally button{font-size:11px;padding:7px;max-width:78px}
+.weapon-row{grid-template-columns:52px minmax(0,1fr) auto;gap:10px}
+.weapon-row>.weapon-art{display:block;width:52px;height:122px;max-width:100%;object-fit:contain}
+.weapon-row button{font-size:11px;padding:8px}
+.tabs button,.stat-grid button,.battle-actions button{font-size:12px}
+.tabs{gap:7px}
+.tabs button{padding:8px 10px}
+.combat-top{background:#101a1d}
+.combat-top>.row{align-items:flex-start;gap:7px}
+.combat-scene{height:228px;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:end;padding:12px 18px 44px;isolation:isolate;background:radial-gradient(ellipse at 72% 60%,#34433e,#101719 75%)}
+.combat-scene>.iron-backdrop{z-index:-1}
+.battle-player{min-width:0;display:grid;place-items:center}
+.battle-player>.paper-doll{width:117px;height:156px;max-width:100%;filter:drop-shadow(0 8px 4px #080d10)}
+.enemy-stage{height:156px;min-width:0;display:grid;place-items:center;background:none;position:static}
+.enemy-stage>.paper-doll{width:117px;height:156px;max-width:100%}
+.enemy-stage .enemy-silhouette{width:135px;height:135px;max-width:100%;fill:#394b48;stroke:#b4b69b;stroke-width:1.1;filter:drop-shadow(0 8px 4px #080d10)}
+.enemy-art{display:block;width:117px;height:156px;max-width:100%;filter:drop-shadow(0 8px 4px #080d10)}
+.threat{left:12px;right:12px;bottom:8px;text-align:center;font-size:11px;line-height:1.5;color:#e0b498;overflow-wrap:anywhere}
+.timeline{overflow-x:auto;scrollbar-width:thin;max-width:100%}
+.timeline span{flex-shrink:0;background:#1b2a2c;border-color:#3b514d}
+.actor-card{min-width:0;background:#18272a;border-color:#3c4e4a}
+.actor-card>.paper-doll{width:75px;height:100px}
+.actor-card>.row{align-items:flex-start}
+.progress-track{background:#2b3d3d}
+.progress-track.hp span{background:#9bbfb0}
+.progress-track.sp span{background:#8da9bb}
+.progress-track.break span{background:#c5ad77}
+.toast{position:relative;top:auto;left:auto;right:auto;margin:10px 12px;padding:12px;font-size:12px;line-height:1.75;background:#263b3b;border-color:#708477;overflow-wrap:anywhere;pointer-events:auto}
+@media(max-height:700px){.hero{height:165px}.hero .paper-doll{width:99px;height:132px}.hero-caption{display:none}.combat-scene{height:196px;padding-bottom:40px}.enemy-stage{height:130px}.enemy-stage .enemy-silhouette{width:116px;height:116px}.battle-player>.paper-doll,.enemy-stage>.paper-doll{width:96px;height:128px}.title{font-size:22px}}
+@media(max-width:350px){.content{padding-inline:12px}.ally{grid-template-columns:56px minmax(0,1fr) auto;padding:10px;gap:7px}.ally>.paper-doll{width:56px;height:75px}.ally button{max-width:69px}.weapon-row{gap:7px}.stat-grid{gap:4px}.stat-grid button{font-size:11px}.combat-scene{padding-inline:12px}.hero-label{font-size:11px;letter-spacing:.04em}}
+@media(max-height:700px){.enemy-art{width:96px;height:128px}}
+#zone-console[data-layout="combat"]{grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+#zone-console[data-layout="combat"] button{font-size:12px;padding:8px 4px;line-height:1.5}

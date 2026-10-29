@@ -1,0 +1,787 @@
+{
+  "version": "pixel-studio-assets-1",
+  "alphaThreshold": 128,
+  "palettePerActor": 192,
+  "sourceHashes": {
+    "player-one.png": "7bc2f080a06a07bbe475ed0eb9732205c9167ed223a668bfd0d490a7b4f60ee0",
+    "player-two.png": "75b9a538b52b4c4c77e55b5700ec2531a44015956ea50fa4382386109415068d",
+    "dps-one.png": "5b5f974e8bba64305c11e852a5e5755b9c1ec704b82728d16ac9aeefe5ccc25d",
+    "tank-two.png": "84f4944bef8b31c381d9ba857857a04c8a4a41301dfacd16791d669b21e594dc",
+    "slime.png": "36b06514e57b367a9df2740919ffcad3f13675773572bf845260f892f72dfcaf",
+    "wolf.png": "02d7bb57dde390e509fa9aea131a06e77a35506e795dba49f40e44593439f8db",
+    "golem.png": "1f26dbb293e5e6ad9857626b314afc3f9b50c253695952f9b8e903274273a600"
+  },
+  "catalogSha256": "f75e8912693f799c4f6f052d0edec3899f0618fcad09ec75162908ba9a5bb79f",
+  "cells": [
+    {
+      "file": "player-one.png",
+      "index": 0,
+      "width": 74,
+      "height": 107,
+      "sourceBounds": [
+        72,
+        13,
+        332,
+        386
+      ],
+      "component": 1,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "player-one.png",
+      "index": 1,
+      "width": 78,
+      "height": 107,
+      "sourceBounds": [
+        479,
+        13,
+        750,
+        386
+      ],
+      "component": 2,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "player-one.png",
+      "index": 2,
+      "width": 82,
+      "height": 107,
+      "sourceBounds": [
+        855,
+        13,
+        1143,
+        386
+      ],
+      "component": 3,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "player-one.png",
+      "index": 3,
+      "width": 96,
+      "height": 107,
+      "sourceBounds": [
+        1223,
+        13,
+        1559,
+        386
+      ],
+      "component": 4,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "player-one.png",
+      "index": 4,
+      "width": 99,
+      "height": 106,
+      "sourceBounds": [
+        1621,
+        16,
+        1969,
+        386
+      ],
+      "component": 5,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "player-one.png",
+      "index": 5,
+      "width": 96,
+      "height": 105,
+      "sourceBounds": [
+        48,
+        401,
+        384,
+        770
+      ],
+      "component": 8,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "player-one.png",
+      "index": 6,
+      "width": 80,
+      "height": 107,
+      "sourceBounds": [
+        473,
+        397,
+        751,
+        770
+      ],
+      "component": 6,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "player-one.png",
+      "index": 7,
+      "width": 81,
+      "height": 105,
+      "sourceBounds": [
+        847,
+        401,
+        1130,
+        770
+      ],
+      "component": 9,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "player-one.png",
+      "index": 8,
+      "width": 75,
+      "height": 107,
+      "sourceBounds": [
+        1278,
+        397,
+        1539,
+        770
+      ],
+      "component": 7,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "player-one.png",
+      "index": 9,
+      "width": 92,
+      "height": 103,
+      "sourceBounds": [
+        1647,
+        411,
+        1969,
+        770
+      ],
+      "component": 10,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "player-two.png",
+      "index": 0,
+      "width": 70,
+      "height": 105,
+      "sourceBounds": [
+        24,
+        86,
+        299,
+        495
+      ],
+      "component": 2,
+      "guidePixelsRemoved": 11506
+    },
+    {
+      "file": "player-two.png",
+      "index": 1,
+      "width": 64,
+      "height": 100,
+      "sourceBounds": [
+        346,
+        105,
+        595,
+        495
+      ],
+      "component": 3,
+      "guidePixelsRemoved": 11506
+    },
+    {
+      "file": "player-two.png",
+      "index": 2,
+      "width": 68,
+      "height": 108,
+      "sourceBounds": [
+        627,
+        74,
+        894,
+        495
+      ],
+      "component": 1,
+      "guidePixelsRemoved": 11506
+    },
+    {
+      "file": "player-two.png",
+      "index": 3,
+      "width": 76,
+      "height": 98,
+      "sourceBounds": [
+        889,
+        111,
+        1186,
+        495
+      ],
+      "component": 4,
+      "guidePixelsRemoved": 11506
+    },
+    {
+      "file": "player-two.png",
+      "index": 4,
+      "width": 81,
+      "height": 96,
+      "sourceBounds": [
+        1191,
+        119,
+        1509,
+        495
+      ],
+      "component": 6,
+      "guidePixelsRemoved": 11506
+    },
+    {
+      "file": "player-two.png",
+      "index": 5,
+      "width": 78,
+      "height": 99,
+      "sourceBounds": [
+        21,
+        573,
+        324,
+        962
+      ],
+      "component": 14,
+      "guidePixelsRemoved": 11506
+    },
+    {
+      "file": "player-two.png",
+      "index": 6,
+      "width": 69,
+      "height": 104,
+      "sourceBounds": [
+        340,
+        555,
+        609,
+        962
+      ],
+      "component": 11,
+      "guidePixelsRemoved": 11506
+    },
+    {
+      "file": "player-two.png",
+      "index": 7,
+      "width": 69,
+      "height": 104,
+      "sourceBounds": [
+        619,
+        555,
+        889,
+        962
+      ],
+      "component": 12,
+      "guidePixelsRemoved": 11506
+    },
+    {
+      "file": "player-two.png",
+      "index": 8,
+      "width": 73,
+      "height": 104,
+      "sourceBounds": [
+        908,
+        555,
+        1194,
+        962
+      ],
+      "component": 13,
+      "guidePixelsRemoved": 11506
+    },
+    {
+      "file": "player-two.png",
+      "index": 9,
+      "width": 74,
+      "height": 93,
+      "sourceBounds": [
+        1209,
+        597,
+        1497,
+        962
+      ],
+      "component": 15,
+      "guidePixelsRemoved": 11506
+    },
+    {
+      "file": "dps-one.png",
+      "index": 0,
+      "width": 76,
+      "height": 106,
+      "sourceBounds": [
+        70,
+        16,
+        336,
+        387
+      ],
+      "component": 1,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "dps-one.png",
+      "index": 1,
+      "width": 78,
+      "height": 106,
+      "sourceBounds": [
+        478,
+        16,
+        751,
+        387
+      ],
+      "component": 2,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "dps-one.png",
+      "index": 2,
+      "width": 83,
+      "height": 106,
+      "sourceBounds": [
+        854,
+        16,
+        1143,
+        387
+      ],
+      "component": 3,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "dps-one.png",
+      "index": 3,
+      "width": 96,
+      "height": 106,
+      "sourceBounds": [
+        1225,
+        16,
+        1562,
+        387
+      ],
+      "component": 4,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "dps-one.png",
+      "index": 4,
+      "width": 100,
+      "height": 106,
+      "sourceBounds": [
+        1622,
+        16,
+        1972,
+        387
+      ],
+      "component": 5,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "dps-one.png",
+      "index": 5,
+      "width": 99,
+      "height": 104,
+      "sourceBounds": [
+        41,
+        407,
+        386,
+        770
+      ],
+      "component": 8,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "dps-one.png",
+      "index": 6,
+      "width": 80,
+      "height": 104,
+      "sourceBounds": [
+        471,
+        406,
+        752,
+        770
+      ],
+      "component": 6,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "dps-one.png",
+      "index": 7,
+      "width": 80,
+      "height": 104,
+      "sourceBounds": [
+        853,
+        407,
+        1134,
+        770
+      ],
+      "component": 9,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "dps-one.png",
+      "index": 8,
+      "width": 77,
+      "height": 104,
+      "sourceBounds": [
+        1273,
+        406,
+        1543,
+        770
+      ],
+      "component": 7,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "dps-one.png",
+      "index": 9,
+      "width": 89,
+      "height": 103,
+      "sourceBounds": [
+        1661,
+        409,
+        1972,
+        770
+      ],
+      "component": 10,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "tank-two.png",
+      "index": 0,
+      "width": 74,
+      "height": 102,
+      "sourceBounds": [
+        13,
+        97,
+        301,
+        496
+      ],
+      "component": 2,
+      "guidePixelsRemoved": 13885
+    },
+    {
+      "file": "tank-two.png",
+      "index": 1,
+      "width": 70,
+      "height": 99,
+      "sourceBounds": [
+        326,
+        109,
+        599,
+        496
+      ],
+      "component": 3,
+      "guidePixelsRemoved": 13885
+    },
+    {
+      "file": "tank-two.png",
+      "index": 2,
+      "width": 68,
+      "height": 106,
+      "sourceBounds": [
+        625,
+        81,
+        892,
+        496
+      ],
+      "component": 1,
+      "guidePixelsRemoved": 13885
+    },
+    {
+      "file": "tank-two.png",
+      "index": 3,
+      "width": 79,
+      "height": 96,
+      "sourceBounds": [
+        879,
+        120,
+        1188,
+        496
+      ],
+      "component": 4,
+      "guidePixelsRemoved": 13885
+    },
+    {
+      "file": "tank-two.png",
+      "index": 4,
+      "width": 82,
+      "height": 94,
+      "sourceBounds": [
+        1188,
+        129,
+        1510,
+        496
+      ],
+      "component": 6,
+      "guidePixelsRemoved": 13885
+    },
+    {
+      "file": "tank-two.png",
+      "index": 5,
+      "width": 77,
+      "height": 97,
+      "sourceBounds": [
+        17,
+        586,
+        317,
+        964
+      ],
+      "component": 12,
+      "guidePixelsRemoved": 13885
+    },
+    {
+      "file": "tank-two.png",
+      "index": 6,
+      "width": 73,
+      "height": 101,
+      "sourceBounds": [
+        326,
+        570,
+        611,
+        964
+      ],
+      "component": 9,
+      "guidePixelsRemoved": 13885
+    },
+    {
+      "file": "tank-two.png",
+      "index": 7,
+      "width": 71,
+      "height": 101,
+      "sourceBounds": [
+        614,
+        570,
+        893,
+        964
+      ],
+      "component": 10,
+      "guidePixelsRemoved": 13885
+    },
+    {
+      "file": "tank-two.png",
+      "index": 8,
+      "width": 76,
+      "height": 100,
+      "sourceBounds": [
+        896,
+        572,
+        1194,
+        964
+      ],
+      "component": 11,
+      "guidePixelsRemoved": 13885
+    },
+    {
+      "file": "tank-two.png",
+      "index": 9,
+      "width": 78,
+      "height": 93,
+      "sourceBounds": [
+        1194,
+        601,
+        1498,
+        964
+      ],
+      "component": 13,
+      "guidePixelsRemoved": 13885
+    },
+    {
+      "file": "slime.png",
+      "index": 0,
+      "width": 84,
+      "height": 60,
+      "sourceBounds": [
+        59,
+        299,
+        369,
+        521
+      ],
+      "component": 3,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "slime.png",
+      "index": 1,
+      "width": 90,
+      "height": 69,
+      "sourceBounds": [
+        469,
+        265,
+        802,
+        521
+      ],
+      "component": 1,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "slime.png",
+      "index": 2,
+      "width": 119,
+      "height": 62,
+      "sourceBounds": [
+        869,
+        292,
+        1310,
+        521
+      ],
+      "component": 2,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "slime.png",
+      "index": 3,
+      "width": 83,
+      "height": 56,
+      "sourceBounds": [
+        1414,
+        314,
+        1720,
+        521
+      ],
+      "component": 5,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "slime.png",
+      "index": 4,
+      "width": 75,
+      "height": 60,
+      "sourceBounds": [
+        1842,
+        299,
+        2120,
+        521
+      ],
+      "component": 4,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "wolf.png",
+      "index": 0,
+      "width": 110,
+      "height": 88,
+      "sourceBounds": [
+        31,
+        217,
+        438,
+        541
+      ],
+      "component": 1,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "wolf.png",
+      "index": 1,
+      "width": 106,
+      "height": 62,
+      "sourceBounds": [
+        466,
+        314,
+        859,
+        541
+      ],
+      "component": 5,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "wolf.png",
+      "index": 2,
+      "width": 119,
+      "height": 86,
+      "sourceBounds": [
+        860,
+        220,
+        1298,
+        537
+      ],
+      "component": 2,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "wolf.png",
+      "index": 3,
+      "width": 126,
+      "height": 70,
+      "sourceBounds": [
+        1326,
+        284,
+        1793,
+        541
+      ],
+      "component": 4,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "wolf.png",
+      "index": 4,
+      "width": 91,
+      "height": 72,
+      "sourceBounds": [
+        1814,
+        277,
+        2151,
+        541
+      ],
+      "component": 3,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "golem.png",
+      "index": 0,
+      "width": 149,
+      "height": 140,
+      "sourceBounds": [
+        16,
+        228,
+        397,
+        585
+      ],
+      "component": 2,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "golem.png",
+      "index": 1,
+      "width": 156,
+      "height": 156,
+      "sourceBounds": [
+        428,
+        184,
+        828,
+        584
+      ],
+      "component": 1,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "golem.png",
+      "index": 2,
+      "width": 210,
+      "height": 135,
+      "sourceBounds": [
+        771,
+        238,
+        1308,
+        583
+      ],
+      "component": 5,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "golem.png",
+      "index": 3,
+      "width": 149,
+      "height": 138,
+      "sourceBounds": [
+        1335,
+        229,
+        1715,
+        583
+      ],
+      "component": 3,
+      "guidePixelsRemoved": 0
+    },
+    {
+      "file": "golem.png",
+      "index": 4,
+      "width": 126,
+      "height": 138,
+      "sourceBounds": [
+        1771,
+        229,
+        2092,
+        583
+      ],
+      "component": 4,
+      "guidePixelsRemoved": 0
+    }
+  ]
+}

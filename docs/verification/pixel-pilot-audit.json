@@ -1,0 +1,1039 @@
+{
+  "version": "pixel-pilot-1",
+  "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+  "dimensions": [
+    224,
+    192
+  ],
+  "nativeBodyHeight": 108,
+  "palette": 192,
+  "passed": true,
+  "cases": [
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "IDLE",
+        "weapon": "SWORD_1H",
+        "cloth": 0,
+        "gem": 2
+      },
+      "sha256": "906803de90e5508a071a8d7f7dc4221fbd5777add1e6e9655c67bb459da2a2be",
+      "visible": 5117,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "906803de90e5508a071a8d7f7dc4221fbd5777add1e6e9655c67bb459da2a2be",
+      "browserSha256": "906803de90e5508a071a8d7f7dc4221fbd5777add1e6e9655c67bb459da2a2be"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "WINDUP",
+        "weapon": "SWORD_1H",
+        "cloth": 0,
+        "gem": 2
+      },
+      "sha256": "336b5041d0c695946e37a057d0be188c6899379abb1a7964b970774fe01792ad",
+      "visible": 5491,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "336b5041d0c695946e37a057d0be188c6899379abb1a7964b970774fe01792ad",
+      "browserSha256": "336b5041d0c695946e37a057d0be188c6899379abb1a7964b970774fe01792ad"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "STRIKE",
+        "weapon": "SWORD_1H",
+        "cloth": 0,
+        "gem": 2
+      },
+      "sha256": "d684c1dd94a6e23063f1954238c53b1bb5df6726b5ebd52efd7b78e5bc11c00f",
+      "visible": 5710,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "d684c1dd94a6e23063f1954238c53b1bb5df6726b5ebd52efd7b78e5bc11c00f",
+      "browserSha256": "d684c1dd94a6e23063f1954238c53b1bb5df6726b5ebd52efd7b78e5bc11c00f"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "RECOVER",
+        "weapon": "SWORD_1H",
+        "cloth": 0,
+        "gem": 2
+      },
+      "sha256": "23975e27dc797b69cb7eb8137cfab550d4bf9aceba57d903c29f9ff0602c8877",
+      "visible": 5360,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "23975e27dc797b69cb7eb8137cfab550d4bf9aceba57d903c29f9ff0602c8877",
+      "browserSha256": "23975e27dc797b69cb7eb8137cfab550d4bf9aceba57d903c29f9ff0602c8877"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "GUARD",
+        "weapon": "SWORD_1H",
+        "cloth": 0,
+        "gem": 2
+      },
+      "sha256": "3a5f9ebe7a92581e1c2c6a4ade065872dfe1c9df56e97ff79917271af18c6ac2",
+      "visible": 5194,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "3a5f9ebe7a92581e1c2c6a4ade065872dfe1c9df56e97ff79917271af18c6ac2",
+      "browserSha256": "3a5f9ebe7a92581e1c2c6a4ade065872dfe1c9df56e97ff79917271af18c6ac2"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "HURT",
+        "weapon": "SWORD_1H",
+        "cloth": 0,
+        "gem": 2
+      },
+      "sha256": "4823dfc75cb735cf867afc223f1fbe3da765b6bdb16fd5d3fca3edac3b198a6d",
+      "visible": 5295,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "4823dfc75cb735cf867afc223f1fbe3da765b6bdb16fd5d3fca3edac3b198a6d",
+      "browserSha256": "4823dfc75cb735cf867afc223f1fbe3da765b6bdb16fd5d3fca3edac3b198a6d"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "IDLE",
+        "weapon": "AXE_2H",
+        "cloth": 0,
+        "gem": 2
+      },
+      "sha256": "3faa383bf661799e4143ba5ec08c05e7715177afdc8b59c79af744ea91f00d14",
+      "visible": 5825,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "3faa383bf661799e4143ba5ec08c05e7715177afdc8b59c79af744ea91f00d14",
+      "browserSha256": "3faa383bf661799e4143ba5ec08c05e7715177afdc8b59c79af744ea91f00d14"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "WINDUP",
+        "weapon": "AXE_2H",
+        "cloth": 0,
+        "gem": 2
+      },
+      "sha256": "21ab779bce4aa29f32f862b1decd8b50c306d8ea7def48b9f760f8bd4bfa5fcb",
+      "visible": 6369,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "21ab779bce4aa29f32f862b1decd8b50c306d8ea7def48b9f760f8bd4bfa5fcb",
+      "browserSha256": "21ab779bce4aa29f32f862b1decd8b50c306d8ea7def48b9f760f8bd4bfa5fcb"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "STRIKE",
+        "weapon": "AXE_2H",
+        "cloth": 0,
+        "gem": 2
+      },
+      "sha256": "a80d32ca2e3453fb5bb8a4ed1d77cf8ebdb93921e898d85fa7bc6c2a7bd38958",
+      "visible": 6600,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "a80d32ca2e3453fb5bb8a4ed1d77cf8ebdb93921e898d85fa7bc6c2a7bd38958",
+      "browserSha256": "a80d32ca2e3453fb5bb8a4ed1d77cf8ebdb93921e898d85fa7bc6c2a7bd38958"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "RECOVER",
+        "weapon": "AXE_2H",
+        "cloth": 0,
+        "gem": 2
+      },
+      "sha256": "c099cc716863f0dcec21ab75e2c3df9101e36537f36485698f80ac8ed07479fe",
+      "visible": 6249,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "c099cc716863f0dcec21ab75e2c3df9101e36537f36485698f80ac8ed07479fe",
+      "browserSha256": "c099cc716863f0dcec21ab75e2c3df9101e36537f36485698f80ac8ed07479fe"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "GUARD",
+        "weapon": "AXE_2H",
+        "cloth": 0,
+        "gem": 2
+      },
+      "sha256": "7b096681f4404b0fac4a3a337c973fe6ae99ea506b013d1638aa235404a0ec91",
+      "visible": 5954,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "7b096681f4404b0fac4a3a337c973fe6ae99ea506b013d1638aa235404a0ec91",
+      "browserSha256": "7b096681f4404b0fac4a3a337c973fe6ae99ea506b013d1638aa235404a0ec91"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "HURT",
+        "weapon": "AXE_2H",
+        "cloth": 0,
+        "gem": 2
+      },
+      "sha256": "406bcdcc4658f63e2a147026d3879b1d518d7e3faead8ed635d03d3144f7c76b",
+      "visible": 6162,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "406bcdcc4658f63e2a147026d3879b1d518d7e3faead8ed635d03d3144f7c76b",
+      "browserSha256": "406bcdcc4658f63e2a147026d3879b1d518d7e3faead8ed635d03d3144f7c76b"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "IDLE",
+        "weapon": "SCYTHE",
+        "cloth": 0,
+        "gem": 0
+      },
+      "sha256": "2be587a1541277578e890fa01cb058eaf0f95cb9142171ed83e21059823d2ba4",
+      "visible": 5741,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "2be587a1541277578e890fa01cb058eaf0f95cb9142171ed83e21059823d2ba4",
+      "browserSha256": "2be587a1541277578e890fa01cb058eaf0f95cb9142171ed83e21059823d2ba4"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "WINDUP",
+        "weapon": "SCYTHE",
+        "cloth": 0,
+        "gem": 0
+      },
+      "sha256": "e8ad873413dbe3e35dc0384df31e800c469ec8310cf298415ad9e5f4824859a4",
+      "visible": 6086,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "e8ad873413dbe3e35dc0384df31e800c469ec8310cf298415ad9e5f4824859a4",
+      "browserSha256": "e8ad873413dbe3e35dc0384df31e800c469ec8310cf298415ad9e5f4824859a4"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "STRIKE",
+        "weapon": "SCYTHE",
+        "cloth": 0,
+        "gem": 0
+      },
+      "sha256": "a85d8632d5d80d783cee82d585766af9a10fd8b1d0597fb29120d1c77e2d8ac6",
+      "visible": 6301,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "a85d8632d5d80d783cee82d585766af9a10fd8b1d0597fb29120d1c77e2d8ac6",
+      "browserSha256": "a85d8632d5d80d783cee82d585766af9a10fd8b1d0597fb29120d1c77e2d8ac6"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "RECOVER",
+        "weapon": "SCYTHE",
+        "cloth": 0,
+        "gem": 0
+      },
+      "sha256": "e3124bbaa350d12ff84a31423a5be99500bd74b4f9e9e96d90122d0d0f47be6f",
+      "visible": 5931,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "e3124bbaa350d12ff84a31423a5be99500bd74b4f9e9e96d90122d0d0f47be6f",
+      "browserSha256": "e3124bbaa350d12ff84a31423a5be99500bd74b4f9e9e96d90122d0d0f47be6f"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "GUARD",
+        "weapon": "SCYTHE",
+        "cloth": 0,
+        "gem": 0
+      },
+      "sha256": "3d9c3c20133084f4886d0633e820a5ff03bbc234cdd6af29bd762a5aa52df7ac",
+      "visible": 5765,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "3d9c3c20133084f4886d0633e820a5ff03bbc234cdd6af29bd762a5aa52df7ac",
+      "browserSha256": "3d9c3c20133084f4886d0633e820a5ff03bbc234cdd6af29bd762a5aa52df7ac"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 7,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "HURT",
+        "weapon": "SCYTHE",
+        "cloth": 0,
+        "gem": 0
+      },
+      "sha256": "d2767d6d56874612c651091bf33ac52badf517aed5d5aa451b784bad34b20f0f",
+      "visible": 5864,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "d2767d6d56874612c651091bf33ac52badf517aed5d5aa451b784bad34b20f0f",
+      "browserSha256": "d2767d6d56874612c651091bf33ac52badf517aed5d5aa451b784bad34b20f0f"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "IDLE",
+        "weapon": "SWORD_1H",
+        "cloth": 2,
+        "gem": 0
+      },
+      "sha256": "c0df438ebfe34918c8824423870369d45957afe15cd588b8253d6b6ff749aee4",
+      "visible": 5117,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "c0df438ebfe34918c8824423870369d45957afe15cd588b8253d6b6ff749aee4",
+      "browserSha256": "c0df438ebfe34918c8824423870369d45957afe15cd588b8253d6b6ff749aee4"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "WINDUP",
+        "weapon": "SWORD_1H",
+        "cloth": 2,
+        "gem": 0
+      },
+      "sha256": "06e33321affa33c5a658da1d5edb2b78a7ae994fab2040b4ca33771974ecd7c9",
+      "visible": 5491,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "06e33321affa33c5a658da1d5edb2b78a7ae994fab2040b4ca33771974ecd7c9",
+      "browserSha256": "06e33321affa33c5a658da1d5edb2b78a7ae994fab2040b4ca33771974ecd7c9"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "STRIKE",
+        "weapon": "SWORD_1H",
+        "cloth": 2,
+        "gem": 0
+      },
+      "sha256": "22ca5fb3f5de88497acf5137c838e4b3f5d6bd7d45aac469ba4d4238106a2105",
+      "visible": 5710,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "22ca5fb3f5de88497acf5137c838e4b3f5d6bd7d45aac469ba4d4238106a2105",
+      "browserSha256": "22ca5fb3f5de88497acf5137c838e4b3f5d6bd7d45aac469ba4d4238106a2105"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "RECOVER",
+        "weapon": "SWORD_1H",
+        "cloth": 2,
+        "gem": 0
+      },
+      "sha256": "c934fa2bb754175438117746e6fd18dd80f1c6d1d08a12a3dcc00a96510efc46",
+      "visible": 5360,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "c934fa2bb754175438117746e6fd18dd80f1c6d1d08a12a3dcc00a96510efc46",
+      "browserSha256": "c934fa2bb754175438117746e6fd18dd80f1c6d1d08a12a3dcc00a96510efc46"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "GUARD",
+        "weapon": "SWORD_1H",
+        "cloth": 2,
+        "gem": 0
+      },
+      "sha256": "490a68466b9df2a44f0c148e3e7230ea523cc408460e73ce42d50a5244d8f9a3",
+      "visible": 5194,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "490a68466b9df2a44f0c148e3e7230ea523cc408460e73ce42d50a5244d8f9a3",
+      "browserSha256": "490a68466b9df2a44f0c148e3e7230ea523cc408460e73ce42d50a5244d8f9a3"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "HURT",
+        "weapon": "SWORD_1H",
+        "cloth": 2,
+        "gem": 0
+      },
+      "sha256": "c826cfd60bef7691cf388a8ea5dc946f75e666198f3554b08eb03ada87c73864",
+      "visible": 5295,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "c826cfd60bef7691cf388a8ea5dc946f75e666198f3554b08eb03ada87c73864",
+      "browserSha256": "c826cfd60bef7691cf388a8ea5dc946f75e666198f3554b08eb03ada87c73864"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "IDLE",
+        "weapon": "AXE_2H",
+        "cloth": 2,
+        "gem": 1
+      },
+      "sha256": "de82f07debb031f580de8ba53869ffcf21196cba883bbd411cf2d605d87552ed",
+      "visible": 5825,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "de82f07debb031f580de8ba53869ffcf21196cba883bbd411cf2d605d87552ed",
+      "browserSha256": "de82f07debb031f580de8ba53869ffcf21196cba883bbd411cf2d605d87552ed"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "WINDUP",
+        "weapon": "AXE_2H",
+        "cloth": 2,
+        "gem": 1
+      },
+      "sha256": "7ebfb52ea4501a0b858509902f45cd70846b9549320ccfd8d64aad73b58802e3",
+      "visible": 6369,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "7ebfb52ea4501a0b858509902f45cd70846b9549320ccfd8d64aad73b58802e3",
+      "browserSha256": "7ebfb52ea4501a0b858509902f45cd70846b9549320ccfd8d64aad73b58802e3"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "STRIKE",
+        "weapon": "AXE_2H",
+        "cloth": 2,
+        "gem": 1
+      },
+      "sha256": "ca61537f1ad65eb4cc874c502e11ed1883234187f9a1e6dc9611f4fcb61c53fa",
+      "visible": 6600,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "ca61537f1ad65eb4cc874c502e11ed1883234187f9a1e6dc9611f4fcb61c53fa",
+      "browserSha256": "ca61537f1ad65eb4cc874c502e11ed1883234187f9a1e6dc9611f4fcb61c53fa"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "RECOVER",
+        "weapon": "AXE_2H",
+        "cloth": 2,
+        "gem": 1
+      },
+      "sha256": "380dc8441acb678cd9d341274a9c32c2dcda7e74c32d4c67d858f32509935496",
+      "visible": 6249,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "380dc8441acb678cd9d341274a9c32c2dcda7e74c32d4c67d858f32509935496",
+      "browserSha256": "380dc8441acb678cd9d341274a9c32c2dcda7e74c32d4c67d858f32509935496"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "GUARD",
+        "weapon": "AXE_2H",
+        "cloth": 2,
+        "gem": 1
+      },
+      "sha256": "a562f98667fd20e8429c6466310e3ef16f23d00001ceb5ef2ac26c4783f5b817",
+      "visible": 5954,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "a562f98667fd20e8429c6466310e3ef16f23d00001ceb5ef2ac26c4783f5b817",
+      "browserSha256": "a562f98667fd20e8429c6466310e3ef16f23d00001ceb5ef2ac26c4783f5b817"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "HURT",
+        "weapon": "AXE_2H",
+        "cloth": 2,
+        "gem": 1
+      },
+      "sha256": "13ec8c8a71440d470874c20eeee12e42a82128682372dd207d8bb1e1977d4a5d",
+      "visible": 6162,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "13ec8c8a71440d470874c20eeee12e42a82128682372dd207d8bb1e1977d4a5d",
+      "browserSha256": "13ec8c8a71440d470874c20eeee12e42a82128682372dd207d8bb1e1977d4a5d"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "IDLE",
+        "weapon": "SCYTHE",
+        "cloth": 2,
+        "gem": 2
+      },
+      "sha256": "a873f9430165e7d3f6ebb9033302b31c8e070f2b8c852b440f6f671360cd5f5c",
+      "visible": 5741,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "a873f9430165e7d3f6ebb9033302b31c8e070f2b8c852b440f6f671360cd5f5c",
+      "browserSha256": "a873f9430165e7d3f6ebb9033302b31c8e070f2b8c852b440f6f671360cd5f5c"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "WINDUP",
+        "weapon": "SCYTHE",
+        "cloth": 2,
+        "gem": 2
+      },
+      "sha256": "93ee7902c8ebbe32a28c534c12b361df264b5c113e8a4b2c088a54d6aa0f07a6",
+      "visible": 6086,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "93ee7902c8ebbe32a28c534c12b361df264b5c113e8a4b2c088a54d6aa0f07a6",
+      "browserSha256": "93ee7902c8ebbe32a28c534c12b361df264b5c113e8a4b2c088a54d6aa0f07a6"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "STRIKE",
+        "weapon": "SCYTHE",
+        "cloth": 2,
+        "gem": 2
+      },
+      "sha256": "ab7c8d98b35a8c16e72a88597c4d67f0a3854975c1f61abefb88ecadd6814252",
+      "visible": 6301,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "ab7c8d98b35a8c16e72a88597c4d67f0a3854975c1f61abefb88ecadd6814252",
+      "browserSha256": "ab7c8d98b35a8c16e72a88597c4d67f0a3854975c1f61abefb88ecadd6814252"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "RECOVER",
+        "weapon": "SCYTHE",
+        "cloth": 2,
+        "gem": 2
+      },
+      "sha256": "d2d20c13b066be74d7c632c673603e9872b156d64109776d17481186265095ad",
+      "visible": 5931,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "d2d20c13b066be74d7c632c673603e9872b156d64109776d17481186265095ad",
+      "browserSha256": "d2d20c13b066be74d7c632c673603e9872b156d64109776d17481186265095ad"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "GUARD",
+        "weapon": "SCYTHE",
+        "cloth": 2,
+        "gem": 2
+      },
+      "sha256": "2a339ee01070a441be332e0fa72e896e19dc7c44b958b85bd0efe47cf7d15af6",
+      "visible": 5765,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "2a339ee01070a441be332e0fa72e896e19dc7c44b958b85bd0efe47cf7d15af6",
+      "browserSha256": "2a339ee01070a441be332e0fa72e896e19dc7c44b958b85bd0efe47cf7d15af6"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 388291,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "HURT",
+        "weapon": "SCYTHE",
+        "cloth": 2,
+        "gem": 2
+      },
+      "sha256": "20b8560c3b81e88a566314372dd89342f0c6311fc67299c99a4b896a76413945",
+      "visible": 5864,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "20b8560c3b81e88a566314372dd89342f0c6311fc67299c99a4b896a76413945",
+      "browserSha256": "20b8560c3b81e88a566314372dd89342f0c6311fc67299c99a4b896a76413945"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "IDLE",
+        "weapon": "SWORD_1H",
+        "cloth": 1,
+        "gem": 0
+      },
+      "sha256": "5564002aa0c846c4a354b48dd1d6bae556bc83ceecbd0d75423e0af2235942f4",
+      "visible": 5117,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "5564002aa0c846c4a354b48dd1d6bae556bc83ceecbd0d75423e0af2235942f4",
+      "browserSha256": "5564002aa0c846c4a354b48dd1d6bae556bc83ceecbd0d75423e0af2235942f4"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "WINDUP",
+        "weapon": "SWORD_1H",
+        "cloth": 1,
+        "gem": 0
+      },
+      "sha256": "6f5aeef2724ac40597b92125d798abadf5032c96992167b141bcea6499fdd792",
+      "visible": 5491,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "6f5aeef2724ac40597b92125d798abadf5032c96992167b141bcea6499fdd792",
+      "browserSha256": "6f5aeef2724ac40597b92125d798abadf5032c96992167b141bcea6499fdd792"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "STRIKE",
+        "weapon": "SWORD_1H",
+        "cloth": 1,
+        "gem": 0
+      },
+      "sha256": "43537ffa27b5c02f62f490e0dd165b8a564c361efded6f80b8e49712a9dba234",
+      "visible": 5710,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "43537ffa27b5c02f62f490e0dd165b8a564c361efded6f80b8e49712a9dba234",
+      "browserSha256": "43537ffa27b5c02f62f490e0dd165b8a564c361efded6f80b8e49712a9dba234"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "RECOVER",
+        "weapon": "SWORD_1H",
+        "cloth": 1,
+        "gem": 0
+      },
+      "sha256": "235406e829ab0c2d49003dba2ec9a7be439189efbb5b58cf07908c7f0f1f0b90",
+      "visible": 5360,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "235406e829ab0c2d49003dba2ec9a7be439189efbb5b58cf07908c7f0f1f0b90",
+      "browserSha256": "235406e829ab0c2d49003dba2ec9a7be439189efbb5b58cf07908c7f0f1f0b90"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "GUARD",
+        "weapon": "SWORD_1H",
+        "cloth": 1,
+        "gem": 0
+      },
+      "sha256": "3d454912146074235b251d3ef7738dcab927100cdbdd78af16cc7260707d7dfa",
+      "visible": 5194,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "3d454912146074235b251d3ef7738dcab927100cdbdd78af16cc7260707d7dfa",
+      "browserSha256": "3d454912146074235b251d3ef7738dcab927100cdbdd78af16cc7260707d7dfa"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SWORD_1H",
+        "pose": "HURT",
+        "weapon": "SWORD_1H",
+        "cloth": 1,
+        "gem": 0
+      },
+      "sha256": "5dd028972ace26bced72a3b4059df1a1d398b8a9d9710879219f62c53ee0672d",
+      "visible": 5295,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "5dd028972ace26bced72a3b4059df1a1d398b8a9d9710879219f62c53ee0672d",
+      "browserSha256": "5dd028972ace26bced72a3b4059df1a1d398b8a9d9710879219f62c53ee0672d"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "IDLE",
+        "weapon": "AXE_2H",
+        "cloth": 1,
+        "gem": 2
+      },
+      "sha256": "8489b8a51d6637df11cdc46d768cfaef029acc2a024fd58cb562c2f3f5bde5f0",
+      "visible": 5825,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "8489b8a51d6637df11cdc46d768cfaef029acc2a024fd58cb562c2f3f5bde5f0",
+      "browserSha256": "8489b8a51d6637df11cdc46d768cfaef029acc2a024fd58cb562c2f3f5bde5f0"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "WINDUP",
+        "weapon": "AXE_2H",
+        "cloth": 1,
+        "gem": 2
+      },
+      "sha256": "a9dc505b4e743f199ff4bff3e87a6daa691a106514b665221db40fc03e8b17e9",
+      "visible": 6369,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "a9dc505b4e743f199ff4bff3e87a6daa691a106514b665221db40fc03e8b17e9",
+      "browserSha256": "a9dc505b4e743f199ff4bff3e87a6daa691a106514b665221db40fc03e8b17e9"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "STRIKE",
+        "weapon": "AXE_2H",
+        "cloth": 1,
+        "gem": 2
+      },
+      "sha256": "a2af7ce7b3c66d908ac59118e567781985320dc0ef632a5d02ac1ef790128ea8",
+      "visible": 6600,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "a2af7ce7b3c66d908ac59118e567781985320dc0ef632a5d02ac1ef790128ea8",
+      "browserSha256": "a2af7ce7b3c66d908ac59118e567781985320dc0ef632a5d02ac1ef790128ea8"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "RECOVER",
+        "weapon": "AXE_2H",
+        "cloth": 1,
+        "gem": 2
+      },
+      "sha256": "0527288cfaee6d471748330a84606422a62ae08b34a8e91f0da5688e43a661f8",
+      "visible": 6249,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "0527288cfaee6d471748330a84606422a62ae08b34a8e91f0da5688e43a661f8",
+      "browserSha256": "0527288cfaee6d471748330a84606422a62ae08b34a8e91f0da5688e43a661f8"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "GUARD",
+        "weapon": "AXE_2H",
+        "cloth": 1,
+        "gem": 2
+      },
+      "sha256": "4bf6cdbe0a6fbe0ce4853256c63865b6a3ef9481b1de7c5977e871e5743e5440",
+      "visible": 5954,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "4bf6cdbe0a6fbe0ce4853256c63865b6a3ef9481b1de7c5977e871e5743e5440",
+      "browserSha256": "4bf6cdbe0a6fbe0ce4853256c63865b6a3ef9481b1de7c5977e871e5743e5440"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/AXE_2H",
+        "pose": "HURT",
+        "weapon": "AXE_2H",
+        "cloth": 1,
+        "gem": 2
+      },
+      "sha256": "bd2dda9932f96bbd2ffaf2c4e2821e7743a47283223e48a11e13f781a2da0bcd",
+      "visible": 6162,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "bd2dda9932f96bbd2ffaf2c4e2821e7743a47283223e48a11e13f781a2da0bcd",
+      "browserSha256": "bd2dda9932f96bbd2ffaf2c4e2821e7743a47283223e48a11e13f781a2da0bcd"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "IDLE",
+        "weapon": "SCYTHE",
+        "cloth": 1,
+        "gem": 0
+      },
+      "sha256": "f46e76ec93783b14891769fbe854b7421bc7e8a4f44788f71e5feb5716602a55",
+      "visible": 5741,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "f46e76ec93783b14891769fbe854b7421bc7e8a4f44788f71e5feb5716602a55",
+      "browserSha256": "f46e76ec93783b14891769fbe854b7421bc7e8a4f44788f71e5feb5716602a55"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "WINDUP",
+        "weapon": "SCYTHE",
+        "cloth": 1,
+        "gem": 0
+      },
+      "sha256": "d14809bc8c6837192ea234daa00e28f0bb4aa00d50236a6f4eb2ed080d8658cf",
+      "visible": 6086,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "d14809bc8c6837192ea234daa00e28f0bb4aa00d50236a6f4eb2ed080d8658cf",
+      "browserSha256": "d14809bc8c6837192ea234daa00e28f0bb4aa00d50236a6f4eb2ed080d8658cf"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "STRIKE",
+        "weapon": "SCYTHE",
+        "cloth": 1,
+        "gem": 0
+      },
+      "sha256": "d67dff473e7fa0318020b1952b773300fe8a7ef03a7e4e7b99affe8515dc5f24",
+      "visible": 6301,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "d67dff473e7fa0318020b1952b773300fe8a7ef03a7e4e7b99affe8515dc5f24",
+      "browserSha256": "d67dff473e7fa0318020b1952b773300fe8a7ef03a7e4e7b99affe8515dc5f24"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "RECOVER",
+        "weapon": "SCYTHE",
+        "cloth": 1,
+        "gem": 0
+      },
+      "sha256": "457510b2323de2b0ecf06cd8934e8c7f714bcf18bff4ed59e0e25d220b4808bc",
+      "visible": 5931,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "457510b2323de2b0ecf06cd8934e8c7f714bcf18bff4ed59e0e25d220b4808bc",
+      "browserSha256": "457510b2323de2b0ecf06cd8934e8c7f714bcf18bff4ed59e0e25d220b4808bc"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "GUARD",
+        "weapon": "SCYTHE",
+        "cloth": 1,
+        "gem": 0
+      },
+      "sha256": "6e6d8943366db5f6b3c5c6728ebb4d605c92600faee1026ecba11abb1ba43a7a",
+      "visible": 5765,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "6e6d8943366db5f6b3c5c6728ebb4d605c92600faee1026ecba11abb1ba43a7a",
+      "browserSha256": "6e6d8943366db5f6b3c5c6728ebb4d605c92600faee1026ecba11abb1ba43a7a"
+    },
+    {
+      "recipe": {
+        "version": "pixel-pilot-1",
+        "catalogDigest": "15b61e43a11d7b925922eaf9220a1044d44d16a30db194a87a59883f276d7f6e",
+        "seed": 9001,
+        "subjectId": "PLAYER/pixel-pilot",
+        "itemId": "pilot/SCYTHE",
+        "pose": "HURT",
+        "weapon": "SCYTHE",
+        "cloth": 1,
+        "gem": 0
+      },
+      "sha256": "101dab095747a98ba1d52555b1f2d2056632a7af7aff482b3ea1994a1dc806ac",
+      "visible": 5864,
+      "edge": 0,
+      "partial": 0,
+      "roundtrip": "101dab095747a98ba1d52555b1f2d2056632a7af7aff482b3ea1994a1dc806ac",
+      "browserSha256": "101dab095747a98ba1d52555b1f2d2056632a7af7aff482b3ea1994a1dc806ac"
+    }
+  ]
+}
