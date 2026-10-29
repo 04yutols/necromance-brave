@@ -4,7 +4,9 @@ import type {SwordGeometry,SwordRig} from './CardinalSwordStudy.js';
 import type {StudioPose} from './CardinalPixelStudio.js';
 
 export const SWORD_MOTIONS=['REFERENCE','THRUST','CROSSCUT','OVERHEAD'] as const;
-export type SwordMotion=typeof SWORD_MOTIONS[number];
+export type SwordCut=Exclude<typeof SWORD_MOTIONS[number],'REFERENCE'>;
+export type SwordMotion=typeof SWORD_MOTIONS[number]|'TRIPLE';
+export const POLISHED_SWORD_MOTIONS=[...SWORD_MOTIONS,'TRIPLE'] as const;
 export const SWORD_MOTION_VERSION='sword-motion-1.0.0';
 const TIMES=[0,90,200,248,320,368,450,620,760] as const;
 type Keys=readonly number[];
@@ -13,7 +15,7 @@ interface MotionTemplate {
  lean:Keys;headAngle:Keys;scarf:Keys;freeArm:Keys;blade:Keys;bladeScale:Keys;torsoScale:Keys;frontX:Keys;frontY:Keys;reaction:SwordPoint;
 }
 // Hand-authored visual poses. No damage, CTB values or gameplay randomness are used.
-const TEMPLATES:Record<Exclude<SwordMotion,'REFERENCE'>,MotionTemplate>={
+const TEMPLATES:Record<SwordCut,MotionTemplate>={
  THRUST:{duration:620,
   hips:[[104,171],[102,173],[99,174],[99,174],[116,172],[116,172],[118,173],[108,172],[104,171]],
   head:[[106,159],[103,160],[99,161],[99,161],[121,158],[121,158],[123,159],[112,159],[106,159]],
@@ -34,11 +36,11 @@ const TEMPLATES:Record<Exclude<SwordMotion,'REFERENCE'>,MotionTemplate>={
   blade:[20,4,-25,-25,0,0,124,63,20],bladeScale:[1,1,1,1,1,1,1,1,1],torsoScale:[1,.98,.95,.95,.98,.98,.96,1,1],frontX:[119,119,119,122,144,144,144,126,119],frontY:[208,208,208,202,208,208,208,205,208],reaction:[5,-4]}
 };
 export const SWORD_MOTION_DIGEST=sha256(canonicalJson({version:SWORD_MOTION_VERSION,times:TIMES,templates:TEMPLATES}));
-export const swordMotionDuration=(style:SwordMotion):number=>style==='REFERENCE'?760:TEMPLATES[style].duration;
+export const swordMotionDuration=(style:SwordMotion):number=>style==='REFERENCE'?760:style==='TRIPLE'?1600:TEMPLATES[style].duration;
 const scalar=(values:Keys,t:number)=>track(t,TIMES.map((time,i)=>[time,values[i]] as const));
 const position=(values:readonly SwordPoint[],t:number):SwordPoint=>[scalar(values.map(p=>p[0]),t),scalar(values.map(p=>p[1]),t)];
 
-export function sampleSwordMotion(style:Exclude<SwordMotion,'REFERENCE'>,elapsed:number,targetY:number,weapon:SwordRig['weapon']):SwordGeometry{
+export function sampleSwordMotion(style:SwordCut,elapsed:number,targetY:number,weapon:SwordRig['weapon']):SwordGeometry{
  const p=TEMPLATES[style],ended=elapsed>=760,t=ended?0:elapsed>=320&&elapsed<368?320:elapsed;
  const hips=position(p.hips,t),lean=scalar(p.lean,t),torsoScaleX=scalar(p.torsoScale,t),offset=rotate([14*torsoScaleX,-21],lean),shoulder:SwordPoint=[quant(hips[0]+offset[0]),quant(hips[1]+offset[1])];
  let target=position(p.hand,t);

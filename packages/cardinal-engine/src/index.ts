@@ -61,3 +61,5 @@ export * from './floors/CardinalFloorPackage.js';
 export * from './floors/AuthoredFloorResolver.js';
 
 export * from './visual/SwordMotionTemplates.js';
+
+export * from './visual/SwordPolishMotion.js';
