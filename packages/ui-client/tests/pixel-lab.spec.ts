@@ -90,3 +90,23 @@ test('elemental parts replay their own timing, strength and asset versions',asyn
   await page.selectOption('#intensity','3');await scrub(540);const strong=await page.locator('#digest').textContent();await page.selectOption('#intensity','1');await scrub(540);await expect(page.locator('#digest')).not.toHaveText(strong!);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test('authored sword motions restore exact curves and reject a mismatched motion recipe',async({page})=>{
+  await page.goto('/pixel-lab.html');await ready(page);
+  const scrub=async(time:number)=>page.locator('#time').evaluate((e,t)=>{const input=e as HTMLInputElement;input.value=String(t);input.dispatchEvent(new Event('input',{bubbles:true}));},time);
+  const views=[];
+  for(const motion of ['THRUST','CROSSCUT','OVERHEAD']){
+    await page.selectOption('#motion',motion);let view=JSON.parse((await page.locator('#recipe').textContent())!);await scrub(view.vfx.impactAt);await expect(page.locator('#phase')).toHaveText('命中');
+    const digest=await page.locator('#digest').textContent();view=JSON.parse((await page.locator('#recipe').textContent())!);expect(view.version).toBe('pixel-studio-view-4');expect(view.vfx.sword.motion.style).toBe(motion);views.push(view);
+    await page.selectOption('#motion','REFERENCE');await page.locator('#recipe-file').setInputFiles({name:'motion.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(view))});await expect(page.locator('#motion')).toHaveValue(motion);await expect(page.locator('#digest')).toHaveText(digest!);
+    await page.locator('#recipe-file').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...view,motion:motion==='THRUST'?'CROSSCUT':'THRUST'}))});await expect(page.locator('#status')).toContainText('do not match');await expect(page.locator('#digest')).toHaveText(digest!);
+    for(const family of ['FIRE','LIGHTNING','POWER']){await page.selectOption('#skill',family);const recipe=JSON.parse((await page.locator('#recipe').textContent())!).vfx;await scrub(recipe.impactAt-1);await expect(page.locator('#phase')).not.toHaveText('命中');await scrub(recipe.impactAt);await expect(page.locator('#phase')).toHaveText('命中');}
+    await page.selectOption('#skill','NORMAL');
+  }
+  const archive=JSON.parse(await readFile(fileURLToPath(new URL('../../../docs/design/skill-vfx/recipes.json',import.meta.url)),'utf8')),old=archive.clips.find((c:{name:string})=>c.name==='normal').recipe;
+  const v3={version:'pixel-studio-view-3',recipe:old.sword.scene,pose:'STRIKE',mode:'ATTACK',time:320,effects:true,study:{version:old.sword.version,rigDigest:old.sword.rigDigest},vfx:old};
+  await page.locator('#recipe-file').setInputFiles({name:'v3.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(v3))});await expect(page.locator('#motion')).toHaveValue('REFERENCE');await expect(page.locator('#phase')).toHaveText('命中');await expect(page.locator('#digest')).toHaveText(archive.clips.find((c:{name:string})=>c.name==='normal').hashes.find((c:{time:number})=>c.time===320).sha256);
+  await page.selectOption('#character','DPS');await expect(page.locator('#motion')).toBeDisabled();await expect(page.locator('#sword-study')).toBeDisabled();
+  await page.selectOption('#character','PLAYER');await page.selectOption('#motion','OVERHEAD');await page.selectOption('#skill','NORMAL');const final=JSON.parse((await page.locator('#recipe').textContent())!);await scrub(final.vfx.impactAt);
+  await page.setViewportSize({width:1280,height:1000});await page.locator('.workbench').screenshot({path:fileURLToPath(new URL('../../../docs/verification/sword-motions-lab.png',import.meta.url))});
+});

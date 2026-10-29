@@ -1,0 +1,140 @@
+{
+  "motionRecipes": [
+    {
+      "version": "skill-vfx-1.0.0",
+      "libraryDigest": "7439f3973f4dc6602028abf7810708fa25437cf0dec72e62e86307de3890f9e2",
+      "sword": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "2bede7a80e8fc76aa9e8e56e6575b30c28d5961b4d6ff32b4e76099149ef8c8e",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER/pixel-studio",
+          "itemId": "studio/SWORD_1H",
+          "enemyId": "studio/WOLF",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 0,
+          "sparkSeed": 1463699278
+        },
+        "motion": {
+          "version": "sword-motion-1.0.0",
+          "style": "THRUST",
+          "digest": "11c66b9474535a2fdddddcdeb58d5b1166356212fd1c3e783f457c3c7f8e3ef2"
+        }
+      },
+      "family": "NORMAL",
+      "intensity": 2,
+      "duration": 620,
+      "impactAt": 261,
+      "parts": []
+    },
+    {
+      "version": "skill-vfx-1.0.0",
+      "libraryDigest": "807de1fac8e1bdb8acb5cd3e239701bae82cacbf02a08fd05361b69baf01689d",
+      "sword": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "2bede7a80e8fc76aa9e8e56e6575b30c28d5961b4d6ff32b4e76099149ef8c8e",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER/pixel-studio",
+          "itemId": "studio/SWORD_1H",
+          "enemyId": "studio/WOLF",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 0,
+          "sparkSeed": 1463699278
+        },
+        "motion": {
+          "version": "sword-motion-1.0.0",
+          "style": "CROSSCUT",
+          "digest": "11c66b9474535a2fdddddcdeb58d5b1166356212fd1c3e783f457c3c7f8e3ef2"
+        }
+      },
+      "family": "NORMAL",
+      "intensity": 2,
+      "duration": 820,
+      "impactAt": 345,
+      "parts": []
+    },
+    {
+      "version": "skill-vfx-1.0.0",
+      "libraryDigest": "5b74fdac5af82a8b18b495c2dafcc69f7c29545dac62b6e5682b5690671e6e52",
+      "sword": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "2bede7a80e8fc76aa9e8e56e6575b30c28d5961b4d6ff32b4e76099149ef8c8e",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER/pixel-studio",
+          "itemId": "studio/SWORD_1H",
+          "enemyId": "studio/WOLF",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 0,
+          "sparkSeed": 1463699278
+        },
+        "motion": {
+          "version": "sword-motion-1.0.0",
+          "style": "OVERHEAD",
+          "digest": "11c66b9474535a2fdddddcdeb58d5b1166356212fd1c3e783f457c3c7f8e3ef2"
+        }
+      },
+      "family": "NORMAL",
+      "intensity": 2,
+      "duration": 1120,
+      "impactAt": 472,
+      "parts": []
+    }
+  ],
+  "sharedPalette": 256,
+  "integerScale": 2,
+  "crop": [
+    32,
+    64,
+    320,
+    192
+  ],
+  "clips": [
+    {
+      "frames": 30,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/sword-motions/gifs/thrust.gif",
+      "width": 640,
+      "durationMs": 960,
+      "bytes": 274390,
+      "sha256": "e719504c65fb530f2e7446d3b7b4e9a00de8dd3dcc8e294ca2447613c46e3769"
+    },
+    {
+      "frames": 36,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/sword-motions/gifs/crosscut.gif",
+      "width": 640,
+      "durationMs": 1150,
+      "bytes": 321921,
+      "sha256": "bb5ebc8769a51f9ccdd772062aad9de06b5e33926188fb58cbb1aa1f224f3a46"
+    },
+    {
+      "frames": 45,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/sword-motions/gifs/overhead.gif",
+      "width": 640,
+      "durationMs": 1440,
+      "bytes": 448411,
+      "sha256": "8b54b00aec713ab64c71d600b23ff42dd0b99ab965fab8dc154d69e3e718cfb1"
+    }
+  ]
+}

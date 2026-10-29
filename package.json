@@ -70,7 +70,10 @@
     "bake:combat-head": "node scripts/bake-combat-head.mjs",
     "audit:skill-vfx": "node scripts/audit-skill-vfx.mjs",
     "export:skill-vfx": "node scripts/export-skill-vfx.mjs",
-    "package:skill-vfx": "node scripts/package-pixel-pilot.mjs"
+    "package:skill-vfx": "node scripts/package-pixel-pilot.mjs",
+    "audit:sword-motions": "node scripts/audit-sword-motions.mjs",
+    "export:sword-motions": "node scripts/export-sword-motions.mjs",
+    "package:sword-motions": "node scripts/package-pixel-pilot.mjs"
   },
   "engines": {
     "node": ">=22.22.0 <23",

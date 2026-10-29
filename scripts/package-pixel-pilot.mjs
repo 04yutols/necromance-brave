@@ -16,4 +16,5 @@ await writeFile('docs/design/pixel-pilot/preview.html',html);
 await writeFile('docs/design/pixel-studio/preview.html',html);
 await writeFile('docs/design/sword-polish/preview.html',html);
 await writeFile('docs/design/skill-vfx/preview.html',html);
+await writeFile('docs/design/sword-motions/preview.html',html);
 console.log(JSON.stringify({path:'docs/design/pixel-studio/preview.html',bytes:Buffer.byteLength(html)}));

@@ -1,0 +1,6489 @@
+{
+  "version": "skill-vfx-1.0.0",
+  "motionDigest": "11c66b9474535a2fdddddcdeb58d5b1166356212fd1c3e783f457c3c7f8e3ef2",
+  "rigDigest": "2bede7a80e8fc76aa9e8e56e6575b30c28d5961b4d6ff32b4e76099149ef8c8e",
+  "cases": 648,
+  "passed": true,
+  "rows": [
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 229,
+      "sha256": "4d2181908d174cc04aebdcdeaaa0683b279d04b4158008e83bc6a650c694ea34",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 261,
+      "sha256": "9724a3ca951ca9a3fd852e28733e6b621932e1935c853c65ee16337715ea8b81",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 293,
+      "sha256": "2d67e6ec005854b63e0bc8dd3cedf21cb4b43155a53a1f44994278dec4bce1e0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 620,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 940,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 229,
+      "sha256": "4d2181908d174cc04aebdcdeaaa0683b279d04b4158008e83bc6a650c694ea34",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 261,
+      "sha256": "9724a3ca951ca9a3fd852e28733e6b621932e1935c853c65ee16337715ea8b81",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 293,
+      "sha256": "2d67e6ec005854b63e0bc8dd3cedf21cb4b43155a53a1f44994278dec4bce1e0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 620,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 940,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "032eff33135fc70da4f945c9532380728981210cae34a92f6c44c61447a40a3e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 229,
+      "sha256": "9efeeb0a58b29fdf9bec1f37605165f4fe7cba55165b52d62ab1ebcbff4218a3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 261,
+      "sha256": "d7fb492f18f7f7dfad335deab711b38619166b7d2a17d08dd312855db39f1ed1",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 293,
+      "sha256": "7b523b8de0de6c8b66b8613b1050489a9cbe7dcbab2c69342ad10706cf6a6fd6",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 620,
+      "sha256": "032eff33135fc70da4f945c9532380728981210cae34a92f6c44c61447a40a3e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 940,
+      "sha256": "032eff33135fc70da4f945c9532380728981210cae34a92f6c44c61447a40a3e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 229,
+      "sha256": "113c2b05834d5e8270ffb865eaf7b200e19af28f50351349b14accab9aa1dd10",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 261,
+      "sha256": "d92279f528cbf0b9b8236c1f00bdeea696c8de1e987de7bd76f09942d69d1825",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 293,
+      "sha256": "b3287ca275dca9d33b215019c549ae0dd9ff5a43d81ebdbc6e5c69ebf8454de5",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 620,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 940,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 229,
+      "sha256": "113c2b05834d5e8270ffb865eaf7b200e19af28f50351349b14accab9aa1dd10",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 261,
+      "sha256": "d92279f528cbf0b9b8236c1f00bdeea696c8de1e987de7bd76f09942d69d1825",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 293,
+      "sha256": "b3287ca275dca9d33b215019c549ae0dd9ff5a43d81ebdbc6e5c69ebf8454de5",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 620,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 940,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "f0a42089d9bb5b977759df4bfcc79f28db33afb443559b8d0c1249450093d2d9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 229,
+      "sha256": "9ba112af91cc27e9d2a675df4438d7c88bb0605d24fd58a66c83b1fb5bf763f2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 261,
+      "sha256": "fda7d917afa5eb857b890bfb06f33dc4c14d318f7df91984fb72e2259f3a57b8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 293,
+      "sha256": "b47fbe22481e99f52c3869d9093e36b5af1f205be78199dacb8190b73c894e46",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 620,
+      "sha256": "f0a42089d9bb5b977759df4bfcc79f28db33afb443559b8d0c1249450093d2d9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 940,
+      "sha256": "f0a42089d9bb5b977759df4bfcc79f28db33afb443559b8d0c1249450093d2d9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 229,
+      "sha256": "2c1e5ac9cda8b51ac0b7df6c59b568e84c6302fa5bc2168797a93bf27a31f487",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 261,
+      "sha256": "c56d1bd578f0f6b482c98b5fc10072c52e70e60a95120fff4026311f06ddd4cd",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 293,
+      "sha256": "d127307402f64e9a261235ee622fab1ec9bf58988bd4a04b51d1476623b376ff",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 620,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 940,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 229,
+      "sha256": "2c1e5ac9cda8b51ac0b7df6c59b568e84c6302fa5bc2168797a93bf27a31f487",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 261,
+      "sha256": "c56d1bd578f0f6b482c98b5fc10072c52e70e60a95120fff4026311f06ddd4cd",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 293,
+      "sha256": "d127307402f64e9a261235ee622fab1ec9bf58988bd4a04b51d1476623b376ff",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 620,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 940,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "a5017d23ec583a97c2bc2942c9e317d198bac6a5c5fd7ec6629f9bad1fffaa86",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 229,
+      "sha256": "fbc8a900e8052591444b8768b49e37ffb72e1ae65e38ff0640a36bd57cc0bb62",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 261,
+      "sha256": "423d8b05f6a3b5f28b009f23b5e9b991c899a85dd61f8c25530dfe34ccc93394",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 293,
+      "sha256": "548fac467730d3b6d28b817f6c1d58d9bfa60ad8186a624ea88f18135b67f77a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 620,
+      "sha256": "a5017d23ec583a97c2bc2942c9e317d198bac6a5c5fd7ec6629f9bad1fffaa86",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 940,
+      "sha256": "a5017d23ec583a97c2bc2942c9e317d198bac6a5c5fd7ec6629f9bad1fffaa86",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 304,
+      "sha256": "c6241ac50ee5614b92aed56358b2a3e3880eb8444ac54cbe243852a2193d423e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 336,
+      "sha256": "cff104a61ad64803b800253d6bcba07a530a2d511ccc5e18ceea8a4968fe5050",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 368,
+      "sha256": "a0d821042d7072a95cb2708f7d7e4c30b0b5cbf23eefbcad32756c94dbafe64a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 783,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1103,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 304,
+      "sha256": "4a7acc7c6aea2d20bc424af883c0791777d11c4b05744e445f7631815e03186b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 336,
+      "sha256": "7ad816027e5a42d309e622c91ea48a60de4bf568453177e530b1ceb9b5b69f36",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 368,
+      "sha256": "773317a3ed3e6e6626829b3d05fde0c2f76da0096d67b4a52a10875c3e4f969e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 783,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1103,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "032eff33135fc70da4f945c9532380728981210cae34a92f6c44c61447a40a3e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 304,
+      "sha256": "3447e63200bab586f8fb54cc918f34f2712fca5f68c4eac5adab5d2dd8b728c8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 336,
+      "sha256": "ff00e8afaae1ba3aee507ff3452ea055daf7763e9899eb5a80f80d8dcdc50465",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 368,
+      "sha256": "4786f78599c04f2bb00f6f1ce279a1419c358a4ff31681cf1403140bfed22d1a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 783,
+      "sha256": "032eff33135fc70da4f945c9532380728981210cae34a92f6c44c61447a40a3e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1103,
+      "sha256": "032eff33135fc70da4f945c9532380728981210cae34a92f6c44c61447a40a3e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 304,
+      "sha256": "318a767bf467154715bbeeb0f72ce1b1b44ffbab80fdf4118c0810d26b3f29dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 336,
+      "sha256": "865c12b286e3682d4677bd450b2331dccd1bd7338b4d644ea2dcba9d13c176ce",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 368,
+      "sha256": "0470cfbc6d0c165d1b07b77a5ba49ae66ecdea8c5c9cbb16c75e6a3b80a7109b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 783,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1103,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 304,
+      "sha256": "325391d3454183cf5545fee25a4589ffd488a4a50dd7bedc07a8c06f670e417a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 336,
+      "sha256": "f95c6f568c86faaa340a5f383ec266129831d9b1834f7bc6e05d096e9fb4dd5d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 368,
+      "sha256": "46792f065fc1e3b54c5c8b6f8e225092c784b1532114b58bb74b44b49c404f62",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 783,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1103,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "f0a42089d9bb5b977759df4bfcc79f28db33afb443559b8d0c1249450093d2d9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 304,
+      "sha256": "c7ee84b1ac8e52f824332514b5fdd4709f52ab23c99a71094a8184ea2fea9919",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 336,
+      "sha256": "c5e65d6830bac8ecb450955f79a3006bfabe9b6a19310f1960ac9034baa30e12",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 368,
+      "sha256": "a8b51759e3c7ed0ac8c1604ee76ffbcfa951b8f680d413df2bbc3d6f0e8e874d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 783,
+      "sha256": "f0a42089d9bb5b977759df4bfcc79f28db33afb443559b8d0c1249450093d2d9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1103,
+      "sha256": "f0a42089d9bb5b977759df4bfcc79f28db33afb443559b8d0c1249450093d2d9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 304,
+      "sha256": "739b5c9d97ce2f10f2cd9317517c8cc49c4088df4f6cc7e9e4f3831510be6c41",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 336,
+      "sha256": "fda69d7b9beb967c06bf2a86b326d00fd3649c5825784d02e1bf5912a9f95362",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 368,
+      "sha256": "b79a269c829fa2ebe35302ee192144ae74cfa15bb9079df9ad11c285f90aab3e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 783,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1103,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 304,
+      "sha256": "41b2c6f8b6f536d85bcf5b8398785ce348b1a7ddd37e0be4b28548ec46d3d00d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 336,
+      "sha256": "9d2029010390ec79b91a1735bcea01a0902fb9ea95ba39b27703165c93f203f8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 368,
+      "sha256": "cf133e85d9cf777787ad1c19120a4658968bce56e8574ce04b3c32b53934460b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 783,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1103,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "a5017d23ec583a97c2bc2942c9e317d198bac6a5c5fd7ec6629f9bad1fffaa86",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 304,
+      "sha256": "8f18c8dbdd03d225c7d18e4db05ce148b7aa59327869e6cdfa6b9ca0553a0f58",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 336,
+      "sha256": "252211beb24fdc2374460b8be477d857a93eac935ce0cecf67bd2db6ce7df3a0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 368,
+      "sha256": "67fd9c260100afac5c2b105997394593b9874e9fd58e50c4cb22d88d5f8eb7af",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 783,
+      "sha256": "a5017d23ec583a97c2bc2942c9e317d198bac6a5c5fd7ec6629f9bad1fffaa86",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1103,
+      "sha256": "a5017d23ec583a97c2bc2942c9e317d198bac6a5c5fd7ec6629f9bad1fffaa86",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 126,
+      "sha256": "8ccb448627a53aaa2722c4162fbb65cb846da69250a9b23b4d7293a5357782dd",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 158,
+      "sha256": "8b2bf70be9a5146f8b733898f210de439b942192c8d065fb08b78c916147dae1",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 190,
+      "sha256": "749de33d73d3df34ece93ab592c0cdb141bcef41580ee4d971ff7f1e826eaa02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 424,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 744,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 126,
+      "sha256": "6d6332f950cdd8014a2ba87287e9a86b73fb21016f996cc9c3080e6ab5e027cb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 158,
+      "sha256": "42b9eb02786ac37eb852dfb9c7a058dfce7aa201903f4d20a8c425f2ef729259",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 190,
+      "sha256": "b5c21f6246add33c1f75fe63bcd5b2fe1f62cde2341212d58efbf888b608b750",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 424,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 744,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "032eff33135fc70da4f945c9532380728981210cae34a92f6c44c61447a40a3e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 126,
+      "sha256": "95b37e76c1ec78d01a973b904fd6841923a97fea3be320e44c747f9fb621bdf5",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 158,
+      "sha256": "fd9f234cce3e897bb6a930bfa6f785f151df9ebe4ed0c87d16afb0812d4240b7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 190,
+      "sha256": "91c723e2d47f978b997e004734627055806f9fe8160ce34810bfe7bed807e10b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 424,
+      "sha256": "032eff33135fc70da4f945c9532380728981210cae34a92f6c44c61447a40a3e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 744,
+      "sha256": "032eff33135fc70da4f945c9532380728981210cae34a92f6c44c61447a40a3e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 126,
+      "sha256": "3f5b769af5a5dd5edf7fb8d40de278240fdce78c4e573e6025c55c4c60131912",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 158,
+      "sha256": "4199184e4553381bc6080f89515a2ca52b3742d63d184b252b7480703b02ee2b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 190,
+      "sha256": "f10ea18ade057a6612384741913aa474f46369f84f57743b045607c080508e1f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 424,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 744,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 126,
+      "sha256": "9ff385d0c4a8a173e5872847512f3cf7b58c35b03e445e390d11a3a931544a7b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 158,
+      "sha256": "a1d53ffba777d37779c3ec14cd58f8591995abc724c88c1ac303c19f954166b7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 190,
+      "sha256": "6b3f3ef6b9b4fdaa82bae78015888e6781f2ef7abb44abf772afad751d3aea05",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 424,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 744,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "f0a42089d9bb5b977759df4bfcc79f28db33afb443559b8d0c1249450093d2d9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 126,
+      "sha256": "faaf9afdcf3364473d79fbe62774bd9efc4445d002608456faa3d3feb79f213f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 158,
+      "sha256": "10d366edd13fb65473bc6831fb0fecd30b416ce3f6ec4a6dab3add6748adcfa1",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 190,
+      "sha256": "aa31e2037eb14b3f9bb41d4f7e40e474608634e630674e12ca3f45ac907e1123",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 424,
+      "sha256": "f0a42089d9bb5b977759df4bfcc79f28db33afb443559b8d0c1249450093d2d9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 744,
+      "sha256": "f0a42089d9bb5b977759df4bfcc79f28db33afb443559b8d0c1249450093d2d9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 126,
+      "sha256": "9dd9e9fb236e3e3373fcf517a5a373ecf5d7ac3d5b95ec117007d1667613acad",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 158,
+      "sha256": "0676f385dc3701518b0b64b030b286ee99e065b895cc5e296966a6d3f590187c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 190,
+      "sha256": "fbcf435db9818d3dd98e6b8016947333d6d254a06d6837b48f6d2c8612a74a01",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 424,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 744,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 126,
+      "sha256": "ebfa4e115920c64ff7eb43db14763553b715269aee6460fdb1c089c3c864a86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 158,
+      "sha256": "c83d40e33e22571f583ed25e7a24c20fd10beb6768550652f0537135e0fd1f1f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 190,
+      "sha256": "26cd9ca3da0c4546bb726d60d8ca85557f1185a8d46d2c79553cd8b8a27d3151",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 424,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 744,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "a5017d23ec583a97c2bc2942c9e317d198bac6a5c5fd7ec6629f9bad1fffaa86",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 126,
+      "sha256": "8983a4c2b7787f427787662fb7199a12103a2e2eabe5c513fa2c464af1e2ab2f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 158,
+      "sha256": "7c12bbdbff1bd39d36651b9d4ed72abdecc5679c51b7094c6bc88467a9685ab9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 190,
+      "sha256": "9cdeb4a1626cd9bbb68d0da64b9156ac035b793eee3a58223127d3cc6bbc586f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 424,
+      "sha256": "a5017d23ec583a97c2bc2942c9e317d198bac6a5c5fd7ec6629f9bad1fffaa86",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 744,
+      "sha256": "a5017d23ec583a97c2bc2942c9e317d198bac6a5c5fd7ec6629f9bad1fffaa86",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 409,
+      "sha256": "421391de4cf1e47af0f3474b0c7a317c8893f8288b9d2a55198d0828a36e9533",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 441,
+      "sha256": "2f06d9556b0f4d96565246fd9a4295080a121c4655839a6eec3df09743c60e89",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 473,
+      "sha256": "f96a4f26a1e0c6326309c888eb965fdbfe7d15e4cb3dd8cbd4c5f197f4f11701",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 995,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1315,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 409,
+      "sha256": "59b1000db6152b780823c9c8cb11a1ccddcdcae6f76f8fc0683e4cb1c23b608a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 441,
+      "sha256": "c9884fea4f08bae47b06b9145fd9d6b8d0125856282e2be84cd569ba710aeb1f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 473,
+      "sha256": "cfff8f441f6b8bf7143c92c6bfdd1032c70359c53081f15536b561b101800d30",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 995,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1315,
+      "sha256": "44039ac65c5dfb4ceb0a5eb585778a3699f12fe1137fa98792c0e0e70e9a4bd0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "032eff33135fc70da4f945c9532380728981210cae34a92f6c44c61447a40a3e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 409,
+      "sha256": "2d8f3906172cb3488f23fd15739f1c9561a9da7068f6026a9634d8a910d561f1",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 441,
+      "sha256": "3d4fed52a2f49cd3b138d8842b818708ed74628e620c39bbf02ed8a6d21614e7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 473,
+      "sha256": "54e7300878672922264aab385848ca1d112ae2b27dc80cf277e6717e3108f80e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 995,
+      "sha256": "032eff33135fc70da4f945c9532380728981210cae34a92f6c44c61447a40a3e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1315,
+      "sha256": "032eff33135fc70da4f945c9532380728981210cae34a92f6c44c61447a40a3e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 409,
+      "sha256": "faa4d293e0a8225170de5fde7446eda6e9407eda6f9bab99946aa6ad6446993e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 441,
+      "sha256": "bf49b8562b6ed5146d3f460a8c537205e24a3efd915b200297b356de5f388de0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 473,
+      "sha256": "9ed24817ade66eaf2b9e07fc8aaef28b612ece76f957ad83651ee112717db386",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 995,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1315,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 409,
+      "sha256": "1351b93b0c4e40097e38dfec92a10204601d02bd726fa6bbe3f1303ab0083831",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 441,
+      "sha256": "586dc4f0ac1d96e04c3050ea25a8ad121fe4499ac9ee2c710953a4e0b62623f0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 473,
+      "sha256": "3a7152e9014f8ab3936bd65440de4741e109133e62cffe9de5c3bee31dc18555",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 995,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1315,
+      "sha256": "35bf28c89e283997f440e963853b1c345d1374ef86adcceb27cfff7ee2bc3db7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "f0a42089d9bb5b977759df4bfcc79f28db33afb443559b8d0c1249450093d2d9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 409,
+      "sha256": "60e32084cf38df1fa9436aa22f5dc372b139a566fac4201602c98f6253833d33",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 441,
+      "sha256": "7ac5c126e76428f67a10b29e8ae93c1fb008f7bae3c94227bf7a5d9e67750937",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 473,
+      "sha256": "43d367ee691887ed575a412c08dc1c05a4463e22571305ce0e1aab578bfd5f8e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 995,
+      "sha256": "f0a42089d9bb5b977759df4bfcc79f28db33afb443559b8d0c1249450093d2d9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1315,
+      "sha256": "f0a42089d9bb5b977759df4bfcc79f28db33afb443559b8d0c1249450093d2d9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 409,
+      "sha256": "e154283daefa0f339ced1db09feaacd67d68519ef48ec34e0138338bde331a75",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 441,
+      "sha256": "3296d3e3a5848c275b2f608327e64c29066ee96c2ab8eabc07dcb0f0c174a623",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 473,
+      "sha256": "e114c7f191641e27c0ac0e6075e1762e9bcfb0fc713e85b0191ff5457c484308",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 995,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1315,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 409,
+      "sha256": "6d607b09a743d78d62b9ba430bc12241c05aeebe8f1c6534d81fc1f52a8ee1b3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 441,
+      "sha256": "81e63cd3dabcfdfce0f86176bcbb7c67767c8f942fe62eb50075f2e641afba2f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 473,
+      "sha256": "60d672e39fc5540ebe20e0e16787dabe92c2e8292f6b1a7dfc889f7399817b6e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 995,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1315,
+      "sha256": "9a897b777bec187064221ecbcbdc38a4b8899c99c167956285582d3a266fd137",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "a5017d23ec583a97c2bc2942c9e317d198bac6a5c5fd7ec6629f9bad1fffaa86",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 409,
+      "sha256": "83c5c8ab921f9883aeef6f4cf7a5e9d3670364e90c8f7ff506f8543b3413fe7e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 441,
+      "sha256": "a5f63671f7f606951a613d1571aeed7ba8a593dbe93bae7660d1d9c5dda7da12",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 473,
+      "sha256": "05e0ee8a89e5bdaf31ad2852c7300c91574356e7180165db03867f1c92c35d5f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 995,
+      "sha256": "a5017d23ec583a97c2bc2942c9e317d198bac6a5c5fd7ec6629f9bad1fffaa86",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "THRUST",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1315,
+      "sha256": "a5017d23ec583a97c2bc2942c9e317d198bac6a5c5fd7ec6629f9bad1fffaa86",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 313,
+      "sha256": "4ffbc16a5c67fe7662ae9374637d3aa6d91471cbab7e70b68b17cdefcd707838",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 345,
+      "sha256": "b451490dac0c5edc2447d84df0ae08248bd714bdd9c2dc5db17642bb1ee5108a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 377,
+      "sha256": "fc4d6af210c241090748343caa969eef48f91b9699ffa1354035172b2f7196e5",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 820,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1140,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 313,
+      "sha256": "4ffbc16a5c67fe7662ae9374637d3aa6d91471cbab7e70b68b17cdefcd707838",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 345,
+      "sha256": "b451490dac0c5edc2447d84df0ae08248bd714bdd9c2dc5db17642bb1ee5108a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 377,
+      "sha256": "fc4d6af210c241090748343caa969eef48f91b9699ffa1354035172b2f7196e5",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 820,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1140,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "ffcfd391824290dda1d93e95a2936216f1700f9f7a89a56e06fc5bf8d5ba98ab",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 313,
+      "sha256": "a9ef315401dbfeedd457508ba8024380a7e1889012ac8e12b444926a3ba4875d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 345,
+      "sha256": "2de7f015afba6fbfef026fa2fa980ccfb54bb87a41ec051700c8bb90e76dad21",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 377,
+      "sha256": "9b276eff98b70979fd4b63ecd5dc800ad4848f3836700be9561d4d230df78b01",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 820,
+      "sha256": "ffcfd391824290dda1d93e95a2936216f1700f9f7a89a56e06fc5bf8d5ba98ab",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1140,
+      "sha256": "ffcfd391824290dda1d93e95a2936216f1700f9f7a89a56e06fc5bf8d5ba98ab",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 313,
+      "sha256": "88a7706b4c48897b070d5cb5305b60bfd7d5f985edc233c080edf5e36d7930c8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 345,
+      "sha256": "18e332b4c0018ffb4886758d2ba4292b5c8d6ace270d3980ba839d9a6ab1ef02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 377,
+      "sha256": "2b5a8abf22bd2d0f7174c3a00f3a65fe336791f664ec950655461676338003b3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 820,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1140,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 313,
+      "sha256": "88a7706b4c48897b070d5cb5305b60bfd7d5f985edc233c080edf5e36d7930c8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 345,
+      "sha256": "18e332b4c0018ffb4886758d2ba4292b5c8d6ace270d3980ba839d9a6ab1ef02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 377,
+      "sha256": "2b5a8abf22bd2d0f7174c3a00f3a65fe336791f664ec950655461676338003b3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 820,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1140,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "edf329fe569aa937cfb27872d0ea3d3bc37f2e939aeeb090099b406cd8ae4b74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 313,
+      "sha256": "b021e604aa6a543007ecce9aed592613af103f118c372933f65dd14ee9ec2d14",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 345,
+      "sha256": "39d70053c7d0b8fb176612fbf4c020490fe948737b585b50f74dd25bfd4a56a5",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 377,
+      "sha256": "08b0cc78a2db7cb3d04d5ec69946c42aa7ac029b59ae75fc0d1941776a315ddf",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 820,
+      "sha256": "edf329fe569aa937cfb27872d0ea3d3bc37f2e939aeeb090099b406cd8ae4b74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1140,
+      "sha256": "edf329fe569aa937cfb27872d0ea3d3bc37f2e939aeeb090099b406cd8ae4b74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 313,
+      "sha256": "418c54255eaf65fa7715ee04f4482f99fdb2cd3d6dfaa762352d9ebef726a9cb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 345,
+      "sha256": "37ac4e247f4bbb911bc0bfa6cb3e949d60328c6d5d8079e834109b74ea1cc783",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 377,
+      "sha256": "3e1fa9e53d87ced1a1406150279f7ec0c4a1daee4ffdb30ce88c3be36ec4660b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 820,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1140,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 313,
+      "sha256": "418c54255eaf65fa7715ee04f4482f99fdb2cd3d6dfaa762352d9ebef726a9cb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 345,
+      "sha256": "37ac4e247f4bbb911bc0bfa6cb3e949d60328c6d5d8079e834109b74ea1cc783",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 377,
+      "sha256": "3e1fa9e53d87ced1a1406150279f7ec0c4a1daee4ffdb30ce88c3be36ec4660b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 820,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1140,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "fff95e702d9410fb72677355b2676462f0d826ce95dfbb40ebd1fce3ef4f8b1a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 313,
+      "sha256": "d1c809a5320f10976fafe8b9f7cb88316d52280a41c76fc5a772ef95ce1b05dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 345,
+      "sha256": "a2be2d71e003707bea8c6a3fbac6c77f6353f4fd2207609e0591ebaa2f4924ec",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 377,
+      "sha256": "0bd3b2915a8e61c1fe5cfa1517609cfb0c1204cfd0623a3780c96419b7dff7e5",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 820,
+      "sha256": "fff95e702d9410fb72677355b2676462f0d826ce95dfbb40ebd1fce3ef4f8b1a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1140,
+      "sha256": "fff95e702d9410fb72677355b2676462f0d826ce95dfbb40ebd1fce3ef4f8b1a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 413,
+      "sha256": "25fa65df4a506667ff9e683010d1467e995f83781d2e42c65754628fbd4da070",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 445,
+      "sha256": "cc3b22d7341749edc91883e39988eb514835dc8921e4fbbc0a67d5f5efba965b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 477,
+      "sha256": "275942fc32724ab9c98af640811f683239bda6be6280327176a399b75c170c2a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1036,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1356,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 413,
+      "sha256": "b0d5b461fde6b3d5c23e97e0a74272a762e3e3fa25e9aff885561c235719e445",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 445,
+      "sha256": "7ffebb98114476b8a2e80fa4995c16e2ba2067b828d386ad9d719cd59da79963",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 477,
+      "sha256": "f4807cce878aa4fbc8187d446366fe5a6f366244db291d6bbb16ffbb8727ad6e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1036,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1356,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "ffcfd391824290dda1d93e95a2936216f1700f9f7a89a56e06fc5bf8d5ba98ab",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 413,
+      "sha256": "7866b88eeb3b500a741a64fb2db6bcb84439b858a9faaeb328df3227f677fc18",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 445,
+      "sha256": "1696f1212f79686a735a8672e72f7423fa2881ff67a9a3b7721f958b5165a1dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 477,
+      "sha256": "92e12f95752510cb4eaa3f049a8219f6e07b42023cd32505ed7a0d062b8ef658",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1036,
+      "sha256": "ffcfd391824290dda1d93e95a2936216f1700f9f7a89a56e06fc5bf8d5ba98ab",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1356,
+      "sha256": "ffcfd391824290dda1d93e95a2936216f1700f9f7a89a56e06fc5bf8d5ba98ab",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 413,
+      "sha256": "ca32d9bd8f00af2fe084ed1b893ed14320f087496f6ea97b840b0873f761b4a3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 445,
+      "sha256": "cda3541309cdb026317847285b5aaebf25f0a841e8dd3675ae584c3e97667b1b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 477,
+      "sha256": "ae508a65f25b3fbd3e496cd74e51995220b456ccbed486ddf0c2c78cbbea092c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1036,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1356,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 413,
+      "sha256": "3cd6a057c00061ccf090581b98d8abe5b0975faf49459d649e74429d729950f8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 445,
+      "sha256": "5a684950ca33ed4d75423d2fa6ad8a0125028a920998763078715907a624ff01",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 477,
+      "sha256": "d2bfdda9d7c27f07ddc0ad742c9f45f627e1f09caa3e987dbe81420691e0c412",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1036,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1356,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "edf329fe569aa937cfb27872d0ea3d3bc37f2e939aeeb090099b406cd8ae4b74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 413,
+      "sha256": "829373e4acb77589c4b7c9eee27f8f175bcb987550ca65e4cd269d736cd12fd7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 445,
+      "sha256": "342395fc63f9138d8de9e585266190ba917eaed9013dff401494be36f3015591",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 477,
+      "sha256": "6c8bb0dfae0cf08b2a9fbdeb9b0e68312f203b2275aa8e25d9e48cad3666e2fe",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1036,
+      "sha256": "edf329fe569aa937cfb27872d0ea3d3bc37f2e939aeeb090099b406cd8ae4b74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1356,
+      "sha256": "edf329fe569aa937cfb27872d0ea3d3bc37f2e939aeeb090099b406cd8ae4b74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 413,
+      "sha256": "194d70a6cf42e414844b61ff3974d445438228154fcaaa06457f725f65aaf01c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 445,
+      "sha256": "f0768f4c12cfb5e2f724007ad9700f75152a090c375966d2683d9b5f9b508286",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 477,
+      "sha256": "7fd2e93395454707284bd8c81297adefe0044073f3d1b6944bdeb4f39eb4cf7b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1036,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1356,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 413,
+      "sha256": "c45bb4cef9715ad951a318217c103a909ad48bb79eb5057e7c879b442a8653c0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 445,
+      "sha256": "248e1a82bd5626c0436a1fa28649361bc9fe3b960f7f057d006c110b17baf496",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 477,
+      "sha256": "1a4324e3340978274db4a4dfabb7e895a48a5ab5ac19083abea7b3fb44f27b15",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1036,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1356,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "fff95e702d9410fb72677355b2676462f0d826ce95dfbb40ebd1fce3ef4f8b1a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 413,
+      "sha256": "252842361d886d759e7c3505878cf3192778a039fffafd07fb8d23e1ef5f2a79",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 445,
+      "sha256": "d4500f90cbc4b0da83c2565b33adef523364f6551056e69b755cd8f0a37ab8df",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 477,
+      "sha256": "3983ad6855e81f57ef8f36bc30ef2bc3945e90760b14b08add4b924d129a982a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1036,
+      "sha256": "fff95e702d9410fb72677355b2676462f0d826ce95dfbb40ebd1fce3ef4f8b1a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1356,
+      "sha256": "fff95e702d9410fb72677355b2676462f0d826ce95dfbb40ebd1fce3ef4f8b1a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 177,
+      "sha256": "550049e60993c06ee2fa6a9795e08454b3b38e3ca62d881caca5dcefaf197e50",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 209,
+      "sha256": "f92070538c8b78472524cc1bde9e88d7436f2be957f8ca32f2457674edcdde00",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 241,
+      "sha256": "90afab4a3de7c784f9fe3e0ef5e8f7c55d45a389541df63b5fa9ed57395eb483",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 561,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 881,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 177,
+      "sha256": "677cbef7dae180e338af23dd4022030d87c38a67950e37501ecfb9206143b664",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 209,
+      "sha256": "037dd7e929862e8951c6199b6674848d1fde59ee9df735e128a26d150eacffeb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 241,
+      "sha256": "41d6832ccb7aeb097ee0c6056bb17de6f3970ee8891746d6918b3969127c60ac",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 561,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 881,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "ffcfd391824290dda1d93e95a2936216f1700f9f7a89a56e06fc5bf8d5ba98ab",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 177,
+      "sha256": "4f20af8e99e5d9f441f69051068a20ddf4eee0ab7c9d4c9d43fa0fa4af34e8cf",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 209,
+      "sha256": "69d2f4cecea27a2ca1802bdb9c175354245830731a67f57960cbadec36350343",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 241,
+      "sha256": "58db35f755f6de7e79d76f879a28f5ab1be57d74d96ea00ede9f0512f363edb6",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 561,
+      "sha256": "ffcfd391824290dda1d93e95a2936216f1700f9f7a89a56e06fc5bf8d5ba98ab",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 881,
+      "sha256": "ffcfd391824290dda1d93e95a2936216f1700f9f7a89a56e06fc5bf8d5ba98ab",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 177,
+      "sha256": "3fae5b81a0b84505c7f442aebe51541320abf3c1af6d289a560f20caf0069950",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 209,
+      "sha256": "039b624eda44a410cecc983c56501c0a68173422c0c8b84b3a9f79f22ca669ab",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 241,
+      "sha256": "84f7fc08b753f3f4b75fc12952d83c37cda7902df141fd2dffe460bd4c72ccde",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 561,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 881,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 177,
+      "sha256": "d3d451056c24e346d4d77f0aca393d8fd92b832aa7d4a5944118ca73d543221d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 209,
+      "sha256": "4c02ef5d4b8259a18c0d8c87bdad8ee460fc7416ea663ee737878b0915821b90",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 241,
+      "sha256": "35e752d3db4b88cb3674258e2c754130fd58b015fd0b84a5201e9fd166c6f12d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 561,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 881,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "edf329fe569aa937cfb27872d0ea3d3bc37f2e939aeeb090099b406cd8ae4b74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 177,
+      "sha256": "a084f4ff0cdd54c86e2f2d23f7cc862d16dc78af99774e1d1ef66f6bb4898b78",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 209,
+      "sha256": "f224dc356016852effd0d3b00a54618a7e91e00da0dd56eced0a21d20e3b734d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 241,
+      "sha256": "24456ee67dfc6f6732c0de72e201508ab585002b22cf6b07bb51564eb1e52d64",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 561,
+      "sha256": "edf329fe569aa937cfb27872d0ea3d3bc37f2e939aeeb090099b406cd8ae4b74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 881,
+      "sha256": "edf329fe569aa937cfb27872d0ea3d3bc37f2e939aeeb090099b406cd8ae4b74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 177,
+      "sha256": "0e011039abe42dd33e0df7817822ce8d9d7e3f2e5532f66baeaf58e1fba207d9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 209,
+      "sha256": "364d24d51059961d8062fb29f165a2ab6f4b06a305e0ad1071222f4bf81ee38b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 241,
+      "sha256": "fdd77017188e98d370dc5bba9aae141abaa4d7bd1aadd7d3d57d694170ff1dea",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 561,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 881,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 177,
+      "sha256": "77d0553e60ec4c291ed1a4f70561170d02754eaa86adaf6e6556586e1b6ad803",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 209,
+      "sha256": "cfa54b5fe2e8d19ed108ce701ec78751e0de8f51aeafa7c65be8ea38262a2cb7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 241,
+      "sha256": "4a4513f4d8565fd87c31d7fa7b9d629ee71db22660de4fea2613874abc64b002",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 561,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 881,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "fff95e702d9410fb72677355b2676462f0d826ce95dfbb40ebd1fce3ef4f8b1a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 177,
+      "sha256": "c76cdd7da27ee26a7732b421d38113b84a8a443325a2c68ea0f8e71346945ea6",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 209,
+      "sha256": "15d0b0146301f070f3df375db305b22a8ba9ff205366cf2a7a743877fad6d5d5",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 241,
+      "sha256": "f693e1c3a9f4d8aa07d15e97b707065d8951f9e1ea4f4192167ff433221766e0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 561,
+      "sha256": "fff95e702d9410fb72677355b2676462f0d826ce95dfbb40ebd1fce3ef4f8b1a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 881,
+      "sha256": "fff95e702d9410fb72677355b2676462f0d826ce95dfbb40ebd1fce3ef4f8b1a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 551,
+      "sha256": "9d2141ccc4109f42af56cc9d243e26c2d1f4743c440df15cf1e47ef5f79ce8cc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 583,
+      "sha256": "d12bad42b9a0d597ac5429a0b29479840199c9bc0a8d5b94119ff16baa02ca8a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 615,
+      "sha256": "3e48547207444727f9c89b3336e9720fef5cd1573656a881be28859d10cdd2b3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1316,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1636,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 551,
+      "sha256": "d40c6ffe02bb6ce92fe0fb0b3a92e2f26ee91ebf86889068a687aff822602b25",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 583,
+      "sha256": "192a4156d4558a8d936bfa8ab9cc2a2afab6fedecca05ecf8c6046edc57ecd20",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 615,
+      "sha256": "81cb44908488c0fa4cde7837d6e8272f01b25f8a67b9b62909fd7d9abe3eb239",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1316,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1636,
+      "sha256": "22b6199d4a274705cc70da895843f6bb670faa38f43851c263fd1226f0d7d86b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "ffcfd391824290dda1d93e95a2936216f1700f9f7a89a56e06fc5bf8d5ba98ab",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 551,
+      "sha256": "b0a9c26f1b6f6d6819be4927e7998459a30f9151dca2ae6976ba2d9143052b69",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 583,
+      "sha256": "42529ad18f3dc4b7f165d6132a9c97f6f69c92c483b5588c1579599a3a989433",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 615,
+      "sha256": "823d0ffecc45706506033681d1996dd98d00fc737280f368fe338215b0e3570f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1316,
+      "sha256": "ffcfd391824290dda1d93e95a2936216f1700f9f7a89a56e06fc5bf8d5ba98ab",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1636,
+      "sha256": "ffcfd391824290dda1d93e95a2936216f1700f9f7a89a56e06fc5bf8d5ba98ab",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 551,
+      "sha256": "ad1ba7c5866d9115ec2ac45a92686bf5316fda1bb30b5d23d3aabd8e9f31d1f4",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 583,
+      "sha256": "40328a4b4eba05cdd5688a3e78fa330818de7a019e87d2cb7fec8170dd06f032",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 615,
+      "sha256": "e59387c8e9620927c9ff64e3320627936929e93eab6dc7a1d0668673dd5953ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1316,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1636,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 551,
+      "sha256": "2513ff9e9269bd403c571d95826719ce978324a1d64b176728d70c706858d252",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 583,
+      "sha256": "e9524c35cbf61351db526cbcf1cdf61770960abff63ae7f22fcfb9a98631f199",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 615,
+      "sha256": "42c07fe93f8e0810aac5c9682347058477fe2c225da4afc4577c34f1fcb0dfb2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1316,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1636,
+      "sha256": "a998b86d81178c05d06562b1aa521a0301c9e5cc78bd5ac931063954e1a0e8dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "edf329fe569aa937cfb27872d0ea3d3bc37f2e939aeeb090099b406cd8ae4b74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 551,
+      "sha256": "74d6aedbc356d3daed8c4b72b07c32fc589ffd259e1bd116adc7d4dd581fc074",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 583,
+      "sha256": "498ba485af44b430a951ae675bb61c399ebdfc6cc8a87a45cfbd5e19de61e2f2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 615,
+      "sha256": "88c9e4190daa3c1edb67d4f62ca022bf7e8006f3e00414eed7391e9239f73436",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1316,
+      "sha256": "edf329fe569aa937cfb27872d0ea3d3bc37f2e939aeeb090099b406cd8ae4b74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1636,
+      "sha256": "edf329fe569aa937cfb27872d0ea3d3bc37f2e939aeeb090099b406cd8ae4b74",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 551,
+      "sha256": "ad62a852526efe4b3fe8fc7c76784fe45974f57ebf9d135210afb12049284279",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 583,
+      "sha256": "cce5c7f9823fdeee442827d382d5819425478f763db7b960a278bdc9eafe48ce",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 615,
+      "sha256": "f93903a4fb7499ca2b1db9f3f0654762d467ac3036cbb48370339c5f9414ea89",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1316,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1636,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 551,
+      "sha256": "0b4cd418364206ef1d766cf62b4c202ae580b4e0ff4234da6ae384f6c2a88e67",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 583,
+      "sha256": "cd6f834e0dad0fcfba44f912b28c12d7551c4d629f8583a975add5ad7177da35",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 615,
+      "sha256": "0fb6e848bad33159bf23adeef127c61cfec723cb580373ecf33b2ef1a493b03f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1316,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1636,
+      "sha256": "0b9ffb3cdb25ba115f5a908ee39dfc7387d00f9e80bf287e9e82591109bd063e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "fff95e702d9410fb72677355b2676462f0d826ce95dfbb40ebd1fce3ef4f8b1a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 551,
+      "sha256": "6c772785ba8f7b716292d2b458271b22564175c5bb36b3609bb4c0590e32da18",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 583,
+      "sha256": "1253dc04e078699c7b8e951aa6a7cad8723fb9829b79e2c2351e3caef74be599",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 615,
+      "sha256": "319f6b26a9308cde07c6992eaf218711ce8658a5f72912917b20a39d9ebc11d2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1316,
+      "sha256": "fff95e702d9410fb72677355b2676462f0d826ce95dfbb40ebd1fce3ef4f8b1a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "CROSSCUT",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1636,
+      "sha256": "fff95e702d9410fb72677355b2676462f0d826ce95dfbb40ebd1fce3ef4f8b1a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 440,
+      "sha256": "2878967d687f1f98cf2cd87f6440d11a0bc1f89157e5313925517d7b94113392",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 472,
+      "sha256": "3099b7f1dbef22947eea553998eb92be72a2ba00a515fa180a46eca9aad2e2ec",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 504,
+      "sha256": "0875f111e7fec83b289688bdb231aa0c76d5a58dc305a96f82298be131d40cfe",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1120,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1440,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 440,
+      "sha256": "2878967d687f1f98cf2cd87f6440d11a0bc1f89157e5313925517d7b94113392",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 472,
+      "sha256": "3099b7f1dbef22947eea553998eb92be72a2ba00a515fa180a46eca9aad2e2ec",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 504,
+      "sha256": "0875f111e7fec83b289688bdb231aa0c76d5a58dc305a96f82298be131d40cfe",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1120,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1440,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "9f3f40e8295489edb0c2f10c43302e1e63543e80209e75a0f1da3d395b1374b2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 440,
+      "sha256": "c534ff9533f55cee6f610f664c81ac482f473f466d32ea5b0b1c3a9a5c288dfb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 472,
+      "sha256": "78b25f4286370af85a38bfa5a4a7733d32e3a181b64de0ae6b0bcd08c74c3b47",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 504,
+      "sha256": "974d73b0ed6f1ad39d078d971d4f021833579b854eb536af33c9b8d280aedd4a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1120,
+      "sha256": "9f3f40e8295489edb0c2f10c43302e1e63543e80209e75a0f1da3d395b1374b2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1440,
+      "sha256": "9f3f40e8295489edb0c2f10c43302e1e63543e80209e75a0f1da3d395b1374b2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 440,
+      "sha256": "0d8b27551c14d93b028f2a410bb817ae4fdcf4b2042c03c464a3d0509ee0c855",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 472,
+      "sha256": "9026cc88a07ffd3c7031707448cb89ff0d54a401d01ab1f39904f9b2c8ba7b55",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 504,
+      "sha256": "d7184f57c2e2c65e395c46b4a8572900082060f3cffd592d34be59e975a2fa9b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1120,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1440,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 440,
+      "sha256": "0d8b27551c14d93b028f2a410bb817ae4fdcf4b2042c03c464a3d0509ee0c855",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 472,
+      "sha256": "9026cc88a07ffd3c7031707448cb89ff0d54a401d01ab1f39904f9b2c8ba7b55",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 504,
+      "sha256": "d7184f57c2e2c65e395c46b4a8572900082060f3cffd592d34be59e975a2fa9b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1120,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1440,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "eeefb9a92b71be8b8a9594e29d25d50e5bc22f7b7304cee93fba34b9a3b1c8f8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 440,
+      "sha256": "0890b194f23fe7ca06b7f49897f08537b999ceefb39e2e7b1b01231c7b0c4af6",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 472,
+      "sha256": "4e6badd8429135bea4c77bf12246db119cef9d900f1630654f82847c069255cb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 504,
+      "sha256": "85d75fa70e65bb94a0ed84b21d40bb79e6189edd3df47c7ea7c2b68e63b195a9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1120,
+      "sha256": "eeefb9a92b71be8b8a9594e29d25d50e5bc22f7b7304cee93fba34b9a3b1c8f8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1440,
+      "sha256": "eeefb9a92b71be8b8a9594e29d25d50e5bc22f7b7304cee93fba34b9a3b1c8f8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 440,
+      "sha256": "2bc2be8dcf66396f6dc3d91f688511325e25da302576b8ec66ee4787c1aae9d6",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 472,
+      "sha256": "4360f9046f5115298f997b86949f8ff55285e7885299116e728881b2ea0cbfe3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 504,
+      "sha256": "d65f34e3d6c0376aeb574e6d7ea1c5be1a75c586d1d24827864c6d416bb2bbc4",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1120,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1440,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 440,
+      "sha256": "2bc2be8dcf66396f6dc3d91f688511325e25da302576b8ec66ee4787c1aae9d6",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 472,
+      "sha256": "4360f9046f5115298f997b86949f8ff55285e7885299116e728881b2ea0cbfe3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 504,
+      "sha256": "d65f34e3d6c0376aeb574e6d7ea1c5be1a75c586d1d24827864c6d416bb2bbc4",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1120,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1440,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "c26950bb5285f118f6cf19e1adb2e20375f8618773cc711d819edde8ebafba73",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 440,
+      "sha256": "153f10dd3596ccb8d6c92c3d2ea5678096304c0e04abb059a5660d59f18761d2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 472,
+      "sha256": "23aa94d8ac72b9002ca7d2df8e2b0d4d5b33169e4a1648a27c4079b723d30eb8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 504,
+      "sha256": "8c10a9678a4eaadbe7166e0404c0e4b397de43fb7211f0497600b752787e2286",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1120,
+      "sha256": "c26950bb5285f118f6cf19e1adb2e20375f8618773cc711d819edde8ebafba73",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1440,
+      "sha256": "c26950bb5285f118f6cf19e1adb2e20375f8618773cc711d819edde8ebafba73",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 575,
+      "sha256": "2bfc35a807ded9136d0989afd3ef5f77075865bf265758b7b5f5b651afebc8f4",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 607,
+      "sha256": "4828aa10cd041c2086f75d4756908045c093151953140adfb934e009da49d99b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 639,
+      "sha256": "0fe4cd52c126b90581f34c3137095da2dcc0be7c520690ea32abb3e7ba29170f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1415,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1735,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 575,
+      "sha256": "c9644dcc7a54e6bade95db83d678b57e79b3cb6a0997a53d85806ae2ff0fe3a2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 607,
+      "sha256": "2ae158b612732932800f14d4441b5c4ebd60289c402b895279b7c7ffdcfae02e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 639,
+      "sha256": "37e65cf0a6463cc77f223b956ad1c889ed825a595a1b90b47df5c8678e71178b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1415,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1735,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "9f3f40e8295489edb0c2f10c43302e1e63543e80209e75a0f1da3d395b1374b2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 575,
+      "sha256": "e361019503a057b6c2b2a2ef226fbd83490a0a1a357bdd183047cc7a16b24b73",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 607,
+      "sha256": "f3b03b1edda9e28d873a16ab836ee8ba659113d6868262f14613249e3a13c3e1",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 639,
+      "sha256": "e4d48c76cfce35182be5908164cf8a524ea35995b759ea2fe74bb459e0050050",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1415,
+      "sha256": "9f3f40e8295489edb0c2f10c43302e1e63543e80209e75a0f1da3d395b1374b2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1735,
+      "sha256": "9f3f40e8295489edb0c2f10c43302e1e63543e80209e75a0f1da3d395b1374b2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 575,
+      "sha256": "0cec0c0cdc6568dd72a49ceeaf9d724cfabf4735807ba62843f010a7aa6e512c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 607,
+      "sha256": "8a6c0cd7766031340da425d651c7c7820c9f697768b17417f453e221e684d48b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 639,
+      "sha256": "ce64af603dd18d14405c8260c4070a4648a0c791e619e32281ac8270ecb4d9ff",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1415,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1735,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 575,
+      "sha256": "20c3eb59be2bbaecd283e7c4d7a181d8e30866ab3e7ad8c0b5e0d79721454227",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 607,
+      "sha256": "7caff8c901e337c47de456a016d4eaeba9c70f695dc041b1af1df4ffa3335083",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 639,
+      "sha256": "d5106de8898c6b13b805668582cf3f49852da5088c3d55140bfffd143f0ddf3c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1415,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1735,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "eeefb9a92b71be8b8a9594e29d25d50e5bc22f7b7304cee93fba34b9a3b1c8f8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 575,
+      "sha256": "d12d7f17eab24afd8dcb49227211f413e72e1fe64afd9157edc9273261203cbf",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 607,
+      "sha256": "dd41409737800d1395d6f0b2858a36ae5b07c78ef82dd7f9368090dba048ba95",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 639,
+      "sha256": "69064dfdb9bdc24392cc5f3827443b7480a448ccb0c9598aa6d55f58aa6e0a2b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1415,
+      "sha256": "eeefb9a92b71be8b8a9594e29d25d50e5bc22f7b7304cee93fba34b9a3b1c8f8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1735,
+      "sha256": "eeefb9a92b71be8b8a9594e29d25d50e5bc22f7b7304cee93fba34b9a3b1c8f8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 575,
+      "sha256": "70b9671eaf46e86d3955275083eaa5800e78b04a39022cd2c5378effe9694eea",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 607,
+      "sha256": "3d4053b2a3288de495bfcefe68e136ce0afc03cb6bed13b5895f037aa5f91c81",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 639,
+      "sha256": "9a94b38ea5071566aff8814fcd677d6e33529c3274a19abc6c4d77fb9adac7c0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1415,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1735,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 575,
+      "sha256": "ee4e3bdb5c5b8778ca3b429b62cefe96e306f2870e8c0957e316eacf64b6ff3f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 607,
+      "sha256": "a25cd7e49a2f50f2e927ab6d4aad7eb42b18ec8f04837f651a3c537e96ac7686",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 639,
+      "sha256": "0f7377c9ed8661e775f3c7f85e1ae5197145d542902328b0cfc21f025af28b7e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1415,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1735,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "c26950bb5285f118f6cf19e1adb2e20375f8618773cc711d819edde8ebafba73",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 575,
+      "sha256": "8935af7173651fa010fc5880effd78ee526cd17c9ec41dbc12470a9682c02fa6",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 607,
+      "sha256": "7321895efb00474b766e04149bb6eb61a575a56542ed0fbdfb6f3a715205ed04",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 639,
+      "sha256": "4a3a78a267c0dbaa51ac1a7054e17caccb4ff71e2fe9ec337928817d925ba5f8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1415,
+      "sha256": "c26950bb5285f118f6cf19e1adb2e20375f8618773cc711d819edde8ebafba73",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1735,
+      "sha256": "c26950bb5285f118f6cf19e1adb2e20375f8618773cc711d819edde8ebafba73",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 254,
+      "sha256": "61b5da1e44ff04afeca4504d1204972241a4dc63b6126fe023f3899a856b8ed9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 286,
+      "sha256": "00a614947599b1c9661d9d8bb348239e37add57f0d165e250ceb2341500ae5fa",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 318,
+      "sha256": "e623a817d8319c54308acc43a2547cbfc60ebe0d10389338eb9336aa72878b5a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 766,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1086,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 254,
+      "sha256": "68ff9fb14d8b9b5a6b040a5067b4dac1a8527d608d81c26e1ffdf806f7a8c4a6",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 286,
+      "sha256": "73b25c6210112454d489996d1c28b18b60d1b07bcad9736bbd9fa3e1025fa988",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 318,
+      "sha256": "118066ea950ba1ca65b3b515f34f0cb848497a274aef28127b8cd9cb3860ce34",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 766,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1086,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "9f3f40e8295489edb0c2f10c43302e1e63543e80209e75a0f1da3d395b1374b2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 254,
+      "sha256": "4bf60e47f7f8c1d9b1fd415f776bfb3242d4250a69b0ed378bc123f78ca6fd79",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 286,
+      "sha256": "9fdc203af6b464c4277fa88e8e3000db62c3395186b0f3d65c9dc0bc06162b02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 318,
+      "sha256": "b7d3c1d85e123201adb20605cdddd502e4aee421f2454fb3fdbf2119578b5dd5",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 766,
+      "sha256": "9f3f40e8295489edb0c2f10c43302e1e63543e80209e75a0f1da3d395b1374b2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1086,
+      "sha256": "9f3f40e8295489edb0c2f10c43302e1e63543e80209e75a0f1da3d395b1374b2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 254,
+      "sha256": "2b0786b394a6c8f155f34b114051c2bac0f2e7ec0f144974af2e56256f465de8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 286,
+      "sha256": "0d93fa5ce33d2063ba7e238cb4e662a678fa1be7107db4dd0d8627abec80a4cb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 318,
+      "sha256": "3af1406141b61892f7c51b3615a69a4103d0183a8e66867687923df579b7e637",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 766,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1086,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 254,
+      "sha256": "b93932f4929a07c44c2d20388c2a42b43e256ee39dd7463c41a1ba5c174c979f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 286,
+      "sha256": "c9a95620e023a747e6f91bc8a7b927328401182fe2464e3449e86ba83d973591",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 318,
+      "sha256": "a724ebdb130a6b7fd99a4a2a568649d08d6e0b905a4ac292b3c65758af7471dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 766,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1086,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "eeefb9a92b71be8b8a9594e29d25d50e5bc22f7b7304cee93fba34b9a3b1c8f8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 254,
+      "sha256": "227e32915e763f7985e1a9535a5edcd29c86d1d5d552c559b801f58c31bec7d3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 286,
+      "sha256": "38239a6fb65907d84bf113fd557e13a4a27a4996524a262234c598540cae6281",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 318,
+      "sha256": "e97f0d433aab9acd4cd037d530ad27935d6079d38067341f95e53bec3c8cda82",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 766,
+      "sha256": "eeefb9a92b71be8b8a9594e29d25d50e5bc22f7b7304cee93fba34b9a3b1c8f8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1086,
+      "sha256": "eeefb9a92b71be8b8a9594e29d25d50e5bc22f7b7304cee93fba34b9a3b1c8f8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 254,
+      "sha256": "6b7e9dbea6986ec48ea17ff37661f659bb2eeae8201f46fe8d44a8967dee65e1",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 286,
+      "sha256": "6cc414fe1506b57e5da9f52966632b1885389cb8ca3e1949dc925a996fa58316",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 318,
+      "sha256": "491362923a365af44b244ac1008b303163ae66810da1fafa04a6f47a10aa5aac",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 766,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1086,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 254,
+      "sha256": "29b75e891fb74d9007370d88c43f952e6b528dc5738a1f4a37c533976eafa84b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 286,
+      "sha256": "e7a0b66ce0d71ae4d5263f0f7adda676934675c7748dacfd4727f41e3bef4876",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 318,
+      "sha256": "59978d4e20d0a41c4faae92f0726950ef1bbbfcd1c0f50c8ecbbef51fb67dc2d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 766,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1086,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "c26950bb5285f118f6cf19e1adb2e20375f8618773cc711d819edde8ebafba73",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 254,
+      "sha256": "9554c8f24257a563b3f265180efa800c3ea13c0ff120a08b21372cfbe67f9747",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 286,
+      "sha256": "df76b9da4e961bc7f605a3ed6c26f3017febb2317f78467519aaa3c584cf0e23",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 318,
+      "sha256": "51c614a23005595ce93150917c8763ddba51d028ca1b0a0f867806aa08f6e7b9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 766,
+      "sha256": "c26950bb5285f118f6cf19e1adb2e20375f8618773cc711d819edde8ebafba73",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1086,
+      "sha256": "c26950bb5285f118f6cf19e1adb2e20375f8618773cc711d819edde8ebafba73",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 764,
+      "sha256": "279139a277a7f40fa1b7f7713cda9381c3d72e9e09b3b8cfc4d1d1d07437b495",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 796,
+      "sha256": "47a74379c70f6def3c04940e3bed03247945a15d50e6d2bc4136cdc623547d22",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 828,
+      "sha256": "9016b5ef079a279545149d9687ac67af2b9e6be434a53e9fd2d9e9e3a06358c1",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1798,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 2118,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 764,
+      "sha256": "269c66149063cc55c25b77e7c89a1c198374e501370542e1a4aac09dd830eea2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 796,
+      "sha256": "ed7c44abab7b15c76b5289e62cf9914c8fc5caad18eb94bf82715c407b4cc3d8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 828,
+      "sha256": "97ab981f727835ce1188227c8989f7656930819ed323be10eaa1206ae92254f6",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1798,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 2118,
+      "sha256": "20d72215a15331eb25b6eb6cc1e75f08ee7e51f9b2914d4cbf54c8eb330df328",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "9f3f40e8295489edb0c2f10c43302e1e63543e80209e75a0f1da3d395b1374b2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 764,
+      "sha256": "e04c03e02a864c6f10d8ee7b799d66d6c0fb386185f7bfbaed8e72deb2befafd",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 796,
+      "sha256": "c06a5fa41105afb94370febc83e4bbe0bffed8da3f6f63f0ef757981ad32c715",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 828,
+      "sha256": "f2ab8d26fef41fc0a0d09e66bf50fc6681a046b16de2ce0d0e5bff20c6aa6347",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1798,
+      "sha256": "9f3f40e8295489edb0c2f10c43302e1e63543e80209e75a0f1da3d395b1374b2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 2118,
+      "sha256": "9f3f40e8295489edb0c2f10c43302e1e63543e80209e75a0f1da3d395b1374b2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 764,
+      "sha256": "16786213a91775ba017602c0c1427fdba14d85bf6b69db8c389111a3210930d8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 796,
+      "sha256": "3a8fea39eae1e92f3fb5c59420ffd7d1c0663a4cb2a3e25e7298e786fc710bf5",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 828,
+      "sha256": "4544c1f2eef088af6786e5da11f840969496f5987d3d688fb49267287ce500ff",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1798,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 2118,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 764,
+      "sha256": "8e566cb4a07ed42338b91a2de0bad8e0dc4882d0b55c4e7d1659a12048b9a87b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 796,
+      "sha256": "25e1139bba15d0595b2f139233df6e65fb11b7e83eecf635c1e375ef9f93f32b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 828,
+      "sha256": "be31951824daf51a96037f9e20101208ddb47091b9eb5e50df714b1f26e8cba6",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1798,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 2118,
+      "sha256": "60c37c4840bf565f4f4ff796d6295f51e890208b3616646211c620d46e4ed9ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "eeefb9a92b71be8b8a9594e29d25d50e5bc22f7b7304cee93fba34b9a3b1c8f8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 764,
+      "sha256": "e405cf5abde17aeb1bd24b199ef4ef1379b91a30cd68d534777ccb35e490491c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 796,
+      "sha256": "e2ac1d7f42ca86cf82bb0c3331b6229bb064f9b8f0dc47fe680451888d7a8aa2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 828,
+      "sha256": "5ad0c509b983ee51806e486bd404637b0ba4ef126f6fef1397fae641721618a6",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1798,
+      "sha256": "eeefb9a92b71be8b8a9594e29d25d50e5bc22f7b7304cee93fba34b9a3b1c8f8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 2118,
+      "sha256": "eeefb9a92b71be8b8a9594e29d25d50e5bc22f7b7304cee93fba34b9a3b1c8f8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 764,
+      "sha256": "039311889c9d318105eae9d0b25ddd8dde9512f973c46f05b63aa055cee188b8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 796,
+      "sha256": "b91f3b3b3fc3a49b2cec6ea4ab693676102c756dca38c0d2e0822cf2569fa7a7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 828,
+      "sha256": "286e428ba542ddfc59ed1fd03821d3619510fc919e5b7bb0284620b134de72e4",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1798,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 2118,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 764,
+      "sha256": "4322ea6dcab8becaeed3cec25868c116428b0c794b319bdc4dfe0037fa499cab",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 796,
+      "sha256": "dfc97acf316ad8d69caa42a8c9ee736d5fdfb1e66056748d64a78f82b00aa733",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 828,
+      "sha256": "0ab50c645e0a5e9787d37dd5a9d065c9d4ee0ef737356e77944286ed4b691be2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1798,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 2118,
+      "sha256": "f4a697ce634dcf407eeba47ecb52f0095c726df425c1b6d2191b41050b234f9d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "c26950bb5285f118f6cf19e1adb2e20375f8618773cc711d819edde8ebafba73",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 764,
+      "sha256": "b9294a66784a05c6ac84448d41772c889efb34ecc5271c40de2cac5e84bb8e69",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 796,
+      "sha256": "fb4093eecfc655810ef7206f919bbb52e9e3fd15dc4ccc06c7fcc4d30d759289",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 828,
+      "sha256": "2dbb8e7dce82564e423228ab15f0aca515c985a6a0ab180954acf019fe50831c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1798,
+      "sha256": "c26950bb5285f118f6cf19e1adb2e20375f8618773cc711d819edde8ebafba73",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    },
+    {
+      "motion": "OVERHEAD",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 2118,
+      "sha256": "c26950bb5285f118f6cf19e1adb2e20375f8618773cc711d819edde8ebafba73",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0
+    }
+  ]
+}
