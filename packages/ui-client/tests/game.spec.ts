@@ -2,6 +2,9 @@ import { test, expect, type Page } from '@playwright/test';
 import { createGameSave, GameRuntime, CombatSession, createActor } from '@necromance/core-runtime';
 import { CardinalReachableCombatRules, CardinalEncounterRules, CardinalMonsterAndSoulGenerator, CardinalTownEconomyGenerator, CardinalUniqueSkillSynthesizer, CardinalDungeonDAGGenerator, CardinalProgressionRules, CardinalEconomyRules, CardinalTelemetrySynthesizer, SeededPRNG } from '@necromance/cardinal-engine';
 
+// Domain flow checks use reduced motion; live-battle.spec.ts verifies full playback.
+test.use({reducedMotion:'reduce'});
+
 async function finishCombat(page: Page) {
   for (let turn = 0; turn < 100; turn++) {
     await expect(page.getByRole('main')).toHaveAttribute('aria-busy', 'false');

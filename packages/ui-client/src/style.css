@@ -84,3 +84,13 @@ input,select{min-width:0;max-width:100%;font-size:16px;border-color:#465654;back
 @media(max-height:700px){.enemy-art{width:96px;height:128px}}
 #zone-console[data-layout="combat"]{grid-template-columns:1.3fr 1fr 1fr;gap:8px}
 #zone-console[data-layout="combat"] button{font-size:12px;padding:8px 4px;line-height:1.5}
+.live-battle-canvas{display:none}
+.combat-scene[data-ready="true"]{display:block;height:auto;padding:0;background:#142024}
+.combat-scene[data-ready="true"]>.battle-player,.combat-scene[data-ready="true"]>.enemy-stage,.combat-scene[data-ready="true"]>.iron-backdrop{display:none}
+.combat-scene[data-ready="true"]>.live-battle-canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.combat-scene[data-ready="true"]>.threat{position:static;display:block;padding:8px 12px;margin:0;background:#101b20;border-top:1px solid #344443;min-height:30px}
+.battle-playback{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:#101a1d;border-bottom:1px solid #354744}
+.battle-playback label{display:flex;align-items:center;gap:8px;color:#a9bab9;font-size:11px}
+.battle-playback select{width:auto;padding:5px 8px;min-height:32px;font-size:11px}
+.battle-skip{padding:5px 8px;font-size:11px;min-height:32px}
+.battle-skip[hidden]{display:none}
