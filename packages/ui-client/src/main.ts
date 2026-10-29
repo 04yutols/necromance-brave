@@ -1,3 +1,4 @@
+import {battleScreen,battleIcon,type BattleTab} from './BattleScreen.js';
 import {LiveBattleScene,type BattleArtContext} from './renderer/LiveBattleScene.js';
 import {CombatPresentationJournal,type AllyAction as PresentationAction} from '@necromance/core-runtime';
 import {worldScreen,worldNavigation} from './WorldScreen.js';
@@ -5,8 +6,9 @@ import {WorldRuntime,WorldSaveStore,createWorldSave,decodeWorldSave,type WorldSa
 import {CardinalWorldRules} from '@necromance/cardinal-engine';
 import {AuthoredFloorResolver,type AuthoredFloorDefinition} from '@necromance/cardinal-engine';
 import './style.css';
+import './battle.css';
 import { bindText, CardinalFloorQuestGenerator, CardinalSwordSkillRules as SwordRules, CardinalSkillMasteryRules as MasteryRules, CardinalFloorScaler, CardinalTownEconomyGenerator, CardinalQuestAndTrialGenerator, HybridCardinalTextProvider, TIER1_STORIES, SeededPRNG, SyllableNameGenerator, SPOTS, skills, CardinalSoulRules, CardinalProgressionRules, CardinalEconomyRules as Economy, type MealGrade, CardinalTelemetryRules as TelemetryRules } from '@necromance/cardinal-engine';
-import { createGameSave, GameRuntime, GameSaveStore, IndexedDbSaveAdapter, MemorySaveAdapter, EnvironmentalAuraResolver, BlacksmithAndSoulLabEngine as Forge, STANCES, AuthorityTrialManager as Trial, CloudSyncController, type CloudStatus, type GameSave, type TacticsStance, type AllyAction } from '@necromance/core-runtime';
+import { createGameSave, GameRuntime, GameSaveStore, IndexedDbSaveAdapter, MemorySaveAdapter, BlacksmithAndSoulLabEngine as Forge, AuthorityTrialManager as Trial, CloudSyncController, type CloudStatus, type GameSave, type TacticsStance, type AllyAction } from '@necromance/core-runtime';
 import { ProceduralWeaponAndPaperDollRenderer as Art } from './renderer/ProceduralWeaponAndPaperDollRenderer.js';
 import type { VisualIdentity } from '@necromance/cardinal-engine';
 
@@ -38,10 +40,10 @@ let questLastReportId:string|undefined;
 let labWeaponId:string|undefined,trialSubId:string|undefined,smithWeaponId:string|undefined;
 const liveBattle=new LiveBattleScene();let battleJournal:CombatPresentationJournal|undefined;
 let targetCombat:GameRuntime['combat'];
+let battleTab:BattleTab='skills';
 let targetRow: 'FRONT'|'BACK' = 'FRONT';
 let skillTierFilter=0,bookWeapon:Parameters<typeof Art.paperDoll>[0]='SWORD_1H';
 let suggestedName = bootstrapClient().playerName;
-const stanceLabels = ['突撃集中', 'ヘイト分散', '防御・回復', 'スイッチ積極'];
 const nodeLabels = ['通常巡回域', '精鋭魔獣の縄張り', '封印された宝箱', '結晶無効化密室', '安全な野営地', '調査隊の救難信号', '背教者の伏兵', '刻印石碑'];
 function visualIdentity(subjectId: string, main?: { id: string; rarity: NonNullable<VisualIdentity['mainRarity']> }, sub?: { id: string; rarity: NonNullable<VisualIdentity['subRarity']> }): VisualIdentity {
   return { seed: (game?.save ?? draft)?.profile.masterSeed, subjectId, mainItemId: main?.id, mainRarity: main?.rarity, subItemId: sub?.id, subRarity: sub?.rarity };
@@ -86,7 +88,8 @@ function navigation() {
     const outgoing=c.party.find(a=>c.formation.isFront(a)&&a.activePostDelay>0);
     const canSwitch=!!outgoing&&c.formation.switchCooldown===0&&!!c.formation.responder(outgoing,c.enemy);
     consoleZone.dataset.layout='combat';consoleZone.setAttribute('aria-label','戦闘コマンド');
-    consoleZone.innerHTML=button(`通常連斬 +${p.authority?.topology==='TOPOLOGY_DUAL'?22:15}`,'act','NORMAL',!playerReady,'primary')+button('受け流し','act','PARRY',!c.canPlayerParry,c.canPlayerParry?'pulse':'')+button(c.formation.chain?'チェイン継続':'スイッチ','switch','',!canSwitch,canSwitch?'pulse':'');
+    const command=(label:string,action:string,value:string,disabled:boolean,icon:Parameters<typeof battleIcon>[0],hint:string,cls='')=>`<button class="${cls}" aria-label="${label}" data-action="${action}" data-value="${value}" ${disabled?'disabled':''}>${battleIcon(icon)}<span><strong>${label}</strong><small>${hint}</small></span></button>`;
+    consoleZone.innerHTML=command('通常連斬','act','NORMAL',!playerReady,'sword',`SP +${p.authority?.topology==='TOPOLOGY_DUAL'?22:15}`,'primary')+command('受け流し','act','PARRY',!c.canPlayerParry,'shield',c.canPlayerParry?'今、受け流せる':'敵の攻撃に合わせる',c.canPlayerParry?'pulse':'')+command(c.formation.chain?'チェイン継続':'スイッチ','switch','',!canSwitch,'switch',c.formation.chain?`${c.formation.chain}段チェイン`:'硬直中の仲間と交代',canSwitch?'pulse':'');
     return;
   }
   consoleZone.setAttribute('aria-label','主要画面');
@@ -123,15 +126,11 @@ function exploration() {
   return `<div class="content"><div class="eyebrow">EXPEDITION / DEPTH ${g.save.run.currentDepth}</div><h1 class="title">分かれ道の先へ</h1>${pending ? `<p class="trap-warning">次の戦闘: ${pending} 30c</p>` : ''}<p class="subtitle">一つの道を選んで進む。索敵できた危険は、<br>カードに記された手掛かりから判断しよう。</p><div class="row"><span class="tag">${g.save.run.isAntiCrystalLocked ? '帰還結晶 封鎖中' : '帰還結晶 使用可能'}</span><span class="dim">${g.save.run.collectedCol} Col 携帯</span>${g.save.run.environmentWard?'<span class="tag">石碑の加護</span>':''}</div><div class="divider"></div><div class="stack">${cards.map(({ node, revealed, label }, i) => `<button class="route-card" data-action="node" data-value="${node.lane}"><span class="route-num">0${i + 1}</span><span><h3>${esc(revealed ? label : ['正面回廊', '脇道の小部屋', '奥へ続く通路'][i])}</h3><p>${revealed ? '索敵看破済 / ' + label : '危険度 不明 / 進むと正体が明らかになる'}<br>開拓 +${node.progress}%${node.terminal ? ' / 最奥' : ''}</p></span></button>`).join('')}</div>${cards.length ? '' : '<div class="panel"><h3>このルートの最奥へ到達</h3><p>集めた資源を持ち帰り、次の道へ進もう。</p></div>'}<div class="divider"></div>${button('街へ帰還する', 'return', '', g.save.run.isAntiCrystalLocked, 'full')}${g.save.run.activeSpotId === SPOTS[5] && (g.state.milestoneFlags & 256) ? button('階層主へ挑む', 'boss', '', g.state.bossRoomState === 2 || g.quests.missingForBoss().length>0, 'full primary') : ''}<div class="panel"><h3>パーティの状態</h3>${g.party.map(a => `<div class="row"><span class="dim">${esc(a.name)}</span><span class="dim">HP ${a.hp}/${a.maxHp}</span></div>${meter(a.hp, a.maxHp, 'hp')}`).join('')}</div></div>`;
 }
 function combatScreen() {
-  const g = game!, c = g.combat!, e = c.enemy, p = c.party.find(p=>p.role==='PLAYER')!;
-  if(targetCombat!==c){targetCombat=c;targetRow=c.rules?.state.targets.find(t=>t.id===c.targetId)?.row??e.definition.row??'FRONT';}
-  const available = skillsForPlayer().filter(s=>!skillTierFilter||s.tier===skillTierFilter);
-  const canParry = c.canPlayerParry;
-  const playerReady = c.nextActor()?.role === 'PLAYER';
-  const breakStatus = e.breakRemaining > 0 ? 'BREAK ' + e.breakRemaining + 'c' : e.breakRecoveryRemaining > 0 ? 'BREAK耐性 ' + e.breakRecoveryRemaining + 'c' : (e.openingBreakResistanceRemaining ?? 0) > 0 ? '開幕体幹耐性 ' + e.openingBreakResistanceRemaining + 'c / 3段スイッチで突破' : '体幹 ' + Math.floor(e.breakGauge) + ' / ' + e.maxBreak;
-  return `<div class="combat-top"><div class="row"><span class="eyebrow">CTB / COUNT ${c.timeline.count}</span><span class="tag">${e.phase2 ? 'PHASE 2' : 'PHASE 1'}</span>${e.definition.campaignCombat?.kind==='CHAPTER'?'<span class="tag">大章の守護者</span>':e.definition.campaignCombat?.kind==='BOUNDARY'?'<span class="tag">五層境界の強敵</span>':''}${e.turns===0&&(e.definition.reachableCombat?.openingPartyWaitCounts??0)>0?'<span class="tag">敵の先制態勢</span>':''}</div><h1 class="title" style="font-size:18px">${esc(e.name)}</h1><div class="row"><span class="dim">HP</span><span class="dim" data-enemy-hp>${e.hp} / ${e.maxHp}</span></div><div data-enemy-hpbar>${meter(e.hp, e.maxHp, 'hp')}</div><div class="dim" style="margin-top:6px">${breakStatus}</div><div data-enemy-breakbar>${meter(e.breakGauge, e.maxBreak, 'break')}</div></div><div class="combat-scene" data-battle-scene>${Art.backdrop(g.floor)}<div class="battle-player">${actorDoll(p)}</div><div class="enemy-stage">${c.mirrorMode?Art.paperDoll(e.weaponType,g.save.inventory.playerEquippedWeapon.floor,'ENEMY',e.authority?.subEquipment??'EMPTY',(g.isAuthorityTrial?[...g.ownedPlayerWeapons(),...(g.save.inventory.playerShieldArsenal??[])].find(w=>w.id===g.save.profile.authorityTrial?.subItemId)?.floor:undefined)??g.save.inventory.playerOffHand?.floor??g.floor,visualIdentity(p.id,g.save.inventory.playerEquippedWeapon,(g.isAuthorityTrial?[...g.ownedPlayerWeapons(),...(g.save.inventory.playerShieldArsenal??[])].find(w=>w.id===g.save.profile.authorityTrial?.subItemId):g.save.inventory.playerOffHand))):Art.enemy(e.definition,g.save.profile.masterSeed)}</div><span class="threat">${c.rules?.state.rule==='RULE_D_TREASURE_HUNT'?`逃走まで ${c.rules.state.escapeRemaining}c${e.breakRemaining>0?' / BREAKで時計停止':''}`:e.charging?esc(e.charging.name)+' / あと '+e.waitCount+' COUNT':e.parryRemaining>0?'受け流し構え '+e.parryRemaining+'c':e.activePostDelay>0?'敵の硬直 '+e.activePostDelay+'c / 攻撃の好機':e.breakRemaining>0?'体幹崩壊 / 与ダメージ2倍':'敵の予兆と硬直を見極める'}</span></div><div class="content" style="padding-top:0"><div class="timeline">${[...c.party, e].filter(a => a.hp > 0).sort((a, b) => a.waitCount - b.waitCount).map(a => `<span>${esc(a.role === 'ENEMY' ? 'ENEMY' : a.role)} ${a.waitCount}c</span>`).join('')}</div><select id="stance-select" aria-label="全体作戦">${STANCES.map((s, i) => `<option value="${s}" ${c.formation.stance === s ? 'selected' : ''}>${stanceLabels[i]}</option>`).join('')}</select>${!g.isAuthorityTrial?button(c.formation.counterSupport?'反撃支援を解除':'反撃支援を依頼','counter-support',c.formation.counterSupport?'0':'1'):''}${c.formation.counterSupport?'<p class="dim">仲間は回復・浄化・防御を優先し、攻撃と新たな挑発を控えます。</p>':''}${c.rules ? `<p class="dim">${c.rules.state.rule==='RULE_A_SEAL_CORE'?'増援は継続する。後衛の封印核を破壊しよう。':c.rules.state.rule==='RULE_B_PART_BREAK'?`部位破壊 ${c.rules.state.destroyedParts.length} / ${c.rules.state.targets.length}・破壊した部位の技を封じる`:c.mirrorMode?'同じ武具と能力を持つ敵。構えと硬直を見極めよう。':''}</p><div class="tabs" style="margin-top:8px">${button('本体', 'target', 'BODY', false, c.targetId === 'BODY' ? 'active' : '')}${c.rules.state.targets.filter(t => t.hp > 0).map(t => button(`${t.name} ${t.row==='BACK'?'後衛':'前衛'} ${t.hp}`, 'target', t.id, false, c.targetId === t.id ? 'active' : '')).join('')}${c.rules.state.vip ? `<span class="dim">護衛 HP ${c.rules.state.vip.hp}/${c.rules.state.vip.maxHp}</span>` : ''}</div>` : ''}<div class="party-grid">${c.formation.slots.map(id => c.party.find(a => a.id === id)!).map(a => `<div data-battle-actor="${esc(a.id)}" class="actor-card ${c.formation.isFront(a) ? 'front' : ''} ${a.hp <= 0 ? 'downed' : ''}"><div class="row"><span class="role">${a.role}</span><span class="dim">${c.formation.isFront(a) ? '前衛' : '後衛'} ${a.activePostDelay > 0 ? '硬直' + a.activePostDelay + 'c' : ''}${a.trapConditions ? ' / ' + a.trapConditions.effects.map(e => hazardLabels[e]).join('・') + ' ' + a.trapConditions.remaining + 'c' : ''}</span></div>${actorDoll(a)}<div class="ally-name">${esc(a.name)}</div><span class="dim" data-resources>HP ${a.hp} / ${a.maxHp} ・ SP ${a.sp}</span>${meter(a.hp, a.maxHp, 'hp')}${meter(a.sp, a.maxSp, 'sp')}</div>`).join('')}</div><p class="dim">パリィ: 起動10 SP / 成功時総回復${EnvironmentalAuraResolver.effects(c.enemy).blizzard ? 17 : 35} SP</p><label class="dim">対象列 <select id="target-row"><option value="FRONT" ${targetRow==='FRONT'?'selected':''}>前衛</option><option value="BACK" ${targetRow==='BACK'?'selected':''}>後衛</option></select></label><label class="dim">剣技の段階<select id="skill-tier"><option value="0">全段階</option>${[1,2,3].map(t=>`<option value="${t}" ${skillTierFilter===t?'selected':''}>第${t}段階</option>`).join('')}</select></label><div class="battle-actions">${c.legacySkills ? button('軽剣技','act','LIGHT',!playerReady||p.sp<20)+button('中剣技','act','MID',!playerReady||p.sp<35)+button('重剣技','act','HEAVY',!playerReady||p.sp<55) : available.map(s=>button(`${s.nameJa} ${c.skillCost(p,s.skillId)} SP / 技熟練 ${(p.skillMastery?.[s.skillId]??0).toFixed(1)}`,'skill',s.skillId,!playerReady||!c.canUseSkill(p,s.skillId,targetRow))).join('')}${button('防御', 'act', 'GUARD', !playerReady)}${button('回復薬', 'potion', '', !playerReady || p.potions.hp <= 0)}${button('解毒薬', 'cleanse', '', !playerReady || p.potions.cleanse <= 0)}${button('ソウル解放', 'act', 'SOUL', !playerReady || !p.soulBurst || p.sp < 40)}${p.authority?button(`${p.authority.ultimate.ultimateName} 75 SP`,'act','ULTIMATE',!playerReady||p.sp<75):''}${g.isAuthorityTrial?button('試練を中断して帰還','abandon-trial'):''}${!playerReady ? button(canParry ? '構えず進む' : '戦況を進める', 'wait') : ''}</div><div class="combat-log" role="log">${c.log.slice(-5).map(line => `<div>${esc(line)}</div>`).join('')}</div></div>`;
+ const g=game!,c=g.combat!,p=c.party.find(a=>a.role==='PLAYER')!;
+ if(targetCombat!==c){targetCombat=c;targetRow=c.rules?.state.targets.find(t=>t.id===c.targetId)?.row??c.enemy.definition.row??'FRONT';battleTab='skills';}
+ const art=actorArtwork(p,g),enemy=c.mirrorMode?Art.paperDoll(c.enemy.weaponType,art.floor,'ENEMY',c.enemy.authority?.subEquipment??'EMPTY',art.subFloor,art.identity):Art.enemy(c.enemy.definition,g.save.profile.masterSeed);
+ return battleScreen(g,{targetRow,tier:skillTierFilter,tab:battleTab,playerArt:actorDoll(p),enemyArt:enemy});
 }
-function skillsForPlayer() { const p=game!.combat?.party.find(p=>p.role==='PLAYER')??game!.save.inventory.player;return SwordRules.all(game!.combat?.skillRulesetVersion??SwordRules.version).filter(s=>s.weaponType===p.weaponType&&s.unlockProf<=p.proficiency); }
 function smithWeapon(){return game!.ownedPlayerWeapons().find(w=>w.id===smithWeaponId)??game!.save.inventory.playerEquippedWeapon;}
 function townScreen() {
   const g = game!, save = g.save, w = townTab==='forge'?smithWeapon():save.inventory.playerEquippedWeapon, wallet = save.inventory.playerWallet;
@@ -205,15 +204,18 @@ function render() {
   const scene=game?.combat?'combat':`${screen}/${townTab}`;
   const sameScene=scene===renderedScene;
   const scroll=stage.scrollTop;
+  const panelScroll=new Map(Array.from(stage.querySelectorAll<HTMLElement>('.battle-panel'),panel=>[panel.id,panel.scrollTop]));
   const restoreFocus=()=>{
     const replacement=focusId?document.getElementById(focusId):focusAction?document.querySelector<HTMLElement>(`[data-action="${CSS.escape(focusAction)}"][data-value="${CSS.escape(focusValue??'')}"]`):null;
     if(sameScene&&replacement&&!(replacement as HTMLButtonElement).disabled)replacement.focus({preventScroll:true});
     else if(active&&active!==document.body)stage.focus({preventScroll:true});
     stage.scrollTop=sameScene?scroll:0;
+    if(sameScene)for(const[id,top]of panelScroll){const panel=document.getElementById(id);if(panel)panel.scrollTop=top;}
     renderedScene=scene;actionFocus=null;
   };
 
   liveBattle.clear();
+  stage.dataset.scene=game?.combat&&!['world','recovery','local-conflict'].includes(screen)&&store.storageIssue?.code!=='CONFLICT'?'combat':'other';
   if(world&&screen==='world'){
     const model=world.getPartyView(),selected=stage.querySelector<HTMLSelectElement>('#world-floor')?.value;
     stage.setAttribute('aria-busy',String(busy));
@@ -330,6 +332,13 @@ async function handle(action: string, value: string) {
   if (!g.combat && g.atTown) g.refreshEquipment();
   await g.persist(g.state.bossRoomState === 2 && action === 'act' ? 'ON_FLOOR_BOSS_VICTORY' : undefined);
 }
+function selectBattleTab(tab:BattleTab,focus=false){
+ battleTab=tab;const deck=stage.querySelector<HTMLElement>('.battle-deck');if(!deck)return;deck.dataset.battleTab=tab;
+ deck.querySelectorAll<HTMLButtonElement>('[role="tab"]').forEach(button=>{const selected=button.dataset.battleTab===tab;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;if(selected&&focus)button.focus();});
+ deck.querySelectorAll<HTMLElement>('[role="tabpanel"]').forEach(panel=>panel.hidden=panel.id!==`battle-panel-${tab}`);
+}
+document.addEventListener('click',event=>{const tab=(event.target as Element).closest<HTMLButtonElement>('button[data-battle-tab]');if(tab&&!busy)selectBattleTab(tab.dataset.battleTab as BattleTab);});
+document.addEventListener('keydown',event=>{const tab=(event.target as Element).closest<HTMLButtonElement>('button[data-battle-tab]');if(!tab||busy)return;const tabs:BattleTab[]=['skills','items','tactics','log'],index=tabs.indexOf(battleTab);let next:number|undefined;if(event.key==='ArrowRight')next=(index+1)%4;if(event.key==='ArrowLeft')next=(index+3)%4;if(event.key==='Home')next=0;if(event.key==='End')next=3;if(next!==undefined){event.preventDefault();selectBattleTab(tabs[next],true);}});
 document.addEventListener('click', async event => {
   const target = (event.target as Element).closest<HTMLButtonElement>('button[data-action]'); if (!target || target.disabled || busy) return;
   beginAction();

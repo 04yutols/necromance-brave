@@ -1,6 +1,6 @@
 import {test,expect,type Page} from '@playwright/test';
 import {createGameSave,GameRuntime,CombatSession,CombatPresentationJournal} from '@necromance/core-runtime';
-import {SeededPRNG} from '@necromance/cardinal-engine';
+import {SeededPRNG,CardinalSwordSkillRules,CardinalMonsterAndSoulGenerator} from '@necromance/cardinal-engine';
 import {fileURLToPath} from 'node:url';
 import {battleActorAsset,battleEnemyAsset,battleVisualPolicy} from '../src/renderer/BattleVisualPolicy.js';
 
@@ -50,4 +50,27 @@ test.describe('missing battle artwork',()=>{
 
 test('hiding the page flushes visual playback without repeating domain actions',async({page})=>{
  await install(page,fixture());await page.locator('[data-action="act"][data-value="NORMAL"]').click();await expect(page.locator('[data-battle-scene]')).toHaveAttribute('data-playing','true');const once=await saved(page);await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));});await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');expect(JSON.stringify(await saved(page))).toBe(JSON.stringify(once));
+});
+
+test('battle and command choice fit one screen; only the learned-skill panel scrolls',async({page})=>{
+ const g=fixture(),p=g.combat!.party.find(a=>a.role==='PLAYER')!,prof=Math.max(...CardinalSwordSkillRules.forWeapon(p.weaponType,g.combat!.skillRulesetVersion).map(s=>s.unlockProf));p.proficiency=prof;g.save.profile.proficiencyMap[p.weaponType]=prof;await install(page,g);
+ for(const viewport of [{width:390,height:844},{width:320,height:568}]){
+  await page.setViewportSize(viewport);const geometry=await page.evaluate(()=>{const stage=document.querySelector('#zone-stage')!,field=document.querySelector('[data-battle-scene]')!.getBoundingClientRect(),footer=document.querySelector('#zone-console')!.getBoundingClientRect(),cards=[...document.querySelectorAll('.actor-card')].map(el=>el.getBoundingClientRect()),panel=document.querySelector('#battle-panel-skills')!;return{outerOverflow:stage.scrollHeight-stage.clientHeight,fieldTop:field.top,fieldBottom:field.bottom,fieldHeight:field.height,footerTop:footer.top,cards:cards.map(c=>({top:c.top,bottom:c.bottom})),innerOverflow:panel.scrollHeight-panel.clientHeight};});
+  expect(geometry.outerOverflow).toBeLessThanOrEqual(1);expect(geometry.fieldHeight).toBeGreaterThan(90);expect(geometry.fieldBottom).toBeLessThan(geometry.cards[0].top);expect(geometry.innerOverflow).toBeGreaterThan(0);
+  for(const tab of ['剣技','道具','戦術','戦況'])await expect(page.getByRole('tab',{name:tab,exact:true})).toBeInViewport({ratio:1});for(const command of ['NORMAL','PARRY'])await expect(page.locator(`#zone-console [data-value="${command}"]`)).toBeInViewport({ratio:1});
+  const before=await page.locator('[data-battle-scene]').boundingBox();await page.locator('[data-action="skill"]').last().scrollIntoViewIfNeeded();expect(await page.locator('[data-battle-scene]').boundingBox()).toEqual(before);await page.locator('#battle-panel-skills').evaluate(el=>el.scrollTop=0);
+  await page.locator('#app-viewport').screenshot({path:fileURLToPath(new URL(`../../../docs/design/battle-ui/${viewport.width===320?'short':'mobile'}.png`,import.meta.url))});
+ }
+});
+
+test('opening-resistance guidance also fits a short battle viewport',async({page})=>{
+ const g=new GameRuntime(createGameSave(99006));g.combat=new CombatSession(g.party,CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1,42).monsters[7],2,new SeededPRNG(42),g.events);g.save.run.activeSpotId='SPOT_06_LABYRINTH';await page.setViewportSize({width:320,height:568});await install(page,g);await expect(page.getByText('開幕体幹耐性 20c / 3段スイッチで突破',{exact:true})).toBeVisible();expect(await page.locator('#zone-stage').evaluate(el=>el.scrollHeight-el.clientHeight)).toBeLessThanOrEqual(1);
+});
+
+test('command tabs and keyboard navigation preserve the arena and never write game progress',async({page})=>{
+ await install(page,fixture());const before=await saved(page),field=await page.locator('[data-battle-scene]').boundingBox();await page.getByRole('tab',{name:'道具',exact:true}).click();await expect(page.getByRole('button',{name:'回復薬',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'解毒薬',exact:true})).toBeVisible();await page.getByRole('tab',{name:'道具',exact:true}).press('ArrowRight');await expect(page.getByRole('tab',{name:'戦術',exact:true})).toBeFocused();await expect(page.getByLabel('戦闘演出の速度')).toBeVisible();await page.getByRole('tab',{name:'戦術',exact:true}).press('End');await expect(page.getByRole('log')).toBeVisible();await page.getByRole('tab',{name:'戦況',exact:true}).press('Home');await expect(page.getByRole('tab',{name:'剣技',exact:true})).toBeFocused();expect(await page.locator('[data-battle-scene]').boundingBox()).toEqual(field);expect(JSON.stringify(await saved(page))).toBe(JSON.stringify(before));
+});
+
+test('a stale battle tab can reach save recovery without the pinned layout clipping it',async({page,context})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await install(page,fixture());const other=await context.newPage();await other.emulateMedia({reducedMotion:'reduce'});await other.goto('/');await expect(other.locator('[data-battle-scene]')).toHaveAttribute('data-ready','true');await page.locator('[data-action="act"][data-value="NORMAL"]').click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');await other.locator('[data-action="act"][data-value="NORMAL"]').click();await expect(other.getByRole('heading',{name:'別のタブで進行が更新されました',exact:true})).toBeVisible();await expect(other.locator('#zone-stage')).toHaveAttribute('data-scene','other');expect(await other.locator('#zone-stage').evaluate(el=>getComputedStyle(el).overflowY)).toBe('auto');await other.getByRole('button',{name:'最新の端末保存を読み直す',exact:true}).click();await expect(other.locator('[data-battle-scene]')).toHaveAttribute('data-ready','true');await other.close();
 });
