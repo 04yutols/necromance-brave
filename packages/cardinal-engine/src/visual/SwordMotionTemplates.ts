@@ -5,8 +5,9 @@ import type {StudioPose} from './CardinalPixelStudio.js';
 
 export const SWORD_MOTIONS=['REFERENCE','THRUST','CROSSCUT','OVERHEAD'] as const;
 export type SwordCut=Exclude<typeof SWORD_MOTIONS[number],'REFERENCE'>;
-export type SwordMotion=typeof SWORD_MOTIONS[number]|'TRIPLE';
+export type SwordMotion=typeof SWORD_MOTIONS[number]|'TRIPLE'|'SWEEP';
 export const POLISHED_SWORD_MOTIONS=[...SWORD_MOTIONS,'TRIPLE'] as const;
+export const ALL_SWORD_MOTIONS=[...POLISHED_SWORD_MOTIONS,'SWEEP'] as const;
 export const SWORD_MOTION_VERSION='sword-motion-1.0.0';
 const TIMES=[0,90,200,248,320,368,450,620,760] as const;
 type Keys=readonly number[];
@@ -36,7 +37,7 @@ const TEMPLATES:Record<SwordCut,MotionTemplate>={
   blade:[20,4,-25,-25,0,0,124,63,20],bladeScale:[1,1,1,1,1,1,1,1,1],torsoScale:[1,.98,.95,.95,.98,.98,.96,1,1],frontX:[119,119,119,122,144,144,144,126,119],frontY:[208,208,208,202,208,208,208,205,208],reaction:[5,-4]}
 };
 export const SWORD_MOTION_DIGEST=sha256(canonicalJson({version:SWORD_MOTION_VERSION,times:TIMES,templates:TEMPLATES}));
-export const swordMotionDuration=(style:SwordMotion):number=>style==='REFERENCE'?760:style==='TRIPLE'?1600:TEMPLATES[style].duration;
+export const swordMotionDuration=(style:SwordMotion):number=>style==='REFERENCE'?760:style==='TRIPLE'?1600:style==='SWEEP'?780:TEMPLATES[style].duration;
 const scalar=(values:Keys,t:number)=>track(t,TIMES.map((time,i)=>[time,values[i]] as const));
 const position=(values:readonly SwordPoint[],t:number):SwordPoint=>[scalar(values.map(p=>p[0]),t),scalar(values.map(p=>p[1]),t)];
 

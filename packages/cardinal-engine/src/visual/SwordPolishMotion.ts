@@ -3,7 +3,7 @@ import {SWORD_MOTION_DIGEST,sampleSwordMotion,type SwordCut,type SwordMotion} fr
 import {clamp,mix,quant,rotate,solveArm,track,type SwordPoint} from './SwordMath.js';
 import type {SwordGeometry,SwordRig} from './CardinalSwordStudy.js';
 
-export type SwordEdition='CLASSIC'|'POLISHED';
+export type SwordEdition='CLASSIC'|'POLISHED'|'HORIZONTAL';
 export const SWORD_POLISH_VERSION='sword-motion-2.0.0';
 const HIP_CLOCK=[[0,0],[180,195],[220,250],[280,298],[320,320],[368,368],[450,466],[620,604],[760,760]] as const;
 const CHEST_CLOCK=[[0,0],[200,200],[228,235],[280,284],[320,320],[368,368],[450,438],[620,598],[760,760]] as const;
@@ -65,7 +65,7 @@ function bridge(a:SwordGeometry,b:SwordGeometry,time:number,start:number,end:num
  const foot=liftRear?g.rearFoot:g.frontFoot;foot[1]-=quant(4*u*(1-u)*(liftRear?5:7));
  connect(g,g.hand);blade(g,weapon);g.weaponBehind=true;g.handBehind=true;g.phase='ANTICIPATE';g.swingTime=500;return g;
 }
-export function samplePolishedSwordMotion(style:Exclude<SwordMotion,'REFERENCE'>,elapsed:number,targetY:number,weapon:SwordRig['weapon'],contactX=242):SwordGeometry{
+export function samplePolishedSwordMotion(style:Exclude<SwordMotion,'REFERENCE'|'SWEEP'>,elapsed:number,targetY:number,weapon:SwordRig['weapon'],contactX=242):SwordGeometry{
  if(style!=='TRIPLE')return single(style,elapsed,targetY,weapon);
  if(elapsed>=COMBO_END){const g=single('THRUST',760,targetY,weapon);return{...g,time:elapsed,effectiveTime:0,duration:COMBO_END,impactAt:COMBO_HITS[2],impactAge:elapsed-COMBO_HITS[2],strikeIndex:2,ended:true};}
  let g:SwordGeometry,index:number,native:number;
@@ -78,7 +78,7 @@ export function samplePolishedSwordMotion(style:Exclude<SwordMotion,'REFERENCE'>
  return{...g,time:elapsed,effectiveTime:hold?COMBO_HITS[hitIndex]:elapsed,duration:COMBO_END,impactAt:COMBO_HITS[hitIndex],impactAge:age,stopDuration:COMBO_STOPS[hitIndex],strikeIndex:hitIndex,swingIndex:index,strikeMotion:motion,swingTime:native,trailStart:[208,530,940][index],phase:hold?'STRIKE':g.phase,ended:false};
 }
 
-export function polishedTimeline(style:Exclude<SwordMotion,'REFERENCE'>,family:string):{duration:number;impactAt:number;knots:readonly (readonly[number,number])[];hits:{at:number;native:number;stop:number;style:SwordCut}[]}{
+export function polishedTimeline(style:Exclude<SwordMotion,'REFERENCE'|'SWEEP'>,family:string):{duration:number;impactAt:number;knots:readonly (readonly[number,number])[];hits:{at:number;native:number;stop:number;style:SwordCut}[]}{
  const factor=family==='FIRE'?1.12:family==='LIGHTNING'?.76:family==='POWER'?1.28:1,charge=family==='FIRE'?70:family==='POWER'?120:0;
  if(style==='TRIPLE'){
   const hits=COMBO_HITS.map((native,i)=>({at:Math.round(native*factor+charge),native,stop:Math.round(COMBO_STOPS[i]*factor),style:(['THRUST','CROSSCUT','OVERHEAD'] as const)[i]}));

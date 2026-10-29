@@ -1,5 +1,6 @@
+import {SWORD_SWEEP_VERSION,SWORD_SWEEP_DIGEST,sampleHorizontalSword,swordImpactProfile,type SwordImpactStyle} from './SwordHorizontalMotion.js';
 import {SWORD_POLISH_VERSION,SWORD_POLISH_DIGEST,samplePolishedSwordMotion,POLISHED_IMPACTS,COMBO_HITS,COMBO_END,type SwordEdition} from './SwordPolishMotion.js';
-import {POLISHED_SWORD_MOTIONS,SWORD_MOTIONS,SWORD_MOTION_VERSION,SWORD_MOTION_DIGEST,sampleSwordMotion,type SwordMotion} from './SwordMotionTemplates.js';
+import {ALL_SWORD_MOTIONS,POLISHED_SWORD_MOTIONS,SWORD_MOTIONS,SWORD_MOTION_VERSION,SWORD_MOTION_DIGEST,sampleSwordMotion,type SwordMotion} from './SwordMotionTemplates.js';
 import {canonicalJson,sha256} from '../floors/CanonicalDigest.js';
 import {SeededPRNG} from '../prng/SeededPRNG.js';
 import {CardinalPixelStudio,type StudioCatalog,type StudioRecipe,type StudioPose} from './CardinalPixelStudio.js';
@@ -20,12 +21,12 @@ export interface SwordRig {
  secondary?:Record<'CROWN'|'BACK',{part:SwordPart;headPivot:SwordPoint}>;
  weapon:{width:number;height:number;pixels:number[];pivot:SwordPoint;tip:SwordPoint;palette:number[][]};
 }
-export interface SwordStudyRecipe {version:'sword-study-1.0.0';rigDigest:string;scene:StudioRecipe;motion?:{version:typeof SWORD_MOTION_VERSION|typeof SWORD_POLISH_VERSION;style:Exclude<SwordMotion,'REFERENCE'>;digest:string}}
+export interface SwordStudyRecipe {version:'sword-study-1.0.0';rigDigest:string;scene:StudioRecipe;motion?:{version:typeof SWORD_MOTION_VERSION|typeof SWORD_POLISH_VERSION|typeof SWORD_SWEEP_VERSION;style:Exclude<SwordMotion,'REFERENCE'>;digest:string}}
 export interface SwordGeometry {
  time:number;effectiveTime:number;phase:StudioPose;index:number;duration:number;impactAt:number;impactAge:number;ended:boolean;
  hips:SwordPoint;head:SwordPoint;shoulder:SwordPoint;elbow:SwordPoint;hand:SwordPoint;
  rearFoot:SwordPoint;frontFoot:SwordPoint;lean:number;scarfAngle:number;freeArmAngle:number;bladeAngle:number;
- tip:SwordPoint;inner:SwordPoint;headAngle?:number;bladeScale?:number;torsoScaleX?:number;reaction?:SwordPoint;waistLean?:number;hairCrown?:number;hairBack?:number;weaponBehind?:boolean;handBehind?:boolean;strikeIndex?:number;swingIndex?:number;strikeMotion?:string;swingTime?:number;trailStart?:number;stopDuration?:number;
+ tip:SwordPoint;inner:SwordPoint;headAngle?:number;bladeScale?:number;torsoScaleX?:number;reaction?:SwordPoint;waistLean?:number;hairCrown?:number;hairBack?:number;weaponBehind?:boolean;handBehind?:boolean;strikeIndex?:number;swingIndex?:number;strikeMotion?:string;swingTime?:number;trailStart?:number;stopDuration?:number;bladeBasis?:[number,number,number,number];gripAngle?:number;sweepRibbon?:boolean;
 }
 type Surface={width:number;height:number;pixels:Uint8ClampedArray};
 const surface=(width=256,height=224):Surface=>({width,height,pixels:new Uint8ClampedArray(width*height*4)});
@@ -48,8 +49,8 @@ export class CardinalSwordStudy {
  private readonly colors=new Map<string,number[][]>();
  private backdrop?:Uint8ClampedArray;
 
- public constructor(catalog:StudioCatalog,rig:SwordRig,public readonly motion:SwordMotion='REFERENCE',public readonly edition:SwordEdition=motion==='TRIPLE'?'POLISHED':'CLASSIC'){
-  if(!POLISHED_SWORD_MOTIONS.includes(motion)||!['CLASSIC','POLISHED'].includes(edition)||motion==='TRIPLE'&&edition!=='POLISHED')throw new RangeError('Unsupported sword motion');
+ public constructor(catalog:StudioCatalog,rig:SwordRig,public readonly motion:SwordMotion='REFERENCE',public readonly edition:SwordEdition=motion==='SWEEP'?'HORIZONTAL':motion==='TRIPLE'?'POLISHED':'CLASSIC'){
+  if(!ALL_SWORD_MOTIONS.includes(motion)||!['CLASSIC','POLISHED','HORIZONTAL'].includes(edition)||motion==='TRIPLE'&&edition!=='POLISHED'||motion==='SWEEP'&&edition!=='HORIZONTAL'||edition==='HORIZONTAL'&&motion!=='SWEEP')throw new RangeError('Unsupported sword motion');
   this.catalog=structuredClone(catalog);this.baseline=new CardinalPixelStudio(catalog);this.rig=structuredClone(rig);
   if(rig.version!=='sword-rig-assets-1'||rig.width!==256||rig.height!==224||rig.ground!==208)throw new Error('Unsupported sword rig');
   const palette=(p:number[][])=>{if(!Array.isArray(p)||p.length<2||p.length>256||p[0].some(v=>v!==0)||p.some(c=>c.length!==4||c.some(v=>!Number.isInteger(v)||v<0||v>255)||(c[3]!==0&&c[3]!==255)))throw new Error('Invalid sword palette');};
@@ -64,9 +65,9 @@ export class CardinalSwordStudy {
  }
  public recipe(input:Parameters<CardinalPixelStudio['recipe']>[0]):SwordStudyRecipe{
   if(input.actor!=='PLAYER'||input.weapon!=='SWORD_1H')throw new RangeError('Sword study supports PLAYER with SWORD_1H');
-  return{version:CardinalSwordStudy.version,rigDigest:this.digest,scene:this.baseline.recipe(input),...(this.motion==='REFERENCE'?{}:{motion:{version:this.polished?SWORD_POLISH_VERSION:SWORD_MOTION_VERSION,style:this.motion,digest:this.polished?SWORD_POLISH_DIGEST:SWORD_MOTION_DIGEST}})};
+  return{version:CardinalSwordStudy.version,rigDigest:this.digest,scene:this.baseline.recipe(input),...(this.motion==='REFERENCE'?{}:{motion:{version:this.motion==='SWEEP'?SWORD_SWEEP_VERSION:this.polished?SWORD_POLISH_VERSION:SWORD_MOTION_VERSION,style:this.motion,digest:this.motion==='SWEEP'?SWORD_SWEEP_DIGEST:this.polished?SWORD_POLISH_DIGEST:SWORD_MOTION_DIGEST}})};
  }
- public get polished():boolean{return this.edition==='POLISHED'&&this.motion!=='REFERENCE';}
+ public get polished():boolean{return this.edition!=='CLASSIC'&&this.motion!=='REFERENCE';}
  public get nativeDuration():number{return this.motion==='TRIPLE'?COMBO_END:760;}
  public get impactTimes():readonly number[]{return this.motion==='TRIPLE'?COMBO_HITS:[320];}
  private validate(r:SwordStudyRecipe):void{if(canonicalJson(r)!==canonicalJson(this.recipe(r.scene)))throw new Error('Sword recipe version, asset digest or selections do not match');}
@@ -81,7 +82,7 @@ export class CardinalSwordStudy {
  }
  public sample(recipe:SwordStudyRecipe,elapsed:number):SwordGeometry{this.validate(recipe);if(!validTime(elapsed))throw new RangeError('Invalid sword time');return this.geometry(recipe,elapsed);}
  private geometry(r:SwordStudyRecipe,elapsed:number):SwordGeometry{
-  if(this.motion!=='REFERENCE'){const e=this.catalog.enemies[r.scene.enemy].poses.IDLE,target=clamp(e.y+e.height*.45,145,177);return this.polished?samplePolishedSwordMotion(this.motion,elapsed,target,this.rig.weapon,Math.min(242,368-(e.x+e.width-1-this.frontAt(r,'IDLE',Math.round(target))))):sampleSwordMotion(this.motion as 'THRUST'|'CROSSCUT'|'OVERHEAD',elapsed,target,this.rig.weapon);}
+  if(this.motion!=='REFERENCE'){const e=this.catalog.enemies[r.scene.enemy].poses.IDLE,target=clamp(e.y+e.height*.45,145,177);if(this.motion==='SWEEP')return sampleHorizontalSword(elapsed,target,this.rig.weapon,Math.min(242,368-(e.x+e.width-1-this.frontAt(r,'IDLE',Math.round(target)))));return this.polished?samplePolishedSwordMotion(this.motion,elapsed,target,this.rig.weapon,Math.min(242,368-(e.x+e.width-1-this.frontAt(r,'IDLE',Math.round(target))))):sampleSwordMotion(this.motion as 'THRUST'|'CROSSCUT'|'OVERHEAD',elapsed,target,this.rig.weapon);}
   const ended=elapsed>=760,t=ended?0:elapsed>=320&&elapsed<368?320:elapsed,aim=this.aim(r.scene.enemy);
   let index=0;while(index<7&&elapsed>=BOUNDS[index+1])index++;
   const hips: SwordPoint=[track(t,[[0,104],[90,102],[200,100],[248,100],[320,107],[368,107],[450,110],[620,102],[760,104]]),track(t,[[0,171],[90,172],[200,173],[248,173],[320,170],[368,170],[450,174],[620,172],[760,171]])];
@@ -135,19 +136,19 @@ export class CardinalSwordStudy {
   this.leg(out,'REAR_LEG',[hips[0]-10,hips[1]+4],g.rearFoot,variant);
   const freeShoulder=plus(hips,rotate([-17,-20],g.lean));this.stamp(out,'FREE_ARM',freeShoulder,g.freeArmAngle,variant);
   this.stamp(out,'SCARF',[g.head[0]-15,g.head[1]-6],g.scarfAngle,variant);
-  const weapon=()=>{const w=this.rig.weapon,[c,s]=rotation(g.bladeAngle),p:SwordPart={...w,palette:'MAIN',clothPixels:[]};this.affine(out,p,this.weaponPalette(r.scene.gem),w.pivot,g.hand,[c/Q,s/Q,-s/Q*(g.bladeScale??1),c/Q*(g.bladeScale??1)]);};
+  const weapon=()=>{const w=this.rig.weapon,[c,s]=rotation(g.bladeAngle),p:SwordPart={...w,palette:'MAIN',clothPixels:[]};this.affine(out,p,this.weaponPalette(r.scene.gem),w.pivot,g.hand,g.bladeBasis??[c/Q,s/Q,-s/Q*(g.bladeScale??1),c/Q*(g.bladeScale??1)]);};
   if(behind)weapon();
   this.leg(out,'FRONT_LEG',[hips[0]+9,hips[1]+4],g.frontFoot,variant);
   this.stamp(out,'TORSO',hips,g.lean,variant,g.torsoScaleX??1);this.stamp(out,'HIPS',[hips[0],hips[1]+4],g.waistLean??g.lean*.35,variant);
   const direction: SwordPoint=[g.hand[0]-g.elbow[0],g.hand[1]-g.elbow[1]],length=Math.hypot(...direction),wrist:SwordPoint=[g.hand[0]-direction[0]/length*3,g.hand[1]-direction[1]/length*3];
   const arms=()=>{this.segment(out,'UPPER_ARM',g.shoulder,g.elbow,[2,5],[16,5],variant);this.segment(out,'FOREARM',g.elbow,wrist,[2,5],[15,5],variant);};
   if(behind)arms();
-  if(g.handBehind)this.stamp(out,'HAND',g.hand,g.bladeAngle*.45,variant);
+  if(g.handBehind)this.stamp(out,'HAND',g.hand,g.gripAngle??g.bladeAngle*.45,variant);
   const hair=(name:'CROWN'|'BACK',angle:number)=>{const h=this.rig.secondary?.[name];if(!h||!this.polished)return;const local:SwordPoint=[h.headPivot[0]-this.rig.parts.HEAD.pivot[0],h.headPivot[1]-this.rig.parts.HEAD.pivot[1]],origin=plus(g.head,rotate(local,g.headAngle??0)),[c,s]=rotation((g.headAngle??0)+angle);this.affine(out,h.part,this.rig.headPalette,h.part.pivot,origin,[c/Q,s/Q,-s/Q,c/Q]);};
   hair('BACK',g.hairBack??0);this.stamp(out,'HEAD',g.head,g.headAngle??0,variant);hair('CROWN',g.hairCrown??0);
   if(!behind)arms();
   if(!behind)weapon();
-  if(!g.handBehind)this.stamp(out,'HAND',g.hand,g.bladeAngle*.45,variant);
+  if(!g.handBehind)this.stamp(out,'HAND',g.hand,g.gripAngle??g.bladeAngle*.45,variant);
   if(this.actorCache.size>=96)this.actorCache.delete(this.actorCache.keys().next().value!);this.actorCache.set(key,out.pixels);return out.pixels;
  }
  public renderActor(recipe:SwordStudyRecipe,time:number):Uint8ClampedArray{const g=this.sample(recipe,time);return new Uint8ClampedArray(this.actorPixels(recipe,g));}
@@ -161,7 +162,18 @@ export class CardinalSwordStudy {
   if(Math.abs(edge(a,b,...c))<.05)return;if(edge(a,b,...c)<0)[b,c]=[c,b];
   for(let y=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1])));y<=Math.min(out.height-1,Math.ceil(Math.max(a[1],b[1],c[1])));y++)for(let x=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0])));x<=Math.min(out.width-1,Math.ceil(Math.max(a[0],b[0],c[0])));x++)if(edge(a,b,x+.5,y+.5)>=0&&edge(b,c,x+.5,y+.5)>=0&&edge(c,a,x+.5,y+.5)>=0)put(out,x,y,color);
  }
+ public renderSweepTrail(recipe:SwordStudyRecipe,time:number,colors:readonly[number[],number[]]=[[111,183,192,255],[255,248,217,255]],widthScale=1):Uint8ClampedArray{
+  this.validate(recipe);if(this.motion!=='SWEEP'||!validTime(time)||!Number.isFinite(widthScale)||widthScale<.25||widthScale>3)throw new RangeError('Invalid horizontal trail');
+  const out=surface(),g=this.geometry(recipe,time),swing=g.swingTime??time;if(g.ended||swing<254||swing>445)return out.pixels;
+  const t=g.effectiveTime,fade=swing>=320&&swing<368?Math.max(.15,1-(swing-320)/58):swing>405?Math.max(0,(445-swing)/40):1,points=Array.from({length:11},(_,i)=>this.geometry(recipe,Math.max(248,t-40+i*4)).tip),weights=[0,.15,.4,.7,.9,1,1,.85,.6,.3,0];
+  for(const [fraction,color]of [[1,colors[0]],[.25,colors[1]]] as const){
+   const top:SwordPoint[]=[],bottom:SwordPoint[]=[];
+   for(let i=0;i<points.length;i++){const a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy)||1,width=(3+Math.min(2,length/12))*weights[i]*fade*widthScale*fraction,n:SwordPoint=[-dy/length*width,dx/length*width];top.push([points[i][0]+n[0],points[i][1]+n[1]]);bottom.push([points[i][0]-n[0],points[i][1]-n[1]]);}
+   for(let i=0;i<10;i++){this.triangle(out,top[i],top[i+1],bottom[i+1],color);this.triangle(out,top[i],bottom[i+1],bottom[i],color);}
+  }return out.pixels;
+ }
  private ribbon(r:SwordStudyRecipe,elapsed:number):Uint8ClampedArray{
+  if(this.motion==='SWEEP')return this.renderSweepTrail(r,elapsed);
   const out=surface(),current=this.geometry(r,elapsed),swing=current.swingTime??elapsed;if(swing<254||swing>445||current.ended)return out.pixels;
   const time=this.polished?current.effectiveTime:elapsed>=320&&elapsed<368?320:elapsed,g=this.geometry(r,time),old=this.geometry(r,Math.max(g.trailStart??248,time-8)),speed=Math.hypot(g.tip[0]-old.tip[0],g.tip[1]-old.tip[1])/8,thickness=clamp(2+speed*3,2,12),weights=[0,.35,.8,1,.8,.4,.08];
   if((g.strikeMotion??this.motion)==='THRUST'){
@@ -187,7 +199,7 @@ export class CardinalSwordStudy {
   const out=surface(this.polished?384:256,224),current=this.geometry(r,time),age=current.impactAge;if(age<0||age>(this.polished?220:160))return out.pixels;const g=this.geometry(r,current.impactAt),origin:SwordPoint=[Math.round(g.tip[0]),Math.round(g.tip[1])],random=new SeededPRNG(r.scene.sparkSeed^(this.polished?(current.strikeIndex??0)*997:0)),warm=[255,245,211,255],steel=[149,207,210,255],dark=[68,111,126,255];
   const line=(a:SwordPoint,b:SwordPoint,color:number[])=>{let x=Math.round(a[0]),y=Math.round(a[1]);const xx=Math.round(b[0]),yy=Math.round(b[1]),dx=Math.abs(xx-x),dy=-Math.abs(yy-y),sx=x<xx?1:-1,sy=y<yy?1:-1;let error=dx+dy;while(true){put(out,x,y,color);if(x===xx&&y===yy)break;const e=2*error;if(e>=dy){error+=dy;x+=sx;}if(e<=dx){error+=dx;y+=sy;}}};
   if(this.polished){
-   const style=(g.strikeMotion??'OVERHEAD') as 'THRUST'|'CROSSCUT'|'OVERHEAD',profile=POLISHED_IMPACTS[style],direction=rotation(profile.angle),dx=direction[0]/Q,dy=direction[1]/Q;
+   const style=(g.strikeMotion??'OVERHEAD') as SwordImpactStyle,profile=swordImpactProfile(style),direction=rotation(profile.angle),dx=direction[0]/Q,dy=direction[1]/Q;
    if(age<32){const size=age<10?9:age<20?6:3,along=style==='THRUST'?1.8:1.2,side=style==='THRUST'?.35:.7,a:SwordPoint=[origin[0]-dx*size*along,origin[1]-dy*size*along],b:SwordPoint=[origin[0]+dx*size*along,origin[1]+dy*size*along],c:SwordPoint=[origin[0]-dy*size*side,origin[1]+dx*size*side],d:SwordPoint=[origin[0]+dy*size*side,origin[1]-dx*size*side];this.triangle(out,a,c,b,warm);this.triangle(out,a,b,d,warm);}
    for(let i=0;i<profile.sparks;i++){
     const angle=profile.angle-profile.spread/2+i*profile.spread/(profile.sparks-1)+random.nextInt(-8,8),[c,s]=rotation(angle),vx=c/Q,vy=s/Q,velocity=random.nextInt(17,31)/10,distance=age/11*velocity/(1+age/85),x=origin[0]+vx*distance;let y=origin[1]+vy*distance+age*age*(style==='OVERHEAD'?.0009:.00035);if(y>207)y=207-(y-207)*.35;
@@ -214,11 +226,11 @@ export class CardinalSwordStudy {
   if(poseOverride&&(poseOverride==='GUARD'||poseOverride==='HURT')){const frame=this.baseline.renderScene(recipe.scene,0,false,poseOverride);return{pixels:frame.pixels,actor:this.baseline.renderActor(recipe.scene,poseOverride),geometry:this.geometry(recipe,0),contact:this.contact(recipe),enemyOffset:[152,32],enemyPose:'IDLE'};}
   if(poseOverride&&!Object.hasOwn(SWORD_PHASE_TIMES,poseOverride))throw new RangeError('Unsupported sword pose');
   const actualTime=poseOverride?this.poseTime(poseOverride):time,g=this.geometry(recipe,actualTime),out=surface(384,256);out.pixels.set(this.background());
-  const hit=this.geometry(recipe,g.impactAt),contact:SwordPoint=[Math.round(hit.tip[0]),Math.round(hit.tip[1])],age=poseOverride?-1:g.impactAge,enemyPose=this.polished?(age>=(g.stopDuration??48)&&age<(g.stopDuration??48)+120?'HURT':age>=(g.stopDuration??48)+120&&age<(g.stopDuration??48)+240?'RECOVER':'IDLE'):age>=16&&age<120?'HURT':age>=120&&age<240?'RECOVER':'IDLE',enemy=this.baseline.renderEnemy(recipe.scene,enemyPose);
-  const reactionAge=this.polished?age-(g.stopDuration??48):age,recoil=reactionAge<0?0:reactionAge<48?mix(0,4,reactionAge/48):reactionAge<160?mix(4,0,(reactionAge-48)/112):0,force=hit.reaction??[4,0],enemyX=contact[0]-this.frontAt(recipe,'IDLE',contact[1])+Math.round(recoil*force[0]/4),enemyY=32+Math.round(recoil*force[1]/4);
+  const hit=this.geometry(recipe,g.impactAt),contact:SwordPoint=[Math.round(hit.tip[0]),Math.round(hit.tip[1])],age=poseOverride?-1:g.impactAge,enemyPose=this.polished?(age>=(g.stopDuration??48)&&age<(g.stopDuration??48)+120?'HURT':age>=(g.stopDuration??48)+120&&age<(g.stopDuration??48)+240?'RECOVER':'IDLE'):age>=16&&age<120?'HURT':age>=120&&age<240?'RECOVER':'IDLE',enemy=this.baseline.renderEnemy(recipe.scene,this.motion==='SWEEP'?'IDLE':enemyPose);
+  const reactionAge=this.polished?age-(g.stopDuration??48):age,recoil=reactionAge<0?0:reactionAge<48?mix(0,4,reactionAge/48):reactionAge<160?mix(4,0,(reactionAge-48)/112):0,reactionScale=this.motion==='SWEEP'?Math.min(1,96/this.catalog.enemies[recipe.scene.enemy].poses.IDLE.width):1,force=(hit.reaction??[4,0]).map(v=>v*reactionScale),enemyX=contact[0]-this.frontAt(recipe,'IDLE',contact[1])+Math.round(recoil*force[0]/4),enemyY=32+Math.round(recoil*force[1]/4);
   for(const[cx,rx]of [[(g.rearFoot[0]+g.frontFoot[0])/2,43],[128+enemyX,36]])for(let y=234;y<=244;y++)for(let x=Math.floor(cx-rx);x<=cx+rx;x++)if((x-cx)**2/rx**2+(y-239)**2/25<1)put(out,x,y,[29,39,40,255]);
   if(effects&&age>=0&&age<16)for(let i=0;i<enemy.length;i+=4)if(enemy[i+3])for(let j=0;j<3;j++)enemy[i+j]=Math.round(enemy[i+j]*.7+255*.3);
-  const reaction=this.polished?POLISHED_IMPACTS[(hit.strikeMotion??'OVERHEAD') as 'THRUST'|'CROSSCUT'|'OVERHEAD']:null,reacted=reaction?this.enemyReaction(enemy,reaction.tilt*recoil/4,1+(reaction.squash-1)*recoil/4):enemy;
+  const reaction=this.polished?swordImpactProfile((hit.strikeMotion??'OVERHEAD') as SwordImpactStyle):null,reacted=reaction?this.enemyReaction(enemy,reaction.tilt*recoil/4*reactionScale,1+(reaction.squash-1)*recoil/4):enemy;
   let enemyBounds:{left:number;right:number;top:number;bottom:number}|undefined;
   if(this.polished){enemyBounds={left:999,right:-999,top:999,bottom:-999};for(let n=0;n<reacted.length/4;n++)if(reacted[n*4+3]){const x=n%256+enemyX,y=Math.floor(n/256)+enemyY;enemyBounds.left=Math.min(enemyBounds.left,x);enemyBounds.right=Math.max(enemyBounds.right,x);enemyBounds.top=Math.min(enemyBounds.top,y);enemyBounds.bottom=Math.max(enemyBounds.bottom,y);}}
   blit(out,reacted,256,enemyX,enemyY);if(effects&&!poseOverride)blit(out,this.ribbon(recipe,time),256,0,32);
