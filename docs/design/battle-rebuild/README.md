@@ -41,3 +41,5 @@
 - `normal.gif` / `heavy.gif`: 本番の戦闘から再生したCanvas。実際の画面比率に合わせた描画を記録する。
 
 `node scripts/capture-live-battle.mjs docs/design/battle-rebuild`で通常・重撃・比較を再作成する。他の状態の画像はブラウザテストから出力する。変更前の画像はf6c297eの`docs/design/battle-ui-polish/normal-mobile.png`。すべて隔離したブラウザ保存で撮影し、ユーザーの進行は使用しない。
+
+次の仕上げは[JRPG画面と日本語の整理](../jrpg-finish/README.md)を参照。このフォルダの画像は再構築時点の記録として残す。
