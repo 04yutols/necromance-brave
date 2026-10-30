@@ -43,4 +43,4 @@ npm test -w @necromance/ui-client -- tests/exploration.spec.ts tests/floor-map.s
 - `chest.png`：宝箱の解除・強行と未開封での帰還。
 - `route-complete.png`：ルートの最奥へ到達した状態。
 
-次は戦闘結果の見せ方と、街への帰還報告を整える。今回は探索中の基本レイアウトと判断に必要な情報を対象とし、勝利演出や帰還成果の専用画面は既存のままとする。
+[戦闘結果の画面](../battle-results/README.md)を追加し、獲得品・成長・攻略の進捗から次の行動へ進めるようにした。次は街へ帰還したときの探索全体の報告を整える。
