@@ -42,7 +42,7 @@ npm run build -w @necromance/ui-client
 npm test -w @necromance/ui-client -- tests/inventory-view.spec.ts tests/preparation-journey.spec.ts tests/soul-lab.spec.ts tests/shop.spec.ts tests/forge.spec.ts tests/game.spec.ts tests/preparation.spec.ts tests/return-report.spec.ts tests/battle-result.spec.ts tests/exploration.spec.ts tests/floor-map.spec.ts tests/town-hub.spec.ts tests/live-battle.spec.ts tests/battle-language.spec.ts tests/world.spec.ts tests/offline-update.spec.ts
 ```
 
-ビルドと関連168件の回帰確認が通過した。案内文を整えた最終状態でも、絞り込み・並べ替え9件の通過を確認した。
+実装コミット: `4d0da2d`。ビルドと関連168件の回帰確認が通過した。案内文を整えた最終状態でも、絞り込み・並べ替え9件の通過を確認した。
 
 ユーザーのブラウザーや保存を使わず、隔離したChromeとCardinal生成の武器・ソウルを使う。追加9件では、安定した並べ替えと非破壊性、収納武器を含む憑依判定、複数条件・0件・条件外の選択維持、フォーカスと44pxの操作、条件の画面間共有、条件外の実物への強化、ソウルの条件・順位・憑依後の更新、売却対象の維持と確認の取り消し、ゲーム保存書き込みゼロ、オフラインと再読み込みを検証する。
 
