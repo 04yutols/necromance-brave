@@ -30,7 +30,7 @@ npm run build -w @necromance/ui-client
 npm test -w @necromance/ui-client -- tests/battle-result.spec.ts tests/exploration.spec.ts tests/floor-map.spec.ts tests/town-hub.spec.ts tests/preparation.spec.ts tests/game.spec.ts tests/live-battle.spec.ts tests/battle-language.spec.ts tests/world.spec.ts tests/offline-update.spec.ts
 ```
 
-ビルドと関連112件の回帰テストが通過した。依頼表示の最終整理後にも、戦闘結果の9件を再確認した。
+実装コミットは `65c742a`。ビルドと関連112件の回帰テストが通過した。依頼表示の最終整理後にも、戦闘結果の9件を再確認した。
 
 独立したブラウザーとカーディナルで生成した保存データを使用する。実際の獲得分、レベル・熟練の上昇、経験値上限、未受注依頼の除外、探索先開放、三連戦、オフライン復帰、破損・不一致の記録、表示用保存が使えない環境、帰還時の二重受領防止、精算済み戦闘を検証する。既存の戦闘演出とスキップ、ゲーム進行、保存競合、装備、街、探索、競争世界も回帰確認する。
 
