@@ -346,9 +346,9 @@ test('engraved paper dolls retain equipment floors, identity and smooth transpar
 test('equipping another weapon keeps the actual weapon after visiting the map and reloading',async({page})=>{
  const save=createGameSave(76543),weapon=structuredClone(CardinalTownEconomyGenerator.generateTownMarketAndRecipes(1,0,76543).stock.find(w=>w.weaponType==='KATANA')!);
  save.inventory.playerWeaponArsenal.push(weapon);await installEconomySave(page,save);
- await page.locator('[data-action="town-tab"][data-value="forge"]').click();
- await page.locator(`[data-action="equip"][data-value="${weapon.id}"]`).click();
- const hero=page.locator('.hero canvas.paper-doll');await expect(hero).toHaveAttribute('data-main','KATANA');
+ await page.getByRole('button',{name:'装備の比較',exact:true}).click();
+ await page.locator(`[data-equipment-preview="${weapon.id}"]`).click();await page.locator('#gear-equip').click();await page.locator('.ui-tabs [data-value="hub"]').click();
+ const hero=page.locator('.town-hero canvas.paper-doll');await expect(hero).toHaveAttribute('data-main','KATANA');
  await page.getByRole('button',{name:'地図',exact:true}).click();await expect(page.locator('[data-floor-map]')).toBeVisible();await page.getByRole('button',{name:'主街',exact:true}).click();await expect(hero).toHaveAttribute('data-main','KATANA');
  expect(JSON.parse((await hero.getAttribute('data-identity'))!).mainItemId).toBe(weapon.id);
  await page.reload();await expect(hero).toHaveAttribute('data-main','KATANA');await expect(hero).toHaveAttribute('data-rendered','true');
