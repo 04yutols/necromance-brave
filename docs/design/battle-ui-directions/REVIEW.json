@@ -1,0 +1,47 @@
+{
+  "checks": "Three layouts at 390px and 320px, visible control bounds including enlarged type, shared preset editing, direct casting, long-press info, all-skill access, no page errors",
+  "screens": [
+    {
+      "look": "cinema",
+      "width": 390,
+      "height": 845,
+      "overflow": [],
+      "gap": 14
+    },
+    {
+      "look": "cinema",
+      "width": 320,
+      "height": 693.328125,
+      "overflow": [],
+      "gap": 14
+    },
+    {
+      "look": "silver",
+      "width": 390,
+      "height": 845,
+      "overflow": [],
+      "gap": 6
+    },
+    {
+      "look": "silver",
+      "width": 320,
+      "height": 693.328125,
+      "overflow": [],
+      "gap": 6
+    },
+    {
+      "look": "vermilion",
+      "width": 390,
+      "height": 845,
+      "overflow": [],
+      "gap": 12
+    },
+    {
+      "look": "vermilion",
+      "width": 320,
+      "height": 693.328125,
+      "overflow": [],
+      "gap": 12
+    }
+  ]
+}
