@@ -1,8 +1,9 @@
 import {LEGACY_SKILLS} from '../BattleText.js';
-import {CardinalSwordSkillRules,CardinalCharacterPresentation,type CharacterRole,type WeaponCategory,type VisualEquipment,type SignatureSkill} from '@necromance/cardinal-engine';
+import {CardinalSwordSkillRules,CardinalCharacterPresentation,CardinalEnemyPresentation,type EnemyPartAsset,type CharacterRole,type WeaponCategory,type VisualEquipment,type SignatureSkill} from '@necromance/cardinal-engine';
 import type {BattleViewState,BattleVisualEvent,BattleViewActor} from '@necromance/core-runtime';
-export function battleEnemyAsset(state:BattleViewState):'SLIME'|'WOLF'|'GOLEM'|undefined{
+export function battleEnemyAsset(state:BattleViewState):'SLIME'|'WOLF'|'GOLEM'|EnemyPartAsset|undefined{
  if(state.enemy.mirror||state.enemy.definition.encounterKind||state.enemy.id.endsWith('_TRAP_MIMIC'))return;
+ const part=CardinalEnemyPresentation.asset(state.enemy.definition.skeleton,state.enemy.definition.rank);if(part)return part;
  return({SKEL_SLIME:'SLIME',SKEL_WOLF:'WOLF',SKEL_GOLEM:'GOLEM'} as const)[state.enemy.definition.skeleton as 'SKEL_SLIME'|'SKEL_WOLF'|'SKEL_GOLEM'];
 }
 export function battleActorAsset(actor:Pick<BattleViewActor,'role'|'weapon'|'subEquipment'>):{actor:CharacterRole;weapon:WeaponCategory;subEquipment:VisualEquipment}|undefined{

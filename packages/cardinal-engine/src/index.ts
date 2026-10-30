@@ -73,3 +73,6 @@ export * from './visual/CardinalCharacterPresentation.js';
 export {CHARACTER_WEAPONS} from './visual/CharacterEquipmentParts.js';
 export * from './visual/CardinalCombatRigFactory.js';
 export * from './visual/SwordSkillAccent.js';
+
+export * from './visual/CardinalEnemyPresentation.js';
+export {NEW_ENEMY_ASSETS,type EnemyPartAsset} from './visual/EnemyPixelParts.js';
