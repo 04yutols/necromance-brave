@@ -53,4 +53,4 @@ npm test -w @necromance/ui-client -- tests/inventory-view.spec.ts tests/preparat
 - `forge-zero-results.png`：0件でも強化する実物を保つ表示。
 - `sale-pinned.png`：売却一覧の条件と、明示的に選んだ対象。
 
-次は帰還報告から戦利品の比較・加工・装備変更・再出撃までを通し、説明と操作回数、戻り先を調整する。
+続く[帰還から再出撃までの導線](../town-expedition-loop/README.md)で、戦利品の比較・加工・装備変更から行き先選択へ進む操作と、帰還記録・支度への戻り先を整えた。
