@@ -1,3 +1,4 @@
+import {shopScreen,shopConsole,shopQuote,type ShopSection,type ShopReceipt} from './ShopScreen.js';
 import {forgeScreen,forgeConsole,type ForgeFeedback} from './ForgeScreen.js';
 import {ReturnReports} from './ReturnReports.js';
 import {returnReportScreen} from './ReturnReportScreen.js';
@@ -28,7 +29,8 @@ import './exploration.css';
 import './battle-result.css';
 import './return-report.css';
 import './forge.css';
-import { bindText, CardinalFloorQuestGenerator, CardinalSwordSkillRules as SwordRules, CardinalSkillMasteryRules as MasteryRules, CardinalFloorScaler, CardinalTownEconomyGenerator, CardinalQuestAndTrialGenerator, HybridCardinalTextProvider, TIER1_STORIES, SeededPRNG, SyllableNameGenerator, SPOTS, skills, CardinalSoulRules, CardinalProgressionRules, CardinalEconomyRules as Economy, type MealGrade, CardinalTelemetryRules as TelemetryRules } from '@necromance/cardinal-engine';
+import './shop.css';
+import { bindText, CardinalFloorQuestGenerator, CardinalSwordSkillRules as SwordRules, CardinalSkillMasteryRules as MasteryRules, CardinalFloorScaler, CardinalQuestAndTrialGenerator, HybridCardinalTextProvider, TIER1_STORIES, SeededPRNG, SyllableNameGenerator, SPOTS, skills, CardinalSoulRules, CardinalProgressionRules, CardinalEconomyRules as Economy, type MealGrade, CardinalTelemetryRules as TelemetryRules } from '@necromance/cardinal-engine';
 import { createGameSave, GameRuntime, GameSaveStore, IndexedDbSaveAdapter, MemorySaveAdapter, BlacksmithAndSoulLabEngine as Forge, AuthorityTrialManager as Trial, CloudSyncController, type CloudStatus, type GameSave, type TacticsStance, type AllyAction } from '@necromance/core-runtime';
 import { ProceduralWeaponAndPaperDollRenderer as Art } from './renderer/ProceduralWeaponAndPaperDollRenderer.js';
 import type { VisualIdentity } from '@necromance/cardinal-engine';
@@ -58,6 +60,7 @@ let storyPage=0,lorePage=0;
 let preparationActor='PLAYER',preparationSlot=0,preparationAnnouncement='',equipmentPreviewId:string|undefined;
 let selectedLoreId:string|undefined;
 let forgeFeedback:ForgeFeedback|undefined;
+let shopSection:ShopSection='weapons',shopItemId:string|undefined,shopReceipt:ShopReceipt|undefined,shopConfirmId:string|undefined;
 let disconnectNarrative=()=>{};
 let questLastReportId:string|undefined;
 let labWeaponId:string|undefined,trialSubId:string|undefined,smithWeaponId:string|undefined;
@@ -120,6 +123,7 @@ function navigation() {
     return;
   }
   const result=game&&!['world','recovery','local-conflict'].includes(screen)?battleResults.pending(game):undefined;if(game&&result){consoleZone.dataset.layout='result';consoleZone.setAttribute('aria-label','戦闘後の行動');consoleZone.innerHTML=battleResultConsole(game,result);return;}
+  if(game?.atTown&&screen==='town'&&townTab==='shop'){consoleZone.dataset.layout='shop';consoleZone.setAttribute('aria-label','武具店の操作');consoleZone.innerHTML=shopConsole(game,shopSection,shopItemId);return;}
   if(game?.atTown&&screen==='town'&&townTab==='forge'){consoleZone.dataset.layout='forge';consoleZone.setAttribute('aria-label','鍛冶の操作');consoleZone.innerHTML=forgeConsole(game,smithWeaponId);return;}
   if(game?.atTown&&screen==='town'&&townTab==='equipment'){consoleZone.dataset.layout='preparation';consoleZone.setAttribute('aria-label','装備の確定');consoleZone.innerHTML=equipmentConsole(game,equipmentPreviewId);return;}
   if(game&&screen==='map'){consoleZone.dataset.layout='map';consoleZone.setAttribute('aria-label','行き先の確定');consoleZone.innerHTML=floorMapConsole(game,mapSelection);return;}
@@ -145,8 +149,10 @@ function combatScreen() {
 }
 function smithWeapon(){return game!.ownedPlayerWeapons().find(w=>w.id===smithWeaponId)??game!.save.inventory.playerEquippedWeapon;}
 function townScreen() {
-  const g = game!, save = g.save, w = townTab==='forge'?smithWeapon():save.inventory.playerEquippedWeapon, wallet = save.inventory.playerWallet;
+  const g = game!, save = g.save, wallet = save.inventory.playerWallet;
   if(g.atTown&&townTab==='hub'){const lore=selectedLoreId&&Object.hasOwn(g.narrative.lores,selectedLoreId)?g.narrative.lores[selectedLoreId]:undefined;return townHub(g,lore?'<section class="ui-surface" aria-label="武具の記録"><h2>'+esc(lore.name)+'</h2><p class="ui-copy">'+esc(lore.text)+'</p>'+button('記録を閉じる','close-lore')+'</section>':'');}
+  if(g.atTown&&townTab==='shop')return shopScreen(g,shopSection,shopItemId,shopReceipt,shopConfirmId,smithWeaponId);
+  if(!g.atTown&&townTab==='shop')return `<div class="jrpg-page" data-shop-unavailable><header class="ui-page-heading"><h1>武具店</h1></header><p class="ui-note">武具店は街へ帰還してから利用できます。</p>${uiButton('探索へ戻る','navigate','explore',{icon:'chevron'})}</div>`;
   if(g.atTown&&townTab==='party')return partyPreparation(g,quickSkills,preparationActor,preparationSlot,preparationAnnouncement);
   if(g.atTown&&townTab==='equipment')return equipmentPreparation(g,equipmentPreviewId);
   if(g.atTown&&townTab==='forge'){const lore=selectedLoreId?g.narrative.lores[selectedLoreId]:undefined;return forgeScreen(g,smithWeaponId,forgeFeedback,lore);}
@@ -157,11 +163,6 @@ function townScreen() {
   if(townTab==='quests')body=questBoard();
   if(townTab==='skills')body=skillBook();
   if(townTab==='cloud')body=localPanel()+cloudPanel();
-  if (townTab === 'shop') body = g.market.stock.map(item => `<div class="panel weapon-row">${Art.weapon(item.weaponType, item.floor, 52,visualIdentity('PLAYER',item))}<div><span class="dim">${esc(item.name)} +${item.plusLevel}</span><p class="dim">ATK ${item.atk} / ${item.price} Col</p></div>${button('購入', 'buy', item.id, wallet.col < item.price)}</div>`).join('');
-  if(townTab==='shop')body+=`<div class="panel"><h3>控え武器の売却</h3><p class="dim">憑依中のソウルは、ソウルラボで外してから売却できます。</p>${save.inventory.playerWeaponArsenal.map(item=>button(`${item.name}+${item.plusLevel} / ${Economy.sale(item)} Colで売却`,'sell-weapon',item.id,item.sockets.some(Boolean))).join('')}</div>`;
-  if(townTab==='shop')body+=g.market.shields.map(i=>`<div class="panel"><h3>${esc(i.name)}</h3><p>DEF ${i.def} / ${i.price} Col</p>${button('盾を購入','buy-shield',i.id,wallet.col<i.price)}</div>`).join('');
-  if (townTab === 'shop') body += `<div class="panel"><h3 id="town-consumables">消耗品</h3><p>1個 ${Economy.col(g.floor, Economy.rules.potions.hp)} Col / 各99個まで</p><div class="two-col">${button('回復薬を購入', 'buy-potion', 'hp', wallet.col < Economy.col(g.floor, Economy.rules.potions.hp) || save.inventory.player.potions.hp >= 99)}${button('万能薬を購入', 'buy-potion', 'cleanse', wallet.col < Economy.col(g.floor, Economy.rules.potions.cleanse) || save.inventory.player.potions.cleanse >= 99)}</div></div>`;
-  if (townTab === 'shop') body += `<div class="divider"></div><h3 class="dim">階層ソウル共鳴クラフト</h3>${CardinalTownEconomyGenerator.generateTownMarketAndRecipes(g.floor, g.state.milestoneFlags, save.profile.masterSeed).recipes.map((r, i) => `<div class="panel"><h3>${esc(r.name)}</h3><p>${esc(r.oreType)} ×${r.oreCount} / ${r.col} Col<br>対応する精鋭魂 ×1</p>${button('鍛冶対象へ刻印', 'imprint', String(i))}</div>`).join('')}`;
   if (townTab === 'broker') body = `<div class="panel"><h3>前線の噂</h3><p>${esc(message || '探索の状況を話して、前線の情報を確かめよう。')}</p>${button('噂を聞く', 'rumor', '', false, 'full subtle')}</div>${button('開拓地図を売る', 'sell-map', '', false, 'full')}<div class="divider"></div><div class="dim">現在の依頼</div>${milestoneList()}`;
   if (townTab === 'broker') body += `<div class="divider"></div><h3>階層情報</h3>${Economy.rules.intel.map(item => {
     const quote = Economy.intel(g.floor, item.id), owned = !!(g.state.purchasedIntelFlags & item.flag);
@@ -203,11 +204,12 @@ function localFileInput(){return '<label>保存ファイルを採用（現在の
 function localPanel(){return `<div class="panel"><h3>この端末の保存</h3><p class="dim">ファイルへ退避する内容に認証トークンは含みません。復元時は資産を合算せず、選んだ進行へ置き換えます。</p>${button('この画面の進行を退避','local-export','',!game)}${button('最新の端末保存を読み直す','local-reload')}${button('端末バックアップを確認','local-backups')}${store.localBackups.map(b=>button(`保存版${b.id}を復元`,'local-restore',String(b.id))).join('')}${localFileInput()}<label>未探索の階層パックを読み込む<input id="floor-package-file" type="file" accept="application/json,.json" /></label></div>`;}
 function localRecoveryScreen(){const r=store.recovery,conflict=screen==='local-conflict';return `<div class="content"><h1 class="title">${conflict?'別のタブで進行が更新されました':'端末保存を確認してください'}</h1><p role="alert">${esc(conflict?'この画面の進行を上書きせず保持しています。最新の端末保存を読み直すか、ファイルへ退避してください。':r?.reason??message)}</p>${button('最新の端末保存を読み直す','local-reload','',false,'full primary')}${button(conflict?'この画面の進行を退避':'保存原本を退避','local-export','',!game&&!store.hasOriginal,'full')}${!conflict&&game?button('この画面の未保存進行を退避','local-export-live'):''}${!conflict?r?.backups.map(b=>button(`保存版${b.id}を復元`,'local-restore',String(b.id),!r.canReplace)).join('')??'':''}${!conflict&&r?.canAdopt?button('原本を検証して採用','local-adopt','',!r.canReplace,'full'):''}${!conflict&&r?.canReplace?button('原本を保管して新規開始','local-new','',false,'full subtle'):''}${!conflict&&r?.canReplace?localFileInput():''}</div>`;}
 function downloadLocalSave(live=screen!=='recovery'){const text=store.exportCurrent(live?game?.save:undefined),url=URL.createObjectURL(new Blob([text],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download=`necromance-brave-save-${Date.now()}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-async function useLocalSave(saved:GameSave|undefined){forgeFeedback=undefined;game=saved?new GameRuntime(saved,store):undefined;if(game)connectNarrative(game);screen=game?.combat?'combat':game?.atTown?'town':game?'explore':'registration';townTab='hub';cloudStatus=await cloud.status().catch(()=>({connected:false,pending:false,hasBackup:false}));notice(store.loadNotes.join(' / '));}
+async function useLocalSave(saved:GameSave|undefined){forgeFeedback=undefined;shopReceipt=undefined;shopConfirmId=undefined;shopItemId=undefined;shopSection='weapons';game=saved?new GameRuntime(saved,store):undefined;if(game)connectNarrative(game);screen=game?.combat?'combat':game?.atTown?'town':game?'explore':'registration';townTab='hub';cloudStatus=await cloud.status().catch(()=>({connected:false,pending:false,hasBackup:false}));notice(store.loadNotes.join(' / '));}
 let renderedScene='';
 let updateReady=false;
 function render() {
   if(screen!=='town'||townTab!=='forge')forgeFeedback=undefined;
+  if(screen!=='town'||townTab!=='shop'){shopSection='weapons';shopItemId=undefined;shopReceipt=undefined;shopConfirmId=undefined;}
   const active=actionFocus??document.activeElement as HTMLElement|null;
   const focusId=active?.id;
   const focusAction=active?.dataset.action;
@@ -281,7 +283,7 @@ async function handle(action: string, value: string) {
   if (action === 'register') { if(catalogError)throw new Error(catalogError); const name = document.querySelector<HTMLInputElement>('#player-name')!.value.trim(); if (name !== suggestedName && (name.length < 4 || name.length > 6)) throw new Error('名前は4〜6文字で入力してください'); draft = createGameSave(crypto.getRandomValues(new Uint32Array(1))[0], name, {campaign:true,floorDefinitions:floorCatalog,partyQuests:'STANDARD'}); screen = 'scout'; return; }
   if (action === 'reroll-ally') { const a = draft!.inventory.allies[Number(value)]; a.actor.name = SyllableNameGenerator.generateCharacterName(nameRng, a.actor.role as 'DPS' | 'TANK' | 'HEAL', [draft!.profile.playerName, ...draft!.inventory.allies.map(x => x.actor.name)]); return; }
   if (action === 'confirm-party') { game = new GameRuntime(draft!, store); connectNarrative(game); game.events.emit('ON_GAME_INITIALIZED', { accountId: draft!.profile.accountId }); game.events.emit('ON_TAVERN_SCOUT_INIT', { masterSeed: draft!.profile.masterSeed, floor: 1 }); screen = 'town'; notice(game.narrative.arrival()); await game.persist(); return; }
-  const g = game!;let pendingForgeFeedback:ForgeFeedback|undefined;
+  const g = game!;let pendingForgeFeedback:ForgeFeedback|undefined,pendingShopReceipt:ShopReceipt|undefined;
   if(action.startsWith('cloud-')){
     if(['cloud-connect','cloud-local','cloud-remote','cloud-backup'].includes(action)&&(!g.atTown||g.combat))throw new Error('Return to town before restoring cloud data');
     if(action==='cloud-connect'){await cloud.configure(document.querySelector<HTMLInputElement>('#cloud-endpoint')!.value.trim(),document.querySelector<HTMLInputElement>('#cloud-token')!.value.trim());await g.persist('ON_TOWN_ENTER');await cloud.flush();}
@@ -303,7 +305,7 @@ async function handle(action: string, value: string) {
     case 'buy-trial-map':g.purchaseAuthorityMap();notice('秘匿道標を購入した');break;
     case 'start-trial':g.startAuthorityTrial();screen='combat';break;
     case 'abandon-trial':g.abandonAuthorityTrial();screen='town';notice(g.message);break;
-    case 'buy-shield':g.purchaseShield(value);notice('盾を購入した');break;
+    case 'buy-shield': {const q=shopQuote(g,'shields',shopItemId);if(shopSection!=='shields'||!q.canTrade||q.item?.id!==value)throw new Error('購入する盾を選び直してください。');shopReceipt=undefined;g.purchaseShield(value);const item=g.save.inventory.playerShieldArsenal!.at(-1)!;pendingShopReceipt={kind:'shield',itemId:item.id,name:item.name,col:q.price};break;}
     case 'equip-offhand':g.equipOffHand(value);break;
     case 'navigate': screen = value; if (value === 'town') townTab = 'hub'; break;
     case 'town-tab': screen = 'town'; townTab = value; break;
@@ -311,7 +313,7 @@ async function handle(action: string, value: string) {
     case 'shortcut': g.startSpot(SPOTS[5], Number(value)); screen = 'explore'; break;
     case 'cook': g.cook(value as MealGrade); screen = 'explore'; notice(g.message); break;
     case 'buy-intel': g.purchaseIntel(value); notice('階層情報を購入した'); break;
-    case 'buy-potion': g.purchasePotion(value as 'hp' | 'cleanse'); break;
+    case 'buy-potion': g.purchasePotion(value as 'hp' | 'cleanse');notice(`${value==='hp'?'回復薬':'万能薬'}を1個購入しました。`);break;
     case 'recover': g.recover(value); notice('未回収の武具を一括で引き取った'); break;
     case 'chest': g.resolveChest(value as 'DISARM' | 'OPEN'); screen = 'explore'; notice(g.message); break;
     case 'story-older': storyPage++;break;
@@ -332,12 +334,12 @@ async function handle(action: string, value: string) {
     case 'switch': g.switch(); if (!g.combat) screen = 'explore'; break;
     case 'return': { const result = g.returnToTown(); notice(result.banner.join(' / ') || '街へ帰還。全員のHP/SPが回復した'); screen = 'town'; await g.persist('ON_TOWN_ENTER'); break; }
     case 'next-floor': g.moveFloor(g.floor + 1); screen = 'town'; notice(g.narrative.lastText); break;
-    case 'imprint': { const inv = g.save.inventory; const recipe = g.market.recipes[Number(value)]; Forge.imprint(smithWeapon(), recipe, inv.playerSoulInventory, inv.playerWallet, g.ownedPlayerWeapons()); notice('刻印が武器へ宿った'); break; }
+    case 'imprint': { const inv = g.save.inventory; const recipe = g.market.recipes[Number(value)];if(!g.atTown||g.combat||!recipe)throw new Error('刻印する武器と加工内容を確認してください。');Forge.imprint(smithWeapon(), recipe, inv.playerSoulInventory, inv.playerWallet, g.ownedPlayerWeapons()); notice('刻印が武器へ宿った'); break; }
     case 'upgrade': {if(!g.atTown||g.combat)throw new Error('鍛冶は街で利用できます。');const w=g.ownedPlayerWeapons().find(w=>w.id===value);if(!w||w.id!==smithWeapon().id)throw new Error('強化する武器を選び直してください。');forgeFeedback=undefined;if(w.plusLevel>=w.maxPlusLevel)throw new Error('この武器は強化上限です。');const cost=Forge.getUpgradeRequirement(w.floor,w.plusLevel),beforePlus=w.plusLevel,beforeAtk=w.atk,success=Forge.upgrade(w,g.save.inventory.playerWallet,g.random);pendingForgeFeedback={weaponId:w.id,success,beforePlus,afterPlus:w.plusLevel,beforeAtk,afterAtk:w.atk,col:cost.col,oreType:cost.oreType,oreCount:cost.oreCount};break;}
     case 'refine': notice(Forge.refineUpperOre(g.save.inventory.playerWallet,value as 'midOre'|'highOre',1)?'鉱石を精錬しました。':'精錬に必要な鉱石が足りません。');break;
     case 'equip': g.equip(value);equipmentPreviewId=value;notice('主武器を装備しました');break;
-    case 'sell-weapon':notice(`${g.sellWeapon(value)} Colで売却した`);break;
-    case 'buy': { const item = CardinalTownEconomyGenerator.generateTownMarketAndRecipes(g.floor, g.state.milestoneFlags, g.save.profile.masterSeed).stock.find(w => w.id === value)!; g.purchase(item); notice('購入した武器は装備画面で持ち替えられます'); break; }
+    case 'sell-weapon': {const q=shopQuote(g,'sell',shopItemId);if(shopSection!=='sell'||shopConfirmId!==value||q.item?.id!==value||!q.canTrade)throw new Error('売却する武器を確認してください。');shopReceipt=undefined;const name=q.item.name,col=g.sellWeapon(value);shopConfirmId=undefined;pendingShopReceipt={kind:'sale',itemId:value,name,col};break;}
+    case 'buy': {const q=shopQuote(g,'weapons',shopItemId);if(shopSection!=='weapons'||!q.canTrade||q.item?.id!==value)throw new Error('購入する武器を選び直してください。');shopReceipt=undefined;g.purchase(q.item as Parameters<GameRuntime['purchase']>[0]);const item=g.save.inventory.playerWeaponArsenal.at(-1)!;pendingShopReceipt={kind:'weapon',itemId:item.id,name:item.name,col:q.price};break;}
     case 'stat': g.allocateStat(value as 'STR' | 'VIT' | 'AGI' | 'DEX'); break;
     case 'sell-map': notice(`地図の売却額 ${g.progression.sellMap()} Col`); break;
     case 'rumor': notice(provider.generateRumor(g.textContext(), { ...g.state, recentTextRingBuffer: g.save.profile.recentTextRingBuffer }, g.random)); break;
@@ -346,7 +348,7 @@ async function handle(action: string, value: string) {
     case 'socket': case 'limit': case 'salvage': { const inv = g.save.inventory, soul = inv.playerSoulInventory.find(s => s.id === value)!; if (action === 'socket') g.socketSoul(labWeapon().id,soul.id); if (action === 'limit') { if (soul.grade === 'BOSS_UNIQUE_SOUL') Forge.limitBreak(soul, inv.playerWallet); else { const weapons = g.ownedPlayerWeapons(); const donor = inv.playerSoulInventory.find(d => d !== soul && d.monsterId === soul.monsterId && d.rank === soul.rank && !weapons.some(w => w.sockets.includes(d.id))); if (!donor) throw new Error('同種・同ランクの未装着魂が不足しています'); Forge.fuse(soul, donor, inv.playerSoulInventory, inv.playerWallet, weapons); } } if (action === 'salvage') Forge.salvage(soul, inv.playerSoulInventory, inv.playerWallet, g.ownedPlayerWeapons()); break; }
   }
   if (!g.combat && g.atTown) g.refreshEquipment();
-  await g.persist(g.state.bossRoomState === 2 && action === 'act' ? 'ON_FLOOR_BOSS_VICTORY' : undefined);if(pendingForgeFeedback)forgeFeedback=pendingForgeFeedback;
+  await g.persist(g.state.bossRoomState === 2 && action === 'act' ? 'ON_FLOOR_BOSS_VICTORY' : undefined);if(pendingForgeFeedback)forgeFeedback=pendingForgeFeedback;if(pendingShopReceipt)shopReceipt=pendingShopReceipt;
 }
 document.addEventListener('click',event=>{
  const target=(event.target as Element).closest<HTMLButtonElement>('[data-map-preview],[data-map-select]');if(!target||target.disabled||busy||!game||game.combat||screen!=='map')return;const index=Number(target.dataset.mapPreview??target.dataset.mapSelect);if(!Number.isInteger(index)||index<0||index>=SPOTS.length)return;mapSelection=index;render();const node=mapDestination(game,index);document.querySelector('#status-message')!.textContent=`${node.kind}。${node.name}。${node.status}。${node.hint}`;if(target.dataset.mapSelect!==undefined){const details=stage.querySelector<HTMLElement>('#map-details');details?.setAttribute('tabindex','-1');details?.focus({preventScroll:true});details?.scrollIntoView({block:'start'});}
@@ -417,7 +419,16 @@ document.addEventListener('click', async event => {
   const returnToken=game&&screen!=='world'?returnReports.begin(game,action):undefined;
   const resultToken=game&&screen!=='world'?battleResults.begin(game):undefined;
   try { await handle(action,value);if(game&&screen!=='world'){battleResults.finish(game,resultToken);returnReports.finish(game,returnToken);if(returnToken?.before&&game.atTown&&!game.combat){screen='town';townTab='hub';}}const batch=journal?.finish();if(consoleZone.dataset.feedback){consoleZone.dataset.feedback='playing';consoleZone.querySelector('[data-command-phase]')!.textContent='実行中';}await liveBattle.play(batch); } catch (error) { journal?.cancel();notice(error instanceof Error ? error.message : String(error)); }
-  finally { busy = false; render();if(action==='item-lore'&&screen==='town'&&townTab==='forge'){const lore=stage.querySelector<HTMLElement>('.forge-lore');lore?.focus({preventScroll:true});lore?.scrollIntoView({block:'start'});} }
+  finally { busy = false; render();if(['buy','buy-shield','sell-weapon'].includes(action)&&shopReceipt&&screen==='town'&&townTab==='shop'){stage.querySelector<HTMLElement>('.shop-receipt')?.focus({preventScroll:true});stage.scrollTop=0;}if(action==='item-lore'&&screen==='town'&&townTab==='forge'){const lore=stage.querySelector<HTMLElement>('.forge-lore');lore?.focus({preventScroll:true});lore?.scrollIntoView({block:'start'});} }
+});
+document.addEventListener('click',event=>{
+ const target=(event.target as Element).closest<HTMLButtonElement>('[data-shop-section],[data-shop-select],[data-shop-equipment],[data-shop-confirm],[data-shop-cancel]');if(!target||target.disabled||busy||!game?.atTown||game.combat||screen!=='town'||townTab!=='shop')return;
+ if(target.dataset.shopSection){const next=target.dataset.shopSection as ShopSection;if(!['weapons','shields','supplies','sell'].includes(next))return;shopSection=next;shopItemId=undefined;shopConfirmId=undefined;shopReceipt=undefined;render();stage.querySelector<HTMLElement>(`[data-shop-section="${next}"]`)?.focus({preventScroll:true});stage.scrollTop=0;return;}
+ if(target.dataset.shopEquipment){if(!game.save.inventory.playerWeaponArsenal.some(w=>w.id===target.dataset.shopEquipment))return;equipmentPreviewId=target.dataset.shopEquipment;townTab='equipment';render();return;}
+ if(target.dataset.shopCancel!==undefined){shopConfirmId=undefined;render();document.getElementById('shop-trade')?.focus({preventScroll:true});return;}
+ const q=shopQuote(game,shopSection,shopItemId);
+ if(target.dataset.shopSelect){if(!q.items.some(w=>w.id===target.dataset.shopSelect))return;shopItemId=target.dataset.shopSelect;shopConfirmId=undefined;shopReceipt=undefined;render();const showcase=stage.querySelector<HTMLElement>('.shop-showcase');showcase?.focus({preventScroll:true});showcase?.scrollIntoView({block:'start'});return;}
+ if(shopSection==='sell'&&q.canTrade&&q.item?.id===target.dataset.shopConfirm){shopConfirmId=q.item.id;render();const confirmation=stage.querySelector<HTMLElement>('.shop-confirm');confirmation?.focus({preventScroll:true});confirmation?.scrollIntoView({block:'start'});}
 });
 document.addEventListener('click',event=>{
  const target=(event.target as Element).closest<HTMLButtonElement>('[data-forge-select],[data-forge-equipment]');if(!target||target.disabled||busy||!game?.atTown||game.combat||screen!=='town'||townTab!=='forge')return;const id=target.dataset.forgeSelect??target.dataset.forgeEquipment!;if(!game.ownedPlayerWeapons().some(w=>w.id===id))return;
@@ -426,7 +437,7 @@ document.addEventListener('click',event=>{
 document.addEventListener('click',event=>{
  const target=(event.target as Element).closest<HTMLButtonElement>('[data-return-go],[data-return-weapon]');if(!target||target.disabled||busy||!game?.atTown||game.combat||!returnReports.pending(game))return;
  const destination=target.dataset.returnGo??'equipment',preview=target.dataset.returnWeapon??target.dataset.returnPreview;if(preview&&!game.ownedPlayerWeapons().some(w=>w.id===preview))return;
- returnReports.dismiss(game);screen='town';townTab=destination;if(destination==='equipment')equipmentPreviewId=preview;render();if(destination==='hub'){stage.focus({preventScroll:true});stage.scrollTop=0;return;}
+ returnReports.dismiss(game);screen='town';townTab=destination;if(destination==='shop')shopSection='supplies';if(destination==='equipment')equipmentPreviewId=preview;render();if(destination==='hub'){stage.focus({preventScroll:true});stage.scrollTop=0;return;}
  const selector=target.dataset.returnQuest?`[data-floor-quest="${CSS.escape(target.dataset.returnQuest)}"]`:destination==='shop'?'#town-consumables':destination==='broker'?'#town-recovery':destination==='hub'?'#town-depart':'h1,h2',focus=stage.querySelector<HTMLElement>(selector);if(focus){focus.tabIndex=-1;focus.focus({preventScroll:true});focus.scrollIntoView({block:'start'});}
 });
 document.addEventListener('click',event=>{const target=(event.target as Element).closest<HTMLButtonElement>('[data-result-continue]');if(!target||target.disabled||busy||!game||!battleResults.pending(game))return;screen=target.dataset.resultContinue!;if(screen==='town')townTab='hub';battleResults.dismiss(game);render();});

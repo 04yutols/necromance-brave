@@ -10,11 +10,12 @@ const escapeAttribute = (value: string) => value.replace(/[&<>"']/g, c => ({ '&'
 let nextId = 0;
 
 export class ProceduralWeaponAndPaperDollRenderer {
-  public static weapon(type: WeaponCategory, floor: number, size = 100, identity: VisualIdentity = {}): string {
-    validate(type, floor, 'EMPTY', floor);
+  public static weapon(type: WeaponCategory | 'SHIELD', floor: number, size = 100, identity: VisualIdentity = {}): string {
+    if (type !== 'SHIELD' && !mainTypes.includes(type)) throw new RangeError('Invalid weapon type');
+    Visuals.assertEquipment(type, floor);
     if (!Number.isFinite(size) || size <= 0 || size > 1024) throw new RangeError('Invalid weapon size');
     const r = Visuals.weapon(type, floor, identity.seed, identity.mainItemId, identity.mainRarity), id = `iron${++nextId}`;
-    return `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="${size}" height="${size * 7 / 3}" viewBox="0 0 120 280" class="weapon-art">${ironDefs(id, r.aura, r.cloth)}${ironWeapon(r, id)}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="${size}" height="${size * (type === 'SHIELD' ? 1.4 : 7 / 3)}" viewBox="0 0 120 ${type === 'SHIELD' ? 168 : 280}" class="weapon-art">${ironDefs(id, r.aura, r.cloth)}${ironWeapon(r, id)}</svg>`;
   }
 
   public static paperDollSvg(type: WeaponCategory, floor: number, role = 'PLAYER', sub: SubEquipment = 'EMPTY', subFloor = floor, identity: VisualIdentity = {}): string {

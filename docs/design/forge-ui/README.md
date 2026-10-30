@@ -46,4 +46,4 @@ npm test -w @necromance/ui-client -- tests/forge.spec.ts tests/game.spec.ts test
 - `refining.png`：鉱石の精錬。
 - `offhand.png`：選択した副武器の強化。
 
-次は武具店を整え、続いてソウルラボの装着・合成・取り外しの見え方を統一する。
+続く[武具店の改修](../shop-ui/README.md)で、購入前の能力比較と実物の装備比較への導線を整えた。次はソウルラボの装着・合成・取り外しの見え方を統一する。
