@@ -40,3 +40,7 @@
 .gear-showcase:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
 
 #zone-console:is([data-layout="preparation"],[data-layout="map"]) .ui-button:first-child .ui-icon{transform:rotate(180deg)}
+
+#app-viewport[data-mode="other"] #zone-console #gear-back{font-size:11px;gap:4px}#zone-console #gear-back .ui-icon{width:14px;height:17px}
+
+.gear-metrics[data-current="true"] dd{grid-template-columns:1fr}

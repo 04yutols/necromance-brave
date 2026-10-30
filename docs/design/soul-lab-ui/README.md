@@ -53,4 +53,4 @@ npm test -w @necromance/ui-client -- tests/soul-lab.spec.ts tests/shop.spec.ts t
 - `offhand.png`：副武器への憑依。
 - `shortage.png` / `rank-cap.png` / `empty.png`：費用不足・ランク上限・未所持。
 
-武具の支度から探索・戦闘・帰還へ戻る一連の導線が、共通UIでつながった。今後は所持品が増えた際の絞り込みや並べ替え、画面をまたぐ対象の引き継ぎ、実機でのタッチ操作を整える余地がある。
+武具の支度から探索・戦闘・帰還へ戻る一連の導線が、共通UIでつながった。続く[支度画面の引き継ぎ](../preparation-journey/README.md)で、同じ武器の選択と戻り先をつないだ。所持品が増えた際の絞り込みや並べ替え、実機でのタッチ操作には改善の余地がある。
