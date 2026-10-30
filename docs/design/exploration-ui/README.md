@@ -32,7 +32,7 @@ npm run build -w @necromance/ui-client
 npm test -w @necromance/ui-client -- tests/exploration.spec.ts tests/floor-map.spec.ts tests/town-hub.spec.ts tests/preparation.spec.ts tests/game.spec.ts tests/live-battle.spec.ts tests/battle-language.spec.ts tests/world.spec.ts tests/offline-update.spec.ts
 ```
 
-最終ビルドと関連103件のテストがすべて通過した。
+実装コミットは `eb69f47`。最終ビルドと関連103件のテストがすべて通過した。
 
 独立したブラウザーと保存データで確認する。新しい探索テストは、大小の画面、情報の非開示、資産・乱数の不変、実際の分岐への接続、料理の結果とGameRuntimeの一致、未開封の帰還、二重受領の防止、探索完了、再訪した区画、オフライン復帰を対象とする。
 
