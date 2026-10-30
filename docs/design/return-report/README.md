@@ -34,7 +34,7 @@ npm run build -w @necromance/ui-client
 npm test -w @necromance/ui-client -- tests/return-report.spec.ts tests/battle-result.spec.ts tests/exploration.spec.ts tests/floor-map.spec.ts tests/town-hub.spec.ts tests/preparation.spec.ts tests/game.spec.ts tests/live-battle.spec.ts tests/battle-language.spec.ts tests/world.spec.ts tests/offline-update.spec.ts
 ```
 
-ビルドと関連120件の回帰テストが通過した。作戦変更の最終調整後に関連23件、鑑定品の配置調整後に帰還報告8件を再確認した。
+実装コミットは `b544cab`。ビルドと関連120件の回帰テストが通過した。作戦変更の最終調整後に関連23件、鑑定品の配置調整後に帰還報告8件を再確認した。
 
 独立したブラウザーと保存データで、実際の資産移動・鑑定品・仲間の整備と既存処理の一致、出発からの開拓記録、作戦変更、報告先へのフォーカス、装備比較の非破壊性、オフライン復帰、二重処理の防止、緊急送還と保護された武具の区別、第100層の上限、破損した記録と表示用保存が使えない環境を確認する。
 
