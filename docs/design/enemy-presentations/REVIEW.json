@@ -1,0 +1,359 @@
+{
+  "version": "enemy-presentation-1",
+  "records": [
+    {
+      "recipe": {
+        "version": "enemy-presentation-1",
+        "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+        "seed": 76544,
+        "enemyId": "review/KOBOLD",
+        "skeleton": "SKEL_KOBOLD",
+        "rank": "NORMAL",
+        "asset": "KOBOLD",
+        "tone": 0,
+        "duration": 900,
+        "impactAt": 405,
+        "stop": 38
+      },
+      "hashes": [
+        {
+          "action": "IDLE",
+          "time": 0,
+          "sha256": "3be2c790e0c8a54e58e79bbfc5c5510d9f5037c5aec776e8a821caa49dabaff7"
+        },
+        {
+          "action": "ATTACK",
+          "time": 263,
+          "sha256": "182f864dfe35ab679afe2d4cef2b3a72b456c6eee62a695616a7f92c9406c572"
+        },
+        {
+          "action": "ATTACK",
+          "time": 405,
+          "sha256": "1e86d42d95d7f1751f28ea8b2168f7e077440b5ff29a8b72c667b762a182380f"
+        },
+        {
+          "action": "ATTACK",
+          "time": 720,
+          "sha256": "7e58a389427cbc753d47ed135978118408db796ee86d228afb62a3fe54d080c6"
+        },
+        {
+          "action": "HURT",
+          "time": 70,
+          "sha256": "1ac8ddcd98969316b32f742cbcb41ee7df7779c9e01289d529fb08c1c0d725ea"
+        },
+        {
+          "action": "DEFEAT",
+          "time": 250,
+          "sha256": "b81ed56bbcd9817917135343f42d3b6a0bf00b702ebad4f65bc612c1c6d6de80"
+        }
+      ],
+      "brief": {
+        "version": "enemy-presentation-1",
+        "partsVersion": "enemy-parts-1",
+        "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+        "skeleton": "SKEL_KOBOLD",
+        "facing": "LEFT",
+        "shape": "One readable muzzle, two ears, cloth armor, cleaver and two planted feet",
+        "lighting": "Indexed color ramps, dark stepped outlines, upper-left light and sparse authored highlight clusters. Keep eyes and teeth distinct from material tints.",
+        "motion": "Load shoulders, draw the cleaver back, cut left, then let the head and tail follow",
+        "variant": "Large variants add separate crest, armor, horns or spine parts. Never replace another species or describe a simple image enlargement as a new enemy.",
+        "contract": "256 by 224 native pixels; ground anchor 208. Contact is the visible cleaver edge, mandible or muzzle at impact. Keep source digests and seed/enemyId stable. Presentation never changes CTB, damage, drops or behavior trees."
+      }
+    },
+    {
+      "recipe": {
+        "version": "enemy-presentation-1",
+        "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+        "seed": 76544,
+        "enemyId": "review/INSECT",
+        "skeleton": "SKEL_INSECT",
+        "rank": "NORMAL",
+        "asset": "INSECT",
+        "tone": 2,
+        "duration": 1120,
+        "impactAt": 504,
+        "stop": 64
+      },
+      "hashes": [
+        {
+          "action": "IDLE",
+          "time": 0,
+          "sha256": "d8c4d2c76d7f336e0564fc36a4a33711ac3ddf3b367b2def5c2ea99445a2e7ad"
+        },
+        {
+          "action": "ATTACK",
+          "time": 328,
+          "sha256": "5901872bd62658ab0044125433420389fd4462ec39eca3760fa1dbf6e0f0544a"
+        },
+        {
+          "action": "ATTACK",
+          "time": 504,
+          "sha256": "c2e336442aee8bcb3e008ce429c9d567ba03097efb321848d843f74c413002ec"
+        },
+        {
+          "action": "ATTACK",
+          "time": 896,
+          "sha256": "f38e821935373591c0ecec899961110280a2c1004b841f579c55838de92dab12"
+        },
+        {
+          "action": "HURT",
+          "time": 70,
+          "sha256": "7b016cecae0e5f8bf41e6a8b38952cfd80395985019cfe9e55564dcda6d4f01f"
+        },
+        {
+          "action": "DEFEAT",
+          "time": 250,
+          "sha256": "5100286e183f9e83573f33c37c8bdbf28bee7fb2db0134b4496164ceb2457cca"
+        }
+      ],
+      "brief": {
+        "version": "enemy-presentation-1",
+        "partsVersion": "enemy-parts-1",
+        "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+        "skeleton": "SKEL_INSECT",
+        "facing": "LEFT",
+        "shape": "One broad segmented carapace, six articulated legs and two separate mandibles",
+        "lighting": "Indexed color ramps, dark stepped outlines, upper-left light and sparse authored highlight clusters. Keep eyes and teeth distinct from material tints.",
+        "motion": "Compress shell and legs, open the mandibles, push low and close the bite",
+        "variant": "Large variants add separate crest, armor, horns or spine parts. Never replace another species or describe a simple image enlargement as a new enemy.",
+        "contract": "256 by 224 native pixels; ground anchor 208. Contact is the visible cleaver edge, mandible or muzzle at impact. Keep source digests and seed/enemyId stable. Presentation never changes CTB, damage, drops or behavior trees."
+      }
+    },
+    {
+      "recipe": {
+        "version": "enemy-presentation-1",
+        "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+        "seed": 76544,
+        "enemyId": "review/WYVERN",
+        "skeleton": "SKEL_WYVERN",
+        "rank": "NORMAL",
+        "asset": "WYVERN",
+        "tone": 2,
+        "duration": 1320,
+        "impactAt": 594,
+        "stop": 76
+      },
+      "hashes": [
+        {
+          "action": "IDLE",
+          "time": 0,
+          "sha256": "9dbd2fd6f924a85918562eeb5b45b773c8ee27e2f74ffb1d56eec769c26d5201"
+        },
+        {
+          "action": "ATTACK",
+          "time": 386,
+          "sha256": "dc4bbed4706c9bf67bd2e8fbd7c347d70571d79eb89307a0d1a073f6441d46ad"
+        },
+        {
+          "action": "ATTACK",
+          "time": 594,
+          "sha256": "692abde1f1a67ed3e216aa4dc8d37bf5749b9bc8daf84573aa72650cd3974155"
+        },
+        {
+          "action": "ATTACK",
+          "time": 1056,
+          "sha256": "9cacf1aa6cf78c0ecdbf5099da55bc4168a1963a7eaec0395083c2472fe242e4"
+        },
+        {
+          "action": "HURT",
+          "time": 70,
+          "sha256": "5876fad742be5bb9a0768ed9440bcefe23b12eb2d8d8c5faa40345fb1ed36606"
+        },
+        {
+          "action": "DEFEAT",
+          "time": 250,
+          "sha256": "4c66929a466b81680780460439705143577bcf3778181e8afc055ab0d06865ab"
+        }
+      ],
+      "brief": {
+        "version": "enemy-presentation-1",
+        "partsVersion": "enemy-parts-1",
+        "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+        "skeleton": "SKEL_WYVERN",
+        "facing": "LEFT",
+        "shape": "One long neck and muzzle, two membrane wings, two clawed feet and a hooked tail",
+        "lighting": "Indexed color ramps, dark stepped outlines, upper-left light and sparse authored highlight clusters. Keep eyes and teeth distinct from material tints.",
+        "motion": "Lift the wings and neck, drive the muzzle forward and down, then fold the wings with a delayed head recovery",
+        "variant": "Large variants add separate crest, armor, horns or spine parts. Never replace another species or describe a simple image enlargement as a new enemy.",
+        "contract": "256 by 224 native pixels; ground anchor 208. Contact is the visible cleaver edge, mandible or muzzle at impact. Keep source digests and seed/enemyId stable. Presentation never changes CTB, damage, drops or behavior trees."
+      }
+    },
+    {
+      "recipe": {
+        "version": "enemy-presentation-1",
+        "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+        "seed": 76544,
+        "enemyId": "review/KOBOLD_LARGE",
+        "skeleton": "SKEL_KOBOLD",
+        "rank": "ELITE",
+        "asset": "KOBOLD_LARGE",
+        "tone": 1,
+        "duration": 900,
+        "impactAt": 405,
+        "stop": 38
+      },
+      "hashes": [
+        {
+          "action": "IDLE",
+          "time": 0,
+          "sha256": "c2759920055ae844b74b133718f3f4e4d309cf1cc539f7c8edca5490552f2359"
+        },
+        {
+          "action": "ATTACK",
+          "time": 263,
+          "sha256": "9decf9ea5c63d6617e9e8472918cf334bbbc76723b22105ea1993cc148f9f307"
+        },
+        {
+          "action": "ATTACK",
+          "time": 405,
+          "sha256": "2e0b112beda20dccc11fe409b3097c16d7b3a749ce5e57c34d319ba2ac7262f4"
+        },
+        {
+          "action": "ATTACK",
+          "time": 720,
+          "sha256": "7bf4c36b9452fa6aea42921d2983c59eea40b61ce553950ffcddd8647622c55e"
+        },
+        {
+          "action": "HURT",
+          "time": 70,
+          "sha256": "c76831067aded3eb469a0ebb4230bfa97bc39b10f51e324649369680650e680c"
+        },
+        {
+          "action": "DEFEAT",
+          "time": 250,
+          "sha256": "6ef96a5613671c266df2d447a3b8f1ff9f9ac26f4f386b36174743b83fd5f5aa"
+        }
+      ],
+      "brief": {
+        "version": "enemy-presentation-1",
+        "partsVersion": "enemy-parts-1",
+        "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+        "skeleton": "SKEL_KOBOLD",
+        "facing": "LEFT",
+        "shape": "One readable muzzle, two ears, cloth armor, cleaver and two planted feet",
+        "lighting": "Indexed color ramps, dark stepped outlines, upper-left light and sparse authored highlight clusters. Keep eyes and teeth distinct from material tints.",
+        "motion": "Load shoulders, draw the cleaver back, cut left, then let the head and tail follow",
+        "variant": "Large variants add separate crest, armor, horns or spine parts. Never replace another species or describe a simple image enlargement as a new enemy.",
+        "contract": "256 by 224 native pixels; ground anchor 208. Contact is the visible cleaver edge, mandible or muzzle at impact. Keep source digests and seed/enemyId stable. Presentation never changes CTB, damage, drops or behavior trees."
+      }
+    },
+    {
+      "recipe": {
+        "version": "enemy-presentation-1",
+        "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+        "seed": 76544,
+        "enemyId": "review/INSECT_LARGE",
+        "skeleton": "SKEL_INSECT",
+        "rank": "ELITE",
+        "asset": "INSECT_LARGE",
+        "tone": 1,
+        "duration": 1120,
+        "impactAt": 504,
+        "stop": 64
+      },
+      "hashes": [
+        {
+          "action": "IDLE",
+          "time": 0,
+          "sha256": "63d8acbd8441702f975eb866993869e075590e5405f14a17aa6b580e334518c2"
+        },
+        {
+          "action": "ATTACK",
+          "time": 328,
+          "sha256": "c317555caf5e69dd5cc6e30555eef3bc4e9c5769f7c2f61b7a26f2c204e3332b"
+        },
+        {
+          "action": "ATTACK",
+          "time": 504,
+          "sha256": "8fb40ad6ba59bda35a06fd2afd90d8b5bd2b6543dfc712d7957f8ebba80108bd"
+        },
+        {
+          "action": "ATTACK",
+          "time": 896,
+          "sha256": "a9409c488ee4baf2897b25abd2560fde13a9427ebd676a2c0cb094ab2c7e0e7c"
+        },
+        {
+          "action": "HURT",
+          "time": 70,
+          "sha256": "a0deeb6f28cd99cde56bd7e6b640141a4322a8bbf73862d3c5065261db985886"
+        },
+        {
+          "action": "DEFEAT",
+          "time": 250,
+          "sha256": "1020abce3789834ac80f6718a228e311f6aee2ecc923f67030b0bb4b902dfe21"
+        }
+      ],
+      "brief": {
+        "version": "enemy-presentation-1",
+        "partsVersion": "enemy-parts-1",
+        "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+        "skeleton": "SKEL_INSECT",
+        "facing": "LEFT",
+        "shape": "One broad segmented carapace, six articulated legs and two separate mandibles",
+        "lighting": "Indexed color ramps, dark stepped outlines, upper-left light and sparse authored highlight clusters. Keep eyes and teeth distinct from material tints.",
+        "motion": "Compress shell and legs, open the mandibles, push low and close the bite",
+        "variant": "Large variants add separate crest, armor, horns or spine parts. Never replace another species or describe a simple image enlargement as a new enemy.",
+        "contract": "256 by 224 native pixels; ground anchor 208. Contact is the visible cleaver edge, mandible or muzzle at impact. Keep source digests and seed/enemyId stable. Presentation never changes CTB, damage, drops or behavior trees."
+      }
+    },
+    {
+      "recipe": {
+        "version": "enemy-presentation-1",
+        "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+        "seed": 76544,
+        "enemyId": "review/WYVERN_LARGE",
+        "skeleton": "SKEL_WYVERN",
+        "rank": "ELITE",
+        "asset": "WYVERN_LARGE",
+        "tone": 0,
+        "duration": 1320,
+        "impactAt": 594,
+        "stop": 76
+      },
+      "hashes": [
+        {
+          "action": "IDLE",
+          "time": 0,
+          "sha256": "4f4bfe71e656db76b8917017bbd97c1b92a35d2b472714796a8157b252ed301f"
+        },
+        {
+          "action": "ATTACK",
+          "time": 386,
+          "sha256": "5c29e428b821520e96305fb82c8cdcfd6af65854ca524df95dc38f22edf509cb"
+        },
+        {
+          "action": "ATTACK",
+          "time": 594,
+          "sha256": "9bb592102666a85d4a2e2f0a28dc2e9da4b015ec4e1ca641072ca6bd88addb30"
+        },
+        {
+          "action": "ATTACK",
+          "time": 1056,
+          "sha256": "ba77b7086c8c8a194d551eda915f1a6d6d7f1b0d1ab53ca8ec7d0c210f9b3b85"
+        },
+        {
+          "action": "HURT",
+          "time": 70,
+          "sha256": "817186db03053414daf57fce2191270118731582864068ad318ef30f61e6ece9"
+        },
+        {
+          "action": "DEFEAT",
+          "time": 250,
+          "sha256": "adafd5fa15303d801f84b0468999ce8d4d24d0d10ad2cfc6d84d51a5cadf77fc"
+        }
+      ],
+      "brief": {
+        "version": "enemy-presentation-1",
+        "partsVersion": "enemy-parts-1",
+        "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+        "skeleton": "SKEL_WYVERN",
+        "facing": "LEFT",
+        "shape": "One long neck and muzzle, two membrane wings, two clawed feet and a hooked tail",
+        "lighting": "Indexed color ramps, dark stepped outlines, upper-left light and sparse authored highlight clusters. Keep eyes and teeth distinct from material tints.",
+        "motion": "Lift the wings and neck, drive the muzzle forward and down, then fold the wings with a delayed head recovery",
+        "variant": "Large variants add separate crest, armor, horns or spine parts. Never replace another species or describe a simple image enlargement as a new enemy.",
+        "contract": "256 by 224 native pixels; ground anchor 208. Contact is the visible cleaver edge, mandible or muzzle at impact. Keep source digests and seed/enemyId stable. Presentation never changes CTB, damage, drops or behavior trees."
+      }
+    }
+  ]
+}
