@@ -69,5 +69,7 @@ export * from './visual/SwordHorizontalMotion.js';
 export * from './visual/CardinalSkillDirector.js';
 
 export * from './visual/CardinalCombatPresentation.js';
+export * from './visual/CardinalCharacterPresentation.js';
+export {CHARACTER_WEAPONS} from './visual/CharacterEquipmentParts.js';
 export * from './visual/CardinalCombatRigFactory.js';
 export * from './visual/SwordSkillAccent.js';

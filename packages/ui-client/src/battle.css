@@ -20,6 +20,7 @@
 .turns-label{min-height:30px;font-size:10px;letter-spacing:.08em;color:#d1d6d0;background:none;border:0;padding:0 3px;box-shadow:none}
 .battle-turns ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
 .battle-turns li{display:flex;align-items:center;justify-content:center;gap:5px;min-height:34px;background:#111b24b8;border-left:2px solid #a9b8b342;color:#b6c0bc}
+.battle-turns li:nth-child(n+4){display:none}
 .battle-turns li>span{font-size:9px}.battle-turns li>b{font-size:10px;white-space:nowrap}.battle-turns li.current{color:var(--paper);border-color:var(--red);background:#b33c2e66}.battle-turns li.enemy-turn>b{color:#ffae95}.turns-more{display:none}
 .battle-enemy{position:absolute;z-index:10;top:66px;left:90px;right:18px;padding:0 4px 10px 11px;border-left:3px solid var(--red);background:linear-gradient(90deg,#10181d99,#10181d33);text-shadow:0 1px 3px #05101a}
 .enemy-info{position:absolute;right:-7px;top:-14px;width:44px;min-height:44px;padding:12px;background:none;border:0;box-shadow:none;color:#cad2cc}.enemy-info svg{width:17px;height:20px}
@@ -111,7 +112,8 @@
  .battle-screen[data-targets="true"] .battle-party{bottom:298px}
  .battle-screen[data-targets="true"] .situation-copy{align-items:flex-start;flex-direction:column;gap:3px}
 }
-@media(max-height:620px){.battle-turns li:nth-child(n+3){display:none}}
+@media(max-height:800px){.battle-turns li:nth-child(n+3){display:none}}
+@media(max-height:620px){.battle-turns li{min-height:20px}}
 
 @media(max-height:620px){
  .battle-screen[data-intent="charge"] .battle-enemy{padding-bottom:5px}

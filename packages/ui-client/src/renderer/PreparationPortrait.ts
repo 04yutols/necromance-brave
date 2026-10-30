@@ -8,7 +8,7 @@ import {uiEscape as esc} from '../UIPrimitives.js';
 interface PortraitInput {actor:CombatActor;floor:number;sub:VisualEquipment;subFloor:number;identity:VisualIdentity}
 export function preparationPortrait(input:PortraitInput){
  const {actor,floor,sub,subFloor,identity}=input,asset=battleActorAsset({role:actor.role,weapon:actor.weaponType,subEquipment:sub});
- return `<figure class="preparation-portrait" data-portrait-kind="${asset?'loading':'fallback'}">${Art.paperDoll(actor.weaponType,floor,actor.role,sub,subFloor,identity)}${asset?`<canvas data-cardinal-character data-portrait-input="${esc(JSON.stringify({seed:identity.seed,subjectId:actor.id,itemId:identity.mainItemId,...asset}))}" width="128" height="144" aria-hidden="true"></canvas>`:''}</figure>`;
+ return `<figure class="preparation-portrait" data-portrait-kind="${asset?'loading':'fallback'}">${Art.paperDoll(actor.weaponType,floor,actor.role,sub,subFloor,identity)}${asset?`<canvas data-cardinal-character data-portrait-input="${esc(JSON.stringify({seed:identity.seed,subjectId:actor.id,itemId:identity.mainItemId,subItemId:identity.subItemId,floor,subFloor,rarity:identity.mainRarity,subRarity:identity.subRarity,...asset}))}" width="128" height="144" aria-hidden="true"></canvas>`:''}</figure>`;
 }
 const portraits=new Map<string,Promise<ImageData>>();
 async function portraitPixels(key:string){

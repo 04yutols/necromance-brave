@@ -12,7 +12,7 @@ export interface StudioBody extends PixelLayer {
   overlays:[number,number,number,number][]; weaponBehind:boolean; clothPixels:number[];
 }
 export interface StudioActor {
-  role:'PLAYER'|'DPS'|'TANK'; palette:number[][]; clothIndices:number[]; weapons:PixelWeapon[];
+  role:'PLAYER'|'DPS'|'TANK'|'HEAL'; palette:number[][]; clothIndices:number[]; weapons:PixelWeapon[];
   rigs:Partial<Record<'ONE_HAND'|'TWO_HAND',Record<StudioPose,StudioBody>>>;
 }
 export interface StudioEnemy {
@@ -76,7 +76,7 @@ export class CardinalPixelStudio {
     if(!Object.keys(catalog.actors).length||!Object.keys(catalog.enemies).length)throw new Error('Empty studio catalog');
     for(const a of Object.values(catalog.actors)){
       palette(a.palette);material(a.clothIndices,a.palette);
-      if(!['PLAYER','DPS','TANK'].includes(a.role)||!a.weapons.length||a.weapons.some(w=>!PIXEL_WEAPONS.includes(w)))throw new Error('Invalid studio actor');
+      if(!['PLAYER','DPS','TANK','HEAL'].includes(a.role)||!a.weapons.length||a.weapons.some(w=>!PIXEL_WEAPONS.includes(w)))throw new Error('Invalid studio actor');
       for(const weapon of a.weapons){
         const two=weapon!=='SWORD_1H',rig=a.rigs[two?'TWO_HAND':'ONE_HAND'];if(!rig)throw new Error('Missing compatible grip rig');
         for(const pose of STUDIO_POSES){

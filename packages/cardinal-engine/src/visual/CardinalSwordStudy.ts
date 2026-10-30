@@ -22,6 +22,7 @@ export interface SwordRig {
  parts:Record<PartName,SwordPart>;
  secondary?:Record<'CROWN'|'BACK',{part:SwordPart;headPivot:SwordPoint}>;
  binding?:{actor:string;weapon:PixelWeapon};offhand?:SwordPoint;
+ secondaryWeapon?:{part:SwordRig['weapon'];angle:number};
  weapon:{width:number;height:number;pixels:number[];pivot:SwordPoint;tip:SwordPoint;palette:number[][]};
 }
 export interface SwordStudyRecipe {version:'sword-study-1.0.0';rigDigest:string;scene:StudioRecipe;layout?:'FIT_SCENE_1';accent?:{version:'sword-skill-accent-1';style:SwordSkillAccent;digest:string};motion?:{version:typeof SWORD_MOTION_VERSION|typeof SWORD_POLISH_VERSION|typeof SWORD_SWEEP_VERSION;style:Exclude<SwordMotion,'REFERENCE'>;digest:string}}
@@ -52,9 +53,9 @@ export class CardinalSwordStudy {
  private readonly colors=new Map<string,number[][]>();
  private backdrop?:Uint8ClampedArray;
 
- public constructor(catalog:StudioCatalog,rig:SwordRig,public readonly motion:SwordMotion='REFERENCE',public readonly edition:SwordEdition=motion==='SWEEP'?'HORIZONTAL':motion==='TRIPLE'?'POLISHED':'CLASSIC',public readonly fitScene=false,public readonly accent?:SwordSkillAccent){
+ public constructor(catalog:StudioCatalog,rig:SwordRig,public readonly motion:SwordMotion='REFERENCE',public readonly edition:SwordEdition=motion==='SWEEP'?'HORIZONTAL':motion==='TRIPLE'?'POLISHED':'CLASSIC',public readonly fitScene=false,public readonly accent?:SwordSkillAccent,baseline?:CardinalPixelStudio){
   if(accent!==undefined&&!SWORD_SKILL_ACCENTS.includes(accent)||accent!==undefined&&!['SWEEP','THRUST','OVERHEAD'].includes(motion)||typeof fitScene!=='boolean'||fitScene&&motion==='TRIPLE'||!ALL_SWORD_MOTIONS.includes(motion)||!['CLASSIC','POLISHED','HORIZONTAL'].includes(edition)||motion==='TRIPLE'&&edition!=='POLISHED'||motion==='SWEEP'&&edition!=='HORIZONTAL'||edition==='HORIZONTAL'&&motion!=='SWEEP')throw new RangeError('Unsupported sword motion');
-  this.catalog=structuredClone(catalog);this.baseline=new CardinalPixelStudio(catalog);this.rig=structuredClone(rig);
+  this.catalog=structuredClone(catalog);this.baseline=baseline??new CardinalPixelStudio(catalog);this.rig=structuredClone(rig);
   if(rig.version!=='sword-rig-assets-1'||rig.width!==256||rig.height!==224||rig.ground!==208)throw new Error('Unsupported sword rig');
   const palette=(p:number[][])=>{if(!Array.isArray(p)||p.length<2||p.length>256||p[0].some(v=>v!==0)||p.some(c=>c.length!==4||c.some(v=>!Number.isInteger(v)||v<0||v>255)||(c[3]!==0&&c[3]!==255)))throw new Error('Invalid sword palette');};
   palette(rig.palette);palette(rig.headPalette);palette(rig.weapon.palette);
@@ -65,6 +66,7 @@ export class CardinalSwordStudy {
   if(rig.secondary)for(const name of ['CROWN','BACK'] as const){const h=rig.secondary[name],p=h?.part;if(!p||p.palette!=='HEAD'||!Number.isInteger(p.width)||!Number.isInteger(p.height)||p.width<1||p.width>80||p.height<1||p.height>80||p.pixels.length!==p.width*p.height||p.pixels.some(i=>!Number.isInteger(i)||i<0||i>=rig.headPalette.length)||p.pivot.length!==2||p.pivot.some((v,i)=>!Number.isFinite(v)||v<0||v>=(i?p.height:p.width))||h.headPivot.length!==2||h.headPivot.some(v=>!Number.isFinite(v)))throw new Error('Invalid secondary hair part');}
   const w=rig.weapon;if(w.pixels.length!==w.width*w.height||w.pixels.some(i=>!Number.isInteger(i)||i<0||i>=w.palette.length)||w.tip[1]>=w.pivot[1]||w.pivot.some(v=>!Number.isFinite(v)))throw new Error('Invalid sword blade');
   if(rig.offhand&&(rig.offhand.length!==2||rig.offhand.some((v,i)=>!Number.isInteger(v)||v<0||v>=(i?w.height:w.width))||!w.palette[w.pixels[rig.offhand[1]*w.width+rig.offhand[0]]][3]))throw new Error('Offhand grip must lie on the weapon shaft');
+  if(rig.secondaryWeapon){const s=rig.secondaryWeapon;palette(s.part.palette);if(!Number.isFinite(s.angle)||s.part.width<1||s.part.height<1||s.part.pixels.length!==s.part.width*s.part.height||s.part.pixels.some(i=>!Number.isInteger(i)||i<0||i>=s.part.palette.length)||s.part.pivot.some((v,i)=>!Number.isInteger(v)||v<0||v>=(i?s.part.height:s.part.width))||!s.part.palette[s.part.pixels[s.part.pivot[1]*s.part.width+s.part.pivot[0]]][3])throw new Error('Invalid secondary equipment');}
   this.digest=sha256(canonicalJson(this.rig));
  }
  public recipe(input:Parameters<CardinalPixelStudio['recipe']>[0]):SwordStudyRecipe{
@@ -91,6 +93,7 @@ export class CardinalSwordStudy {
   if(delta){const shift=delta*track(g.effectiveTime,[[0,0],[200,0],[320,1],[368,1],[500,1],[620,0],[760,0]]);for(const key of ['hips','head','shoulder','elbow','hand','frontFoot','tip','inner'] as const)g[key]=point(g[key][0]+shift,g[key][1]);}return this.offhandGeometry(g);
  }
  private offhandGeometry(g:SwordGeometry):SwordGeometry{
+  if(this.rig.secondaryWeapon){g.offShoulder=plus(g.hips,rotate([-17,-20],g.lean));g.offHand=plus(g.hips,rotate([-22,10],g.lean*.4));g.offElbow=solveArm(g.offShoulder,g.offHand).elbow;return g;}
   if(!this.rig.offhand)return g;const w=this.rig.weapon,[c,s]=rotation(g.bladeAngle),b=g.bladeBasis??[c/Q,s/Q,-s/Q*(g.bladeScale??1),c/Q*(g.bladeScale??1)],x=this.rig.offhand[0]-w.pivot[0],y=this.rig.offhand[1]-w.pivot[1];
   g.offShoulder=plus(g.hips,rotate([8,-16],g.lean));g.offHand=plus(g.hand,[b[0]*x+b[2]*y,b[1]*x+b[3]*y]);const dx=g.offHand[0]-g.offShoulder[0],dy=g.offHand[1]-g.offShoulder[1],distance=Math.hypot(dx,dy);if(distance>34.8)g.offShoulder=plus(g.offShoulder,[dx/distance*(distance-34.8),dy/distance*(distance-34.8)]);const arm=solveArm(g.offShoulder,g.offHand);g.offElbow=arm.elbow;return g;
  }
@@ -153,6 +156,7 @@ export class CardinalSwordStudy {
   if(behind)weapon();
   this.leg(out,'FRONT_LEG',[hips[0]+9,hips[1]+4],g.frontFoot,variant);
   this.stamp(out,'TORSO',hips,g.lean,variant,g.torsoScaleX??1);this.stamp(out,'HIPS',[hips[0],hips[1]+4],g.waistLean??g.lean*.35,variant);
+  if(this.rig.secondaryWeapon&&g.offHand){const {part:w,angle}=this.rig.secondaryWeapon,[c,s]=rotation(angle+g.lean*.4);this.affine(out,{...w,palette:'MAIN',clothPixels:[]},w.palette,w.pivot,g.offHand,[c/Q,s/Q,-s/Q,c/Q]);}
   const direction: SwordPoint=[g.hand[0]-g.elbow[0],g.hand[1]-g.elbow[1]],length=Math.hypot(...direction),wrist:SwordPoint=[g.hand[0]-direction[0]/length*3,g.hand[1]-direction[1]/length*3];
   const arms=()=>{this.segment(out,'UPPER_ARM',g.shoulder,g.elbow,[2,5],[16,5],variant);this.segment(out,'FOREARM',g.elbow,wrist,[2,5],[15,5],variant);};
   if(behind)arms();
