@@ -8,8 +8,10 @@ export function battleTarget(c:CombatSession){
 }
 export function skillCommand(c:CombatSession,id:string,row:'FRONT'|'BACK'){
  const p=c.party.find(a=>a.role==='PLAYER')!,cost=c.skillCost(p,id),ready=c.nextActor()?.id===p.id;
- const reason=!ready?'自分の行動待ち':p.sp<cost?'SP不足':!c.canUseSkill(p,id,row)?'この対象には使えない':'';
- return{cost,sp:p.sp,usable:!reason,reason,missing:Math.max(0,cost-p.sp)};
+ const state=!ready?'waiting':p.sp<cost?'insufficient':!c.canUseSkill(p,id,row)?'target':'ready';
+ const reason=({waiting:'自分の行動待ち',insufficient:'SP不足',target:'この対象には使えない',ready:''} as const)[state];
+ const badge=({waiting:'待機中',insufficient:'SP不足',target:'対象外',ready:'SP'} as const)[state];
+ return{cost,sp:p.sp,usable:!reason,reason,state,badge,missing:Math.max(0,cost-p.sp)};
 }
 export function skillAim(c:CombatSession,id:string,row:'FRONT'|'BACK'){
  const skill=Skills.find(id)!,target=battleTarget(c);

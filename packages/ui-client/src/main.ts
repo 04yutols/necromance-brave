@@ -1,5 +1,5 @@
 import {BattleQuickSkills} from './BattleQuickSkills.js';
-import {BATTLE_TITLES,skillEffects,skillTarget} from './BattleText.js';
+import {BATTLE_TITLES,LEGACY_SKILLS,skillEffects,skillTarget} from './BattleText.js';
 import {battleScreen,battleDock,battleSkillDetails,battleQuickEditor,battleInspector,type BattleTab} from './BattleScreen.js';
 import {LiveBattleScene,type BattleArtContext} from './renderer/LiveBattleScene.js';
 import {CombatPresentationJournal,type AllyAction as PresentationAction} from '@necromance/core-runtime';
@@ -90,7 +90,7 @@ function showToast(text: string) {
   toastTimer = setTimeout(() => toast.remove(), 3000);
 }
 function navigation() {
-  delete consoleZone.dataset.layout;delete consoleZone.dataset.turn;
+  delete consoleZone.dataset.layout;delete consoleZone.dataset.turn;delete consoleZone.dataset.feedback;
   if(game?.combat){
     const c=game.combat,p=c.party.find(a=>a.role==='PLAYER')!,playerReady=c.nextActor()?.role==='PLAYER';
     consoleZone.dataset.layout='combat';consoleZone.dataset.turn=c.canPlayerParry?'counter':playerReady?'ready':'waiting';consoleZone.setAttribute('aria-label','戦闘コマンド');consoleZone.innerHTML=battleDock(game,quickSkills.slots(game),targetRow);
@@ -131,7 +131,7 @@ function exploration() {
 }
 function combatScreen() {
  const g=game!,c=g.combat!,p=c.party.find(a=>a.role==='PLAYER')!;
- if(targetCombat!==c){targetCombat=c;targetRow=c.rules?.state.targets.find(t=>t.id===c.targetId)?.row??c.enemy.definition.row??'FRONT';battleTab='skills';battleSheetOpen=false;battlePanelOffsets.clear();}
+ if(targetCombat!==c){targetCombat=c;targetRow=c.rules?.state.targets.find(t=>t.id===c.targetId)?.row??c.enemy.definition.row??'FRONT';battleTab='skills';battleSheetOpen=false;battleReturnSelector='';battlePanelOffsets.clear();}
  const art=actorArtwork(p,g),enemy=c.mirrorMode?Art.paperDoll(c.enemy.weaponType,art.floor,'ENEMY',c.enemy.authority?.subEquipment??'EMPTY',art.subFloor,art.identity):Art.enemy(c.enemy.definition,g.save.profile.masterSeed);
  return battleScreen(g,{open:battleSheetOpen,targetRow,tier:skillTierFilter,tab:battleTab,playerArt:actorDoll(p),enemyArt:enemy});
 }
@@ -373,14 +373,20 @@ document.addEventListener('click',event=>{if(suppressQuickClick){event.preventDe
 document.addEventListener('click',event=>{const tab=(event.target as Element).closest<HTMLButtonElement>('button[data-battle-tab]');if(tab&&!busy)selectBattleTab(tab.dataset.battleTab as BattleTab);});
 document.addEventListener('keydown',event=>{if(event.key!=='Tab'||!battleSheetOpen)return;const controls=Array.from(stage.querySelectorAll<HTMLElement>('.battle-deck button:not(:disabled),.battle-deck select:not(:disabled),.battle-deck [tabindex="0"]')).filter(el=>el.offsetParent!==null&&el.tabIndex>=0);if(!controls.length)return;const first=controls[0],last=controls[controls.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}});
 document.addEventListener('keydown',event=>{const tab=(event.target as Element).closest<HTMLButtonElement>('button[data-battle-tab]');if(!tab||busy)return;const tabs:BattleTab[]=['skills','items','tactics','log'],index=tabs.indexOf(battleTab);let next:number|undefined;if(event.key==='ArrowRight')next=(index+1)%4;if(event.key==='ArrowLeft')next=(index+3)%4;if(event.key==='Home')next=0;if(event.key==='End')next=3;if(next!==undefined){event.preventDefault();selectBattleTab(tabs[next],true);}});
+function battleCommandFeedback(action:string,value:string,button:HTMLButtonElement){
+ const labels:Record<string,string>={...LEGACY_SKILLS,NORMAL:'通常攻撃',PARRY:'受け流し',GUARD:'防御',SOUL:'ソウル解放'};
+ const name=action==='skill'?SwordRules.find(value)?.nameJa:action==='act'?labels[value]??button.getAttribute('aria-label'):({switch:button.getAttribute('aria-label'),wait:'次の行動へ',potion:'回復薬',cleanse:'万能薬'} as Record<string,string|null>)[action];
+ if(!name)return;consoleZone.dataset.feedback='pending';consoleZone.querySelector('[data-command-name]')!.textContent=name;consoleZone.querySelector('[data-command-phase]')!.textContent='選択しました';
+ consoleZone.querySelectorAll<HTMLButtonElement>('button').forEach(control=>{const same=action==='skill'?control.dataset.quickCast===value:control.dataset.quickLegacy===value||control.dataset.action===action&&control.dataset.value===value;if(same){control.dataset.committed='true';control.closest<HTMLElement>('.quick-entry')?.setAttribute('data-committed','true');}});
+}
 document.addEventListener('click', async event => {
   const target = (event.target as Element).closest<HTMLButtonElement>('button[data-action],button[data-quick-cast],button[data-quick-legacy]'); if (!target || target.disabled || busy) return;
   beginAction();
   stage.setAttribute('aria-busy', 'true');
   const journal=battleJournal,combat=game?.combat,action=target.dataset.quickCast?'skill':target.dataset.quickLegacy?'act':target.dataset.action!,value=target.dataset.quickCast??target.dataset.quickLegacy??target.dataset.value??'';
   const planned:PresentationAction|undefined=action==='act'?{kind:value as PresentationAction['kind']}:action==='skill'?{kind:'SKILL',skillId:value}:undefined;
-  if(combat&&screen!=='world'){journal?.begin(combat,planned);if(['act','skill','potion','cleanse','switch','wait','abandon-trial'].includes(action))closeBattleSheet();}
-  try { await handle(action,value);const batch=journal?.finish();await liveBattle.play(batch); } catch (error) { journal?.cancel();notice(error instanceof Error ? error.message : String(error)); }
+  if(combat&&screen!=='world'){battleCommandFeedback(action,value,target);journal?.begin(combat,planned);if(['act','skill','potion','cleanse','switch','wait','abandon-trial'].includes(action))closeBattleSheet();}
+  try { await handle(action,value);const batch=journal?.finish();if(consoleZone.dataset.feedback){consoleZone.dataset.feedback='playing';consoleZone.querySelector('[data-command-phase]')!.textContent='実行中';}await liveBattle.play(batch); } catch (error) { journal?.cancel();notice(error instanceof Error ? error.message : String(error)); }
   finally { busy = false; render(); }
 });
 document.addEventListener('change',async event=>{const target=event.target as HTMLInputElement;if(target.id!=='local-save-file'||!target.files?.[0]||busy)return;beginAction();try{if(screen!=='recovery'&&game&&(!game.atTown||game.combat))throw new Error('街へ帰還してから読み込んでください');if(target.files[0].size>32*1024*1024)throw new Error('保存ファイルは32MB以内にしてください');await useLocalSave(await store.importLocalSave(await target.files[0].text()));notice('現在の端末保存を保管し、ファイルの進行を採用しました');}catch(error){notice(error instanceof Error?error.message:String(error));}finally{busy=false;render();}});
