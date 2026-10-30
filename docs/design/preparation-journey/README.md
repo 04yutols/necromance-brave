@@ -37,7 +37,7 @@ npm run build -w @necromance/ui-client
 npm test -w @necromance/ui-client -- tests/preparation-journey.spec.ts tests/soul-lab.spec.ts tests/shop.spec.ts tests/forge.spec.ts tests/game.spec.ts tests/preparation.spec.ts tests/return-report.spec.ts tests/battle-result.spec.ts tests/exploration.spec.ts tests/floor-map.spec.ts tests/town-hub.spec.ts tests/live-battle.spec.ts tests/battle-language.spec.ts tests/world.spec.ts tests/offline-update.spec.ts
 ```
 
-ビルドと関連159件のテストが通過した。
+実装コミット: `a833c7a`。ビルドと関連159件のテストが通過した。
 
 ユーザーのブラウザーや保存を使わず、隔離したChromeとCardinalで生成した武器・ソウルで検証する。追加8件では、3画面の引き継ぎと戻る順序、移動中のIndexedDBへのゲーム保存書き込みゼロ、実際の強化・憑依後の比較と明示的な装備変更、途中の対象変更、副武器の表示と処理、ループしない戻り先、不正な対象ID、ラボの選択状態の復元、オフライン移動、保存失敗中の閲覧を確認する。
 
