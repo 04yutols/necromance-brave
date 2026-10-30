@@ -33,7 +33,7 @@ npm run build -w @necromance/ui-client
 npm test -w @necromance/ui-client -- tests/shop.spec.ts tests/forge.spec.ts tests/game.spec.ts tests/preparation.spec.ts tests/return-report.spec.ts tests/battle-result.spec.ts tests/exploration.spec.ts tests/floor-map.spec.ts tests/town-hub.spec.ts tests/live-battle.spec.ts tests/battle-language.spec.ts tests/world.spec.ts tests/offline-update.spec.ts
 ```
 
-ビルドと関連139件のテストが通過した。
+実装コミット: `b149b6c`。ビルドと関連139件のテストが通過した。
 
 ユーザーのブラウザーと保存データを使わず、隔離したChromeとCardinalで生成した品物を使う。武具店の10件では、見積りの非破壊性、実際に装備した能力との一致、価格・購入ID・乱数消費、連打防止、消耗品の種別・上限、不足表示、盾の副装備変更、権能制約、売却の確認・中止・ソウル制限、オフライン復帰、街以外の利用制限を検証する。
 
