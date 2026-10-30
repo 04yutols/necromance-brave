@@ -35,3 +35,5 @@ node scripts/capture-live-battle.mjs docs/design/jrpg-finish
 - `counter-mobile.png` / `counter-short.png`: 実際に受け流しが可能な状態。
 - `low-resources.png`: 低HP・SP不足。
 - `normal.gif` / `heavy.gif`: 実際の戦闘処理に続くCanvasの再生。
+
+次の改善は[戦況とコマンド操作](../battle-command-flow/README.md)を参照。このフォルダの画像は直前の仕上げ時点の記録として残す。
