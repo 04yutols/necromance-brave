@@ -37,7 +37,7 @@ npm run build -w @necromance/ui-client
 npm test -w @necromance/ui-client -- tests/town-expedition-loop.spec.ts tests/inventory-view.spec.ts tests/preparation-journey.spec.ts tests/soul-lab.spec.ts tests/shop.spec.ts tests/forge.spec.ts tests/game.spec.ts tests/preparation.spec.ts tests/return-report.spec.ts tests/battle-result.spec.ts tests/exploration.spec.ts tests/floor-map.spec.ts tests/town-hub.spec.ts tests/live-battle.spec.ts tests/battle-language.spec.ts tests/world.spec.ts tests/offline-update.spec.ts
 ```
 
-ビルドと関連176件のテストが通過した。
+実装コミット: `3e58f65`。ビルドと関連176件のテストが通過した。
 
 ユーザーのブラウザーや保存を使わず、隔離したChromeとCardinalで生成した武具・ソウルを使用する。追加8件で、実際の帰還・強化・憑依・装備変更・再出撃を一度ずつ行う流れ、記録の再表示と報酬の二重受取防止、未装備の候補の扱い、支度と補給への戻り先、売却済み武具の扱い、装備変更時の保存失敗、オフラインと再読み込みを確認する。閲覧や戻る操作では、IndexedDBのゲーム保存書き込みと資産変更がないことも確認する。
 
