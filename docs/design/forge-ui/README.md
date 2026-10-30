@@ -34,7 +34,7 @@ npm run build -w @necromance/ui-client
 npm test -w @necromance/ui-client -- tests/forge.spec.ts tests/game.spec.ts tests/preparation.spec.ts tests/return-report.spec.ts tests/battle-result.spec.ts tests/exploration.spec.ts tests/floor-map.spec.ts tests/town-hub.spec.ts tests/live-battle.spec.ts tests/battle-language.spec.ts tests/world.spec.ts tests/offline-update.spec.ts
 ```
 
-ビルド・既存120件の回帰確認と、鍛冶9件の最終確認が通過した。
+実装コミット: `f9a1fc6`。ビルド・既存120件の回帰確認と、鍛冶9件の最終確認が通過した。
 
 独立したブラウザーと保存データで、見積りの非破壊性、実際の強化と予測の一致、連続入力の防止、失敗時の消費と強化値維持、不足・上限、精錬、副武器の強化、収納武器の選択、装備比較との往復、オフライン復帰、探索中の利用制限を検証する。既存の戦闘・探索・帰還・装備・保存競合とクラウド復元も回帰確認する。
 
