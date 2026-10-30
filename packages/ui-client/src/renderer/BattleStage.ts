@@ -5,7 +5,7 @@ export function battleLayout(height:number){const ground=height-300-(height<740?
 export function battlePosition(state:BattleViewState,actor:BattleViewActor,height=760):[number,number]{
  const group=state.party.filter(a=>a.front===actor.front),index=group.findIndex(a=>a.id===actor.id),{ground}=battleLayout(height);
  const lanes:readonly [number,number][]=actor.front?[[112,ground-70],[185,ground-25],[137,ground-120],[225,ground]]:[[48,ground],[45,ground-155],[58,ground-80],[60,ground-210]];
- return [...lanes[index%lanes.length]];
+ const [x,y]=lanes[index%lanes.length];return [x+(height<740&&actor.front&&index===0?-10:0),y+(height<740&&actor.front&&index===1?36:0)];
 }
 
 /** A portrait stage, regenerated from seed and viewport without consuming combat RNG. */
