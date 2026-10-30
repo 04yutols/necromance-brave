@@ -37,6 +37,8 @@ npm test -w @necromance/ui-client -- tests/preparation.spec.ts tests/live-battle
 
 ビルドと関連84件のテストが通過した。フォーカスと能力差の色を整えた最終状態で、編成・装備の6件を再実行し、通過を確認した。
 
+実装コミットは `52f16de`。
+
 ## 画像
 
 - `shared-battle-390.png` / `shared-battle-320.png`：共通部品へ移した後の戦闘画面。
