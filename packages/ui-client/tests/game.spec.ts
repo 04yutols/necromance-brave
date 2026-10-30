@@ -46,7 +46,7 @@ test('registration, scout, exploration, combat, return and IndexedDB reload', as
     if (await back.count()) await back.click();
   }
   await page.getByRole('button', { name: 'ソウル', exact: true }).click();
-  await expect(page.getByRole('heading', { name: '魂を、刃に宿す。' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'ソウルラボ' })).toBeVisible();
   await page.getByRole('button', { name: '手帳', exact: true }).click();
   await expect(page.getByRole('heading', { name: '四人の足跡' })).toBeVisible();
   await page.reload(); await expect(page.getByRole('heading', { name: '自由都市はじまりの街' })).toBeVisible();
@@ -101,14 +101,14 @@ test('soul lab displays real effects and socket, rank and extraction survive Ind
   await page.reload(); await page.getByRole('button', { name: 'ソウル', exact: true }).click();
   await expect(page.getByText('敏捷 +15 / スイッチ威力 +18%', { exact: false })).toBeVisible();
   await page.getByRole('button', { name: '憑依', exact: true }).click();
-  await expect(page.getByRole('button', { name: '抽出', exact: true })).toBeEnabled();
+  await page.locator('.lab-slots summary').click();await expect(page.getByRole('button', { name: '抽出', exact: true })).toBeEnabled();
   expect((await read()).inventory.player.stats.AGI).toBe(23);
-  await page.getByRole('button', { name: '限界突破', exact: true }).click();
+  await page.locator('[data-lab-mode="fusion"]').click();await page.getByRole('button', { name: '限界突破', exact: true }).click();
   await expect(page.getByText('敏捷 +18 / スイッチ威力 +22.5%', { exact: false })).toBeVisible();
   expect((await read()).inventory.player.stats.AGI).toBe(26);
   await page.reload(); expect((await read()).inventory.player.stats.AGI).toBe(26);
   await page.getByRole('button', { name: 'ソウル', exact: true }).click();
-  await page.getByRole('button', { name: '抽出', exact: true }).click();
+  await page.locator('.lab-slots summary').click();await page.getByRole('button', { name: '抽出', exact: true }).click();
   await expect(page.getByRole('button', { name: '憑依', exact: true })).toBeEnabled();
   const final = await read(); expect(final.inventory.player.stats.AGI).toBe(8); expect(final.inventory.player.baseStats.AGI).toBe(8); expect(final.inventory.player.soulBurst).toBeUndefined();
 });
@@ -260,9 +260,9 @@ test('ordinary soul fusion charges Col and an unmounted duplicate through the so
   const save = createGameSave(522), source = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1, 42).souls[0]; save.inventory.playerWallet.col = 10000;
   save.inventory.playerSoulInventory = ['target_browser', 'donor_browser'].map(id => ({ ...structuredClone(source), id }));
   save.inventory.playerEquippedWeapon.sockets[0] = 'target_browser'; await installEconomySave(page, save); await page.getByRole('button', { name: 'ソウル', exact: true }).click();
-  await page.locator('[data-action="limit"][data-value="target_browser"]').click(); await expect(page.getByText('RANK 2', { exact: true })).toBeVisible();
+  await page.locator('[data-lab-mode="fusion"]').click();await page.locator('[data-action="limit"][data-value="target_browser"]').click(); await expect(page.locator('.lab-rank')).toContainText('RANK 2');
   const result = await readEconomySave(page); expect(result.inventory.playerSoulInventory.length).toBe(1); expect(result.inventory.playerWallet.col).toBe(10000 - CardinalEconomyRules.col(1, .5));
-  await page.reload(); await page.getByRole('button', { name: 'ソウル', exact: true }).click(); await expect(page.getByText('RANK 2', { exact: true })).toBeVisible();
+  await page.reload(); await page.getByRole('button', { name: 'ソウル', exact: true }).click(); await expect(page.locator('.lab-rank')).toContainText('RANK 2');
 });
 
 test('journal shows all ten counters and their next thresholds without creating ranks on reload',async({page})=>{

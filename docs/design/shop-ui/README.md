@@ -48,4 +48,4 @@ npm test -w @necromance/ui-client -- tests/shop.spec.ts tests/forge.spec.ts test
 - `sale-confirm.png` / `sale.png`：売却確認と結果。
 - `socketed-sale.png`：ソウル装着中の売却制限。
 
-次はソウルラボの装着・抽出・融合・分解の対象と変化を見やすくする。
+続く[ソウルラボの改修](../soul-lab-ui/README.md)で、憑依・抽出・融合・分解の対象と変化、保存後の結果を見やすくした。
