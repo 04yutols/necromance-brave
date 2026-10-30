@@ -6,7 +6,7 @@ import { CardinalReachableCombatRules, CardinalEncounterRules, CardinalMonsterAn
 test.use({reducedMotion:'reduce'});
 
 async function openBattleTab(page:Page,label:'スキル'|'道具'|'作戦'|'記録'){
- const key={スキル:'skills',道具:'items',作戦:'tactics',記録:'log'}[label],tab=page.getByRole('tab',{name:label,exact:true});if(await tab.isVisible())await tab.click();else await page.locator(`[data-battle-open="${key}"]`).click();await expect(page.getByRole('dialog')).toBeVisible();
+ const key={スキル:'skills',道具:'items',作戦:'tactics',記録:'log'}[label],tab=page.getByRole('tab',{name:label,exact:true});if(await tab.isVisible())await tab.click();else{const opener=page.locator(`[data-battle-open="${key}"]`);if(await opener.count())await opener.click();else{await page.getByRole('button',{name:'作戦を開く',exact:true}).click();await tab.click();}}await expect(page.getByRole('dialog')).toBeVisible();
 }
 
 async function finishCombat(page: Page) {
@@ -197,7 +197,7 @@ test('saved counter window accepts out-of-turn parry during BREAK resistance and
   await expect(page.getByRole('button', { name: 'そのまま進む', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: '受け流し', exact: true }).click();
   await expect(page.getByText('崩し耐性 10カウント', { exact: true })).toBeVisible();
-  const player = page.locator('.actor-card').filter({ hasText: 'PLAYER' });
+  const player = page.locator('[data-battle-actor="PLAYER"]');
   await expect(player).toContainText(`HP ${hp} / ${hp} ・ SP 75`);
   await openBattleTab(page,'記録');await expect(page.getByRole('log')).toContainText('受け流しに成功');
   await expect(page.locator('[data-value="NORMAL"]')).toBeEnabled();

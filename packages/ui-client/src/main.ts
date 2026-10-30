@@ -1,5 +1,6 @@
+import {BattleQuickSkills} from './BattleQuickSkills.js';
 import {BATTLE_TITLES,skillEffects,skillTarget} from './BattleText.js';
-import {battleScreen,battleDock,battleSkillDetails,type BattleTab} from './BattleScreen.js';
+import {battleScreen,battleDock,battleSkillDetails,battleQuickEditor,battleInspector,type BattleTab} from './BattleScreen.js';
 import {LiveBattleScene,type BattleArtContext} from './renderer/LiveBattleScene.js';
 import {CombatPresentationJournal,type AllyAction as PresentationAction} from '@necromance/core-runtime';
 import {worldScreen,worldNavigation} from './WorldScreen.js';
@@ -43,6 +44,11 @@ const liveBattle=new LiveBattleScene();let battleJournal:CombatPresentationJourn
 let targetCombat:GameRuntime['combat'];
 let battleTab:BattleTab='skills',battleSheetOpen=false,battleOpener:BattleTab='skills',battleReturnTarget=false;
 let battlePanelOffsets=new Map<string,number>();
+const quickSkills=new BattleQuickSkills((()=>{try{return localStorage;}catch{return undefined;}})());
+let battleDetailReturn='',battleDetailStandalone=false,battleReturnSelector='',quickEditSlot=0;
+let quickHold:ReturnType<typeof setTimeout>|undefined,quickHoldPoint:[number,number]|undefined,suppressQuickClick=false;
+function cancelQuickHold(){clearTimeout(quickHold);quickHold=undefined;quickHoldPoint=undefined;}
+
 let targetRow: 'FRONT'|'BACK' = 'FRONT';
 let skillTierFilter=0,bookWeapon:Parameters<typeof Art.paperDoll>[0]='SWORD_1H';
 let suggestedName = bootstrapClient().playerName;
@@ -76,7 +82,7 @@ function cloudPanel(){
  return `<div class="panel"><h3>クラウド保存</h3><p id="cloud-status" role="status">${status}</p><p class="dim">街での成長・装備・資産と、階層主討伐時の進捗を保存します。探索途中の戦闘・未鑑定品はこの端末に残ります。</p><label>同期サーバー<input id="cloud-endpoint" type="url" placeholder="https://save.example.com" value="${esc(cloudStatus.endpoint??'http://127.0.0.1:8787')}"/></label><label>認証トークン<input id="cloud-token" type="password" autocomplete="off" spellcheck="false" value=""/></label>${button('接続して同期','cloud-connect','',!safe,'full primary')}${cloudStatus.connected?`<div class="two-col">${button('再送する','cloud-retry')}${button('保存内容を比較','cloud-inspect')}</div>${button('この端末の接続を解除','cloud-disconnect','',false,'full subtle')}`:''}${cloudStatus.lastSyncedAt?`<p class="dim">最終同期 ${esc(cloudStatus.lastSyncedAt)} / 保存版 ${cloudStatus.revision}</p>`:''}${!safe?'<p class="dim">クラウドの復元と接続設定は街へ帰還してから利用できます。</p>':''}</div>${cloudStatus.conflict?`<div class="panel"><h3>使用する保存を選択</h3><p>端末: ${esc(game?.save.profile.playerName)} / Lv.${game?.save.profile.playerLevel}<br>クラウド: ${esc(cloudStatus.conflict.playerName)} / Lv.${cloudStatus.conflict.level}<br>${esc(cloudStatus.conflict.updatedAt)} / 保存版 ${cloudStatus.conflict.revision}</p><p class="dim">資産や進捗は加算しません。クラウドを採用すると街から再開し、現在の端末セーブはバックアップへ残します。</p><div class="two-col">${button('この端末を採用','cloud-local','',!safe)}${button('クラウドを採用','cloud-remote','',!safe)}</div></div>`:''}${cloudStatus.hasBackup?`<div class="panel"><h3>端末バックアップ</h3><p class="dim">クラウドから復元する直前の端末セーブへ戻します。現在のセーブと入れ替えます。</p>${button('端末バックアップへ戻す','cloud-backup','',!safe,'full')}</div>`:''}`;
 }
 let actionFocus:HTMLElement|null=null;
-function beginAction(){actionFocus=document.activeElement as HTMLElement|null;busy=true;stage.setAttribute('aria-busy','true');document.querySelectorAll<HTMLButtonElement|HTMLInputElement|HTMLSelectElement>('button[data-action],input,select').forEach(control=>control.disabled=true);}
+function beginAction(){actionFocus=document.activeElement as HTMLElement|null;cancelQuickHold();busy=true;stage.setAttribute('aria-busy','true');document.querySelectorAll<HTMLButtonElement|HTMLInputElement|HTMLSelectElement>('#app-viewport button:not(.battle-skip),input,select').forEach(control=>control.disabled=true);}
 function notice(text: string) { message = text; document.querySelector('#status-message')!.textContent=text; }
 function showToast(text: string) {
   stage.querySelector('.toast')?.remove(); if (toastTimer) clearTimeout(toastTimer);
@@ -87,7 +93,7 @@ function navigation() {
   delete consoleZone.dataset.layout;delete consoleZone.dataset.turn;
   if(game?.combat){
     const c=game.combat,p=c.party.find(a=>a.role==='PLAYER')!,playerReady=c.nextActor()?.role==='PLAYER';
-    consoleZone.dataset.layout='combat';consoleZone.dataset.turn=c.canPlayerParry?'counter':playerReady?'ready':'waiting';consoleZone.setAttribute('aria-label','戦闘コマンド');consoleZone.innerHTML=battleDock(game);
+    consoleZone.dataset.layout='combat';consoleZone.dataset.turn=c.canPlayerParry?'counter':playerReady?'ready':'waiting';consoleZone.setAttribute('aria-label','戦闘コマンド');consoleZone.innerHTML=battleDock(game,quickSkills.slots(game),targetRow);
     return;
   }
   consoleZone.setAttribute('aria-label','主要画面');
@@ -209,7 +215,7 @@ function render() {
     else if(active&&active!==document.body)stage.focus({preventScroll:true});
     stage.scrollTop=sameScene?scroll:0;
     if(sameScene)for(const[id,top]of panelScroll){const panel=document.getElementById(id);if(panel)panel.scrollTop=top;}
-    renderedScene=scene;actionFocus=null;
+    renderedScene=scene;actionFocus=null;if(stage.dataset.scene==='combat')setBattleModal(battleSheetOpen);else consoleZone.inert=false;
   };
 
   liveBattle.clear();
@@ -226,7 +232,7 @@ function render() {
   }
   if(store.storageIssue?.code==='CONFLICT')screen='local-conflict';
   stage.setAttribute('aria-busy', String(busy));
-  document.querySelector('#hdr-floor')!.textContent = game ? `第${game.floor}層 / ${game.ecosystem.context.spots.town}` : 'NECROMANCE BRAVE';
+  document.querySelector('#hdr-floor')!.textContent = game ? `第${game.floor}層 / ${(game.combat?Object.values(game.ecosystem.context.spots)[SPOTS.indexOf(game.save.run.activeSpotId)]??'戦闘中':game.ecosystem.context.spots.town)}` : 'NECROMANCE BRAVE';
   document.querySelector('#hdr-wallet')!.textContent = `${game?.save.inventory.playerWallet.col ?? 0} Col`;
   if(['recovery','local-conflict'].includes(screen)){stage.innerHTML=localRecoveryScreen()+worldEntry();navigation();if(message)showToast(message);restoreFocus();return;}
   stage.innerHTML = screen === 'registration' ? registration() : screen === 'scout' ? scout() : game?.combat ? combatScreen() : screen === 'map' ? mapScreen() : screen === 'explore' ? exploration() : screen === 'lab' ? soulLab() : screen === 'journal' ? journal() : townScreen();
@@ -331,29 +337,47 @@ async function handle(action: string, value: string) {
   if (!g.combat && g.atTown) g.refreshEquipment();
   await g.persist(g.state.bossRoomState === 2 && action === 'act' ? 'ON_FLOOR_BOSS_VICTORY' : undefined);
 }
+function setBattleModal(open:boolean){stage.querySelectorAll<HTMLElement>('.battle-screen> :not(.battle-deck):not(.battle-sheet-scrim)').forEach(el=>el.inert=open);consoleZone.inert=open;}
 function selectBattleTab(tab:BattleTab,focus=false){
+ setBattleModal(true);
  closeSkillDetails();
  if(battleSheetOpen)stage.querySelectorAll<HTMLElement>('.battle-panel:not([hidden])').forEach(panel=>battlePanelOffsets.set(panel.id,panel.scrollTop));battleTab=tab;battleSheetOpen=true;document.querySelector<HTMLElement>('#app-viewport')!.dataset.command='open';const deck=stage.querySelector<HTMLElement>('.battle-deck');if(!deck)return;deck.hidden=false;deck.dataset.battleTab=tab;const title=deck.querySelector('#battle-sheet-heading');if(title)title.textContent=BATTLE_TITLES[tab];stage.querySelector<HTMLButtonElement>('.battle-sheet-scrim')!.hidden=false;
  deck.querySelectorAll<HTMLButtonElement>('[role="tab"]').forEach(button=>{const selected=button.dataset.battleTab===tab;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;if(selected&&focus)button.focus();});
  deck.querySelectorAll<HTMLElement>('[role="tabpanel"]').forEach(panel=>{panel.hidden=panel.id!==`battle-panel-${tab}`;if(!panel.hidden)panel.scrollTop=battlePanelOffsets.get(panel.id)??panel.scrollTop;});
 }
 function closeSkillDetails(focus=false){
- const deck=stage.querySelector<HTMLElement>('.battle-deck');if(!deck?.dataset.detail)return;const id=deck.dataset.detail;delete deck.dataset.detail;deck.querySelector('.battle-skill-detail')?.remove();const heading=deck.querySelector('#battle-sheet-heading');if(heading)heading.textContent=BATTLE_TITLES[battleTab];const panel=deck.querySelector<HTMLElement>('#battle-panel-skills');if(panel)panel.scrollTop=battlePanelOffsets.get(panel.id)??0;if(focus)deck.querySelector<HTMLButtonElement>(`[data-skill-info="${CSS.escape(id)}"]`)?.focus();
+ const deck=stage.querySelector<HTMLElement>('.battle-deck');if(!deck?.dataset.detail)return;delete deck.dataset.detail;deck.querySelector('.battle-detail')?.remove();const heading=deck.querySelector('#battle-sheet-heading');if(heading)heading.textContent=BATTLE_TITLES[battleTab];const panel=deck.querySelector<HTMLElement>('#battle-panel-skills');if(panel)panel.scrollTop=battlePanelOffsets.get(panel.id)??0;if(focus){const control=battleDetailReturn?document.querySelector<HTMLButtonElement>(battleDetailReturn):null;(control?.offsetParent?control:deck.querySelector<HTMLButtonElement>('[aria-selected="true"]'))?.focus();}battleDetailStandalone=false;
 }
+function openBattleDetail(details:{title:string;html:string},returnSelector:string,standalone=false){
+ const panel=stage.querySelector<HTMLElement>('#battle-panel-skills');if(panel)battlePanelOffsets.set(panel.id,panel.scrollTop);if(!battleSheetOpen)selectBattleTab('skills');closeSkillDetails();const deck=stage.querySelector<HTMLElement>('.battle-deck');if(!deck)return;deck.dataset.detail='open';deck.insertAdjacentHTML('beforeend',details.html);deck.querySelector('#battle-sheet-heading')!.textContent=details.title;battleDetailReturn=returnSelector;battleDetailStandalone=standalone;(deck.querySelector<HTMLButtonElement>('[data-skill-back]')??deck.querySelector<HTMLButtonElement>('[data-battle-close]'))?.focus();
+}
+function showQuickInfo(id:string,selector:string){if(!game?.combat)return;const details=battleSkillDetails(game,id,targetRow);if(!details)return;const standalone=!battleSheetOpen;if(standalone)battleReturnSelector=selector;openBattleDetail(details,selector,standalone);}
+function refreshQuickEditor(selector:string){const deck=stage.querySelector<HTMLElement>('.battle-deck');deck?.querySelector('.battle-detail')?.remove();deck?.insertAdjacentHTML('beforeend',battleQuickEditor(game!,quickSkills,quickEditSlot));deck?.querySelector<HTMLButtonElement>(selector)?.focus();}
 document.addEventListener('click',event=>{
- const info=(event.target as Element).closest<HTMLButtonElement>('[data-skill-info]'),back=(event.target as Element).closest('[data-skill-back]');if(busy)return;if(back){closeSkillDetails(true);return;}if(!info||!game?.combat)return;const details=battleSkillDetails(game,info.dataset.skillInfo!,targetRow),deck=stage.querySelector<HTMLElement>('.battle-deck');if(!details||!deck)return;const panel=deck.querySelector<HTMLElement>('#battle-panel-skills');if(panel)battlePanelOffsets.set(panel.id,panel.scrollTop);closeSkillDetails();deck.dataset.detail=info.dataset.skillInfo!;deck.insertAdjacentHTML('beforeend',details.html);deck.querySelector('#battle-sheet-heading')!.textContent=details.title;deck.querySelector<HTMLButtonElement>('[data-skill-back]')?.focus();
+ if(busy)return;const el=event.target as Element,back=el.closest('[data-skill-back]');if(back){closeSkillDetails(true);return;}
+ const info=el.closest<HTMLButtonElement>('[data-skill-info],[data-quick-info]');if(info){const id=info.dataset.skillInfo??info.dataset.quickInfo!;showQuickInfo(id,`[${info.dataset.skillInfo?'data-skill-info':'data-quick-info'}="${CSS.escape(id)}"]`);return;}
+ const edit=el.closest<HTMLButtonElement>('[data-quick-open]');if(edit&&game?.combat&&!game.combat.legacySkills){const standalone=!battleSheetOpen,selector=edit.id?`#${edit.id}`:`[data-quick-open="${edit.dataset.quickOpen}"]`;if(standalone)battleReturnSelector=selector;quickEditSlot=0;openBattleDetail({title:'常用スキル',html:battleQuickEditor(game,quickSkills,quickEditSlot)},selector,standalone);return;}
+ const slot=el.closest<HTMLButtonElement>('[data-quick-slot]');if(slot){quickEditSlot=Number(slot.dataset.quickSlot);refreshQuickEditor(`[data-quick-slot="${quickEditSlot}"]`);return;}
+ const assign=el.closest<HTMLButtonElement>('[data-quick-assign]');if(assign&&game?.combat){quickSkills.assign(game,quickEditSlot,assign.dataset.quickAssign!);navigation();refreshQuickEditor(`[data-quick-assign="${CSS.escape(assign.dataset.quickAssign!)}"]`);return;}
+ const inspect=el.closest<HTMLButtonElement>('[data-battle-inspect]');if(inspect&&game?.combat){const details=battleInspector(game,inspect.dataset.battleInspect!);if(details){const selector=`[data-battle-inspect="${CSS.escape(inspect.dataset.battleInspect!)}"]`,standalone=!battleSheetOpen;if(standalone)battleReturnSelector=selector;openBattleDetail(details,selector,standalone);}}
 });
-function closeBattleSheet(focus=false){closeSkillDetails();if(battleSheetOpen)battlePanelOffsets=new Map(Array.from(stage.querySelectorAll<HTMLElement>('.battle-panel'),panel=>[panel.id,panel.scrollTop]));battleSheetOpen=false;document.querySelector<HTMLElement>('#app-viewport')!.dataset.command='closed';const deck=stage.querySelector<HTMLElement>('.battle-deck');if(deck)deck.hidden=true;const scrim=stage.querySelector<HTMLButtonElement>('.battle-sheet-scrim');if(scrim)scrim.hidden=true;if(focus)document.querySelector<HTMLButtonElement>(battleReturnTarget?'[data-battle-target-open]':`[data-battle-open="${battleOpener}"]`)?.focus();}
-document.addEventListener('click',event=>{const open=(event.target as Element).closest<HTMLButtonElement>('[data-battle-open]'),close=(event.target as Element).closest('[data-battle-close]');if(busy)return;if(open){battleReturnTarget=false;battleOpener=open.dataset.battleOpen as BattleTab;selectBattleTab(battleOpener);stage.querySelector<HTMLButtonElement>('.battle-sheet-title button')?.focus();}if(close)closeBattleSheet(true);});
-document.addEventListener('click',event=>{if(!busy&&(event.target as Element).closest('[data-battle-target-open]')){battleReturnTarget=true;battleOpener='skills';selectBattleTab('skills');stage.querySelector<HTMLButtonElement>('.battle-targets button[aria-pressed="true"]')?.focus();}});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&battleSheetOpen&&!busy){event.preventDefault();if(stage.querySelector<HTMLElement>('.battle-deck')?.dataset.detail)closeSkillDetails(true);else closeBattleSheet(true);}});
+function closeBattleSheet(focus=false){setBattleModal(false);closeSkillDetails();if(battleSheetOpen)battlePanelOffsets=new Map(Array.from(stage.querySelectorAll<HTMLElement>('.battle-panel'),panel=>[panel.id,panel.scrollTop]));battleSheetOpen=false;document.querySelector<HTMLElement>('#app-viewport')!.dataset.command='closed';const deck=stage.querySelector<HTMLElement>('.battle-deck');if(deck)deck.hidden=true;const scrim=stage.querySelector<HTMLButtonElement>('.battle-sheet-scrim');if(scrim)scrim.hidden=true;if(focus)document.querySelector<HTMLButtonElement>(battleReturnSelector||(battleReturnTarget?'[data-battle-target-open]':`[data-battle-open="${battleOpener}"]`))?.focus();}
+document.addEventListener('click',event=>{const open=(event.target as Element).closest<HTMLButtonElement>('[data-battle-open]'),close=(event.target as Element).closest('[data-battle-close]');if(busy)return;if(open){battleReturnTarget=false;battleOpener=open.dataset.battleOpen as BattleTab;battleReturnSelector=`[data-battle-open="${battleOpener}"]`;selectBattleTab(battleOpener);stage.querySelector<HTMLButtonElement>('.battle-sheet-title button')?.focus();}if(close)closeBattleSheet(true);});
+document.addEventListener('click',event=>{if(!busy&&(event.target as Element).closest('[data-battle-target-open]')){battleReturnTarget=true;battleReturnSelector='[data-battle-target-open]';battleOpener='skills';selectBattleTab('skills');stage.querySelector<HTMLButtonElement>('.battle-targets button[aria-pressed="true"]')?.focus();}});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&battleSheetOpen&&!busy){event.preventDefault();if(stage.querySelector<HTMLElement>('.battle-deck')?.dataset.detail&&!battleDetailStandalone)closeSkillDetails(true);else closeBattleSheet(true);}});
+document.addEventListener('pointerdown',event=>{cancelQuickHold();const quick=(event.target as Element).closest<HTMLButtonElement>('[data-quick-cast]');if(!quick||quick.disabled||busy)return;quickHoldPoint=[event.clientX,event.clientY];quickHold=setTimeout(()=>{suppressQuickClick=true;showQuickInfo(quick.dataset.quickCast!,`#${quick.id}`);cancelQuickHold();},450);});
+document.addEventListener('pointermove',event=>{if(quickHoldPoint&&Math.hypot(event.clientX-quickHoldPoint[0],event.clientY-quickHoldPoint[1])>8)cancelQuickHold();});
+document.addEventListener('pointerup',()=>{cancelQuickHold();setTimeout(()=>suppressQuickClick=false,40);});
+document.addEventListener('pointercancel',()=>{cancelQuickHold();suppressQuickClick=false;});
+document.addEventListener('click',event=>{if(suppressQuickClick){event.preventDefault();event.stopImmediatePropagation();suppressQuickClick=false;}},true);
 document.addEventListener('click',event=>{const tab=(event.target as Element).closest<HTMLButtonElement>('button[data-battle-tab]');if(tab&&!busy)selectBattleTab(tab.dataset.battleTab as BattleTab);});
+document.addEventListener('keydown',event=>{if(event.key!=='Tab'||!battleSheetOpen)return;const controls=Array.from(stage.querySelectorAll<HTMLElement>('.battle-deck button:not(:disabled),.battle-deck select:not(:disabled),.battle-deck [tabindex="0"]')).filter(el=>el.offsetParent!==null&&el.tabIndex>=0);if(!controls.length)return;const first=controls[0],last=controls[controls.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}});
 document.addEventListener('keydown',event=>{const tab=(event.target as Element).closest<HTMLButtonElement>('button[data-battle-tab]');if(!tab||busy)return;const tabs:BattleTab[]=['skills','items','tactics','log'],index=tabs.indexOf(battleTab);let next:number|undefined;if(event.key==='ArrowRight')next=(index+1)%4;if(event.key==='ArrowLeft')next=(index+3)%4;if(event.key==='Home')next=0;if(event.key==='End')next=3;if(next!==undefined){event.preventDefault();selectBattleTab(tabs[next],true);}});
 document.addEventListener('click', async event => {
-  const target = (event.target as Element).closest<HTMLButtonElement>('button[data-action]'); if (!target || target.disabled || busy) return;
+  const target = (event.target as Element).closest<HTMLButtonElement>('button[data-action],button[data-quick-cast],button[data-quick-legacy]'); if (!target || target.disabled || busy) return;
   beginAction();
   stage.setAttribute('aria-busy', 'true');
-  const journal=battleJournal,combat=game?.combat,action=target.dataset.action!,value=target.dataset.value??'';
+  const journal=battleJournal,combat=game?.combat,action=target.dataset.quickCast?'skill':target.dataset.quickLegacy?'act':target.dataset.action!,value=target.dataset.quickCast??target.dataset.quickLegacy??target.dataset.value??'';
   const planned:PresentationAction|undefined=action==='act'?{kind:value as PresentationAction['kind']}:action==='skill'?{kind:'SKILL',skillId:value}:undefined;
   if(combat&&screen!=='world'){journal?.begin(combat,planned);if(['act','skill','potion','cleanse','switch','wait','abandon-trial'].includes(action))closeBattleSheet();}
   try { await handle(action,value);const batch=journal?.finish();await liveBattle.play(batch); } catch (error) { journal?.cancel();notice(error instanceof Error ? error.message : String(error)); }

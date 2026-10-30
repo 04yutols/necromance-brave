@@ -1,11 +1,12 @@
 import type {BattleViewActor,BattleViewState} from '@necromance/core-runtime';
 
 /** Coordinates belong to the presentation, not to combat range or CTB. */
-export function battleLayout(height:number){const ground=height-300-(height<740?40:0);return{ground,horizon:Math.round(height*.265),enemyX:297,enemyY:Math.max(338,165+(ground-165)*.46)};}
+export function battleLayout(height:number){const ground=height-345;return{ground,horizon:Math.round(height*.265),enemyX:297,enemyY:Math.max(338,165+(ground-165)*.46)};}
 export function battlePosition(state:BattleViewState,actor:BattleViewActor,height=760):[number,number]{
  const group=state.party.filter(a=>a.front===actor.front),index=group.findIndex(a=>a.id===actor.id),{ground}=battleLayout(height);
+ if(height<740){const lanes:readonly [number,number][]=actor.front?[[108,330],[192,330],[140,300],[222,330]]:[[54,330],[44,272],[55,300],[45,235]];return lanes[index%lanes.length];}
  const lanes:readonly [number,number][]=actor.front?[[112,ground-70],[185,ground-25],[137,ground-120],[225,ground]]:[[48,ground],[45,ground-155],[58,ground-80],[60,ground-210]];
- const [x,y]=lanes[index%lanes.length];return [x+(height<740&&actor.front&&index===0?-10:0),y+(height<740&&actor.front&&index===1?36:0)];
+ const [x,y]=lanes[index%lanes.length];return [x,y];
 }
 
 /** A portrait stage, regenerated from seed and viewport without consuming combat RNG. */
