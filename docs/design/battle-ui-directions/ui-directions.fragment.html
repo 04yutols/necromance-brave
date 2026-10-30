@@ -1,0 +1,285 @@
+<div id="jrpg-ui-directions" class="viz-carousel viz-dotted-background" aria-label="戦闘画面のデザイン比較" data-previous-label="前の案" data-next-label="次の案">
+ <section data-variant="黒鉄シネマ" aria-label="黒鉄シネマ案"><div class="nb-screen cinema" data-look="cinema" aria-label="黒鉄シネマの戦闘画面"></div></section>
+ <section data-variant="銀箔の戦術盤" aria-label="銀箔の戦術盤案" hidden><div class="nb-screen silver" data-look="silver" aria-label="銀箔の戦術盤の戦闘画面"></div></section>
+ <section data-variant="朱墨の号令" aria-label="朱墨の号令案" hidden><div class="nb-screen vermilion" data-look="vermilion" aria-label="朱墨の号令の戦闘画面"></div></section>
+</div>
+<template id="nb-ui-shell">
+ <div class="nb-scene" role="img" aria-label="既存レンダラーから描いた四人と魔狼の戦場"></div><div class="nb-shade"></div>
+ <header class="nb-masthead"><div><span class="nb-floor">第1層</span><strong class="nb-region">石造迷宮</strong></div><button type="button" class="nb-log-button" data-open="log" aria-label="戦闘の記録"><i data-lucide="scroll-text" aria-hidden="true"></i><span>記録</span></button></header>
+ <div class="nb-order"><button type="button" data-open="turns">行動順</button><ol aria-label="次に動く順序"></ol></div>
+ <section class="nb-enemy" aria-label="攻撃対象の情報"><div class="nb-enemy-heading"><div><span class="nb-eyebrow">攻撃対象</span><strong class="nb-enemy-name"></strong></div><button type="button" data-open="enemy" aria-label="敵の情報"><i data-lucide="scan-eye" aria-hidden="true"></i></button></div><div class="nb-vital"><span>HP</span><div class="nb-track nb-enemy-hp"><i></i></div><b data-enemy-hp></b></div><div class="nb-vital nb-break"><span>体幹</span><div class="nb-track"><i></i></div><b data-enemy-break></b></div></section>
+ <div class="nb-guide" role="status" aria-live="polite"><span>行動を選ぶ</span><strong>あなたの番です</strong></div>
+ <div class="nb-squad" aria-label="仲間のHP"></div>
+ <footer class="nb-console"><div class="nb-resource"><div class="nb-player-sp"><span>残りSP</span><strong>100</strong></div><div class="nb-utilities"><button type="button" data-open="all">全スキル</button><button type="button" data-open="edit">入れ替え</button></div></div><div class="nb-action-body"><div class="nb-quick" aria-label="常用スキル"><button type="button" data-slot="0"><i data-lucide="sword" aria-hidden="true"></i><strong>斬撃</strong><span>22 SP</span></button><button type="button" data-slot="1"><i data-lucide="swords" aria-hidden="true"></i><strong>横薙ぎ</strong><span>26 SP</span></button><button type="button" data-slot="2"><i data-lucide="footprints" aria-hidden="true"></i><strong>踏み込み</strong><span>38 SP</span></button></div><button type="button" class="nb-attack" data-basic><i data-lucide="sword" aria-hidden="true"></i><strong>攻撃</strong><span>SP回復</span></button></div></footer>
+ <button type="button" class="nb-scrim" data-close aria-label="閉じて戦場に戻る" hidden></button>
+ <section class="nb-sheet" role="dialog" aria-modal="true" hidden><header><div><span class="nb-sheet-eyebrow">片手剣</span><h2>常用スキル</h2></div><button type="button" data-close aria-label="閉じる"><i data-lucide="x" aria-hidden="true"></i></button></header><div class="nb-sheet-content">
+  <div data-sheet-kind="edit" hidden><p class="nb-note">入れ替える枠を選んでください</p><div class="nb-edit-slots" role="group" aria-label="常用枠"><button type="button" data-edit-slot="0" aria-pressed="true"></button><button type="button" data-edit-slot="1" aria-pressed="false"></button><button type="button" data-edit-slot="2" aria-pressed="false"></button></div><div class="nb-edit-choices" aria-label="登録できるスキル"></div><p class="nb-note">枠から外した技も「全スキル」から使えます。</p></div>
+  <div data-sheet-kind="all" hidden><div class="nb-all-choices"></div></div>
+  <div data-sheet-kind="info" hidden><div class="nb-info"></div><button type="button" class="nb-info-use">この技を使う</button></div>
+  <div data-sheet-kind="log" hidden><ol class="nb-journal"></ol></div>
+  <div data-sheet-kind="turns" hidden><ol class="nb-full-order"></ol></div>
+  <div data-sheet-kind="enemy" hidden><div class="nb-enemy-full"></div></div>
+  <div data-sheet-kind="ally" hidden><div class="nb-ally-full"></div></div>
+ </div></section>
+</template>
+<style>
+#jrpg-ui-directions{--nb-image:SCENE_IMAGE}
+#jrpg-ui-directions>section{min-height:900px;padding:12px 0 32px}
+#jrpg-ui-directions .nb-screen{--accent:#d3b582;--ink:#eee8d8;--muted:#bbcbc6;--chrome:#10232c;--paper:#e6ddc5;--on-paper:#243b3d;--rule:#a8b18f55;--ui-text:14px;position:relative;width:100%;max-width:390px;aspect-ratio:9/19.5;min-height:680px;isolation:isolate;container-type:inline-size;overflow:hidden;margin:0 auto;border:1px solid #5d6c6377;background:#102531;color:var(--ink);font:400 var(--ui-text)/1.4 'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-variant-numeric:tabular-nums;box-sizing:border-box}
+#jrpg-ui-directions .nb-screen *{box-sizing:border-box}
+#jrpg-ui-directions .nb-screen button{font:inherit;color:inherit;min-height:44px;border:0;border-radius:0;background:none;padding:7px 10px}
+#jrpg-ui-directions .nb-screen button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#jrpg-ui-directions .nb-screen button:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+#jrpg-ui-directions .nb-screen svg{width:20px;height:22px;stroke-width:1.4;flex-shrink:0}
+#jrpg-ui-directions .nb-scene{position:absolute;inset:0;z-index:-3;background-image:var(--nb-image);background-size:100% auto;background-position:center top;background-repeat:no-repeat;background-color:#172e38}
+#jrpg-ui-directions .nb-shade{position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(#08182044,transparent 31%,transparent 57%,#081621cc 75%,#081621 98%)}
+#jrpg-ui-directions .nb-masthead{position:absolute;left:16px;right:16px;top:11px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#jrpg-ui-directions .nb-masthead>div{display:flex;align-items:baseline;gap:10px;min-width:0}
+#jrpg-ui-directions .nb-floor{font-size:11px;color:var(--muted);white-space:nowrap;letter-spacing:.06em}
+#jrpg-ui-directions .nb-region{font:500 17px/1.5 'Yu Mincho','Hiragino Mincho ProN',serif;letter-spacing:.1em}
+#jrpg-ui-directions .nb-log-button{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);padding:6px 2px!important}
+#jrpg-ui-directions .nb-log-button svg{width:16px;height:19px}
+#jrpg-ui-directions .nb-order{position:absolute;left:16px;right:16px;top:62px;display:flex;align-items:center;gap:9px}
+#jrpg-ui-directions .nb-order>button{font-size:11px;white-space:nowrap;padding-inline:0;min-height:32px;color:var(--muted)}
+#jrpg-ui-directions .nb-order ol{display:flex;align-items:center;gap:4px;padding:0;margin:0;list-style:none;flex:1;min-width:0;justify-content:space-between}
+#jrpg-ui-directions .nb-order li{font-size:11px;color:var(--muted);padding:5px 6px;border-left:1px solid var(--rule);white-space:nowrap}
+#jrpg-ui-directions .nb-order li:first-child{color:var(--accent);border-color:var(--accent)}
+#jrpg-ui-directions .nb-enemy{position:absolute;top:119px;right:16px;width:235px;padding:0 0 9px 14px;border-right:1px solid var(--rule);text-shadow:0 1px 3px #08141d}
+#jrpg-ui-directions .nb-enemy-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:3px;margin-bottom:8px;min-width:0}
+#jrpg-ui-directions .nb-enemy-heading>div{min-width:0}
+#jrpg-ui-directions .nb-eyebrow{font-size:11px;letter-spacing:.12em;color:var(--accent)}
+#jrpg-ui-directions .nb-enemy-name{display:block;font:500 18px/1.45 'Yu Mincho','Hiragino Mincho ProN',serif;letter-spacing:.03em;margin-top:3px;overflow-wrap:anywhere}
+#jrpg-ui-directions .nb-enemy-name>span{display:inline-block;white-space:nowrap}
+#jrpg-ui-directions .nb-enemy-heading>button{flex-shrink:0;min-width:44px;padding:7px 10px;color:var(--muted)}
+#jrpg-ui-directions .nb-enemy-heading svg{width:17px;height:19px}
+#jrpg-ui-directions .nb-vital{display:flex;gap:6px;align-items:center;font-size:11px;margin-top:7px;min-width:0}
+#jrpg-ui-directions .nb-vital>span{width:25px;color:var(--muted);flex-shrink:0}
+#jrpg-ui-directions .nb-vital>b{font:400 12px/1.3 Georgia,serif;color:var(--ink);white-space:nowrap}
+#jrpg-ui-directions .nb-track{height:3px;flex:1;min-width:0;background:#06161f}
+#jrpg-ui-directions .nb-track>i{display:block;height:100%;width:0;background:var(--accent)}
+#jrpg-ui-directions .nb-enemy-hp>i{background:#bc9278}
+#jrpg-ui-directions .nb-break .nb-track{height:2px}
+#jrpg-ui-directions .nb-break>b{color:var(--accent)}
+#jrpg-ui-directions .nb-guide{position:absolute;left:18px;right:18px;bottom:248px;display:flex;align-items:baseline;gap:10px;min-height:25px;text-shadow:0 1px 4px #071621}
+#jrpg-ui-directions .nb-guide>span{font-size:11px;color:var(--muted);flex-shrink:0}
+#jrpg-ui-directions .nb-guide>strong{font:500 18px/1.4 'Yu Mincho','Hiragino Mincho ProN',serif;color:var(--accent)}
+#jrpg-ui-directions .nb-squad{position:absolute;left:16px;right:16px;bottom:184px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#jrpg-ui-directions .nb-squad>button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-width:0;min-height:54px;padding:3px 5px 5px;border-top:1px solid var(--rule);background:linear-gradient(transparent,#0c2029a8);text-align:left}
+#jrpg-ui-directions .nb-squad>button[data-role="PLAYER"]{border-color:var(--accent)}
+#jrpg-ui-directions .nb-squad strong{font-size:12px;font-weight:500;white-space:nowrap}
+#jrpg-ui-directions .nb-squad .nb-ally-hp{font-size:11px;color:var(--muted)}
+#jrpg-ui-directions .nb-ally-hp b{font:400 15px/1.2 Georgia,serif;color:var(--ink);margin-left:3px}
+#jrpg-ui-directions .nb-squad .nb-track{width:100%;flex:none;height:2px;background:#05202a}
+#jrpg-ui-directions .nb-squad .nb-track>i{background:#b4c6a8}
+#jrpg-ui-directions .nb-console{position:absolute;left:16px;right:16px;bottom:17px;height:153px}
+#jrpg-ui-directions .nb-resource{display:flex;justify-content:space-between;align-items:center;gap:8px;height:49px;margin-bottom:7px}
+#jrpg-ui-directions .nb-player-sp{display:flex;gap:8px;align-items:baseline;color:var(--muted)}
+#jrpg-ui-directions .nb-player-sp>span{font-size:11px;white-space:nowrap}
+#jrpg-ui-directions .nb-player-sp>strong{font:400 29px/1.1 Georgia,serif;color:var(--accent)}
+#jrpg-ui-directions .nb-utilities{display:flex;gap:7px}
+#jrpg-ui-directions .nb-utilities button{font-size:12px;padding:6px 5px;color:var(--muted);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--rule)}
+#jrpg-ui-directions .nb-action-body{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:9px;align-items:stretch;height:88px}
+#jrpg-ui-directions .nb-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
+#jrpg-ui-directions .nb-quick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:7px 2px;border:1px solid var(--rule);background:#142c35;min-width:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#jrpg-ui-directions .nb-quick button>strong{font:500 calc(var(--ui-text) + 1px)/1.4 'Yu Mincho','Hiragino Mincho ProN',serif;white-space:nowrap}
+#jrpg-ui-directions .nb-quick button>span{font:400 12px/1.3 Georgia,serif;color:var(--accent);white-space:nowrap}
+#jrpg-ui-directions .nb-quick button>svg{width:19px;height:23px;color:var(--accent)}
+#jrpg-ui-directions .nb-attack{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:var(--paper)!important;color:var(--on-paper)!important;border-radius:50%!important;width:80px;height:88px;min-width:0;padding:7px 3px!important}
+#jrpg-ui-directions .nb-attack svg{width:23px;height:24px}
+#jrpg-ui-directions .nb-attack strong{font:500 20px/1.2 'Yu Mincho','Hiragino Mincho ProN',serif;letter-spacing:.08em}
+#jrpg-ui-directions .nb-attack span{font-size:11px;white-space:nowrap}
+#jrpg-ui-directions .nb-screen.silver{--accent:#526f76;--ink:#253c40;--muted:#647b78;--chrome:#ece6d7;--paper:#2f4f57;--on-paper:#f0ebdf;--rule:#7c928466;background:repeating-linear-gradient(112deg,#80765905 0,#80765905 1px,transparent 1px,transparent 5px),#e9e3d4}
+#jrpg-ui-directions .silver .nb-scene{inset:164px 0 342px;background-size:80% auto;background-position:center 48%;border-block:1px solid #9fae9f88}
+#jrpg-ui-directions .silver .nb-shade{background:none}
+#jrpg-ui-directions .silver .nb-masthead{top:10px;border-bottom:1px solid var(--rule);padding-bottom:5px}
+#jrpg-ui-directions .silver .nb-region{font-size:21px;letter-spacing:.05em}
+#jrpg-ui-directions .silver .nb-enemy{top:68px;left:16px;right:16px;width:auto;text-shadow:none;border:0;padding:0}
+#jrpg-ui-directions .silver .nb-enemy-heading{margin-bottom:3px;align-items:center}
+#jrpg-ui-directions .silver .nb-eyebrow{display:none}
+#jrpg-ui-directions .silver .nb-enemy-name{font-size:16px;margin-top:0;letter-spacing:.02em}
+#jrpg-ui-directions .silver .nb-track{background:#c9d0c2}
+#jrpg-ui-directions .silver .nb-enemy-hp>i{background:#7f9182}
+#jrpg-ui-directions .silver .nb-vital{margin-top:5px}
+#jrpg-ui-directions .silver .nb-vital>span{width:27px}
+#jrpg-ui-directions .silver .nb-order{top:174px;left:8px;right:auto;flex-direction:column;gap:0;align-items:stretch;z-index:1;width:44px}
+#jrpg-ui-directions .silver .nb-order>button{font-size:11px;min-height:28px;background:#e5e3d5ed;color:#334e52}
+#jrpg-ui-directions .silver .nb-order ol{flex-direction:column;gap:4px}
+#jrpg-ui-directions .silver .nb-order li{display:flex;align-items:center;justify-content:center;width:44px;min-height:26px;border:0;background:#e5e3d5ed;color:#536e6d;padding:4px 3px;font-size:11px}
+#jrpg-ui-directions .silver .nb-order li:first-child{background:#365760;color:#f1e9d3}
+#jrpg-ui-directions .silver .nb-guide{bottom:310px;min-height:24px;text-shadow:none;gap:9px}
+#jrpg-ui-directions .silver .nb-guide strong{font-size:20px;color:#2b4a50}
+#jrpg-ui-directions .silver .nb-squad{grid-template-columns:repeat(2,minmax(0,1fr));bottom:208px;gap:5px 12px}
+#jrpg-ui-directions .silver .nb-squad>button{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center;min-height:44px;padding:5px 0;border-top:0;border-bottom:1px solid var(--rule);background:none}
+#jrpg-ui-directions .silver .nb-squad .nb-track{grid-column:1/-1;background:#ccd2c3}
+#jrpg-ui-directions .silver .nb-squad .nb-track i{background:#6e8880}
+#jrpg-ui-directions .silver .nb-console{height:185px}
+#jrpg-ui-directions .silver .nb-resource{height:42px;margin-bottom:5px}
+#jrpg-ui-directions .silver .nb-player-sp>strong{font-size:27px}
+#jrpg-ui-directions .silver .nb-action-body{height:135px;grid-template-columns:74px minmax(0,1fr);grid-template-areas:'attack skills';gap:12px}
+#jrpg-ui-directions .silver .nb-attack{grid-area:attack;width:74px;height:135px;border-radius:0!important;background:#34535a!important;border-block:3px double #a7b7a2!important}
+#jrpg-ui-directions .silver .nb-quick{grid-area:skills;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:3px}
+#jrpg-ui-directions .silver .nb-quick button{display:grid;grid-template-columns:22px 1fr auto;gap:6px;min-height:44px;padding:4px 8px;background:#f3eddf;border:0;border-bottom:1px solid var(--rule);text-align:left}
+#jrpg-ui-directions .silver .nb-quick strong{font-size:calc(var(--ui-text) + 2px)}
+#jrpg-ui-directions .silver .nb-quick button>span{font-size:13px}
+#jrpg-ui-directions .nb-screen.vermilion{--accent:#d77961;--ink:#f1eadd;--muted:#c8c6bb;--chrome:#1b252a;--paper:#e6ddcb;--on-paper:#252b2d;--rule:#9d83716b;background:#122630}
+#jrpg-ui-directions .vermilion .nb-shade{background:linear-gradient(#101b2280,transparent 33%,transparent 53%,#101b22b8 69%,#101b22 91%)}
+#jrpg-ui-directions .vermilion .nb-enemy-name,#jrpg-ui-directions .vermilion .nb-guide>strong,#jrpg-ui-directions .vermilion .nb-attack strong,#jrpg-ui-directions .vermilion .nb-region{font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-weight:700}
+#jrpg-ui-directions .vermilion .nb-quick strong{font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-weight:500}
+#jrpg-ui-directions .vermilion .nb-masthead{top:9px}
+#jrpg-ui-directions .vermilion .nb-region{font-size:18px;letter-spacing:.03em}
+#jrpg-ui-directions .vermilion .nb-order{top:89px;left:16px;right:auto;align-items:stretch;flex-direction:column;gap:3px;width:48px}
+#jrpg-ui-directions .vermilion .nb-order>button{min-height:28px;font-size:11px;transform:skewY(-4deg);color:var(--ink);background:#813e33}
+#jrpg-ui-directions .vermilion .nb-order ol{flex-direction:column;gap:5px}
+#jrpg-ui-directions .vermilion .nb-order li{display:flex;align-items:center;justify-content:center;min-height:27px;width:48px;border:0;background:#e4dcc9;color:#26363a;padding:5px 4px;transform:skewY(-4deg)}
+#jrpg-ui-directions .vermilion .nb-order li:first-child{background:#a74f3f;color:#f7eee0}
+#jrpg-ui-directions .vermilion .nb-enemy{left:87px;right:17px;top:105px;width:auto;border:0;padding:0 0 7px}
+#jrpg-ui-directions .vermilion .nb-eyebrow{display:inline-block;background:#974a3d;color:#fff0dc;padding:3px 9px;font-size:11px;letter-spacing:.15em;transform:skewY(-3deg)}
+#jrpg-ui-directions .vermilion .nb-enemy-name{font-size:21px;line-height:1.4;letter-spacing:.03em;margin-top:8px}
+#jrpg-ui-directions .vermilion .nb-enemy-heading>button{margin-top:22px;padding-inline:8px}
+#jrpg-ui-directions .vermilion .nb-enemy-hp>i{background:#bb715f}
+#jrpg-ui-directions .vermilion .nb-guide{left:17px;right:114px;bottom:207px;display:block;min-height:34px;text-shadow:0 1px 3px #101b22}
+#jrpg-ui-directions .vermilion .nb-guide>span{display:block;font-size:11px;margin-bottom:3px;color:#d1b08c}
+#jrpg-ui-directions .vermilion .nb-guide>strong{font-size:23px;line-height:1.3;color:#f3e9d6;white-space:nowrap}
+#jrpg-ui-directions .vermilion .nb-squad{left:auto;right:16px;bottom:214px;width:84px;grid-template-columns:1fr;gap:4px}
+#jrpg-ui-directions .vermilion .nb-squad>button{min-height:42px;padding:3px 5px;border:0;border-right:2px solid #827d6655;background:#12252ddb;gap:3px}
+#jrpg-ui-directions .vermilion .nb-squad>button[data-role="PLAYER"]{border-color:var(--accent);background:#3d302ce8}
+#jrpg-ui-directions .vermilion .nb-squad strong{font-size:12px}
+#jrpg-ui-directions .vermilion .nb-squad .nb-track{display:none}
+#jrpg-ui-directions .vermilion .nb-ally-hp b{font-size:14px}
+#jrpg-ui-directions .vermilion .nb-console{height:185px;left:18px;right:18px}
+#jrpg-ui-directions .vermilion .nb-resource{height:41px;margin-bottom:7px}
+#jrpg-ui-directions .vermilion .nb-player-sp>strong{font-size:33px;color:#e6c29a}
+#jrpg-ui-directions .vermilion .nb-action-body{height:134px;grid-template-columns:minmax(0,1fr) 92px;gap:12px}
+#jrpg-ui-directions .vermilion .nb-quick{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:4px}
+#jrpg-ui-directions .vermilion .nb-quick button{display:grid;grid-template-columns:20px 1fr auto;gap:7px;min-height:42px;padding:5px 9px;border:0;background:#20343b;text-align:left;border-left:2px solid #b5614f}
+#jrpg-ui-directions .vermilion .nb-quick strong{font-size:calc(var(--ui-text) + 2px)}
+#jrpg-ui-directions .vermilion .nb-quick button>span{font-size:12px;color:#ddc39d}
+#jrpg-ui-directions .vermilion .nb-attack{width:92px;height:132px;border-radius:0!important;transform:skewY(-4deg);box-shadow:5px 5px #8e453d}
+#jrpg-ui-directions .vermilion .nb-attack strong{font-size:25px}
+#jrpg-ui-directions .vermilion .nb-attack svg{width:26px;height:29px}
+#jrpg-ui-directions .nb-scrim{position:absolute;z-index:20;inset:0;background:#04101888!important;width:100%;height:100%;padding:0!important}
+#jrpg-ui-directions .nb-sheet{position:absolute;z-index:21;left:12px;right:12px;bottom:12px;max-height:65%;overflow:auto;background:var(--chrome);border:1px solid var(--rule);color:var(--ink);box-shadow:0 7px 30px #05101988;padding:13px 14px 16px;scrollbar-width:thin;scrollbar-color:var(--accent) var(--chrome)}
+#jrpg-ui-directions .nb-sheet>header{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:10px}
+#jrpg-ui-directions .nb-sheet h2{font:500 20px/1.4 'Yu Mincho','Hiragino Mincho ProN',serif;margin:2px 0 0}
+#jrpg-ui-directions .nb-sheet-eyebrow{font-size:11px;color:var(--accent)}
+#jrpg-ui-directions .nb-sheet>header>button{width:44px;height:44px;padding:10px;flex-shrink:0}
+#jrpg-ui-directions .nb-note{font-size:12px;line-height:1.7;color:var(--muted);margin:7px 0 12px}
+#jrpg-ui-directions .nb-edit-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+#jrpg-ui-directions .nb-edit-slots button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border:1px solid var(--rule);padding:7px 8px;font-size:13px}
+#jrpg-ui-directions .nb-edit-slots button>span{font-size:11px;color:var(--muted)}
+#jrpg-ui-directions .nb-sheet button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 17%,var(--chrome))}
+#jrpg-ui-directions .nb-edit-choices,.nb-all-choices{display:grid;gap:5px}
+#jrpg-ui-directions .nb-sheet .nb-skill-choice{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;padding:9px 10px;border-bottom:1px solid var(--rule);min-height:55px}
+#jrpg-ui-directions .nb-skill-choice>span{display:block;min-width:0}
+#jrpg-ui-directions .nb-skill-choice strong{font-weight:500;display:block;font-size:15px}
+#jrpg-ui-directions .nb-skill-choice small{display:block;font-size:11px;line-height:1.65;color:var(--muted);margin-top:3px}
+#jrpg-ui-directions .nb-skill-choice>b{font:400 16px/1.3 Georgia,serif;white-space:nowrap;color:var(--accent);flex-shrink:0}
+#jrpg-ui-directions .nb-sheet p{font-size:13px;line-height:1.8}
+#jrpg-ui-directions .nb-sheet .nb-info-use{width:100%;background:var(--paper);color:var(--on-paper);margin-top:10px;font-size:14px}
+#jrpg-ui-directions .nb-journal,.nb-full-order{margin:0;padding-left:22px;font-size:13px;line-height:1.8}
+#jrpg-ui-directions .nb-journal li,.nb-full-order li{padding:6px 0;border-bottom:1px solid var(--rule)}
+#jrpg-ui-directions .nb-scrim[hidden],#jrpg-ui-directions .nb-sheet[hidden],#jrpg-ui-directions [data-sheet-kind][hidden]{display:none!important}
+@container(max-width:360px){
+ #jrpg-ui-directions>section{min-height:740px}
+ #jrpg-ui-directions .cinema .nb-scene{top:-28px;bottom:28px}
+ #jrpg-ui-directions .cinema .nb-order{top:52px}
+ #jrpg-ui-directions .cinema .nb-enemy{left:12px;right:12px;top:92px;width:auto;padding:0 0 5px;border:0}
+ #jrpg-ui-directions .cinema .nb-enemy-heading{margin-bottom:2px;align-items:center}
+ #jrpg-ui-directions .cinema .nb-vital{margin-top:4px}
+ #jrpg-ui-directions .vermilion .nb-scene{top:-18px;bottom:18px}
+ #jrpg-ui-directions .nb-masthead{left:12px;right:12px}
+ #jrpg-ui-directions .nb-order{left:12px;right:12px;gap:5px}
+ #jrpg-ui-directions .nb-order li{padding-inline:4px;font-size:11px}
+ #jrpg-ui-directions .nb-order>button{font-size:11px}
+ #jrpg-ui-directions .nb-enemy{right:12px;width:215px;top:111px;padding-left:8px}
+ #jrpg-ui-directions .nb-enemy-name{font-size:17px}
+ #jrpg-ui-directions .nb-console{left:12px;right:12px}
+ #jrpg-ui-directions .nb-squad{left:12px;right:12px;gap:4px}
+ #jrpg-ui-directions .nb-squad>button{padding-inline:4px}
+ #jrpg-ui-directions .nb-squad strong{font-size:11px}
+ #jrpg-ui-directions .nb-action-body{grid-template-columns:minmax(0,1fr) 66px;gap:6px}
+ #jrpg-ui-directions .nb-attack{width:66px;height:88px}
+ #jrpg-ui-directions .nb-quick{gap:4px}
+ #jrpg-ui-directions .nb-quick strong{font-size:var(--ui-text)}
+ #jrpg-ui-directions .nb-utilities{gap:4px}
+ #jrpg-ui-directions .nb-utilities button{font-size:11px;padding-inline:5px}
+ #jrpg-ui-directions .nb-player-sp>strong{font-size:27px}
+ #jrpg-ui-directions .silver .nb-scene{background-size:73% auto;background-position:center 45%}
+ #jrpg-ui-directions .silver .nb-enemy{left:12px;right:12px;width:auto;top:68px;padding:0}
+ #jrpg-ui-directions .silver .nb-order{left:7px;right:auto}
+ #jrpg-ui-directions .silver .nb-squad{gap:5px 10px}
+ #jrpg-ui-directions .silver .nb-squad strong{font-size:12px}
+ #jrpg-ui-directions .silver .nb-action-body{grid-template-columns:65px minmax(0,1fr);gap:9px}
+ #jrpg-ui-directions .silver .nb-attack{width:65px;height:135px}
+ #jrpg-ui-directions .silver .nb-quick strong{font-size:calc(var(--ui-text) + 1px)}
+ #jrpg-ui-directions .vermilion .nb-enemy{left:76px;right:12px;width:auto;top:84px;padding:0}
+ #jrpg-ui-directions .vermilion .nb-enemy-name{font-size:17px}
+ #jrpg-ui-directions .vermilion .nb-enemy-heading{margin-bottom:3px}
+ #jrpg-ui-directions .vermilion .nb-vital{margin-top:4px}
+ #jrpg-ui-directions .vermilion .nb-order{left:12px;right:auto;top:72px}
+ #jrpg-ui-directions .vermilion .nb-order>button{min-height:24px}
+ #jrpg-ui-directions .vermilion .nb-order ol{gap:3px}
+ #jrpg-ui-directions .vermilion .nb-order li{min-height:21px;padding:2px 4px}
+ #jrpg-ui-directions .vermilion .nb-squad{left:auto;right:12px;width:76px}
+ #jrpg-ui-directions .vermilion .nb-guide{left:14px;right:101px}
+ #jrpg-ui-directions .vermilion .nb-guide strong{font-size:20px}
+ #jrpg-ui-directions .vermilion .nb-action-body{grid-template-columns:minmax(0,1fr) 78px;gap:10px}
+ #jrpg-ui-directions .vermilion .nb-attack{width:78px;height:132px}
+ #jrpg-ui-directions .vermilion .nb-quick button{padding-inline:7px;gap:6px}
+ #jrpg-ui-directions .vermilion .nb-quick strong{font-size:calc(var(--ui-text) + 1px)}
+ #jrpg-ui-directions .vermilion .nb-player-sp>strong{font-size:29px}
+}
+</style>
+<script id="nb-scene-source" type="application/json">SCENE_JSON</script>
+<script>
+(()=>{
+ const root=document.getElementById('jrpg-ui-directions'),source=JSON.parse(document.getElementById('nb-scene-source').textContent),shell=document.getElementById('nb-ui-shell');
+ const labels={PLAYER:'自分',DPS:'DPS',TANK:'TANK',HEAL:'HEAL'};
+ const skills=source.skills.map((s,i)=>({...s,short:['斬撃','横薙ぎ','踏み込み','構え崩し'][i],aim:i===1?'前衛全体':'敵本体',text:['前衛の敵1体を攻撃。会心率を10%高める。','前衛の敵全体を攻撃。確率で攻撃力を下げる。','敵1体を攻撃。技を準備中の敵の体幹をさらに削る。','前衛の敵1体を攻撃。防御などの構えには体幹ダメージが増える。'][i]}));
+ const saved=window.openai?.widgetState?.privateContent;
+ const validSlots=v=>Array.isArray(v)&&v.length===3&&new Set(v).size===3&&v.every(i=>Number.isInteger(i)&&i>=0&&i<4);
+ const state={weapon:'SWORD_1H',slots:validSlots(saved?.slots)?[...saved.slots]:[0,1,2],last:'あなたの番です',log:[]},views=[];
+ const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
+ const persist=()=>{if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{常用スキル:state.slots.map(i=>skills[i].short)},privateContent:{slots:state.slots,weapon:state.weapon}}).catch(()=>{});};
+ const updateAll=()=>views.forEach(v=>v.render());
+ root.querySelectorAll('.nb-screen').forEach((screen,index)=>{
+  screen.append(shell.content.cloneNode(true));const sheet=screen.querySelector('.nb-sheet'),sheetTitle=sheet.querySelector('h2'),kind=screen.dataset.look,local={activeSlot:0,info:0,actor:'PLAYER',open:null,opener:null,font:14,accent:['#d3b582','#526f76','#d77961'][index]};
+  sheetTitle.id='nb-sheet-title-'+kind;sheet.setAttribute('aria-labelledby',sheetTitle.id);
+  const nameParts=source.enemy.name.split('・').slice(1);screen.querySelector('.nb-enemy-name').replaceChildren(...(nameParts.length?nameParts:[source.enemy.name]).map((part,n)=>make('span','',n?'・'+part:part)));
+  screen.querySelector('.nb-enemy').setAttribute('aria-label',source.enemy.name+'の情報');
+  screen.querySelector('[data-enemy-hp]').textContent=source.enemy.hp+' / '+source.enemy.maxHp;
+  screen.querySelector('[data-enemy-break]').textContent=source.enemy.breakGauge+' / '+source.enemy.maxBreak;
+  screen.querySelector('.nb-enemy-hp i').style.width=100*source.enemy.hp/source.enemy.maxHp+'%';
+  screen.querySelector('.nb-break i').style.width=100*source.enemy.breakGauge/source.enemy.maxBreak+'%';
+  screen.querySelector('.nb-player-sp strong').textContent=source.party.find(a=>a.role==='PLAYER').sp;
+  const order=screen.querySelector('.nb-order ol');for(const label of ['自分','敵','DPS','TANK','HEAL'])order.append(make('li','',label));
+  const squad=screen.querySelector('.nb-squad');for(const a of source.party){const b=make('button','nb-ally');b.type='button';b.dataset.open='ally';b.dataset.actor=a.id;b.dataset.role=a.role;b.setAttribute('aria-label',a.name+'の状態。HP '+a.hp+'、SP '+a.sp);b.append(make('strong','',a.name));const hp=make('span','nb-ally-hp','HP ');hp.append(make('b','',String(a.hp)));b.append(hp);const track=make('div','nb-track'),fill=make('i');fill.style.width=100*a.hp/a.maxHp+'%';track.append(fill);b.append(track);squad.append(b);}
+  const buildChoice=(s,i,action)=>{const b=make('button','nb-skill-choice');b.type='button';b.dataset[action]=String(i);const text=make('span');text.append(make('strong','',s.short),make('small','',s.text));b.append(text,make('b','',s.cost+' SP'));return b;};
+  const choices=screen.querySelector('.nb-edit-choices'),all=screen.querySelector('.nb-all-choices');skills.forEach((s,i)=>{choices.append(buildChoice(s,i,'replace'));all.append(buildChoice(s,i,'cast'));});
+  screen.querySelector('.nb-enemy-full').append(make('p','',source.enemy.name),make('p','',`HP ${source.enemy.hp} / ${source.enemy.maxHp}　体幹 ${source.enemy.breakGauge} / ${source.enemy.maxBreak}`));
+  for(const [n,a]of [source.party[0],{name:'敵',role:'ENEMY'},...source.party.slice(1)].entries())screen.querySelector('.nb-full-order').append(make('li','',(n+1)+'　'+a.name+(a.role!=='ENEMY'?' / '+labels[a.role]:'')));
+  function render(){
+   screen.style.setProperty('--ui-text',local.font+'px');screen.style.setProperty('--accent',local.accent);
+   screen.querySelector('.nb-guide strong').textContent=state.last;
+   screen.querySelectorAll('[data-slot]').forEach(b=>{const s=skills[state.slots[Number(b.dataset.slot)]];b.querySelector('strong').textContent=s.short;b.querySelector('span').textContent=s.cost+' SP';b.setAttribute('aria-label',s.short+'、'+s.cost+' SPで'+s.aim+'へ発動');b.setAttribute('aria-description','長押しすると説明を表示');});
+   screen.querySelectorAll('[data-edit-slot]').forEach(b=>{const n=Number(b.dataset.editSlot);b.replaceChildren(make('span','','枠 '+(n+1)),make('strong','',skills[state.slots[n]].short));b.setAttribute('aria-pressed',String(local.activeSlot===n));});
+   choices.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.replace)===state.slots[local.activeSlot])));
+   const info=screen.querySelector('.nb-info'),s=skills[local.info];info.replaceChildren(make('p','',s.short+' / '+s.cost+' SP'),make('p','',s.text),make('p','','攻撃対象：'+s.aim));
+   const a=source.party.find(a=>a.id===local.actor);screen.querySelector('.nb-ally-full').replaceChildren(make('p','',a.name+' / '+labels[a.role]),make('p','',`HP ${a.hp} / ${a.maxHp}`),make('p','',`SP ${a.sp} / ${a.maxSp}`));
+   const journal=screen.querySelector('.nb-journal');journal.replaceChildren();for(const line of state.log.length?state.log:['敵が現れた！'])journal.append(make('li','',line));
+  }
+  function open(panel,opener){local.open=panel;local.opener=opener;sheet.hidden=false;screen.querySelector('.nb-scrim').hidden=false;const titles={edit:'常用スキルの入れ替え',all:'全スキル',info:'技の説明',log:'戦闘の記録',turns:'行動順',enemy:'敵の情報',ally:'仲間の状態'};sheetTitle.textContent=titles[panel];sheet.querySelectorAll('[data-sheet-kind]').forEach(el=>el.hidden=el.dataset.sheetKind!==panel);Array.from(screen.children).forEach(el=>{if(el!==sheet&&!el.classList.contains('nb-scrim'))el.inert=true;});render();sheet.querySelector('[data-close]').focus({preventScroll:true});}
+  function close(){held=false;local.open=null;sheet.hidden=true;screen.querySelector('.nb-scrim').hidden=true;Array.from(screen.children).forEach(el=>el.inert=false);local.opener?.focus({preventScroll:true});}
+  function cast(i){const s=skills[i];state.last=s.short+'を発動';state.log.unshift(s.short+' → '+s.aim);state.log=state.log.slice(0,6);if(local.open)close();updateAll();}
+  let timer,held=false;
+  screen.addEventListener('click',event=>{if(held){held=false;event.preventDefault();event.stopPropagation();return;}const b=event.target.closest('button');if(!b)return;if(b.hasAttribute('data-close')){close();return;}if(b.dataset.open){if(b.dataset.actor)local.actor=b.dataset.actor;open(b.dataset.open,b);return;}if(b.hasAttribute('data-slot')){cast(state.slots[Number(b.dataset.slot)]);return;}if(b.hasAttribute('data-cast')){cast(Number(b.dataset.cast));return;}if(b.hasAttribute('data-basic')){state.last='通常攻撃';state.log.unshift('通常攻撃 → 敵本体');state.log=state.log.slice(0,6);updateAll();return;}if(b.hasAttribute('data-edit-slot')){local.activeSlot=Number(b.dataset.editSlot);render();return;}if(b.hasAttribute('data-replace')){const n=Number(b.dataset.replace),other=state.slots.indexOf(n),old=state.slots[local.activeSlot];if(other>=0)state.slots[other]=old;state.slots[local.activeSlot]=n;updateAll();persist();return;}if(b.classList.contains('nb-info-use'))cast(local.info);});
+  screen.addEventListener('pointerdown',event=>{const b=event.target.closest('[data-slot]');if(!b)return;timer=setTimeout(()=>{held=true;local.info=state.slots[Number(b.dataset.slot)];open('info',b);},450);});
+  for(const event of ['pointerup','pointercancel','pointermove'])screen.addEventListener(event,()=>clearTimeout(timer),true);screen.addEventListener('pointerup',()=>{if(held)setTimeout(()=>{held=false;},30);},true);
+  screen.addEventListener('contextmenu',event=>{if(event.target.closest('[data-slot]'))event.preventDefault();});
+  screen.addEventListener('keydown',event=>{if(event.key==='Escape'&&local.open){event.preventDefault();close();}});
+  screen.querySelectorAll('button').forEach(b=>b.classList.add('cursor-interaction'));views.push({render,local});render();
+  if(globalThis.Tweak){const tweak=new Tweak({container:screen,onChange:render});tweak.addColorPicker(local,'accent',{label:'差し色',reference:'--accent'});tweak.addSlider(local,'font',{label:'操作文字の大きさ',min:13,max:16,step:1,unit:'px'});}
+ });
+ window.addEventListener('openai:set_globals',event=>{const incoming=event.detail?.globals?.widgetState?.privateContent;if(validSlots(incoming?.slots)){state.slots=[...incoming.slots];updateAll();}});
+})();
+</script>
