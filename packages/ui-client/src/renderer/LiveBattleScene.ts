@@ -1,14 +1,13 @@
+import {loadCombatMaterials} from './CombatMaterials.js';
 import {battlePosition,battleStage,battleLayout} from './BattleStage.js';
-import {CardinalCombatPresentation,CardinalPixelStudio,CardinalSwordStudy,createCombatRig,type StudioCatalog,type SwordRig,type CombatPresentationRecipe} from '@necromance/cardinal-engine';
+import {CardinalCombatPresentation,CardinalSwordStudy,createCombatRig,type CombatPresentationRecipe} from '@necromance/cardinal-engine';
 import type {BattleViewState,BattleVisualEvent,BattleVisualBatch} from '@necromance/core-runtime';
 import {battleActorAsset,battleEnemyAsset,battleVisualPolicy} from './BattleVisualPolicy.js';
 import {rasterizePaperDoll} from './ProceduralWeaponAndPaperDollRenderer.js';
 import type {VisualIdentity,VisualEquipment} from '@necromance/cardinal-engine';
 
 export interface BattleArtContext {seed:number;floor:number;ruleset:string;enemySvg:string;actors:Record<string,{floor:number;sub:VisualEquipment;subFloor:number;identity:VisualIdentity}>}
-type Material={catalog:StudioCatalog;rig:SwordRig;director:CardinalCombatPresentation;studio:CardinalPixelStudio};
-let materials:Promise<Material>|undefined;
-function loadMaterials(){return materials??=Promise.all(['pixel-studio/catalog.json','pixel-studio/sword/polish-rig.json'].map(async path=>{const response=await fetch(`${import.meta.env.BASE_URL}${path}`);if(!response.ok)throw new Error('Battle artwork unavailable');return response.json();})).then(([catalog,rig])=>({catalog,rig,director:new CardinalCombatPresentation(catalog,rig),studio:new CardinalPixelStudio(catalog)})).catch(e=>{materials=undefined;throw e;});}
+type Material=Awaited<ReturnType<typeof loadCombatMaterials>>;
 async function svgImage(svg:string){const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})),image=new Image();try{image.src=url;await image.decode();const canvas=new OffscreenCanvas(240,320);canvas.getContext('2d')!.drawImage(image,0,0,240,320);return canvas;}finally{URL.revokeObjectURL(url);}}
 function rgba(pixels:Uint8ClampedArray,width:number,height:number){const canvas=new OffscreenCanvas(width,height);canvas.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(pixels),width,height),0,0);return canvas;}
 type ActorArt={image:OffscreenCanvas;pixel:boolean};
@@ -32,7 +31,7 @@ export class LiveBattleScene {
  }
  private input(state:BattleViewState,actorId:string,art=this.art!){const actor=state.party.find(a=>a.id===actorId)!,asset=battleActorAsset(actor)!,enemy=battleEnemyAsset(state)!;return{seed:art.seed,actor:asset.actor,weapon:asset.weapon,enemy,subjectId:actor.id,itemId:art.actors[actor.id]?.identity.mainItemId??`${actor.id}/${actor.weapon}`,enemyId:state.enemy.id};}
  private async prepare(state:BattleViewState,art:BattleArtContext){
-  const assets=await loadMaterials();
+  const assets=await loadCombatMaterials();
   const rows=await Promise.all(state.party.map(async actor=>{const asset=battleActorAsset(actor),enemy=battleEnemyAsset(state);if(asset&&enemy){const skill=assets.director.skills(asset.actor,asset.weapon)[0],recipe=assets.director.recipe(this.input(state,actor.id,art),skill),frame=assets.director.renderFrame(recipe,0,{effects:false});return[actor.id,{image:rgba(frame.actor,256,224),pixel:true}] as const;}const data=art.actors[actor.id];return[actor.id,{image:await rasterizePaperDoll(actor.weapon,data?.floor??art.floor,actor.role,data?.sub??'EMPTY',data?.subFloor??art.floor,data?.identity??{seed:art.seed,subjectId:actor.id}),pixel:false}] as const;}));const actors=new Map<string,ActorArt>(rows);
   const enemyAsset=battleEnemyAsset(state);let enemy:OffscreenCanvas;if(enemyAsset){const recipe=assets.studio.recipe({seed:art.seed,actor:'PLAYER',weapon:'SWORD_1H',enemy:enemyAsset,subjectId:'PLAYER',itemId:'battle-reference',enemyId:state.enemy.id});enemy=rgba(assets.studio.renderEnemy(recipe,'IDLE'),256,224);}else enemy=await svgImage(art.enemySvg);return{assets,actors,enemy,enemyPixel:!!enemyAsset};
  }

@@ -1,3 +1,4 @@
+import {uiIcon,type UIIconName} from './UIPrimitives.js';
 import {battleSkillName} from './BattleTypography.js';
 import type {BattleQuickSkills} from './BattleQuickSkills.js';
 import {battleTarget,skillCommand,skillAim} from './BattleCommands.js';
@@ -9,9 +10,8 @@ export type BattleTab='skills'|'items'|'tactics'|'log';
 interface BattleOptions {open:boolean;targetRow:'FRONT'|'BACK';tier:number;tab:BattleTab;playerArt:string;enemyArt:string}
 const esc=(v:unknown)=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 const bar=(current:number,max:number,kind:string)=>`<div class="progress-track ${kind}"><span style="width:${Math.max(0,Math.min(100,current/Math.max(1,max)*100))}%"></span></div>`;
-const glyphs={sword:'M6 18L17 3L21 3L21 7L9 19M4 14L12 22M7 18L3 22',shield:'M12 3L21 6V12Q20 19 12 23Q4 19 3 12V6ZM8 12L11 15L17 9',flask:'M9 3H15M10 3V10L4 20Q3 22 6 22H18Q21 22 20 20L14 10V3M7 16H17',tactics:'M4 5H20M4 12H20M4 19H20M8 3V7M16 10V14M10 17V21',log:'M5 3H20V22H5Q2 22 2 19V6Q2 3 5 3M7 8H16M7 13H16M7 18H12',switch:'M3 8H19L15 4M21 17H5L9 21',claw:'M5 3L3 12L8 20M12 2L10 12L14 23M20 4L17 13L20 20',chevron:'M9 5L16 12L9 19',fire:'M12 2Q14 8 19 11Q24 19 16 23Q14 17 12 15Q9 19 11 23Q2 22 4 14Q5 10 8 8Q8 13 10 13Q14 9 12 2Z',bolt:'M14 2L4 15H11L9 24L21 10H14Z',ice:'M12 2V23M3 7L21 18M3 18L21 7M9 4L12 7L15 4M9 21L12 18L15 21',dark:'M15 3A10 10 0 1 0 21 18A10 10 0 0 1 15 3Z',thrust:'M3 22L18 5M15 5L22 2L20 9M6 14L12 19',strike:'M8 3L20 7L17 16L5 12ZM11 14L7 24'};
-export const battleIcon=(key:keyof typeof glyphs)=>`<svg viewBox="0 0 24 25" aria-hidden="true"><path d="${glyphs[key]}"/></svg>`;
-function action(label:string,kind:string,value:string,disabled:boolean,cls='',hint='',icon:keyof typeof glyphs='sword'){
+export const battleIcon=uiIcon;
+function action(label:string,kind:string,value:string,disabled:boolean,cls='',hint='',icon:UIIconName='sword'){
  return `<button class="${cls}" aria-label="${esc(label)}" ${hint?`aria-description="${esc(hint)}"`:''} data-action="${kind}" data-value="${esc(value)}" ${disabled?'disabled':''}>${battleIcon(icon)}<span class="command-copy"><strong>${esc(label)}</strong>${hint?`<small>${esc(hint)}</small>`:''}</span></button>`;
 }
 

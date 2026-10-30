@@ -1,3 +1,6 @@
+import {partyPreparation,equipmentPreparation,equipmentConsole} from './PreparationScreen.js';
+import {mountPreparationPortraits} from './renderer/PreparationPortrait.js';
+import {uiButton} from './UIPrimitives.js';
 import {BattleQuickSkills} from './BattleQuickSkills.js';
 import {BATTLE_TITLES,LEGACY_SKILLS,skillEffects,skillTarget} from './BattleText.js';
 import {battleScreen,battleDock,battleSkillDetails,battleQuickEditor,battleInspector,type BattleTab} from './BattleScreen.js';
@@ -8,7 +11,9 @@ import {WorldRuntime,WorldSaveStore,createWorldSave,decodeWorldSave,type WorldSa
 import {CardinalWorldRules} from '@necromance/cardinal-engine';
 import {AuthoredFloorResolver,type AuthoredFloorDefinition} from '@necromance/cardinal-engine';
 import './style.css';
+import './ui-theme.css';
 import './battle.css';
+import './preparation.css';
 import { bindText, CardinalFloorQuestGenerator, CardinalSwordSkillRules as SwordRules, CardinalSkillMasteryRules as MasteryRules, CardinalFloorScaler, CardinalTownEconomyGenerator, CardinalQuestAndTrialGenerator, HybridCardinalTextProvider, TIER1_STORIES, SeededPRNG, SyllableNameGenerator, SPOTS, skills, CardinalSoulRules, CardinalProgressionRules, CardinalEconomyRules as Economy, type MealGrade, CardinalTelemetryRules as TelemetryRules } from '@necromance/cardinal-engine';
 import { createGameSave, GameRuntime, GameSaveStore, IndexedDbSaveAdapter, MemorySaveAdapter, BlacksmithAndSoulLabEngine as Forge, AuthorityTrialManager as Trial, CloudSyncController, type CloudStatus, type GameSave, type TacticsStance, type AllyAction } from '@necromance/core-runtime';
 import { ProceduralWeaponAndPaperDollRenderer as Art } from './renderer/ProceduralWeaponAndPaperDollRenderer.js';
@@ -36,6 +41,7 @@ let game: GameRuntime | undefined, draft: GameSave | undefined, screen = 'regist
 let floorCatalog:AuthoredFloorDefinition[]=[];
 let catalogError='';
 let storyPage=0,lorePage=0;
+let preparationActor='PLAYER',preparationSlot=0,preparationAnnouncement='',equipmentPreviewId:string|undefined;
 let selectedLoreId:string|undefined;
 let disconnectNarrative=()=>{};
 let questLastReportId:string|undefined;
@@ -96,6 +102,7 @@ function navigation() {
     consoleZone.dataset.layout='combat';consoleZone.dataset.turn=c.canPlayerParry?'counter':playerReady?'ready':'waiting';consoleZone.setAttribute('aria-label','戦闘コマンド');consoleZone.innerHTML=battleDock(game,quickSkills.slots(game),targetRow);
     return;
   }
+  if(game?.atTown&&screen==='town'&&townTab==='equipment'){consoleZone.dataset.layout='preparation';consoleZone.setAttribute('aria-label','装備の確定');consoleZone.innerHTML=equipmentConsole(game,equipmentPreviewId);return;}
   consoleZone.setAttribute('aria-label','主要画面');
   const items = [['town', '主街'], ['map', '地図'], ['explore', '探索'], ['lab', 'ソウル'], ['journal', '手帳']] as const;
   consoleZone.innerHTML = items.map(([id, label]) => `<button data-action="navigate" data-value="${id}" aria-current="${screen === id ? 'page' : 'false'}" ${game&&!['recovery','local-conflict'].includes(screen) ? '' : 'disabled'} class="${screen === id ? 'active' : ''}">${icon(id)}<span>${label}</span></button>`).join('');
@@ -138,7 +145,9 @@ function combatScreen() {
 function smithWeapon(){return game!.ownedPlayerWeapons().find(w=>w.id===smithWeaponId)??game!.save.inventory.playerEquippedWeapon;}
 function townScreen() {
   const g = game!, save = g.save, w = townTab==='forge'?smithWeapon():save.inventory.playerEquippedWeapon, wallet = save.inventory.playerWallet;
-  const tabs = [['hub', '広場'], ['forge', '鍛冶'], ['shop', '武具店'], ['broker', '情報屋'], ['cloud','保存同期'],['skills','剣技手帳'],['quests','依頼手帳']];
+  if(g.atTown&&townTab==='party')return partyPreparation(g,quickSkills,preparationActor,preparationSlot,preparationAnnouncement);
+  if(g.atTown&&townTab==='equipment')return equipmentPreparation(g,equipmentPreviewId);
+  const tabs = [['hub', '広場'], ['party','編成'], ['equipment','装備'], ['forge', '鍛冶'], ['shop', '武具店'], ['broker', '情報屋'], ['cloud','保存同期'],['skills','剣技手帳'],['quests','依頼手帳']];
   let body = '';
   if (townTab === 'hub') body = `<div class="panel"><h3>${esc(save.profile.playerName)} / Lv.${save.profile.playerLevel}</h3><p class="experience">XP ${save.inventory.player.experience ?? 0} / ${CardinalProgressionRules.requiredXp(save.profile.playerLevel)} ・ Lv上限 ${CardinalProgressionRules.levelCap(g.floor, !!(g.state.milestoneFlags & 2))}</p><p>${esc(w.name)} +${w.plusLevel} / ATK ${w.atk}</p><span class="dim">未割振ポイント ${save.profile.unallocatedStatPoints}</span><div class="stat-grid">${(['STR', 'VIT', 'AGI', 'DEX'] as const).map(s => button(`${s} ${save.inventory.player.stats[s]} +`, 'stat', s, save.profile.unallocatedStatPoints <= 0)).join('')}</div></div>${save.inventory.allies.map(a => `<div class="panel ally">${Art.paperDoll(a.equippedWeapon.weaponType, a.equippedWeapon.floor, a.actor.role,'EMPTY',a.equippedWeapon.floor,visualIdentity(a.actor.id,a.equippedWeapon))}<div><span class="role">${a.actor.role}</span><div class="ally-name">${esc(a.actor.name)}</div><p class="dim">${esc(a.equippedWeapon.name)} +${a.equippedWeapon.plusLevel}</p></div><span class="dim">Lv.${a.actor.level}</span></div>`).join('')}${button('地図から探索へ', 'navigate', 'map', false, 'full primary')}`;
   if (townTab === 'forge') {
@@ -163,7 +172,7 @@ function townScreen() {
   if(townTab==='broker')body+=authorityPanel();
   if(townTab==='hub')body+='<div class="panel"><h3>四人の会話と武具</h3>'+button('主武器の記録を読む','item-lore',save.inventory.playerEquippedWeapon.id)+save.inventory.allies.map(a=>button(a.actor.name+'と話す','talk',a.actor.role)+button(a.actor.name+'の武具を読む','item-lore',a.equippedWeapon.id)).join('')+'</div>';
   if(selectedLoreId&&Object.hasOwn(g.narrative.lores,selectedLoreId)){const lore=g.narrative.lores[selectedLoreId];body+='<section class="panel" aria-label="武具の記録"><h3>'+esc(lore.name)+'</h3><p>'+esc(lore.text)+'</p>'+button('記録を閉じる','close-lore')+'</section>';}
-  return `${hero('TOWN / THE BLACK IRON QUARTER', save.inventory.playerEquippedWeapon.weaponType)}<div class="content"><div class="eyebrow">A MOMENT OF RESPITE</div><h1 class="title">${esc(g.ecosystem.context.spots.town)}</h1><p class="resource">低級鉱石 ${wallet.lowOre} / 中級 ${wallet.midOre} / 上級 ${wallet.highOre}<br>魂の粉塵 ${wallet.soulDust} / 回復薬 ${save.inventory.player.potions.hp}個 / 万能薬 ${save.inventory.player.potions.cleanse}個</p><div class="tabs">${tabs.map(([id, label]) => button(label, 'town-tab', id, false, townTab === id ? 'active' : '')).join('')}</div>${g.atTown&&save.profile.highestFloorReached>1?`<div class="panel"><label>到達済み階層<select id="return-floor">${Array.from({length:save.profile.highestFloorReached},(_,i)=>`<option value="${i+1}" ${g.floor===i+1?'selected':''}>第${i+1}層${save.floors[i].bossRoomState===2?' / 守護者討伐済':''}</option>`).join('')}</select></label>${button('この階層の街へ','move-floor')}</div>`:''}${g.atTown&&save.floors[99].bossRoomState===2?'<div class="panel"><h2>第100層攻略記録</h2><p>現バージョンの攻略はここで完結です。到達済み階層で探索・育成・残る依頼を続けられます。階層主の再討伐はできません。天空の巨塔は次版の範囲です。</p></div>':''}${g.atTown ? body : `<p class="prose">街の施設は帰還後に利用できます。</p>${button('街へ帰還', 'return', '', !!g.combat || save.run.isAntiCrystalLocked)}`}</div>`;
+  return `${hero('TOWN / THE BLACK IRON QUARTER', save.inventory.playerEquippedWeapon.weaponType)}<div class="content"><div class="eyebrow">A MOMENT OF RESPITE</div><h1 class="title">${esc(g.ecosystem.context.spots.town)}</h1><p class="resource">低級鉱石 ${wallet.lowOre} / 中級 ${wallet.midOre} / 上級 ${wallet.highOre}<br>魂の粉塵 ${wallet.soulDust} / 回復薬 ${save.inventory.player.potions.hp}個 / 万能薬 ${save.inventory.player.potions.cleanse}個</p><div class="town-preparation-links">${uiButton('編成・作戦','town-tab','party',{icon:'tactics'})}${uiButton('装備の比較','town-tab','equipment',{icon:'sword'})}</div><div class="tabs">${tabs.map(([id, label]) => button(label, 'town-tab', id, false, townTab === id ? 'active' : '')).join('')}</div>${g.atTown&&save.profile.highestFloorReached>1?`<div class="panel"><label>到達済み階層<select id="return-floor">${Array.from({length:save.profile.highestFloorReached},(_,i)=>`<option value="${i+1}" ${g.floor===i+1?'selected':''}>第${i+1}層${save.floors[i].bossRoomState===2?' / 守護者討伐済':''}</option>`).join('')}</select></label>${button('この階層の街へ','move-floor')}</div>`:''}${g.atTown&&save.floors[99].bossRoomState===2?'<div class="panel"><h2>第100層攻略記録</h2><p>現バージョンの攻略はここで完結です。到達済み階層で探索・育成・残る依頼を続けられます。階層主の再討伐はできません。天空の巨塔は次版の範囲です。</p></div>':''}${g.atTown ? body : `<p class="prose">街の施設は帰還後に利用できます。</p>${button('街へ帰還', 'return', '', !!g.combat || save.run.isAntiCrystalLocked)}`}</div>`;
 }
 function questBoard(){
  const g=game!,kind=CardinalFloorQuestGenerator.floorKind(g.floor),quests=g.quests.views(),missing=g.quests.missingForBoss(),ctx=g.textContext();
@@ -241,6 +250,7 @@ function render() {
   if(!globalThis.indexedDB)stage.insertAdjacentHTML('afterbegin','<aside class="panel error" role="alert">この環境では端末への保存を使えません。終了前に保存同期からファイルへ退避してください。</aside>');
   if(updateReady)stage.insertAdjacentHTML('afterbegin','<aside class="panel" aria-label="更新の準備">更新を準備しました。保存が完了してから、このゲームのタブをすべて閉じ、開き直すと更新されます。</aside>');
   if(!game?.combat&&game?.floorDefinition?.intent?.storyThemeTitle)stage.insertAdjacentHTML('afterbegin','<p class="panel">'+esc(game.floorDefinition.intent.storyThemeTitle)+'</p>');
+  void mountPreparationPortraits(stage);
   void Art.mountPaperDolls(stage).catch(() => showToast('キャラクター画像を描画できませんでした'));
   if(screen==='town'&&townTab==='hub')stage.insertAdjacentHTML('beforeend',worldEntry());
   navigation();
@@ -324,9 +334,9 @@ async function handle(action: string, value: string) {
     case 'imprint': { const inv = g.save.inventory; const recipe = g.market.recipes[Number(value)]; Forge.imprint(smithWeapon(), recipe, inv.playerSoulInventory, inv.playerWallet, g.ownedPlayerWeapons()); notice('刻印が武器へ宿った'); break; }
     case 'upgrade': notice(Forge.upgrade(smithWeapon(), g.save.inventory.playerWallet, g.random) ? '鍛冶強化に成功した' : '強化は失敗。武器の強化値は維持された'); break;
     case 'refine': Forge.refineUpperOre(g.save.inventory.playerWallet, value as 'midOre' | 'highOre', 1); break;
-    case 'equip': g.equip(value); break;
+    case 'equip': g.equip(value);equipmentPreviewId=value;notice('主武器を装備しました');break;
     case 'sell-weapon':notice(`${g.sellWeapon(value)} Colで売却した`);break;
-    case 'buy': { const item = CardinalTownEconomyGenerator.generateTownMarketAndRecipes(g.floor, g.state.milestoneFlags, g.save.profile.masterSeed).stock.find(w => w.id === value)!; g.purchase(item); notice('購入した武器は鍛冶画面で装備できます'); break; }
+    case 'buy': { const item = CardinalTownEconomyGenerator.generateTownMarketAndRecipes(g.floor, g.state.milestoneFlags, g.save.profile.masterSeed).stock.find(w => w.id === value)!; g.purchase(item); notice('購入した武器は装備画面で持ち替えられます'); break; }
     case 'stat': g.allocateStat(value as 'STR' | 'VIT' | 'AGI' | 'DEX'); break;
     case 'sell-map': notice(`地図の売却額 ${g.progression.sellMap()} Col`); break;
     case 'rumor': notice(provider.generateRumor(g.textContext(), { ...g.state, recentTextRingBuffer: g.save.profile.recentTextRingBuffer }, g.random)); break;
@@ -337,6 +347,15 @@ async function handle(action: string, value: string) {
   if (!g.combat && g.atTown) g.refreshEquipment();
   await g.persist(g.state.bossRoomState === 2 && action === 'act' ? 'ON_FLOOR_BOSS_VICTORY' : undefined);
 }
+document.addEventListener('click',event=>{
+ if(busy||!game?.atTown||game.combat||screen!=='town')return;const target=(event.target as Element).closest<HTMLButtonElement>('[data-prep-actor],[data-prep-slot],[data-prep-assign],[data-equipment-preview],[data-equipment-forge]');if(!target||target.disabled)return;
+ if(target.dataset.prepActor){preparationActor=target.dataset.prepActor;preparationAnnouncement='';}
+ if(target.dataset.prepSlot!==undefined){preparationSlot=Number(target.dataset.prepSlot);preparationAnnouncement='';}
+ if(target.dataset.prepAssign&&quickSkills.assign(game,preparationSlot,target.dataset.prepAssign)){preparationAnnouncement=`${SwordRules.find(target.dataset.prepAssign)!.nameJa}を枠${preparationSlot+1}に登録しました。`;document.querySelector('#status-message')!.textContent=preparationAnnouncement;}
+ if(target.dataset.equipmentPreview)equipmentPreviewId=target.dataset.equipmentPreview;
+ if(target.dataset.equipmentForge){smithWeaponId=target.dataset.equipmentForge;townTab='forge';}
+ render();if(target.dataset.equipmentPreview){const preview=stage.querySelector<HTMLElement>('.gear-showcase');preview?.focus({preventScroll:true});preview?.scrollIntoView({block:'start'});}
+});
 function setBattleModal(open:boolean){stage.querySelectorAll<HTMLElement>('.battle-screen> :not(.battle-deck):not(.battle-sheet-scrim)').forEach(el=>el.inert=open);consoleZone.inert=open;}
 function selectBattleTab(tab:BattleTab,focus=false){
  setBattleModal(true);

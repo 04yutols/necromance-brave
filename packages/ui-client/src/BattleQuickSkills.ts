@@ -13,13 +13,14 @@ export class BattleQuickSkills {
    this.profiles.set(seed,value);
   }return this.profiles.get(seed)!;
  }
- public available(g:GameRuntime){const c=g.combat!,p=c.party.find(a=>a.role==='PLAYER')!;return Skills.forWeapon(p.weaponType,c.skillRulesetVersion).filter(s=>s.unlockProf<=p.proficiency);}
+ private player(g:GameRuntime){return(g.combat?.party??g.party).find(a=>a.role==='PLAYER')!;}
+ public available(g:GameRuntime){const p=this.player(g);return Skills.forWeapon(p.weaponType,g.combat?.skillRulesetVersion??Skills.version).filter(s=>s.unlockProf<=p.proficiency);}
  public slots(g:GameRuntime):(string|undefined)[]{
-  const p=g.combat!.party.find(a=>a.role==='PLAYER')!,allowed=this.available(g).map(s=>s.skillId),stored=this.profile(g)[p.weaponType]??[],ids=stored.filter(id=>allowed.includes(id));for(const id of allowed)if(ids.length<3&&!ids.includes(id))ids.push(id);return Array.from({length:3},(_,i)=>ids[i]);
+  const p=this.player(g),allowed=this.available(g).map(s=>s.skillId),stored=this.profile(g)[p.weaponType]??[],ids=stored.filter(id=>allowed.includes(id));for(const id of allowed)if(ids.length<3&&!ids.includes(id))ids.push(id);return Array.from({length:3},(_,i)=>ids[i]);
  }
  public assign(g:GameRuntime,slot:number,id:string){
   if(!Number.isInteger(slot)||slot<0||slot>2||!this.available(g).some(s=>s.skillId===id))return false;
-  const p=g.combat!.party.find(a=>a.role==='PLAYER')!,slots=this.slots(g),other=slots.indexOf(id),previous=slots[slot];if(other>=0)slots[other]=previous;slots[slot]=id;this.profile(g)[p.weaponType]=slots.filter((id):id is string=>!!id);
+  const p=this.player(g),slots=this.slots(g),other=slots.indexOf(id),previous=slots[slot];if(other>=0)slots[other]=previous;slots[slot]=id;this.profile(g)[p.weaponType]=slots.filter((id):id is string=>!!id);
   try{if(!this.storage)throw Error('Preference storage unavailable');this.storage.setItem(`necromance-quick-skills-v1:${g.save.profile.masterSeed}`,JSON.stringify(this.profile(g)));this.saved=true;}catch{this.saved=false;}return true;
  }
 }

@@ -1,12 +1,12 @@
 /* Vermilion commands share a full-scene battlefield with the live combat renderer. */
-#app-viewport[data-mode="combat"]{--ink:#14191d;--paper:#f3eee1;--muted:#b8c2c0;--red:#d64b3e;display:block;position:relative;isolation:isolate;background:var(--ink);font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-variant-numeric:tabular-nums}
+#app-viewport[data-mode="combat"]{--ink:var(--ui-ink);--paper:var(--ui-paper);--muted:var(--ui-muted);--red:var(--ui-accent);display:block;position:relative;isolation:isolate;background:var(--ink);font-family:var(--ui-font);font-variant-numeric:tabular-nums}
 #app-viewport[data-mode="combat"] #zone-header{position:absolute;z-index:15;inset:15px 64px auto 18px;height:22px;padding:0;border:0;background:none;color:#cbd2cc;font-size:10px;pointer-events:none;text-shadow:0 1px 4px #000}
 #app-viewport[data-mode="combat"] #hdr-wallet{display:none}
 #zone-stage[data-scene="combat"]{position:absolute;inset:0;overflow:hidden;scroll-padding:0;height:100%;background:#111d27}
 .battle-screen{height:100%;min-height:0;position:relative;color:var(--paper);isolation:isolate}
 .battle-screen svg,#zone-console[data-layout="combat"] svg{width:20px;height:23px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 .battle-screen button,#zone-console[data-layout="combat"] button{border-radius:0;font-family:inherit;touch-action:manipulation}
-.battle-screen button:focus-visible,#zone-console[data-layout="combat"] button:focus-visible{outline:2px solid #fff1ba;outline-offset:2px}
+.battle-screen button:focus-visible,#zone-console[data-layout="combat"] button:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
 .battle-arena{position:absolute;inset:0;overflow:hidden;background:#142330}
 .battle-arena:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#08131f50,transparent 24%,transparent 54%,#10161e 76%);box-shadow:inset 0 0 60px #030d1644}
 .battle-screen .combat-scene,.battle-screen .combat-scene[data-ready="true"]{position:absolute;inset:0;width:100%;height:100%;padding:0;background:transparent;display:block}

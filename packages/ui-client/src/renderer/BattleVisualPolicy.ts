@@ -5,7 +5,7 @@ export function battleEnemyAsset(state:BattleViewState):'SLIME'|'WOLF'|'GOLEM'|u
  if(state.enemy.mirror||state.enemy.definition.encounterKind||state.enemy.id.endsWith('_TRAP_MIMIC'))return;
  return({SKEL_SLIME:'SLIME',SKEL_WOLF:'WOLF',SKEL_GOLEM:'GOLEM'} as const)[state.enemy.definition.skeleton as 'SKEL_SLIME'|'SKEL_WOLF'|'SKEL_GOLEM'];
 }
-export function battleActorAsset(actor:BattleViewActor):{actor:'PLAYER'|'DPS'|'TANK';weapon:PixelWeapon}|undefined{
+export function battleActorAsset(actor:Pick<BattleViewActor,'role'|'weapon'|'subEquipment'>):{actor:'PLAYER'|'DPS'|'TANK';weapon:PixelWeapon}|undefined{
  if(actor.subEquipment!=='EMPTY')return;
  if(actor.role==='PLAYER'&&['SWORD_1H','AXE_2H','SCYTHE'].includes(actor.weapon))return{actor:actor.role,weapon:actor.weapon as PixelWeapon};
  if(actor.role==='DPS'&&actor.weapon==='SWORD_1H')return{actor:actor.role,weapon:actor.weapon};

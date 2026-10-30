@@ -34,4 +34,4 @@ npm test -w @necromance/ui-client -- tests/live-battle.spec.ts tests/game.spec.t
 - `parts-mobile.png`：部位選択。
 - その他は全スキル、編集、詳細、低SP、命中時の記録。
 
-次は、今回の配色・文字・操作状態を共通の部品へ整理し、編成・装備画面へ展開する。
+次の[共通UIと編成・装備への展開](../preparation-ui/README.md)で、配色・文字・操作状態を共通の部品へ整理する。
