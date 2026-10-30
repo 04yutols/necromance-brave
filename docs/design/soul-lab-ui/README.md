@@ -37,7 +37,7 @@ npm run build -w @necromance/ui-client
 npm test -w @necromance/ui-client -- tests/soul-lab.spec.ts tests/shop.spec.ts tests/forge.spec.ts tests/game.spec.ts tests/preparation.spec.ts tests/return-report.spec.ts tests/battle-result.spec.ts tests/exploration.spec.ts tests/floor-map.spec.ts tests/town-hub.spec.ts tests/live-battle.spec.ts tests/battle-language.spec.ts tests/world.spec.ts tests/offline-update.spec.ts
 ```
 
-ビルドと関連151件の回帰確認が通過した。効果説明と上限表示を整えた最終状態で、ソウルラボ12件を再実行し通過を確認した。
+実装コミット: `b9cfd52`。ビルドと関連151件の回帰確認が通過した。効果説明と上限表示を整えた最終状態で、ソウルラボ12件を再実行し通過を確認した。
 
 ユーザーのブラウザーや保存データを使わず、隔離したChromeとCardinalで生成したソウル・武器を使う。ソウルラボの12件で、見積りと選択の非破壊性、実際の能力・解放技との一致、連打防止、融合素材の消費と条件、階層主の強化、抽出、分解の確認・中止、収納武器の拡張、副武器・重複制約、費用不足・ランク上限、オフライン復帰、空の所持品、街以外の利用制限を確認する。既存のゲーム進行テストも、新しい見出し・画面切り替え・抽出欄の導線へ更新し、保存後の実数値の検証を維持する。
 
