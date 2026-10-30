@@ -23,10 +23,10 @@
 .gear-current{gap:3px;padding-bottom:8px;margin-bottom:12px}
 .gear-showcase{scroll-margin-top:12px}
 .gear-portrait>.preparation-portrait{height:140px}
-#zone-console[data-layout="preparation"]{grid-template-columns:.95fr 1.8fr;gap:8px}
-#app-viewport[data-mode="other"] #zone-console[data-layout="preparation"] .ui-button{flex-direction:row;gap:7px;padding:9px 6px;min-height:44px;border:1px solid var(--ui-border);background:var(--ui-panel);color:var(--ui-paper);font-size:13px;line-height:1.5}
-#app-viewport[data-mode="other"] #zone-console[data-layout="preparation"] .ui-button-primary{background:var(--ui-paper);color:#17242a;font-weight:800}
-#app-viewport[data-mode="other"] #zone-console[data-layout="preparation"] .ui-button:disabled{background:#253239;color:#9aac9e;border-color:#83977d33}
+#zone-console:is([data-layout="preparation"],[data-layout="map"]){grid-template-columns:.95fr 1.8fr;gap:8px}
+#app-viewport[data-mode="other"] #zone-console:is([data-layout="preparation"],[data-layout="map"]) .ui-button{flex-direction:row;gap:7px;padding:9px 6px;min-height:44px;border:1px solid var(--ui-border);background:var(--ui-panel);color:var(--ui-paper);font-size:13px;line-height:1.5}
+#app-viewport[data-mode="other"] #zone-console:is([data-layout="preparation"],[data-layout="map"]) .ui-button-primary{background:var(--ui-paper);color:#17242a;font-weight:800}
+#app-viewport[data-mode="other"] #zone-console:is([data-layout="preparation"],[data-layout="map"]) .ui-button:disabled{background:#253239;color:#9aac9e;border-color:#83977d33}
 @media(max-height:700px){
  .jrpg-page{padding-top:14px}
  .ui-page-heading{margin-bottom:12px}.ui-page-heading h1{font-size:24px;margin-block:3px}.ui-page-heading p{display:none}
@@ -39,4 +39,4 @@
 
 .gear-showcase:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
 
-#zone-console[data-layout="preparation"] .ui-button:first-child .ui-icon{transform:rotate(180deg)}
+#zone-console:is([data-layout="preparation"],[data-layout="map"]) .ui-button:first-child .ui-icon{transform:rotate(180deg)}

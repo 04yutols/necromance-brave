@@ -46,3 +46,7 @@ npm test -w @necromance/ui-client -- tests/town-hub.spec.ts tests/preparation.sp
 - `facilities-short.png`：小さい画面での施設一覧。
 - `growth-short.png`：能力ポイントの案内から成長欄へ移動。
 - `completion.png`：第100層の攻略記録と到達済み階層への移動。
+
+## 地図改修後の更新
+
+[探索地図の改修](../field-map/README.md)で、一般的な探索案内だけの「次の行動」を非表示にした。具体的な用事がある場合の案内と、編成・装備・出発の入口は維持する。最新の主街の確認画像は `../field-map/town-hub-390.png` などに記録している。

@@ -1,3 +1,4 @@
+import {floorMap,floorMapConsole,mapDestination} from './FloorMap.js';
 import {townHub} from './TownHub.js';
 import {partyPreparation,equipmentPreparation,equipmentConsole} from './PreparationScreen.js';
 import {mountPreparationPortraits} from './renderer/PreparationPortrait.js';
@@ -16,6 +17,7 @@ import './ui-theme.css';
 import './battle.css';
 import './preparation.css';
 import './town.css';
+import './floor-map.css';
 import { bindText, CardinalFloorQuestGenerator, CardinalSwordSkillRules as SwordRules, CardinalSkillMasteryRules as MasteryRules, CardinalFloorScaler, CardinalTownEconomyGenerator, CardinalQuestAndTrialGenerator, HybridCardinalTextProvider, TIER1_STORIES, SeededPRNG, SyllableNameGenerator, SPOTS, skills, CardinalSoulRules, CardinalProgressionRules, CardinalEconomyRules as Economy, type MealGrade, CardinalTelemetryRules as TelemetryRules } from '@necromance/cardinal-engine';
 import { createGameSave, GameRuntime, GameSaveStore, IndexedDbSaveAdapter, MemorySaveAdapter, BlacksmithAndSoulLabEngine as Forge, AuthorityTrialManager as Trial, CloudSyncController, type CloudStatus, type GameSave, type TacticsStance, type AllyAction } from '@necromance/core-runtime';
 import { ProceduralWeaponAndPaperDollRenderer as Art } from './renderer/ProceduralWeaponAndPaperDollRenderer.js';
@@ -59,6 +61,7 @@ function cancelQuickHold(){clearTimeout(quickHold);quickHold=undefined;quickHold
 
 let targetRow: 'FRONT'|'BACK' = 'FRONT';
 let skillTierFilter=0,bookWeapon:Parameters<typeof Art.paperDoll>[0]='SWORD_1H';
+let mapSelection=1,mapContext:string|undefined;
 let suggestedName = bootstrapClient().playerName;
 const nodeLabels = ['通常巡回域', '精鋭魔獣の縄張り', '封印された宝箱', '結晶無効化密室', '安全な野営地', '調査隊の救難信号', '背教者の伏兵', '刻印石碑'];
 function visualIdentity(subjectId: string, main?: { id: string; rarity: NonNullable<VisualIdentity['mainRarity']> }, sub?: { id: string; rarity: NonNullable<VisualIdentity['subRarity']> }): VisualIdentity {
@@ -105,6 +108,7 @@ function navigation() {
     return;
   }
   if(game?.atTown&&screen==='town'&&townTab==='equipment'){consoleZone.dataset.layout='preparation';consoleZone.setAttribute('aria-label','装備の確定');consoleZone.innerHTML=equipmentConsole(game,equipmentPreviewId);return;}
+  if(game&&screen==='map'){consoleZone.dataset.layout='map';consoleZone.setAttribute('aria-label','行き先の確定');consoleZone.innerHTML=floorMapConsole(game,mapSelection);return;}
   consoleZone.setAttribute('aria-label','主要画面');
   const items = [['town', '主街'], ['map', '地図'], ['explore', '探索'], ['lab', 'ソウル'], ['journal', '手帳']] as const;
   consoleZone.innerHTML = items.map(([id, label]) => `<button data-action="navigate" data-value="${id}" aria-current="${screen === id ? 'page' : 'false'}" ${game&&!['recovery','local-conflict'].includes(screen) ? '' : 'disabled'} class="${screen === id ? 'active' : ''}">${icon(id)}<span>${label}</span></button>`).join('');
@@ -115,11 +119,8 @@ function registration() {
 function scout() {
   return `${hero('THE TAVERN / PARTY FORMATION')}<div class="content"><div class="eyebrow">YOUR COMPANIONS</div><h1 class="title">道を拓く、四人。</h1><p class="subtitle">互いの得物と財布は、それぞれのもの。<br>指揮を交わし、肩を並べて進もう。</p>${draft!.inventory.allies.map((a, i) => `<div class="panel ally">${Art.paperDoll(a.equippedWeapon.weaponType, a.equippedWeapon.floor, a.actor.role,'EMPTY',a.equippedWeapon.floor,visualIdentity(a.actor.id,a.equippedWeapon))}<div><div class="role">${a.actor.role}</div><div class="ally-name">${esc(a.actor.name)}</div><p class="dim">${esc(a.equippedWeapon.name)}</p></div>${button('別の冒険者', 'reroll-ally', String(i))}</div>`).join('')}${button('この三人と出発する', 'confirm-party', '', false, 'full primary')}</div>`;
 }
-function mapScreen() {
-  const g = game!, names = Object.values(g.ecosystem.context.spots);
-  const order = [5, 3, 4, 2, 1, 0];
-  return `<div class="content"><div class="eyebrow">FLOOR ${g.floor.toString().padStart(3, '0')} / WORLD MAP</div><h1 class="title">${esc(g.ecosystem.context.theme)}</h1><div class="row"><span class="dim">開拓率</span><span class="gold stat-value">${g.state.exploreProgressPct}%</span></div>${meter(g.state.exploreProgressPct, 100)}<div class="divider"></div>${order.map((i, n) => `<button class="map-node ${g.progression.unlocked(SPOTS[i]) ? '' : 'locked'}" data-action="spot" data-value="${i}" ${g.progression.unlocked(SPOTS[i]) && g.atTown && !g.combat ? '' : 'disabled'}><span class="dot"></span><span class="node-title">${esc(g.progression.unlocked(SPOTS[i]) ? names[i] : '未踏の霧')}<small>${['安全拠点', '通常巡回 / 深度8', '前線防衛 / 深度5', 'ギミック封印 / 深度10', '武技試練 / 深度5', '階層主への道 / 深度15'][i]}</small></span><span class="dim">${g.state.spotExplorePct[i]}%</span></button>${n < order.length - 1 ? '<div class="map-path"></div>' : ''}`).join('')}<div class="two-col" style="margin-top:14px">${button('中間篝火へ', 'shortcut', '8', !(g.state.milestoneFlags & 128) || !g.atTown)}${button(g.state.bossRoomState === 2 ? '守護者討伐済' : '階層主の大扉', 'boss', '', !(g.state.milestoneFlags & 256) || g.state.bossRoomState === 2 || !!g.combat || !!g.save.run.pendingChest || !!g.save.run.pendingCamp || g.quests.missingForBoss().length>0)}</div>${g.quests.enabled&&g.quests.missingForBoss().length?`<div class="panel"><p>決戦準備の依頼が残っています。街の依頼手帳で進捗を確かめよう。</p>${button('依頼手帳を開く','town-tab','quests')}</div>`:''}${g.state.bossRoomState === 2 && g.floor < 100 ? button(`第${g.floor + 1}層へ`, 'next-floor', '', false, 'full primary') : ''}</div>`;
-}
+function mapScreen(){const g=game!;const context=`${g.save.profile.masterSeed}/${g.floor}/${g.save.run.activeSpotId}`;if(mapContext!==context){mapContext=context;mapSelection=g.atTown?1:Math.max(0,SPOTS.indexOf(g.save.run.activeSpotId));}return floorMap(g,mapSelection);}
+
 const hazardLabels = { POISON: '毒', PARALYSIS: '麻痺', FREEZE: '凍結', DARKNESS: '暗闇' };
 function exploration() {
   const g = game!;
@@ -243,7 +244,7 @@ function render() {
   }
   if(store.storageIssue?.code==='CONFLICT')screen='local-conflict';
   stage.setAttribute('aria-busy', String(busy));
-  document.querySelector('#hdr-floor')!.textContent = game ? `第${game.floor}層 / ${(game.combat?Object.values(game.ecosystem.context.spots)[SPOTS.indexOf(game.save.run.activeSpotId)]??'戦闘中':game.ecosystem.context.spots.town)}` : 'NECROMANCE BRAVE';
+  document.querySelector('#hdr-floor')!.textContent = game ? `第${game.floor}層 / ${(game.combat||!game.atTown?Object.values(game.ecosystem.context.spots)[SPOTS.indexOf(game.save.run.activeSpotId)]??'戦闘中':game.ecosystem.context.spots.town)}` : 'NECROMANCE BRAVE';
   document.querySelector('#hdr-wallet')!.textContent = `${game?.save.inventory.playerWallet.col ?? 0} Col`;
   if(['recovery','local-conflict'].includes(screen)){stage.innerHTML=localRecoveryScreen()+worldEntry();navigation();if(message)showToast(message);restoreFocus();return;}
   stage.innerHTML = screen === 'registration' ? registration() : screen === 'scout' ? scout() : game?.combat ? combatScreen() : screen === 'map' ? mapScreen() : screen === 'explore' ? exploration() : screen === 'lab' ? soulLab() : screen === 'journal' ? journal() : townScreen();
@@ -349,6 +350,9 @@ async function handle(action: string, value: string) {
   if (!g.combat && g.atTown) g.refreshEquipment();
   await g.persist(g.state.bossRoomState === 2 && action === 'act' ? 'ON_FLOOR_BOSS_VICTORY' : undefined);
 }
+document.addEventListener('click',event=>{
+ const target=(event.target as Element).closest<HTMLButtonElement>('[data-map-preview],[data-map-select]');if(!target||target.disabled||busy||!game||game.combat||screen!=='map')return;const index=Number(target.dataset.mapPreview??target.dataset.mapSelect);if(!Number.isInteger(index)||index<0||index>=SPOTS.length)return;mapSelection=index;render();const node=mapDestination(game,index);document.querySelector('#status-message')!.textContent=`${node.kind}。${node.name}。${node.status}。${node.hint}`;if(target.dataset.mapSelect!==undefined){const details=stage.querySelector<HTMLElement>('#map-details');details?.setAttribute('tabindex','-1');details?.focus({preventScroll:true});details?.scrollIntoView({block:'start'});}
+});
 document.addEventListener('click',event=>{
  const target=(event.target as Element).closest<HTMLButtonElement>('[data-town-go],[data-town-focus]');if(!target||target.disabled||busy||!game?.atTown||game.combat||screen!=='town'||townTab!=='hub')return;
  if(target.dataset.townFocus){const section=document.getElementById(target.dataset.townFocus);section?.focus({preventScroll:true});section?.scrollIntoView({block:'start'});return;}

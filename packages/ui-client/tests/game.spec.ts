@@ -343,13 +343,13 @@ test('engraved paper dolls retain equipment floors, identity and smooth transpar
  await page.reload();await expect(hero).toHaveAttribute('data-rendered','true');await expect(hero).toHaveAttribute('data-sub-floor','21');
 });
 
-test('equipping another weapon keeps the actual weapon in town and map portraits after reload',async({page})=>{
+test('equipping another weapon keeps the actual weapon after visiting the map and reloading',async({page})=>{
  const save=createGameSave(76543),weapon=structuredClone(CardinalTownEconomyGenerator.generateTownMarketAndRecipes(1,0,76543).stock.find(w=>w.weaponType==='KATANA')!);
  save.inventory.playerWeaponArsenal.push(weapon);await installEconomySave(page,save);
  await page.locator('[data-action="town-tab"][data-value="forge"]').click();
  await page.locator(`[data-action="equip"][data-value="${weapon.id}"]`).click();
  const hero=page.locator('.hero canvas.paper-doll');await expect(hero).toHaveAttribute('data-main','KATANA');
- await page.getByRole('button',{name:'地図',exact:true}).click();await expect(hero).toHaveAttribute('data-main','KATANA');
+ await page.getByRole('button',{name:'地図',exact:true}).click();await expect(page.locator('[data-floor-map]')).toBeVisible();await page.getByRole('button',{name:'主街',exact:true}).click();await expect(hero).toHaveAttribute('data-main','KATANA');
  expect(JSON.parse((await hero.getAttribute('data-identity'))!).mainItemId).toBe(weapon.id);
  await page.reload();await expect(hero).toHaveAttribute('data-main','KATANA');await expect(hero).toHaveAttribute('data-rendered','true');
 });
@@ -463,7 +463,7 @@ test('keyboard focus, expanded text and reduced motion keep mobile controls usab
  await page.locator('[data-action="reroll-player"]').focus();await page.keyboard.press('Enter');await expect(page.locator('[data-action="reroll-player"]')).toBeFocused();
  await page.getByRole('button',{name:'この名前で登録する',exact:true}).click();await page.getByRole('button',{name:'この三人と出発する',exact:true}).click();
  await page.evaluate(()=>document.documentElement.style.fontSize='200%');await page.getByRole('button',{name:'地図',exact:true}).click();
- await expect(page.getByRole('main')).toBeFocused();await expect(page.locator('[data-action="navigate"][data-value="map"]')).toHaveAttribute('aria-current','page');
+ await expect(page.getByRole('main')).toBeFocused();await expect(page.locator('#zone-console')).toHaveAttribute('data-layout','map');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await page.locator('#zone-stage').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
  await page.getByRole('button',{name:'主街',exact:true}).click();await page.getByRole('button',{name:'剣技手帳',exact:true}).click();await expect(page.locator('#skillbook-weapon')).toBeVisible();
  await page.locator('#skillbook-weapon').focus();await page.locator('#skillbook-weapon').selectOption('KATANA');await expect(page.locator('#skillbook-weapon')).toBeFocused();
