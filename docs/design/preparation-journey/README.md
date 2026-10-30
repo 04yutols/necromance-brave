@@ -48,4 +48,4 @@ npm test -w @necromance/ui-client -- tests/preparation-journey.spec.ts tests/sou
 - `processed-comparison.png`：実際に強化・憑依を済ませた武器を、まだ持ち替えずに比較した状態。
 - `offhand-390.png` / `offhand-320.png`：副武器の選択と、現在の装備能力の確認。
 
-次は、所持品が増えた場合の武器種・希少度・憑依状態による絞り込みと並べ替えを整える。その後、帰還から再出撃までを通して説明と操作回数を調整する。
+続く[所持品の絞り込み・並べ替え](../inventory-views/README.md)で、武器種・希少度・憑依状態などから対象を探せるようにした。次は帰還から再出撃までを通して説明と操作回数を調整する。
