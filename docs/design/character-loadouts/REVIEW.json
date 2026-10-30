@@ -1,0 +1,6596 @@
+{
+  "version": "character-presentation-1",
+  "digest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df",
+  "brief": {
+    "version": "character-presentation-1",
+    "weapons": [
+      "SWORD_1H",
+      "RAPIER",
+      "DAGGER",
+      "KATANA",
+      "AXE_2H",
+      "SCYTHE",
+      "MACE_2H"
+    ],
+    "roles": [
+      "PLAYER",
+      "DPS",
+      "TANK",
+      "HEAL"
+    ],
+    "parts": "character-equipment-parts-1",
+    "identity": "Keep subjectId and seed stable across every screen. Main and secondary equipment retain separate item IDs, floors and rarity. Compatibility slots select motion only; draw the actual weapon silhouette.",
+    "attachment": "Main weapon pivot meets the visible hand. Empty offhand on a two-handed weapon uses shaft IK; equipped offhand uses its own IK chain and hand overlay. Keep both feet at the shared ground anchor.",
+    "readability": "Use a stepped dark outline, one steel highlight and one small accent. Keep secondary equipment below or beside the face. HEAL has a sage hood, ivory cloth and the reviewed forward gaze; never use an idle or hurt face as a substitute."
+  },
+  "loadouts": [
+    {
+      "row": 0,
+      "col": 0,
+      "input": {
+        "seed": 76544,
+        "subjectId": "PLAYER",
+        "itemId": "review/SWORD_1H",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "PLAYER",
+        "weapon": "SWORD_1H",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 1916471302
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "37e75e3cc44c38409080a520ef76b03991912b9348280ed2507e680cf5a5e4f0",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER",
+            "itemId": "review/SWORD_1H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 1916471302
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 3155254298,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 2772703854,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1028573908,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1347583195,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 478970429,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "PLAYER",
+          "weapon": "SWORD_1H",
+          "subEquipment": "EMPTY",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "8708d57963e9190fc606dbd7b4b9f1b6daa16c74d01eb7326b6832ee4875b528"
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "input": {
+        "seed": 76544,
+        "subjectId": "PLAYER",
+        "itemId": "review/RAPIER",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "PLAYER",
+        "weapon": "RAPIER",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER",
+          "itemId": "review/RAPIER",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 2,
+          "sparkSeed": 513677339
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "7d36a7a6ba3b37c5af09a226b86b6ef36de86c87177be655cc165ef8f93e5834",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER",
+            "itemId": "review/RAPIER",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 1,
+            "enemyTone": 2,
+            "sparkSeed": 513677339
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 137012717,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 203430400,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1570907882,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 510332815,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 2741346756,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "PLAYER",
+          "weapon": "RAPIER",
+          "subEquipment": "EMPTY",
+          "subjectId": "PLAYER",
+          "itemId": "review/RAPIER",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "8a307b7710fd5c4a77298b0550a66dcdabad9cd07b3f306d8b78fa863213cbc4"
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "input": {
+        "seed": 76544,
+        "subjectId": "PLAYER",
+        "itemId": "review/DAGGER",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "PLAYER",
+        "weapon": "DAGGER",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER",
+          "itemId": "review/DAGGER",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 2,
+          "enemyTone": 2,
+          "sparkSeed": 3077486649
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "331c1e33e75ed424514b0cd54eb8a0b6d52494a427dca941fc7fc8f5d0363faf",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER",
+            "itemId": "review/DAGGER",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 2,
+            "enemyTone": 2,
+            "sparkSeed": 3077486649
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 1398884060,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 1352212542,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1409646411,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 2416377399,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 4090520367,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "PLAYER",
+          "weapon": "DAGGER",
+          "subEquipment": "EMPTY",
+          "subjectId": "PLAYER",
+          "itemId": "review/DAGGER",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "d5951bab56ec1074ad9363ad34d0f76bd55e29910b3914a8c1d951b0477c8ca2"
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "input": {
+        "seed": 76544,
+        "subjectId": "PLAYER",
+        "itemId": "review/KATANA",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "PLAYER",
+        "weapon": "KATANA",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER",
+          "itemId": "review/KATANA",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 2,
+          "sparkSeed": 1942978107
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "5042a3641e32a97ad985b4e41b65037e328446c40a2e067de3e60f9b34b52c3f",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER",
+            "itemId": "review/KATANA",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 1,
+            "enemyTone": 2,
+            "sparkSeed": 1942978107
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 1196136748,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 3372176457,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1259743801,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1298772278,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 3951620308,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "PLAYER",
+          "weapon": "KATANA",
+          "subEquipment": "EMPTY",
+          "subjectId": "PLAYER",
+          "itemId": "review/KATANA",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "4d85f1567d15cb18415de78dc0c8f167e33fa3efff5dae35995aabde7343f2c4"
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "input": {
+        "seed": 76544,
+        "subjectId": "PLAYER",
+        "itemId": "review/AXE_2H",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "PLAYER",
+        "weapon": "AXE_2H",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "AXE_2H",
+          "subjectId": "PLAYER",
+          "itemId": "review/AXE_2H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 2,
+          "enemyTone": 2,
+          "sparkSeed": 3280922278
+        },
+        "skill": "HEAVY_CLEAVE",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "e58c07c0bfe1fb2331930e15c7965796199ec3a71093cbb60a23d9bd8a0865a1",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "AXE_2H",
+            "subjectId": "PLAYER",
+            "itemId": "review/AXE_2H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 2,
+            "enemyTone": 2,
+            "sparkSeed": 3280922278
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "HEAVY_LOAD",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-2.0.0",
+            "style": "OVERHEAD",
+            "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+          }
+        },
+        "duration": 1580,
+        "impactAt": 760,
+        "stop": 88,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            160,
+            90
+          ],
+          [
+            430,
+            200
+          ],
+          [
+            650,
+            248
+          ],
+          [
+            760,
+            320
+          ],
+          [
+            848,
+            368
+          ],
+          [
+            1080,
+            450
+          ],
+          [
+            1260,
+            520
+          ],
+          [
+            1400,
+            620
+          ],
+          [
+            1580,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 650,
+            "seed": 3717835584,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 878,
+            "seed": 1825354889,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 650,
+            "end": 943,
+            "seed": 3061125166,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 760,
+            "end": 910,
+            "seed": 2268720474,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 795,
+            "end": 950,
+            "seed": 3005103434,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "PLAYER",
+          "weapon": "AXE_2H",
+          "subEquipment": "EMPTY",
+          "subjectId": "PLAYER",
+          "itemId": "review/AXE_2H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "504420acd2c354ee5949e7e3e750762426cc0a2a3f81fad5025ac95881bcbda2"
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "input": {
+        "seed": 76544,
+        "subjectId": "PLAYER",
+        "itemId": "review/SCYTHE",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "PLAYER",
+        "weapon": "SCYTHE",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SCYTHE",
+          "subjectId": "PLAYER",
+          "itemId": "review/SCYTHE",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 2,
+          "sparkSeed": 701339938
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "f7de32c67d2afdc2e1a11a871d993d80ae2ed72998a25743812b33b4e9087edc",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SCYTHE",
+            "subjectId": "PLAYER",
+            "itemId": "review/SCYTHE",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 1,
+            "enemyTone": 2,
+            "sparkSeed": 701339938
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 951859612,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 3852331891,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 3659240858,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 3406773318,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 2904015957,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "PLAYER",
+          "weapon": "SCYTHE",
+          "subEquipment": "EMPTY",
+          "subjectId": "PLAYER",
+          "itemId": "review/SCYTHE",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "3f123361fa1583d81ba1dffddc01f0c5e6d3a9be9aa38485efd23310fa3fcfbc"
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "input": {
+        "seed": 76544,
+        "subjectId": "PLAYER",
+        "itemId": "review/MACE_2H",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "PLAYER",
+        "weapon": "MACE_2H",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "AXE_2H",
+          "subjectId": "PLAYER",
+          "itemId": "review/MACE_2H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 2396569900
+        },
+        "skill": "HEAVY_CLEAVE",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "004f9a4ca5a8f886ef314ac99157ba817b3849415a873a5d2c4c9f5f5bd43d1e",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "AXE_2H",
+            "subjectId": "PLAYER",
+            "itemId": "review/MACE_2H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 2396569900
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "HEAVY_LOAD",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-2.0.0",
+            "style": "OVERHEAD",
+            "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+          }
+        },
+        "duration": 1580,
+        "impactAt": 760,
+        "stop": 88,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            160,
+            90
+          ],
+          [
+            430,
+            200
+          ],
+          [
+            650,
+            248
+          ],
+          [
+            760,
+            320
+          ],
+          [
+            848,
+            368
+          ],
+          [
+            1080,
+            450
+          ],
+          [
+            1260,
+            520
+          ],
+          [
+            1400,
+            620
+          ],
+          [
+            1580,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 650,
+            "seed": 449031727,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 878,
+            "seed": 2134090758,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 650,
+            "end": 943,
+            "seed": 3424419562,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 760,
+            "end": 910,
+            "seed": 798784992,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 795,
+            "end": 950,
+            "seed": 2216137818,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "PLAYER",
+          "weapon": "MACE_2H",
+          "subEquipment": "EMPTY",
+          "subjectId": "PLAYER",
+          "itemId": "review/MACE_2H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "120218debb7bb8e505b36e552ff1227432bf4c0df3a3792f463f907d402914f2"
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "input": {
+        "seed": 76544,
+        "subjectId": "DPS",
+        "itemId": "review/SWORD_1H",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "DPS",
+        "weapon": "SWORD_1H",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "DPS",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "DPS",
+          "itemId": "review/SWORD_1H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 1916471302
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "cc1ebb0da63deccdbdd4ebfc2a9c07a70596dfff10d2bde8580bdae906485418",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "DPS",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "DPS",
+            "itemId": "review/SWORD_1H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 1916471302
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 3155254298,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 2772703854,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1028573908,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1347583195,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 478970429,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "DPS",
+          "weapon": "SWORD_1H",
+          "subEquipment": "EMPTY",
+          "subjectId": "DPS",
+          "itemId": "review/SWORD_1H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "b796816da538d77e5485a04425e602c2e83b943489abacc92b3430e780895e0c"
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "input": {
+        "seed": 76544,
+        "subjectId": "DPS",
+        "itemId": "review/RAPIER",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "DPS",
+        "weapon": "RAPIER",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "DPS",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "DPS",
+          "itemId": "review/RAPIER",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 2,
+          "sparkSeed": 513677339
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "d757efab9b32299f75906a95568e9dea06f44477e9c873ebb0829f00d3a6246b",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "DPS",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "DPS",
+            "itemId": "review/RAPIER",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 1,
+            "enemyTone": 2,
+            "sparkSeed": 513677339
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 137012717,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 203430400,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1570907882,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 510332815,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 2741346756,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "DPS",
+          "weapon": "RAPIER",
+          "subEquipment": "EMPTY",
+          "subjectId": "DPS",
+          "itemId": "review/RAPIER",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "660dc48d8a86499010393f8f1988edb7cd1cc5e1371c4ed2fcc3099c21a69b53"
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "input": {
+        "seed": 76544,
+        "subjectId": "DPS",
+        "itemId": "review/DAGGER",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "DPS",
+        "weapon": "DAGGER",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "DPS",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "DPS",
+          "itemId": "review/DAGGER",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 2,
+          "enemyTone": 2,
+          "sparkSeed": 3077486649
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "383d5e52822e76d0463e43e84cdb2dfc233dcc98d48bd674f62bf4b91c16fd35",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "DPS",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "DPS",
+            "itemId": "review/DAGGER",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 2,
+            "enemyTone": 2,
+            "sparkSeed": 3077486649
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 1398884060,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 1352212542,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1409646411,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 2416377399,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 4090520367,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "DPS",
+          "weapon": "DAGGER",
+          "subEquipment": "EMPTY",
+          "subjectId": "DPS",
+          "itemId": "review/DAGGER",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "5038bc9b897ce11784f9daec21d67d65775202514247d526a1d87eb455fc34f8"
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "input": {
+        "seed": 76544,
+        "subjectId": "DPS",
+        "itemId": "review/KATANA",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "DPS",
+        "weapon": "KATANA",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "DPS",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "DPS",
+          "itemId": "review/KATANA",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 2,
+          "sparkSeed": 1942978107
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "870c8dd23c1b29c4bd08412c738cfc23aeaec4382307c1801d128e27beefec8d",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "DPS",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "DPS",
+            "itemId": "review/KATANA",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 1,
+            "enemyTone": 2,
+            "sparkSeed": 1942978107
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 1196136748,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 3372176457,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1259743801,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1298772278,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 3951620308,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "DPS",
+          "weapon": "KATANA",
+          "subEquipment": "EMPTY",
+          "subjectId": "DPS",
+          "itemId": "review/KATANA",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "69f0f156ac7b530525f113f51f70770d63f7893a5e09513a98430cd6dac3a22b"
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "input": {
+        "seed": 76544,
+        "subjectId": "DPS",
+        "itemId": "review/AXE_2H",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "DPS",
+        "weapon": "AXE_2H",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "DPS",
+          "enemy": "WOLF",
+          "weapon": "AXE_2H",
+          "subjectId": "DPS",
+          "itemId": "review/AXE_2H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 2,
+          "enemyTone": 2,
+          "sparkSeed": 3280922278
+        },
+        "skill": "HEAVY_CLEAVE",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "db93af7a04475c10f929a732914f82f4ddbd8663d2c7097151845d073f3511ac",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "DPS",
+            "enemy": "WOLF",
+            "weapon": "AXE_2H",
+            "subjectId": "DPS",
+            "itemId": "review/AXE_2H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 2,
+            "enemyTone": 2,
+            "sparkSeed": 3280922278
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "HEAVY_LOAD",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-2.0.0",
+            "style": "OVERHEAD",
+            "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+          }
+        },
+        "duration": 1580,
+        "impactAt": 760,
+        "stop": 88,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            160,
+            90
+          ],
+          [
+            430,
+            200
+          ],
+          [
+            650,
+            248
+          ],
+          [
+            760,
+            320
+          ],
+          [
+            848,
+            368
+          ],
+          [
+            1080,
+            450
+          ],
+          [
+            1260,
+            520
+          ],
+          [
+            1400,
+            620
+          ],
+          [
+            1580,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 650,
+            "seed": 3717835584,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 878,
+            "seed": 1825354889,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 650,
+            "end": 943,
+            "seed": 3061125166,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 760,
+            "end": 910,
+            "seed": 2268720474,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 795,
+            "end": 950,
+            "seed": 3005103434,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "DPS",
+          "weapon": "AXE_2H",
+          "subEquipment": "EMPTY",
+          "subjectId": "DPS",
+          "itemId": "review/AXE_2H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "48bb5290bc656220ff5d89eccf3732e085e07855fa568aca2b7de97531404507"
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "input": {
+        "seed": 76544,
+        "subjectId": "DPS",
+        "itemId": "review/SCYTHE",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "DPS",
+        "weapon": "SCYTHE",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "DPS",
+          "enemy": "WOLF",
+          "weapon": "SCYTHE",
+          "subjectId": "DPS",
+          "itemId": "review/SCYTHE",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 2,
+          "sparkSeed": 701339938
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "a0d470d51f69addb9bd1dd5efa6789ba82ace385bc5c784403570dc478add410",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "DPS",
+            "enemy": "WOLF",
+            "weapon": "SCYTHE",
+            "subjectId": "DPS",
+            "itemId": "review/SCYTHE",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 1,
+            "enemyTone": 2,
+            "sparkSeed": 701339938
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 951859612,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 3852331891,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 3659240858,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 3406773318,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 2904015957,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "DPS",
+          "weapon": "SCYTHE",
+          "subEquipment": "EMPTY",
+          "subjectId": "DPS",
+          "itemId": "review/SCYTHE",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "16631d8e341d82dfa55b198fb5c5bbbb7ece8c6c95e2a08d4c4f795078e5a7a1"
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "input": {
+        "seed": 76544,
+        "subjectId": "DPS",
+        "itemId": "review/MACE_2H",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "DPS",
+        "weapon": "MACE_2H",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "DPS",
+          "enemy": "WOLF",
+          "weapon": "AXE_2H",
+          "subjectId": "DPS",
+          "itemId": "review/MACE_2H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 2396569900
+        },
+        "skill": "HEAVY_CLEAVE",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "bc7a737a1509cc331817e7bb3e92f61e22cda1deb1f5f95c9cce924d94a816e4",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "DPS",
+            "enemy": "WOLF",
+            "weapon": "AXE_2H",
+            "subjectId": "DPS",
+            "itemId": "review/MACE_2H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 2396569900
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "HEAVY_LOAD",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-2.0.0",
+            "style": "OVERHEAD",
+            "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+          }
+        },
+        "duration": 1580,
+        "impactAt": 760,
+        "stop": 88,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            160,
+            90
+          ],
+          [
+            430,
+            200
+          ],
+          [
+            650,
+            248
+          ],
+          [
+            760,
+            320
+          ],
+          [
+            848,
+            368
+          ],
+          [
+            1080,
+            450
+          ],
+          [
+            1260,
+            520
+          ],
+          [
+            1400,
+            620
+          ],
+          [
+            1580,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 650,
+            "seed": 449031727,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 878,
+            "seed": 2134090758,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 650,
+            "end": 943,
+            "seed": 3424419562,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 760,
+            "end": 910,
+            "seed": 798784992,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 795,
+            "end": 950,
+            "seed": 2216137818,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "DPS",
+          "weapon": "MACE_2H",
+          "subEquipment": "EMPTY",
+          "subjectId": "DPS",
+          "itemId": "review/MACE_2H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "c1a7e1ddaf628e9e3ece352af67cb13336efa00992f6bf388bda58bed27cc3ff"
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "input": {
+        "seed": 76544,
+        "subjectId": "TANK",
+        "itemId": "review/SWORD_1H",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "TANK",
+        "weapon": "SWORD_1H",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "TANK",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "TANK",
+          "itemId": "review/SWORD_1H",
+          "enemyId": "review-target",
+          "cloth": 1,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 1916471302
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "347e73198ee5e50db9449e3d00159bf56f81e440ff65edcf1e02a93436c49219",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "TANK",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "TANK",
+            "itemId": "review/SWORD_1H",
+            "enemyId": "review-target",
+            "cloth": 1,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 1916471302
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 3155254298,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 2772703854,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1028573908,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1347583195,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 478970429,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "TANK",
+          "weapon": "SWORD_1H",
+          "subEquipment": "EMPTY",
+          "subjectId": "TANK",
+          "itemId": "review/SWORD_1H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "2fdd179fa64a2dbe625e9920a33e10a907e2b3f8926d9a14ed6c76b583358744"
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "input": {
+        "seed": 76544,
+        "subjectId": "TANK",
+        "itemId": "review/RAPIER",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "TANK",
+        "weapon": "RAPIER",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "TANK",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "TANK",
+          "itemId": "review/RAPIER",
+          "enemyId": "review-target",
+          "cloth": 1,
+          "gem": 1,
+          "enemyTone": 2,
+          "sparkSeed": 513677339
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "64a737697f5e7116a8e1ed099166ba6833168a349f561faf57f228725f885405",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "TANK",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "TANK",
+            "itemId": "review/RAPIER",
+            "enemyId": "review-target",
+            "cloth": 1,
+            "gem": 1,
+            "enemyTone": 2,
+            "sparkSeed": 513677339
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 137012717,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 203430400,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1570907882,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 510332815,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 2741346756,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "TANK",
+          "weapon": "RAPIER",
+          "subEquipment": "EMPTY",
+          "subjectId": "TANK",
+          "itemId": "review/RAPIER",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "73f1bcc12a1c4477749619057f56fb41e2da04fdbe64b955da4ff88153c0c6b6"
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "input": {
+        "seed": 76544,
+        "subjectId": "TANK",
+        "itemId": "review/DAGGER",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "TANK",
+        "weapon": "DAGGER",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "TANK",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "TANK",
+          "itemId": "review/DAGGER",
+          "enemyId": "review-target",
+          "cloth": 1,
+          "gem": 2,
+          "enemyTone": 2,
+          "sparkSeed": 3077486649
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "51393c7def61d43e9fb77b08fc5180f61b606649b37d72e84da9da1e7ca4d9b8",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "TANK",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "TANK",
+            "itemId": "review/DAGGER",
+            "enemyId": "review-target",
+            "cloth": 1,
+            "gem": 2,
+            "enemyTone": 2,
+            "sparkSeed": 3077486649
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 1398884060,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 1352212542,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1409646411,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 2416377399,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 4090520367,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "TANK",
+          "weapon": "DAGGER",
+          "subEquipment": "EMPTY",
+          "subjectId": "TANK",
+          "itemId": "review/DAGGER",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "92cfbd908ae37e752d2e77cfd2f4c19019802c543c7139b8db97915c2c26e79d"
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "input": {
+        "seed": 76544,
+        "subjectId": "TANK",
+        "itemId": "review/KATANA",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "TANK",
+        "weapon": "KATANA",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "TANK",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "TANK",
+          "itemId": "review/KATANA",
+          "enemyId": "review-target",
+          "cloth": 1,
+          "gem": 1,
+          "enemyTone": 2,
+          "sparkSeed": 1942978107
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "0d6e198f80ae98e2c07c91afdb8b822261160cd7d64c5fbf182c177ef93d58dd",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "TANK",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "TANK",
+            "itemId": "review/KATANA",
+            "enemyId": "review-target",
+            "cloth": 1,
+            "gem": 1,
+            "enemyTone": 2,
+            "sparkSeed": 1942978107
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 1196136748,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 3372176457,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1259743801,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1298772278,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 3951620308,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "TANK",
+          "weapon": "KATANA",
+          "subEquipment": "EMPTY",
+          "subjectId": "TANK",
+          "itemId": "review/KATANA",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "b539966edcda9606cf2451d4ed1c027cf491103cd63eee3e2696ecb28851f957"
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "input": {
+        "seed": 76544,
+        "subjectId": "TANK",
+        "itemId": "review/AXE_2H",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "TANK",
+        "weapon": "AXE_2H",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "TANK",
+          "enemy": "WOLF",
+          "weapon": "AXE_2H",
+          "subjectId": "TANK",
+          "itemId": "review/AXE_2H",
+          "enemyId": "review-target",
+          "cloth": 1,
+          "gem": 2,
+          "enemyTone": 2,
+          "sparkSeed": 3280922278
+        },
+        "skill": "HEAVY_CLEAVE",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "c0ef7aa1e5fc430a0aa5cd5cd409ed1d1c83335624dfa07a241bc51f1033bc08",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "TANK",
+            "enemy": "WOLF",
+            "weapon": "AXE_2H",
+            "subjectId": "TANK",
+            "itemId": "review/AXE_2H",
+            "enemyId": "review-target",
+            "cloth": 1,
+            "gem": 2,
+            "enemyTone": 2,
+            "sparkSeed": 3280922278
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "HEAVY_LOAD",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-2.0.0",
+            "style": "OVERHEAD",
+            "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+          }
+        },
+        "duration": 1580,
+        "impactAt": 760,
+        "stop": 88,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            160,
+            90
+          ],
+          [
+            430,
+            200
+          ],
+          [
+            650,
+            248
+          ],
+          [
+            760,
+            320
+          ],
+          [
+            848,
+            368
+          ],
+          [
+            1080,
+            450
+          ],
+          [
+            1260,
+            520
+          ],
+          [
+            1400,
+            620
+          ],
+          [
+            1580,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 650,
+            "seed": 3717835584,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 878,
+            "seed": 1825354889,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 650,
+            "end": 943,
+            "seed": 3061125166,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 760,
+            "end": 910,
+            "seed": 2268720474,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 795,
+            "end": 950,
+            "seed": 3005103434,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "TANK",
+          "weapon": "AXE_2H",
+          "subEquipment": "EMPTY",
+          "subjectId": "TANK",
+          "itemId": "review/AXE_2H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "7a01bbd979ed457375601a497315c26cf04e7a5eb8de0a024365206f6cc79b2a"
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "input": {
+        "seed": 76544,
+        "subjectId": "TANK",
+        "itemId": "review/SCYTHE",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "TANK",
+        "weapon": "SCYTHE",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "TANK",
+          "enemy": "WOLF",
+          "weapon": "SCYTHE",
+          "subjectId": "TANK",
+          "itemId": "review/SCYTHE",
+          "enemyId": "review-target",
+          "cloth": 1,
+          "gem": 1,
+          "enemyTone": 2,
+          "sparkSeed": 701339938
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "e9a99d7925c36ccb3a3a34c0c00665c0784651288a8c833458568e2edb75ae3f",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "TANK",
+            "enemy": "WOLF",
+            "weapon": "SCYTHE",
+            "subjectId": "TANK",
+            "itemId": "review/SCYTHE",
+            "enemyId": "review-target",
+            "cloth": 1,
+            "gem": 1,
+            "enemyTone": 2,
+            "sparkSeed": 701339938
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 951859612,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 3852331891,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 3659240858,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 3406773318,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 2904015957,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "TANK",
+          "weapon": "SCYTHE",
+          "subEquipment": "EMPTY",
+          "subjectId": "TANK",
+          "itemId": "review/SCYTHE",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "a9e35a5ec765c4a9a8ae14c4e0ffb618f45d6037d8afc528a7ea2641643bed84"
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "input": {
+        "seed": 76544,
+        "subjectId": "TANK",
+        "itemId": "review/MACE_2H",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "TANK",
+        "weapon": "MACE_2H",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "TANK",
+          "enemy": "WOLF",
+          "weapon": "AXE_2H",
+          "subjectId": "TANK",
+          "itemId": "review/MACE_2H",
+          "enemyId": "review-target",
+          "cloth": 1,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 2396569900
+        },
+        "skill": "HEAVY_CLEAVE",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "7ac3d6c2fae7c125851a7c9d97f6e5f77e5d413e559eeaa54ae40415ffa0647b",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "TANK",
+            "enemy": "WOLF",
+            "weapon": "AXE_2H",
+            "subjectId": "TANK",
+            "itemId": "review/MACE_2H",
+            "enemyId": "review-target",
+            "cloth": 1,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 2396569900
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "HEAVY_LOAD",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-2.0.0",
+            "style": "OVERHEAD",
+            "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+          }
+        },
+        "duration": 1580,
+        "impactAt": 760,
+        "stop": 88,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            160,
+            90
+          ],
+          [
+            430,
+            200
+          ],
+          [
+            650,
+            248
+          ],
+          [
+            760,
+            320
+          ],
+          [
+            848,
+            368
+          ],
+          [
+            1080,
+            450
+          ],
+          [
+            1260,
+            520
+          ],
+          [
+            1400,
+            620
+          ],
+          [
+            1580,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 650,
+            "seed": 449031727,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 878,
+            "seed": 2134090758,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 650,
+            "end": 943,
+            "seed": 3424419562,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 760,
+            "end": 910,
+            "seed": 798784992,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 795,
+            "end": 950,
+            "seed": 2216137818,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "TANK",
+          "weapon": "MACE_2H",
+          "subEquipment": "EMPTY",
+          "subjectId": "TANK",
+          "itemId": "review/MACE_2H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "0ada143b7025e20d213afdeafa7d8e44dd337f83953d446e63ffd9c64e669a19"
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "input": {
+        "seed": 76544,
+        "subjectId": "HEAL",
+        "itemId": "review/SWORD_1H",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "HEAL",
+        "weapon": "SWORD_1H",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "HEAL",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "HEAL",
+          "itemId": "review/SWORD_1H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 1916471302
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "163d99584798a787c87032a6d32f743b7a285fdfb48ed78ee75754b9cbc9f1d1",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "HEAL",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "HEAL",
+            "itemId": "review/SWORD_1H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 1916471302
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 3155254298,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 2772703854,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1028573908,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1347583195,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 478970429,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "HEAL",
+          "weapon": "SWORD_1H",
+          "subEquipment": "EMPTY",
+          "subjectId": "HEAL",
+          "itemId": "review/SWORD_1H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "c37511b6a238e4659ca85278774b2b96f4bf2a44cad14924a2fcdf5be32b93a1"
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "input": {
+        "seed": 76544,
+        "subjectId": "HEAL",
+        "itemId": "review/RAPIER",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "HEAL",
+        "weapon": "RAPIER",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "HEAL",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "HEAL",
+          "itemId": "review/RAPIER",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 2,
+          "sparkSeed": 513677339
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "3d2f61ab53371ff7ae163b065408ae30d7546d649e1da595abf8ad3193d92049",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "HEAL",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "HEAL",
+            "itemId": "review/RAPIER",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 1,
+            "enemyTone": 2,
+            "sparkSeed": 513677339
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 137012717,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 203430400,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1570907882,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 510332815,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 2741346756,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "HEAL",
+          "weapon": "RAPIER",
+          "subEquipment": "EMPTY",
+          "subjectId": "HEAL",
+          "itemId": "review/RAPIER",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "cc55fd7c49fcd8313ec5ebd9496fef53c87d4d703cdeeb2e782772ecce1483fd"
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "input": {
+        "seed": 76544,
+        "subjectId": "HEAL",
+        "itemId": "review/DAGGER",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "HEAL",
+        "weapon": "DAGGER",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "HEAL",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "HEAL",
+          "itemId": "review/DAGGER",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 2,
+          "enemyTone": 2,
+          "sparkSeed": 3077486649
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "3bbf95287220c93692ee92c242d7ebada15b8c1d8fd7c07fba3e6b7e2136eda2",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "HEAL",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "HEAL",
+            "itemId": "review/DAGGER",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 2,
+            "enemyTone": 2,
+            "sparkSeed": 3077486649
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 1398884060,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 1352212542,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1409646411,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 2416377399,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 4090520367,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "HEAL",
+          "weapon": "DAGGER",
+          "subEquipment": "EMPTY",
+          "subjectId": "HEAL",
+          "itemId": "review/DAGGER",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "2e6b384257185657b1f178f95588c6ceaa30055f6b4c2dadfa9fe4a9adb15093"
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "input": {
+        "seed": 76544,
+        "subjectId": "HEAL",
+        "itemId": "review/KATANA",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "HEAL",
+        "weapon": "KATANA",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "HEAL",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "HEAL",
+          "itemId": "review/KATANA",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 2,
+          "sparkSeed": 1942978107
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "162d063ecd95acc212e4f109f4db33ed68f7872fe0cba64bcd87bcf47bcf4153",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "HEAL",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "HEAL",
+            "itemId": "review/KATANA",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 1,
+            "enemyTone": 2,
+            "sparkSeed": 1942978107
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 1196136748,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 3372176457,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1259743801,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1298772278,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 3951620308,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "HEAL",
+          "weapon": "KATANA",
+          "subEquipment": "EMPTY",
+          "subjectId": "HEAL",
+          "itemId": "review/KATANA",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "17d03291e635108f2622aeb9e24bd4d8a864cf1a665b0aa64927641477d90f7e"
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "input": {
+        "seed": 76544,
+        "subjectId": "HEAL",
+        "itemId": "review/AXE_2H",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "HEAL",
+        "weapon": "AXE_2H",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "HEAL",
+          "enemy": "WOLF",
+          "weapon": "AXE_2H",
+          "subjectId": "HEAL",
+          "itemId": "review/AXE_2H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 2,
+          "enemyTone": 2,
+          "sparkSeed": 3280922278
+        },
+        "skill": "HEAVY_CLEAVE",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "9da90672436b42623b949d27f219324f79a2ab4d24275fa0ac72520ab7246b63",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "HEAL",
+            "enemy": "WOLF",
+            "weapon": "AXE_2H",
+            "subjectId": "HEAL",
+            "itemId": "review/AXE_2H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 2,
+            "enemyTone": 2,
+            "sparkSeed": 3280922278
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "HEAVY_LOAD",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-2.0.0",
+            "style": "OVERHEAD",
+            "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+          }
+        },
+        "duration": 1580,
+        "impactAt": 760,
+        "stop": 88,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            160,
+            90
+          ],
+          [
+            430,
+            200
+          ],
+          [
+            650,
+            248
+          ],
+          [
+            760,
+            320
+          ],
+          [
+            848,
+            368
+          ],
+          [
+            1080,
+            450
+          ],
+          [
+            1260,
+            520
+          ],
+          [
+            1400,
+            620
+          ],
+          [
+            1580,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 650,
+            "seed": 3717835584,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 878,
+            "seed": 1825354889,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 650,
+            "end": 943,
+            "seed": 3061125166,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 760,
+            "end": 910,
+            "seed": 2268720474,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 795,
+            "end": 950,
+            "seed": 3005103434,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "HEAL",
+          "weapon": "AXE_2H",
+          "subEquipment": "EMPTY",
+          "subjectId": "HEAL",
+          "itemId": "review/AXE_2H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "dfa4ee129561908a38fda3942e4cfd068c7d2a19edf93a827abd4d9d8fde3024"
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "input": {
+        "seed": 76544,
+        "subjectId": "HEAL",
+        "itemId": "review/SCYTHE",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "HEAL",
+        "weapon": "SCYTHE",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "HEAL",
+          "enemy": "WOLF",
+          "weapon": "SCYTHE",
+          "subjectId": "HEAL",
+          "itemId": "review/SCYTHE",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 2,
+          "sparkSeed": 701339938
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "72efc83323be71d9c191e11d846bcc5a7263a433d779f6d9af2f36264bd781e3",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "HEAL",
+            "enemy": "WOLF",
+            "weapon": "SCYTHE",
+            "subjectId": "HEAL",
+            "itemId": "review/SCYTHE",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 1,
+            "enemyTone": 2,
+            "sparkSeed": 701339938
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 951859612,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 3852331891,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 3659240858,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 3406773318,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 2904015957,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "HEAL",
+          "weapon": "SCYTHE",
+          "subEquipment": "EMPTY",
+          "subjectId": "HEAL",
+          "itemId": "review/SCYTHE",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "11559478d670f6c8df82a032c8a940db7a34d20e0137732c5923b799dd2977b2"
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "input": {
+        "seed": 76544,
+        "subjectId": "HEAL",
+        "itemId": "review/MACE_2H",
+        "subItemId": "review/sub/EMPTY",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "HEAL",
+        "weapon": "MACE_2H",
+        "subEquipment": "EMPTY"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "HEAL",
+          "enemy": "WOLF",
+          "weapon": "AXE_2H",
+          "subjectId": "HEAL",
+          "itemId": "review/MACE_2H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 2396569900
+        },
+        "skill": "HEAVY_CLEAVE",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "1f8ec5a9e8655907cd78ab2270bd31081b52878f736155c56bf2c3b6927221ad",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "HEAL",
+            "enemy": "WOLF",
+            "weapon": "AXE_2H",
+            "subjectId": "HEAL",
+            "itemId": "review/MACE_2H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 2396569900
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "HEAVY_LOAD",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-2.0.0",
+            "style": "OVERHEAD",
+            "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+          }
+        },
+        "duration": 1580,
+        "impactAt": 760,
+        "stop": 88,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            160,
+            90
+          ],
+          [
+            430,
+            200
+          ],
+          [
+            650,
+            248
+          ],
+          [
+            760,
+            320
+          ],
+          [
+            848,
+            368
+          ],
+          [
+            1080,
+            450
+          ],
+          [
+            1260,
+            520
+          ],
+          [
+            1400,
+            620
+          ],
+          [
+            1580,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 650,
+            "seed": 449031727,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 878,
+            "seed": 2134090758,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 650,
+            "end": 943,
+            "seed": 3424419562,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 760,
+            "end": 910,
+            "seed": 798784992,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 795,
+            "end": 950,
+            "seed": 2216137818,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "HEAL",
+          "weapon": "MACE_2H",
+          "subEquipment": "EMPTY",
+          "subjectId": "HEAL",
+          "itemId": "review/MACE_2H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "aa48a440196b6fe74f7e62fc09bd27284ac7dcb42ae28ac4634e44804e34282e"
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "input": {
+        "seed": 76544,
+        "subjectId": "PLAYER",
+        "itemId": "review/SWORD_1H",
+        "subItemId": "review/sub/SHIELD",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "PLAYER",
+        "weapon": "SWORD_1H",
+        "subEquipment": "SHIELD"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 1916471302
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "633ae70781d14b93652a96010d3eed7fab5524d8c9e7f63f55d0e29f177a9483",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER",
+            "itemId": "review/SWORD_1H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 1916471302
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 3155254298,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 2772703854,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1028573908,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1347583195,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 478970429,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "PLAYER",
+          "weapon": "SWORD_1H",
+          "subEquipment": "SHIELD",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target",
+          "subItemId": "review/sub/SHIELD",
+          "subFloor": 3,
+          "subRarity": "COMMON"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "0dca74c4e9098594802fca11eb031952a8500c2a997074f9deabaa69197ad4ba"
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "input": {
+        "seed": 76544,
+        "subjectId": "PLAYER",
+        "itemId": "review/SWORD_1H",
+        "subItemId": "review/sub/SWORD_1H",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "PLAYER",
+        "weapon": "SWORD_1H",
+        "subEquipment": "SWORD_1H"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 1916471302
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "cac34030881502b45bd275710d554898687af9305366250efdf5ec2e64d8feba",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER",
+            "itemId": "review/SWORD_1H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 1916471302
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 3155254298,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 2772703854,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1028573908,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1347583195,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 478970429,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "PLAYER",
+          "weapon": "SWORD_1H",
+          "subEquipment": "SWORD_1H",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target",
+          "subItemId": "review/sub/SWORD_1H",
+          "subFloor": 3,
+          "subRarity": "COMMON"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "c696fd8b072e9369aa1dd37343469545466afc4b9fe861c7b41875ec14ce6cda"
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "input": {
+        "seed": 76544,
+        "subjectId": "PLAYER",
+        "itemId": "review/SWORD_1H",
+        "subItemId": "review/sub/RAPIER",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "PLAYER",
+        "weapon": "SWORD_1H",
+        "subEquipment": "RAPIER"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 1916471302
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "487e4956c41f6f8217134279b109bcb801ad90f4edeee6c871eaacaf0d027194",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER",
+            "itemId": "review/SWORD_1H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 1916471302
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 3155254298,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 2772703854,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1028573908,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1347583195,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 478970429,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "PLAYER",
+          "weapon": "SWORD_1H",
+          "subEquipment": "RAPIER",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target",
+          "subItemId": "review/sub/RAPIER",
+          "subFloor": 3,
+          "subRarity": "COMMON"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "7bb047e9b698b5dcd2b4b4aebaa930f513a6e3a3c65ffe8cc3d7363cf835eff1"
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "input": {
+        "seed": 76544,
+        "subjectId": "PLAYER",
+        "itemId": "review/SWORD_1H",
+        "subItemId": "review/sub/DAGGER",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "PLAYER",
+        "weapon": "SWORD_1H",
+        "subEquipment": "DAGGER"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 1916471302
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "bd643c9bc2bce40476cb34704c7bee86626f9e1e32f4891394babe16ba2f2345",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER",
+            "itemId": "review/SWORD_1H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 1916471302
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 3155254298,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 2772703854,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1028573908,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1347583195,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 478970429,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "PLAYER",
+          "weapon": "SWORD_1H",
+          "subEquipment": "DAGGER",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target",
+          "subItemId": "review/sub/DAGGER",
+          "subFloor": 3,
+          "subRarity": "COMMON"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "096defda40914cc3ba3d63747d542d9859388dac3783540016788f6bbe2f4b5c"
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "input": {
+        "seed": 76544,
+        "subjectId": "PLAYER",
+        "itemId": "review/SWORD_1H",
+        "subItemId": "review/sub/KATANA",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "PLAYER",
+        "weapon": "SWORD_1H",
+        "subEquipment": "KATANA"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 1916471302
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "4d3d1742ebdad6b931a801e07e312b07cf6f4ba24d78eec266717ea879916923",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER",
+            "itemId": "review/SWORD_1H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 1916471302
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 3155254298,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 2772703854,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1028573908,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1347583195,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 478970429,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "PLAYER",
+          "weapon": "SWORD_1H",
+          "subEquipment": "KATANA",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target",
+          "subItemId": "review/sub/KATANA",
+          "subFloor": 3,
+          "subRarity": "COMMON"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "bc5b140e00c62defd8547d71305a2373fc2099fc9b74400ded907958d577f827"
+    },
+    {
+      "row": 4,
+      "col": 5,
+      "input": {
+        "seed": 76544,
+        "subjectId": "PLAYER",
+        "itemId": "review/SWORD_1H",
+        "subItemId": "review/sub/AXE_2H",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "PLAYER",
+        "weapon": "SWORD_1H",
+        "subEquipment": "AXE_2H"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 1916471302
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "66c07928bf6e9306965c819ce37f765336bf06a84a5b9857932370e05dc7d1dd",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER",
+            "itemId": "review/SWORD_1H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 1916471302
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 3155254298,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 2772703854,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1028573908,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1347583195,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 478970429,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "PLAYER",
+          "weapon": "SWORD_1H",
+          "subEquipment": "AXE_2H",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target",
+          "subItemId": "review/sub/AXE_2H",
+          "subFloor": 3,
+          "subRarity": "COMMON"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "d440b009912e78b696e0a8ee58b572d46d8e40f1cd7a5d064a74287572106675"
+    },
+    {
+      "row": 4,
+      "col": 6,
+      "input": {
+        "seed": 76544,
+        "subjectId": "PLAYER",
+        "itemId": "review/SWORD_1H",
+        "subItemId": "review/sub/SCYTHE",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "PLAYER",
+        "weapon": "SWORD_1H",
+        "subEquipment": "SCYTHE"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 1916471302
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "c78d9f1f59ea343c7bf7235cbfff76cd9de730f30a650874b327e9c54fd1e630",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER",
+            "itemId": "review/SWORD_1H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 1916471302
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 3155254298,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 2772703854,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1028573908,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1347583195,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 478970429,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "PLAYER",
+          "weapon": "SWORD_1H",
+          "subEquipment": "SCYTHE",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target",
+          "subItemId": "review/sub/SCYTHE",
+          "subFloor": 3,
+          "subRarity": "COMMON"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "5d5e9beebb23c38a8d15be4703105f46c765954599880ea591e94d9e48c0734b"
+    },
+    {
+      "row": 4,
+      "col": 7,
+      "input": {
+        "seed": 76544,
+        "subjectId": "PLAYER",
+        "itemId": "review/SWORD_1H",
+        "subItemId": "review/sub/MACE_2H",
+        "floor": 3,
+        "subFloor": 3,
+        "enemy": "WOLF",
+        "enemyId": "review-target",
+        "actor": "PLAYER",
+        "weapon": "SWORD_1H",
+        "subEquipment": "MACE_2H"
+      },
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 1916471302
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "5af49b9615e554cf979b14a178c001448d361bf061a2b42bfd975d98c2b71251",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER",
+            "itemId": "review/SWORD_1H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 1916471302
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 3155254298,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 2772703854,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1028573908,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1347583195,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 478970429,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "PLAYER",
+          "weapon": "SWORD_1H",
+          "subEquipment": "MACE_2H",
+          "subjectId": "PLAYER",
+          "itemId": "review/SWORD_1H",
+          "floor": 3,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target",
+          "subItemId": "review/sub/MACE_2H",
+          "subFloor": 3,
+          "subRarity": "COMMON"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      },
+      "sha256": "f42d936cce5dc5a6f2abb282d96e3c03a6d5f2d6dee31e802bb4d1487f0af453"
+    }
+  ],
+  "previews": [
+    {
+      "name": "player-katana",
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER",
+          "itemId": "review/KATANA",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 2,
+          "sparkSeed": 1942978107
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "1412f43f783abde4257e81ec83a5519e95a06f7c9e61966dffa71c91926f243d",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER",
+            "itemId": "review/KATANA",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 1,
+            "enemyTone": 2,
+            "sparkSeed": 1942978107
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 1196136748,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 3372176457,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1259743801,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1298772278,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 3951620308,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "PLAYER",
+          "weapon": "KATANA",
+          "subEquipment": "EMPTY",
+          "subjectId": "PLAYER",
+          "itemId": "review/KATANA",
+          "floor": 1,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      }
+    },
+    {
+      "name": "dps-rapier",
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "DPS",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "DPS",
+          "itemId": "review/RAPIER",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 2,
+          "sparkSeed": 513677339
+        },
+        "skill": "THUNDER_THRUST",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "0b485cee2e56062347527318dce48d28b8a092e508af0279ebedb7f191ef0656",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "DPS",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "DPS",
+            "itemId": "review/RAPIER",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 1,
+            "enemyTone": 2,
+            "sparkSeed": 513677339
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "THUNDER_STEP",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-2.0.0",
+            "style": "THRUST",
+            "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+          }
+        },
+        "duration": 800,
+        "impactAt": 280,
+        "stop": 18,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            90
+          ],
+          [
+            155,
+            200
+          ],
+          [
+            215,
+            248
+          ],
+          [
+            280,
+            320
+          ],
+          [
+            298,
+            368
+          ],
+          [
+            365,
+            450
+          ],
+          [
+            650,
+            620
+          ],
+          [
+            800,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 215,
+            "seed": 137012717,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 328,
+            "seed": 203430400,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 215,
+            "end": 393,
+            "seed": 1570907882,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 280,
+            "end": 430,
+            "seed": 510332815,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 315,
+            "end": 470,
+            "seed": 2741346756,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "DPS",
+          "weapon": "RAPIER",
+          "subEquipment": "DAGGER",
+          "subjectId": "DPS",
+          "itemId": "review/RAPIER",
+          "floor": 1,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target",
+          "subItemId": "review/sub/DAGGER",
+          "subFloor": 1,
+          "subRarity": "COMMON"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      }
+    },
+    {
+      "name": "tank-mace_2h",
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "TANK",
+          "enemy": "WOLF",
+          "weapon": "AXE_2H",
+          "subjectId": "TANK",
+          "itemId": "review/MACE_2H",
+          "enemyId": "review-target",
+          "cloth": 1,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 2396569900
+        },
+        "skill": "HEAVY_CLEAVE",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "7ac3d6c2fae7c125851a7c9d97f6e5f77e5d413e559eeaa54ae40415ffa0647b",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "TANK",
+            "enemy": "WOLF",
+            "weapon": "AXE_2H",
+            "subjectId": "TANK",
+            "itemId": "review/MACE_2H",
+            "enemyId": "review-target",
+            "cloth": 1,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 2396569900
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "HEAVY_LOAD",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-2.0.0",
+            "style": "OVERHEAD",
+            "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+          }
+        },
+        "duration": 1580,
+        "impactAt": 760,
+        "stop": 88,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            160,
+            90
+          ],
+          [
+            430,
+            200
+          ],
+          [
+            650,
+            248
+          ],
+          [
+            760,
+            320
+          ],
+          [
+            848,
+            368
+          ],
+          [
+            1080,
+            450
+          ],
+          [
+            1260,
+            520
+          ],
+          [
+            1400,
+            620
+          ],
+          [
+            1580,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 650,
+            "seed": 449031727,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 878,
+            "seed": 2134090758,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 650,
+            "end": 943,
+            "seed": 3424419562,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 760,
+            "end": 910,
+            "seed": 798784992,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 795,
+            "end": 950,
+            "seed": 2216137818,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "TANK",
+          "weapon": "MACE_2H",
+          "subEquipment": "EMPTY",
+          "subjectId": "TANK",
+          "itemId": "review/MACE_2H",
+          "floor": 1,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      }
+    },
+    {
+      "name": "heal-sword_1h",
+      "recipe": {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 76544,
+          "actor": "HEAL",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "HEAL",
+          "itemId": "review/SWORD_1H",
+          "enemyId": "review-target",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 2,
+          "sparkSeed": 1916471302
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "88a81be8ef5fa6d82b706cc1f0b3833f5bfe74d8af6d6392ff040ed86be8d290",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+            "seed": 76544,
+            "actor": "HEAL",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "HEAL",
+            "itemId": "review/SWORD_1H",
+            "enemyId": "review-target",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 2,
+            "sparkSeed": 1916471302
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 3155254298,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 2772703854,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 1028573908,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 1347583195,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 478970429,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-1",
+        "character": {
+          "seed": 76544,
+          "actor": "HEAL",
+          "weapon": "SWORD_1H",
+          "subEquipment": "SHIELD",
+          "subjectId": "HEAL",
+          "itemId": "review/SWORD_1H",
+          "floor": 1,
+          "rarity": "COMMON",
+          "enemy": "WOLF",
+          "enemyId": "review-target",
+          "subItemId": "review/sub/SHIELD",
+          "subFloor": 1,
+          "subRarity": "COMMON"
+        },
+        "characterDigest": "4c8034bc3c9be7ae34d5ebe8597210d3b435f2a6458e704a1975be94bba1b2df"
+      }
+    }
+  ]
+}
