@@ -21,6 +21,8 @@ npm test -w @necromance/ui-client -- tests/live-battle.spec.ts tests/game.spec.t
 
 ビルドと関連78件のテストが通過した。編集枠の最終調整後は、全武器種の文字収まり・編集・詳細・タッチ操作の4件を再実行し、通過を確認した。
 
+実装コミットは `1cba57e`。
+
 ## 画像
 
 - `ready-390.png` / `ready-320.png`：通常画面と技名の改行。
