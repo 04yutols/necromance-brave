@@ -1,3 +1,5 @@
+import {ReturnReports} from './ReturnReports.js';
+import {returnReportScreen} from './ReturnReportScreen.js';
 import {BattleResults} from './BattleResults.js';
 import {battleResultScreen,battleResultConsole} from './BattleResultScreen.js';
 import {explorationScreen,explorationConsole} from './ExplorationScreen.js';
@@ -23,6 +25,7 @@ import './town.css';
 import './floor-map.css';
 import './exploration.css';
 import './battle-result.css';
+import './return-report.css';
 import { bindText, CardinalFloorQuestGenerator, CardinalSwordSkillRules as SwordRules, CardinalSkillMasteryRules as MasteryRules, CardinalFloorScaler, CardinalTownEconomyGenerator, CardinalQuestAndTrialGenerator, HybridCardinalTextProvider, TIER1_STORIES, SeededPRNG, SyllableNameGenerator, SPOTS, skills, CardinalSoulRules, CardinalProgressionRules, CardinalEconomyRules as Economy, type MealGrade, CardinalTelemetryRules as TelemetryRules } from '@necromance/cardinal-engine';
 import { createGameSave, GameRuntime, GameSaveStore, IndexedDbSaveAdapter, MemorySaveAdapter, BlacksmithAndSoulLabEngine as Forge, AuthorityTrialManager as Trial, CloudSyncController, type CloudStatus, type GameSave, type TacticsStance, type AllyAction } from '@necromance/core-runtime';
 import { ProceduralWeaponAndPaperDollRenderer as Art } from './renderer/ProceduralWeaponAndPaperDollRenderer.js';
@@ -59,6 +62,7 @@ const liveBattle=new LiveBattleScene();let battleJournal:CombatPresentationJourn
 let targetCombat:GameRuntime['combat'];
 let battleTab:BattleTab='skills',battleSheetOpen=false,battleOpener:BattleTab='skills',battleReturnTarget=false;
 let battlePanelOffsets=new Map<string,number>();
+const returnReports=new ReturnReports((()=>{try{return localStorage;}catch{return undefined;}})());
 const battleResults=new BattleResults((()=>{try{return localStorage;}catch{return undefined;}})());
 const quickSkills=new BattleQuickSkills((()=>{try{return localStorage;}catch{return undefined;}})());
 let battleDetailReturn='',battleDetailStandalone=false,battleReturnSelector='',quickEditSlot=0;
@@ -156,7 +160,7 @@ function townScreen() {
   if (townTab === 'shop') body = g.market.stock.map(item => `<div class="panel weapon-row">${Art.weapon(item.weaponType, item.floor, 52,visualIdentity('PLAYER',item))}<div><span class="dim">${esc(item.name)} +${item.plusLevel}</span><p class="dim">ATK ${item.atk} / ${item.price} Col</p></div>${button('購入', 'buy', item.id, wallet.col < item.price)}</div>`).join('');
   if(townTab==='shop')body+=`<div class="panel"><h3>控え武器の売却</h3><p class="dim">憑依中のソウルは、ソウルラボで外してから売却できます。</p>${save.inventory.playerWeaponArsenal.map(item=>button(`${item.name}+${item.plusLevel} / ${Economy.sale(item)} Colで売却`,'sell-weapon',item.id,item.sockets.some(Boolean))).join('')}</div>`;
   if(townTab==='shop')body+=g.market.shields.map(i=>`<div class="panel"><h3>${esc(i.name)}</h3><p>DEF ${i.def} / ${i.price} Col</p>${button('盾を購入','buy-shield',i.id,wallet.col<i.price)}</div>`).join('');
-  if (townTab === 'shop') body += `<div class="panel"><h3>消耗品</h3><p>1個 ${Economy.col(g.floor, Economy.rules.potions.hp)} Col / 各99個まで</p><div class="two-col">${button('回復薬を購入', 'buy-potion', 'hp', wallet.col < Economy.col(g.floor, Economy.rules.potions.hp) || save.inventory.player.potions.hp >= 99)}${button('万能薬を購入', 'buy-potion', 'cleanse', wallet.col < Economy.col(g.floor, Economy.rules.potions.cleanse) || save.inventory.player.potions.cleanse >= 99)}</div></div>`;
+  if (townTab === 'shop') body += `<div class="panel"><h3 id="town-consumables">消耗品</h3><p>1個 ${Economy.col(g.floor, Economy.rules.potions.hp)} Col / 各99個まで</p><div class="two-col">${button('回復薬を購入', 'buy-potion', 'hp', wallet.col < Economy.col(g.floor, Economy.rules.potions.hp) || save.inventory.player.potions.hp >= 99)}${button('万能薬を購入', 'buy-potion', 'cleanse', wallet.col < Economy.col(g.floor, Economy.rules.potions.cleanse) || save.inventory.player.potions.cleanse >= 99)}</div></div>`;
   if (townTab === 'shop') body += `<div class="divider"></div><h3 class="dim">階層ソウル共鳴クラフト</h3>${CardinalTownEconomyGenerator.generateTownMarketAndRecipes(g.floor, g.state.milestoneFlags, save.profile.masterSeed).recipes.map((r, i) => `<div class="panel"><h3>${esc(r.name)}</h3><p>${esc(r.oreType)} ×${r.oreCount} / ${r.col} Col<br>対応する精鋭魂 ×1</p>${button('鍛冶対象へ刻印', 'imprint', String(i))}</div>`).join('')}`;
   if (townTab === 'broker') body = `<div class="panel"><h3>前線の噂</h3><p>${esc(message || '探索の状況を話して、前線の情報を確かめよう。')}</p>${button('噂を聞く', 'rumor', '', false, 'full subtle')}</div>${button('開拓地図を売る', 'sell-map', '', false, 'full')}<div class="divider"></div><div class="dim">現在の依頼</div>${milestoneList()}`;
   if (townTab === 'broker') body += `<div class="divider"></div><h3>階層情報</h3>${Economy.rules.intel.map(item => {
@@ -208,7 +212,8 @@ function render() {
   const focusAction=active?.dataset.action;
   const focusValue=active?.dataset.value;
   const result=game&&!['world','recovery','local-conflict'].includes(screen)?battleResults.pending(game):undefined;
-  const scene=game?.combat?'combat':result?`result/${result.id}`:`${screen}/${townTab}`;
+  const returned=game&&screen==='town'&&townTab==='hub'?returnReports.pending(game):undefined;
+  const scene=game?.combat?'combat':result?`result/${result.id}`:returned?`return/${returned.id}`:`${screen}/${townTab}`;
   const sameScene=scene===renderedScene;
   const scroll=stage.scrollTop;
   const panelScroll=battleSheetOpen?new Map(Array.from(stage.querySelectorAll<HTMLElement>('.battle-panel'),panel=>[panel.id,panel.scrollTop])):battlePanelOffsets;
@@ -238,8 +243,8 @@ function render() {
   document.querySelector('#hdr-floor')!.textContent = game ? `第${game.floor}層 / ${(game.combat||!game.atTown?Object.values(game.ecosystem.context.spots)[SPOTS.indexOf(game.save.run.activeSpotId)]??'戦闘中':game.ecosystem.context.spots.town)}` : 'NECROMANCE BRAVE';
   document.querySelector('#hdr-wallet')!.textContent = `${game?.save.inventory.playerWallet.col ?? 0} Col`;
   if(['recovery','local-conflict'].includes(screen)){stage.innerHTML=localRecoveryScreen()+worldEntry();navigation();if(message)showToast(message);restoreFocus();return;}
-  if(game&&!['recovery','local-conflict'].includes(screen))battleResults.sync(game);
-  stage.innerHTML = result&&game?battleResultScreen(game,result):screen === 'registration' ? registration() : screen === 'scout' ? scout() : game?.combat ? combatScreen() : screen === 'map' ? mapScreen() : screen === 'explore' ? exploration() : screen === 'lab' ? soulLab() : screen === 'journal' ? journal() : townScreen();
+  if(game&&!['recovery','local-conflict'].includes(screen)){battleResults.sync(game);returnReports.sync(game);}
+  stage.innerHTML = returned&&game?returnReportScreen(game,returned):result&&game?battleResultScreen(game,result):screen === 'registration' ? registration() : screen === 'scout' ? scout() : game?.combat ? combatScreen() : screen === 'map' ? mapScreen() : screen === 'explore' ? exploration() : screen === 'lab' ? soulLab() : screen === 'journal' ? journal() : townScreen();
   if(store.storageIssue&&store.storageIssue.code!=='CONFLICT')stage.insertAdjacentHTML('afterbegin',`<div class="panel error" role="alert">${esc(store.storageIssue.message)}${button('この画面の進行を退避','local-export')}</div>`);
   if(game?.narrative.lastError)stage.insertAdjacentHTML('afterbegin','<aside class="panel error" role="alert">一部の物語を記録できませんでした。</aside>');
   if(!globalThis.indexedDB)stage.insertAdjacentHTML('afterbegin','<aside class="panel error" role="alert">この環境では端末への保存を使えません。終了前に保存同期からファイルへ退避してください。</aside>');
@@ -247,10 +252,10 @@ function render() {
   if(!game?.combat&&game?.floorDefinition?.intent?.storyThemeTitle)stage.insertAdjacentHTML('afterbegin','<p class="panel">'+esc(game.floorDefinition.intent.storyThemeTitle)+'</p>');
   void mountPreparationPortraits(stage);
   void Art.mountPaperDolls(stage).catch(() => showToast('キャラクター画像を描画できませんでした'));
-  if(!result&&screen==='town'&&townTab==='hub')stage.insertAdjacentHTML('beforeend',worldEntry());
+  if(!returned&&!result&&screen==='town'&&townTab==='hub')stage.insertAdjacentHTML('beforeend',worldEntry());
   navigation();
   if(game?.combat&&battleJournal)liveBattle.mount(stage.querySelector<HTMLElement>('[data-battle-scene]')??undefined,battleJournal.read(game.combat),battleArtwork(game));
-  if (message && !result && screen !== 'registration' && townTab !== 'broker') showToast(message);
+  if (message && !returned && !result && screen !== 'registration' && townTab !== 'broker') showToast(message);
   restoreFocus();
 }
 function connectNarrative(g: GameRuntime) {
@@ -408,13 +413,20 @@ document.addEventListener('click', async event => {
   const journal=battleJournal,combat=game?.combat,action=target.dataset.quickCast?'skill':target.dataset.quickLegacy?'act':target.dataset.action!,value=target.dataset.quickCast??target.dataset.quickLegacy??target.dataset.value??'';
   const planned:PresentationAction|undefined=action==='act'?{kind:value as PresentationAction['kind']}:action==='skill'?{kind:'SKILL',skillId:value}:undefined;
   if(combat&&screen!=='world'){battleCommandFeedback(action,value,target);journal?.begin(combat,planned);if(['act','skill','potion','cleanse','switch','wait','abandon-trial'].includes(action))closeBattleSheet();}
+  const returnToken=game&&screen!=='world'?returnReports.begin(game,action):undefined;
   const resultToken=game&&screen!=='world'?battleResults.begin(game):undefined;
-  try { await handle(action,value);if(game&&screen!=='world')battleResults.finish(game,resultToken);const batch=journal?.finish();if(consoleZone.dataset.feedback){consoleZone.dataset.feedback='playing';consoleZone.querySelector('[data-command-phase]')!.textContent='実行中';}await liveBattle.play(batch); } catch (error) { journal?.cancel();notice(error instanceof Error ? error.message : String(error)); }
+  try { await handle(action,value);if(game&&screen!=='world'){battleResults.finish(game,resultToken);returnReports.finish(game,returnToken);if(returnToken?.before&&game.atTown&&!game.combat){screen='town';townTab='hub';}}const batch=journal?.finish();if(consoleZone.dataset.feedback){consoleZone.dataset.feedback='playing';consoleZone.querySelector('[data-command-phase]')!.textContent='実行中';}await liveBattle.play(batch); } catch (error) { journal?.cancel();notice(error instanceof Error ? error.message : String(error)); }
   finally { busy = false; render(); }
+});
+document.addEventListener('click',event=>{
+ const target=(event.target as Element).closest<HTMLButtonElement>('[data-return-go],[data-return-weapon]');if(!target||target.disabled||busy||!game?.atTown||game.combat||!returnReports.pending(game))return;
+ const destination=target.dataset.returnGo??'equipment',preview=target.dataset.returnWeapon??target.dataset.returnPreview;if(preview&&!game.ownedPlayerWeapons().some(w=>w.id===preview))return;
+ returnReports.dismiss(game);screen='town';townTab=destination;if(destination==='equipment')equipmentPreviewId=preview;render();if(destination==='hub'){stage.focus({preventScroll:true});stage.scrollTop=0;return;}
+ const selector=target.dataset.returnQuest?`[data-floor-quest="${CSS.escape(target.dataset.returnQuest)}"]`:destination==='shop'?'#town-consumables':destination==='broker'?'#town-recovery':destination==='hub'?'#town-depart':'h1,h2',focus=stage.querySelector<HTMLElement>(selector);if(focus){focus.tabIndex=-1;focus.focus({preventScroll:true});focus.scrollIntoView({block:'start'});}
 });
 document.addEventListener('click',event=>{const target=(event.target as Element).closest<HTMLButtonElement>('[data-result-continue]');if(!target||target.disabled||busy||!game||!battleResults.pending(game))return;screen=target.dataset.resultContinue!;if(screen==='town')townTab='hub';battleResults.dismiss(game);render();});
 document.addEventListener('change',async event=>{const target=event.target as HTMLInputElement;if(target.id!=='local-save-file'||!target.files?.[0]||busy)return;beginAction();try{if(screen!=='recovery'&&game&&(!game.atTown||game.combat))throw new Error('街へ帰還してから読み込んでください');if(target.files[0].size>32*1024*1024)throw new Error('保存ファイルは32MB以内にしてください');await useLocalSave(await store.importLocalSave(await target.files[0].text()));notice('現在の端末保存を保管し、ファイルの進行を採用しました');}catch(error){notice(error instanceof Error?error.message:String(error));}finally{busy=false;render();}});
-document.addEventListener('change', async event => {const id=(event.target as Element).id;if(id==='skill-tier'){skillTierFilter=Number((event.target as HTMLSelectElement).value);render();}if(id==='skillbook-weapon'){bookWeapon=(event.target as HTMLSelectElement).value as typeof bookWeapon;render();}if(id==='smith-weapon'){smithWeaponId=(event.target as HTMLSelectElement).value;render();}if(id==='trial-sub'){trialSubId=(event.target as HTMLSelectElement).value;render();}if(id==='lab-weapon'){labWeaponId=(event.target as HTMLSelectElement).value;render();} if(id==='target-row'&&!busy){targetRow=(event.target as HTMLSelectElement).value as 'FRONT'|'BACK';render();} if ((event.target as Element).id === 'stance-select') { if(busy)return;beginAction();try{game!.changeStance((event.target as HTMLSelectElement).value as TacticsStance);await game!.persist();}catch(error){notice(error instanceof Error?error.message:String(error));}finally{busy=false;render();} } });
+document.addEventListener('change', async event => {const id=(event.target as Element).id;if(id==='skill-tier'){skillTierFilter=Number((event.target as HTMLSelectElement).value);render();}if(id==='skillbook-weapon'){bookWeapon=(event.target as HTMLSelectElement).value as typeof bookWeapon;render();}if(id==='smith-weapon'){smithWeaponId=(event.target as HTMLSelectElement).value;render();}if(id==='trial-sub'){trialSubId=(event.target as HTMLSelectElement).value;render();}if(id==='lab-weapon'){labWeaponId=(event.target as HTMLSelectElement).value;render();} if(id==='target-row'&&!busy){targetRow=(event.target as HTMLSelectElement).value as 'FRONT'|'BACK';render();} if ((event.target as Element).id === 'stance-select') { if(busy||!game)return;beginAction();const resultToken=battleResults.begin(game),returnToken=returnReports.begin(game,'stance');try{game.changeStance((event.target as HTMLSelectElement).value as TacticsStance);await game.persist();battleResults.finish(game,resultToken);returnReports.finish(game,returnToken);}catch(error){notice(error instanceof Error?error.message:String(error));}finally{busy=false;render();} } });
 cloud.onChange=()=>{void cloud.status().then(status=>{const changed=JSON.stringify(cloudStatus)!==JSON.stringify(status);cloudStatus=status;if(changed&&screen==='town'&&townTab==='cloud'&&!busy&&!(document.activeElement instanceof HTMLInputElement))render();}).catch(()=>{});};
 window.addEventListener('online',()=>{if(!['recovery','local-conflict'].includes(screen))void cloud.flush();});
 async function boot() {try{cloudStatus=await cloud.status();}catch{notice('同期設定を読み込めませんでした');}try{for(let floor=1;floor<=10;floor++){const response=await fetch('/floors/floor_'+String(floor).padStart(3,'0')+'_manifest.json');if(response.status===404)continue;if(!response.ok)throw new Error('階層データを読み込めませんでした');floorCatalog.push(AuthoredFloorResolver.fromPackage(await response.json()));}}catch(error){catalogError=error instanceof Error?error.message:String(error);notice(catalogError);}try{await useLocalSave(await store.load());}catch(error){screen='recovery';notice(error instanceof Error?error.message:'保存データを読み込めませんでした');}try{const saved=await worldStore.load();worldAvailable=!!saved;if(saved&&sessionStorage.getItem('necromance-world-active')==='1')activateWorld(saved);}catch(error){worldError=error instanceof Error?error.message:String(error);}render();}

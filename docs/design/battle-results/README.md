@@ -41,4 +41,4 @@ npm test -w @necromance/ui-client -- tests/battle-result.spec.ts tests/explorati
 - `boss.png`：階層主討伐と次層の開放。
 - `progress.png`：開放された探索先と報告可能になった依頼。
 
-次は街へ帰還したときの報告を整え、探索全体の収集物・鑑定品・仲間の変化をまとめる。
+[帰還報告](../return-report/README.md)で、探索全体の収集物・鑑定品・仲間の変化と次の支度への導線を追加した。

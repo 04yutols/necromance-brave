@@ -16,10 +16,10 @@ const assets=(g:GameRuntime):Assets[]=>{
  return[{col:run.collectedCol,lowOre:run.collectedOres.lowOre,midOre:run.collectedOres.midOre,highOre:run.collectedOres.highOre,soulDust:i.playerWallet.soulDust,weapons:run.unappraisedLoot.length,souls:i.playerSoulInventory.length,...food},...i.allies.map(a=>({...a.wallet,weapons:a.pendingLoot.length,souls:a.souls.length,...(a.ingredients??{meat:0,herb:0,rabbit:0})}))];
 };
 const growth=(g:GameRuntime):Growth[]=>g.party.map(a=>({id:a.id,name:a.name,level:a.level,xp:a.experience??0,proficiency:a.proficiency,skills:{...a.skillMastery}}));
-function signature(g:GameRuntime){
+export function presentationStateSignature(g:GameRuntime){
  // Match the receipt to current gameplay state without hashing long story archives.
  const s=g.save;
- return sha256(canonicalJson(JSON.parse(JSON.stringify({account:s.profile.accountId,seed:s.profile.masterSeed,floor:g.floor,definition:g.floorDefinition?.definitionId,highest:s.profile.highestFloorReached,points:s.profile.unallocatedStatPoints,proficiency:s.profile.proficiencyMap,stance:s.profile.currentTacticsStance,run:s.run,party:g.party,equipment:[s.inventory.playerEquippedWeapon,s.inventory.playerOffHand,...s.inventory.allies.map(a=>a.equippedWeapon)],assets:assets(g),weapons:s.inventory.playerWeaponArsenal.map(w=>w.id),souls:[s.inventory.playerSoulInventory.map(a=>[a.id,a.rank]),...s.inventory.allies.map(a=>a.souls.map(v=>[v.id,v.rank]))],progress:g.state,quests:g.quests.enabled?g.quests.views().map(q=>({id:q.id,ready:q.ready,claimed:q.claimed,accepted:'accepted' in q?q.accepted:true,values:q.progress.map(p=>p.value)})):[]}))));
+ return sha256(canonicalJson(JSON.parse(JSON.stringify({account:s.profile.accountId,seed:s.profile.masterSeed,floor:g.floor,definition:g.floorDefinition?.definitionId,highest:s.profile.highestFloorReached,points:s.profile.unallocatedStatPoints,proficiency:s.profile.proficiencyMap,stance:s.profile.currentTacticsStance,run:s.run,party:g.party,equipment:[s.inventory.playerEquippedWeapon,s.inventory.playerOffHand,...s.inventory.allies.map(a=>a.equippedWeapon)],assets:assets(g),wallet:s.inventory.playerWallet,weapons:s.inventory.playerWeaponArsenal.map(w=>w.id),souls:[s.inventory.playerSoulInventory.map(a=>[a.id,a.rank]),...s.inventory.allies.map(a=>a.souls.map(v=>[v.id,v.rank]))],progress:g.state,quests:g.quests.enabled?g.quests.views().map(q=>({id:q.id,ready:q.ready,claimed:q.claimed,accepted:'accepted' in q?q.accepted:true,values:q.progress.map(p=>p.value)})):[]}))));
 }
 function baseline(g:GameRuntime):Baseline{return{floor:g.floor,members:growth(g),assets:assets(g),flags:g.state.milestoneFlags,unlocked:SPOTS.map(s=>g.progression.unlocked(s)),points:g.save.profile.unallocatedStatPoints,highest:g.save.profile.highestFloorReached,ready:g.quests.enabled?g.quests.views().filter(q=>q.ready).map(q=>q.id):[],quests:g.quests.enabled?g.quests.views().filter(q=>q.unlocked&&!q.claimed&&(!('accepted' in q)||q.accepted)).map(q=>({id:q.id,title:q.title,values:q.progress.map(p=>p.value)})):[],partial:(g.save.run.combatSnapshot?.actions??0)>0,enemies:[]};}
 function valid(raw:unknown):raw is Entry{
@@ -35,7 +35,7 @@ export class BattleResults {
  private put(g:GameRuntime,entry?:Entry){const key=this.key(g);this.entries.set(key,entry);try{if(entry)this.storage?.setItem(key,JSON.stringify(entry));else this.storage?.removeItem(key);}catch{}}
  public sync(g:GameRuntime){
   if(g.isAuthorityTrial)return;
-  const at=signature(g);let entry=this.entry(g);
+  const at=presentationStateSignature(g);let entry=this.entry(g);
   if(entry?.at!==at||entry.base.floor!==g.floor||!entry.base.members.every((m,i)=>m.id===g.party[i]?.id)){entry=undefined;this.put(g);}
   if(g.combat&&!entry){const serial=g.save.run.combatSerial;if(!serial)return;entry={version:1,at,serial,completed:false,base:baseline(g)};this.put(g,entry);}
   return entry;
@@ -46,8 +46,8 @@ export class BattleResults {
   const {entry,combat,serial}=token;
   if(combat.won&&token.settled<serial&&(g.save.run.lastSettledCombatSerial??0)>=serial){
    if(!entry.base.enemies.some(e=>e.serial===serial))entry.base.enemies.push({serial,name:combat.enemy.name,rank:combat.enemy.definition.rank});
-   entry.serial=g.save.run.combatSerial??serial;entry.completed=!g.combat;entry.at=signature(g);this.put(g,entry);
-  }else if(g.combat===combat){entry.at=signature(g);this.put(g,entry);}else this.put(g);
+   entry.serial=g.save.run.combatSerial??serial;entry.completed=!g.combat;entry.at=presentationStateSignature(g);this.put(g,entry);
+  }else if(g.combat===combat){entry.at=presentationStateSignature(g);this.put(g,entry);}else this.put(g);
  }
  public pending(g:GameRuntime):BattleResult|undefined{
   if(g.combat||g.isAuthorityTrial)return;const e=this.sync(g);if(!e?.completed||!e.base.enemies.length||e.serial!==g.save.run.combatSerial||(g.save.run.lastSettledCombatSerial??0)<e.serial)return;const b=e.base,now=assets(g),current=growth(g),views=g.quests.enabled?g.quests.views():[];
