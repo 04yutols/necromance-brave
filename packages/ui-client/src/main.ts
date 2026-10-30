@@ -1,3 +1,4 @@
+import {explorationScreen,explorationConsole} from './ExplorationScreen.js';
 import {floorMap,floorMapConsole,mapDestination} from './FloorMap.js';
 import {townHub} from './TownHub.js';
 import {partyPreparation,equipmentPreparation,equipmentConsole} from './PreparationScreen.js';
@@ -18,6 +19,7 @@ import './battle.css';
 import './preparation.css';
 import './town.css';
 import './floor-map.css';
+import './exploration.css';
 import { bindText, CardinalFloorQuestGenerator, CardinalSwordSkillRules as SwordRules, CardinalSkillMasteryRules as MasteryRules, CardinalFloorScaler, CardinalTownEconomyGenerator, CardinalQuestAndTrialGenerator, HybridCardinalTextProvider, TIER1_STORIES, SeededPRNG, SyllableNameGenerator, SPOTS, skills, CardinalSoulRules, CardinalProgressionRules, CardinalEconomyRules as Economy, type MealGrade, CardinalTelemetryRules as TelemetryRules } from '@necromance/cardinal-engine';
 import { createGameSave, GameRuntime, GameSaveStore, IndexedDbSaveAdapter, MemorySaveAdapter, BlacksmithAndSoulLabEngine as Forge, AuthorityTrialManager as Trial, CloudSyncController, type CloudStatus, type GameSave, type TacticsStance, type AllyAction } from '@necromance/core-runtime';
 import { ProceduralWeaponAndPaperDollRenderer as Art } from './renderer/ProceduralWeaponAndPaperDollRenderer.js';
@@ -63,7 +65,6 @@ let targetRow: 'FRONT'|'BACK' = 'FRONT';
 let skillTierFilter=0,bookWeapon:Parameters<typeof Art.paperDoll>[0]='SWORD_1H';
 let mapSelection=1,mapContext:string|undefined;
 let suggestedName = bootstrapClient().playerName;
-const nodeLabels = ['通常巡回域', '精鋭魔獣の縄張り', '封印された宝箱', '結晶無効化密室', '安全な野営地', '調査隊の救難信号', '背教者の伏兵', '刻印石碑'];
 function visualIdentity(subjectId: string, main?: { id: string; rarity: NonNullable<VisualIdentity['mainRarity']> }, sub?: { id: string; rarity: NonNullable<VisualIdentity['subRarity']> }): VisualIdentity {
   return { seed: (game?.save ?? draft)?.profile.masterSeed, subjectId, mainItemId: main?.id, mainRarity: main?.rarity, subItemId: sub?.id, subRarity: sub?.rarity };
 }
@@ -101,7 +102,7 @@ function showToast(text: string) {
   toastTimer = setTimeout(() => toast.remove(), 3000);
 }
 function navigation() {
-  delete consoleZone.dataset.layout;delete consoleZone.dataset.turn;delete consoleZone.dataset.feedback;
+  delete consoleZone.dataset.layout;delete consoleZone.dataset.turn;delete consoleZone.dataset.feedback;delete consoleZone.dataset.expedition;
   if(game?.combat){
     const c=game.combat,p=c.party.find(a=>a.role==='PLAYER')!,playerReady=c.nextActor()?.role==='PLAYER';
     consoleZone.dataset.layout='combat';consoleZone.dataset.turn=c.canPlayerParry?'counter':playerReady?'ready':'waiting';consoleZone.setAttribute('aria-label','戦闘コマンド');consoleZone.innerHTML=battleDock(game,quickSkills.slots(game),targetRow);
@@ -109,6 +110,7 @@ function navigation() {
   }
   if(game?.atTown&&screen==='town'&&townTab==='equipment'){consoleZone.dataset.layout='preparation';consoleZone.setAttribute('aria-label','装備の確定');consoleZone.innerHTML=equipmentConsole(game,equipmentPreviewId);return;}
   if(game&&screen==='map'){consoleZone.dataset.layout='map';consoleZone.setAttribute('aria-label','行き先の確定');consoleZone.innerHTML=floorMapConsole(game,mapSelection);return;}
+  if(game&&screen==='explore'){consoleZone.dataset.layout='exploration';consoleZone.dataset.expedition=game.atTown?'town':'away';consoleZone.setAttribute('aria-label','探索の操作');consoleZone.innerHTML=explorationConsole(game);return;}
   consoleZone.setAttribute('aria-label','主要画面');
   const items = [['town', '主街'], ['map', '地図'], ['explore', '探索'], ['lab', 'ソウル'], ['journal', '手帳']] as const;
   consoleZone.innerHTML = items.map(([id, label]) => `<button data-action="navigate" data-value="${id}" aria-current="${screen === id ? 'page' : 'false'}" ${game&&!['recovery','local-conflict'].includes(screen) ? '' : 'disabled'} class="${screen === id ? 'active' : ''}">${icon(id)}<span>${label}</span></button>`).join('');
@@ -121,24 +123,7 @@ function scout() {
 }
 function mapScreen(){const g=game!;const context=`${g.save.profile.masterSeed}/${g.floor}/${g.save.run.activeSpotId}`;if(mapContext!==context){mapContext=context;mapSelection=g.atTown?1:Math.max(0,SPOTS.indexOf(g.save.run.activeSpotId));}return floorMap(g,mapSelection);}
 
-const hazardLabels = { POISON: '毒', PARALYSIS: '麻痺', FREEZE: '凍結', DARKNESS: '暗闇' };
-function exploration() {
-  const g = game!;
-  if (g.atTown) return `<div class="content"><div class="eyebrow">EXPEDITION</div><h1 class="title">出発の準備</h1><p class="subtitle">地図で開拓先を選び、探索へ出発しよう。</p>${button('ワールドマップを開く', 'navigate', 'map', false, 'full primary')}</div>`;
-  if (g.save.run.pendingCamp) {
-    const food = g.save.inventory.playerIngredients ?? Economy.emptyIngredients();
-    return `<div class="content"><div class="eyebrow">SAFE CAMP</div><h1 class="title">火を囲み、次の道へ</h1><p class="resource">魔獣の上肉 ${food.meat} / 古代ハーブ ${food.herb} / 極上兎肉 ${food.rabbit}</p><p>料理は全員に有効。次の料理で上書きし、帰還か階層主討伐まで続きます。</p>${(Object.keys(Economy.rules.meals) as MealGrade[]).map(grade => {
-      const m = Economy.meal(grade), missing = (Object.keys(food) as (keyof typeof food)[]).some(k => food[k] < m.cost[k]);
-      const effects = grade === 'BASIC' ? '最大HP・物理DEF +10%' : grade === 'MID' ? '物理・属性ATK +15% / 毎ターンSP +2 / 環境スリップ半減' : '全基礎能力 +15% / 会心率 +10% / 固有武具・上級鉱石の抽選率1.25倍';
-      return `<div class="panel"><h3>${esc(m.name)}</h3><p>HP/SP ${m.healPct * 100}%回復 / ${effects}<br>上肉 ${m.cost.meat} / ハーブ ${m.cost.herb} / 兎肉 ${m.cost.rabbit}</p>${button('この料理で休む', 'cook', grade, missing, 'full primary')}</div>`;
-    }).join('')}${button('料理せず帰還する', 'return', '', g.save.run.isAntiCrystalLocked, 'full')}</div>`;
-  }
-  const chest = g.chestOffer;
-  if (chest) return `<div class="content chest-choice"><div class="eyebrow">SEALED CHEST</div><h1 class="title">封印された宝箱</h1><p class="subtitle">罠を解除するか、そのまま開けるかを選ぼう。</p><div class="panel"><h3>解除成功率 ${Math.round(chest.disarmChance * 100)}%</h3><p>失敗時は全員にHP15%の罠、または30%でミミック戦。<br>罠の効果は次の1戦闘に30c持ち越す。</p><p>解除は無料。そのまま開けると必ず罠判定。<br>解除成功なら無傷で入手。ミミックに勝てば素材・Colは2倍、武具は確定レア。</p></div><div class="stack">${button('罠解除を試みる', 'chest', 'DISARM', false, 'primary')}${button('そのまま開ける', 'chest', 'OPEN')}${button('開けずに街へ帰る', 'return', '', g.save.run.isAntiCrystalLocked, 'subtle')}</div></div>`;
-  const pending = g.save.run.pendingTrapEffects?.effects.map(e => hazardLabels[e]).join('・');
-  const cards = g.routeCards().map(card => ({ ...card, label: card.encounterKind?card.encounterKind==='GOLDEN_BUG'?'黄金結晶虫の気配':'ラグー・ラビットの気配':card.node.terminal && g.save.run.activeSpotId === SPOTS[3] ? '中ボスの封印室' : card.node.terminal && g.save.run.activeSpotId === SPOTS[2] ? '前線防衛戦' : nodeLabels[Number(card.node.type.slice(5, 7)) - 1] }));
-  return `<div class="content"><div class="eyebrow">EXPEDITION / DEPTH ${g.save.run.currentDepth}</div><h1 class="title">分かれ道の先へ</h1>${pending ? `<p class="trap-warning">次の戦闘: ${pending} 30c</p>` : ''}<p class="subtitle">一つの道を選んで進む。索敵できた危険は、<br>カードに記された手掛かりから判断しよう。</p><div class="row"><span class="tag">${g.save.run.isAntiCrystalLocked ? '帰還結晶 封鎖中' : '帰還結晶 使用可能'}</span><span class="dim">${g.save.run.collectedCol} Col 携帯</span>${g.save.run.environmentWard?'<span class="tag">石碑の加護</span>':''}</div><div class="divider"></div><div class="stack">${cards.map(({ node, revealed, label }, i) => `<button class="route-card" data-action="node" data-value="${node.lane}"><span class="route-num">0${i + 1}</span><span><h3>${esc(revealed ? label : ['正面回廊', '脇道の小部屋', '奥へ続く通路'][i])}</h3><p>${revealed ? '索敵看破済 / ' + label : '危険度 不明 / 進むと正体が明らかになる'}<br>開拓 +${node.progress}%${node.terminal ? ' / 最奥' : ''}</p></span></button>`).join('')}</div>${cards.length ? '' : '<div class="panel"><h3>このルートの最奥へ到達</h3><p>集めた資源を持ち帰り、次の道へ進もう。</p></div>'}<div class="divider"></div>${button('街へ帰還する', 'return', '', g.save.run.isAntiCrystalLocked, 'full')}${g.save.run.activeSpotId === SPOTS[5] && (g.state.milestoneFlags & 256) ? button('階層主へ挑む', 'boss', '', g.state.bossRoomState === 2 || g.quests.missingForBoss().length>0, 'full primary') : ''}<div class="panel"><h3>パーティの状態</h3>${g.party.map(a => `<div class="row"><span class="dim">${esc(a.name)}</span><span class="dim">HP ${a.hp}/${a.maxHp}</span></div>${meter(a.hp, a.maxHp, 'hp')}`).join('')}</div></div>`;
-}
+function exploration(){return explorationScreen(game!);}
 function combatScreen() {
  const g=game!,c=g.combat!,p=c.party.find(a=>a.role==='PLAYER')!;
  if(targetCombat!==c){targetCombat=c;targetRow=c.rules?.state.targets.find(t=>t.id===c.targetId)?.row??c.enemy.definition.row??'FRONT';battleTab='skills';battleSheetOpen=false;battleReturnSelector='';battlePanelOffsets.clear();}

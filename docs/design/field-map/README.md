@@ -40,4 +40,4 @@ npm test -w @necromance/ui-client -- tests/floor-map.spec.ts tests/town-hub.spec
 - `town-hub-390.png` / `town-hub-320.png`：一般的な案内を省いた主街。
 - `town-report-ready.png`など：具体的な用事がある主街と案内先。
 
-次は、探索中の分岐選択と所持品の見やすさ、戦闘結果、帰還報告の順に整える。施設の詳細画面も引き続き改善対象となる。
+探索中の分岐選択と所持品は[探索画面の改修](../exploration-ui/README.md)で整理した。次は戦闘結果と帰還報告を整える。施設の詳細画面も引き続き改善対象となる。
