@@ -41,7 +41,7 @@ export class CombatPresentationJournal {
  private observeEnemy(p:EnemyAttackObservation){
   const c=this.combat;if(!c||p.enemyId!==c.enemy.id)return;
   for(const result of p.results){let entry:BattleVisualEvent|undefined;for(let n=this.entries.length-1;n>=0;n--){const e=this.entries[n];if(!e.enemyAction&&(result.parried?e.kind==='PARRY'&&e.actorId===result.actorId&&e.targetId===p.enemyId:e.kind==='HURT'&&e.actorId===p.enemyId&&e.targetId===result.actorId)){entry=e;break;}}
-   if(!entry&&c.enemy.definition.rank==='FLOOR_BOSS'){entry={kind:result.parried?'PARRY':'HURT',actorId:result.parried?result.actorId:p.enemyId,targetId:result.parried?p.enemyId:result.actorId,damage:result.hits.reduce((a,b)=>a+b,0),hits:result.hits.length,weight:'NORMAL',after:this.read(c)};this.add(entry);}
+   if(!entry){entry={kind:result.parried?'PARRY':'HURT',actorId:result.parried?result.actorId:p.enemyId,targetId:result.parried?p.enemyId:result.actorId,damage:result.hits.reduce((a,b)=>a+b,0),hits:result.hits.length,weight:'NORMAL',after:this.read(c)};this.add(entry);}
    if(entry)entry.enemyAction=structuredClone(p);
   }
  }

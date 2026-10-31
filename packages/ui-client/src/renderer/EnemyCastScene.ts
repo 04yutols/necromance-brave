@@ -1,0 +1,35 @@
+import {CardinalEnemyCastPresentation,type EnemyCastRecipe} from '@necromance/cardinal-engine';
+import type {BattleViewState,BattleVisualEvent} from '@necromance/core-runtime';
+import type {BossSceneLayout} from './BossBattleScene.js';
+const director=new CardinalEnemyCastPresentation();
+/** Reads the resolved action ledger; no game runtime or save access. */
+export class EnemyCastScene {
+ private recipes=new Map<string,EnemyCastRecipe>();private images=new Map<string,OffscreenCanvas>();
+ private last?:{r:EnemyCastRecipe;time:number;source:[number,number];event?:BattleVisualEvent;state:BattleViewState;l:BossSceneLayout};
+ private preparedNodeId?:string;private initialDecision?:string;
+ private effects?:ReturnType<CardinalEnemyCastPresentation['renderEffects']>;
+ public constructor(private seed:number){}
+ private recipe(state:BattleViewState,event?:BattleVisualEvent){const node=event?.enemyAction?.node??(!event?state.enemy.intent?.node:undefined);if(!node||!CardinalEnemyCastPresentation.kind(state.enemy.definition,node))return;const key=JSON.stringify([state.enemy.definition,node]);let r=this.recipes.get(key);if(!r){r=director.recipe({seed:this.seed,definition:state.enemy.definition,node});this.recipes.set(key,r);}return r;}
+ public supports(state:BattleViewState,e:BattleVisualEvent){return !!e.enemyAction&&!!CardinalEnemyCastPresentation.kind(state.enemy.definition,e.enemyAction.node);}
+ public timing(e:BattleVisualEvent){const r=this.recipe(e.after,e);return r?{duration:r.duration,impacts:r.impacts,stops:r.stops}:undefined;}
+ public state(e:BattleVisualEvent,u:number){const r=this.recipe(e.after,e);if(!r||!e.enemyAction||u>=1)return e.after;const out=structuredClone(e.after),time=Math.floor(u*r.duration);for(const h of e.enemyAction.results){const a=out.party.find(a=>a.id===h.actorId);if(a)a.hp=h.hpBefore-h.hits.reduce((n,v,index)=>n+(time>=r.impacts[index]?v:0),0);}return out;}
+ private image(key:string,pixels:Uint8ClampedArray,width:number,height:number){let c=this.images.get(key);if(!c||c.width!==width||c.height!==height){c=new OffscreenCanvas(width,height);this.images.set(key,c);}c.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(pixels),width,height),0,0);return c;}
+ public drawEnemy(ctx:CanvasRenderingContext2D,host:HTMLElement,state:BattleViewState,event:BattleVisualEvent|undefined,u:number,l:BossSceneLayout,catalog:Record<string,{poses:{IDLE:{x:number;width:number}}}>){
+  const r=this.recipe(state,event),scope=host.closest('.battle-screen'),action=scope?.querySelector<HTMLElement>('[data-enemy-cast-action]'),tell=scope?.querySelector<HTMLElement>('[data-enemy-intent]');if(action){action.hidden=!r||!event;if(r&&event){action.querySelector('[data-cast-name]')!.textContent=r.name;action.querySelector('[data-cast-scope]')!.textContent=r.targetRule==='ALL'?'全体攻撃':r.targetRule==='FRONT'?'前衛への攻撃':'単体攻撃';action.querySelector('[data-cast-state]')!.textContent=u*r.duration<r.impacts[0]?'力を溜めている':r.hitCount>1?`${Math.min(r.hitCount,r.impacts.filter(t=>u*r.duration>=t).length)}撃目 / 全${r.hitCount}撃`:'発動中';}}if(tell)tell.hidden=!!r&&!!event;
+  const decision=scope?.querySelector<HTMLElement>('[data-battle-decision]');if(decision){this.initialDecision??=decision.textContent??'';decision.textContent=r&&event?(r.kind==='BREATH'?'ブレスが発動中':'魔法が発動中'):this.initialDecision;}
+  this.last=undefined;this.effects=undefined;if(!r){if(!event)this.preparedNodeId=undefined;for(const key of ['enemyCast','castStage','castBeat','castSource','castTargets'])delete host.dataset[key];return false;}
+  if(!event)this.preparedNodeId=r.nodeId;
+  const time=event?Math.min(r.duration,Math.floor(u*r.duration)):0,frame=director.renderFrame(r,time,!event,!!event&&this.preparedNodeId===r.nodeId),pose=catalog[r.body.asset].poses.IDLE,x=l.enemyX-(pose.x+pose.width/2)*l.scale,y=l.ground-208*l.scale;
+  ctx.save();ctx.fillStyle='#07101188';ctx.beginPath();const feet=frame.feet.map(p=>p[0]);ctx.ellipse(x+(Math.min(...feet)+Math.max(...feet))/2*l.scale,l.ground,(Math.max(...feet)-Math.min(...feet)+24)*l.scale/2,5*l.scale,0,0,Math.PI*2);ctx.fill();ctx.drawImage(this.image('body',frame.pixels,256,224),x,y,256*l.scale,224*l.scale);ctx.restore();
+  const source:[number,number]=[x+frame.emitter![0]*l.scale,y+frame.emitter![1]*l.scale];this.last={r,time,source,event,state,l};host.dataset.enemyCast=r.kind;host.dataset.castStage=frame.stage;host.dataset.castBeat=String(frame.beat);host.dataset.castSource=JSON.stringify(source);
+  if(!event&&state.enemy.intent){for(const a of state.party.filter(a=>a.hp>0&&(r.targetRule==='ALL'||r.targetRule==='FRONT'&&a.front))){const[ax,ay]=l.position(a.id);ctx.strokeStyle='#c5a67d99';ctx.beginPath();ctx.ellipse(ax,ay+2,21*l.scale,5*l.scale,0,0,Math.PI*2);ctx.stroke();}}
+  return true;
+ }
+ public recoil(id:string,e:BattleVisualEvent,u:number){const r=this.recipe(e.after,e),h=e.enemyAction?.results.find(t=>t.actorId===id);if(!r||!h)return 0;const time=u*r.duration;let dx=0;for(let n=0;n<h.hits.length;n++){const age=time-r.impacts[n]-r.stops[n];if(age>=0&&age<150)dx=-Math.sin(age/150*Math.PI)*3;}return dx;}
+ public drawEffects(ctx:CanvasRenderingContext2D,host:HTMLElement,layer:'back'|'front'){
+  const a=this.last;if(!a)return;const {r,time,source,event,state,l}=a;
+  if(!this.effects){const rects:(readonly[number,number,number,number])[]=state.party.map(p=>{const[x,y]=l.position(p.id);return[x-21*l.scale,y-94*l.scale,42*l.scale,43*l.scale];}),hostRect=host.getBoundingClientRect(),ratio=384/hostRect.width;host.closest('.battle-screen')?.querySelectorAll<HTMLElement>('.battle-enemy,.battle-party,.battle-turns,.battle-situation').forEach(el=>{const b=el.getBoundingClientRect();rects.push([(b.left-hostRect.left)*ratio,(b.top-hostRect.top)*ratio,b.width*ratio,b.height*ratio]);});const targets=(event?.enemyAction?.results??[]).map(h=>{const[x,y]=l.position(h.actorId);return{id:h.actorId,point:[x+14*l.scale+this.recoil(h.actorId,event!,time/r.duration),y-45*l.scale] as [number,number],hits:h.hits,parried:h.parried,evaded:h.evaded};});this.effects=director.renderEffects(r,event?time:Math.max(0,r.impacts[0]-220),{width:384,height:l.height,source,targets,protectedRects:rects});host.dataset.castTargets=JSON.stringify(targets);}
+  ctx.drawImage(this.image(layer,this.effects[layer],384,l.height),0,0);
+ }
+ public overlay(ctx:CanvasRenderingContext2D,e:BattleVisualEvent,u:number){const a=this.last;if(!a?.event?.enemyAction||!this.timing(e))return false;const {r,l}=a,time=u*r.duration,beat=director.beat(r,Math.floor(time));if(beat>=0&&time<r.impacts[beat]+r.stops[beat]+160)for(const h of e.enemyAction!.results){const value=h.hits[beat],text=h.parried?(beat===0?'受け流し':''):h.evaded?(beat===0?'回避':''):value===undefined?'':String(value);if(!text)continue;const[x,y]=l.position(h.actorId);ctx.font=value===undefined?'bold 11px sans-serif':'bold 16px sans-serif';ctx.strokeStyle='#081014';ctx.lineWidth=3;ctx.fillStyle=h.parried?'#badfd4':h.evaded?'#d2d5c9':'#f2b097';const tx=Math.max(10,Math.min(326,x+17)),ty=y-22-Math.max(0,time-r.impacts[beat]-r.stops[beat])*.035;ctx.strokeText(text,tx,ty);ctx.fillText(text,tx,ty);}return true;}
+}

@@ -1,3 +1,4 @@
+import {mountEnemyCastStudy} from './EnemyCastStudy.js';
 import {mountEnemyStudy} from './EnemyStudy.js';
 import {CardinalCombatPresentation,COMBAT_LOADOUTS,canonicalJson,type CombatPresentationRecipe,type CombatEncounter,type SignatureSkill,type StudioCatalog,type SwordRig,type SkillStage} from '@necromance/cardinal-engine';
 import './pixel-lab.css';
@@ -20,6 +21,7 @@ try{
  const catalog:StudioCatalog=await load('pixel-catalog','pixel-studio/catalog.json'),rig:SwordRig=await load('polish-catalog','pixel-studio/sword/polish-rig.json'),director=new CardinalCombatPresentation(catalog,rig);
  mountEnemyStudy(root,catalog);
  mountEnemyStudy(root,catalog,{id:'apex-enemies',prefix:'apex-study',title:'結晶竜・深淵の執行者',families:[['DRAKE','結晶竜','四足の踏ん張りと噛みつき'],['DEMON','深淵の執行者','角・蹄と重い斬撃']]});
+ mountEnemyCastStudy(root,catalog,rig);
  const loadout=el<HTMLSelectElement>('loadout'),signature=el<HTMLSelectElement>('signature'),enemy=el<HTMLSelectElement>('enemy'),tier=el<HTMLSelectElement>('tier'),seed=el<HTMLInputElement>('seed'),speed=el<HTMLSelectElement>('speed'),time=el<HTMLInputElement>('time'),effects=el<HTMLInputElement>('effects'),shake=el<HTMLInputElement>('shake'),play=el<HTMLButtonElement>('play'),partyPlay=el<HTMLButtonElement>('party-play');
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)shake.checked=false;
  let active:CombatPresentationRecipe,party:CombatEncounter,head=0,partyHead=0,raf:number|undefined,partyRaf:number|undefined,loop=false,last=0,fraction=0,partyLast=0,partyFraction=0,serial=0;

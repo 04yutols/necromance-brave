@@ -10,7 +10,7 @@ export type EnemyPartAsset=typeof NEW_ENEMY_ASSETS[number];
 type Patch=[number,Point[]];
 interface Part {width:number;height:number;pivot:Point;pixels:number[]}
 interface Rig {palette:number[][];tintIndices:number[];parts:Record<string,Part>}
-export interface EnemyGeometry {load:number;strike:number;recover:number;dx:number;dy:number;lean:number;head:number;wing:number;collapse:number;feint?:number;jaw?:number}
+export interface EnemyGeometry {load:number;strike:number;recover:number;dx:number;dy:number;lean:number;head:number;wing:number;collapse:number;feint?:number;jaw?:number;cast?:number}
 const inside=(x:number,y:number,points:Point[])=>{let hit=false;for(let a=0,b=points.length-1;a<points.length;b=a++){const p=points[a],q=points[b];if((p[1]>y)!==(q[1]>y)&&x<(q[0]-p[0])*(y-p[1])/(q[1]-p[1])+p[0])hit=!hit;}return hit;};
 function part(width:number,height:number,pivot:Point,outer:Point[],base:number,patches:Patch[]=[],lines:[number,Point,Point][]=[],dots:[number,number,number][]=[]):Part{
  const pixels=Array<number>(width*height).fill(0),mask=new Set<number>();
@@ -132,7 +132,7 @@ export function renderEnemyParts(asset:EnemyPartAsset,g:EnemyGeometry,tone=0,opt
  const large=asset.endsWith('_LARGE'),rig=enemyRig(asset),palette=rig.palette.map((c,i)=>{if(!tone||!rig.tintIndices.includes(i))return c;const[,v,b,a]=c;return tone===1?[Math.round(v*.82),Math.round(v*.76),Math.round(b*.62),a]:[Math.round(v*.78),Math.round(v*.70),Math.round(Math.max(v,b)*.95),a];}),offset=options?.rootOffset??[0,0],origin:Point=[Math.max(0,Math.ceil(-offset[0])),Math.max(0,Math.ceil(-offset[1]))],out=combatSurface(256+Math.ceil(Math.abs(offset[0])),224+Math.ceil(Math.abs(offset[1]))),p=rig.parts,at=(x:number,y:number):Point=>[x+g.dx,y+g.dy],draw=(name:string,origin:Point,angle=0,sx=1,sy=1)=>stamp(out,p[name],palette,origin,angle,sx,sy);
  if(options)origins.set(out,origin);
  if(isApexAsset(asset)){const pose=drawApex(asset,g,{draw,bone:(name,a,b,length,thickness=1)=>bone(out,p[name],palette,a,b,length,thickness)});return{pixels:out.pixels,origin,width:out.width,height:out.height,...pose,locomotion:'WALK' as const,shadow:[(pose.feet[0][0]+pose.feet[pose.feet.length-1][0])/2,208,asset.startsWith('DRAKE')?66:46] as [number,number,number]};}
- if(isCombatantAsset(asset)){const pose=drawCombatant(asset,g,{draw,bone:(name,a,b,length,thickness=1)=>bone(out,p[name],palette,a,b,length,thickness)});return{pixels:out.pixels,origin,width:out.width,height:out.height,...pose,locomotion:'WALK' as const,shadow:[(pose.feet[0][0]+pose.feet[1][0])/2,208,42] as [number,number,number]};}
+ if(isCombatantAsset(asset)){const pose=drawCombatant(asset,g,{draw,bone:(name,a,b,length,thickness=1)=>bone(out,p[name],palette,a,b,length,thickness)});return{pixels:out.pixels,origin,width:out.width,height:out.height,...pose,emitter:undefined as Point|undefined,locomotion:'WALK' as const,shadow:[(pose.feet[0][0]+pose.feet[1][0])/2,208,42] as [number,number,number]};}
  let contact:Point;
  if(asset.startsWith('KOBOLD')){
   const hips=at(143,180),head=plus(hips,[-10-g.load*3+g.strike*3,-35+g.head]),shoulder=plus(hips,[-13,-24]),arm=solveArm(shoulder,plus(hips,[-27+g.load*19-g.strike*13,-12-g.load*20-g.strike*7]));
@@ -198,7 +198,7 @@ export function renderEnemyParts(asset:EnemyPartAsset,g:EnemyGeometry,tone=0,opt
   contact=plus(head,rotate([(large?1.08:1)*-43,0],angle+g.load*12));
 
  }
- return{pixels:out.pixels,origin,width:out.width,height:out.height,contact,grips:[] as Point[],gripTargets:[] as Point[],face:undefined as Point|undefined,locomotion:enemyLocomotion(asset),shadow:[145+(options?.rootOffset[0]??0),208+(options?.rootOffset[1]??0),asset.startsWith('WRAITH')?24:asset.startsWith('PLANT')?49:42] as [number,number,number],feet:asset.startsWith('WRAITH')?[] as Point[]:asset.startsWith('PLANT')?[[100,208],[145,208],[190,208]].map(([x,y])=>[x+(options?.rootOffset[0]??0),y+(options?.rootOffset[1]??0)] as Point):asset.startsWith('SKELETON')?[[121-g.strike*7,208],[164,208]] as Point[]:asset.startsWith('INSECT')?[[85-g.strike*12,208],[143,208],[201,208]] as Point[]:asset.startsWith('KOBOLD')?[[118-g.strike*9,208],[164,208]] as Point[]:[[137-g.strike*12,208],[183,208]] as Point[]};
+ return{pixels:out.pixels,origin,width:out.width,height:out.height,contact,grips:[] as Point[],gripTargets:[] as Point[],face:undefined as Point|undefined,emitter:undefined as Point|undefined,locomotion:enemyLocomotion(asset),shadow:[145+(options?.rootOffset[0]??0),208+(options?.rootOffset[1]??0),asset.startsWith('WRAITH')?24:asset.startsWith('PLANT')?49:42] as [number,number,number],feet:asset.startsWith('WRAITH')?[] as Point[]:asset.startsWith('PLANT')?[[100,208],[145,208],[190,208]].map(([x,y])=>[x+(options?.rootOffset[0]??0),y+(options?.rootOffset[1]??0)] as Point):asset.startsWith('SKELETON')?[[121-g.strike*7,208],[164,208]] as Point[]:asset.startsWith('INSECT')?[[85-g.strike*12,208],[143,208],[201,208]] as Point[]:asset.startsWith('KOBOLD')?[[118-g.strike*9,208],[164,208]] as Point[]:[[137-g.strike*12,208],[183,208]] as Point[]};
 }
 
 // Shared indexed-part drawing primitives; exporting them does not change existing rigs.

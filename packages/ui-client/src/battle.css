@@ -143,11 +143,14 @@
 @media(max-height:620px){.boss-telegraph{margin-top:4px;padding-top:3px;gap:2px}.boss-tell-title{gap:5px}.boss-tell-title>strong{font-size:10px}.boss-tell-timing,.boss-tell-timing>span:last-child,.boss-tell-title>span,.boss-telegraph>small{font-size:8px}.boss-tell-timing b{font-size:12px}.battle-screen:has([data-boss-telegraph]) .battle-eyeline{display:none}}
 
 /* A boss owns the right side of the arena; ally resources share a lower row. */
-.battle-screen[data-boss="true"] .battle-party{left:18px;right:18px;width:auto;bottom:328px;flex-direction:row;gap:7px}
-.battle-screen[data-boss="true"] .battle-party .actor-card{flex:1;min-height:40px;padding:3px 0 4px 5px}
-.battle-screen[data-boss="true"] .battle-party .ally-name{font-size:11px}.battle-screen[data-boss="true"] .party-hp{font-size:13px}
-.battle-screen[data-boss="true"] .battle-situation{right:18px}
-.battle-screen[data-boss="true"]:has([data-boss-telegraph]) .battle-mechanic,.battle-screen[data-boss="true"]:has([data-boss-action]:not([hidden])) .battle-mechanic{display:none}
+.battle-screen:is([data-boss="true"],[data-caster="true"]) .battle-party{left:18px;right:18px;width:auto;bottom:328px;flex-direction:row;gap:7px}
+.battle-screen:is([data-boss="true"],[data-caster="true"]) .battle-party .actor-card{flex:1;min-height:40px;padding:3px 0 4px 5px}
+.battle-screen:is([data-boss="true"],[data-caster="true"]) .battle-party .ally-name{font-size:11px}.battle-screen:is([data-boss="true"],[data-caster="true"]) .party-hp{font-size:13px}
+.battle-screen:is([data-boss="true"],[data-caster="true"]) .battle-situation{right:18px}
+.battle-screen:is([data-boss="true"],[data-caster="true"]):has([data-boss-telegraph]) .battle-mechanic,.battle-screen:is([data-boss="true"],[data-caster="true"]):has([data-boss-action]:not([hidden])) .battle-mechanic{display:none}
 .boss-action{margin-top:8px;padding-top:7px;border-top:1px solid #ba9969;color:#e9c49b;display:flex;flex-direction:column;gap:4px}.boss-action>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.boss-action span{font-size:9px;flex-shrink:0}.boss-action strong{font-size:12px;line-height:1.4;text-align:right}.boss-action small{font-size:9px;font-variant-numeric:tabular-nums;color:#d9c6a8}.boss-action[hidden],.boss-telegraph[hidden]{display:none}
-@media(max-height:780px){.battle-screen[data-boss="true"] .battle-party{left:12px;right:12px;bottom:281px}.battle-screen[data-boss="true"] .party-hp{font-size:12px}}
-@media(max-height:620px){.battle-screen[data-boss="true"] .battle-enemy-name{margin:2px 0 4px}.battle-screen[data-boss="true"] .break-vitals{margin-top:3px}.boss-action{margin-top:4px;padding-top:3px;gap:2px}.boss-action strong{font-size:10px}.boss-action span,.boss-action small{font-size:8px}}
+@media(max-height:780px){.battle-screen:is([data-boss="true"],[data-caster="true"]) .battle-party{left:12px;right:12px;bottom:281px}.battle-screen:is([data-boss="true"],[data-caster="true"]) .party-hp{font-size:12px}}
+@media(max-height:620px){.battle-screen:is([data-boss="true"],[data-caster="true"]) .battle-enemy-name{margin:2px 0 4px}.battle-screen:is([data-boss="true"],[data-caster="true"]) .break-vitals{margin-top:3px}.boss-action{margin-top:4px;padding-top:3px;gap:2px}.boss-action strong{font-size:10px}.boss-action span,.boss-action small{font-size:8px}}
+
+.battle-screen[data-caster="true"]:has([data-enemy-intent]) .battle-mechanic,.battle-screen[data-caster="true"]:has([data-enemy-cast-action]:not([hidden])) .battle-mechanic{display:none}
+.enemy-intent[hidden]{display:none}
