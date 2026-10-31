@@ -1,3 +1,4 @@
+import {mountEnemySkillStudy} from './EnemySkillStudy.js';
 import {mountEnemyCastStudy} from './EnemyCastStudy.js';
 import {mountEnemyStudy} from './EnemyStudy.js';
 import {CardinalCombatPresentation,COMBAT_LOADOUTS,canonicalJson,type CombatPresentationRecipe,type CombatEncounter,type SignatureSkill,type StudioCatalog,type SwordRig,type SkillStage} from '@necromance/cardinal-engine';
@@ -25,6 +26,7 @@ try{
  mountEnemyCastStudy(root,catalog,rig,true);
  mountEnemyCastStudy(root,catalog,rig,true,true);
  mountEnemyCastStudy(root,catalog,rig,false,true);
+ mountEnemySkillStudy(root,catalog,rig);
  const flow=document.createElement('section');flow.id='battle-flow';flow.innerHTML='<h2>実戦のテンポと見やすさ</h2><p>通常攻撃、仲間の技、敵の全体攻撃を、実際の戦闘記録で確認します。</p><a href="./battle-flow-lab.html">実戦の流れを開く</a><iframe title="実戦の流れ" src="./battle-flow-lab.html" loading="lazy" style="display:block;width:min(100%,390px);height:844px;border:1px solid #596762;margin-top:16px"></iframe>';root.insertBefore(flow,root.querySelector('.workbench'));
  const loadout=el<HTMLSelectElement>('loadout'),signature=el<HTMLSelectElement>('signature'),enemy=el<HTMLSelectElement>('enemy'),tier=el<HTMLSelectElement>('tier'),seed=el<HTMLInputElement>('seed'),speed=el<HTMLSelectElement>('speed'),time=el<HTMLInputElement>('time'),effects=el<HTMLInputElement>('effects'),shake=el<HTMLInputElement>('shake'),play=el<HTMLButtonElement>('play'),partyPlay=el<HTMLButtonElement>('party-play');
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)shake.checked=false;

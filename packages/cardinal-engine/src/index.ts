@@ -85,3 +85,6 @@ export * from './visual/EnemyCastStudy.js';
 export * from './visual/CardinalEnemyCastTransitions.js';
 
 export * from './visual/EnemyCastTransitionStudy.js';
+
+export * from './visual/CardinalEnemySkillPresentation.js';
+export * from './visual/EnemySkillStudy.js';
