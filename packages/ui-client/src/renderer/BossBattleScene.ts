@@ -1,3 +1,4 @@
+import {battleNumberPoint,type BattleRect} from './BattleReadability.js';
 import {groupObservedEnemyEvents} from './ObservedEnemyAction.js';
 import {CardinalBossPresentation,renderBossEffects,type BossPresentationRecipe,type BossMotion,type BossEffectTarget} from '@necromance/cardinal-engine';
 import type {BattleViewState,BattleVisualEvent} from '@necromance/core-runtime';
@@ -44,9 +45,10 @@ export class BossBattleScene {
   if(!this.effects){const targets:BossEffectTarget[]=e.enemyAction!.results.filter(r=>r.hits[beat]!==undefined||beat===0&&(r.parried||r.evaded)).map(r=>{const [vx,vy]=l.position(r.actorId);return{point:[vx+14*l.scale+this.recoil(r.actorId,e,time/p.duration),vy-45],damage:r.hits[beat]??0,parried:r.parried,evaded:r.evaded};});this.effects=renderBossEffects({width:384,height:l.height,time,motion,source:[x+frame.edge[0]*l.scale,y+frame.edge[1]*l.scale],targets,faces:state.party.map(a=>{const[px,py]=l.position(a.id);return[px-21*l.scale,py-94*l.scale,42*l.scale,43*l.scale] as const;})});}
   ctx.drawImage(this.image(layer,this.effects[layer],384,l.height),0,0);
  }
+ public numberProtections:BattleRect[]=[];public numberLabels:BattleRect[]=[];
  public overlay(ctx:CanvasRenderingContext2D,event:BattleVisualEvent,u:number){
-  const timing=this.timing(event);if(!timing)return false;const last=this.last,time=u*timing.duration,beat=timing.impacts.reduce((n,t,index)=>time>=t?index:n,-1);
-  if(last&&event.enemyAction&&beat>=0){const age=time-timing.impacts[beat];if(age<timing.stops[beat]+160)for(const r of event.enemyAction.results){const damage=r.hits[beat],text=r.parried?(beat===0?'受け流し':''):r.evaded?(beat===0?'回避':''):damage===undefined?'':String(damage);if(!text)continue;const [x,y]=last.layout.position(r.actorId);ctx.font=damage===undefined?'bold 11px sans-serif':'bold 16px sans-serif';ctx.lineWidth=3;ctx.strokeStyle='#081014';ctx.fillStyle=r.parried?'#badfd4':r.evaded?'#d2d5c9':'#f2b097';const dx=Math.max(10,Math.min(326,x+17)),dy=y-22-Math.max(0,age-timing.stops[beat])*.035;ctx.strokeText(text,dx,dy);ctx.fillText(text,dx,dy);}}
+  this.numberLabels=[];const timing=this.timing(event);if(!timing)return false;const last=this.last,time=u*timing.duration,beat=timing.impacts.reduce((n,t,index)=>time>=t?index:n,-1);
+  if(last&&event.enemyAction&&beat>=0){const protectedRects=[...this.numberProtections],age=time-timing.impacts[beat];if(age<timing.stops[beat]+160)for(const r of event.enemyAction.results){const damage=r.hits[beat],text=r.parried?(beat===0?'受け流し':''):r.evaded?(beat===0?'回避':''):damage===undefined?'':String(damage);if(!text)continue;const [x,y]=last.layout.position(r.actorId);ctx.font=damage===undefined?'bold 11px sans-serif':'bold 16px sans-serif';ctx.lineWidth=3;ctx.strokeStyle='#081014';ctx.fillStyle=r.parried?'#badfd4':r.evaded?'#d2d5c9':'#f2b097';const dx=Math.max(10,Math.min(326,x+17)),dy=y-22-Math.max(0,age-timing.stops[beat])*.035;const point=battleNumberPoint([dx,dy],ctx.measureText(text).width,19,protectedRects);protectedRects.push([point[0],point[1]-19,ctx.measureText(text).width,22]);this.numberLabels.push([point[0],point[1]-19,ctx.measureText(text).width,22]);ctx.strokeText(text,...point);ctx.fillText(text,...point);}}
   return true;
  }
 }

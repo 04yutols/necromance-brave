@@ -1,0 +1,7 @@
+import {GameRuntime,createGameSave,CombatSession,CombatPresentationJournal} from '@necromance/core-runtime';
+import {CardinalMonsterAndSoulGenerator as Monsters,SeededPRNG,SPOTS} from '@necromance/cardinal-engine';
+/** A generated, isolated CTB observation. No storage, inventory writes or fabricated hit results. */
+export function battleFlowFixture(skeleton='SKEL_WRAITH',seed=76544){
+ const g=new GameRuntime(createGameSave(seed)),definition=Monsters.generateFloorEcosystem(1,seed,{fieldMobs:[skeleton,skeleton],subDungeonMob:skeleton,labyrinthMob:skeleton,eliteA:skeleton,eliteB:skeleton,subBoss:skeleton,floorBoss:skeleton}).monsters[0];g.save.run.activeSpotId=SPOTS[1];g.combat=new CombatSession(g.party,definition,0,new SeededPRNG(42),g.events);const c=g.combat;
+ c.party.forEach((a,n)=>{a.waitCount=n===0?0:n===1?1:1000;a.guardRemaining=1000;});c.enemy.waitCount=4;c.enemy.charging=definition.behaviorNodes[2];g.save.run.combatSnapshot=c.snapshot();const initial=structuredClone(g.save),journal=new CombatPresentationJournal(g.events);journal.begin(c,{kind:'NORMAL'});for(let n=0;n<3&&!c.finished;n++)c.step(n===0?{kind:'NORMAL'}:undefined);const batch=journal.finish()!;journal.dispose();return{initial,batch,snapshot:c.snapshot()};
+}

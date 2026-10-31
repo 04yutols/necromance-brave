@@ -152,5 +152,5 @@
 @media(max-height:780px){.battle-screen:is([data-boss="true"],[data-caster="true"]) .battle-party{left:12px;right:12px;bottom:281px}.battle-screen:is([data-boss="true"],[data-caster="true"]) .party-hp{font-size:12px}}
 @media(max-height:620px){.battle-screen:is([data-boss="true"],[data-caster="true"]) .battle-enemy-name{margin:2px 0 4px}.battle-screen:is([data-boss="true"],[data-caster="true"]) .break-vitals{margin-top:3px}.boss-action{margin-top:4px;padding-top:3px;gap:2px}.boss-action strong{font-size:10px}.boss-action span,.boss-action small{font-size:8px}}
 
-.battle-screen[data-caster="true"]:has([data-enemy-intent]) .battle-mechanic,.battle-screen[data-caster="true"]:has([data-enemy-cast-action]:not([hidden])) .battle-mechanic{display:none}
+.battle-screen[data-caster="true"]:has([data-enemy-intent]:not([hidden])) .battle-mechanic,.battle-screen[data-caster="true"]:has([data-enemy-cast-action]:not([hidden])) .battle-mechanic{display:none}
 .enemy-intent[hidden]{display:none}
