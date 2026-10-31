@@ -9,7 +9,7 @@ export interface BattleViewActor {
  hp:number;maxHp:number;sp:number;maxSp:number;front:boolean;subEquipment:string;
 }
 export interface BattleViewState {
- enemy:{id:string;name:string;hp:number;maxHp:number;breakGauge:number;maxBreak:number;definition:MonsterDef;mirror:boolean;phase2?:boolean;intent?:{node:BehaviorNode;remainingCounts:number};parryReady?:boolean};
+ enemy:{id:string;name:string;hp:number;maxHp:number;breakGauge:number;maxBreak:number;breakRemaining?:number;definition:MonsterDef;mirror:boolean;phase2?:boolean;intent?:{node:BehaviorNode;remainingCounts:number};parryReady?:boolean};
  party:BattleViewActor[];count:number;targetId:string;
 }
 export interface BattleVisualEvent {
@@ -45,7 +45,7 @@ export class CombatPresentationJournal {
    if(entry)entry.enemyAction=structuredClone(p);
   }
  }
- public read(c:CombatSession):BattleViewState{return{enemy:{id:c.enemy.id,name:c.enemy.name,hp:c.enemy.hp,maxHp:c.enemy.maxHp,breakGauge:c.enemy.breakGauge,maxBreak:c.enemy.maxBreak,definition:structuredClone(c.enemy.definition),mirror:c.mirrorMode,phase2:c.enemy.phase2,intent:c.enemy.charging?{node:structuredClone(c.enemy.charging),remainingCounts:c.enemy.waitCount}:undefined,parryReady:c.canPlayerParry},party:c.party.map(a=>({id:a.id,name:a.name,role:a.role,weapon:a.weaponType,element:a.element,hp:a.hp,maxHp:a.maxHp,sp:a.sp,maxSp:a.maxSp,front:c.formation.isFront(a),subEquipment:a.authority?.subEquipment??'EMPTY'})),count:c.timeline.count,targetId:c.targetId};}
+ public read(c:CombatSession):BattleViewState{return{enemy:{id:c.enemy.id,name:c.enemy.name,hp:c.enemy.hp,maxHp:c.enemy.maxHp,breakGauge:c.enemy.breakGauge,maxBreak:c.enemy.maxBreak,breakRemaining:c.enemy.breakRemaining,definition:structuredClone(c.enemy.definition),mirror:c.mirrorMode,phase2:c.enemy.phase2,intent:c.enemy.charging?{node:structuredClone(c.enemy.charging),remainingCounts:c.enemy.waitCount}:undefined,parryReady:c.canPlayerParry},party:c.party.map(a=>({id:a.id,name:a.name,role:a.role,weapon:a.weaponType,element:a.element,hp:a.hp,maxHp:a.maxHp,sp:a.sp,maxSp:a.maxSp,front:c.formation.isFront(a),subEquipment:a.authority?.subEquipment??'EMPTY'})),count:c.timeline.count,targetId:c.targetId};}
  public begin(c:CombatSession,action?:AllyAction){
   this.cancel();this.combat=c;this.initial=this.read(c);
   const actor=c.nextActor();if(actor?.role==='PLAYER'&&action&&['NORMAL','SKILL','LIGHT','MID','HEAVY','SOUL','ULTIMATE'].includes(action.kind))this.add({kind:'ATTACK',actorId:actor.id,targetId:c.enemy.id,damage:0,hits:1,weight:action.kind==='HEAVY'||action.kind==='ULTIMATE'?'HEAVY':action.kind==='MID'||action.kind==='SOUL'?'MID':action.kind==='LIGHT'?'LIGHT':'NORMAL',skillId:action.skillId,label:action.kind==='SOUL'?'ソウル解放':action.kind==='ULTIMATE'?actor.authority?.ultimate.ultimateName:undefined,after:this.read(c)},true);

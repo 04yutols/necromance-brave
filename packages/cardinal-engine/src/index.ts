@@ -81,3 +81,7 @@ export * from './visual/BossEffectParts.js';
 
 export * from './visual/CardinalEnemyCastPresentation.js';
 export * from './visual/EnemyCastStudy.js';
+
+export * from './visual/CardinalEnemyCastTransitions.js';
+
+export * from './visual/EnemyCastTransitionStudy.js';
