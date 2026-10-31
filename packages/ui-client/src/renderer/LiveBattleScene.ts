@@ -80,7 +80,7 @@ export class LiveBattleScene {
   if(!enemyAction){delete this.host!.dataset.enemyContact;delete this.host!.dataset.enemyAnchors;}if(!castDrawn&&!enemyAction&&!enemyDefeat)delete this.host!.dataset.enemyPhase;
   ctx.restore();
   this.boss?.drawEffects(ctx,state,'back');this.casts?.drawEffects(ctx,this.host!,'back');
-  for(const a of [...state.party].sort((a,b)=>this.position(state,a,canvas.height)[1]-this.position(state,b,canvas.height)[1])){const[x,y]=this.position(state,a,canvas.height);this.label(a.id,x,y);if(a.id!==active){const recoil=event&&castTiming?this.casts!.recoil(a.id,event,u):event&&this.boss?.timing(event)?this.boss.recoil(a.id,event,u):event?.kind==='HURT'&&event.targetId===a.id&&u>=.45?-4*Math.sin(Math.PI*(u-.45)/.55):0;this.actor(ctx,state,a.id,x+recoil,y);}}
+  for(const a of [...state.party].sort((a,b)=>this.position(state,a,canvas.height)[1]-this.position(state,b,canvas.height)[1])){const[x,y]=this.position(state,a,canvas.height);this.label(a.id,x,y);if(a.id!==active){const offset=event&&castTiming?this.casts!.impactOffset(a.id,event,u):[event&&this.boss?.timing(event)?this.boss.recoil(a.id,event,u):event?.kind==='HURT'&&event.targetId===a.id&&u>=.45?-4*Math.sin(Math.PI*(u-.45)/.55):0,0];this.actor(ctx,state,a.id,x+offset[0],y+offset[1]);}}
   if(detailed&&actor&&event){
    const[x,y]=this.position(state,actor,canvas.height),entry=smooth(u/.23)*(1-smooth((u-.84)/.16)),baseX=dx+detailed.geometry.hips[0]*scale,baseY=dy+240*scale,offsetX=(x-baseX)*(1-entry),offsetY=(y-baseY)*(1-entry)-Math.sin(Math.PI*Math.min(1,u/.23))*3*(u<.23?1:0);
    this.label(actor.id,baseX+offsetX,baseY+offsetY);ctx.fillStyle='#06111870';ctx.beginPath();ctx.ellipse(baseX+offsetX,baseY+offsetY,21,4,0,0,Math.PI*2);ctx.fill();

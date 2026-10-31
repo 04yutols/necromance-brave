@@ -8,7 +8,7 @@ import {rotation,Q,track,type SwordPoint as Point} from './SwordMath.js';
 export type EnemyCastKind='BREATH'|'SIGIL'|'WRAITH_RITE'|'ROOT_BURST'|'WING_BREATH';
 export type EnemyCastElement='FIRE'|'ICE'|'BOLT'|'DARK';
 export interface EnemyCastRecipe {version:'enemy-cast-1';libraryDigest:string;body:EnemyPresentationRecipe;kind:EnemyCastKind;element:EnemyCastElement;nodeId:string;name:string;targetRule:BehaviorNode['targetRule'];hitCount:number;duration:number;impacts:number[];stops:number[]}
-export interface EnemyCastTarget {id:string;point:Point;hits:number[];parried:boolean;evaded:boolean}
+export interface EnemyCastTarget {id:string;point:Point;ground?:Point;hits:number[];parried:boolean;evaded:boolean}
 export interface EnemyCastEffectsInput {width:number;height:number;source:Point;targets:EnemyCastTarget[];protectedRects:readonly (readonly[number,number,number,number])[]}
 const VERSION='enemy-cast-1',LEGACY_POLICY={BREATH:{first:720,spacing:220,stop:64,tail:620},SIGIL:{first:800,spacing:240,stop:72,tail:620}},PALETTES={FIRE:{edge:[62,30,35,230],body:[204,73,44,235],light:[244,155,65,255],core:[255,220,148,255]},ICE:{edge:[35,59,80,230],body:[74,132,167,235],light:[148,211,222,255],core:[225,243,224,255]},BOLT:{edge:[43,41,75,230],body:[105,91,166,235],light:[192,177,237,255],core:[250,234,181,255]},DARK:{edge:[25,25,37,240],body:[75,49,91,235],light:[157,89,137,255],core:[229,172,189,255]}};
 const DIGEST=sha256(canonicalJson({version:VERSION,policy:LEGACY_POLICY,palettes:PALETTES,parts:'tapered-stream-tongue-crystal-branch-sigil-orb-pillar-2',motion:'fixed-floor-open-jaw-raised-hand-2'}));
