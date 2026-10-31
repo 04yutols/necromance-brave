@@ -6,7 +6,8 @@ import {battleActorAsset,battleEnemyAsset,battleVisualPolicy} from '../src/rende
 
 function fixture(axe=false,unsupported=false){
  const g=new GameRuntime(createGameSave(76544));if(axe){const weapon=g.market.stock.find(w=>w.weaponType==='AXE_2H'&&w.rarity==='COMMON')!;g.save.inventory.playerWallet.col=weapon.price;g.purchase(weapon);g.equip(g.save.inventory.playerWeaponArsenal.find(w=>w.weaponType==='AXE_2H')!.id);}
- g.save.run.activeSpotId='SPOT_02_FIELD';g.combat=new CombatSession(g.party,g.ecosystem.monsters[unsupported?1:0],0,new SeededPRNG(76544),g.events);g.combat.legacySkills=axe;g.combat.party.forEach((a,n)=>a.waitCount=n?1000:0);g.combat.enemy.waitCount=200;return g;
+ const definition=unsupported?CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1,76544,{fieldMobs:['SKEL_LIZARD','SKEL_LIZARD'],subDungeonMob:'SKEL_LIZARD',labyrinthMob:'SKEL_LIZARD',eliteA:'SKEL_LIZARD',eliteB:'SKEL_LIZARD',subBoss:'SKEL_LIZARD',floorBoss:'SKEL_LIZARD'}).monsters[0]:g.ecosystem.monsters[0];
+ g.save.run.activeSpotId='SPOT_02_FIELD';g.combat=new CombatSession(g.party,definition,0,new SeededPRNG(76544),g.events);g.combat.legacySkills=axe;g.combat.party.forEach((a,n)=>a.waitCount=n?1000:0);g.combat.enemy.waitCount=200;return g;
 }
 async function install(page:Page,g:GameRuntime,ready='true'){
  await g.persist();await page.goto('/');await page.evaluate(async save=>{const db=await new Promise<IDBDatabase>((resolve,reject)=>{const r=indexedDB.open('necromance-brave',1);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});try{await new Promise<void>((resolve,reject)=>{const t=db.transaction('save','readwrite'),s=t.objectStore('save');s.put(save,'current');s.delete('local-meta');s.delete('local-backups');t.oncomplete=()=>resolve();t.onerror=()=>reject(t.error);});}finally{db.close();}},g.save);await page.reload();await expect(page.locator('[data-battle-scene]')).toHaveAttribute('data-ready',ready);

@@ -112,7 +112,9 @@ export const enemyLocomotion=(asset:EnemyPartAsset):'WALK'|'FLOAT'|'ROOTED'=>ass
 export const isEnemyPartAsset=(asset:string):asset is EnemyPartAsset=>(NEW_ENEMY_ASSETS as readonly string[]).includes(asset);
 export function enemyRig(asset:EnemyPartAsset){return rigs[asset.replace('_LARGE','')];}
 const plus=(a:Point,b:Point):Point=>[a[0]+b[0],a[1]+b[1]];
+const origins=new WeakMap<CombatSurface,Point>();
 function stamp(out:CombatSurface,p:Part,palette:number[][],origin:Point,angle=0,sx=1,sy=1){
+ const shift=origins.get(out);if(shift)origin=plus(origin,shift);
  const[c,s]=rotation(angle),a=c/Q*sx,b=s/Q*sx,d=c/Q*sy,e=-s/Q*sy,det=a*d-b*e;
  const corners=[[0,0],[p.width,0],[p.width,p.height],[0,p.height]].map(([x,y])=>[origin[0]+a*(x-p.pivot[0])+e*(y-p.pivot[1]),origin[1]+b*(x-p.pivot[0])+d*(y-p.pivot[1])]);
  for(let y=Math.max(0,Math.floor(Math.min(...corners.map(p=>p[1])))-1);y<=Math.min(out.height-1,Math.ceil(Math.max(...corners.map(p=>p[1])))+1);y++)for(let x=Math.max(0,Math.floor(Math.min(...corners.map(p=>p[0])))-1);x<=Math.min(out.width-1,Math.ceil(Math.max(...corners.map(p=>p[0])))+1);x++){
@@ -121,7 +123,8 @@ function stamp(out:CombatSurface,p:Part,palette:number[][],origin:Point,angle=0,
 }
 function bone(out:CombatSurface,p:Part,palette:number[][],a:Point,b:Point,length:number,thickness=1){const dx=b[0]-a[0],dy=b[1]-a[1],distance=Math.hypot(dx,dy);stamp(out,p,palette,a,Math.atan2(dy,dx)*180/Math.PI,distance/length,thickness);}
 export function renderEnemyParts(asset:EnemyPartAsset,g:EnemyGeometry,tone=0,options?:{rootOffset:Point}){
- const large=asset.endsWith('_LARGE'),rig=enemyRig(asset),palette=rig.palette.map((c,i)=>{if(!tone||!rig.tintIndices.includes(i))return c;const[,v,b,a]=c;return tone===1?[Math.round(v*.82),Math.round(v*.76),Math.round(b*.62),a]:[Math.round(v*.78),Math.round(v*.70),Math.round(Math.max(v,b)*.95),a];}),out=combatSurface(options?512:256,options?384:224),p=rig.parts,at=(x:number,y:number):Point=>[x+g.dx,y+g.dy],draw=(name:string,origin:Point,angle=0,sx=1,sy=1)=>stamp(out,p[name],palette,origin,angle,sx,sy);
+ const large=asset.endsWith('_LARGE'),rig=enemyRig(asset),palette=rig.palette.map((c,i)=>{if(!tone||!rig.tintIndices.includes(i))return c;const[,v,b,a]=c;return tone===1?[Math.round(v*.82),Math.round(v*.76),Math.round(b*.62),a]:[Math.round(v*.78),Math.round(v*.70),Math.round(Math.max(v,b)*.95),a];}),offset=options?.rootOffset??[0,0],origin:Point=[Math.max(0,Math.ceil(-offset[0])),Math.max(0,Math.ceil(-offset[1]))],out=combatSurface(256+Math.ceil(Math.abs(offset[0])),224+Math.ceil(Math.abs(offset[1]))),p=rig.parts,at=(x:number,y:number):Point=>[x+g.dx,y+g.dy],draw=(name:string,origin:Point,angle=0,sx=1,sy=1)=>stamp(out,p[name],palette,origin,angle,sx,sy);
+ if(options)origins.set(out,origin);
  let contact:Point;
  if(asset.startsWith('KOBOLD')){
   const hips=at(143,180),head=plus(hips,[-10-g.load*3+g.strike*3,-35+g.head]),shoulder=plus(hips,[-13,-24]),arm=solveArm(shoulder,plus(hips,[-27+g.load*19-g.strike*13,-12-g.load*20-g.strike*7]));
@@ -187,5 +190,5 @@ export function renderEnemyParts(asset:EnemyPartAsset,g:EnemyGeometry,tone=0,opt
   contact=plus(head,rotate([(large?1.08:1)*-43,0],angle+g.load*12));
 
  }
- return{pixels:out.pixels,width:out.width,height:out.height,contact,locomotion:enemyLocomotion(asset),shadow:[145+(options?.rootOffset[0]??0),208+(options?.rootOffset[1]??0),asset.startsWith('WRAITH')?24:asset.startsWith('PLANT')?49:42] as [number,number,number],feet:asset.startsWith('WRAITH')?[] as Point[]:asset.startsWith('PLANT')?[[100,208],[145,208],[190,208]].map(([x,y])=>[x+(options?.rootOffset[0]??0),y+(options?.rootOffset[1]??0)] as Point):asset.startsWith('SKELETON')?[[121-g.strike*7,208],[164,208]] as Point[]:asset.startsWith('INSECT')?[[85-g.strike*12,208],[143,208],[201,208]] as Point[]:asset.startsWith('KOBOLD')?[[118-g.strike*9,208],[164,208]] as Point[]:[[137-g.strike*12,208],[183,208]] as Point[]};
+ return{pixels:out.pixels,origin,width:out.width,height:out.height,contact,locomotion:enemyLocomotion(asset),shadow:[145+(options?.rootOffset[0]??0),208+(options?.rootOffset[1]??0),asset.startsWith('WRAITH')?24:asset.startsWith('PLANT')?49:42] as [number,number,number],feet:asset.startsWith('WRAITH')?[] as Point[]:asset.startsWith('PLANT')?[[100,208],[145,208],[190,208]].map(([x,y])=>[x+(options?.rootOffset[0]??0),y+(options?.rootOffset[1]??0)] as Point):asset.startsWith('SKELETON')?[[121-g.strike*7,208],[164,208]] as Point[]:asset.startsWith('INSECT')?[[85-g.strike*12,208],[143,208],[201,208]] as Point[]:asset.startsWith('KOBOLD')?[[118-g.strike*9,208],[164,208]] as Point[]:[[137-g.strike*12,208],[183,208]] as Point[]};
 }
