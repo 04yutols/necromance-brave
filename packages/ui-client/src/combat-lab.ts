@@ -19,6 +19,7 @@ try{
  const load=async(id:string,path:string)=>{const embedded=document.querySelector(`#${id}`);if(embedded)return JSON.parse(embedded.textContent!);const r=await fetch(`${import.meta.env.BASE_URL}${path}`);if(!r.ok)throw new Error('素材を読み込めません');return r.json();};
  const catalog:StudioCatalog=await load('pixel-catalog','pixel-studio/catalog.json'),rig:SwordRig=await load('polish-catalog','pixel-studio/sword/polish-rig.json'),director=new CardinalCombatPresentation(catalog,rig);
  mountEnemyStudy(root,catalog);
+ mountEnemyStudy(root,catalog,{id:'apex-enemies',prefix:'apex-study',title:'結晶竜・深淵の執行者',families:[['DRAKE','結晶竜','四足の踏ん張りと噛みつき'],['DEMON','深淵の執行者','角・蹄と重い斬撃']]});
  const loadout=el<HTMLSelectElement>('loadout'),signature=el<HTMLSelectElement>('signature'),enemy=el<HTMLSelectElement>('enemy'),tier=el<HTMLSelectElement>('tier'),seed=el<HTMLInputElement>('seed'),speed=el<HTMLSelectElement>('speed'),time=el<HTMLInputElement>('time'),effects=el<HTMLInputElement>('effects'),shake=el<HTMLInputElement>('shake'),play=el<HTMLButtonElement>('play'),partyPlay=el<HTMLButtonElement>('party-play');
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)shake.checked=false;
  let active:CombatPresentationRecipe,party:CombatEncounter,head=0,partyHead=0,raf:number|undefined,partyRaf:number|undefined,loop=false,last=0,fraction=0,partyLast=0,partyFraction=0,serial=0;

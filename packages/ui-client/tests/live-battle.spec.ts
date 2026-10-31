@@ -4,9 +4,9 @@ import {SeededPRNG,CardinalSwordSkillRules,CardinalMonsterAndSoulGenerator,SPOTS
 import {fileURLToPath} from 'node:url';
 import {battleActorAsset,battleEnemyAsset,battleVisualPolicy} from '../src/renderer/BattleVisualPolicy.js';
 
-function fixture(axe=false,unsupported=false){
+function fixture(axe=false,dragon=false){
  const g=new GameRuntime(createGameSave(76544));if(axe){const weapon=g.market.stock.find(w=>w.weaponType==='AXE_2H'&&w.rarity==='COMMON')!;g.save.inventory.playerWallet.col=weapon.price;g.purchase(weapon);g.equip(g.save.inventory.playerWeaponArsenal.find(w=>w.weaponType==='AXE_2H')!.id);}
- const definition=unsupported?CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1,76544,{fieldMobs:['SKEL_DRAKE','SKEL_DRAKE'],subDungeonMob:'SKEL_DRAKE',labyrinthMob:'SKEL_DRAKE',eliteA:'SKEL_DRAKE',eliteB:'SKEL_DRAKE',subBoss:'SKEL_DRAKE',floorBoss:'SKEL_DRAKE'}).monsters[0]:g.ecosystem.monsters[0];
+ const definition=dragon?CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1,76544,{fieldMobs:['SKEL_DRAKE','SKEL_DRAKE'],subDungeonMob:'SKEL_DRAKE',labyrinthMob:'SKEL_DRAKE',eliteA:'SKEL_DRAKE',eliteB:'SKEL_DRAKE',subBoss:'SKEL_DRAKE',floorBoss:'SKEL_DRAKE'}).monsters[0]:g.ecosystem.monsters[0];
  g.save.run.activeSpotId='SPOT_02_FIELD';g.combat=new CombatSession(g.party,definition,0,new SeededPRNG(76544),g.events);g.combat.legacySkills=axe;g.combat.party.forEach((a,n)=>a.waitCount=n?1000:0);g.combat.enemy.waitCount=200;return g;
 }
 async function install(page:Page,g:GameRuntime,ready='true'){
@@ -34,8 +34,8 @@ test('heavy weapon playback fits short and tall mobile viewports and respects re
  await page.emulateMedia({reducedMotion:'reduce'});await page.reload();await expect(page.locator('[data-battle-scene]')).toHaveAttribute('data-ready','true');await expect(page.getByLabel('戦闘演出の速度')).toHaveValue('SKIP');await page.locator('[data-action="act"][data-value="NORMAL"]').click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');await expect(page.locator('[data-battle-scene]')).not.toHaveAttribute('data-playing','true');
 });
 
-test('unprepared art uses the actual weapon and species; neutral skills do not gain false elements',async({page})=>{
- const g=fixture(false,true),j=new CombatPresentationJournal(g.events),view=j.read(g.combat!);expect(battleEnemyAsset(view)).toBeUndefined();expect(battleActorAsset(view.party.find(a=>a.role==='DPS')!)?.weapon).toBe(view.party.find(a=>a.role==='DPS')!.weapon);const event={kind:'ATTACK' as const,actorId:view.party[0].id,targetId:view.enemy.id,damage:1,hits:1,weight:'LIGHT' as const,skillId:'SK_SW1_01',after:view};expect(battleVisualPolicy(view,event,g.combat!.skillRulesetVersion).elemental).toBe(false);j.dispose();
+test('dragon art uses the actual weapon and species; neutral skills do not gain false elements',async({page})=>{
+ const g=fixture(false,true),j=new CombatPresentationJournal(g.events),view=j.read(g.combat!);expect(battleEnemyAsset(view)).toBe('DRAKE');expect(battleActorAsset(view.party.find(a=>a.role==='DPS')!)?.weapon).toBe(view.party.find(a=>a.role==='DPS')!.weapon);const event={kind:'ATTACK' as const,actorId:view.party[0].id,targetId:view.enemy.id,damage:1,hits:1,weight:'LIGHT' as const,skillId:'SK_SW1_01',after:view};expect(battleVisualPolicy(view,event,g.combat!.skillRulesetVersion).elemental).toBe(false);j.dispose();
  await install(page,g);await page.locator('[data-action="act"][data-value="NORMAL"]').click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');await expect(page.locator('[data-battle-scene]')).toHaveAttribute('data-ready','true');
 });
 
