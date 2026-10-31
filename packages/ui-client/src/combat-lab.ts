@@ -24,6 +24,7 @@ try{
  mountEnemyCastStudy(root,catalog,rig);
  mountEnemyCastStudy(root,catalog,rig,true);
  mountEnemyCastStudy(root,catalog,rig,true,true);
+ mountEnemyCastStudy(root,catalog,rig,false,true);
  const loadout=el<HTMLSelectElement>('loadout'),signature=el<HTMLSelectElement>('signature'),enemy=el<HTMLSelectElement>('enemy'),tier=el<HTMLSelectElement>('tier'),seed=el<HTMLInputElement>('seed'),speed=el<HTMLSelectElement>('speed'),time=el<HTMLInputElement>('time'),effects=el<HTMLInputElement>('effects'),shake=el<HTMLInputElement>('shake'),play=el<HTMLButtonElement>('play'),partyPlay=el<HTMLButtonElement>('party-play');
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)shake.checked=false;
  let active:CombatPresentationRecipe,party:CombatEncounter,head=0,partyHead=0,raf:number|undefined,partyRaf:number|undefined,loop=false,last=0,fraction=0,partyLast=0,partyFraction=0,serial=0;

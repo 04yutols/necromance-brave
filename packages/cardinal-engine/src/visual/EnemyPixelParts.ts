@@ -10,7 +10,7 @@ export type EnemyPartAsset=typeof NEW_ENEMY_ASSETS[number];
 type Patch=[number,Point[]];
 interface Part {width:number;height:number;pivot:Point;pixels:number[]}
 interface Rig {palette:number[][];tintIndices:number[];parts:Record<string,Part>}
-export interface EnemyGeometry {load:number;strike:number;recover:number;dx:number;dy:number;lean:number;head:number;wing:number;collapse:number;feint?:number;jaw?:number;cast?:number}
+export interface EnemyGeometry {load:number;strike:number;recover:number;dx:number;dy:number;lean:number;head:number;wing:number;collapse:number;feint?:number;jaw?:number;cast?:number;castHurt?:number;castCancel?:number;castDrag?:number}
 const inside=(x:number,y:number,points:Point[])=>{let hit=false;for(let a=0,b=points.length-1;a<points.length;b=a++){const p=points[a],q=points[b];if((p[1]>y)!==(q[1]>y)&&x<(q[0]-p[0])*(y-p[1])/(q[1]-p[1])+p[0])hit=!hit;}return hit;};
 function part(width:number,height:number,pivot:Point,outer:Point[],base:number,patches:Patch[]=[],lines:[number,Point,Point][]=[],dots:[number,number,number][]=[]):Part{
  const pixels=Array<number>(width*height).fill(0),mask=new Set<number>();

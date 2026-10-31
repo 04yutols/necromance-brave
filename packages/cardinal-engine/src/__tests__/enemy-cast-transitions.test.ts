@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {CardinalEnemyCastTransitions as Transitions,CardinalEnemyCastPresentation as Casts,CardinalEnemyPresentation as Enemies,CardinalCharacterPresentation,extendEnemyCatalog,extendedEnemyCastStudyRecipes,renderEnemyCastStudy,renderEnemyCastTransitionStudy,type EnemyCastTransitionMode,type CharacterPresentationInput} from '../index.js';
+import {CardinalEnemyCastTransitions as Transitions,CardinalEnemyCastPresentation as Casts,CardinalEnemyPresentation as Enemies,CardinalCharacterPresentation,extendEnemyCatalog,enemyCastStudyRecipes,extendedEnemyCastStudyRecipes,renderEnemyCastStudy,renderEnemyCastTransitionStudy,type EnemyCastTransitionMode,type CharacterPresentationInput} from '../index.js';
 const d=new Transitions(),casts=new Casts(),enemies=new Enemies(),hash=(p:Uint8ClampedArray)=>createHash('sha256').update(p).digest('hex'),read=(p:string)=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8')),catalog=extendEnemyCatalog(read('../../../ui-client/public/pixel-studio/catalog.json')),rig=read('../../../ui-client/public/pixel-studio/sword/polish-rig.json'),characters=new CardinalCharacterPresentation(catalog,rig);
-const recipes=()=>extendedEnemyCastStudyRecipes(76544,'DARK').flatMap(r=>[r,casts.recipe({seed:r.body.seed,definition:{id:r.body.enemyId,skeleton:r.body.skeleton,rank:'ELITE',element:r.element},node:{id:r.nodeId,name:r.name,isTelegraphedSkill:true,targetRule:r.targetRule} as any})]);
+const recipes=()=>[...extendedEnemyCastStudyRecipes(76544,'DARK'),...enemyCastStudyRecipes(76544,'FIRE')].flatMap(r=>[r,casts.recipe({seed:r.body.seed,definition:{id:r.body.enemyId,skeleton:r.body.skeleton,rank:'ELITE',element:r.element},node:{id:r.nodeId,name:r.name,isTelegraphedSkill:true,targetRule:r.targetRule} as any})]);
 
 test('all twelve accepted species cast recipes retain exact historical review pixels',()=>{
  const actor=characters.renderFrame(characters.recipe({seed:76544,subjectId:'PLAYER',itemId:'study/reference',enemyId:'study/target',actor:'PLAYER',weapon:'SWORD_1H',enemy:'WOLF'},'FIRE_SWEEP'),0,{effects:false}).actor;
@@ -40,4 +40,9 @@ test('all twenty-four normal and strong reaction recipes replay the archived rev
 test('transition poses retain a connected head, emitter and planted supports',()=>{
  const near=(p:Uint8ClampedArray,[x,y]:readonly number[])=>{for(let yy=-3;yy<=3;yy++)for(let xx=-3;xx<=3;xx++){const n=(Math.round(y)+yy)*256+Math.round(x)+xx;if(n>=0&&n<256*224&&p[n*4+3])return n;}return -1;};
  for(const cast of recipes())for(const mode of ['HOLD','CANCEL','RECOVER'] as const){const r=d.recipe(cast,mode);for(const time of [36,120,Math.round(r.duration*.7)]){const f=d.renderFrame(r,time),start=near(f.pixels,f.face!),seen=new Set<number>([start]),todo=[start];assert.ok(start>=0);while(todo.length){const n=todo.pop()!,x=n%256;for(const a of [n-1,n+1,n-256,n+256])if(a>=0&&a<256*224&&Math.abs(a%256-x)<=1&&!seen.has(a)&&f.pixels[a*4+3]){seen.add(a);todo.push(a);}}for(const[x,y]of [f.emitter!,...f.feet.map(([x,y])=>[x,y-1])]){let joined=false;for(let yy=-3;yy<=3;yy++)for(let xx=-3;xx<=3;xx++)if(seen.has((Math.round(y)+yy)*256+Math.round(x)+xx))joined=true;assert.ok(joined,`${cast.body.asset}/${mode}/${time} detached ${x},${y}`);}}}
+});
+
+
+test('apex transitions keep separate brief and recipe digests and replay all sixteen archived examples',()=>{
+ for(const {recipe:r,hashes}of read('../../../../docs/design/enemy-apex-transitions/REVIEW.json').records){assert.equal(d.generationBrief(r.cast.kind).libraryDigest,r.libraryDigest);assert.notEqual(d.generationBrief().libraryDigest,r.libraryDigest);for(const f of hashes)assert.equal(hash(renderEnemyCastTransitionStudy(r,f.time).pixels),f.sha256);}
 });
