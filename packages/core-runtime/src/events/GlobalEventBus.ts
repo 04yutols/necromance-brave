@@ -1,6 +1,8 @@
-import type { WeaponCategory, MonsterDef, SpotType } from '@necromance/cardinal-engine';
+import type { WeaponCategory, MonsterDef, SpotType, BehaviorNode } from '@necromance/cardinal-engine';
 import type { TacticsStance } from '../combat/types.js';
 
+export interface EnemyAttackResult {actorId:string;hpBefore:number;hpAfter:number;hits:number[];parried:boolean;evaded:boolean}
+export interface EnemyAttackObservation {enemyId:string;castId:string;node:BehaviorNode;results:EnemyAttackResult[]}
 export interface GameEventPayloads {
   ON_GAME_INITIALIZED: { accountId: number };
   ON_TAVERN_SCOUT_INIT: { masterSeed: number; floor: number };
@@ -20,6 +22,7 @@ export interface GameEventPayloads {
   ON_TOWN_ENTER: { floor: number; returnReason: 'RETURN'; digest: string[] };
   ON_BOSS_PHASE_2: { floor: number };
   ON_SOUL_BURST: { actorId: string };
+  ON_ENEMY_ATTACK_RESOLVED: EnemyAttackObservation;
   ON_DAMAGE_TAKEN: { actorId: string; sourceId: string; damage: number; singleTarget: boolean; front: boolean };
   ON_COMBAT_END: CombatOutcome;
   ON_FLOOR_UNLOCKED: { floor: number };

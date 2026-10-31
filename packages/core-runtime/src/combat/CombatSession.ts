@@ -9,7 +9,7 @@ import { BreakRecoveryManager, BREAK_RECOVERY_COUNTS } from './BreakRecoveryMana
 import { EnvironmentalAuraResolver } from './EnvironmentalAuraResolver.js';
 import { MonsterDef, SeededPRNG, BehaviorNode, CombatRule, CardinalSkillMutationEngine, skills, SoulBurst, config, CardinalEconomyRules as Economy, CardinalBossRules, CardinalTelemetryRules as TelemetryRules, CardinalSwordSkillRules as SwordRules, SkillExecution, SkillBuff } from '@necromance/cardinal-engine';
 import { SpecialCombatRuleManager, SpecialRuleState } from './SpecialCombatRuleManager.js';
-import { GlobalEventBus } from '../events/GlobalEventBus.js';
+import { GlobalEventBus,type EnemyAttackResult } from '../events/GlobalEventBus.js';
 import { CombatActor, RuntimeEnemy, createEnemy, deriveStats, AilmentType } from './types.js';
 import { CTBTimelineEngine } from './CTBTimelineEngine.js';
 import { PartyFormationManager } from './PartyFormationManager.js';
@@ -483,11 +483,12 @@ export class CombatSession {
       this.schedule(e, node.baseDelay, node.postDelay); return;
     }
     const ailmentSource=e.definition.reachableCombat?{...e,atk:Math.floor(e.atk*e.definition.reachableCombat.damageBps/10000)}:e;
+    const observedHits:EnemyAttackResult[]=[];
     for (const target of targets) {
       if (this.finished) break;
-      if (charging && this.formation.isFront(target) && this.timeline.resolveParry(target, e.id, aura.blizzard ? .5 : 1)) { this.parries++; if (target.role === 'PLAYER') { this.telemetry.parries++; this.credit('PARRY_MASTER', target); this.credit('CRISIS_EDGE', target); } target.proficiency = WeaponProficiencyManager.gain(e.definition.floor, target.weaponType, target.proficiency, 'PARRY_OR_SWITCH', this.events).proficiency; this.addBreak((Equipment.hasSignature(target,'COUNTER_BREAKER') ? 80 : 45) + (Equipment.effects(target).parryBreakFlat ?? 0), false, target); this.authorityParry(target);T1.trigger(target,'ON_PARRY_SUCCESS');if (Equipment.hasSignature(target,'COUNTER_BREAKER')) { target.sp = Math.min(target.maxSp, target.sp + 25); target.signatureCharge = true; } this.record(`${target.name}のジャストパリィ`); continue; }
+      if (charging && this.formation.isFront(target) && this.timeline.resolveParry(target, e.id, aura.blizzard ? .5 : 1)) { observedHits.push({actorId:target.id,hpBefore:target.hp,hpAfter:target.hp,hits:[],parried:true,evaded:false});this.parries++; if (target.role === 'PLAYER') { this.telemetry.parries++; this.credit('PARRY_MASTER', target); this.credit('CRISIS_EDGE', target); } target.proficiency = WeaponProficiencyManager.gain(e.definition.floor, target.weaponType, target.proficiency, 'PARRY_OR_SWITCH', this.events).proficiency; this.addBreak((Equipment.hasSignature(target,'COUNTER_BREAKER') ? 80 : 45) + (Equipment.effects(target).parryBreakFlat ?? 0), false, target); this.authorityParry(target);T1.trigger(target,'ON_PARRY_SUCCESS');if (Equipment.hasSignature(target,'COUNTER_BREAKER')) { target.sp = Math.min(target.maxSp, target.sp + 25); target.signatureCharge = true; } this.record(`${target.name}のジャストパリィ`); continue; }
       const evasion=this.evasion(target,aura.evasionPenalty);
-      if (this.rng.nextFloat() < evasion) continue;
+      if (this.rng.nextFloat() < evasion) {observedHits.push({actorId:target.id,hpBefore:target.hp,hpAfter:target.hp,hits:[],parried:false,evaded:true});continue;}
       const stance = this.formation.stance;
       if (this.finished || target.hp <= 0) break;
       const defense = BuffStackingResolver.effective(target, 'DEF') * (1 - (node.execution?.defIgnoreBps ?? 0) / 10000) * aura.defenseMultiplier * aura.statMultiplier * (stance === 'HATE_DIVERT' && target.role === 'TANK' ? 1.2 : 1);
@@ -495,7 +496,8 @@ export class CombatSession {
       if (damage >= target.maxHp) this.oneShotRiskDetected = true;
       const priorHp = target.hp;
       const hits = node.execution?.hitCount ?? 1;
-      for (let hit = 0; hit < hits && target.hp > 0; hit++) this.status.damage(target, Math.floor(damage / hits) + (hit === hits - 1 ? damage % hits : 0));
+      const landedHits:number[]=[];for (let hit = 0; hit < hits && target.hp > 0; hit++){const beforeHit=target.hp;this.status.damage(target, Math.floor(damage / hits) + (hit === hits - 1 ? damage % hits : 0));landedHits.push(beforeHit-target.hp);}
+      observedHits.push({actorId:target.id,hpBefore:priorHp,hpAfter:target.hp,hits:landedHits,parried:false,evaded:false});
       const actualDamage = priorHp - target.hp;
       if (actualDamage > 0 && this.formation.isFront(target) && node.targetRule !== 'ALL' && node.targetRule !== 'FRONT') this.credit('FRONT_TANK', target);
       if(actualDamage>0)T1.trigger(target,'ON_DAMAGE_TAKEN',{front:this.formation.isFront(target)});
@@ -509,6 +511,7 @@ export class CombatSession {
       for (const effect of node.additionalAilments ?? []) this.status.tryInflictAilment(ailmentSource, target, effect.id as AilmentType, effect.chance + (effect.id === 'AIL_03_BLEED' ? aura.bleedChanceBonus : 0));
       this.record(`${e.name}の${node.name}：${target.name}に${damage}`);
     }
+    this.events.emit('ON_ENEMY_ATTACK_RESOLVED',{enemyId:e.id,castId:`${e.id}/${e.turns}/${this.timeline.count}`,node,results:observedHits});
     e.cooldowns[node.id] = node.cooldown;
     if (e.breakRemaining <= 0) this.schedule(e, node.baseDelay, node.postDelay);
   }

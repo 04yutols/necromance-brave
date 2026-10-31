@@ -22,7 +22,7 @@ test('new enemies receive a real player strike and complete their defeat before 
 });
 
 test('large flying enemy reloads offline without advancing CTB or changing its actual species',async({page,context})=>{
- await install(page,fixture('SKEL_WYVERN','FLOOR_BOSS'));await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise<void>(resolve=>navigator.serviceWorker.addEventListener('controllerchange',()=>resolve(),{once:true}));});const before=await saved(page);await context.setOffline(true);await page.reload();await expect(page.locator('[data-battle-scene]')).toHaveAttribute('data-ready','true',{timeout:15000});expect(JSON.parse((await page.locator('.live-battle-canvas').getAttribute('data-enemy-art'))!).asset).toBe('WYVERN_LARGE');expect(JSON.stringify(await saved(page))).toBe(JSON.stringify(before));
+ await install(page,fixture('SKEL_WYVERN','SUB_BOSS'));await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise<void>(resolve=>navigator.serviceWorker.addEventListener('controllerchange',()=>resolve(),{once:true}));});const before=await saved(page);await context.setOffline(true);await page.reload();await expect(page.locator('[data-battle-scene]')).toHaveAttribute('data-ready','true',{timeout:15000});expect(JSON.parse((await page.locator('.live-battle-canvas').getAttribute('data-enemy-art'))!).asset).toBe('WYVERN_LARGE');expect(JSON.stringify(await saved(page))).toBe(JSON.stringify(before));
 });
 
 test('parrying a new enemy retains the actual SP outcome and allows the next command',async({page})=>{

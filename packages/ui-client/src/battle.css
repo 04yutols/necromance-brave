@@ -133,3 +133,21 @@
 .battle-screen .quick-edit-slots .skill-word{display:inline;white-space:inherit}
 .quick-edit-slots button[aria-pressed="true"] strong{white-space:normal;overflow:visible}
 .battle-screen .quick-edit-slots button[aria-pressed="true"] .skill-word{display:inline-block;white-space:nowrap}
+
+/* Boss intent uses the real CTB counter; there is no wall-clock progress bar. */
+.boss-telegraph{margin-top:8px;padding-top:7px;border-top:1px solid #b89c6e70;color:#e8c39d;display:flex;flex-direction:column;gap:5px}
+.boss-tell-title,.boss-tell-timing{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.boss-tell-title>span{font-size:9px;flex-shrink:0;color:#d7a586}.boss-tell-title>strong{font-size:12px;line-height:1.4;text-align:right}
+.boss-tell-timing{font-size:9px;line-height:1.4}.boss-tell-timing b{font-size:15px;color:#f3dfb9;font-variant-numeric:tabular-nums}.boss-tell-timing>span:last-child{font-size:9px;text-align:right;color:#d5c6a8}
+.boss-telegraph[data-counter="true"]{border-color:#a2c8b9}.boss-telegraph[data-counter="true"] [data-boss-counter]{color:#c2e4d6;font-weight:700}.boss-telegraph>small{font-size:9px;color:#b6b8ae}
+@media(max-height:620px){.boss-telegraph{margin-top:4px;padding-top:3px;gap:2px}.boss-tell-title{gap:5px}.boss-tell-title>strong{font-size:10px}.boss-tell-timing,.boss-tell-timing>span:last-child,.boss-tell-title>span,.boss-telegraph>small{font-size:8px}.boss-tell-timing b{font-size:12px}.battle-screen:has([data-boss-telegraph]) .battle-eyeline{display:none}}
+
+/* A boss owns the right side of the arena; ally resources share a lower row. */
+.battle-screen[data-boss="true"] .battle-party{left:18px;right:18px;width:auto;bottom:328px;flex-direction:row;gap:7px}
+.battle-screen[data-boss="true"] .battle-party .actor-card{flex:1;min-height:40px;padding:3px 0 4px 5px}
+.battle-screen[data-boss="true"] .battle-party .ally-name{font-size:11px}.battle-screen[data-boss="true"] .party-hp{font-size:13px}
+.battle-screen[data-boss="true"] .battle-situation{right:18px}
+.battle-screen[data-boss="true"]:has([data-boss-telegraph]) .battle-mechanic,.battle-screen[data-boss="true"]:has([data-boss-action]:not([hidden])) .battle-mechanic{display:none}
+.boss-action{margin-top:8px;padding-top:7px;border-top:1px solid #ba9969;color:#e9c49b;display:flex;flex-direction:column;gap:4px}.boss-action>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.boss-action span{font-size:9px;flex-shrink:0}.boss-action strong{font-size:12px;line-height:1.4;text-align:right}.boss-action small{font-size:9px;font-variant-numeric:tabular-nums;color:#d9c6a8}.boss-action[hidden],.boss-telegraph[hidden]{display:none}
+@media(max-height:780px){.battle-screen[data-boss="true"] .battle-party{left:12px;right:12px;bottom:281px}.battle-screen[data-boss="true"] .party-hp{font-size:12px}}
+@media(max-height:620px){.battle-screen[data-boss="true"] .battle-enemy-name{margin:2px 0 4px}.battle-screen[data-boss="true"] .break-vitals{margin-top:3px}.boss-action{margin-top:4px;padding-top:3px;gap:2px}.boss-action strong{font-size:10px}.boss-action span,.boss-action small{font-size:8px}}

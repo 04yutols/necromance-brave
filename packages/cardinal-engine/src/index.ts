@@ -76,3 +76,5 @@ export * from './visual/SwordSkillAccent.js';
 
 export * from './visual/CardinalEnemyPresentation.js';
 export {NEW_ENEMY_ASSETS,type EnemyPartAsset} from './visual/EnemyPixelParts.js';
+export * from './visual/CardinalBossPresentation.js';
+export * from './visual/BossEffectParts.js';

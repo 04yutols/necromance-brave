@@ -192,3 +192,7 @@ export function renderEnemyParts(asset:EnemyPartAsset,g:EnemyGeometry,tone=0,opt
  }
  return{pixels:out.pixels,origin,width:out.width,height:out.height,contact,locomotion:enemyLocomotion(asset),shadow:[145+(options?.rootOffset[0]??0),208+(options?.rootOffset[1]??0),asset.startsWith('WRAITH')?24:asset.startsWith('PLANT')?49:42] as [number,number,number],feet:asset.startsWith('WRAITH')?[] as Point[]:asset.startsWith('PLANT')?[[100,208],[145,208],[190,208]].map(([x,y])=>[x+(options?.rootOffset[0]??0),y+(options?.rootOffset[1]??0)] as Point):asset.startsWith('SKELETON')?[[121-g.strike*7,208],[164,208]] as Point[]:asset.startsWith('INSECT')?[[85-g.strike*12,208],[143,208],[201,208]] as Point[]:asset.startsWith('KOBOLD')?[[118-g.strike*9,208],[164,208]] as Point[]:[[137-g.strike*12,208],[183,208]] as Point[]};
 }
+
+// Shared indexed-part drawing primitives; exporting them does not change existing rigs.
+export {part as createEnemyPart,stamp as drawEnemyPart,bone as drawEnemyBone};
+export type {Part as EnemyPixelPart};
