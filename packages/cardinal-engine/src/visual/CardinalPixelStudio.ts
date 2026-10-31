@@ -16,7 +16,7 @@ export interface StudioActor {
   rigs:Partial<Record<'ONE_HAND'|'TWO_HAND',Record<StudioPose,StudioBody>>>;
 }
 export interface StudioEnemy {
-  skeleton:'SKEL_SLIME'|'SKEL_WOLF'|'SKEL_GOLEM'|'SKEL_KOBOLD'|'SKEL_INSECT'|'SKEL_WYVERN'|'SKEL_SKELETON'|'SKEL_WRAITH'|'SKEL_PLANT'; palette:number[][]; tintIndices:number[];
+  skeleton:'SKEL_SLIME'|'SKEL_WOLF'|'SKEL_GOLEM'|'SKEL_KOBOLD'|'SKEL_INSECT'|'SKEL_WYVERN'|'SKEL_SKELETON'|'SKEL_WRAITH'|'SKEL_PLANT'|'SKEL_LIZARD'|'SKEL_ARMOR'|'SKEL_ASSASSIN'; palette:number[][]; tintIndices:number[];
   poses:Record<StudioEnemyPose,PixelLayer & {x:number;y:number}>;
 }
 export interface StudioCatalog {
@@ -90,7 +90,7 @@ export class CardinalPixelStudio {
     }
     for(const e of Object.values(catalog.enemies)){
       palette(e.palette);material(e.tintIndices,e.palette);
-      if(!['SKEL_SLIME','SKEL_WOLF','SKEL_GOLEM','SKEL_KOBOLD','SKEL_INSECT','SKEL_WYVERN','SKEL_SKELETON','SKEL_WRAITH','SKEL_PLANT'].includes(e.skeleton))throw new Error('Invalid studio enemy skeleton');
+      if(!['SKEL_SLIME','SKEL_WOLF','SKEL_GOLEM','SKEL_KOBOLD','SKEL_INSECT','SKEL_WYVERN','SKEL_SKELETON','SKEL_WRAITH','SKEL_PLANT','SKEL_LIZARD','SKEL_ARMOR','SKEL_ASSASSIN'].includes(e.skeleton))throw new Error('Invalid studio enemy skeleton');
       for(const p of STUDIO_ENEMY_POSES){const l=e.poses[p];layer(l,e.palette);if(!point([l.x,l.y],256,224)||l.x+l.width>256||l.y+l.height!==208)throw new Error('Invalid enemy ground anchor');}
     }
     palette(catalog.weapons.palette);

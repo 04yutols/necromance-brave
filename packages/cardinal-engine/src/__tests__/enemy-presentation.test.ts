@@ -7,8 +7,8 @@ const read=(p:string)=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'
 const hash=(p:Uint8ClampedArray)=>createHash('sha256').update(p).digest('hex');
 const recipe=(asset:EnemyPartAsset,id=`review/${asset}`,seed=76544)=>enemies.recipe({seed,enemyId:id,skeleton:`SKEL_${asset.replace('_LARGE','')}`,rank:asset.endsWith('_LARGE')?'ELITE':'NORMAL'});
 
-test('adding the six part families preserves original materials and emits validated five-pose catalogs',()=>{
- assert.deepEqual(source,read('../../../ui-client/public/pixel-studio/catalog.json'));for(const key of Object.keys(source.enemies))assert.deepEqual(catalog.enemies[key],source.enemies[key]);assert.equal(Object.keys(catalog.enemies).length,15);
+test('adding the nine part families preserves original materials and emits validated five-pose catalogs',()=>{
+ assert.deepEqual(source,read('../../../ui-client/public/pixel-studio/catalog.json'));for(const key of Object.keys(source.enemies))assert.deepEqual(catalog.enemies[key],source.enemies[key]);assert.equal(Object.keys(catalog.enemies).length,21);
  for(const asset of NEW_ENEMY_ASSETS){const r=recipe(asset),s=studio.recipe({seed:r.seed,enemyId:r.enemyId,enemy:asset,actor:'PLAYER',weapon:'SWORD_1H',subjectId:'PLAYER',itemId:'reference'});assert.equal(hash(enemies.renderFrame(r,'IDLE',0).pixels),hash(studio.renderEnemy(s,'IDLE')),asset);}
  const copy=extendEnemyCatalog(source);copy.enemies.KOBOLD.palette[1][0]=255;assert.notDeepEqual(copy,extendEnemyCatalog(source));
 });

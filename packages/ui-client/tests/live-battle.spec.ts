@@ -6,7 +6,7 @@ import {battleActorAsset,battleEnemyAsset,battleVisualPolicy} from '../src/rende
 
 function fixture(axe=false,unsupported=false){
  const g=new GameRuntime(createGameSave(76544));if(axe){const weapon=g.market.stock.find(w=>w.weaponType==='AXE_2H'&&w.rarity==='COMMON')!;g.save.inventory.playerWallet.col=weapon.price;g.purchase(weapon);g.equip(g.save.inventory.playerWeaponArsenal.find(w=>w.weaponType==='AXE_2H')!.id);}
- const definition=unsupported?CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1,76544,{fieldMobs:['SKEL_LIZARD','SKEL_LIZARD'],subDungeonMob:'SKEL_LIZARD',labyrinthMob:'SKEL_LIZARD',eliteA:'SKEL_LIZARD',eliteB:'SKEL_LIZARD',subBoss:'SKEL_LIZARD',floorBoss:'SKEL_LIZARD'}).monsters[0]:g.ecosystem.monsters[0];
+ const definition=unsupported?CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1,76544,{fieldMobs:['SKEL_DRAKE','SKEL_DRAKE'],subDungeonMob:'SKEL_DRAKE',labyrinthMob:'SKEL_DRAKE',eliteA:'SKEL_DRAKE',eliteB:'SKEL_DRAKE',subBoss:'SKEL_DRAKE',floorBoss:'SKEL_DRAKE'}).monsters[0]:g.ecosystem.monsters[0];
  g.save.run.activeSpotId='SPOT_02_FIELD';g.combat=new CombatSession(g.party,definition,0,new SeededPRNG(76544),g.events);g.combat.legacySkills=axe;g.combat.party.forEach((a,n)=>a.waitCount=n?1000:0);g.combat.enemy.waitCount=200;return g;
 }
 async function install(page:Page,g:GameRuntime,ready='true'){

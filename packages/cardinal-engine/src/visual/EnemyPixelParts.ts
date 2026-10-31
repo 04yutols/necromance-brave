@@ -1,14 +1,15 @@
+import {COMBATANT_ENEMY_ASSETS,createCombatantRigs,drawCombatant,isCombatantAsset} from './EnemyCombatantParts.js';
 import {canonicalJson,sha256} from '../floors/CanonicalDigest.js';
 import {rotation,Q,rotate,solveArm,type SwordPoint as Point} from './SwordMath.js';
 import {combatSurface,pixel,type CombatSurface} from './CombatPixels.js';
 
 export const ENEMY_PARTS_VERSION='enemy-parts-1';
-export const NEW_ENEMY_ASSETS=['KOBOLD','INSECT','WYVERN','KOBOLD_LARGE','INSECT_LARGE','WYVERN_LARGE','SKELETON','WRAITH','PLANT','SKELETON_LARGE','WRAITH_LARGE','PLANT_LARGE'] as const;
+export const NEW_ENEMY_ASSETS=['KOBOLD','INSECT','WYVERN','KOBOLD_LARGE','INSECT_LARGE','WYVERN_LARGE','SKELETON','WRAITH','PLANT','SKELETON_LARGE','WRAITH_LARGE','PLANT_LARGE',...COMBATANT_ENEMY_ASSETS] as const;
 export type EnemyPartAsset=typeof NEW_ENEMY_ASSETS[number];
 type Patch=[number,Point[]];
 interface Part {width:number;height:number;pivot:Point;pixels:number[]}
 interface Rig {palette:number[][];tintIndices:number[];parts:Record<string,Part>}
-export interface EnemyGeometry {load:number;strike:number;recover:number;dx:number;dy:number;lean:number;head:number;wing:number;collapse:number}
+export interface EnemyGeometry {load:number;strike:number;recover:number;dx:number;dy:number;lean:number;head:number;wing:number;collapse:number;feint?:number}
 const inside=(x:number,y:number,points:Point[])=>{let hit=false;for(let a=0,b=points.length-1;a<points.length;b=a++){const p=points[a],q=points[b];if((p[1]>y)!==(q[1]>y)&&x<(q[0]-p[0])*(y-p[1])/(q[1]-p[1])+p[0])hit=!hit;}return hit;};
 function part(width:number,height:number,pivot:Point,outer:Point[],base:number,patches:Patch[]=[],lines:[number,Point,Point][]=[],dots:[number,number,number][]=[]):Part{
  const pixels=Array<number>(width*height).fill(0),mask=new Set<number>();
@@ -104,10 +105,13 @@ const plant:Record<string,Part>={
  THORN:part(40,30,[28,22],[[6,22],[15,16],[17,4],[23,16],[33,19],[34,25],[18,27]],2,[[4,[[16,18],[18,7],[21,18],[30,21],[29,23],[18,24],[11,22]]],[5,[[18,10],[20,17],[18,20],[17,18]]]]),
 };
 const legacyRigs:Record<string,Rig>={KOBOLD:{palette:fur,tintIndices:[3,4,5,9,10],parts:kobold},INSECT:{palette:shell,tintIndices:[3,4,5,12],parts:insect},WYVERN:{palette:dragon,tintIndices:[3,4,5,9,10],parts:wyvern}};
-const rigs:Record<string,Rig>={...legacyRigs,SKELETON:{palette:ivory,tintIndices:[9,10],parts:skeleton},WRAITH:{palette:spectral,tintIndices:[3,4,5,9,10],parts:wraith},PLANT:{palette:botanical,tintIndices:[3,4,5,9,10],parts:plant}};
+const establishedRigs:Record<string,Rig>={...legacyRigs,SKELETON:{palette:ivory,tintIndices:[9,10],parts:skeleton},WRAITH:{palette:spectral,tintIndices:[3,4,5,9,10],parts:wraith},PLANT:{palette:botanical,tintIndices:[3,4,5,9,10],parts:plant}};
+const combatantRigs=createCombatantRigs(part),rigs:Record<string,Rig>={...establishedRigs,...combatantRigs};
 const legacyDigest=sha256(canonicalJson({version:ENEMY_PARTS_VERSION,rigs:legacyRigs}));
+const establishedDigest=sha256(canonicalJson({version:ENEMY_PARTS_VERSION,rigs:establishedRigs}));
+const combatantDigests=Object.fromEntries(Object.entries(combatantRigs).map(([family,rig])=>[family,sha256(canonicalJson({version:'combatant-parts-1',family,rig,anatomy:'planted-feet-two-grip-spear-two-daggers-1'}))]));
 export const ENEMY_PARTS_DIGEST=sha256(canonicalJson({version:ENEMY_PARTS_VERSION,rigs}));
-export const enemyPartsDigest=(asset:EnemyPartAsset)=>Object.hasOwn(legacyRigs,asset.replace('_LARGE',''))?legacyDigest:ENEMY_PARTS_DIGEST;
+export const enemyPartsDigest=(asset:EnemyPartAsset)=>Object.hasOwn(legacyRigs,asset.replace('_LARGE',''))?legacyDigest:Object.hasOwn(establishedRigs,asset.replace('_LARGE',''))?establishedDigest:combatantDigests[asset.replace('_LARGE','')];
 export const enemyLocomotion=(asset:EnemyPartAsset):'WALK'|'FLOAT'|'ROOTED'=>asset.startsWith('WRAITH')?'FLOAT':asset.startsWith('PLANT')?'ROOTED':'WALK';
 export const isEnemyPartAsset=(asset:string):asset is EnemyPartAsset=>(NEW_ENEMY_ASSETS as readonly string[]).includes(asset);
 export function enemyRig(asset:EnemyPartAsset){return rigs[asset.replace('_LARGE','')];}
@@ -125,6 +129,7 @@ function bone(out:CombatSurface,p:Part,palette:number[][],a:Point,b:Point,length
 export function renderEnemyParts(asset:EnemyPartAsset,g:EnemyGeometry,tone=0,options?:{rootOffset:Point}){
  const large=asset.endsWith('_LARGE'),rig=enemyRig(asset),palette=rig.palette.map((c,i)=>{if(!tone||!rig.tintIndices.includes(i))return c;const[,v,b,a]=c;return tone===1?[Math.round(v*.82),Math.round(v*.76),Math.round(b*.62),a]:[Math.round(v*.78),Math.round(v*.70),Math.round(Math.max(v,b)*.95),a];}),offset=options?.rootOffset??[0,0],origin:Point=[Math.max(0,Math.ceil(-offset[0])),Math.max(0,Math.ceil(-offset[1]))],out=combatSurface(256+Math.ceil(Math.abs(offset[0])),224+Math.ceil(Math.abs(offset[1]))),p=rig.parts,at=(x:number,y:number):Point=>[x+g.dx,y+g.dy],draw=(name:string,origin:Point,angle=0,sx=1,sy=1)=>stamp(out,p[name],palette,origin,angle,sx,sy);
  if(options)origins.set(out,origin);
+ if(isCombatantAsset(asset)){const pose=drawCombatant(asset,g,{draw,bone:(name,a,b,length,thickness=1)=>bone(out,p[name],palette,a,b,length,thickness)});return{pixels:out.pixels,origin,width:out.width,height:out.height,...pose,locomotion:'WALK' as const,shadow:[(pose.feet[0][0]+pose.feet[1][0])/2,208,42] as [number,number,number]};}
  let contact:Point;
  if(asset.startsWith('KOBOLD')){
   const hips=at(143,180),head=plus(hips,[-10-g.load*3+g.strike*3,-35+g.head]),shoulder=plus(hips,[-13,-24]),arm=solveArm(shoulder,plus(hips,[-27+g.load*19-g.strike*13,-12-g.load*20-g.strike*7]));
@@ -190,7 +195,7 @@ export function renderEnemyParts(asset:EnemyPartAsset,g:EnemyGeometry,tone=0,opt
   contact=plus(head,rotate([(large?1.08:1)*-43,0],angle+g.load*12));
 
  }
- return{pixels:out.pixels,origin,width:out.width,height:out.height,contact,locomotion:enemyLocomotion(asset),shadow:[145+(options?.rootOffset[0]??0),208+(options?.rootOffset[1]??0),asset.startsWith('WRAITH')?24:asset.startsWith('PLANT')?49:42] as [number,number,number],feet:asset.startsWith('WRAITH')?[] as Point[]:asset.startsWith('PLANT')?[[100,208],[145,208],[190,208]].map(([x,y])=>[x+(options?.rootOffset[0]??0),y+(options?.rootOffset[1]??0)] as Point):asset.startsWith('SKELETON')?[[121-g.strike*7,208],[164,208]] as Point[]:asset.startsWith('INSECT')?[[85-g.strike*12,208],[143,208],[201,208]] as Point[]:asset.startsWith('KOBOLD')?[[118-g.strike*9,208],[164,208]] as Point[]:[[137-g.strike*12,208],[183,208]] as Point[]};
+ return{pixels:out.pixels,origin,width:out.width,height:out.height,contact,grips:[] as Point[],gripTargets:[] as Point[],face:undefined as Point|undefined,locomotion:enemyLocomotion(asset),shadow:[145+(options?.rootOffset[0]??0),208+(options?.rootOffset[1]??0),asset.startsWith('WRAITH')?24:asset.startsWith('PLANT')?49:42] as [number,number,number],feet:asset.startsWith('WRAITH')?[] as Point[]:asset.startsWith('PLANT')?[[100,208],[145,208],[190,208]].map(([x,y])=>[x+(options?.rootOffset[0]??0),y+(options?.rootOffset[1]??0)] as Point):asset.startsWith('SKELETON')?[[121-g.strike*7,208],[164,208]] as Point[]:asset.startsWith('INSECT')?[[85-g.strike*12,208],[143,208],[201,208]] as Point[]:asset.startsWith('KOBOLD')?[[118-g.strike*9,208],[164,208]] as Point[]:[[137-g.strike*12,208],[183,208]] as Point[]};
 }
 
 // Shared indexed-part drawing primitives; exporting them does not change existing rigs.
