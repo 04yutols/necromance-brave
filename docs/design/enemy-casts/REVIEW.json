@@ -1,0 +1,455 @@
+{
+  "version": "enemy-cast-1",
+  "brief": {
+    "version": "enemy-cast-1",
+    "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+    "parts": [
+      "gathering ring",
+      "tapered stream",
+      "flame tongue",
+      "ice crystal",
+      "lightning branch",
+      "dark orb",
+      "ground sigil",
+      "eruption",
+      "contact spark",
+      "parry ring"
+    ],
+    "motion": "Plant all feet. Drakes hold the jaw open and drive the neck into the stream. Demons raise the supporting hand while keeping the blade gripped. Recover after the final observed hit.",
+    "contract": "Choose BREATH for telegraphed drake skills and SIGIL for telegraphed demon skills. Use the existing creature element as visual palette; do not add elemental damage rules or ailments. Preserve the real node name, target rule and hit count. Only observed victims receive contact effects, only recorded hits reduce displayed HP, and parry/evasion never gain damaging bursts. Mask faces and fixed HUD rectangles. Never mutate CTB, RNG, saves or rewards."
+  },
+  "records": [
+    {
+      "recipe": {
+        "version": "enemy-cast-1",
+        "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+        "body": {
+          "version": "enemy-presentation-1",
+          "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+          "seed": 76544,
+          "enemyId": "ENEMY_F001_0",
+          "skeleton": "SKEL_DRAKE",
+          "rank": "NORMAL",
+          "asset": "DRAKE",
+          "tone": 1,
+          "duration": 1480,
+          "impactAt": 666,
+          "stop": 72
+        },
+        "kind": "BREATH",
+        "element": "FIRE",
+        "nodeId": "ENEMY_F001_0_HEAVY",
+        "name": "崩撃",
+        "targetRule": "HATE",
+        "hitCount": 1,
+        "duration": 1340,
+        "impacts": [
+          720
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a74ffc13c6244b3862ac30e2408c4377f93a988a29a267d38785a642ce582613"
+        },
+        {
+          "time": 620,
+          "sha256": "a0d002d865b4b1907abd7adf542748298d18ef8c14aceae82e2b5a73319540d6"
+        },
+        {
+          "time": 720,
+          "sha256": "7b89f4139adb88f7100ddcd652d99222b004bc25b1cf5d97b344b791deb8cf90"
+        },
+        {
+          "time": 864,
+          "sha256": "6056cdccb9d4d50816539eab1b729e7ac344b4d5594cbd76f78b850cb4194a1b"
+        },
+        {
+          "time": 1340,
+          "sha256": "a74ffc13c6244b3862ac30e2408c4377f93a988a29a267d38785a642ce582613"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-1",
+        "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+        "body": {
+          "version": "enemy-presentation-1",
+          "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+          "seed": 76544,
+          "enemyId": "ENEMY_F001_1",
+          "skeleton": "SKEL_DEMON",
+          "rank": "NORMAL",
+          "asset": "DEMON",
+          "tone": 1,
+          "duration": 1320,
+          "impactAt": 594,
+          "stop": 78
+        },
+        "kind": "SIGIL",
+        "element": "FIRE",
+        "nodeId": "ENEMY_F001_1_HEAVY",
+        "name": "崩撃",
+        "targetRule": "HATE",
+        "hitCount": 1,
+        "duration": 1420,
+        "impacts": [
+          800
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "0d61f19d173a697cc35d43a36bc05aea0eb5f9d5041c179739b664c8ca549001"
+        },
+        {
+          "time": 700,
+          "sha256": "a6673c50ea4962795522238d94e66f0b4ba439822ef400ada27b8b8c6aa95bdc"
+        },
+        {
+          "time": 800,
+          "sha256": "5baac0f225a300ed072612949d716d11b4032f269ed26c1e433cc8130eadfe77"
+        },
+        {
+          "time": 952,
+          "sha256": "2105cbf88566ee1cbdc9ed0bb87f37a6e89a9d38e5be3f0a2ebfa6463be45eb3"
+        },
+        {
+          "time": 1420,
+          "sha256": "0d61f19d173a697cc35d43a36bc05aea0eb5f9d5041c179739b664c8ca549001"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-1",
+        "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+        "body": {
+          "version": "enemy-presentation-1",
+          "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+          "seed": 76544,
+          "enemyId": "ENEMY_F001_0",
+          "skeleton": "SKEL_DRAKE",
+          "rank": "NORMAL",
+          "asset": "DRAKE",
+          "tone": 1,
+          "duration": 1480,
+          "impactAt": 666,
+          "stop": 72
+        },
+        "kind": "BREATH",
+        "element": "ICE",
+        "nodeId": "ENEMY_F001_0_HEAVY",
+        "name": "崩撃",
+        "targetRule": "HATE",
+        "hitCount": 1,
+        "duration": 1340,
+        "impacts": [
+          720
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a74ffc13c6244b3862ac30e2408c4377f93a988a29a267d38785a642ce582613"
+        },
+        {
+          "time": 620,
+          "sha256": "ecc3b13d1ffa58e6f925975ee79741e8e1be0731b8e1fadd5dc0aeb2ef077c6e"
+        },
+        {
+          "time": 720,
+          "sha256": "5d4154dd86631089e856d96a43d573e9e07161935837e29cdf8eccd5662ecbd8"
+        },
+        {
+          "time": 864,
+          "sha256": "26fe2bb857a2bda2c19119e2597ee41fe28d092bb3fe19414df80470fbd8adf8"
+        },
+        {
+          "time": 1340,
+          "sha256": "a74ffc13c6244b3862ac30e2408c4377f93a988a29a267d38785a642ce582613"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-1",
+        "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+        "body": {
+          "version": "enemy-presentation-1",
+          "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+          "seed": 76544,
+          "enemyId": "ENEMY_F001_1",
+          "skeleton": "SKEL_DEMON",
+          "rank": "NORMAL",
+          "asset": "DEMON",
+          "tone": 1,
+          "duration": 1320,
+          "impactAt": 594,
+          "stop": 78
+        },
+        "kind": "SIGIL",
+        "element": "ICE",
+        "nodeId": "ENEMY_F001_1_HEAVY",
+        "name": "崩撃",
+        "targetRule": "HATE",
+        "hitCount": 1,
+        "duration": 1420,
+        "impacts": [
+          800
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "0d61f19d173a697cc35d43a36bc05aea0eb5f9d5041c179739b664c8ca549001"
+        },
+        {
+          "time": 700,
+          "sha256": "49d9db8a9e03a1f319d3764a8d71fffc795be4213e8dad1ae9128d3fdf3b2505"
+        },
+        {
+          "time": 800,
+          "sha256": "73964cb352efec051b83e2eda687494d690ec03e1bb72ccce43fb8c0800eab78"
+        },
+        {
+          "time": 952,
+          "sha256": "f752f2549820ee9427b769905c3bf521e136b63e0a27e2543fec34d19be15b97"
+        },
+        {
+          "time": 1420,
+          "sha256": "0d61f19d173a697cc35d43a36bc05aea0eb5f9d5041c179739b664c8ca549001"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-1",
+        "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+        "body": {
+          "version": "enemy-presentation-1",
+          "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+          "seed": 76544,
+          "enemyId": "ENEMY_F001_0",
+          "skeleton": "SKEL_DRAKE",
+          "rank": "NORMAL",
+          "asset": "DRAKE",
+          "tone": 1,
+          "duration": 1480,
+          "impactAt": 666,
+          "stop": 72
+        },
+        "kind": "BREATH",
+        "element": "BOLT",
+        "nodeId": "ENEMY_F001_0_HEAVY",
+        "name": "崩撃",
+        "targetRule": "HATE",
+        "hitCount": 1,
+        "duration": 1340,
+        "impacts": [
+          720
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a74ffc13c6244b3862ac30e2408c4377f93a988a29a267d38785a642ce582613"
+        },
+        {
+          "time": 620,
+          "sha256": "ab12aa44ac8ccf21c435dd435a70e6d5c14ead8055c43c648b8ce7afa5961a54"
+        },
+        {
+          "time": 720,
+          "sha256": "852042b1b596520022fcae9a471a7abe7152c7c813aa00baf294be9a8abb9ee8"
+        },
+        {
+          "time": 864,
+          "sha256": "8dc14cf4f60bbed56f38fa33cac39e5a170f4812d1bb3bb65d5972c9994cf6fe"
+        },
+        {
+          "time": 1340,
+          "sha256": "a74ffc13c6244b3862ac30e2408c4377f93a988a29a267d38785a642ce582613"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-1",
+        "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+        "body": {
+          "version": "enemy-presentation-1",
+          "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+          "seed": 76544,
+          "enemyId": "ENEMY_F001_1",
+          "skeleton": "SKEL_DEMON",
+          "rank": "NORMAL",
+          "asset": "DEMON",
+          "tone": 1,
+          "duration": 1320,
+          "impactAt": 594,
+          "stop": 78
+        },
+        "kind": "SIGIL",
+        "element": "BOLT",
+        "nodeId": "ENEMY_F001_1_HEAVY",
+        "name": "崩撃",
+        "targetRule": "HATE",
+        "hitCount": 1,
+        "duration": 1420,
+        "impacts": [
+          800
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "0d61f19d173a697cc35d43a36bc05aea0eb5f9d5041c179739b664c8ca549001"
+        },
+        {
+          "time": 700,
+          "sha256": "44100ddaf4ae33a4d9a46684954479a9ac8d55bd79b88bdb6403a4eab35dd903"
+        },
+        {
+          "time": 800,
+          "sha256": "ce21c46caebb057f9ed7070a0560d5ea9a399a83b67094768d9696edbb8a9f63"
+        },
+        {
+          "time": 952,
+          "sha256": "50cf2a524bda949756fc4f6d65b9a022c53700ca3a309f86f2c4f65a1e5bdb61"
+        },
+        {
+          "time": 1420,
+          "sha256": "0d61f19d173a697cc35d43a36bc05aea0eb5f9d5041c179739b664c8ca549001"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-1",
+        "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+        "body": {
+          "version": "enemy-presentation-1",
+          "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+          "seed": 76544,
+          "enemyId": "ENEMY_F001_0",
+          "skeleton": "SKEL_DRAKE",
+          "rank": "NORMAL",
+          "asset": "DRAKE",
+          "tone": 1,
+          "duration": 1480,
+          "impactAt": 666,
+          "stop": 72
+        },
+        "kind": "BREATH",
+        "element": "DARK",
+        "nodeId": "ENEMY_F001_0_HEAVY",
+        "name": "崩撃",
+        "targetRule": "HATE",
+        "hitCount": 1,
+        "duration": 1340,
+        "impacts": [
+          720
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a74ffc13c6244b3862ac30e2408c4377f93a988a29a267d38785a642ce582613"
+        },
+        {
+          "time": 620,
+          "sha256": "ee16452b1f11e8c826648e64afc3dd4963ab4afef1ac03748e5a60b6f4f6f64a"
+        },
+        {
+          "time": 720,
+          "sha256": "824f781c2c75f575d4e5c313334939506074499d5ff0684763be1293a155dfe6"
+        },
+        {
+          "time": 864,
+          "sha256": "32c578d18ed3d941ada4d56f4d15e35d79d74ae4078905919028fd61f594da57"
+        },
+        {
+          "time": 1340,
+          "sha256": "a74ffc13c6244b3862ac30e2408c4377f93a988a29a267d38785a642ce582613"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-1",
+        "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+        "body": {
+          "version": "enemy-presentation-1",
+          "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+          "seed": 76544,
+          "enemyId": "ENEMY_F001_1",
+          "skeleton": "SKEL_DEMON",
+          "rank": "NORMAL",
+          "asset": "DEMON",
+          "tone": 1,
+          "duration": 1320,
+          "impactAt": 594,
+          "stop": 78
+        },
+        "kind": "SIGIL",
+        "element": "DARK",
+        "nodeId": "ENEMY_F001_1_HEAVY",
+        "name": "崩撃",
+        "targetRule": "HATE",
+        "hitCount": 1,
+        "duration": 1420,
+        "impacts": [
+          800
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "0d61f19d173a697cc35d43a36bc05aea0eb5f9d5041c179739b664c8ca549001"
+        },
+        {
+          "time": 700,
+          "sha256": "3e8fe91fd7ffeaa894f4a1b025203fbaa4ee78b56d12c57159687aa9ab2bbe4e"
+        },
+        {
+          "time": 800,
+          "sha256": "c2501df3579f7a8880f870a6608066fc3bd3bd8d2e8cbcd5f413c7ed25da02d7"
+        },
+        {
+          "time": 952,
+          "sha256": "a4bb0795a5264505d3d30ba1d7dbdebcef1aa4427c281c3ba5bde66077224888"
+        },
+        {
+          "time": 1420,
+          "sha256": "0d61f19d173a697cc35d43a36bc05aea0eb5f9d5041c179739b664c8ca549001"
+        }
+      ]
+    }
+  ]
+}
