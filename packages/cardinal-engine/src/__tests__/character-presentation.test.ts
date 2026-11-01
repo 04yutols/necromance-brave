@@ -22,7 +22,7 @@ test('new renderer replays complete version-one recipes and rejects mixed versio
  const archive=read('../../../../docs/design/character-loadouts/REVIEW.json');
  for(const entry of archive.loadouts.filter((v:any)=>v.input.weapon==='AXE_2H'))assert.equal(hash(director.renderFrame(entry.recipe,0).actor),entry.sha256,'archived version-one pixels');
  const old=new CardinalCharacterPresentation(catalog,rig,'character-presentation-1'),i=input('TANK','AXE_2H'),r=old.recipe(i,'HEAVY_CLEAVE');
- assert.notEqual(old.digest,director.digest);assert.equal(director.recipe(i,'HEAVY_CLEAVE').characterVersion,'character-presentation-2');
+ assert.notEqual(old.digest,director.digest);assert.equal(director.recipe(i,'HEAVY_CLEAVE').characterVersion,'character-presentation-3');
  for(const time of [0,143,r.impactAt,r.impactAt+r.stop-1,r.duration]){
   const serialized=JSON.parse(JSON.stringify(r));assert.equal(hash(director.renderFrame(serialized,time).pixels),hash(old.renderFrame(r,time).pixels));
   assert.deepEqual(director.stage(serialized,time),old.stage(r,time));assert.deepEqual(director.renderEffects(serialized,time),old.renderEffects(r,time));

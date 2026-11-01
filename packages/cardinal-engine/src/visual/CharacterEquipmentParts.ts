@@ -7,9 +7,13 @@ import type {SwordPoint} from './SwordMath.js';
 
 export const CHARACTER_WEAPONS:readonly WeaponCategory[]=['SWORD_1H','RAPIER','DAGGER','KATANA','AXE_2H','SCYTHE','MACE_2H'];
 export const CHARACTER_PARTS_VERSION='character-equipment-parts-1';
+export const CHARACTER_READABLE_PARTS_VERSION='character-equipment-parts-2';
+export type CharacterEquipmentVersion=typeof CHARACTER_PARTS_VERSION|typeof CHARACTER_READABLE_PARTS_VERSION;
 const COLORS=[[0,0,0,0],[20,27,33,255],[48,64,73,255],[92,117,129,255],[166,191,197,255],[234,241,221,255],[78,51,40,255],[135,91,55,255],[211,173,97,255],[117,63,53,255],[53,129,139,255],[139,221,213,255]];
 /** Indexed, authored silhouettes. Random choices affect accents, never grip coordinates. */
-export function characterEquipment(type:Exclude<VisualEquipment,'EMPTY'>,catalog:StudioCatalog,template:SwordRig,visual:WeaponVisualRecipe):SwordRig['weapon']{
+export function characterEquipment(type:Exclude<VisualEquipment,'EMPTY'>,catalog:StudioCatalog,template:SwordRig,visual:WeaponVisualRecipe,version:CharacterEquipmentVersion=CHARACTER_PARTS_VERSION):SwordRig['weapon']{
+ if(version!==CHARACTER_PARTS_VERSION&&version!==CHARACTER_READABLE_PARTS_VERSION)throw new RangeError('Unsupported equipment parts');
+ const readable=version===CHARACTER_READABLE_PARTS_VERSION;
  if(type==='SWORD_1H')return structuredClone(template.weapon);
  if(type==='AXE_2H'||type==='SCYTHE'){
   const w=structuredClone(catalog.weapons.layers[type]),palette=structuredClone(catalog.weapons.palette);let tip:SwordPoint=[0,0],distance=-1;
@@ -37,11 +41,12 @@ export function characterEquipment(type:Exclude<VisualEquipment,'EMPTY'>,catalog
   const dagger=type==='DAGGER',katana=type==='KATANA',start=dagger?44:katana?10:13,end=78;
   tip=katana?[32,start]:[24,start];
   if(katana){
-   shape([[32,10],[33,25],[29,52],[27,78],[20,78],[23,50],[28,23]],1);
-   shape([[31,13],[31,25],[27,52],[25,77],[22,77],[25,50],[29,24]],3);
+   shape([[32,10],[33,25],[29,52],[27,78],[readable?19:20,78],[readable?22:23,50],[readable?27:28,23]],1);
+   shape([[31,13],[31,25],[27,52],[25,77],[readable?21:22,77],[readable?24:25,50],[readable?28:29,24]],3);
+   if(readable)shape([[30,20],[30,28],[26,52],[24,76],[22,76],[24,50],[28,25]],4);
    line(tip,[31,25],5);line([31,25],[29,32],5);line([29,32],[26,56],5);line([26,56],[25,76],5);line([29,28],[25,54],4);
   }else{
-   const half=dagger?6:3;shape([[24,start],[24+half,end-7],[24+half-1,end],[25-half,end],[24-half,end-7]],1);
+   const half=dagger?6:readable?4:3;shape([[24,start],[24+half,end-7],[24+half-1,end],[25-half,end],[24-half,end-7]],1);
    shape([[24,start+3],[24+half-1,end-7],[24+half-2,end-1],[24,end-1]],4);shape([[24,start+5],[24,end-1],[25-half,end-1],[25-half,end-7]],3);line(tip,[24,end-2],5);
   }
   shape([[20,80],[28,80],[28,101],[25,105],[21,102]],1);shape([[22,81],[26,81],[26,100],[22,100]],6);

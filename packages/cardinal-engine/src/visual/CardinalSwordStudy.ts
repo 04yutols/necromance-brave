@@ -22,7 +22,7 @@ export interface SwordRig {
  parts:Record<PartName,SwordPart>;
  secondary?:Record<'CROWN'|'BACK',{part:SwordPart;headPivot:SwordPoint}>;
  binding?:{actor:string;weapon:PixelWeapon};offhand?:SwordPoint;
- secondaryWeapon?:{part:SwordRig['weapon'];angle:number};
+ secondaryWeapon?:{part:SwordRig['weapon'];angle:number;grip?:{version:'secondary-grip-1';offset:SwordPoint}};
  restingBlade?:{version:'weapon-rest-1';turn:number};
  weapon:{width:number;height:number;pixels:number[];pivot:SwordPoint;tip:SwordPoint;palette:number[][]};
 }
@@ -31,7 +31,7 @@ export interface SwordGeometry {
  time:number;effectiveTime:number;phase:StudioPose;index:number;duration:number;impactAt:number;impactAge:number;ended:boolean;
  hips:SwordPoint;head:SwordPoint;shoulder:SwordPoint;elbow:SwordPoint;hand:SwordPoint;
  rearFoot:SwordPoint;frontFoot:SwordPoint;lean:number;scarfAngle:number;freeArmAngle:number;bladeAngle:number;
- tip:SwordPoint;inner:SwordPoint;headAngle?:number;bladeScale?:number;torsoScaleX?:number;reaction?:SwordPoint;waistLean?:number;hairCrown?:number;hairBack?:number;weaponBehind?:boolean;handBehind?:boolean;strikeIndex?:number;swingIndex?:number;strikeMotion?:string;swingTime?:number;trailStart?:number;stopDuration?:number;bladeBasis?:[number,number,number,number];gripAngle?:number;sweepRibbon?:boolean;offShoulder?:SwordPoint;offElbow?:SwordPoint;offHand?:SwordPoint;
+ tip:SwordPoint;inner:SwordPoint;headAngle?:number;bladeScale?:number;torsoScaleX?:number;reaction?:SwordPoint;waistLean?:number;hairCrown?:number;hairBack?:number;weaponBehind?:boolean;handBehind?:boolean;strikeIndex?:number;swingIndex?:number;strikeMotion?:string;swingTime?:number;trailStart?:number;stopDuration?:number;bladeBasis?:[number,number,number,number];gripAngle?:number;sweepRibbon?:boolean;offShoulder?:SwordPoint;offElbow?:SwordPoint;offHand?:SwordPoint;offGripAngle?:number;
 }
 type Surface={width:number;height:number;pixels:Uint8ClampedArray};
 const surface=(width=256,height=224):Surface=>({width,height,pixels:new Uint8ClampedArray(width*height*4)});
@@ -59,6 +59,7 @@ export class CardinalSwordStudy {
   this.catalog=structuredClone(catalog);this.baseline=baseline??new CardinalPixelStudio(catalog);this.rig=structuredClone(rig);
   if(rig.version!=='sword-rig-assets-1'||rig.width!==256||rig.height!==224||rig.ground!==208)throw new Error('Unsupported sword rig');
   if(rig.restingBlade&&(rig.restingBlade.version!=='weapon-rest-1'||!Number.isFinite(rig.restingBlade.turn)||Math.abs(rig.restingBlade.turn)>45))throw new Error('Invalid resting blade policy');
+  const grip=rig.secondaryWeapon?.grip;if(grip&&(grip.version!=='secondary-grip-1'||grip.offset.length!==2||grip.offset.some(v=>!Number.isFinite(v)||Math.abs(v)>40)))throw new Error('Invalid secondary grip policy');
   const palette=(p:number[][])=>{if(!Array.isArray(p)||p.length<2||p.length>256||p[0].some(v=>v!==0)||p.some(c=>c.length!==4||c.some(v=>!Number.isInteger(v)||v<0||v>255)||(c[3]!==0&&c[3]!==255)))throw new Error('Invalid sword palette');};
   palette(rig.palette);palette(rig.headPalette);palette(rig.weapon.palette);
   for(const name of PARTS){
@@ -105,7 +106,7 @@ export class CardinalSwordStudy {
   g.tip=at(w.tip);g.inner=at([w.tip[0],w.pivot[1]+(w.tip[1]-w.pivot[1])*.45]);return g;
  }
  private offhandGeometry(g:SwordGeometry):SwordGeometry{
-  if(this.rig.secondaryWeapon){g.offShoulder=plus(g.hips,rotate([-17,-20],g.lean));g.offHand=plus(g.hips,rotate([-22,10],g.lean*.4));g.offElbow=solveArm(g.offShoulder,g.offHand).elbow;return g;}
+  if(this.rig.secondaryWeapon){g.offShoulder=plus(g.hips,rotate([-17,-20],g.lean));const grip=this.rig.secondaryWeapon.grip;g.offHand=plus(g.hips,rotate(grip?.offset??[-22,10],g.lean*.4));const arm=solveArm(g.offShoulder,g.offHand);g.offElbow=arm.elbow;if(grip){g.offHand=arm.hand;g.offGripAngle=(this.rig.secondaryWeapon.angle+g.lean*.4)*.45;}return g;}
   if(!this.rig.offhand)return g;const w=this.rig.weapon,[c,s]=rotation(g.bladeAngle),b=g.bladeBasis??[c/Q,s/Q,-s/Q*(g.bladeScale??1),c/Q*(g.bladeScale??1)],x=this.rig.offhand[0]-w.pivot[0],y=this.rig.offhand[1]-w.pivot[1];
   g.offShoulder=plus(g.hips,rotate([8,-16],g.lean));g.offHand=plus(g.hand,[b[0]*x+b[2]*y,b[1]*x+b[3]*y]);const dx=g.offHand[0]-g.offShoulder[0],dy=g.offHand[1]-g.offShoulder[1],distance=Math.hypot(dx,dy);if(distance>34.8)g.offShoulder=plus(g.offShoulder,[dx/distance*(distance-34.8),dy/distance*(distance-34.8)]);const arm=solveArm(g.offShoulder,g.offHand);g.offElbow=arm.elbow;return g;
  }
@@ -158,26 +159,39 @@ export class CardinalSwordStudy {
   this.segment(out,name,hip,ankle,sourceHip,sourceAnkle,variant,0,28);
   this.affine(out,p,this.palette(name,variant),[10,36],foot,[1,0,0,1],26,36,this.clothMasks.get(name));
  }
+ private paintSecondary(out:Surface,g:SwordGeometry):void{
+  if(this.rig.secondaryWeapon&&g.offHand){const {part:w,angle}=this.rig.secondaryWeapon,[c,s]=rotation(angle+g.lean*.4);this.affine(out,{...w,palette:'MAIN',clothPixels:[]},w.palette,w.pivot,g.offHand,[c/Q,s/Q,-s/Q,c/Q]);}
+ }
+ private paintMain(out:Surface,r:SwordStudyRecipe,g:SwordGeometry):void{
+  const w=this.rig.weapon,[c,s]=rotation(g.bladeAngle),p:SwordPart={...w,palette:'MAIN',clothPixels:[]};this.affine(out,p,this.weaponPalette(r.scene.gem),w.pivot,g.hand,g.bladeBasis??[c/Q,s/Q,-s/Q*(g.bladeScale??1),c/Q*(g.bladeScale??1)]);
+ }
+ private paintHead(out:Surface,g:SwordGeometry,variant:number):void{
+  const hair=(name:'CROWN'|'BACK',angle:number)=>{const h=this.rig.secondary?.[name];if(!h||!this.polished)return;const local:SwordPoint=[h.headPivot[0]-this.rig.parts.HEAD.pivot[0],h.headPivot[1]-this.rig.parts.HEAD.pivot[1]],origin=plus(g.head,rotate(local,g.headAngle??0)),[c,s]=rotation((g.headAngle??0)+angle);this.affine(out,h.part,this.rig.headPalette,h.part.pivot,origin,[c/Q,s/Q,-s/Q,c/Q]);};
+  hair('BACK',g.hairBack??0);this.stamp(out,'HEAD',g.head,g.headAngle??0,variant);hair('CROWN',g.hairCrown??0);
+ }
+ /** Unoccluded authored layers for silhouette audits; uses the exact actor transforms. */
+ public renderAttachments(recipe:SwordStudyRecipe,time:number){
+  const g=this.sample(recipe,time),head=surface(),secondary=surface(),main=surface();this.paintHead(head,g,recipe.scene.cloth);this.paintSecondary(secondary,g);this.paintMain(main,recipe,g);return{head:head.pixels,secondary:secondary.pixels,main:main.pixels,width:256 as const,height:224 as const};
+ }
  private actorPixels(r:SwordStudyRecipe,g:SwordGeometry):Uint8ClampedArray{
   const key=`${r.scene.cloth}/${r.scene.gem}/${r.scene.enemy}/${g.effectiveTime}`,cached=this.actorCache.get(key);if(cached)return cached;
   const out=surface(),variant=r.scene.cloth,hips=g.hips,behind=g.weaponBehind??g.bladeAngle<0;
   this.leg(out,'REAR_LEG',[hips[0]-10,hips[1]+4],g.rearFoot,variant);
   const freeShoulder=plus(hips,rotate([-17,-20],g.lean));if(g.offShoulder&&g.offElbow&&g.offHand){this.segment(out,'UPPER_ARM',g.offShoulder,g.offElbow,[2,5],[16,5],variant);this.segment(out,'FOREARM',g.offElbow,g.offHand,[2,5],[15,5],variant);}else this.stamp(out,'FREE_ARM',freeShoulder,g.freeArmAngle,variant);
   this.stamp(out,'SCARF',[g.head[0]-15,g.head[1]-6],g.scarfAngle,variant);
-  const weapon=()=>{const w=this.rig.weapon,[c,s]=rotation(g.bladeAngle),p:SwordPart={...w,palette:'MAIN',clothPixels:[]};this.affine(out,p,this.weaponPalette(r.scene.gem),w.pivot,g.hand,g.bladeBasis??[c/Q,s/Q,-s/Q*(g.bladeScale??1),c/Q*(g.bladeScale??1)]);};
+  const weapon=()=>this.paintMain(out,r,g);
   if(behind)weapon();
   this.leg(out,'FRONT_LEG',[hips[0]+9,hips[1]+4],g.frontFoot,variant);
   this.stamp(out,'TORSO',hips,g.lean,variant,g.torsoScaleX??1);this.stamp(out,'HIPS',[hips[0],hips[1]+4],g.waistLean??g.lean*.35,variant);
-  if(this.rig.secondaryWeapon&&g.offHand){const {part:w,angle}=this.rig.secondaryWeapon,[c,s]=rotation(angle+g.lean*.4);this.affine(out,{...w,palette:'MAIN',clothPixels:[]},w.palette,w.pivot,g.offHand,[c/Q,s/Q,-s/Q,c/Q]);}
+  this.paintSecondary(out,g);
   const direction: SwordPoint=[g.hand[0]-g.elbow[0],g.hand[1]-g.elbow[1]],length=Math.hypot(...direction),wrist:SwordPoint=[g.hand[0]-direction[0]/length*3,g.hand[1]-direction[1]/length*3];
   const arms=()=>{this.segment(out,'UPPER_ARM',g.shoulder,g.elbow,[2,5],[16,5],variant);this.segment(out,'FOREARM',g.elbow,wrist,[2,5],[15,5],variant);};
   if(behind)arms();
   if(g.handBehind)this.stamp(out,'HAND',g.hand,g.gripAngle??g.bladeAngle*.45,variant);
-  const hair=(name:'CROWN'|'BACK',angle:number)=>{const h=this.rig.secondary?.[name];if(!h||!this.polished)return;const local:SwordPoint=[h.headPivot[0]-this.rig.parts.HEAD.pivot[0],h.headPivot[1]-this.rig.parts.HEAD.pivot[1]],origin=plus(g.head,rotate(local,g.headAngle??0)),[c,s]=rotation((g.headAngle??0)+angle);this.affine(out,h.part,this.rig.headPalette,h.part.pivot,origin,[c/Q,s/Q,-s/Q,c/Q]);};
-  hair('BACK',g.hairBack??0);this.stamp(out,'HEAD',g.head,g.headAngle??0,variant);hair('CROWN',g.hairCrown??0);
+  this.paintHead(out,g,variant);
   if(!behind)arms();
   if(!behind)weapon();
-  if(!g.handBehind)this.stamp(out,'HAND',g.hand,g.gripAngle??g.bladeAngle*.45,variant);if(g.offHand)this.stamp(out,'HAND',g.offHand,g.gripAngle??g.bladeAngle*.45,variant);
+  if(!g.handBehind)this.stamp(out,'HAND',g.hand,g.gripAngle??g.bladeAngle*.45,variant);if(g.offHand)this.stamp(out,'HAND',g.offHand,g.offGripAngle??g.gripAngle??g.bladeAngle*.45,variant);
   if(this.actorCache.size>=96)this.actorCache.delete(this.actorCache.keys().next().value!);this.actorCache.set(key,out.pixels);return out.pixels;
  }
  public renderActor(recipe:SwordStudyRecipe,time:number):Uint8ClampedArray{const g=this.sample(recipe,time);return new Uint8ClampedArray(this.actorPixels(recipe,g));}

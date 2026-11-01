@@ -9,7 +9,7 @@ test('four axe roles stay readable on three real backgrounds and keep every targ
  for(const actor of ['PLAYER','DPS','TANK','HEAL']){
   await page.locator('#actor').selectOption(actor);
   for(const background of ['0','1','2']){
-   await page.locator('#background').selectOption(background);const r=await review(page);expect(r.time).toBe(0);expect(r.recipes.map((v:any)=>v.characterVersion)).toEqual(['character-presentation-1','character-presentation-2']);
+   await page.locator('#background').selectOption(background);const r=await review(page);expect(r.time).toBe(0);expect(r.recipes.map((v:any)=>v.characterVersion)).toEqual(['character-presentation-1','character-presentation-3']);
    for(const key of ['hand','head','hips','rearFoot','frontFoot'])expect(r.frames[1].geometry[key]).toEqual(r.frames[0].geometry[key]);
    for(const id of ['before','after'])await page.locator(`#${id}`).screenshot({path:`${root}${actor.toLowerCase()}-${r.environment.theme.toLowerCase()}-${id}.png`});records.push(r);
   }
@@ -34,7 +34,7 @@ test('comparison controls and export use actual gear identities without creating
  await page.goto('/loadout-quality-lab.html');await expect(page.locator('#loadout-quality')).toHaveAttribute('data-ready','true');
  await page.locator('#actor').selectOption('HEAL');await page.locator('#weapon').selectOption('RAPIER');await page.locator('#sub').selectOption('SHIELD');await page.locator('#enemy').selectOption('GOLEM');await page.locator('[data-phase="contact"]').click();
  const pending=page.waitForEvent('download');await page.locator('#export').click();const file=await(await pending).path(),data=JSON.parse(await readFile(file!,'utf8')),r=await review(page);
- expect(data.recipes).toEqual(r.recipes);expect(data.environment).toEqual(r.environment);expect(data.recipes[1].character).toMatchObject({actor:'HEAL',weapon:'RAPIER',itemId:'audit/main/RAPIER',subEquipment:'SHIELD',subItemId:'audit/sub/SHIELD'});expect(data.brief.version).toBe('character-presentation-2');
+ expect(data.recipes).toEqual(r.recipes);expect(data.environment).toEqual(r.environment);expect(data.recipes[1].character).toMatchObject({actor:'HEAL',weapon:'RAPIER',itemId:'audit/main/RAPIER',subEquipment:'SHIELD',subItemId:'audit/sub/SHIELD'});expect(data.brief.version).toBe('character-presentation-3');
  expect(await page.evaluate(async()=>({storage:localStorage.length,databases:(await indexedDB.databases()).map(d=>d.name)}))).toEqual({storage:0,databases:[]});
 });
 

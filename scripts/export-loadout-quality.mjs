@@ -5,7 +5,7 @@ import {encodePixelApng} from './lib/pixel-apng.mjs';
 
 const root='docs/design/loadout-quality';await mkdir(root,{recursive:true});
 const catalog=extendBossCatalog(extendEnemyCatalog(JSON.parse(await readFile('packages/ui-client/public/pixel-studio/catalog.json')))),rig=JSON.parse(await readFile('packages/ui-client/public/pixel-studio/sword/polish-rig.json'));
-const directors=[new CardinalCharacterPresentation(catalog,rig,'character-presentation-1'),new CardinalCharacterPresentation(catalog,rig)],roles=['PLAYER','DPS','TANK','HEAL'],subs=['SHIELD',...CHARACTER_WEAPONS],hash=p=>createHash('sha256').update(p).digest('hex');
+const directors=[new CardinalCharacterPresentation(catalog,rig,'character-presentation-1'),new CardinalCharacterPresentation(catalog,rig,'character-presentation-2')],roles=['PLAYER','DPS','TANK','HEAL'],subs=['SHIELD',...CHARACTER_WEAPONS],hash=p=>createHash('sha256').update(p).digest('hex');
 const input=(actor,weapon,subEquipment='EMPTY',enemy='WOLF')=>({seed:76544,actor,weapon,subEquipment,subjectId:actor,itemId:`audit/main/${weapon}`,subItemId:`audit/sub/${subEquipment}`,floor:3,subFloor:3,rarity:'COMMON',enemy,enemyId:'audit-target'});
 function sheet(columns,rows){const width=columns*256,height=rows*224,pixels=new Uint8Array(width*height*4);for(let n=0;n<pixels.length;n+=4)pixels.set([28,39,43,255],n);return{width,height,pixels};}
 function put(out,pixels,column,row){for(let y=0;y<224;y++)for(let x=0;x<256;x++){const n=(y*256+x)*4;if(pixels[n+3])out.pixels.set(pixels.subarray(n,n+4),((row*224+y)*out.width+column*256+x)*4);}}
