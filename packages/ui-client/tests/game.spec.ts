@@ -151,9 +151,9 @@ for (const { floor, effect } of [{ floor: 31, effect: '暗闇' }, { floor: 11, e
   expect((await read()).run.unappraisedLoot).toHaveLength(0);
   await page.reload(); await expect(page.getByRole('button', { name: '罠解除を試みる', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'そのまま開ける', exact: true }).click();
-  await expect(page.locator('.trap-warning')).toHaveText(`次の戦闘: ${effect} 30c`);
+  await expect(page.locator('.trap-warning')).toHaveText(`次の戦闘：${effect} / 開幕30カウント`);
   expect((await read()).run.unappraisedLoot).toHaveLength(1);
-  await page.reload(); await expect(page.locator('.trap-warning')).toHaveText(`次の戦闘: ${effect} 30c`);
+  await page.reload(); await expect(page.locator('.trap-warning')).toHaveText(`次の戦闘：${effect} / 開幕30カウント`);
   await page.locator(`.route-card[data-value="${fixture!.nextLane}"]`).click();
   await expect(page.locator('.actor-card').first()).toContainText(`${effect} 30c`);
   await page.reload(); await expect(page.locator('.actor-card').first()).toContainText(`${effect} 30c`);
@@ -260,15 +260,15 @@ test('ordinary soul fusion charges Col and an unmounted duplicate through the so
   const save = createGameSave(522), source = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1, 42).souls[0]; save.inventory.playerWallet.col = 10000;
   save.inventory.playerSoulInventory = ['target_browser', 'donor_browser'].map(id => ({ ...structuredClone(source), id }));
   save.inventory.playerEquippedWeapon.sockets[0] = 'target_browser'; await installEconomySave(page, save); await page.getByRole('button', { name: 'ソウル', exact: true }).click();
-  await page.locator('[data-lab-mode="fusion"]').click();await page.locator('[data-action="limit"][data-value="target_browser"]').click(); await expect(page.locator('.lab-rank')).toContainText('RANK 2');
+  await page.locator('[data-lab-mode="fusion"]').click();await page.locator('[data-action="limit"][data-value="target_browser"]').click(); await expect(page.locator('.lab-rank')).toContainText('ランク 2');
   const result = await readEconomySave(page); expect(result.inventory.playerSoulInventory.length).toBe(1); expect(result.inventory.playerWallet.col).toBe(10000 - CardinalEconomyRules.col(1, .5));
-  await page.reload(); await page.getByRole('button', { name: 'ソウル', exact: true }).click(); await expect(page.locator('.lab-rank')).toContainText('RANK 2');
+  await page.reload(); await page.getByRole('button', { name: 'ソウル', exact: true }).click(); await expect(page.locator('.lab-rank')).toContainText('ランク 2');
 });
 
 test('journal shows all ten counters and their next thresholds without creating ranks on reload',async({page})=>{
  const save=createGameSave(823);save.profile.combatTelemetry.PARRY_MASTER=500;save.profile.synthesizedTier1Skills.push(CardinalTelemetrySynthesizer.synthesizeTier1('PARRY_MASTER','STR',1));
  await installEconomySave(page,save);await page.getByRole('button',{name:'手帳',exact:true}).click();await expect(page.getByRole('heading',{name:'戦技の積み重ね'})).toBeVisible();
- await expect(page.getByText('受け流し成功',{exact:true})).toBeVisible();await expect(page.getByText('500 / 1500',{exact:true})).toBeVisible();await expect(page.getByText('二重弱点攻撃',{exact:true})).toBeVisible();
+ await expect(page.getByText('受け流し成功',{exact:true})).toBeVisible();await expect(page.getByText('500 / 1,500',{exact:true})).toBeVisible();await expect(page.getByText('二重弱点攻撃',{exact:true})).toBeVisible();
  await page.reload();const loaded=await readEconomySave(page);expect(loaded.profile.combatTelemetry.PARRY_MASTER).toBe(500);expect(loaded.profile.synthesizedTier1Skills.length).toBe(1);
 });
 
