@@ -12,3 +12,5 @@ body[data-flow-study] .battle-skip{top:auto;bottom:126px;right:13px}
 body[data-flow-study] #app-viewport{--battle-dock-height:114px;--battle-dock-bottom:0px}
 body[data-flow-study] .battle-screen>[data-battle-playback]{bottom:125px}
 body[data-flow-study] .battle-screen:has([data-playing="true"])>[data-battle-playback]{visibility:hidden}
+body[data-flow-study] #app-viewport #zone-header{inset:12px 18px auto;height:32px;pointer-events:auto;display:flex;align-items:center}
+body[data-flow-study] .battle-menu{display:none}

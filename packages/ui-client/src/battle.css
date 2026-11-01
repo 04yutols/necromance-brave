@@ -166,18 +166,18 @@
 .battle-screen:has([data-playing="true"]) .battle-advance{display:none}
 
 /* Composition: the command shelf gives the battlefield one continuous portrait stage. */
-#app-viewport[data-mode="combat"]{--battle-dock-height:180px;--battle-dock-bottom:max(16px,env(safe-area-inset-bottom));--battle-edge:16px}
+#app-viewport[data-mode="combat"]{--battle-dock-height:180px;--battle-dock-bottom:max(16px,env(safe-area-inset-bottom));--battle-edge:22px}
 #zone-console[data-layout="combat"]{left:var(--battle-edge);right:var(--battle-edge);bottom:var(--battle-dock-bottom);height:var(--battle-dock-height);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:36px minmax(0,1fr) 44px;gap:6px}
 #zone-console[data-layout="combat"] .dock-resource{grid-column:1/-1;height:36px;min-width:0}
-#zone-console[data-layout="combat"] .dock-resource b{font-size:25px}
+#zone-console[data-layout="combat"] .dock-resource b{font-size:21px}
 #zone-console[data-layout="combat"] .dock-actions,#zone-console[data-layout="combat"] .dock-reactions{display:contents}
 #zone-console[data-layout="combat"] .dock-quick{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #zone-console[data-layout="combat"] .quick-entry{height:100%;min-height:0;position:relative;display:block}
-#zone-console[data-layout="combat"] .quick-skill{width:100%;height:100%;min-height:44px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:5px 6px;gap:3px}
-#zone-console[data-layout="combat"] .quick-skill strong{font-size:12px;line-height:1.25;width:100%;text-align:left}
-#zone-console[data-layout="combat"] .quick-budget{flex-direction:row;align-items:baseline;gap:3px;font-size:18px;min-width:0}
+#zone-console[data-layout="combat"] .quick-skill{width:100%;height:100%;min-height:44px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:9px 8px;gap:5px}
+#zone-console[data-layout="combat"] .quick-skill strong{font-size:13px;line-height:1.4;width:100%;text-align:left}
+#zone-console[data-layout="combat"] .quick-budget{flex-direction:row;align-items:baseline;gap:3px;font-size:15px;min-width:0}
 #zone-console[data-layout="combat"] .quick-budget small{font-size:8px}
-#zone-console[data-layout="combat"] .quick-info{position:absolute;right:0;bottom:0;width:44px;height:44px;min-height:44px;padding:13px;border-left:0;background:#21312d66}
+#zone-console[data-layout="combat"] .quick-info{position:absolute;right:0;bottom:0;width:44px;height:44px;min-height:44px;padding:13px;border-left:0;background:none}
 #zone-console[data-layout="combat"] .quick-info svg{width:15px;height:17px}
 #zone-console[data-layout="combat"] .quick-empty{height:100%;font-size:11px;padding:5px}
 #zone-console[data-layout="combat"] .dock-attack,#zone-console[data-layout="combat"] .dock-reactions button{grid-row:3;width:100%;height:44px;min-height:44px;padding:5px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:5px;clip-path:none}
@@ -193,10 +193,11 @@
 .battle-turns{top:47px;left:var(--battle-edge);right:var(--battle-edge);width:auto;display:flex;align-items:center;gap:7px}
 .turns-label{min-height:28px;font-size:9px;flex-shrink:0;padding:0}
 .battle-turns ol{display:flex;flex-direction:row;gap:4px;min-width:0;flex:1}
-.battle-turns li{min-height:25px;flex:1;min-width:0;gap:4px;border-left-width:2px}
+.battle-turns li{min-height:25px;flex:1;min-width:0;gap:4px;border:0;background:none}
+.battle-turns li.current{border-bottom:1px solid var(--red);background:none;color:var(--paper)}
 .battle-turns li:nth-child(n+4){display:none}
 .battle-turns li:nth-child(3){display:flex}
-.battle-enemy{top:82px;left:var(--battle-edge);right:var(--battle-edge);padding:0 6px 7px 10px;min-height:70px;background:linear-gradient(90deg,#10181dd9,#10181d44)}
+.battle-enemy{top:82px;left:var(--battle-edge);right:var(--battle-edge);padding:0 6px 7px 10px;min-height:70px;background:none}
 .battle-enemy h1{font-size:17px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .battle-enemy-name{margin:3px 24px 5px 0}
 .battle-enemy h1 span{display:inline;white-space:nowrap}
@@ -214,10 +215,10 @@
 .battle-screen .threat{font-size:9px;line-height:1.3}
 .battle-skip{top:auto;bottom:calc(var(--battle-dock-height) + var(--battle-dock-bottom) + 12px);right:var(--battle-edge);min-height:32px;font-size:10px}
 @media(max-height:780px){
- #app-viewport[data-mode="combat"]{--battle-dock-height:168px;--battle-dock-bottom:max(10px,env(safe-area-inset-bottom));--battle-edge:12px}
+ #app-viewport[data-mode="combat"]{--battle-dock-height:168px;--battle-dock-bottom:max(10px,env(safe-area-inset-bottom));--battle-edge:16px}
  #zone-console[data-layout="combat"]{grid-template-rows:28px minmax(0,1fr) 44px;gap:8px}
  #zone-console[data-layout="combat"] .dock-resource{height:28px}
- #zone-console[data-layout="combat"] .quick-skill strong{font-size:11px}
+ #zone-console[data-layout="combat"] .quick-skill strong{font-size:12px}
  .battle-turns{top:43px}.battle-enemy{top:77px}.battle-enemy h1,.battle-screen[data-intent="charge"] .battle-enemy h1{font-size:15px}
  .battle-enemy-name,.battle-screen:is([data-boss="true"],[data-caster="true"]) .battle-enemy-name{margin:2px 24px 4px 0}
  .battle-party .party-hp,.battle-screen:is([data-boss="true"],[data-caster="true"]) .party-hp{font-size:12px}
@@ -234,3 +235,37 @@
 .battle-screen:has([data-playing="true"]) .battle-situation{right:calc(var(--battle-edge) + 112px)}
 #zone-console[data-layout="combat"] .quick-entry[data-state]:not([data-state="ready"]) .quick-budget{flex-direction:column;align-items:flex-start;gap:0;font-size:16px}
 #zone-console[data-layout="combat"] .quick-entry[data-state]:not([data-state="ready"]) .quick-budget small{font-size:9px}
+
+/* Quiet surfaces leave the stage and the available action as the visual anchors. */
+.battle-enemy{border-left:0;padding-left:0;padding-right:0;text-shadow:0 1px 4px #071019}
+.battle-enemy-name{margin-bottom:8px}
+.battle-enemy h1{font-size:15px;font-weight:700;letter-spacing:.03em}
+.battle-enemy .progress-track{height:3px;background:#d7dfc31a}
+.battle-enemy .break{height:1px}
+.battle-enemy .enemy-intent{border-top:0;padding-top:5px;gap:3px 10px}
+.battle-party .actor-card{border-left:0;background:none;padding-left:0}
+.battle-party .actor-card[data-active="true"] .ally-name{color:#eccbb0}
+.battle-party .ally-name{font-size:11px;font-weight:600;letter-spacing:.02em}
+.battle-party .party-hp{font-size:12px;font-weight:600}
+.battle-party .progress-track{margin-top:7px;background:#e0e5cc1a}
+#zone-console[data-layout="combat"] .dock-resource{border-top:0}
+#zone-console[data-layout="combat"] .dock-resource>div:first-child{gap:6px}
+#zone-console[data-layout="combat"] .dock-resource>div:first-child>span{font-size:9px;letter-spacing:0}
+#zone-console[data-layout="combat"] .quick-entry{border:0;border-top:1px solid #9aafa044;background:#e1e6d507}
+#zone-console[data-layout="combat"] .quick-entry[data-state="ready"]{border-top-color:#c06c55}
+#zone-console[data-layout="combat"] .quick-entry[data-state="empty"]{background:none;border-top-color:#8d9b8b28}
+#zone-console[data-layout="combat"] .quick-empty{color:#8b9c92;font-size:10px;text-align:center}
+#zone-console[data-layout="combat"] .quick-info{opacity:.7}
+#zone-console[data-layout="combat"] .dock-reactions button{border:0;background:none}
+#zone-console[data-layout="combat"] .dock-attack{background:#e1d4b7}
+#zone-console[data-layout="combat"] .dock-links button{font-size:10px;font-weight:500}
+#zone-console[data-layout="combat"] .quick-entry[data-committed="true"]{background:#8d3d2c;border-top-color:#e17b59}
+@media(max-height:620px){
+ .battle-turns{top:42px}
+ .battle-enemy{top:76px}
+ .battle-enemy .enemy-intent{padding-top:2px;gap:1px 8px}
+ #zone-console[data-layout="combat"] .quick-skill{padding:6px}
+}
+
+#zone-console[data-layout="combat"] .quick-name-line{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zone-console[data-layout="combat"] .quick-skill .skill-name{display:block;overflow:hidden;flex-shrink:0}
