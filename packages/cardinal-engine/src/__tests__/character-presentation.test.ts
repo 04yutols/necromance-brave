@@ -11,9 +11,39 @@ const input=(actor:CharacterRole='PLAYER',weapon:CharacterPresentationInput['wea
 const hash=(p:Uint8ClampedArray)=>createHash('sha256').update(p).digest('hex');
 
 test('existing accepted characters, weapons and motion retain their pixels',()=>{
+ const director=new CardinalCharacterPresentation(catalog,rig,'character-presentation-1');
  for(const[actor,weapon]of COMBAT_LOADOUTS)for(const skill of legacy.skills(actor,weapon)){
   const i=input(actor,weapon),a=legacy.recipe(i as Parameters<typeof legacy.recipe>[0],skill),b=director.recipe(i,skill);
   for(const time of [0,a.impactAt,a.impactAt+a.stop+60,a.duration])assert.equal(hash(director.renderFrame(b,time).pixels),hash(legacy.renderFrame(a,time).pixels),`${actor}/${weapon}/${skill}/${time}`);
+ }
+});
+
+test('new renderer replays complete version-one recipes and rejects mixed versions',()=>{
+ const archive=read('../../../../docs/design/character-loadouts/REVIEW.json');
+ for(const entry of archive.loadouts.filter((v:any)=>v.input.weapon==='AXE_2H'))assert.equal(hash(director.renderFrame(entry.recipe,0).actor),entry.sha256,'archived version-one pixels');
+ const old=new CardinalCharacterPresentation(catalog,rig,'character-presentation-1'),i=input('TANK','AXE_2H'),r=old.recipe(i,'HEAVY_CLEAVE');
+ assert.notEqual(old.digest,director.digest);assert.equal(director.recipe(i,'HEAVY_CLEAVE').characterVersion,'character-presentation-2');
+ for(const time of [0,143,r.impactAt,r.impactAt+r.stop-1,r.duration]){
+  const serialized=JSON.parse(JSON.stringify(r));assert.equal(hash(director.renderFrame(serialized,time).pixels),hash(old.renderFrame(r,time).pixels));
+  assert.deepEqual(director.stage(serialized,time),old.stage(r,time));assert.deepEqual(director.renderEffects(serialized,time),old.renderEffects(r,time));
+ }
+ assert.throws(()=>director.renderFrame({...r,characterVersion:'character-presentation-2'},0),/match/);
+ assert.throws(()=>director.renderFrame({...r,characterVersion:'unknown' as any},0),/match/);
+ assert.throws(()=>director.renderFrame({...r,characterDigest:director.digest},0),/match/);
+});
+
+test('idle axe clears every reviewed face without moving the main grip, body or strike',()=>{
+ const old=new CardinalCharacterPresentation(catalog,rig,'character-presentation-1');
+ const face=(a:Uint8ClampedArray,mask:Uint8ClampedArray)=>{const out:number[]=[];for(let y=96;y<146;y++)for(let x=78;x<134;x++){const n=(y*256+x)*4;if(mask[n+3])out.push(...a.subarray(n,n+4));}return out;};
+ for(const actor of ['PLAYER','DPS','TANK','HEAL'] as const)for(const enemy of ['SLIME','WOLF','GOLEM'])for(const sub of ['EMPTY','SHIELD'] as const){
+  const i=input(actor,'AXE_2H',sub,enemy),a=old.recipe(i,'HEAVY_CLEAVE'),b=director.recipe(i,'HEAVY_CLEAVE'),before=old.renderFrame(a,0),after=director.renderFrame(b,0),reference=director.renderFrame(director.recipe({...i,weapon:'SWORD_1H'},'FIRE_SWEEP'),0);
+  assert.notDeepEqual(face(before.actor,reference.actor),face(reference.actor,reference.actor),`${actor} old axe crosses the face`);
+  assert.deepEqual(face(after.actor,reference.actor),face(reference.actor,reference.actor),`${actor} face must remain readable`);
+  for(const key of ['hand','head','hips','shoulder','elbow','rearFoot','frontFoot'] as const)assert.deepEqual(after.geometry[key],before.geometry[key],key);
+  for(const t of [a.clock[2][0],a.impactAt,a.impactAt+a.stop+90]){
+   assert.deepEqual(director.renderFrame(b,t).geometry,old.renderFrame(a,t).geometry);
+   assert.equal(hash(director.renderFrame(b,t).pixels),hash(old.renderFrame(a,t).pixels));
+  }
  }
 });
 
