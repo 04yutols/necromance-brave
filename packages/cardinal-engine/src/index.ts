@@ -90,3 +90,4 @@ export * from './visual/CardinalEnemySkillPresentation.js';
 export * from './visual/EnemySkillStudy.js';
 
 export * from './visual/EnemySkillGrammar.js';
+export * from './visual/CardinalBattleEnvironment.js';

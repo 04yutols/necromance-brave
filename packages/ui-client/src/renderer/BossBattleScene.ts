@@ -1,3 +1,4 @@
+import {drawBattleShadow} from './BattleGrounding.js';
 import {battleNumberPoint,drawBattleEffect,type BattleRect} from './BattleReadability.js';
 import {groupObservedEnemyEvents} from './ObservedEnemyAction.js';
 import {CardinalBossPresentation,renderBossEffects,type BossPresentationRecipe,type BossMotion,type BossEffectTarget} from '@necromance/cardinal-engine';
@@ -5,7 +6,7 @@ import type {BattleViewState,BattleVisualEvent} from '@necromance/core-runtime';
 import type {loadCombatMaterials} from './CombatMaterials.js';
 type Point=[number,number];
 type Materials=Awaited<ReturnType<typeof loadCombatMaterials>>;
-export interface BossSceneLayout {enemyX:number;ground:number;scale:number;actorScale?:number;height:number;idleTime:number;deathStart:number;impact:number;detailed:boolean;position:(id:string)=>Point}
+export interface BossSceneLayout {enemyX:number;ground:number;scale:number;actorScale?:number;shadowDirection?:readonly[number,number];height:number;idleTime:number;deathStart:number;impact:number;detailed:boolean;position:(id:string)=>Point}
 const smooth=(n:number)=>{const t=Math.max(0,Math.min(1,n));return t*t*(3-2*t);};
 export {groupBossEvents};
 function groupBossEvents(before:BattleViewState,events:BattleVisualEvent[],bosses=new CardinalBossPresentation()){return groupObservedEnemyEvents(before,events,e=>!!e.enemyAction&&!!bosses.motion(e.enemyAction.node));}
@@ -34,7 +35,7 @@ export class BossBattleScene {
    const target=event.enemyAction.results[0],[vx,vy]=l.position(target.actorId),point:Point=[vx+(target.parried?17*(l.actorScale??l.scale):14*(l.actorScale??l.scale)),vy-(target.parried?43*(l.actorScale??l.scale):45*(l.actorScale??l.scale))],p=this.materials.bosses.timing(motion),hit=this.materials.bosses.renderFrame(r,'ATTACK',p.impacts[0],{motion}),fraction=p.impacts[0]/p.duration,entry=smooth(u/fraction)*(1-smooth((u-.72)/.28)),vertical=smooth(u/fraction)*(1-smooth((u-fraction-p.stops[0]/p.duration)/.2));
    x+=(point[0]-hit.contact[0]*l.scale-x)*entry;y+=(point[1]-hit.contact[1]*l.scale-y)*vertical;host.dataset.bossContact=JSON.stringify({actual:[x+frame.contact[0]*l.scale,y+frame.contact[1]*l.scale],target:point});
   }else delete host.dataset.bossContact;
-  ctx.save();ctx.globalAlpha=frame.opacity*(state.enemy.hp<=0&&!event?0:1);const center=(frame.feet[0][0]+frame.feet[1][0])/2;ctx.fillStyle='#07101188';ctx.beginPath();ctx.ellipse(x+center*l.scale,y+208*l.scale,40*l.scale,6*l.scale,0,0,Math.PI*2);ctx.fill();ctx.drawImage(this.image('body',frame.pixels,256,224),x,y,256*l.scale,224*l.scale);ctx.restore();
+  ctx.save();ctx.globalAlpha=frame.opacity*(state.enemy.hp<=0&&!event?0:1);const center=(frame.feet[0][0]+frame.feet[1][0])/2;drawBattleShadow(ctx,x+center*l.scale,y+208*l.scale,43,l.scale,{direction:l.shadowDirection});ctx.drawImage(this.image('body',frame.pixels,256,224),x,y,256*l.scale,224*l.scale);ctx.restore();
   if(frame.opacity>0)host.dataset.bossBounds=JSON.stringify({left:x+frame.bounds.left*l.scale,right:x+frame.bounds.right*l.scale,top:y+frame.bounds.top*l.scale,bottom:y+frame.bounds.bottom*l.scale});else delete host.dataset.bossBounds;
   host.dataset.bossPhase=String(r.phase);host.dataset.bossStage=frame.stage;host.dataset.bossBeat=String(frame.beat);this.last={frame,x,y,time,motion,event,layout:l};this.effects=undefined;
   if(!event&&intent){for(const actor of state.party.filter(a=>a.hp>0&&(intent.node.targetRule==='ALL'||intent.node.targetRule==='FRONT'&&a.front))){const [ax,ay]=l.position(actor.id);ctx.strokeStyle=actor.role==='PLAYER'&&state.enemy.parryReady?'#a5d6c8b8':'#d6a17399';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(ax,ay+2,23*l.scale,5*l.scale,0,0,Math.PI*2);ctx.stroke();}}
