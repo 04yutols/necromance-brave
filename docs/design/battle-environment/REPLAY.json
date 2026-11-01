@@ -1,0 +1,19 @@
+{
+  "version": "battle-environment-1",
+  "pngDigest": "3c38244008097e96ce52b2966555ebf1a82cc3cca253e2595ad3276ea2540a08",
+  "generationBrief": {
+    "version": "battle-environment-1",
+    "theme": "ASHLAR_HALL",
+    "parts": [
+      "chipped ashlar",
+      "recessed arch",
+      "framing piers",
+      "staggered paving",
+      "iron sconces",
+      "weathered cloth"
+    ],
+    "composition": "Keep strong contours and warm light at the sides. Use broad, quiet stone faces behind combatants; no central seal, floor grid, foreground debris or bright seams across their silhouettes.",
+    "grounding": "One upper-left light direction, diffuse cast shadow and narrow foot contact. Floating bodies keep a weaker ground shadow and no false foot contact.",
+    "identity": "Seed and floor select the material recipe. Viewport and party grounding determine projection only. Never use the combat PRNG."
+  }
+}
