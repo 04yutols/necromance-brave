@@ -1,0 +1,486 @@
+{
+  "date": "2026-11-01",
+  "caseCount": 10,
+  "scope": "Short-screen spacing; original sprites, animation recipes and battle outcomes retained",
+  "cases": [
+    {
+      "case": "BOSS_BLADE",
+      "width": 320,
+      "height": 568,
+      "before": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 229.43396226415095,
+          "bottom": 328.45283018867923,
+          "depth": 50,
+          "partyScale": 0.45,
+          "partyGround": 318.45283018867923,
+          "enemyScale": 0.4288164665523155,
+          "enemyX": 327.1320754716981,
+          "enemyGround": 309.45283018867923,
+          "cssScale": 0.828125,
+          "height": 686,
+          "enemyWidth": 181.28,
+          "enemyHeight": 158.62
+        },
+        "image": "../battle-quality/after/boss_blade-320-ready.png",
+        "video": "../battle-quality/after/boss_blade-320.webm"
+      },
+      "after": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 220.9811320754717,
+          "bottom": 348.9811320754717,
+          "depth": 50,
+          "partyScale": 0.6134185303514377,
+          "partyGround": 338.9811320754717,
+          "enemyScale": 0.5909193632137891,
+          "enemyX": 312.43906891830215,
+          "enemyGround": 326.7127614684429,
+          "cssScale": 0.828125,
+          "height": 686,
+          "enemyWidth": 181.28,
+          "enemyHeight": 158.62
+        },
+        "image": "after/boss_blade-320-ready.png",
+        "video": "after/boss_blade-320.webm"
+      },
+      "linearScaleGain": 0.36315228966986157,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "sameCompositionAtStandardSize": null
+    },
+    {
+      "case": "BOSS_BLADE",
+      "width": 390,
+      "height": 844,
+      "before": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 225.64948453608247,
+          "bottom": 522.5567010309278,
+          "depth": 64,
+          "partyScale": 0.88,
+          "partyGround": 472.08181443298963,
+          "enemyScale": 0.9819064430714917,
+          "enemyX": 277,
+          "enemyGround": 454.4818144329896,
+          "cssScale": 1.0104166666666667,
+          "height": 835,
+          "enemyWidth": 181.28,
+          "enemyHeight": 158.62
+        },
+        "image": "../battle-quality/after/boss_blade-390-ready.png",
+        "video": "../battle-quality/after/boss_blade-390.webm"
+      },
+      "after": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 225.64948453608247,
+          "bottom": 522.5567010309278,
+          "depth": 64,
+          "partyScale": 0.88,
+          "partyGround": 472.08181443298963,
+          "enemyScale": 0.9819064430714917,
+          "enemyX": 277,
+          "enemyGround": 454.4818144329896,
+          "cssScale": 1.0104166666666667,
+          "height": 835,
+          "enemyWidth": 181.28,
+          "enemyHeight": 158.62
+        },
+        "image": "after/boss_blade-390-ready.png",
+        "video": "after/boss_blade-390.webm"
+      },
+      "linearScaleGain": 0.0,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "sameCompositionAtStandardSize": true
+    },
+    {
+      "case": "BOSS_SHIELD",
+      "width": 320,
+      "height": 568,
+      "before": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 225.81132075471697,
+          "bottom": 328.45283018867923,
+          "depth": 50,
+          "partyScale": 0.46938734502782964,
+          "partyGround": 318.45283018867923,
+          "enemyScale": 0.4492104560169315,
+          "enemyX": 325.2835642666253,
+          "enemyGround": 309.06508328812265,
+          "cssScale": 0.828125,
+          "height": 686,
+          "enemyWidth": 181.28,
+          "enemyHeight": 158.62
+        },
+        "image": "../battle-quality/after/boss_shield-320-ready.png",
+        "video": "../battle-quality/after/boss_shield-320.webm"
+      },
+      "after": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 216.1509433962264,
+          "bottom": 348.9811320754717,
+          "depth": 50,
+          "partyScale": 0.6408530418416487,
+          "partyGround": 338.9811320754717,
+          "enemyScale": 0.6179115360131906,
+          "enemyX": 309.9924983757644,
+          "enemyGround": 326.1640712386387,
+          "cssScale": 0.828125,
+          "height": 686,
+          "enemyWidth": 181.28,
+          "enemyHeight": 158.62
+        },
+        "image": "after/boss_shield-320-ready.png",
+        "video": "after/boss_shield-320.webm"
+      },
+      "linearScaleGain": 0.365296803652968,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "sameCompositionAtStandardSize": null
+    },
+    {
+      "case": "BOSS_SHIELD",
+      "width": 390,
+      "height": 844,
+      "before": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 207.83505154639172,
+          "bottom": 522.5567010309278,
+          "depth": 64,
+          "partyScale": 0.88,
+          "partyGround": 464.95604123711337,
+          "enemyScale": 0.9819064430714917,
+          "enemyX": 277,
+          "enemyGround": 447.35604123711335,
+          "cssScale": 1.0104166666666667,
+          "height": 835,
+          "enemyWidth": 181.28,
+          "enemyHeight": 158.62
+        },
+        "image": "../battle-quality/after/boss_shield-390-ready.png",
+        "video": "../battle-quality/after/boss_shield-390.webm"
+      },
+      "after": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 207.83505154639172,
+          "bottom": 522.5567010309278,
+          "depth": 64,
+          "partyScale": 0.88,
+          "partyGround": 464.95604123711337,
+          "enemyScale": 0.9819064430714917,
+          "enemyX": 277,
+          "enemyGround": 447.35604123711335,
+          "cssScale": 1.0104166666666667,
+          "height": 835,
+          "enemyWidth": 181.28,
+          "enemyHeight": 158.62
+        },
+        "image": "after/boss_shield-390-ready.png",
+        "video": "after/boss_shield-390.webm"
+      },
+      "linearScaleGain": 0.0,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "sameCompositionAtStandardSize": true
+    },
+    {
+      "case": "BOSS_TRANSITION",
+      "width": 320,
+      "height": 568,
+      "before": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 225.81132075471697,
+          "bottom": 328.45283018867923,
+          "depth": 50,
+          "partyScale": 0.46938734502782964,
+          "partyGround": 318.45283018867923,
+          "enemyScale": 0.4492104560169315,
+          "enemyX": 325.2835642666253,
+          "enemyGround": 309.06508328812265,
+          "cssScale": 0.828125,
+          "height": 686,
+          "enemyWidth": 181.28,
+          "enemyHeight": 158.62
+        },
+        "image": "../battle-quality/after/boss_transition-320-ready.png",
+        "video": "../battle-quality/after/boss_transition-320.webm"
+      },
+      "after": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 216.1509433962264,
+          "bottom": 348.9811320754717,
+          "depth": 50,
+          "partyScale": 0.6408530418416487,
+          "partyGround": 338.9811320754717,
+          "enemyScale": 0.6179115360131906,
+          "enemyX": 309.9924983757644,
+          "enemyGround": 326.1640712386387,
+          "cssScale": 0.828125,
+          "height": 686,
+          "enemyWidth": 181.28,
+          "enemyHeight": 158.62
+        },
+        "image": "after/boss_transition-320-ready.png",
+        "video": "after/boss_transition-320.webm"
+      },
+      "linearScaleGain": 0.365296803652968,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "sameCompositionAtStandardSize": null
+    },
+    {
+      "case": "BOSS_TRANSITION",
+      "width": 390,
+      "height": 844,
+      "before": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 207.83505154639172,
+          "bottom": 522.5567010309278,
+          "depth": 64,
+          "partyScale": 0.88,
+          "partyGround": 464.95604123711337,
+          "enemyScale": 0.9819064430714917,
+          "enemyX": 277,
+          "enemyGround": 447.35604123711335,
+          "cssScale": 1.0104166666666667,
+          "height": 835,
+          "enemyWidth": 181.28,
+          "enemyHeight": 158.62
+        },
+        "image": "../battle-quality/after/boss_transition-390-ready.png",
+        "video": "../battle-quality/after/boss_transition-390.webm"
+      },
+      "after": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 207.83505154639172,
+          "bottom": 522.5567010309278,
+          "depth": 64,
+          "partyScale": 0.88,
+          "partyGround": 464.95604123711337,
+          "enemyScale": 0.9819064430714917,
+          "enemyX": 277,
+          "enemyGround": 447.35604123711335,
+          "cssScale": 1.0104166666666667,
+          "height": 835,
+          "enemyWidth": 181.28,
+          "enemyHeight": 158.62
+        },
+        "image": "after/boss_transition-390-ready.png",
+        "video": "after/boss_transition-390.webm"
+      },
+      "linearScaleGain": 0.0,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "sameCompositionAtStandardSize": true
+    },
+    {
+      "case": "ELITE",
+      "width": 320,
+      "height": 568,
+      "before": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 220.9811320754717,
+          "bottom": 328.45283018867923,
+          "depth": 50,
+          "partyScale": 0.49682185651804067,
+          "partyGround": 318.45283018867923,
+          "enemyScale": 0.5352934659687247,
+          "enemyX": 309.7620684653258,
+          "enemyGround": 308.51639305831844,
+          "cssScale": 0.828125,
+          "height": 686,
+          "enemyWidth": 210.12,
+          "enemyHeight": 141.11
+        },
+        "image": "../battle-quality/after/elite-320-ready.png",
+        "video": "../battle-quality/after/elite-320.webm"
+      },
+      "after": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 216.1509433962264,
+          "bottom": 348.9811320754717,
+          "depth": 50,
+          "partyScale": 0.6408530418416487,
+          "partyGround": 338.9811320754717,
+          "enemyScale": 0.6945866901170171,
+          "enemyX": 293.0267223363062,
+          "enemyGround": 326.1640712386387,
+          "cssScale": 0.828125,
+          "height": 686,
+          "enemyWidth": 210.12,
+          "enemyHeight": 141.11
+        },
+        "image": "after/elite-320-ready.png",
+        "video": "after/elite-320.webm"
+      },
+      "linearScaleGain": 0.28990509059534086,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "sameCompositionAtStandardSize": null
+    },
+    {
+      "case": "ELITE",
+      "width": 390,
+      "height": 844,
+      "before": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 204.86597938144328,
+          "bottom": 522.5567010309278,
+          "depth": 64,
+          "partyScale": 0.88,
+          "partyGround": 463.768412371134,
+          "enemyScale": 0.8471349704930515,
+          "enemyX": 277,
+          "enemyGround": 446.16841237113397,
+          "cssScale": 1.0104166666666667,
+          "height": 835,
+          "enemyWidth": 210.12,
+          "enemyHeight": 141.11
+        },
+        "image": "../battle-quality/after/elite-390-ready.png",
+        "video": "../battle-quality/after/elite-390.webm"
+      },
+      "after": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 204.86597938144328,
+          "bottom": 522.5567010309278,
+          "depth": 64,
+          "partyScale": 0.88,
+          "partyGround": 463.768412371134,
+          "enemyScale": 0.8471349704930515,
+          "enemyX": 277,
+          "enemyGround": 446.16841237113397,
+          "cssScale": 1.0104166666666667,
+          "height": 835,
+          "enemyWidth": 210.12,
+          "enemyHeight": 141.11
+        },
+        "image": "after/elite-390-ready.png",
+        "video": "after/elite-390.webm"
+      },
+      "linearScaleGain": 0.0,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "sameCompositionAtStandardSize": true
+    },
+    {
+      "case": "FIELD",
+      "width": 320,
+      "height": 568,
+      "before": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 190.79245283018867,
+          "bottom": 328.45283018867923,
+          "depth": 50,
+          "partyScale": 0.6682875533318597,
+          "partyGround": 318.45283018867923,
+          "enemyScale": 1.0047414766312939,
+          "enemyX": 277,
+          "enemyGround": 305.08707912204204,
+          "cssScale": 0.828125,
+          "height": 686,
+          "enemyWidth": 177.16,
+          "enemyHeight": 99.91
+        },
+        "image": "../battle-quality/after/field-320-ready.png",
+        "video": "../battle-quality/after/field-320.webm"
+      },
+      "after": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 185.96226415094338,
+          "bottom": 348.9811320754717,
+          "depth": 50,
+          "partyScale": 0.8123187386554679,
+          "partyGround": 338.9811320754717,
+          "enemyScale": 1.0047414766312939,
+          "enemyX": 277,
+          "enemyGround": 322.7347573023623,
+          "cssScale": 0.828125,
+          "height": 686,
+          "enemyWidth": 177.16,
+          "enemyHeight": 99.91
+        },
+        "image": "after/field-320-ready.png",
+        "video": "after/field-320.webm"
+      },
+      "linearScaleGain": 0.21552277100705597,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "sameCompositionAtStandardSize": null
+    },
+    {
+      "case": "FIELD",
+      "width": 390,
+      "height": 844,
+      "before": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 167.25773195876286,
+          "bottom": 523.5463917525773,
+          "depth": 64,
+          "partyScale": 0.88,
+          "partyGround": 449.3189278350515,
+          "enemyScale": 1.0047414766312939,
+          "enemyX": 277,
+          "enemyGround": 431.7189278350515,
+          "cssScale": 1.0104166666666667,
+          "height": 835,
+          "enemyWidth": 177.16,
+          "enemyHeight": 99.91
+        },
+        "image": "../battle-quality/after/field-390-ready.png",
+        "video": "../battle-quality/after/field-390.webm"
+      },
+      "after": {
+        "composition": {
+          "version": "battle-composition-2",
+          "top": 167.25773195876286,
+          "bottom": 523.5463917525773,
+          "depth": 64,
+          "partyScale": 0.88,
+          "partyGround": 449.3189278350515,
+          "enemyScale": 1.0047414766312939,
+          "enemyX": 277,
+          "enemyGround": 431.7189278350515,
+          "cssScale": 1.0104166666666667,
+          "height": 835,
+          "enemyWidth": 177.16,
+          "enemyHeight": 99.91
+        },
+        "image": "after/field-390-ready.png",
+        "video": "after/field-390.webm"
+      },
+      "linearScaleGain": 0.0,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "sameCompositionAtStandardSize": true
+    }
+  ],
+  "implementation": "cce4629",
+  "baseline": "c276160",
+  "validation": {
+    "relatedTestsPassed": 15,
+    "battleCases": 10,
+    "skillAndReviewFieldTests": 2,
+    "existingRegressionTests": 3,
+    "uiBuildPassed": true
+  }
+}
