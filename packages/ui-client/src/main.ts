@@ -130,7 +130,7 @@ function actorDoll(a: GameSave['inventory']['player']) {
 }
 function battleArtwork(g:GameRuntime):BattleArtContext {
  const c=g.combat!,actors=Object.fromEntries(c.party.map(a=>[a.id,actorArtwork(a,g)])),player=actors[c.party.find(a=>a.role==='PLAYER')!.id];
- return{seed:g.save.profile.masterSeed,floor:g.floor,ruleset:c.skillRulesetVersion,actors,enemySvg:c.mirrorMode?Art.paperDollSvg(c.enemy.weaponType,g.save.inventory.playerEquippedWeapon.floor,'ENEMY',c.enemy.authority?.subEquipment??'EMPTY',player.subFloor,player.identity):Art.enemy(c.enemy.definition,g.save.profile.masterSeed)};
+ return{seed:g.save.profile.masterSeed,floor:g.floor,environmentSite:{floor:g.floor,spotId:g.save.run.activeSpotId,names:{floor:g.floor,theme:g.ecosystem.context.theme,spots:g.ecosystem.context.spots}},ruleset:c.skillRulesetVersion,actors,enemySvg:c.mirrorMode?Art.paperDollSvg(c.enemy.weaponType,g.save.inventory.playerEquippedWeapon.floor,'ENEMY',c.enemy.authority?.subEquipment??'EMPTY',player.subFloor,player.identity):Art.enemy(c.enemy.definition,g.save.profile.masterSeed)};
 }
 function hero(label: string, type: Parameters<typeof Art.paperDoll>[0] = 'SWORD_1H') {
   const save=game?.save??draft,w=save?.inventory.playerEquippedWeapon,sub=save?.inventory.playerOffHand;

@@ -8,7 +8,7 @@ import {BossBattleScene,groupBossEvents} from './BossBattleScene.js';
 import {loadCombatMaterials} from './CombatMaterials.js';
 import {battleStage} from './BattleStage.js';
 import {drawBattleShadow} from './BattleGrounding.js';
-import {CardinalBattleEnvironment,type BattleEnvironmentRecipe} from '@necromance/cardinal-engine';
+import {CardinalBattleEnvironment,type BattleEnvironmentRecipe,type SpotType,type BattleEnvironmentNames} from '@necromance/cardinal-engine';
 import {battleComposition,composedPartyPosition,type BattleComposition} from './BattleComposition.js';
 import {CardinalCharacterPresentation,CardinalEnemyPresentation,CardinalBossPresentation,CardinalEnemyCastPresentation,BOSS_ASSETS,isBossAsset,isEnemyPartAsset,type CharacterPresentationRecipe,type EnemyPresentationRecipe} from '@necromance/cardinal-engine';
 import type {BattleViewState,BattleVisualEvent,BattleVisualBatch} from '@necromance/core-runtime';
@@ -16,7 +16,7 @@ import {battleActorAsset,battleEnemyAsset,battleVisualPolicy} from './BattleVisu
 import {rasterizePaperDoll} from './ProceduralWeaponAndPaperDollRenderer.js';
 import type {VisualIdentity,VisualEquipment} from '@necromance/cardinal-engine';
 
-export interface BattleArtContext {seed:number;floor:number;ruleset:string;enemySvg:string;actors:Record<string,{floor:number;sub:VisualEquipment;subFloor:number;identity:VisualIdentity}>}
+export interface BattleArtContext {seed:number;floor:number;environmentSite?:{floor:number;spotId:SpotType;names?:BattleEnvironmentNames};ruleset:string;enemySvg:string;actors:Record<string,{floor:number;sub:VisualEquipment;subFloor:number;identity:VisualIdentity}>}
 type Material=Awaited<ReturnType<typeof loadCombatMaterials>>;
 async function svgImage(svg:string){const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})),image=new Image();try{image.src=url;await image.decode();const canvas=new OffscreenCanvas(240,320);canvas.getContext('2d')!.drawImage(image,0,0,240,320);return canvas;}finally{URL.revokeObjectURL(url);}}
 function rgba(pixels:Uint8ClampedArray,width:number,height:number){const canvas=new OffscreenCanvas(width,height);canvas.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(pixels),width,height),0,0);return canvas;}
@@ -35,7 +35,7 @@ export class LiveBattleScene {
  public constructor(){try{const saved=localStorage.getItem(storageKey);if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&['NORMAL','FAST','SKIP'].includes(saved??''))this.speed=saved as typeof this.speed;}catch{}document.addEventListener('visibilitychange',()=>{if(document.hidden)this.skip();});window.addEventListener('pagehide',()=>this.skip());}
  public clear(){this.skip();if(this.idleRaf!==undefined)cancelAnimationFrame(this.idleRaf);this.idleRaf=undefined;this.idleTime=0;this.observer?.disconnect();this.observer=undefined;this.labels.clear();this.backdrop=undefined;this.environment=undefined;this.backdropProjection=undefined;this.token++;this.host=undefined;this.canvas=undefined;this.source=undefined;this.actors.clear();this.hits.clear();this.enemy=undefined;this.enemyPixel=false;this.enemyRecipe=undefined;this.boss=undefined;this.casts=undefined;}
  public mount(host:HTMLElement|undefined,state:BattleViewState|undefined,art?:BattleArtContext){
-  this.clear();if(!host||!state||!art)return;this.host=host;this.source=structuredClone(state);this.art=art;this.environment=CardinalBattleEnvironment.recipe({seed:art.seed,floor:art.floor});host.dataset.environment=JSON.stringify(this.environment);const token=this.token;
+  this.clear();if(!host||!state||!art)return;this.host=host;this.source=structuredClone(state);this.art=art;this.environment=CardinalBattleEnvironment.forFloor({seed:art.seed,...(art.environmentSite??{floor:art.floor})});host.dataset.environment=JSON.stringify(this.environment);const token=this.token;
   const canvas=document.createElement('canvas');canvas.width=384;canvas.height=760;canvas.className='live-battle-canvas';canvas.setAttribute('role','img');canvas.setAttribute('aria-label','四人の隊列と敵の戦闘フィールド');host.prepend(canvas);this.canvas=canvas;
   host.closest('.battle-screen')?.querySelectorAll<HTMLElement>('.battle-party:not([data-layout=rail]) [data-battle-actor]').forEach(card=>this.labels.set(card.dataset.battleActor!,card));
   const resize=()=>{
