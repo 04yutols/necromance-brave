@@ -8,4 +8,7 @@ body[data-flow-study] #flow-scenario{width:132px;max-width:132px;font-size:10px}
 body[data-flow-study] #zone-header label{white-space:nowrap;min-width:0}
 body[data-flow-study] #zone-header select{width:100px}
 body[data-flow-study] #flow-scenario{width:120px;max-width:120px}
-body[data-flow-study] .battle-skip{top:auto;bottom:174px;right:13px}
+body[data-flow-study] .battle-skip{top:auto;bottom:126px;right:13px}
+body[data-flow-study] #app-viewport{--battle-dock-height:114px;--battle-dock-bottom:0px}
+body[data-flow-study] .battle-screen>[data-battle-playback]{bottom:125px}
+body[data-flow-study] .battle-screen:has([data-playing="true"])>[data-battle-playback]{visibility:hidden}

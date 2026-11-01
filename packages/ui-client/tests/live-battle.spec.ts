@@ -99,7 +99,7 @@ test('skill details are readable without advancing combat, restore list focus an
  await page.locator('[data-battle-open="skills"]').click();const id='SK_SW1_01',cost=g.combat!.skillCost(p,id);await page.locator(`[data-skill-info="${id}"]`).click();await page.getByRole('button',{name:'一覧に戻る',exact:true}).click();await expect(page.locator(`[data-skill-info="${id}"]`)).toBeFocused();await page.locator(`[data-skill-info="${id}"]`).click();await page.getByRole('button',{name:'このスキルを使う',exact:true}).click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');await expect(page.getByRole('dialog')).toBeHidden();const after=await saved(page);expect(after.run.combatSnapshot.actions).toBe(before.run.combatSnapshot.actions+1);expect(after.run.combatSnapshot.party.find((a:any)=>a.role==='PLAYER').sp).toBe(p.sp-cost);expect(after.run.combatSnapshot.enemy.hp).toBeLessThan(before.run.combatSnapshot.enemy.hp);
 });
 
-test('vertical turn order opens complete names and waits without advancing the battle',async({page})=>{
+test('turn order opens complete names and waits without advancing the battle',async({page})=>{
  const g=fixture();await install(page,g);const before=await saved(page);
  for(const viewport of [{width:390,height:844},{width:320,height:568}]){
   await page.setViewportSize(viewport);await settledViewport(page);const order=page.getByRole('list',{name:'行動順。詳細は行動順ボタンで確認できます'});await expect(order.locator('[aria-current="step"] b')).toHaveText('自分');
