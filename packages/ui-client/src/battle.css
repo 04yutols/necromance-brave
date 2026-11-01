@@ -275,3 +275,16 @@
 #zone-console[data-layout="combat"][data-playback-actor]:not([data-playback-actor="PLAYER"]) .dock-attack[data-committed="true"]:disabled{background:#e1d4b7;color:#202c2c;opacity:.45}
 #zone-console[data-layout="combat"][data-playback-actor]:not([data-playback-actor="PLAYER"]) .dock-reactions [data-committed="true"]:disabled{background:none;border-color:transparent;opacity:.45}
 #zone-console[data-layout="combat"][data-playback-actor]:not([data-playback-actor="PLAYER"]) [data-committed="true"]:disabled :is(strong,.quick-budget,small){color:inherit}
+
+/* Short screens recover stage space from repeated padding, while keeping three skills and 44px controls. */
+@media(max-height:620px){
+ #app-viewport[data-mode="combat"]{--battle-dock-height:160px}
+ #zone-console[data-layout="combat"] .quick-skill{gap:3px}
+ #zone-console[data-layout="combat"] .quick-skill strong{line-height:1.25}
+ #zone-console[data-layout="combat"] .quick-entry[data-state]:not([data-state="ready"]) .quick-budget{font-size:13px}
+ .battle-enemy{top:74px;padding-bottom:3px}
+ .battle-screen:is([data-boss="true"],[data-caster="true"]) .break-vitals{margin-top:1px}
+ .boss-telegraph{margin-top:3px;padding-top:2px;gap:1px}
+ .battle-party,.battle-screen:is([data-boss="true"],[data-caster="true"]) .battle-party,.battle-screen[data-targets="true"] .battle-party{bottom:calc(var(--battle-dock-height) + var(--battle-dock-bottom) + 50px)}
+ .battle-party .progress-track{margin-top:4px}
+}
