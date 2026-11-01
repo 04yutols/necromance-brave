@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-01",
+  "baseline": "ae84792",
+  "scenes": 10,
+  "sizes": [
+    [
+      320,
+      568
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "comparisonImages": 40,
+  "checks": [
+    {
+      "width": 320,
+      "height": 568,
+      "finalSaveEqual": true,
+      "registrationPortraitMatchesTown": true,
+      "allFourCompanionPortraitsMatchTown": true,
+      "collectionAndFieldSavesEqual": true,
+      "weapons": 70,
+      "souls": 80,
+      "longestSoul": "石造迷宮・黒鉄荒野暗殺教団・背教者の魂"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "finalSaveEqual": true,
+      "registrationPortraitMatchesTown": true,
+      "allFourCompanionPortraitsMatchTown": true,
+      "collectionAndFieldSavesEqual": true,
+      "weapons": 70,
+      "souls": 80,
+      "longestSoul": "石造迷宮・黒鉄荒野暗殺教団・背教者の魂"
+    }
+  ],
+  "sealedSaveEqual": true,
+  "onboardingEntropy": "The browser test fixes Uint32 seed allocation at 76544. Production uses native random seed allocation, retained from the registration preview into the actual draft. Neither preview nor returning to name entry writes the game save.",
+  "fixtureScope": "Large collection and downed/SP-zero states use canonical generated equipment/souls and explicit display-test resource states. The sealed encounter starts from an actual generated anti-crystal node; no enemy HP, ATK or damage is overridden.",
+  "remaining": [
+    "Q4 generated combinations and skill-specific asset gaps",
+    "Q5 physical-device and sustained-performance measurements",
+    "Q6 first-floor complete representative playthrough"
+  ],
+  "validation": {
+    "uiBuild": "passed",
+    "uniqueRelatedTestsPassed": 16,
+    "newTests": 5,
+    "existingTests": 11,
+    "existingCases": {
+      "game.spec.ts": 4,
+      "forge.spec.ts": 1,
+      "shop.spec.ts": 1,
+      "soul-lab.spec.ts": 1,
+      "inventory-view.spec.ts": 1,
+      "live-battle.spec.ts": 2,
+      "battle-flow.spec.ts": 1
+    },
+    "execution": "Targeted runs. Initial 13 cases passed; after heading polish, all five new cases and the lab empty/away case passed. After localizing role labels, the real sealed case, four-size battle layout and five real action sequences passed. No core rules, battle numbers or storage format changed.",
+    "layoutAssertion": "The legacy 230px bottom budget was replaced by a >=4px gap from each party card to the actual next-action prompt. Minimum type sizes, horizontal bounds and command text-fit assertions remain."
+  },
+  "implementation": "9590b72"
+}

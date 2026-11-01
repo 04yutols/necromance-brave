@@ -1,0 +1,2933 @@
+{
+  "width": 320,
+  "height": 568,
+  "initialArt": [],
+  "partyArt": [],
+  "townArt": [
+    {
+      "input": {
+        "seed": 765976805,
+        "subjectId": "PLAYER",
+        "itemId": "SHOP_F1_SWORD_1H_COMMON",
+        "floor": 1,
+        "subFloor": 1,
+        "rarity": "COMMON",
+        "actor": "PLAYER",
+        "weapon": "SWORD_1H",
+        "subEquipment": "EMPTY"
+      },
+      "width": 107,
+      "height": 123,
+      "hash": 791316868
+    },
+    {
+      "input": {
+        "seed": 765976805,
+        "subjectId": "DPS",
+        "itemId": "SHOP_F1_RAPIER_COMMON",
+        "floor": 1,
+        "subFloor": 1,
+        "rarity": "COMMON",
+        "actor": "DPS",
+        "weapon": "RAPIER",
+        "subEquipment": "EMPTY"
+      },
+      "width": 105,
+      "height": 123,
+      "hash": 893557166
+    },
+    {
+      "input": {
+        "seed": 765976805,
+        "subjectId": "TANK",
+        "itemId": "SHOP_F1_KATANA_COMMON",
+        "floor": 1,
+        "subFloor": 1,
+        "rarity": "COMMON",
+        "actor": "TANK",
+        "weapon": "KATANA",
+        "subEquipment": "EMPTY"
+      },
+      "width": 114,
+      "height": 117,
+      "hash": 788825407
+    },
+    {
+      "input": {
+        "seed": 765976805,
+        "subjectId": "HEAL",
+        "itemId": "SHOP_F1_DAGGER_COMMON",
+        "floor": 1,
+        "subFloor": 1,
+        "rarity": "COMMON",
+        "actor": "HEAL",
+        "weapon": "DAGGER",
+        "subEquipment": "EMPTY"
+      },
+      "width": 95,
+      "height": 123,
+      "hash": 3985290230
+    }
+  ],
+  "final": {
+    "version": 2,
+    "profile": {
+      "narrative": {
+        "schemaVersion": "1.0.0",
+        "receipts": [
+          "1/3129dd4a1bfa12b232517fd4336cdfac105184e64b4e871b2147974079dbe222/ARRIVAL/"
+        ],
+        "entries": [
+          {
+            "id": "1/3129dd4a1bfa12b232517fd4336cdfac105184e64b4e871b2147974079dbe222/ARRIVAL/",
+            "floor": 1,
+            "kind": "ARRIVAL",
+            "text": "黒鉄の粉が靴音に合わせて舞い、転移門の向こうから酸っぱい霧が流れ込む。 ヴルアスは片手直剣・標準+0を確かめる。カオイン、アディク、Novaもそれぞれの荷を背負い直した。ここが第1層、石造迷宮・黒鉄荒野だ。"
+          }
+        ],
+        "weaponLore": {}
+      },
+      "floorDefinitions": [
+        {
+          "schemaVersion": "1.0.0",
+          "floor": 1,
+          "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+          "authoredSeed": 42,
+          "narrative": {
+            "floor": 1,
+            "anchors": {
+              "ANC_01_ARRIVAL": "黒鉄の粉が靴音に合わせて舞い、転移門の向こうから酸っぱい霧が流れ込む。 {player_name}は{player_weapon}を確かめる。{ally_dps}、{ally_tank}、{ally_heal}もそれぞれの荷を背負い直した。ここが第{floor}層、{tier_theme}だ。",
+              "ANC_02_OUTPOST_CRISIS": "井戸を失った野営地では、斥候たちが最後の水袋を分け合っていた。 {ally_tank}「ここは俺が支える。{player_name}、{sub_dungeon_name}へ進む道を一緒に探そう」",
+              "ANC_03_GIMMICK_SEAL": "膨れた母胎核が裂けると、洞窟を満たした酸の滴が透明に変わった。 {ally_heal}「{gimmick_name}の気配が消えました。準備を整えてから、{boss_name}へ向かいましょう」",
+              "ANC_04_BOSS_ENCOUNTER": "{boss_name}が大扉の奥で待ち受ける。{ally_dps}「予兆は私も見る。大技のあとはスイッチで繋ごう」",
+              "ANC_05_AFTERMATH_LORE": "避難していた採集人が井戸の蓋を開けた。今日から水を運ぶ者にも護衛が付く。 {player_name}は{ally_tank}と拳を合わせ、{ally_dps}の呼吸が戻るのを待った。{ally_heal}も座り込み、次に進む時刻をみんなで決める。"
+            },
+            "bossEncounter": {
+              "sealed": "{gimmick_name}はもう流れ込まない。{boss_name}が失われた力の源へ目を向けた隙に、{player_name}たちは陣形を取る。",
+              "unsealed": "{gimmick_name}が視界を奪う。{ally_tank}「まだ源が動いている。退く判断も任せるが、戦うなら一人で受けるな」",
+              "phase2": "盾が床へ落ちる。王は野太刀を抜き、退路を断つように横へ構えた。 {ally_dps}「来るよ、{player_name}！ 受け流すなら今、繋ぐなら私たちが合わせる！」"
+            },
+            "rumors": [
+              "第{floor}層の街から届いた報告だ。井戸を失った野営地では、斥候たちが最後の水袋を分け合っていた。 {sub_dungeon_name}を調べれば、{gimmick_name}を止める手掛かりがある。",
+              "{tier_low_ore}は普段の探索で集めよう。{tier_high_ore}が必要になったら、中ボスか封印密室を狙うといい。",
+              "{player_weapon_type}を鍛えるのもいいが、{ally_dps_weapon}や{ally_tank_weapon}を使う仲間の判断も聞いてみよう。{unique_weapon}を探すなら、前線の確保と依頼を忘れずに。"
+            ],
+            "gazette": {
+              "headline": "黒鉄新聞 第1層攻略号外：執行者コボルドロード討伐",
+              "body": "避難していた採集人が井戸の蓋を開けた。今日から水を運ぶ者にも護衛が付く。 {player_name}、{ally_dps}、{ally_tank}、{ally_heal}の共同報告として、迷宮の変化と補給路の安全が記録された。"
+            },
+            "monoliths": [
+              "欠けた碑文には、青き天蓋を仰いだ人々の足跡だけが残る。"
+            ],
+            "allyDialogue": {
+              "DPS": "{ally_dps}「{ally_dps_weapon}は自分で仕上げてきた。次の連携も相談しよう」",
+              "TANK": "{ally_tank}「{ally_tank_weapon}の具合はいい。{gimmick_name}を封じる順番を考えよう」",
+              "HEAL": "{ally_heal}「薬は各自で補充しておきました。出発前に一度、全員の顔を見ておきたいです」"
+            }
+          },
+          "definitionId": "3129dd4a1bfa12b232517fd4336cdfac105184e64b4e871b2147974079dbe222"
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "floor": 2,
+          "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+          "authoredSeed": 42,
+          "narrative": {
+            "floor": 2,
+            "anchors": {
+              "ANC_01_ARRIVAL": "赤土の橋に砂が積もり、鉱石を積んだ荷車が石柱の陰に列を作る。 {player_name}は{player_weapon}を確かめる。{ally_dps}、{ally_tank}、{ally_heal}もそれぞれの荷を背負い直した。ここが第{floor}層、{tier_theme}だ。",
+              "ANC_02_OUTPOST_CRISIS": "風穴からの突風で吊橋が切れた。採掘隊は荷を捨てずに救援を待っている。 {ally_tank}「ここは俺が支える。{player_name}、{sub_dungeon_name}へ進む道を一緒に探そう」",
+              "ANC_03_GIMMICK_SEAL": "双頭の翼が止まり、風穴の共鳴が低い呼吸へ変わる。砦の伝令旗が初めて真下へ垂れた。 {ally_heal}「{gimmick_name}の気配が消えました。準備を整えてから、{boss_name}へ向かいましょう」",
+              "ANC_04_BOSS_ENCOUNTER": "{boss_name}が大扉の奥で待ち受ける。{ally_dps}「予兆は私も見る。大技のあとはスイッチで繋ごう」",
+              "ANC_05_AFTERMATH_LORE": "採掘隊は新しい橋の最初の一本を、自分たちの手で架け直した。 {player_name}は{ally_tank}と拳を合わせ、{ally_dps}の呼吸が戻るのを待った。{ally_heal}も座り込み、次に進む時刻をみんなで決める。"
+            },
+            "bossEncounter": {
+              "sealed": "{gimmick_name}はもう流れ込まない。{boss_name}が失われた力の源へ目を向けた隙に、{player_name}たちは陣形を取る。",
+              "unsealed": "{gimmick_name}が視界を奪う。{ally_tank}「まだ源が動いている。退く判断も任せるが、戦うなら一人で受けるな」",
+              "phase2": "二本の鎚が触れ合った瞬間、角の間に雷光が走る。 {ally_dps}「来るよ、{player_name}！ 受け流すなら今、繋ぐなら私たちが合わせる！」"
+            },
+            "rumors": [
+              "第{floor}層の街から届いた報告だ。風穴からの突風で吊橋が切れた。採掘隊は荷を捨てずに救援を待っている。 {sub_dungeon_name}を調べれば、{gimmick_name}を止める手掛かりがある。",
+              "{tier_low_ore}は普段の探索で集めよう。{tier_high_ore}が必要になったら、中ボスか封印密室を狙うといい。",
+              "{player_weapon_type}を鍛えるのもいいが、{ally_dps_weapon}や{ally_tank_weapon}を使う仲間の判断も聞いてみよう。{unique_weapon}を探すなら、前線の確保と依頼を忘れずに。"
+            ],
+            "gazette": {
+              "headline": "黒鉄新聞 第2層攻略号外：アステリオス・ザ・タウロスキング討伐",
+              "body": "採掘隊は新しい橋の最初の一本を、自分たちの手で架け直した。 {player_name}、{ally_dps}、{ally_tank}、{ally_heal}の共同報告として、迷宮の変化と補給路の安全が記録された。"
+            },
+            "monoliths": [
+              "壁画の上端に白い螺旋がある。意味を読める者はまだいない。"
+            ],
+            "allyDialogue": {
+              "DPS": "{ally_dps}「{ally_dps_weapon}は自分で仕上げてきた。次の連携も相談しよう」",
+              "TANK": "{ally_tank}「{ally_tank_weapon}の具合はいい。{gimmick_name}を封じる順番を考えよう」",
+              "HEAL": "{ally_heal}「薬は各自で補充しておきました。出発前に一度、全員の顔を見ておきたいです」"
+            }
+          },
+          "definitionId": "7ff4d55e082fbdd45c185e143f723cf6f2ebb6d1bbf257500cd80adf64191983"
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "floor": 3,
+          "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+          "authoredSeed": 42,
+          "narrative": {
+            "floor": 3,
+            "anchors": {
+              "ANC_01_ARRIVAL": "巨木の空洞に家々が寄り添い、枝の下では胞子を避ける布が干されている。 {player_name}は{player_weapon}を確かめる。{ally_dps}、{ally_tank}、{ally_heal}もそれぞれの荷を背負い直した。ここが第{floor}層、{tier_theme}だ。",
+              "ANC_02_OUTPOST_CRISIS": "柵の外で見張り役が指を動かせずにいた。根の奥から来る胞子が交代を止めている。 {ally_tank}「ここは俺が支える。{player_name}、{sub_dungeon_name}へ進む道を一緒に探そう」",
+              "ANC_03_GIMMICK_SEAL": "絡み合った根の祭壇が崩れ、夜光菌の光が風に沿って一筋に流れ始めた。 {ally_heal}「{gimmick_name}の気配が消えました。準備を整えてから、{boss_name}へ向かいましょう」",
+              "ANC_04_BOSS_ENCOUNTER": "{boss_name}が大扉の奥で待ち受ける。{ally_dps}「予兆は私も見る。大技のあとはスイッチで繋ごう」",
+              "ANC_05_AFTERMATH_LORE": "見張り役が自分の手で柵の門を開けた。仲間たちは交代の鐘を打ち直す。 {player_name}は{ally_tank}と拳を合わせ、{ally_dps}の呼吸が戻るのを待った。{ally_heal}も座り込み、次に進む時刻をみんなで決める。"
+            },
+            "bossEncounter": {
+              "sealed": "{gimmick_name}はもう流れ込まない。{boss_name}が失われた力の源へ目を向けた隙に、{player_name}たちは陣形を取る。",
+              "unsealed": "{gimmick_name}が視界を奪う。{ally_tank}「まだ源が動いている。退く判断も任せるが、戦うなら一人で受けるな」",
+              "phase2": "女皇は背の卵嚢を破り、無数の細い脚で迷宮の壁へ広がる。 {ally_dps}「来るよ、{player_name}！ 受け流すなら今、繋ぐなら私たちが合わせる！」"
+            },
+            "rumors": [
+              "第{floor}層の街から届いた報告だ。柵の外で見張り役が指を動かせずにいた。根の奥から来る胞子が交代を止めている。 {sub_dungeon_name}を調べれば、{gimmick_name}を止める手掛かりがある。",
+              "{tier_low_ore}は普段の探索で集めよう。{tier_high_ore}が必要になったら、中ボスか封印密室を狙うといい。",
+              "{player_weapon_type}を鍛えるのもいいが、{ally_dps_weapon}や{ally_tank_weapon}を使う仲間の判断も聞いてみよう。{unique_weapon}を探すなら、前線の確保と依頼を忘れずに。"
+            ],
+            "gazette": {
+              "headline": "黒鉄新聞 第3層攻略号外：腐海の女皇・ネルガル・アラクネ討伐",
+              "body": "見張り役が自分の手で柵の門を開けた。仲間たちは交代の鐘を打ち直す。 {player_name}、{ally_dps}、{ally_tank}、{ally_heal}の共同報告として、迷宮の変化と補給路の安全が記録された。"
+            },
+            "monoliths": [
+              "古木の内側には、空を知らぬ子らに青を教えたという刻文があった。"
+            ],
+            "allyDialogue": {
+              "DPS": "{ally_dps}「{ally_dps_weapon}は自分で仕上げてきた。次の連携も相談しよう」",
+              "TANK": "{ally_tank}「{ally_tank_weapon}の具合はいい。{gimmick_name}を封じる順番を考えよう」",
+              "HEAL": "{ally_heal}「薬は各自で補充しておきました。出発前に一度、全員の顔を見ておきたいです」"
+            }
+          },
+          "definitionId": "12335d707d5e1f93fab6bf038b2dbee6bc98f648b8333867103b5e516a578fdf"
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "floor": 4,
+          "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+          "authoredSeed": 42,
+          "narrative": {
+            "floor": 4,
+            "anchors": {
+              "ANC_01_ARRIVAL": "溶鉱炉の赤い光が水路に揺れ、金床の音が遠い崩落の音に混じる。 {player_name}は{player_weapon}を確かめる。{ally_dps}、{ally_tank}、{ally_heal}もそれぞれの荷を背負い直した。ここが第{floor}層、{tier_theme}だ。",
+              "ANC_02_OUTPOST_CRISIS": "冷却水を失った前線では、鍛冶師たちが火傷した手で防壁を支えている。 {ally_tank}「ここは俺が支える。{player_name}、{sub_dungeon_name}へ進む道を一緒に探そう」",
+              "ANC_03_GIMMICK_SEAL": "弁を回すと地下水が噴き上がり、熱で膨らんだ鉱脈が静かに収縮した。 {ally_heal}「{gimmick_name}の気配が消えました。準備を整えてから、{boss_name}へ向かいましょう」",
+              "ANC_04_BOSS_ENCOUNTER": "{boss_name}が大扉の奥で待ち受ける。{ally_dps}「予兆は私も見る。大技のあとはスイッチで繋ごう」",
+              "ANC_05_AFTERMATH_LORE": "工房は防壁の修理から仕事を再開した。最初の完成品は武器ではなく、水を汲む新しい桶だった。 {player_name}は{ally_tank}と拳を合わせ、{ally_dps}の呼吸が戻るのを待った。{ally_heal}も座り込み、次に進む時刻をみんなで決める。"
+            },
+            "bossEncounter": {
+              "sealed": "{gimmick_name}はもう流れ込まない。{boss_name}が失われた力の源へ目を向けた隙に、{player_name}たちは陣形を取る。",
+              "unsealed": "{gimmick_name}が視界を奪う。{ally_tank}「まだ源が動いている。退く判断も任せるが、戦うなら一人で受けるな」",
+              "phase2": "巨兵の炉心が開き、両腕の鉄が一つの灼熱の刃へ溶け合う。 {ally_dps}「来るよ、{player_name}！ 受け流すなら今、繋ぐなら私たちが合わせる！」"
+            },
+            "rumors": [
+              "第{floor}層の街から届いた報告だ。冷却水を失った前線では、鍛冶師たちが火傷した手で防壁を支えている。 {sub_dungeon_name}を調べれば、{gimmick_name}を止める手掛かりがある。",
+              "{tier_low_ore}は普段の探索で集めよう。{tier_high_ore}が必要になったら、中ボスか封印密室を狙うといい。",
+              "{player_weapon_type}を鍛えるのもいいが、{ally_dps_weapon}や{ally_tank_weapon}を使う仲間の判断も聞いてみよう。{unique_weapon}を探すなら、前線の確保と依頼を忘れずに。"
+            ],
+            "gazette": {
+              "headline": "黒鉄新聞 第4層攻略号外：断頭処刑機・マグナ・ゴーレム討伐",
+              "body": "工房は防壁の修理から仕事を再開した。最初の完成品は武器ではなく、水を汲む新しい桶だった。 {player_name}、{ally_dps}、{ally_tank}、{ally_heal}の共同報告として、迷宮の変化と補給路の安全が記録された。"
+            },
+            "monoliths": [
+              "冷えた炉壁の銘に、地の底から光を支えた工人の誓いが刻まれている。"
+            ],
+            "allyDialogue": {
+              "DPS": "{ally_dps}「{ally_dps_weapon}は自分で仕上げてきた。次の連携も相談しよう」",
+              "TANK": "{ally_tank}「{ally_tank_weapon}の具合はいい。{gimmick_name}を封じる順番を考えよう」",
+              "HEAL": "{ally_heal}「薬は各自で補充しておきました。出発前に一度、全員の顔を見ておきたいです」"
+            }
+          },
+          "definitionId": "1385f96308c587e99c6acbfa472c4de344ccb4a07ed61dba96633cb575ab1837"
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "floor": 5,
+          "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+          "authoredSeed": 42,
+          "narrative": {
+            "floor": 5,
+            "anchors": {
+              "ANC_01_ARRIVAL": "氷の窓を透かして、街の灯が幾重にも白くにじむ。市場では湯気だけが人の集まりを示していた。 {player_name}は{player_weapon}を確かめる。{ally_dps}、{ally_tank}、{ally_heal}もそれぞれの荷を背負い直した。ここが第{floor}層、{tier_theme}だ。",
+              "ANC_02_OUTPOST_CRISIS": "凍った薪では火が育たず、野営地の薬瓶にも細い亀裂が走り始めた。 {ally_tank}「ここは俺が支える。{player_name}、{sub_dungeon_name}へ進む道を一緒に探そう」",
+              "ANC_03_GIMMICK_SEAL": "祭壇の火が氷壁を内側から溶かし、迷宮の奥で続いていた風音が途切れた。 {ally_heal}「{gimmick_name}の気配が消えました。準備を整えてから、{boss_name}へ向かいましょう」",
+              "ANC_04_BOSS_ENCOUNTER": "{boss_name}が大扉の奥で待ち受ける。{ally_dps}「予兆は私も見る。大技のあとはスイッチで繋ごう」",
+              "ANC_05_AFTERMATH_LORE": "帰った斥候が凍りついていた薬を湯へ浸す。誰も急がせず、その手が震えなくなるまで待った。 {player_name}は{ally_tank}と拳を合わせ、{ally_dps}の呼吸が戻るのを待った。{ally_heal}も座り込み、次に進む時刻をみんなで決める。"
+            },
+            "bossEncounter": {
+              "sealed": "{gimmick_name}はもう流れ込まない。{boss_name}が失われた力の源へ目を向けた隙に、{player_name}たちは陣形を取る。",
+              "unsealed": "{gimmick_name}が視界を奪う。{ally_tank}「まだ源が動いている。退く判断も任せるが、戦うなら一人で受けるな」",
+              "phase2": "白い外套が裂け、霜をまとった刃が床一面に影を伸ばす。 {ally_dps}「来るよ、{player_name}！ 受け流すなら今、繋ぐなら私たちが合わせる！」"
+            },
+            "rumors": [
+              "第{floor}層の街から届いた報告だ。凍った薪では火が育たず、野営地の薬瓶にも細い亀裂が走り始めた。 {sub_dungeon_name}を調べれば、{gimmick_name}を止める手掛かりがある。",
+              "{tier_low_ore}は普段の探索で集めよう。{tier_high_ore}が必要になったら、中ボスか封印密室を狙うといい。",
+              "{player_weapon_type}を鍛えるのもいいが、{ally_dps_weapon}や{ally_tank_weapon}を使う仲間の判断も聞いてみよう。{unique_weapon}を探すなら、前線の確保と依頼を忘れずに。"
+            ],
+            "gazette": {
+              "headline": "黒鉄新聞 第5層攻略号外：無首の剣聖・デュラハン・ロード討伐",
+              "body": "帰った斥候が凍りついていた薬を湯へ浸す。誰も急がせず、その手が震えなくなるまで待った。 {player_name}、{ally_dps}、{ally_tank}、{ally_heal}の共同報告として、迷宮の変化と補給路の安全が記録された。"
+            },
+            "monoliths": [
+              "霜の下の壁画に、雲のない青い広がりを指さす人影がある。"
+            ],
+            "allyDialogue": {
+              "DPS": "{ally_dps}「{ally_dps_weapon}は自分で仕上げてきた。次の連携も相談しよう」",
+              "TANK": "{ally_tank}「{ally_tank_weapon}の具合はいい。{gimmick_name}を封じる順番を考えよう」",
+              "HEAL": "{ally_heal}「薬は各自で補充しておきました。出発前に一度、全員の顔を見ておきたいです」"
+            }
+          },
+          "definitionId": "5f12fd4b98bdac31cb0d52072a4459dca547fd7ee37a8857c848c0517390ba8b"
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "floor": 6,
+          "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+          "authoredSeed": 42,
+          "narrative": {
+            "floor": 6,
+            "anchors": {
+              "ANC_01_ARRIVAL": "石橋の先に青い放電が走り、街の屋根から垂らされた鎖が乾いた音を立てる。 {player_name}は{player_weapon}を確かめる。{ally_dps}、{ally_tank}、{ally_heal}もそれぞれの荷を背負い直した。ここが第{floor}層、{tier_theme}だ。",
+              "ANC_02_OUTPOST_CRISIS": "避雷塔が沈黙してから、伝令は橋を渡れずにいる。薬も包帯も対岸に残った。 {ally_tank}「ここは俺が支える。{player_name}、{sub_dungeon_name}へ進む道を一緒に探そう」",
+              "ANC_03_GIMMICK_SEAL": "絶縁核が定位置へ収まり、空間を切り裂いていた雷が塔の先端へ吸い込まれる。 {ally_heal}「{gimmick_name}の気配が消えました。準備を整えてから、{boss_name}へ向かいましょう」",
+              "ANC_04_BOSS_ENCOUNTER": "{boss_name}が大扉の奥で待ち受ける。{ally_dps}「予兆は私も見る。大技のあとはスイッチで繋ごう」",
+              "ANC_05_AFTERMATH_LORE": "伝令は最初に薬箱を運んだ。橋の両端で待つ者たちが、足音の数を確かめ合う。 {player_name}は{ally_tank}と拳を合わせ、{ally_dps}の呼吸が戻るのを待った。{ally_heal}も座り込み、次に進む時刻をみんなで決める。"
+            },
+            "bossEncounter": {
+              "sealed": "{gimmick_name}はもう流れ込まない。{boss_name}が失われた力の源へ目を向けた隙に、{player_name}たちは陣形を取る。",
+              "unsealed": "{gimmick_name}が視界を奪う。{ally_tank}「まだ源が動いている。退く判断も任せるが、戦うなら一人で受けるな」",
+              "phase2": "石像の輪郭が砕け、鎚の周囲を稲妻の輪が回り始める。 {ally_dps}「来るよ、{player_name}！ 受け流すなら今、繋ぐなら私たちが合わせる！」"
+            },
+            "rumors": [
+              "第{floor}層の街から届いた報告だ。避雷塔が沈黙してから、伝令は橋を渡れずにいる。薬も包帯も対岸に残った。 {sub_dungeon_name}を調べれば、{gimmick_name}を止める手掛かりがある。",
+              "{tier_low_ore}は普段の探索で集めよう。{tier_high_ore}が必要になったら、中ボスか封印密室を狙うといい。",
+              "{player_weapon_type}を鍛えるのもいいが、{ally_dps_weapon}や{ally_tank_weapon}を使う仲間の判断も聞いてみよう。{unique_weapon}を探すなら、前線の確保と依頼を忘れずに。"
+            ],
+            "gazette": {
+              "headline": "黒鉄新聞 第6層攻略号外：双牙の暗殺王・シャドウファング討伐",
+              "body": "伝令は最初に薬箱を運んだ。橋の両端で待つ者たちが、足音の数を確かめ合う。 {player_name}、{ally_dps}、{ally_tank}、{ally_heal}の共同報告として、迷宮の変化と補給路の安全が記録された。"
+            },
+            "monoliths": [
+              "石碑の星図には、地下で観測できないはずの方角が記されている。"
+            ],
+            "allyDialogue": {
+              "DPS": "{ally_dps}「{ally_dps_weapon}は自分で仕上げてきた。次の連携も相談しよう」",
+              "TANK": "{ally_tank}「{ally_tank_weapon}の具合はいい。{gimmick_name}を封じる順番を考えよう」",
+              "HEAL": "{ally_heal}「薬は各自で補充しておきました。出発前に一度、全員の顔を見ておきたいです」"
+            }
+          },
+          "definitionId": "263dadf0682fe11bbae272089f78383a5404c9aff444cff19de1a4c2fbfc2b05"
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "floor": 7,
+          "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+          "authoredSeed": 42,
+          "narrative": {
+            "floor": 7,
+            "anchors": {
+              "ANC_01_ARRIVAL": "港のない街へ、古い船の鐘が届く。塩を含んだ霧の中で、灯台だけが位置を変えない。 {player_name}は{player_weapon}を確かめる。{ally_dps}、{ally_tank}、{ally_heal}もそれぞれの荷を背負い直した。ここが第{floor}層、{tier_theme}だ。",
+              "ANC_02_OUTPOST_CRISIS": "鎮魂の鐘が途絶え、野営地では眠る者の名前を互いに呼び続けていた。 {ally_tank}「ここは俺が支える。{player_name}、{sub_dungeon_name}へ進む道を一緒に探そう」",
+              "ANC_03_GIMMICK_SEAL": "聖堂の鐘を鳴らすと、味方の声を真似ていた囁きが一斉に引いていく。 {ally_heal}「{gimmick_name}の気配が消えました。準備を整えてから、{boss_name}へ向かいましょう」",
+              "ANC_04_BOSS_ENCOUNTER": "{boss_name}が大扉の奥で待ち受ける。{ally_dps}「予兆は私も見る。大技のあとはスイッチで繋ごう」",
+              "ANC_05_AFTERMATH_LORE": "港へ戻った者たちは生存者名簿を読み上げた。一人ずつ返事があり、最後まで誰も席を立たなかった。 {player_name}は{ally_tank}と拳を合わせ、{ally_dps}の呼吸が戻るのを待った。{ally_heal}も座り込み、次に進む時刻をみんなで決める。"
+            },
+            "bossEncounter": {
+              "sealed": "{gimmick_name}はもう流れ込まない。{boss_name}が失われた力の源へ目を向けた隙に、{player_name}たちは陣形を取る。",
+              "unsealed": "{gimmick_name}が視界を奪う。{ally_tank}「まだ源が動いている。退く判断も任せるが、戦うなら一人で受けるな」",
+              "phase2": "守護者は錆びた鎖を引きちぎり、亡霊の帆を背に広げた。 {ally_dps}「来るよ、{player_name}！ 受け流すなら今、繋ぐなら私たちが合わせる！」"
+            },
+            "rumors": [
+              "第{floor}層の街から届いた報告だ。鎮魂の鐘が途絶え、野営地では眠る者の名前を互いに呼び続けていた。 {sub_dungeon_name}を調べれば、{gimmick_name}を止める手掛かりがある。",
+              "{tier_low_ore}は普段の探索で集めよう。{tier_high_ore}が必要になったら、中ボスか封印密室を狙うといい。",
+              "{player_weapon_type}を鍛えるのもいいが、{ally_dps_weapon}や{ally_tank_weapon}を使う仲間の判断も聞いてみよう。{unique_weapon}を探すなら、前線の確保と依頼を忘れずに。"
+            ],
+            "gazette": {
+              "headline": "黒鉄新聞 第7層攻略号外：熔鉄の巨神・ヴルカン・タイタン討伐",
+              "body": "港へ戻った者たちは生存者名簿を読み上げた。一人ずつ返事があり、最後まで誰も席を立たなかった。 {player_name}、{ally_dps}、{ally_tank}、{ally_heal}の共同報告として、迷宮の変化と補給路の安全が記録された。"
+            },
+            "monoliths": [
+              "船底から見つかった銘板には、空を渡る船の設計番号が打たれていた。"
+            ],
+            "allyDialogue": {
+              "DPS": "{ally_dps}「{ally_dps_weapon}は自分で仕上げてきた。次の連携も相談しよう」",
+              "TANK": "{ally_tank}「{ally_tank_weapon}の具合はいい。{gimmick_name}を封じる順番を考えよう」",
+              "HEAL": "{ally_heal}「薬は各自で補充しておきました。出発前に一度、全員の顔を見ておきたいです」"
+            }
+          },
+          "definitionId": "5120883a520cf9f6fd9f18a0c7237de00a912f3133095555ab7f3e495251d1d8"
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "floor": 8,
+          "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+          "authoredSeed": 42,
+          "narrative": {
+            "floor": 8,
+            "anchors": {
+              "ANC_01_ARRIVAL": "磨かれた結晶壁に、四人の姿が何十人もの隊列のように映る。 {player_name}は{player_weapon}を確かめる。{ally_dps}、{ally_tank}、{ally_heal}もそれぞれの荷を背負い直した。ここが第{floor}層、{tier_theme}だ。",
+              "ANC_02_OUTPOST_CRISIS": "前線の合図が鏡面に反射し、別の通路へ届いていた。斥候たちは互いを見失いかけている。 {ally_tank}「ここは俺が支える。{player_name}、{sub_dungeon_name}へ進む道を一緒に探そう」",
+              "ANC_03_GIMMICK_SEAL": "鏡面核の最後の一片が砕け、反射していた矢印が一つの方向へ揃った。 {ally_heal}「{gimmick_name}の気配が消えました。準備を整えてから、{boss_name}へ向かいましょう」",
+              "ANC_04_BOSS_ENCOUNTER": "{boss_name}が大扉の奥で待ち受ける。{ally_dps}「予兆は私も見る。大技のあとはスイッチで繋ごう」",
+              "ANC_05_AFTERMATH_LORE": "調査隊は鏡を覆う布を外した。今度は帰路を誤らせる壁ではなく、灯を遠くへ届ける道具として使う。 {player_name}は{ally_tank}と拳を合わせ、{ally_dps}の呼吸が戻るのを待った。{ally_heal}も座り込み、次に進む時刻をみんなで決める。"
+            },
+            "bossEncounter": {
+              "sealed": "{gimmick_name}はもう流れ込まない。{boss_name}が失われた力の源へ目を向けた隙に、{player_name}たちは陣形を取る。",
+              "unsealed": "{gimmick_name}が視界を奪う。{ally_tank}「まだ源が動いている。退く判断も任せるが、戦うなら一人で受けるな」",
+              "phase2": "守護者の輪郭が多面体へほどけ、それぞれの面で異なる武器が閃く。 {ally_dps}「来るよ、{player_name}！ 受け流すなら今、繋ぐなら私たちが合わせる！」"
+            },
+            "rumors": [
+              "第{floor}層の街から届いた報告だ。前線の合図が鏡面に反射し、別の通路へ届いていた。斥候たちは互いを見失いかけている。 {sub_dungeon_name}を調べれば、{gimmick_name}を止める手掛かりがある。",
+              "{tier_low_ore}は普段の探索で集めよう。{tier_high_ore}が必要になったら、中ボスか封印密室を狙うといい。",
+              "{player_weapon_type}を鍛えるのもいいが、{ally_dps_weapon}や{ally_tank_weapon}を使う仲間の判断も聞いてみよう。{unique_weapon}を探すなら、前線の確保と依頼を忘れずに。"
+            ],
+            "gazette": {
+              "headline": "黒鉄新聞 第8層攻略号外：血鐘の審問官・ヴァルラヴン討伐",
+              "body": "調査隊は鏡を覆う布を外した。今度は帰路を誤らせる壁ではなく、灯を遠くへ届ける道具として使う。 {player_name}、{ally_dps}、{ally_tank}、{ally_heal}の共同報告として、迷宮の変化と補給路の安全が記録された。"
+            },
+            "monoliths": [
+              "結晶の断面に、雲を貫く白い螺旋を思わせる傷が一本残る。"
+            ],
+            "allyDialogue": {
+              "DPS": "{ally_dps}「{ally_dps_weapon}は自分で仕上げてきた。次の連携も相談しよう」",
+              "TANK": "{ally_tank}「{ally_tank_weapon}の具合はいい。{gimmick_name}を封じる順番を考えよう」",
+              "HEAL": "{ally_heal}「薬は各自で補充しておきました。出発前に一度、全員の顔を見ておきたいです」"
+            }
+          },
+          "definitionId": "3bfa06b92ede54f4782d0dbbacfe05cc0a4197cf20172596f3af1ef8c750ac8f"
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "floor": 9,
+          "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+          "authoredSeed": 42,
+          "narrative": {
+            "floor": 9,
+            "anchors": {
+              "ANC_01_ARRIVAL": "街を巡る水が上へ流れ、広場の石粉が空中で輪を描いている。 {player_name}は{player_weapon}を確かめる。{ally_dps}、{ally_tank}、{ally_heal}もそれぞれの荷を背負い直した。ここが第{floor}層、{tier_theme}だ。",
+              "ANC_02_OUTPOST_CRISIS": "浮いた足場が戻らず、野営地の担架は崖の途中で立ち往生していた。 {ally_tank}「ここは俺が支える。{player_name}、{sub_dungeon_name}へ進む道を一緒に探そう」",
+              "ANC_03_GIMMICK_SEAL": "重力核が停止すると、宙の石粉が静かに降りた。担架を支える綱にも重さが戻る。 {ally_heal}「{gimmick_name}の気配が消えました。準備を整えてから、{boss_name}へ向かいましょう」",
+              "ANC_04_BOSS_ENCOUNTER": "{boss_name}が大扉の奥で待ち受ける。{ally_dps}「予兆は私も見る。大技のあとはスイッチで繋ごう」",
+              "ANC_05_AFTERMATH_LORE": "運び終えた担架の横で、仲間たちは久しぶりに両足を地面へ預ける。 {player_name}は{ally_tank}と拳を合わせ、{ally_dps}の呼吸が戻るのを待った。{ally_heal}も座り込み、次に進む時刻をみんなで決める。"
+            },
+            "bossEncounter": {
+              "sealed": "{gimmick_name}はもう流れ込まない。{boss_name}が失われた力の源へ目を向けた隙に、{player_name}たちは陣形を取る。",
+              "unsealed": "{gimmick_name}が視界を奪う。{ally_tank}「まだ源が動いている。退く判断も任せるが、戦うなら一人で受けるな」",
+              "phase2": "守護者は足場を蹴り、落下する瓦礫を刃の軌道へ引き寄せた。 {ally_dps}「来るよ、{player_name}！ 受け流すなら今、繋ぐなら私たちが合わせる！」"
+            },
+            "rumors": [
+              "第{floor}層の街から届いた報告だ。浮いた足場が戻らず、野営地の担架は崖の途中で立ち往生していた。 {sub_dungeon_name}を調べれば、{gimmick_name}を止める手掛かりがある。",
+              "{tier_low_ore}は普段の探索で集めよう。{tier_high_ore}が必要になったら、中ボスか封印密室を狙うといい。",
+              "{player_weapon_type}を鍛えるのもいいが、{ally_dps_weapon}や{ally_tank_weapon}を使う仲間の判断も聞いてみよう。{unique_weapon}を探すなら、前線の確保と依頼を忘れずに。"
+            ],
+            "gazette": {
+              "headline": "黒鉄新聞 第9層攻略号外：蒼煌の晶竜・アズール・ドレイク討伐",
+              "body": "運び終えた担架の横で、仲間たちは久しぶりに両足を地面へ預ける。 {player_name}、{ally_dps}、{ally_tank}、{ally_heal}の共同報告として、迷宮の変化と補給路の安全が記録された。"
+            },
+            "monoliths": [
+              "浮遊石の裏面には、遠い地表を支える基礎の寸法らしい数字が並んでいた。"
+            ],
+            "allyDialogue": {
+              "DPS": "{ally_dps}「{ally_dps_weapon}は自分で仕上げてきた。次の連携も相談しよう」",
+              "TANK": "{ally_tank}「{ally_tank_weapon}の具合はいい。{gimmick_name}を封じる順番を考えよう」",
+              "HEAL": "{ally_heal}「薬は各自で補充しておきました。出発前に一度、全員の顔を見ておきたいです」"
+            }
+          },
+          "definitionId": "f37fdc17e9aa973de10eec67a7f55b1a975c1e32e0de2f2a15d600f9ffd24869"
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "floor": 10,
+          "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+          "authoredSeed": 42,
+          "narrative": {
+            "floor": 10,
+            "anchors": {
+              "ANC_01_ARRIVAL": "黒鉄宮へ続く街路は無人でも明るい。赤い灯が十重の門を照らし、その先から重い鼓動が響く。 {player_name}は{player_weapon}を確かめる。{ally_dps}、{ally_tank}、{ally_heal}もそれぞれの荷を背負い直した。ここが第{floor}層、{tier_theme}だ。",
+              "ANC_02_OUTPOST_CRISIS": "前線の最後の防壁に亀裂が入った。守備隊は奥の守護石柱を止める道を待っている。 {ally_tank}「ここは俺が支える。{player_name}、{sub_dungeon_name}へ進む道を一緒に探そう」",
+              "ANC_03_GIMMICK_SEAL": "守護石柱が順に沈黙し、宮殿を包んでいた圧力がほどけた。遠い門の軋みが、ここまで届く。 {ally_heal}「{gimmick_name}の気配が消えました。準備を整えてから、{boss_name}へ向かいましょう」",
+              "ANC_04_BOSS_ENCOUNTER": "{boss_name}が大扉の奥で待ち受ける。{ally_dps}「予兆は私も見る。大技のあとはスイッチで繋ごう」",
+              "ANC_05_AFTERMATH_LORE": "十層を結んだ補給路に灯が戻った。誰か一人の勝利ではなく、道を残した全員の仕事として記録が始まる。 {player_name}は{ally_tank}と拳を合わせ、{ally_dps}の呼吸が戻るのを待った。{ally_heal}も座り込み、次に進む時刻をみんなで決める。"
+            },
+            "bossEncounter": {
+              "sealed": "{gimmick_name}はもう流れ込まない。{boss_name}が失われた力の源へ目を向けた隙に、{player_name}たちは陣形を取る。",
+              "unsealed": "{gimmick_name}が視界を奪う。{ally_tank}「まだ源が動いている。退く判断も任せるが、戦うなら一人で受けるな」",
+              "phase2": "玉座が砕け、支配者は折れた王冠を刃に組み込んで立ち上がる。 {ally_dps}「来るよ、{player_name}！ 受け流すなら今、繋ぐなら私たちが合わせる！」"
+            },
+            "rumors": [
+              "第{floor}層の街から届いた報告だ。前線の最後の防壁に亀裂が入った。守備隊は奥の守護石柱を止める道を待っている。 {sub_dungeon_name}を調べれば、{gimmick_name}を止める手掛かりがある。",
+              "{tier_low_ore}は普段の探索で集めよう。{tier_high_ore}が必要になったら、中ボスか封印密室を狙うといい。",
+              "{player_weapon_type}を鍛えるのもいいが、{ally_dps_weapon}や{ally_tank_weapon}を使う仲間の判断も聞いてみよう。{unique_weapon}を探すなら、前線の確保と依頼を忘れずに。"
+            ],
+            "gazette": {
+              "headline": "黒鉄新聞 第10層攻略号外：黒鉄の覇王・グランディウス討伐",
+              "body": "十層を結んだ補給路に灯が戻った。誰か一人の勝利ではなく、道を残した全員の仕事として記録が始まる。 {player_name}、{ally_dps}、{ally_tank}、{ally_heal}の共同報告として、迷宮の変化と補給路の安全が記録された。"
+            },
+            "monoliths": [
+              "玉座の下に残った古い印は、雲を貫く白き塔をただ一つ描いている。"
+            ],
+            "allyDialogue": {
+              "DPS": "{ally_dps}「{ally_dps_weapon}は自分で仕上げてきた。次の連携も相談しよう」",
+              "TANK": "{ally_tank}「{ally_tank_weapon}の具合はいい。{gimmick_name}を封じる順番を考えよう」",
+              "HEAL": "{ally_heal}「薬は各自で補充しておきました。出発前に一度、全員の顔を見ておきたいです」"
+            }
+          },
+          "definitionId": "9b3f24cc8ff6926221b45228dea6d424a13dfd3311c8ae9e8af7b68e1b5a8d59"
+        }
+      ],
+      "campaignRulesetVersion": "1.0.0",
+      "partyQuests": {
+        "version": "1.0.0",
+        "partyId": "P0000",
+        "mode": "STANDARD",
+        "instances": {}
+      },
+      "accountId": 76544,
+      "masterSeed": 765976805,
+      "playerName": "ヴルアス",
+      "playerLevel": 1,
+      "playerBaseStats": {
+        "STR": 8,
+        "VIT": 8,
+        "AGI": 8,
+        "DEX": 8
+      },
+      "unallocatedStatPoints": 0,
+      "highestFloorReached": 1,
+      "currentActiveFloor": 1,
+      "currentTacticsStance": "HATE_DIVERT",
+      "proficiencyMap": {
+        "SWORD_1H": 0,
+        "RAPIER": 0,
+        "AXE_2H": 0,
+        "SCYTHE": 0,
+        "KATANA": 0,
+        "DAGGER": 0,
+        "MACE_2H": 0
+      },
+      "unlockedSkillIds": [],
+      "combatTelemetry": {},
+      "synthesizedTier1Skills": [],
+      "recentTextRingBuffer": []
+    },
+    "inventory": {
+      "playerShieldArsenal": [],
+      "playerIngredients": {
+        "meat": 0,
+        "herb": 0,
+        "rabbit": 0
+      },
+      "recoveryParcels": [],
+      "oreTier": 1,
+      "playerWallet": {
+        "col": 0,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 0,
+        "soulDust": 0
+      },
+      "player": {
+        "id": "PLAYER",
+        "name": "ヴルアス",
+        "role": "PLAYER",
+        "level": 1,
+        "stats": {
+          "STR": 8,
+          "VIT": 8,
+          "AGI": 8,
+          "DEX": 8
+        },
+        "hp": 429,
+        "maxHp": 429,
+        "sp": 100,
+        "maxSp": 100,
+        "atk": 110,
+        "def": 14,
+        "weaponType": "SWORD_1H",
+        "physicalAttr": "SLASH",
+        "element": "NONE",
+        "proficiency": 0,
+        "totalWT": 7.5,
+        "waitCount": 0,
+        "activePostDelay": 0,
+        "hate": 100,
+        "parryRemaining": 0,
+        "provokeRemaining": 0,
+        "guardRemaining": 0,
+        "buffs": [],
+        "ailments": {},
+        "resistance": {},
+        "potions": {
+          "hp": 6,
+          "cleanse": 4
+        },
+        "damageTaken": 0,
+        "experience": 0,
+        "progressionRulesetVersion": "1.0.0",
+        "skillMasteryRulesetVersion": "1.0.0",
+        "skillMastery": {}
+      },
+      "playerEquippedWeapon": {
+        "id": "SHOP_F1_SWORD_1H_COMMON",
+        "name": "片手直剣・標準",
+        "floor": 1,
+        "weaponType": "SWORD_1H",
+        "rarity": "COMMON",
+        "baseAtk": 90,
+        "plusLevel": 0,
+        "maxPlusLevel": 5,
+        "atk": 90,
+        "weightWT": 3,
+        "price": 350,
+        "affixes": [],
+        "sockets": [
+          null
+        ]
+      },
+      "playerWeaponArsenal": [],
+      "playerSoulInventory": [],
+      "allies": [
+        {
+          "actor": {
+            "id": "DPS",
+            "name": "カオイン",
+            "role": "DPS",
+            "level": 1,
+            "stats": {
+              "STR": 8,
+              "VIT": 8,
+              "AGI": 8,
+              "DEX": 8
+            },
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "atk": 102,
+            "def": 14,
+            "weaponType": "RAPIER",
+            "physicalAttr": "PIERCE",
+            "element": "NONE",
+            "proficiency": 0,
+            "totalWT": 4,
+            "waitCount": 0,
+            "activePostDelay": 0,
+            "hate": 30,
+            "parryRemaining": 0,
+            "provokeRemaining": 0,
+            "guardRemaining": 0,
+            "buffs": [],
+            "ailments": {},
+            "resistance": {},
+            "potions": {
+              "hp": 3,
+              "cleanse": 2
+            },
+            "damageTaken": 0,
+            "experience": 0,
+            "progressionRulesetVersion": "1.0.0",
+            "skillMasteryRulesetVersion": "1.0.0",
+            "skillMastery": {}
+          },
+          "equippedWeapon": {
+            "id": "SHOP_F1_RAPIER_COMMON",
+            "name": "細剣・標準",
+            "floor": 1,
+            "weaponType": "RAPIER",
+            "rarity": "COMMON",
+            "baseAtk": 82,
+            "plusLevel": 0,
+            "maxPlusLevel": 5,
+            "atk": 82,
+            "weightWT": 2,
+            "price": 350,
+            "affixes": [],
+            "sockets": [
+              null
+            ]
+          },
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "pendingLoot": [],
+          "souls": [],
+          "actionDigestLog": []
+        },
+        {
+          "actor": {
+            "id": "TANK",
+            "name": "アディク",
+            "role": "TANK",
+            "level": 1,
+            "stats": {
+              "STR": 8,
+              "VIT": 8,
+              "AGI": 8,
+              "DEX": 8
+            },
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "atk": 117,
+            "def": 14,
+            "weaponType": "KATANA",
+            "physicalAttr": "SLASH",
+            "element": "NONE",
+            "proficiency": 0,
+            "totalWT": 11.5,
+            "waitCount": 0,
+            "activePostDelay": 0,
+            "hate": 100,
+            "parryRemaining": 0,
+            "provokeRemaining": 0,
+            "guardRemaining": 0,
+            "buffs": [],
+            "ailments": {},
+            "resistance": {},
+            "potions": {
+              "hp": 4,
+              "cleanse": 2
+            },
+            "damageTaken": 0,
+            "experience": 0,
+            "progressionRulesetVersion": "1.0.0",
+            "skillMasteryRulesetVersion": "1.0.0",
+            "skillMastery": {}
+          },
+          "equippedWeapon": {
+            "id": "SHOP_F1_KATANA_COMMON",
+            "name": "刀・標準",
+            "floor": 1,
+            "weaponType": "KATANA",
+            "rarity": "COMMON",
+            "baseAtk": 97,
+            "plusLevel": 0,
+            "maxPlusLevel": 5,
+            "atk": 97,
+            "weightWT": 3.5,
+            "price": 350,
+            "affixes": [],
+            "sockets": [
+              null
+            ]
+          },
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "pendingLoot": [],
+          "souls": [],
+          "actionDigestLog": []
+        },
+        {
+          "actor": {
+            "id": "HEAL",
+            "name": "Nova",
+            "role": "HEAL",
+            "level": 1,
+            "stats": {
+              "STR": 8,
+              "VIT": 8,
+              "AGI": 8,
+              "DEX": 8
+            },
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "atk": 96,
+            "def": 14,
+            "weaponType": "DAGGER",
+            "physicalAttr": "PIERCE",
+            "element": "NONE",
+            "proficiency": 0,
+            "totalWT": 3.5,
+            "waitCount": 0,
+            "activePostDelay": 0,
+            "hate": 30,
+            "parryRemaining": 0,
+            "provokeRemaining": 0,
+            "guardRemaining": 0,
+            "buffs": [],
+            "ailments": {},
+            "resistance": {},
+            "potions": {
+              "hp": 6,
+              "cleanse": 4
+            },
+            "damageTaken": 0,
+            "experience": 0,
+            "progressionRulesetVersion": "1.0.0",
+            "skillMasteryRulesetVersion": "1.0.0",
+            "skillMastery": {}
+          },
+          "equippedWeapon": {
+            "id": "SHOP_F1_DAGGER_COMMON",
+            "name": "短剣・標準",
+            "floor": 1,
+            "weaponType": "DAGGER",
+            "rarity": "COMMON",
+            "baseAtk": 76,
+            "plusLevel": 0,
+            "maxPlusLevel": 5,
+            "atk": 76,
+            "weightWT": 1.5,
+            "price": 350,
+            "affixes": [],
+            "sockets": [
+              null
+            ]
+          },
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "pendingLoot": [],
+          "souls": [],
+          "actionDigestLog": []
+        }
+      ]
+    },
+    "floors": [
+      {
+        "floorNumber": 1,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 2,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 3,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 4,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 5,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 6,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 7,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 8,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 9,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 10,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 11,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 12,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 13,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 14,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 15,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 16,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 17,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 18,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 19,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 20,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 21,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 22,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 23,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 24,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 25,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 26,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 27,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 28,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 29,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 30,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 31,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 32,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 33,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 34,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 35,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 36,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 37,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 38,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 39,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 40,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 41,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 42,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 43,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 44,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 45,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 46,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 47,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 48,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 49,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 50,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 51,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 52,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 53,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 54,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 55,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 56,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 57,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 58,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 59,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 60,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 61,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 62,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 63,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 64,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 65,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 66,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 67,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 68,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 69,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 70,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 71,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 72,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 73,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 74,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 75,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 76,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 77,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 78,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 79,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 80,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 81,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 82,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 83,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 84,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 85,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 86,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 87,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 88,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 89,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 90,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 91,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 92,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 93,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 94,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 95,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 96,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 97,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 98,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 99,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 100,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      }
+    ],
+    "run": {
+      "activeSpotId": "SPOT_01_TOWN",
+      "currentDepth": 1,
+      "formationSlots": [
+        "PLAYER",
+        "TANK",
+        "DPS",
+        "HEAL"
+      ],
+      "isAntiCrystalLocked": false,
+      "antiCrystalWaves": 0,
+      "unappraisedLoot": [],
+      "collectedOres": {
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 0
+      },
+      "collectedCol": 0,
+      "safeLootCount": 0,
+      "randomState": 2908232568
+    },
+    "journal": [
+      "黒鉄の粉が靴音に合わせて舞い、転移門の向こうから酸っぱい霧が流れ込む。 ヴルアスは片手直剣・標準+0を確かめる。カオイン、アディク、Novaもそれぞれの荷を背負い直した。ここが第1層、石造迷宮・黒鉄荒野だ。"
+    ]
+  }
+}
