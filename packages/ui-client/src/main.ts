@@ -14,6 +14,7 @@ import {partyPreparation,equipmentPreparation,equipmentConsole} from './Preparat
 import {mountPreparationPortraits} from './renderer/PreparationPortrait.js';
 import {uiButton,uiIcon} from './UIPrimitives.js';
 import {BattleQuickSkills} from './BattleQuickSkills.js';
+import {battleCommandFallback} from './BattleCommandFocus.js';
 import {BATTLE_TITLES,LEGACY_SKILLS,skillEffects,skillTarget} from './BattleText.js';
 import {battleScreen,battleDock,battleSkillDetails,battleQuickEditor,battleInspector,type BattleTab} from './BattleScreen.js';
 import {LiveBattleScene,type BattleArtContext} from './renderer/LiveBattleScene.js';
@@ -265,6 +266,7 @@ function render() {
     if(sameScene)for(const id of openInventoryPanels){const panel=document.getElementById(id);if(panel){panel.hidden=false;stage.querySelector(`[data-inventory-toggle="${CSS.escape(id)}"]`)?.setAttribute('aria-expanded','true');}}
     const replacement=focusId?document.getElementById(focusId):focusAction?document.querySelector<HTMLElement>(`[data-action="${CSS.escape(focusAction)}"][data-value="${CSS.escape(focusValue??'')}"]`):null;
     if(sameScene&&replacement&&replacement.getClientRects().length&&!(replacement as HTMLButtonElement).disabled)replacement.focus({preventScroll:true});
+    else if(sameScene&&actionFocus&&stage.dataset.scene==='combat'&&!battleSheetOpen)(battleCommandFallback(document)??stage).focus({preventScroll:true});
     else if(active&&active!==document.body)stage.focus({preventScroll:true});
     stage.scrollTop=sameScene?scroll:0;
     if(sameScene)for(const[id,top]of panelScroll){const panel=document.getElementById(id);if(panel)panel.scrollTop=top;}
