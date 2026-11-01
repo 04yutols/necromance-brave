@@ -269,3 +269,9 @@
 
 #zone-console[data-layout="combat"] .quick-name-line{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #zone-console[data-layout="combat"] .quick-skill .skill-name{display:block;overflow:hidden;flex-shrink:0}
+
+/* The committed choice stays recorded, but yields its emphasis when another actor takes over. */
+#zone-console[data-layout="combat"][data-playback-actor]:not([data-playback-actor="PLAYER"]) .quick-entry[data-committed="true"]{background:#e1e6d507;border-top-color:#9aafa044;color:var(--paper)}
+#zone-console[data-layout="combat"][data-playback-actor]:not([data-playback-actor="PLAYER"]) .dock-attack[data-committed="true"]:disabled{background:#e1d4b7;color:#202c2c;opacity:.45}
+#zone-console[data-layout="combat"][data-playback-actor]:not([data-playback-actor="PLAYER"]) .dock-reactions [data-committed="true"]:disabled{background:none;border-color:transparent;opacity:.45}
+#zone-console[data-layout="combat"][data-playback-actor]:not([data-playback-actor="PLAYER"]) [data-committed="true"]:disabled :is(strong,.quick-budget,small){color:inherit}
