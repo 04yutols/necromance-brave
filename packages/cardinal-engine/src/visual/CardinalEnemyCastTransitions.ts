@@ -10,14 +10,20 @@ const VERSION='enemy-cast-transition-1',POLICY={HOLD:320,CANCEL:520,DEFEAT:640},
 const APEX_POLICY={HOLD:380,CANCEL:640,DEFEAT:760},APEX_DIGEST=sha256(canonicalJson({base:DIGEST,policy:APEX_POLICY,rig:'apex-chest-neck-hand-shoulder-drag-1'})),apex=(kind:EnemyCastKind)=>kind==='BREATH'||kind==='SIGIL';
 export class CardinalEnemyCastTransitions {
  public static supports(r:EnemyCastRecipe){return ['BREATH','SIGIL','WRAITH_RITE','ROOT_BURST','WING_BREATH'].includes(r.kind);}
- public recipe(cast:EnemyCastRecipe,mode:EnemyCastTransitionMode):EnemyCastTransitionRecipe{casts.renderFrame(cast,0);if(!CardinalEnemyCastTransitions.supports(cast)||!['HOLD','CANCEL','DEFEAT','RECOVER'].includes(mode))throw new RangeError('Unsupported cast transition');return{version:VERSION,libraryDigest:apex(cast.kind)?APEX_DIGEST:DIGEST,cast:structuredClone(cast),mode,duration:mode==='RECOVER'?cast.duration-cast.impacts.at(-1)!-120:(apex(cast.kind)?APEX_POLICY:POLICY)[mode]};}
+ public recipe(cast:EnemyCastRecipe,mode:EnemyCastTransitionMode):EnemyCastTransitionRecipe{casts.beat(cast,0);if(!CardinalEnemyCastTransitions.supports(cast)||!['HOLD','CANCEL','DEFEAT','RECOVER'].includes(mode))throw new RangeError('Unsupported cast transition');return{version:VERSION,libraryDigest:apex(cast.kind)?APEX_DIGEST:DIGEST,cast:structuredClone(cast),mode,duration:mode==='RECOVER'?cast.duration-cast.impacts.at(-1)!-120:(apex(cast.kind)?APEX_POLICY:POLICY)[mode]};}
  private validate(r:EnemyCastTransitionRecipe){if(canonicalJson(r)!==canonicalJson(this.recipe(r.cast,r.mode)))throw new Error('Enemy cast transition recipe does not match');}
- public renderFrame(r:EnemyCastTransitionRecipe,time:number,react=true){
+ /** Validated transition state without rasterizing a body that the caller may not use. */
+ public sample(r:EnemyCastTransitionRecipe,time:number,react=true){
   this.validate(r);if(!Number.isSafeInteger(time)||time<0||typeof react!=='boolean')throw new RangeError('Invalid cast transition time');const t=Math.min(time,r.duration),mode=r.mode;
   const load=mode==='HOLD'?1:mode==='RECOVER'?track(t,[[0,1],[r.duration*.72,0],[r.duration,0]]):track(t,[[0,1],[90,.8],[240,.25],[r.duration,0]]),release=mode==='RECOVER'?track(t,[[0,1],[r.duration*.8,0],[r.duration,0]]):0,follow=mode==='RECOVER'?track(t,[[0,1],[r.duration*.23,1],[r.duration,0]]):0,hurt=react&&mode!=='RECOVER'?track(t,[[0,0],[36,1],[96,.65],[190,.18],[r.duration,0]]):0,cancel=mode==='CANCEL'||mode==='DEFEAT'?track(t,[[0,0],[60,.6],[150,1],[310,.4],[r.duration,0]]):0,drag=mode==='RECOVER'?Math.max(0,follow-Math.max(load,release)):0;
   const settle=mode==='HOLD'?0:track(t,[[0,0],[r.duration*.65,0],[r.duration,1]]);
-  const idle=enemies.renderFrame(r.cast.body,'IDLE',0),pose=mode==='HOLD'&&t===0?casts.renderFrame(r.cast,0,true):mode!=='HOLD'&&t>=r.duration?{...idle,emitter:idle.contact}:(apex(r.cast.kind)?renderApexCastTransition:renderExtendedEnemyCast)(r.cast.body.asset,{load,release,follow,hurt,cancel,drag,settle},r.cast.body.tone),opacity=mode==='DEFEAT'?Math.max(0,1-Math.max(0,t-100)/420):1;
-  if(!opacity)pose.pixels.fill(0);return{...pose,opacity,stage:mode==='HOLD'?(t===0||t===r.duration||!react?'CHARGE':'HELD_HURT'):mode==='CANCEL'?(t>=r.duration?'IDLE':'CANCEL'):mode==='DEFEAT'?'DEFEAT':t>=r.duration?'IDLE':'RECOVER',hurt,cancel,drag};
+  const opacity=mode==='DEFEAT'?Math.max(0,1-Math.max(0,t-100)/420):1,stage=mode==='HOLD'?(t===0||t===r.duration||!react?'CHARGE':'HELD_HURT'):mode==='CANCEL'?(t>=r.duration?'IDLE':'CANCEL'):mode==='DEFEAT'?'DEFEAT':t>=r.duration?'IDLE':'RECOVER';
+  return{t,mode,load,release,follow,hurt,cancel,drag,settle,opacity,stage};
+ }
+ public renderFrame(r:EnemyCastTransitionRecipe,time:number,react=true){
+  const {t,mode,load,release,follow,hurt,cancel,drag,settle,opacity,stage}=this.sample(r,time,react);
+  const idle=mode!=='HOLD'&&t>=r.duration?enemies.renderFrame(r.cast.body,'IDLE',0):undefined,pose=mode==='HOLD'&&t===0?casts.renderFrame(r.cast,0,true):idle?{...idle,emitter:idle.contact}:(apex(r.cast.kind)?renderApexCastTransition:renderExtendedEnemyCast)(r.cast.body.asset,{load,release,follow,hurt,cancel,drag,settle},r.cast.body.tone);
+  if(!opacity)pose.pixels.fill(0);return{...pose,opacity,stage,hurt,cancel,drag};
  }
  public renderLinkedFrame(cast:EnemyCastRecipe,time:number,prepared=false){const start=cast.impacts.at(-1)!+120;if(time<start)return casts.renderFrame(cast,time,false,prepared);return this.renderFrame(this.recipe(cast,'RECOVER'),time-start);}
  public contactPoint(r:EnemyCastTransitionRecipe,probe:Point):Point{this.validate(r);if(probe.some(n=>!Number.isFinite(n)))throw new RangeError('Invalid incoming contact');const f=casts.renderFrame(r.cast,0,true),row=Math.round(probe[1]);for(let offset=0;offset<224;offset++)for(const y of offset?[row-offset,row+offset]:[row]){if(y<1||y>207)continue;for(let x=1;x<255;x++)if(f.pixels[(y*256+x)*4+3])return[x,y];}throw new Error('Cast silhouette has no contact');}

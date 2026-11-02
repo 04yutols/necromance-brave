@@ -29,7 +29,7 @@ for (const input of manifest.records) {
   if (manifest.requireMatchedBuilds) {
     assert.equal(data.expectedCommit, manifest.expectedSourceCommit);
     assert.deepEqual(data.sceneCode, data.code);
-    assert.equal(data.config.profile, false);
+    assert.equal(data.config.profile, !!manifest.diagnostic);
   }
   assert.equal(data.config.speed, 'NORMAL');
   assert.equal(data.config.repeat, 1);
@@ -40,7 +40,7 @@ for (const input of manifest.records) {
   assert.equal(trial.outcomeMatches, true);
   assert.equal(trial.cleanup, true);
   if (manifest.requireMatchedBuilds) {
-    assert.equal(trial.renderProfile, null);
+    if (!manifest.diagnostic) assert.equal(trial.renderProfile, null);
     assert(Number.isFinite(trial.samplerMs) && trial.samplerMs >= 0);
   }
   assert(trial.samples.length > 0);
@@ -69,6 +69,25 @@ for (const input of manifest.records) {
     const [index, actorId] = JSON.parse(key), samples = trial.samples.filter(s => s.index === index && s.actorId === actorId);
     return {index, actorId, role: batch.before.party.find(a => a.id === actorId)?.role ?? (batch.before.enemy.id === actorId ? 'ENEMY' : 'UNKNOWN'), ...summarize(samples)};
   });
+  let renderProfile = null;
+  if (manifest.diagnostic) {
+    const p = trial.renderProfile;
+    assert.equal(p.version, 'battle-render-profile-1');assert.equal(p.scope, 'DIAGNOSTIC_CPU');assert.equal(p.truncated, false);assert.equal(p.nestedSpans, true);
+    assert(p.samples.length > 0 && p.samples.length <= 6000);
+    for (const s of p.samples) {
+      assert(Number.isInteger(s.index) && s.index >= 0 && typeof s.actorId === 'string' && s.actorId.length > 0);
+      for (const n of [s.time, s.totalMs, s.bookkeepingMs, ...Object.values(s.work)]) assert(Number.isFinite(n) && n >= 0);
+      for (const n of Object.values(s.calls)) assert(Number.isSafeInteger(n) && n >= 0);
+    }
+    renderProfile = {count: p.samples.length, nestedSpans: true, actions: [...new Set(p.samples.map(s => s.index))].map(index => {
+      const ss = p.samples.filter(s => s.index === index), total = summarize(ss.map((s,n) => ({at:n,interval:s.totalMs})));
+      return {index, actorId: ss[0].actorId, count: ss.length, meanTotalMs: total.meanMs, p95TotalMs: total.p95Ms, maxTotalMs: total.maxMs,
+        work: Object.fromEntries([...new Set(ss.flatMap(s => Object.keys(s.work)))].map(key => {
+          const time = ss.reduce((n,s) => n+(s.work[key]??0),0), calls = ss.reduce((n,s) => n+(s.calls[key]??0),0);
+          return [key, {totalMs:time,calls,meanPerFrameMs:time/ss.length,meanPerCallMs:calls?time/calls:null}];
+        })), bookkeepingMs: ss.reduce((n,s) => n+s.bookkeepingMs,0)};
+    })};
+  }
   const baselineStudies = [];
   for (const file of manifest.baselineStudies ?? []) {
     const baseline = await read(file);
@@ -83,7 +102,7 @@ for (const input of manifest.records) {
     provisionalP95Within33Ms: metrics.p95Ms <= 33,
     reportedOutcomeMatches: trial.outcomeMatches, reportedCleanup: trial.cleanup,
     snapshotHpSpMatches: true, heapBytes: trial.heapBytes, samplerMs: trial.samplerMs ?? null,
-    viewportStart: trial.viewportStart, viewportEnd: trial.viewportEnd, phases: phaseRows, actions, baselineStudies});
+    viewportStart: trial.viewportStart, viewportEnd: trial.viewportEnd, phases: phaseRows, actions, renderProfile, baselineStudies});
 }
 rows.sort((a, b) => a.startedAt.localeCompare(b.startedAt));
 const review = {version: manifest.reviewVersion ?? 'iphone-first-review-1', date: '2026-11-02',
@@ -101,6 +120,7 @@ const review = {version: manifest.reviewVersion ?? 'iphone-first-review-1', date
     ...(rows.some(r => r.code.commit !== (manifest.expectedSourceCommit ?? manifest.sourceCommit)) ? ['Reported build does not match the requested revision. Do not attribute differences to the rendering optimization.'] : []),
     ...(rows.some(r => !r.sceneCode) ? ['No separate child battle build is recorded; matching parent and child revisions cannot be attested.'] : []),
     ...(rows.some(r => r.actions.length) ? ['Action groups use metadata visible when the callback was sampled. They locate observed gaps, not individual CPU costs or definitive causes.'] : []),
+    ...(manifest.diagnostic ? ['Diagnostic timings contain profiler overhead and nested spans. Do not compare their callback gaps as an optimization result against an uninstrumented run.'] : []),
     'Intervals are requestAnimationFrame callback gaps, not presented-frame FPS or touch latency. Histograms alone cannot identify CPU, raster, layout, or collection overhead.',
     'Load-to-ready includes iframe navigation and artwork preparation; network-only and cold/warm loading are not isolated.',
     'Reported outcome and cleanup checks and exported HP/SP consistency pass; this is not an independent audit of full gameplay saves.',

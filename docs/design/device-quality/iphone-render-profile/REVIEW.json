@@ -1,0 +1,314 @@
+{
+  "version": "iphone-render-profile-review-1",
+  "date": "2026-11-02",
+  "expectedSourceCommit": "82e08def119ed9fb39aa80cceaf89cc20d9e960a",
+  "measuredSourceMatchesExpected": true,
+  "source": "USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS",
+  "records": 1,
+  "deviceAsEntered": "iPhone13pro",
+  "successfulTrials": 1,
+  "provisionalP95TargetMs": 33,
+  "targetMet": 0,
+  "performanceAccepted": false,
+  "q5Complete": false,
+  "rows": [
+    {
+      "file": "raw/wyvern-profile-1.json",
+      "sha256": "6c7aaaabeade8d5a33bd92fea1266afc201f16f14d4356887a9e1f4c0cfc3dba",
+      "startedAt": "2026-11-02T11:07:58.877Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "82e08def119ed9fb39aa80cceaf89cc20d9e960a",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "82e08def119ed9fb39aa80cceaf89cc20d9e960a",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "Wi-Fi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-82e08def119e",
+        "viewport": {
+          "width": 366,
+          "height": 693,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 693
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "NORMAL",
+        "repeat": 1,
+        "profile": true,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8007,
+      "requestToFirstSampleMs": 388,
+      "elapsedMs": 3179,
+      "count": 119,
+      "meanMs": 23.369747899159663,
+      "p50Ms": 17,
+      "p95Ms": 61,
+      "maxMs": 147,
+      "over50": 15,
+      "over50Percent": 12.605042016806722,
+      "provisionalP95Within33Ms": false,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 1,
+      "viewportStart": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 69,
+          "meanMs": 20,
+          "p50Ms": 17,
+          "p95Ms": 24,
+          "maxMs": 147,
+          "over50": 2
+        },
+        {
+          "phase": "HIT",
+          "count": 50,
+          "meanMs": 28.02,
+          "p50Ms": 17,
+          "p95Ms": 63,
+          "maxMs": 67,
+          "over50": 13
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 13,
+          "meanMs": 42.30769230769231,
+          "p50Ms": 55,
+          "p95Ms": 65,
+          "maxMs": 65,
+          "over50": 7
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 24,
+          "meanMs": 36.458333333333336,
+          "p50Ms": 19,
+          "p95Ms": 67,
+          "maxMs": 147,
+          "over50": 8
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 82,
+          "meanMs": 16.536585365853657,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 20,
+          "over50": 0
+        }
+      ],
+      "renderProfile": {
+        "count": 121,
+        "nestedSpans": true,
+        "actions": [
+          {
+            "index": 0,
+            "actorId": "PLAYER",
+            "count": 14,
+            "meanTotalMs": 46.714285714285715,
+            "p95TotalMs": 136,
+            "maxTotalMs": 136,
+            "work": {
+              "actorPixels": {
+                "totalMs": 247,
+                "calls": 15,
+                "meanPerFrameMs": 17.642857142857142,
+                "meanPerCallMs": 16.466666666666665
+              },
+              "enemyContact": {
+                "totalMs": 5,
+                "calls": 1,
+                "meanPerFrameMs": 0.35714285714285715,
+                "meanPerCallMs": 5
+              },
+              "layout": {
+                "totalMs": 2,
+                "calls": 14,
+                "meanPerFrameMs": 0.14285714285714285,
+                "meanPerCallMs": 0.14285714285714285
+              },
+              "enemyPixels": {
+                "totalMs": 147,
+                "calls": 8,
+                "meanPerFrameMs": 10.5,
+                "meanPerCallMs": 18.375
+              },
+              "canvasTransfer": {
+                "totalMs": 16,
+                "calls": 80,
+                "meanPerFrameMs": 1.1428571428571428,
+                "meanPerCallMs": 0.2
+              },
+              "enemyEffects": {
+                "totalMs": 142,
+                "calls": 8,
+                "meanPerFrameMs": 10.142857142857142,
+                "meanPerCallMs": 17.75
+              },
+              "hud": {
+                "totalMs": 2,
+                "calls": 15,
+                "meanPerFrameMs": 0.14285714285714285,
+                "meanPerCallMs": 0.13333333333333333
+              }
+            },
+            "bookkeepingMs": 0
+          },
+          {
+            "index": 1,
+            "actorId": "DPS",
+            "count": 24,
+            "meanTotalMs": 34.583333333333336,
+            "p95TotalMs": 65,
+            "maxTotalMs": 145,
+            "work": {
+              "actorPixels": {
+                "totalMs": 379,
+                "calls": 25,
+                "meanPerFrameMs": 15.791666666666666,
+                "meanPerCallMs": 15.16
+              },
+              "enemyContact": {
+                "totalMs": 5,
+                "calls": 1,
+                "meanPerFrameMs": 0.20833333333333334,
+                "meanPerCallMs": 5
+              },
+              "layout": {
+                "totalMs": 1,
+                "calls": 24,
+                "meanPerFrameMs": 0.041666666666666664,
+                "meanPerCallMs": 0.041666666666666664
+              },
+              "enemyPixels": {
+                "totalMs": 157,
+                "calls": 8,
+                "meanPerFrameMs": 6.541666666666667,
+                "meanPerCallMs": 19.625
+              },
+              "canvasTransfer": {
+                "totalMs": 16,
+                "calls": 120,
+                "meanPerFrameMs": 0.6666666666666666,
+                "meanPerCallMs": 0.13333333333333333
+              },
+              "enemyEffects": {
+                "totalMs": 170,
+                "calls": 8,
+                "meanPerFrameMs": 7.083333333333333,
+                "meanPerCallMs": 21.25
+              },
+              "hud": {
+                "totalMs": 3,
+                "calls": 25,
+                "meanPerFrameMs": 0.125,
+                "meanPerCallMs": 0.12
+              }
+            },
+            "bookkeepingMs": 1
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "count": 83,
+            "meanTotalMs": 9.674698795180722,
+            "p95TotalMs": 16,
+            "maxTotalMs": 18,
+            "work": {
+              "hud": {
+                "totalMs": 8,
+                "calls": 168,
+                "meanPerFrameMs": 0.0963855421686747,
+                "meanPerCallMs": 0.047619047619047616
+              },
+              "layout": {
+                "totalMs": 5,
+                "calls": 84,
+                "meanPerFrameMs": 0.060240963855421686,
+                "meanPerCallMs": 0.05952380952380952
+              },
+              "enemyPixels": {
+                "totalMs": 391,
+                "calls": 83,
+                "meanPerFrameMs": 4.710843373493976,
+                "meanPerCallMs": 4.710843373493976
+              },
+              "canvasTransfer": {
+                "totalMs": 46,
+                "calls": 249,
+                "meanPerFrameMs": 0.5542168674698795,
+                "meanPerCallMs": 0.18473895582329317
+              },
+              "enemyEffects": {
+                "totalMs": 282,
+                "calls": 83,
+                "meanPerFrameMs": 3.397590361445783,
+                "meanPerCallMs": 3.397590361445783
+              }
+            },
+            "bookkeepingMs": 0
+          }
+        ]
+      },
+      "baselineStudies": [
+        {
+          "file": "../iphone-render-first/raw/wyvern-normal-1.json",
+          "sameStudy": true
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "One NORMAL replay per enemy; no repeated trials, FAST, SKIP, or sustained real battles.",
+    "Device model and environment are user-entered, not independently attested.",
+    "Entered OS is 27.0.1; UA reports iPhone OS 18_7 and Safari Version/27.0.1. Retain both; actual OS remains unconfirmed.",
+    "Viewport conditions differ between runs; 0 runs change viewport during playback. Do not treat these as controlled enemy performance comparisons.",
+    "Action groups use metadata visible when the callback was sampled. They locate observed gaps, not individual CPU costs or definitive causes.",
+    "Diagnostic timings contain profiler overhead and nested spans. Do not compare their callback gaps as an optimization result against an uninstrumented run.",
+    "Intervals are requestAnimationFrame callback gaps, not presented-frame FPS or touch latency. Histograms alone cannot identify CPU, raster, layout, or collection overhead.",
+    "Load-to-ready includes iframe navigation and artwork preparation; network-only and cold/warm loading are not isolated.",
+    "Reported outcome and cleanup checks and exported HP/SP consistency pass; this is not an independent audit of full gameplay saves.",
+    "Safari heap readings are unavailable (null). No memory stability or heat conclusion is supported."
+  ]
+}

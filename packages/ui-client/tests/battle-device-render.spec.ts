@@ -4,7 +4,8 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const stage=process.env.RENDER_STAGE??'after';
 if(!['before','after'].includes(stage))throw new Error('Invalid RENDER_STAGE');
-const root=fileURLToPath(new URL('../../../docs/design/device-quality/render-cost/',import.meta.url));
+const root=process.env.RENDER_EVIDENCE_DIR??fileURLToPath(new URL('../../../docs/design/device-quality/render-cost/',import.meta.url));
+const baselineRoot=process.env.RENDER_BASELINE_DIR??root+'before/';
 const enemies=['SKEL_WRAITH','SKEL_PLANT','SKEL_WYVERN','SKEL_DRAKE','SKEL_DEMON'];
 
 for(const enemy of ['SKEL_WRAITH','SKEL_WYVERN','SKEL_DEMON'])test(`render CPU diagnostic ${enemy}`,async({page,browserName})=>{
@@ -25,7 +26,7 @@ for(const [width,height] of [[390,844],[320,568]])for(const enemy of enemies)tes
  await page.clock.install({time:new Date('2026-11-02T00:00:00Z')});await page.clock.pauseAt(new Date('2026-11-02T00:00:01Z'));
  await page.setViewportSize({width,height});await page.goto(`/battle-flow-lab.html?probe=1&enemy=${enemy}`);
  const host=page.locator('[data-battle-scene]');await expect(host).toHaveAttribute('data-ready','true');await page.locator('#flow-play').evaluate(el=>(el as HTMLButtonElement).click());await expect(host).toHaveAttribute('data-playing','true');
- const baseline=stage==='after'&&browserName==='chromium'?JSON.parse(await readFile(`${root}before/${browserName}-${enemy}-${width}-fixed.json`,'utf8')):undefined;
+ const baseline=stage==='after'&&browserName==='chromium'?JSON.parse(await readFile(`${baselineRoot}${browserName}-${enemy}-${width}-fixed.json`,'utf8')):undefined;
  const plans=JSON.parse((await host.getAttribute('data-playback-plan'))!),frames=[];
  for(let index=0;index<3;index++){
   for(let n=0;n<240&&Number(await host.getAttribute('data-playback-index'))!==index;n++)await page.clock.runFor(16);
