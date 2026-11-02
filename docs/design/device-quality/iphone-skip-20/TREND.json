@@ -1,0 +1,193 @@
+{
+  "version": "skip-20-trend-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "trialCount": 20,
+  "completed": 20,
+  "targetMet": null,
+  "p95RangeMs": null,
+  "pooled": {
+    "count": 0,
+    "meanMs": null,
+    "p95Ms": null,
+    "maxMs": null,
+    "over50": 0
+  },
+  "blocks": [
+    {
+      "trials": [
+        1,
+        5
+      ],
+      "p95PerTrial": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "pooled": {
+        "count": 0,
+        "meanMs": null,
+        "p95Ms": null,
+        "maxMs": null,
+        "over50": 0
+      },
+      "meanRequestToFirstSampleMs": null
+    },
+    {
+      "trials": [
+        6,
+        10
+      ],
+      "p95PerTrial": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "pooled": {
+        "count": 0,
+        "meanMs": null,
+        "p95Ms": null,
+        "maxMs": null,
+        "over50": 0
+      },
+      "meanRequestToFirstSampleMs": null
+    },
+    {
+      "trials": [
+        11,
+        15
+      ],
+      "p95PerTrial": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "pooled": {
+        "count": 0,
+        "meanMs": null,
+        "p95Ms": null,
+        "maxMs": null,
+        "over50": 0
+      },
+      "meanRequestToFirstSampleMs": null
+    },
+    {
+      "trials": [
+        16,
+        20
+      ],
+      "p95PerTrial": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "pooled": {
+        "count": 0,
+        "meanMs": null,
+        "p95Ms": null,
+        "maxMs": null,
+        "over50": 0
+      },
+      "meanRequestToFirstSampleMs": null
+    }
+  ],
+  "over50Samples": [],
+  "dpsStarts": [
+    {
+      "trialIndex": 1,
+      "samples": []
+    },
+    {
+      "trialIndex": 2,
+      "samples": []
+    },
+    {
+      "trialIndex": 3,
+      "samples": []
+    },
+    {
+      "trialIndex": 4,
+      "samples": []
+    },
+    {
+      "trialIndex": 5,
+      "samples": []
+    },
+    {
+      "trialIndex": 6,
+      "samples": []
+    },
+    {
+      "trialIndex": 7,
+      "samples": []
+    },
+    {
+      "trialIndex": 8,
+      "samples": []
+    },
+    {
+      "trialIndex": 9,
+      "samples": []
+    },
+    {
+      "trialIndex": 10,
+      "samples": []
+    },
+    {
+      "trialIndex": 11,
+      "samples": []
+    },
+    {
+      "trialIndex": 12,
+      "samples": []
+    },
+    {
+      "trialIndex": 13,
+      "samples": []
+    },
+    {
+      "trialIndex": 14,
+      "samples": []
+    },
+    {
+      "trialIndex": 15,
+      "samples": []
+    },
+    {
+      "trialIndex": 16,
+      "samples": []
+    },
+    {
+      "trialIndex": 17,
+      "samples": []
+    },
+    {
+      "trialIndex": 18,
+      "samples": []
+    },
+    {
+      "trialIndex": 19,
+      "samples": []
+    },
+    {
+      "trialIndex": 20,
+      "samples": []
+    }
+  ],
+  "observedViewport": {
+    "width": 390,
+    "height": 645,
+    "dpr": 3,
+    "visualWidth": 390,
+    "visualHeight": 645
+  },
+  "allTrialViewportsStable": true,
+  "q5Complete": false
+}

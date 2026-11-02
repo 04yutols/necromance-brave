@@ -32,6 +32,12 @@ for (const input of manifest.records) {
     assert.equal(data.config.profile, !!manifest.diagnostic);
   }
   assert.equal(data.config.speed, manifest.speed ?? 'NORMAL');
+  assert(['NORMAL', 'FAST', 'SKIP'].includes(data.config.speed));
+  const skipped = data.config.speed === 'SKIP';
+  if (skipped) {
+    assert.equal(data.study.actorPresentationPlan, null);
+    assert.equal(data.study.clocks, null);
+  }
   const repeat = manifest.repeat ?? 1;
   assert(Number.isSafeInteger(repeat) && repeat >= 1 && repeat <= 60);
   assert.equal(data.config.repeat, repeat);
@@ -46,7 +52,10 @@ for (const input of manifest.records) {
       if (!manifest.diagnostic) assert.equal(trial.renderProfile, null);
       assert(Number.isFinite(trial.samplerMs) && trial.samplerMs >= 0);
     }
-    assert(trial.samples.length > 0);
+    if (skipped) {
+      assert.deepEqual(trial.samples, []);
+      assert.equal(trial.requestToFirstSampleMs, null);
+    } else assert(trial.samples.length > 0);
     for (const [i, sample] of trial.samples.entries()) {
       assert(Number.isFinite(sample.at) && Number.isFinite(sample.interval) && sample.interval > 0);
       if (i) assert(sample.at > trial.samples[i - 1].at);
@@ -97,12 +106,21 @@ for (const input of manifest.records) {
       assert.deepEqual(data.study, baseline.study);
       baselineStudies.push({file, sameStudy: true});
     }
+    for (const file of manifest.baselineBattleStudies ?? []) {
+      assert(skipped, 'Battle-only comparison is reserved for omitted SKIP presentation');
+      const baseline = await read(file);
+      const {actorPresentationPlan, clocks, ...battle} = data.study;
+      const {actorPresentationPlan: priorRecipes, clocks: priorClocks, ...priorBattle} = baseline.study;
+      assert.deepEqual(battle, priorBattle);
+      assert.notEqual(priorRecipes, null);assert.notEqual(priorClocks, null);
+      baselineStudies.push({file, sameStudy: false, sameBattleAndSnapshot: true, visualRecipesAndClocksCompared: false});
+    }
     rows.push({file: input.file, trialIndex: trial.index, sha256: input.sha256, startedAt: data.startedAt,
       enemy: data.config.enemy, code: data.code, sceneCode: data.sceneCode ?? null, device: data.device, config: data.config,
       status: data.status, loadToReadyMs: data.loadToReadyMs,
       requestToFirstSampleMs: trial.requestToFirstSampleMs, elapsedMs: trial.elapsedMs,
-      ...metrics, over50Percent: metrics.over50 / metrics.count * 100,
-      provisionalP95Within33Ms: metrics.p95Ms <= 33,
+      ...metrics, over50Percent: metrics.count ? metrics.over50 / metrics.count * 100 : null,
+      provisionalP95Within33Ms: metrics.p95Ms === null ? null : metrics.p95Ms <= 33,
       reportedOutcomeMatches: trial.outcomeMatches, reportedCleanup: trial.cleanup,
       snapshotHpSpMatches: true, heapBytes: trial.heapBytes, samplerMs: trial.samplerMs ?? null,
       viewportStart: trial.viewportStart, viewportEnd: trial.viewportEnd, phases: phaseRows, actions, renderProfile, baselineStudies});
@@ -110,14 +128,17 @@ for (const input of manifest.records) {
 }
 rows.sort((a, b) => a.startedAt.localeCompare(b.startedAt) || a.trialIndex - b.trialIndex);
 const deviceModelsAsEntered = [...new Set(rows.map(r => r.device.model))];
+const p95EvaluatedTrials = rows.filter(r => r.p95Ms !== null).length;
 const review = {version: manifest.reviewVersion ?? 'iphone-first-review-1', date: '2026-11-02',
   expectedSourceCommit: manifest.expectedSourceCommit ?? manifest.sourceCommit,
   measuredSourceMatchesExpected: rows.every(r => r.code.commit === (manifest.expectedSourceCommit ?? manifest.sourceCommit)),
   source: 'USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS', records: manifest.records.length,
   deviceAsEntered: deviceModelsAsEntered.length === 1 ? deviceModelsAsEntered[0] : 'MIXED', deviceModelsAsEntered, successfulTrials: rows.length,
-  provisionalP95TargetMs: 33, targetMet: rows.filter(r => r.provisionalP95Within33Ms).length,
+  provisionalP95TargetMs: 33, p95EvaluatedTrials,
+  targetMet: p95EvaluatedTrials ? rows.filter(r => r.provisionalP95Within33Ms).length : null,
   performanceAccepted: false, q5Complete: false, rows,
   limits: [
+    ...(manifest.speed === 'SKIP' ? ['SKIP omits playback samples, native presentation recipes and display clocks. Null P95 is not a zero-ms performance pass.'] : []),
     (manifest.repeat ?? 1) > 1 ? 'Repeated isolated replay of one fixed battle; not a streak of real campaign battles. FAST, SKIP and recovery require separate records.' : 'One NORMAL replay per enemy; no repeated trials, FAST, SKIP, or sustained real battles.',
     'Device model and environment are user-entered, not independently attested.',
     'User-entered OS/browser and recorded UA are retained independently. The UA may expose different or fewer version details; actual OS is not independently confirmed.',
@@ -134,5 +155,5 @@ const review = {version: manifest.reviewVersion ?? 'iphone-first-review-1', date
 await writeFile(new URL('REVIEW.json', root), JSON.stringify(review, null, 2) + '\n');
 console.log(JSON.stringify({records: manifest.records.length, successfulTrials: rows.length,
   expectedSourceCommit: review.expectedSourceCommit, measuredSourceMatchesExpected: review.measuredSourceMatchesExpected,
-  targetMet: review.targetMet, performanceAccepted: false,
+  p95EvaluatedTrials, targetMet: review.targetMet, performanceAccepted: false,
   rows: rows.map(({trialIndex, enemy, p95Ms, maxMs, over50, loadToReadyMs}) => ({trialIndex, enemy, p95Ms, maxMs, over50, loadToReadyMs}))}, null, 2));
