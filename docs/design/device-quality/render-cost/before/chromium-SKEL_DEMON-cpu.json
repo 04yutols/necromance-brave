@@ -1,0 +1,5707 @@
+{
+  "version": "battle-device-report-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "status": "COMPLETE",
+  "startedAt": "2026-11-02T07:42:00.433Z",
+  "code": {
+    "commit": "fb6dccdb508e79cc9684faffa29da11edbeaacf1",
+    "dirty": true
+  },
+  "device": {
+    "kind": "DESKTOP_PREFLIGHT",
+    "model": "",
+    "os": "",
+    "browser": "",
+    "conditions": "",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "online": true,
+    "secureContext": true,
+    "url": "http://127.0.0.1:4173/battle-device-lab.html",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "visualWidth": 390,
+      "visualHeight": 844
+    },
+    "reducedMotion": false
+  },
+  "config": {
+    "enemy": "SKEL_DEMON",
+    "speed": "NORMAL",
+    "repeat": 1,
+    "profile": true,
+    "seed": 76544,
+    "floor": 1
+  },
+  "loadToReadyMs": 7007.299999952316,
+  "trials": [
+    {
+      "renderProfile": {
+        "version": "battle-render-profile-1",
+        "scope": "DIAGNOSTIC_CPU",
+        "nestedSpans": true,
+        "truncated": false,
+        "samples": [
+          {
+            "index": 0,
+            "actorId": "PLAYER",
+            "kind": "ATTACK",
+            "time": 0,
+            "totalMs": 273.60000014305115,
+            "work": {
+              "actorPixels": 37.39999985694885,
+              "enemyContact": 6.6000001430511475,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 15.799999952316284,
+              "canvasTransfer": 0.9000000953674316,
+              "enemyEffects": 16.5,
+              "hud": 0.09999990463256836
+            },
+            "calls": {
+              "actorPixels": 2,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 0,
+            "actorId": "PLAYER",
+            "kind": "ATTACK",
+            "time": 0,
+            "totalMs": 62.59999990463257,
+            "work": {
+              "actorPixels": 20.799999952316284,
+              "enemyContact": 4.900000095367432,
+              "layout": 0,
+              "enemyPixels": 17,
+              "canvasTransfer": 0.7999997138977051,
+              "enemyEffects": 16.59999990463257,
+              "hud": 0.20000004768371582
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 0,
+            "actorId": "PLAYER",
+            "kind": "ATTACK",
+            "time": 50,
+            "totalMs": 60.299999952316284,
+            "work": {
+              "actorPixels": 20.90000009536743,
+              "enemyContact": 4.299999952316284,
+              "layout": 0.10000014305114746,
+              "enemyPixels": 15.899999856948853,
+              "canvasTransfer": 0.9000000953674316,
+              "enemyEffects": 16.300000190734863,
+              "hud": 0.09999990463256836
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0.10000014305114746
+          },
+          {
+            "index": 0,
+            "actorId": "PLAYER",
+            "kind": "ATTACK",
+            "time": 100,
+            "totalMs": 59.19999980926514,
+            "work": {
+              "actorPixels": 20.700000047683716,
+              "enemyContact": 4.200000047683716,
+              "layout": 0,
+              "enemyPixels": 15.799999952316284,
+              "canvasTransfer": 0.6000001430511475,
+              "enemyEffects": 16.09999990463257,
+              "hud": 0.09999990463256836
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 0,
+            "actorId": "PLAYER",
+            "kind": "ATTACK",
+            "time": 150,
+            "totalMs": 60.39999985694885,
+            "work": {
+              "hud": 0.09999990463256836,
+              "actorPixels": 16.799999952316284,
+              "enemyContact": 4.200000047683716,
+              "layout": 0.40000009536743164,
+              "enemyPixels": 16.200000047683716,
+              "canvasTransfer": 0.5000002384185791,
+              "enemyEffects": 16.199999809265137
+            },
+            "calls": {
+              "hud": 2,
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 0,
+            "actorId": "PLAYER",
+            "kind": "ATTACK",
+            "time": 200,
+            "totalMs": 62.5,
+            "work": {
+              "actorPixels": 21.399999856948853,
+              "enemyContact": 4.200000047683716,
+              "layout": 0,
+              "enemyPixels": 15.899999856948853,
+              "canvasTransfer": 0.9000003337860107,
+              "enemyEffects": 15.099999904632568,
+              "hud": 0.20000004768371582
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 0,
+            "actorId": "PLAYER",
+            "kind": "ATTACK",
+            "time": 250,
+            "totalMs": 56.5,
+            "work": {
+              "actorPixels": 18.300000190734863,
+              "enemyContact": 4.199999809265137,
+              "layout": 0.09999990463256836,
+              "enemyPixels": 15.700000047683716,
+              "canvasTransfer": 0.8000001907348633,
+              "enemyEffects": 15.299999952316284,
+              "hud": 0
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0.09999990463256836
+          },
+          {
+            "index": 0,
+            "actorId": "PLAYER",
+            "kind": "ATTACK",
+            "time": 300,
+            "totalMs": 57.200000047683716,
+            "work": {
+              "actorPixels": 19.100000143051147,
+              "enemyContact": 4.699999809265137,
+              "layout": 0,
+              "enemyPixels": 15.799999952316284,
+              "canvasTransfer": 0.8999998569488525,
+              "enemyEffects": 15,
+              "hud": 0.20000004768371582
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 0,
+            "actorId": "PLAYER",
+            "kind": "ATTACK",
+            "time": 350,
+            "totalMs": 57.60000014305115,
+            "work": {
+              "actorPixels": 19.800000190734863,
+              "enemyContact": 4.299999952316284,
+              "layout": 0,
+              "enemyPixels": 15.5,
+              "canvasTransfer": 0.5999999046325684,
+              "enemyEffects": 15.200000047683716,
+              "hud": 0.09999990463256836
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 0,
+            "actorId": "PLAYER",
+            "kind": "ATTACK",
+            "time": 400,
+            "totalMs": 57.700000047683716,
+            "work": {
+              "actorPixels": 19.40000009536743,
+              "enemyContact": 5.199999809265137,
+              "layout": 0.09999990463256836,
+              "enemyPixels": 15.5,
+              "canvasTransfer": 0.5,
+              "enemyEffects": 15.099999904632568,
+              "hud": 0
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 0,
+            "actorId": "PLAYER",
+            "kind": "ATTACK",
+            "time": 450,
+            "totalMs": 55.200000047683716,
+            "work": {
+              "actorPixels": 17,
+              "enemyContact": 4.200000047683716,
+              "layout": 0.10000014305114746,
+              "enemyPixels": 15.899999856948853,
+              "canvasTransfer": 0.7000000476837158,
+              "enemyEffects": 15.299999952316284,
+              "hud": 0.09999990463256836
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 1,
+            "actorId": "DPS",
+            "kind": "ATTACK",
+            "time": 0,
+            "totalMs": 248.29999995231628,
+            "work": {
+              "actorPixels": 37,
+              "enemyContact": 4.299999952316284,
+              "layout": 0.09999990463256836,
+              "enemyPixels": 15.700000047683716,
+              "canvasTransfer": 0.7999999523162842,
+              "enemyEffects": 15.299999952316284,
+              "hud": 0.09999990463256836
+            },
+            "calls": {
+              "actorPixels": 2,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 1,
+            "actorId": "DPS",
+            "kind": "ATTACK",
+            "time": 0,
+            "totalMs": 59.09999990463257,
+            "work": {
+              "actorPixels": 18.700000047683716,
+              "enemyContact": 6.200000047683716,
+              "layout": 0.09999990463256836,
+              "enemyPixels": 16.299999952316284,
+              "canvasTransfer": 0.39999985694885254,
+              "enemyEffects": 15.599999904632568,
+              "hud": 0
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 1,
+            "actorId": "DPS",
+            "kind": "ATTACK",
+            "time": 50,
+            "totalMs": 57.299999952316284,
+            "work": {
+              "actorPixels": 19.799999952316284,
+              "enemyContact": 4.200000047683716,
+              "layout": 0.09999990463256836,
+              "enemyPixels": 16,
+              "canvasTransfer": 0.6999998092651367,
+              "enemyEffects": 15.299999952316284,
+              "hud": 0
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 1,
+            "actorId": "DPS",
+            "kind": "ATTACK",
+            "time": 100,
+            "totalMs": 56.60000014305115,
+            "work": {
+              "actorPixels": 19.399999856948853,
+              "enemyContact": 4.099999904632568,
+              "layout": 0.10000014305114746,
+              "enemyPixels": 15.599999904632568,
+              "canvasTransfer": 0.3000001907348633,
+              "enemyEffects": 15.299999952316284,
+              "hud": 0.10000014305114746
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 1,
+            "actorId": "DPS",
+            "kind": "ATTACK",
+            "time": 150,
+            "totalMs": 56.799999952316284,
+            "work": {
+              "actorPixels": 19.40000009536743,
+              "enemyContact": 4.299999952316284,
+              "layout": 0.09999990463256836,
+              "enemyPixels": 15.799999952316284,
+              "canvasTransfer": 0.6000001430511475,
+              "enemyEffects": 15.299999952316284,
+              "hud": 0.20000004768371582
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 1,
+            "actorId": "DPS",
+            "kind": "ATTACK",
+            "time": 200,
+            "totalMs": 57.5,
+            "work": {
+              "actorPixels": 19.800000190734863,
+              "enemyContact": 4.099999904632568,
+              "layout": 0.09999990463256836,
+              "enemyPixels": 15.800000190734863,
+              "canvasTransfer": 0.8999998569488525,
+              "enemyEffects": 15.200000047683716,
+              "hud": 0.09999990463256836
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 1,
+            "actorId": "DPS",
+            "kind": "ATTACK",
+            "time": 250,
+            "totalMs": 54.299999952316284,
+            "work": {
+              "hud": 0,
+              "actorPixels": 16.59999990463257,
+              "enemyContact": 4.200000047683716,
+              "layout": 0.40000009536743164,
+              "enemyPixels": 15.799999952316284,
+              "canvasTransfer": 0.6000001430511475,
+              "enemyEffects": 15
+            },
+            "calls": {
+              "hud": 2,
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 1,
+            "actorId": "DPS",
+            "kind": "ATTACK",
+            "time": 300,
+            "totalMs": 57,
+            "work": {
+              "actorPixels": 19.200000047683716,
+              "enemyContact": 4.299999952316284,
+              "layout": 0.09999990463256836,
+              "enemyPixels": 15.5,
+              "canvasTransfer": 0.6000001430511475,
+              "enemyEffects": 15.400000095367432,
+              "hud": 0.09999990463256836
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 1,
+            "actorId": "DPS",
+            "kind": "ATTACK",
+            "time": 350,
+            "totalMs": 56.40000009536743,
+            "work": {
+              "actorPixels": 19,
+              "enemyContact": 4.599999904632568,
+              "layout": 0.09999990463256836,
+              "enemyPixels": 15.5,
+              "canvasTransfer": 0.5000002384185791,
+              "enemyEffects": 15.099999904632568,
+              "hud": 0
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 1,
+            "actorId": "DPS",
+            "kind": "ATTACK",
+            "time": 400,
+            "totalMs": 56.90000009536743,
+            "work": {
+              "actorPixels": 19.40000009536743,
+              "enemyContact": 4.299999952316284,
+              "layout": 0,
+              "enemyPixels": 15.700000047683716,
+              "canvasTransfer": 0.7000000476837158,
+              "enemyEffects": 15.200000047683716,
+              "hud": 0.20000004768371582
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 1,
+            "actorId": "DPS",
+            "kind": "ATTACK",
+            "time": 450,
+            "totalMs": 57.40000009536743,
+            "work": {
+              "actorPixels": 19.800000190734863,
+              "enemyContact": 4.699999809265137,
+              "layout": 0.10000014305114746,
+              "enemyPixels": 15.600000143051147,
+              "canvasTransfer": 0.40000009536743164,
+              "enemyEffects": 15,
+              "hud": 0.20000004768371582
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 1,
+            "actorId": "DPS",
+            "kind": "ATTACK",
+            "time": 500,
+            "totalMs": 57.700000047683716,
+            "work": {
+              "actorPixels": 19.899999856948853,
+              "enemyContact": 4.200000047683716,
+              "layout": 0.09999990463256836,
+              "enemyPixels": 15.700000047683716,
+              "canvasTransfer": 1,
+              "enemyEffects": 15.200000047683716,
+              "hud": 0.09999990463256836
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 1,
+            "actorId": "DPS",
+            "kind": "ATTACK",
+            "time": 550,
+            "totalMs": 56,
+            "work": {
+              "actorPixels": 18.700000047683716,
+              "enemyContact": 4.6000001430511475,
+              "layout": 0.09999990463256836,
+              "enemyPixels": 15.599999904632568,
+              "canvasTransfer": 0.4999997615814209,
+              "enemyEffects": 15,
+              "hud": 0
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 1,
+            "actorId": "DPS",
+            "kind": "ATTACK",
+            "time": 600,
+            "totalMs": 54.299999952316284,
+            "work": {
+              "actorPixels": 17,
+              "enemyContact": 4.200000047683716,
+              "layout": 0,
+              "enemyPixels": 15.800000190734863,
+              "canvasTransfer": 0.7000000476837158,
+              "enemyEffects": 15.300000190734863,
+              "hud": 0
+            },
+            "calls": {
+              "actorPixels": 1,
+              "enemyContact": 1,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 7,
+              "enemyEffects": 1,
+              "hud": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 0,
+            "totalMs": 10.600000143051147,
+            "work": {
+              "hud": 0,
+              "layout": 0.5,
+              "enemyPixels": 4.3999998569488525,
+              "canvasTransfer": 0.40000009536743164,
+              "enemyEffects": 3.5999999046325684
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 0,
+            "totalMs": 9.400000095367432,
+            "work": {
+              "hud": 0.10000014305114746,
+              "layout": 0.40000009536743164,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.7000000476837158,
+              "enemyEffects": 3.4000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 16.700000000000728,
+            "totalMs": 9.299999952316284,
+            "work": {
+              "hud": 0.10000014305114746,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.39999985694885254,
+              "enemyEffects": 3.5
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 33.399999999999636,
+            "totalMs": 9.200000047683716,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.6000001430511475,
+              "enemyEffects": 3.3999998569488525
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 50.100000000000364,
+            "totalMs": 9,
+            "work": {
+              "hud": 0,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.5999999046325684,
+              "enemyEffects": 3.299999952316284
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 66.80000000000109,
+            "totalMs": 9.299999952316284,
+            "work": {
+              "hud": 0.20000004768371582,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.7000000476837158,
+              "enemyEffects": 3.3999998569488525
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 83.5,
+            "totalMs": 9.099999904632568,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.4999997615814209,
+              "enemyEffects": 3.299999952316284
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 100.10000000000036,
+            "totalMs": 9.400000095367432,
+            "work": {
+              "hud": 0.20000004768371582,
+              "layout": 0.40000009536743164,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.6999998092651367,
+              "enemyEffects": 3.299999952316284
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 116.70000000000073,
+            "totalMs": 9.200000047683716,
+            "work": {
+              "hud": 0.10000014305114746,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.3000001907348633,
+              "enemyEffects": 3.5
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 133.39999999999964,
+            "totalMs": 9.300000190734863,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.19999980926513672,
+              "enemyPixels": 4.300000190734863,
+              "canvasTransfer": 0.5999999046325684,
+              "enemyEffects": 3.4000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 150,
+            "totalMs": 8.900000095367432,
+            "work": {
+              "hud": 0,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.4999997615814209,
+              "enemyEffects": 3.4000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 166.8000000000011,
+            "totalMs": 9.400000095367432,
+            "work": {
+              "hud": 0.20000028610229492,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.40000009536743164,
+              "enemyEffects": 3.5
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 183.39999999999964,
+            "totalMs": 9,
+            "work": {
+              "hud": 0,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.5,
+              "enemyEffects": 3.4000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 200.10000000000036,
+            "totalMs": 9.199999809265137,
+            "work": {
+              "hud": 0.19999980926513672,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.5000002384185791,
+              "enemyEffects": 3.4000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 216.8000000000011,
+            "totalMs": 9,
+            "work": {
+              "hud": 0.19999980926513672,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.4999997615814209,
+              "enemyEffects": 3.4000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 233.39999999999964,
+            "totalMs": 9.299999952316284,
+            "work": {
+              "hud": 0.3000001907348633,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.5000002384185791,
+              "enemyEffects": 3.299999952316284
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 250.10000000000036,
+            "totalMs": 9.200000047683716,
+            "work": {
+              "hud": 0,
+              "layout": 0.19999980926513672,
+              "enemyPixels": 4.400000095367432,
+              "canvasTransfer": 0.6000001430511475,
+              "enemyEffects": 3.4000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 266.7000000000007,
+            "totalMs": 9.099999904632568,
+            "work": {
+              "hud": 0.10000014305114746,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.5,
+              "enemyEffects": 3.3000001907348633
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 283.39999999999964,
+            "totalMs": 9.200000047683716,
+            "work": {
+              "hud": 0,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.6000001430511475,
+              "enemyEffects": 3.3999998569488525
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 300.10000000000036,
+            "totalMs": 9.399999856948853,
+            "work": {
+              "hud": 0.19999980926513672,
+              "layout": 0.3000001907348633,
+              "enemyPixels": 4.3999998569488525,
+              "canvasTransfer": 0.6000001430511475,
+              "enemyEffects": 3.4000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 316.7000000000007,
+            "totalMs": 9.099999904632568,
+            "work": {
+              "hud": 0.20000004768371582,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.5000002384185791,
+              "enemyEffects": 3.4000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 333.39999999999964,
+            "totalMs": 9.300000190734863,
+            "work": {
+              "hud": 0.20000004768371582,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.6999998092651367,
+              "enemyEffects": 3.4000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 350,
+            "totalMs": 9.100000143051147,
+            "work": {
+              "hud": 0.10000014305114746,
+              "layout": 0.19999980926513672,
+              "enemyPixels": 4.400000095367432,
+              "canvasTransfer": 0.39999985694885254,
+              "enemyEffects": 3.5
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 366.8000000000011,
+            "totalMs": 9.299999952316284,
+            "work": {
+              "hud": 0.20000004768371582,
+              "layout": 0.3000001907348633,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.5,
+              "enemyEffects": 3.4000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 383.39999999999964,
+            "totalMs": 9.200000047683716,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.09999990463256836,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.5,
+              "enemyEffects": 3.5
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 400.10000000000036,
+            "totalMs": 9.600000143051147,
+            "work": {
+              "hud": 0,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.5999999046325684,
+              "enemyEffects": 3.5999999046325684
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 416.8000000000011,
+            "totalMs": 9,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.5,
+              "enemyEffects": 3.4000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 433.39999999999964,
+            "totalMs": 9.400000095367432,
+            "work": {
+              "hud": 0.10000014305114746,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.6000001430511475,
+              "enemyEffects": 3.3999998569488525
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 450.10000000000036,
+            "totalMs": 9.299999952316284,
+            "work": {
+              "hud": 0,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.6000001430511475,
+              "enemyEffects": 3.3999998569488525
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 466.8000000000011,
+            "totalMs": 9.200000047683716,
+            "work": {
+              "hud": 0,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.40000009536743164,
+              "enemyEffects": 3.5
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 483.39999999999964,
+            "totalMs": 9.299999952316284,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.6000003814697266,
+              "enemyEffects": 3.3999998569488525
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 500.10000000000036,
+            "totalMs": 9.400000095367432,
+            "work": {
+              "hud": 0.20000004768371582,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.400000095367432,
+              "canvasTransfer": 0.5999999046325684,
+              "enemyEffects": 3.4000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 516.7000000000007,
+            "totalMs": 9.200000047683716,
+            "work": {
+              "hud": 0.20000004768371582,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.3999998569488525,
+              "canvasTransfer": 0.39999985694885254,
+              "enemyEffects": 3.4000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 533.3999999999996,
+            "totalMs": 9.200000047683716,
+            "work": {
+              "hud": 0,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.40000009536743164,
+              "enemyEffects": 3.5
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 550.1000000000004,
+            "totalMs": 9.200000047683716,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.4999997615814209,
+              "enemyEffects": 3.4000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 566.7000000000007,
+            "totalMs": 9.299999952316284,
+            "work": {
+              "hud": 0.20000004768371582,
+              "layout": 0.39999985694885254,
+              "enemyPixels": 4.300000190734863,
+              "canvasTransfer": 0.5999999046325684,
+              "enemyEffects": 3.3999998569488525
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 583.3999999999996,
+            "totalMs": 9.100000143051147,
+            "work": {
+              "hud": 0.20000028610229492,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.5,
+              "enemyEffects": 3.3999998569488525
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 600.1000000000004,
+            "totalMs": 9.5,
+            "work": {
+              "hud": 0.19999980926513672,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.5999999046325684,
+              "enemyEffects": 3.5
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 616.7000000000007,
+            "totalMs": 9.399999856948853,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.39999985694885254,
+              "enemyEffects": 3.3999998569488525
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 633.3999999999996,
+            "totalMs": 9.299999952316284,
+            "work": {
+              "hud": 0.10000014305114746,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.40000009536743164,
+              "enemyEffects": 3.5
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 650.1000000000004,
+            "totalMs": 9.200000047683716,
+            "work": {
+              "hud": 0,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.7000000476837158,
+              "enemyEffects": 3.5
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 666.8000000000011,
+            "totalMs": 10,
+            "work": {
+              "hud": 0.10000014305114746,
+              "layout": 0.39999985694885254,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.5999999046325684,
+              "enemyEffects": 3.799999952316284
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 683.3999999999996,
+            "totalMs": 9.400000095367432,
+            "work": {
+              "hud": 0.10000014305114746,
+              "layout": 0.10000014305114746,
+              "enemyPixels": 4.099999904632568,
+              "canvasTransfer": 0.3000001907348633,
+              "enemyEffects": 3.700000047683716
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0.09999990463256836
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 700,
+            "totalMs": 9.600000143051147,
+            "work": {
+              "hud": 0.20000004768371582,
+              "layout": 0.3000001907348633,
+              "enemyPixels": 4.199999809265137,
+              "canvasTransfer": 0.6000001430511475,
+              "enemyEffects": 3.700000047683716
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 716.8000000000011,
+            "totalMs": 9.5,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.3000001907348633,
+              "enemyPixels": 4.199999809265137,
+              "canvasTransfer": 0.6000001430511475,
+              "enemyEffects": 3.700000047683716
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 733.3999999999996,
+            "totalMs": 9.5,
+            "work": {
+              "hud": 0.10000014305114746,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4,
+              "canvasTransfer": 0.5999996662139893,
+              "enemyEffects": 3.700000047683716
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 750.1000000000004,
+            "totalMs": 9.5,
+            "work": {
+              "hud": 0.20000004768371582,
+              "layout": 0.39999985694885254,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.5000002384185791,
+              "enemyEffects": 3.700000047683716
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 766.7000000000007,
+            "totalMs": 9.299999952316284,
+            "work": {
+              "hud": 0.10000014305114746,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.099999904632568,
+              "canvasTransfer": 0.5,
+              "enemyEffects": 3.6999998092651367
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 783.3999999999996,
+            "totalMs": 10.800000190734863,
+            "work": {
+              "hud": 0,
+              "layout": 0.5,
+              "enemyPixels": 4.099999904632568,
+              "canvasTransfer": 0.6000001430511475,
+              "enemyEffects": 4.400000095367432
+            },
+            "calls": {
+              "hud": 3,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 800,
+            "totalMs": 10.099999904632568,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.3000001907348633,
+              "enemyPixels": 4,
+              "canvasTransfer": 0.7000000476837158,
+              "enemyEffects": 4.299999952316284
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 816.7000000000007,
+            "totalMs": 9.899999856948853,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4,
+              "canvasTransfer": 0.2999999523162842,
+              "enemyEffects": 4.5
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 833.3999999999996,
+            "totalMs": 9.800000190734863,
+            "work": {
+              "hud": 0,
+              "layout": 0.19999980926513672,
+              "enemyPixels": 3.8999998569488525,
+              "canvasTransfer": 0.39999985694885254,
+              "enemyEffects": 4.400000095367432
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 850,
+            "totalMs": 10.100000143051147,
+            "work": {
+              "hud": 0.3000001907348633,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.7000000476837158,
+              "enemyEffects": 4.299999952316284
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 866.7000000000007,
+            "totalMs": 10.099999904632568,
+            "work": {
+              "hud": 0.20000004768371582,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.200000047683716,
+              "canvasTransfer": 0.7000000476837158,
+              "enemyEffects": 4.300000190734863
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 883.3999999999996,
+            "totalMs": 9.900000095367432,
+            "work": {
+              "hud": 0,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4,
+              "canvasTransfer": 0.40000009536743164,
+              "enemyEffects": 4.200000047683716
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 900.1000000000004,
+            "totalMs": 9.799999952316284,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 3.8999998569488525,
+              "canvasTransfer": 0.6999998092651367,
+              "enemyEffects": 4
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 916.7000000000007,
+            "totalMs": 9.699999809265137,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.3000001907348633,
+              "enemyPixels": 4,
+              "canvasTransfer": 0.2999999523162842,
+              "enemyEffects": 4.200000047683716
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 933.3999999999996,
+            "totalMs": 9.599999904632568,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4,
+              "canvasTransfer": 0.5,
+              "enemyEffects": 3.9000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 950.1000000000004,
+            "totalMs": 9.5,
+            "work": {
+              "hud": 0,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4,
+              "canvasTransfer": 0.6000001430511475,
+              "enemyEffects": 3.799999952316284
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 966.7000000000007,
+            "totalMs": 9.400000095367432,
+            "work": {
+              "hud": 0.40000009536743164,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.1000001430511475,
+              "canvasTransfer": 0.5000002384185791,
+              "enemyEffects": 3.700000047683716
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 983.3999999999996,
+            "totalMs": 9.099999904632568,
+            "work": {
+              "hud": 0,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4,
+              "canvasTransfer": 0.40000009536743164,
+              "enemyEffects": 3.5999999046325684
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1000.1000000000004,
+            "totalMs": 8.900000095367432,
+            "work": {
+              "hud": 0.20000004768371582,
+              "layout": 0.10000014305114746,
+              "enemyPixels": 4.1000001430511475,
+              "canvasTransfer": 0.4999997615814209,
+              "enemyEffects": 3.299999952316284
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1016.7000000000007,
+            "totalMs": 8.799999952316284,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.10000014305114746,
+              "enemyPixels": 4.1000001430511475,
+              "canvasTransfer": 0.5999999046325684,
+              "enemyEffects": 3.299999952316284
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1033.3999999999996,
+            "totalMs": 8.799999952316284,
+            "work": {
+              "hud": 0,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4,
+              "canvasTransfer": 0.7999999523162842,
+              "enemyEffects": 3.200000047683716
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1050.1000000000004,
+            "totalMs": 8.699999809265137,
+            "work": {
+              "hud": 0.19999980926513672,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.099999904632568,
+              "canvasTransfer": 0.5,
+              "enemyEffects": 3.1000001430511475
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1066.7000000000007,
+            "totalMs": 8.899999856948853,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4,
+              "canvasTransfer": 0.6000001430511475,
+              "enemyEffects": 3.299999952316284
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1083.3999999999996,
+            "totalMs": 8.800000190734863,
+            "work": {
+              "hud": 0.10000014305114746,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.099999904632568,
+              "canvasTransfer": 0.5999999046325684,
+              "enemyEffects": 3.299999952316284
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1100.1000000000004,
+            "totalMs": 9.100000143051147,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4,
+              "canvasTransfer": 0.7000000476837158,
+              "enemyEffects": 3.4000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1116.7000000000007,
+            "totalMs": 8.599999904632568,
+            "work": {
+              "hud": 0,
+              "layout": 0.3000001907348633,
+              "enemyPixels": 4,
+              "canvasTransfer": 0.5999999046325684,
+              "enemyEffects": 3.3000001907348633
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1133.3999999999996,
+            "totalMs": 8.900000095367432,
+            "work": {
+              "hud": 0.20000004768371582,
+              "layout": 0.19999980926513672,
+              "enemyPixels": 3.8999998569488525,
+              "canvasTransfer": 0.6999998092651367,
+              "enemyEffects": 3.200000047683716
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1150,
+            "totalMs": 8.799999952316284,
+            "work": {
+              "hud": 0.20000004768371582,
+              "layout": 0.19999980926513672,
+              "enemyPixels": 4,
+              "canvasTransfer": 0.5000002384185791,
+              "enemyEffects": 3.299999952316284
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1166.7000000000007,
+            "totalMs": 9.299999952316284,
+            "work": {
+              "hud": 0.20000004768371582,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 4.400000095367432,
+              "canvasTransfer": 0.5000002384185791,
+              "enemyEffects": 3.1999998092651367
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1183.3999999999996,
+            "totalMs": 8.600000143051147,
+            "work": {
+              "hud": 0,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 3.799999952316284,
+              "canvasTransfer": 0.5,
+              "enemyEffects": 3.299999952316284
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1200,
+            "totalMs": 8.5,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 3.6999998092651367,
+              "canvasTransfer": 0.3000001907348633,
+              "enemyEffects": 3.299999952316284
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0.10000014305114746
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1216.7000000000007,
+            "totalMs": 8.599999904632568,
+            "work": {
+              "hud": 0.19999980926513672,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 3.799999952316284,
+              "canvasTransfer": 0.6000001430511475,
+              "enemyEffects": 3.299999952316284
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1233.300000000001,
+            "totalMs": 9.300000190734863,
+            "work": {
+              "hud": 0.10000014305114746,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.400000095367432,
+              "canvasTransfer": 0.5,
+              "enemyEffects": 3.299999952316284
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0.09999990463256836
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1250,
+            "totalMs": 8.299999952316284,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 3.700000047683716,
+              "canvasTransfer": 0.5,
+              "enemyEffects": 3.1999998092651367
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1266.7000000000007,
+            "totalMs": 8.699999809265137,
+            "work": {
+              "hud": 0,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 3.8999998569488525,
+              "canvasTransfer": 0.5999999046325684,
+              "enemyEffects": 3.3000001907348633
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1283.3999999999996,
+            "totalMs": 8.600000143051147,
+            "work": {
+              "hud": 0.09999990463256836,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 3.799999952316284,
+              "canvasTransfer": 0.5,
+              "enemyEffects": 3.1999998092651367
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1300.1000000000004,
+            "totalMs": 9.299999952316284,
+            "work": {
+              "hud": 0.19999980926513672,
+              "layout": 0.2999999523162842,
+              "enemyPixels": 4.299999952316284,
+              "canvasTransfer": 0.7000002861022949,
+              "enemyEffects": 3.4000000953674316
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1316.7000000000007,
+            "totalMs": 8.799999952316284,
+            "work": {
+              "hud": 0.20000004768371582,
+              "layout": 0.20000004768371582,
+              "enemyPixels": 3.799999952316284,
+              "canvasTransfer": 0.6999998092651367,
+              "enemyEffects": 3.3000001907348633
+            },
+            "calls": {
+              "hud": 2,
+              "layout": 1,
+              "enemyPixels": 1,
+              "canvasTransfer": 3,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          },
+          {
+            "index": 2,
+            "actorId": "ENEMY_F001_0",
+            "kind": "HURT",
+            "time": 1333.3999999999996,
+            "totalMs": 13.599999904632568,
+            "work": {
+              "hud": 0,
+              "layout": 0.5999999046325684,
+              "enemyPixels": 3.9000000953674316,
+              "canvasTransfer": 0.6000001430511475,
+              "enemyEffects": 3.3000001907348633
+            },
+            "calls": {
+              "hud": 3,
+              "layout": 2,
+              "enemyPixels": 1,
+              "canvasTransfer": 4,
+              "enemyEffects": 1
+            },
+            "overheadMs": 0
+          }
+        ]
+      },
+      "index": 1,
+      "status": "COMPLETE",
+      "requestToFirstSampleMs": 570.3999998569489,
+      "elapsedMs": 3524.2999999523163,
+      "samples": [
+        {
+          "at": 634.0999999046326,
+          "interval": 63.700000047683716,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 50
+        },
+        {
+          "at": 699.0999999046326,
+          "interval": 65,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 100
+        },
+        {
+          "at": 759.0999999046326,
+          "interval": 60,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 150
+        },
+        {
+          "at": 821.5,
+          "interval": 62.40000009536743,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 200
+        },
+        {
+          "at": 884.7999999523163,
+          "interval": 63.299999952316284,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 250
+        },
+        {
+          "at": 942,
+          "interval": 57.200000047683716,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 300
+        },
+        {
+          "at": 999.7999999523163,
+          "interval": 57.799999952316284,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 350
+        },
+        {
+          "at": 1058.0999999046326,
+          "interval": 58.299999952316284,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 400
+        },
+        {
+          "at": 1116.7000000476837,
+          "interval": 58.60000014305115,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 450
+        },
+        {
+          "at": 1172.5999999046326,
+          "interval": 55.89999985694885,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 500
+        },
+        {
+          "at": 1422.5,
+          "interval": 249.90000009536743,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        },
+        {
+          "at": 1482.2999999523163,
+          "interval": 59.799999952316284,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 50
+        },
+        {
+          "at": 1540.3999998569489,
+          "interval": 58.09999990463257,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 100
+        },
+        {
+          "at": 1597.7999999523163,
+          "interval": 57.40000009536743,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 150
+        },
+        {
+          "at": 1655.2999999523163,
+          "interval": 57.5,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 200
+        },
+        {
+          "at": 1713.5,
+          "interval": 58.200000047683716,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 250
+        },
+        {
+          "at": 1768.7999999523163,
+          "interval": 55.299999952316284,
+          "phase": "HIT",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 300
+        },
+        {
+          "at": 1826.3999998569489,
+          "interval": 57.59999990463257,
+          "phase": "HIT",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 350
+        },
+        {
+          "at": 1883.5,
+          "interval": 57.10000014305115,
+          "phase": "HIT",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 400
+        },
+        {
+          "at": 1941.7999999523163,
+          "interval": 58.299999952316284,
+          "phase": "HIT",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 450
+        },
+        {
+          "at": 1999.8999998569489,
+          "interval": 58.09999990463257,
+          "phase": "HIT",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 500
+        },
+        {
+          "at": 2058.2999999523163,
+          "interval": 58.40000009536743,
+          "phase": "HIT",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 550
+        },
+        {
+          "at": 2115,
+          "interval": 56.700000047683716,
+          "phase": "HIT",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 600
+        },
+        {
+          "at": 2170.0999999046326,
+          "interval": 55.09999990463257,
+          "phase": "HIT",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 650
+        },
+        {
+          "at": 2181.5999999046326,
+          "interval": 11.5,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 0
+        },
+        {
+          "at": 2193.7000000476837,
+          "interval": 12.100000143051147,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 16
+        },
+        {
+          "at": 2210.399999856949,
+          "interval": 16.699999809265137,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 33
+        },
+        {
+          "at": 2227,
+          "interval": 16.600000143051147,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 50
+        },
+        {
+          "at": 2243.7999999523163,
+          "interval": 16.799999952316284,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 66
+        },
+        {
+          "at": 2260.399999856949,
+          "interval": 16.59999990463257,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 83
+        },
+        {
+          "at": 2277.0999999046326,
+          "interval": 16.700000047683716,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 100
+        },
+        {
+          "at": 2295,
+          "interval": 17.90000009536743,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 116
+        },
+        {
+          "at": 2310.399999856949,
+          "interval": 15.399999856948853,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 133
+        },
+        {
+          "at": 2327,
+          "interval": 16.600000143051147,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 150
+        },
+        {
+          "at": 2343.7999999523163,
+          "interval": 16.799999952316284,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 166
+        },
+        {
+          "at": 2360.399999856949,
+          "interval": 16.59999990463257,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 183
+        },
+        {
+          "at": 2377.0999999046326,
+          "interval": 16.700000047683716,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 200
+        },
+        {
+          "at": 2393.7000000476837,
+          "interval": 16.600000143051147,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 216
+        },
+        {
+          "at": 2410.5,
+          "interval": 16.799999952316284,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 233
+        },
+        {
+          "at": 2427,
+          "interval": 16.5,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 250
+        },
+        {
+          "at": 2443.7999999523163,
+          "interval": 16.799999952316284,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 266
+        },
+        {
+          "at": 2460.399999856949,
+          "interval": 16.59999990463257,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 283
+        },
+        {
+          "at": 2477.0999999046326,
+          "interval": 16.700000047683716,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 300
+        },
+        {
+          "at": 2493.7999999523163,
+          "interval": 16.700000047683716,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 316
+        },
+        {
+          "at": 2510.399999856949,
+          "interval": 16.59999990463257,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 333
+        },
+        {
+          "at": 2527.0999999046326,
+          "interval": 16.700000047683716,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 350
+        },
+        {
+          "at": 2543.7000000476837,
+          "interval": 16.600000143051147,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 366
+        },
+        {
+          "at": 2560.399999856949,
+          "interval": 16.699999809265137,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 383
+        },
+        {
+          "at": 2577.0999999046326,
+          "interval": 16.700000047683716,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 400
+        },
+        {
+          "at": 2593.7000000476837,
+          "interval": 16.600000143051147,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 416
+        },
+        {
+          "at": 2610.399999856949,
+          "interval": 16.699999809265137,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 433
+        },
+        {
+          "at": 2627,
+          "interval": 16.600000143051147,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 450
+        },
+        {
+          "at": 2643.7000000476837,
+          "interval": 16.700000047683716,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 466
+        },
+        {
+          "at": 2660.2999999523163,
+          "interval": 16.59999990463257,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 483
+        },
+        {
+          "at": 2677.0999999046326,
+          "interval": 16.799999952316284,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 500
+        },
+        {
+          "at": 2693.7000000476837,
+          "interval": 16.600000143051147,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 516
+        },
+        {
+          "at": 2710.399999856949,
+          "interval": 16.699999809265137,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 533
+        },
+        {
+          "at": 2727,
+          "interval": 16.600000143051147,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 550
+        },
+        {
+          "at": 2743.7999999523163,
+          "interval": 16.799999952316284,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 566
+        },
+        {
+          "at": 2760.2999999523163,
+          "interval": 16.5,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 583
+        },
+        {
+          "at": 2777.0999999046326,
+          "interval": 16.799999952316284,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 600
+        },
+        {
+          "at": 2793.7000000476837,
+          "interval": 16.600000143051147,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 616
+        },
+        {
+          "at": 2810.5,
+          "interval": 16.799999952316284,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 633
+        },
+        {
+          "at": 2827.0999999046326,
+          "interval": 16.59999990463257,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 650
+        },
+        {
+          "at": 2843.7999999523163,
+          "interval": 16.700000047683716,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 666
+        },
+        {
+          "at": 2860.2999999523163,
+          "interval": 16.5,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 683
+        },
+        {
+          "at": 2877.0999999046326,
+          "interval": 16.799999952316284,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 700
+        },
+        {
+          "at": 2893.7000000476837,
+          "interval": 16.600000143051147,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 716
+        },
+        {
+          "at": 2910.399999856949,
+          "interval": 16.699999809265137,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 733
+        },
+        {
+          "at": 2927.0999999046326,
+          "interval": 16.700000047683716,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 750
+        },
+        {
+          "at": 2943.7000000476837,
+          "interval": 16.600000143051147,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 766
+        },
+        {
+          "at": 2960.399999856949,
+          "interval": 16.699999809265137,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 783
+        },
+        {
+          "at": 2977.0999999046326,
+          "interval": 16.700000047683716,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 800
+        },
+        {
+          "at": 2993.7000000476837,
+          "interval": 16.600000143051147,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 816
+        },
+        {
+          "at": 3010.399999856949,
+          "interval": 16.699999809265137,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 833
+        },
+        {
+          "at": 3027.0999999046326,
+          "interval": 16.700000047683716,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 850
+        },
+        {
+          "at": 3043.7999999523163,
+          "interval": 16.700000047683716,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 866
+        },
+        {
+          "at": 3060.399999856949,
+          "interval": 16.59999990463257,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 883
+        },
+        {
+          "at": 3077.0999999046326,
+          "interval": 16.700000047683716,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 900
+        },
+        {
+          "at": 3093.5999999046326,
+          "interval": 16.5,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 916
+        },
+        {
+          "at": 3110.399999856949,
+          "interval": 16.799999952316284,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 933
+        },
+        {
+          "at": 3127.0999999046326,
+          "interval": 16.700000047683716,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 950
+        },
+        {
+          "at": 3143.7999999523163,
+          "interval": 16.700000047683716,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 966
+        },
+        {
+          "at": 3160.2999999523163,
+          "interval": 16.5,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 983
+        },
+        {
+          "at": 3177.0999999046326,
+          "interval": 16.799999952316284,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1000
+        },
+        {
+          "at": 3193.7000000476837,
+          "interval": 16.600000143051147,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1016
+        },
+        {
+          "at": 3210.399999856949,
+          "interval": 16.699999809265137,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1033
+        },
+        {
+          "at": 3227.2000000476837,
+          "interval": 16.800000190734863,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1050
+        },
+        {
+          "at": 3243.7000000476837,
+          "interval": 16.5,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1066
+        },
+        {
+          "at": 3260.399999856949,
+          "interval": 16.699999809265137,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1083
+        },
+        {
+          "at": 3277.0999999046326,
+          "interval": 16.700000047683716,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1100
+        },
+        {
+          "at": 3293.7000000476837,
+          "interval": 16.600000143051147,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1116
+        },
+        {
+          "at": 3310.399999856949,
+          "interval": 16.699999809265137,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1133
+        },
+        {
+          "at": 3327,
+          "interval": 16.600000143051147,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1150
+        },
+        {
+          "at": 3343.7999999523163,
+          "interval": 16.799999952316284,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1166
+        },
+        {
+          "at": 3360.2999999523163,
+          "interval": 16.5,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1183
+        },
+        {
+          "at": 3377.0999999046326,
+          "interval": 16.799999952316284,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1200
+        },
+        {
+          "at": 3393.5999999046326,
+          "interval": 16.5,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1216
+        },
+        {
+          "at": 3411.7999999523163,
+          "interval": 18.200000047683716,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1233
+        },
+        {
+          "at": 3427.0999999046326,
+          "interval": 15.299999952316284,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1250
+        },
+        {
+          "at": 3443.7000000476837,
+          "interval": 16.600000143051147,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1266
+        },
+        {
+          "at": 3460.5999999046326,
+          "interval": 16.899999856948853,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1283
+        },
+        {
+          "at": 3477,
+          "interval": 16.40000009536743,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1300
+        },
+        {
+          "at": 3493.7000000476837,
+          "interval": 16.700000047683716,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1316
+        },
+        {
+          "at": 3510.5,
+          "interval": 16.799999952316284,
+          "phase": "HIT",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 1333
+        }
+      ],
+      "metrics": {
+        "count": 105,
+        "meanMs": 28.00095238231477,
+        "p50Ms": 16.700000047683716,
+        "p95Ms": 60,
+        "maxMs": 249.90000009536743,
+        "over50": 24
+      },
+      "truncated": false,
+      "outcomeMatches": true,
+      "cleanup": true,
+      "heapBytes": 734348916,
+      "viewportStart": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      }
+    }
+  ],
+  "study": {
+    "version": "battle-study-probe-1",
+    "batch": {
+      "before": {
+        "enemy": {
+          "id": "ENEMY_F001_0",
+          "name": "石造迷宮・黒鉄荒野深淵執行者",
+          "hp": 679,
+          "maxHp": 679,
+          "breakGauge": 0,
+          "maxBreak": 60,
+          "breakRemaining": 0,
+          "breakRecoveryRemaining": 0,
+          "activePostDelay": 0,
+          "parryRemaining": 0,
+          "definition": {
+            "id": "ENEMY_F001_0",
+            "name": "石造迷宮・黒鉄荒野深淵執行者",
+            "floor": 1,
+            "rank": "NORMAL",
+            "xpReward": 250,
+            "progressionRulesetVersion": "1.0.0",
+            "skeleton": "SKEL_DEMON",
+            "ai": "AI_04_GUARDIAN",
+            "hp": 679,
+            "atk": 189,
+            "def": 17,
+            "agi": 8,
+            "maxBreak": 60,
+            "weakPhysical": "SLASH_PIERCE",
+            "resistPhysical": "NONE",
+            "weakElement": "ICE",
+            "element": "DARK",
+            "behaviorNodes": [
+              {
+                "id": "ENEMY_F001_0_NORMAL",
+                "name": "連撃",
+                "weight": 55,
+                "damageMult": 1,
+                "baseDelay": 12,
+                "postDelay": 0,
+                "targetRule": "HATE",
+                "isTelegraphedSkill": false,
+                "telegraphCounts": 0,
+                "cooldown": 0,
+                "phase": 1
+              },
+              {
+                "id": "ENEMY_F001_0_HEAVY",
+                "name": "崩撃",
+                "weight": 30,
+                "damageMult": 2.7,
+                "baseDelay": 14,
+                "postDelay": 28,
+                "targetRule": "HATE",
+                "isTelegraphedSkill": true,
+                "telegraphCounts": 6,
+                "cooldown": 24,
+                "phase": 1
+              },
+              {
+                "id": "ENEMY_F001_0_ULT",
+                "name": "深淵の咆哮",
+                "weight": 15,
+                "damageMult": 4.2,
+                "baseDelay": 18,
+                "postDelay": 45,
+                "targetRule": "ALL",
+                "isTelegraphedSkill": true,
+                "telegraphCounts": 8,
+                "cooldown": 40,
+                "phase": 2
+              }
+            ],
+            "phase2Concept": "武装変形",
+            "soul": {
+              "id": "SOUL_ENEMY_F001_0",
+              "monsterId": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野深淵執行者の魂",
+              "floor": 1,
+              "rank": 1,
+              "grade": "COMMON_SOUL",
+              "element": "DARK",
+              "passive": "SKILL_MULT_AND_SP_SAVER",
+              "effectMultiplier": 1,
+              "craftCategory": "OVERLORD_IMPRINT",
+              "skeleton": "SKEL_DEMON",
+              "rulesetVersion": "1.0.0",
+              "burst": {
+                "spCost": 40,
+                "damageMult": 2.4099999999999997,
+                "element": "DARK",
+                "breakDamage": 40
+              }
+            },
+            "soulDropRate": 0.12
+          },
+          "mirror": false,
+          "phase2": false,
+          "intent": {
+            "node": {
+              "id": "ENEMY_F001_0_ULT",
+              "name": "深淵の咆哮",
+              "weight": 15,
+              "damageMult": 4.2,
+              "baseDelay": 18,
+              "postDelay": 45,
+              "targetRule": "ALL",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 8,
+              "cooldown": 40,
+              "phase": 2
+            },
+            "remainingCounts": 4
+          },
+          "parryReady": true
+        },
+        "party": [
+          {
+            "id": "PLAYER",
+            "name": "シリイン",
+            "role": "PLAYER",
+            "weapon": "SWORD_1H",
+            "element": "NONE",
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "front": true,
+            "subEquipment": "EMPTY"
+          },
+          {
+            "id": "DPS",
+            "name": "ジディク",
+            "role": "DPS",
+            "weapon": "RAPIER",
+            "element": "NONE",
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "front": false,
+            "subEquipment": "EMPTY"
+          },
+          {
+            "id": "TANK",
+            "name": "Flint",
+            "role": "TANK",
+            "weapon": "KATANA",
+            "element": "NONE",
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "front": true,
+            "subEquipment": "EMPTY"
+          },
+          {
+            "id": "HEAL",
+            "name": "Frost",
+            "role": "HEAL",
+            "weapon": "DAGGER",
+            "element": "NONE",
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "front": false,
+            "subEquipment": "EMPTY"
+          }
+        ],
+        "count": 0,
+        "targetId": "BODY"
+      },
+      "after": {
+        "enemy": {
+          "id": "ENEMY_F001_0",
+          "name": "石造迷宮・黒鉄荒野深淵執行者",
+          "hp": 432,
+          "maxHp": 679,
+          "breakGauge": 34.1376,
+          "maxBreak": 60,
+          "breakRemaining": 0,
+          "breakRecoveryRemaining": 0,
+          "activePostDelay": 42,
+          "parryRemaining": 0,
+          "definition": {
+            "id": "ENEMY_F001_0",
+            "name": "石造迷宮・黒鉄荒野深淵執行者",
+            "floor": 1,
+            "rank": "NORMAL",
+            "xpReward": 250,
+            "progressionRulesetVersion": "1.0.0",
+            "skeleton": "SKEL_DEMON",
+            "ai": "AI_04_GUARDIAN",
+            "hp": 679,
+            "atk": 189,
+            "def": 17,
+            "agi": 8,
+            "maxBreak": 60,
+            "weakPhysical": "SLASH_PIERCE",
+            "resistPhysical": "NONE",
+            "weakElement": "ICE",
+            "element": "DARK",
+            "behaviorNodes": [
+              {
+                "id": "ENEMY_F001_0_NORMAL",
+                "name": "連撃",
+                "weight": 55,
+                "damageMult": 1,
+                "baseDelay": 12,
+                "postDelay": 0,
+                "targetRule": "HATE",
+                "isTelegraphedSkill": false,
+                "telegraphCounts": 0,
+                "cooldown": 0,
+                "phase": 1
+              },
+              {
+                "id": "ENEMY_F001_0_HEAVY",
+                "name": "崩撃",
+                "weight": 30,
+                "damageMult": 2.7,
+                "baseDelay": 14,
+                "postDelay": 28,
+                "targetRule": "HATE",
+                "isTelegraphedSkill": true,
+                "telegraphCounts": 6,
+                "cooldown": 24,
+                "phase": 1
+              },
+              {
+                "id": "ENEMY_F001_0_ULT",
+                "name": "深淵の咆哮",
+                "weight": 15,
+                "damageMult": 4.2,
+                "baseDelay": 18,
+                "postDelay": 45,
+                "targetRule": "ALL",
+                "isTelegraphedSkill": true,
+                "telegraphCounts": 8,
+                "cooldown": 40,
+                "phase": 2
+              }
+            ],
+            "phase2Concept": "武装変形",
+            "soul": {
+              "id": "SOUL_ENEMY_F001_0",
+              "monsterId": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野深淵執行者の魂",
+              "floor": 1,
+              "rank": 1,
+              "grade": "COMMON_SOUL",
+              "element": "DARK",
+              "passive": "SKILL_MULT_AND_SP_SAVER",
+              "effectMultiplier": 1,
+              "craftCategory": "OVERLORD_IMPRINT",
+              "skeleton": "SKEL_DEMON",
+              "rulesetVersion": "1.0.0",
+              "burst": {
+                "spCost": 40,
+                "damageMult": 2.4099999999999997,
+                "element": "DARK",
+                "breakDamage": 40
+              }
+            },
+            "soulDropRate": 0.12
+          },
+          "mirror": false,
+          "phase2": false,
+          "parryReady": false
+        },
+        "party": [
+          {
+            "id": "PLAYER",
+            "name": "シリイン",
+            "role": "PLAYER",
+            "weapon": "SWORD_1H",
+            "element": "NONE",
+            "hp": 47,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "front": true,
+            "subEquipment": "EMPTY"
+          },
+          {
+            "id": "DPS",
+            "name": "ジディク",
+            "role": "DPS",
+            "weapon": "RAPIER",
+            "element": "NONE",
+            "hp": 70,
+            "maxHp": 429,
+            "sp": 80,
+            "maxSp": 100,
+            "front": false,
+            "subEquipment": "EMPTY"
+          },
+          {
+            "id": "TANK",
+            "name": "Flint",
+            "role": "TANK",
+            "weapon": "KATANA",
+            "element": "NONE",
+            "hp": 56,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "front": true,
+            "subEquipment": "EMPTY"
+          },
+          {
+            "id": "HEAL",
+            "name": "Frost",
+            "role": "HEAL",
+            "weapon": "DAGGER",
+            "element": "NONE",
+            "hp": 142,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "front": false,
+            "subEquipment": "EMPTY"
+          }
+        ],
+        "count": 4,
+        "targetId": "BODY"
+      },
+      "events": [
+        {
+          "kind": "ATTACK",
+          "actorId": "PLAYER",
+          "targetId": "ENEMY_F001_0",
+          "damage": 122,
+          "hits": 1,
+          "weight": "NORMAL",
+          "after": {
+            "enemy": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野深淵執行者",
+              "hp": 557,
+              "maxHp": 679,
+              "breakGauge": 14.224,
+              "maxBreak": 60,
+              "breakRemaining": 0,
+              "breakRecoveryRemaining": 0,
+              "activePostDelay": 0,
+              "parryRemaining": 0,
+              "definition": {
+                "id": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野深淵執行者",
+                "floor": 1,
+                "rank": "NORMAL",
+                "xpReward": 250,
+                "progressionRulesetVersion": "1.0.0",
+                "skeleton": "SKEL_DEMON",
+                "ai": "AI_04_GUARDIAN",
+                "hp": 679,
+                "atk": 189,
+                "def": 17,
+                "agi": 8,
+                "maxBreak": 60,
+                "weakPhysical": "SLASH_PIERCE",
+                "resistPhysical": "NONE",
+                "weakElement": "ICE",
+                "element": "DARK",
+                "behaviorNodes": [
+                  {
+                    "id": "ENEMY_F001_0_NORMAL",
+                    "name": "連撃",
+                    "weight": 55,
+                    "damageMult": 1,
+                    "baseDelay": 12,
+                    "postDelay": 0,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": false,
+                    "telegraphCounts": 0,
+                    "cooldown": 0,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_HEAVY",
+                    "name": "崩撃",
+                    "weight": 30,
+                    "damageMult": 2.7,
+                    "baseDelay": 14,
+                    "postDelay": 28,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 6,
+                    "cooldown": 24,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_ULT",
+                    "name": "深淵の咆哮",
+                    "weight": 15,
+                    "damageMult": 4.2,
+                    "baseDelay": 18,
+                    "postDelay": 45,
+                    "targetRule": "ALL",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 8,
+                    "cooldown": 40,
+                    "phase": 2
+                  }
+                ],
+                "phase2Concept": "武装変形",
+                "soul": {
+                  "id": "SOUL_ENEMY_F001_0",
+                  "monsterId": "ENEMY_F001_0",
+                  "name": "石造迷宮・黒鉄荒野深淵執行者の魂",
+                  "floor": 1,
+                  "rank": 1,
+                  "grade": "COMMON_SOUL",
+                  "element": "DARK",
+                  "passive": "SKILL_MULT_AND_SP_SAVER",
+                  "effectMultiplier": 1,
+                  "craftCategory": "OVERLORD_IMPRINT",
+                  "skeleton": "SKEL_DEMON",
+                  "rulesetVersion": "1.0.0",
+                  "burst": {
+                    "spCost": 40,
+                    "damageMult": 2.4099999999999997,
+                    "element": "DARK",
+                    "breakDamage": 40
+                  }
+                },
+                "soulDropRate": 0.12
+              },
+              "mirror": false,
+              "phase2": false,
+              "intent": {
+                "node": {
+                  "id": "ENEMY_F001_0_ULT",
+                  "name": "深淵の咆哮",
+                  "weight": 15,
+                  "damageMult": 4.2,
+                  "baseDelay": 18,
+                  "postDelay": 45,
+                  "targetRule": "ALL",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 8,
+                  "cooldown": 40,
+                  "phase": 2
+                },
+                "remainingCounts": 4
+              },
+              "parryReady": true
+            },
+            "party": [
+              {
+                "id": "PLAYER",
+                "name": "シリイン",
+                "role": "PLAYER",
+                "weapon": "SWORD_1H",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "DPS",
+                "name": "ジディク",
+                "role": "DPS",
+                "weapon": "RAPIER",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "TANK",
+                "name": "Flint",
+                "role": "TANK",
+                "weapon": "KATANA",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "HEAL",
+                "name": "Frost",
+                "role": "HEAL",
+                "weapon": "DAGGER",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              }
+            ],
+            "count": 0,
+            "targetId": "BODY"
+          },
+          "switchEntry": false
+        },
+        {
+          "kind": "ATTACK",
+          "actorId": "DPS",
+          "targetId": "ENEMY_F001_0",
+          "damage": 125,
+          "hits": 1,
+          "weight": "LIGHT",
+          "skillId": "SK_RAP_01",
+          "after": {
+            "enemy": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野深淵執行者",
+              "hp": 432,
+              "maxHp": 679,
+              "breakGauge": 34.1376,
+              "maxBreak": 60,
+              "breakRemaining": 0,
+              "breakRecoveryRemaining": 0,
+              "activePostDelay": 0,
+              "parryRemaining": 0,
+              "definition": {
+                "id": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野深淵執行者",
+                "floor": 1,
+                "rank": "NORMAL",
+                "xpReward": 250,
+                "progressionRulesetVersion": "1.0.0",
+                "skeleton": "SKEL_DEMON",
+                "ai": "AI_04_GUARDIAN",
+                "hp": 679,
+                "atk": 189,
+                "def": 17,
+                "agi": 8,
+                "maxBreak": 60,
+                "weakPhysical": "SLASH_PIERCE",
+                "resistPhysical": "NONE",
+                "weakElement": "ICE",
+                "element": "DARK",
+                "behaviorNodes": [
+                  {
+                    "id": "ENEMY_F001_0_NORMAL",
+                    "name": "連撃",
+                    "weight": 55,
+                    "damageMult": 1,
+                    "baseDelay": 12,
+                    "postDelay": 0,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": false,
+                    "telegraphCounts": 0,
+                    "cooldown": 0,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_HEAVY",
+                    "name": "崩撃",
+                    "weight": 30,
+                    "damageMult": 2.7,
+                    "baseDelay": 14,
+                    "postDelay": 28,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 6,
+                    "cooldown": 24,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_ULT",
+                    "name": "深淵の咆哮",
+                    "weight": 15,
+                    "damageMult": 4.2,
+                    "baseDelay": 18,
+                    "postDelay": 45,
+                    "targetRule": "ALL",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 8,
+                    "cooldown": 40,
+                    "phase": 2
+                  }
+                ],
+                "phase2Concept": "武装変形",
+                "soul": {
+                  "id": "SOUL_ENEMY_F001_0",
+                  "monsterId": "ENEMY_F001_0",
+                  "name": "石造迷宮・黒鉄荒野深淵執行者の魂",
+                  "floor": 1,
+                  "rank": 1,
+                  "grade": "COMMON_SOUL",
+                  "element": "DARK",
+                  "passive": "SKILL_MULT_AND_SP_SAVER",
+                  "effectMultiplier": 1,
+                  "craftCategory": "OVERLORD_IMPRINT",
+                  "skeleton": "SKEL_DEMON",
+                  "rulesetVersion": "1.0.0",
+                  "burst": {
+                    "spCost": 40,
+                    "damageMult": 2.4099999999999997,
+                    "element": "DARK",
+                    "breakDamage": 40
+                  }
+                },
+                "soulDropRate": 0.12
+              },
+              "mirror": false,
+              "phase2": false,
+              "intent": {
+                "node": {
+                  "id": "ENEMY_F001_0_ULT",
+                  "name": "深淵の咆哮",
+                  "weight": 15,
+                  "damageMult": 4.2,
+                  "baseDelay": 18,
+                  "postDelay": 45,
+                  "targetRule": "ALL",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 8,
+                  "cooldown": 40,
+                  "phase": 2
+                },
+                "remainingCounts": 3
+              },
+              "parryReady": true
+            },
+            "party": [
+              {
+                "id": "PLAYER",
+                "name": "シリイン",
+                "role": "PLAYER",
+                "weapon": "SWORD_1H",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "DPS",
+                "name": "ジディク",
+                "role": "DPS",
+                "weapon": "RAPIER",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 80,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "TANK",
+                "name": "Flint",
+                "role": "TANK",
+                "weapon": "KATANA",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "HEAL",
+                "name": "Frost",
+                "role": "HEAL",
+                "weapon": "DAGGER",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              }
+            ],
+            "count": 1,
+            "targetId": "BODY"
+          },
+          "switchEntry": false
+        },
+        {
+          "kind": "HURT",
+          "actorId": "ENEMY_F001_0",
+          "targetId": "PLAYER",
+          "damage": 382,
+          "hits": 1,
+          "weight": "NORMAL",
+          "after": {
+            "enemy": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野深淵執行者",
+              "hp": 432,
+              "maxHp": 679,
+              "breakGauge": 34.1376,
+              "maxBreak": 60,
+              "breakRemaining": 0,
+              "breakRecoveryRemaining": 0,
+              "activePostDelay": 0,
+              "parryRemaining": 0,
+              "definition": {
+                "id": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野深淵執行者",
+                "floor": 1,
+                "rank": "NORMAL",
+                "xpReward": 250,
+                "progressionRulesetVersion": "1.0.0",
+                "skeleton": "SKEL_DEMON",
+                "ai": "AI_04_GUARDIAN",
+                "hp": 679,
+                "atk": 189,
+                "def": 17,
+                "agi": 8,
+                "maxBreak": 60,
+                "weakPhysical": "SLASH_PIERCE",
+                "resistPhysical": "NONE",
+                "weakElement": "ICE",
+                "element": "DARK",
+                "behaviorNodes": [
+                  {
+                    "id": "ENEMY_F001_0_NORMAL",
+                    "name": "連撃",
+                    "weight": 55,
+                    "damageMult": 1,
+                    "baseDelay": 12,
+                    "postDelay": 0,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": false,
+                    "telegraphCounts": 0,
+                    "cooldown": 0,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_HEAVY",
+                    "name": "崩撃",
+                    "weight": 30,
+                    "damageMult": 2.7,
+                    "baseDelay": 14,
+                    "postDelay": 28,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 6,
+                    "cooldown": 24,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_ULT",
+                    "name": "深淵の咆哮",
+                    "weight": 15,
+                    "damageMult": 4.2,
+                    "baseDelay": 18,
+                    "postDelay": 45,
+                    "targetRule": "ALL",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 8,
+                    "cooldown": 40,
+                    "phase": 2
+                  }
+                ],
+                "phase2Concept": "武装変形",
+                "soul": {
+                  "id": "SOUL_ENEMY_F001_0",
+                  "monsterId": "ENEMY_F001_0",
+                  "name": "石造迷宮・黒鉄荒野深淵執行者の魂",
+                  "floor": 1,
+                  "rank": 1,
+                  "grade": "COMMON_SOUL",
+                  "element": "DARK",
+                  "passive": "SKILL_MULT_AND_SP_SAVER",
+                  "effectMultiplier": 1,
+                  "craftCategory": "OVERLORD_IMPRINT",
+                  "skeleton": "SKEL_DEMON",
+                  "rulesetVersion": "1.0.0",
+                  "burst": {
+                    "spCost": 40,
+                    "damageMult": 2.4099999999999997,
+                    "element": "DARK",
+                    "breakDamage": 40
+                  }
+                },
+                "soulDropRate": 0.12
+              },
+              "mirror": false,
+              "phase2": false,
+              "parryReady": false
+            },
+            "party": [
+              {
+                "id": "PLAYER",
+                "name": "シリイン",
+                "role": "PLAYER",
+                "weapon": "SWORD_1H",
+                "element": "NONE",
+                "hp": 47,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "DPS",
+                "name": "ジディク",
+                "role": "DPS",
+                "weapon": "RAPIER",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 80,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "TANK",
+                "name": "Flint",
+                "role": "TANK",
+                "weapon": "KATANA",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "HEAL",
+                "name": "Frost",
+                "role": "HEAL",
+                "weapon": "DAGGER",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              }
+            ],
+            "count": 4,
+            "targetId": "BODY"
+          },
+          "enemyAction": {
+            "enemyId": "ENEMY_F001_0",
+            "castId": "ENEMY_F001_0/1/4",
+            "node": {
+              "id": "ENEMY_F001_0_ULT",
+              "name": "深淵の咆哮",
+              "weight": 15,
+              "damageMult": 4.2,
+              "baseDelay": 18,
+              "postDelay": 45,
+              "targetRule": "ALL",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 8,
+              "cooldown": 40,
+              "phase": 2
+            },
+            "results": [
+              {
+                "actorId": "PLAYER",
+                "hpBefore": 429,
+                "hpAfter": 47,
+                "hits": [
+                  382
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "DPS",
+                "hpBefore": 429,
+                "hpAfter": 70,
+                "hits": [
+                  359
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "TANK",
+                "hpBefore": 429,
+                "hpAfter": 56,
+                "hits": [
+                  373
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "HEAL",
+                "hpBefore": 429,
+                "hpAfter": 142,
+                "hits": [
+                  287
+                ],
+                "parried": false,
+                "evaded": false
+              }
+            ]
+          }
+        },
+        {
+          "kind": "HURT",
+          "actorId": "ENEMY_F001_0",
+          "targetId": "DPS",
+          "damage": 359,
+          "hits": 1,
+          "weight": "NORMAL",
+          "after": {
+            "enemy": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野深淵執行者",
+              "hp": 432,
+              "maxHp": 679,
+              "breakGauge": 34.1376,
+              "maxBreak": 60,
+              "breakRemaining": 0,
+              "breakRecoveryRemaining": 0,
+              "activePostDelay": 0,
+              "parryRemaining": 0,
+              "definition": {
+                "id": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野深淵執行者",
+                "floor": 1,
+                "rank": "NORMAL",
+                "xpReward": 250,
+                "progressionRulesetVersion": "1.0.0",
+                "skeleton": "SKEL_DEMON",
+                "ai": "AI_04_GUARDIAN",
+                "hp": 679,
+                "atk": 189,
+                "def": 17,
+                "agi": 8,
+                "maxBreak": 60,
+                "weakPhysical": "SLASH_PIERCE",
+                "resistPhysical": "NONE",
+                "weakElement": "ICE",
+                "element": "DARK",
+                "behaviorNodes": [
+                  {
+                    "id": "ENEMY_F001_0_NORMAL",
+                    "name": "連撃",
+                    "weight": 55,
+                    "damageMult": 1,
+                    "baseDelay": 12,
+                    "postDelay": 0,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": false,
+                    "telegraphCounts": 0,
+                    "cooldown": 0,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_HEAVY",
+                    "name": "崩撃",
+                    "weight": 30,
+                    "damageMult": 2.7,
+                    "baseDelay": 14,
+                    "postDelay": 28,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 6,
+                    "cooldown": 24,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_ULT",
+                    "name": "深淵の咆哮",
+                    "weight": 15,
+                    "damageMult": 4.2,
+                    "baseDelay": 18,
+                    "postDelay": 45,
+                    "targetRule": "ALL",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 8,
+                    "cooldown": 40,
+                    "phase": 2
+                  }
+                ],
+                "phase2Concept": "武装変形",
+                "soul": {
+                  "id": "SOUL_ENEMY_F001_0",
+                  "monsterId": "ENEMY_F001_0",
+                  "name": "石造迷宮・黒鉄荒野深淵執行者の魂",
+                  "floor": 1,
+                  "rank": 1,
+                  "grade": "COMMON_SOUL",
+                  "element": "DARK",
+                  "passive": "SKILL_MULT_AND_SP_SAVER",
+                  "effectMultiplier": 1,
+                  "craftCategory": "OVERLORD_IMPRINT",
+                  "skeleton": "SKEL_DEMON",
+                  "rulesetVersion": "1.0.0",
+                  "burst": {
+                    "spCost": 40,
+                    "damageMult": 2.4099999999999997,
+                    "element": "DARK",
+                    "breakDamage": 40
+                  }
+                },
+                "soulDropRate": 0.12
+              },
+              "mirror": false,
+              "phase2": false,
+              "parryReady": false
+            },
+            "party": [
+              {
+                "id": "PLAYER",
+                "name": "シリイン",
+                "role": "PLAYER",
+                "weapon": "SWORD_1H",
+                "element": "NONE",
+                "hp": 47,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "DPS",
+                "name": "ジディク",
+                "role": "DPS",
+                "weapon": "RAPIER",
+                "element": "NONE",
+                "hp": 70,
+                "maxHp": 429,
+                "sp": 80,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "TANK",
+                "name": "Flint",
+                "role": "TANK",
+                "weapon": "KATANA",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "HEAL",
+                "name": "Frost",
+                "role": "HEAL",
+                "weapon": "DAGGER",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              }
+            ],
+            "count": 4,
+            "targetId": "BODY"
+          },
+          "enemyAction": {
+            "enemyId": "ENEMY_F001_0",
+            "castId": "ENEMY_F001_0/1/4",
+            "node": {
+              "id": "ENEMY_F001_0_ULT",
+              "name": "深淵の咆哮",
+              "weight": 15,
+              "damageMult": 4.2,
+              "baseDelay": 18,
+              "postDelay": 45,
+              "targetRule": "ALL",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 8,
+              "cooldown": 40,
+              "phase": 2
+            },
+            "results": [
+              {
+                "actorId": "PLAYER",
+                "hpBefore": 429,
+                "hpAfter": 47,
+                "hits": [
+                  382
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "DPS",
+                "hpBefore": 429,
+                "hpAfter": 70,
+                "hits": [
+                  359
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "TANK",
+                "hpBefore": 429,
+                "hpAfter": 56,
+                "hits": [
+                  373
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "HEAL",
+                "hpBefore": 429,
+                "hpAfter": 142,
+                "hits": [
+                  287
+                ],
+                "parried": false,
+                "evaded": false
+              }
+            ]
+          }
+        },
+        {
+          "kind": "HURT",
+          "actorId": "ENEMY_F001_0",
+          "targetId": "TANK",
+          "damage": 373,
+          "hits": 1,
+          "weight": "NORMAL",
+          "after": {
+            "enemy": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野深淵執行者",
+              "hp": 432,
+              "maxHp": 679,
+              "breakGauge": 34.1376,
+              "maxBreak": 60,
+              "breakRemaining": 0,
+              "breakRecoveryRemaining": 0,
+              "activePostDelay": 0,
+              "parryRemaining": 0,
+              "definition": {
+                "id": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野深淵執行者",
+                "floor": 1,
+                "rank": "NORMAL",
+                "xpReward": 250,
+                "progressionRulesetVersion": "1.0.0",
+                "skeleton": "SKEL_DEMON",
+                "ai": "AI_04_GUARDIAN",
+                "hp": 679,
+                "atk": 189,
+                "def": 17,
+                "agi": 8,
+                "maxBreak": 60,
+                "weakPhysical": "SLASH_PIERCE",
+                "resistPhysical": "NONE",
+                "weakElement": "ICE",
+                "element": "DARK",
+                "behaviorNodes": [
+                  {
+                    "id": "ENEMY_F001_0_NORMAL",
+                    "name": "連撃",
+                    "weight": 55,
+                    "damageMult": 1,
+                    "baseDelay": 12,
+                    "postDelay": 0,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": false,
+                    "telegraphCounts": 0,
+                    "cooldown": 0,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_HEAVY",
+                    "name": "崩撃",
+                    "weight": 30,
+                    "damageMult": 2.7,
+                    "baseDelay": 14,
+                    "postDelay": 28,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 6,
+                    "cooldown": 24,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_ULT",
+                    "name": "深淵の咆哮",
+                    "weight": 15,
+                    "damageMult": 4.2,
+                    "baseDelay": 18,
+                    "postDelay": 45,
+                    "targetRule": "ALL",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 8,
+                    "cooldown": 40,
+                    "phase": 2
+                  }
+                ],
+                "phase2Concept": "武装変形",
+                "soul": {
+                  "id": "SOUL_ENEMY_F001_0",
+                  "monsterId": "ENEMY_F001_0",
+                  "name": "石造迷宮・黒鉄荒野深淵執行者の魂",
+                  "floor": 1,
+                  "rank": 1,
+                  "grade": "COMMON_SOUL",
+                  "element": "DARK",
+                  "passive": "SKILL_MULT_AND_SP_SAVER",
+                  "effectMultiplier": 1,
+                  "craftCategory": "OVERLORD_IMPRINT",
+                  "skeleton": "SKEL_DEMON",
+                  "rulesetVersion": "1.0.0",
+                  "burst": {
+                    "spCost": 40,
+                    "damageMult": 2.4099999999999997,
+                    "element": "DARK",
+                    "breakDamage": 40
+                  }
+                },
+                "soulDropRate": 0.12
+              },
+              "mirror": false,
+              "phase2": false,
+              "parryReady": false
+            },
+            "party": [
+              {
+                "id": "PLAYER",
+                "name": "シリイン",
+                "role": "PLAYER",
+                "weapon": "SWORD_1H",
+                "element": "NONE",
+                "hp": 47,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "DPS",
+                "name": "ジディク",
+                "role": "DPS",
+                "weapon": "RAPIER",
+                "element": "NONE",
+                "hp": 70,
+                "maxHp": 429,
+                "sp": 80,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "TANK",
+                "name": "Flint",
+                "role": "TANK",
+                "weapon": "KATANA",
+                "element": "NONE",
+                "hp": 56,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "HEAL",
+                "name": "Frost",
+                "role": "HEAL",
+                "weapon": "DAGGER",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              }
+            ],
+            "count": 4,
+            "targetId": "BODY"
+          },
+          "enemyAction": {
+            "enemyId": "ENEMY_F001_0",
+            "castId": "ENEMY_F001_0/1/4",
+            "node": {
+              "id": "ENEMY_F001_0_ULT",
+              "name": "深淵の咆哮",
+              "weight": 15,
+              "damageMult": 4.2,
+              "baseDelay": 18,
+              "postDelay": 45,
+              "targetRule": "ALL",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 8,
+              "cooldown": 40,
+              "phase": 2
+            },
+            "results": [
+              {
+                "actorId": "PLAYER",
+                "hpBefore": 429,
+                "hpAfter": 47,
+                "hits": [
+                  382
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "DPS",
+                "hpBefore": 429,
+                "hpAfter": 70,
+                "hits": [
+                  359
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "TANK",
+                "hpBefore": 429,
+                "hpAfter": 56,
+                "hits": [
+                  373
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "HEAL",
+                "hpBefore": 429,
+                "hpAfter": 142,
+                "hits": [
+                  287
+                ],
+                "parried": false,
+                "evaded": false
+              }
+            ]
+          }
+        },
+        {
+          "kind": "HURT",
+          "actorId": "ENEMY_F001_0",
+          "targetId": "HEAL",
+          "damage": 287,
+          "hits": 1,
+          "weight": "NORMAL",
+          "after": {
+            "enemy": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野深淵執行者",
+              "hp": 432,
+              "maxHp": 679,
+              "breakGauge": 34.1376,
+              "maxBreak": 60,
+              "breakRemaining": 0,
+              "breakRecoveryRemaining": 0,
+              "activePostDelay": 0,
+              "parryRemaining": 0,
+              "definition": {
+                "id": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野深淵執行者",
+                "floor": 1,
+                "rank": "NORMAL",
+                "xpReward": 250,
+                "progressionRulesetVersion": "1.0.0",
+                "skeleton": "SKEL_DEMON",
+                "ai": "AI_04_GUARDIAN",
+                "hp": 679,
+                "atk": 189,
+                "def": 17,
+                "agi": 8,
+                "maxBreak": 60,
+                "weakPhysical": "SLASH_PIERCE",
+                "resistPhysical": "NONE",
+                "weakElement": "ICE",
+                "element": "DARK",
+                "behaviorNodes": [
+                  {
+                    "id": "ENEMY_F001_0_NORMAL",
+                    "name": "連撃",
+                    "weight": 55,
+                    "damageMult": 1,
+                    "baseDelay": 12,
+                    "postDelay": 0,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": false,
+                    "telegraphCounts": 0,
+                    "cooldown": 0,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_HEAVY",
+                    "name": "崩撃",
+                    "weight": 30,
+                    "damageMult": 2.7,
+                    "baseDelay": 14,
+                    "postDelay": 28,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 6,
+                    "cooldown": 24,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_ULT",
+                    "name": "深淵の咆哮",
+                    "weight": 15,
+                    "damageMult": 4.2,
+                    "baseDelay": 18,
+                    "postDelay": 45,
+                    "targetRule": "ALL",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 8,
+                    "cooldown": 40,
+                    "phase": 2
+                  }
+                ],
+                "phase2Concept": "武装変形",
+                "soul": {
+                  "id": "SOUL_ENEMY_F001_0",
+                  "monsterId": "ENEMY_F001_0",
+                  "name": "石造迷宮・黒鉄荒野深淵執行者の魂",
+                  "floor": 1,
+                  "rank": 1,
+                  "grade": "COMMON_SOUL",
+                  "element": "DARK",
+                  "passive": "SKILL_MULT_AND_SP_SAVER",
+                  "effectMultiplier": 1,
+                  "craftCategory": "OVERLORD_IMPRINT",
+                  "skeleton": "SKEL_DEMON",
+                  "rulesetVersion": "1.0.0",
+                  "burst": {
+                    "spCost": 40,
+                    "damageMult": 2.4099999999999997,
+                    "element": "DARK",
+                    "breakDamage": 40
+                  }
+                },
+                "soulDropRate": 0.12
+              },
+              "mirror": false,
+              "phase2": false,
+              "parryReady": false
+            },
+            "party": [
+              {
+                "id": "PLAYER",
+                "name": "シリイン",
+                "role": "PLAYER",
+                "weapon": "SWORD_1H",
+                "element": "NONE",
+                "hp": 47,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "DPS",
+                "name": "ジディク",
+                "role": "DPS",
+                "weapon": "RAPIER",
+                "element": "NONE",
+                "hp": 70,
+                "maxHp": 429,
+                "sp": 80,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "TANK",
+                "name": "Flint",
+                "role": "TANK",
+                "weapon": "KATANA",
+                "element": "NONE",
+                "hp": 56,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "HEAL",
+                "name": "Frost",
+                "role": "HEAL",
+                "weapon": "DAGGER",
+                "element": "NONE",
+                "hp": 142,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              }
+            ],
+            "count": 4,
+            "targetId": "BODY"
+          },
+          "enemyAction": {
+            "enemyId": "ENEMY_F001_0",
+            "castId": "ENEMY_F001_0/1/4",
+            "node": {
+              "id": "ENEMY_F001_0_ULT",
+              "name": "深淵の咆哮",
+              "weight": 15,
+              "damageMult": 4.2,
+              "baseDelay": 18,
+              "postDelay": 45,
+              "targetRule": "ALL",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 8,
+              "cooldown": 40,
+              "phase": 2
+            },
+            "results": [
+              {
+                "actorId": "PLAYER",
+                "hpBefore": 429,
+                "hpAfter": 47,
+                "hits": [
+                  382
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "DPS",
+                "hpBefore": 429,
+                "hpAfter": 70,
+                "hits": [
+                  359
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "TANK",
+                "hpBefore": 429,
+                "hpAfter": 56,
+                "hits": [
+                  373
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "HEAL",
+                "hpBefore": 429,
+                "hpAfter": 142,
+                "hits": [
+                  287
+                ],
+                "parried": false,
+                "evaded": false
+              }
+            ]
+          }
+        }
+      ],
+      "omitted": 0
+    },
+    "snapshot": {
+      "formationRulesetVersion": "1.1.0",
+      "playerWeakBreaks": 0,
+      "mirrorMode": false,
+      "skillRulesetVersion": "2.0.0",
+      "legacySkills": false,
+      "telemetry": {
+        "rulesetVersion": "1.0.0",
+        "counts": {
+          "CRISIS_EDGE": 1
+        },
+        "parries": 0,
+        "tripleChains": 0,
+        "chainParticipants": []
+      },
+      "telemetryContext": {},
+      "bossRulesetVersion": "1.0.0",
+      "party": [
+        {
+          "id": "PLAYER",
+          "name": "シリイン",
+          "role": "PLAYER",
+          "level": 1,
+          "stats": {
+            "STR": 8,
+            "VIT": 8,
+            "AGI": 8,
+            "DEX": 8
+          },
+          "hp": 47,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "atk": 110,
+          "def": 14,
+          "weaponType": "SWORD_1H",
+          "physicalAttr": "SLASH",
+          "element": "NONE",
+          "proficiency": 0.15,
+          "totalWT": 7.5,
+          "waitCount": 7,
+          "activePostDelay": 0,
+          "hate": 92.7775,
+          "parryRemaining": 0,
+          "provokeRemaining": 0,
+          "guardRemaining": 996,
+          "buffs": [],
+          "ailments": {},
+          "resistance": {},
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "damageTaken": 382,
+          "experience": 0,
+          "progressionRulesetVersion": "1.0.0",
+          "skillMasteryRulesetVersion": "1.0.0",
+          "skillMastery": {},
+          "tier1Front": true,
+          "authorityOpening": false,
+          "authorityParryRemaining": 0,
+          "superArmorRemaining": 0,
+          "castDamageTakenMultiplier": 1,
+          "shieldHp": 0
+        },
+        {
+          "id": "DPS",
+          "name": "ジディク",
+          "role": "DPS",
+          "level": 1,
+          "stats": {
+            "STR": 8,
+            "VIT": 8,
+            "AGI": 8,
+            "DEX": 8
+          },
+          "hp": 70,
+          "maxHp": 429,
+          "sp": 80,
+          "maxSp": 100,
+          "atk": 102,
+          "def": 14,
+          "weaponType": "RAPIER",
+          "physicalAttr": "PIERCE",
+          "element": "NONE",
+          "proficiency": 0.3,
+          "totalWT": 4,
+          "waitCount": 13,
+          "activePostDelay": 7,
+          "hate": 33.46875,
+          "parryRemaining": 0,
+          "provokeRemaining": 0,
+          "guardRemaining": 996,
+          "buffs": [],
+          "ailments": {},
+          "resistance": {},
+          "potions": {
+            "hp": 3,
+            "cleanse": 2
+          },
+          "damageTaken": 359,
+          "experience": 0,
+          "progressionRulesetVersion": "1.0.0",
+          "skillMasteryRulesetVersion": "1.0.0",
+          "skillMastery": {
+            "SK_RAP_01": 3
+          },
+          "tier1Front": false,
+          "authorityOpening": false,
+          "authorityParryRemaining": 0,
+          "superArmorRemaining": 0,
+          "castDamageTakenMultiplier": 1,
+          "shieldHp": 0
+        },
+        {
+          "id": "TANK",
+          "name": "Flint",
+          "role": "TANK",
+          "level": 1,
+          "stats": {
+            "STR": 8,
+            "VIT": 8,
+            "AGI": 8,
+            "DEX": 8
+          },
+          "hp": 56,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "atk": 117,
+          "def": 14,
+          "weaponType": "KATANA",
+          "physicalAttr": "SLASH",
+          "element": "NONE",
+          "proficiency": 0,
+          "totalWT": 11.5,
+          "waitCount": 996,
+          "activePostDelay": 0,
+          "hate": 85,
+          "parryRemaining": 0,
+          "provokeRemaining": 0,
+          "guardRemaining": 996,
+          "buffs": [],
+          "ailments": {},
+          "resistance": {},
+          "potions": {
+            "hp": 4,
+            "cleanse": 2
+          },
+          "damageTaken": 373,
+          "experience": 0,
+          "progressionRulesetVersion": "1.0.0",
+          "skillMasteryRulesetVersion": "1.0.0",
+          "skillMastery": {},
+          "tier1Front": true,
+          "authorityOpening": true,
+          "authorityParryRemaining": 0,
+          "superArmorRemaining": 0,
+          "shieldHp": 0
+        },
+        {
+          "id": "HEAL",
+          "name": "Frost",
+          "role": "HEAL",
+          "level": 1,
+          "stats": {
+            "STR": 8,
+            "VIT": 8,
+            "AGI": 8,
+            "DEX": 8
+          },
+          "hp": 142,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "atk": 96,
+          "def": 14,
+          "weaponType": "DAGGER",
+          "physicalAttr": "PIERCE",
+          "element": "NONE",
+          "proficiency": 0,
+          "totalWT": 3.5,
+          "waitCount": 996,
+          "activePostDelay": 0,
+          "hate": 25.5,
+          "parryRemaining": 0,
+          "provokeRemaining": 0,
+          "guardRemaining": 996,
+          "buffs": [],
+          "ailments": {},
+          "resistance": {},
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "damageTaken": 287,
+          "experience": 0,
+          "progressionRulesetVersion": "1.0.0",
+          "skillMasteryRulesetVersion": "1.0.0",
+          "skillMastery": {},
+          "tier1Front": false,
+          "authorityOpening": true,
+          "authorityParryRemaining": 0,
+          "superArmorRemaining": 0,
+          "shieldHp": 0
+        }
+      ],
+      "enemy": {
+        "id": "ENEMY_F001_0",
+        "name": "石造迷宮・黒鉄荒野深淵執行者",
+        "role": "ENEMY",
+        "level": 10,
+        "stats": {
+          "STR": 8,
+          "VIT": 8,
+          "AGI": 8,
+          "DEX": 8
+        },
+        "hp": 432,
+        "maxHp": 679,
+        "sp": 100,
+        "maxSp": 100,
+        "atk": 189,
+        "def": 17,
+        "weaponType": "SWORD_1H",
+        "physicalAttr": "SLASH",
+        "element": "DARK",
+        "proficiency": 0,
+        "totalWT": 7.5,
+        "waitCount": 59,
+        "activePostDelay": 42,
+        "hate": 100,
+        "parryRemaining": 0,
+        "provokeRemaining": 0,
+        "guardRemaining": 0,
+        "buffs": [],
+        "ailments": {},
+        "resistance": {},
+        "potions": {
+          "hp": 6,
+          "cleanse": 4
+        },
+        "damageTaken": 247,
+        "definition": {
+          "id": "ENEMY_F001_0",
+          "name": "石造迷宮・黒鉄荒野深淵執行者",
+          "floor": 1,
+          "rank": "NORMAL",
+          "xpReward": 250,
+          "progressionRulesetVersion": "1.0.0",
+          "skeleton": "SKEL_DEMON",
+          "ai": "AI_04_GUARDIAN",
+          "hp": 679,
+          "atk": 189,
+          "def": 17,
+          "agi": 8,
+          "maxBreak": 60,
+          "weakPhysical": "SLASH_PIERCE",
+          "resistPhysical": "NONE",
+          "weakElement": "ICE",
+          "element": "DARK",
+          "behaviorNodes": [
+            {
+              "id": "ENEMY_F001_0_NORMAL",
+              "name": "連撃",
+              "weight": 55,
+              "damageMult": 1,
+              "baseDelay": 12,
+              "postDelay": 0,
+              "targetRule": "HATE",
+              "isTelegraphedSkill": false,
+              "telegraphCounts": 0,
+              "cooldown": 0,
+              "phase": 1
+            },
+            {
+              "id": "ENEMY_F001_0_HEAVY",
+              "name": "崩撃",
+              "weight": 30,
+              "damageMult": 2.7,
+              "baseDelay": 14,
+              "postDelay": 28,
+              "targetRule": "HATE",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 6,
+              "cooldown": 24,
+              "phase": 1
+            },
+            {
+              "id": "ENEMY_F001_0_ULT",
+              "name": "深淵の咆哮",
+              "weight": 15,
+              "damageMult": 4.2,
+              "baseDelay": 18,
+              "postDelay": 45,
+              "targetRule": "ALL",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 8,
+              "cooldown": 40,
+              "phase": 2
+            }
+          ],
+          "phase2Concept": "武装変形",
+          "soul": {
+            "id": "SOUL_ENEMY_F001_0",
+            "monsterId": "ENEMY_F001_0",
+            "name": "石造迷宮・黒鉄荒野深淵執行者の魂",
+            "floor": 1,
+            "rank": 1,
+            "grade": "COMMON_SOUL",
+            "element": "DARK",
+            "passive": "SKILL_MULT_AND_SP_SAVER",
+            "effectMultiplier": 1,
+            "craftCategory": "OVERLORD_IMPRINT",
+            "skeleton": "SKEL_DEMON",
+            "rulesetVersion": "1.0.0",
+            "burst": {
+              "spCost": 40,
+              "damageMult": 2.4099999999999997,
+              "element": "DARK",
+              "breakDamage": 40
+            }
+          },
+          "soulDropRate": 0.12
+        },
+        "maxBreak": 60,
+        "breakGauge": 34.1376,
+        "breakRemaining": 0,
+        "breakRecoveryRemaining": 0,
+        "phase2": false,
+        "cooldowns": {
+          "ENEMY_F001_0_ULT": 40
+        },
+        "turns": 1,
+        "superArmorRemaining": 0,
+        "authorityParryRemaining": 0,
+        "shieldHp": 0
+      },
+      "count": 4,
+      "actions": 3,
+      "breaks": 0,
+      "firstBreakTurn": 0,
+      "parries": 0,
+      "switchCount": 0,
+      "log": [
+        "シリインの通常攻撃",
+        "ジディクのリニア・スラスト",
+        "石造迷宮・黒鉄荒野深淵執行者の深淵の咆哮：シリインに382",
+        "石造迷宮・黒鉄荒野深淵執行者の深淵の咆哮：ジディクに359",
+        "石造迷宮・黒鉄荒野深淵執行者の深淵の咆哮：Flintに373",
+        "石造迷宮・黒鉄荒野深淵執行者の深淵の咆哮：Frostに287"
+      ],
+      "slots": [
+        "PLAYER",
+        "TANK",
+        "DPS",
+        "HEAL"
+      ],
+      "stance": "HATE_DIVERT",
+      "chain": 0,
+      "chainRemaining": 0,
+      "switchCooldown": 0,
+      "rearTicks": 4,
+      "auraTicks": 4,
+      "randomState": 1767624658,
+      "previousTiers": {
+        "PLAYER": 0,
+        "DPS": 1
+      },
+      "oneShotRiskDetected": false,
+      "targetId": "BODY"
+    },
+    "actorPresentationPlan": [
+      {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "86fdfaaf4f48f46d87aff991859d9495af23d41e5f53f565990de27f177ec1f4",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "0d8e50efcb266b8d58a2441b5bdc59de5d3c02bfb577b056ac529d43ff60139f",
+          "seed": 765976805,
+          "actor": "PLAYER",
+          "enemy": "DEMON",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER",
+          "itemId": "flow/PLAYER/SWORD_1H",
+          "enemyId": "ENEMY_F001_0",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 0,
+          "sparkSeed": 218924271
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "37e75e3cc44c38409080a520ef76b03991912b9348280ed2507e680cf5a5e4f0",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "0d8e50efcb266b8d58a2441b5bdc59de5d3c02bfb577b056ac529d43ff60139f",
+            "seed": 765976805,
+            "actor": "PLAYER",
+            "enemy": "DEMON",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER",
+            "itemId": "flow/PLAYER/SWORD_1H",
+            "enemyId": "ENEMY_F001_0",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 0,
+            "sparkSeed": 218924271
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 2485044734,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 1804566246,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 4026342679,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 323365976,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 2192921044,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-3",
+        "character": {
+          "seed": 765976805,
+          "actor": "PLAYER",
+          "weapon": "SWORD_1H",
+          "subEquipment": "EMPTY",
+          "subjectId": "PLAYER",
+          "itemId": "flow/PLAYER/SWORD_1H",
+          "floor": 1,
+          "rarity": "COMMON",
+          "enemy": "DEMON",
+          "enemyId": "ENEMY_F001_0"
+        },
+        "characterDigest": "f996250f7ea03efce0525534e08953ce0b7c3f49d9b3085c1185db6b3782c485"
+      },
+      {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "86fdfaaf4f48f46d87aff991859d9495af23d41e5f53f565990de27f177ec1f4",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "0d8e50efcb266b8d58a2441b5bdc59de5d3c02bfb577b056ac529d43ff60139f",
+          "seed": 765976805,
+          "actor": "DPS",
+          "enemy": "DEMON",
+          "weapon": "SWORD_1H",
+          "subjectId": "DPS",
+          "itemId": "flow/DPS/RAPIER",
+          "enemyId": "ENEMY_F001_0",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 0,
+          "sparkSeed": 661941680
+        },
+        "skill": "THUNDER_THRUST",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "16fb34470bce3b9c61abb7678f210ec8bacd19de5e84637ff7e2f49882a2fedb",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "0d8e50efcb266b8d58a2441b5bdc59de5d3c02bfb577b056ac529d43ff60139f",
+            "seed": 765976805,
+            "actor": "DPS",
+            "enemy": "DEMON",
+            "weapon": "SWORD_1H",
+            "subjectId": "DPS",
+            "itemId": "flow/DPS/RAPIER",
+            "enemyId": "ENEMY_F001_0",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 0,
+            "sparkSeed": 661941680
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "THUNDER_STEP",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-2.0.0",
+            "style": "THRUST",
+            "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+          }
+        },
+        "duration": 800,
+        "impactAt": 280,
+        "stop": 18,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            90
+          ],
+          [
+            155,
+            200
+          ],
+          [
+            215,
+            248
+          ],
+          [
+            280,
+            320
+          ],
+          [
+            298,
+            368
+          ],
+          [
+            365,
+            450
+          ],
+          [
+            650,
+            620
+          ],
+          [
+            800,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 215,
+            "seed": 3495116779,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 328,
+            "seed": 1224042117,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 215,
+            "end": 393,
+            "seed": 4072220134,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 280,
+            "end": 430,
+            "seed": 2741531268,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 315,
+            "end": 470,
+            "seed": 780553984,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-3",
+        "character": {
+          "seed": 765976805,
+          "actor": "DPS",
+          "weapon": "RAPIER",
+          "subEquipment": "EMPTY",
+          "subjectId": "DPS",
+          "itemId": "flow/DPS/RAPIER",
+          "floor": 1,
+          "rarity": "COMMON",
+          "enemy": "DEMON",
+          "enemyId": "ENEMY_F001_0"
+        },
+        "characterDigest": "f996250f7ea03efce0525534e08953ce0b7c3f49d9b3085c1185db6b3782c485"
+      },
+      null
+    ],
+    "clocks": [
+      {
+        "duration": 462,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            190,
+            500
+          ],
+          [
+            242,
+            552
+          ],
+          [
+            462,
+            1180
+          ]
+        ],
+        "impacts": [
+          190
+        ],
+        "stops": [
+          52
+        ]
+      },
+      {
+        "duration": 622,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            300,
+            280
+          ],
+          [
+            342,
+            298
+          ],
+          [
+            622,
+            800
+          ]
+        ],
+        "impacts": [
+          300
+        ],
+        "stops": [
+          42
+        ]
+      },
+      {
+        "duration": 1344,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            800,
+            1100
+          ],
+          [
+            884,
+            1184
+          ],
+          [
+            1344,
+            1980
+          ]
+        ],
+        "impacts": [
+          800
+        ],
+        "stops": [
+          84
+        ]
+      }
+    ]
+  }
+}

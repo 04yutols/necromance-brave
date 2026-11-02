@@ -7,7 +7,7 @@
 <label>敵<select id="enemy"><option value="SKEL_WRAITH">レイス</option><option value="SKEL_PLANT">植物</option><option value="SKEL_WYVERN">ワイバーン</option><option value="SKEL_DRAKE">結晶竜</option><option value="SKEL_DEMON">執行者</option></select></label>
 <label>演出<select id="speed"><option value="NORMAL">通常</option><option value="FAST">高速</option><option value="SKIP">省略</option></select></label>
 <label>反復再生の回数<input id="repeat" type="number" min="1" max="60" step="1" value="1" required></label>
-</div><p class="note">反復再生は描画の負荷試験です。実際の進行で20戦・60戦する確認とは区別します。省略では描画間隔を計測できません。</p></fieldset>
+</div><label><input id="profile" type="checkbox">処理別の時間も記録する（原因調査用）</label><p class="note">原因調査用の記録は計測負荷を含みます。描画間隔の比較はチェックを外して行ってください。</p><p class="note">反復再生は描画の負荷試験です。実際の進行で20戦・60戦する確認とは区別します。省略では描画間隔を計測できません。</p></fieldset>
 <div class="actions"><button id="start" type="submit">計測を始める</button><button id="export" type="button" disabled>結果をJSONで保存</button></div></form>
 <p id="status" tabindex="-1" role="status" aria-live="polite">条件を選んで開始してください。</p>
 <section id="results" aria-labelledby="results-title" hidden><h2 id="results-title">計測結果</h2><p id="summary"></p><div class="table-scroll"><table><thead><tr><th>回</th><th>状態</th><th>初回サンプルまで</th><th>描画間隔 P95</th><th>最大間隔</th><th>50ms超</th></tr></thead><tbody id="rows"></tbody></table></div><p class="note">値はrequestAnimationFrameの呼び出し間隔です。実際の画面表示のFPSや、ゲームのタップ応答時間を直接測った値ではありません。機種名と実機の区分は入力情報として保存します。</p></section>

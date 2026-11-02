@@ -1,0 +1,17 @@
+{
+  "baseCommit": "fb6dccdb508e79cc9684faffa29da11edbeaacf1",
+  "preflightDirtyBuild": true,
+  "renderers": [
+    {
+      "path": "packages/ui-client/src/renderer/LiveBattleScene.ts",
+      "instrumentedBeforeSha256": "43f4ba02c75446e9ae559fdfa632e9f2774540b45291ba92ecca63af0cd90400",
+      "afterSha256": "a1527273290dee3073c703843e7c9c3c96db1a4a5c5b34c97dcec83fad029b76"
+    },
+    {
+      "path": "packages/ui-client/src/renderer/EnemyCastScene.ts",
+      "instrumentedBeforeSha256": "150590aa959635105b27709e5e653156abb85110317f2cdc8aba0c1bac44fb91",
+      "afterSha256": "c983a8052935785e2566cc544331be7182a90d58e26ee4cb18c52ddf5a888591"
+    }
+  ],
+  "note": "The baseline is the base commit with optional diagnostic instrumentation, before cache and HUD changes. Diagnostic runs used development builds; deployment records identify the final clean source commit separately."
+}

@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 test.skip(!process.env.DEVICE_SITE_ROOT,'Run with the isolated delivery configuration');
-const output=fileURLToPath(new URL('../../../docs/design/device-quality/delivery/',import.meta.url));
+const output=process.env.DEVICE_EVIDENCE_DIR??fileURLToPath(new URL('../../../docs/design/device-quality/delivery/',import.meta.url));
 test('the packaged root serves only the measurement entry and its dependencies',async({page,request})=>{
  await page.goto('/');await expect(page.locator('h1')).toHaveText('端末での戦闘計測');await expect(page.locator('#delivery-status')).toContainText('iPhone');
  for(const path of ['/.git/config','/src/main.ts','/package.json','/sync-server/','/pixel-lab.html'])expect((await request.get(path)).status()).toBe(404);

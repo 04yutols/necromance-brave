@@ -1,7 +1,7 @@
 import {test,expect,type Page} from '@playwright/test';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
-const root=fileURLToPath(new URL('../../../docs/design/device-quality/preflight/',import.meta.url));
+const root=process.env.DEVICE_EVIDENCE_DIR??fileURLToPath(new URL('../../../docs/design/device-quality/preflight/',import.meta.url));
 const key='necromance-device-probe-report-v1';
 async function record(page:Page){return page.evaluate(k=>JSON.parse(sessionStorage.getItem(k)!),key);}
 async function start(page:Page,speed='NORMAL',repeat=1){await page.goto('/battle-device-lab.html');await page.locator('#speed').selectOption(speed);await page.locator('#repeat').fill(String(repeat));await page.locator('#start').click();}

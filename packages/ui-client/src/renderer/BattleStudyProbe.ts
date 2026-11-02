@@ -3,5 +3,5 @@ export interface BattleStudyRecord {
  version:'battle-study-probe-1';batch:BattleVisualBatch;snapshot:ReturnType<CombatSession['snapshot']>;
  actorPresentationPlan:unknown;clocks:unknown;
 }
-export interface BattleStudyBridge {read():BattleStudyRecord}
+export interface BattleStudyBridge {read():BattleStudyRecord;renderProfile():import('./BattleRenderProfile.js').BattleRenderReport|null}
 declare global {interface Window {necromanceBattleStudy?:BattleStudyBridge}}
