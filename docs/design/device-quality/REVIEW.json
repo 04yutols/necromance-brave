@@ -1,0 +1,244 @@
+{
+  "version": "device-preflight-review-1",
+  "date": "2026-11-02",
+  "priority": "iPhone / Safari",
+  "functionalChecksPassed": true,
+  "physicalDeviceMeasured": false,
+  "performanceAccepted": false,
+  "rows": [
+    {
+      "browser": "chromium",
+      "mode": "normal",
+      "status": "COMPLETE",
+      "kind": "DESKTOP_PREFLIGHT",
+      "build": {
+        "commit": "77773451444c1c5c7bbc534f0095a0ccff4bfbfc",
+        "dirty": false
+      },
+      "trialCount": 1,
+      "intervalSamples": 111,
+      "p95Ms": [
+        40.299999952316284
+      ],
+      "heapAvailable": true
+    },
+    {
+      "browser": "chromium",
+      "mode": "fast",
+      "status": "COMPLETE",
+      "kind": "DESKTOP_PREFLIGHT",
+      "build": {
+        "commit": "74d96b8c3497bc2e12697510a3ceebb42d7f5ed9",
+        "dirty": true
+      },
+      "trialCount": 1,
+      "intervalSamples": 74,
+      "p95Ms": [
+        41.30000019073486
+      ],
+      "heapAvailable": true
+    },
+    {
+      "browser": "chromium",
+      "mode": "skip",
+      "status": "COMPLETE",
+      "kind": "DESKTOP_PREFLIGHT",
+      "build": {
+        "commit": "74d96b8c3497bc2e12697510a3ceebb42d7f5ed9",
+        "dirty": true
+      },
+      "trialCount": 2,
+      "intervalSamples": 0,
+      "p95Ms": [
+        null,
+        null
+      ],
+      "heapAvailable": true
+    },
+    {
+      "browser": "chromium",
+      "mode": "offline",
+      "status": "COMPLETE",
+      "kind": "DESKTOP_PREFLIGHT",
+      "build": {
+        "commit": "74d96b8c3497bc2e12697510a3ceebb42d7f5ed9",
+        "dirty": true
+      },
+      "trialCount": 1,
+      "intervalSamples": 0,
+      "p95Ms": [
+        null
+      ],
+      "heapAvailable": true
+    },
+    {
+      "browser": "chromium",
+      "mode": "cancelled",
+      "status": "INTERRUPTED",
+      "kind": "DESKTOP_PREFLIGHT",
+      "build": {
+        "commit": "74d96b8c3497bc2e12697510a3ceebb42d7f5ed9",
+        "dirty": true
+      },
+      "trialCount": 1,
+      "intervalSamples": 19,
+      "p95Ms": [
+        231.90000009536743
+      ],
+      "heapAvailable": true
+    },
+    {
+      "browser": "chromium",
+      "mode": "hidden",
+      "status": "INTERRUPTED",
+      "kind": "DESKTOP_PREFLIGHT",
+      "build": {
+        "commit": "74d96b8c3497bc2e12697510a3ceebb42d7f5ed9",
+        "dirty": true
+      },
+      "trialCount": 1,
+      "intervalSamples": 5,
+      "p95Ms": [
+        46.5
+      ],
+      "heapAvailable": true
+    },
+    {
+      "browser": "chromium",
+      "mode": "reload",
+      "status": "INTERRUPTED",
+      "kind": "DESKTOP_PREFLIGHT",
+      "build": {
+        "commit": "74d96b8c3497bc2e12697510a3ceebb42d7f5ed9",
+        "dirty": true
+      },
+      "trialCount": 1,
+      "intervalSamples": 4,
+      "p95Ms": [
+        44.39999985694885
+      ],
+      "heapAvailable": true
+    },
+    {
+      "browser": "webkit",
+      "mode": "normal",
+      "status": "COMPLETE",
+      "kind": "DESKTOP_PREFLIGHT",
+      "build": {
+        "commit": "77773451444c1c5c7bbc534f0095a0ccff4bfbfc",
+        "dirty": false
+      },
+      "trialCount": 1,
+      "intervalSamples": 114,
+      "p95Ms": [
+        38
+      ],
+      "heapAvailable": false
+    },
+    {
+      "browser": "webkit",
+      "mode": "fast",
+      "status": "COMPLETE",
+      "kind": "DESKTOP_PREFLIGHT",
+      "build": {
+        "commit": "74d96b8c3497bc2e12697510a3ceebb42d7f5ed9",
+        "dirty": true
+      },
+      "trialCount": 1,
+      "intervalSamples": 74,
+      "p95Ms": [
+        46
+      ],
+      "heapAvailable": false
+    },
+    {
+      "browser": "webkit",
+      "mode": "skip",
+      "status": "COMPLETE",
+      "kind": "DESKTOP_PREFLIGHT",
+      "build": {
+        "commit": "74d96b8c3497bc2e12697510a3ceebb42d7f5ed9",
+        "dirty": true
+      },
+      "trialCount": 2,
+      "intervalSamples": 0,
+      "p95Ms": [
+        null,
+        null
+      ],
+      "heapAvailable": false
+    },
+    {
+      "browser": "webkit",
+      "mode": "offline",
+      "status": "COMPLETE",
+      "kind": "DESKTOP_PREFLIGHT",
+      "build": {
+        "commit": "74d96b8c3497bc2e12697510a3ceebb42d7f5ed9",
+        "dirty": true
+      },
+      "trialCount": 1,
+      "intervalSamples": 0,
+      "p95Ms": [
+        null
+      ],
+      "heapAvailable": false
+    },
+    {
+      "browser": "webkit",
+      "mode": "cancelled",
+      "status": "INTERRUPTED",
+      "kind": "DESKTOP_PREFLIGHT",
+      "build": {
+        "commit": "74d96b8c3497bc2e12697510a3ceebb42d7f5ed9",
+        "dirty": true
+      },
+      "trialCount": 1,
+      "intervalSamples": 10,
+      "p95Ms": [
+        47
+      ],
+      "heapAvailable": false
+    },
+    {
+      "browser": "webkit",
+      "mode": "hidden",
+      "status": "INTERRUPTED",
+      "kind": "DESKTOP_PREFLIGHT",
+      "build": {
+        "commit": "74d96b8c3497bc2e12697510a3ceebb42d7f5ed9",
+        "dirty": true
+      },
+      "trialCount": 1,
+      "intervalSamples": 0,
+      "p95Ms": [
+        null
+      ],
+      "heapAvailable": false
+    },
+    {
+      "browser": "webkit",
+      "mode": "reload",
+      "status": "INTERRUPTED",
+      "kind": "DESKTOP_PREFLIGHT",
+      "build": {
+        "commit": "74d96b8c3497bc2e12697510a3ceebb42d7f5ed9",
+        "dirty": true
+      },
+      "trialCount": 1,
+      "intervalSamples": 1,
+      "p95Ms": [
+        36
+      ],
+      "heapAvailable": false
+    }
+  ],
+  "limits": [
+    "Automated desktop Chrome and WebKit runs verify collector behavior. They do not establish iPhone performance.",
+    "Intervals are requestAnimationFrame callback gaps, not presented-frame FPS or touch response.",
+    "Repeat replay is not a sequence of real domain battles.",
+    "Offline replay requires the scenes and optional artwork to have loaded online first.",
+    "Each record retains its own source commit and dirty flag; dirty builds are preliminary records.",
+    "Heap readings are optional and browser-dependent; unavailable readings stay null."
+  ]
+}

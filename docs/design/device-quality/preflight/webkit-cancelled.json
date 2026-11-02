@@ -1,0 +1,125 @@
+{
+  "version": "battle-device-report-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "status": "INTERRUPTED",
+  "startedAt": "2026-11-02T03:23:52.861Z",
+  "code": {
+    "commit": "74d96b8c3497bc2e12697510a3ceebb42d7f5ed9",
+    "dirty": true
+  },
+  "device": {
+    "kind": "DESKTOP_PREFLIGHT",
+    "model": "",
+    "os": "",
+    "browser": "",
+    "conditions": "",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "online": true,
+    "secureContext": true,
+    "url": "http://127.0.0.1:4174/battle-device-lab.html",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "visualWidth": 390,
+      "visualHeight": 844
+    },
+    "reducedMotion": false
+  },
+  "config": {
+    "enemy": "SKEL_WRAITH",
+    "speed": "NORMAL",
+    "repeat": 20,
+    "seed": 76544,
+    "floor": 1
+  },
+  "loadToReadyMs": 5148,
+  "trials": [
+    {
+      "index": 1,
+      "status": "INTERRUPTED",
+      "requestToFirstSampleMs": 331,
+      "elapsedMs": 765,
+      "samples": [
+        {
+          "at": 369,
+          "interval": 38,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 414,
+          "interval": 45,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 454,
+          "interval": 40,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 493,
+          "interval": 39,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 540,
+          "interval": 47,
+          "phase": "HIT"
+        },
+        {
+          "at": 576,
+          "interval": 36,
+          "phase": "HIT"
+        },
+        {
+          "at": 618,
+          "interval": 42,
+          "phase": "HIT"
+        },
+        {
+          "at": 651,
+          "interval": 33,
+          "phase": "HIT"
+        },
+        {
+          "at": 684,
+          "interval": 33,
+          "phase": "HIT"
+        },
+        {
+          "at": 724,
+          "interval": 40,
+          "phase": "HIT"
+        }
+      ],
+      "metrics": {
+        "count": 10,
+        "meanMs": 39.3,
+        "p50Ms": 39,
+        "p95Ms": 47,
+        "maxMs": 47,
+        "over50": 0
+      },
+      "truncated": false,
+      "outcomeMatches": null,
+      "cleanup": null,
+      "heapBytes": null,
+      "viewportStart": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "reason": "CANCELLED"
+    }
+  ],
+  "reason": "CANCELLED"
+}

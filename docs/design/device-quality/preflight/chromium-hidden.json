@@ -1,0 +1,100 @@
+{
+  "version": "battle-device-report-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "status": "INTERRUPTED",
+  "startedAt": "2026-11-02T03:16:58.149Z",
+  "code": {
+    "commit": "74d96b8c3497bc2e12697510a3ceebb42d7f5ed9",
+    "dirty": true
+  },
+  "device": {
+    "kind": "DESKTOP_PREFLIGHT",
+    "model": "",
+    "os": "",
+    "browser": "",
+    "conditions": "",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "online": true,
+    "secureContext": true,
+    "url": "http://127.0.0.1:4173/battle-device-lab.html",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "visualWidth": 390,
+      "visualHeight": 844
+    },
+    "reducedMotion": false
+  },
+  "config": {
+    "enemy": "SKEL_WRAITH",
+    "speed": "NORMAL",
+    "repeat": 20,
+    "seed": 76544,
+    "floor": 1
+  },
+  "loadToReadyMs": 7011.400000095367,
+  "trials": [
+    {
+      "index": 1,
+      "status": "INTERRUPTED",
+      "requestToFirstSampleMs": 489.59999990463257,
+      "elapsedMs": 742.9000000953674,
+      "samples": [
+        {
+          "at": 531.5,
+          "interval": 41.90000009536743,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 578,
+          "interval": 46.5,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 618.5,
+          "interval": 40.5,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 662,
+          "interval": 43.5,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 701.7999999523163,
+          "interval": 39.799999952316284,
+          "phase": "HIT"
+        }
+      ],
+      "metrics": {
+        "count": 5,
+        "meanMs": 42.440000009536746,
+        "p50Ms": 41.90000009536743,
+        "p95Ms": 46.5,
+        "maxMs": 46.5,
+        "over50": 0
+      },
+      "truncated": false,
+      "outcomeMatches": null,
+      "cleanup": null,
+      "heapBytes": 346042696,
+      "viewportStart": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "reason": "HIDDEN"
+    }
+  ],
+  "reason": "HIDDEN"
+}
