@@ -1,0 +1,123 @@
+{
+  "version": "iphone-fresh-first-comparison-1",
+  "scope": "USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS",
+  "sameCode": true,
+  "sameStudy": true,
+  "sameUserAgent": true,
+  "sameTrialViewport": false,
+  "runs": [
+    {
+      "file": "iphone-active-recovery/raw/restarted-normal-20.json",
+      "sha256": "610fafc023c3cd3a14360980aad3a5a9d1f5a45420ec202e8ff152950d799889",
+      "startedAt": "2026-11-02T15:07:41.732Z",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "repeat": 20,
+      "profile": false,
+      "loadToReadyMs": 6593,
+      "hostViewport": {
+        "width": 366,
+        "height": 605,
+        "dpr": 3,
+        "visualWidth": 366,
+        "visualHeight": 605
+      },
+      "trialViewportsStable": true,
+      "trialViewport": {
+        "width": 390,
+        "height": 645,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 645
+      },
+      "p95PerTrialMs": [
+        42,
+        47,
+        54,
+        54,
+        49,
+        48,
+        55,
+        51,
+        54,
+        52,
+        47,
+        51,
+        49,
+        47,
+        45,
+        47,
+        44,
+        44,
+        47,
+        45
+      ],
+      "targetMet": 0,
+      "sampleCount": 1832,
+      "over50": 78,
+      "maxMs": 124,
+      "firstTrialMetrics": {
+        "count": 120,
+        "meanMs": 21.416666666666668,
+        "p50Ms": 18,
+        "p95Ms": 42,
+        "maxMs": 124,
+        "over50": 1
+      }
+    },
+    {
+      "file": "iphone-fresh-first/raw/wyvern-normal-1.json",
+      "sha256": "c6f19786bfa0ba8e167f11c10ed519829b16ce7ec9d7fa3b395dfbb572f659ea",
+      "startedAt": "2026-11-02T15:30:59.045Z",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "repeat": 1,
+      "profile": false,
+      "loadToReadyMs": 4966,
+      "hostViewport": {
+        "width": 366,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 366,
+        "visualHeight": 693
+      },
+      "trialViewportsStable": true,
+      "trialViewport": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "p95PerTrialMs": [
+        23
+      ],
+      "targetMet": 1,
+      "sampleCount": 138,
+      "over50": 1,
+      "maxMs": 89,
+      "firstTrialMetrics": {
+        "count": 138,
+        "meanMs": 17.905797101449274,
+        "p50Ms": 17,
+        "p95Ms": 23,
+        "maxMs": 89,
+        "over50": 1
+      }
+    }
+  ],
+  "slowdownReproducedInThisSingleReplay": false,
+  "tabResetCausalityEstablished": false,
+  "stablePerformanceAccepted": false,
+  "q5Complete": false,
+  "limits": [
+    "The latest record has one replay and a different viewport height. A single pass is not a twenty-run stability check.",
+    "New-tab use follows the requested manual procedure but no tab/session identifier is exported.",
+    "Power, charging and thermal state were not entered beyond wifi. Do not attribute the difference to a specific cause.",
+    "A first DPS-start gap of 89 ms remains; it is not an individually identified CPU cost."
+  ]
+}
