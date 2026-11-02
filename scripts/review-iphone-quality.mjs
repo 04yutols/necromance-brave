@@ -120,7 +120,7 @@ const review = {version: manifest.reviewVersion ?? 'iphone-first-review-1', date
   limits: [
     (manifest.repeat ?? 1) > 1 ? 'Repeated isolated replay of one fixed battle; not a streak of real campaign battles. FAST, SKIP and recovery require separate records.' : 'One NORMAL replay per enemy; no repeated trials, FAST, SKIP, or sustained real battles.',
     'Device model and environment are user-entered, not independently attested.',
-    'Entered OS is 27.0.1; UA reports iPhone OS 18_7 and Safari Version/27.0.1. Retain both; actual OS remains unconfirmed.',
+    'User-entered OS/browser and recorded UA are retained independently. The UA may expose different or fewer version details; actual OS is not independently confirmed.',
     `Viewport conditions differ between runs; ${rows.filter(r => JSON.stringify(r.viewportStart) !== JSON.stringify(r.viewportEnd)).length} runs change viewport during playback. Do not treat these as controlled enemy performance comparisons.`,
     ...(rows.some(r => r.code.commit !== (manifest.expectedSourceCommit ?? manifest.sourceCommit)) ? ['Reported build does not match the requested revision. Do not attribute differences to the rendering optimization.'] : []),
     ...(rows.some(r => !r.sceneCode) ? ['No separate child battle build is recorded; matching parent and child revisions cannot be attested.'] : []),
