@@ -1,0 +1,18 @@
+{
+  "version": "render-cost-deployment-1",
+  "implementationCommit": "bad9bc04680871631d6faf6ce11feb73561acd69",
+  "siteSourceCommit": "9abbc384b285336a2ba88bb220abcb8d013a9e3f",
+  "projectId": "appgprj_6ae8216f282081919fc601bbc1d17855",
+  "deploymentId": "appgdep_6ae8530cf5a48191bee49f91b07273d5",
+  "versionId": "appgprj_6ae8216f282081919fc601bbc1d17855~appgver_87c1473f5d308191a2de523aac71b14f",
+  "status": "succeeded",
+  "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site",
+  "retryUrl": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone",
+  "access": "OWNER_ONLY",
+  "privateOperation": true,
+  "inputDigest": "613a10ea01af5fc88c46e647cc84b6212b4c52ce4f7f8908641b0bbb4d254303",
+  "files": 20,
+  "packagedDesktopWebKitChecks": 3,
+  "physicalIPhoneMeasuredAfterFix": false,
+  "archiveSha256": "349c7f33ef96ca17c05ca14bdf1f04a4f1004c384fdc262f101d198097768ade"
+}
