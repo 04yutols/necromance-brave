@@ -15,7 +15,7 @@
 | Q2 戦闘を通した仕上げ | 代表条件での一巡と優先修正が完了 | [実戦比較](battle-quality/README.md)、[短い画面](battle-short-screen/README.md)、[連続技と操作復帰](battle-sequences/README.md) |
 | Q3 全画面の見た目と文章の統一 | 個人攻略の初回・主要導線・代表例外での一巡が完了 | [主要16場面](journey-quality/README.md)、[補助3画面](support-quality/README.md)、[保存と復旧](save-quality/README.md)、[初回導線と例外](entry-quality/README.md) |
 | Q4 横展開した素材の品質を揃える | 代表条件での一巡と優先修正が完了 | [前衛補充・回避・復帰](battle-recovery-quality/README.md)。全素材・全技の網羅とは区別する |
-| Q5 実端末と長時間の品質 | iPhone・Safariを優先。専用計測画面を実装し、ChromeとWebKitで予備確認。実機は未測定 | [計測画面と記録](device-quality/README.md)、[計測計画](device-quality/PLAN.md)。実機の情報と配信先を確定し、最初の測定へ進む |
+| Q5 実端末と長時間の品質 | iPhone・Safari優先の計測画面を本人限定で配信済み。実機は未測定 | [実機用URLと手順](device-quality/README.md)、[計測計画](device-quality/PLAN.md)。iPhoneで最初の1回を測る |
 
 確認画面: `http://127.0.0.1:5188/battle-flow-lab.html`。下部の「背景を比較」から3背景を同じ戦闘記録で見比べる。
 
@@ -168,11 +168,13 @@ Q2の最初の成果物「実戦を通した比較セットと、優先度付き
 
 反復再生は実進行の20戦・60戦とは別の負荷試験であり、requestAnimationFrameの間隔は実画面に提示されたFPSやタッチ応答そのものではない。デスクトップの自動試験で実機の品質を達成済みと扱わない。Q5は継続中。
 
-Chrome向け12件・デスクトップWebKit向け12件と、既存のChrome関連8件が対象別の実行で成功。フォームの操作サイズも2画面幅で確認し、UIビルドも成功した。実機の機種・iOS・Safariの版、実機向け配信先と測定結果は未確定のまま残す。
+Chrome向け12件・デスクトップWebKit向け12件と、既存のChrome関連8件が対象別の実行で成功。フォームの操作サイズも2画面幅で確認し、UIビルドも成功した。iPhone実機の機種・iOS・Safariの情報と測定結果は未取得で、配信先は下記の後続作業で用意した。
+
+後続作業で、計測専用パッケージをSitesへ本人限定で配信した。[実機用ページ](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site) と [操作手順](device-quality/README.md) を用意し、配信成功を確認した。パッケージのWebKit確認3件も成功。機種・OS等の情報とiPhone実機の結果は、最初の操作で取得する。
 
 ## 次に進める作業: iPhone実機での最初の測定
 
-1. [計測計画](device-quality/PLAN.md) を基に、iPhoneの機種・iOS・Safariの版と実機から接続できる配信先を記録する。実機結果はまだ取得していない。
+1. 配信済みの本人用ページをiPhoneのSafariで開き、[手順](device-quality/README.md) に沿って端末情報を入力する。実機結果はまだ取得していない。
 2. 計測画面でまず1回の結果と映像を残し、同一条件で複数回の通常・FAST・SKIPへ広げる。初回の素材準備と再生中の負荷を区別する。
 3. 実際のタップ操作、初回起動、実進行の20戦、タブ・別アプリ・画面ロックからの復帰を測る。計測用の反復だけで完了扱いにしない。
 4. 測定で見つかった負荷・操作の問題を修正し、60戦へ広げて再確認する。Q5を通過後、第1層の一巡を完成見本にするQ6へ進む。
@@ -208,5 +210,6 @@ Chrome向け12件・デスクトップWebKit向け12件と、既存のChrome関�
 | 既存三種の顔と数字、交代時の退避、戦闘不能・詠唱中断の比較 | `5c4a3ba` | [Q4 代表例外の比較](battle-edge-quality/README.md) |
 | 前衛補充・回避の表示、復帰と途中省略を確認しQ4の代表一巡を完了 | `d7d0d3d` | [Q4 前衛補充と復帰](battle-recovery-quality/README.md) |
 | iPhone・Safari優先の計測画面、反復と中断の記録、条件付きURLのキャッシュを修正 | `7777345` | [Q5 計測画面と予備確認](device-quality/README.md) |
+| 計測用の最小パッケージを本人限定で配信し、iPhone用URLを用意 | `1ea78f3` | [Q5 配信記録と操作手順](device-quality/README.md) |
 
 背景工程は、エンジン4件・UI7件の関連テスト、3属性×3背景の9通りの実戦照合を確認済み。続くQ1はエンジン3件・UI9件が成功し、最終ビルドで光の画素比較と味方の実スキルも再確認した。各工程でビルドとマスタ整合を確認。今後も検証結果は各工程の資料へ追記する。
