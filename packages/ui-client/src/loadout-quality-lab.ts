@@ -7,14 +7,14 @@ const host=document.querySelector<HTMLElement>('#loadout-quality')!;
 const style=document.createElement('style');style.textContent=`
 *{box-sizing:border-box}body{margin:0;background:#121c21;color:#e5dfcc;font:15px/1.7 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:32px 24px}h1{font-size:26px;margin:0 0 12px}p{color:#b8b9ad}fieldset{border:1px solid #435155;display:flex;flex-wrap:wrap;gap:16px;margin:24px 0;padding:16px}label{display:grid;gap:4px}select,button,input{font:inherit}select,button{background:#26363c;color:#ece5d1;border:1px solid #596361;padding:7px 12px}button{cursor:pointer}#comparisons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}figure{margin:0;border:1px solid #3a4c51;background:#1c292e;padding:12px}figcaption{margin:0 0 12px}canvas{display:block;width:100%;max-width:384px;margin:auto;image-rendering:pixelated}#time{width:100%}.phases{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}pre{white-space:pre-wrap;font:12px/1.7 monospace;color:#b9c7c5}a{color:#ddbb7b}@media(max-width:650px){#comparisons{grid-template-columns:1fr}main{padding:24px 16px}}
 `;document.head.append(style);
-const names:Record<string,string>={PLAYER:'主人公',DPS:'攻撃役',TANK:'防御役',HEAL:'回復役',SWORD_1H:'片手剣',RAPIER:'細剣',DAGGER:'短剣',KATANA:'刀',AXE_2H:'大斧',SCYTHE:'大鎌',MACE_2H:'大槌',EMPTY:'なし',SHIELD:'盾',SLIME:'小型',WOLF:'中型',GOLEM:'大型'};
+const names:Record<string,string>={PLAYER:'主人公',DPS:'攻撃役',TANK:'防御役',HEAL:'回復役',SWORD_1H:'片手剣',RAPIER:'細剣',DAGGER:'短剣',KATANA:'刀',AXE_2H:'大斧',SCYTHE:'大鎌',MACE_2H:'大槌',EMPTY:'なし',SHIELD:'盾',SLIME:'小型',WOLF:'中型',GOLEM:'大型',KOBOLD_LARGE:'大型の人型',WRAITH_LARGE:'浮遊する霊体',PLANT_LARGE:'根付きの植物',DRAKE_LARGE:'大型の竜',KOBOLD_LORD_SHIELD:'階層主・盾構え',KOBOLD_LORD_BLADE:'階層主・抜刀'};
 const options=(values:readonly string[],selected:string)=>values.map(v=>`<option value="${v}"${v===selected?' selected':''}>${names[v]??v}</option>`).join('');
 host.innerHTML=`<h1>装備と輪郭の比較</h1><p>同じ人物・装備・時刻で旧版と改良版を比較します。保存データを使わない描画用の検証画面です。副装備の一覧は描画の接続試験で、実戦での装備可否を示すものではありません。</p>
 <fieldset><legend>比較条件 / シード 76544</legend>
 <label>人物<select id="actor">${options(['PLAYER','DPS','TANK','HEAL'],'DPS')}</select></label>
 <label>主武器<select id="weapon">${options(CHARACTER_WEAPONS,equipmentReview?'SWORD_1H':'AXE_2H')}</select></label>
 <label>副装備<select id="sub">${options(['EMPTY','SHIELD',...CHARACTER_WEAPONS],equipmentReview?'SCYTHE':'EMPTY')}</select></label>
-<label>攻撃対象<select id="enemy">${options(['SLIME','WOLF','GOLEM'],'WOLF')}</select></label>
+<label>攻撃対象<select id="enemy">${options(['SLIME','WOLF','GOLEM','KOBOLD_LARGE','WRAITH_LARGE','PLANT_LARGE','DRAKE_LARGE','KOBOLD_LORD_SHIELD','KOBOLD_LORD_BLADE'],new URLSearchParams(location.search).get('enemy')??'WOLF')}</select></label>
 <label>比較元<select id="version"><option value="character-presentation-1">初版 / 1</option><option value="character-presentation-2"${equipmentReview?' selected':''}>前版 / 2</option></select></label>
 <label>表示倍率<select id="scale"><option value="1">等倍</option><option value="0.88">0.88倍</option><option value="0.613">0.613倍</option><option value="0.45">0.45倍</option></select></label>
 <label>動作<select id="skill"></select></label>
@@ -40,7 +40,7 @@ function draw(){
   for(const layer of ['shadow','enemy','back','actor','front'] as const){const surface=new OffscreenCanvas(384,256);surface.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(frames[n].layers[layer]),384,256),0,0);ctx.drawImage(surface,0,0);}
   ctx.restore();
  }
- const review={time:t,scale,environment,recipes,frames:frames.map(f=>({contact:f.contact,geometry:f.geometry,enemyOffset:f.enemyOffset,enemyBounds:f.enemyBounds}))};
+ const review={time:t,scale,environment,recipes,frames:frames.map(f=>({contact:f.contact,geometry:f.geometry,enemyOffset:f.enemyOffset,enemyBounds:f.enemyBounds,enemyFace:f.enemyFace}))};
  host.dataset.review=JSON.stringify(review);host.dataset.ready='true';document.querySelector('#status')!.textContent=`${t} / ${recipes[1].duration} ms · ${directors[1].stage(recipes[1],t)} · ${environment.theme}`;
  document.querySelector('#details')!.textContent=frames.map((f,n)=>`${n?'改良版':'旧版'}: 握り ${f.geometry.hand.join(', ')} / 接点 ${f.contact.join(', ')} / 支持足 ${f.geometry.rearFoot.join(', ')} / 刃角 ${f.geometry.bladeAngle.toFixed(2)}`).join('\n');
  document.querySelector('#play')!.textContent=playing?'停止':'再生';

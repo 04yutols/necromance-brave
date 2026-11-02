@@ -131,9 +131,10 @@ function bone(out:CombatSurface,p:Part,palette:number[][],a:Point,b:Point,length
 export function renderEnemyParts(asset:EnemyPartAsset,g:EnemyGeometry,tone=0,options?:{rootOffset:Point}){
  const large=asset.endsWith('_LARGE'),rig=enemyRig(asset),palette=rig.palette.map((c,i)=>{if(!tone||!rig.tintIndices.includes(i))return c;const[,v,b,a]=c;return tone===1?[Math.round(v*.82),Math.round(v*.76),Math.round(b*.62),a]:[Math.round(v*.78),Math.round(v*.70),Math.round(Math.max(v,b)*.95),a];}),offset=options?.rootOffset??[0,0],origin:Point=[Math.max(0,Math.ceil(-offset[0])),Math.max(0,Math.ceil(-offset[1]))],out=combatSurface(256+Math.ceil(Math.abs(offset[0])),224+Math.ceil(Math.abs(offset[1]))),p=rig.parts,at=(x:number,y:number):Point=>[x+g.dx,y+g.dy],draw=(name:string,origin:Point,angle=0,sx=1,sy=1)=>stamp(out,p[name],palette,origin,angle,sx,sy);
  if(options)origins.set(out,origin);
- if(isApexAsset(asset)){const pose=drawApex(asset,g,{draw,bone:(name,a,b,length,thickness=1)=>bone(out,p[name],palette,a,b,length,thickness)});return{pixels:out.pixels,origin,width:out.width,height:out.height,...pose,locomotion:'WALK' as const,shadow:[(pose.feet[0][0]+pose.feet[pose.feet.length-1][0])/2,208,asset.startsWith('DRAKE')?66:46] as [number,number,number]};}
- if(isCombatantAsset(asset)){const pose=drawCombatant(asset,g,{draw,bone:(name,a,b,length,thickness=1)=>bone(out,p[name],palette,a,b,length,thickness)});return{pixels:out.pixels,origin,width:out.width,height:out.height,...pose,emitter:undefined as Point|undefined,locomotion:'WALK' as const,shadow:[(pose.feet[0][0]+pose.feet[1][0])/2,208,42] as [number,number,number]};}
- let contact:Point;
+ if(isApexAsset(asset)){const pose=drawApex(asset,g,{draw,bone:(name,a,b,length,thickness=1)=>bone(out,p[name],palette,a,b,length,thickness)});return{pixels:out.pixels,origin,width:out.width,height:out.height,...pose,faceAnchor:pose.face,locomotion:'WALK' as const,shadow:[(pose.feet[0][0]+pose.feet[pose.feet.length-1][0])/2,208,asset.startsWith('DRAKE')?66:46] as [number,number,number]};}
+ if(isCombatantAsset(asset)){const pose=drawCombatant(asset,g,{draw,bone:(name,a,b,length,thickness=1)=>bone(out,p[name],palette,a,b,length,thickness)});return{pixels:out.pixels,origin,width:out.width,height:out.height,...pose,faceAnchor:pose.face,emitter:undefined as Point|undefined,locomotion:'WALK' as const,shadow:[(pose.feet[0][0]+pose.feet[1][0])/2,208,42] as [number,number,number]};}
+ // A number-placement landmark; the legacy effect-facing face field stays unchanged.
+ let contact:Point,faceAnchor:Point;
  if(asset.startsWith('KOBOLD')){
   const hips=at(143,180),head=plus(hips,[-10-g.load*3+g.strike*3,-35+g.head]),shoulder=plus(hips,[-13,-24]),arm=solveArm(shoulder,plus(hips,[-27+g.load*19-g.strike*13,-12-g.load*20-g.strike*7]));
   draw('TAIL',plus(hips,[13,1]),-8+g.load*12-g.strike*15+g.collapse*35);
@@ -143,6 +144,7 @@ export function renderEnemyParts(asset:EnemyPartAsset,g:EnemyGeometry,tone=0,opt
   draw('TORSO',hips,g.lean);draw('HIP',plus(hips,[0,6]),g.lean*.4);draw('HEAD',head,g.lean*.4-g.load*8+g.strike*10+g.collapse*35);
   bone(out,p.LIMB,palette,shoulder,arm.elbow,18);bone(out,p.LIMB,palette,arm.elbow,arm.hand,18);draw('HAND',arm.hand);
   if(large){draw('ARMOR',plus(hips,[13,-22]),g.lean+8);draw('CREST',plus(head,[0,-23]),g.lean*.4);}
+  faceAnchor=plus(head,rotate([-10,-11],g.lean*.4-g.load*8+g.strike*10+g.collapse*35));
   contact=plus(arm.hand,rotate([-13,-54],22+g.load*83-g.strike*106));
  }else if(asset.startsWith('INSECT')){
   const center=at(158,173),head=plus(center,[-48-g.strike*8,-2+g.head]);
@@ -150,6 +152,7 @@ export function renderEnemyParts(asset:EnemyPartAsset,g:EnemyGeometry,tone=0,opt
    if(!far){draw('SHELL',center,-g.load*4+g.strike*4+g.collapse*12,large?1.15:1,large?1.12:1);draw('HEAD',head,g.load*7-g.strike*10+g.collapse*24);draw('JAW',plus(head,[-17,7]),-12-g.load*12+g.strike*30);draw('JAW',plus(head,[-13,1]),12+g.load*14-g.strike*28,1,-1);if(large){draw('RIDGE',plus(center,[3,-27]),-g.load*4);draw('HORN',plus(head,[-9,-4]),-10-g.strike*8);}}
    for(let n=0;n<3;n++){const shift=far?10:0,hip=plus(center,[-24+n*19,-2+n*2+(far?-5:2)]),knee=at(99+n*47+shift,187+(far?-5:3)),foot:Point=[85+n*58+shift-(n===0?g.strike*12:0),208-(far?5:0)];bone(out,p.LEG,palette,hip,knee,22);bone(out,p.LEG,palette,knee,plus(foot,[0,-4]),22);draw('FOOT',plus(foot,[0,-1]));}
   }
+  faceAnchor=plus(head,rotate([-11,-7],g.load*7-g.strike*10+g.collapse*24));
   contact=plus(plus(head,[-17,7]),rotate([-27,6],-12-g.load*12+g.strike*30));
  }else if(asset.startsWith('WYVERN')){
   const hips=at(153,177),neck=plus(hips,[-13,-10]),head=plus(hips,[-43-g.strike*11,-48+g.head+g.load*4+g.strike*17]);
@@ -161,6 +164,7 @@ export function renderEnemyParts(asset:EnemyPartAsset,g:EnemyGeometry,tone=0,opt
   draw('WING',plus(hips,[7,-38]),12+g.wing,large?1.08:1,large?1.12:1);
   draw('HEAD',head,-g.load*13+g.strike*11+g.collapse*28);draw('HORN',plus(head,[0,-20]),-12-g.load*4+g.collapse*22);
   if(large){draw('SPINE',plus(hips,[8,-58]),g.lean);draw('HORN',plus(head,[10,-14]),8);draw('SPINE',plus(hips,[40,-2]),55, .68,.68);}
+  faceAnchor=plus(head,rotate([-12,-12],-g.load*13+g.strike*11+g.collapse*28));
   contact=plus(head,rotate([-39,-6],-g.load*13+g.strike*11+g.collapse*28));
  }else if(asset.startsWith('SKELETON')){
   const c=g.collapse,hips=at(145,180+c*12),head=plus(hips,[-9-g.load*3+g.strike*2,-41+g.head+c*30]),shoulder=plus(hips,[-10,-23]),arm=solveArm(shoulder,plus(hips,[-23+g.load*16-g.strike*10,-15-g.load*12-g.strike*2]));
@@ -173,6 +177,7 @@ export function renderEnemyParts(asset:EnemyPartAsset,g:EnemyGeometry,tone=0,opt
   bone(out,p.BONE,palette,shoulder,arm.elbow,18);bone(out,p.BONE,palette,arm.elbow,arm.hand,18);draw('HAND',arm.hand);
   const spare=plus(hips,[16+c*12,-5+c*8]);bone(out,p.BONE,palette,plus(hips,[12,-22]),spare,18);draw('HAND',spare,30);
   if(large)draw('HELM',plus(head,[0,-9]),g.lean*.4-c*65);
+  faceAnchor=plus(head,rotate([-7,-12],g.lean*.4-g.load*5+g.strike*7-c*65));
   contact=plus(arm.hand,rotate([-3,-63],-8+g.load*68-g.strike*106));
  }else if(asset.startsWith('WRAITH')){
   const c=g.collapse,body=at(147,124-c*9),head=plus(body,[-8-g.load*3-g.strike*28,-15+g.head-g.strike*8-c*16]),shoulder=plus(body,[-13,-1]),hand=plus(body,[-32+g.load*12-g.strike*27-c*13,12-g.load*11+g.strike*3-c*18]);
@@ -183,6 +188,7 @@ export function renderEnemyParts(asset:EnemyPartAsset,g:EnemyGeometry,tone=0,opt
   bone(out,p.SLEEVE,palette,shoulder,plus(hand,[9,-1]),24);draw('CLAW',hand,-g.load*14+g.strike*9-c*40);
   draw('HOOD',head,g.lean*.5-g.load*6+g.strike*5-c*18);
   if(large){draw('CROWN',plus(head,[0,-24]),g.lean*.5-c*18);draw('WISP',plus(body,[27,30-c*30]),-28-c*25,1.2,1.1);}
+  faceAnchor=plus(head,rotate([-7,-9],g.lean*.5-g.load*6+g.strike*5-c*18));
   contact=plus(hand,rotate([-15,-5],-g.load*14+g.strike*9));
  }else{
   const c=g.collapse,offset=options?.rootOffset??[0,0],root:Point=[150+offset[0],197+offset[1]],bend:Point=[151+g.dx*.4+g.load*10-g.strike*8+offset[0]*.48,175+g.dy+c*8+offset[1]*.48],head:Point=[139+g.dx+g.load*9-g.strike*16,139+g.dy+g.head-g.load*7+g.strike*13+c*32],angle=-g.load*10+g.strike*7+c*42;
@@ -195,10 +201,11 @@ export function renderEnemyParts(asset:EnemyPartAsset,g:EnemyGeometry,tone=0,opt
   draw('LOWER',plus(head,[-2,2]),angle-7-g.load*24+g.strike*7);
   draw('UPPER',head,angle+g.load*12,large?1.08:1,large?1.08:1);
   if(large){draw('THORN',plus(bend,[17,0]),-34,-1,1);draw('THORN',[169+offset[0],190+offset[1]],20,-1,.8);}
+  faceAnchor=plus(head,rotate([-13,-12],angle+g.load*12));
   contact=plus(head,rotate([(large?1.08:1)*-43,0],angle+g.load*12));
 
  }
- return{pixels:out.pixels,origin,width:out.width,height:out.height,contact,grips:[] as Point[],gripTargets:[] as Point[],face:undefined as Point|undefined,emitter:undefined as Point|undefined,locomotion:enemyLocomotion(asset),shadow:[145+(options?.rootOffset[0]??0),208+(options?.rootOffset[1]??0),asset.startsWith('WRAITH')?24:asset.startsWith('PLANT')?49:42] as [number,number,number],feet:asset.startsWith('WRAITH')?[] as Point[]:asset.startsWith('PLANT')?[[100,208],[145,208],[190,208]].map(([x,y])=>[x+(options?.rootOffset[0]??0),y+(options?.rootOffset[1]??0)] as Point):asset.startsWith('SKELETON')?[[121-g.strike*7,208],[164,208]] as Point[]:asset.startsWith('INSECT')?[[85-g.strike*12,208],[143,208],[201,208]] as Point[]:asset.startsWith('KOBOLD')?[[118-g.strike*9,208],[164,208]] as Point[]:[[137-g.strike*12,208],[183,208]] as Point[]};
+ return{pixels:out.pixels,origin,width:out.width,height:out.height,contact,faceAnchor,grips:[] as Point[],gripTargets:[] as Point[],face:undefined as Point|undefined,emitter:undefined as Point|undefined,locomotion:enemyLocomotion(asset),shadow:[145+(options?.rootOffset[0]??0),208+(options?.rootOffset[1]??0),asset.startsWith('WRAITH')?24:asset.startsWith('PLANT')?49:42] as [number,number,number],feet:asset.startsWith('WRAITH')?[] as Point[]:asset.startsWith('PLANT')?[[100,208],[145,208],[190,208]].map(([x,y])=>[x+(options?.rootOffset[0]??0),y+(options?.rootOffset[1]??0)] as Point):asset.startsWith('SKELETON')?[[121-g.strike*7,208],[164,208]] as Point[]:asset.startsWith('INSECT')?[[85-g.strike*12,208],[143,208],[201,208]] as Point[]:asset.startsWith('KOBOLD')?[[118-g.strike*9,208],[164,208]] as Point[]:[[137-g.strike*12,208],[183,208]] as Point[]};
 }
 
 // Shared indexed-part drawing primitives; exporting them does not change existing rigs.

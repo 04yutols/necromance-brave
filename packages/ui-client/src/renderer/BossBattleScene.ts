@@ -1,5 +1,5 @@
 import {drawBattleShadow} from './BattleGrounding.js';
-import {battleNumberPoint,drawBattleEffect,type BattleRect} from './BattleReadability.js';
+import {battleNumberPoint,drawBattleEffect,battleEnemyFaceRect,type BattleRect} from './BattleReadability.js';
 import {groupObservedEnemyEvents} from './ObservedEnemyAction.js';
 import {CardinalBossPresentation,renderBossEffects,type BossPresentationRecipe,type BossMotion,type BossEffectTarget} from '@necromance/cardinal-engine';
 import type {BattleViewState,BattleVisualEvent} from '@necromance/core-runtime';
@@ -48,6 +48,7 @@ export class BossBattleScene {
   drawBattleEffect(ctx,this.image(layer,this.effects[layer],384,l.height),0,0,384,l.height,this.numberProtections);
  }
  public numberProtections:BattleRect[]=[];public numberLabels:BattleRect[]=[];
+ public get numberFace():BattleRect|undefined{const v=this.last;if(!v||v.frame.opacity<=0)return;const s=v.layout.scale;return battleEnemyFaceRect([v.x+v.frame.face[0]*s,v.y+v.frame.face[1]*s],s);}
  public overlay(ctx:CanvasRenderingContext2D,event:BattleVisualEvent,u:number){
   this.numberLabels=[];const timing=this.timing(event);if(!timing)return false;const last=this.last,time=u*timing.duration,beat=timing.impacts.reduce((n,t,index)=>time>=t?index:n,-1);
   if(last&&event.enemyAction&&beat>=0){const protectedRects=[...this.numberProtections],age=time-timing.impacts[beat];if(age<timing.stops[beat]+160)for(const r of event.enemyAction.results){const damage=r.hits[beat],text=r.parried?(beat===0?'受け流し':''):r.evaded?(beat===0?'回避':''):damage===undefined?'':String(damage);if(!text)continue;const [x,y]=last.layout.position(r.actorId);ctx.font=damage===undefined?'bold 11px sans-serif':'bold 16px sans-serif';ctx.lineWidth=3;ctx.strokeStyle='#081014';ctx.fillStyle=r.parried?'#badfd4':r.evaded?'#d2d5c9':'#f2b097';const dx=Math.max(10,Math.min(326,x+17)),dy=y-22-Math.max(0,age-timing.stops[beat])*.035;const point=battleNumberPoint([dx,dy],ctx.measureText(text).width,19,protectedRects);protectedRects.push([point[0],point[1]-19,ctx.measureText(text).width,22]);this.numberLabels.push([point[0],point[1]-19,ctx.measureText(text).width,22]);ctx.strokeText(text,...point);ctx.fillText(text,...point);}}
