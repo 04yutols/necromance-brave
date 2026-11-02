@@ -1,19 +1,19 @@
 # Q5: iPhone・Safari向けの計測画面
 
-2026-11-02。ユーザーの指定によりiPhone・Safariを最優先にする。Q5の計測準備と動作確認の資料。読み込み修正後、本人からiPhone 13 Pro・Safariとして入力された通常速度・5種各1回の完了結果を受領した。全件のP95が仮目標33msを超え、描画負荷の改善へ進む。詳細は [実機の初回結果](iphone-first/README.md)。その後、[処理別の調査と最初の軽量化](render-cost/README.md) を実施し、同時刻の30画像と実記録の一致を確認した。修正版の親子が一致した実機ワイバーン1件を受領し、P95 57msで仮目標未達。処理別の診断も受領し、[反応描画の不要な画像生成](reaction-cost/README.md) を削減した。次は軽量化版の通常・診断オフ1件で実機性能を再確認する。
+2026-11-02。ユーザーの指定によりiPhone・Safariを最優先にする。Q5の計測準備と動作確認の資料。読み込み修正後、本人からiPhone 13 Pro・Safariとして入力された通常速度・5種各1回の完了結果を受領した。全件のP95が仮目標33msを超え、描画負荷の改善へ進む。詳細は [実機の初回結果](iphone-first/README.md)。その後、[処理別の調査と最初の軽量化](render-cost/README.md) を実施し、同時刻の30画像と実記録の一致を確認した。修正版の親子が一致した実機ワイバーン1件を受領し、P95 57msで仮目標未達。処理別の診断も受領し、[反応描画の不要な画像生成](reaction-cost/README.md) を削減した。[軽量化版の配信](reaction-cost/delivery/DEPLOYMENT.json) は完了。次は新しい入口で通常・診断オフ1件を実機で再確認する。
 
 ## iPhoneで開く
 
-[本人用の計測ページ](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-82e08def119e) をSafariで開く。旧キャッシュを避ける版付き入口を案内する。Sitesの本人限定配信で、ログイン画面が出た場合はこのチャットと同じChatGPTアカウントを使う。
+[本人用の計測ページ](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-9d74f47ec151) をSafariで開く。旧キャッシュを避ける版付き入口を案内する。Sitesの本人限定配信で、ログイン画面が出た場合はこのチャットと同じChatGPTアカウントを使う。
 
 1. 測定環境で「iPhone実機・Safari」を選ぶ。
 2. 機種名・iOSの版を入力する。ブラウザー欄は「Safari」と入力でき、UAも別途記録される。
 3. 次の再測定は「ワイバーン」「通常」「1回」で「処理別の時間も記録する」をオフにし、「計測を始める」を押す。戦闘は自動再生される。診断の記録とは別に保存する。
 4. 終了したら「結果をJSONで保存」を押し、ファイルをこのチャットへ送る。
 
-現行のビルドは `82e08def119e`。計測と戦闘の版を照合してJSONへ残す。[新入口の実機1件](iphone-render-first/README.md) で親子の版の一致と完了を確認した。P95は57msで仮目標未達のため、[診断オンの1件](iphone-render-profile/README.md) も受領し、[反応描画の軽量化](reaction-cost/README.md) を進めた。次は軽量化版の通常・診断オフ1件で実機性能を再確認する。[修正と配信の証拠](cache-upgrade/README.md) に更新経路を保存した。
+現行のビルドは `9d74f47ec151`。計測と戦闘の版を照合してJSONへ残す。前版 `82e08de` の [実機1件](iphone-render-first/README.md) で親子の版の一致と完了を確認した。P95は57msで仮目標未達のため、[診断オンの1件](iphone-render-profile/README.md) も受領し、[反応描画の軽量化](reaction-cost/README.md) を進めた。次は軽量化版の通常・診断オフ1件で実機性能を再確認する。[修正と配信の証拠](cache-upgrade/README.md) に更新経路を保存した。
 
-URL正規化への追従を修正して再配信済み。新しい入口は `/iphone`。公開資産のWebKit確認に続き、本人から5件の完了JSONを受領した。権限は本人限定のまま維持し、ゲーム保存とクラウド同期サーバーは配信対象に含めない。今回の実機記録は隔離した自動再生であり、実進行やタッチ操作の確認は残る。
+初回の配信修正ではURL正規化への追従を修正し、入口 `/iphone` を用意した。公開資産のWebKit確認に続き、本人から5件の完了JSONを受領した。権限は本人限定のまま維持し、ゲーム保存とクラウド同期サーバーは配信対象に含めない。今回の実機記録は隔離した自動再生であり、実進行やタッチ操作の確認は残る。
 
 PC上の開発用URL: `http://127.0.0.1:5188/battle-device-lab.html`。iPhoneでは上記のHTTPS URLを使う。[計測計画](PLAN.md) と [ロードマップ](../quality-roadmap.md) に残る作業を記録する。
 
@@ -81,7 +81,7 @@ WebKitの試験は専用ポート4174と専用の一時出力先を使う。通�
 
 ## 次の作業
 
-追加の実機5件はすべて旧版 `ddaf2e0` を記録していた。[原本と再集計](iphone-second/README.md) に保存し、修正版の性能評価へは採用しない。[更新経路の修正](cache-upgrade/README.md) 後の実機ワイバーン1件で親子の版が一致した。P95 57ms、50ms超15/120件。[結果と行動別の観測](iphone-render-first/README.md) を基に、次は同条件の診断オン1件で処理を切り分ける。
+追加の実機5件はすべて旧版 `ddaf2e0` を記録していた。[原本と再集計](iphone-second/README.md) に保存し、修正版の性能評価へは採用しない。[更新経路の修正](cache-upgrade/README.md) 後の実機ワイバーン1件で親子の版が一致した。P95 57ms、50ms超15/120件。[結果と行動別の観測](iphone-render-first/README.md) から [実機の処理別診断](iphone-render-profile/README.md) を受領し、[不要な画像生成を削減した版](reaction-cost/README.md) を配信した。次は新しい入口でワイバーン・通常1回・診断オフの実機記録を取得する。
 
 1. [実機5件の結果](iphone-first/README.md) を基に、描画時間を行動・処理別に調べて負荷を下げる。修正後は表示条件を揃えて再測定し、iOS版を確認する。
 2. 同一条件で複数回の通常・FAST・SKIPを測り、読み込みと再生中の負荷を区別する。今回の予備値との単純な速度比較はしない。
