@@ -105,11 +105,12 @@ for (const input of manifest.records) {
     viewportStart: trial.viewportStart, viewportEnd: trial.viewportEnd, phases: phaseRows, actions, renderProfile, baselineStudies});
 }
 rows.sort((a, b) => a.startedAt.localeCompare(b.startedAt));
+const deviceModelsAsEntered = [...new Set(rows.map(r => r.device.model))];
 const review = {version: manifest.reviewVersion ?? 'iphone-first-review-1', date: '2026-11-02',
   expectedSourceCommit: manifest.expectedSourceCommit ?? manifest.sourceCommit,
   measuredSourceMatchesExpected: rows.every(r => r.code.commit === (manifest.expectedSourceCommit ?? manifest.sourceCommit)),
   source: 'USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS', records: rows.length,
-  deviceAsEntered: 'iPhone13pro', successfulTrials: rows.length,
+  deviceAsEntered: deviceModelsAsEntered.length === 1 ? deviceModelsAsEntered[0] : 'MIXED', deviceModelsAsEntered, successfulTrials: rows.length,
   provisionalP95TargetMs: 33, targetMet: rows.filter(r => r.provisionalP95Within33Ms).length,
   performanceAccepted: false, q5Complete: false, rows,
   limits: [

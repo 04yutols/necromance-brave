@@ -1,0 +1,86 @@
+{
+  "version": "iphone-reaction-comparison-1",
+  "scope": "ONE_NORMAL_TRIAL_PER_REVISION",
+  "before": {
+    "file": "../iphone-render-first/raw/wyvern-normal-1.json",
+    "code": {
+      "commit": "82e08def119ed9fb39aa80cceaf89cc20d9e960a",
+      "dirty": false
+    },
+    "metrics": {
+      "count": 120,
+      "meanMs": 22.825,
+      "p50Ms": 17,
+      "p95Ms": 57,
+      "maxMs": 137,
+      "over50": 15
+    },
+    "viewportStart": {
+      "width": 390,
+      "height": 693,
+      "dpr": 3,
+      "visualWidth": 390,
+      "visualHeight": 693
+    },
+    "viewportEnd": {
+      "width": 390,
+      "height": 693,
+      "dpr": 3,
+      "visualWidth": 390,
+      "visualHeight": 693
+    },
+    "loadToReadyMs": 5691
+  },
+  "after": {
+    "file": "raw/wyvern-normal-1.json",
+    "code": {
+      "commit": "9d74f47ec151b08e48d75c3406fb3f3126e5ceaa",
+      "dirty": false
+    },
+    "metrics": {
+      "count": 127,
+      "meanMs": 19.826771653543307,
+      "p50Ms": 17,
+      "p95Ms": 32,
+      "maxMs": 112,
+      "over50": 1
+    },
+    "viewportStart": {
+      "width": 390,
+      "height": 693,
+      "dpr": 3,
+      "visualWidth": 390,
+      "visualHeight": 693
+    },
+    "viewportEnd": {
+      "width": 390,
+      "height": 693,
+      "dpr": 3,
+      "visualWidth": 390,
+      "visualHeight": 693
+    },
+    "loadToReadyMs": 7022
+  },
+  "sameStudy": true,
+  "sameReportedUserAgent": true,
+  "sameReportedViewport": true,
+  "provisionalP95TargetMs": 33,
+  "thisTrialMetProvisionalP95": true,
+  "remainingOver50Samples": [
+    {
+      "at": 897,
+      "interval": 112,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    }
+  ],
+  "q5Complete": false,
+  "next": "NORMAL_20_ISOLATED_REPLAYS_DIAGNOSTIC_OFF",
+  "limits": [
+    "One trial per revision; same entered device family, UA, recorded frame size, seed, floor and study, but power, heat and other browser activity are not controlled.",
+    "The remaining slow sample is observed near DPS start; no CPU diagnosis is available from this diagnostic-off report.",
+    "requestAnimationFrame gaps do not directly measure presented FPS or touch latency; no Safari heap reading is available."
+  ]
+}

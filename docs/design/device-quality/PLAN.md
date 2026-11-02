@@ -51,3 +51,5 @@
 診断付きの実機1件で、味方の攻撃に重なる敵の反応画像と演出の生成が1回約18〜21msと分かった。[診断](iphone-render-profile/README.md) から [不要な生成の削減](reaction-cost/README.md) を実施した。次は軽量化版を通常・1回・診断オフで再測定し、実機の仮目標を確認する。
 
 反応描画の軽量化版 `9d74f47` を本人限定で配信した。配信用WebKitの4件と公開資産の通常1回で親子の版の一致を確認した。現在の [実機用入口](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-9d74f47ec151) で、ワイバーン・通常1回・処理別の記録オフを測る。
+
+軽量化版の [実機ワイバーン・通常1回](iphone-reaction-first/README.md) はP95 32msで仮目標33msを満たした。最大112msの間隔がDPS開始付近に残る。次は同じ版の通常・反復20回・診断オフで各回の結果・版・長い間隔と序盤・後半の傾向を確認し、その後FAST・SKIPと離脱復帰へ広げる。単発の通過とQ5全体の完了は区別する。
