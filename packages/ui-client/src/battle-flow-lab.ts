@@ -6,7 +6,10 @@ import {battleScreen} from './BattleScreen.js';
 import {LiveBattleScene,type BattleArtContext} from './renderer/LiveBattleScene.js';
 import {battleResponseFixture,type BattleResponseScenario} from './BattleFlowFixture.js';
 import {BATTLE_PLAYBACK_VERSION} from './renderer/BattlePlaybackPlan.js';
-const stage=document.querySelector<HTMLElement>('#zone-stage')!,dock=document.querySelector<HTMLElement>('#zone-console')!,select=document.querySelector<HTMLSelectElement>('#flow-enemy')!,scenario=document.querySelector<HTMLSelectElement>('#flow-scenario')!,scene=new LiveBattleScene();let fixture:ReturnType<typeof battleResponseFixture>,busy=false;
+import type {BattleStudyBridge} from './renderer/BattleStudyProbe.js';
+const probeMode=new URL(location.href).searchParams.get('probe')==='1';
+if(probeMode)document.body.dataset.deviceProbe='true';
+const stage=document.querySelector<HTMLElement>('#zone-stage')!,dock=document.querySelector<HTMLElement>('#zone-console')!,select=document.querySelector<HTMLSelectElement>('#flow-enemy')!,scenario=document.querySelector<HTMLSelectElement>('#flow-scenario')!,scene=new LiveBattleScene({persistSpeed:!probeMode});let fixture:ReturnType<typeof battleResponseFixture>,busy=false;
 const query=new URL(location.href).searchParams;
 const requestedCombatFloor=Number(query.get('combatFloor')),combatFloor=Number.isInteger(requestedCombatFloor)&&requestedCombatFloor>=1&&requestedCombatFloor<=100?requestedCombatFloor:1;
 const previewFloor=Number(query.get('sceneFloor')),previewSpot=query.get('sceneSpot') as SpotType;
@@ -27,3 +30,4 @@ async function play(){
  finally{busy=false;select.disabled=false;scenario.disabled=false;stage.setAttribute('aria-busy','false');dock.querySelectorAll<HTMLButtonElement>('button').forEach(b=>b.disabled=false);}
 }
 select.addEventListener('change',mount);scenario.addEventListener('change',mount);mount();
+if(probeMode){const bridge:BattleStudyBridge={read:()=>structuredClone({version:'battle-study-probe-1',batch:fixture.batch,snapshot:fixture.snapshot,actorPresentationPlan:JSON.parse(stage.querySelector<HTMLElement>('[data-battle-scene]')?.dataset.actorPresentationPlan??'null'),clocks:JSON.parse(stage.querySelector<HTMLElement>('[data-battle-scene]')?.dataset.playbackPlan??'null')})};Object.defineProperty(window,'necromanceBattleStudy',{value:bridge});}

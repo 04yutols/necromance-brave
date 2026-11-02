@@ -1,10 +1,13 @@
 import { defineConfig } from 'vite';
 import { fileURLToPath } from 'node:url';
-export default defineConfig({ build: { rollupOptions: { input: {
+import {execFileSync} from 'node:child_process';
+const git=(args:string[])=>{try{return execFileSync('git',args,{encoding:'utf8',cwd:fileURLToPath(new URL('../../',import.meta.url))}).trim();}catch{return'UNKNOWN';}};
+export default defineConfig({define:{__BUILD_COMMIT__:JSON.stringify(git(['rev-parse','HEAD'])),__BUILD_DIRTY__:JSON.stringify(git(['status','--porcelain','--','packages','scripts','package.json','package-lock.json','tsconfig.base.json','docs/specs'])!=='')},build: { rollupOptions: { input: {
   game: fileURLToPath(new URL('./index.html', import.meta.url)),
   pixelLab: fileURLToPath(new URL('./pixel-lab.html', import.meta.url)),
   skillLab: fileURLToPath(new URL('./skill-lab.html', import.meta.url)),
   battleFlowLab: fileURLToPath(new URL('./battle-flow-lab.html', import.meta.url)),
+  battleDeviceLab: fileURLToPath(new URL('./battle-device-lab.html', import.meta.url)),
   combatLab: fileURLToPath(new URL('./combat-lab.html', import.meta.url)),
   loadoutQualityLab: fileURLToPath(new URL('./loadout-quality-lab.html', import.meta.url))
 } } } });

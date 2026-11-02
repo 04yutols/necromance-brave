@@ -29,3 +29,5 @@ body[data-flow-study] .flow-controls>button{min-width:0;min-height:44px;padding:
 #flow-environment-dialog .flow-environment-choices button[aria-pressed="true"]{border-left:3px solid #bc6550;background:#bc655012}
 .flow-environment-choices strong{font-size:13px}.flow-environment-choices small{font-size:10px;color:#afc0b0}
 #flow-environment-dialog [data-environment-auto]{width:100%;min-height:44px;margin-top:10px;background:none;border:0;color:#c4d0c2;font-size:11px}
+
+body[data-device-probe] .flow-controls{visibility:hidden}
