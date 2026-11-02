@@ -1,0 +1,395 @@
+{
+  "version": "fast-20-trend-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "trialCount": 20,
+  "completed": 20,
+  "targetMet": 20,
+  "p95RangeMs": [
+    18,
+    24
+  ],
+  "pooled": {
+    "count": 1916,
+    "meanMs": 16.822546972860124,
+    "p95Ms": 19,
+    "maxMs": 87,
+    "over50": 2
+  },
+  "blocks": [
+    {
+      "trials": [
+        1,
+        5
+      ],
+      "p95PerTrial": [
+        24,
+        23,
+        20,
+        19,
+        19
+      ],
+      "pooled": {
+        "count": 472,
+        "meanMs": 17.146186440677965,
+        "p95Ms": 22,
+        "maxMs": 87,
+        "over50": 1
+      },
+      "meanRequestToFirstSampleMs": 112.2
+    },
+    {
+      "trials": [
+        6,
+        10
+      ],
+      "p95PerTrial": [
+        18,
+        19,
+        18,
+        18,
+        18
+      ],
+      "pooled": {
+        "count": 481,
+        "meanMs": 16.796257796257795,
+        "p95Ms": 18,
+        "maxMs": 69,
+        "over50": 1
+      },
+      "meanRequestToFirstSampleMs": 80.4
+    },
+    {
+      "trials": [
+        11,
+        15
+      ],
+      "p95PerTrial": [
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "pooled": {
+        "count": 483,
+        "meanMs": 16.645962732919255,
+        "p95Ms": 18,
+        "maxMs": 26,
+        "over50": 0
+      },
+      "meanRequestToFirstSampleMs": 78.4
+    },
+    {
+      "trials": [
+        16,
+        20
+      ],
+      "p95PerTrial": [
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "pooled": {
+        "count": 480,
+        "meanMs": 16.708333333333332,
+        "p95Ms": 18,
+        "maxMs": 27,
+        "over50": 0
+      },
+      "meanRequestToFirstSampleMs": 79.4
+    }
+  ],
+  "over50Samples": [
+    {
+      "trialIndex": 1,
+      "at": 610,
+      "interval": 87,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 9,
+      "at": 942,
+      "interval": 69,
+      "phase": "WINDUP",
+      "index": 2,
+      "actorId": "ENEMY_F001_0",
+      "time": 64
+    }
+  ],
+  "dpsStarts": [
+    {
+      "trialIndex": 1,
+      "samples": [
+        {
+          "at": 610,
+          "interval": 87,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 2,
+      "samples": [
+        {
+          "at": 415,
+          "interval": 29,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 3,
+      "samples": [
+        {
+          "at": 403,
+          "interval": 25,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 4,
+      "samples": [
+        {
+          "at": 405,
+          "interval": 26,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 5,
+      "samples": [
+        {
+          "at": 405,
+          "interval": 25,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 6,
+      "samples": [
+        {
+          "at": 405,
+          "interval": 25,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 7,
+      "samples": [
+        {
+          "at": 412,
+          "interval": 26,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 8,
+      "samples": [
+        {
+          "at": 404,
+          "interval": 26,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 9,
+      "samples": [
+        {
+          "at": 405,
+          "interval": 26,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 10,
+      "samples": [
+        {
+          "at": 408,
+          "interval": 25,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 11,
+      "samples": [
+        {
+          "at": 405,
+          "interval": 25,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 12,
+      "samples": [
+        {
+          "at": 405,
+          "interval": 26,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 13,
+      "samples": [
+        {
+          "at": 406,
+          "interval": 25,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 14,
+      "samples": [
+        {
+          "at": 405,
+          "interval": 26,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 15,
+      "samples": [
+        {
+          "at": 395,
+          "interval": 26,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 16,
+      "samples": [
+        {
+          "at": 397,
+          "interval": 27,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 17,
+      "samples": [
+        {
+          "at": 414,
+          "interval": 25,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 18,
+      "samples": [
+        {
+          "at": 406,
+          "interval": 26,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 19,
+      "samples": [
+        {
+          "at": 406,
+          "interval": 26,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 20,
+      "samples": [
+        {
+          "at": 395,
+          "interval": 26,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    }
+  ],
+  "observedViewport": {
+    "width": 390,
+    "height": 699,
+    "dpr": 3,
+    "visualWidth": 390,
+    "visualHeight": 699
+  },
+  "allTrialViewportsStable": true,
+  "q5Complete": false
+}
