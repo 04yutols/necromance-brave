@@ -31,3 +31,11 @@ node scripts/package-device-site.mjs /absolute/path/to/isolated/site
 ```
 
 配信パッケージの `MEASUREMENT_BUILD.json` に `entryPath` と `studyPath` を残す。本人にはその版付き入口を案内し、最初は飛竜または大型敵・通常・1回・診断オフのJSONを1件確認する。5種の再測定や20回の反復は、版が一致した1件を受領してから進める。
+
+## 配信と次の実機確認
+
+実装 `82e08de`、配信ソース `5f9b09f`。22ファイルのパッケージを本人限定で配信し、Sitesの成功を確認した。[配信記録](delivery/DEPLOYMENT.json) に識別子とハッシュを保存する。
+
+配信用クリーンビルドでWebKitの4件が成功した。さらに [公開資産の確認](live-after.json) で、版付き入口から通常1回が完了し、親子のビルドがともに `82e08def119ed9fb39aa80cceaf89cc20d9e960a`・変更なしで一致した。公開資産の確認は認証付きローカル中継・Service WorkerなしのデスクトップWebKitであり、実機での確認とは区別する。
+
+[本人用の新しい入口](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-82e08def119e) をiPhoneのSafariで開き、ワイバーン・通常・1回・処理別の記録はオフで測る。まずJSONを1件受領して、期待する版・計測側の版・戦闘側の版と完了状態を照合する。Q5は継続中。

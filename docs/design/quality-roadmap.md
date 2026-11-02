@@ -15,7 +15,7 @@
 | Q2 戦闘を通した仕上げ | 代表条件での一巡と優先修正が完了 | [実戦比較](battle-quality/README.md)、[短い画面](battle-short-screen/README.md)、[連続技と操作復帰](battle-sequences/README.md) |
 | Q3 全画面の見た目と文章の統一 | 個人攻略の初回・主要導線・代表例外での一巡が完了 | [主要16場面](journey-quality/README.md)、[補助3画面](support-quality/README.md)、[保存と復旧](save-quality/README.md)、[初回導線と例外](entry-quality/README.md) |
 | Q4 横展開した素材の品質を揃える | 代表条件での一巡と優先修正が完了 | [前衛補充・回避・復帰](battle-recovery-quality/README.md)。全素材・全技の網羅とは区別する |
-| Q5 実端末と長時間の品質 | 初回iPhoneのP95 40〜108ms。最初の軽量化と30画像の一致を確認し、修正版の実機再測定待ち | [実機用URLと手順](device-quality/README.md)、[計測計画](device-quality/PLAN.md)。[初回結果](device-quality/iphone-first/README.md) から [処理別の調査と軽量化](device-quality/render-cost/README.md) へ進み、飛竜または大型敵を実機で再測定する |
+| Q5 実端末と長時間の品質 | 最初の軽量化と30画像の一致を確認。追加5件は旧版だったため、版付き入口からの実機再測定待ち | [実機用URLと手順](device-quality/README.md)、[更新経路の修正](device-quality/cache-upgrade/README.md)、[追加5件の版違い](device-quality/iphone-second/README.md)。まずワイバーン・通常1回で親子の版が一致したJSONを確認する |
 
 確認画面: `http://127.0.0.1:5188/battle-flow-lab.html`。下部の「背景を比較」から3背景を同じ戦闘記録で見比べる。
 
@@ -199,7 +199,7 @@ P95は死霊40ms・植物42ms・飛竜108ms・亜竜74ms・大型敵104msで、�
 
 新規セッションで公開資産が修正版を返すことを確認し、旧Workerが古いHTMLを返す経路を再現した。計測と戦闘の両方の版付き入口、親子の版の照合と不一致時の停止、保存済み旧結果の区別、HTMLの更新方針を [更新経路の修正](device-quality/cache-upgrade/README.md) に追加する。実機の内部キャッシュが原因だったとの断定はしない。
 
-次の最優先は、新しい版付き入口から飛竜または大型敵・通常速度1回を測り、計測画面と戦闘画面の版が一致したJSONを受領すること。修正版の実機性能、反復20回、実進行20戦・60戦は未完了。Q5は継続中。
+修正 `82e08de` を本人限定で配信し、配信用WebKitの4件と公開資産の通常1回で親子の版の一致を確認した。次の最優先は、[新しい版付き入口](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-82e08def119e) からワイバーン・通常速度1回を測り、計測画面と戦闘画面の版が一致したJSONを受領すること。修正版の実機性能、反復20回、実進行20戦・60戦は未完了。Q5は継続中。
 
 ## 作業を継続するときの手順
 
@@ -235,5 +235,6 @@ P95は死霊40ms・植物42ms・飛竜108ms・亜竜74ms・大型敵104msで、�
 | 計測用の最小パッケージを本人限定で配信し、iPhone用URLを用意 | `1ea78f3` | [Q5 配信記録と操作手順](device-quality/README.md) |
 | 公開先のURL正規化によるタイムアウトとキャッシュを修正し再配信 | `ddaf2e0` | [Q5 読み込み停止の再現と修正確認](device-quality/delivery-fix/README.md) |
 | 処理別の計測、接点・敵画像・演出とCanvas転送の再利用、30画像の一致と本人限定ページの更新 | `bad9bc0` | [Q5 描画負荷の調査と軽量化](device-quality/render-cost/README.md) |
+| 旧版の追加5件を監査し、版付き入口・親子の版照合・旧キャッシュからの更新を修正 | `82e08de` | [Q5 計測ページの更新経路](device-quality/cache-upgrade/README.md) |
 
 背景工程は、エンジン4件・UI7件の関連テスト、3属性×3背景の9通りの実戦照合を確認済み。続くQ1はエンジン3件・UI9件が成功し、最終ビルドで光の画素比較と味方の実スキルも再確認した。各工程でビルドとマスタ整合を確認。今後も検証結果は各工程の資料へ追記する。

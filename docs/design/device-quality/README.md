@@ -4,12 +4,14 @@
 
 ## iPhoneで開く
 
-[本人用の計測ページ](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone) をSafariで開く。Sitesの本人限定配信で、ログイン画面が出た場合はこのチャットと同じChatGPTアカウントを使う。
+[本人用の計測ページ](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-82e08def119e) をSafariで開く。旧キャッシュを避ける版付き入口を案内する。Sitesの本人限定配信で、ログイン画面が出た場合はこのチャットと同じChatGPTアカウントを使う。
 
 1. 測定環境で「iPhone実機・Safari」を選ぶ。
 2. 機種名・iOSの版を入力する。ブラウザー欄は「Safari」と入力でき、UAも別途記録される。
-3. 最初は「通常」「1回」で「計測を始める」を押す。戦闘は自動再生される。
+3. 最初は「ワイバーン」「通常」「1回」、処理別の記録はオフで「計測を始める」を押す。戦闘は自動再生される。
 4. 終了したら「結果をJSONで保存」を押し、ファイルをこのチャットへ送る。
+
+現行のビルドは `82e08def119e`。計測と戦闘の版を照合してJSONへ残す。[2回目の5件](iphone-second/README.md) は旧版だったため、まず新入口の1件で確認する。[修正と配信の証拠](cache-upgrade/README.md) に保存した。
 
 URL正規化への追従を修正して再配信済み。新しい入口は `/iphone`。公開資産のWebKit確認に続き、本人から5件の完了JSONを受領した。権限は本人限定のまま維持し、ゲーム保存とクラウド同期サーバーは配信対象に含めない。今回の実機記録は隔離した自動再生であり、実進行やタッチ操作の確認は残る。
 
