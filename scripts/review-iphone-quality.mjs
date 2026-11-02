@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 
 // Audit submitted records without changing the original measurement files.
-const root = new URL('../docs/design/device-quality/iphone-first/', import.meta.url);
+const root = new URL(process.argv[2] ? `../${process.argv[2].replace(/\/$/, '')}/` : '../docs/design/device-quality/iphone-first/', import.meta.url);
 const read = async name => JSON.parse(await readFile(new URL(name, root), 'utf8'));
 const manifest = await read('INPUTS.json');
 const summarize = samples => {
@@ -25,6 +25,7 @@ for (const input of manifest.records) {
   assert.equal(data.status, 'COMPLETE');
   assert.equal(data.code.commit, manifest.sourceCommit);
   assert.equal(data.code.dirty, false);
+  if (data.sceneCode) assert.deepEqual(data.sceneCode, data.code);
   assert.equal(data.config.speed, 'NORMAL');
   assert.equal(data.config.repeat, 1);
   assert.equal(data.trials.length, 1);
@@ -52,7 +53,7 @@ for (const input of manifest.records) {
   const phaseRows = [...new Set(trial.samples.map(s => s.phase))].map(phase => ({phase,
     ...summarize(trial.samples.filter(s => s.phase === phase))}));
   rows.push({file: input.file, sha256: input.sha256, startedAt: data.startedAt,
-    enemy: data.config.enemy, code: data.code, device: data.device, config: data.config,
+    enemy: data.config.enemy, code: data.code, sceneCode: data.sceneCode ?? null, device: data.device, config: data.config,
     status: data.status, loadToReadyMs: data.loadToReadyMs,
     requestToFirstSampleMs: trial.requestToFirstSampleMs, elapsedMs: trial.elapsedMs,
     ...metrics, over50Percent: metrics.over50 / metrics.count * 100,
@@ -62,7 +63,9 @@ for (const input of manifest.records) {
     viewportStart: trial.viewportStart, viewportEnd: trial.viewportEnd, phases: phaseRows});
 }
 rows.sort((a, b) => a.startedAt.localeCompare(b.startedAt));
-const review = {version: 'iphone-first-review-1', date: '2026-11-02',
+const review = {version: manifest.reviewVersion ?? 'iphone-first-review-1', date: '2026-11-02',
+  expectedSourceCommit: manifest.expectedSourceCommit ?? manifest.sourceCommit,
+  measuredSourceMatchesExpected: rows.every(r => r.code.commit === (manifest.expectedSourceCommit ?? manifest.sourceCommit)),
   source: 'USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS', records: rows.length,
   deviceAsEntered: 'iPhone13pro', successfulTrials: rows.length,
   provisionalP95TargetMs: 33, targetMet: rows.filter(r => r.provisionalP95Within33Ms).length,
@@ -71,7 +74,9 @@ const review = {version: 'iphone-first-review-1', date: '2026-11-02',
     'One NORMAL replay per enemy; no repeated trials, FAST, SKIP, or sustained real battles.',
     'Device model and environment are user-entered, not independently attested.',
     'Entered OS is 27.0.1; UA reports iPhone OS 18_7 and Safari Version/27.0.1. Retain both; actual OS remains unconfirmed.',
-    'Each run has a different viewport, and the plant run changes height during playback. Do not treat these as controlled enemy performance comparisons.',
+    `Viewport conditions differ between runs; ${rows.filter(r => JSON.stringify(r.viewportStart) !== JSON.stringify(r.viewportEnd)).length} runs change viewport during playback. Do not treat these as controlled enemy performance comparisons.`,
+    ...(rows.some(r => r.code.commit !== (manifest.expectedSourceCommit ?? manifest.sourceCommit)) ? ['Reported build does not match the requested revision. Do not attribute differences to the rendering optimization.'] : []),
+    ...(rows.some(r => !r.sceneCode) ? ['No separate child battle build is recorded; matching parent and child revisions cannot be attested.'] : []),
     'Intervals are requestAnimationFrame callback gaps, not presented-frame FPS or touch latency. Histograms alone cannot identify CPU, raster, layout, or collection overhead.',
     'Load-to-ready includes iframe navigation and artwork preparation; network-only and cold/warm loading are not isolated.',
     'Reported outcome and cleanup checks and exported HP/SP consistency pass; this is not an independent audit of full gameplay saves.',
@@ -79,5 +84,6 @@ const review = {version: 'iphone-first-review-1', date: '2026-11-02',
   ]};
 await writeFile(new URL('REVIEW.json', root), JSON.stringify(review, null, 2) + '\n');
 console.log(JSON.stringify({records: rows.length, successfulTrials: rows.length,
+  expectedSourceCommit: review.expectedSourceCommit, measuredSourceMatchesExpected: review.measuredSourceMatchesExpected,
   targetMet: review.targetMet, performanceAccepted: false,
   rows: rows.map(({enemy, p95Ms, maxMs, over50, loadToReadyMs}) => ({enemy, p95Ms, maxMs, over50, loadToReadyMs}))}, null, 2));

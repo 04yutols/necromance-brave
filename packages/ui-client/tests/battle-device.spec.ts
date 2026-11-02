@@ -52,3 +52,13 @@ test('an unexpected iframe document fails immediately with a recoverable message
  await page.route(url=>url.pathname==='/battle-flow-lab.html',route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><html><body>Not the battle study</body></html>'}));
  await start(page);await expect(page.locator('#status')).toContainText('計測用の戦闘画面を開けませんでした');expect((await record(page)).reason).toBe('FRAME_PAGE_UNEXPECTED');await expect(page.locator('#start')).toBeEnabled();
 });
+
+for(const missing of [false,true])test(`a ${missing?'missing':'different'} battle build cannot be accepted as the measuring build`,async({page})=>{
+ await page.addInitScript(missing=>{addEventListener('load',()=>{if(window.parent!==window&&window.necromanceBattleStudy){if(missing)delete(window.necromanceBattleStudy as any).build;else window.necromanceBattleStudy.build=()=>({commit:'0'.repeat(40),dirty:false});}});},missing);
+ await start(page,'SKIP');await expect(page.locator('#status')).toContainText('版が揃いませんでした');const data=await record(page);expect(data.status).toBe('FAILED');expect(data.reason).toBe('BUILD_VERSION_MISMATCH');expect(data.trials).toEqual([]);await expect(page.locator('#start')).toBeEnabled();
+});
+
+test('a document belonging to a different release fails before replay begins',async({page})=>{
+ await page.route('**/battle-device-lab.html',async route=>{const response=await route.fetch();await route.fulfill({response,body:(await response.text()).replace('<html ',`<html data-measurement-commit="${'0'.repeat(40)}" `)});});
+ await start(page,'SKIP');await expect(page.locator('#status')).toContainText('版が揃いませんでした');const data=await record(page);expect(data.reason).toBe('BUILD_VERSION_MISMATCH');expect(data.trials).toEqual([]);expect(data.loadToReadyMs).toBeNull();
+});

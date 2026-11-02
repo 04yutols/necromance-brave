@@ -1,0 +1,123 @@
+{
+  "expectedCommit": "b11a98ad7ef3781e249757ce2be850ca45f48164",
+  "version": "battle-device-report-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "status": "INTERRUPTED",
+  "startedAt": "2026-11-02T10:12:57.980Z",
+  "code": {
+    "commit": "b11a98ad7ef3781e249757ce2be850ca45f48164",
+    "dirty": true
+  },
+  "device": {
+    "kind": "DESKTOP_PREFLIGHT",
+    "model": "",
+    "os": "",
+    "browser": "",
+    "conditions": "",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "online": true,
+    "secureContext": true,
+    "url": "http://127.0.0.1:4173/battle-device-lab.html",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "visualWidth": 390,
+      "visualHeight": 844
+    },
+    "reducedMotion": false
+  },
+  "config": {
+    "enemy": "SKEL_WRAITH",
+    "speed": "NORMAL",
+    "repeat": 20,
+    "profile": false,
+    "seed": 76544,
+    "floor": 1
+  },
+  "loadToReadyMs": 7198.200000047684,
+  "trials": [
+    {
+      "samplerMs": 0.09999990463256836,
+      "renderProfile": null,
+      "index": 1,
+      "status": "INTERRUPTED",
+      "requestToFirstSampleMs": 510.2999999523163,
+      "elapsedMs": 670.7000000476837,
+      "samples": [
+        {
+          "at": 558.8999998569489,
+          "interval": 48.59999990463257,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 50
+        },
+        {
+          "at": 580.2999999523163,
+          "interval": 21.40000009536743,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 100
+        },
+        {
+          "at": 601.5999999046326,
+          "interval": 21.299999952316284,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 133
+        },
+        {
+          "at": 622.7999999523163,
+          "interval": 21.200000047683716,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 150
+        },
+        {
+          "at": 648.8999998569489,
+          "interval": 26.09999990463257,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 166
+        }
+      ],
+      "metrics": {
+        "count": 5,
+        "meanMs": 27.719999980926513,
+        "p50Ms": 21.40000009536743,
+        "p95Ms": 48.59999990463257,
+        "maxMs": 48.59999990463257,
+        "over50": 0
+      },
+      "truncated": false,
+      "outcomeMatches": null,
+      "cleanup": null,
+      "heapBytes": 329723476,
+      "viewportStart": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "reason": "HIDDEN"
+    }
+  ],
+  "sceneCode": {
+    "commit": "b11a98ad7ef3781e249757ce2be850ca45f48164",
+    "dirty": true
+  },
+  "reason": "HIDDEN"
+}
