@@ -22,13 +22,14 @@ async function add(name){
 }
 await add('battle-device-lab.html');await add('battle-flow-lab.html');
 for(const file of ['pixel-studio/catalog.json','pixel-studio/sword/polish-rig.json'])await add(file);
-const inject=html=>html.replace('</body>','<script type="module" src="/delivery.js"></script></body>');
+const inject=html=>html.replace('<html ','<html data-study-path="/battle-flow-lab" ').replace('</body>','<script type="module" src="/delivery.js"></script></body>');
 files.set('battle-device-lab.html',Buffer.from(inject(files.get('battle-device-lab.html').toString())));
 files.set('index.html',files.get('battle-device-lab.html'));
+files.set('iphone.html',files.get('battle-device-lab.html'));
 files.set('delivery.js',Buffer.from(`
 const message=document.createElement('p');message.className='note';message.id='delivery-status';document.querySelector('header').append(message);
 message.textContent='iPhoneのSafariでは「iPhone実機・Safari」を選んでください。ブラウザー欄はSafariと入力できます。';
-if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('/sw.js').then(async()=>{await navigator.serviceWorker.ready;message.textContent+=' この端末への確認素材の保存が完了しました。';}).catch(()=>{message.textContent+=' オフライン用の素材保存は完了していません。オンラインで計測してください。';});
+if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(async()=>{await navigator.serviceWorker.ready;message.textContent+=' この端末への確認素材の保存が完了しました。';}).catch(()=>{message.textContent+=' オフライン用の素材保存は完了していません。オンラインで計測してください。';});
 `));
 files.set('LICENSE.md',await readFile(join(repo,'LICENSE.md')));
 files.set('THIRD_PARTY_LICENSES.txt',execFileSync('tar',['-xOf',join(repo,'dist/release/necromance-brave-ui-preview.tar.gz'),'./THIRD_PARTY_LICENSES.txt']));
@@ -36,9 +37,10 @@ const inputFiles=[...files].map(([path,bytes])=>({path,sha256:hash(bytes)})).sor
 const digest=hash(JSON.stringify(inputFiles)),cache=`necromance-device-${digest.slice(0,16)}`;
 const routes=['/',...inputFiles.map(f=>'/'+f.path)];
 files.set('sw.js',Buffer.from(`const CACHE=${JSON.stringify(cache)},FILES=${JSON.stringify(routes)};
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
+function keyFor(path){if(path==='/')return '/index.html';const clean=path.replace(/\\/+$/,'');return FILES.includes(clean+'.html')?clean+'.html':path;}
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{await Promise.all(FILES.map(async path=>{const r=await fetch(new Request(path,{cache:'reload',credentials:'same-origin'}));if(!r.ok||new URL(r.url).origin!==self.location.origin)throw new Error('Device asset unavailable');await c.put(path,new Response(await r.arrayBuffer(),{status:r.status,statusText:r.statusText,headers:r.headers}));}));await self.skipWaiting();})));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('necromance-device-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||!FILES.includes(u.pathname))return;e.respondWith(caches.open(CACHE).then(async c=>(await c.match(e.request,{ignoreSearch:e.request.mode==='navigate'}))||fetch(e.request)));});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url),key=keyFor(u.pathname);if(e.request.method!=='GET'||u.origin!==self.location.origin||!FILES.includes(key))return;e.respondWith(caches.open(CACHE).then(async c=>(await c.match(key))||fetch(e.request)));});
 `));
 const sourceCommit=execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim();
 files.set('MEASUREMENT_BUILD.json',Buffer.from(JSON.stringify({version:'device-static-delivery-1',sourceCommit,projectId:hosting.project_id,rights:'UNLICENSED',scope:'OWNER_ONLY_ISOLATED_BATTLE_MEASUREMENT',inputDigest:digest,files:inputFiles},null,2)+'\n'));

@@ -1,19 +1,21 @@
 import './battle-device-lab.css';
 import {BATTLE_DEVICE_REPORT_VERSION,summarizeFrames,type FrameSample,type ProbeSpeed} from './renderer/BattleDeviceMetrics.js';
 import type {BattleStudyRecord} from './renderer/BattleStudyProbe.js';
+import {isBattleStudyLocation} from './renderer/BattleStudyNavigation.js';
 declare const __BUILD_COMMIT__:string;
 declare const __BUILD_DIRTY__:boolean;
 
 const $=<T extends HTMLElement>(id:string)=>document.getElementById(id) as T;
 const form=$<HTMLFormElement>('probe-form'),frame=$<HTMLIFrameElement>('probe-frame'),status=$('status');
 const storageKey='necromance-device-probe-report-v1';
+const studyPath=document.documentElement.dataset.studyPath==='/battle-flow-lab'?'/battle-flow-lab':'/battle-flow-lab.html';
 type RunStatus='RUNNING'|'COMPLETE'|'INTERRUPTED'|'FAILED';
 interface Trial {index:number;status:RunStatus;reason?:string;requestToFirstSampleMs:number|null;elapsedMs:number;samples:FrameSample[];metrics:ReturnType<typeof summarizeFrames>;truncated:boolean;outcomeMatches:boolean|null;cleanup:boolean|null;heapBytes:number|null;viewportStart:ReturnType<typeof viewport>;viewportEnd:ReturnType<typeof viewport>|null}
 interface Report {version:typeof BATTLE_DEVICE_REPORT_VERSION;scope:'ISOLATED_BATTLE_REPLAY';status:RunStatus;reason?:string;startedAt:string;code:{commit:string;dirty:boolean};device:{kind:string;model:string;os:string;browser:string;conditions:string;userAgent:string;online:boolean;secureContext:boolean;url:string;viewport:ReturnType<typeof viewport>;reducedMotion:boolean};config:{enemy:string;speed:ProbeSpeed;repeat:number;seed:76544;floor:1};loadToReadyMs:number|null;study?:BattleStudyRecord;trials:Trial[]}
 let report:Report|undefined,controller:AbortController|undefined;
 const text=(id:string,value:string)=>{$(id).textContent=value;if(id==='status')$('replay-progress').textContent=value;};
 const value=(id:string)=>($<HTMLInputElement|HTMLSelectElement>(id)).value.trim();
-const reasonText=(reason:string)=>({CANCELLED:'操作で中断しました。',HIDDEN:'画面が非表示になりました。',PAGEHIDE:'画面を離れました。',FRAME_LOAD_TIMEOUT:'戦闘画面の読み込みが時間内に終わりませんでした。',ARTWORK_READY_TIMEOUT:'描画素材の準備が時間内に終わりませんでした。',ARTWORK_UNAVAILABLE:'描画素材を読み込めませんでした。',PLAYBACK_TIMEOUT:'演出が時間内に終了しませんでした。',STUDY_BRIDGE_UNAVAILABLE:'計測用の戦闘記録を取得できませんでした。',DISPLAY_RESULT_MISMATCH:'結果の表示を戦闘記録と照合できませんでした。',STUDY_CHANGED:'反復中に戦闘記録が変わりました。'} as Record<string,string>)[reason]??'予期しないエラーが発生しました。';
+const reasonText=(reason:string)=>({CANCELLED:'操作で中断しました。',HIDDEN:'画面が非表示になりました。',PAGEHIDE:'画面を離れました。',FRAME_LOAD_TIMEOUT:'戦闘画面の読み込みが時間内に終わりませんでした。',FRAME_PAGE_UNEXPECTED:'計測用の戦闘画面を開けませんでした。ページを開き直してください。',FRAME_ACCESS_DENIED:'戦闘画面へのアクセスを確認できませんでした。ログイン状態を確認してページを開き直してください。',ARTWORK_READY_TIMEOUT:'描画素材の準備が時間内に終わりませんでした。',ARTWORK_UNAVAILABLE:'描画素材を読み込めませんでした。',PLAYBACK_TIMEOUT:'演出が時間内に終了しませんでした。',STUDY_BRIDGE_UNAVAILABLE:'計測用の戦闘記録を取得できませんでした。',DISPLAY_RESULT_MISMATCH:'結果の表示を戦闘記録と照合できませんでした。',STUDY_CHANGED:'反復中に戦闘記録が変わりました。'} as Record<string,string>)[reason]??'予期しないエラーが発生しました。';
 const heap=()=>{const n=(performance as Performance&{memory?:{usedJSHeapSize?:number}}).memory?.usedJSHeapSize;return typeof n==='number'&&Number.isFinite(n)?n:null;};
 const check=(signal:AbortSignal)=>{if(signal.aborted)throw new Error(String(signal.reason??'CANCELLED'));};
 function viewport(win:Window){return{width:win.innerWidth,height:win.innerHeight,dpr:win.devicePixelRatio,visualWidth:win.visualViewport?.width??null,visualHeight:win.visualViewport?.height??null};}
@@ -27,7 +29,7 @@ function render(){
 }
 function waitForFrame(url:string,signal:AbortSignal){return new Promise<void>((resolve,reject)=>{
  const done=(error?:Error)=>{clearTimeout(timer);frame.removeEventListener('load',loaded);signal.removeEventListener('abort',aborted);error?reject(error):resolve();};
- const loaded=()=>{if(frame.contentWindow?.location.pathname===new URL(url,location.href).pathname)done();},aborted=()=>done(new Error(String(signal.reason)));const timer=setTimeout(()=>done(new Error('FRAME_LOAD_TIMEOUT')),20000);
+ const loaded=()=>{try{const actual=frame.contentWindow?.location.href;if(!actual||actual==='about:blank')return;if(isBattleStudyLocation(new URL(url,location.href).href,actual)&&frame.contentDocument?.body.hasAttribute('data-flow-study'))done();else done(new Error('FRAME_PAGE_UNEXPECTED'));}catch{done(new Error('FRAME_ACCESS_DENIED'));}},aborted=()=>done(new Error(String(signal.reason)));const timer=setTimeout(()=>done(new Error('FRAME_LOAD_TIMEOUT')),20000);
  frame.addEventListener('load',loaded);signal.addEventListener('abort',aborted,{once:true});frame.src=url;
 });}
 function waitForReady(signal:AbortSignal){return new Promise<void>((resolve,reject)=>{
@@ -60,7 +62,7 @@ async function run(){
  controller=new AbortController();const signal=controller.signal;
  report={version:BATTLE_DEVICE_REPORT_VERSION,scope:'ISOLATED_BATTLE_REPLAY',status:'RUNNING',startedAt:new Date().toISOString(),code:{commit:__BUILD_COMMIT__,dirty:__BUILD_DIRTY__},device:{kind,model:value('model'),os:value('os'),browser:value('browser'),conditions:value('conditions'),userAgent:navigator.userAgent,online:navigator.onLine,secureContext:isSecureContext,url:location.href,viewport:viewport(window),reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches},config:{enemy:value('enemy'),speed:value('speed') as ProbeSpeed,repeat,seed:76544,floor:1},loadToReadyMs:null,trials:[]};
  form.querySelectorAll<HTMLInputElement|HTMLSelectElement|HTMLButtonElement>('input,select,button').forEach(el=>el.disabled=true);$('replay').hidden=false;document.body.dataset.running='true';text('status','戦闘記録を読み込んでいます。');
- try{const load=performance.now();await waitForFrame(`/battle-flow-lab.html?probe=1&enemy=${encodeURIComponent(report.config.enemy)}`,signal);check(signal);await waitForReady(signal);check(signal);report.loadToReadyMs=performance.now()-load;
+ try{const load=performance.now();await waitForFrame(`${studyPath}?probe=1&enemy=${encodeURIComponent(report.config.enemy)}`,signal);check(signal);await waitForReady(signal);check(signal);report.loadToReadyMs=performance.now()-load;
   if(!frame.contentWindow?.necromanceBattleStudy)throw new Error('STUDY_BRIDGE_UNAVAILABLE');
   const speed=frame.contentDocument!.querySelector<HTMLSelectElement>('[aria-label="戦闘演出の速度"]')!;speed.value=report.config.speed;speed.dispatchEvent(new Event('change'));
   for(let n=1;n<=repeat;n++){check(signal);text('status',`反復再生を計測中 ${n} / ${repeat}`);const result=await trial(n,signal);persist();if(result.status!=='COMPLETE')throw new Error(result.reason??'TRIAL_INCOMPLETE');}

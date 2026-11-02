@@ -42,3 +42,13 @@ test('reloading an active measurement restores an interrupted report',async({pag
 test('the probe bridge is opt-in and ordinary playback still saves its chosen speed',async({page})=>{
  await page.goto('/battle-flow-lab.html');await expect(page.locator('[data-battle-scene]')).toHaveAttribute('data-ready','true');expect(await page.evaluate(()=>!!(window as any).necromanceBattleStudy)).toBe(false);await page.getByLabel('戦闘演出の速度').selectOption('SKIP');expect(await page.evaluate(()=>localStorage.getItem('necromance-battle-presentation'))).toBe('SKIP');
 });
+
+test('a canonical document location still completes the recorded battle',async({page})=>{
+ test.setTimeout(60000);let normalized=0;
+ await page.route(url=>url.pathname==='/battle-flow-lab.html',async route=>{normalized++;const response=await page.request.get('/battle-flow-lab.html');const body=(await response.text()).replace('</head>',"<script>history.replaceState(null,'','/battle-flow-lab'+location.search)</script></head>");await route.fulfill({status:200,contentType:'text/html',body});});
+ await start(page);await expect(page.locator('#status')).toContainText('計測が完了',{timeout:40000});expect(normalized).toBeGreaterThan(0);expect((await record(page)).trials[0].outcomeMatches).toBe(true);
+});
+test('an unexpected iframe document fails immediately with a recoverable message',async({page})=>{
+ await page.route(url=>url.pathname==='/battle-flow-lab.html',route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><html><body>Not the battle study</body></html>'}));
+ await start(page);await expect(page.locator('#status')).toContainText('計測用の戦闘画面を開けませんでした');expect((await record(page)).reason).toBe('FRAME_PAGE_UNEXPECTED');await expect(page.locator('#start')).toBeEnabled();
+});
