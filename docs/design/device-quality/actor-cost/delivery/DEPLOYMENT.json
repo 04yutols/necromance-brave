@@ -1,0 +1,28 @@
+{
+  "version": "actor-cost-deployment-1",
+  "implementationCommit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+  "siteSourceCommit": "a5a94edada774794a49970f032a1f76f11ab3957",
+  "projectId": "appgprj_6ae8216f282081919fc601bbc1d17855",
+  "deploymentId": "appgdep_6ae891c45c6081918154dd60a6107f57",
+  "versionId": "appgprj_6ae8216f282081919fc601bbc1d17855~appgver_07756d6e88cc8191a5cca610c17550d6",
+  "status": "succeeded",
+  "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site",
+  "retryUrl": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+  "studyPath": "/battle-flow-6f55eefdcf3d",
+  "access": "OWNER_ONLY",
+  "files": 22,
+  "inputDigest": "af814415c300c7ad0836da81623942f57806970ab901de30ed2185037c78c18c",
+  "checks": {
+    "engine": 20,
+    "chromium": 31,
+    "desktopWebKit": 18,
+    "packagedWebKit": 4,
+    "fixedEngineRecipes": 336,
+    "fixedEngineFrames": 1680,
+    "fixedSceneFrames": 30
+  },
+  "publishedAssetDesktopWebKitCheck": "COMPLETE",
+  "publishedParentAndChildBuildMatch": true,
+  "physicalIPhoneMeasuredAfterFix": false,
+  "archiveSha256": "34e692071bdb1741b197afcfd7f88320d607e39113a04915ae46d4a89e121b52"
+}

@@ -31,4 +31,8 @@ node scripts/review-iphone-repeat.mjs docs/design/device-quality/iphone-normal-2
 
 ## 次の実機確認
 
-更新版を本人限定で配信後、同じiPhone・Safariでワイバーン・通常・20回・診断オフを再測定する。表示領域も記録し、各回のP95と開始時の長い間隔を確認する。更新版の実機性能は未測定。実進行20戦、タッチ操作、保存、離脱復帰、メモリー・発熱、FAST・SKIPは後続に残る。Q5は継続中。
+更新版 `6f55eefdcf3d` をSitesスキルで本人限定のまま配信した。[更新版の入口](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d) を同じiPhone・Safariで開き、ワイバーン・通常・20回・診断オフを再測定する。配信用WebKitの4件が成功し、旧キャッシュからの更新も確認した。配信情報は [記録](delivery/DEPLOYMENT.json) に保存する。
+
+配信済み資産を認証付きローカル中継で取得し、デスクトップWebKitでも通常1回の完了、親子と期待する版の一致、変更なし、HP/SPと終了処理の一致を確認した。`live-after.json` と画像へ保存する。これはSafari実機のログイン・性能の検証とは区別する。
+
+表示領域も記録し、各回のP95と開始時の長い間隔を確認する。更新版の実機性能は未測定。実進行20戦、タッチ操作、保存、離脱復帰、メモリー・発熱、FAST・SKIPは後続に残る。Q5は継続中。
