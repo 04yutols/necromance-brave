@@ -1,0 +1,82 @@
+{
+  "version": "device-static-delivery-1",
+  "sourceCommit": "ddaf2e0843594ec93d1fc923167654ea08e3f8d2",
+  "projectId": "appgprj_6ae8216f282081919fc601bbc1d17855",
+  "rights": "UNLICENSED",
+  "scope": "OWNER_ONLY_ISOLATED_BATTLE_MEASUREMENT",
+  "inputDigest": "2bb7abcc0df928b8957b5f1c4161e2a8a10081342ec320a61fefdf6d1262f370",
+  "files": [
+    {
+      "path": "assets/battle-CYfhl_zL.css",
+      "sha256": "479bdb82202d16334c690a7dc3c4da62162c465bc499bcfa16228bff1607e67b"
+    },
+    {
+      "path": "assets/battle-s8TsX5r0.js",
+      "sha256": "fcbcd53058291c77df71a94f47a9e9f292b1c1f4960dc5b21ac9e264be3fb29d"
+    },
+    {
+      "path": "assets/battleDeviceLab-CCHtTTIQ.js",
+      "sha256": "7815de3e912b1ae17608375c70f5252256014747984ae64bafe8c0ee8a2c0296"
+    },
+    {
+      "path": "assets/battleDeviceLab-DUSXYkoD.css",
+      "sha256": "db74dec607afbeae0badeb5f1c408af4b4b328f71f773659414e621032f2250d"
+    },
+    {
+      "path": "assets/battleFlowLab--35yeapV.css",
+      "sha256": "04f0ac7b801c144a55f43100cef6473a2fa38fd69572631f9c1a037998e6cd1e"
+    },
+    {
+      "path": "assets/battleFlowLab-BBi_0YpQ.js",
+      "sha256": "ed0d62306d9b076f31340de7a164827f2deba9b8214cac909cc4f53359e41016"
+    },
+    {
+      "path": "assets/BattleStage-BhQaUatw.js",
+      "sha256": "05888730dd1a5b48c4534e9462eac6d92b1dd97d1c89ff28c2198e970df092b0"
+    },
+    {
+      "path": "assets/dist-BPCaq-zJ.js",
+      "sha256": "f24301f59a5274ebe2271b4d6c8535714dc07096f4317e06d868333db8a16283"
+    },
+    {
+      "path": "assets/modulepreload-polyfill-P2Xu9kJm.js",
+      "sha256": "418c206484b89b68ef5f067277831e583fc9193a62aadf4de269acaaeb12a85f"
+    },
+    {
+      "path": "battle-device-lab.html",
+      "sha256": "88b3871f23d602e9383bb6cc0c4229298352760257f86e1515f5be61e57f54ee"
+    },
+    {
+      "path": "battle-flow-lab.html",
+      "sha256": "826c778608d27a812498735e665458dc0ee9224afdcca01bcf1327bf940a9774"
+    },
+    {
+      "path": "delivery.js",
+      "sha256": "0919ec83cf22e41c15e40e765c71a0198160233522104cd521b64786b130930f"
+    },
+    {
+      "path": "index.html",
+      "sha256": "88b3871f23d602e9383bb6cc0c4229298352760257f86e1515f5be61e57f54ee"
+    },
+    {
+      "path": "iphone.html",
+      "sha256": "88b3871f23d602e9383bb6cc0c4229298352760257f86e1515f5be61e57f54ee"
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "700fea6241aada2330e2fd27f71407b9fc0f30801a97d7cf5e3c52ae550f381c"
+    },
+    {
+      "path": "pixel-studio/catalog.json",
+      "sha256": "f75e8912693f799c4f6f052d0edec3899f0618fcad09ec75162908ba9a5bb79f"
+    },
+    {
+      "path": "pixel-studio/sword/polish-rig.json",
+      "sha256": "d4190f401e81d275b266dad8b022e496bb0a9116077cd2c9fd762bd6a2cca782"
+    },
+    {
+      "path": "THIRD_PARTY_LICENSES.txt",
+      "sha256": "909a6ff7b1012923d072c471a7245762a2e7e5d5a1efc13f903bb82451c2d43d"
+    }
+  ]
+}

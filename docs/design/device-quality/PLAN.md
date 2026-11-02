@@ -42,4 +42,4 @@
 3. 優先端末で初回起動・代表戦闘・20戦・離脱復帰を記録し、結果と映像を資料へ追加する。
 4. 問題の修正と再測定後に60戦へ広げ、Q5の完了判断を行う。第1層の一巡を完成見本にするQ6へ進む。
 
-本人限定の [実機用配信先](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site) を用意した。現在の未確定項目は、iPhoneの機種名・iOSとSafariの情報・実機の測定結果。専用画面の準備と予備確認、最初の操作手順は [計測画面の資料](README.md) へ記録する。
+本人限定の [実機用配信先](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone) を用意した。現在の未確定項目は、iPhoneの機種名・iOSとSafariの情報・実機の測定結果。専用画面の準備と予備確認、最初の操作手順は [計測画面の資料](README.md) へ記録する。
