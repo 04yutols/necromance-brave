@@ -1,0 +1,276 @@
+{
+  "version": "iphone-active-recovery-comparison-1",
+  "scope": "USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS",
+  "receivedOn": "2026-11-03",
+  "sameCode": true,
+  "sameStudy": true,
+  "sameUserAgent": true,
+  "sameParentViewport": true,
+  "sameReducedMotion": true,
+  "sameTrialViewports": true,
+  "runs": [
+    {
+      "folder": "iphone-tab-recovery",
+      "sha256": "1467f8db84c6be7c2a903d2161d964a81bb6b0722072bffd18532e6c761b1504",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "p95RangeMs": [
+        20,
+        24
+      ],
+      "medianP95Ms": 20.0,
+      "targetMet": 20,
+      "pooled": {
+        "count": 2874,
+        "meanMs": 17.154488517745303,
+        "p95Ms": 20,
+        "maxMs": 94,
+        "over50": 1
+      },
+      "blocks": [
+        {
+          "trials": [
+            1,
+            5
+          ],
+          "p95PerTrial": [
+            24,
+            21,
+            22,
+            21,
+            20
+          ],
+          "pooled": {
+            "count": 711,
+            "meanMs": 17.40928270042194,
+            "p95Ms": 22,
+            "maxMs": 94,
+            "over50": 1
+          },
+          "meanRequestToFirstSampleMs": 119
+        },
+        {
+          "trials": [
+            6,
+            10
+          ],
+          "p95PerTrial": [
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "pooled": {
+            "count": 720,
+            "meanMs": 17.081944444444446,
+            "p95Ms": 20,
+            "maxMs": 29,
+            "over50": 0
+          },
+          "meanRequestToFirstSampleMs": 86.2
+        },
+        {
+          "trials": [
+            11,
+            15
+          ],
+          "p95PerTrial": [
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "pooled": {
+            "count": 723,
+            "meanMs": 17.038727524204702,
+            "p95Ms": 20,
+            "maxMs": 31,
+            "over50": 0
+          },
+          "meanRequestToFirstSampleMs": 89.4
+        },
+        {
+          "trials": [
+            16,
+            20
+          ],
+          "p95PerTrial": [
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "pooled": {
+            "count": 720,
+            "meanMs": 17.091666666666665,
+            "p95Ms": 20,
+            "maxMs": 30,
+            "over50": 0
+          },
+          "meanRequestToFirstSampleMs": 91.4
+        }
+      ],
+      "actions": [
+        {
+          "actorId": "PLAYER",
+          "sampleCount": 512,
+          "meanMs": 17.900390625,
+          "over50": 0
+        },
+        {
+          "actorId": "DPS",
+          "sampleCount": 726,
+          "meanMs": 18.00826446280992,
+          "over50": 1
+        },
+        {
+          "actorId": "ENEMY_F001_0",
+          "sampleCount": 1636,
+          "meanMs": 16.542176039119806,
+          "over50": 0
+        }
+      ],
+      "loadToReadyMs": 6014
+    },
+    {
+      "folder": "iphone-active-recovery",
+      "sha256": "610fafc023c3cd3a14360980aad3a5a9d1f5a45420ec202e8ff152950d799889",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "p95RangeMs": [
+        42,
+        55
+      ],
+      "medianP95Ms": 47.5,
+      "targetMet": 0,
+      "pooled": {
+        "count": 1832,
+        "meanMs": 27.96834061135371,
+        "p95Ms": 49,
+        "maxMs": 124,
+        "over50": 78
+      },
+      "blocks": [
+        {
+          "trials": [
+            1,
+            5
+          ],
+          "p95PerTrial": [
+            42,
+            47,
+            54,
+            54,
+            49
+          ],
+          "pooled": {
+            "count": 466,
+            "meanMs": 27.63733905579399,
+            "p95Ms": 51,
+            "maxMs": 124,
+            "over50": 24
+          },
+          "meanRequestToFirstSampleMs": 236.8
+        },
+        {
+          "trials": [
+            6,
+            10
+          ],
+          "p95PerTrial": [
+            48,
+            55,
+            51,
+            54,
+            52
+          ],
+          "pooled": {
+            "count": 426,
+            "meanMs": 30.239436619718308,
+            "p95Ms": 52,
+            "maxMs": 80,
+            "over50": 29
+          },
+          "meanRequestToFirstSampleMs": 221.4
+        },
+        {
+          "trials": [
+            11,
+            15
+          ],
+          "p95PerTrial": [
+            47,
+            51,
+            49,
+            47,
+            45
+          ],
+          "pooled": {
+            "count": 459,
+            "meanMs": 27.74727668845316,
+            "p95Ms": 49,
+            "maxMs": 68,
+            "over50": 16
+          },
+          "meanRequestToFirstSampleMs": 209
+        },
+        {
+          "trials": [
+            16,
+            20
+          ],
+          "p95PerTrial": [
+            47,
+            44,
+            44,
+            47,
+            45
+          ],
+          "pooled": {
+            "count": 481,
+            "meanMs": 26.488565488565488,
+            "p95Ms": 45,
+            "maxMs": 69,
+            "over50": 9
+          },
+          "meanRequestToFirstSampleMs": 202.8
+        }
+      ],
+      "actions": [
+        {
+          "actorId": "PLAYER",
+          "sampleCount": 273,
+          "meanMs": 36.205128205128204,
+          "over50": 37
+        },
+        {
+          "actorId": "DPS",
+          "sampleCount": 435,
+          "meanMs": 32.719540229885055,
+          "over50": 41
+        },
+        {
+          "actorId": "ENEMY_F001_0",
+          "sampleCount": 1124,
+          "meanMs": 24.12900355871886,
+          "over50": 0
+        }
+      ],
+      "loadToReadyMs": 6593
+    }
+  ],
+  "causeEstablished": false,
+  "q5Complete": false,
+  "limits": [
+    "The later complete run is slower despite matching code, battle study and recorded viewport. This does not prove hidden/return caused the slowdown.",
+    "Power, thermal state, browser processes, JIT and memory/GC were not measured. No single cause is identified.",
+    "Diagnostic profiling was off; action intervals are callback gaps rather than CPU spans."
+  ]
+}

@@ -129,7 +129,7 @@ for (const input of manifest.records) {
 rows.sort((a, b) => a.startedAt.localeCompare(b.startedAt) || a.trialIndex - b.trialIndex);
 const deviceModelsAsEntered = [...new Set(rows.map(r => r.device.model))];
 const p95EvaluatedTrials = rows.filter(r => r.p95Ms !== null).length;
-const review = {version: manifest.reviewVersion ?? 'iphone-first-review-1', date: '2026-11-02',
+const review = {version: manifest.reviewVersion ?? 'iphone-first-review-1', date: manifest.receivedOn ?? '2026-11-02',
   expectedSourceCommit: manifest.expectedSourceCommit ?? manifest.sourceCommit,
   measuredSourceMatchesExpected: rows.every(r => r.code.commit === (manifest.expectedSourceCommit ?? manifest.sourceCommit)),
   source: 'USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS', records: manifest.records.length,
