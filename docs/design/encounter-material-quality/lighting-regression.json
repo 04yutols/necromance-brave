@@ -1,0 +1,57 @@
+{
+  "elapsed": 816,
+  "lights": [
+    {
+      "version": "battle-lighting-1",
+      "recipeDigest": "238a0fec1ff1596b683dac7cb67ef115cf8793e32f4f73b3f0182e54310ef37d",
+      "element": "FIRE",
+      "time": 1036,
+      "color": "#dc9858",
+      "blend": "screen",
+      "opacity": 0.18,
+      "pools": [
+        {
+          "point": [
+            198.81483609068627,
+            494.86119587628855
+          ],
+          "radius": [
+            72.31686274509805,
+            16.613333333333337
+          ],
+          "strength": 0.75,
+          "surface": "FLOOR",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            198.81483609068627,
+            249
+          ],
+          "radius": [
+            70.36235294117648,
+            46.90823529411765
+          ],
+          "strength": 0.28,
+          "surface": "WALL",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            143,
+            512.4611958762886
+          ],
+          "radius": [
+            45.93098039215687,
+            10.74980392156863
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        }
+      ]
+    }
+  ],
+  "changedPixels": 10605,
+  "protectedChangedPixels": 0
+}
