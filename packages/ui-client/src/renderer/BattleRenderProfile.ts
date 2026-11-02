@@ -1,6 +1,6 @@
 import type {BattleVisualEvent} from '@necromance/core-runtime';
 
-export type RenderWork='actorPixels'|'enemyContact'|'enemyPixels'|'enemyEffects'|'canvasTransfer'|'hud'|'layout';
+export type RenderWork='actorPixels'|'actorReference'|'actorEffects'|'enemyContact'|'enemyPixels'|'enemyEffects'|'canvasTransfer'|'hud'|'layout';
 export interface RenderSample {index:number;actorId:string;kind:string;time:number;totalMs:number;work:Partial<Record<RenderWork,number>>;calls:Partial<Record<RenderWork,number>>;bookkeepingMs:number}
 /** Diagnostic CPU timings only. Nested spans overlap; these are not presentation FPS. */
 export class BattleRenderProfile {

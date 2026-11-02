@@ -1,0 +1,195 @@
+{
+  "expectedCommit": "c0567cb8602fbbe4d8b2a99dc27b87f34b04be61",
+  "version": "battle-device-report-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "status": "INTERRUPTED",
+  "startedAt": "2026-11-02T13:28:18.705Z",
+  "code": {
+    "commit": "c0567cb8602fbbe4d8b2a99dc27b87f34b04be61",
+    "dirty": true
+  },
+  "device": {
+    "kind": "DESKTOP_PREFLIGHT",
+    "model": "",
+    "os": "",
+    "browser": "",
+    "conditions": "",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "online": true,
+    "secureContext": true,
+    "url": "http://127.0.0.1:4173/battle-device-lab.html",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "visualWidth": 390,
+      "visualHeight": 844
+    },
+    "reducedMotion": false
+  },
+  "config": {
+    "enemy": "SKEL_WRAITH",
+    "speed": "NORMAL",
+    "repeat": 20,
+    "profile": false,
+    "seed": 76544,
+    "floor": 1
+  },
+  "loadToReadyMs": 7050.600000143051,
+  "trials": [
+    {
+      "samplerMs": 0.6000003814697266,
+      "renderProfile": null,
+      "index": 1,
+      "status": "INTERRUPTED",
+      "requestToFirstSampleMs": 429.89999985694885,
+      "elapsedMs": 708,
+      "samples": [
+        {
+          "at": 453,
+          "interval": 23.100000143051147,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 50
+        },
+        {
+          "at": 463.09999990463257,
+          "interval": 10.099999904632568,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 66
+        },
+        {
+          "at": 478.5,
+          "interval": 15.400000095367432,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 83
+        },
+        {
+          "at": 497.5,
+          "interval": 19,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 99
+        },
+        {
+          "at": 528.0999999046326,
+          "interval": 30.59999990463257,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 116
+        },
+        {
+          "at": 545.1999998092651,
+          "interval": 17.09999990463257,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 149
+        },
+        {
+          "at": 561.1999998092651,
+          "interval": 16,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 166
+        },
+        {
+          "at": 578.3999998569489,
+          "interval": 17.200000047683716,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 183
+        },
+        {
+          "at": 594.5999999046326,
+          "interval": 16.200000047683716,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 199
+        },
+        {
+          "at": 611.6999998092651,
+          "interval": 17.09999990463257,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 216
+        },
+        {
+          "at": 628.0999999046326,
+          "interval": 16.40000009536743,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 233
+        },
+        {
+          "at": 656.6999998092651,
+          "interval": 28.59999990463257,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 249
+        },
+        {
+          "at": 676.1999998092651,
+          "interval": 19.5,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 266
+        },
+        {
+          "at": 694,
+          "interval": 17.800000190734863,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 283
+        }
+      ],
+      "metrics": {
+        "count": 14,
+        "meanMs": 18.864285724503652,
+        "p50Ms": 17.09999990463257,
+        "p95Ms": 30.59999990463257,
+        "maxMs": 30.59999990463257,
+        "over50": 0
+      },
+      "truncated": false,
+      "outcomeMatches": null,
+      "cleanup": null,
+      "heapBytes": 360352156,
+      "viewportStart": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "reason": "CANCELLED"
+    }
+  ],
+  "sceneCode": {
+    "commit": "c0567cb8602fbbe4d8b2a99dc27b87f34b04be61",
+    "dirty": true
+  },
+  "reason": "CANCELLED"
+}

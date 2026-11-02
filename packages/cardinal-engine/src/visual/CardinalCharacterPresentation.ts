@@ -93,6 +93,8 @@ export class CardinalCharacterPresentation {
   }return this;
  }
  public renderFrame(r:CharacterPresentationRecipe,time:number,options:CombatPresentationOptions={}):ReturnType<CardinalCombatPresentation['renderFrame']>{const renderer=this.replay(r);if(renderer!==this)return renderer.renderFrame(r,time,options);const {core,entry}=this.core(r);return entry.director.renderFrame(core,time,options);}
+ public renderLayers(r:CharacterPresentationRecipe,time:number,options:CombatPresentationOptions={}):ReturnType<CardinalCombatPresentation['renderLayers']>{const renderer=this.replay(r);if(renderer!==this)return renderer.renderLayers(r,time,options);const {core,entry}=this.core(r);return entry.director.renderLayers(core,time,options);}
+ public impactReference(r:CharacterPresentationRecipe):ReturnType<CardinalCombatPresentation['impactReference']>{const renderer=this.replay(r);if(renderer!==this)return renderer.impactReference(r);const {core,entry}=this.core(r);return entry.director.impactReference(core);}
  public stage(r:CharacterPresentationRecipe,time:number):ReturnType<CardinalCombatPresentation['stage']>{const renderer=this.replay(r);if(renderer!==this)return renderer.stage(r,time);const{core,entry}=this.core(r);return entry.director.stage(core,time);}
  public renderEffects(r:CharacterPresentationRecipe,time:number):ReturnType<CardinalSwordStudy['renderEffects']>{
   const renderer=this.replay(r);if(renderer!==this)return renderer.renderEffects(r,time);

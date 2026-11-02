@@ -31,90 +31,94 @@ for (const input of manifest.records) {
     assert.deepEqual(data.sceneCode, data.code);
     assert.equal(data.config.profile, !!manifest.diagnostic);
   }
-  assert.equal(data.config.speed, 'NORMAL');
-  assert.equal(data.config.repeat, 1);
-  assert.equal(data.trials.length, 1);
-  const trial = data.trials[0];
-  assert.equal(trial.status, 'COMPLETE');
-  assert.equal(trial.truncated, false);
-  assert.equal(trial.outcomeMatches, true);
-  assert.equal(trial.cleanup, true);
-  if (manifest.requireMatchedBuilds) {
-    if (!manifest.diagnostic) assert.equal(trial.renderProfile, null);
-    assert(Number.isFinite(trial.samplerMs) && trial.samplerMs >= 0);
-  }
-  assert(trial.samples.length > 0);
-  for (const [i, sample] of trial.samples.entries()) {
-    assert(Number.isFinite(sample.at) && Number.isFinite(sample.interval) && sample.interval > 0);
-    if (i) assert(sample.at > trial.samples[i - 1].at);
+  assert.equal(data.config.speed, manifest.speed ?? 'NORMAL');
+  const repeat = manifest.repeat ?? 1;
+  assert(Number.isSafeInteger(repeat) && repeat >= 1 && repeat <= 60);
+  assert.equal(data.config.repeat, repeat);
+  assert.equal(data.trials.length, repeat);
+  for (const [position, trial] of data.trials.entries()) {
+    assert.equal(trial.index, position + 1);
+    assert.equal(trial.status, 'COMPLETE');
+    assert.equal(trial.truncated, false);
+    assert.equal(trial.outcomeMatches, true);
+    assert.equal(trial.cleanup, true);
     if (manifest.requireMatchedBuilds) {
-      assert(Number.isInteger(sample.index) && sample.index >= 0 && typeof sample.actorId === 'string' && sample.actorId.length > 0 && Number.isFinite(sample.time) && sample.time >= 0);
-      if (i) assert(Math.abs(sample.at - trial.samples[i - 1].at - sample.interval) < 1e-6);
+      if (!manifest.diagnostic) assert.equal(trial.renderProfile, null);
+      assert(Number.isFinite(trial.samplerMs) && trial.samplerMs >= 0);
     }
-  }
-  const metrics = summarize(trial.samples);
-  assert.deepEqual(metrics, trial.metrics);
-  const {batch, snapshot} = data.study;
-  assert.equal(snapshot.enemy.hp, batch.after.enemy.hp);
-  assert.equal(snapshot.count, batch.after.count);
-  for (const actor of batch.after.party) {
-    const saved = snapshot.party.find(a => a.id === actor.id);
-    assert(saved);
-    assert.equal(saved.hp, actor.hp);
-    assert.equal(saved.sp, actor.sp);
-  }
-  const phaseRows = [...new Set(trial.samples.map(s => s.phase))].map(phase => ({phase,
-    ...summarize(trial.samples.filter(s => s.phase === phase))}));
-  const actions = [...new Set(trial.samples.filter(s => Number.isInteger(s.index) && s.actorId).map(s => JSON.stringify([s.index, s.actorId])))].map(key => {
-    const [index, actorId] = JSON.parse(key), samples = trial.samples.filter(s => s.index === index && s.actorId === actorId);
-    return {index, actorId, role: batch.before.party.find(a => a.id === actorId)?.role ?? (batch.before.enemy.id === actorId ? 'ENEMY' : 'UNKNOWN'), ...summarize(samples)};
-  });
-  let renderProfile = null;
-  if (manifest.diagnostic) {
-    const p = trial.renderProfile;
-    assert.equal(p.version, 'battle-render-profile-1');assert.equal(p.scope, 'DIAGNOSTIC_CPU');assert.equal(p.truncated, false);assert.equal(p.nestedSpans, true);
-    assert(p.samples.length > 0 && p.samples.length <= 6000);
-    for (const s of p.samples) {
-      assert(Number.isInteger(s.index) && s.index >= 0 && typeof s.actorId === 'string' && s.actorId.length > 0);
-      for (const n of [s.time, s.totalMs, s.bookkeepingMs, ...Object.values(s.work)]) assert(Number.isFinite(n) && n >= 0);
-      for (const n of Object.values(s.calls)) assert(Number.isSafeInteger(n) && n >= 0);
+    assert(trial.samples.length > 0);
+    for (const [i, sample] of trial.samples.entries()) {
+      assert(Number.isFinite(sample.at) && Number.isFinite(sample.interval) && sample.interval > 0);
+      if (i) assert(sample.at > trial.samples[i - 1].at);
+      if (manifest.requireMatchedBuilds) {
+        assert(Number.isInteger(sample.index) && sample.index >= 0 && typeof sample.actorId === 'string' && sample.actorId.length > 0 && Number.isFinite(sample.time) && sample.time >= 0);
+        if (i) assert(Math.abs(sample.at - trial.samples[i - 1].at - sample.interval) < 1e-6);
+      }
     }
-    renderProfile = {count: p.samples.length, nestedSpans: true, actions: [...new Set(p.samples.map(s => s.index))].map(index => {
-      const ss = p.samples.filter(s => s.index === index), total = summarize(ss.map((s,n) => ({at:n,interval:s.totalMs})));
-      return {index, actorId: ss[0].actorId, count: ss.length, meanTotalMs: total.meanMs, p95TotalMs: total.p95Ms, maxTotalMs: total.maxMs,
-        work: Object.fromEntries([...new Set(ss.flatMap(s => Object.keys(s.work)))].map(key => {
-          const time = ss.reduce((n,s) => n+(s.work[key]??0),0), calls = ss.reduce((n,s) => n+(s.calls[key]??0),0);
-          return [key, {totalMs:time,calls,meanPerFrameMs:time/ss.length,meanPerCallMs:calls?time/calls:null}];
-        })), bookkeepingMs: ss.reduce((n,s) => n+s.bookkeepingMs,0)};
-    })};
+    const metrics = summarize(trial.samples);
+    assert.deepEqual(metrics, trial.metrics);
+    const {batch, snapshot} = data.study;
+    assert.equal(snapshot.enemy.hp, batch.after.enemy.hp);
+    assert.equal(snapshot.count, batch.after.count);
+    for (const actor of batch.after.party) {
+      const saved = snapshot.party.find(a => a.id === actor.id);
+      assert(saved);
+      assert.equal(saved.hp, actor.hp);
+      assert.equal(saved.sp, actor.sp);
+    }
+    const phaseRows = [...new Set(trial.samples.map(s => s.phase))].map(phase => ({phase,
+      ...summarize(trial.samples.filter(s => s.phase === phase))}));
+    const actions = [...new Set(trial.samples.filter(s => Number.isInteger(s.index) && s.actorId).map(s => JSON.stringify([s.index, s.actorId])))].map(key => {
+      const [index, actorId] = JSON.parse(key), samples = trial.samples.filter(s => s.index === index && s.actorId === actorId);
+      return {index, actorId, role: batch.before.party.find(a => a.id === actorId)?.role ?? (batch.before.enemy.id === actorId ? 'ENEMY' : 'UNKNOWN'), ...summarize(samples)};
+    });
+    let renderProfile = null;
+    if (manifest.diagnostic) {
+      const p = trial.renderProfile;
+      assert.equal(p.version, 'battle-render-profile-1');assert.equal(p.scope, 'DIAGNOSTIC_CPU');assert.equal(p.truncated, false);assert.equal(p.nestedSpans, true);
+      assert(p.samples.length > 0 && p.samples.length <= 6000);
+      for (const s of p.samples) {
+        assert(Number.isInteger(s.index) && s.index >= 0 && typeof s.actorId === 'string' && s.actorId.length > 0);
+        for (const n of [s.time, s.totalMs, s.bookkeepingMs, ...Object.values(s.work)]) assert(Number.isFinite(n) && n >= 0);
+        for (const n of Object.values(s.calls)) assert(Number.isSafeInteger(n) && n >= 0);
+      }
+      renderProfile = {count: p.samples.length, nestedSpans: true, actions: [...new Set(p.samples.map(s => s.index))].map(index => {
+        const ss = p.samples.filter(s => s.index === index), total = summarize(ss.map((s,n) => ({at:n,interval:s.totalMs})));
+        return {index, actorId: ss[0].actorId, count: ss.length, meanTotalMs: total.meanMs, p95TotalMs: total.p95Ms, maxTotalMs: total.maxMs,
+          work: Object.fromEntries([...new Set(ss.flatMap(s => Object.keys(s.work)))].map(key => {
+            const time = ss.reduce((n,s) => n+(s.work[key]??0),0), calls = ss.reduce((n,s) => n+(s.calls[key]??0),0);
+            return [key, {totalMs:time,calls,meanPerFrameMs:time/ss.length,meanPerCallMs:calls?time/calls:null}];
+          })), bookkeepingMs: ss.reduce((n,s) => n+s.bookkeepingMs,0)};
+      })};
+    }
+    const baselineStudies = [];
+    for (const file of manifest.baselineStudies ?? []) {
+      const baseline = await read(file);
+      assert.deepEqual(data.study, baseline.study);
+      baselineStudies.push({file, sameStudy: true});
+    }
+    rows.push({file: input.file, trialIndex: trial.index, sha256: input.sha256, startedAt: data.startedAt,
+      enemy: data.config.enemy, code: data.code, sceneCode: data.sceneCode ?? null, device: data.device, config: data.config,
+      status: data.status, loadToReadyMs: data.loadToReadyMs,
+      requestToFirstSampleMs: trial.requestToFirstSampleMs, elapsedMs: trial.elapsedMs,
+      ...metrics, over50Percent: metrics.over50 / metrics.count * 100,
+      provisionalP95Within33Ms: metrics.p95Ms <= 33,
+      reportedOutcomeMatches: trial.outcomeMatches, reportedCleanup: trial.cleanup,
+      snapshotHpSpMatches: true, heapBytes: trial.heapBytes, samplerMs: trial.samplerMs ?? null,
+      viewportStart: trial.viewportStart, viewportEnd: trial.viewportEnd, phases: phaseRows, actions, renderProfile, baselineStudies});
   }
-  const baselineStudies = [];
-  for (const file of manifest.baselineStudies ?? []) {
-    const baseline = await read(file);
-    assert.deepEqual(data.study, baseline.study);
-    baselineStudies.push({file, sameStudy: true});
-  }
-  rows.push({file: input.file, sha256: input.sha256, startedAt: data.startedAt,
-    enemy: data.config.enemy, code: data.code, sceneCode: data.sceneCode ?? null, device: data.device, config: data.config,
-    status: data.status, loadToReadyMs: data.loadToReadyMs,
-    requestToFirstSampleMs: trial.requestToFirstSampleMs, elapsedMs: trial.elapsedMs,
-    ...metrics, over50Percent: metrics.over50 / metrics.count * 100,
-    provisionalP95Within33Ms: metrics.p95Ms <= 33,
-    reportedOutcomeMatches: trial.outcomeMatches, reportedCleanup: trial.cleanup,
-    snapshotHpSpMatches: true, heapBytes: trial.heapBytes, samplerMs: trial.samplerMs ?? null,
-    viewportStart: trial.viewportStart, viewportEnd: trial.viewportEnd, phases: phaseRows, actions, renderProfile, baselineStudies});
 }
-rows.sort((a, b) => a.startedAt.localeCompare(b.startedAt));
+rows.sort((a, b) => a.startedAt.localeCompare(b.startedAt) || a.trialIndex - b.trialIndex);
 const deviceModelsAsEntered = [...new Set(rows.map(r => r.device.model))];
 const review = {version: manifest.reviewVersion ?? 'iphone-first-review-1', date: '2026-11-02',
   expectedSourceCommit: manifest.expectedSourceCommit ?? manifest.sourceCommit,
   measuredSourceMatchesExpected: rows.every(r => r.code.commit === (manifest.expectedSourceCommit ?? manifest.sourceCommit)),
-  source: 'USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS', records: rows.length,
+  source: 'USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS', records: manifest.records.length,
   deviceAsEntered: deviceModelsAsEntered.length === 1 ? deviceModelsAsEntered[0] : 'MIXED', deviceModelsAsEntered, successfulTrials: rows.length,
   provisionalP95TargetMs: 33, targetMet: rows.filter(r => r.provisionalP95Within33Ms).length,
   performanceAccepted: false, q5Complete: false, rows,
   limits: [
-    'One NORMAL replay per enemy; no repeated trials, FAST, SKIP, or sustained real battles.',
+    (manifest.repeat ?? 1) > 1 ? 'Repeated isolated replay of one fixed battle; not a streak of real campaign battles. FAST, SKIP and recovery require separate records.' : 'One NORMAL replay per enemy; no repeated trials, FAST, SKIP, or sustained real battles.',
     'Device model and environment are user-entered, not independently attested.',
     'Entered OS is 27.0.1; UA reports iPhone OS 18_7 and Safari Version/27.0.1. Retain both; actual OS remains unconfirmed.',
     `Viewport conditions differ between runs; ${rows.filter(r => JSON.stringify(r.viewportStart) !== JSON.stringify(r.viewportEnd)).length} runs change viewport during playback. Do not treat these as controlled enemy performance comparisons.`,
@@ -128,7 +132,7 @@ const review = {version: manifest.reviewVersion ?? 'iphone-first-review-1', date
     'Safari heap readings are unavailable (null). No memory stability or heat conclusion is supported.'
   ]};
 await writeFile(new URL('REVIEW.json', root), JSON.stringify(review, null, 2) + '\n');
-console.log(JSON.stringify({records: rows.length, successfulTrials: rows.length,
+console.log(JSON.stringify({records: manifest.records.length, successfulTrials: rows.length,
   expectedSourceCommit: review.expectedSourceCommit, measuredSourceMatchesExpected: review.measuredSourceMatchesExpected,
   targetMet: review.targetMet, performanceAccepted: false,
-  rows: rows.map(({enemy, p95Ms, maxMs, over50, loadToReadyMs}) => ({enemy, p95Ms, maxMs, over50, loadToReadyMs}))}, null, 2));
+  rows: rows.map(({trialIndex, enemy, p95Ms, maxMs, over50, loadToReadyMs}) => ({trialIndex, enemy, p95Ms, maxMs, over50, loadToReadyMs}))}, null, 2));
