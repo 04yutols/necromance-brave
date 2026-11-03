@@ -1,0 +1,24 @@
+{
+  "version": "iphone-submitted-inputs-1",
+  "receivedOn": "2026-11-03",
+  "records": [
+    {
+      "file": "../raw/restarted-normal-1.json",
+      "originalAttachment": "2-battle-device-report-33.json",
+      "sha256": "e7a5327897789602f4ea65a5235bb7c366bea0c6a5dbdbdc8c53e0bfc6177d71"
+    }
+  ],
+  "sourceCommit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+  "expectedSourceCommit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+  "requireMatchedBuilds": true,
+  "requireLoadTiming": true,
+  "diagnostic": false,
+  "speed": "NORMAL",
+  "repeat": 1,
+  "reviewVersion": "iphone-app-restarted-review-1",
+  "trendVersion": "iphone-app-restarted-trend-1",
+  "baselineStudies": [
+    "../../iphone-versioned-first/raw/demon-normal-1.json",
+    "../raw/interrupted-normal-3.json"
+  ]
+}

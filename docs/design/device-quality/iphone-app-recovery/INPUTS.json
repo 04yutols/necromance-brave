@@ -1,0 +1,24 @@
+{
+  "version": "iphone-recovery-submitted-inputs-1",
+  "receivedOn": "2026-11-03",
+  "sourceCommit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+  "expectedSourceCommit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+  "reason": "HIDDEN",
+  "repeatBefore": 3,
+  "repeatAfter": 1,
+  "records": [
+    {
+      "file": "raw/interrupted-normal-3.json",
+      "originalAttachment": "1-battle-device-report-32.json",
+      "role": "INTERRUPTED",
+      "sha256": "cb05188ff47390a59b085a7cec1b1e1383111d06fd1be65a10aba4a6e85d1fff"
+    },
+    {
+      "file": "raw/restarted-normal-1.json",
+      "originalAttachment": "2-battle-device-report-33.json",
+      "role": "RESTARTED",
+      "sha256": "e7a5327897789602f4ea65a5235bb7c366bea0c6a5dbdbdc8c53e0bfc6177d71"
+    }
+  ],
+  "completionReview": "restarted/REVIEW.json"
+}
