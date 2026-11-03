@@ -1,0 +1,147 @@
+{
+  "version": "iphone-shared-20-comparison-1",
+  "scope": "USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS",
+  "sameStudy": true,
+  "sameTrialViewports": true,
+  "sameUserAgent": true,
+  "runs": [
+    {
+      "file": "iphone-tab-recovery/raw/restarted-normal-20.json",
+      "sha256": "1467f8db84c6be7c2a903d2161d964a81bb6b0722072bffd18532e6c761b1504",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "startedAt": "2026-11-02T14:16:27.315Z",
+      "trialCount": 20,
+      "targetMet": 20,
+      "p95RangeMs": [
+        20,
+        24
+      ],
+      "medianP95Ms": 20.0,
+      "pooled": {
+        "count": 2874,
+        "meanMs": 17.154488517745303,
+        "p95Ms": 20,
+        "maxMs": 94,
+        "over50": 1
+      },
+      "dpsStartRangeMs": [
+        28,
+        94
+      ],
+      "loadToReadyMs": 6014,
+      "hostViewport": {
+        "width": 366,
+        "height": 605,
+        "dpr": 3,
+        "visualWidth": 366,
+        "visualHeight": 605
+      },
+      "trialViewport": {
+        "width": 390,
+        "height": 645,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 645
+      },
+      "allTrialViewportsStable": true
+    },
+    {
+      "file": "iphone-active-recovery/raw/restarted-normal-20.json",
+      "sha256": "610fafc023c3cd3a14360980aad3a5a9d1f5a45420ec202e8ff152950d799889",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "startedAt": "2026-11-02T15:07:41.732Z",
+      "trialCount": 20,
+      "targetMet": 0,
+      "p95RangeMs": [
+        42,
+        55
+      ],
+      "medianP95Ms": 47.5,
+      "pooled": {
+        "count": 1832,
+        "meanMs": 27.96834061135371,
+        "p95Ms": 49,
+        "maxMs": 124,
+        "over50": 78
+      },
+      "dpsStartRangeMs": [
+        60,
+        124
+      ],
+      "loadToReadyMs": 6593,
+      "hostViewport": {
+        "width": 366,
+        "height": 605,
+        "dpr": 3,
+        "visualWidth": 366,
+        "visualHeight": 605
+      },
+      "trialViewport": {
+        "width": 390,
+        "height": 645,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 645
+      },
+      "allTrialViewportsStable": true
+    },
+    {
+      "file": "iphone-shared-20/raw/wyvern-normal-20.json",
+      "sha256": "0443e3a6dd4aaf00583b5ff55d4768fb7c3ed9c951a1091dafb47efe09d62ce4",
+      "code": {
+        "commit": "f2b8f8c0f507063b07cf886b769881bb150e187c",
+        "dirty": false
+      },
+      "startedAt": "2026-11-03T04:32:26.753Z",
+      "trialCount": 20,
+      "targetMet": 20,
+      "p95RangeMs": [
+        18,
+        25
+      ],
+      "medianP95Ms": 19.0,
+      "pooled": {
+        "count": 2903,
+        "meanMs": 16.915604547020322,
+        "p95Ms": 19,
+        "maxMs": 36,
+        "over50": 0
+      },
+      "dpsStartRangeMs": [
+        26,
+        29
+      ],
+      "loadToReadyMs": 7934,
+      "hostViewport": {
+        "width": 366,
+        "height": 605,
+        "dpr": 3,
+        "visualWidth": 366,
+        "visualHeight": 605
+      },
+      "trialViewport": {
+        "width": 390,
+        "height": 645,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 645
+      },
+      "allTrialViewportsStable": true
+    }
+  ],
+  "normalReplayP95TargetMetAllTrials": true,
+  "normalReplayOver50Observed": false,
+  "q5Complete": false,
+  "limits": [
+    "One fixed twenty-replay batch per submission. Prior good and slow runs are retained; no stable causal improvement rate is inferred.",
+    "The earlier slowdown followed a visibility interruption; the latest batch does not independently repeat that context.",
+    "Recorded matching viewport and UA do not control power, heat, process or cache state. Memory remains unavailable.",
+    "Fixed replay is distinct from real campaign battles, touch, save and recovery verification."
+  ]
+}
