@@ -1,0 +1,399 @@
+{
+  "version": "iphone-loading-comparison-1",
+  "scope": "USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS",
+  "sameStudy": true,
+  "sameUserAgent": true,
+  "sameDeviceNotes": false,
+  "sameParentViewport": false,
+  "sameTrialViewports": true,
+  "runs": [
+    {
+      "folder": "docs/design/device-quality/iphone-loading-first",
+      "file": "raw/wyvern-normal-1.json",
+      "sha256": "ab15d5c575c02d13d8cc0211799ca538e3f54c01210b1b88ea2c17a35199667f",
+      "code": {
+        "commit": "2aa6c25c82e72bb879c6ba87e1ce4a354c492b17",
+        "dirty": false
+      },
+      "startedAt": "2026-11-03T08:19:37.314Z",
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-2aa6c25c82e7",
+        "viewport": {
+          "width": 366,
+          "height": 693,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 693
+        },
+        "reducedMotion": false
+      },
+      "totalMs": 5689,
+      "frameNavigationMs": 1374,
+      "postLoadReadyMs": 4315,
+      "collectionMs": 0,
+      "resources": [
+        {
+          "path": "/assets/battleFlowLab-DtrNgv1o.js",
+          "initiatorType": "script",
+          "startTime": 1153,
+          "duration": 6,
+          "workerStart": 1154,
+          "responseStart": 0,
+          "responseEnd": 1159,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+          "initiatorType": "link",
+          "startTime": 1154,
+          "duration": 0,
+          "workerStart": 0,
+          "responseStart": 0,
+          "responseEnd": 1154,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/dist-3kc8EyVP.js",
+          "initiatorType": "link",
+          "startTime": 1154,
+          "duration": 10,
+          "workerStart": 1154,
+          "responseStart": 0,
+          "responseEnd": 1164,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/BattleStage-m89UjZWS.js",
+          "initiatorType": "link",
+          "startTime": 1154,
+          "duration": 25,
+          "workerStart": 1155,
+          "responseStart": 0,
+          "responseEnd": 1179,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battle-BFwEFx2k.js",
+          "initiatorType": "link",
+          "startTime": 1154,
+          "duration": 25,
+          "workerStart": 1155,
+          "responseStart": 0,
+          "responseEnd": 1179,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battle-CYfhl_zL.css",
+          "initiatorType": "link",
+          "startTime": 1154,
+          "duration": 26,
+          "workerStart": 1155,
+          "responseStart": 0,
+          "responseEnd": 1180,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battleFlowLab--35yeapV.css",
+          "initiatorType": "link",
+          "startTime": 1155,
+          "duration": 29,
+          "workerStart": 1156,
+          "responseStart": 0,
+          "responseEnd": 1184,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/pixel-studio/catalog.json",
+          "initiatorType": "fetch",
+          "startTime": 1360,
+          "duration": 7,
+          "workerStart": 1360,
+          "responseStart": 0,
+          "responseEnd": 1367,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/pixel-studio/sword/polish-rig.json",
+          "initiatorType": "fetch",
+          "startTime": 1360,
+          "duration": 7,
+          "workerStart": 1360,
+          "responseStart": 0,
+          "responseEnd": 1367,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        }
+      ],
+      "metrics": {
+        "count": 133,
+        "meanMs": 18.781954887218046,
+        "p50Ms": 17,
+        "p95Ms": 30,
+        "maxMs": 69,
+        "over50": 2
+      },
+      "requestToFirstSampleMs": 173,
+      "viewportStart": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "dpsStarts": [
+        {
+          "at": 696,
+          "interval": 32,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ],
+      "over50Samples": [
+        {
+          "at": 384,
+          "interval": 69,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 191
+        },
+        {
+          "at": 512,
+          "interval": 57,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 313
+        }
+      ]
+    },
+    {
+      "folder": "docs/design/device-quality/iphone-preparation-first",
+      "file": "raw/wyvern-normal-1.json",
+      "sha256": "876766d3d7f61dcef372d243d83c985b12448db36df96298b0fc95b04cfe9cda",
+      "code": {
+        "commit": "d64b348dec265a988861cb518675353b068c2935",
+        "dirty": false
+      },
+      "startedAt": "2026-11-03T08:41:55.673Z",
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "Wi-Fi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-d64b348dec26",
+        "viewport": {
+          "width": 366,
+          "height": 692,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 692
+        },
+        "reducedMotion": false
+      },
+      "totalMs": 3533,
+      "frameNavigationMs": 313,
+      "postLoadReadyMs": 3220,
+      "collectionMs": 1,
+      "resources": [
+        {
+          "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+          "initiatorType": "link",
+          "startTime": 91,
+          "duration": 0,
+          "workerStart": 0,
+          "responseStart": 0,
+          "responseEnd": 91,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battleFlowLab-CcQTv4pf.js",
+          "initiatorType": "script",
+          "startTime": 91,
+          "duration": 6,
+          "workerStart": 91,
+          "responseStart": 0,
+          "responseEnd": 97,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/dist-uBLkovTh.js",
+          "initiatorType": "link",
+          "startTime": 91,
+          "duration": 8,
+          "workerStart": 92,
+          "responseStart": 0,
+          "responseEnd": 99,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/BattleStage-CIwPlrZA.js",
+          "initiatorType": "link",
+          "startTime": 91,
+          "duration": 9,
+          "workerStart": 92,
+          "responseStart": 0,
+          "responseEnd": 100,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battle-CYDFt9dL.js",
+          "initiatorType": "link",
+          "startTime": 92,
+          "duration": 21,
+          "workerStart": 93,
+          "responseStart": 0,
+          "responseEnd": 113,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battle-CYfhl_zL.css",
+          "initiatorType": "link",
+          "startTime": 92,
+          "duration": 21,
+          "workerStart": 93,
+          "responseStart": 0,
+          "responseEnd": 113,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battleFlowLab--35yeapV.css",
+          "initiatorType": "link",
+          "startTime": 92,
+          "duration": 26,
+          "workerStart": 93,
+          "responseStart": 0,
+          "responseEnd": 118,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/pixel-studio/catalog.json",
+          "initiatorType": "fetch",
+          "startTime": 297,
+          "duration": 6,
+          "workerStart": 298,
+          "responseStart": 0,
+          "responseEnd": 303,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/pixel-studio/sword/polish-rig.json",
+          "initiatorType": "fetch",
+          "startTime": 297,
+          "duration": 6,
+          "workerStart": 298,
+          "responseStart": 0,
+          "responseEnd": 303,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        }
+      ],
+      "metrics": {
+        "count": 140,
+        "meanMs": 17.492857142857144,
+        "p50Ms": 17,
+        "p95Ms": 22,
+        "maxMs": 38,
+        "over50": 0
+      },
+      "requestToFirstSampleMs": 175,
+      "viewportStart": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "dpsStarts": [
+        {
+          "at": 646,
+          "interval": 30,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ],
+      "over50Samples": []
+    }
+  ],
+  "deltasMs": {
+    "totalMs": -2156,
+    "frameNavigationMs": -1061,
+    "postLoadReadyMs": -1095
+  },
+  "singleReplayP95AndSlowGapThresholdsMet": true,
+  "physicalAfterFixObserved": true,
+  "causalImprovementRateEstablished": false,
+  "stablePerformanceAccepted": false,
+  "q5Complete": false,
+  "limits": [
+    "One diagnostic-off replay per revision; power, heat, network and browser cache states are not controlled.",
+    "Parent viewport differs by one pixel and network notes differ in spelling; child trial viewports and UA match.",
+    "Navigation and post-load-ready phases both changed. Total elapsed reduction is not attributable solely to the material-sharing change.",
+    "Reported zero resource transfer bytes do not establish cache hits; milestones include execution and scheduling, not pure CPU or network time.",
+    "No campaign, save persistence, touch, sustained performance, thermal or memory conclusion follows from this isolated replay."
+  ]
+}
