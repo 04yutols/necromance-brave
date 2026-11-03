@@ -1,0 +1,62 @@
+{
+  "version": "iphone-screen-lock-restarted-trend-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "trialCount": 1,
+  "completed": 1,
+  "targetMet": 1,
+  "p95RangeMs": [
+    23,
+    23
+  ],
+  "pooled": {
+    "count": 140,
+    "meanMs": 17.47142857142857,
+    "p95Ms": 23,
+    "maxMs": 31,
+    "over50": 0
+  },
+  "blocks": [
+    {
+      "trials": [
+        1,
+        1
+      ],
+      "p95PerTrial": [
+        23
+      ],
+      "pooled": {
+        "count": 140,
+        "meanMs": 17.47142857142857,
+        "p95Ms": 23,
+        "maxMs": 31,
+        "over50": 0
+      },
+      "meanRequestToFirstSampleMs": 186
+    }
+  ],
+  "over50Samples": [],
+  "dpsStarts": [
+    {
+      "trialIndex": 1,
+      "samples": [
+        {
+          "at": 658,
+          "interval": 31,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    }
+  ],
+  "observedViewport": {
+    "width": 390,
+    "height": 645,
+    "dpr": 3,
+    "visualWidth": 390,
+    "visualHeight": 645
+  },
+  "allTrialViewportsStable": true,
+  "q5Complete": false
+}

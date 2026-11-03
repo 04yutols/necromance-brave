@@ -1,0 +1,25 @@
+{
+  "version": "iphone-submitted-inputs-1",
+  "receivedOn": "2026-11-03",
+  "records": [
+    {
+      "file": "../raw/restarted-normal-1.json",
+      "originalAttachment": "2-battle-device-report-35.json",
+      "sha256": "2b1dd422da059a6ca99c0c0baa185df950aab4529724c375d1b5caa224230e4c"
+    }
+  ],
+  "sourceCommit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+  "expectedSourceCommit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+  "requireMatchedBuilds": true,
+  "requireLoadTiming": true,
+  "diagnostic": false,
+  "speed": "NORMAL",
+  "repeat": 1,
+  "reviewVersion": "iphone-screen-lock-restarted-review-1",
+  "trendVersion": "iphone-screen-lock-restarted-trend-1",
+  "baselineStudies": [
+    "../../iphone-versioned-first/raw/demon-normal-1.json",
+    "../raw/interrupted-normal-3.json",
+    "../../iphone-app-recovery/raw/restarted-normal-1.json"
+  ]
+}

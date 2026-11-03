@@ -1,0 +1,20 @@
+{
+  "scope": "LOCAL_TEST_SETUP",
+  "initialWebKitRun": {
+    "passed": 3,
+    "failed": 1,
+    "case": "journey 320",
+    "observedErrors": [
+      "catalog.json due to access control checks",
+      "polish-rig.json due to access control checks"
+    ]
+  },
+  "initialFixtureInstall": "Navigate to a bootstrap page, inject a controlled save, then reload before awaiting the bootstrap portrait materials.",
+  "adjustment": "Wait for the bootstrap page and portraits to settle before replacing the save and navigating. Keep the zero-page-error assertion.",
+  "productCodeChanged": false,
+  "verification": "Rerun both journey widths in Chrome and WebKit after the setup adjustment.",
+  "environmentNotes": [
+    "The initial sandbox run could not bind localhost and did not execute tests; local browser execution was subsequently permitted.",
+    "An initial temporary WebKit config used an unavailable package path; it was corrected before browser tests ran."
+  ]
+}

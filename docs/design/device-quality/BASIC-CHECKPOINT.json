@@ -1,0 +1,57 @@
+{
+  "version": "device-isolated-basic-checkpoint-1",
+  "scope": "ISOLATED_BATTLE_REPLAY_SUBMISSIONS",
+  "sourceCommit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+  "rows": [
+    {
+      "condition": "ONLINE",
+      "report": 30,
+      "evidence": "iphone-versioned-first/README.md",
+      "completed": true
+    },
+    {
+      "condition": "REPORTED_OFFLINE",
+      "report": 31,
+      "evidence": "iphone-versioned-offline/README.md",
+      "completed": true,
+      "networkIsolationIndependentlyAttested": false
+    },
+    {
+      "condition": "APP_SWITCH_PROCEDURE_SUBMISSIONS",
+      "reports": [
+        32,
+        33
+      ],
+      "evidence": "iphone-app-recovery/README.md",
+      "midPlaybackHiddenObserved": true,
+      "laterCompleted": true,
+      "operationIndependentlyAttested": false
+    },
+    {
+      "condition": "SCREEN_LOCK_PROCEDURE_SUBMISSIONS",
+      "reports": [
+        34,
+        35
+      ],
+      "evidence": "iphone-screen-lock/README.md",
+      "midPlaybackHiddenObserved": true,
+      "laterCompleted": true,
+      "operationIndependentlyAttested": false
+    }
+  ],
+  "procedureSubmissionsAudited": true,
+  "additionalIsolatedReplayRequested": false,
+  "retainedFindings": [
+    "An 89ms callback gap remains in interrupted trial2 of report32.",
+    "Post-load preparation varied from about3.2s to5.3s.",
+    "Later callback metrics cover individual replays with different viewport conditions.",
+    "Network isolation, app identity, lock operation, tab continuity, heat and exact return times are not independently attested."
+  ],
+  "nextWork": "REAL_GAME_INPUT_SAVE_AND_CONTINUOUS_PROGRESSION_MEASUREMENT",
+  "desktopControlledPreflightCases": 8,
+  "realGameDeviceMeasurementEntryReady": false,
+  "physicalGameInputsMeasured": false,
+  "naturalCampaign20BattlesMeasured": false,
+  "physicalPersistentSaveMeasured": false,
+  "q5Complete": false
+}
