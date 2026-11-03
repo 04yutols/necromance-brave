@@ -337,6 +337,8 @@ P95 22ms・最大38ms・50ms超0/140件で今回の単発は描画の仮基準�
 
 ChromeとデスクトップWebKitで応答保留に依存せず親の再訪と執行者の通常再生が完了し、保存がない場合は取得して同じstudyで完了することを確認した。共有のエンジン・戦闘描画・CSS4ファイルは変更前と同一。実機の全3,715msの原因や短縮量、51msの描画間隔の解消を確定した結果ではない。次は本人限定の更新版で執行者・通常1回・診断オフを測り、追加20回は求めない。Q5は継続中。
 
+修正 `b03a0b501518` を [本人限定の版付き入口](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-b03a0b501518) へ配信した。配信用WebKit5件とChromeの追加1件が成功し、保存済み文書・一般入口の更新・保存なしの取得・旧版更新・オフライン再生を確認した。初回取得と素材準備の待ちは残り、修正後の実機値は次の通常1回で確認する。
+
 ## 作業を継続するときの手順
 
 1. 本資料の最上位の未完了工程と、該当する現在のソースを読む。
@@ -378,5 +380,6 @@ ChromeとデスクトップWebKitで応答保留に依存せず親の再訪と�
 | 実機通常20回を監査し、味方描画の未使用合成と命中参照の全画像生成を削減 | `6f55eef` | [Q5 通常20回](device-quality/iphone-normal-20/README.md)、[味方描画の軽量化と配信](device-quality/actor-cost/README.md) |
 | 初回通常演出の実機診断を基に、人物描画と演出で同じ計算器を共有して重複生成を削減 | `f2b8f8c` | [Q5 実機診断21](device-quality/iphone-effect-profile/README.md)、[計算器共有と本人限定配信](device-quality/effect-study-cost/README.md) |
 | 実機26のload後の準備待ちを調べ、技演出器内の検証済み素材スタジオを共有 | `d64b348` | [Q5 読み込み26](device-quality/iphone-loading-first/README.md)、[素材検証の重複削減と配信](device-quality/preparation-cost/README.md) |
+| 執行者28の文書待ちを受け、保存済みの版付き親子文書をネットワーク待ちから分離 | `b03a0b5` | [Q5 実機28](device-quality/iphone-demon-first/README.md)、[版付き文書のキャッシュと配信](device-quality/versioned-load-cost/README.md) |
 
 背景工程は、エンジン4件・UI7件の関連テスト、3属性×3背景の9通りの実戦照合を確認済み。続くQ1はエンジン3件・UI9件が成功し、最終ビルドで光の画素比較と味方の実スキルも再確認した。各工程でビルドとマスタ整合を確認。今後も検証結果は各工程の資料へ追記する。

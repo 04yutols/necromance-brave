@@ -4,7 +4,7 @@
 
 ## iPhoneで開く
 
-[本人用の計測ページ](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-d64b348dec26) をSafariで開く。旧キャッシュを避ける版付き入口を案内する。Sitesの本人限定配信で、ログイン画面が出た場合はこのチャットと同じChatGPTアカウントを使う。
+[本人用の計測ページ](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-b03a0b501518) をSafariで開く。旧キャッシュを避ける版付き入口を案内する。Sitesの本人限定配信で、ログイン画面が出た場合はこのチャットと同じChatGPTアカウントを使う。
 
 1. 測定環境で「iPhone実機・Safari」を選ぶ。
 2. 機種名・iOSの版を入力する。ブラウザー欄は「Safari」と入力でき、UAも別途記録される。
@@ -12,6 +12,8 @@
 4. JSONを1つ保存して送る。配信修正後の文書読込・素材準備・合計と、描画の長い間隔・結果・終了処理を確認する。追加20回や途中のタブ移動は不要。
 
 3速度各20回の確認ビルドは `f2b8f8c0f507`。`d64b348dec26` では [27のワイバーン](iphone-preparation-first/README.md) と [28の執行者](iphone-demon-first/README.md) の通常1回を確認した。今回は配信のキャッシュ方針を修正し、戦闘描画・エンジン・CSSの共通4ファイルは同一。階層主二形態・実進行・保存の確認は別に残る。
+
+現行の計測用ビルドは `b03a0b501518`。本人限定で配信し、[配信記録](versioned-load-cost/delivery/DEPLOYMENT.json) にコミットと確認範囲を保存した。保存済みで現行のService Workerが有効な版付き文書が対象で、初回取得と素材準備の待ちは残る。修正後の実機の短縮量は未測定。
 
 初回の配信修正ではURL正規化への追従を修正し、入口 `/iphone` を用意した。公開資産のWebKit確認に続き、本人から5件の完了JSONを受領した。権限は本人限定のまま維持し、ゲーム保存とクラウド同期サーバーは配信対象に含めない。今回の実機記録は隔離した自動再生であり、実進行やタッチ操作の確認は残る。
 
