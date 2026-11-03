@@ -51,16 +51,16 @@ export class ProgressionDeviceProbe {
   if(this.session.records.length>MAX_RECORDS){this.session.records.shift();this.session.droppedRecords++;}
   try{sessionStorage.setItem(SESSION_KEY,JSON.stringify(this.session));}catch{this.journalFailure='SESSION_WRITE_FAILED';}
  }
- state(){const next=summary(this.read()),key=JSON.stringify(next);if(key!==this.lastState){this.lastState=key;this.record('STATE',{state:next});}}
+ state(){const current=this.read();this.opener.disabled=current.busy;const next=summary(current),key=JSON.stringify(next);if(key!==this.lastState){this.lastState=key;this.record('STATE',{state:next});}}
  begin(action:string,value:string,event:MouseEvent){
   this.active={action,value,start:performance.now(),before:summary(this.read()),intervals:[],omittedIntervals:0,hidden:document.hidden,trusted:event.isTrusted,clickDispatchMs:Number.isFinite(event.timeStamp)&&event.timeStamp<=performance.now()?Math.max(0,performance.now()-event.timeStamp):null};
   this.record('ACTION_BEGIN',{action,value,trusted:event.isTrusted,state:this.active.before});
   const tick=(time:number)=>{const a=this.active;if(!a)return;if(!document.hidden&&a.previous!==undefined){if(a.intervals.length<3600)a.intervals.push(Math.round((time-a.previous)*100)/100);else a.omittedIntervals++;}a.previous=document.hidden?undefined:time;this.raf=requestAnimationFrame(tick);};this.raf=requestAnimationFrame(tick);
  }
- end(outcome:'COMPLETED'|'ERROR'){
+ end(outcome:'COMPLETED'|'ERROR',battle?:{finished:boolean;won:boolean;enemyId:string;enemyRank:string}){
   cancelAnimationFrame(this.raf);const a=this.active;this.active=undefined;if(!a)return;
   const sorted=[...a.intervals].sort((x,y)=>x-y),after=summary(this.read());
-  this.record('ACTION_END',{action:a.action,value:a.value,outcome,before:a.before,after,handlerAndPresentationMs:Math.round((performance.now()-a.start)*100)/100,clickDispatchMs:a.clickDispatchMs,visibilityChanged:a.hidden,callbackIntervals:{count:sorted.length,p95Ms:sorted.length?sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)]:null,maxMs:sorted.at(-1)??null,over50Count:sorted.filter(n=>n>50).length,omittedCount:a.omittedIntervals},viewport:this.viewport()});
+  this.record('ACTION_END',{action:a.action,value:a.value,outcome,before:a.before,after,battle:battle?{...battle,serial:a.before.save?.combatSerial??null}:null,handlerAndPresentationMs:Math.round((performance.now()-a.start)*100)/100,clickDispatchMs:a.clickDispatchMs,visibilityChanged:a.hidden,callbackIntervals:{count:sorted.length,p95Ms:sorted.length?sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)]:null,maxMs:sorted.at(-1)??null,over50Count:sorted.filter(n=>n>50).length,omittedCount:a.omittedIntervals},viewport:this.viewport()});
  }
  checkpoint(reason:string){
   // Snapshot memory now; inspect(true) deliberately preserves the adapter's write cursor.
