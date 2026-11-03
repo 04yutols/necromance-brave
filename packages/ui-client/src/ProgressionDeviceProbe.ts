@@ -1,0 +1,93 @@
+import type {GameSave,SaveAdapter} from '@necromance/core-runtime';
+import {uiEscape as esc} from './UIPrimitives.js';
+declare const __BUILD_COMMIT__:string;
+declare const __BUILD_DIRTY__:boolean;
+
+export const PROGRESSION_SAVE_DATABASE='necromance-brave-progression-device-v1';
+const SESSION_KEY='necromance-progression-device-session-v1',MAX_RECORDS=1200;
+type State={screen:string;townTab:string;busy:boolean;atTown?:boolean;combat:boolean;save?:GameSave;storageIssue?:string};
+type RecordRow={kind:string;at:string;pageMs:number;pageId:string;[key:string]:unknown};
+type Checkpoint={persistedSha256:string|null;memorySha256:string|null;revision:number|null;matches:boolean|null};
+type Session={version:'progression-device-report-1';sessionId:string;startedAt:string;device:{classification:string;model:string;os:string;browser:string;conditions:string};records:RecordRow[];droppedRecords:number};
+const hash=async(value:unknown)=>value===undefined?null:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value))))).map(n=>n.toString(16).padStart(2,'0')).join('');
+const stamp=()=>new Date().toISOString();
+function summary(s:State){
+ const g=s.save;
+ return {screen:s.screen,townTab:s.townTab,busy:s.busy,atTown:s.atTown??null,combat:s.combat,storageIssue:s.storageIssue??null,save:g?{floor:g.profile.currentActiveFloor,seed:g.profile.masterSeed,level:g.profile.playerLevel,wallet:{...g.inventory.playerWallet},potions:{...g.inventory.player.potions},spot:g.run.activeSpotId,depth:g.run.currentDepth,combatSerial:g.run.combatSerial??0,lastSettledCombatSerial:g.run.lastSettledCombatSerial??null,collectedCol:g.run.collectedCol,randomState:g.run.randomState??null,actors:[g.inventory.player,...g.inventory.allies.map(a=>a.actor)].map(a=>({id:a.id,role:a.role,hp:a.hp,sp:a.sp})),pendingNode:g.run.pendingNode?.id??null,hasCombatSnapshot:!!g.run.combatSnapshot}:null};
+}
+
+/** Opt-in observer of the actual client. It never writes to the game save adapter. */
+export class ProgressionDeviceProbe {
+ private session:Session;
+ private readonly pageId=crypto.randomUUID();
+ private readonly dialog=document.createElement('dialog');
+ private readonly opener=document.createElement('button');
+ private journalFailure:string|null=null;
+ private queue:Promise<unknown>=Promise.resolve();
+ private lastState='';
+ private raf=0;
+ private active?:{action:string;value:string;start:number;before:ReturnType<typeof summary>;previous?:number;intervals:number[];omittedIntervals:number;hidden:boolean;trusted:boolean;clickDispatchMs:number|null};
+ constructor(private readonly adapter:SaveAdapter,private readonly read:()=>State){
+  let previous:Session|undefined;
+  try{const raw=sessionStorage.getItem(SESSION_KEY);if(raw){const value=JSON.parse(raw);if(value.version==='progression-device-report-1'&&Array.isArray(value.records)&&value.records.length<=MAX_RECORDS&&value.device&&typeof value.sessionId==='string')previous=value;}}catch{this.journalFailure='SESSION_UNAVAILABLE';}
+  this.session=previous??{version:'progression-device-report-1',sessionId:crypto.randomUUID(),startedAt:stamp(),device:{classification:'DESKTOP_PREFLIGHT',model:'',os:'',browser:'',conditions:''},records:[],droppedRecords:0};
+  this.opener.id='progression-measurement';this.opener.className='progression-measurement';this.opener.type='button';this.opener.textContent='計測';this.opener.setAttribute('aria-label','実進行の計測記録を開く');
+  document.querySelector('#zone-header')!.append(this.opener);
+  this.dialog.className='progression-probe-dialog';this.dialog.setAttribute('aria-labelledby','progression-probe-title');document.body.append(this.dialog);
+  this.opener.addEventListener('click',()=>this.open());
+  document.addEventListener('click',event=>{const target=event.target instanceof Element?event.target.closest<HTMLButtonElement>('button'):null;if(target&&!this.dialog.contains(target)&&target!==this.opener)this.record('UI_CLICK',{id:target.id||null,action:target.dataset.action??null,value:target.dataset.value??null,trusted:event.isTrusted,disabled:target.disabled});},true);
+  document.addEventListener('change',event=>{const target=event.target instanceof Element?event.target:null;if(target&&!this.dialog.contains(target))this.record('UI_CHANGE',{id:target.id||null,trusted:event.isTrusted});},true);
+  document.addEventListener('visibilitychange',()=>{if(this.active){this.active.previous=undefined;this.active.hidden=true;}this.record('VISIBILITY',{hidden:document.hidden});});
+  window.addEventListener('pagehide',e=>{this.record('PAGEHIDE',{persisted:e.persisted,actionInProgress:this.active?.action??null});});
+  window.addEventListener('pageshow',e=>{this.record('PAGESHOW',{persisted:e.persisted});});
+  window.addEventListener('error',()=>this.record('PAGE_ERROR',{observed:true}));
+  window.addEventListener('unhandledrejection',()=>this.record('UNHANDLED_REJECTION',{observed:true}));
+  this.record('PAGE_OPEN',{build:{commit:__BUILD_COMMIT__,dirty:__BUILD_DIRTY__},url:location.origin+location.pathname,ua:navigator.userAgent,online:navigator.onLine,viewport:this.viewport(),resumed:!!previous,navigation:performance.getEntriesByType('navigation').map(e=>({type:(e as PerformanceNavigationTiming).type}))});
+  if(!previous)this.open();
+ }
+ private viewport(){return{width:innerWidth,height:innerHeight,dpr:devicePixelRatio,visual:visualViewport?{width:visualViewport.width,height:visualViewport.height}:null,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches};}
+ private record(kind:string,data:object={}){
+  this.session.records.push({kind,at:stamp(),pageMs:Math.round(performance.now()*100)/100,pageId:this.pageId,...data});
+  if(this.session.records.length>MAX_RECORDS){this.session.records.shift();this.session.droppedRecords++;}
+  try{sessionStorage.setItem(SESSION_KEY,JSON.stringify(this.session));}catch{this.journalFailure='SESSION_WRITE_FAILED';}
+ }
+ state(){const next=summary(this.read()),key=JSON.stringify(next);if(key!==this.lastState){this.lastState=key;this.record('STATE',{state:next});}}
+ begin(action:string,value:string,event:MouseEvent){
+  this.active={action,value,start:performance.now(),before:summary(this.read()),intervals:[],omittedIntervals:0,hidden:document.hidden,trusted:event.isTrusted,clickDispatchMs:Number.isFinite(event.timeStamp)&&event.timeStamp<=performance.now()?Math.max(0,performance.now()-event.timeStamp):null};
+  this.record('ACTION_BEGIN',{action,value,trusted:event.isTrusted,state:this.active.before});
+  const tick=(time:number)=>{const a=this.active;if(!a)return;if(!document.hidden&&a.previous!==undefined){if(a.intervals.length<3600)a.intervals.push(Math.round((time-a.previous)*100)/100);else a.omittedIntervals++;}a.previous=document.hidden?undefined:time;this.raf=requestAnimationFrame(tick);};this.raf=requestAnimationFrame(tick);
+ }
+ end(outcome:'COMPLETED'|'ERROR'){
+  cancelAnimationFrame(this.raf);const a=this.active;this.active=undefined;if(!a)return;
+  const sorted=[...a.intervals].sort((x,y)=>x-y),after=summary(this.read());
+  this.record('ACTION_END',{action:a.action,value:a.value,outcome,before:a.before,after,handlerAndPresentationMs:Math.round((performance.now()-a.start)*100)/100,clickDispatchMs:a.clickDispatchMs,visibilityChanged:a.hidden,callbackIntervals:{count:sorted.length,p95Ms:sorted.length?sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)]:null,maxMs:sorted.at(-1)??null,over50Count:sorted.filter(n=>n>50).length,omittedCount:a.omittedIntervals},viewport:this.viewport()});
+ }
+ checkpoint(reason:string){
+  // Snapshot memory now; inspect(true) deliberately preserves the adapter's write cursor.
+  const memory=this.read().save,text=memory===undefined?undefined:JSON.parse(JSON.stringify(memory)),state=summary(this.read());
+  const job=async()=>{
+   try{
+    const seen=this.adapter.inspect?await this.adapter.inspect(true):undefined;
+    if(!seen){this.record('CHECKPOINT_UNAVAILABLE',{reason,state});return;}
+    const [memorySha256,persistedSha256]=await Promise.all([hash(text),hash(seen.data)]);
+    const checkpoint:Checkpoint={memorySha256,persistedSha256,revision:seen.meta?.revision??null,matches:memorySha256===null||persistedSha256===null?null:memorySha256===persistedSha256};
+    const previous=this.session.records.filter(r=>r.kind==='CHECKPOINT'&&r.pageId!==this.pageId).at(-1);
+    this.record('CHECKPOINT',{reason,state,...checkpoint,inconsistent:seen.inconsistent,issue:seen.issue?.code??null,previousPagePersistedSha256:reason==='BOOT'?previous?.persistedSha256??null:null,persistedMatchesPreviousPage:reason==='BOOT'&&typeof previous?.persistedSha256==='string'?persistedSha256===previous.persistedSha256:null});
+   }catch{this.record('CHECKPOINT_ERROR',{reason,state});}
+  };
+  this.queue=this.queue.then(job,job);return this.queue;
+ }
+ private status(text:string){this.dialog.querySelector('#progression-probe-status')!.textContent=text;}
+ private fields(){for(const key of ['classification','model','os','browser','conditions'] as const)this.session.device[key]=(this.dialog.querySelector<HTMLInputElement|HTMLSelectElement>(`[name="${key}"]`)!.value).slice(0,160);this.record('CONDITIONS',{device:{...this.session.device}});}
+ private open(){
+  const d=this.session.device;
+  this.dialog.innerHTML=`<h1 id="progression-probe-title">実進行の計測</h1><p>登録から探索・戦闘・帰還へ、普段どおり操作します。最初は1往復を確認します。</p><p>この入口専用の端末保存を使います。クラウド同期は使いません。進行や能力値を計測のために追加しません。</p><label>測定区分<select name="classification"><option value="DESKTOP_PREFLIGHT">デスクトップの予備確認</option><option value="IPHONE_SAFARI">iPhone実機・Safari</option><option value="OTHER_DEVICE">その他の実端末</option></select></label>${[['model','機種'],['os','OS'],['browser','ブラウザー'],['conditions','通信・実施条件']].map(([key,label])=>`<label>${label}<input name="${key}" maxlength="160" value="${esc(d[key as keyof typeof d])}" /></label>`).join('')}<p id="progression-probe-status" role="status">${esc(this.journalFailure??'記録はこのタブ内に保持します。最後にJSONへ保存してください。')}</p><div class="progression-probe-actions"><button type="button" id="progression-probe-continue">操作を続ける</button><button type="button" id="progression-probe-check">保存を照合</button><button type="button" id="progression-probe-reload">照合して再読み込み</button><button type="button" id="progression-probe-export">計測JSONを保存</button></div><p>帰還後に「照合して再読み込み」、開き直した後に「計測JSONを保存」を選びます。記録には操作と保存の照合結果が含まれ、セーブ原本や認証情報は含みません。</p>`;
+  this.dialog.querySelector<HTMLSelectElement>('[name="classification"]')!.value=d.classification;
+  this.dialog.querySelector('#progression-probe-continue')!.addEventListener('click',()=>{this.fields();this.dialog.close();});
+  const run=(id:string,task:()=>Promise<unknown>)=>this.dialog.querySelector<HTMLButtonElement>(id)!.addEventListener('click',async()=>{if(this.read().busy){this.status('操作が終わってから選んでください。');return;}const controls=this.dialog.querySelectorAll<HTMLButtonElement>('button');controls.forEach(b=>b.disabled=true);try{this.fields();await task();}catch{this.status('記録を保存できませんでした。このタブを開いたまま再試行してください。');}finally{controls.forEach(b=>b.disabled=false);}});
+  run('#progression-probe-check',async()=>{await this.checkpoint('MANUAL');const last=this.session.records.at(-1);this.status(last?.kind==='CHECKPOINT'&&last.matches===true&&!last.inconsistent&&!last.issue?'画面の進行と端末保存が一致しました。':'保存の一致は確認できませんでした。JSONに結果を残します。');});
+  run('#progression-probe-reload',async()=>{await this.checkpoint('BEFORE_RELOAD');this.record('RELOAD_REQUEST');location.reload();});
+  run('#progression-probe-export',async()=>{await this.checkpoint('EXPORT');await this.queue;const report={...this.session,exportedAt:stamp(),currentBuild:{commit:__BUILD_COMMIT__,dirty:__BUILD_DIRTY__},journalFailure:this.journalFailure,saveDatabase:PROGRESSION_SAVE_DATABASE,scope:'ACTUAL_GAME_INPUT_AND_SAVE_OBSERVATION',limits:{deviceIdentityIndependentlyAttested:false,physicalTouchLatencyMeasured:false,presentedFrameFpsMeasured:false,cloudSyncMeasured:false,twentyBattlesAutomaticallyCertified:false},environment:{ua:navigator.userAgent,online:navigator.onLine,viewport:this.viewport(),memory:null}};const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='progression-device-report.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);this.status('計測JSONを保存しました。');});
+  if(!this.dialog.open)this.dialog.showModal();
+ }
+}

@@ -45,6 +45,8 @@ import './journey.css';
 import './support.css';
 import './save.css';
 import './entry.css';
+import './progression-probe.css';
+import {ProgressionDeviceProbe,PROGRESSION_SAVE_DATABASE} from './ProgressionDeviceProbe.js';
 import { CardinalSwordSkillRules as SwordRules, CardinalFloorScaler, CardinalQuestAndTrialGenerator, HybridCardinalTextProvider, TIER1_STORIES, SeededPRNG, SyllableNameGenerator, SPOTS, skills, CardinalProgressionRules, CardinalEconomyRules as Economy, type MealGrade, CardinalTelemetryRules as TelemetryRules } from '@necromance/cardinal-engine';
 import { createGameSave, GameRuntime, GameSaveStore, IndexedDbSaveAdapter, MemorySaveAdapter, BlacksmithAndSoulLabEngine as Forge, AuthorityTrialManager as Trial, CloudSyncController, type CloudStatus, type GameSave, type TacticsStance, type AllyAction } from '@necromance/core-runtime';
 import { ProceduralWeaponAndPaperDollRenderer as Art } from './renderer/ProceduralWeaponAndPaperDollRenderer.js';
@@ -62,13 +64,15 @@ const icon = (key: keyof typeof paths) => `<svg class="nav-icon" viewBox="0 0 24
 let provider = new HybridCardinalTextProvider(); TIER1_STORIES.forEach(pack => provider.register(pack));
 const nameRng = new SeededPRNG(crypto.getRandomValues(new Uint32Array(1))[0]);
 const stage = document.querySelector<HTMLElement>('#zone-stage')!, consoleZone = document.querySelector<HTMLElement>('#zone-console')!;
-const saveAdapter=globalThis.indexedDB?new IndexedDbSaveAdapter(indexedDB):new MemorySaveAdapter();
-const worldAdapter=globalThis.indexedDB?new IndexedDbSaveAdapter<WorldSaveV3>(indexedDB,'necromance-brave-world',decodeWorldSave):new MemorySaveAdapter<WorldSaveV3>(undefined,decodeWorldSave);
+const progressionMeasurement=document.documentElement.dataset.progressionProbe==='1';
+const saveAdapter=globalThis.indexedDB?new IndexedDbSaveAdapter(indexedDB,progressionMeasurement?PROGRESSION_SAVE_DATABASE:'necromance-brave'):new MemorySaveAdapter();
+const worldAdapter=globalThis.indexedDB?new IndexedDbSaveAdapter<WorldSaveV3>(indexedDB,progressionMeasurement?PROGRESSION_SAVE_DATABASE+'-world':'necromance-brave-world',decodeWorldSave):new MemorySaveAdapter<WorldSaveV3>(undefined,decodeWorldSave);
 const worldStore=new WorldSaveStore(worldAdapter);
 let world:WorldRuntime|undefined,worldAvailable=false,worldError='',worldReading=false,worldPulseBusy=false,lastWorldTime=performance.now();
 const store=new GameSaveStore(saveAdapter),cloud=new CloudSyncController(saveAdapter);store.attachCloud(cloud);
 let cloudStatus:CloudStatus={connected:false,pending:false,hasBackup:false};
 let game: GameRuntime | undefined, draft: GameSave | undefined, screen = 'registration', townTab = 'hub', message = '', toastTimer: ReturnType<typeof setTimeout> | undefined, busy = false;
+const progressionProbe=progressionMeasurement?new ProgressionDeviceProbe(saveAdapter,()=>({screen,townTab,busy,atTown:game?.atTown,combat:!!game?.combat,save:game?.save,storageIssue:store.storageIssue?.code})):undefined;
 let floorCatalog:AuthoredFloorDefinition[]=[];
 let catalogError='';
 let storyPage=0,lorePage=0;
@@ -270,7 +274,7 @@ function render() {
     else if(active&&active!==document.body)stage.focus({preventScroll:true});
     stage.scrollTop=sameScene?scroll:0;
     if(sameScene)for(const[id,top]of panelScroll){const panel=document.getElementById(id);if(panel)panel.scrollTop=top;}
-    renderedScene=scene;actionFocus=null;if(stage.dataset.scene==='combat')setBattleModal(battleSheetOpen);else consoleZone.inert=false;
+    renderedScene=scene;actionFocus=null;if(stage.dataset.scene==='combat')setBattleModal(battleSheetOpen);else consoleZone.inert=false;progressionProbe?.state();
   };
 
   liveBattle.clear();
@@ -292,6 +296,7 @@ function render() {
   if(['recovery','local-conflict'].includes(screen)){stage.innerHTML=localRecoveryScreen()+`<details class="save-other-world"><summary>競争世界の保存を開く</summary>${worldEntry()}</details>`;navigation();restoreFocus();return;}
   if(game&&!['recovery','local-conflict'].includes(screen)){battleResults.sync(game);returnReports.sync(game);}
   stage.innerHTML = returned&&game?returnReportScreen(game,returned,review):result&&game?battleResultScreen(game,result):screen === 'registration' ? registration() : screen === 'scout' ? scout() : game?.combat ? combatScreen() : screen === 'map' ? mapScreen() : screen === 'explore' ? exploration() : screen === 'lab' ? soulLab() : screen === 'journal' ? journal() : townScreen();
+  if(progressionProbe){const panel=stage.querySelector('#save-cloud');if(panel)panel.replaceChildren(Object.assign(document.createElement('p'),{textContent:'実進行の計測では、この端末の計測用保存だけを使います。'}));}
   if(store.storageIssue&&store.storageIssue.code!=='CONFLICT')stage.insertAdjacentHTML('afterbegin',saveStorageAlert(store.storageIssue.message));
   if(game?.narrative.lastError)stage.insertAdjacentHTML('afterbegin','<aside class="panel error" role="alert">一部の物語を記録できませんでした。</aside>');
   if(!globalThis.indexedDB)stage.insertAdjacentHTML('afterbegin','<aside class="panel error" role="alert">この環境では端末への保存を使えません。終了前に保存同期からファイルへ退避してください。</aside>');
@@ -320,6 +325,7 @@ function connectNarrative(g: GameRuntime) {
 }
 async function handle(action: string, value: string) {
   message = '';
+  if(progressionProbe&&(action.startsWith('cloud-')||action.startsWith('world-')))throw new Error('実進行の計測では個人攻略の端末保存を使ってください');
   if(action.startsWith('world-')){await handleWorld(action,value);return;}
   if(action.startsWith('local-')){
     if(action==='local-export'){downloadLocalSave();return;}if(action==='local-export-live'){downloadLocalSave(true);return;}
@@ -467,15 +473,16 @@ function battleCommandFeedback(action:string,value:string,button:HTMLButtonEleme
 }
 document.addEventListener('click', async event => {
   const target = (event.target as Element).closest<HTMLButtonElement>('button[data-action],button[data-quick-cast],button[data-quick-legacy]'); if (!target || target.disabled || busy) return;
-  beginAction();
-  stage.setAttribute('aria-busy', 'true');
   const journal=battleJournal,combat=game?.combat,action=target.dataset.quickCast?'skill':target.dataset.quickLegacy?'act':target.dataset.action!,value=target.dataset.quickCast??target.dataset.quickLegacy??target.dataset.value??'';
+  progressionProbe?.begin(action,value,event);let measuredOutcome:'COMPLETED'|'ERROR'='COMPLETED';
+  beginAction();stage.setAttribute('aria-busy','true');
   const planned:PresentationAction|undefined=action==='act'?{kind:value as PresentationAction['kind']}:action==='skill'?{kind:'SKILL',skillId:value}:undefined;
   if(combat&&screen!=='world'){battleCommandFeedback(action,value,target);journal?.begin(combat,planned);if(['act','skill','potion','cleanse','switch','wait','abandon-trial'].includes(action))closeBattleSheet();}
   const returnToken=game&&screen!=='world'?returnReports.begin(game,action):undefined;
   const resultToken=game&&screen!=='world'?battleResults.begin(game):undefined;
-  try { await handle(action,value);if(game&&screen!=='world'){battleResults.finish(game,resultToken);returnReports.finish(game,returnToken);if(returnToken?.before&&game.atTown&&!game.combat){screen='town';townTab='hub';}}const batch=journal?.finish();if(consoleZone.dataset.feedback){consoleZone.dataset.feedback='playing';consoleZone.querySelector('[data-command-phase]')!.textContent='実行中';}await liveBattle.play(batch); } catch (error) { journal?.cancel();notice(error instanceof Error ? error.message : String(error)); }
+  try { await handle(action,value);if(game&&screen!=='world'){battleResults.finish(game,resultToken);returnReports.finish(game,returnToken);if(returnToken?.before&&game.atTown&&!game.combat){screen='town';townTab='hub';}}const batch=journal?.finish();if(consoleZone.dataset.feedback){consoleZone.dataset.feedback='playing';consoleZone.querySelector('[data-command-phase]')!.textContent='実行中';}await liveBattle.play(batch); } catch (error) { measuredOutcome='ERROR';journal?.cancel();notice(error instanceof Error ? error.message : String(error)); }
   finally { busy = false; render();if(action==='equip'&&equippedReceipt&&screen==='town'&&townTab==='equipment'){stage.querySelector<HTMLElement>('.equipment-receipt')?.focus({preventScroll:true});stage.scrollTop=0;}if(['socket','limit','salvage','extract','expand'].includes(action)&&labReceipt&&screen==='lab'){stage.querySelector<HTMLElement>('.lab-receipt')?.focus({preventScroll:true});stage.scrollTop=0;}if(['buy','buy-shield','sell-weapon'].includes(action)&&shopReceipt&&screen==='town'&&townTab==='shop'){stage.querySelector<HTMLElement>('.shop-receipt')?.focus({preventScroll:true});stage.scrollTop=0;}if(action==='item-lore'&&screen==='town'&&townTab==='forge'){const lore=stage.querySelector<HTMLElement>('.forge-lore');lore?.focus({preventScroll:true});lore?.scrollIntoView({block:'start'});} }
+  progressionProbe?.end(measuredOutcome);
 });
 document.addEventListener('click',event=>{
  const target=(event.target as Element).closest<HTMLButtonElement>('[data-town-return],[data-town-depart],[data-town-map-back]');if(!target||target.disabled||busy||!game?.atTown||game.combat||store.storageIssue?.code==='CONFLICT'||['recovery','local-conflict','world'].includes(screen))return;
@@ -537,13 +544,13 @@ document.addEventListener('change',async event=>{const target=event.target as HT
 document.addEventListener('change', async event => {const id=(event.target as Element).id;if(id==='skill-tier'){skillTierFilter=Number((event.target as HTMLSelectElement).value);render();}if(id==='skillbook-weapon'){bookWeapon=(event.target as HTMLSelectElement).value as typeof bookWeapon;render();}if(id==='smith-weapon'&&!busy){preparationWeaponId=(event.target as HTMLSelectElement).value;forgeFeedback=undefined;render();}if(id==='trial-sub'){trialSubId=(event.target as HTMLSelectElement).value;render();}if((id==='lab-weapon'||id==='lab-soul')&&!busy&&game?.atTown&&!game.combat&&screen==='lab'){const value=(event.target as HTMLSelectElement).value;if(id==='lab-weapon'&&game.ownedPlayerWeapons().some(w=>w.id===value))preparationWeaponId=value;if(id==='lab-soul'&&game.save.inventory.playerSoulInventory.some(s=>s.id===value))labSoulId=value;labReceipt=undefined;labConfirmId=undefined;render();} if(id==='target-row'&&!busy){targetRow=(event.target as HTMLSelectElement).value as 'FRONT'|'BACK';render();} if ((event.target as Element).id === 'stance-select') { if(busy||!game)return;beginAction();const resultToken=battleResults.begin(game),returnToken=returnReports.begin(game,'stance');try{game.changeStance((event.target as HTMLSelectElement).value as TacticsStance);await game.persist();battleResults.finish(game,resultToken);returnReports.finish(game,returnToken);}catch(error){notice(error instanceof Error?error.message:String(error));}finally{busy=false;render();} } });
 cloud.onChange=()=>{void cloud.status().then(status=>{const changed=JSON.stringify(cloudStatus)!==JSON.stringify(status);cloudStatus=status;if(changed&&screen==='town'&&townTab==='cloud'&&!busy&&!(document.activeElement instanceof HTMLInputElement))render();}).catch(()=>{});};
 window.addEventListener('online',()=>{if(!['recovery','local-conflict'].includes(screen))void cloud.flush();});
-async function boot() {try{cloudStatus=await cloud.status();}catch{notice('同期設定を読み込めませんでした');}try{for(let floor=1;floor<=10;floor++){const response=await fetch('/floors/floor_'+String(floor).padStart(3,'0')+'_manifest.json');if(response.status===404)continue;if(!response.ok)throw new Error('階層データを読み込めませんでした');floorCatalog.push(AuthoredFloorResolver.fromPackage(await response.json()));}}catch(error){catalogError=error instanceof Error?error.message:String(error);notice(catalogError);}try{await useLocalSave(await store.load());}catch(error){screen='recovery';notice(error instanceof Error?error.message:'保存データを読み込めませんでした');}try{const saved=await worldStore.load();worldAvailable=!!saved;if(saved&&sessionStorage.getItem('necromance-world-active')==='1')activateWorld(saved);}catch(error){worldError=error instanceof Error?error.message:String(error);}render();}
+async function boot() {try{cloudStatus=await cloud.status();}catch{notice('同期設定を読み込めませんでした');}try{for(let floor=1;floor<=10;floor++){const response=await fetch('/floors/floor_'+String(floor).padStart(3,'0')+'_manifest.json');if(response.status===404)continue;if(!response.ok)throw new Error('階層データを読み込めませんでした');floorCatalog.push(AuthoredFloorResolver.fromPackage(await response.json()));}}catch(error){catalogError=error instanceof Error?error.message:String(error);notice(catalogError);}try{await useLocalSave(await store.load());}catch(error){screen='recovery';notice(error instanceof Error?error.message:'保存データを読み込めませんでした');}try{const saved=await worldStore.load();worldAvailable=!!saved;if(saved&&sessionStorage.getItem('necromance-world-active')==='1')activateWorld(saved);}catch(error){worldError=error instanceof Error?error.message:String(error);}render();await progressionProbe?.checkpoint('BOOT');}
 document.addEventListener('change',async event=>{
  const target=event.target as HTMLInputElement;if(target.id!=='floor-package-file'||!target.files?.[0]||busy)return;beginAction();
  try{if(!game)throw new Error('街で読み込んでください');if(target.files[0].size>32*1024*1024)throw new Error('階層パックが大きすぎます');const definition=game.installFloorPackage(JSON.parse(await target.files[0].text()));connectNarrative(game);await game.persist();notice('第'+definition.floor+'層のパックを読み込みました');}
  catch(error){notice(error instanceof Error?error.message:String(error));}finally{busy=false;render();}
 });
-function worldEntry(){return `<div class="panel"><h2>冒険者たちと歩く競争世界</h2><p>4組のCPUパーティーも探索・育成・攻略を進めます。依頼は各パーティーで受注し、階層主の初討伐を競います。個人攻略の保存はそのまま残ります。</p>${button(worldAvailable?'競争世界を再開する':'生成した四人で競争世界を始める','world-open','',!!worldError,'full primary')}${worldError?`<p class="error">${esc(worldError)}</p>${button('世界の保存原本を退避','world-export-original')}<label>世界の保存を復元<input id="world-save-file" type="file" accept="application/json,.json" /></label>`:''}</div>`;}
+function worldEntry(){if(progressionProbe)return '';return `<div class="panel"><h2>冒険者たちと歩く競争世界</h2><p>4組のCPUパーティーも探索・育成・攻略を進めます。依頼は各パーティーで受注し、階層主の初討伐を競います。個人攻略の保存はそのまま残ります。</p>${button(worldAvailable?'競争世界を再開する':'生成した四人で競争世界を始める','world-open','',!!worldError,'full primary')}${worldError?`<p class="error">${esc(worldError)}</p>${button('世界の保存原本を退避','world-export-original')}<label>世界の保存を復元<input id="world-save-file" type="file" accept="application/json,.json" /></label>`:''}</div>`;}
 function worldModeFlag(active:boolean){try{if(active)sessionStorage.setItem('necromance-world-active','1');else sessionStorage.removeItem('necromance-world-active');}catch{}}
 function activateWorld(save:WorldSaveV3){
   world=new WorldRuntime(save,next=>worldStore.persist(next));worldAvailable=true;worldError='';worldReading=false;screen='world';lastWorldTime=performance.now();
