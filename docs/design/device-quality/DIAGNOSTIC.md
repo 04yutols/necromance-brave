@@ -1,8 +1,8 @@
 # Q5: 現行版の初回負荷を処理別に診断する
 
-2026-11-03。[新しいタブの通常1回](iphone-fresh-first/README.md) はP95 23msで仮目標以内だったが、初回DPS開始付近の89msが残る。その前の同一版の20回ではP95 42〜55msも観測し、性能の不安定さの原因は未確定。過去の `82e08de` の診断と、現行 `6f55eef` の診断を混同しない。
+2026-11-03。下記の手順による [診断21](iphone-effect-profile/README.md) を受領し、初回通常演出がPLAYER62ms・DPS61msだった。人物描画とは別の計算器生成が重複していたため、[計算器を共有する修正](effect-study-cost/README.md) へ進む。過去の `82e08de` と、今回の `6f55eef` の診断を混同しない。
 
-## 今回の手順
+## 実施済みの手順
 
 1. [同じ計測ページ](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d) の実機・端末情報を確認する。
 2. ワイバーン・通常・1回を選び、**「処理別の時間も記録する」をオン**にする。

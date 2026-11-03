@@ -3,7 +3,7 @@ import type {WeaponCategory} from '../weapons/CardinalUniqueGenerator.js';
 import type {WeaponRarity} from '../scaling/CardinalFloorScaler.js';
 import {CardinalVisualGenerator,type VisualEquipment} from './CardinalVisualGenerator.js';
 import {CardinalCombatPresentation,type CombatPresentationRecipe,type CombatPresentationOptions} from './CardinalCombatPresentation.js';
-import {CardinalSwordStudy,type SwordRig} from './CardinalSwordStudy.js';
+import type {CardinalSwordStudy,SwordRig} from './CardinalSwordStudy.js';
 import {createCombatRig} from './CardinalCombatRigFactory.js';
 import {CardinalPixelStudio,type StudioCatalog,STUDIO_POSES} from './CardinalPixelStudio.js';
 import {PIXEL_WEAPONS,type PixelWeapon} from './CardinalPixelPilot.js';
@@ -34,7 +34,7 @@ export class CardinalCharacterPresentation {
  private readonly template:SwordRig;
  private readonly studio:CardinalPixelStudio;
  private readonly reference:CardinalSkillDirector;
- private readonly entries=new Map<string,{director:CardinalCombatPresentation;rig:SwordRig;studies:Map<string,CardinalSwordStudy>}>();
+ private readonly entries=new Map<string,{director:CardinalCombatPresentation}>();
  public readonly digest:string;
  public constructor(catalog:StudioCatalog,template:SwordRig,public readonly version:CharacterPresentationVersion=CardinalCharacterPresentation.version){
   if(!['character-presentation-1','character-presentation-2','character-presentation-3'].includes(version))throw new RangeError('Unsupported character version');
@@ -74,7 +74,7 @@ export class CardinalCharacterPresentation {
    const pose=this.version==='character-presentation-3'&&(i.subEquipment==='AXE_2H'||i.subEquipment==='SCYTHE')?structuredClone(SECONDARY_POSES[i.subEquipment]):{angle:i.subEquipment==='SHIELD'?0:-28};
    rig.secondaryWeapon={part,...pose};delete rig.offhand;
   }
-  e={director:new CardinalCombatPresentation(this.catalog,this.template,()=>structuredClone(rig),{studio:this.studio,reference:this.reference}),rig,studies:new Map()};
+  e={director:new CardinalCombatPresentation(this.catalog,this.template,()=>structuredClone(rig),{studio:this.studio,reference:this.reference})};
   if(this.entries.size>=12)this.entries.delete(this.entries.keys().next().value!);this.entries.set(key,e);return e;
  }
  private scene(i:CharacterPresentationInput){return{seed:i.seed,actor:i.actor,weapon:slot(i.weapon),subjectId:i.subjectId,itemId:i.itemId,enemy:i.enemy,enemyId:i.enemyId};}
@@ -98,14 +98,11 @@ export class CardinalCharacterPresentation {
  public stage(r:CharacterPresentationRecipe,time:number):ReturnType<CardinalCombatPresentation['stage']>{const renderer=this.replay(r);if(renderer!==this)return renderer.stage(r,time);const{core,entry}=this.core(r);return entry.director.stage(core,time);}
  public renderEffects(r:CharacterPresentationRecipe,time:number):ReturnType<CardinalSwordStudy['renderEffects']>{
   const renderer=this.replay(r);if(renderer!==this)return renderer.renderEffects(r,time);
-  return this.study(r).study.renderEffects(r.motion,time);
+  const{core,entry}=this.core(r);return entry.director.renderNativeEffects(core,time);
  }
  public renderAttachments(r:CharacterPresentationRecipe,time:number):ReturnType<CardinalSwordStudy['renderAttachments']>{
   const renderer=this.replay(r);if(renderer!==this)return renderer.renderAttachments(r,time);
-  const{core,entry,study}=this.study(r);return study.renderAttachments(r.motion,entry.director.baseTime(core,time));
- }
- private study(r:CharacterPresentationRecipe){
-  const{core,entry}=this.core(r);entry.director.baseTime(core,0);let study=entry.studies.get(r.skill);if(!study){const style=r.motion.motion!.style;study=new CardinalSwordStudy(this.catalog,entry.rig,style,style==='SWEEP'?'HORIZONTAL':'POLISHED',true,r.motion.accent?.style,this.studio);entry.studies.set(r.skill,study);}return{core,entry,study};
+  const{core,entry}=this.core(r);return entry.director.renderAttachments(core,time);
  }
  public generationBrief(){return{version:this.version,weapons:[...CHARACTER_WEAPONS],roles:['PLAYER','DPS','TANK','HEAL'],parts:this.partsVersion,...(this.version!=='character-presentation-1'?{restingBlade:{...AXE_REST},restingReadability:'Keep the idle axe head outside the reviewed face silhouette by turning around the visible main grip. Blend back to the authored windup before native time 200; preserve the strike, feet, body and face. Return to the same clear rest pose after recovery. Solve the second hand on the actual shaft.'}:{}),...(this.version==='character-presentation-3'?{secondaryPoses:structuredClone(SECONDARY_POSES),equipmentReadability:'Separate large secondary cutting edges from the hair outline with a reachable supporting arm. Keep the main grip, feet, body and impact unchanged. Rapier and katana use a continuous dark edge, a broader steel plane and a narrow highlight, preserving their original tip, pivot and identity. Review at native size and reduced combat scale on all three backgrounds.'}:{}),identity:'Keep subjectId and seed stable across every screen. Main and secondary equipment retain separate item IDs, floors and rarity. Compatibility slots select motion only; draw the actual weapon silhouette.',attachment:'Main weapon pivot meets the visible hand. Empty offhand on a two-handed weapon uses shaft IK; equipped offhand uses its own IK chain and hand overlay. Keep both feet at the shared ground anchor.',readability:'Use a stepped dark outline, one steel highlight and one small accent. Keep secondary equipment below or beside the face. HEAL has a sage hood, ivory cloth and the reviewed forward gaze; never use an idle or hurt face as a substitute.'};}
 }
