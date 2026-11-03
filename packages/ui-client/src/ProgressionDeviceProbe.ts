@@ -25,13 +25,14 @@ export class ProgressionDeviceProbe {
  private journalFailure:string|null=null;
  private queue:Promise<unknown>=Promise.resolve();
  private lastState='';
+ private ready=false;
  private raf=0;
  private active?:{action:string;value:string;start:number;before:ReturnType<typeof summary>;previous?:number;intervals:number[];omittedIntervals:number;hidden:boolean;trusted:boolean;clickDispatchMs:number|null};
  constructor(private readonly adapter:SaveAdapter,private readonly read:()=>State){
   let previous:Session|undefined;
   try{const raw=sessionStorage.getItem(SESSION_KEY);if(raw){const value=JSON.parse(raw);if(value.version==='progression-device-report-1'&&Array.isArray(value.records)&&value.records.length<=MAX_RECORDS&&value.device&&typeof value.sessionId==='string')previous=value;}}catch{this.journalFailure='SESSION_UNAVAILABLE';}
   this.session=previous??{version:'progression-device-report-1',sessionId:crypto.randomUUID(),startedAt:stamp(),device:{classification:'DESKTOP_PREFLIGHT',model:'',os:'',browser:'',conditions:''},records:[],droppedRecords:0};
-  this.opener.id='progression-measurement';this.opener.className='progression-measurement';this.opener.type='button';this.opener.textContent='計測';this.opener.setAttribute('aria-label','実進行の計測記録を開く');
+  this.opener.id='progression-measurement';this.opener.className='progression-measurement';this.opener.type='button';this.opener.textContent='計測';this.opener.disabled=true;this.opener.setAttribute('aria-label','実進行の計測記録を開く');
   document.querySelector('#zone-header')!.append(this.opener);
   this.dialog.className='progression-probe-dialog';this.dialog.setAttribute('aria-labelledby','progression-probe-title');document.body.append(this.dialog);
   this.opener.addEventListener('click',()=>this.open());
@@ -51,7 +52,8 @@ export class ProgressionDeviceProbe {
   if(this.session.records.length>MAX_RECORDS){this.session.records.shift();this.session.droppedRecords++;}
   try{sessionStorage.setItem(SESSION_KEY,JSON.stringify(this.session));}catch{this.journalFailure='SESSION_WRITE_FAILED';}
  }
- state(){const current=this.read();this.opener.disabled=current.busy;const next=summary(current),key=JSON.stringify(next);if(key!==this.lastState){this.lastState=key;this.record('STATE',{state:next});}}
+ booted(){this.ready=true;this.state();}
+ state(){const current=this.read();this.opener.disabled=current.busy||!this.ready;const next=summary(current),key=JSON.stringify(next);if(key!==this.lastState){this.lastState=key;this.record('STATE',{state:next});}}
  begin(action:string,value:string,event:MouseEvent){
   this.active={action,value,start:performance.now(),before:summary(this.read()),intervals:[],omittedIntervals:0,hidden:document.hidden,trusted:event.isTrusted,clickDispatchMs:Number.isFinite(event.timeStamp)&&event.timeStamp<=performance.now()?Math.max(0,performance.now()-event.timeStamp):null};
   this.record('ACTION_BEGIN',{action,value,trusted:event.isTrusted,state:this.active.before});
@@ -84,7 +86,7 @@ export class ProgressionDeviceProbe {
   this.dialog.innerHTML=`<h1 id="progression-probe-title">実進行の計測</h1><p>登録から探索・戦闘・帰還へ、普段どおり操作します。最初は1往復を確認します。</p><p>この入口専用の端末保存を使います。クラウド同期は使いません。進行や能力値を計測のために追加しません。</p><label>測定区分<select name="classification"><option value="DESKTOP_PREFLIGHT">デスクトップの予備確認</option><option value="IPHONE_SAFARI">iPhone実機・Safari</option><option value="OTHER_DEVICE">その他の実端末</option></select></label>${[['model','機種'],['os','OS'],['browser','ブラウザー'],['conditions','通信・実施条件']].map(([key,label])=>`<label>${label}<input name="${key}" maxlength="160" value="${esc(d[key as keyof typeof d])}" /></label>`).join('')}<p id="progression-probe-status" role="status">${esc(this.journalFailure??'記録はこのタブ内に保持します。最後にJSONへ保存してください。')}</p><div class="progression-probe-actions"><button type="button" id="progression-probe-continue">操作を続ける</button><button type="button" id="progression-probe-check">保存を照合</button><button type="button" id="progression-probe-reload">照合して再読み込み</button><button type="button" id="progression-probe-export">計測JSONを保存</button></div><p>帰還後に「照合して再読み込み」、開き直した後に「計測JSONを保存」を選びます。記録には操作と保存の照合結果が含まれ、セーブ原本や認証情報は含みません。</p>`;
   this.dialog.querySelector<HTMLSelectElement>('[name="classification"]')!.value=d.classification;
   this.dialog.querySelector('#progression-probe-continue')!.addEventListener('click',()=>{this.fields();this.dialog.close();});
-  const run=(id:string,task:()=>Promise<unknown>)=>this.dialog.querySelector<HTMLButtonElement>(id)!.addEventListener('click',async()=>{if(this.read().busy){this.status('操作が終わってから選んでください。');return;}const controls=this.dialog.querySelectorAll<HTMLButtonElement>('button');controls.forEach(b=>b.disabled=true);try{this.fields();await task();}catch{this.status('記録を保存できませんでした。このタブを開いたまま再試行してください。');}finally{controls.forEach(b=>b.disabled=false);}});
+  const run=(id:string,task:()=>Promise<unknown>)=>this.dialog.querySelector<HTMLButtonElement>(id)!.addEventListener('click',async()=>{if(!this.ready){this.status('冒険の保存を読み込み中です。画面の準備が終わってから選んでください。');return;}if(this.read().busy){this.status('操作が終わってから選んでください。');return;}const controls=this.dialog.querySelectorAll<HTMLButtonElement>('button');controls.forEach(b=>b.disabled=true);try{this.fields();await task();}catch{this.status('記録を保存できませんでした。このタブを開いたまま再試行してください。');}finally{controls.forEach(b=>b.disabled=false);}});
   run('#progression-probe-check',async()=>{await this.checkpoint('MANUAL');const last=this.session.records.at(-1);this.status(last?.kind==='CHECKPOINT'&&last.matches===true&&!last.inconsistent&&!last.issue?'画面の進行と端末保存が一致しました。':'保存の一致は確認できませんでした。JSONに結果を残します。');});
   run('#progression-probe-reload',async()=>{await this.checkpoint('BEFORE_RELOAD');this.record('RELOAD_REQUEST');location.reload();});
   run('#progression-probe-export',async()=>{await this.checkpoint('EXPORT');await this.queue;const report={...this.session,exportedAt:stamp(),currentBuild:{commit:__BUILD_COMMIT__,dirty:__BUILD_DIRTY__},journalFailure:this.journalFailure,saveDatabase:PROGRESSION_SAVE_DATABASE,scope:'ACTUAL_GAME_INPUT_AND_SAVE_OBSERVATION',limits:{deviceIdentityIndependentlyAttested:false,physicalTouchLatencyMeasured:false,presentedFrameFpsMeasured:false,cloudSyncMeasured:false,twentyBattlesAutomaticallyCertified:false},environment:{ua:navigator.userAgent,online:navigator.onLine,viewport:this.viewport(),memory:null}};const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='progression-device-report.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);this.status('計測JSONを保存しました。');});
