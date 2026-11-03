@@ -1,0 +1,151 @@
+{
+  "version": "progression-entry-review-1",
+  "scope": "DESKTOP_ACTUAL_CLIENT_PREFLIGHT",
+  "rows": [
+    {
+      "path": "chromium-conflict.json",
+      "sha256": "ec88d6791bb9b5a558ddc9b2ca099fe582b299f30ede9ebe62f435f06e968d5f",
+      "build": {
+        "commit": "79c9883ed222b89288f34e1d5d042283b2029a0c",
+        "dirty": false
+      },
+      "classification": "DESKTOP_PREFLIGHT",
+      "records": 14,
+      "completedActions": 0,
+      "observedSettledSerials": [],
+      "observedCompletedBattles": [],
+      "reloadPersistenceMatched": false,
+      "staleTabConflictObserved": true,
+      "gameplayImportOrResetObserved": false,
+      "physicalDeviceMeasured": false
+    },
+    {
+      "path": "chromium-journey-320.json",
+      "sha256": "69306f803b9d22b8ed0166b4c781b1d7fc6959337b65d8f581972e966e616c64",
+      "build": {
+        "commit": "79c9883ed222b89288f34e1d5d042283b2029a0c",
+        "dirty": false
+      },
+      "classification": "DESKTOP_PREFLIGHT",
+      "records": 63,
+      "completedActions": 11,
+      "observedSettledSerials": [
+        1
+      ],
+      "observedCompletedBattles": [
+        {
+          "serial": 1,
+          "won": true,
+          "enemyId": "ENEMY_F001_0",
+          "rank": "NORMAL"
+        }
+      ],
+      "reloadPersistenceMatched": true,
+      "staleTabConflictObserved": false,
+      "gameplayImportOrResetObserved": false,
+      "physicalDeviceMeasured": false
+    },
+    {
+      "path": "chromium-journey-390.json",
+      "sha256": "bd9a6232f3591804ee4d53908b0b217db1e85eebc25b75ad34a8fffe5aec6301",
+      "build": {
+        "commit": "79c9883ed222b89288f34e1d5d042283b2029a0c",
+        "dirty": false
+      },
+      "classification": "DESKTOP_PREFLIGHT",
+      "records": 59,
+      "completedActions": 10,
+      "observedSettledSerials": [
+        1
+      ],
+      "observedCompletedBattles": [
+        {
+          "serial": 1,
+          "won": true,
+          "enemyId": "ENEMY_F001_1",
+          "rank": "NORMAL"
+        }
+      ],
+      "reloadPersistenceMatched": true,
+      "staleTabConflictObserved": false,
+      "gameplayImportOrResetObserved": false,
+      "physicalDeviceMeasured": false
+    },
+    {
+      "path": "webkit-conflict.json",
+      "sha256": "e03caf7ad5fc8e7b2874ed50a2b3985b7e3635815c99146de0f9d73f1d43932e",
+      "build": {
+        "commit": "79c9883ed222b89288f34e1d5d042283b2029a0c",
+        "dirty": false
+      },
+      "classification": "DESKTOP_PREFLIGHT",
+      "records": 14,
+      "completedActions": 0,
+      "observedSettledSerials": [],
+      "observedCompletedBattles": [],
+      "reloadPersistenceMatched": false,
+      "staleTabConflictObserved": true,
+      "gameplayImportOrResetObserved": false,
+      "physicalDeviceMeasured": false
+    },
+    {
+      "path": "webkit-journey-320.json",
+      "sha256": "5321373ec60da4edefcea964017a6a967481947d76261c3ea437365a583788d9",
+      "build": {
+        "commit": "79c9883ed222b89288f34e1d5d042283b2029a0c",
+        "dirty": false
+      },
+      "classification": "DESKTOP_PREFLIGHT",
+      "records": 94,
+      "completedActions": 19,
+      "observedSettledSerials": [],
+      "observedCompletedBattles": [
+        {
+          "serial": 1,
+          "won": false,
+          "enemyId": "ENEMY_F001_TRAP_MIMIC",
+          "rank": "ELITE"
+        }
+      ],
+      "reloadPersistenceMatched": true,
+      "staleTabConflictObserved": false,
+      "gameplayImportOrResetObserved": false,
+      "physicalDeviceMeasured": false
+    },
+    {
+      "path": "webkit-journey-390.json",
+      "sha256": "42798da06c7f227e9f33a44ca5209cca3b05e42f6b6a0eb442101d0ca86de07e",
+      "build": {
+        "commit": "79c9883ed222b89288f34e1d5d042283b2029a0c",
+        "dirty": false
+      },
+      "classification": "DESKTOP_PREFLIGHT",
+      "records": 55,
+      "completedActions": 9,
+      "observedSettledSerials": [
+        1
+      ],
+      "observedCompletedBattles": [
+        {
+          "serial": 1,
+          "won": true,
+          "enemyId": "ENEMY_F001_0",
+          "rank": "NORMAL"
+        }
+      ],
+      "reloadPersistenceMatched": true,
+      "staleTabConflictObserved": false,
+      "gameplayImportOrResetObserved": false,
+      "physicalDeviceMeasured": false
+    }
+  ],
+  "physicalDeviceMeasured": false,
+  "naturalCampaign20BattlesMeasured": false,
+  "q5Complete": false,
+  "limits": [
+    "These desktop runs use reduced-motion playback and canonical reference runtimes to select available routes, without altering the client save or initial resources.",
+    "Click dispatch and handler/presentation durations are browser observations, not physical touch latency. Callback statistics are not presented-frame FPS.",
+    "Serials are observations within each report, not proof of twenty naturally completed campaign battles.",
+    "Reports contain summarized game state and SHA-256 save comparisons; full save originals and cloud credentials are excluded."
+  ]
+}

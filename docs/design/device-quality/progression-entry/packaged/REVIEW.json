@@ -1,0 +1,84 @@
+{
+  "version": "progression-entry-review-1",
+  "scope": "DESKTOP_ACTUAL_CLIENT_PREFLIGHT",
+  "rows": [
+    {
+      "path": "webkit-conflict.json",
+      "sha256": "09789ffe35e8ad72fe42ec986d799f0dfd9c36a9b9c154fa645d266e3c13af63",
+      "build": {
+        "commit": "4019582c260a3623b8c5130cafcb6b25e5d00321",
+        "dirty": false
+      },
+      "classification": "DESKTOP_PREFLIGHT",
+      "records": 14,
+      "completedActions": 0,
+      "observedSettledSerials": [],
+      "observedCompletedBattles": [],
+      "reloadPersistenceMatched": false,
+      "staleTabConflictObserved": true,
+      "gameplayImportOrResetObserved": false,
+      "physicalDeviceMeasured": false
+    },
+    {
+      "path": "webkit-journey-320.json",
+      "sha256": "409359ce5f5bd2bf8e383f768c4691c885181445cb260e4e60def88b5b6e9e00",
+      "build": {
+        "commit": "4019582c260a3623b8c5130cafcb6b25e5d00321",
+        "dirty": false
+      },
+      "classification": "DESKTOP_PREFLIGHT",
+      "records": 55,
+      "completedActions": 9,
+      "observedSettledSerials": [
+        1
+      ],
+      "observedCompletedBattles": [
+        {
+          "serial": 1,
+          "won": true,
+          "enemyId": "ENEMY_F001_0",
+          "rank": "NORMAL"
+        }
+      ],
+      "reloadPersistenceMatched": true,
+      "staleTabConflictObserved": false,
+      "gameplayImportOrResetObserved": false,
+      "physicalDeviceMeasured": false
+    },
+    {
+      "path": "webkit-journey-390.json",
+      "sha256": "e04a9e63943fc9e72b937e867f943bcd560e8fbf8e8bfa622cf5082e23b2dfdf",
+      "build": {
+        "commit": "4019582c260a3623b8c5130cafcb6b25e5d00321",
+        "dirty": false
+      },
+      "classification": "DESKTOP_PREFLIGHT",
+      "records": 47,
+      "completedActions": 7,
+      "observedSettledSerials": [
+        1
+      ],
+      "observedCompletedBattles": [
+        {
+          "serial": 1,
+          "won": true,
+          "enemyId": "ENEMY_F001_0",
+          "rank": "NORMAL"
+        }
+      ],
+      "reloadPersistenceMatched": true,
+      "staleTabConflictObserved": false,
+      "gameplayImportOrResetObserved": false,
+      "physicalDeviceMeasured": false
+    }
+  ],
+  "physicalDeviceMeasured": false,
+  "naturalCampaign20BattlesMeasured": false,
+  "q5Complete": false,
+  "limits": [
+    "These desktop runs use reduced-motion playback and canonical reference runtimes to select available routes, without altering the client save or initial resources.",
+    "Click dispatch and handler/presentation durations are browser observations, not physical touch latency. Callback statistics are not presented-frame FPS.",
+    "Serials are observations within each report, not proof of twenty naturally completed campaign battles.",
+    "Reports contain summarized game state and SHA-256 save comparisons; full save originals and cloud credentials are excluded."
+  ]
+}
