@@ -36,7 +36,8 @@ export class CardinalSkillDirector {
  private readonly baseline:CardinalPixelStudio;
  private readonly studies:Record<SignatureSkill,CardinalSwordStudy>;
  public constructor(catalog:StudioCatalog,rig:SwordRig){
-  this.baseline=new CardinalPixelStudio(catalog);this.studies={FIRE_SWEEP:new CardinalSwordStudy(catalog,rig,'SWEEP','HORIZONTAL'),THUNDER_THRUST:new CardinalSwordStudy(catalog,rig,'THRUST','POLISHED',true),HEAVY_CLEAVE:new CardinalSwordStudy(catalog,rig,'OVERHEAD','POLISHED')};
+  // All studies use this same validated catalog snapshot and isolated pixel results.
+  this.baseline=new CardinalPixelStudio(catalog);this.studies={FIRE_SWEEP:new CardinalSwordStudy(catalog,rig,'SWEEP','HORIZONTAL',false,undefined,this.baseline),THUNDER_THRUST:new CardinalSwordStudy(catalog,rig,'THRUST','POLISHED',true,undefined,this.baseline),HEAVY_CLEAVE:new CardinalSwordStudy(catalog,rig,'OVERHEAD','POLISHED',false,undefined,this.baseline)};
  }
  public recipe(input:Parameters<CardinalPixelStudio['recipe']>[0],skill:SignatureSkill,tier:1|2|3=2):SignatureRecipe{
   if(!SIGNATURE_SKILLS.includes(skill)||![1,2,3].includes(tier))throw new RangeError('Unsupported signature skill');

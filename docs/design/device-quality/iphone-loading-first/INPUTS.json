@@ -1,0 +1,24 @@
+{
+  "version": "iphone-submitted-inputs-1",
+  "receivedOn": "2026-11-03",
+  "records": [
+    {
+      "file": "raw/wyvern-normal-1.json",
+      "originalAttachment": "1-battle-device-report-26.json",
+      "sha256": "ab15d5c575c02d13d8cc0211799ca538e3f54c01210b1b88ea2c17a35199667f"
+    }
+  ],
+  "sourceCommit": "2aa6c25c82e72bb879c6ba87e1ce4a354c492b17",
+  "expectedSourceCommit": "2aa6c25c82e72bb879c6ba87e1ce4a354c492b17",
+  "requireMatchedBuilds": true,
+  "requireLoadTiming": true,
+  "diagnostic": false,
+  "speed": "NORMAL",
+  "repeat": 1,
+  "reviewVersion": "iphone-loading-first-review-1",
+  "trendVersion": "iphone-loading-first-trend-1",
+  "baselineStudies": [
+    "../iphone-shared-first/raw/wyvern-normal-1.json",
+    "../iphone-shared-20/raw/wyvern-normal-20.json"
+  ]
+}

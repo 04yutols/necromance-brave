@@ -43,3 +43,7 @@ node scripts/review-device-loading.mjs
 [本人限定の更新版ページ](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-2aa6c25c82e7) で、ワイバーン・通常・1回・処理別の記録オフでJSONを1つ保存する。追加20回は不要。新しいJSONには `loading` が自動的に入り、待ち時間のどの区間を優先して直すか判断する材料にする。読み込みを短縮したと主張する変更ではない。
 
 修正版の描画ロジックは `f2b8f8c` と同じ。3速度各20回の確認はその履歴として保持する。実進行・保存・タッチ・長時間・復帰・熱・メモリーを含むQ5は継続中。
+
+## 実機の内訳を受領
+
+[実機26](../iphone-loading-first/README.md) で合計5,689ms・文書load観測まで1,374ms・load後の準備4,315msを取得した。素材2件は各7ms。これを受け [素材検証の重複削減](../preparation-cost/README.md) へ進む。この資料の計測追加版そのものは短縮を目的とする変更ではなく、配信記録の実機未測定フラグは配信時点の履歴として保持する。
