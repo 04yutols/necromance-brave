@@ -33,3 +33,7 @@ node scripts/review-versioned-loading.mjs
 ## 次の実機確認
 
 [修正した本人限定の版付き入口](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-b03a0b501518) で「執行者・通常・1回・処理別記録オフ」のJSONを1つ取得し、文書loadまで・load後の準備・合計、P95・最大間隔・50ms超と完了を確認する。追加20回や診断は今回は求めない。Q5全体は継続中。
+
+## 再提出29の版の確認
+
+[29](../iphone-versioned-old-entry/README.md) は正常終了したが、URL・親子・記録内の期待する版は旧 `d64b348dec26` だった。依頼した `b03a0b501518` の測定ではなく、修正後の実機値として採用しない。配信記録と今回の未測定フラグは維持する。新しいSafariタブで上記リンクを開き、アドレス末尾 `iphone-b03a0b501518` と画面のビルドを確認して同じ条件で1回だけ測る。今回再配信はしない。
