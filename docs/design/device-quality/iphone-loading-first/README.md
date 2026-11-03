@@ -10,7 +10,7 @@
 
 親366×693・子390×693・DPR 3、試行前後で子の寸法は安定。通常22と同じ寸法で、通常23の子390×645とは異なる。入力はiPhone13pro・OS 27.0.1・Safari・Wi-Fi。UAのOS 18_7・Version/27.0.1も保持し、実際のOSは独立認証しない。メモリーnull・電源と熱は未取得。
 
-ローカルで同じ素材準備を追ったところ、`CardinalSkillDirector` が同一カタログの検証・複製・ハッシュ計算を含む `CardinalPixelStudio` を4回生成していた。[素材準備の重複削減](../preparation-cost/README.md) で自身の検証済みインスタンスを3つの剣技へ共有する。既存のレシピ・画像・検証・呼び出し元の隔離を確認してから実機へ反映する。別の診断や追加20回は求めず、修正版の通常1回で読み込みと描画を再確認する。
+ローカルで同じ素材準備を追ったところ、`CardinalSkillDirector` が同一カタログの検証・複製・ハッシュ計算を含む `CardinalPixelStudio` を4回生成していた。[素材準備の重複削減](../preparation-cost/README.md) で自身の検証済みインスタンスを3つの剣技へ共有する。既存のレシピ・画像・検証・呼び出し元の隔離を確認し、`d64b348dec26` を本人限定へ配信した。別の診断や追加20回は求めず、修正版の通常1回で読み込みと描画を再確認する。
 
 ```sh
 node scripts/review-iphone-quality.mjs docs/design/device-quality/iphone-loading-first

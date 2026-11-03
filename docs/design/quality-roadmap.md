@@ -319,7 +319,7 @@ ChromeとデスクトップWebKitの新規各1件で、演出中の非表示を�
 
 読み込み5,689msは文書load観測まで1,374ms・その後の素材準備4,315ms。対象素材2件は各7ms、転送量0はブラウザーの報告として保持し、キャッシュ命中や純粋なCPU区間とは断定しない。ローカルで同じ素材のスタジオ検証器が技演出器内に4つあると分かり、[検証済みの1つを3つの剣技へ共有](device-quality/preparation-cost/README.md) した。検証の後回しや計測窓の前への移動は行わない。
 
-次は本人限定の修正版でワイバーン・通常1回・診断オフのJSONを取得し、読み込み内訳と長い間隔・結果・終了処理を確認する。追加20回や別の診断は求めない。Q5は継続中。
+修正版 `d64b348dec26` を [本人限定の入口](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-d64b348dec26) へ配信した。エンジン20件・Chrome36件・デスクトップWebKit26件・配信用WebKit4件が成功し、63レシピ・756フレーム・既存684フレーム・実画面30場面と3速度の戦闘記録が一致した。配信済み資産でも完了・版一致・読み込み内訳を確認した。次はこの入口でワイバーン・通常1回・診断オフのJSONを取得し、読み込み内訳と長い間隔・結果・終了処理を確認する。追加20回や別の診断は求めない。Q5は継続中。
 
 ## 作業を継続するときの手順
 
@@ -361,5 +361,6 @@ ChromeとデスクトップWebKitの新規各1件で、演出中の非表示を�
 | 実機の処理別診断を基に、反応の検証・姿勢計算から未使用画像の生成を削減 | `9d74f47` | [Q5 反応描画の軽量化](device-quality/reaction-cost/README.md) |
 | 実機通常20回を監査し、味方描画の未使用合成と命中参照の全画像生成を削減 | `6f55eef` | [Q5 通常20回](device-quality/iphone-normal-20/README.md)、[味方描画の軽量化と配信](device-quality/actor-cost/README.md) |
 | 初回通常演出の実機診断を基に、人物描画と演出で同じ計算器を共有して重複生成を削減 | `f2b8f8c` | [Q5 実機診断21](device-quality/iphone-effect-profile/README.md)、[計算器共有と本人限定配信](device-quality/effect-study-cost/README.md) |
+| 実機26のload後の準備待ちを調べ、技演出器内の検証済み素材スタジオを共有 | `d64b348` | [Q5 読み込み26](device-quality/iphone-loading-first/README.md)、[素材検証の重複削減と配信](device-quality/preparation-cost/README.md) |
 
 背景工程は、エンジン4件・UI7件の関連テスト、3属性×3背景の9通りの実戦照合を確認済み。続くQ1はエンジン3件・UI9件が成功し、最終ビルドで光の画素比較と味方の実スキルも再確認した。各工程でビルドとマスタ整合を確認。今後も検証結果は各工程の資料へ追記する。
