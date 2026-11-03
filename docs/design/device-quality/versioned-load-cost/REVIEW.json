@@ -1,0 +1,34 @@
+{
+  "version": "versioned-loading-review-1",
+  "scope": "LOCAL_PREFLIGHT",
+  "before": {
+    "parent": "NETWORK_WAIT",
+    "child": "NETWORK_WAIT"
+  },
+  "after": [
+    {
+      "browser": "chromium",
+      "parent": "COMPLETE",
+      "child": "COMPLETE",
+      "genericEntryFresh": true,
+      "cacheMissFetched": true,
+      "sameStudyAsPhysical28": true
+    },
+    {
+      "browser": "webkit",
+      "parent": "COMPLETE",
+      "child": "COMPLETE",
+      "genericEntryFresh": true,
+      "cacheMissFetched": true,
+      "sameStudyAsPhysical28": true
+    }
+  ],
+  "unchangedSharedAssets": 4,
+  "physicalAfterFix": false,
+  "q5Complete": false,
+  "limits": [
+    "Local HTTP responses were deliberately held; successful desktop replay does not measure physical iPhone latency.",
+    "Only prepared, exact versioned documents bypass the network wait. First loads and material preparation remain separate.",
+    "The physical 51ms callback gap remains a separate unresolved observation."
+  ]
+}
