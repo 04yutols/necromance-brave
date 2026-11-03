@@ -1,0 +1,376 @@
+{
+  "version": "shared-fast-20-trend-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "trialCount": 20,
+  "completed": 20,
+  "targetMet": 20,
+  "p95RangeMs": [
+    20,
+    29
+  ],
+  "pooled": {
+    "count": 1861,
+    "meanMs": 17.314347125201504,
+    "p95Ms": 23,
+    "maxMs": 38,
+    "over50": 0
+  },
+  "blocks": [
+    {
+      "trials": [
+        1,
+        5
+      ],
+      "p95PerTrial": [
+        28,
+        26,
+        25,
+        25,
+        21
+      ],
+      "pooled": {
+        "count": 460,
+        "meanMs": 17.504347826086956,
+        "p95Ms": 25,
+        "maxMs": 37,
+        "over50": 0
+      },
+      "meanRequestToFirstSampleMs": 117.6
+    },
+    {
+      "trials": [
+        6,
+        10
+      ],
+      "p95PerTrial": [
+        20,
+        24,
+        21,
+        23,
+        20
+      ],
+      "pooled": {
+        "count": 467,
+        "meanMs": 17.224839400428266,
+        "p95Ms": 21,
+        "maxMs": 38,
+        "over50": 0
+      },
+      "meanRequestToFirstSampleMs": 97.4
+    },
+    {
+      "trials": [
+        11,
+        15
+      ],
+      "p95PerTrial": [
+        21,
+        23,
+        22,
+        23,
+        29
+      ],
+      "pooled": {
+        "count": 465,
+        "meanMs": 17.29247311827957,
+        "p95Ms": 23,
+        "maxMs": 34,
+        "over50": 0
+      },
+      "meanRequestToFirstSampleMs": 95
+    },
+    {
+      "trials": [
+        16,
+        20
+      ],
+      "p95PerTrial": [
+        24,
+        22,
+        21,
+        20,
+        22
+      ],
+      "pooled": {
+        "count": 469,
+        "meanMs": 17.238805970149254,
+        "p95Ms": 22,
+        "maxMs": 31,
+        "over50": 0
+      },
+      "meanRequestToFirstSampleMs": 92.4
+    }
+  ],
+  "over50Samples": [],
+  "dpsStarts": [
+    {
+      "trialIndex": 1,
+      "samples": [
+        {
+          "at": 542,
+          "interval": 37,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 2,
+      "samples": [
+        {
+          "at": 415,
+          "interval": 28,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 3,
+      "samples": [
+        {
+          "at": 423,
+          "interval": 28,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 4,
+      "samples": [
+        {
+          "at": 423,
+          "interval": 29,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 5,
+      "samples": [
+        {
+          "at": 418,
+          "interval": 29,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 6,
+      "samples": [
+        {
+          "at": 419,
+          "interval": 28,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 7,
+      "samples": [
+        {
+          "at": 414,
+          "interval": 28,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 8,
+      "samples": [
+        {
+          "at": 421,
+          "interval": 29,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 9,
+      "samples": [
+        {
+          "at": 417,
+          "interval": 34,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 10,
+      "samples": [
+        {
+          "at": 423,
+          "interval": 38,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 11,
+      "samples": [
+        {
+          "at": 415,
+          "interval": 28,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 12,
+      "samples": [
+        {
+          "at": 414,
+          "interval": 34,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 13,
+      "samples": [
+        {
+          "at": 421,
+          "interval": 33,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 14,
+      "samples": [
+        {
+          "at": 416,
+          "interval": 28,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 15,
+      "samples": [
+        {
+          "at": 421,
+          "interval": 28,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 16,
+      "samples": [
+        {
+          "at": 421,
+          "interval": 29,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 17,
+      "samples": [
+        {
+          "at": 409,
+          "interval": 28,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 18,
+      "samples": [
+        {
+          "at": 416,
+          "interval": 29,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 19,
+      "samples": [
+        {
+          "at": 416,
+          "interval": 29,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 20,
+      "samples": [
+        {
+          "at": 431,
+          "interval": 28,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    }
+  ],
+  "observedViewport": {
+    "width": 390,
+    "height": 645,
+    "dpr": 3,
+    "visualWidth": 390,
+    "visualHeight": 645
+  },
+  "allTrialViewportsStable": true,
+  "q5Complete": false
+}
