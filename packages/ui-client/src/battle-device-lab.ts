@@ -3,6 +3,7 @@ import {BATTLE_DEVICE_REPORT_VERSION,summarizeFrames,type FrameSample,type Probe
 import type {BattleRenderReport} from './renderer/BattleRenderProfile.js';
 import type {BattleStudyRecord} from './renderer/BattleStudyProbe.js';
 import {isBattleStudyLocation} from './renderer/BattleStudyNavigation.js';
+import {emptyLoadTiming,readLoadPerformance,type BattleLoadTiming} from './renderer/BattleLoadTiming.js';
 declare const __BUILD_COMMIT__:string;
 declare const __BUILD_DIRTY__:boolean;
 
@@ -14,7 +15,7 @@ const studyPath=declaredStudy==='/battle-flow-lab'||/^\/battle-flow-[0-9a-f]{12}
 const expectedCommit=document.documentElement.dataset.measurementCommit??__BUILD_COMMIT__;
 type RunStatus='RUNNING'|'COMPLETE'|'INTERRUPTED'|'FAILED';
 interface Trial {samplerMs:number;renderProfile:BattleRenderReport|null;index:number;status:RunStatus;reason?:string;requestToFirstSampleMs:number|null;elapsedMs:number;samples:FrameSample[];metrics:ReturnType<typeof summarizeFrames>;truncated:boolean;outcomeMatches:boolean|null;cleanup:boolean|null;heapBytes:number|null;viewportStart:ReturnType<typeof viewport>;viewportEnd:ReturnType<typeof viewport>|null}
-interface Report {sceneCode?:{commit:string;dirty:boolean};expectedCommit:string;version:typeof BATTLE_DEVICE_REPORT_VERSION;scope:'ISOLATED_BATTLE_REPLAY';status:RunStatus;reason?:string;startedAt:string;code:{commit:string;dirty:boolean};device:{kind:string;model:string;os:string;browser:string;conditions:string;userAgent:string;online:boolean;secureContext:boolean;url:string;viewport:ReturnType<typeof viewport>;reducedMotion:boolean};config:{enemy:string;speed:ProbeSpeed;repeat:number;profile:boolean;seed:76544;floor:1};loadToReadyMs:number|null;study?:BattleStudyRecord;trials:Trial[]}
+interface Report {sceneCode?:{commit:string;dirty:boolean};expectedCommit:string;version:typeof BATTLE_DEVICE_REPORT_VERSION;scope:'ISOLATED_BATTLE_REPLAY';status:RunStatus;reason?:string;startedAt:string;code:{commit:string;dirty:boolean};device:{kind:string;model:string;os:string;browser:string;conditions:string;userAgent:string;online:boolean;secureContext:boolean;url:string;viewport:ReturnType<typeof viewport>;reducedMotion:boolean};config:{enemy:string;speed:ProbeSpeed;repeat:number;profile:boolean;seed:76544;floor:1};loadToReadyMs:number|null;loading?:BattleLoadTiming;study?:BattleStudyRecord;trials:Trial[]}
 let report:Report|undefined,controller:AbortController|undefined;
 const text=(id:string,value:string)=>{$(id).textContent=value;if(id==='status')$('replay-progress').textContent=value;};
 const value=(id:string)=>($<HTMLInputElement|HTMLSelectElement>(id)).value.trim();
@@ -64,8 +65,10 @@ async function run(){
  if(kind!=='DESKTOP_PREFLIGHT'&&['model','os','browser'].some(id=>!value(id))){text('status','実機では、機種名・OSの版・ブラウザーの版を入力してください。');return;}
  controller=new AbortController();const signal=controller.signal;
  report={expectedCommit,version:BATTLE_DEVICE_REPORT_VERSION,scope:'ISOLATED_BATTLE_REPLAY',status:'RUNNING',startedAt:new Date().toISOString(),code:{commit:__BUILD_COMMIT__,dirty:__BUILD_DIRTY__},device:{kind,model:value('model'),os:value('os'),browser:value('browser'),conditions:value('conditions'),userAgent:navigator.userAgent,online:navigator.onLine,secureContext:isSecureContext,url:location.href,viewport:viewport(window),reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches},config:{enemy:value('enemy'),speed:value('speed') as ProbeSpeed,repeat,profile:$<HTMLInputElement>('profile').checked,seed:76544,floor:1},loadToReadyMs:null,trials:[]};
+ report.loading=emptyLoadTiming();
  form.querySelectorAll<HTMLInputElement|HTMLSelectElement|HTMLButtonElement>('input,select,button').forEach(el=>el.disabled=true);$('replay').hidden=false;document.body.dataset.running='true';text('status','戦闘記録を読み込んでいます。');
- try{if(expectedCommit!==__BUILD_COMMIT__)throw new Error('BUILD_VERSION_MISMATCH');const load=performance.now();await waitForFrame(`${studyPath}?probe=1&profile=${report.config.profile?'1':'0'}&enemy=${encodeURIComponent(report.config.enemy)}`,signal);check(signal);await waitForReady(signal);check(signal);report.loadToReadyMs=performance.now()-load;
+ try{if(expectedCommit!==__BUILD_COMMIT__)throw new Error('BUILD_VERSION_MISMATCH');const load=performance.now();await waitForFrame(`${studyPath}?probe=1&profile=${report.config.profile?'1':'0'}&enemy=${encodeURIComponent(report.config.enemy)}`,signal);const loaded=performance.now();report.loading.frameNavigationMs=loaded-load;check(signal);await waitForReady(signal);check(signal);const ready=performance.now();report.loadToReadyMs=ready-load;report.loading.postLoadReadyMs=ready-loaded;
+  const collectionStart=performance.now();let timing:Performance|undefined;try{timing=frame.contentWindow?.performance;}catch{}Object.assign(report.loading,readLoadPerformance(timing,location.origin));report.loading.collectionMs=performance.now()-collectionStart;
   if(!frame.contentWindow?.necromanceBattleStudy)throw new Error('STUDY_BRIDGE_UNAVAILABLE');
   report.sceneCode=frame.contentWindow.necromanceBattleStudy.build?.();
   if(!report.sceneCode||report.sceneCode.commit!==__BUILD_COMMIT__||report.sceneCode.dirty!==__BUILD_DIRTY__)throw new Error('BUILD_VERSION_MISMATCH');

@@ -1,0 +1,238 @@
+{
+  "expectedCommit": "ecb31cc5770c4ec5de27131bc51e0324bae6bf0e",
+  "version": "battle-device-report-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "status": "INTERRUPTED",
+  "startedAt": "2026-11-03T05:23:15.933Z",
+  "code": {
+    "commit": "ecb31cc5770c4ec5de27131bc51e0324bae6bf0e",
+    "dirty": true
+  },
+  "device": {
+    "kind": "DESKTOP_PREFLIGHT",
+    "model": "",
+    "os": "",
+    "browser": "",
+    "conditions": "",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "online": true,
+    "secureContext": true,
+    "url": "http://127.0.0.1:4173/battle-device-lab.html",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "visualWidth": 390,
+      "visualHeight": 844
+    },
+    "reducedMotion": false
+  },
+  "config": {
+    "enemy": "SKEL_WRAITH",
+    "speed": "NORMAL",
+    "repeat": 20,
+    "profile": false,
+    "seed": 76544,
+    "floor": 1
+  },
+  "loadToReadyMs": 7034.600000143051,
+  "trials": [
+    {
+      "samplerMs": 0.19999980926513672,
+      "renderProfile": null,
+      "index": 1,
+      "status": "INTERRUPTED",
+      "requestToFirstSampleMs": 242.79999995231628,
+      "elapsedMs": 307.69999980926514,
+      "samples": [
+        {
+          "at": 266.09999990463257,
+          "interval": 23.299999952316284,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 16
+        },
+        {
+          "at": 278.19999980926514,
+          "interval": 12.099999904632568,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 49
+        },
+        {
+          "at": 295.09999990463257,
+          "interval": 16.90000009536743,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 66
+        }
+      ],
+      "metrics": {
+        "count": 3,
+        "meanMs": 17.433333317438763,
+        "p50Ms": 16.90000009536743,
+        "p95Ms": 23.299999952316284,
+        "maxMs": 23.299999952316284,
+        "over50": 0
+      },
+      "truncated": false,
+      "outcomeMatches": null,
+      "cleanup": null,
+      "heapBytes": 285010006,
+      "viewportStart": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "reason": "HIDDEN"
+    }
+  ],
+  "loading": {
+    "version": "battle-load-timing-1",
+    "frameNavigationMs": 166.70000004768372,
+    "postLoadReadyMs": 6867.900000095367,
+    "collectionMs": 0.20000004768371582,
+    "navigation": {
+      "path": "/battle-flow-lab.html",
+      "startTime": 0,
+      "duration": 166.09999990463257,
+      "workerStart": 0,
+      "fetchStart": 0.5999999046325684,
+      "requestStart": 1.0999999046325684,
+      "responseStart": 2.200000047683716,
+      "responseEnd": 2.5,
+      "domInteractive": 51.59999990463257,
+      "domContentLoadedEventEnd": 165.39999985694885,
+      "loadEventEnd": 166.09999990463257
+    },
+    "resources": [
+      {
+        "path": "/assets/battleFlowLab-CdwiBmvr.js",
+        "initiatorType": "script",
+        "startTime": 5.099999904632568,
+        "duration": 2.700000047683716,
+        "workerStart": 0,
+        "responseStart": 7.200000047683716,
+        "responseEnd": 7.799999952316284,
+        "transferSize": 4137,
+        "encodedBodySize": 3837,
+        "decodedBodySize": 8738
+      },
+      {
+        "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+        "initiatorType": "other",
+        "startTime": 5.200000047683716,
+        "duration": 1,
+        "workerStart": 0,
+        "responseStart": 6.200000047683716,
+        "responseEnd": 6.200000047683716,
+        "transferSize": 300,
+        "encodedBodySize": 0,
+        "decodedBodySize": 0
+      },
+      {
+        "path": "/assets/BattleStage-m89UjZWS.js",
+        "initiatorType": "other",
+        "startTime": 5.200000047683716,
+        "duration": 5.099999904632568,
+        "workerStart": 0,
+        "responseStart": 9.5,
+        "responseEnd": 10.299999952316284,
+        "transferSize": 6125,
+        "encodedBodySize": 5825,
+        "decodedBodySize": 14002
+      },
+      {
+        "path": "/assets/battle-BFwEFx2k.js",
+        "initiatorType": "other",
+        "startTime": 5.200000047683716,
+        "duration": 13.799999952316284,
+        "workerStart": 0,
+        "responseStart": 8.599999904632568,
+        "responseEnd": 19,
+        "transferSize": 114023,
+        "encodedBodySize": 113723,
+        "decodedBodySize": 376417
+      },
+      {
+        "path": "/assets/dist-3kc8EyVP.js",
+        "initiatorType": "other",
+        "startTime": 5.200000047683716,
+        "duration": 16.899999856948853,
+        "workerStart": 0,
+        "responseStart": 7.799999952316284,
+        "responseEnd": 22.09999990463257,
+        "transferSize": 159619,
+        "encodedBodySize": 159319,
+        "decodedBodySize": 533802
+      },
+      {
+        "path": "/assets/battleFlowLab--35yeapV.css",
+        "initiatorType": "link",
+        "startTime": 5.299999952316284,
+        "duration": 3.799999952316284,
+        "workerStart": 0,
+        "responseStart": 8.799999952316284,
+        "responseEnd": 9.099999904632568,
+        "transferSize": 1428,
+        "encodedBodySize": 1128,
+        "decodedBodySize": 3631
+      },
+      {
+        "path": "/assets/battle-CYfhl_zL.css",
+        "initiatorType": "link",
+        "startTime": 5.299999952316284,
+        "duration": 4.099999904632568,
+        "workerStart": 0,
+        "responseStart": 8.899999856948853,
+        "responseEnd": 9.399999856948853,
+        "transferSize": 13432,
+        "encodedBodySize": 13132,
+        "decodedBodySize": 64691
+      },
+      {
+        "path": "/pixel-studio/sword/polish-rig.json",
+        "initiatorType": "fetch",
+        "startTime": 165.29999995231628,
+        "duration": 3.9000000953674316,
+        "workerStart": 0,
+        "responseStart": 168.89999985694885,
+        "responseEnd": 169.20000004768372,
+        "transferSize": 10505,
+        "encodedBodySize": 10205,
+        "decodedBodySize": 47476
+      },
+      {
+        "path": "/pixel-studio/catalog.json",
+        "initiatorType": "fetch",
+        "startTime": 165.29999995231628,
+        "duration": 42.799999952316284,
+        "workerStart": 0,
+        "responseStart": 169.89999985694885,
+        "responseEnd": 208.09999990463257,
+        "transferSize": 327202,
+        "encodedBodySize": 326902,
+        "decodedBodySize": 1418037
+      }
+    ],
+    "resourceCount": 9,
+    "resourcesTruncated": false
+  },
+  "sceneCode": {
+    "commit": "ecb31cc5770c4ec5de27131bc51e0324bae6bf0e",
+    "dirty": true
+  },
+  "reason": "HIDDEN"
+}

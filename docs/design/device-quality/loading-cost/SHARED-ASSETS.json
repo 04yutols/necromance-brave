@@ -1,0 +1,27 @@
+{
+  "version": "loading-shared-assets-1",
+  "baselineImplementationCommit": "f2b8f8c0f507063b07cf886b769881bb150e187c",
+  "assets": [
+    {
+      "file": "battle-CYfhl_zL.css",
+      "sha256": "479bdb82202d16334c690a7dc3c4da62162c465bc499bcfa16228bff1607e67b",
+      "unchanged": true
+    },
+    {
+      "file": "battle-BFwEFx2k.js",
+      "sha256": "f8ef6ff6f90e94c97dfd7b9ea4dc9a2ed05c9736d96f3831f433c87d469d23d9",
+      "unchanged": true
+    },
+    {
+      "file": "BattleStage-m89UjZWS.js",
+      "sha256": "2add88917dea9c9ff146c3ccd4e75738259c67d6750532c3d942e6863e69e563",
+      "unchanged": true
+    },
+    {
+      "file": "dist-3kc8EyVP.js",
+      "sha256": "b53841aba8fe7a22189c04e855174023309ae7904f772e948c568a944d653563",
+      "unchanged": true
+    }
+  ],
+  "scope": "Shared battle/engine code and battle CSS; measurement entry metadata is intentionally different."
+}

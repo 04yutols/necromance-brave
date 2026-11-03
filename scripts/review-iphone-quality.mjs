@@ -1,6 +1,7 @@
 import {readFile, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
+import {assertLoadTiming} from './lib/review-load-timing.mjs';
 
 // Audit submitted records without changing the original measurement files.
 const root = new URL(process.argv[2] ? `../${process.argv[2].replace(/\/$/, '')}/` : '../docs/design/device-quality/iphone-first/', import.meta.url);
@@ -23,6 +24,7 @@ for (const input of manifest.records) {
   assert.equal(data.scope, 'ISOLATED_BATTLE_REPLAY');
   assert.equal(data.device.kind, 'IPHONE_SAFARI');
   assert.equal(data.status, 'COMPLETE');
+  if (manifest.requireLoadTiming) assertLoadTiming(data);
   assert.equal(data.code.commit, manifest.sourceCommit);
   assert.equal(data.code.dirty, false);
   if (data.sceneCode) assert.deepEqual(data.sceneCode, data.code);
@@ -124,6 +126,7 @@ for (const input of manifest.records) {
       reportedOutcomeMatches: trial.outcomeMatches, reportedCleanup: trial.cleanup,
       snapshotHpSpMatches: true, heapBytes: trial.heapBytes, samplerMs: trial.samplerMs ?? null,
       viewportStart: trial.viewportStart, viewportEnd: trial.viewportEnd, phases: phaseRows, actions, renderProfile, baselineStudies});
+    if (manifest.requireLoadTiming) rows.at(-1).loading = data.loading;
   }
 }
 rows.sort((a, b) => a.startedAt.localeCompare(b.startedAt) || a.trialIndex - b.trialIndex);
