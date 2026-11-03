@@ -30,3 +30,10 @@ test('read-only measurement checkpoint preserves stale-tab conflict protection',
 test('ordinary entry has no measurement controls or session',async({page})=>{
  test.skip(!!process.env.PROGRESSION_BASE_URL,'The package preserves the isolated replay root; ordinary game remains outside it.');await page.goto('/');await done(page);await expect(page.locator('#progression-measurement')).toHaveCount(0);expect(await page.evaluate(()=>sessionStorage.getItem('necromance-progression-device-session-v1'))).toBeNull();expect(await readSave(page,dbName)).toBeUndefined();
 });
+test('measurement export waits for the save bootstrap to finish',async({page})=>{
+ let release:()=>void=()=>{};const gate=new Promise<void>(resolve=>release=resolve);let downloads=0;page.on('download',()=>downloads++);
+ await page.route('**/floors/floor_001_manifest.json',async route=>{await gate;await route.continue();});
+ try{await page.goto(entry,{waitUntil:'domcontentloaded'});await expect(page.locator('#progression-measurement')).toBeDisabled();await page.locator('#progression-probe-export').click();await expect(page.locator('#progression-probe-status')).toContainText('読み込み中');expect(downloads).toBe(0);}
+ finally{release();}
+ await done(page);await expect(page.locator('#progression-measurement')).toBeEnabled();expect(downloads).toBe(0);
+});
