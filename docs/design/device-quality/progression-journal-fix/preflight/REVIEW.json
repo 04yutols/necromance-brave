@@ -1,0 +1,145 @@
+{
+  "version": "progression-journal-review-1",
+  "scope": "DESKTOP_JOURNAL_AND_GAME_SAVE_PREFLIGHT",
+  "rows": [
+    {
+      "path": "chromium-conflict.json",
+      "sha256": "f3c8eaa6c4d5d646f52cb3979e5ee81879438830e15f91161cc4032a266d7114",
+      "build": {
+        "commit": "f0b5df0b2cd346796c9e5dd72865f5441bed0081",
+        "dirty": false
+      },
+      "records": 14,
+      "scope": "STALE_TAB_CONFLICT",
+      "passed": true
+    },
+    {
+      "path": "chromium-journey-320.json",
+      "sha256": "8d49ea4850bbce579cb613b73b2699f7d6ae37e12c3c2be0035fa0bb21ce82df",
+      "build": {
+        "commit": "f0b5df0b2cd346796c9e5dd72865f5441bed0081",
+        "dirty": false
+      },
+      "records": 45,
+      "scope": "REGISTRATION_BATTLE_RETURN_RELOAD",
+      "passed": true
+    },
+    {
+      "path": "chromium-journey-390.json",
+      "sha256": "7f521492815466efe18779da5a74a2972d9dd83bf9ba9741f493a671f129c55b",
+      "build": {
+        "commit": "f0b5df0b2cd346796c9e5dd72865f5441bed0081",
+        "dirty": false
+      },
+      "records": 45,
+      "scope": "REGISTRATION_BATTLE_RETURN_RELOAD",
+      "passed": true
+    },
+    {
+      "path": "webkit-conflict.json",
+      "sha256": "7479597cba416f26b4ace69e9877058e96cb3bac49f8de9d20e62532d216339c",
+      "build": {
+        "commit": "f0b5df0b2cd346796c9e5dd72865f5441bed0081",
+        "dirty": false
+      },
+      "records": 14,
+      "scope": "STALE_TAB_CONFLICT",
+      "passed": true
+    },
+    {
+      "path": "webkit-journey-320.json",
+      "sha256": "39bd7ffc8a3df006ab1f1fd0bb39b5841dd92ede718c93c5e5f033a0de8c8e2e",
+      "build": {
+        "commit": "f0b5df0b2cd346796c9e5dd72865f5441bed0081",
+        "dirty": false
+      },
+      "records": 64,
+      "scope": "REGISTRATION_BATTLE_RETURN_RELOAD",
+      "passed": true
+    },
+    {
+      "path": "webkit-journey-390.json",
+      "sha256": "e3c65fd83645de456feeae2f871f4d0968935ed3a2eadfb16faa3bba6ed5c984",
+      "build": {
+        "commit": "f0b5df0b2cd346796c9e5dd72865f5441bed0081",
+        "dirty": false
+      },
+      "records": 45,
+      "scope": "REGISTRATION_BATTLE_RETURN_RELOAD",
+      "passed": true
+    }
+  ],
+  "storage": [
+    {
+      "browser": "chromium",
+      "capacity": {
+        "version": "progression-device-report-2",
+        "records": 1816,
+        "sentinelRecords": 1800,
+        "dropped": 0,
+        "pending": 0,
+        "journalFailure": null,
+        "sessionWrites": [
+          {
+            "key": "necromance-progression-device-session-v2",
+            "length": 246
+          },
+          {
+            "key": "necromance-progression-device-session-v2",
+            "length": 246
+          },
+          {
+            "key": "necromance-progression-device-session-v2",
+            "length": 246
+          }
+        ],
+        "gameSaveRemainsEmpty": true
+      },
+      "migration": {
+        "version": "progression-device-report-2",
+        "legacyRecords": 1200,
+        "legacyDrops": 115,
+        "legacyLogPreserved": true,
+        "gameSavePreserved": true,
+        "journalFailure": null
+      }
+    },
+    {
+      "browser": "webkit",
+      "capacity": {
+        "version": "progression-device-report-2",
+        "records": 1816,
+        "sentinelRecords": 1800,
+        "dropped": 0,
+        "pending": 0,
+        "journalFailure": null,
+        "sessionWrites": [
+          {
+            "key": "necromance-progression-device-session-v2",
+            "length": 246
+          },
+          {
+            "key": "necromance-progression-device-session-v2",
+            "length": 246
+          },
+          {
+            "key": "necromance-progression-device-session-v2",
+            "length": 246
+          }
+        ],
+        "gameSaveRemainsEmpty": true
+      },
+      "migration": {
+        "version": "progression-device-report-2",
+        "legacyRecords": 1200,
+        "legacyDrops": 115,
+        "legacyLogPreserved": true,
+        "gameSavePreserved": true,
+        "journalFailure": null
+      }
+    }
+  ],
+  "physicalPerformanceImprovementVerified": false,
+  "lostLegacyRecordsRecovered": false,
+  "q5Complete": false
+}

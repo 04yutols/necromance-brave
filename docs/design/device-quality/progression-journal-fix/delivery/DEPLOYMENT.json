@@ -1,0 +1,41 @@
+{
+  "version": "progression-journal-deployment-1",
+  "projectId": "appgprj_6ae8216f282081919fc601bbc1d17855",
+  "siteVersionNumber": 12,
+  "implementationCommit": "f0b5df0b2cd346796c9e5dd72865f5441bed0081",
+  "sourceCommit": "f4cd925f605c70e6ed6d5c6366079515fb7faa40",
+  "archive": "/Users/yuto/workspace/necromance-brave/.local/iphone-safari-probe-journal-20261104.tar.gz",
+  "deployment": {
+    "id": "appgdep_6aea864976c88191bb5e8c29ed53a334",
+    "project_id": "appgprj_6ae8216f282081919fc601bbc1d17855",
+    "title": "ネクロマンスブレイブ / iPhone計測",
+    "version_id": "appgprj_6ae8216f282081919fc601bbc1d17855~appgver_fff546610ebc819191c3e8bb8ae53194",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "site---6ae8216f282081919fc601bbc1d17855",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-11-04T01:11:52.157530+00:00"
+  },
+  "entryUrl": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/progression-f0b5df0b2cd3",
+  "audience": {
+    "mode": "custom",
+    "ownerUsers": 1,
+    "totalUsers": 1,
+    "groups": 0,
+    "externalVisitors": 0
+  },
+  "verification": {
+    "sourceBrowserCases": 16,
+    "packagedJournalCases": 7,
+    "legacyDeliveryCases": 4,
+    "physicalDeviceAfterPublish": false,
+    "physicalPerformanceImprovementVerified": false,
+    "retainedLegacyRecordsRecovered": false,
+    "q5Complete": false
+  },
+  "archiveSha256": "dc1f849a00f79bf8ba607bae899a5251524c79e09a9232769d2bdcdf8e580741"
+}

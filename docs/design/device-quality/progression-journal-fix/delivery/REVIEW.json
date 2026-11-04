@@ -1,0 +1,20 @@
+{
+  "version": "progression-journal-delivery-review-1",
+  "siteVersionNumber": 12,
+  "implementationCommit": "f0b5df0b2cd346796c9e5dd72865f5441bed0081",
+  "sourceCommit": "f4cd925f605c70e6ed6d5c6366079515fb7faa40",
+  "entryUrl": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/progression-f0b5df0b2cd3",
+  "ownerOnly": true,
+  "retainedFilesVerified": 34,
+  "addedFilesVerified": 21,
+  "archiveHashVerified": true,
+  "workerHashVerified": true,
+  "gameplaySourceAndSaveNamespacePreserved": true,
+  "sourceBrowserCases": 16,
+  "packagedCases": 7,
+  "legacyDeliveryCases": 4,
+  "capacityRecordsPerCheck": 1800,
+  "physicalPerformanceImprovementVerified": false,
+  "lostLegacyRecordsRecovered": false,
+  "q5Complete": false
+}
