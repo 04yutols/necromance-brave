@@ -1,0 +1,43 @@
+{
+  "version": "command-preparation-delivery-review-1",
+  "siteVersionNumber": 13,
+  "implementationCommit": "ab517a7cfbd9c404e768f0abaa19337a6f24bdd9",
+  "sourceCommit": "1d56db42070347c2b9e021dd097c6d33cbeeee97",
+  "entryUrl": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/progression-ab517a7cfbd9",
+  "ownerOnly": true,
+  "retainedFilesVerified": 36,
+  "addedFilesVerified": 21,
+  "archiveHashVerified": true,
+  "workerHashVerified": true,
+  "gameSaveNamespacePreserved": true,
+  "v2Upgrade": {
+    "version": "v2-build-upgrade-check-1",
+    "scope": "LOCAL_PACKAGED_PREFLIGHT",
+    "from": {
+      "commit": "f0b5df0b2cd346796c9e5dd72865f5441bed0081",
+      "dirty": false
+    },
+    "to": {
+      "commit": "ab517a7cfbd9c404e768f0abaa19337a6f24bdd9",
+      "dirty": false
+    },
+    "fullSavePreserved": true,
+    "existingJournalPreserved": true,
+    "oldRecordsKeepOriginalBuild": true,
+    "sessionPreserved": true,
+    "revision": 1,
+    "saveSha256": "fa27e88a6db1ea2c45497c2671d141fd332a15a9766c504980c176dbe0de1e85",
+    "pending": 0,
+    "dropped": 0,
+    "journalFailure": null,
+    "localCpuDiagnosticInactive": true,
+    "recordsBefore": 15,
+    "recordsAfter": 21
+  },
+  "packagedCases": 8,
+  "legacyCases": 4,
+  "gameplayRuntimeAndMasterDataPreserved": true,
+  "engineChangedOnlyOutlineAndTest": true,
+  "physicalPerformanceImprovementVerified": false,
+  "q5Complete": false
+}

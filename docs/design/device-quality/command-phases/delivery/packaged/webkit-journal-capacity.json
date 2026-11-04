@@ -1,0 +1,23 @@
+{
+  "version": "progression-device-report-2",
+  "records": 1816,
+  "sentinelRecords": 1800,
+  "dropped": 0,
+  "pending": 0,
+  "journalFailure": null,
+  "sessionWrites": [
+    {
+      "key": "necromance-progression-device-session-v2",
+      "length": 246
+    },
+    {
+      "key": "necromance-progression-device-session-v2",
+      "length": 246
+    },
+    {
+      "key": "necromance-progression-device-session-v2",
+      "length": 246
+    }
+  ],
+  "gameSaveRemainsEmpty": true
+}

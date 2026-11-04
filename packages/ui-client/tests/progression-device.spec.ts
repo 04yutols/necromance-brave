@@ -7,7 +7,7 @@ const entry=process.env.PROGRESSION_ENTRY??'/progression-device.html',dbName='ne
 const evidence=process.env.PROGRESSION_EVIDENCE_DIR??fileURLToPath(new URL('../../../docs/design/device-quality/progression-entry/preflight/',import.meta.url));
 const done=async(page:Page)=>{await expect(page.locator('#zone-stage')).toHaveAttribute('aria-busy','false');await expect.poll(()=>page.locator('[data-portrait-kind="loading"]').count()).toBe(0);};
 async function readSave(page:Page,name=dbName){return page.evaluate(async name=>{const db=await new Promise<IDBDatabase>((resolve,reject)=>{const r=indexedDB.open(name,1);r.onupgradeneeded=()=>r.result.createObjectStore('save');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});try{return await new Promise<GameSave|undefined>((resolve,reject)=>{const r=db.transaction('save').objectStore('save').get('current');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}finally{db.close();}},name);}
-async function start(page:Page){await page.goto(entry);await done(page);await page.locator('#progression-probe-continue').click();await page.locator('[data-action="register"]').click();await done(page);await page.locator('[data-action="confirm-party"]').click();await done(page);return (await readSave(page))!;}
+async function start(page:Page,url=entry){await page.goto(url);await done(page);await page.locator('#progression-probe-continue').click();await page.locator('[data-action="register"]').click();await done(page);await page.locator('[data-action="confirm-party"]').click();await done(page);return (await readSave(page))!;}
 async function open(page:Page){await page.locator('#progression-measurement').click();}
 async function report(page:Page){const download=page.waitForEvent('download');await page.locator('#progression-probe-export').click();const result=await download;return JSON.parse(await readFile((await result.path())!,'utf8'));}
 for(const [width,height]of [[320,568],[390,844]])test(`registration to real combat, return and reload preserves save at ${width}`,async({page,browserName})=>{
@@ -54,3 +54,19 @@ test('measurement export waits for the save bootstrap to finish',async({page})=>
  test('measurement storage failure is exported while gameplay saving still works',async({page})=>{
   test.setTimeout(90000);await page.addInitScript(()=>{const original=IDBFactory.prototype.open;IDBFactory.prototype.open=function(name,version){if(name==='necromance-brave-progression-journal-v2')throw new DOMException('Test journal unavailable','QuotaExceededError');return original.call(this,name,version);};});const saved=await start(page);await open(page);const result=await report(page);expect(result.journalFailure).not.toBeNull();expect(result.pendingJournalRecords).toBeGreaterThan(0);expect(result.records.some((r:any)=>r.kind==='ACTION_END'&&r.action==='confirm-party')).toBe(true);expect(await readSave(page)).toEqual(saved);
  });
+
+test('versioned v2 upgrade preserves the full save and attributes retained records to their original build',async({page,browserName})=>{
+ test.skip(!process.env.PROGRESSION_OLD_ENTRY,'Needs the retained previous v2 entry in a prepared Site');test.setTimeout(90000);
+ const initial=await start(page,process.env.PROGRESSION_OLD_ENTRY);await open(page);const before=await report(page);
+ expect(before.version).toBe('progression-device-report-2');expect(before.journalFailure).toBeNull();
+ await page.goto(entry);await done(page);expect(await readSave(page)).toEqual(initial);await open(page);const after=await report(page);
+ expect(after.sessionId).toBe(before.sessionId);expect(after.records.slice(0,before.records.length)).toEqual(before.records);
+ expect(after.currentBuild.dirty).toBe(false);expect(after.currentBuild.commit).not.toBe(before.currentBuild.commit);
+ const opens=after.records.filter((r:any)=>r.kind==='PAGE_OPEN'),oldPage=opens[0],newPage=opens.at(-1);
+ expect(oldPage.build).toEqual(before.currentBuild);expect(newPage.build).toEqual(after.currentBuild);expect(newPage.pageId).not.toBe(oldPage.pageId);
+ const previous=before.records.filter((r:any)=>r.kind==='CHECKPOINT'&&r.reason==='EXPORT').at(-1),boot=after.records.find((r:any)=>r.kind==='CHECKPOINT'&&r.reason==='BOOT'&&r.pageId===newPage.pageId);
+ expect(boot.persistedSha256).toBe(previous.persistedSha256);expect(boot.revision).toBe(previous.revision);expect(boot.state.save).toEqual(previous.state.save);expect(boot.persistedMatchesPreviousPage).toBe(true);
+ expect(after.pendingJournalRecords).toBe(0);expect(after.droppedRecords).toBe(0);expect(after.journalFailure).toBeNull();
+ expect(await page.evaluate(()=>('__necromanceCommandProfile' in window))).toBe(false);
+ await mkdir(evidence,{recursive:true});await writeFile(`${evidence}/${browserName}-v2-upgrade.json`,JSON.stringify({version:'v2-build-upgrade-check-1',scope:'LOCAL_PACKAGED_PREFLIGHT',from:before.currentBuild,to:after.currentBuild,fullSavePreserved:true,existingJournalPreserved:true,oldRecordsKeepOriginalBuild:true,sessionPreserved:true,revision:boot.revision,saveSha256:boot.persistedSha256,pending:after.pendingJournalRecords,dropped:after.droppedRecords,journalFailure:after.journalFailure,localCpuDiagnosticInactive:true,recordsBefore:before.records.length,recordsAfter:after.records.length},null,2)+'\n');
+});
