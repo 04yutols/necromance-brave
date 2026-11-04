@@ -31,7 +31,7 @@ Chrome・デスクトップWebKit各8件が成功。登録→実戦→帰還→�
 
 [修正後の実機JSON](../iphone-progression-journal-first/README.md) を受領し、保存版311から進行を引き継いだ1戦・帰還・再読み込みを確認した。50番の精鋭戦に勝利し、所持9,121Col・保存版320が次ページと2回のEXPORTで一致。記録56件、脱落・未保存・記録エラーは0件だった。今回の短い区間の確認であり、iPhoneで1,200件超の保持を検証したとは扱わない。
 
-初回攻撃に最大136msが残り、旧140msの解消や同期書込み除去の性能効果は確定しない。ローカルの固定再生1件では136msを再現しなかった。ローカル調査を優先して追加JSONを一時見送り、[初回コマンドを分けたローカル調査](../command-phases/README.md) で、DPSのレシピ初生成にある全素材コピーを輪郭の保持へ修正し、表示と全保存の一致を確認した。後続で [本人限定の版13](../command-phases/delivery/README.md) へ配信した。次は新版の最初の通常攻撃1回のJSONで、実機の長い間隔を確認する。追加20戦は不要。階層主二形態、長時間のメモリー・熱、物理的なタッチの反応なども残り、Q5全体は継続中。
+初回攻撃に最大136msが残り、旧140msの解消や同期書込み除去の性能効果は確定しない。ローカルの固定再生1件では136msを再現しなかった。ローカル調査を優先して追加JSONを一時見送り、[初回コマンドを分けたローカル調査](../command-phases/README.md) で、DPSのレシピ初生成にある全素材コピーを輪郭の保持へ修正し、表示と全保存の一致を確認した。後続で [本人限定の版13](../command-phases/delivery/README.md) へ配信した。[新版の実機5](../iphone-command-preparation-first/README.md) の7勝・帰還・保存まで確認し、最初のコマンドの提出確認は一区切り。次は階層主二形態のローカル計測準備とし、追加JSONや20戦はいったん求めない。階層主二形態、長時間のメモリー・熱、物理的なタッチの反応なども残り、Q5全体は継続中。
 
 ```sh
 PROGRESSION_EVIDENCE_DIR="$PWD/docs/design/device-quality/progression-journal-fix/preflight" npm test -w @necromance/ui-client -- --config playwright.progression-device.config.ts

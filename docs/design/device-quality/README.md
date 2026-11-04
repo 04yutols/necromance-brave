@@ -1,10 +1,10 @@
 # Q5: iPhone・Safari向けの計測画面
 
-[追記保存の実機確認](iphone-progression-journal-first/README.md) は、旧版の保存版311から修正版へ進行を引き継ぎ、50番の精鋭戦に勝利して帰還した。所持9,121Col・保存版320は再読み込み後と2回のEXPORTで一致。記録56件、脱落・未保存・記録エラーは0件だった。直接観測の累計は49勝、保存上は50番まで精算済みで、旧43番の勝敗は補完しない。初回攻撃の最大136msは残る。[ローカルで初回コマンドを分解](command-phases/README.md) し、DPSの演出レシピ生成で全素材をコピーする負荷を修正した。Chromeの演出準備は約175→7ms、描画と全保存は一致。修正は [本人限定の版13](command-phases/delivery/README.md)・`ab517a7cfbd9` として配信済み。実機136msの解消は未確認で、次は新版の最初の通常攻撃1回のJSONに絞って確認する。追加20戦は不要。Q5全体は継続中。
+[素材コピー削減版の実機記録](iphone-command-preparation-first/README.md) は `ab517a7cfbd9`・変更なしで、前回の保存版320から進行を引き継いだ。7勝後に帰還し、所持10,252Col・保存版344で画面と端末保存が一致。記録109件、主要23操作が完了し、脱落・未保存・記録エラーは0件。直接観測は累計56勝、保存上57番まで精算済みで、旧43番は補完しない。戦闘14操作の最大55ms、同じ敵IDへの最初の攻撃は33msで、旧136msは今回再発していない。戦闘51〜55ms・探索時73msとP95超過は残り、安定した改善量は未認定。最初のコマンドの提出確認は一区切りとし、追加JSONはいったん求めず、次は [階層主二形態のローカル計測準備](iphone-command-preparation-first/NEXT.md)。Q5全体は継続中。
 
 ## 現在の入口と次の工程
 
-[実進行の現在の入口](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/progression-ab517a7cfbd9) は `ab517a7cfbd9`・Site版13。全素材の再コピーを輪郭情報の保持へ置き換え、ゲーム保存と追記ログを継続する。配信用WebKit8件と旧入口・オフライン関連4件が成功。前回のv2版から全保存・保存版・計測セッションと旧記録を保持し、旧入口の36ファイルも一致した。次はiPhoneのSafariで保存の続きから通常攻撃を1回行い、演出終了後にJSONを1件残す。帰還・再読み込みや長い連戦は今回求めない。
+[実進行の現在の入口](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/progression-ab517a7cfbd9) は `ab517a7cfbd9`・Site版13。全素材の再コピーを輪郭情報の保持へ置き換え、ゲーム保存と追記ログを継続する。配信用WebKit8件と旧入口・オフライン関連4件が成功。前回のv2版から全保存・保存版・計測セッションと旧記録を保持し、旧入口の36ファイルも一致した。修正版の最初のコマンドの提出確認は完了した。追加JSONや長い連戦は今は求めず、次は階層主二形態を観測できるローカルの記録を整える。
 
 [本人用の計測ページ](https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-b03a0b501518) は `b03a0b501518` の固定再生専用。オンライン30・申告オフライン31・別アプリ手順32/33・画面ロック手順34/35の提出を監査し、[一区切りの記録](BASIC-CHECKPOINT.json) にまとめた。現在、このページでの追加JSONは不要。実施済みの手順は各資料に履歴として残す。
 
@@ -84,7 +84,7 @@ WebKitの試験は専用ポート4174と専用の一時出力先を使う。通�
 
 追加5件の版違いと更新経路、実機診断、軽量化の履歴は各資料に保持する。通常・高速のP95と、省略の完了を各20回確認した。隔離再生20回と実進行20戦は区別する。
 
-1. [34・35の確認](iphone-screen-lock/README.md) までの隔離再生提出は一区切り。[実進行と保存の予備確認](real-progress-preflight/README.md) を経て、[実進行計測入口](progression-entry/README.md) を用意した。[初回の実進行3戦](iphone-progression-first/README.md) と帰還・再読み込みは確認済み。続きの記録で20戦は超えたため、追記保存の短い確認も完了した。次は [演出準備の修正版](command-phases/delivery/README.md) の通常攻撃1回を確認する。現在の固定再生ページへの追加JSONは不要。
+1. [34・35の確認](iphone-screen-lock/README.md) までの隔離再生提出は一区切り。[実進行と保存の予備確認](real-progress-preflight/README.md) を経て、[実進行計測入口](progression-entry/README.md) を用意した。[初回の実進行3戦](iphone-progression-first/README.md) と帰還・再読み込みは確認済み。続きの記録で20戦は超えたため、追記保存の短い確認も完了した。[演出準備の修正版の実機確認](iphone-command-preparation-first/README.md) も一区切り。次は階層主二形態のローカル計測準備。現在の固定再生ページへの追加JSONは不要。
 2. 中断回の89ms・load後の準備約5.3秒は残件として保持する。代表例外や復帰後・長時間の性能の確認も残す。
 3. 実際の操作と20戦、保存、タブ・別アプリ・画面ロックからの復帰を測る。問題を修正してから60戦へ広げる。
 
