@@ -1,0 +1,19 @@
+
+> @necromance/ui-client@2.0.0 test
+> playwright test --config playwright.switch-entry.config.ts
+
+
+Running 8 tests using 1 worker
+
+(node:27326) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/switch-entry.spec.ts:13:30 › a real zero-damage switch visibly changes formation without claiming a hit at 390 (9.8s)
+  ✓  2 tests/switch-entry.spec.ts:13:30 › a real zero-damage switch visibly changes formation without claiming a hit at 320 (12.2s)
+  ✓  3 tests/switch-entry.spec.ts:16:73 › zero-damage switch FAST retains the same full save and releases input (11.8s)
+  ✓  4 tests/switch-entry.spec.ts:16:73 › zero-damage switch SKIP retains the same full save and releases input (11.3s)
+  ✓  5 tests/switch-entry.spec.ts:16:73 › zero-damage switch MID_SKIP retains the same full save and releases input (11.5s)
+  ✓  6 tests/switch-entry.spec.ts:16:73 › zero-damage switch HIDDEN retains the same full save and releases input (8.1s)
+  ✓  7 tests/switch-entry.spec.ts:16:73 › zero-damage switch RELOAD retains the same full save and releases input (15.3s)
+  ✓  8 tests/switch-entry.spec.ts:19:1 › a landed switch still has one real hit event and the original damage (10.6s)
+
+  8 passed (1.5m)

@@ -1,0 +1,606 @@
+{
+  "build": {
+    "commit": "433fe0e7e0b1b4ac7e5367664a75d14929a3a1f1",
+    "dirty": false
+  },
+  "seed": 24,
+  "headlessFullSaveEqual": true,
+  "action": {
+    "kind": "ACTION_END",
+    "at": "2026-11-04T06:37:27.831Z",
+    "pageMs": 4834,
+    "pageId": "0da3e2bc-ee5a-4e0d-80fa-a3d653a6a437",
+    "action": "switch",
+    "value": "",
+    "outcome": "COMPLETED",
+    "before": {
+      "screen": "combat",
+      "townTab": "hub",
+      "busy": false,
+      "atTown": false,
+      "combat": true,
+      "storageIssue": null,
+      "enemy": {
+        "id": "ENEMY_F001_0",
+        "rank": "NORMAL",
+        "phase": null,
+        "hp": 363,
+        "maxHp": 363,
+        "intent": null
+      },
+      "reactions": {
+        "switch": {
+          "enabled": true,
+          "code": "READY",
+          "hint": "後衛25 SP",
+          "outgoingId": "PLAYER",
+          "incomingId": "DPS"
+        },
+        "parry": {
+          "enabled": false,
+          "code": "NO_TELEGRAPH",
+          "hint": "予兆を待つ",
+          "remainingCounts": null,
+          "windowCounts": 5
+        }
+      },
+      "growth": {
+        "floor": 1,
+        "cap": 8,
+        "expandedCap": 10,
+        "sealed": false,
+        "members": [
+          {
+            "id": "PLAYER",
+            "level": 1,
+            "xp": 0,
+            "requiredXp": 100,
+            "atCap": false
+          },
+          {
+            "id": "DPS",
+            "level": 1,
+            "xp": 0,
+            "requiredXp": 100,
+            "atCap": false
+          },
+          {
+            "id": "TANK",
+            "level": 1,
+            "xp": 0,
+            "requiredXp": 100,
+            "atCap": false
+          },
+          {
+            "id": "HEAL",
+            "level": 1,
+            "xp": 0,
+            "requiredXp": 100,
+            "atCap": false
+          }
+        ]
+      },
+      "save": {
+        "floor": 1,
+        "seed": 765976805,
+        "level": 1,
+        "wallet": {
+          "col": 0,
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 0
+        },
+        "potions": {
+          "hp": 6,
+          "cleanse": 4
+        },
+        "spot": "SPOT_02_FIELD",
+        "depth": 1,
+        "combatSerial": 1,
+        "lastSettledCombatSerial": null,
+        "collectedCol": 0,
+        "randomState": 2908232568,
+        "actors": [
+          {
+            "id": "PLAYER",
+            "role": "PLAYER",
+            "hp": 429,
+            "sp": 100
+          },
+          {
+            "id": "DPS",
+            "role": "DPS",
+            "hp": 429,
+            "sp": 100
+          },
+          {
+            "id": "TANK",
+            "role": "TANK",
+            "hp": 429,
+            "sp": 100
+          },
+          {
+            "id": "HEAL",
+            "role": "HEAL",
+            "hp": 429,
+            "sp": 100
+          }
+        ],
+        "pendingNode": null,
+        "hasCombatSnapshot": true
+      }
+    },
+    "after": {
+      "screen": "combat",
+      "townTab": "hub",
+      "busy": false,
+      "atTown": false,
+      "combat": true,
+      "storageIssue": null,
+      "enemy": {
+        "id": "ENEMY_F001_0",
+        "rank": "NORMAL",
+        "phase": null,
+        "hp": 363,
+        "maxHp": 363,
+        "intent": null
+      },
+      "reactions": {
+        "switch": {
+          "enabled": true,
+          "code": "READY",
+          "hint": "1段 / 25 SP",
+          "outgoingId": "DPS",
+          "incomingId": "PLAYER"
+        },
+        "parry": {
+          "enabled": false,
+          "code": "REAR",
+          "hint": "自分は後衛",
+          "remainingCounts": null,
+          "windowCounts": 5
+        }
+      },
+      "growth": {
+        "floor": 1,
+        "cap": 8,
+        "expandedCap": 10,
+        "sealed": false,
+        "members": [
+          {
+            "id": "PLAYER",
+            "level": 1,
+            "xp": 0,
+            "requiredXp": 100,
+            "atCap": false
+          },
+          {
+            "id": "DPS",
+            "level": 1,
+            "xp": 0,
+            "requiredXp": 100,
+            "atCap": false
+          },
+          {
+            "id": "TANK",
+            "level": 1,
+            "xp": 0,
+            "requiredXp": 100,
+            "atCap": false
+          },
+          {
+            "id": "HEAL",
+            "level": 1,
+            "xp": 0,
+            "requiredXp": 100,
+            "atCap": false
+          }
+        ]
+      },
+      "save": {
+        "floor": 1,
+        "seed": 765976805,
+        "level": 1,
+        "wallet": {
+          "col": 0,
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 0
+        },
+        "potions": {
+          "hp": 6,
+          "cleanse": 4
+        },
+        "spot": "SPOT_02_FIELD",
+        "depth": 1,
+        "combatSerial": 1,
+        "lastSettledCombatSerial": null,
+        "collectedCol": 0,
+        "randomState": 3663131650,
+        "actors": [
+          {
+            "id": "PLAYER",
+            "role": "PLAYER",
+            "hp": 429,
+            "sp": 100
+          },
+          {
+            "id": "DPS",
+            "role": "DPS",
+            "hp": 429,
+            "sp": 75
+          },
+          {
+            "id": "TANK",
+            "role": "TANK",
+            "hp": 429,
+            "sp": 100
+          },
+          {
+            "id": "HEAL",
+            "role": "HEAL",
+            "hp": 429,
+            "sp": 100
+          }
+        ],
+        "pendingNode": null,
+        "hasCombatSnapshot": true
+      }
+    },
+    "battle": {
+      "finished": false,
+      "won": false,
+      "enemyId": "ENEMY_F001_0",
+      "enemyRank": "NORMAL",
+      "serial": 1
+    },
+    "battleObservation": {
+      "version": "battle-command-observation-1",
+      "resolution": {
+        "switchEntries": [
+          {
+            "eventIndex": 0,
+            "actorId": "DPS",
+            "damage": 0,
+            "hits": 0,
+            "frontIds": [
+              "DPS",
+              "TANK"
+            ]
+          }
+        ],
+        "before": {
+          "id": "ENEMY_F001_0",
+          "rank": "NORMAL",
+          "phase": null,
+          "hp": 363,
+          "maxHp": 363,
+          "intent": null
+        },
+        "after": {
+          "id": "ENEMY_F001_0",
+          "rank": "NORMAL",
+          "phase": null,
+          "hp": 363,
+          "maxHp": 363,
+          "intent": null
+        },
+        "eventCount": 1,
+        "omittedEvents": 0,
+        "phaseChanges": [],
+        "enemyActions": []
+      },
+      "playback": {
+        "status": "COMPLETED",
+        "reason": null,
+        "speed": "NORMAL",
+        "reducedMotion": false,
+        "sceneReady": true,
+        "bossRenderer": false,
+        "finalRenderedPhase": null,
+        "transitions": []
+      },
+      "phaseTransition": null,
+      "limits": {
+        "resolvedEventIsNotVisualCompletion": true,
+        "renderCallbacksAreNotPresentedFrames": true
+      }
+    },
+    "handlerAndPresentationMs": 523,
+    "clickDispatchMs": 3,
+    "visibilityChanged": false,
+    "callbackIntervals": {
+      "count": 30,
+      "p95Ms": 18,
+      "maxMs": 18,
+      "over50Count": 0,
+      "omittedCount": 0
+    },
+    "viewport": {
+      "width": 390,
+      "height": 645,
+      "dpr": 1,
+      "visual": {
+        "width": 390,
+        "height": 645
+      },
+      "reducedMotion": false
+    }
+  },
+  "frames": [
+    {
+      "formation": null,
+      "copy": "実行中"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 0
+      },
+      "stage": "構え",
+      "copy": "実行中 1 / 1 ・ 構え"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 0.022584050153083537
+      },
+      "stage": "構え",
+      "copy": "実行中 1 / 1 ・ 構え"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 0.08001982796325996
+      },
+      "stage": "構え",
+      "copy": "実行中 1 / 1 ・ 構え"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 0.1713077708120717
+      },
+      "stage": "構え",
+      "copy": "実行中 1 / 1 ・ 構え"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 0.28534830150167667
+      },
+      "stage": "構え",
+      "copy": "実行中 1 / 1 ・ 構え"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 0.41354599795888625
+      },
+      "stage": "構え",
+      "copy": "実行中 1 / 1 ・ 構え"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 0.5394372357486513
+      },
+      "stage": "構え",
+      "copy": "実行中 1 / 1 ・ 構え"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 0.6705793847499636
+      },
+      "stage": "構え",
+      "copy": "実行中 1 / 1 ・ 構え"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 0.7839999999999999
+      },
+      "stage": "構え",
+      "copy": "実行中 1 / 1 ・ 構え"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 0.8856976235602858
+      },
+      "stage": "構え",
+      "copy": "実行中 1 / 1 ・ 構え"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 0.9628832191281529
+      },
+      "stage": "構え",
+      "copy": "実行中 1 / 1 ・ 構え"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 0.99602799241872
+      },
+      "stage": "構え",
+      "copy": "実行中 1 / 1 ・ 構え"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 1
+      },
+      "stage": "ダメージなし",
+      "damage": "0",
+      "copy": "実行中 1 / 1 ・ ダメージなし"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 1
+      },
+      "stage": "ダメージなし",
+      "damage": "0",
+      "copy": "実行中 1 / 1 ・ ダメージなし"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 1
+      },
+      "stage": "ダメージなし",
+      "damage": "0",
+      "copy": "実行中 1 / 1 ・ ダメージなし"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 1
+      },
+      "stage": "戻り",
+      "damage": "0",
+      "copy": "実行中 1 / 1 ・ 戻り"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 1
+      },
+      "stage": "戻り",
+      "damage": "0",
+      "copy": "実行中 1 / 1 ・ 戻り"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 1
+      },
+      "stage": "戻り",
+      "damage": "0",
+      "copy": "実行中 1 / 1 ・ 戻り"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 1
+      },
+      "stage": "戻り",
+      "damage": "0",
+      "copy": "実行中 1 / 1 ・ 戻り"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 1
+      },
+      "stage": "戻り",
+      "damage": "0",
+      "copy": "実行中 1 / 1 ・ 戻り"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 1
+      },
+      "stage": "戻り",
+      "damage": "0",
+      "copy": "実行中 1 / 1 ・ 戻り"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 1
+      },
+      "stage": "戻り",
+      "damage": "0",
+      "copy": "実行中 1 / 1 ・ 戻り"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 1
+      },
+      "stage": "戻り",
+      "damage": "0",
+      "copy": "実行中 1 / 1 ・ 戻り"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 1
+      },
+      "stage": "戻り",
+      "damage": "0",
+      "copy": "実行中 1 / 1 ・ 戻り"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 1
+      },
+      "stage": "戻り",
+      "damage": "0",
+      "copy": "実行中 1 / 1 ・ 戻り"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 1
+      },
+      "stage": "戻り",
+      "damage": "0",
+      "copy": "実行中 1 / 1 ・ 戻り"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 1
+      },
+      "stage": "戻り",
+      "damage": "0",
+      "copy": "実行中 1 / 1 ・ 戻り"
+    },
+    {
+      "formation": {
+        "version": "battle-formation-transition-2",
+        "reason": "MANUAL",
+        "progress": 1
+      },
+      "stage": "戻り",
+      "damage": "0",
+      "copy": "実行中 1 / 1 ・ 戻り"
+    }
+  ]
+}

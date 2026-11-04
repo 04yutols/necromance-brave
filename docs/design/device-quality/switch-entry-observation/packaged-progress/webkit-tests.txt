@@ -1,0 +1,21 @@
+
+> @necromance/ui-client@2.0.0 test
+> playwright test --config playwright.progression-device.config.ts
+
+
+Running 9 tests using 1 worker
+
+(node:27327) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/progression-device.spec.ts:13:50 › registration to real combat, return and reload preserves save at 320 (16.7s)
+  ✓  2 tests/progression-device.spec.ts:13:50 › registration to real combat, return and reload preserves save at 390 (15.8s)
+  ✓  3 tests/progression-device.spec.ts:26:1 › read-only measurement checkpoint preserves stale-tab conflict protection (11.3s)
+  -  4 tests/progression-device.spec.ts:30:1 › ordinary entry has no measurement controls or session
+  ✓  5 tests/progression-device.spec.ts:33:1 › measurement export waits for the save bootstrap to finish (4.2s)
+  ✓  6 tests/progression-device.spec.ts:41:2 › append journal retains more than 1200 records through reload without whole-history session writes (9.7s)
+  ✓  7 tests/progression-device.spec.ts:50:2 › legacy measurement migration preserves the gameplay save and original log (10.9s)
+  ✓  8 tests/progression-device.spec.ts:54:2 › measurement storage failure is exported while gameplay saving still works (5.3s)
+  ✓  9 tests/progression-device.spec.ts:58:1 › versioned v2 upgrade preserves the full save and attributes retained records to their original build (10.5s)
+
+  1 skipped
+  8 passed (1.4m)

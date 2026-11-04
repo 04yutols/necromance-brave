@@ -1,0 +1,24 @@
+{
+  "version": "v2-build-upgrade-check-1",
+  "scope": "LOCAL_PACKAGED_PREFLIGHT",
+  "from": {
+    "commit": "43ee9771e79bc4b43cf3057ff6bba94df62dd7c2",
+    "dirty": false
+  },
+  "to": {
+    "commit": "433fe0e7e0b1b4ac7e5367664a75d14929a3a1f1",
+    "dirty": false
+  },
+  "fullSavePreserved": true,
+  "existingJournalPreserved": true,
+  "oldRecordsKeepOriginalBuild": true,
+  "sessionPreserved": true,
+  "revision": 1,
+  "saveSha256": "b9dacb78e0c9d55c06f32e13220f94843075bb35a60e8d978207c4e313e9dd80",
+  "pending": 0,
+  "dropped": 0,
+  "journalFailure": null,
+  "localCpuDiagnosticInactive": true,
+  "recordsBefore": 15,
+  "recordsAfter": 21
+}

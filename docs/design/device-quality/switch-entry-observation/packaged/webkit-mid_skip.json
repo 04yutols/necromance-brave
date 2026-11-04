@@ -1,0 +1,14 @@
+{
+  "headlessFullSaveEqual": true,
+  "mode": "MID_SKIP",
+  "playback": {
+    "status": "SKIPPED",
+    "reason": "USER_SKIP",
+    "speed": "NORMAL",
+    "reducedMotion": false,
+    "sceneReady": true,
+    "bossRenderer": false,
+    "finalRenderedPhase": null,
+    "transitions": []
+  }
+}
