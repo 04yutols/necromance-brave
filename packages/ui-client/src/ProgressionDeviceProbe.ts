@@ -1,3 +1,5 @@
+import {growthStatus} from './GrowthStatus.js';
+import type {battleReactions} from './BattleReactions.js';
 import type {GameSave,SaveAdapter,BattleVisualBatch} from '@necromance/core-runtime';
 import {BattleCommandObservation,observeCombatEnemy} from './BattleCommandObservation.js';
 import {uiEscape as esc} from './UIPrimitives.js';
@@ -7,7 +9,7 @@ declare const __BUILD_DIRTY__:boolean;
 
 export const PROGRESSION_SAVE_DATABASE='necromance-brave-progression-device-v1';
 const SESSION_KEY='necromance-progression-device-session-v2',LEGACY_KEY='necromance-progression-device-session-v1';
-type State={screen:string;townTab:string;busy:boolean;atTown?:boolean;combat:boolean;save?:GameSave;storageIssue?:string;enemy?:ReturnType<typeof observeCombatEnemy>};
+type State={screen:string;townTab:string;busy:boolean;atTown?:boolean;combat:boolean;save?:GameSave;storageIssue?:string;enemy?:ReturnType<typeof observeCombatEnemy>;reactions?:ReturnType<typeof battleReactions>|null};
 type RecordRow={kind:string;at:string;pageMs:number;pageId:string;[key:string]:unknown};
 type Checkpoint={persistedSha256:string|null;memorySha256:string|null;revision:number|null;matches:boolean|null};
 type Session={version:'progression-device-report-2';sessionId:string;startedAt:string;device:{classification:string;model:string;os:string;browser:string;conditions:string};records:RecordRow[];droppedRecords:number;continuation?:{sessionId:string;recordCount:number;droppedRecords:number;checkpoint:RecordRow|null}};
@@ -15,7 +17,7 @@ const hash=async(value:unknown)=>value===undefined?null:Array.from(new Uint8Arra
 const stamp=()=>new Date().toISOString();
 function summary(s:State){
  const g=s.save;
- return {screen:s.screen,townTab:s.townTab,busy:s.busy,atTown:s.atTown??null,combat:s.combat,storageIssue:s.storageIssue??null,enemy:s.enemy??null,save:g?{floor:g.profile.currentActiveFloor,seed:g.profile.masterSeed,level:g.profile.playerLevel,wallet:{...g.inventory.playerWallet},potions:{...g.inventory.player.potions},spot:g.run.activeSpotId,depth:g.run.currentDepth,combatSerial:g.run.combatSerial??0,lastSettledCombatSerial:g.run.lastSettledCombatSerial??null,collectedCol:g.run.collectedCol,randomState:g.run.randomState??null,actors:[g.inventory.player,...g.inventory.allies.map(a=>a.actor)].map(a=>({id:a.id,role:a.role,hp:a.hp,sp:a.sp})),pendingNode:g.run.pendingNode?.id??null,hasCombatSnapshot:!!g.run.combatSnapshot}:null};
+ return {screen:s.screen,townTab:s.townTab,busy:s.busy,atTown:s.atTown??null,combat:s.combat,storageIssue:s.storageIssue??null,enemy:s.enemy??null,reactions:s.reactions??null,growth:g?growthStatus(g):null,save:g?{floor:g.profile.currentActiveFloor,seed:g.profile.masterSeed,level:g.profile.playerLevel,wallet:{...g.inventory.playerWallet},potions:{...g.inventory.player.potions},spot:g.run.activeSpotId,depth:g.run.currentDepth,combatSerial:g.run.combatSerial??0,lastSettledCombatSerial:g.run.lastSettledCombatSerial??null,collectedCol:g.run.collectedCol,randomState:g.run.randomState??null,actors:[g.inventory.player,...g.inventory.allies.map(a=>a.actor)].map(a=>({id:a.id,role:a.role,hp:a.hp,sp:a.sp})),pendingNode:g.run.pendingNode?.id??null,hasCombatSnapshot:!!g.run.combatSnapshot}:null};
 }
 
 /** Opt-in observer of the actual client. It never writes to the game save adapter. */
@@ -50,7 +52,7 @@ export class ProgressionDeviceProbe {
   window.addEventListener('pageshow',e=>{this.record('PAGESHOW',{persisted:e.persisted});});
   window.addEventListener('error',()=>this.record('PAGE_ERROR',{observed:true}));
   window.addEventListener('unhandledrejection',()=>this.record('UNHANDLED_REJECTION',{observed:true}));
-  this.record('PAGE_OPEN',{build:{commit:__BUILD_COMMIT__,dirty:__BUILD_DIRTY__},observationVersion:'battle-command-observation-1',url:location.origin+location.pathname,ua:navigator.userAgent,online:navigator.onLine,viewport:this.viewport(),resumed:!!previous||!!legacy,navigation:performance.getEntriesByType('navigation').map(e=>({type:(e as PerformanceNavigationTiming).type}))});
+  this.record('PAGE_OPEN',{build:{commit:__BUILD_COMMIT__,dirty:__BUILD_DIRTY__},observationVersion:'battle-command-observation-1',commandStateVersion:'battle-reactions-growth-1',url:location.origin+location.pathname,ua:navigator.userAgent,online:navigator.onLine,viewport:this.viewport(),resumed:!!previous||!!legacy,navigation:performance.getEntriesByType('navigation').map(e=>({type:(e as PerformanceNavigationTiming).type}))});
   if(!previous)this.open();
  }
  private viewport(){return{width:innerWidth,height:innerHeight,dpr:devicePixelRatio,visual:visualViewport?{width:visualViewport.width,height:visualViewport.height}:null,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches};}

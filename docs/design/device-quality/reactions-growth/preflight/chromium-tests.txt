@@ -1,0 +1,20 @@
+
+> @necromance/ui-client@2.0.0 test
+> playwright test --config playwright.reactions-growth.config.ts
+
+[WebServer] (node:24060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 1 worker
+
+(node:24150) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/reactions-growth.spec.ts:14:1 › reaction availability explains actual windows without advancing timeline, RNG or save (13ms)
+  ✓  2 tests/reactions-growth.spec.ts:20:1 › normal attack has no player switch delay; a real skill opens a usable switch and saves it once (18.9s)
+  ✓  3 tests/reactions-growth.spec.ts:26:46 › parry SELF uses resolved targets and matches the headless save (9.1s)
+  ✓  4 tests/reactions-growth.spec.ts:26:46 › parry ALLY uses resolved targets and matches the headless save (9.0s)
+  ✓  5 tests/reactions-growth.spec.ts:33:34 › capped XP shows exact cap and unlock route, sealed=false (12.8s)
+  ✓  6 tests/reactions-growth.spec.ts:33:34 › capped XP shows exact cap and unlock route, sealed=true (12.8s)
+  ✓  7 tests/reactions-growth.spec.ts:39:1 › XP near the cap credits only the remaining bank and records the exact balance (9.1s)
+
+  7 passed (1.2m)
