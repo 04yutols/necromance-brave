@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: submitted zero-damage entry has actual formation, completed playback, released input and a subsequent command
+ok 1 - submitted zero-damage entry has actual formation, completed playback, released input and a subsequent command
+  ---
+  duration_ms: 0.661166
+  type: 'test'
+  ...
+# Subtest: accepted commands with skipped, hidden, unavailable, failed or omitted playback are not verified
+ok 2 - accepted commands with skipped, hidden, unavailable, failed or omitted playback are not verified
+  ---
+  duration_ms: 0.482834
+  type: 'test'
+  ...
+# Subtest: missing old observations, incorrect formation or an input lock cannot certify a completed switch
+ok 3 - missing old observations, incorrect formation or an input lock cannot certify a completed switch
+  ---
+  duration_ms: 0.761792
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 49.36525
