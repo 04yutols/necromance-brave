@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-04-cardinal-agent-1",
+  "planRevision": "2026-11-04-nb0-geography-undead-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -53,23 +53,29 @@
     },
     {
       "id": "D-GEOGRAPHY",
-      "status": "OPEN",
-      "statement": "魔界と人間側の領域、拠点、章と深度の具体的な対応",
+      "status": "ADOPTED",
+      "statement": "同じ世界の魔界と人間側を接続し、12章を深度1〜100、EXを決着後の同一地点へ配置。初回の隣接下降と登録安全点の帰還路を分ける",
       "source": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
       "resolvedBy": [
         "NB0-01"
       ],
-      "resolutionEvidence": []
+      "resolutionEvidence": [
+        "docs/design/necromance-reframe/abyss-chapter-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-01-02-2026-11-04/review.md"
+      ]
     },
     {
       "id": "D-UNDEAD",
-      "status": "OPEN",
-      "statement": "死霊の獲得・編成数・育成・損失・再召喚の規則",
+      "status": "ADOPTED",
+      "statement": "身体の適格残滓を核とする継続個体。主人公＋最大2体出撃、所持12体。離散後は安全点で無料再構成し、解放は不可逆。人物・変成体・勇者・複製魂は通常獲得不可",
       "source": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
       "resolvedBy": [
         "NB0-02"
       ],
-      "resolutionEvidence": []
+      "resolutionEvidence": [
+        "docs/design/necromance-reframe/undead-operation-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-01-02-2026-11-04/review.md"
+      ]
     },
     {
       "id": "D-COMBAT",
@@ -387,7 +393,7 @@
       "id": "NB0-01",
       "stage": "NB0",
       "title": "魔界・深淵・拠点・章の対応図と事件表",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "DESIGN",
       "dependsOn": [
         "NB0-07"
@@ -402,7 +408,15 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/README.md",
+        "docs/design/necromance-reframe/party-abyss-and-cpu.md",
+        "docs/design/necromance-reframe/core-systems-redesign.md",
+        "docs/design/necromance-reframe/sources/manifest.json",
+        "docs/design/necromance-reframe/sources/33-world-and-overall-plot.md",
+        "docs/design/necromance-reframe/sources/35-part-one-lore.md",
+        "docs/design/necromance-reframe/sources/36-part-one-plot.md",
+        "docs/design/necromance-reframe/sources/00-character-overview.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/sources/36-part-one-plot.md",
@@ -424,13 +438,18 @@
       "acceptanceCriteria": [
         "100層下降の目的、順に下る理由、帰還と再訪、12章＋EXの主要事件の候補位置が説明できる。各事件の因果と人物の登場順を点検し、地理変更が必要な原本箇所を記録する"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/abyss-chapter-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-01-02-2026-11-04/review.md",
+        "docs/design/necromance-reframe/evidence/nb0-01-02-2026-11-04/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-01-02-2026-11-04/design-checks.json"
+      ]
     },
     {
       "id": "NB0-02",
       "stage": "NB0",
       "title": "死霊の獲得から再編成までの規則表",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "DESIGN",
       "dependsOn": [
         "NB0-07"
@@ -445,7 +464,15 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/README.md",
+        "docs/design/necromance-reframe/party-abyss-and-cpu.md",
+        "docs/design/necromance-reframe/core-systems-redesign.md",
+        "docs/design/necromance-reframe/sources/manifest.json",
+        "docs/design/necromance-reframe/sources/33-world-and-overall-plot.md",
+        "docs/design/necromance-reframe/sources/35-part-one-lore.md",
+        "docs/design/necromance-reframe/sources/36-part-one-plot.md",
+        "docs/design/necromance-reframe/sources/00-character-overview.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/README.md",
@@ -467,7 +494,12 @@
       "acceptanceCriteria": [
         "魔物の身体・本人の魂・残滓を区別。獲得条件、編成/待機枠、育成、戦闘不能、再召喚、解放の損失を説明できる。固有人物を自由に完全復活させる抜け道がない"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/undead-operation-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-01-02-2026-11-04/review.md",
+        "docs/design/necromance-reframe/evidence/nb0-01-02-2026-11-04/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-01-02-2026-11-04/design-checks.json"
+      ]
     },
     {
       "id": "NB0-03",
@@ -492,7 +524,8 @@
       "entryPoints": [
         "docs/design/necromance-reframe/README.md",
         "packages/core-runtime/src/combat/CombatSession.ts",
-        "packages/cardinal-mcp/src/simulator/MonteCarloCTBSimulator.ts"
+        "packages/cardinal-mcp/src/simulator/MonteCarloCTBSimulator.ts",
+        "docs/design/necromance-reframe/undead-operation-design.md"
       ],
       "changeScope": [
         "docs/design/necromance-reframe/",
@@ -535,7 +568,8 @@
       "entryPoints": [
         "docs/design/necromance-reframe/core-systems-redesign.md",
         "packages/cardinal-engine/src/skills/CardinalSwordSkillRules.ts",
-        "packages/cardinal-engine/src/scaling/CardinalProgressionRules.ts"
+        "packages/cardinal-engine/src/scaling/CardinalProgressionRules.ts",
+        "docs/design/necromance-reframe/undead-operation-design.md"
       ],
       "changeScope": [
         "docs/design/necromance-reframe/",
@@ -625,7 +659,9 @@
       "entryPoints": [
         "docs/design/necromance-reframe/party-abyss-and-cpu.md",
         "packages/core-runtime/src/world/WorldRuntime.ts",
-        "packages/cardinal-engine/src/world/CardinalWorldRules.ts"
+        "packages/cardinal-engine/src/world/CardinalWorldRules.ts",
+        "docs/design/necromance-reframe/undead-operation-design.md",
+        "docs/design/necromance-reframe/abyss-chapter-design.md"
       ],
       "changeScope": [
         "docs/design/necromance-reframe/",

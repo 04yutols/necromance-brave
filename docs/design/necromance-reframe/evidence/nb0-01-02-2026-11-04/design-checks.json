@@ -1,0 +1,142 @@
+{
+  "scope": "DESIGN_DOCUMENT_CHECKS_ONLY",
+  "baseHead": "ddd1b6dcb16ab35900db705b9ea6f9e0c9894754",
+  "node": "v22.22.0",
+  "inputSha256": {
+    "docs/design/necromance-reframe/HANDOFF.md": "a69d52589b2cbc058065a496158ad2930cab95404bda8407edbb15ab737a0f37",
+    "docs/design/necromance-reframe/README.md": "ed43fbe7b7d7f4c74857ff729f39a69654f360cae989bef994ccc0c4239c5b35",
+    "docs/design/necromance-reframe/abyss-chapter-design.md": "ea2cc3619c71a05c7fb15399c5c4ae3fe4f5f6559f630270ff48adbd3683819c",
+    "docs/design/necromance-reframe/agent-tasks.json": "467435702be8a749513a997d3ca083ec387be8821ac3adb90ea886b71acc5711",
+    "docs/design/necromance-reframe/cardinal-agent-execution-design.md": "59015eb5eadfb660314695a5c771cbec72858ce11f4977d6d37bcdaab0b8eb01",
+    "docs/design/necromance-reframe/core-systems-redesign.md": "33ac1048e4250e51ea1f6160744847d211df999ce45adfa2c24f0f4222019ffa",
+    "docs/design/necromance-reframe/evidence/nb0-01-02-2026-11-04/review.md": "7d8a4a9edc149351b2eb49fb07b828ebf02713040467ed92a8d89152ad1d7069",
+    "docs/design/necromance-reframe/party-abyss-and-cpu.md": "aa282f31ac461e40b2bae5ba724dae38715f63e369d5b4343a16fac6e8a27c80",
+    "docs/design/necromance-reframe/undead-operation-design.md": "a0489dc12c03a1aa2362ac706711a4fe5885fe9f6aed9f56a1d52b29d2d5f066",
+    "docs/design/quality-improvement-roadmap.md": "432cdc45c6b9ea27fc481de977f2a1ce65446f05725a6b1f49268f197a7e6575"
+  },
+  "passed": true,
+  "checks": [
+    {
+      "check": "source-sha256:36-part-one-plot.md",
+      "passed": true,
+      "detail": "8e392798376c35a1614bab1d3fd0de46956410d8aa1506fe275693adc67eb86e"
+    },
+    {
+      "check": "source-sha256:00-character-overview.md",
+      "passed": true,
+      "detail": "cea59c767fdb1f7da40a7c2d60e6ba5ea684c14174554288243a29e28fd68dc3"
+    },
+    {
+      "check": "source-sha256:35-part-one-lore.md",
+      "passed": true,
+      "detail": "0eef19bda29c1915e60e3d3e2a5168172cbc9056491c89d4baffe609b0da6a19"
+    },
+    {
+      "check": "source-sha256:33-world-and-overall-plot.md",
+      "passed": true,
+      "detail": "ec094ce584b9c02ca2b7454031c3061d4bd65590b0b73c43e9c5efa414b38a93"
+    },
+    {
+      "check": "chapter-depth-coverage",
+      "passed": true,
+      "detail": [
+        [
+          1,
+          1,
+          8
+        ],
+        [
+          2,
+          9,
+          16
+        ],
+        [
+          3,
+          17,
+          24
+        ],
+        [
+          4,
+          25,
+          33
+        ],
+        [
+          5,
+          34,
+          42
+        ],
+        [
+          6,
+          43,
+          50
+        ],
+        [
+          7,
+          51,
+          60
+        ],
+        [
+          8,
+          61,
+          72
+        ],
+        [
+          9,
+          73,
+          82
+        ],
+        [
+          10,
+          83,
+          92
+        ],
+        [
+          11,
+          93,
+          99
+        ],
+        [
+          12,
+          100,
+          100
+        ]
+      ]
+    },
+    {
+      "check": "ex-same-depth",
+      "passed": true,
+      "detail": "EX is a story stage after chapter 12"
+    },
+    {
+      "check": "local-markdown-links",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "document-governance",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "change-scope",
+      "passed": true,
+      "detail": [
+        "docs/design/necromance-reframe/HANDOFF.md",
+        "docs/design/necromance-reframe/README.md",
+        "docs/design/necromance-reframe/abyss-chapter-design.md",
+        "docs/design/necromance-reframe/agent-tasks.json",
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/core-systems-redesign.md",
+        "docs/design/necromance-reframe/evidence/nb0-01-02-2026-11-04/review.md",
+        "docs/design/necromance-reframe/party-abyss-and-cpu.md",
+        "docs/design/necromance-reframe/undead-operation-design.md",
+        "docs/design/quality-improvement-roadmap.md"
+      ]
+    },
+    {
+      "check": "git-diff-check",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}
