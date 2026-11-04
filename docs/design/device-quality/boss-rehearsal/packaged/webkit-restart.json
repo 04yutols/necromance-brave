@@ -1,0 +1,7 @@
+{
+  "reloadPreservesTest": true,
+  "newTrialAndSessionOnRestart": true,
+  "normalAllSaveKeysUnchanged": true,
+  "testJournalDatabase": "necromance-brave-boss-rehearsal-journal-v1",
+  "testSessionKey": "necromance-boss-rehearsal-session-v1"
+}

@@ -1,0 +1,19 @@
+{
+  "sourceUi": {
+    "chromium": 11,
+    "webkit": 11
+  },
+  "packagedWebkit": {
+    "rehearsal": 11,
+    "normalProgression": 8,
+    "legacy": 4,
+    "ordinaryEntryNotIncludedSkipped": 1
+  },
+  "passed": 45,
+  "normalSaveAllKeysPreserved": true,
+  "normalJournalAndSessionPreserved": true,
+  "testVictoryAndRewardsIsolated": true,
+  "newerNormalProgressNotRolledBack": true,
+  "physicalRehearsalObserved": false,
+  "naturalBossUnlockObserved": false
+}
