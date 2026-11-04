@@ -1,5 +1,7 @@
+import {assertOrdinaryProgressionReport} from './progression-report-domain.mjs';
 import assert from 'node:assert/strict';
 export function reviewJournalDevice(r,previous,deployment){
+ assertOrdinaryProgressionReport(r);
  assert.equal(r.version,'progression-device-report-2');assert.equal(r.scope,'ACTUAL_GAME_INPUT_AND_SAVE_OBSERVATION');assert.equal(r.device.classification,'IPHONE_SAFARI');assert.equal(r.device.browser,'Safari');assert.deepEqual(r.currentBuild,{commit:deployment.implementationCommit,dirty:false});assert.equal(r.journalBackend,'INDEXED_DB_APPEND_ONLY');assert.equal(r.saveDatabase,'necromance-brave-progression-device-v1');assert.equal(r.pendingJournalRecords,0);assert.equal(r.droppedRecords,0);assert.equal(r.journalFailure,null);
  const opens=r.records.filter(e=>e.kind==='PAGE_OPEN'),pages=new Set(opens.map(e=>e.pageId)),checks=[],actions=[],active=new Map(),starts=new Set(),completed=new Map();assert(opens.length>=2);
  for(const e of opens){assert.deepEqual(e.build,r.currentBuild);assert.equal(e.url,deployment.entryUrl);assert(e.ua.includes('iPhone')&&e.ua.includes('Safari'));}

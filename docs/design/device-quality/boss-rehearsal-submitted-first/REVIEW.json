@@ -1,0 +1,370 @@
+{
+  "schema": "submitted-boss-rehearsal-review-1",
+  "sha256": "cffab8e4c0ab475da1e954af9c1a3930d4745f60ae929432891ee12142376f9f",
+  "build": {
+    "commit": "21036b97823bf14078f5d3b15bb1ef138ccbd700",
+    "dirty": false
+  },
+  "scope": "ISOLATED_BOSS_REHEARSAL",
+  "testResultNotNaturalProgression": true,
+  "origin": {
+    "version": 1,
+    "trialId": "12025de6-6b97-4ee8-8be0-d628e6c6fc5b",
+    "sourceDatabase": "necromance-brave-progression-device-v1",
+    "sourceRevision": 642,
+    "sourceSha256": "a5e42f69ac708d5dd66d7b105eca85fa8ee769c77135faf2b8c59966ae6c55f1",
+    "floor": 1,
+    "temporaryUnlock": true
+  },
+  "device": {
+    "declared": {
+      "classification": "DESKTOP_PREFLIGHT",
+      "model": "",
+      "os": "",
+      "browser": "",
+      "conditions": ""
+    },
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+    "uaSuggestsIPhoneSafari": true,
+    "independentlyAttested": false,
+    "classificationWasNotRewritten": true
+  },
+  "records": 62,
+  "pages": 1,
+  "actions": 12,
+  "checkpoints": [
+    {
+      "reason": "BOOT",
+      "revision": 1,
+      "sha256": "d63a4f31f15de41ecd3e9b0470b410fbcc59c2152596ebcd904b3b71a6561b43",
+      "matches": true,
+      "scope": "TEST_COPY_ONLY",
+      "floor": 1,
+      "wallet": {
+        "col": 24817,
+        "lowOre": 341,
+        "midOre": 98,
+        "highOre": 28,
+        "soulDust": 44
+      },
+      "combatSerial": 115,
+      "lastSettledCombatSerial": 115
+    },
+    {
+      "reason": "EXPORT",
+      "revision": 14,
+      "sha256": "08b1d03c19bd047fcc24b2164bd285ac9cc42deadaa0b87b0f3c55ea7d375a2a",
+      "matches": true,
+      "scope": "TEST_COPY_ONLY",
+      "floor": 2,
+      "wallet": {
+        "col": 26217,
+        "lowOre": 341,
+        "midOre": 108,
+        "highOre": 33,
+        "soulDust": 44
+      },
+      "combatSerial": 116,
+      "lastSettledCombatSerial": 116
+    }
+  ],
+  "playback": {
+    "transitions": [
+      {
+        "pageMs": 32934,
+        "serial": 116,
+        "action": "skill",
+        "value": "SK_SW1_01",
+        "change": {
+          "eventIndex": 1,
+          "enemyId": "ENEMY_F001_7",
+          "from": 1,
+          "to": 2,
+          "count": 0
+        },
+        "clip": {
+          "eventIndex": 1,
+          "enemyId": "ENEMY_F001_7",
+          "from": 1,
+          "to": 2,
+          "count": 0,
+          "playbackIndex": 1,
+          "renderedFrames": 31,
+          "firstRenderedPhase": 2,
+          "lastRenderedPhase": 2,
+          "clipCompleted": true,
+          "completed": true
+        },
+        "verified": true
+      }
+    ],
+    "verifiedTransitions": [
+      {
+        "pageMs": 32934,
+        "serial": 116,
+        "action": "skill",
+        "value": "SK_SW1_01",
+        "change": {
+          "eventIndex": 1,
+          "enemyId": "ENEMY_F001_7",
+          "from": 1,
+          "to": 2,
+          "count": 0
+        },
+        "clip": {
+          "eventIndex": 1,
+          "enemyId": "ENEMY_F001_7",
+          "from": 1,
+          "to": 2,
+          "count": 0,
+          "playbackIndex": 1,
+          "renderedFrames": 31,
+          "firstRenderedPhase": 2,
+          "lastRenderedPhase": 2,
+          "clipCompleted": true,
+          "completed": true
+        },
+        "verified": true
+      }
+    ],
+    "secondPhaseAttacks": [
+      {
+        "pageMs": 32934,
+        "serial": 116,
+        "castId": "ENEMY_F001_7/2/3",
+        "nodeId": "ENEMY_F001_7_NORMAL",
+        "count": 3,
+        "phaseEvidence": "CAST_COUNT_STRICTLY_AFTER_PHASE_CHANGE",
+        "results": [
+          {
+            "actorId": "PLAYER",
+            "hpBefore": 754,
+            "hpAfter": 602,
+            "hits": [
+              152
+            ],
+            "parried": false,
+            "evaded": false
+          },
+          {
+            "actorId": "DPS",
+            "hpBefore": 703,
+            "hpAfter": 500,
+            "hits": [
+              203
+            ],
+            "parried": false,
+            "evaded": false
+          },
+          {
+            "actorId": "TANK",
+            "hpBefore": 1374,
+            "hpAfter": 1374,
+            "hits": [],
+            "parried": false,
+            "evaded": true
+          },
+          {
+            "actorId": "HEAL",
+            "hpBefore": 1013,
+            "hpAfter": 1013,
+            "hits": [],
+            "parried": false,
+            "evaded": true
+          }
+        ],
+        "verified": true
+      },
+      {
+        "pageMs": 32934,
+        "serial": 116,
+        "castId": "ENEMY_F001_7/3/6",
+        "nodeId": "ENEMY_F001_7_NORMAL",
+        "count": 6,
+        "phaseEvidence": "CAST_COUNT_STRICTLY_AFTER_PHASE_CHANGE",
+        "results": [
+          {
+            "actorId": "PLAYER",
+            "hpBefore": 602,
+            "hpAfter": 450,
+            "hits": [
+              152
+            ],
+            "parried": false,
+            "evaded": false
+          },
+          {
+            "actorId": "DPS",
+            "hpBefore": 500,
+            "hpAfter": 297,
+            "hits": [
+              203
+            ],
+            "parried": false,
+            "evaded": false
+          },
+          {
+            "actorId": "TANK",
+            "hpBefore": 1374,
+            "hpAfter": 1267,
+            "hits": [
+              107
+            ],
+            "parried": false,
+            "evaded": false
+          },
+          {
+            "actorId": "HEAL",
+            "hpBefore": 1013,
+            "hpAfter": 905,
+            "hits": [
+              108
+            ],
+            "parried": false,
+            "evaded": false
+          }
+        ],
+        "verified": true
+      }
+    ],
+    "verifiedSecondPhaseAttacks": [
+      {
+        "pageMs": 32934,
+        "serial": 116,
+        "castId": "ENEMY_F001_7/2/3",
+        "nodeId": "ENEMY_F001_7_NORMAL",
+        "count": 3,
+        "phaseEvidence": "CAST_COUNT_STRICTLY_AFTER_PHASE_CHANGE",
+        "results": [
+          {
+            "actorId": "PLAYER",
+            "hpBefore": 754,
+            "hpAfter": 602,
+            "hits": [
+              152
+            ],
+            "parried": false,
+            "evaded": false
+          },
+          {
+            "actorId": "DPS",
+            "hpBefore": 703,
+            "hpAfter": 500,
+            "hits": [
+              203
+            ],
+            "parried": false,
+            "evaded": false
+          },
+          {
+            "actorId": "TANK",
+            "hpBefore": 1374,
+            "hpAfter": 1374,
+            "hits": [],
+            "parried": false,
+            "evaded": true
+          },
+          {
+            "actorId": "HEAL",
+            "hpBefore": 1013,
+            "hpAfter": 1013,
+            "hits": [],
+            "parried": false,
+            "evaded": true
+          }
+        ],
+        "verified": true
+      },
+      {
+        "pageMs": 32934,
+        "serial": 116,
+        "castId": "ENEMY_F001_7/3/6",
+        "nodeId": "ENEMY_F001_7_NORMAL",
+        "count": 6,
+        "phaseEvidence": "CAST_COUNT_STRICTLY_AFTER_PHASE_CHANGE",
+        "results": [
+          {
+            "actorId": "PLAYER",
+            "hpBefore": 602,
+            "hpAfter": 450,
+            "hits": [
+              152
+            ],
+            "parried": false,
+            "evaded": false
+          },
+          {
+            "actorId": "DPS",
+            "hpBefore": 500,
+            "hpAfter": 297,
+            "hits": [
+              203
+            ],
+            "parried": false,
+            "evaded": false
+          },
+          {
+            "actorId": "TANK",
+            "hpBefore": 1374,
+            "hpAfter": 1267,
+            "hits": [
+              107
+            ],
+            "parried": false,
+            "evaded": false
+          },
+          {
+            "actorId": "HEAL",
+            "hpBefore": 1013,
+            "hpAfter": 905,
+            "hits": [
+              108
+            ],
+            "parried": false,
+            "evaded": false
+          }
+        ],
+        "verified": true
+      }
+    ],
+    "sameCountCastsNotUsedForPhaseProof": [
+      "ENEMY_F001_7/1/0"
+    ],
+    "testWins": [
+      {
+        "serial": 116,
+        "rank": "FLOOR_BOSS"
+      }
+    ],
+    "normalWinIncrement": 0,
+    "limits": {
+      "ctbCountsAreNotMilliseconds": true,
+      "renderCallbacksNotPresentedFrames": true,
+      "subjectiveReadabilityNotMeasured": true,
+      "normalSaveNotReinspectedInThisReport": true
+    }
+  },
+  "normalProgress": {
+    "lastDirectObservedWins": 98,
+    "normalWinIncrement": 0,
+    "unobservedSourceIntervalNotBackfilled": true,
+    "lastSubmittedNormalRevision": 573,
+    "reportedCopySourceRevision": 642,
+    "normalReturnObserved": false,
+    "naturalUnlockObserved": false
+  },
+  "timing": {
+    "allActionsMaxCallbackIntervalMs": 49,
+    "combatActions": 6,
+    "combatCallbackIntervals": 518,
+    "combatMaxCallbackIntervalMs": 41,
+    "combatOver50": 0,
+    "combatP95Over33": 0
+  },
+  "visibility": {
+    "events": 2,
+    "actionsAffected": 0
+  },
+  "errors": [],
+  "q5Complete": false
+}

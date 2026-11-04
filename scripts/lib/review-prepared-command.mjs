@@ -1,3 +1,4 @@
+import {assertOrdinaryProgressionReport} from './progression-report-domain.mjs';
 import assert from 'node:assert/strict';
 
 function callbacks(actions){
@@ -7,6 +8,7 @@ function callbacks(actions){
 
 /** A command check may contain one page and no reload. Preserve that scope. */
 export function reviewPreparedCommand(r,previous,deployment){
+ assertOrdinaryProgressionReport(r);
  assert.equal(r.version,'progression-device-report-2');assert.equal(r.scope,'ACTUAL_GAME_INPUT_AND_SAVE_OBSERVATION');
  assert.equal(r.device.classification,'IPHONE_SAFARI');assert.equal(r.device.browser,'Safari');
  assert.deepEqual(r.currentBuild,{commit:deployment.implementationCommit,dirty:false});
