@@ -1,0 +1,20 @@
+{
+  "scope": "LOCAL_CONTROLLED_FIXTURES_AND_PACKAGED_PREFLIGHT",
+  "source": {
+    "chromiumReactions": 7,
+    "webkitReactions": 7,
+    "chromiumResultRegression": 9
+  },
+  "packaged": {
+    "webkitReactions": 7,
+    "webkitProgression": 8,
+    "webkitLegacy": 4,
+    "ordinaryEntrySkipped": 1
+  },
+  "passed": 42,
+  "saveEquality": "SELF_AND_ALLY_PARRY_UI_VS_HEADLESS_FULL_SAVE",
+  "upgradeFrom": "a7040e6466c531e0edff15b9ea59e7b582f86778",
+  "upgradeTo": "43ee9771e79bc4b43cf3057ff6bba94df62dd7c2",
+  "physicalFixVerified": false,
+  "gameplayMathChanged": false
+}

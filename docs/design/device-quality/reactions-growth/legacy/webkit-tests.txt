@@ -1,0 +1,17 @@
+
+> @necromance/ui-client@2.0.0 test
+> playwright test --config playwright.delivery.config.ts device-delivery.spec.ts device-versioned-cache.spec.ts
+
+[WebServer] (node:25054) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:25055) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/device-delivery.spec.ts:6:1 › the packaged root serves only the measurement entry and its dependencies (496ms)
+  ✓  2 tests/device-delivery.spec.ts:11:1 › the isolated package runs a real recorded battle and exports its result (9.2s)
+  ✓  3 tests/device-delivery.spec.ts:16:1 › the packaged cache keeps query URLs and permits offline repeat after preparation (6.5s)
+  ✓  4 tests/device-versioned-cache.spec.ts:6:1 › prepared release navigation and battle remain usable while document responses are stalled, and generic entries stay fresh (19.2s)
+
+  4 passed (36.3s)
