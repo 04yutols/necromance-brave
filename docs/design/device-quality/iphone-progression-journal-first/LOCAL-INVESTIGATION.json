@@ -1,0 +1,90 @@
+{
+  "version": "local-progression-render-investigation-1",
+  "scope": "DESKTOP_CHROME_ISOLATED_FIXTURE_DIAGNOSTIC",
+  "path": "local-cpu/before/chromium-SKEL_DEMON-cpu.json",
+  "sha256": "733cf723ce582358b9942d2896e5889670cbef4ff5436c2a5a437eb51b20676b",
+  "build": {
+    "commit": "f0b5df0b2cd346796c9e5dd72865f5441bed0081",
+    "dirty": false
+  },
+  "fixtureEnemy": "SKEL_DEMON",
+  "profileEnabled": true,
+  "outcomeAndCleanupMatch": true,
+  "callbackMetrics": {
+    "count": 140,
+    "meanMs": 17.360714285714284,
+    "p50Ms": 16.700000286102295,
+    "p95Ms": 20.09999990463257,
+    "maxMs": 33.200000286102295,
+    "over50": 0
+  },
+  "cpuSampleCount": 142,
+  "firstFrame": {
+    "index": 0,
+    "actorId": "PLAYER",
+    "kind": "ATTACK",
+    "time": 0,
+    "totalMs": 31.40000009536743,
+    "work": {
+      "actorPixels": 6.400000095367432,
+      "actorReference": 5.900000095367432,
+      "enemyContact": 4.400000095367432,
+      "layout": 0.19999980926513672,
+      "enemyPixels": 4.300000190734863,
+      "canvasTransfer": 1.0999999046325684,
+      "enemyEffects": 6,
+      "actorEffects": 1.700000286102295,
+      "hud": 0.09999990463256836
+    },
+    "calls": {
+      "actorPixels": 1,
+      "actorReference": 1,
+      "enemyContact": 1,
+      "layout": 1,
+      "enemyPixels": 1,
+      "canvasTransfer": 7,
+      "enemyEffects": 1,
+      "actorEffects": 1,
+      "hud": 1
+    },
+    "bookkeepingMs": 0
+  },
+  "heaviestFrame": {
+    "index": 0,
+    "actorId": "PLAYER",
+    "kind": "ATTACK",
+    "time": 0,
+    "totalMs": 31.40000009536743,
+    "work": {
+      "actorPixels": 6.400000095367432,
+      "actorReference": 5.900000095367432,
+      "enemyContact": 4.400000095367432,
+      "layout": 0.19999980926513672,
+      "enemyPixels": 4.300000190734863,
+      "canvasTransfer": 1.0999999046325684,
+      "enemyEffects": 6,
+      "actorEffects": 1.700000286102295,
+      "hud": 0.09999990463256836
+    },
+    "calls": {
+      "actorPixels": 1,
+      "actorReference": 1,
+      "enemyContact": 1,
+      "layout": 1,
+      "enemyPixels": 1,
+      "canvasTransfer": 7,
+      "enemyEffects": 1,
+      "actorEffects": 1,
+      "hud": 1
+    },
+    "bookkeepingMs": 0
+  },
+  "physical136MsGapReproduced": false,
+  "physicalGapCauseEstablished": false,
+  "limits": [
+    "This controlled fixed replay is not the submitted live elite battle50 or the same gameplay inputs and loadout.",
+    "CPU spans are diagnostic and may overlap. They do not include all command handling, IndexedDB persistence or startup work.",
+    "One desktop run cannot certify iPhone performance or identify which phase produced the reported136ms callback gap."
+  ],
+  "nextWork": "Profile first actual-client command phases locally before proposing another physical replay or speculative rendering change."
+}

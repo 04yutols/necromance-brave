@@ -1,0 +1,6 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {reviewJournalDevice} from './lib/review-journal-device.mjs';
+const root=new URL('../docs/design/device-quality/',import.meta.url),read=async path=>JSON.parse(await readFile(new URL(path,root),'utf8')),raw=await readFile(new URL('iphone-progression-journal-first/raw/progression-device-report-4.json',root)),sha256=createHash('sha256').update(raw).digest('hex');assert.equal(sha256,'4fddbc170ca7e13b34c79751dd33909ad11e6bf3f360359c7ebc93aef56c0c84');
+const review={inputSha256:sha256,...reviewJournalDevice(JSON.parse(raw),await read('iphone-progression-long/REVIEW.json'),await read('progression-journal-fix/delivery/DEPLOYMENT.json'))};await writeFile(new URL('iphone-progression-journal-first/REVIEW.json',root),JSON.stringify(review,null,2)+'\n');console.log(JSON.stringify({saveAnchorMatched:review.saveAnchorAcrossBuilds.matched,observedNewBattles:review.observedNewBattles.length,cumulativeDirectWins:review.cumulativeDirectWins,finalSavedSerial:review.finalSavedSerial,reloadMatched:review.reload.matched,dropped:review.droppedRecords,pending:review.pendingRecords,battleMaxMs:review.battleCallbacks.maxMs,q5Complete:false}));
