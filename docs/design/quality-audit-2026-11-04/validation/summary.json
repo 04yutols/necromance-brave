@@ -1,0 +1,41 @@
+{
+  "build": "e0e5d17207f4",
+  "buildPassed": true,
+  "node": {
+    "engine": 184,
+    "runtime": 196,
+    "mcp": 17,
+    "sync": 7,
+    "scripts": 27,
+    "uniquePassed": 431,
+    "networkRestrictedInitialFailuresRechecked": true
+  },
+  "browser": {
+    "selected": 49,
+    "passed": 42,
+    "failed": 7,
+    "excluded": [
+      "authenticated HTTP sync"
+    ],
+    "fullUiSuite": false
+  },
+  "screens": {
+    "count": 68,
+    "stageHorizontalOverflow": 0,
+    "pageErrors": 0
+  },
+  "referenceCombat": {
+    "floors": [
+      1,
+      5,
+      10
+    ],
+    "seed": 42,
+    "trialsPerSealCondition": 1000,
+    "battles": 6000,
+    "errors": 0,
+    "equipmentProfile": "BASELINE_LEGACY_SKILL_PACKETS_NO_SOULS"
+  },
+  "realDeviceRun": false,
+  "productionSourceChanged": false
+}

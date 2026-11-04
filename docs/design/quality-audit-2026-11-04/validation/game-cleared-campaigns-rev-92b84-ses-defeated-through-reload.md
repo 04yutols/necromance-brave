@@ -1,0 +1,211 @@
+# Test info
+
+- Name: game.spec.ts >> cleared campaigns revisit earlier quest books and keep bosses defeated through reload
+- Location: tests/game.spec.ts:429:1
+
+# Error details
+
+```
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole('heading', { name: '第5層の依頼手帳', exact: true })
+Expected: visible
+Timeout: 15000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" getByRole('heading', { name: '第5層の依頼手帳', exact: true }) with timeout 15000ms
+  - waiting for getByRole('heading', { name: '第5層の依頼手帳', exact: true })
+
+```
+
+```yaml
+- banner: 第5層 / 城塞都市バルディ 0 Col
+- main "冒険画面":
+  - text: 冒険の備え / 街の施設
+  - button "主街へ戻る"
+  - heading "依頼手帳" [level=1]
+  - paragraph: 第5層 / 五層境界の攻略章
+  - text: 報告できる依頼
+  - strong: 0件
+  - text: 報告済み
+  - strong: 0 / 16件
+  - paragraph: 決戦準備の残りは0件。必須依頼を街で報告すると、階層主へ挑めます。
+  - region "第5層の依頼":
+    - article:
+      - text: 決戦準備 / 進行中
+      - heading "第5層 境界の防毒幕：巡回路に残された印" [level=2]
+      - paragraph: 五層境界の前線で防毒幕が傷み、補給隊の出発が止まった。守護者への対抗策と、前線を支える修復を同時に進める。 古戦場の石畳平原から補給隊の標識が消えた。崩れた坑道へ通じる道を調べ、行き交う脅威を減らしてほしい。
+      - term: フィールドの開拓%
+      - definition: 0 / 80
+      - term: 通常種の巡回討伐
+      - definition: 0 / 45
+      - group: 報酬を確認
+      - button "街で報告する" [disabled]
+      - paragraph: 目標を達成すると、街で報告できます。
+    - article:
+      - text: 決戦準備 / 前提条件の達成待ち
+      - heading "第5層 工房へ渡す修復材" [level=2]
+      - paragraph: 防毒幕の修復に使う鉱石と運搬費を、街の補給係へ届ける。仲間それぞれの財布には手を付けず、私の持ち分から用意する。
+      - term: 納品 816 Col / 下級鉱石 18 / 中級鉱石 0
+      - definition: 0 / 1
+      - group: 報酬を確認
+      - button "街で報告する" [disabled]
+      - paragraph: 先行する依頼を進めると受けられます。
+    - article:
+      - text: 決戦準備 / 前提条件の達成待ち
+      - heading "第5層 前線へ届く足音" [level=2]
+      - paragraph: 前線兵舎：鉄盾の陣に物資を届け切るため、周囲の道を確保し、現地で通用する武器を点検する。
+      - term: 前線の開拓%
+      - definition: 0 / 100
+      - term: 現役の所持武器の強化値
+      - definition: 0 / 6
+      - group: 報酬を確認
+      - button "街で報告する" [disabled]
+      - paragraph: 先行する依頼を進めると受けられます。
+    - article:
+      - text: 決戦準備 / 進行中
+      - heading "第5層 群れの移動を追う" [level=2]
+      - paragraph: 石造迷宮・黒鉄荒野深淵執行者と石造迷宮・黒鉄荒野捕食植物・樹精の活動が崩れた坑道で重なっている。両方の群れを調べ、移動の変化を記録する。
+      - term: 石造迷宮・黒鉄荒野深淵執行者
+      - definition: 0 / 20
+      - term: 石造迷宮・黒鉄荒野捕食植物・樹精
+      - definition: 0 / 20
+      - group: 報酬を確認
+      - button "街で報告する" [disabled]
+      - paragraph: 目標を達成すると、街で報告できます。
+    - article:
+      - text: 決戦準備 / 前提条件の達成待ち
+      - heading "第5層 危険種の巣を断つ" [level=2]
+      - paragraph: 古戦場の石畳平原で白夜の亜竜・結晶竜の脅威を減らす。討伐のたび、逃げ道と補給路を確かめながら記録を重ねる。
+      - term: 白夜の亜竜・結晶竜
+      - definition: 0 / 11
+      - group: 報酬を確認
+      - button "街で報告する" [disabled]
+      - paragraph: 先行する依頼を進めると受けられます。
+    - article:
+      - text: 決戦準備 / 前提条件の達成待ち
+      - heading "第5層 迷宮側の脅威を除く" [level=2]
+      - paragraph: 白夜の飛竜・怪鳥が迷宮の出入口を脅かす。忘れられた地下武具庫の外縁も調べ、封印へ向かう道と主へ直行する道を比較する。
+      - term: 白夜の飛竜・怪鳥
+      - definition: 0 / 11
+      - term: 封印機構の開拓%
+      - definition: 0 / 80
+      - group: 報酬を確認
+      - button "街で報告する" [disabled]
+      - paragraph: 先行する依頼を進めると受けられます。
+    - article:
+      - text: 決戦準備 / 進行中
+      - heading "第5層 欠けた碑文の写し" [level=2]
+      - paragraph: 崩れた坑道に残された碑文を写し、今の地図と照らし合わせる。古い地名と新しい道の食い違いを見つけたい。
+      - term: フィールドの開拓%
+      - definition: 0 / 100
+      - term: 石碑の解読
+      - definition: 0 / 1
+      - group: 報酬を確認
+      - button "街で報告する" [disabled]
+      - paragraph: 目標を達成すると、街で報告できます。
+    - article:
+      - text: 決戦準備 / 前提条件の達成待ち
+      - heading "第5層 四人で確かめる手順" [level=2]
+      - paragraph: 居合の石碑祠を調べながら、受け流し、交代、弱点への体幹攻撃を実戦で試す。四人それぞれの判断で立て直せる手順を探す。
+      - term: 古祠の開拓%
+      - definition: 0 / 80
+      - term: 本人のパリィ・交代・弱点BREAK
+      - definition: 0 / 22
+      - group: 報酬を確認
+      - button "街で報告する" [disabled]
+      - paragraph: 先行する依頼を進めると受けられます。
+    - article:
+      - text: 決戦準備 / 前提条件の達成待ち
+      - heading "第5層 決戦路の照合" [level=2]
+      - paragraph: 白骨騎士の霊廟の道筋と巡回記録を照らし合わせる。大扉を見つけるだけでなく、出撃と帰還を支える記録を揃えてほしい。
+      - term: 迷宮の開拓%
+      - definition: 0 / 100
+      - term: 石碑の解読
+      - definition: 0 / 2
+      - term: 通常種の巡回討伐
+      - definition: 0 / 180
+      - group: 報酬を確認
+      - button "街で報告する" [disabled]
+      - paragraph: 先行する依頼を進めると受けられます。
+    - article:
+      - text: 任意の依頼 / 進行中
+      - heading "第5層 野営の食卓" [level=2]
+      - paragraph: 崩れた坑道を歩く日の合間に、手に入れた食材で野営食を作る。急ぐ日にも、四人で準備を話す時間を取ろう。
+      - term: 野営料理
+      - definition: 0 / 2
+      - group: 報酬を確認
+      - button "街で報告する" [disabled]
+      - paragraph: 目標を達成すると、街で報告できます。
+    - article:
+      - text: 任意の依頼 / 前提条件の達成待ち
+      - heading "第5層 帰らなかった調査員" [level=2]
+      - paragraph: 先行調査隊の帰還が遅れている。救援信号を見つけたら、護衛対象を生かしたまま危険地帯を抜けてほしい。
+      - term: 調査隊の救援
+      - definition: 0 / 1
+      - group: 報酬を確認
+      - button "街で報告する" [disabled]
+      - paragraph: 先行する依頼を進めると受けられます。
+    - article:
+      - text: 任意の依頼 / 前提条件の達成待ち
+      - heading "第5層 次の一歩のために" [level=2]
+      - paragraph: 無首の剣聖・デュラハン・ロードとの戦いを終えたら、四人でこの層の記録を読み返す。残した依頼と次の層へ持っていく準備を確かめよう。
+      - term: 階層主の討伐
+      - definition: 2 / 2
+      - group: 報酬を確認
+      - button "街で報告する" [disabled]
+      - paragraph: 先行する依頼を進めると受けられます。
+    - article:
+      - text: 決戦準備 / 進行中
+      - heading "第5層 異変の残響を集める" [level=2]
+      - paragraph: 五層ごとの境界で防毒幕の記録に異常が現れた。周辺の群れを再調査し、通常の層との違いを確かめる。
+      - term: 通常種の巡回討伐
+      - definition: 0 / 180
+      - term: 石造迷宮・黒鉄荒野暗殺教団・背教者
+      - definition: 0 / 20
+      - group: 報酬を確認
+      - button "街で報告する" [disabled]
+      - paragraph: 目標を達成すると、街で報告できます。
+    - article:
+      - text: 決戦準備 / 前提条件の達成待ち
+      - heading "第5層 対抗装備の点検" [level=2]
+      - paragraph: 境界の主への備えとして、武器の整備と薬の確保を行う。防毒幕の補強にも素材が必要だ。
+      - term: 現役の所持武器の強化値
+      - definition: 0 / 6
+      - term: 納品 544 Col / 下級鉱石 18 / 中級鉱石 2
+      - definition: 0 / 1
+      - group: 報酬を確認
+      - button "街で報告する" [disabled]
+      - paragraph: 先行する依頼を進めると受けられます。
+    - article:
+      - text: 決戦準備 / 前提条件の達成待ち
+      - heading "第5層 第二の前線を確保する" [level=2]
+      - paragraph: 前線兵舎：鉄盾の陣と白骨騎士の霊廟の二か所で対抗手順を試し、危険種の動きも追い続ける。
+      - term: 前線の開拓%
+      - definition: 0 / 100
+      - term: 迷宮の開拓%
+      - definition: 0 / 100
+      - term: 白夜の飛竜・怪鳥
+      - definition: 0 / 11
+      - group: 報酬を確認
+      - button "街で報告する" [disabled]
+      - paragraph: 先行する依頼を進めると受けられます。
+    - article:
+      - text: 決戦準備 / 前提条件の達成待ち
+      - heading "第5層 出撃前の作戦会議" [level=2]
+      - paragraph: 巡回図と調査記録を広げ、境界の主にどう挑むかを相談する。封印を使う場合も、使わない場合も、予兆と交代の手順を揃えておこう。
+      - term: 本人のパリィ・交代・弱点BREAK
+      - definition: 0 / 43
+      - group: 報酬を確認
+      - button "街で報告する" [disabled]
+      - paragraph: 先行する依頼を進めると受けられます。
+- status: 第5層の街へ移動した
+- contentinfo "主要画面":
+  - button "主街"
+  - button "地図"
+  - button "探索"
+  - button "ソウル"
+  - button "手帳"
+```
+

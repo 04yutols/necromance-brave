@@ -1,0 +1,23 @@
+{
+  "checklistItems": 120,
+  "brokenLinks": [],
+  "placeholders": false,
+  "emoji": false,
+  "playback": [
+    {
+      "response": "FLOW",
+      "finished": true,
+      "errors": []
+    },
+    {
+      "response": "PARRY",
+      "finished": true,
+      "errors": []
+    },
+    {
+      "response": "BREAK",
+      "finished": true,
+      "errors": []
+    }
+  ]
+}

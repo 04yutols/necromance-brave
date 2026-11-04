@@ -1,0 +1,12 @@
+import {fileURLToPath} from 'node:url';
+if(!process.env.QUALITY_AUDIT_DIR)throw new Error('Set QUALITY_AUDIT_DIR to a new evidence directory');
+import {createRequire} from 'node:module';
+import {writeFile} from 'node:fs/promises';
+const base=fileURLToPath(new URL('../../../../',import.meta.url)).slice(0,-1),root=process.env.QUALITY_AUDIT_DIR;
+const {chromium}=createRequire(base+'/package.json')('@playwright/test');
+const browser=await chromium.launch({channel:'chrome',headless:true}),context=await browser.newContext({viewport:{width:390,height:645},reducedMotion:'reduce'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:4173/');await page.locator('#player-name').waitFor();
+const hiddenBefore=!await page.locator('[data-action="world-open"]').isVisible();await page.locator('.entry-world>summary').click();await page.locator('[data-action="world-open"]').click();await page.locator('[data-world-screen]').waitFor();
+await page.locator('[data-action="world-pause"]').click();await page.locator('#zone-stage').evaluate(e=>e.scrollTop=0);await page.locator('#app-viewport').screenshot({path:root+'/screens/world-390x645.png'});
+const metrics=await page.evaluate(()=>{const e=document.querySelector('#zone-stage');return{height:e.clientHeight,scrollHeight:e.scrollHeight,scrollScreens:e.scrollHeight/e.clientHeight};});
+await writeFile(root+'/world-smoke.json',JSON.stringify({scope:'ISOLATED_FRESH_WORLD_SMOKE_NOT_FULL_FAILED_TEST_REPLACEMENT',hiddenBefore,openedAfterExpandingDetails:await page.locator('[data-world-screen]').isVisible(),paused:await page.locator('[data-action="world-pause"]').textContent(),metrics,errors},null,2)+'\n');await browser.close();

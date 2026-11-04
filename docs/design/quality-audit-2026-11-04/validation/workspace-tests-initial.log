@@ -1,0 +1,2602 @@
+
+> @necromance/cardinal-engine@2.0.0 test
+> node --test dist/__tests__/*.test.js
+
+TAP version 13
+# Subtest: all 252 equipment and dominant-stat queries resolve to exactly 74 eligible authority vectors
+ok 1 - all 252 equipment and dominant-stat queries resolve to exactly 74 eligible authority vectors
+  ---
+  duration_ms: 14.280791
+  type: 'test'
+  ...
+# Subtest: every five through twenty-four hit distribution sums exactly to its rational total
+ok 2 - every five through twenty-four hit distribution sums exactly to its rational total
+  ---
+  duration_ms: 2.863
+  type: 'test'
+  ...
+# Subtest: all ten authority passive coefficients have explicit integer boundaries and a separate growth cap
+ok 3 - all ten authority passive coefficients have explicit integer boundaries and a separate growth cap
+  ---
+  duration_ms: 0.191417
+  type: 'test'
+  ...
+# Subtest: element ties, canonical overrides and all one hundred floor shields follow the same rules
+ok 4 - element ties, canonical overrides and all one hundred floor shields follow the same rules
+  ---
+  duration_ms: 1.883583
+  type: 'test'
+  ...
+# Subtest: authority reference tables reject stale coefficients and duplicate sections
+ok 5 - authority reference tables reject stale coefficients and duplicate sections
+  ---
+  duration_ms: 15.719625
+  type: 'test'
+  ...
+# Subtest: the frozen stone hall grammar replays its material identity without a caller random stream
+ok 6 - the frozen stone hall grammar replays its material identity without a caller random stream
+  ---
+  duration_ms: 5.129375
+  type: 'test'
+  ...
+# Subtest: authored locations resolve before broad biomes and every supported floor and spot has a reproducible site
+ok 7 - authored locations resolve before broad biomes and every supported floor and spot has a reproducible site
+  ---
+  duration_ms: 15.369791
+  type: 'test'
+  ...
+# Subtest: the three floor recipe identities survive JSON replay and keep roots behind the fighting plane
+ok 8 - the three floor recipe identities survive JSON replay and keep roots behind the fighting plane
+  ---
+  duration_ms: 6.813125
+  type: 'test'
+  ...
+# Subtest: floor identity varies materials while preserving the quiet framing grammar
+ok 9 - floor identity varies materials while preserving the quiet framing grammar
+  ---
+  duration_ms: 36.351875
+  type: 'test'
+  ...
+# Subtest: native hit times, stops and actual per-target hits control the reflection
+ok 10 - native hit times, stops and actual per-target hits control the reflection
+  ---
+  duration_ms: 3.67475
+  type: 'test'
+  ...
+# Subtest: parry, evade and missing hits never produce contact pools or extend an action
+ok 11 - parry, evade and missing hits never produce contact pools or extend an action
+  ---
+  duration_ms: 0.366709
+  type: 'test'
+  ...
+# Subtest: lighting recipes reject unsupported elements, invalid timing and changed profiles
+ok 12 - lighting recipes reject unsupported elements, invalid timing and changed profiles
+  ---
+  duration_ms: 5.457625
+  type: 'test'
+  ...
+# Subtest: only the identified authored boss gets its own two forms without changing the generated enemy definition
+ok 13 - only the identified authored boss gets its own two forms without changing the generated enemy definition
+  ---
+  duration_ms: 44.470667
+  type: 'test'
+  ...
+# Subtest: boss windup, four physical cuts, hitstops, foot anchors, visible blade contacts and recovery are native pixel poses
+ok 14 - boss windup, four physical cuts, hitstops, foot anchors, visible blade contacts and recovery are native pixel poses
+  ---
+  duration_ms: 4495.280125
+  type: 'test'
+  ...
+# Subtest: all roles and seven actual weapons can contact both boss silhouettes
+ok 15 - all roles and seven actual weapons can contact both boss silhouettes
+  ---
+  duration_ms: 12363.314792
+  type: 'test'
+  ...
+# Subtest: recipes replay and reject altered data, while transitions discard the shield without changing identity
+ok 16 - recipes replay and reject altered data, while transitions discard the shield without changing identity
+  ---
+  duration_ms: 77.08125
+  type: 'test'
+  ...
+# Subtest: each physical wave is bounded and every party face is excluded from both effect layers
+ok 17 - each physical wave is bounded and every party face is excluded from both effect layers
+  ---
+  duration_ms: 87.216708
+  type: 'test'
+  ...
+# Subtest: boss generators preserve canonical stats and attach exact typed attacks, names and aura opcodes
+ok 18 - boss generators preserve canonical stats and attach exact typed attacks, names and aura opcodes
+  ---
+  duration_ms: 8.421625
+  type: 'test'
+  ...
+# Subtest: boss opcode table rejects drift and repeated markers
+ok 19 - boss opcode table rejects drift and repeated markers
+  ---
+  duration_ms: 23.397958
+  type: 'test'
+  ...
+# Subtest: all hundred floors have deterministic connected campaign chapters with canonical rewards and governed narrative
+ok 20 - all hundred floors have deterministic connected campaign chapters with canonical rewards and governed narrative
+  ---
+  duration_ms: 98.848042
+  type: 'test'
+  ...
+# Subtest: campaign routes expose every objective and field species alternate without changing legacy routes
+ok 21 - campaign routes expose every objective and field species alternate without changing legacy routes
+  ---
+  duration_ms: 417.405375
+  type: 'test'
+  ...
+# Subtest: layer and impact views preserve validation and input identity for all replay versions
+ok 22 - layer and impact views preserve validation and input identity for all replay versions
+  ---
+  duration_ms: 22060.642792
+  type: 'test'
+  ...
+# Subtest: existing accepted characters, weapons and motion retain their pixels
+ok 23 - existing accepted characters, weapons and motion retain their pixels
+  ---
+  duration_ms: 2612.764667
+  type: 'test'
+  ...
+# Subtest: new renderer replays complete version-one recipes and rejects mixed versions
+ok 24 - new renderer replays complete version-one recipes and rejects mixed versions
+  ---
+  duration_ms: 3509.991125
+  type: 'test'
+  ...
+# Subtest: idle axe clears every reviewed face without moving the main grip, body or strike
+ok 25 - idle axe clears every reviewed face without moving the main grip, body or strike
+  ---
+  duration_ms: 7773.429208
+  type: 'test'
+  ...
+# Subtest: all four roles and seven actual main weapons preserve ground, contact and recovery on three target sizes
+ok 26 - all four roles and seven actual main weapons preserve ground, contact and recovery on three target sizes
+  ---
+  duration_ms: 7349.828083
+  type: 'test'
+  ...
+# Subtest: every main and secondary topology keeps the actual gear and a connected second arm
+ok 27 - every main and secondary topology keeps the actual gear and a connected second arm
+  ---
+  duration_ms: 7542.189709
+  type: 'test'
+  ...
+# Subtest: new main tips and every secondary pivot lie on visible material, with distinct silhouettes
+ok 28 - new main tips and every secondary pivot lie on visible material, with distinct silhouettes
+  ---
+  duration_ms: 8.569666
+  type: 'test'
+  ...
+# Subtest: stable subject identity keeps the face when equipment changes; healer is a separate material and hood
+ok 29 - stable subject identity keeps the face when equipment changes; healer is a separate material and hood
+  ---
+  duration_ms: 536.290542
+  type: 'test'
+  ...
+# Subtest: recipes reproduce after serialization, cache eviction and seeking; damaged identities are rejected
+ok 30 - recipes reproduce after serialization, cache eviction and seeking; damaged identities are rejected
+  ---
+  duration_ms: 1774.291125
+  type: 'test'
+  ...
+# Subtest: secondary item identity has its own accent stream and never changes the main scene identity
+ok 31 - secondary item identity has its own accent stream and never changes the main scene identity
+  ---
+  duration_ms: 1280.21075
+  type: 'test'
+  ...
+# Subtest: reviewed attack heads retain the right-facing gaze and open-eye artwork
+ok 32 - reviewed attack heads retain the right-facing gaze and open-eye artwork
+  ---
+  duration_ms: 25.036
+  type: 'test'
+  ...
+# Subtest: idle and hurt expressions cannot silently become the combat head
+ok 33 - idle and hurt expressions cannot silently become the combat head
+  ---
+  duration_ms: 39.083083
+  type: 'test'
+  ...
+# Subtest: each supported attack keeps the reviewed head facing the enemy through recovery
+ok 34 - each supported attack keeps the reviewed head facing the enemy through recovery
+  ---
+  duration_ms: 1470.65675
+  type: 'test'
+  ...
+# Subtest: the restored signature renderer retains all accepted source pixels
+ok 35 - the restored signature renderer retains all accepted source pixels
+  ---
+  duration_ms: 1499.223708
+  type: 'test'
+  ...
+# Subtest: supported roles and weapons retain real blade contact, hitstop, settled pixels and bounded reaction
+ok 36 - supported roles and weapons retain real blade contact, hitstop, settled pixels and bounded reaction
+  ---
+  duration_ms: 6024.666583
+  type: 'test'
+  ...
+# Subtest: retargeted two-hand grips stay on the shaft with connected IK for the full native timeline
+ok 37 - retargeted two-hand grips stay on the shaft with connected IK for the full native timeline
+  ---
+  duration_ms: 1201.735334
+  type: 'test'
+  ...
+# Subtest: effect silhouettes remain distinct, protect the actor, and use one bounded camera impulse
+ok 38 - effect silhouettes remain distinct, protect the actor, and use one bounded camera impulse
+  ---
+  duration_ms: 1429.263959
+  type: 'test'
+  ...
+# Subtest: simultaneous and repeated casts protect faces, preserve focus and reject lane overlaps
+ok 39 - simultaneous and repeated casts protect faces, preserve focus and reject lane overlaps
+  ---
+  duration_ms: 673.943458
+  type: 'test'
+  ...
+# Subtest: seeking and saved recipes reproduce frames while bad versions and mutable outputs cannot change them
+ok 40 - seeking and saved recipes reproduce frames while bad versions and mutable outputs cannot change them
+  ---
+  duration_ms: 70.81375
+  type: 'test'
+  ...
+# Subtest: all one hundred floor facility quotes use canonical BaseCol and exact integer rounding
+ok 41 - all one hundred floor facility quotes use canonical BaseCol and exact integer rounding
+  ---
+  duration_ms: 2.334666
+  type: 'test'
+  ...
+# Subtest: ingredient probability boundaries and seed replay include guaranteed rabbit meat and independent materials
+ok 42 - ingredient probability boundaries and seed replay include guaranteed rabbit meat and independent materials
+  ---
+  duration_ms: 3.009583
+  type: 'test'
+  ...
+# Subtest: economic reference gate rejects stale values and duplicate blocks
+ok 43 - economic reference gate rejects stale values and duplicate blocks
+  ---
+  duration_ms: 25.353
+  type: 'test'
+  ...
+# Subtest: invalid economic configuration fails the master gate before negative prices or oversized probabilities can enter runtime
+ok 44 - invalid economic configuration fails the master gate before negative prices or oversized probabilities can enter runtime
+  ---
+  duration_ms: 0.39275
+  type: 'test'
+  ...
+# Subtest: all floors use generated HP and ATK for rare species and valid souls with explicit defense and evasion
+ok 45 - all floors use generated HP and ATK for rare species and valid souls with explicit defense and evasion
+  ---
+  duration_ms: 29.0065
+  type: 'test'
+  ...
+# Subtest: rare previews are deterministic per node visit without changing the supplied random stream
+ok 46 - rare previews are deterministic per node visit without changing the supplied random stream
+  ---
+  duration_ms: 16.893708
+  type: 'test'
+  ...
+# Subtest: all fourteen generated skeletons have their own catalog art and the eighteen previous part recipes retain exact pixels
+ok 47 - all fourteen generated skeletons have their own catalog art and the eighteen previous part recipes retain exact pixels
+  ---
+  duration_ms: 1900.476083
+  type: 'test'
+  ...
+# Subtest: four-legged drakes and hoofed demons keep their heads connected to every supporting foot before defeat
+ok 48 - four-legged drakes and hoofed demons keep their heads connected to every supporting foot before defeat
+  ---
+  duration_ms: 233.268333
+  type: 'test'
+  ...
+# Subtest: the drake jaw opens in anticipation and the demon retains its grip throughout the full attack
+ok 49 - the drake jaw opens in anticipation and the demon retains its grip throughout the full attack
+  ---
+  duration_ms: 1453.731459
+  type: 'test'
+  ...
+# Subtest: both apex idle loops replay without shifting floor anchors and strong forms add distinct parts
+ok 50 - both apex idle loops replay without shifting floor anchors and strong forms add distinct parts
+  ---
+  duration_ms: 1305.854833
+  type: 'test'
+  ...
+# Subtest: all twelve accepted species cast recipes retain exact historical review pixels
+ok 51 - all twelve accepted species cast recipes retain exact historical review pixels
+  ---
+  duration_ms: 1275.613333
+  type: 'test'
+  ...
+# Subtest: prepared hits retain the charge; interruptions settle and killing hits never resume it
+ok 52 - prepared hits retain the charge; interruptions settle and killing hits never resume it
+  ---
+  duration_ms: 1248.304375
+  type: 'test'
+  ...
+# Subtest: linked recovery begins at the real release pose and delays appendages without shifting supports
+ok 53 - linked recovery begins at the real release pose and delays appendages without shifting supports
+  ---
+  duration_ms: 7760.107875
+  type: 'test'
+  ...
+# Subtest: incoming contacts for all weapon classes land on opaque prepared silhouettes
+ok 54 - incoming contacts for all weapon classes land on opaque prepared silhouettes
+  ---
+  duration_ms: 5021.113333
+  type: 'test'
+  ...
+# Subtest: interrupted charge effects dissipate without projectiles or contact sparks and recipes reject drift
+ok 55 - interrupted charge effects dissipate without projectiles or contact sparks and recipes reject drift
+  ---
+  duration_ms: 563.644208
+  type: 'test'
+  ...
+# Subtest: all twenty-four normal and strong reaction recipes replay the archived review pixels
+ok 56 - all twenty-four normal and strong reaction recipes replay the archived review pixels
+  ---
+  duration_ms: 2072.689459
+  type: 'test'
+  ...
+# Subtest: transition poses retain a connected head, emitter and planted supports
+ok 57 - transition poses retain a connected head, emitter and planted supports
+  ---
+  duration_ms: 799.02375
+  type: 'test'
+  ...
+# Subtest: apex transitions keep separate brief and recipe digests and replay all sixteen archived examples
+ok 58 - apex transitions keep separate brief and recipe digests and replay all sixteen archived examples
+  ---
+  duration_ms: 1654.424125
+  type: 'test'
+  ...
+# Subtest: cast recipes preserve the real skill identity, limits and source body recipe
+ok 59 - cast recipes preserve the real skill identity, limits and source body recipe
+  ---
+  duration_ms: 11.365
+  type: 'test'
+  ...
+# Subtest: both cast bodies keep all feet grounded and their source joined to the silhouette
+ok 60 - both cast bodies keep all feet grounded and their source joined to the silhouette
+  ---
+  duration_ms: 2446.731833
+  type: 'test'
+  ...
+# Subtest: four elements have distinct effects, exact replay and no face or fixed HUD coverage
+ok 61 - four elements have distinct effects, exact replay and no face or fixed HUD coverage
+  ---
+  duration_ms: 994.963417
+  type: 'test'
+  ...
+# Subtest: a miss or a parry has no damaging contact burst, and no pulses are invented after a recorded last hit
+ok 62 - a miss or a parry has no damaging contact burst, and no pulses are invented after a recorded last hit
+  ---
+  duration_ms: 33.31225
+  type: 'test'
+  ...
+# Subtest: all twenty-two previous native enemy forms retain accepted recipes and pixels
+ok 63 - all twenty-two previous native enemy forms retain accepted recipes and pixels
+  ---
+  duration_ms: 959.046083
+  type: 'test'
+  ...
+# Subtest: a real six-hit boss recipe uses its existing hit count and never creates a contact after the last recorded hit
+ok 64 - a real six-hit boss recipe uses its existing hit count and never creates a contact after the last recorded hit
+  ---
+  duration_ms: 33.332583
+  type: 'test'
+  ...
+# Subtest: all twelve previously accepted enemy recipes and their source pixels remain replayable
+ok 65 - all twelve previously accepted enemy recipes and their source pixels remain replayable
+  ---
+  duration_ms: 488.813959
+  type: 'test'
+  ...
+# Subtest: spear grips, maul grips and both dagger hands stay attached throughout attacks and recoil
+ok 66 - spear grips, maul grips and both dagger hands stay attached throughout attacks and recoil
+  ---
+  duration_ms: 2983.765875
+  type: 'test'
+  ...
+# Subtest: heads remain physically joined to the body before defeat and all supporting feet remain visible
+ok 67 - heads remain physically joined to the body before defeat and all supporting feet remain visible
+  ---
+  duration_ms: 143.281583
+  type: 'test'
+  ...
+# Subtest: new idle loops retain ground and exact replay, and the three attack weights remain distinct
+ok 68 - new idle loops retain ground and exact replay, and the three attack weights remain distinct
+  ---
+  duration_ms: 1279.8005
+  type: 'test'
+  ...
+# Subtest: enemy number anchors follow visible head material across bodies and actions
+ok 69 - enemy number anchors follow visible head material across bodies and actions
+  ---
+  duration_ms: 673.008708
+  type: 'test'
+  ...
+# Subtest: seven main weapons and both large secondary parts preserve contacts and clear native bounds against six extended targets
+ok 70 - seven main weapons and both large secondary parts preserve contacts and clear native bounds against six extended targets
+  ---
+  duration_ms: 15897.6375
+  type: 'test'
+  ...
+# Subtest: adding the eleven part families preserves original materials and emits validated five-pose catalogs
+ok 71 - adding the eleven part families preserves original materials and emits validated five-pose catalogs
+  ---
+  duration_ms: 371.834625
+  type: 'test'
+  ...
+# Subtest: each body has distinct anticipation, strike, hitstop, recovery and defeat with correct ground or floating anchors
+ok 72 - each body has distinct anticipation, strike, hitstop, recovery and defeat with correct ground or floating anchors
+  ---
+  duration_ms: 17247.879125
+  type: 'test'
+  ...
+# Subtest: the enemy contact is on the real cutting edge, mandible or muzzle at impact
+ok 73 - the enemy contact is on the real cutting edge, mandible or muzzle at impact
+  ---
+  duration_ms: 197.019834
+  type: 'test'
+  ...
+# Subtest: every weapon hits each new silhouette and each role can retain its actual equipment against large enemies
+ok 74 - every weapon hits each new silhouette and each role can retain its actual equipment against large enemies
+  ---
+  duration_ms: 31793.4905
+  type: 'test'
+  ...
+# Subtest: old three-species combat recipes retain their exact output with the new implementation
+ok 75 - old three-species combat recipes retain their exact output with the new implementation
+  ---
+  duration_ms: 2264.804459
+  type: 'test'
+  ...
+# Subtest: native recipes are replayable and identity/material choices do not change anatomy or poison caches
+ok 76 - native recipes are replayable and identity/material choices do not change anatomy or poison caches
+  ---
+  duration_ms: 429.407167
+  type: 'test'
+  ...
+# Subtest: accepted six enemy recipes and review pixels remain unchanged after adding floating and rooted rigs
+ok 77 - accepted six enemy recipes and review pixels remain unchanged after adding floating and rooted rigs
+  ---
+  duration_ms: 189.481875
+  type: 'test'
+  ...
+# Subtest: floating bodies have no planted feet, retain a clear floor gap and repeat their idle clock exactly
+ok 78 - floating bodies have no planted feet, retain a clear floor gap and repeat their idle clock exactly
+  ---
+  duration_ms: 487.98575
+  type: 'test'
+  ...
+# Subtest: rooted lunges keep the real roots and shadow fixed when the flower reaches across the battlefield
+ok 79 - rooted lunges keep the real roots and shadow fixed when the flower reaches across the battlefield
+  ---
+  duration_ms: 564.685959
+  type: 'test'
+  ...
+# Subtest: rooted surfaces include the full flower and root crown when targets are distant in depth or sideways
+ok 80 - rooted surfaces include the full flower and root crown when targets are distant in depth or sideways
+  ---
+  duration_ms: 76.822042
+  type: 'test'
+  ...
+# Subtest: a family has a recognizable silhouette across all four elements and one source recipe never changes its rules
+ok 81 - a family has a recognizable silhouette across all four elements and one source recipe never changes its rules
+  ---
+  duration_ms: 890.18175
+  type: 'test'
+  ...
+# Subtest: scope brackets remain quiet, contacts occur only on recorded beats, and a chain has three distinct arrivals
+ok 82 - scope brackets remain quiet, contacts occur only on recorded beats, and a chain has three distinct arrivals
+  ---
+  duration_ms: 359.960458
+  type: 'test'
+  ...
+# Subtest: actual parry, evasion and zero damage never recoil; family impulses stop and stay bounded for sixteen beats
+ok 83 - actual parry, evasion and zero damage never recoil; family impulses stop and stay bounded for sixteen beats
+  ---
+  duration_ms: 192.7375
+  type: 'test'
+  ...
+# Subtest: all new layers protect overlapping face and HUD masks and replay JSON across sources, scopes and beats
+ok 84 - all new layers protect overlapping face and HUD masks and replay JSON across sources, scopes and beats
+  ---
+  duration_ms: 803.548958
+  type: 'test'
+  ...
+# Subtest: the reviewed v2 recipes and every contact, charge and recovery frame replay exactly
+ok 85 - the reviewed v2 recipes and every contact, charge and recovery frame replay exactly
+  ---
+  duration_ms: 20022.201875
+  type: 'test'
+  ...
+# Subtest: ground seals and sprouts use the provided floor even while a victim recoils above it
+ok 86 - ground seals and sprouts use the provided floor even while a victim recoils above it
+  ---
+  duration_ms: 15.923084
+  type: 'test'
+  ...
+# Subtest: real range and hit metadata select the display hierarchy without changing the accepted cast recipe
+ok 87 - real range and hit metadata select the display hierarchy without changing the accepted cast recipe
+  ---
+  duration_ms: 5.567833
+  type: 'test'
+  ...
+# Subtest: normal and strong casts keep native bounds, fixed supports, connected emitters and distinct grand poses
+ok 88 - normal and strong casts keep native bounds, fixed supports, connected emitters and distinct grand poses
+  ---
+  duration_ms: 7618.303833
+  type: 'test'
+  ...
+# Subtest: grand preparations remain continuous through held hits, cancellation and defeat
+ok 89 - grand preparations remain continuous through held hits, cancellation and defeat
+  ---
+  duration_ms: 1371.235958
+  type: 'test'
+  ...
+# Subtest: all four elements protect faces and HUD; interruption, parry and evasion create no damaging contact waves
+ok 90 - all four elements protect faces and HUD; interruption, parry and evasion create no damaging contact waves
+  ---
+  duration_ms: 600.751583
+  type: 'test'
+  ...
+# Subtest: grand heads, emitters and planted supports remain connected throughout preparation and release
+ok 91 - grand heads, emitters and planted supports remain connected throughout preparation and release
+  ---
+  duration_ms: 925.608
+  type: 'test'
+  ...
+# Subtest: all eighty review recipes replay their archived pixels and all seven weapons meet grand preparations
+ok 92 - all eighty review recipes replay their archived pixels and all seven weapons meet grand preparations
+  ---
+  duration_ms: 21341.135542
+  type: 'test'
+  ...
+# Subtest: all eight accepted drake and demon cast recipes keep their exact body and effect review pixels
+ok 93 - all eight accepted drake and demon cast recipes keep their exact body and effect review pixels
+  ---
+  duration_ms: 1771.78775
+  type: 'test'
+  ...
+# Subtest: every new normal and strong cast fits native bounds, preserves its floor model and returns to the accepted idle
+ok 94 - every new normal and strong cast fits native bounds, preserves its floor model and returns to the accepted idle
+  ---
+  duration_ms: 1681.513334
+  type: 'test'
+  ...
+# Subtest: heads and real emitters remain joined through the suspended sleeves, bending stem or articulated neck
+ok 95 - heads and real emitters remain joined through the suspended sleeves, bending stem or articulated neck
+  ---
+  duration_ms: 257.064
+  type: 'test'
+  ...
+# Subtest: gather, release and following cloth or wings have distinct replayable poses and preserve prepared starts
+ok 96 - gather, release and following cloth or wings have distinct replayable poses and preserve prepared starts
+  ---
+  duration_ms: 130.413833
+  type: 'test'
+  ...
+# Subtest: all twelve new element and anatomy combinations protect faces and HUD, and misses gain no contact sparks
+ok 97 - all twelve new element and anatomy combinations protect faces and HUD, and misses gain no contact sparks
+  ---
+  duration_ms: 862.923833
+  type: 'test'
+  ...
+# Subtest: new profiles reject ordinary actions and stale recipes and retain actual target and hit rules
+ok 98 - new profiles reject ordinary actions and stale recipes and retain actual target and hit rules
+  ---
+  duration_ms: 1.481375
+  type: 'test'
+  ...
+# Subtest: version three replays archived version two pixels and preserves its effects and attachment layers
+ok 99 - version three replays archived version two pixels and preserves its effects and attachment layers
+  ---
+  duration_ms: 7953.952167
+  type: 'test'
+  ...
+# Subtest: large secondary equipment clears the unoccluded head through all role and main weapon topologies
+ok 100 - large secondary equipment clears the unoccluded head through all role and main weapon topologies
+  ---
+  duration_ms: 37771.025208
+  type: 'test'
+  ...
+# Subtest: secondary grip stays connected and bounded across three attack paths and target sizes
+ok 101 - secondary grip stays connected and bounded across three attack paths and target sizes
+  ---
+  duration_ms: 11405.334083
+  type: 'test'
+  ...
+# Subtest: rapier and katana retain their contact geometry while steel survives reduced sampling
+ok 102 - rapier and katana retain their contact geometry while steel survives reduced sampling
+  ---
+  duration_ms: 1261.319375
+  type: 'test'
+  ...
+# Subtest: portable SHA-256 matches Node for UTF-8, padding boundaries and large inputs; canonical identities ignore key order
+ok 103 - portable SHA-256 matches Node for UTF-8, padding boundaries and large inputs; canonical identities ignore key order
+  ---
+  duration_ms: 3.95125
+  type: 'test'
+  ...
+# Subtest: semantic settings survive canonical packaging and resolve with each account seed
+ok 104 - semantic settings survive canonical packaging and resolve with each account seed
+  ---
+  duration_ms: 29.073
+  type: 'test'
+  ...
+# Subtest: package import rejects changed numeric data, identity, provenance, future schema and lost semantic data
+ok 105 - package import rejects changed numeric data, identity, provenance, future schema and lost semantic data
+  ---
+  duration_ms: 64.217792
+  type: 'test'
+  ...
+# Subtest: canonical masters match all materialized fields and original source bytes
+ok 106 - canonical masters match all materialized fields and original source bytes
+  ---
+  duration_ms: 18.5835
+  type: 'test'
+  ...
+# Subtest: master validation rejects stale sub-boss HP, boss ATK, upgrades, map payouts and missing floors
+ok 107 - master validation rejects stale sub-boss HP, boss ATK, upgrades, map payouts and missing floors
+  ---
+  duration_ms: 7.801625
+  type: 'test'
+  ...
+# Subtest: weapon rounding and map totals follow materialized integer operations
+ok 108 - weapon rounding and map totals follow materialized integer operations
+  ---
+  duration_ms: 14.549
+  type: 'test'
+  ...
+# Subtest: authored encounter attack ratios preserve all ten historic boss tunings
+ok 109 - authored encounter attack ratios preserve all ten historic boss tunings
+  ---
+  duration_ms: 2.969708
+  type: 'test'
+  ...
+# Subtest: crossover audits enforce both bounds and report actual global margins and coverage
+ok 110 - crossover audits enforce both bounds and report actual global margins and coverage
+  ---
+  duration_ms: 1.600333
+  type: 'test'
+  ...
+# Subtest: reference table validation rejects stale numeric tables and duplicate markers
+ok 111 - reference table validation rejects stale numeric tables and duplicate markers
+  ---
+  duration_ms: 4.464375
+  type: 'test'
+  ...
+# Subtest: standalone integrity gate rejects stale copies, compiled provenance and legacy masters
+ok 112 - standalone integrity gate rejects stale copies, compiled provenance and legacy masters
+  ---
+  duration_ms: 2838.964875
+  type: 'test'
+  ...
+# Subtest: the complete compile, migrate and build gate pipeline accepts schema 1.0 numeric fields with current authored soul definitions
+ok 113 - the complete compile, migrate and build gate pipeline accepts schema 1.0 numeric fields with current authored soul definitions
+  ---
+  duration_ms: 8901.308334
+  type: 'test'
+  ...
+# Subtest: all floors across five seeds contain the required two monoliths and immutable deterministic routes
+ok 114 - all floors across five seeds contain the required two monoliths and immutable deterministic routes
+  ---
+  duration_ms: 189.64425
+  type: 'test'
+  ...
+# Subtest: monolith repairs only change the missing locations and retain matching legacy checkpoints
+ok 115 - monolith repairs only change the missing locations and retain matching legacy checkpoints
+  ---
+  duration_ms: 14.011667
+  type: 'test'
+  ...
+# Subtest: all 100 floors: formulas, 3/5-floor crossovers and complete deterministic manifests
+ok 116 - all 100 floors: formulas, 3/5-floor crossovers and complete deterministic manifests
+  ---
+  duration_ms: 77.2905
+  type: 'test'
+  ...
+# Subtest: seeded character names are safe and unique within each party; full blacklist is enforced
+ok 117 - seeded character names are safe and unique within each party; full blacklist is enforced
+  ---
+  duration_ms: 62.432459
+  type: 'test'
+  ...
+# Subtest: governance rejects unknown, malformed and unresolved variables and all emoji forms
+ok 118 - governance rejects unknown, malformed and unresolved variables and all emoji forms
+  ---
+  duration_ms: 0.198333
+  type: 'test'
+  ...
+# Subtest: the complete 2688-candidate grammar is auditable and generated names fit 4–6 characters
+ok 119 - the complete 2688-candidate grammar is auditable and generated names fit 4–6 characters
+  ---
+  duration_ms: 11.255792
+  type: 'test'
+  ...
+# Subtest: 1680 mutations preserve the base skill and expose effect opcodes; Tier 1 story packs pass governance
+ok 120 - 1680 mutations preserve the base skill and expose effect opcodes; Tier 1 story packs pass governance
+  ---
+  duration_ms: 7.143084
+  type: 'test'
+  ...
+# Subtest: pixel recipes survive JSON and do not advance gameplay PRNG
+ok 121 - pixel recipes survive JSON and do not advance gameplay PRNG
+  ---
+  duration_ms: 15.491333
+  type: 'test'
+  ...
+# Subtest: all eighteen combinations have planted feet, binary transparency, and no clipped canvas edges
+ok 122 - all eighteen combinations have planted feet, binary transparency, and no clipped canvas edges
+  ---
+  duration_ms: 84.748375
+  type: 'test'
+  ...
+# Subtest: asset changes invalidate saved recipes and caller mutations cannot alter the catalog
+ok 123 - asset changes invalidate saved recipes and caller mutations cannot alter the catalog
+  ---
+  duration_ms: 39.493584
+  type: 'test'
+  ...
+# Subtest: unsupported inputs and malformed parts fail instead of silently substituting sprites
+ok 124 - unsupported inputs and malformed parts fail instead of silently substituting sprites
+  ---
+  duration_ms: 13.055834
+  type: 'test'
+  ...
+# Subtest: studio supports only authored rigs and every actor pose has transparent borders and solid grips
+ok 125 - studio supports only authored rigs and every actor pose has transparent borders and solid grips
+  ---
+  duration_ms: 283.272042
+  type: 'test'
+  ...
+# Subtest: every enemy has five distinct grounded poses without stray border pixels
+ok 126 - every enemy has five distinct grounded poses without stray border pixels
+  ---
+  duration_ms: 34.366625
+  type: 'test'
+  ...
+# Subtest: motion is time-based, with ordered anticipation, impact holds and weapon-specific recovery
+ok 127 - motion is time-based, with ordered anticipation, impact holds and weapon-specific recovery
+  ---
+  duration_ms: 0.287917
+  type: 'test'
+  ...
+# Subtest: effects have a short lifecycle, stable seeded particles and binary alpha
+ok 128 - effects have a short lifecycle, stable seeded particles and binary alpha
+  ---
+  duration_ms: 58.562084
+  type: 'test'
+  ...
+# Subtest: recipe replay and scrubbing are independent of render order, cache mutation and gameplay PRNG
+ok 129 - recipe replay and scrubbing are independent of render order, cache mutation and gameplay PRNG
+  ---
+  duration_ms: 20.181833
+  type: 'test'
+  ...
+# Subtest: curated cloth changes leave the head and gripping gloves unchanged
+ok 130 - curated cloth changes leave the head and gripping gloves unchanged
+  ---
+  duration_ms: 37.157291
+  type: 'test'
+  ...
+# Subtest: stale recipes and malformed or externally mutated catalogs cannot silently alter output
+ok 131 - stale recipes and malformed or externally mutated catalogs cannot silently alter output
+  ---
+  duration_ms: 346.955333
+  type: 'test'
+  ...
+# Subtest: XP curve, grade rewards, overflow, caps and returns to lower floors follow one integer model
+ok 132 - XP curve, grade rewards, overflow, caps and returns to lower floors follow one integer model
+  ---
+  duration_ms: 11.530416
+  type: 'test'
+  ...
+# Subtest: formal DEF and AGI rules preserve all skeleton and mutation pipelines and authored boss exceptions
+ok 133 - formal DEF and AGI rules preserve all skeleton and mutation pipelines and authored boss exceptions
+  ---
+  duration_ms: 1.916916
+  type: 'test'
+  ...
+# Subtest: audit party stats are reachable from exact role growth and player allocations without off-by-one points
+ok 134 - audit party stats are reachable from exact role growth and player allocations without off-by-one points
+  ---
+  duration_ms: 1.799333
+  type: 'test'
+  ...
+# Subtest: progression reference tables reject XP and baseline stat drift
+ok 135 - progression reference tables reject XP and baseline stat drift
+  ---
+  duration_ms: 12.589416
+  type: 'test'
+  ...
+# Subtest: scalar reaction paths retain recipe drift checks after earlier successful use
+ok 136 - scalar reaction paths retain recipe drift checks after earlier successful use
+  ---
+  duration_ms: 22.197542
+  type: 'test'
+  ...
+# Subtest: effects and attachments preserve caller isolation and validation when sharing actor studies
+ok 137 - effects and attachments preserve caller isolation and validation when sharing actor studies
+  ---
+  duration_ms: 21534.427917
+  type: 'test'
+  ...
+# Subtest: three curated signatures define a complete ordered tell, release, contact and aftermath
+ok 138 - three curated signatures define a complete ordered tell, release, contact and aftermath
+  ---
+  duration_ms: 15.426709
+  type: 'test'
+  ...
+# Subtest: each signature keeps the real contact and hitstop across enemy shapes and effect strengths
+ok 139 - each signature keeps the real contact and hitstop across enemy shapes and effect strengths
+  ---
+  duration_ms: 1382.094292
+  type: 'test'
+  ...
+# Subtest: effects preserve the face, scene borders and exact off-mode motion while remaining seekable
+ok 140 - effects preserve the face, scene borders and exact off-mode motion while remaining seekable
+  ---
+  duration_ms: 1065.987583
+  type: 'test'
+  ...
+# Subtest: versioned timing, seeds and part instructions reject changes and include reproducible asset constraints
+ok 141 - versioned timing, seeds and part instructions reject changes and include reproducible asset constraints
+  ---
+  duration_ms: 6.731625
+  type: 'test'
+  ...
+# Subtest: normal effects and all body parts survive the face correction unchanged
+ok 142 - normal effects and all body parts survive the face correction unchanged
+  ---
+  duration_ms: 98.062708
+  type: 'test'
+  ...
+# Subtest: curated skill recipes attach to the actual impact and finish without residual pixels
+ok 143 - curated skill recipes attach to the actual impact and finish without residual pixels
+  ---
+  duration_ms: 790.807292
+  type: 'test'
+  ...
+# Subtest: family templates produce pinned generation briefs and reject altered timelines, seeds and assets
+ok 144 - family templates produce pinned generation briefs and reject altered timelines, seeds and assets
+  ---
+  duration_ms: 14.428459
+  type: 'test'
+  ...
+# Subtest: soul coefficients cover all 14 skeletons, 100 floors and five ranks with deterministic integer rounding
+ok 145 - soul coefficients cover all 14 skeletons, 100 floors and five ranks with deterministic integer rounding
+  ---
+  duration_ms: 64.860875
+  type: 'test'
+  ...
+# Subtest: fixed boss soul passives override random skeletons and match the authored rank 1 and rank 5 amounts
+ok 146 - fixed boss soul passives override random skeletons and match the authored rank 1 and rank 5 amounts
+  ---
+  duration_ms: 3.218583
+  type: 'test'
+  ...
+# Subtest: souls reject malformed inputs, enforce monster identity and aggregate same effects across different monsters
+ok 147 - souls reject malformed inputs, enforce monster identity and aggregate same effects across different monsters
+  ---
+  duration_ms: 5.228292
+  type: 'test'
+  ...
+# Subtest: generated soul coefficient, boss and cap tables reject numeric drift and ambiguous markers
+ok 148 - generated soul coefficient, boss and cap tables reject numeric drift and ambiguous markers
+  ---
+  duration_ms: 9.163125
+  type: 'test'
+  ...
+# Subtest: reviewed studio faces follow actual opaque pixels through recoil and squash
+ok 149 - reviewed studio faces follow actual opaque pixels through recoil and squash
+  ---
+  duration_ms: 798.175666
+  type: 'test'
+  ...
+# Subtest: adding landmarks preserves all 63 recorded native frames and original recipes
+ok 150 - adding landmarks preserves all 63 recorded native frames and original recipes
+  ---
+  duration_ms: 886.294292
+  type: 'test'
+  ...
+# Subtest: the new sweep crosses the body horizontally with a connected projected blade and stable support
+ok 151 - the new sweep crosses the body horizontally with a connected projected blade and stable support
+  ---
+  duration_ms: 1149.748333
+  type: 'test'
+  ...
+# Subtest: horizontal trails stay flat, all elements align with the silhouette, and seeking preserves the grip and hold
+ok 152 - horizontal trails stay flat, all elements align with the silhouette, and seeking preserves the grip and hold
+  ---
+  duration_ms: 7296.21475
+  type: 'test'
+  ...
+# Subtest: the enemy reaction changes continuously around the feet and stays inside the scene
+ok 153 - the enemy reaction changes continuously around the feet and stays inside the scene
+  ---
+  duration_ms: 1300.653083
+  type: 'test'
+  ...
+# Subtest: version 2 pixels remain unchanged and the new motion rejects incompatible recipes
+ok 154 - version 2 pixels remain unchanged and the new motion rejects incompatible recipes
+  ---
+  duration_ms: 2120.339708
+  type: 'test'
+  ...
+# Subtest: three authored motion templates keep connected arms, planted contact feet and smooth native movement
+ok 155 - three authored motion templates keep connected arms, planted contact feet and smooth native movement
+  ---
+  duration_ms: 1856.34575
+  type: 'test'
+  ...
+# Subtest: every motion and elemental timing has one exact contact boundary against each enemy silhouette
+ok 156 - every motion and elemental timing has one exact contact boundary against each enemy silhouette
+  ---
+  duration_ms: 7332.901958
+  type: 'test'
+  ...
+# Subtest: motion identity and curve digest survive seeking and reject cross-template replay
+ok 157 - motion identity and curve digest survive seeking and reject cross-template replay
+  ---
+  duration_ms: 258.636458
+  type: 'test'
+  ...
+# Subtest: compact outlines reproduce the pixel scan including empty rows and the twelve-row fallback
+ok 158 - compact outlines reproduce the pixel scan including empty rows and the twelve-row fallback
+  ---
+  duration_ms: 936.840958
+  type: 'test'
+  ...
+# Subtest: caller mutations cannot alter a study snapshot and invalid source pixels are still rejected
+ok 159 - caller mutations cannot alter a study snapshot and invalid source pixels are still rejected
+  ---
+  duration_ms: 2077.277875
+  type: 'test'
+  ...
+# Subtest: secondary hair recomposes the original indexed head without changing face pixels
+ok 160 - secondary hair recomposes the original indexed head without changing face pixels
+  ---
+  duration_ms: 132.061541
+  type: 'test'
+  ...
+# Subtest: polished kinetic chains and all combo joins keep connected arms, grounded feet and bounded movement
+ok 161 - polished kinetic chains and all combo joins keep connected arms, grounded feet and bounded movement
+  ---
+  duration_ms: 3476.165292
+  type: 'test'
+  ...
+# Subtest: every polished hit has an exact contact, its own hitstop and an aligned elemental instance
+ok 162 - every polished hit has an exact contact, its own hitstop and an aligned elemental instance
+  ---
+  duration_ms: 7782.808584
+  type: 'test'
+  ...
+# Subtest: previous motion recipes keep exact pixels while polished replay rejects curve and asset changes
+ok 163 - previous motion recipes keep exact pixels while polished replay rejects curve and asset changes
+  ---
+  duration_ms: 793.329542
+  type: 'test'
+  ...
+# Subtest: connected sword motion preserves bone lengths, planted support and bounded frame-to-frame movement
+ok 164 - connected sword motion preserves bone lengths, planted support and bounded frame-to-frame movement
+  ---
+  duration_ms: 89.695708
+  type: 'test'
+  ...
+# Subtest: blade and body share an exact hitstop and return to the same rest pixels
+ok 165 - blade and body share an exact hitstop and return to the same rest pixels
+  ---
+  duration_ms: 13.400417
+  type: 'test'
+  ...
+# Subtest: actual enemy silhouette meets the blade at impact for all three heights
+ok 166 - actual enemy silhouette meets the blade at impact for all three heights
+  ---
+  duration_ms: 39.577459
+  type: 'test'
+  ...
+# Subtest: eyes and face retain the original fixed pixels throughout the attack
+ok 167 - eyes and face retain the original fixed pixels throughout the attack
+  ---
+  duration_ms: 17.946166
+  type: 'test'
+  ...
+# Subtest: swept trail has volume before impact, effects terminate and native borders stay transparent
+ok 168 - swept trail has volume before impact, effects terminate and native borders stay transparent
+  ---
+  duration_ms: 44.437041
+  type: 'test'
+  ...
+# Subtest: versioned sword recipe survives replay without poisoning caches or changing legacy art
+ok 169 - versioned sword recipe survives replay without poisoning caches or changing legacy art
+  ---
+  duration_ms: 161.745042
+  type: 'test'
+  ...
+# Subtest: all ten counters cross exact rank thresholds and freeze one variant for each rank slot
+ok 170 - all ten counters cross exact rank thresholds and freeze one variant for each rank slot
+  ---
+  duration_ms: 3.429291
+  type: 'test'
+  ...
+# Subtest: legacy UID variants cannot inflate a rank slot and simultaneous thresholds use deterministic stat order
+ok 171 - legacy UID variants cannot inflate a rank slot and simultaneous thresholds use deterministic stat order
+  ---
+  duration_ms: 0.948875
+  type: 'test'
+  ...
+# Subtest: telemetry generated thresholds cannot drift from executable rules
+ok 172 - telemetry generated thresholds cannot drift from executable rules
+  ---
+  duration_ms: 11.25875
+  type: 'test'
+  ...
+# Subtest: all 100 trap DCs and chance clamps respect the audited stat reference and exact draw boundaries
+ok 173 - all 100 trap DCs and chance clamps respect the audited stat reference and exact draw boundaries
+  ---
+  duration_ms: 1.273333
+  type: 'test'
+  ...
+# Subtest: all 100 mimics reuse canonical elite scaling, soul identities and counterable behavior trees
+ok 174 - all 100 mimics reuse canonical elite scaling, soul identities and counterable behavior trees
+  ---
+  duration_ms: 14.509458
+  type: 'test'
+  ...
+# Subtest: generated trap rules, tier effects and mimic tables reject stale numbers and duplicate markers
+ok 175 - generated trap rules, tier effects and mimic tables reject stale numbers and duplicate markers
+  ---
+  duration_ms: 15.98725
+  type: 'test'
+  ...
+# Subtest: visual identity is stable across gear changes and independent from gameplay streams
+ok 176 - visual identity is stable across gear changes and independent from gameplay streams
+  ---
+  duration_ms: 1.121959
+  type: 'test'
+  ...
+# Subtest: all tiers and equipment produce bounded recipes with the actual equipment floor palette
+ok 177 - all tiers and equipment produce bounded recipes with the actual equipment floor palette
+  ---
+  duration_ms: 20.418084
+  type: 'test'
+  ...
+# Subtest: visual inputs reject malformed seeds, floors, and identities
+ok 178 - visual inputs reject malformed seeds, floors, and identities
+  ---
+  duration_ms: 0.403708
+  type: 'test'
+  ...
+# Subtest: world roster prefixes remain stable at 4, 16, 32 and 64 independent parties
+ok 179 - world roster prefixes remain stable at 4, 16, 32 and 64 independent parties
+  ---
+  duration_ms: 93.623917
+  type: 'test'
+  ...
+# Subtest: all hundred floors expose independent quest contracts without consuming the world boss
+ok 180 - all hundred floors expose independent quest contracts without consuming the world boss
+  ---
+  duration_ms: 581.094333
+  type: 'test'
+  ...
+# Subtest: CPU planner rejects corrupt observations and preserves a goal within the switching margin
+ok 181 - CPU planner rejects corrupt observations and preserves a goal within the switching margin
+  ---
+  duration_ms: 0.4215
+  type: 'test'
+  ...
+# Subtest: experience reports keep absent evidence unknown and cannot infer human satisfaction
+ok 182 - experience reports keep absent evidence unknown and cannot infer human satisfaction
+  ---
+  duration_ms: 11.934625
+  type: 'test'
+  ...
+# Subtest: six observed axes reproduce the four independently specified preference scores
+ok 183 - six observed axes reproduce the four independently specified preference scores
+  ---
+  duration_ms: 5.099958
+  type: 'test'
+  ...
+# Subtest: pre-world authored packages retain their exact data while unknown masters and altered math are rejected
+ok 184 - pre-world authored packages retain their exact data while unknown masters and altered math are rejected
+  ---
+  duration_ms: 43.654959
+  type: 'test'
+  ...
+1..184
+# tests 184
+# suites 0
+# pass 184
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 92520.730667
+
+> @necromance/cardinal-mcp@2.0.0 test
+> node --test dist/__tests__/*.test.js
+
+TAP version 13
+# Subtest: all 100 behavior profiles preserve stat baselines, telegraphs and seal removal
+ok 1 - all 100 behavior profiles preserve stat baselines, telegraphs and seal removal
+  ---
+  duration_ms: 7.907333
+  type: 'test'
+  ...
+# Subtest: all 100 floors meet sealed and unsealed targets in 400000 real CTB battles
+ok 2 - all 100 floors meet sealed and unsealed targets in 400000 real CTB battles
+  ---
+  duration_ms: 228987.125834
+  type: 'test'
+  ...
+# Subtest: audit rejects unknown or invalid additional ailments before simulation
+ok 3 - audit rejects unknown or invalid additional ailments before simulation
+  ---
+  duration_ms: 0.685167
+  type: 'test'
+  ...
+# Subtest: toolkit and five resource contracts
+ok 4 - toolkit and five resource contracts
+  ---
+  duration_ms: 1.95
+  type: 'test'
+  ...
+# Subtest: soul coefficient resources and baked packages reject stale or mismatched souls
+ok 5 - soul coefficient resources and baked packages reject stale or mismatched souls
+  ---
+  duration_ms: 9.919875
+  type: 'test'
+  ...
+# Subtest: progression resources and baking reject stale XP, DEF and AGI definitions
+ok 6 - progression resources and baking reject stale XP, DEF and AGI definitions
+  ---
+  duration_ms: 4.113375
+  type: 'test'
+  ...
+# Subtest: trap resources and baked chest context include the canonical mimic and current rules
+ok 7 - trap resources and baked chest context include the canonical mimic and current rules
+  ---
+  duration_ms: 3.478084
+  type: 'test'
+  ...
+# Subtest: MCP stdio initialize, tools, resource and errors are valid JSON-RPC without log noise
+ok 8 - MCP stdio initialize, tools, resource and errors are valid JSON-RPC without log noise
+  ---
+  duration_ms: 311.526375
+  type: 'test'
+  ...
+# Subtest: SDK SSE transport accepts initialize and serves all registered tools
+not ok 9 - SDK SSE transport accepts initialize and serves all registered tools
+  ---
+  duration_ms: 18.335459
+  type: 'test'
+  location: '/Users/yuto/workspace/necromance-brave/packages/cardinal-mcp/dist/__tests__/mcp.test.js:59:1'
+  failureType: 'testCodeFailure'
+  error: 'listen EPERM: operation not permitted 127.0.0.1'
+  code: 'EPERM'
+  stack: |-
+    Server.setupListenHandle [as _listen2] (node:net:1918:21)
+    listenInCluster (node:net:1997:12)
+    node:net:2206:7
+    process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ...
+# Subtest: narrative validators reject malformed bundles and baking never accepts invalid HP or narrative
+ok 10 - narrative validators reject malformed bundles and baking never accepts invalid HP or narrative
+  ---
+  duration_ms: 3.638542
+  type: 'test'
+  ...
+# Subtest: special encounter audits are exposed through the existing tool without applying floor-boss target bands
+ok 11 - special encounter audits are exposed through the existing tool without applying floor-boss target bands
+  ---
+  duration_ms: 42.211375
+  type: 'test'
+  ...
+# Subtest: modern party snapshots audit current skills and reject future floor growth or ambiguous special modes
+ok 12 - modern party snapshots audit current skills and reject future floor growth or ambiguous special modes
+  ---
+  duration_ms: 19.135625
+  type: 'test'
+  ...
+# Subtest: modern audits enforce the separate pre-seal XP cap and keep one-shot diagnostics separate from acceptance
+ok 13 - modern audits enforce the separate pre-seal XP cap and keep one-shot diagnostics separate from acceptance
+  ---
+  duration_ms: 3.25825
+  type: 'test'
+  ...
+# Subtest: campaign audits expose standard and milestone definitions and require party snapshots
+ok 14 - campaign audits expose standard and milestone definitions and require party snapshots
+  ---
+  duration_ms: 5.061834
+  type: 'test'
+  ...
+# Subtest: world generation and experience tools use canonical engine functions and reject excess arguments
+ok 15 - world generation and experience tools use canonical engine functions and reject excess arguments
+  ---
+  duration_ms: 42.485917
+  type: 'test'
+  ...
+# Subtest: authored Cardinal quests are identical in MCP, game acceptance and restored contracts
+ok 16 - authored Cardinal quests are identical in MCP, game acceptance and restored contracts
+  ---
+  duration_ms: 40.703
+  type: 'test'
+  ...
+# Subtest: actual stdio protocol exposes canonical generators and the live world simulator
+ok 17 - actual stdio protocol exposes canonical generators and the live world simulator
+  ---
+  duration_ms: 382.268917
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 16
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 229371.024916
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /Users/yuto/workspace/necromance-brave/packages/cardinal-mcp
+npm error workspace @necromance/cardinal-mcp@2.0.0
+npm error location /Users/yuto/workspace/necromance-brave/packages/cardinal-mcp
+npm error command failed
+npm error command sh -c node --test dist/__tests__/*.test.js
+
+
+> @necromance/core-runtime@2.0.0 test
+> node --test dist/__tests__/*.test.js
+
+TAP version 13
+# Subtest: package reaches runtime, quest descriptions, market and text context using personal seed without changing assets
+ok 1 - package reaches runtime, quest descriptions, market and text context using personal seed without changing assets
+  ---
+  duration_ms: 56.840125
+  type: 'test'
+  ...
+# Subtest: terminal sub dungeon uses the authored rule, snapshots it and seals M02 once after a win
+ok 2 - terminal sub dungeon uses the authored rule, snapshots it and seals M02 once after a win
+  ---
+  duration_ms: 39.479833
+  type: 'test'
+  ...
+# Subtest: definitions round trip through local store and cloud checkpoints while old saves keep ordinary generation
+ok 3 - definitions round trip through local store and cloud checkpoints while old saves keep ordinary generation
+  ---
+  duration_ms: 158.432125
+  type: 'test'
+  ...
+# Subtest: invalid package and replacement of progressed floors cannot mutate the current world
+ok 4 - invalid package and replacement of progressed floors cannot mutate the current world
+  ---
+  duration_ms: 71.560792
+  type: 'test'
+  ...
+# Subtest: all five authored terminal rules retain the canonical boss identity and settle M02 once
+ok 5 - all five authored terminal rules retain the canonical boss identity and settle M02 once
+  ---
+  duration_ms: 185.546417
+  type: 'test'
+  ...
+# Subtest: all four real trial builds copy full equipment, resume exactly, isolate assets and grant once
+ok 6 - all four real trial builds copy full equipment, resume exactly, isolate assets and grant once
+  ---
+  duration_ms: 48.101792
+  type: 'test'
+  ...
+# Subtest: off-hand rules apply atomically, do not compound, and include both sockets and signatures
+ok 7 - off-hand rules apply atomically, do not compound, and include both sockets and signatures
+  ---
+  duration_ms: 4.334666
+  type: 'test'
+  ...
+# Subtest: ultimate consumes exactly 75 SP and executes its normalized packet; dual normal recovers 22 SP
+ok 8 - ultimate consumes exactly 75 SP and executes its normalized packet; dual normal recovers 22 SP
+  ---
+  duration_ms: 11.203792
+  type: 'test'
+  ...
+# Subtest: bound authority passives grow by their original counter and all ten conditional effects execute
+ok 9 - bound authority passives grow by their original counter and all ten conditional effects execute
+  ---
+  duration_ms: 1.2335
+  type: 'test'
+  ...
+# Subtest: a real guard-only defeat grants nothing and retries with a new ticket without consuming body resources
+ok 10 - a real guard-only defeat grants nothing and retries with a new ticket without consuming body resources
+  ---
+  duration_ms: 10.673625
+  type: 'test'
+  ...
+# Subtest: six sockets and both unique signatures operate together and duplicate monsters reject without mutation
+ok 11 - six sockets and both unique signatures operate together and duplicate monsters reject without mutation
+  ---
+  duration_ms: 1.404709
+  type: 'test'
+  ...
+# Subtest: aegis extends the parry window and counters by five percent HP, while iai retains half of casting evasion
+ok 12 - aegis extends the parry window and counters by five percent HP, while iai retains half of casting evasion
+  ---
+  duration_ms: 1.842125
+  type: 'test'
+  ...
+# Subtest: town return preserves the awarded off-hand authority and rebuilds full healing from the complete loadout
+ok 13 - town return preserves the awarded off-hand authority and rebuilds full healing from the complete loadout
+  ---
+  duration_ms: 7.856791
+  type: 'test'
+  ...
+# Subtest: level growth preserves the complete authority loadout and its derived gains
+ok 14 - level growth preserves the complete authority loadout and its derived gains
+  ---
+  duration_ms: 3.329917
+  type: 'test'
+  ...
+# Subtest: camp cooking keeps the authority and off-hand inside its transactional derived-stat update
+ok 15 - camp cooking keeps the authority and off-hand inside its transactional derived-stat update
+  ---
+  duration_ms: 3.046709
+  type: 'test'
+  ...
+# Subtest: all fixed boss effects compile from typed opcodes and sealing removes the entire aura and tagged behavior
+ok 16 - all fixed boss effects compile from typed opcodes and sealing removes the entire aura and tagged behavior
+  ---
+  duration_ms: 8.475625
+  type: 'test'
+  ...
+# Subtest: fixed ultimates execute exact named stack counts, front targeting and defense down without multiplying total damage by hits
+ok 17 - fixed ultimates execute exact named stack counts, front targeting and defense down without multiplying total damage by hits
+  ---
+  duration_ms: 3.35575
+  type: 'test'
+  ...
+# Subtest: poison killing the enemy ends the battle before its queued attack; KO regeneration cannot revive anyone
+ok 18 - poison killing the enemy ends the battle before its queued attack; KO regeneration cannot revive anyone
+  ---
+  duration_ms: 0.921375
+  type: 'test'
+  ...
+# Subtest: parry reports gross recovery 35 and net 25, and blizzard halves gross recovery to 17
+ok 19 - parry reports gross recovery 35 and net 25, and blizzard halves gross recovery to 17
+  ---
+  duration_ms: 0.870916
+  type: 'test'
+  ...
+# Subtest: typed auras and in-flight fixed attacks restore exactly, and simultaneous player and enemy death is a loss
+ok 20 - typed auras and in-flight fixed attacks restore exactly, and simultaneous player and enemy death is a loss
+  ---
+  duration_ms: 8.758291
+  type: 'test'
+  ...
+# Subtest: enemy hit observations preserve every actual hit and journal only reads the combat clock and random state
+ok 21 - enemy hit observations preserve every actual hit and journal only reads the combat clock and random state
+  ---
+  duration_ms: 20.949041
+  type: 'test'
+  ...
+# Subtest: parry, evasion and a victim defeated mid-chain do not invent additional damaging hits
+ok 22 - parry, evasion and a victim defeated mid-chain do not invent additional damaging hits
+  ---
+  duration_ms: 7.292709
+  type: 'test'
+  ...
+# Subtest: the real phase transition is observed once and reload never manufactures another transition
+ok 23 - the real phase transition is observed once and reload never manufactures another transition
+  ---
+  duration_ms: 1.902959
+  type: 'test'
+  ...
+# Subtest: recovery rejects normal and forced BREAK and does not bank gauge or refresh its timer
+ok 24 - recovery rejects normal and forced BREAK and does not bank gauge or refresh its timer
+  ---
+  duration_ms: 5.505584
+  type: 'test'
+  ...
+# Subtest: elapsed counts cross BREAK and recovery boundaries exactly, including a large CTB jump
+ok 25 - elapsed counts cross BREAK and recovery boundaries exactly, including a large CTB jump
+  ---
+  duration_ms: 1.727292
+  type: 'test'
+  ...
+# Subtest: HP50% transformation interrupts BREAK at 0c and grants recovery resistance once
+ok 26 - HP50% transformation interrupts BREAK at 0c and grants recovery resistance once
+  ---
+  duration_ms: 1.727584
+  type: 'test'
+  ...
+# Subtest: recovery state survives JSON persistence, and older snapshots default to zero resistance
+ok 27 - recovery state survives JSON persistence, and older snapshots default to zero resistance
+  ---
+  duration_ms: 14.843542
+  type: 'test'
+  ...
+# Subtest: damage over time also interrupts BREAK immediately at the phase threshold
+ok 28 - damage over time also interrupts BREAK immediately at the phase threshold
+  ---
+  duration_ms: 1.128666
+  type: 'test'
+  ...
+# Subtest: CTB pauses at the five-count counter window without skipping earlier actor turns
+ok 29 - CTB pauses at the five-count counter window without skipping earlier actor turns
+  ---
+  duration_ms: 0.452708
+  type: 'test'
+  ...
+# Subtest: out-of-turn parry prevents damage and restores SP during BREAK recovery
+ok 30 - out-of-turn parry prevents damage and restores SP during BREAK recovery
+  ---
+  duration_ms: 3.958959
+  type: 'test'
+  ...
+# Subtest: three-stage switch still deals damage and swaps formation while recovery rejects its forced BREAK
+ok 31 - three-stage switch still deals damage and swaps formation while recovery rejects its forced BREAK
+  ---
+  duration_ms: 0.558666
+  type: 'test'
+  ...
+# Subtest: new long campaigns gate bosses while old saves keep their existing access contract
+ok 32 - new long campaigns gate bosses while old saves keep their existing access contract
+  ---
+  duration_ms: 19.064209
+  type: 'test'
+  ...
+# Subtest: quest chains require reports, deliver atomically, reward once and survive cloud round trips
+ok 33 - quest chains require reports, deliver atomically, reward once and survive cloud round trips
+  ---
+  duration_ms: 18.146625
+  type: 'test'
+  ...
+# Subtest: quest claims reject unsupported or corrupt identities and do not require sealing the gimmick
+ok 34 - quest claims reject unsupported or corrupt identities and do not require sealing the gimmick
+  ---
+  duration_ms: 3.191375
+  type: 'test'
+  ...
+# Subtest: spare weapon sales share the canonical resale rule and protect equipped or inhabited items
+ok 35 - spare weapon sales share the canonical resale rule and protect equipped or inhabited items
+  ---
+  duration_ms: 3.898708
+  type: 'test'
+  ...
+# Subtest: campaign boss profiles stay frozen through restore and legacy combat does not acquire campaign metadata
+ok 36 - campaign boss profiles stay frozen through restore and legacy combat does not acquire campaign metadata
+  ---
+  duration_ms: 1.766875
+  type: 'test'
+  ...
+# Subtest: cloud projection strips exploration and combat effects and preserves settlement high-water and owned assets
+ok 37 - cloud projection strips exploration and combat effects and preserves settlement high-water and owned assets
+  ---
+  duration_ms: 21.644917
+  type: 'test'
+  ...
+# Subtest: invalid and unsafe cloud data cannot become a local save
+ok 38 - invalid and unsafe cloud data cannot become a local save
+  ---
+  duration_ms: 15.772583
+  type: 'test'
+  ...
+# Subtest: milestone unique thresholds use canonical PPHM integers rather than probability fractions
+ok 39 - milestone unique thresholds use canonical PPHM integers rather than probability fractions
+  ---
+  duration_ms: 9.422375
+  type: 'test'
+  ...
+# Subtest: offline sync and legacy callback failures preserve successful local writes and durable outboxes
+ok 40 - offline sync and legacy callback failures preserve successful local writes and durable outboxes
+  ---
+  duration_ms: 40.659792
+  type: 'test'
+  ...
+# Subtest: town transactions create cloud checkpoints but exploration saves stay local
+ok 41 - town transactions create cloud checkpoints but exploration saves stay local
+  ---
+  duration_ms: 33.673458
+  type: 'test'
+  ...
+# Subtest: invalid local assets preserve the last valid save and cannot replace its durable outbox
+ok 42 - invalid local assets preserve the last valid save and cannot replace its durable outbox
+  ---
+  duration_ms: 27.626584
+  type: 'test'
+  ...
+# Subtest: a transport timeout does not prevent local persistence and leaves a retryable checkpoint
+ok 43 - a transport timeout does not prevent local persistence and leaves a retryable checkpoint
+  ---
+  duration_ms: 34.398708
+  type: 'test'
+  ...
+# Subtest: all four authority equipment layouts restore from actual owned gear without losing sub-hand stats
+ok 44 - all four authority equipment layouts restore from actual owned gear without losing sub-hand stats
+  ---
+  duration_ms: 30.360916
+  type: 'test'
+  ...
+# Subtest: presentation observations capture real results without advancing CTB, RNG or damage
+ok 45 - presentation observations capture real results without advancing CTB, RNG or damage
+  ---
+  duration_ms: 14.8175
+  type: 'test'
+  ...
+# Subtest: killing hits and zero-damage actions remain present after domain settlement
+ok 46 - killing hits and zero-damage actions remain present after domain settlement
+  ---
+  duration_ms: 1.799833
+  type: 'test'
+  ...
+# Subtest: cancel, disposal and unobserved reloads never replay historical hits
+ok 47 - cancel, disposal and unobserved reloads never replay historical hits
+  ---
+  duration_ms: 1.447958
+  type: 'test'
+  ...
+# Subtest: unprepared soul and counter actions retain their real labels without visual substitution
+ok 48 - unprepared soul and counter actions retain their real labels without visual substitution
+  ---
+  duration_ms: 0.810792
+  type: 'test'
+  ...
+# Subtest: an entirely evaded non-boss cast still records its actual result without changing combat
+ok 49 - an entirely evaded non-boss cast still records its actual result without changing combat
+  ---
+  duration_ms: 3.58225
+  type: 'test'
+  ...
+# Subtest: a real switch miss preserves entry and formation while a landed hit fills the same event
+ok 50 - a real switch miss preserves entry and formation while a landed hit fills the same event
+  ---
+  duration_ms: 4.6995
+  type: 'test'
+  ...
+# Subtest: a rejected switch and a reload without a new switch produce no entry
+ok 51 - a rejected switch and a reload without a new switch produce no entry
+  ---
+  duration_ms: 3.945209
+  type: 'test'
+  ...
+# Subtest: counter support suppresses ally offense and new provocations while retaining emergency care
+ok 52 - counter support suppresses ally offense and new provocations while retaining emergency care
+  ---
+  duration_ms: 13.946792
+  type: 'test'
+  ...
+# Subtest: support order survives battle and cloud restores without crediting any qualification
+ok 53 - support order survives battle and cloud restores without crediting any qualification
+  ---
+  duration_ms: 11.411834
+  type: 'test'
+  ...
+# Subtest: manual sword skills expose the player recovery window for an immediate three-stage switch
+ok 54 - manual sword skills expose the player recovery window for an immediate three-stage switch
+  ---
+  duration_ms: 11.195417
+  type: 'test'
+  ...
+# Subtest: sixteen ordinary souls reach rank five at the canonical total cost without creating dust
+ok 55 - sixteen ordinary souls reach rank five at the canonical total cost without creating dust
+  ---
+  duration_ms: 16.134667
+  type: 'test'
+  ...
+# Subtest: fusion protects all equipped materials, rejects forged ownership and permits an equipped target
+ok 56 - fusion protects all equipped materials, rejects forged ownership and permits an equipped target
+  ---
+  duration_ms: 6.683916
+  type: 'test'
+  ...
+# Subtest: boss dust upgrades preserve established costs, reject insufficient resources and never permit donor fusion
+ok 57 - boss dust upgrades preserve established costs, reject insufficient resources and never permit donor fusion
+  ---
+  duration_ms: 3.165709
+  type: 'test'
+  ...
+# Subtest: forge rejection leaves RNG and assets unchanged, while a probability failure consumes the full quote
+ok 58 - forge rejection leaves RNG and assets unchanged, while a probability failure consumes the full quote
+  ---
+  duration_ms: 1.958459
+  type: 'test'
+  ...
+# Subtest: shop quotes, intel ownership and potion caps prevent partial spending and repeated grants
+ok 59 - shop quotes, intel ownership and potion caps prevent partial spending and repeated grants
+  ---
+  duration_ms: 3.861875
+  type: 'test'
+  ...
+# Subtest: imprint validates its complete canonical quote, including procedurally generated later floors
+ok 60 - imprint validates its complete canonical quote, including procedurally generated later floors
+  ---
+  duration_ms: 3.963666
+  type: 'test'
+  ...
+# Subtest: camp choice resumes exactly, charges once, heals KO and replaces buffs without stat accumulation
+ok 61 - camp choice resumes exactly, charges once, heals KO and replaces buffs without stat accumulation
+  ---
+  duration_ms: 27.497625
+  type: 'test'
+  ...
+# Subtest: camp and town failures after preparation roll back every actor, ingredient, loot credit and RNG
+ok 62 - camp and town failures after preparation roll back every actor, ingredient, loot credit and RNG
+  ---
+  duration_ms: 11.614584
+  type: 'test'
+  ...
+# Subtest: individual town wallets pay all replenishment and fusion, and an invalid late ally cannot partially settle the batch
+ok 63 - individual town wallets pay all replenishment and fusion, and an invalid late ally cannot partially settle the batch
+  ---
+  duration_ms: 2.619792
+  type: 'test'
+  ...
+# Subtest: defeat saves unrecovered items intact, and recovery uses the original floor quote exactly once
+ok 64 - defeat saves unrecovered items intact, and recovery uses the original floor quote exactly once
+  ---
+  duration_ms: 11.969083
+  type: 'test'
+  ...
+# Subtest: rabbit kills award rare ingredients once; escape resolves the node without emergency return or lost equipment
+ok 65 - rabbit kills award rare ingredients once; escape resolves the node without emergency return or lost equipment
+  ---
+  duration_ms: 9.973583
+  type: 'test'
+  ...
+# Subtest: meal combat modifiers survive exact replay, apply turn SP and limit loot changes to unique and high ore chances
+ok 66 - meal combat modifiers survive exact replay, apply turn SP and limit loot changes to unique and high ore chances
+  ---
+  duration_ms: 6.755416
+  type: 'test'
+  ...
+# Subtest: a failed persistent write keeps the entire preceding save and a successful write persists the complete transaction
+ok 67 - a failed persistent write keeps the entire preceding save and a successful write persists the complete transaction
+  ---
+  duration_ms: 80.997667
+  type: 'test'
+  ...
+# Subtest: meal environment reduction excludes ailments, premium stats replace basic bonuses, and boss victory removes the meal after rewards
+ok 68 - meal environment reduction excludes ailments, premium stats replace basic bonuses, and boss victory removes the meal after rewards
+  ---
+  duration_ms: 11.309834
+  type: 'test'
+  ...
+# Subtest: all imprint coefficients and owned affixes rebuild player and ally equipment without accumulating or healing
+ok 69 - all imprint coefficients and owned affixes rebuild player and ally equipment without accumulating or healing
+  ---
+  duration_ms: 26.01075
+  type: 'test'
+  ...
+# Subtest: imprints affect real damage, break, critical, absorption and post delay and retain recipe floor on reload
+ok 70 - imprints affect real damage, break, critical, absorption and post delay and retain recipe floor on reload
+  ---
+  duration_ms: 8.028834
+  type: 'test'
+  ...
+# Subtest: duplicates cannot amplify an affix and unknown affixes are rejected before changing equipment values
+ok 71 - duplicates cannot amplify an affix and unknown affixes are rejected before changing equipment values
+  ---
+  duration_ms: 0.359875
+  type: 'test'
+  ...
+# Subtest: delivery snapshots listeners and payloads, isolates exceptions and records bounded diagnostics
+ok 72 - delivery snapshots listeners and payloads, isolates exceptions and records bounded diagnostics
+  ---
+  duration_ms: 5.782959
+  type: 'test'
+  ...
+# Subtest: direct killing action notifies damage, defeat, end once; restore never replays history
+ok 73 - direct killing action notifies damage, defeat, end once; restore never replays history
+  ---
+  duration_ms: 8.1505
+  type: 'test'
+  ...
+# Subtest: poison and elapsed burn end without a turn; simultaneous death is a loss with no defeat notification
+ok 74 - poison and elapsed burn end without a turn; simultaneous death is a loss with no defeat notification
+  ---
+  duration_ms: 3.236583
+  type: 'test'
+  ...
+# Subtest: a phase interrupt precedes terminal observation; switch kills also finish once
+ok 75 - a phase interrupt precedes terminal observation; switch kills also finish once
+  ---
+  duration_ms: 1.13575
+  type: 'test'
+  ...
+# Subtest: runtime listeners cannot abort rewards; restoring settled combat cannot grant twice; orders notify only on command
+ok 76 - runtime listeners cannot abort rewards; restoring settled combat cannot grant twice; orders notify only on command
+  ---
+  duration_ms: 7.097125
+  type: 'test'
+  ...
+# Subtest: victory XP is full for all four actors including KO, applies exact gains once and survives reload
+ok 77 - victory XP is full for all four actors including KO, applies exact gains once and survives reload
+  ---
+  duration_ms: 31.009584
+  type: 'test'
+  ...
+# Subtest: legacy saves retain levels, base stats, wallet and combat values; unknown XP versions fail before settlement
+ok 78 - legacy saves retain levels, base stats, wallet and combat values; unknown XP versions fail before settlement
+  ---
+  duration_ms: 11.804042
+  type: 'test'
+  ...
+# Subtest: M02 unlock applies before its XP award, and finishing a restored battle grants XP only once
+ok 79 - M02 unlock applies before its XP award, and finishing a restored battle grants XP only once
+  ---
+  duration_ms: 13.699416
+  type: 'test'
+  ...
+# Subtest: proficiency remains earned at lower floors and all three training thresholds are reachable with real gains
+ok 80 - proficiency remains earned at lower floors and all three training thresholds are reachable with real gains
+  ---
+  duration_ms: 11.194625
+  type: 'test'
+  ...
+# Subtest: new formations synchronize auto promotion, recovery expiry and dead actors without enabling rear effects
+ok 81 - new formations synchronize auto promotion, recovery expiry and dead actors without enabling rear effects
+  ---
+  duration_ms: 3.639166
+  type: 'test'
+  ...
+# Subtest: before and after auto promotion snapshots resume with identical effects, RNG and combat outcome
+ok 82 - before and after auto promotion snapshots resume with identical effects, RNG and combat outcome
+  ---
+  duration_ms: 265.365833
+  type: 'test'
+  ...
+# Subtest: unversioned battles retain old cached behavior and serialization until the next new battle
+ok 83 - unversioned battles retain old cached behavior and serialization until the next new battle
+  ---
+  duration_ms: 1.139917
+  type: 'test'
+  ...
+# Subtest: legacy saves migrate once, retain body resources, and archive the exact original
+ok 84 - legacy saves migrate once, retain body resources, and archive the exact original
+  ---
+  duration_ms: 34.543625
+  type: 'test'
+  ...
+# Subtest: a town save retains its unused safe-loot marker while the next departure initializes it
+ok 85 - a town save retains its unused safe-loot marker while the next departure initializes it
+  ---
+  duration_ms: 8.853708
+  type: 'test'
+  ...
+# Subtest: legacy active trial scaffolds return to preparation without granting or spending anything
+ok 86 - legacy active trial scaffolds return to preparation without granting or spending anything
+  ---
+  duration_ms: 16.122625
+  type: 'test'
+  ...
+# Subtest: old active skill snapshots retain skill rules and RNG without replaying past telemetry
+ok 87 - old active skill snapshots retain skill rules and RNG without replaying past telemetry
+  ---
+  duration_ms: 17.275167
+  type: 'test'
+  ...
+# Subtest: corrupt and future saves cannot be silently overwritten and original exports remain available
+ok 88 - corrupt and future saves cannot be silently overwritten and original exports remain available
+  ---
+  duration_ms: 31.668666
+  type: 'test'
+  ...
+# Subtest: backup recovery archives corruption and adopts one exact save without healing or merging wallets
+ok 89 - backup recovery archives corruption and adopts one exact save without healing or merging wallets
+  ---
+  duration_ms: 28.11925
+  type: 'test'
+  ...
+# Subtest: independent writers reject stale world saves and preserve current data through cloud metadata updates
+ok 90 - independent writers reject stale world saves and preserve current data through cloud metadata updates
+  ---
+  duration_ms: 70.692875
+  type: 'test'
+  ...
+# Subtest: unversioned old-client writes are detected by exact content comparison
+ok 91 - unversioned old-client writes are detected by exact content comparison
+  ---
+  duration_ms: 34.880625
+  type: 'test'
+  ...
+# Subtest: recovery uses the inspected revision rather than silently adopting a newer tab revision
+ok 92 - recovery uses the inspected revision rather than silently adopting a newer tab revision
+  ---
+  duration_ms: 38.680791
+  type: 'test'
+  ...
+# Subtest: non-JSON corruption remains archived even when only a backup can be exported
+ok 93 - non-JSON corruption remains archived even when only a backup can be exported
+  ---
+  duration_ms: 52.170458
+  type: 'test'
+  ...
+# Subtest: a new storage generation rejects stale writers even if metadata was lost and JSON is identical
+ok 94 - a new storage generation rejects stale writers even if metadata was lost and JSON is identical
+  ---
+  duration_ms: 29.652625
+  type: 'test'
+  ...
+# Subtest: backup rotation, explicit import and new-game archives never merge or erase old data
+ok 95 - backup rotation, explicit import and new-game archives never merge or erase old data
+  ---
+  duration_ms: 134.473458
+  type: 'test'
+  ...
+# Subtest: failed writes keep the last durable save and expose a persistent error for export
+ok 96 - failed writes keep the last durable save and expose a persistent error for export
+  ---
+  duration_ms: 59.497375
+  type: 'test'
+  ...
+# Subtest: corrupt combat actors, formations, moves and future skill versions are rejected without settlement
+ok 97 - corrupt combat actors, formations, moves and future skill versions are rejected without settlement
+  ---
+  duration_ms: 56.144708
+  type: 'test'
+  ...
+# Subtest: validation cannot be skipped by routing a validated store adapter through an unvalidated cloud adapter
+ok 98 - validation cannot be skipped by routing a validated store adapter through an unvalidated cloud adapter
+  ---
+  duration_ms: 2.822542
+  type: 'test'
+  ...
+# Subtest: all 100 floor requirements match the three specified formulas and award every reward exactly once
+ok 99 - all 100 floor requirements match the three specified formulas and award every reward exactly once
+  ---
+  duration_ms: 337.883083
+  type: 'test'
+  ...
+# Subtest: the exact enemy, spot, terminal depth and unique combat serial are required for bounties and seals
+ok 100 - the exact enemy, spot, terminal depth and unique combat serial are required for bounties and seals
+  ---
+  duration_ms: 7.685166
+  type: 'test'
+  ...
+# Subtest: shrine terminal arrival is insufficient and player weak breaks count only a landed weak attack
+ok 101 - shrine terminal arrival is insufficient and player weak breaks count only a landed weak attack
+  ---
+  duration_ms: 3.614667
+  type: 'test'
+  ...
+# Subtest: shrine progress excludes field battles, defeated parties and allies while retaining saved partial progress
+ok 102 - shrine progress excludes field battles, defeated parties and allies while retaining saved partial progress
+  ---
+  duration_ms: 0.937417
+  type: 'test'
+  ...
+# Subtest: labyrinth shortcuts require both map and depth; capped supplies are reserved and invalid rewards do not set flags
+ok 103 - labyrinth shortcuts require both map and depth; capped supplies are reserved and invalid rewards do not set flags
+  ---
+  duration_ms: 1.038208
+  type: 'test'
+  ...
+# Subtest: an old camp checkpoint at a repaired location resumes and decoded stones remain collectible after an earlier visit
+ok 104 - an old camp checkpoint at a repaired location resumes and decoded stones remain collectible after an earlier visit
+  ---
+  duration_ms: 23.130917
+  type: 'test'
+  ...
+# Subtest: a real monolith route uses authored text and revisits, reloads and cloud restore cannot duplicate it
+ok 105 - a real monolith route uses authored text and revisits, reloads and cloud restore cannot duplicate it
+  ---
+  duration_ms: 81.17725
+  type: 'test'
+  ...
+# Subtest: all three actual companion roles speak and item lore binds the selected acquired floor without consuming game RNG
+ok 106 - all three actual companion roles speak and item lore binds the selected acquired floor without consuming game RNG
+  ---
+  duration_ms: 49.959459
+  type: 'test'
+  ...
+# Subtest: four independently awarded uniques produce ownership articles once with identical mechanical settlement
+ok 107 - four independently awarded uniques produce ownership articles once with identical mechanical settlement
+  ---
+  duration_ms: 5.899584
+  type: 'test'
+  ...
+# Subtest: outpost crisis precedes completion, boss anchor includes sealing branch and all scenes persist without UI subscriptions
+ok 108 - outpost crisis precedes completion, boss anchor includes sealing branch and all scenes persist without UI subscriptions
+  ---
+  duration_ms: 10.907041
+  type: 'test'
+  ...
+# Subtest: legacy reading stays pure and historical uniques and defeated bosses are not manufactured as new articles
+ok 109 - legacy reading stays pure and historical uniques and defeated bosses are not manufactured as new articles
+  ---
+  duration_ms: 9.245208
+  type: 'test'
+  ...
+# Subtest: a failing narrative observer cannot roll back a won boss or grant rewards a second time
+ok 110 - a failing narrative observer cannot roll back a won boss or grant rewards a second time
+  ---
+  duration_ms: 1.769084
+  type: 'test'
+  ...
+# Subtest: legacy resolved monoliths without a dedicated decoded cache seed receipts instead of inventing rediscoveries
+ok 111 - legacy resolved monoliths without a dedicated decoded cache seed receipts instead of inventing rediscoveries
+  ---
+  duration_ms: 10.262541
+  type: 'test'
+  ...
+# Subtest: party quest acceptance and rewards remain independent after another party reports
+ok 112 - party quest acceptance and rewards remain independent after another party reports
+  ---
+  duration_ms: 90.394708
+  type: 'test'
+  ...
+# Subtest: frozen quest definitions and acceptance survive local and cloud restore and reject forged rewards
+ok 113 - frozen quest definitions and acceptance survive local and cloud restore and reject forged rewards
+  ---
+  duration_ms: 46.136792
+  type: 'test'
+  ...
+# Subtest: acceptance enforces prerequisites, assets and party slots without charging another wallet
+ok 114 - acceptance enforces prerequisites, assets and party slots without charging another wallet
+  ---
+  duration_ms: 49.200709
+  type: 'test'
+  ...
+# Subtest: world completion only unlocks a party offer and never grants its completion or reward
+ok 115 - world completion only unlocks a party offer and never grants its completion or reward
+  ---
+  duration_ms: 20.407792
+  type: 'test'
+  ...
+# Subtest: active contracts are bounded across floors and a rejected seventh acceptance changes nothing
+ok 116 - active contracts are bounded across floors and a rejected seventh acceptance changes nothing
+  ---
+  duration_ms: 162.490125
+  type: 'test'
+  ...
+# Subtest: existing pre-world authored saves keep definitions and legacy quest behavior through local and cloud restore
+ok 117 - existing pre-world authored saves keep definitions and legacy quest behavior through local and cloud restore
+  ---
+  duration_ms: 54.716167
+  type: 'test'
+  ...
+# Subtest: modern profiles keep scaled HP, ATK and Break limits while old definitions remain unchanged
+ok 118 - modern profiles keep scaled HP, ATK and Break limits while old definitions remain unchanged
+  ---
+  duration_ms: 43.498667
+  type: 'test'
+  ...
+# Subtest: opening resistance expires on the saved CTB clock and three-stage forced Break can bypass only opening resistance
+ok 119 - opening resistance expires on the saved CTB clock and three-stage forced Break can bypass only opening resistance
+  ---
+  duration_ms: 8.398167
+  type: 'test'
+  ...
+# Subtest: legacy battle snapshots do not acquire modern opening rules during restore
+ok 120 - legacy battle snapshots do not acquire modern opening rules during restore
+  ---
+  duration_ms: 1.152875
+  type: 'test'
+  ...
+# Subtest: modern ailment damage uses the authored packet coefficient without changing enemy ATK
+ok 121 - modern ailment damage uses the authored packet coefficient without changing enemy ATK
+  ---
+  duration_ms: 1.38825
+  type: 'test'
+  ...
+# Subtest: modern bosses retain lethal packets without an HP-relative damage ceiling
+ok 122 - modern bosses retain lethal packets without an HP-relative damage ceiling
+  ---
+  duration_ms: 0.649083
+  type: 'test'
+  ...
+# Subtest: modern battle restore preserves the authored profile and deterministic continuation
+ok 123 - modern battle restore preserves the authored profile and deterministic continuation
+  ---
+  duration_ms: 34.006375
+  type: 'test'
+  ...
+# Subtest: authored initial waits give the boss initiative and persist without reapplying on restore
+ok 124 - authored initial waits give the boss initiative and persist without reapplying on restore
+  ---
+  duration_ms: 6.771625
+  type: 'test'
+  ...
+# Subtest: CTB separates recovery, clamps time, parry window costs 10 and recovers 35
+ok 125 - CTB separates recovery, clamps time, parry window costs 10 and recovers 35
+  ---
+  duration_ms: 2.379834
+  type: 'test'
+  ...
+# Subtest: all three chain stages swap unique formation slots, cancel delay and force BREAK
+ok 126 - all three chain stages swap unique formation slots, cancel delay and force BREAK
+  ---
+  duration_ms: 2.082
+  type: 'test'
+  ...
+# Subtest: bleed bursts at 5, shatter consumes freeze, boss resistance caps and decays
+ok 127 - bleed bursts at 5, shatter consumes freeze, boss resistance caps and decays
+  ---
+  duration_ms: 0.902833
+  type: 'test'
+  ...
+# Subtest: four buckets cap active boosts and unique IDs do not stack; weaker groups extend duration
+ok 128 - four buckets cap active boosts and unique IDs do not stack; weaker groups extend duration
+  ---
+  duration_ms: 0.268792
+  type: 'test'
+  ...
+# Subtest: boss seal purges tagged nodes, normalizes weights, and leaves the master immutable
+ok 129 - boss seal purges tagged nodes, normalizes weights, and leaves the master immutable
+  ---
+  duration_ms: 0.2755
+  type: 'test'
+  ...
+# Subtest: drop gates, delayed key unlock and player-only pity
+ok 130 - drop gates, delayed key unlock and player-only pity
+  ---
+  duration_ms: 16.956417
+  type: 'test'
+  ...
+# Subtest: forge costs, failure preserves weapon; soul protection and resource transactions
+ok 131 - forge costs, failure preserves weapon; soul protection and resource transactions
+  ---
+  duration_ms: 0.978625
+  type: 'test'
+  ...
+# Subtest: town batches complete 1000 returns with isolated wallets and no repeated loot credits
+ok 132 - town batches complete 1000 returns with isolated wallets and no repeated loot credits
+  ---
+  duration_ms: 346.1895
+  type: 'test'
+  ...
+# Subtest: map sales are idempotent, boss lifecycle prevents rewards twice
+ok 133 - map sales are idempotent, boss lifecycle prevents rewards twice
+  ---
+  duration_ms: 7.881959
+  type: 'test'
+  ...
+# Subtest: all 100 map totals equal actual staged and bulk payouts, including resumed old sales
+ok 134 - all 100 map totals equal actual staged and bulk payouts, including resumed old sales
+  ---
+  duration_ms: 92.2555
+  type: 'test'
+  ...
+# Subtest: persistence clones snapshots and synchronizes only changed checkpoint data
+ok 135 - persistence clones snapshots and synchronizes only changed checkpoint data
+  ---
+  duration_ms: 72.338958
+  type: 'test'
+  ...
+# Subtest: 1000 seeded headless CTB battles terminate deterministically without errors
+ok 136 - 1000 seeded headless CTB battles terminate deterministically without errors
+  ---
+  duration_ms: 1013.072834
+  type: 'test'
+  ...
+# Subtest: mid-combat snapshot resumes the same CTB outcome and random sequence
+ok 137 - mid-combat snapshot resumes the same CTB outcome and random sequence
+  ---
+  duration_ms: 4.198625
+  type: 'test'
+  ...
+# Subtest: legacy saves preserve rolled items, wallets and active combat values without rescaling
+ok 138 - legacy saves preserve rolled items, wallets and active combat values without rescaling
+  ---
+  duration_ms: 2.217125
+  type: 'test'
+  ...
+# Subtest: Tier 1 gameplay progresses from registration through ten floors without bypassing gates
+ok 139 - Tier 1 gameplay progresses from registration through ten floors without bypassing gates
+  ---
+  duration_ms: 764.54275
+  type: 'test'
+  ...
+# Subtest: special rules resolve core destruction, part sealing, VIP defeat, escape delay and mirror state
+ok 140 - special rules resolve core destruction, part sealing, VIP defeat, escape delay and mirror state
+  ---
+  duration_ms: 0.38375
+  type: 'test'
+  ...
+# Subtest: imprint crafting spends the declared soul/ore/Col once and preserves resources on failure
+ok 141 - imprint crafting spends the declared soul/ore/Col once and preserves resources on failure
+  ---
+  duration_ms: 0.359584
+  type: 'test'
+  ...
+# Subtest: leader defeat immediately ends combat and emergency return retains currency and ores
+ok 142 - leader defeat immediately ends combat and emergency return retains currency and ores
+  ---
+  duration_ms: 1.278542
+  type: 'test'
+  ...
+# Subtest: all 84 catalog entries have stable legacy definitions and canonical per-floor mastery caps
+ok 143 - all 84 catalog entries have stable legacy definitions and canonical per-floor mastery caps
+  ---
+  duration_ms: 3.501583
+  type: 'test'
+  ...
+# Subtest: a damaging multi-hit cast grants one mastery increment; misses, immune targets and rejected casts grant none
+ok 144 - a damaging multi-hit cast grants one mastery increment; misses, immune targets and rejected casts grant none
+  ---
+  duration_ms: 7.3555
+  type: 'test'
+  ...
+# Subtest: mastered skills use the same damage, delay and SP plan as execution without modifying their authored definition
+ok 145 - mastered skills use the same damage, delay and SP plan as execution without modifying their authored definition
+  ---
+  duration_ms: 16.450958
+  type: 'test'
+  ...
+# Subtest: mastery survives exact battle replay and cloud projection while old 42-skill snapshots remain frozen
+ok 146 - mastery survives exact battle replay and cloud projection while old 42-skill snapshots remain frozen
+  ---
+  duration_ms: 18.484625
+  type: 'test'
+  ...
+# Subtest: unknown or corrupt mastery is rejected and mirror actors cannot earn permanent mastery
+ok 147 - unknown or corrupt mastery is rejected and mirror actors cannot earn permanent mastery
+  ---
+  duration_ms: 2.203
+  type: 'test'
+  ...
+# Subtest: socket, rank changes, extraction and swapping rebuild Bucket A without accumulating or healing
+ok 148 - socket, rank changes, extraction and swapping rebuild Bucket A without accumulating or healing
+  ---
+  duration_ms: 12.781208
+  type: 'test'
+  ...
+# Subtest: derived stats and base growth survive save reload, level allocation and exact mid-battle continuation
+ok 149 - derived stats and base growth survive save reload, level allocation and exact mid-battle continuation
+  ---
+  duration_ms: 28.374834
+  type: 'test'
+  ...
+# Subtest: damage passives affect only their declared contexts and HP drain uses actual damage
+ok 150 - damage passives affect only their declared contexts and HP drain uses actual damage
+  ---
+  duration_ms: 12.295709
+  type: 'test'
+  ...
+# Subtest: status chance, resistance, delay reduction and sword SP saving consume the resolved effects
+ok 151 - status chance, resistance, delay reduction and sword SP saving consume the resolved effects
+  ---
+  duration_ms: 0.583375
+  type: 'test'
+  ...
+# Subtest: turn regeneration never revives, and defensive passives reduce active guard and cast damage
+ok 152 - turn regeneration never revives, and defensive passives reduce active guard and cast damage
+  ---
+  duration_ms: 5.8375
+  type: 'test'
+  ...
+# Subtest: all ten boss bursts use their authored opcodes and guaranteed effects respect a landed hit
+ok 153 - all ten boss bursts use their authored opcodes and guaranteed effects respect a landed hit
+  ---
+  duration_ms: 3.112166
+  type: 'test'
+  ...
+# Subtest: switch, third chain, parry and evasion passives execute through real combat actions
+ok 154 - switch, third chain, parry and evasion passives execute through real combat actions
+  ---
+  duration_ms: 1.615959
+  type: 'test'
+  ...
+# Subtest: seal-core body rejects poison and all damage, while core HP and the back row survive exact restore
+ok 155 - seal-core body rejects poison and all damage, while core HP and the back row survive exact restore
+  ---
+  duration_ms: 12.388125
+  type: 'test'
+  ...
+# Subtest: both parts disable their own poison and strong attacks without removing the remaining body behavior
+ok 156 - both parts disable their own poison and strong attacks without removing the remaining body behavior
+  ---
+  duration_ms: 212.528792
+  type: 'test'
+  ...
+# Subtest: escape pauses for exactly the overlapping BREAK time and rare BREAK attacks cannot miss
+ok 157 - escape pauses for exactly the overlapping BREAK time and rare BREAK attacks cannot miss
+  ---
+  duration_ms: 0.642875
+  type: 'test'
+  ...
+# Subtest: successful VIP protection reveals exactly the next three depths and persists it through reload
+ok 158 - successful VIP protection reveals exactly the next three depths and persists it through reload
+  ---
+  duration_ms: 12.047166
+  type: 'test'
+  ...
+# Subtest: environmental ward prevents slip damage and lightning, then expires on town return
+ok 159 - environmental ward prevents slip damage and lightning, then expires on town return
+  ---
+  duration_ms: 3.078084
+  type: 'test'
+  ...
+# Subtest: normal mirror copies actual gear and abilities, keeps four allies, and awards its affix only once
+ok 160 - normal mirror copies actual gear and abilities, keeps four allies, and awards its affix only once
+  ---
+  duration_ms: 11.115708
+  type: 'test'
+  ...
+# Subtest: three elite waves keep the crystal locked through restored checkpoints and grant the black chest once
+ok 161 - three elite waves keep the crystal locked through restored checkpoints and grant the black chest once
+  ---
+  duration_ms: 12.217333
+  type: 'test'
+  ...
+# Subtest: two destroyed parts award their fixed materials with the sub-boss quest reward, with no duplicate payout
+ok 162 - two destroyed parts award their fixed materials with the sub-boss quest reward, with no duplicate payout
+  ---
+  duration_ms: 3.562917
+  type: 'test'
+  ...
+# Subtest: golden-bug previews survive reload without advancing random state, while entering the node consumes its visit
+ok 163 - golden-bug previews survive reload without advancing random state, while entering the node consumes its visit
+  ---
+  duration_ms: 127.173833
+  type: 'test'
+  ...
+# Subtest: all eighty-four skills execute their own hit packets, costs, delays and authored effects
+ok 164 - all eighty-four skills execute their own hit packets, costs, delays and authored effects
+  ---
+  duration_ms: 73.980083
+  type: 'test'
+  ...
+# Subtest: unavailable skills and insufficient SP reject before consuming state or random numbers
+ok 165 - unavailable skills and insufficient SP reject before consuming state or random numbers
+  ---
+  duration_ms: 1.401541
+  type: 'test'
+  ...
+# Subtest: modern skill snapshots resume exactly without mutating their source; older snapshots retain legacy AI
+ok 166 - modern skill snapshots resume exactly without mutating their source; older snapshots retain legacy AI
+  ---
+  duration_ms: 246.921625
+  type: 'test'
+  ...
+# Subtest: all 120 generated Tier 1 definitions activate their opcode under the declared conditions
+ok 167 - all 120 generated Tier 1 definitions activate their opcode under the declared conditions
+  ---
+  duration_ms: 2.400667
+  type: 'test'
+  ...
+# Subtest: crisis, weak hit, flawless, recovery and event windows do not leak outside their conditions
+ok 168 - crisis, weak hit, flawless, recovery and event windows do not leak outside their conditions
+  ---
+  duration_ms: 1.234917
+  type: 'test'
+  ...
+# Subtest: SP saving, break amplification and mitigation change real battle calculations without rank stacking
+ok 169 - SP saving, break amplification and mitigation change real battle calculations without rank stacking
+  ---
+  duration_ms: 11.116084
+  type: 'test'
+  ...
+# Subtest: additional documented opcodes execute and frozen effects ignore event bus replays and later acquisitions
+ok 170 - additional documented opcodes execute and frozen effects ignore event bus replays and later acquisitions
+  ---
+  duration_ms: 31.896875
+  type: 'test'
+  ...
+# Subtest: actual casts, double weak hits, soul bursts and final-five-count attacks credit the player rather than allies or packets
+ok 171 - actual casts, double weak hits, soul bursts and final-five-count attacks credit the player rather than allies or packets
+  ---
+  duration_ms: 16.678208
+  type: 'test'
+  ...
+# Subtest: actual break attribution and parry counters exclude allies, blocked BREAK and a parry stance without success
+ok 172 - actual break attribution and parry counters exclude allies, blocked BREAK and a parry stance without success
+  ---
+  duration_ms: 23.883792
+  type: 'test'
+  ...
+# Subtest: front single-target damage counts once for a multi-hit attack and excludes AOE and indirect loss
+ok 173 - front single-target damage counts once for a multi-hit attack and excludes AOE and indirect loss
+  ---
+  duration_ms: 1.342208
+  type: 'test'
+  ...
+# Subtest: a complete three-stage chain credits participation and completion once, while partial ally-only chains do not
+ok 174 - a complete three-stage chain credits participation and completion once, while partial ally-only chains do not
+  ---
+  duration_ms: 9.059417
+  type: 'test'
+  ...
+# Subtest: mid-battle sync, save restore and event replay cannot add the same action or rank twice
+ok 175 - mid-battle sync, save restore and event replay cannot add the same action or rank twice
+  ---
+  duration_ms: 9.885542
+  type: 'test'
+  ...
+# Subtest: winning counters, environmental loss and the late-game qualification receipt settle once
+ok 176 - winning counters, environmental loss and the late-game qualification receipt settle once
+  ---
+  duration_ms: 5.093125
+  type: 'test'
+  ...
+# Subtest: rank slots freeze after stat reassignment, duplicate legacy opcodes do not stack and invalid cursors reject atomically
+ok 177 - rank slots freeze after stat reassignment, duplicate legacy opcodes do not stack and invalid cursors reject atomically
+  ---
+  duration_ms: 1.656
+  type: 'test'
+  ...
+# Subtest: restore does not re-emit combat start, legacy snapshots gain no invented actions and trial copies grant no normal telemetry
+ok 178 - restore does not re-emit combat start, legacy snapshots gain no invented actions and trial copies grant no normal telemetry
+  ---
+  duration_ms: 5.554625
+  type: 'test'
+  ...
+# Subtest: trial preparation is only a candidate; fee shortage, stale build and duplicate tickets preserve resources
+ok 179 - trial preparation is only a candidate; fee shortage, stale build and duplicate tickets preserve resources
+  ---
+  duration_ms: 9.375208
+  type: 'test'
+  ...
+# Subtest: trial copies checkpoint without healing on reload; failed retries have new IDs and award exactly once from a solo win
+ok 180 - trial copies checkpoint without healing on reload; failed retries have new IDs and award exactly once from a solo win
+  ---
+  duration_ms: 15.770583
+  type: 'test'
+  ...
+# Subtest: replaying an already-settled finished snapshot cannot grant loot, XP or telemetry again
+ok 181 - replaying an already-settled finished snapshot cannot grant loot, XP or telemetry again
+  ---
+  duration_ms: 5.712875
+  type: 'test'
+  ...
+# Subtest: pending chest choice persists without consuming RNG; restore chooses the same outcome and grants loot once
+ok 182 - pending chest choice persists without consuming RNG; restore chooses the same outcome and grants loot once
+  ---
+  duration_ms: 30.385083
+  type: 'test'
+  ...
+# Subtest: successful and environment chests distribute one item to each owner, preserve KO and carry a unique trap queue
+ok 183 - successful and environment chests distribute one item to each owner, preserve KO and carry a unique trap queue
+  ---
+  duration_ms: 16.476709
+  type: 'test'
+  ...
+# Subtest: mimic combat snapshots preserve guaranteed rare loot and doubled chest rewards without bounty or repeated payouts
+ok 184 - mimic combat snapshots preserve guaranteed rare loot and doubled chest rewards without bounty or repeated payouts
+  ---
+  duration_ms: 31.894917
+  type: 'test'
+  ...
+# Subtest: pending traps are consumed once, cancelled on return and invalid versions do not partially resolve a chest
+ok 185 - pending traps are consumed once, cancelled on return and invalid versions do not partially resolve a chest
+  ---
+  duration_ms: 43.661958
+  type: 'test'
+  ...
+# Subtest: poison ticks for exactly 30 elapsed counts, including the last tick, and rear recovery cannot shorten the trap clock
+ok 186 - poison ticks for exactly 30 elapsed counts, including the last tick, and rear recovery cannot shorten the trap clock
+  ---
+  duration_ms: 11.165917
+  type: 'test'
+  ...
+# Subtest: darkness reduces even capped accuracy, paralysis is not doubled, and initial freeze blocks counters until ten counts
+ok 187 - darkness reduces even capped accuracy, paralysis is not doubled, and initial freeze blocks counters until ten counts
+  ---
+  duration_ms: 3.126667
+  type: 'test'
+  ...
+# Subtest: foreground time, suspension and frame partition preserve the same world without offline catch-up
+ok 188 - foreground time, suspension and frame partition preserve the same world without offline catch-up
+  ---
+  duration_ms: 178.419792
+  type: 'test'
+  ...
+# Subtest: CPU expedition earns real XP, leaves the human untouched and resumes the same queued battles
+ok 189 - CPU expedition earns real XP, leaves the human untouched and resumes the same queued battles
+  ---
+  duration_ms: 1192.057334
+  type: 'test'
+  ...
+# Subtest: same-tick contention collects all candidates before drawing, independent of queue order
+ok 190 - same-tick contention collects all candidates before drawing, independent of queue order
+  ---
+  duration_ms: 72.440666
+  type: 'test'
+  ...
+# Subtest: one shared boss victory grants only its owner rewards and opens a passage without personal credit
+ok 191 - one shared boss victory grants only its owner rewards and opens a passage without personal credit
+  ---
+  duration_ms: 96.810084
+  type: 'test'
+  ...
+# Subtest: more than 32 same-tick events remain private until all slices commit atomically
+ok 192 - more than 32 same-tick events remain private until all slices commit atomically
+  ---
+  duration_ms: 470.700292
+  type: 'test'
+  ...
+# Subtest: CAS, failed writes and duplicate commands preserve the last committed world
+ok 193 - CAS, failed writes and duplicate commands preserve the last committed world
+  ---
+  duration_ms: 64.106875
+  type: 'test'
+  ...
+# Subtest: world decoder rejects ownership, clock, pending command and combat binding corruption
+ok 194 - world decoder rejects ownership, clock, pending command and combat binding corruption
+  ---
+  duration_ms: 16.001833
+  type: 'test'
+  ...
+# Subtest: two parties own separate instances of the same quest in one shared world
+ok 195 - two parties own separate instances of the same quest in one shared world
+  ---
+  duration_ms: 110.429541
+  type: 'test'
+  ...
+# Subtest: a shared seal affects the next boss compiler without granting a personal milestone or altering a running boss
+ok 196 - a shared seal affects the next boss compiler without granting a personal milestone or altering a running boss
+  ---
+  duration_ms: 69.364292
+  type: 'test'
+  ...
+1..196
+# tests 196
+# suites 0
+# pass 196
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5093.548083
+
+> @necromance/sync-server@2.0.0 test
+> node --test dist/__tests__/*.test.js
+
+TAP version 13
+# Subtest: HTTP auth, CORS, account separation, schema limits, CAS and idempotency survive restart
+not ok 1 - HTTP auth, CORS, account separation, schema limits, CAS and idempotency survive restart
+  ---
+  duration_ms: 10.761292
+  type: 'test'
+  location: '/Users/yuto/workspace/necromance-brave/packages/sync-server/dist/__tests__/sync.test.js:24:1'
+  failureType: 'testCodeFailure'
+  error: 'listen EPERM: operation not permitted 127.0.0.1'
+  code: 'EPERM'
+  stack: |-
+    Server.setupListenHandle [as _listen2] (node:net:1918:21)
+    listenInCluster (node:net:1997:12)
+    node:net:2206:7
+    process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ...
+# Subtest: lost HTTP acknowledgement retries the durable operation exactly once
+not ok 2 - lost HTTP acknowledgement retries the durable operation exactly once
+  ---
+  duration_ms: 3.2605
+  type: 'test'
+  location: '/Users/yuto/workspace/necromance-brave/packages/sync-server/dist/__tests__/sync.test.js:52:1'
+  failureType: 'testCodeFailure'
+  error: 'listen EPERM: operation not permitted 127.0.0.1'
+  code: 'EPERM'
+  stack: |-
+    Server.setupListenHandle [as _listen2] (node:net:1918:21)
+    listenInCluster (node:net:1997:12)
+    node:net:2206:7
+    process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ...
+# Subtest: a newer checkpoint written while its predecessor is in flight remains queued and rebases
+not ok 3 - a newer checkpoint written while its predecessor is in flight remains queued and rebases
+  ---
+  duration_ms: 1.051417
+  type: 'test'
+  location: '/Users/yuto/workspace/necromance-brave/packages/sync-server/dist/__tests__/sync.test.js:71:1'
+  failureType: 'testCodeFailure'
+  error: 'listen EPERM: operation not permitted 127.0.0.1'
+  code: 'EPERM'
+  stack: |-
+    Server.setupListenHandle [as _listen2] (node:net:1918:21)
+    listenInCluster (node:net:1997:12)
+    node:net:2206:7
+    process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ...
+# Subtest: two devices resolve conflicts by whole-checkpoint choice with a reversible local backup
+not ok 4 - two devices resolve conflicts by whole-checkpoint choice with a reversible local backup
+  ---
+  duration_ms: 1.148
+  type: 'test'
+  location: '/Users/yuto/workspace/necromance-brave/packages/sync-server/dist/__tests__/sync.test.js:96:1'
+  failureType: 'testCodeFailure'
+  error: 'listen EPERM: operation not permitted 127.0.0.1'
+  code: 'EPERM'
+  stack: |-
+    Server.setupListenHandle [as _listen2] (node:net:1918:21)
+    listenInCluster (node:net:1997:12)
+    node:net:2206:7
+    process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ...
+# Subtest: connection changes isolate in-flight credentials and restore refuses an active expedition
+not ok 5 - connection changes isolate in-flight credentials and restore refuses an active expedition
+  ---
+  duration_ms: 1.530417
+  type: 'test'
+  location: '/Users/yuto/workspace/necromance-brave/packages/sync-server/dist/__tests__/sync.test.js:128:1'
+  failureType: 'testCodeFailure'
+  error: 'listen EPERM: operation not permitted 127.0.0.1'
+  code: 'EPERM'
+  stack: |-
+    Server.setupListenHandle [as _listen2] (node:net:1918:21)
+    listenInCluster (node:net:1997:12)
+    node:net:2206:7
+    process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ...
+# Subtest: history is bounded and private account creation never stores plaintext credentials
+not ok 6 - history is bounded and private account creation never stores plaintext credentials
+  ---
+  duration_ms: 13.376417
+  type: 'test'
+  location: '/Users/yuto/workspace/necromance-brave/packages/sync-server/dist/__tests__/sync.test.js:153:1'
+  failureType: 'testCodeFailure'
+  error: 'listen EPERM: operation not permitted 127.0.0.1'
+  code: 'EPERM'
+  stack: |-
+    Server.setupListenHandle [as _listen2] (node:net:1918:21)
+    listenInCluster (node:net:1997:12)
+    node:net:2206:7
+    process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ...
+# Subtest: concurrent controllers sharing an outbox deduplicate one operation without clearing a newer one
+not ok 7 - concurrent controllers sharing an outbox deduplicate one operation without clearing a newer one
+  ---
+  duration_ms: 1.269875
+  type: 'test'
+  location: '/Users/yuto/workspace/necromance-brave/packages/sync-server/dist/__tests__/sync.test.js:174:1'
+  failureType: 'testCodeFailure'
+  error: 'listen EPERM: operation not permitted 127.0.0.1'
+  code: 'EPERM'
+  stack: |-
+    Server.setupListenHandle [as _listen2] (node:net:1918:21)
+    listenInCluster (node:net:1997:12)
+    node:net:2206:7
+    process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 0
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 263.420375
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /Users/yuto/workspace/necromance-brave/packages/sync-server
+npm error workspace @necromance/sync-server@2.0.0
+npm error location /Users/yuto/workspace/necromance-brave/packages/sync-server
+npm error command failed
+npm error command sh -c node --test dist/__tests__/*.test.js
+
+
+> @necromance/ui-client@2.0.0 test
+> playwright test
+
+[WebServer] (node:43542) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] error when starting preview server:
+[WebServer] Error: listen EPERM: operation not permitted 127.0.0.1:4173
+[WebServer]     at Server.setupListenHandle [as _listen2] (node:net:1918:21)
+[WebServer]     at listenInCluster (node:net:1997:12)
+[WebServer]     at node:net:2206:7
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[WebServer]   code: 'EPERM',
+[WebServer]   errno: -1,
+[WebServer]   syscall: 'listen',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 4173
+[WebServer] }
+[WebServer] npm error Lifecycle script `preview` failed with error:
+[WebServer] npm error code 1
+[WebServer] npm error path /Users/yuto/workspace/necromance-brave/packages/ui-client
+[WebServer] npm error workspace @necromance/ui-client@2.0.0
+[WebServer] npm error location /Users/yuto/workspace/necromance-brave/packages/ui-client
+[WebServer] npm error command failed
+[WebServer] npm error command sh -c vite preview --host 127.0.0.1 --port 4173
+Error: Process from config.webServer was not able to start. Exit code: 1
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /Users/yuto/workspace/necromance-brave/packages/ui-client
+npm error workspace @necromance/ui-client@2.0.0
+npm error location /Users/yuto/workspace/necromance-brave/packages/ui-client
+npm error command failed
+npm error command sh -c playwright test

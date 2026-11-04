@@ -1,0 +1,9419 @@
+{
+  "build": "e0e5d17207f4",
+  "scope": "LOCAL_PRODUCTION_CHROME_EMULATION_FRESH_AND_ISOLATED_FIXTURE",
+  "records": [
+    {
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "appWidth": 318,
+      "stage": {
+        "height": 454,
+        "scrollHeight": 560,
+        "width": 318,
+        "scrollWidth": 318
+      },
+      "scrollScreens": 1.23,
+      "heading": [
+        "冥府へ、名を刻め。",
+        "冒険者たちと歩く競争世界"
+      ],
+      "controls": 6,
+      "controlsBelowFold": 4,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "ネクロマンスブレイブ",
+          "font": "11px"
+        },
+        {
+          "text": "冒険者登録",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "この名前で登録する",
+          "w": 218,
+          "h": 44,
+          "bottom": 550.71875
+        }
+      ],
+      "name": "registration",
+      "size": "320x568"
+    },
+    {
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "appWidth": 318,
+      "stage": {
+        "height": 454,
+        "scrollHeight": 953,
+        "width": 318,
+        "scrollWidth": 318
+      },
+      "scrollScreens": 2.1,
+      "heading": [
+        "道を拓く、四人。",
+        "セルイン",
+        "テディク",
+        "アギエル"
+      ],
+      "controls": 4,
+      "controlsBelowFold": 2,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "出発の準備 / 仲間の確認",
+          "font": "11px"
+        },
+        {
+          "text": "自分 / 隊を率いる冒険者",
+          "font": "11px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "11px"
+        },
+        {
+          "text": "守備役",
+          "font": "11px"
+        },
+        {
+          "text": "回復役",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "この三人と出発する",
+          "w": 218,
+          "h": 44,
+          "bottom": 550.71875
+        }
+      ],
+      "name": "scout",
+      "size": "320x568"
+    },
+    {
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "appWidth": 318,
+      "stage": {
+        "height": 454,
+        "scrollHeight": 2263,
+        "width": 318,
+        "scrollWidth": 318
+      },
+      "scrollScreens": 4.98,
+      "heading": [
+        "自由都市はじまりの街",
+        "街の施設",
+        "四人の戦支度",
+        "冒険者の成長",
+        "所持資源",
+        "仲間と武具の記録",
+        "冒険者たちと歩く競争世界"
+      ],
+      "controls": 22,
+      "controlsBelowFold": 19,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "第1層 / 冒険の拠点",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 0%",
+          "font": "9px"
+        },
+        {
+          "text": "次の行動",
+          "font": "10px"
+        },
+        {
+          "text": "依頼手帳で目的を選び、四人で受注できます。",
+          "font": "10px"
+        },
+        {
+          "text": "受注・進捗・報告",
+          "font": "8px"
+        },
+        {
+          "text": "武器の強化と刻印",
+          "font": "8px"
+        },
+        {
+          "text": "武器と消耗品の売買",
+          "font": "8px"
+        },
+        {
+          "text": "噂・道標・救援回収",
+          "font": "8px"
+        },
+        {
+          "text": "技の効果と習得条件",
+          "font": "8px"
+        },
+        {
+          "text": "端末保存とクラウド",
+          "font": "8px"
+        },
+        {
+          "text": "仲間は帰還時に装備を更新",
+          "font": "11px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "9px"
+        },
+        {
+          "text": "守備役",
+          "font": "9px"
+        },
+        {
+          "text": "回復役",
+          "font": "9px"
+        },
+        {
+          "text": "未使用 0pt",
+          "font": "11px"
+        },
+        {
+          "text": "XP 0 / 100 ・ Lv上限 8",
+          "font": "11px"
+        },
+        {
+          "text": "主武器の記録を読む",
+          "font": "11px"
+        },
+        {
+          "text": "セルインと話す",
+          "font": "11px"
+        },
+        {
+          "text": "セルインの武具を読む",
+          "font": "11px"
+        },
+        {
+          "text": "テディクと話す",
+          "font": "11px"
+        },
+        {
+          "text": "テディクの武具を読む",
+          "font": "11px"
+        },
+        {
+          "text": "アギエルと話す",
+          "font": "11px"
+        },
+        {
+          "text": "アギエルの武具を読む",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "地図",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "探索",
+          "w": 55.609375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "ソウル",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "手帳",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        }
+      ],
+      "name": "town-new",
+      "size": "320x568"
+    },
+    {
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "appWidth": 318,
+      "stage": {
+        "height": 454,
+        "scrollHeight": 2103,
+        "width": 318,
+        "scrollWidth": 318
+      },
+      "scrollScreens": 4.63,
+      "heading": [
+        "自由都市はじまりの街",
+        "街の施設",
+        "四人の戦支度",
+        "冒険者の成長",
+        "所持資源",
+        "仲間と武具の記録",
+        "冒険者たちと歩く競争世界"
+      ],
+      "controls": 22,
+      "controlsBelowFold": 18,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "第1層 / 冒険の拠点",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 0%",
+          "font": "9px"
+        },
+        {
+          "text": "次の行動",
+          "font": "10px"
+        },
+        {
+          "text": "依頼手帳で目的を選び、四人で受注できます。",
+          "font": "10px"
+        },
+        {
+          "text": "受注・進捗・報告",
+          "font": "8px"
+        },
+        {
+          "text": "武器の強化と刻印",
+          "font": "8px"
+        },
+        {
+          "text": "武器と消耗品の売買",
+          "font": "8px"
+        },
+        {
+          "text": "噂・道標・救援回収",
+          "font": "8px"
+        },
+        {
+          "text": "技の効果と習得条件",
+          "font": "8px"
+        },
+        {
+          "text": "端末保存とクラウド",
+          "font": "8px"
+        },
+        {
+          "text": "仲間は帰還時に装備を更新",
+          "font": "11px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "9px"
+        },
+        {
+          "text": "守備役",
+          "font": "9px"
+        },
+        {
+          "text": "回復役",
+          "font": "9px"
+        },
+        {
+          "text": "未使用 0pt",
+          "font": "11px"
+        },
+        {
+          "text": "XP 0 / 100 ・ Lv上限 8",
+          "font": "11px"
+        },
+        {
+          "text": "主武器の記録を読む",
+          "font": "11px"
+        },
+        {
+          "text": "ジディクと話す",
+          "font": "11px"
+        },
+        {
+          "text": "ジディクの武具を読む",
+          "font": "11px"
+        },
+        {
+          "text": "Flintと話す",
+          "font": "11px"
+        },
+        {
+          "text": "Flintの武具を読む",
+          "font": "11px"
+        },
+        {
+          "text": "Frostと話す",
+          "font": "11px"
+        },
+        {
+          "text": "Frostの武具を読む",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "地図",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "探索",
+          "w": 55.609375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "ソウル",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "手帳",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        }
+      ],
+      "name": "town",
+      "size": "320x568"
+    },
+    {
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "appWidth": 318,
+      "stage": {
+        "height": 454,
+        "scrollHeight": 5321,
+        "width": 318,
+        "scrollWidth": 318
+      },
+      "scrollScreens": 11.72,
+      "heading": [
+        "依頼手帳",
+        "第1層 毒霧の帰還標：巡回路に残された印",
+        "第1層 工房へ渡す修復材",
+        "第1層 前線へ届く足音",
+        "第1層 群れの移動を追う",
+        "第1層 危険種の巣を断つ",
+        "第1層 迷宮側の脅威を除く",
+        "第1層 欠けた碑文の写し"
+      ],
+      "controls": 25,
+      "controlsBelowFold": 24,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の備え / 街の施設",
+          "font": "10px"
+        },
+        {
+          "text": "主街へ戻る",
+          "font": "11px"
+        },
+        {
+          "text": "報告できる依頼",
+          "font": "11px"
+        },
+        {
+          "text": "報告済み",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 未受注",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 未受注",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 未受注",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "任意の依頼 / 未受注",
+          "font": "11px"
+        },
+        {
+          "text": "任意の依頼 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "任意の依頼 / 前提条件の達成待ち",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "地図",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "探索",
+          "w": 55.609375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "ソウル",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "手帳",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        }
+      ],
+      "name": "quests",
+      "size": "320x568"
+    },
+    {
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "appWidth": 318,
+      "stage": {
+        "height": 454,
+        "scrollHeight": 3453,
+        "width": 318,
+        "scrollWidth": 318
+      },
+      "scrollScreens": 7.61,
+      "heading": [
+        "剣技手帳",
+        "スラント・エッジ",
+        "構え崩し",
+        "ホリゾンタル・アーク",
+        "護輪斬",
+        "ヴァーティカル・クロス",
+        "ヴォーパル・ストライク",
+        "追風の二閃"
+      ],
+      "controls": 16,
+      "controlsBelowFold": 13,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の備え / 街の施設",
+          "font": "10px"
+        },
+        {
+          "text": "主街へ戻る",
+          "font": "11px"
+        },
+        {
+          "text": "習得済み",
+          "font": "11px"
+        },
+        {
+          "text": "現在の武器熟練",
+          "font": "11px"
+        },
+        {
+          "text": "第1段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第1段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第1段階 / 前衛の敵全体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第1段階 / 前衛の敵全体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第2段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第3段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第2段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第2段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第2段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第3段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第3段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第3段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "地図",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "探索",
+          "w": 55.609375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "ソウル",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "手帳",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        }
+      ],
+      "name": "skills",
+      "size": "320x568"
+    },
+    {
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "appWidth": 318,
+      "stage": {
+        "height": 454,
+        "scrollHeight": 1632,
+        "width": 318,
+        "scrollWidth": 318
+      },
+      "scrollScreens": 3.59,
+      "heading": [
+        "情報屋",
+        "前線の噂",
+        "階層情報",
+        "救援回収",
+        "開拓地図"
+      ],
+      "controls": 13,
+      "controlsBelowFold": 10,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の備え / 街の施設",
+          "font": "10px"
+        },
+        {
+          "text": "主街へ戻る",
+          "font": "11px"
+        },
+        {
+          "text": "無料",
+          "font": "11px"
+        },
+        {
+          "text": "所持 0 Col",
+          "font": "11px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "開拓 0%",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "地図",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "探索",
+          "w": 55.609375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "ソウル",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "手帳",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        }
+      ],
+      "name": "broker",
+      "size": "320x568"
+    },
+    {
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "appWidth": 318,
+      "stage": {
+        "height": 454,
+        "scrollHeight": 1440,
+        "width": 318,
+        "scrollWidth": 318
+      },
+      "scrollScreens": 3.17,
+      "heading": [
+        "編成",
+        "シリイン",
+        "作戦",
+        "常用スキル"
+      ],
+      "controls": 15,
+      "controlsBelowFold": 8,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の支度",
+          "font": "11px"
+        },
+        {
+          "text": "自分",
+          "font": "10px"
+        },
+        {
+          "text": "Lv.1",
+          "font": "10px"
+        },
+        {
+          "text": "守備役",
+          "font": "10px"
+        },
+        {
+          "text": "Lv.1",
+          "font": "10px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "10px"
+        },
+        {
+          "text": "Lv.1",
+          "font": "10px"
+        },
+        {
+          "text": "回復役",
+          "font": "10px"
+        },
+        {
+          "text": "Lv.1",
+          "font": "10px"
+        },
+        {
+          "text": "隊を率いる冒険者 / Lv.1",
+          "font": "11px"
+        },
+        {
+          "text": "HP",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP",
+          "font": "9px"
+        },
+        {
+          "text": "/ 100",
+          "font": "10px"
+        },
+        {
+          "text": "装備中",
+          "font": "10px"
+        },
+        {
+          "text": "片手直剣 / 武器攻撃力 90",
+          "font": "11px"
+        },
+        {
+          "text": "敵の狙いを分散",
+          "font": "11px"
+        },
+        {
+          "text": "片手直剣",
+          "font": "11px"
+        },
+        {
+          "text": "枠1",
+          "font": "10px"
+        },
+        {
+          "text": "枠2",
+          "font": "10px"
+        },
+        {
+          "text": "枠3",
+          "font": "10px"
+        },
+        {
+          "text": "前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "9px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "地図",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "探索",
+          "w": 55.609375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "ソウル",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "手帳",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        }
+      ],
+      "name": "party",
+      "size": "320x568"
+    },
+    {
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "appWidth": 318,
+      "stage": {
+        "height": 454,
+        "scrollHeight": 1225,
+        "width": 318,
+        "scrollWidth": 318
+      },
+      "scrollScreens": 2.7,
+      "heading": [
+        "装備",
+        "片手直剣・標準 +0",
+        "持ち替えによる変化",
+        "所持武器",
+        "次の探索へ"
+      ],
+      "controls": 10,
+      "controlsBelowFold": 7,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の支度",
+          "font": "11px"
+        },
+        {
+          "text": "現在の主武器",
+          "font": "10px"
+        },
+        {
+          "text": "装備中の姿",
+          "font": "10px"
+        },
+        {
+          "text": "片手直剣 / 第1層",
+          "font": "11px"
+        },
+        {
+          "text": "標準",
+          "font": "10px"
+        },
+        {
+          "text": "現在の能力",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "1本",
+          "font": "11px"
+        },
+        {
+          "text": "片手直剣 / 標準 / 攻撃力 90",
+          "font": "10px"
+        },
+        {
+          "text": "この武器を鍛冶へ",
+          "font": "11px"
+        },
+        {
+          "text": "ソウルラボ",
+          "font": "11px"
+        },
+        {
+          "text": "武具店",
+          "font": "11px"
+        },
+        {
+          "text": "編成に戻る",
+          "font": "11px"
+        },
+        {
+          "text": "装備中の主武器",
+          "font": "10px"
+        }
+      ],
+      "console": [
+        {
+          "label": "街へ戻る",
+          "w": 100.171875,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "装備中",
+          "w": 189.828125,
+          "h": 64.515625,
+          "bottom": 560.984375
+        }
+      ],
+      "name": "equipment",
+      "size": "320x568"
+    },
+    {
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "appWidth": 318,
+      "stage": {
+        "height": 454,
+        "scrollHeight": 1039,
+        "width": 318,
+        "scrollWidth": 318
+      },
+      "scrollScreens": 2.29,
+      "heading": [
+        "鍛冶",
+        "片手直剣・標準",
+        "必要なもの",
+        "次の探索へ"
+      ],
+      "controls": 14,
+      "controlsBelowFold": 12,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "武具の手入れ",
+          "font": "11px"
+        },
+        {
+          "text": "強化する武器",
+          "font": "10px"
+        },
+        {
+          "text": "標準",
+          "font": "9px"
+        },
+        {
+          "text": "主武器 / 第1層",
+          "font": "9px"
+        },
+        {
+          "text": "片手直剣 / 強化上限 +5",
+          "font": "9px"
+        },
+        {
+          "text": "成功時",
+          "font": "9px"
+        },
+        {
+          "text": "武器攻撃力",
+          "font": "9px"
+        },
+        {
+          "text": "+5",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "所持 0",
+          "font": "10px"
+        },
+        {
+          "text": "低級鉱石",
+          "font": "11px"
+        },
+        {
+          "text": "所持 0個",
+          "font": "10px"
+        },
+        {
+          "text": "この段階の成功率は100%です。",
+          "font": "10px"
+        },
+        {
+          "text": "Colが140不足しています。",
+          "font": "10px"
+        },
+        {
+          "text": "低級鉱石が2個不足しています。",
+          "font": "10px"
+        },
+        {
+          "text": "成功した場合",
+          "font": "10px"
+        },
+        {
+          "text": "1 / 1本",
+          "font": "10px"
+        },
+        {
+          "text": "標準 / 武器攻撃力 90",
+          "font": "10px"
+        },
+        {
+          "text": "5個 → 1個",
+          "font": "10px"
+        },
+        {
+          "text": "低級鉱石が5個不足しています。",
+          "font": "10px"
+        },
+        {
+          "text": "中級鉱石が5個不足しています。",
+          "font": "10px"
+        },
+        {
+          "text": "装備画面へ",
+          "font": "11px"
+        },
+        {
+          "text": "武具の記録を読む",
+          "font": "11px"
+        },
+        {
+          "text": "ソウルラボ",
+          "font": "11px"
+        },
+        {
+          "text": "武具店",
+          "font": "11px"
+        },
+        {
+          "text": "手帳",
+          "font": "11px"
+        },
+        {
+          "text": "装備中の主武器",
+          "font": "10px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 93.015625,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "武器を強化する",
+          "w": 196.984375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        }
+      ],
+      "name": "forge",
+      "size": "320x568"
+    },
+    {
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "appWidth": 318,
+      "stage": {
+        "height": 454,
+        "scrollHeight": 2438,
+        "width": 318,
+        "scrollWidth": 318
+      },
+      "scrollScreens": 5.37,
+      "heading": [
+        "武具店",
+        "片手直剣・標準 +0",
+        "主武器にした場合",
+        "武器の品揃え",
+        "消耗品"
+      ],
+      "controls": 29,
+      "controlsBelowFold": 25,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の支度",
+          "font": "11px"
+        },
+        {
+          "text": "武器",
+          "font": "11px"
+        },
+        {
+          "text": "盾",
+          "font": "11px"
+        },
+        {
+          "text": "消耗品",
+          "font": "11px"
+        },
+        {
+          "text": "売却",
+          "font": "11px"
+        },
+        {
+          "text": "標準",
+          "font": "9px"
+        },
+        {
+          "text": "主武器 / 第1層",
+          "font": "9px"
+        },
+        {
+          "text": "片手直剣 / ソウル 0 / 1",
+          "font": "9px"
+        },
+        {
+          "text": "武器攻撃力",
+          "font": "10px"
+        },
+        {
+          "text": "重量 3",
+          "font": "10px"
+        },
+        {
+          "text": "購入価格",
+          "font": "11px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "→ — Col / 購入後",
+          "font": "10px"
+        },
+        {
+          "text": "Colが350不足しています。",
+          "font": "11px"
+        },
+        {
+          "text": "現在 → 変更後",
+          "font": "10px"
+        },
+        {
+          "text": "攻撃力",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "9.16667px"
+        },
+        {
+          "text": "防御力",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "9.16667px"
+        },
+        {
+          "text": "最大HP",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "9.16667px"
+        },
+        {
+          "text": "重量",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "9.16667px"
+        },
+        {
+          "text": "ソウルと副装備を含めて比較。購入だけでは装備は変わりません。",
+          "font": "10px"
+        },
+        {
+          "text": "14本",
+          "font": "10px"
+        },
+        {
+          "text": "標準 / 攻撃力 90",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 100",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 82",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 91",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 109",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 122",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 100",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 112",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 97",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 108",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 76",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 85",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 112",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 125",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "所持 6 / 99個",
+          "font": "11px"
+        },
+        {
+          "text": "/ 1個",
+          "font": "10px"
+        },
+        {
+          "text": "Colが21不足しています。",
+          "font": "11px"
+        },
+        {
+          "text": "所持 4 / 99個",
+          "font": "11px"
+        },
+        {
+          "text": "/ 1個",
+          "font": "10px"
+        },
+        {
+          "text": "Colが21不足しています。",
+          "font": "11px"
+        },
+        {
+          "text": "階層固有の加工",
+          "font": "10px"
+        },
+        {
+          "text": "装備の比較",
+          "font": "11px"
+        },
+        {
+          "text": "鍛冶",
+          "font": "11px"
+        },
+        {
+          "text": "ソウルラボ",
+          "font": "11px"
+        },
+        {
+          "text": "手帳",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 93.015625,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "350 Colで購入",
+          "w": 196.984375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        }
+      ],
+      "name": "shop",
+      "size": "320x568"
+    },
+    {
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "appWidth": 318,
+      "stage": {
+        "height": 454,
+        "scrollHeight": 1210,
+        "width": 318,
+        "scrollWidth": 318
+      },
+      "scrollScreens": 2.67,
+      "heading": [
+        "保存と同期",
+        "この端末の保存",
+        "端末バックアップ",
+        "クラウド保存"
+      ],
+      "controls": 12,
+      "controlsBelowFold": 9,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の備え / 街の施設",
+          "font": "10px"
+        },
+        {
+          "text": "主街へ戻る",
+          "font": "11px"
+        },
+        {
+          "text": "冒険の進行",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "地図",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "探索",
+          "w": 55.609375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "ソウル",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "手帳",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        }
+      ],
+      "name": "save",
+      "size": "320x568"
+    },
+    {
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "appWidth": 318,
+      "stage": {
+        "height": 454,
+        "scrollHeight": 715,
+        "width": 318,
+        "scrollWidth": 318
+      },
+      "scrollScreens": 1.57,
+      "heading": [
+        "ソウルラボ",
+        "次の探索へ"
+      ],
+      "controls": 14,
+      "controlsBelowFold": 4,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "魂を、武器の力へ",
+          "font": "11px"
+        },
+        {
+          "text": "憑依",
+          "font": "11px"
+        },
+        {
+          "text": "強化・融合",
+          "font": "11px"
+        },
+        {
+          "text": "分解",
+          "font": "11px"
+        },
+        {
+          "text": "憑依する武器",
+          "font": "10px"
+        },
+        {
+          "text": "主武器 / 枠 0 / 1",
+          "font": "10px"
+        },
+        {
+          "text": "抽出は無料",
+          "font": "10px"
+        },
+        {
+          "text": "主武器 / 第1層",
+          "font": "10px"
+        },
+        {
+          "text": "枠1 / 主武器なら解放技",
+          "font": "10px"
+        },
+        {
+          "text": "抽出",
+          "font": "10px"
+        },
+        {
+          "text": "1 → 拡張不可",
+          "font": "10px"
+        },
+        {
+          "text": "枠を拡張できるのは希少・至高の武器です。",
+          "font": "11px"
+        },
+        {
+          "text": "装備の比較",
+          "font": "11px"
+        },
+        {
+          "text": "鍛冶",
+          "font": "11px"
+        },
+        {
+          "text": "武具店",
+          "font": "11px"
+        },
+        {
+          "text": "手帳",
+          "font": "11px"
+        },
+        {
+          "text": "装備中の主武器",
+          "font": "10px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 93.015625,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "憑依対象なし",
+          "w": 196.984375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        }
+      ],
+      "name": "soul",
+      "size": "320x568"
+    },
+    {
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "appWidth": 318,
+      "stage": {
+        "height": 454,
+        "scrollHeight": 1477,
+        "width": 318,
+        "scrollWidth": 318
+      },
+      "scrollScreens": 3.25,
+      "heading": [
+        "四人の足跡",
+        "物語の記録",
+        "武具の記録",
+        "戦技の積み重ね",
+        "仲間の記録"
+      ],
+      "controls": 6,
+      "controlsBelowFold": 1,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の手帳",
+          "font": "11px"
+        },
+        {
+          "text": "主街へ戻る",
+          "font": "11px"
+        },
+        {
+          "text": "最高到達",
+          "font": "11px"
+        },
+        {
+          "text": "層",
+          "font": "11px"
+        },
+        {
+          "text": "固有武具の探索値",
+          "font": "11px"
+        },
+        {
+          "text": "/ 20,000",
+          "font": "11px"
+        },
+        {
+          "text": "0件",
+          "font": "11px"
+        },
+        {
+          "text": "0件",
+          "font": "11px"
+        },
+        {
+          "text": "現在 / 次の目標",
+          "font": "11px"
+        },
+        {
+          "text": "それぞれの装備と資産",
+          "font": "11px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "11px"
+        },
+        {
+          "text": "守備役",
+          "font": "11px"
+        },
+        {
+          "text": "回復役",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "地図",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "探索",
+          "w": 55.609375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "ソウル",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "手帳",
+          "w": 55.59375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        }
+      ],
+      "name": "journal",
+      "size": "320x568"
+    },
+    {
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "appWidth": 318,
+      "stage": {
+        "height": 454,
+        "scrollHeight": 990,
+        "width": 318,
+        "scrollWidth": 318
+      },
+      "scrollScreens": 2.18,
+      "heading": [
+        "石造迷宮・黒鉄荒野",
+        "白骨の荒野",
+        "階層主への道"
+      ],
+      "controls": 17,
+      "controlsBelowFold": 11,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "第1層 / 探索地図",
+          "font": "11px"
+        },
+        {
+          "text": "全域の開拓",
+          "font": "11px"
+        },
+        {
+          "text": "ピンを選んで行き先を確認",
+          "font": "10px"
+        },
+        {
+          "text": "主街",
+          "font": "9px"
+        },
+        {
+          "text": "外縁",
+          "font": "9px"
+        },
+        {
+          "text": "前線",
+          "font": "9px"
+        },
+        {
+          "text": "封印機構",
+          "font": "9px"
+        },
+        {
+          "text": "古祠",
+          "font": "9px"
+        },
+        {
+          "text": "深層迷宮",
+          "font": "9px"
+        },
+        {
+          "text": "通常巡回",
+          "font": "10px"
+        },
+        {
+          "text": "現在の構成",
+          "font": "10px"
+        },
+        {
+          "text": "主武器",
+          "font": "10px"
+        },
+        {
+          "text": "片手直剣・標準 +0",
+          "font": "10px"
+        },
+        {
+          "text": "回復薬",
+          "font": "10px"
+        },
+        {
+          "text": "6個",
+          "font": "10px"
+        },
+        {
+          "text": "万能薬",
+          "font": "10px"
+        },
+        {
+          "text": "4個",
+          "font": "10px"
+        },
+        {
+          "text": "HP 429 / 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP 100 / 100",
+          "font": "10px"
+        },
+        {
+          "text": "HP 429 / 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP 100 / 100",
+          "font": "10px"
+        },
+        {
+          "text": "HP 429 / 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP 100 / 100",
+          "font": "10px"
+        },
+        {
+          "text": "HP 429 / 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP 100 / 100",
+          "font": "10px"
+        },
+        {
+          "text": "全6地点",
+          "font": "10px"
+        },
+        {
+          "text": "滞在中",
+          "font": "10px"
+        },
+        {
+          "text": "未探索 / 開拓 0%",
+          "font": "10px"
+        },
+        {
+          "text": "未開放",
+          "font": "10px"
+        },
+        {
+          "text": "未開放",
+          "font": "10px"
+        },
+        {
+          "text": "未開放",
+          "font": "10px"
+        },
+        {
+          "text": "未開放",
+          "font": "10px"
+        },
+        {
+          "text": "準備を進める",
+          "font": "10px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 100.171875,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "ここへ出発外縁 / 白骨の荒野",
+          "w": 189.828125,
+          "h": 64.515625,
+          "bottom": 560.984375
+        }
+      ],
+      "name": "map",
+      "size": "320x568"
+    },
+    {
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "appWidth": 318,
+      "stage": {
+        "height": 454,
+        "scrollHeight": 773,
+        "width": 318,
+        "scrollWidth": 318
+      },
+      "scrollScreens": 1.7,
+      "heading": [
+        "白骨の荒野",
+        "四人の状態",
+        "進む道を選ぶ",
+        "自分の携帯品",
+        "四人の手持ち"
+      ],
+      "controls": 5,
+      "controlsBelowFold": 4,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "第1層 / 探索中",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 0%",
+          "font": "10px"
+        },
+        {
+          "text": "現在の深度",
+          "font": "9px"
+        },
+        {
+          "text": "0 Col / 未鑑定 0",
+          "font": "9px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "SP",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "SP",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "SP",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "SP",
+          "font": "8px"
+        },
+        {
+          "text": "3つの分岐",
+          "font": "10px"
+        },
+        {
+          "text": "01",
+          "font": "9px"
+        },
+        {
+          "text": "索敵済み",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 +8%",
+          "font": "11px"
+        },
+        {
+          "text": "02",
+          "font": "9px"
+        },
+        {
+          "text": "未確認",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 +8%",
+          "font": "11px"
+        },
+        {
+          "text": "03",
+          "font": "9px"
+        },
+        {
+          "text": "未確認",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 +14%",
+          "font": "11px"
+        },
+        {
+          "text": "携帯品・手持ちを確認",
+          "font": "11px"
+        },
+        {
+          "text": "/ 未鑑定 0",
+          "font": "11px"
+        },
+        {
+          "text": "携帯Col",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "未鑑定の武具",
+          "font": "11px"
+        },
+        {
+          "text": "0点",
+          "font": "11px"
+        },
+        {
+          "text": "低級 / 中級 / 上級鉱石",
+          "font": "11px"
+        },
+        {
+          "text": "0 / 0 / 0",
+          "font": "11px"
+        },
+        {
+          "text": "上肉 / ハーブ / 兎肉",
+          "font": "11px"
+        },
+        {
+          "text": "0 / 0 / 0",
+          "font": "11px"
+        },
+        {
+          "text": "シリイン",
+          "font": "11px"
+        },
+        {
+          "text": "6 / 4",
+          "font": "11px"
+        },
+        {
+          "text": "ジディク",
+          "font": "11px"
+        },
+        {
+          "text": "3 / 2",
+          "font": "11px"
+        },
+        {
+          "text": "Flint",
+          "font": "11px"
+        },
+        {
+          "text": "4 / 2",
+          "font": "11px"
+        },
+        {
+          "text": "Frost",
+          "font": "11px"
+        },
+        {
+          "text": "6 / 4",
+          "font": "11px"
+        },
+        {
+          "text": "シリイン",
+          "font": "11px"
+        },
+        {
+          "text": "429 / 100",
+          "font": "11px"
+        },
+        {
+          "text": "ジディク",
+          "font": "11px"
+        },
+        {
+          "text": "429 / 100",
+          "font": "11px"
+        },
+        {
+          "text": "Flint",
+          "font": "11px"
+        },
+        {
+          "text": "429 / 100",
+          "font": "11px"
+        },
+        {
+          "text": "Frost",
+          "font": "11px"
+        },
+        {
+          "text": "429 / 100",
+          "font": "11px"
+        },
+        {
+          "text": "ソウル",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "地図",
+          "w": 67.8125,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "手帳",
+          "w": 67.828125,
+          "h": 64.515625,
+          "bottom": 560.984375
+        },
+        {
+          "label": "街へ帰還する",
+          "w": 148.359375,
+          "h": 64.515625,
+          "bottom": 560.984375
+        }
+      ],
+      "name": "exploration",
+      "size": "320x568"
+    },
+    {
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "appWidth": 318,
+      "stage": {
+        "height": 568,
+        "scrollHeight": 568,
+        "width": 318,
+        "scrollWidth": 318
+      },
+      "scrollScreens": 1,
+      "heading": [
+        "黒鉄荒野魔狼・疾風獣",
+        "スキルを選ぶ"
+      ],
+      "controls": 7,
+      "controlsBelowFold": 0,
+      "smallTargets": [
+        {
+          "label": "行動順",
+          "x": 17,
+          "y": 42,
+          "w": 29.171875,
+          "h": 28,
+          "below": false,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "text": "行動順",
+          "font": "9px"
+        },
+        {
+          "text": "次",
+          "font": "9px"
+        },
+        {
+          "text": "2",
+          "font": "9px"
+        },
+        {
+          "text": "3",
+          "font": "9px"
+        },
+        {
+          "text": "HP",
+          "font": "9px"
+        },
+        {
+          "text": "363 / 363",
+          "font": "11px"
+        },
+        {
+          "text": "体幹",
+          "font": "9px"
+        },
+        {
+          "text": "0 / 60",
+          "font": "9px"
+        },
+        {
+          "text": "HP",
+          "font": "7px"
+        },
+        {
+          "text": "HP",
+          "font": "7px"
+        },
+        {
+          "text": "HP",
+          "font": "7px"
+        },
+        {
+          "text": "HP",
+          "font": "7px"
+        },
+        {
+          "text": "攻撃対象：敵本体",
+          "font": "9px"
+        }
+      ],
+      "console": [
+        {
+          "label": "全スキル",
+          "w": 49.3125,
+          "h": 44,
+          "bottom": 434
+        },
+        {
+          "label": "入れ替え",
+          "w": 50,
+          "h": 44,
+          "bottom": 434
+        },
+        {
+          "label": "",
+          "w": 44,
+          "h": 44,
+          "bottom": 434
+        },
+        {
+          "label": "スラントエッジ22SP",
+          "w": 91.328125,
+          "h": 71,
+          "bottom": 506
+        },
+        {
+          "label": "",
+          "w": 44,
+          "h": 44,
+          "bottom": 506
+        },
+        {
+          "label": "技を登録",
+          "w": 91.328125,
+          "h": 71,
+          "bottom": 506
+        },
+        {
+          "label": "技を登録",
+          "w": 91.34375,
+          "h": 71,
+          "bottom": 506
+        },
+        {
+          "label": "攻撃SP回復",
+          "w": 90,
+          "h": 44,
+          "bottom": 558
+        },
+        {
+          "label": "交代スキル後に交代",
+          "w": 90,
+          "h": 44,
+          "bottom": 558
+        },
+        {
+          "label": "受け流し予兆を待つ",
+          "w": 90,
+          "h": 44,
+          "bottom": 558
+        }
+      ],
+      "name": "battle",
+      "size": "320x568"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 645
+      },
+      "appWidth": 361,
+      "stage": {
+        "height": 516,
+        "scrollHeight": 585,
+        "width": 361,
+        "scrollWidth": 361
+      },
+      "scrollScreens": 1.13,
+      "heading": [
+        "冥府へ、名を刻め。",
+        "冒険者たちと歩く競争世界"
+      ],
+      "controls": 6,
+      "controlsBelowFold": 3,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "ネクロマンスブレイブ",
+          "font": "11px"
+        },
+        {
+          "text": "冒険者登録",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "この名前で登録する",
+          "w": 260.8125,
+          "h": 44,
+          "bottom": 622.328125
+        }
+      ],
+      "name": "registration",
+      "size": "390x645"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 645
+      },
+      "appWidth": 361,
+      "stage": {
+        "height": 516,
+        "scrollHeight": 953,
+        "width": 361,
+        "scrollWidth": 361
+      },
+      "scrollScreens": 1.85,
+      "heading": [
+        "道を拓く、四人。",
+        "Lynx",
+        "アナイン",
+        "ノディフィ"
+      ],
+      "controls": 4,
+      "controlsBelowFold": 2,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "出発の準備 / 仲間の確認",
+          "font": "11px"
+        },
+        {
+          "text": "自分 / 隊を率いる冒険者",
+          "font": "11px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "11px"
+        },
+        {
+          "text": "守備役",
+          "font": "11px"
+        },
+        {
+          "text": "回復役",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "この三人と出発する",
+          "w": 260.8125,
+          "h": 44,
+          "bottom": 622.328125
+        }
+      ],
+      "name": "scout",
+      "size": "390x645"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 645
+      },
+      "appWidth": 361,
+      "stage": {
+        "height": 516,
+        "scrollHeight": 2258,
+        "width": 361,
+        "scrollWidth": 361
+      },
+      "scrollScreens": 4.38,
+      "heading": [
+        "自由都市はじまりの街",
+        "街の施設",
+        "四人の戦支度",
+        "冒険者の成長",
+        "所持資源",
+        "仲間と武具の記録",
+        "冒険者たちと歩く競争世界"
+      ],
+      "controls": 22,
+      "controlsBelowFold": 18,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "第1層 / 冒険の拠点",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 0%",
+          "font": "9px"
+        },
+        {
+          "text": "次の行動",
+          "font": "10px"
+        },
+        {
+          "text": "依頼手帳で目的を選び、四人で受注できます。",
+          "font": "10px"
+        },
+        {
+          "text": "受注・進捗・報告",
+          "font": "9px"
+        },
+        {
+          "text": "武器の強化と刻印",
+          "font": "9px"
+        },
+        {
+          "text": "武器と消耗品の売買",
+          "font": "9px"
+        },
+        {
+          "text": "噂・道標・救援回収",
+          "font": "9px"
+        },
+        {
+          "text": "技の効果と習得条件",
+          "font": "9px"
+        },
+        {
+          "text": "端末保存とクラウド",
+          "font": "9px"
+        },
+        {
+          "text": "仲間は帰還時に装備を更新",
+          "font": "11px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "守備役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "回復役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "未使用 0pt",
+          "font": "11px"
+        },
+        {
+          "text": "XP 0 / 100 ・ Lv上限 8",
+          "font": "11px"
+        },
+        {
+          "text": "主武器の記録を読む",
+          "font": "11px"
+        },
+        {
+          "text": "Lynxと話す",
+          "font": "11px"
+        },
+        {
+          "text": "Lynxの武具を読む",
+          "font": "11px"
+        },
+        {
+          "text": "アナインと話す",
+          "font": "11px"
+        },
+        {
+          "text": "アナインの武具を読む",
+          "font": "11px"
+        },
+        {
+          "text": "ノディフィと話す",
+          "font": "11px"
+        },
+        {
+          "text": "ノディフィの武具を読む",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "地図",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "探索",
+          "w": 64.171875,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "ソウル",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "手帳",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        }
+      ],
+      "name": "town-new",
+      "size": "390x645"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 645
+      },
+      "appWidth": 361,
+      "stage": {
+        "height": 516,
+        "scrollHeight": 2119,
+        "width": 361,
+        "scrollWidth": 361
+      },
+      "scrollScreens": 4.11,
+      "heading": [
+        "自由都市はじまりの街",
+        "街の施設",
+        "四人の戦支度",
+        "冒険者の成長",
+        "所持資源",
+        "仲間と武具の記録",
+        "冒険者たちと歩く競争世界"
+      ],
+      "controls": 22,
+      "controlsBelowFold": 16,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "第1層 / 冒険の拠点",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 0%",
+          "font": "9px"
+        },
+        {
+          "text": "次の行動",
+          "font": "10px"
+        },
+        {
+          "text": "依頼手帳で目的を選び、四人で受注できます。",
+          "font": "10px"
+        },
+        {
+          "text": "受注・進捗・報告",
+          "font": "9px"
+        },
+        {
+          "text": "武器の強化と刻印",
+          "font": "9px"
+        },
+        {
+          "text": "武器と消耗品の売買",
+          "font": "9px"
+        },
+        {
+          "text": "噂・道標・救援回収",
+          "font": "9px"
+        },
+        {
+          "text": "技の効果と習得条件",
+          "font": "9px"
+        },
+        {
+          "text": "端末保存とクラウド",
+          "font": "9px"
+        },
+        {
+          "text": "仲間は帰還時に装備を更新",
+          "font": "11px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "守備役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "回復役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "未使用 0pt",
+          "font": "11px"
+        },
+        {
+          "text": "XP 0 / 100 ・ Lv上限 8",
+          "font": "11px"
+        },
+        {
+          "text": "主武器の記録を読む",
+          "font": "11px"
+        },
+        {
+          "text": "ジディクと話す",
+          "font": "11px"
+        },
+        {
+          "text": "ジディクの武具を読む",
+          "font": "11px"
+        },
+        {
+          "text": "Flintと話す",
+          "font": "11px"
+        },
+        {
+          "text": "Flintの武具を読む",
+          "font": "11px"
+        },
+        {
+          "text": "Frostと話す",
+          "font": "11px"
+        },
+        {
+          "text": "Frostの武具を読む",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "地図",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "探索",
+          "w": 64.171875,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "ソウル",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "手帳",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        }
+      ],
+      "name": "town",
+      "size": "390x645"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 645
+      },
+      "appWidth": 361,
+      "stage": {
+        "height": 516,
+        "scrollHeight": 5181,
+        "width": 361,
+        "scrollWidth": 361
+      },
+      "scrollScreens": 10.04,
+      "heading": [
+        "依頼手帳",
+        "第1層 毒霧の帰還標：巡回路に残された印",
+        "第1層 工房へ渡す修復材",
+        "第1層 前線へ届く足音",
+        "第1層 群れの移動を追う",
+        "第1層 危険種の巣を断つ",
+        "第1層 迷宮側の脅威を除く",
+        "第1層 欠けた碑文の写し"
+      ],
+      "controls": 25,
+      "controlsBelowFold": 24,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の備え / 街の施設",
+          "font": "10px"
+        },
+        {
+          "text": "主街へ戻る",
+          "font": "11px"
+        },
+        {
+          "text": "報告できる依頼",
+          "font": "11px"
+        },
+        {
+          "text": "報告済み",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 未受注",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 未受注",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 未受注",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "任意の依頼 / 未受注",
+          "font": "11px"
+        },
+        {
+          "text": "任意の依頼 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "任意の依頼 / 前提条件の達成待ち",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "地図",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "探索",
+          "w": 64.171875,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "ソウル",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "手帳",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        }
+      ],
+      "name": "quests",
+      "size": "390x645"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 645
+      },
+      "appWidth": 361,
+      "stage": {
+        "height": 516,
+        "scrollHeight": 3407,
+        "width": 361,
+        "scrollWidth": 361
+      },
+      "scrollScreens": 6.6,
+      "heading": [
+        "剣技手帳",
+        "スラント・エッジ",
+        "構え崩し",
+        "ホリゾンタル・アーク",
+        "護輪斬",
+        "ヴァーティカル・クロス",
+        "ヴォーパル・ストライク",
+        "追風の二閃"
+      ],
+      "controls": 16,
+      "controlsBelowFold": 13,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の備え / 街の施設",
+          "font": "10px"
+        },
+        {
+          "text": "主街へ戻る",
+          "font": "11px"
+        },
+        {
+          "text": "習得済み",
+          "font": "11px"
+        },
+        {
+          "text": "現在の武器熟練",
+          "font": "11px"
+        },
+        {
+          "text": "第1段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第1段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第1段階 / 前衛の敵全体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第1段階 / 前衛の敵全体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第2段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第3段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第2段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第2段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第2段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第3段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第3段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第3段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "地図",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "探索",
+          "w": 64.171875,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "ソウル",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "手帳",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        }
+      ],
+      "name": "skills",
+      "size": "390x645"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 645
+      },
+      "appWidth": 361,
+      "stage": {
+        "height": 516,
+        "scrollHeight": 1632,
+        "width": 361,
+        "scrollWidth": 361
+      },
+      "scrollScreens": 3.16,
+      "heading": [
+        "情報屋",
+        "前線の噂",
+        "階層情報",
+        "救援回収",
+        "開拓地図"
+      ],
+      "controls": 13,
+      "controlsBelowFold": 10,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の備え / 街の施設",
+          "font": "10px"
+        },
+        {
+          "text": "主街へ戻る",
+          "font": "11px"
+        },
+        {
+          "text": "無料",
+          "font": "11px"
+        },
+        {
+          "text": "所持 0 Col",
+          "font": "11px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "開拓 0%",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "地図",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "探索",
+          "w": 64.171875,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "ソウル",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "手帳",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        }
+      ],
+      "name": "broker",
+      "size": "390x645"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 645
+      },
+      "appWidth": 361,
+      "stage": {
+        "height": 516,
+        "scrollHeight": 1435,
+        "width": 361,
+        "scrollWidth": 361
+      },
+      "scrollScreens": 2.78,
+      "heading": [
+        "編成",
+        "シリイン",
+        "作戦",
+        "常用スキル"
+      ],
+      "controls": 15,
+      "controlsBelowFold": 8,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の支度",
+          "font": "11px"
+        },
+        {
+          "text": "自分",
+          "font": "10px"
+        },
+        {
+          "text": "Lv.1",
+          "font": "10px"
+        },
+        {
+          "text": "守備役",
+          "font": "10px"
+        },
+        {
+          "text": "Lv.1",
+          "font": "10px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "10px"
+        },
+        {
+          "text": "Lv.1",
+          "font": "10px"
+        },
+        {
+          "text": "回復役",
+          "font": "10px"
+        },
+        {
+          "text": "Lv.1",
+          "font": "10px"
+        },
+        {
+          "text": "隊を率いる冒険者 / Lv.1",
+          "font": "11px"
+        },
+        {
+          "text": "HP",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP",
+          "font": "9px"
+        },
+        {
+          "text": "/ 100",
+          "font": "10px"
+        },
+        {
+          "text": "装備中",
+          "font": "10px"
+        },
+        {
+          "text": "片手直剣 / 武器攻撃力 90",
+          "font": "11px"
+        },
+        {
+          "text": "敵の狙いを分散",
+          "font": "11px"
+        },
+        {
+          "text": "片手直剣",
+          "font": "11px"
+        },
+        {
+          "text": "枠1",
+          "font": "10px"
+        },
+        {
+          "text": "枠2",
+          "font": "10px"
+        },
+        {
+          "text": "枠3",
+          "font": "10px"
+        },
+        {
+          "text": "前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "9px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "地図",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "探索",
+          "w": 64.171875,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "ソウル",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "手帳",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        }
+      ],
+      "name": "party",
+      "size": "390x645"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 645
+      },
+      "appWidth": 361,
+      "stage": {
+        "height": 516,
+        "scrollHeight": 1211,
+        "width": 361,
+        "scrollWidth": 361
+      },
+      "scrollScreens": 2.35,
+      "heading": [
+        "装備",
+        "片手直剣・標準 +0",
+        "持ち替えによる変化",
+        "所持武器",
+        "次の探索へ"
+      ],
+      "controls": 10,
+      "controlsBelowFold": 7,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の支度",
+          "font": "11px"
+        },
+        {
+          "text": "現在の主武器",
+          "font": "10px"
+        },
+        {
+          "text": "装備中の姿",
+          "font": "10px"
+        },
+        {
+          "text": "片手直剣 / 第1層",
+          "font": "11px"
+        },
+        {
+          "text": "標準",
+          "font": "10px"
+        },
+        {
+          "text": "現在の能力",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "1本",
+          "font": "11px"
+        },
+        {
+          "text": "片手直剣 / 標準 / 攻撃力 90",
+          "font": "10px"
+        },
+        {
+          "text": "装備中の主武器",
+          "font": "10px"
+        }
+      ],
+      "console": [
+        {
+          "label": "街へ戻る",
+          "w": 114.96875,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "装備中",
+          "w": 217.84375,
+          "h": 75.296875,
+          "bottom": 637.984375
+        }
+      ],
+      "name": "equipment",
+      "size": "390x645"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 645
+      },
+      "appWidth": 361,
+      "stage": {
+        "height": 516,
+        "scrollHeight": 1039,
+        "width": 361,
+        "scrollWidth": 361
+      },
+      "scrollScreens": 2.01,
+      "heading": [
+        "鍛冶",
+        "片手直剣・標準",
+        "必要なもの",
+        "次の探索へ"
+      ],
+      "controls": 14,
+      "controlsBelowFold": 12,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "武具の手入れ",
+          "font": "11px"
+        },
+        {
+          "text": "強化する武器",
+          "font": "10px"
+        },
+        {
+          "text": "標準",
+          "font": "9px"
+        },
+        {
+          "text": "主武器 / 第1層",
+          "font": "9px"
+        },
+        {
+          "text": "片手直剣 / 強化上限 +5",
+          "font": "9px"
+        },
+        {
+          "text": "成功時",
+          "font": "9px"
+        },
+        {
+          "text": "武器攻撃力",
+          "font": "9px"
+        },
+        {
+          "text": "+5",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "所持 0",
+          "font": "10px"
+        },
+        {
+          "text": "低級鉱石",
+          "font": "11px"
+        },
+        {
+          "text": "所持 0個",
+          "font": "10px"
+        },
+        {
+          "text": "この段階の成功率は100%です。",
+          "font": "10px"
+        },
+        {
+          "text": "Colが140不足しています。",
+          "font": "10px"
+        },
+        {
+          "text": "低級鉱石が2個不足しています。",
+          "font": "10px"
+        },
+        {
+          "text": "成功した場合",
+          "font": "10px"
+        },
+        {
+          "text": "1 / 1本",
+          "font": "10px"
+        },
+        {
+          "text": "標準 / 武器攻撃力 90",
+          "font": "10px"
+        },
+        {
+          "text": "5個 → 1個",
+          "font": "10px"
+        },
+        {
+          "text": "低級鉱石が5個不足しています。",
+          "font": "10px"
+        },
+        {
+          "text": "中級鉱石が5個不足しています。",
+          "font": "10px"
+        },
+        {
+          "text": "装備画面へ",
+          "font": "11px"
+        },
+        {
+          "text": "武具の記録を読む",
+          "font": "11px"
+        },
+        {
+          "text": "ソウルラボ",
+          "font": "11px"
+        },
+        {
+          "text": "武具店",
+          "font": "11px"
+        },
+        {
+          "text": "手帳",
+          "font": "11px"
+        },
+        {
+          "text": "装備中の主武器",
+          "font": "10px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 106.75,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "武器を強化する",
+          "w": 226.046875,
+          "h": 75.296875,
+          "bottom": 637.984375
+        }
+      ],
+      "name": "forge",
+      "size": "390x645"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 645
+      },
+      "appWidth": 361,
+      "stage": {
+        "height": 516,
+        "scrollHeight": 2420,
+        "width": 361,
+        "scrollWidth": 361
+      },
+      "scrollScreens": 4.69,
+      "heading": [
+        "武具店",
+        "片手直剣・標準 +0",
+        "主武器にした場合",
+        "武器の品揃え",
+        "消耗品"
+      ],
+      "controls": 29,
+      "controlsBelowFold": 25,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の支度",
+          "font": "11px"
+        },
+        {
+          "text": "武器",
+          "font": "11px"
+        },
+        {
+          "text": "盾",
+          "font": "11px"
+        },
+        {
+          "text": "消耗品",
+          "font": "11px"
+        },
+        {
+          "text": "売却",
+          "font": "11px"
+        },
+        {
+          "text": "標準",
+          "font": "9px"
+        },
+        {
+          "text": "主武器 / 第1層",
+          "font": "9px"
+        },
+        {
+          "text": "片手直剣 / ソウル 0 / 1",
+          "font": "9px"
+        },
+        {
+          "text": "武器攻撃力",
+          "font": "10px"
+        },
+        {
+          "text": "重量 3",
+          "font": "10px"
+        },
+        {
+          "text": "購入価格",
+          "font": "11px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "→ — Col / 購入後",
+          "font": "10px"
+        },
+        {
+          "text": "Colが350不足しています。",
+          "font": "11px"
+        },
+        {
+          "text": "現在 → 変更後",
+          "font": "10px"
+        },
+        {
+          "text": "攻撃力",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "9.16667px"
+        },
+        {
+          "text": "防御力",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "9.16667px"
+        },
+        {
+          "text": "最大HP",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "9.16667px"
+        },
+        {
+          "text": "重量",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "9.16667px"
+        },
+        {
+          "text": "ソウルと副装備を含めて比較。購入だけでは装備は変わりません。",
+          "font": "10px"
+        },
+        {
+          "text": "14本",
+          "font": "10px"
+        },
+        {
+          "text": "標準 / 攻撃力 90",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 100",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 82",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 91",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 109",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 122",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 100",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 112",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 97",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 108",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 76",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 85",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 112",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 125",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "所持 6 / 99個",
+          "font": "11px"
+        },
+        {
+          "text": "/ 1個",
+          "font": "10px"
+        },
+        {
+          "text": "Colが21不足しています。",
+          "font": "11px"
+        },
+        {
+          "text": "所持 4 / 99個",
+          "font": "11px"
+        },
+        {
+          "text": "/ 1個",
+          "font": "10px"
+        },
+        {
+          "text": "Colが21不足しています。",
+          "font": "11px"
+        },
+        {
+          "text": "階層固有の加工",
+          "font": "10px"
+        },
+        {
+          "text": "装備の比較",
+          "font": "11px"
+        },
+        {
+          "text": "鍛冶",
+          "font": "11px"
+        },
+        {
+          "text": "ソウルラボ",
+          "font": "11px"
+        },
+        {
+          "text": "手帳",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 106.75,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "350 Colで購入",
+          "w": 226.046875,
+          "h": 75.296875,
+          "bottom": 637.984375
+        }
+      ],
+      "name": "shop",
+      "size": "390x645"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 645
+      },
+      "appWidth": 361,
+      "stage": {
+        "height": 516,
+        "scrollHeight": 1167,
+        "width": 361,
+        "scrollWidth": 361
+      },
+      "scrollScreens": 2.26,
+      "heading": [
+        "保存と同期",
+        "この端末の保存",
+        "端末バックアップ",
+        "クラウド保存"
+      ],
+      "controls": 12,
+      "controlsBelowFold": 9,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の備え / 街の施設",
+          "font": "10px"
+        },
+        {
+          "text": "主街へ戻る",
+          "font": "11px"
+        },
+        {
+          "text": "冒険の進行",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "地図",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "探索",
+          "w": 64.171875,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "ソウル",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "手帳",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        }
+      ],
+      "name": "save",
+      "size": "390x645"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 645
+      },
+      "appWidth": 361,
+      "stage": {
+        "height": 516,
+        "scrollHeight": 715,
+        "width": 361,
+        "scrollWidth": 361
+      },
+      "scrollScreens": 1.39,
+      "heading": [
+        "ソウルラボ",
+        "次の探索へ"
+      ],
+      "controls": 14,
+      "controlsBelowFold": 2,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "魂を、武器の力へ",
+          "font": "11px"
+        },
+        {
+          "text": "憑依",
+          "font": "11px"
+        },
+        {
+          "text": "強化・融合",
+          "font": "11px"
+        },
+        {
+          "text": "分解",
+          "font": "11px"
+        },
+        {
+          "text": "憑依する武器",
+          "font": "10px"
+        },
+        {
+          "text": "主武器 / 枠 0 / 1",
+          "font": "10px"
+        },
+        {
+          "text": "抽出は無料",
+          "font": "10px"
+        },
+        {
+          "text": "主武器 / 第1層",
+          "font": "10px"
+        },
+        {
+          "text": "枠1 / 主武器なら解放技",
+          "font": "10px"
+        },
+        {
+          "text": "抽出",
+          "font": "10px"
+        },
+        {
+          "text": "1 → 拡張不可",
+          "font": "10px"
+        },
+        {
+          "text": "枠を拡張できるのは希少・至高の武器です。",
+          "font": "11px"
+        },
+        {
+          "text": "装備の比較",
+          "font": "11px"
+        },
+        {
+          "text": "鍛冶",
+          "font": "11px"
+        },
+        {
+          "text": "武具店",
+          "font": "11px"
+        },
+        {
+          "text": "手帳",
+          "font": "11px"
+        },
+        {
+          "text": "装備中の主武器",
+          "font": "10px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 106.75,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "憑依対象なし",
+          "w": 226.046875,
+          "h": 75.296875,
+          "bottom": 637.984375
+        }
+      ],
+      "name": "soul",
+      "size": "390x645"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 645
+      },
+      "appWidth": 361,
+      "stage": {
+        "height": 516,
+        "scrollHeight": 1477,
+        "width": 361,
+        "scrollWidth": 361
+      },
+      "scrollScreens": 2.86,
+      "heading": [
+        "四人の足跡",
+        "物語の記録",
+        "武具の記録",
+        "戦技の積み重ね",
+        "仲間の記録"
+      ],
+      "controls": 6,
+      "controlsBelowFold": 1,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の手帳",
+          "font": "11px"
+        },
+        {
+          "text": "主街へ戻る",
+          "font": "11px"
+        },
+        {
+          "text": "最高到達",
+          "font": "11px"
+        },
+        {
+          "text": "層",
+          "font": "11px"
+        },
+        {
+          "text": "固有武具の探索値",
+          "font": "11px"
+        },
+        {
+          "text": "/ 20,000",
+          "font": "11px"
+        },
+        {
+          "text": "0件",
+          "font": "11px"
+        },
+        {
+          "text": "0件",
+          "font": "11px"
+        },
+        {
+          "text": "現在 / 次の目標",
+          "font": "11px"
+        },
+        {
+          "text": "それぞれの装備と資産",
+          "font": "11px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "11px"
+        },
+        {
+          "text": "守備役",
+          "font": "11px"
+        },
+        {
+          "text": "回復役",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "地図",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "探索",
+          "w": 64.171875,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "ソウル",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "手帳",
+          "w": 64.15625,
+          "h": 75.296875,
+          "bottom": 637.984375
+        }
+      ],
+      "name": "journal",
+      "size": "390x645"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 645
+      },
+      "appWidth": 361,
+      "stage": {
+        "height": 516,
+        "scrollHeight": 968,
+        "width": 361,
+        "scrollWidth": 361
+      },
+      "scrollScreens": 1.88,
+      "heading": [
+        "石造迷宮・黒鉄荒野",
+        "白骨の荒野",
+        "階層主への道"
+      ],
+      "controls": 17,
+      "controlsBelowFold": 11,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "第1層 / 探索地図",
+          "font": "11px"
+        },
+        {
+          "text": "全域の開拓",
+          "font": "11px"
+        },
+        {
+          "text": "ピンを選んで行き先を確認",
+          "font": "10px"
+        },
+        {
+          "text": "主街",
+          "font": "9px"
+        },
+        {
+          "text": "外縁",
+          "font": "9px"
+        },
+        {
+          "text": "前線",
+          "font": "9px"
+        },
+        {
+          "text": "封印機構",
+          "font": "9px"
+        },
+        {
+          "text": "古祠",
+          "font": "9px"
+        },
+        {
+          "text": "深層迷宮",
+          "font": "9px"
+        },
+        {
+          "text": "通常巡回",
+          "font": "10px"
+        },
+        {
+          "text": "現在の構成",
+          "font": "10px"
+        },
+        {
+          "text": "主武器",
+          "font": "10px"
+        },
+        {
+          "text": "片手直剣・標準 +0",
+          "font": "10px"
+        },
+        {
+          "text": "回復薬",
+          "font": "10px"
+        },
+        {
+          "text": "6個",
+          "font": "10px"
+        },
+        {
+          "text": "万能薬",
+          "font": "10px"
+        },
+        {
+          "text": "4個",
+          "font": "10px"
+        },
+        {
+          "text": "HP 429 / 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP 100 / 100",
+          "font": "10px"
+        },
+        {
+          "text": "HP 429 / 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP 100 / 100",
+          "font": "10px"
+        },
+        {
+          "text": "HP 429 / 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP 100 / 100",
+          "font": "10px"
+        },
+        {
+          "text": "HP 429 / 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP 100 / 100",
+          "font": "10px"
+        },
+        {
+          "text": "全6地点",
+          "font": "10px"
+        },
+        {
+          "text": "滞在中",
+          "font": "10px"
+        },
+        {
+          "text": "未探索 / 開拓 0%",
+          "font": "10px"
+        },
+        {
+          "text": "未開放",
+          "font": "10px"
+        },
+        {
+          "text": "未開放",
+          "font": "10px"
+        },
+        {
+          "text": "未開放",
+          "font": "10px"
+        },
+        {
+          "text": "未開放",
+          "font": "10px"
+        },
+        {
+          "text": "準備を進める",
+          "font": "10px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 114.96875,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "ここへ出発外縁 / 白骨の荒野",
+          "w": 217.84375,
+          "h": 75.296875,
+          "bottom": 637.984375
+        }
+      ],
+      "name": "map",
+      "size": "390x645"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 645
+      },
+      "appWidth": 361,
+      "stage": {
+        "height": 516,
+        "scrollHeight": 773,
+        "width": 361,
+        "scrollWidth": 361
+      },
+      "scrollScreens": 1.5,
+      "heading": [
+        "白骨の荒野",
+        "四人の状態",
+        "進む道を選ぶ",
+        "自分の携帯品",
+        "四人の手持ち"
+      ],
+      "controls": 5,
+      "controlsBelowFold": 4,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "第1層 / 探索中",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 0%",
+          "font": "10px"
+        },
+        {
+          "text": "現在の深度",
+          "font": "9px"
+        },
+        {
+          "text": "0 Col / 未鑑定 0",
+          "font": "9px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "SP",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "SP",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "SP",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "SP",
+          "font": "8px"
+        },
+        {
+          "text": "3つの分岐",
+          "font": "10px"
+        },
+        {
+          "text": "01",
+          "font": "9px"
+        },
+        {
+          "text": "索敵済み",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 +8%",
+          "font": "11px"
+        },
+        {
+          "text": "02",
+          "font": "9px"
+        },
+        {
+          "text": "未確認",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 +8%",
+          "font": "11px"
+        },
+        {
+          "text": "03",
+          "font": "9px"
+        },
+        {
+          "text": "未確認",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 +14%",
+          "font": "11px"
+        },
+        {
+          "text": "携帯品・手持ちを確認",
+          "font": "11px"
+        },
+        {
+          "text": "/ 未鑑定 0",
+          "font": "11px"
+        },
+        {
+          "text": "携帯Col",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "未鑑定の武具",
+          "font": "11px"
+        },
+        {
+          "text": "0点",
+          "font": "11px"
+        },
+        {
+          "text": "低級 / 中級 / 上級鉱石",
+          "font": "11px"
+        },
+        {
+          "text": "0 / 0 / 0",
+          "font": "11px"
+        },
+        {
+          "text": "上肉 / ハーブ / 兎肉",
+          "font": "11px"
+        },
+        {
+          "text": "0 / 0 / 0",
+          "font": "11px"
+        },
+        {
+          "text": "シリイン",
+          "font": "11px"
+        },
+        {
+          "text": "6 / 4",
+          "font": "11px"
+        },
+        {
+          "text": "ジディク",
+          "font": "11px"
+        },
+        {
+          "text": "3 / 2",
+          "font": "11px"
+        },
+        {
+          "text": "Flint",
+          "font": "11px"
+        },
+        {
+          "text": "4 / 2",
+          "font": "11px"
+        },
+        {
+          "text": "Frost",
+          "font": "11px"
+        },
+        {
+          "text": "6 / 4",
+          "font": "11px"
+        },
+        {
+          "text": "シリイン",
+          "font": "11px"
+        },
+        {
+          "text": "429 / 100",
+          "font": "11px"
+        },
+        {
+          "text": "ジディク",
+          "font": "11px"
+        },
+        {
+          "text": "429 / 100",
+          "font": "11px"
+        },
+        {
+          "text": "Flint",
+          "font": "11px"
+        },
+        {
+          "text": "429 / 100",
+          "font": "11px"
+        },
+        {
+          "text": "Frost",
+          "font": "11px"
+        },
+        {
+          "text": "429 / 100",
+          "font": "11px"
+        },
+        {
+          "text": "ソウル",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "地図",
+          "w": 78.03125,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "手帳",
+          "w": 78.046875,
+          "h": 75.296875,
+          "bottom": 637.984375
+        },
+        {
+          "label": "街へ帰還する",
+          "w": 170.734375,
+          "h": 75.296875,
+          "bottom": 637.984375
+        }
+      ],
+      "name": "exploration",
+      "size": "390x645"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 645
+      },
+      "appWidth": 361,
+      "stage": {
+        "height": 645,
+        "scrollHeight": 645,
+        "width": 361,
+        "scrollWidth": 361
+      },
+      "scrollScreens": 1,
+      "heading": [
+        "黒鉄荒野魔狼・疾風獣",
+        "スキルを選ぶ"
+      ],
+      "controls": 7,
+      "controlsBelowFold": 0,
+      "smallTargets": [
+        {
+          "label": "行動順",
+          "x": 30.59375,
+          "y": 43,
+          "w": 29.171875,
+          "h": 28,
+          "below": false,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "text": "行動順",
+          "font": "9px"
+        },
+        {
+          "text": "次",
+          "font": "9px"
+        },
+        {
+          "text": "2",
+          "font": "9px"
+        },
+        {
+          "text": "3",
+          "font": "9px"
+        },
+        {
+          "text": "HP",
+          "font": "9px"
+        },
+        {
+          "text": "363 / 363",
+          "font": "11px"
+        },
+        {
+          "text": "体幹",
+          "font": "9px"
+        },
+        {
+          "text": "0 / 60",
+          "font": "9px"
+        },
+        {
+          "text": "HP",
+          "font": "7px"
+        },
+        {
+          "text": "HP",
+          "font": "7px"
+        },
+        {
+          "text": "HP",
+          "font": "7px"
+        },
+        {
+          "text": "HP",
+          "font": "7px"
+        },
+        {
+          "text": "攻撃対象：敵本体",
+          "font": "9px"
+        }
+      ],
+      "console": [
+        {
+          "label": "全スキル",
+          "w": 49.3125,
+          "h": 44,
+          "bottom": 503
+        },
+        {
+          "label": "入れ替え",
+          "w": 50,
+          "h": 44,
+          "bottom": 503
+        },
+        {
+          "label": "",
+          "w": 44,
+          "h": 44,
+          "bottom": 503
+        },
+        {
+          "label": "スラントエッジ22SP",
+          "w": 105.59375,
+          "h": 79,
+          "bottom": 583
+        },
+        {
+          "label": "",
+          "w": 44,
+          "h": 44,
+          "bottom": 583
+        },
+        {
+          "label": "技を登録",
+          "w": 105.609375,
+          "h": 79,
+          "bottom": 583
+        },
+        {
+          "label": "技を登録",
+          "w": 105.59375,
+          "h": 79,
+          "bottom": 583
+        },
+        {
+          "label": "攻撃SP回復",
+          "w": 104.265625,
+          "h": 44,
+          "bottom": 635
+        },
+        {
+          "label": "交代スキル後に交代",
+          "w": 104.265625,
+          "h": 44,
+          "bottom": 635
+        },
+        {
+          "label": "受け流し予兆を待つ",
+          "w": 104.28125,
+          "h": 44,
+          "bottom": 635
+        }
+      ],
+      "name": "battle",
+      "size": "390x645"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "appWidth": 388,
+      "stage": {
+        "height": 675,
+        "scrollHeight": 744,
+        "width": 388,
+        "scrollWidth": 388
+      },
+      "scrollScreens": 1.1,
+      "heading": [
+        "冥府へ、名を刻め。",
+        "冒険者たちと歩く競争世界"
+      ],
+      "controls": 6,
+      "controlsBelowFold": 2,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "ネクロマンスブレイブ",
+          "font": "11px"
+        },
+        {
+          "text": "冒険者登録",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "この名前で登録する",
+          "w": 288,
+          "h": 44,
+          "bottom": 807.390625
+        }
+      ],
+      "name": "registration",
+      "size": "390x844"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "appWidth": 388,
+      "stage": {
+        "height": 675,
+        "scrollHeight": 1019,
+        "width": 388,
+        "scrollWidth": 388
+      },
+      "scrollScreens": 1.51,
+      "heading": [
+        "道を拓く、四人。",
+        "ルギフィ",
+        "カディド",
+        "アナエル"
+      ],
+      "controls": 4,
+      "controlsBelowFold": 2,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "出発の準備 / 仲間の確認",
+          "font": "11px"
+        },
+        {
+          "text": "自分 / 隊を率いる冒険者",
+          "font": "11px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "11px"
+        },
+        {
+          "text": "守備役",
+          "font": "11px"
+        },
+        {
+          "text": "回復役",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "この三人と出発する",
+          "w": 288,
+          "h": 44,
+          "bottom": 807.390625
+        }
+      ],
+      "name": "scout",
+      "size": "390x844"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "appWidth": 388,
+      "stage": {
+        "height": 675,
+        "scrollHeight": 2339,
+        "width": 388,
+        "scrollWidth": 388
+      },
+      "scrollScreens": 3.47,
+      "heading": [
+        "自由都市はじまりの街",
+        "街の施設",
+        "四人の戦支度",
+        "冒険者の成長",
+        "所持資源",
+        "仲間と武具の記録",
+        "冒険者たちと歩く競争世界"
+      ],
+      "controls": 22,
+      "controlsBelowFold": 16,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "第1層 / 冒険の拠点",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 0%",
+          "font": "10px"
+        },
+        {
+          "text": "次の行動",
+          "font": "10px"
+        },
+        {
+          "text": "依頼手帳で目的を選び、四人で受注できます。",
+          "font": "11px"
+        },
+        {
+          "text": "受注・進捗・報告",
+          "font": "9px"
+        },
+        {
+          "text": "武器の強化と刻印",
+          "font": "9px"
+        },
+        {
+          "text": "武器と消耗品の売買",
+          "font": "9px"
+        },
+        {
+          "text": "噂・道標・救援回収",
+          "font": "9px"
+        },
+        {
+          "text": "技の効果と習得条件",
+          "font": "9px"
+        },
+        {
+          "text": "端末保存とクラウド",
+          "font": "9px"
+        },
+        {
+          "text": "仲間は帰還時に装備を更新",
+          "font": "11px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "守備役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "回復役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "未使用 0pt",
+          "font": "11px"
+        },
+        {
+          "text": "XP 0 / 100 ・ Lv上限 8",
+          "font": "11px"
+        },
+        {
+          "text": "主武器の記録を読む",
+          "font": "11px"
+        },
+        {
+          "text": "ルギフィと話す",
+          "font": "11px"
+        },
+        {
+          "text": "ルギフィの武具を読む",
+          "font": "11px"
+        },
+        {
+          "text": "カディドと話す",
+          "font": "11px"
+        },
+        {
+          "text": "カディドの武具を読む",
+          "font": "11px"
+        },
+        {
+          "text": "アナエルと話す",
+          "font": "11px"
+        },
+        {
+          "text": "アナエルの武具を読む",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "地図",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "探索",
+          "w": 69.609375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "ソウル",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "手帳",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        }
+      ],
+      "name": "town-new",
+      "size": "390x844"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "appWidth": 388,
+      "stage": {
+        "height": 675,
+        "scrollHeight": 2209,
+        "width": 388,
+        "scrollWidth": 388
+      },
+      "scrollScreens": 3.27,
+      "heading": [
+        "自由都市はじまりの街",
+        "街の施設",
+        "四人の戦支度",
+        "冒険者の成長",
+        "所持資源",
+        "仲間と武具の記録",
+        "冒険者たちと歩く競争世界"
+      ],
+      "controls": 22,
+      "controlsBelowFold": 14,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "第1層 / 冒険の拠点",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 0%",
+          "font": "10px"
+        },
+        {
+          "text": "次の行動",
+          "font": "10px"
+        },
+        {
+          "text": "依頼手帳で目的を選び、四人で受注できます。",
+          "font": "11px"
+        },
+        {
+          "text": "受注・進捗・報告",
+          "font": "9px"
+        },
+        {
+          "text": "武器の強化と刻印",
+          "font": "9px"
+        },
+        {
+          "text": "武器と消耗品の売買",
+          "font": "9px"
+        },
+        {
+          "text": "噂・道標・救援回収",
+          "font": "9px"
+        },
+        {
+          "text": "技の効果と習得条件",
+          "font": "9px"
+        },
+        {
+          "text": "端末保存とクラウド",
+          "font": "9px"
+        },
+        {
+          "text": "仲間は帰還時に装備を更新",
+          "font": "11px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "守備役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "回復役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "未使用 0pt",
+          "font": "11px"
+        },
+        {
+          "text": "XP 0 / 100 ・ Lv上限 8",
+          "font": "11px"
+        },
+        {
+          "text": "主武器の記録を読む",
+          "font": "11px"
+        },
+        {
+          "text": "ジディクと話す",
+          "font": "11px"
+        },
+        {
+          "text": "ジディクの武具を読む",
+          "font": "11px"
+        },
+        {
+          "text": "Flintと話す",
+          "font": "11px"
+        },
+        {
+          "text": "Flintの武具を読む",
+          "font": "11px"
+        },
+        {
+          "text": "Frostと話す",
+          "font": "11px"
+        },
+        {
+          "text": "Frostの武具を読む",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "地図",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "探索",
+          "w": 69.609375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "ソウル",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "手帳",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        }
+      ],
+      "name": "town",
+      "size": "390x844"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "appWidth": 388,
+      "stage": {
+        "height": 675,
+        "scrollHeight": 5196,
+        "width": 388,
+        "scrollWidth": 388
+      },
+      "scrollScreens": 7.7,
+      "heading": [
+        "依頼手帳",
+        "第1層 毒霧の帰還標：巡回路に残された印",
+        "第1層 工房へ渡す修復材",
+        "第1層 前線へ届く足音",
+        "第1層 群れの移動を追う",
+        "第1層 危険種の巣を断つ",
+        "第1層 迷宮側の脅威を除く",
+        "第1層 欠けた碑文の写し"
+      ],
+      "controls": 25,
+      "controlsBelowFold": 23,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の備え / 街の施設",
+          "font": "11px"
+        },
+        {
+          "text": "報告できる依頼",
+          "font": "11px"
+        },
+        {
+          "text": "報告済み",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 未受注",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 未受注",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 未受注",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "任意の依頼 / 未受注",
+          "font": "11px"
+        },
+        {
+          "text": "任意の依頼 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "任意の依頼 / 前提条件の達成待ち",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "地図",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "探索",
+          "w": 69.609375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "ソウル",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "手帳",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        }
+      ],
+      "name": "quests",
+      "size": "390x844"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "appWidth": 388,
+      "stage": {
+        "height": 675,
+        "scrollHeight": 3499,
+        "width": 388,
+        "scrollWidth": 388
+      },
+      "scrollScreens": 5.18,
+      "heading": [
+        "剣技手帳",
+        "スラント・エッジ",
+        "構え崩し",
+        "ホリゾンタル・アーク",
+        "護輪斬",
+        "ヴァーティカル・クロス",
+        "ヴォーパル・ストライク",
+        "追風の二閃"
+      ],
+      "controls": 16,
+      "controlsBelowFold": 12,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の備え / 街の施設",
+          "font": "11px"
+        },
+        {
+          "text": "習得済み",
+          "font": "11px"
+        },
+        {
+          "text": "現在の武器熟練",
+          "font": "11px"
+        },
+        {
+          "text": "第1段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第1段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第1段階 / 前衛の敵全体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第1段階 / 前衛の敵全体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第2段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第3段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第2段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第2段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第2段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第3段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第3段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第3段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "地図",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "探索",
+          "w": 69.609375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "ソウル",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "手帳",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        }
+      ],
+      "name": "skills",
+      "size": "390x844"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "appWidth": 388,
+      "stage": {
+        "height": 675,
+        "scrollHeight": 1689,
+        "width": 388,
+        "scrollWidth": 388
+      },
+      "scrollScreens": 2.5,
+      "heading": [
+        "情報屋",
+        "前線の噂",
+        "階層情報",
+        "救援回収",
+        "開拓地図"
+      ],
+      "controls": 13,
+      "controlsBelowFold": 10,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の備え / 街の施設",
+          "font": "11px"
+        },
+        {
+          "text": "無料",
+          "font": "11px"
+        },
+        {
+          "text": "所持 0 Col",
+          "font": "11px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "開拓 0%",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "地図",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "探索",
+          "w": 69.609375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "ソウル",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "手帳",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        }
+      ],
+      "name": "broker",
+      "size": "390x844"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "appWidth": 388,
+      "stage": {
+        "height": 675,
+        "scrollHeight": 1586,
+        "width": 388,
+        "scrollWidth": 388
+      },
+      "scrollScreens": 2.35,
+      "heading": [
+        "編成",
+        "シリイン",
+        "作戦",
+        "常用スキル"
+      ],
+      "controls": 15,
+      "controlsBelowFold": 8,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の支度",
+          "font": "11px"
+        },
+        {
+          "text": "自分",
+          "font": "10px"
+        },
+        {
+          "text": "Lv.1",
+          "font": "10px"
+        },
+        {
+          "text": "守備役",
+          "font": "10px"
+        },
+        {
+          "text": "Lv.1",
+          "font": "10px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "10px"
+        },
+        {
+          "text": "Lv.1",
+          "font": "10px"
+        },
+        {
+          "text": "回復役",
+          "font": "10px"
+        },
+        {
+          "text": "Lv.1",
+          "font": "10px"
+        },
+        {
+          "text": "隊を率いる冒険者 / Lv.1",
+          "font": "11px"
+        },
+        {
+          "text": "HP",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP",
+          "font": "9px"
+        },
+        {
+          "text": "/ 100",
+          "font": "10px"
+        },
+        {
+          "text": "装備中",
+          "font": "10px"
+        },
+        {
+          "text": "片手直剣 / 武器攻撃力 90",
+          "font": "11px"
+        },
+        {
+          "text": "敵の狙いを分散",
+          "font": "11px"
+        },
+        {
+          "text": "片手直剣",
+          "font": "11px"
+        },
+        {
+          "text": "枠1",
+          "font": "10px"
+        },
+        {
+          "text": "枠2",
+          "font": "10px"
+        },
+        {
+          "text": "枠3",
+          "font": "10px"
+        },
+        {
+          "text": "前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "9px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "地図",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "探索",
+          "w": 69.609375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "ソウル",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "手帳",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        }
+      ],
+      "name": "party",
+      "size": "390x844"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "appWidth": 388,
+      "stage": {
+        "height": 675,
+        "scrollHeight": 1254,
+        "width": 388,
+        "scrollWidth": 388
+      },
+      "scrollScreens": 1.86,
+      "heading": [
+        "装備",
+        "片手直剣・標準 +0",
+        "持ち替えによる変化",
+        "所持武器",
+        "次の探索へ"
+      ],
+      "controls": 10,
+      "controlsBelowFold": 7,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の支度",
+          "font": "11px"
+        },
+        {
+          "text": "現在の主武器",
+          "font": "10px"
+        },
+        {
+          "text": "装備中の姿",
+          "font": "10px"
+        },
+        {
+          "text": "片手直剣 / 第1層",
+          "font": "11px"
+        },
+        {
+          "text": "標準",
+          "font": "10px"
+        },
+        {
+          "text": "現在の能力",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "1本",
+          "font": "11px"
+        },
+        {
+          "text": "片手直剣 / 標準 / 攻撃力 90",
+          "font": "10px"
+        },
+        {
+          "text": "装備中の主武器",
+          "font": "10px"
+        }
+      ],
+      "console": [
+        {
+          "label": "街へ戻る",
+          "w": 124.359375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "装備中",
+          "w": 235.625,
+          "h": 95.15625,
+          "bottom": 833.96875
+        }
+      ],
+      "name": "equipment",
+      "size": "390x844"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "appWidth": 388,
+      "stage": {
+        "height": 675,
+        "scrollHeight": 1133,
+        "width": 388,
+        "scrollWidth": 388
+      },
+      "scrollScreens": 1.68,
+      "heading": [
+        "鍛冶",
+        "片手直剣・標準",
+        "必要なもの",
+        "次の探索へ"
+      ],
+      "controls": 14,
+      "controlsBelowFold": 11,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "武具の手入れ",
+          "font": "11px"
+        },
+        {
+          "text": "一本を選び、次の強さへ。",
+          "font": "11px"
+        },
+        {
+          "text": "標準",
+          "font": "10px"
+        },
+        {
+          "text": "主武器 / 第1層",
+          "font": "9px"
+        },
+        {
+          "text": "片手直剣 / 強化上限 +5",
+          "font": "10px"
+        },
+        {
+          "text": "成功時",
+          "font": "9px"
+        },
+        {
+          "text": "武器攻撃力",
+          "font": "9px"
+        },
+        {
+          "text": "+5",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "所持 0",
+          "font": "10px"
+        },
+        {
+          "text": "低級鉱石",
+          "font": "11px"
+        },
+        {
+          "text": "所持 0個",
+          "font": "10px"
+        },
+        {
+          "text": "この段階の成功率は100%です。",
+          "font": "11px"
+        },
+        {
+          "text": "Colが140不足しています。",
+          "font": "11px"
+        },
+        {
+          "text": "低級鉱石が2個不足しています。",
+          "font": "11px"
+        },
+        {
+          "text": "成功した場合",
+          "font": "10px"
+        },
+        {
+          "text": "1 / 1本",
+          "font": "10px"
+        },
+        {
+          "text": "標準 / 武器攻撃力 90",
+          "font": "10px"
+        },
+        {
+          "text": "5個 → 1個",
+          "font": "10px"
+        },
+        {
+          "text": "低級鉱石が5個不足しています。",
+          "font": "10px"
+        },
+        {
+          "text": "中級鉱石が5個不足しています。",
+          "font": "10px"
+        },
+        {
+          "text": "装備画面へ",
+          "font": "11px"
+        },
+        {
+          "text": "武具の記録を読む",
+          "font": "11px"
+        },
+        {
+          "text": "ソウルラボ",
+          "font": "11px"
+        },
+        {
+          "text": "武具店",
+          "font": "11px"
+        },
+        {
+          "text": "手帳",
+          "font": "11px"
+        },
+        {
+          "text": "装備中の主武器",
+          "font": "10px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 115.46875,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "武器を強化する",
+          "w": 244.515625,
+          "h": 95.15625,
+          "bottom": 833.96875
+        }
+      ],
+      "name": "forge",
+      "size": "390x844"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "appWidth": 388,
+      "stage": {
+        "height": 675,
+        "scrollHeight": 2522,
+        "width": 388,
+        "scrollWidth": 388
+      },
+      "scrollScreens": 3.74,
+      "heading": [
+        "武具店",
+        "片手直剣・標準 +0",
+        "主武器にした場合",
+        "武器の品揃え",
+        "消耗品"
+      ],
+      "controls": 29,
+      "controlsBelowFold": 25,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の支度",
+          "font": "11px"
+        },
+        {
+          "text": "第1層の品揃え",
+          "font": "11px"
+        },
+        {
+          "text": "標準",
+          "font": "10px"
+        },
+        {
+          "text": "主武器 / 第1層",
+          "font": "9px"
+        },
+        {
+          "text": "片手直剣 / ソウル 0 / 1",
+          "font": "10px"
+        },
+        {
+          "text": "武器攻撃力",
+          "font": "10px"
+        },
+        {
+          "text": "重量 3",
+          "font": "10px"
+        },
+        {
+          "text": "購入価格",
+          "font": "11px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "→ — Col / 購入後",
+          "font": "11px"
+        },
+        {
+          "text": "Colが350不足しています。",
+          "font": "11px"
+        },
+        {
+          "text": "現在 → 変更後",
+          "font": "10px"
+        },
+        {
+          "text": "攻撃力",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "9.16667px"
+        },
+        {
+          "text": "防御力",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "9.16667px"
+        },
+        {
+          "text": "最大HP",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "9.16667px"
+        },
+        {
+          "text": "重量",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "9.16667px"
+        },
+        {
+          "text": "14本",
+          "font": "10px"
+        },
+        {
+          "text": "標準 / 攻撃力 90",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 100",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 82",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 91",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 109",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 122",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 100",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 112",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 97",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 108",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 76",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 85",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 112",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 125",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "所持 6 / 99個",
+          "font": "11px"
+        },
+        {
+          "text": "/ 1個",
+          "font": "10px"
+        },
+        {
+          "text": "Colが21不足しています。",
+          "font": "11px"
+        },
+        {
+          "text": "所持 4 / 99個",
+          "font": "11px"
+        },
+        {
+          "text": "/ 1個",
+          "font": "10px"
+        },
+        {
+          "text": "Colが21不足しています。",
+          "font": "11px"
+        },
+        {
+          "text": "階層固有の加工",
+          "font": "10px"
+        },
+        {
+          "text": "装備の比較",
+          "font": "11px"
+        },
+        {
+          "text": "鍛冶",
+          "font": "11px"
+        },
+        {
+          "text": "ソウルラボ",
+          "font": "11px"
+        },
+        {
+          "text": "手帳",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 115.46875,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "350 Colで購入",
+          "w": 244.515625,
+          "h": 95.15625,
+          "bottom": 833.96875
+        }
+      ],
+      "name": "shop",
+      "size": "390x844"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "appWidth": 388,
+      "stage": {
+        "height": 675,
+        "scrollHeight": 1220,
+        "width": 388,
+        "scrollWidth": 388
+      },
+      "scrollScreens": 1.81,
+      "heading": [
+        "保存と同期",
+        "この端末の保存",
+        "端末バックアップ",
+        "クラウド保存"
+      ],
+      "controls": 12,
+      "controlsBelowFold": 8,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の備え / 街の施設",
+          "font": "11px"
+        },
+        {
+          "text": "冒険の進行",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "地図",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "探索",
+          "w": 69.609375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "ソウル",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "手帳",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        }
+      ],
+      "name": "save",
+      "size": "390x844"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "appWidth": 388,
+      "stage": {
+        "height": 675,
+        "scrollHeight": 725,
+        "width": 388,
+        "scrollWidth": 388
+      },
+      "scrollScreens": 1.07,
+      "heading": [
+        "ソウルラボ",
+        "次の探索へ"
+      ],
+      "controls": 14,
+      "controlsBelowFold": 0,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "魂を、武器の力へ",
+          "font": "11px"
+        },
+        {
+          "text": "魂の粉塵 0",
+          "font": "10px"
+        },
+        {
+          "text": "憑依する武器",
+          "font": "11px"
+        },
+        {
+          "text": "主武器 / 枠 0 / 1",
+          "font": "10px"
+        },
+        {
+          "text": "抽出は無料",
+          "font": "10px"
+        },
+        {
+          "text": "主武器 / 第1層",
+          "font": "10px"
+        },
+        {
+          "text": "枠1 / 主武器なら解放技",
+          "font": "10px"
+        },
+        {
+          "text": "抽出",
+          "font": "10px"
+        },
+        {
+          "text": "1 → 拡張不可",
+          "font": "10px"
+        },
+        {
+          "text": "枠を拡張できるのは希少・至高の武器です。",
+          "font": "11px"
+        },
+        {
+          "text": "装備の比較",
+          "font": "11px"
+        },
+        {
+          "text": "鍛冶",
+          "font": "11px"
+        },
+        {
+          "text": "武具店",
+          "font": "11px"
+        },
+        {
+          "text": "手帳",
+          "font": "11px"
+        },
+        {
+          "text": "装備中の主武器",
+          "font": "10px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 115.46875,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "憑依対象なし",
+          "w": 244.515625,
+          "h": 95.15625,
+          "bottom": 833.96875
+        }
+      ],
+      "name": "soul",
+      "size": "390x844"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "appWidth": 388,
+      "stage": {
+        "height": 675,
+        "scrollHeight": 1521,
+        "width": 388,
+        "scrollWidth": 388
+      },
+      "scrollScreens": 2.25,
+      "heading": [
+        "四人の足跡",
+        "物語の記録",
+        "武具の記録",
+        "戦技の積み重ね",
+        "仲間の記録"
+      ],
+      "controls": 6,
+      "controlsBelowFold": 1,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の手帳",
+          "font": "11px"
+        },
+        {
+          "text": "最高到達",
+          "font": "11px"
+        },
+        {
+          "text": "層",
+          "font": "11px"
+        },
+        {
+          "text": "固有武具の探索値",
+          "font": "11px"
+        },
+        {
+          "text": "/ 20,000",
+          "font": "11px"
+        },
+        {
+          "text": "0件",
+          "font": "11px"
+        },
+        {
+          "text": "0件",
+          "font": "11px"
+        },
+        {
+          "text": "現在 / 次の目標",
+          "font": "11px"
+        },
+        {
+          "text": "それぞれの装備と資産",
+          "font": "11px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "11px"
+        },
+        {
+          "text": "守備役",
+          "font": "11px"
+        },
+        {
+          "text": "回復役",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "地図",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "探索",
+          "w": 69.609375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "ソウル",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "手帳",
+          "w": 69.59375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        }
+      ],
+      "name": "journal",
+      "size": "390x844"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "appWidth": 388,
+      "stage": {
+        "height": 675,
+        "scrollHeight": 1046,
+        "width": 388,
+        "scrollWidth": 388
+      },
+      "scrollScreens": 1.55,
+      "heading": [
+        "石造迷宮・黒鉄荒野",
+        "白骨の荒野",
+        "階層主への道"
+      ],
+      "controls": 17,
+      "controlsBelowFold": 9,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "第1層 / 探索地図",
+          "font": "11px"
+        },
+        {
+          "text": "全域の開拓",
+          "font": "11px"
+        },
+        {
+          "text": "ピンを選んで行き先を確認",
+          "font": "10px"
+        },
+        {
+          "text": "主街",
+          "font": "10px"
+        },
+        {
+          "text": "外縁",
+          "font": "10px"
+        },
+        {
+          "text": "前線",
+          "font": "10px"
+        },
+        {
+          "text": "封印機構",
+          "font": "10px"
+        },
+        {
+          "text": "古祠",
+          "font": "10px"
+        },
+        {
+          "text": "深層迷宮",
+          "font": "10px"
+        },
+        {
+          "text": "通常巡回",
+          "font": "10px"
+        },
+        {
+          "text": "現在の構成",
+          "font": "10px"
+        },
+        {
+          "text": "主武器",
+          "font": "11px"
+        },
+        {
+          "text": "片手直剣・標準 +0",
+          "font": "11px"
+        },
+        {
+          "text": "回復薬",
+          "font": "11px"
+        },
+        {
+          "text": "6個",
+          "font": "11px"
+        },
+        {
+          "text": "万能薬",
+          "font": "11px"
+        },
+        {
+          "text": "4個",
+          "font": "11px"
+        },
+        {
+          "text": "HP 429 / 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP 100 / 100",
+          "font": "10px"
+        },
+        {
+          "text": "HP 429 / 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP 100 / 100",
+          "font": "10px"
+        },
+        {
+          "text": "HP 429 / 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP 100 / 100",
+          "font": "10px"
+        },
+        {
+          "text": "HP 429 / 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP 100 / 100",
+          "font": "10px"
+        },
+        {
+          "text": "全6地点",
+          "font": "10px"
+        },
+        {
+          "text": "滞在中",
+          "font": "10px"
+        },
+        {
+          "text": "未探索 / 開拓 0%",
+          "font": "10px"
+        },
+        {
+          "text": "未開放",
+          "font": "10px"
+        },
+        {
+          "text": "未開放",
+          "font": "10px"
+        },
+        {
+          "text": "未開放",
+          "font": "10px"
+        },
+        {
+          "text": "未開放",
+          "font": "10px"
+        },
+        {
+          "text": "準備を進める",
+          "font": "10px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 124.359375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "ここへ出発外縁 / 白骨の荒野",
+          "w": 235.625,
+          "h": 95.15625,
+          "bottom": 833.96875
+        }
+      ],
+      "name": "map",
+      "size": "390x844"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "appWidth": 388,
+      "stage": {
+        "height": 675,
+        "scrollHeight": 893,
+        "width": 388,
+        "scrollWidth": 388
+      },
+      "scrollScreens": 1.32,
+      "heading": [
+        "白骨の荒野",
+        "四人の状態",
+        "進む道を選ぶ",
+        "自分の携帯品",
+        "四人の手持ち"
+      ],
+      "controls": 5,
+      "controlsBelowFold": 3,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "第1層 / 探索中",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 0%",
+          "font": "10px"
+        },
+        {
+          "text": "現在の深度",
+          "font": "9px"
+        },
+        {
+          "text": "0 Col / 未鑑定 0",
+          "font": "10px"
+        },
+        {
+          "text": "HP / SP",
+          "font": "10px"
+        },
+        {
+          "text": "自分",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "SP",
+          "font": "8px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "SP",
+          "font": "8px"
+        },
+        {
+          "text": "守備役",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "SP",
+          "font": "8px"
+        },
+        {
+          "text": "回復役",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "SP",
+          "font": "8px"
+        },
+        {
+          "text": "3つの分岐",
+          "font": "10px"
+        },
+        {
+          "text": "01",
+          "font": "9px"
+        },
+        {
+          "text": "索敵済み",
+          "font": "9px"
+        },
+        {
+          "text": "開拓 +8%",
+          "font": "10px"
+        },
+        {
+          "text": "02",
+          "font": "9px"
+        },
+        {
+          "text": "未確認",
+          "font": "9px"
+        },
+        {
+          "text": "開拓 +8%",
+          "font": "10px"
+        },
+        {
+          "text": "03",
+          "font": "9px"
+        },
+        {
+          "text": "未確認",
+          "font": "9px"
+        },
+        {
+          "text": "開拓 +14%",
+          "font": "10px"
+        },
+        {
+          "text": "携帯品・手持ちを確認",
+          "font": "11px"
+        },
+        {
+          "text": "/ 未鑑定 0",
+          "font": "11px"
+        },
+        {
+          "text": "携帯Col",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "未鑑定の武具",
+          "font": "11px"
+        },
+        {
+          "text": "0点",
+          "font": "11px"
+        },
+        {
+          "text": "低級 / 中級 / 上級鉱石",
+          "font": "11px"
+        },
+        {
+          "text": "0 / 0 / 0",
+          "font": "11px"
+        },
+        {
+          "text": "上肉 / ハーブ / 兎肉",
+          "font": "11px"
+        },
+        {
+          "text": "0 / 0 / 0",
+          "font": "11px"
+        },
+        {
+          "text": "シリイン",
+          "font": "11px"
+        },
+        {
+          "text": "6 / 4",
+          "font": "11px"
+        },
+        {
+          "text": "ジディク",
+          "font": "11px"
+        },
+        {
+          "text": "3 / 2",
+          "font": "11px"
+        },
+        {
+          "text": "Flint",
+          "font": "11px"
+        },
+        {
+          "text": "4 / 2",
+          "font": "11px"
+        },
+        {
+          "text": "Frost",
+          "font": "11px"
+        },
+        {
+          "text": "6 / 4",
+          "font": "11px"
+        },
+        {
+          "text": "シリイン",
+          "font": "11px"
+        },
+        {
+          "text": "429 / 100",
+          "font": "11px"
+        },
+        {
+          "text": "ジディク",
+          "font": "11px"
+        },
+        {
+          "text": "429 / 100",
+          "font": "11px"
+        },
+        {
+          "text": "Flint",
+          "font": "11px"
+        },
+        {
+          "text": "429 / 100",
+          "font": "11px"
+        },
+        {
+          "text": "Frost",
+          "font": "11px"
+        },
+        {
+          "text": "429 / 100",
+          "font": "11px"
+        },
+        {
+          "text": "ソウル",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "地図",
+          "w": 84.53125,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "手帳",
+          "w": 84.53125,
+          "h": 95.15625,
+          "bottom": 833.96875
+        },
+        {
+          "label": "街へ帰還する",
+          "w": 184.9375,
+          "h": 95.15625,
+          "bottom": 833.96875
+        }
+      ],
+      "name": "exploration",
+      "size": "390x844"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "appWidth": 388,
+      "stage": {
+        "height": 844,
+        "scrollHeight": 844,
+        "width": 388,
+        "scrollWidth": 388
+      },
+      "scrollScreens": 1,
+      "heading": [
+        "黒鉄荒野魔狼・疾風獣",
+        "スキルを選ぶ"
+      ],
+      "controls": 7,
+      "controlsBelowFold": 0,
+      "smallTargets": [
+        {
+          "label": "行動順",
+          "x": 23,
+          "y": 47,
+          "w": 29.171875,
+          "h": 28,
+          "below": false,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "text": "行動順",
+          "font": "9px"
+        },
+        {
+          "text": "次",
+          "font": "9px"
+        },
+        {
+          "text": "2",
+          "font": "9px"
+        },
+        {
+          "text": "3",
+          "font": "9px"
+        },
+        {
+          "text": "HP",
+          "font": "9px"
+        },
+        {
+          "text": "体幹",
+          "font": "9px"
+        },
+        {
+          "text": "0 / 60",
+          "font": "10px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "攻撃対象：敵本体",
+          "font": "9px"
+        }
+      ],
+      "console": [
+        {
+          "label": "全スキル",
+          "w": 53.3125,
+          "h": 44,
+          "bottom": 688
+        },
+        {
+          "label": "入れ替え",
+          "w": 54,
+          "h": 44,
+          "bottom": 688
+        },
+        {
+          "label": "",
+          "w": 44,
+          "h": 44,
+          "bottom": 688
+        },
+        {
+          "label": "スラントエッジ22SP",
+          "w": 110.65625,
+          "h": 87,
+          "bottom": 778
+        },
+        {
+          "label": "",
+          "w": 44,
+          "h": 44,
+          "bottom": 778
+        },
+        {
+          "label": "技を登録",
+          "w": 110.65625,
+          "h": 87,
+          "bottom": 778
+        },
+        {
+          "label": "技を登録",
+          "w": 110.671875,
+          "h": 87,
+          "bottom": 778
+        },
+        {
+          "label": "攻撃SP回復",
+          "w": 110.65625,
+          "h": 44,
+          "bottom": 828
+        },
+        {
+          "label": "交代スキル後に交代",
+          "w": 110.671875,
+          "h": 44,
+          "bottom": 828
+        },
+        {
+          "label": "受け流し予兆を待つ",
+          "w": 110.65625,
+          "h": 44,
+          "bottom": 828
+        }
+      ],
+      "name": "battle",
+      "size": "390x844"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "appWidth": 428,
+      "stage": {
+        "height": 746,
+        "scrollHeight": 815,
+        "width": 428,
+        "scrollWidth": 428
+      },
+      "scrollScreens": 1.09,
+      "heading": [
+        "冥府へ、名を刻め。",
+        "冒険者たちと歩く競争世界"
+      ],
+      "controls": 6,
+      "controlsBelowFold": 2,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "ネクロマンスブレイブ",
+          "font": "11px"
+        },
+        {
+          "text": "冒険者登録",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "この名前で登録する",
+          "w": 328,
+          "h": 44,
+          "bottom": 889.234375
+        }
+      ],
+      "name": "registration",
+      "size": "430x932"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "appWidth": 428,
+      "stage": {
+        "height": 746,
+        "scrollHeight": 998,
+        "width": 428,
+        "scrollWidth": 428
+      },
+      "scrollScreens": 1.34,
+      "heading": [
+        "道を拓く、四人。",
+        "セルイン",
+        "ハディト",
+        "ノアイン"
+      ],
+      "controls": 4,
+      "controlsBelowFold": 1,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "出発の準備 / 仲間の確認",
+          "font": "11px"
+        },
+        {
+          "text": "自分 / 隊を率いる冒険者",
+          "font": "11px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "11px"
+        },
+        {
+          "text": "守備役",
+          "font": "11px"
+        },
+        {
+          "text": "回復役",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "この三人と出発する",
+          "w": 328,
+          "h": 44,
+          "bottom": 889.234375
+        }
+      ],
+      "name": "scout",
+      "size": "430x932"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "appWidth": 428,
+      "stage": {
+        "height": 746,
+        "scrollHeight": 2318,
+        "width": 428,
+        "scrollWidth": 428
+      },
+      "scrollScreens": 3.11,
+      "heading": [
+        "自由都市はじまりの街",
+        "街の施設",
+        "四人の戦支度",
+        "冒険者の成長",
+        "所持資源",
+        "仲間と武具の記録",
+        "冒険者たちと歩く競争世界"
+      ],
+      "controls": 22,
+      "controlsBelowFold": 16,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "第1層 / 冒険の拠点",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 0%",
+          "font": "10px"
+        },
+        {
+          "text": "次の行動",
+          "font": "10px"
+        },
+        {
+          "text": "依頼手帳で目的を選び、四人で受注できます。",
+          "font": "11px"
+        },
+        {
+          "text": "受注・進捗・報告",
+          "font": "9px"
+        },
+        {
+          "text": "武器の強化と刻印",
+          "font": "9px"
+        },
+        {
+          "text": "武器と消耗品の売買",
+          "font": "9px"
+        },
+        {
+          "text": "噂・道標・救援回収",
+          "font": "9px"
+        },
+        {
+          "text": "技の効果と習得条件",
+          "font": "9px"
+        },
+        {
+          "text": "端末保存とクラウド",
+          "font": "9px"
+        },
+        {
+          "text": "仲間は帰還時に装備を更新",
+          "font": "11px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "守備役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "回復役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "未使用 0pt",
+          "font": "11px"
+        },
+        {
+          "text": "XP 0 / 100 ・ Lv上限 8",
+          "font": "11px"
+        },
+        {
+          "text": "主武器の記録を読む",
+          "font": "11px"
+        },
+        {
+          "text": "セルインと話す",
+          "font": "11px"
+        },
+        {
+          "text": "セルインの武具を読む",
+          "font": "11px"
+        },
+        {
+          "text": "ハディトと話す",
+          "font": "11px"
+        },
+        {
+          "text": "ハディトの武具を読む",
+          "font": "11px"
+        },
+        {
+          "text": "ノアインと話す",
+          "font": "11px"
+        },
+        {
+          "text": "ノアインの武具を読む",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "地図",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "探索",
+          "w": 77.609375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "ソウル",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "手帳",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        }
+      ],
+      "name": "town-new",
+      "size": "430x932"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "appWidth": 428,
+      "stage": {
+        "height": 746,
+        "scrollHeight": 2188,
+        "width": 428,
+        "scrollWidth": 428
+      },
+      "scrollScreens": 2.93,
+      "heading": [
+        "自由都市はじまりの街",
+        "街の施設",
+        "四人の戦支度",
+        "冒険者の成長",
+        "所持資源",
+        "仲間と武具の記録",
+        "冒険者たちと歩く競争世界"
+      ],
+      "controls": 22,
+      "controlsBelowFold": 12,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "第1層 / 冒険の拠点",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 0%",
+          "font": "10px"
+        },
+        {
+          "text": "次の行動",
+          "font": "10px"
+        },
+        {
+          "text": "依頼手帳で目的を選び、四人で受注できます。",
+          "font": "11px"
+        },
+        {
+          "text": "受注・進捗・報告",
+          "font": "9px"
+        },
+        {
+          "text": "武器の強化と刻印",
+          "font": "9px"
+        },
+        {
+          "text": "武器と消耗品の売買",
+          "font": "9px"
+        },
+        {
+          "text": "噂・道標・救援回収",
+          "font": "9px"
+        },
+        {
+          "text": "技の効果と習得条件",
+          "font": "9px"
+        },
+        {
+          "text": "端末保存とクラウド",
+          "font": "9px"
+        },
+        {
+          "text": "仲間は帰還時に装備を更新",
+          "font": "11px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "守備役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "回復役",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "8px"
+        },
+        {
+          "text": "未使用 0pt",
+          "font": "11px"
+        },
+        {
+          "text": "XP 0 / 100 ・ Lv上限 8",
+          "font": "11px"
+        },
+        {
+          "text": "主武器の記録を読む",
+          "font": "11px"
+        },
+        {
+          "text": "ジディクと話す",
+          "font": "11px"
+        },
+        {
+          "text": "ジディクの武具を読む",
+          "font": "11px"
+        },
+        {
+          "text": "Flintと話す",
+          "font": "11px"
+        },
+        {
+          "text": "Flintの武具を読む",
+          "font": "11px"
+        },
+        {
+          "text": "Frostと話す",
+          "font": "11px"
+        },
+        {
+          "text": "Frostの武具を読む",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "地図",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "探索",
+          "w": 77.609375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "ソウル",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "手帳",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        }
+      ],
+      "name": "town",
+      "size": "430x932"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "appWidth": 428,
+      "stage": {
+        "height": 746,
+        "scrollHeight": 5105,
+        "width": 428,
+        "scrollWidth": 428
+      },
+      "scrollScreens": 6.84,
+      "heading": [
+        "依頼手帳",
+        "第1層 毒霧の帰還標：巡回路に残された印",
+        "第1層 工房へ渡す修復材",
+        "第1層 前線へ届く足音",
+        "第1層 群れの移動を追う",
+        "第1層 危険種の巣を断つ",
+        "第1層 迷宮側の脅威を除く",
+        "第1層 欠けた碑文の写し"
+      ],
+      "controls": 25,
+      "controlsBelowFold": 22,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の備え / 街の施設",
+          "font": "11px"
+        },
+        {
+          "text": "報告できる依頼",
+          "font": "11px"
+        },
+        {
+          "text": "報告済み",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 未受注",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 未受注",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 未受注",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "決戦準備 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "任意の依頼 / 未受注",
+          "font": "11px"
+        },
+        {
+          "text": "任意の依頼 / 前提条件の達成待ち",
+          "font": "11px"
+        },
+        {
+          "text": "任意の依頼 / 前提条件の達成待ち",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "地図",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "探索",
+          "w": 77.609375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "ソウル",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "手帳",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        }
+      ],
+      "name": "quests",
+      "size": "430x932"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "appWidth": 428,
+      "stage": {
+        "height": 746,
+        "scrollHeight": 3499,
+        "width": 428,
+        "scrollWidth": 428
+      },
+      "scrollScreens": 4.69,
+      "heading": [
+        "剣技手帳",
+        "スラント・エッジ",
+        "構え崩し",
+        "ホリゾンタル・アーク",
+        "護輪斬",
+        "ヴァーティカル・クロス",
+        "ヴォーパル・ストライク",
+        "追風の二閃"
+      ],
+      "controls": 16,
+      "controlsBelowFold": 12,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の備え / 街の施設",
+          "font": "11px"
+        },
+        {
+          "text": "習得済み",
+          "font": "11px"
+        },
+        {
+          "text": "現在の武器熟練",
+          "font": "11px"
+        },
+        {
+          "text": "第1段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第1段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第1段階 / 前衛の敵全体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第1段階 / 前衛の敵全体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第2段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第3段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第2段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第2段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第2段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第3段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第3段階 / 前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        },
+        {
+          "text": "第3段階 / 敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "地図",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "探索",
+          "w": 77.609375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "ソウル",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "手帳",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        }
+      ],
+      "name": "skills",
+      "size": "430x932"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "appWidth": 428,
+      "stage": {
+        "height": 746,
+        "scrollHeight": 1667,
+        "width": 428,
+        "scrollWidth": 428
+      },
+      "scrollScreens": 2.23,
+      "heading": [
+        "情報屋",
+        "前線の噂",
+        "階層情報",
+        "救援回収",
+        "開拓地図"
+      ],
+      "controls": 13,
+      "controlsBelowFold": 9,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の備え / 街の施設",
+          "font": "11px"
+        },
+        {
+          "text": "無料",
+          "font": "11px"
+        },
+        {
+          "text": "所持 0 Col",
+          "font": "11px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "開拓 0%",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "地図",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "探索",
+          "w": 77.609375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "ソウル",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "手帳",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        }
+      ],
+      "name": "broker",
+      "size": "430x932"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "appWidth": 428,
+      "stage": {
+        "height": 746,
+        "scrollHeight": 1566,
+        "width": 428,
+        "scrollWidth": 428
+      },
+      "scrollScreens": 2.1,
+      "heading": [
+        "編成",
+        "シリイン",
+        "作戦",
+        "常用スキル"
+      ],
+      "controls": 15,
+      "controlsBelowFold": 8,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の支度",
+          "font": "11px"
+        },
+        {
+          "text": "自分",
+          "font": "10px"
+        },
+        {
+          "text": "Lv.1",
+          "font": "10px"
+        },
+        {
+          "text": "守備役",
+          "font": "10px"
+        },
+        {
+          "text": "Lv.1",
+          "font": "10px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "10px"
+        },
+        {
+          "text": "Lv.1",
+          "font": "10px"
+        },
+        {
+          "text": "回復役",
+          "font": "10px"
+        },
+        {
+          "text": "Lv.1",
+          "font": "10px"
+        },
+        {
+          "text": "隊を率いる冒険者 / Lv.1",
+          "font": "11px"
+        },
+        {
+          "text": "HP",
+          "font": "9px"
+        },
+        {
+          "text": "/ 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP",
+          "font": "9px"
+        },
+        {
+          "text": "/ 100",
+          "font": "10px"
+        },
+        {
+          "text": "装備中",
+          "font": "10px"
+        },
+        {
+          "text": "片手直剣 / 武器攻撃力 90",
+          "font": "11px"
+        },
+        {
+          "text": "敵の狙いを分散",
+          "font": "11px"
+        },
+        {
+          "text": "片手直剣",
+          "font": "11px"
+        },
+        {
+          "text": "枠1",
+          "font": "10px"
+        },
+        {
+          "text": "枠2",
+          "font": "10px"
+        },
+        {
+          "text": "枠3",
+          "font": "10px"
+        },
+        {
+          "text": "前衛の敵1体",
+          "font": "11px"
+        },
+        {
+          "text": "基本SP",
+          "font": "9px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "地図",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "探索",
+          "w": 77.609375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "ソウル",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "手帳",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        }
+      ],
+      "name": "party",
+      "size": "430x932"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "appWidth": 428,
+      "stage": {
+        "height": 746,
+        "scrollHeight": 1254,
+        "width": 428,
+        "scrollWidth": 428
+      },
+      "scrollScreens": 1.68,
+      "heading": [
+        "装備",
+        "片手直剣・標準 +0",
+        "持ち替えによる変化",
+        "所持武器",
+        "次の探索へ"
+      ],
+      "controls": 10,
+      "controlsBelowFold": 7,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の支度",
+          "font": "11px"
+        },
+        {
+          "text": "現在の主武器",
+          "font": "10px"
+        },
+        {
+          "text": "装備中の姿",
+          "font": "10px"
+        },
+        {
+          "text": "片手直剣 / 第1層",
+          "font": "11px"
+        },
+        {
+          "text": "標準",
+          "font": "10px"
+        },
+        {
+          "text": "現在の能力",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "1本",
+          "font": "11px"
+        },
+        {
+          "text": "片手直剣 / 標準 / 攻撃力 90",
+          "font": "10px"
+        },
+        {
+          "text": "装備中の主武器",
+          "font": "10px"
+        }
+      ],
+      "console": [
+        {
+          "label": "街へ戻る",
+          "w": 138.171875,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "装備中",
+          "w": 261.828125,
+          "h": 107.46875,
+          "bottom": 921.96875
+        }
+      ],
+      "name": "equipment",
+      "size": "430x932"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "appWidth": 428,
+      "stage": {
+        "height": 746,
+        "scrollHeight": 1133,
+        "width": 428,
+        "scrollWidth": 428
+      },
+      "scrollScreens": 1.52,
+      "heading": [
+        "鍛冶",
+        "片手直剣・標準",
+        "必要なもの",
+        "次の探索へ"
+      ],
+      "controls": 14,
+      "controlsBelowFold": 10,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "武具の手入れ",
+          "font": "11px"
+        },
+        {
+          "text": "一本を選び、次の強さへ。",
+          "font": "11px"
+        },
+        {
+          "text": "標準",
+          "font": "10px"
+        },
+        {
+          "text": "主武器 / 第1層",
+          "font": "9px"
+        },
+        {
+          "text": "片手直剣 / 強化上限 +5",
+          "font": "10px"
+        },
+        {
+          "text": "成功時",
+          "font": "9px"
+        },
+        {
+          "text": "武器攻撃力",
+          "font": "9px"
+        },
+        {
+          "text": "+5",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "所持 0",
+          "font": "10px"
+        },
+        {
+          "text": "低級鉱石",
+          "font": "11px"
+        },
+        {
+          "text": "所持 0個",
+          "font": "10px"
+        },
+        {
+          "text": "この段階の成功率は100%です。",
+          "font": "11px"
+        },
+        {
+          "text": "Colが140不足しています。",
+          "font": "11px"
+        },
+        {
+          "text": "低級鉱石が2個不足しています。",
+          "font": "11px"
+        },
+        {
+          "text": "成功した場合",
+          "font": "10px"
+        },
+        {
+          "text": "1 / 1本",
+          "font": "10px"
+        },
+        {
+          "text": "標準 / 武器攻撃力 90",
+          "font": "10px"
+        },
+        {
+          "text": "5個 → 1個",
+          "font": "10px"
+        },
+        {
+          "text": "低級鉱石が5個不足しています。",
+          "font": "10px"
+        },
+        {
+          "text": "中級鉱石が5個不足しています。",
+          "font": "10px"
+        },
+        {
+          "text": "装備画面へ",
+          "font": "11px"
+        },
+        {
+          "text": "武具の記録を読む",
+          "font": "11px"
+        },
+        {
+          "text": "ソウルラボ",
+          "font": "11px"
+        },
+        {
+          "text": "武具店",
+          "font": "11px"
+        },
+        {
+          "text": "手帳",
+          "font": "11px"
+        },
+        {
+          "text": "装備中の主武器",
+          "font": "10px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 128.296875,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "武器を強化する",
+          "w": 271.6875,
+          "h": 107.46875,
+          "bottom": 921.96875
+        }
+      ],
+      "name": "forge",
+      "size": "430x932"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "appWidth": 428,
+      "stage": {
+        "height": 746,
+        "scrollHeight": 2500,
+        "width": 428,
+        "scrollWidth": 428
+      },
+      "scrollScreens": 3.35,
+      "heading": [
+        "武具店",
+        "片手直剣・標準 +0",
+        "主武器にした場合",
+        "武器の品揃え",
+        "消耗品"
+      ],
+      "controls": 29,
+      "controlsBelowFold": 24,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の支度",
+          "font": "11px"
+        },
+        {
+          "text": "第1層の品揃え",
+          "font": "11px"
+        },
+        {
+          "text": "標準",
+          "font": "10px"
+        },
+        {
+          "text": "主武器 / 第1層",
+          "font": "9px"
+        },
+        {
+          "text": "片手直剣 / ソウル 0 / 1",
+          "font": "10px"
+        },
+        {
+          "text": "武器攻撃力",
+          "font": "10px"
+        },
+        {
+          "text": "重量 3",
+          "font": "10px"
+        },
+        {
+          "text": "購入価格",
+          "font": "11px"
+        },
+        {
+          "text": "Col",
+          "font": "11px"
+        },
+        {
+          "text": "→ — Col / 購入後",
+          "font": "11px"
+        },
+        {
+          "text": "Colが350不足しています。",
+          "font": "11px"
+        },
+        {
+          "text": "現在 → 変更後",
+          "font": "10px"
+        },
+        {
+          "text": "攻撃力",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "9.16667px"
+        },
+        {
+          "text": "防御力",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "9.16667px"
+        },
+        {
+          "text": "最大HP",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "9.16667px"
+        },
+        {
+          "text": "重量",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "9.16667px"
+        },
+        {
+          "text": "14本",
+          "font": "10px"
+        },
+        {
+          "text": "標準 / 攻撃力 90",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 100",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 82",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 91",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 109",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 122",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 100",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 112",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 97",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 108",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 76",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 85",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "標準 / 攻撃力 112",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "魔法 / 攻撃力 125",
+          "font": "10px"
+        },
+        {
+          "text": "Col",
+          "font": "9px"
+        },
+        {
+          "text": "所持 6 / 99個",
+          "font": "11px"
+        },
+        {
+          "text": "/ 1個",
+          "font": "10px"
+        },
+        {
+          "text": "Colが21不足しています。",
+          "font": "11px"
+        },
+        {
+          "text": "所持 4 / 99個",
+          "font": "11px"
+        },
+        {
+          "text": "/ 1個",
+          "font": "10px"
+        },
+        {
+          "text": "Colが21不足しています。",
+          "font": "11px"
+        },
+        {
+          "text": "階層固有の加工",
+          "font": "10px"
+        },
+        {
+          "text": "装備の比較",
+          "font": "11px"
+        },
+        {
+          "text": "鍛冶",
+          "font": "11px"
+        },
+        {
+          "text": "ソウルラボ",
+          "font": "11px"
+        },
+        {
+          "text": "手帳",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 128.296875,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "350 Colで購入",
+          "w": 271.6875,
+          "h": 107.46875,
+          "bottom": 921.96875
+        }
+      ],
+      "name": "shop",
+      "size": "430x932"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "appWidth": 428,
+      "stage": {
+        "height": 746,
+        "scrollHeight": 1220,
+        "width": 428,
+        "scrollWidth": 428
+      },
+      "scrollScreens": 1.64,
+      "heading": [
+        "保存と同期",
+        "この端末の保存",
+        "端末バックアップ",
+        "クラウド保存"
+      ],
+      "controls": 12,
+      "controlsBelowFold": 7,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の備え / 街の施設",
+          "font": "11px"
+        },
+        {
+          "text": "冒険の進行",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "地図",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "探索",
+          "w": 77.609375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "ソウル",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "手帳",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        }
+      ],
+      "name": "save",
+      "size": "430x932"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "appWidth": 428,
+      "stage": {
+        "height": 746,
+        "scrollHeight": 746,
+        "width": 428,
+        "scrollWidth": 428
+      },
+      "scrollScreens": 1,
+      "heading": [
+        "ソウルラボ",
+        "次の探索へ"
+      ],
+      "controls": 14,
+      "controlsBelowFold": 0,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "魂を、武器の力へ",
+          "font": "11px"
+        },
+        {
+          "text": "魂の粉塵 0",
+          "font": "10px"
+        },
+        {
+          "text": "憑依する武器",
+          "font": "11px"
+        },
+        {
+          "text": "主武器 / 枠 0 / 1",
+          "font": "10px"
+        },
+        {
+          "text": "抽出は無料",
+          "font": "10px"
+        },
+        {
+          "text": "主武器 / 第1層",
+          "font": "10px"
+        },
+        {
+          "text": "枠1 / 主武器なら解放技",
+          "font": "10px"
+        },
+        {
+          "text": "抽出",
+          "font": "10px"
+        },
+        {
+          "text": "1 → 拡張不可",
+          "font": "10px"
+        },
+        {
+          "text": "枠を拡張できるのは希少・至高の武器です。",
+          "font": "11px"
+        },
+        {
+          "text": "装備の比較",
+          "font": "11px"
+        },
+        {
+          "text": "鍛冶",
+          "font": "11px"
+        },
+        {
+          "text": "武具店",
+          "font": "11px"
+        },
+        {
+          "text": "手帳",
+          "font": "11px"
+        },
+        {
+          "text": "装備中の主武器",
+          "font": "10px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 128.296875,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "憑依対象なし",
+          "w": 271.6875,
+          "h": 107.46875,
+          "bottom": 921.96875
+        }
+      ],
+      "name": "soul",
+      "size": "430x932"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "appWidth": 428,
+      "stage": {
+        "height": 746,
+        "scrollHeight": 1521,
+        "width": 428,
+        "scrollWidth": 428
+      },
+      "scrollScreens": 2.04,
+      "heading": [
+        "四人の足跡",
+        "物語の記録",
+        "武具の記録",
+        "戦技の積み重ね",
+        "仲間の記録"
+      ],
+      "controls": 6,
+      "controlsBelowFold": 1,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "冒険の手帳",
+          "font": "11px"
+        },
+        {
+          "text": "最高到達",
+          "font": "11px"
+        },
+        {
+          "text": "層",
+          "font": "11px"
+        },
+        {
+          "text": "固有武具の探索値",
+          "font": "11px"
+        },
+        {
+          "text": "/ 20,000",
+          "font": "11px"
+        },
+        {
+          "text": "0件",
+          "font": "11px"
+        },
+        {
+          "text": "0件",
+          "font": "11px"
+        },
+        {
+          "text": "現在 / 次の目標",
+          "font": "11px"
+        },
+        {
+          "text": "それぞれの装備と資産",
+          "font": "11px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "11px"
+        },
+        {
+          "text": "守備役",
+          "font": "11px"
+        },
+        {
+          "text": "回復役",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "地図",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "探索",
+          "w": 77.609375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "ソウル",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "手帳",
+          "w": 77.59375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        }
+      ],
+      "name": "journal",
+      "size": "430x932"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "appWidth": 428,
+      "stage": {
+        "height": 746,
+        "scrollHeight": 1046,
+        "width": 428,
+        "scrollWidth": 428
+      },
+      "scrollScreens": 1.4,
+      "heading": [
+        "石造迷宮・黒鉄荒野",
+        "白骨の荒野",
+        "階層主への道"
+      ],
+      "controls": 17,
+      "controlsBelowFold": 8,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "第1層 / 探索地図",
+          "font": "11px"
+        },
+        {
+          "text": "全域の開拓",
+          "font": "11px"
+        },
+        {
+          "text": "ピンを選んで行き先を確認",
+          "font": "10px"
+        },
+        {
+          "text": "主街",
+          "font": "10px"
+        },
+        {
+          "text": "外縁",
+          "font": "10px"
+        },
+        {
+          "text": "前線",
+          "font": "10px"
+        },
+        {
+          "text": "封印機構",
+          "font": "10px"
+        },
+        {
+          "text": "古祠",
+          "font": "10px"
+        },
+        {
+          "text": "深層迷宮",
+          "font": "10px"
+        },
+        {
+          "text": "通常巡回",
+          "font": "10px"
+        },
+        {
+          "text": "現在の構成",
+          "font": "10px"
+        },
+        {
+          "text": "主武器",
+          "font": "11px"
+        },
+        {
+          "text": "片手直剣・標準 +0",
+          "font": "11px"
+        },
+        {
+          "text": "回復薬",
+          "font": "11px"
+        },
+        {
+          "text": "6個",
+          "font": "11px"
+        },
+        {
+          "text": "万能薬",
+          "font": "11px"
+        },
+        {
+          "text": "4個",
+          "font": "11px"
+        },
+        {
+          "text": "HP 429 / 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP 100 / 100",
+          "font": "10px"
+        },
+        {
+          "text": "HP 429 / 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP 100 / 100",
+          "font": "10px"
+        },
+        {
+          "text": "HP 429 / 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP 100 / 100",
+          "font": "10px"
+        },
+        {
+          "text": "HP 429 / 429",
+          "font": "10px"
+        },
+        {
+          "text": "SP 100 / 100",
+          "font": "10px"
+        },
+        {
+          "text": "全6地点",
+          "font": "10px"
+        },
+        {
+          "text": "滞在中",
+          "font": "10px"
+        },
+        {
+          "text": "未探索 / 開拓 0%",
+          "font": "10px"
+        },
+        {
+          "text": "未開放",
+          "font": "10px"
+        },
+        {
+          "text": "未開放",
+          "font": "10px"
+        },
+        {
+          "text": "未開放",
+          "font": "10px"
+        },
+        {
+          "text": "未開放",
+          "font": "10px"
+        },
+        {
+          "text": "準備を進める",
+          "font": "10px"
+        }
+      ],
+      "console": [
+        {
+          "label": "主街",
+          "w": 138.171875,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "ここへ出発外縁 / 白骨の荒野",
+          "w": 261.828125,
+          "h": 107.46875,
+          "bottom": 921.96875
+        }
+      ],
+      "name": "map",
+      "size": "430x932"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "appWidth": 428,
+      "stage": {
+        "height": 746,
+        "scrollHeight": 893,
+        "width": 428,
+        "scrollWidth": 428
+      },
+      "scrollScreens": 1.2,
+      "heading": [
+        "白骨の荒野",
+        "四人の状態",
+        "進む道を選ぶ",
+        "自分の携帯品",
+        "四人の手持ち"
+      ],
+      "controls": 5,
+      "controlsBelowFold": 2,
+      "smallTargets": [],
+      "smallText": [
+        {
+          "text": "第1層 / 探索中",
+          "font": "10px"
+        },
+        {
+          "text": "開拓 0%",
+          "font": "10px"
+        },
+        {
+          "text": "現在の深度",
+          "font": "9px"
+        },
+        {
+          "text": "0 Col / 未鑑定 0",
+          "font": "10px"
+        },
+        {
+          "text": "HP / SP",
+          "font": "10px"
+        },
+        {
+          "text": "自分",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "SP",
+          "font": "8px"
+        },
+        {
+          "text": "攻撃役",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "SP",
+          "font": "8px"
+        },
+        {
+          "text": "守備役",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "SP",
+          "font": "8px"
+        },
+        {
+          "text": "回復役",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "SP",
+          "font": "8px"
+        },
+        {
+          "text": "3つの分岐",
+          "font": "10px"
+        },
+        {
+          "text": "01",
+          "font": "9px"
+        },
+        {
+          "text": "索敵済み",
+          "font": "9px"
+        },
+        {
+          "text": "開拓 +8%",
+          "font": "10px"
+        },
+        {
+          "text": "02",
+          "font": "9px"
+        },
+        {
+          "text": "未確認",
+          "font": "9px"
+        },
+        {
+          "text": "開拓 +8%",
+          "font": "10px"
+        },
+        {
+          "text": "03",
+          "font": "9px"
+        },
+        {
+          "text": "未確認",
+          "font": "9px"
+        },
+        {
+          "text": "開拓 +14%",
+          "font": "10px"
+        },
+        {
+          "text": "携帯品・手持ちを確認",
+          "font": "11px"
+        },
+        {
+          "text": "/ 未鑑定 0",
+          "font": "11px"
+        },
+        {
+          "text": "携帯Col",
+          "font": "11px"
+        },
+        {
+          "text": "0",
+          "font": "11px"
+        },
+        {
+          "text": "未鑑定の武具",
+          "font": "11px"
+        },
+        {
+          "text": "0点",
+          "font": "11px"
+        },
+        {
+          "text": "低級 / 中級 / 上級鉱石",
+          "font": "11px"
+        },
+        {
+          "text": "0 / 0 / 0",
+          "font": "11px"
+        },
+        {
+          "text": "上肉 / ハーブ / 兎肉",
+          "font": "11px"
+        },
+        {
+          "text": "0 / 0 / 0",
+          "font": "11px"
+        },
+        {
+          "text": "シリイン",
+          "font": "11px"
+        },
+        {
+          "text": "6 / 4",
+          "font": "11px"
+        },
+        {
+          "text": "ジディク",
+          "font": "11px"
+        },
+        {
+          "text": "3 / 2",
+          "font": "11px"
+        },
+        {
+          "text": "Flint",
+          "font": "11px"
+        },
+        {
+          "text": "4 / 2",
+          "font": "11px"
+        },
+        {
+          "text": "Frost",
+          "font": "11px"
+        },
+        {
+          "text": "6 / 4",
+          "font": "11px"
+        },
+        {
+          "text": "シリイン",
+          "font": "11px"
+        },
+        {
+          "text": "429 / 100",
+          "font": "11px"
+        },
+        {
+          "text": "ジディク",
+          "font": "11px"
+        },
+        {
+          "text": "429 / 100",
+          "font": "11px"
+        },
+        {
+          "text": "Flint",
+          "font": "11px"
+        },
+        {
+          "text": "429 / 100",
+          "font": "11px"
+        },
+        {
+          "text": "Frost",
+          "font": "11px"
+        },
+        {
+          "text": "429 / 100",
+          "font": "11px"
+        },
+        {
+          "text": "ソウル",
+          "font": "11px"
+        }
+      ],
+      "console": [
+        {
+          "label": "地図",
+          "w": 94.078125,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "手帳",
+          "w": 94.09375,
+          "h": 107.46875,
+          "bottom": 921.96875
+        },
+        {
+          "label": "街へ帰還する",
+          "w": 205.828125,
+          "h": 107.46875,
+          "bottom": 921.96875
+        }
+      ],
+      "name": "exploration",
+      "size": "430x932"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "appWidth": 428,
+      "stage": {
+        "height": 932,
+        "scrollHeight": 932,
+        "width": 428,
+        "scrollWidth": 428
+      },
+      "scrollScreens": 1,
+      "heading": [
+        "黒鉄荒野魔狼・疾風獣",
+        "スキルを選ぶ"
+      ],
+      "controls": 7,
+      "controlsBelowFold": 0,
+      "smallTargets": [
+        {
+          "label": "行動順",
+          "x": 23,
+          "y": 47,
+          "w": 29.171875,
+          "h": 28,
+          "below": false,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "text": "行動順",
+          "font": "9px"
+        },
+        {
+          "text": "次",
+          "font": "9px"
+        },
+        {
+          "text": "2",
+          "font": "9px"
+        },
+        {
+          "text": "3",
+          "font": "9px"
+        },
+        {
+          "text": "HP",
+          "font": "9px"
+        },
+        {
+          "text": "体幹",
+          "font": "9px"
+        },
+        {
+          "text": "0 / 60",
+          "font": "10px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "HP",
+          "font": "8px"
+        },
+        {
+          "text": "攻撃対象：敵本体",
+          "font": "9px"
+        }
+      ],
+      "console": [
+        {
+          "label": "全スキル",
+          "w": 53.3125,
+          "h": 44,
+          "bottom": 776
+        },
+        {
+          "label": "入れ替え",
+          "w": 54,
+          "h": 44,
+          "bottom": 776
+        },
+        {
+          "label": "",
+          "w": 44,
+          "h": 44,
+          "bottom": 776
+        },
+        {
+          "label": "スラントエッジ22SP",
+          "w": 124,
+          "h": 87,
+          "bottom": 866
+        },
+        {
+          "label": "",
+          "w": 44,
+          "h": 44,
+          "bottom": 866
+        },
+        {
+          "label": "技を登録",
+          "w": 124,
+          "h": 87,
+          "bottom": 866
+        },
+        {
+          "label": "技を登録",
+          "w": 124,
+          "h": 87,
+          "bottom": 866
+        },
+        {
+          "label": "攻撃SP回復",
+          "w": 124,
+          "h": 44,
+          "bottom": 916
+        },
+        {
+          "label": "交代スキル後に交代",
+          "w": 124,
+          "h": 44,
+          "bottom": 916
+        },
+        {
+          "label": "受け流し予兆を待つ",
+          "w": 124,
+          "h": 44,
+          "bottom": 916
+        }
+      ],
+      "name": "battle",
+      "size": "430x932"
+    }
+  ],
+  "errors": []
+}

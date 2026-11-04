@@ -1,0 +1,273 @@
+
+> @necromance/ui-client@2.0.0 test
+> playwright test game.spec.ts battle-language.spec.ts world.spec.ts --grep-invert authenticated HTTP sync
+
+
+Running 49 tests using 1 worker
+
+(node:43007) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/battle-language.spec.ts:5:1 › all supported skill catalogs have Japanese targets, attributes and effect explanations (59ms)
+  ✓   2 tests/battle-language.spec.ts:14:1 › effect explanations distinguish actual recipient, trigger and defense mechanics (2ms)
+  ✓   3 tests/battle-language.spec.ts:24:1 › known log templates read naturally while names and unfamiliar messages remain intact (1ms)
+  ✓   4 tests/game.spec.ts:29:1 › registration, scout, exploration, combat, return and IndexedDB reload (12.2s)
+  ✓   5 tests/game.spec.ts:55:1 › mobile fixed zones fit short and tall viewports and preserve 6/80/14 ratios (419ms)
+  ✓   6 tests/game.spec.ts:72:1 › primary battle commands stay reachable while scrolling a short mobile stage (5.0s)
+  ✓   7 tests/game.spec.ts:88:1 › soul lab displays real effects and socket, rank and extraction survive IndexedDB reload without stacking (9.6s)
+  ✓   8 tests/game.spec.ts:115:1 › earned XP and its floor cap are visible and survive IndexedDB reload (1.2s)
+  ✓   9 tests/game.spec.ts:125:93 › chest choice and 暗闇 survive reload without duplicate loot or a frozen UI (14.4s)
+  ✓  10 tests/game.spec.ts:125:93 › chest choice and 凍結 survive reload without duplicate loot or a frozen UI (14.6s)
+  ✓  11 tests/game.spec.ts:169:1 › saved counter window accepts out-of-turn parry during BREAK resistance and survives reload (9.7s)
+  ✓  12 tests/game.spec.ts:209:1 › production app reopens offline from its service worker cache (677ms)
+  ✓  13 tests/game.spec.ts:233:1 › paid intel, potion purchase and recovery settle once and persist their prices through the real town UI (9.9s)
+  ✓  14 tests/game.spec.ts:246:1 › camp meal choice resumes after reload, consumes exact ingredients, replaces the route and clears on return (9.7s)
+  ✓  15 tests/game.spec.ts:259:1 › ordinary soul fusion charges Col and an unmounted duplicate through the soul lab and survives reload (9.6s)
+  ✓  16 tests/game.spec.ts:268:1 › journal shows all ten counters and their next thresholds without creating ranks on reload (5.1s)
+  ✓  17 tests/game.spec.ts:275:1 › all twelve learned sword skills are individually selectable and survive a saved cast (5.9s)
+  ✓  18 tests/game.spec.ts:286:1 › the broker opens an isolated solo trial and its ultimate, saved SP and retreat work through the UI (9.7s)
+  ✓  19 tests/game.spec.ts:294:1 › an awarded dual off-hand accepts a soul and forge upgrades through its selected weapon controls (5.3s)
+  ✓  20 tests/game.spec.ts:303:1 › broker displays exact shrine progress and rewards and retains overflow supplies after partial claiming (9.5s)
+  ✓  21 tests/game.spec.ts:308:1 › settling a restored shrine victory completes its remaining requirement and grants dust once (5.0s)
+  ✓  22 tests/game.spec.ts:317:1 › recon reveals a fixed golden-bug encounter and its escape clock survives reload (9.7s)
+  ✓  23 tests/game.spec.ts:321:1 › the back-row seal core disables front-only skills while normal attacks damage the selected core (5.8s)
+  ✓  24 tests/game.spec.ts:324:1 › the normal ambush uses a player paper doll and preserves its visible parry stance (1.3s)
+  ✓  25 tests/game.spec.ts:327:1 › monolith environmental protection persists during exploration and clears on town return (5.2s)
+  ✓  26 tests/game.spec.ts:330:1 › a saved VIP defeat returns safely without completing the rescue milestone (5.1s)
+  ✓  27 tests/game.spec.ts:334:1 › engraved paper dolls retain equipment floors, identity and smooth transparent rasters (9.4s)
+  ✓  28 tests/game.spec.ts:346:1 › equipping another weapon keeps the actual weapon after visiting the map and reloading (10.2s)
+  ✘  29 tests/game.spec.ts:375:1 › the skill book lists twelve branches per weapon with unlock and per-skill mastery progress after reload (20.1s)
+(node:43659) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  30 tests/game.spec.ts:381:1 › modern opening resistance and its chain counter remain visible after restoring a battle (5.2s)
+  ✘  31 tests/game.spec.ts:391:1 › authored enemy initiative is announced and player input stays disabled across reload (15.5s)
+(node:43747) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  32 tests/game.spec.ts:399:1 › new registrations use long campaign quests and the quest book retains reports after reload (14.3s)
+  ✘  33 tests/game.spec.ts:407:1 › party quest acceptance is required and persists independently from reporting (20.1s)
+(node:43790) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  34 tests/game.spec.ts:426:1 › legacy campaigns opt in explicitly and unexplored campaign preparations keep the boss button disabled (5.2s)
+  ✘  35 tests/game.spec.ts:429:1 › cleared campaigns revisit earlier quest books and keep bosses defeated through reload (20.0s)
+(node:43884) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  36 tests/game.spec.ts:434:1 › counter support and the manual recovery window allow a saved three-stage player chain (10.4s)
+  ✓  37 tests/game.spec.ts:441:1 › corrupt current data opens recovery, retains the original and restores a backup without healing (9.7s)
+  ✓  38 tests/game.spec.ts:446:1 › JSON import and export preserve local progress and reject invalid files without replacing it (5.3s)
+  ✓  39 tests/game.spec.ts:451:1 › two real tabs reject stale writes and adopt the latest world only after an explicit reload (5.3s)
+  ✓  40 tests/game.spec.ts:454:1 › a valid old-client write can be adopted explicitly while archiving the inconsistent original (9.5s)
+  ✓  41 tests/game.spec.ts:457:1 › quota failure rolls back the IDB transaction, retains unsaved progress and permits retry (5.0s)
+  ✓  42 tests/game.spec.ts:461:1 › keyboard focus, expanded text and reduced motion keep mobile controls usable (5.2s)
+  ✘  43 tests/game.spec.ts:475:1 › authored floor package reaches town, quests, market, live sub boss rule and offline resume (30.0s)
+(node:44087) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  44 tests/game.spec.ts:484:1 › the real package file input rejects altered numeric data and keeps the durable save (5.1s)
+  ✓  45 tests/game.spec.ts:489:1 › authored inscriptions, companion dialogue and selected item lore are readable and survive offline reload (10.0s)
+  ✓  46 tests/game.spec.ts:499:1 › headless independent unique awards appear once in the real journal with all four owners (9.4s)
+  ✓  47 tests/game.spec.ts:503:1 › a long story archive renders bounded pages and retrieves every older record without changing it (5.1s)
+  ✘  48 tests/world.spec.ts:7:1 › competitive world starts separately, accepts personal quests and pauses while reading or manually stopped (15.3s)
+(node:44163) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  49 tests/world.spec.ts:23:1 › a world combat resumes offline without healing and a manual action runs through the world queue (15.5s)
+
+
+  1) tests/game.spec.ts:375:1 › the skill book lists twelve branches per weapon with unlock and per-skill mastery progress after reload 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-skill-book="SK_SW1_07"]')
+    Expected substring: "技熟練 150.0 / 200.0"
+    Received string:    "第1段階 / 前衛の敵1体構え崩し基本SP20習得済み連続攻撃を繰り出す。防御などの構えには、体幹ダメージが1.5倍になる。技熟練と成長技熟練 / 現層上限150 / 200威力+2.2%体幹ダメージ+1.5%消費SPの軽減0"
+    Timeout: 15000ms
+
+    Call log:
+      - Expect "toContainText" locator('[data-skill-book="SK_SW1_07"]') with timeout 15000ms
+      - waiting for locator('[data-skill-book="SK_SW1_07"]')
+        34 × locator resolved to <article data-learned="true" data-skill-book="SK_SW1_07" class="support-card skillbook-entry">…</article>
+           - unexpected value "第1段階 / 前衛の敵1体構え崩し基本SP20習得済み連続攻撃を繰り出す。防御などの構えには、体幹ダメージが1.5倍になる。技熟練と成長技熟練 / 現層上限150 / 200威力+2.2%体幹ダメージ+1.5%消費SPの軽減0"
+
+
+      375 | test('the skill book lists twelve branches per weapon with unlock and per-skill mastery progress after reload',async({page})=>{
+      376 |  const save=createGameSave(84084);save.inventory.player.skillMastery={SK_SW1_07:150};save.profile.proficiencyMap.SWORD_1H=100;await installEconomySave(page,save);await page.getByRole('button',{name:'剣技手帳',exact:true}).click();
+    > 377 |  await expect(page.locator('[data-skill-book]')).toHaveCount(12);await expect(page.locator('[data-skill-book="SK_SW1_07"]')).toContainText('技熟練 150.0 / 200.0');await expect(page.locator('[data-skill-book="SK_SW1_12"]')).toContainText('未習得 / 武器熟練850');
+          |                                                                                                                              ^
+      378 |  await page.locator('#skillbook-weapon').selectOption('DAGGER');await expect(page.locator('[data-skill-book]')).toHaveCount(12);await page.reload();await page.getByRole('button',{name:'剣技手帳',exact:true}).click();await expect(page.locator('[data-skill-book="SK_SW1_07"]')).toContainText('技熟練 150.0');
+      379 | });
+      380 |
+        at /Users/yuto/workspace/necromance-brave/packages/ui-client/tests/game.spec.ts:377:126
+
+    Error Context: test-results/game-the-skill-book-lists--fb02f-stery-progress-after-reload/error-context.md
+
+  2) tests/game.spec.ts:391:1 › authored enemy initiative is announced and player input stays disabled across reload 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByText('敵が先制', { exact: true })
+    Expected: visible
+    Received: hidden
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toBeVisible" getByText('敵が先制', { exact: true }) with timeout 15000ms
+      - waiting for getByText('敵が先制', { exact: true })
+        23 × locator resolved to <span>…</span>
+           - unexpected value "hidden"
+
+
+      393 |  const definition=CardinalReachableCombatRules.apply(CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1,42).monsters[7],true,{damageBps:10000,waitBps:10000,openingPartyWaitCounts:1});
+      394 |  game.combat=new CombatSession(game.party,definition,2,new SeededPRNG(42));game.save.run.activeSpotId='SPOT_06_LABYRINTH';await game.persist();
+    > 395 |  await installEconomySave(page,game.save);await expect(page.getByText('敵が先制',{exact:true})).toBeVisible();await expect(page.locator('[data-value="NORMAL"]')).toBeDisabled();
+          |                                                                                             ^
+      396 |  await page.reload();await expect(page.getByText('敵が先制',{exact:true})).toBeVisible();await expect(page.locator('[data-value="NORMAL"]')).toBeDisabled();
+      397 | });
+      398 |
+        at /Users/yuto/workspace/necromance-brave/packages/ui-client/tests/game.spec.ts:395:93
+
+    Error Context: test-results/game-authored-enemy-initia-34b06-tays-disabled-across-reload/error-context.md
+
+  3) tests/game.spec.ts:407:1 › party quest acceptance is required and persists independently from reporting 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-floor-quest="Q_F001_SUPPLY_1"]')
+    Timeout: 15000ms
+    - Expected substring  - 1
+    + Received string     + 2
+
+    - 進行中
+    + 決戦準備 / 目標達成第1層 毒霧の帰還標：巡回路に残された印毒霧で見失った帰還標を、前線の巡回記録からつなぎ直す。補給係は、地図のないまま出発する者をもう増やしたくないと言う。
+    + 白骨の荒野から補給隊の標識が消えた。崩れた坑道へ通じる道を調べ、行き交う脅威を減らしてほしい。フィールドの開拓%80 / 80通常種の巡回討伐100 / 30報酬を確認Col140低級鉱石2中級鉱石0魂の粉塵0街で報告する街で報告し、報酬を受け取れます。
+
+    Call log:
+      - Expect "toContainText" locator('[data-floor-quest="Q_F001_SUPPLY_1"]') with timeout 15000ms
+      - waiting for locator('[data-floor-quest="Q_F001_SUPPLY_1"]')
+        34 × locator resolved to <article class="support-card" data-floor-quest="Q_F001_SUPPLY_1">…</article>
+           - unexpected value "決戦準備 / 目標達成第1層 毒霧の帰還標：巡回路に残された印毒霧で見失った帰還標を、前線の巡回記録からつなぎ直す。補給係は、地図のないまま出発する者をもう増やしたくないと言う。
+    白骨の荒野から補給隊の標識が消えた。崩れた坑道へ通じる道を調べ、行き交う脅威を減らしてほしい。フィールドの開拓%80 / 80通常種の巡回討伐100 / 30報酬を確認Col140低級鉱石2中級鉱石0魂の粉塵0街で報告する街で報告し、報酬を受け取れます。"
+
+
+      415 |   await quest.getByRole('button', { name: '受注する', exact: true }).click();
+      416 |   await expect(page.getByRole('main')).toHaveAttribute('aria-busy', 'false');
+    > 417 |   await expect(quest).toContainText('進行中');
+          |                       ^
+      418 |   await page.reload();
+      419 |   await page.getByRole('button', { name: '依頼手帳', exact: true }).click();
+      420 |   await expect(quest).toContainText('進行中');
+        at /Users/yuto/workspace/necromance-brave/packages/ui-client/tests/game.spec.ts:417:23
+
+    Error Context: test-results/game-party-quest-acceptanc-7321e-ndependently-from-reporting/error-context.md
+
+  4) tests/game.spec.ts:429:1 › cleared campaigns revisit earlier quest books and keep bosses defeated through reload 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: '第5層の依頼手帳', exact: true })
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: '第5層の依頼手帳', exact: true }) with timeout 15000ms
+      - waiting for getByRole('heading', { name: '第5層の依頼手帳', exact: true })
+
+
+      429 | test('cleared campaigns revisit earlier quest books and keep bosses defeated through reload',async({page})=>{
+      430 |  const save=createGameSave(99103,undefined,{campaign:true});save.profile.highestFloorReached=100;save.profile.currentActiveFloor=100;for(const f of save.floors){f.bossRoomState=2;f.milestoneFlags=256;}await installEconomySave(page,save);
+    > 431 |  await expect(page.getByRole('heading',{name:'第100層攻略記録',exact:true})).toBeVisible();await page.getByRole('combobox',{name:'到達済み階層',exact:true}).selectOption('5');await page.getByRole('button',{name:'この階層の街へ',exact:true}).click();await page.getByRole('button',{name:'依頼手帳',exact:true}).click();await expect(page.locator('[data-floor-quest]')).toHaveCount(16);await expect(page.getByRole('heading',{name:'第5層の依頼手帳',exact:true})).toBeVisible();
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                             ^
+      432 |  await page.reload();await page.getByRole('button',{name:'地図',exact:true}).click();await expect(page.getByRole('button',{name:'守護者討伐済',exact:true})).toBeDisabled();expect((await readEconomySave(page)).floors[4].bossRoomState).toBe(2);
+      433 | });
+      434 | test('counter support and the manual recovery window allow a saved three-stage player chain',async({page})=>{
+        at /Users/yuto/workspace/necromance-brave/packages/ui-client/tests/game.spec.ts:431:429
+
+    Error Context: test-results/game-cleared-campaigns-rev-92b84-ses-defeated-through-reload/error-context.md
+
+  5) tests/game.spec.ts:475:1 › authored floor package reaches town, quests, market, live sub boss rule and offline resume 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: '依頼手帳', exact: true })
+
+
+      477 |  const m=CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1,42).monsters,intent={floor:1,masterSeed:42,storyThemeTitle:'接続の確認',spotNames:['検証の街','検証の外縁','検証の前線','検証の封印機構','検証の祠','検証の迷宮'],selectedSkeletons:{fieldMobs:[m[0].skeleton,m[1].skeleton],subDungeonMob:m[2].skeleton,labyrinthMob:m[3].skeleton,eliteA:'SKEL_WOLF',eliteB:m[5].skeleton,subBoss:m[6].skeleton,floorBoss:m[7].skeleton},subDungeonCombatRule:'RULE_C_VIP_RESCUE' as const,bossPhase2Concept:'守護者は次の構えへ移る'},pack=Pack.bakeFloorPackage(1,TIER1_STORIES[0],42,intent);
+      478 |  await installEconomySave(page,createGameSave(123,undefined,{campaign:true}));await page.getByRole('button',{name:'保存同期',exact:true}).click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');await page.getByText('保存ファイル・階層パックの読み込み',{exact:true}).click();await page.locator('#floor-package-file').focus();await page.locator('#floor-package-file').setInputFiles({name:'floor.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(pack))});await expect(page.locator('#status-message')).not.toHaveText('');await expect(page.locator('#hdr-floor')).toContainText('検証の街');
+    > 479 |  await page.getByRole('button',{name:'依頼手帳',exact:true}).click();await expect(page.getByRole('main')).toContainText('検証の封印機構');await page.getByRole('button',{name:'武具店',exact:true}).click();await expect(page.getByRole('main')).toContainText(pack.economy.recipes[0].name);
+          |                                                          ^
+      480 |  const saved=await readEconomySave(page),g=new GameRuntime(saved);g.state.milestoneFlags=1;g.startSpot(SPOTS[3]);g.save.run.currentDepth=10;await g.persist();await installEconomySave(page,g.save);await page.locator('[data-action="node"]').first().click();await expect(page.getByRole('main')).toContainText('護衛対象のHP');const before=await readEconomySave(page);expect(before.run.combatSnapshot.ruleState.rule).toBe('RULE_C_VIP_RESCUE');
+      481 |  await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise<void>(resolve=>navigator.serviceWorker.addEventListener('controllerchange',()=>resolve(),{once:true}));});await context.setOffline(true);await page.reload();await expect(page.getByRole('main')).toContainText('護衛対象のHP');expect(await readEconomySave(page)).toEqual(before);
+      482 | });
+        at /Users/yuto/workspace/necromance-brave/packages/ui-client/tests/game.spec.ts:479:58
+
+    Error Context: test-results/game-authored-floor-packag-ebd60-oss-rule-and-offline-resume/error-context.md
+
+  6) tests/world.spec.ts:7:1 › competitive world starts separately, accepts personal quests and pauses while reading or manually stopped 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-action="world-open"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-action="world-open"]') with timeout 15000ms
+      - waiting for locator('[data-action="world-open"]')
+        25 × locator resolved to <button data-value="" class="full primary" data-action="world-open">生成した四人で競争世界を始める</button>
+           - unexpected value "hidden"
+
+
+       6 |
+       7 | test('competitive world starts separately, accepts personal quests and pauses while reading or manually stopped',async({page})=>{
+    >  8 |   await page.goto('/');await expect(page.locator('[data-action="world-open"]')).toBeVisible();
+         |                                                                                 ^
+       9 |   await put(page,'necromance-brave',createGameSave(44001,undefined,{campaign:true}));await page.reload();
+      10 |   await expect(page.locator('[data-action="world-open"]')).toBeVisible();const legacy=await read(page,'necromance-brave');
+      11 |   await page.locator('[data-action="world-open"]').click();await expect(page.locator('[data-world-screen]')).toBeVisible();
+        at /Users/yuto/workspace/necromance-brave/packages/ui-client/tests/world.spec.ts:8:81
+
+    Error Context: test-results/world-competitive-world-st-cd7b2-reading-or-manually-stopped/error-context.md
+
+  7) tests/world.spec.ts:23:1 › a world combat resumes offline without healing and a manual action runs through the world queue 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-action="world-open"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-action="world-open"]') with timeout 15000ms
+      - waiting for locator('[data-action="world-open"]')
+        24 × locator resolved to <button data-value="" class="full primary" data-action="world-open">生成した四人で競争世界を始める</button>
+           - unexpected value "hidden"
+
+
+      33 |   }
+      34 |   const initial=runtime.snapshot();expect(initial.parties.P0000.run.combatSnapshot).toBeTruthy();
+    > 35 |   await page.goto('/');await expect(page.locator('[data-action="world-open"]')).toBeVisible();await put(page,'necromance-brave-world',initial);
+         |                                                                                 ^
+      36 |   await page.evaluate(()=>sessionStorage.setItem('necromance-world-active','1'));await page.reload();await expect(page.locator('[data-world-screen]')).toBeVisible();
+      37 |   const before=await read(page);expect(before.parties.P0000.run.combatSnapshot).toEqual(initial.parties.P0000.run.combatSnapshot);
+      38 |   await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise<void>(resolve=>navigator.serviceWorker.addEventListener('controllerchange',()=>resolve(),{once:true}));});
+        at /Users/yuto/workspace/necromance-brave/packages/ui-client/tests/world.spec.ts:35:81
+
+    Error Context: test-results/world-a-world-combat-resum-072a5-uns-through-the-world-queue/error-context.md
+
+  7 failed
+    tests/game.spec.ts:375:1 › the skill book lists twelve branches per weapon with unlock and per-skill mastery progress after reload 
+    tests/game.spec.ts:391:1 › authored enemy initiative is announced and player input stays disabled across reload 
+    tests/game.spec.ts:407:1 › party quest acceptance is required and persists independently from reporting 
+    tests/game.spec.ts:429:1 › cleared campaigns revisit earlier quest books and keep bosses defeated through reload 
+    tests/game.spec.ts:475:1 › authored floor package reaches town, quests, market, live sub boss rule and offline resume 
+    tests/world.spec.ts:7:1 › competitive world starts separately, accepts personal quests and pauses while reading or manually stopped 
+    tests/world.spec.ts:23:1 › a world combat resumes offline without healing and a manual action runs through the world queue 
+  42 passed (7.2m)
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /Users/yuto/workspace/necromance-brave/packages/ui-client
+npm error workspace @necromance/ui-client@2.0.0
+npm error location /Users/yuto/workspace/necromance-brave/packages/ui-client
+npm error command failed
+npm error command sh -c playwright test game.spec.ts battle-language.spec.ts world.spec.ts --grep-invert 'authenticated HTTP sync'

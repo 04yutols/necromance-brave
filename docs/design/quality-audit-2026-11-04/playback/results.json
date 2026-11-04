@@ -1,0 +1,26 @@
+{
+  "scope": "DESKTOP_CHROME_FULL_SPEED_RECORDED_FIXTURE_NO_FPS_CLAIM",
+  "records": [
+    {
+      "response": "FLOW",
+      "errors": [],
+      "finished": true,
+      "presentationError": null,
+      "recipe": "FLOW-recipe.json"
+    },
+    {
+      "response": "PARRY",
+      "errors": [],
+      "finished": true,
+      "presentationError": null,
+      "recipe": "PARRY-recipe.json"
+    },
+    {
+      "response": "BREAK",
+      "errors": [],
+      "finished": true,
+      "presentationError": null,
+      "recipe": "BREAK-recipe.json"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+
+> @necromance/sync-server@2.0.0 test
+> node --test dist/__tests__/*.test.js
+
+TAP version 13
+# Subtest: HTTP auth, CORS, account separation, schema limits, CAS and idempotency survive restart
+ok 1 - HTTP auth, CORS, account separation, schema limits, CAS and idempotency survive restart
+  ---
+  duration_ms: 85.218042
+  type: 'test'
+  ...
+# Subtest: lost HTTP acknowledgement retries the durable operation exactly once
+ok 2 - lost HTTP acknowledgement retries the durable operation exactly once
+  ---
+  duration_ms: 39.706167
+  type: 'test'
+  ...
+# Subtest: a newer checkpoint written while its predecessor is in flight remains queued and rebases
+ok 3 - a newer checkpoint written while its predecessor is in flight remains queued and rebases
+  ---
+  duration_ms: 60.737625
+  type: 'test'
+  ...
+# Subtest: two devices resolve conflicts by whole-checkpoint choice with a reversible local backup
+ok 4 - two devices resolve conflicts by whole-checkpoint choice with a reversible local backup
+  ---
+  duration_ms: 155.93925
+  type: 'test'
+  ...
+# Subtest: connection changes isolate in-flight credentials and restore refuses an active expedition
+ok 5 - connection changes isolate in-flight credentials and restore refuses an active expedition
+  ---
+  duration_ms: 35.660333
+  type: 'test'
+  ...
+# Subtest: history is bounded and private account creation never stores plaintext credentials
+ok 6 - history is bounded and private account creation never stores plaintext credentials
+  ---
+  duration_ms: 434.492417
+  type: 'test'
+  ...
+# Subtest: concurrent controllers sharing an outbox deduplicate one operation without clearing a newer one
+ok 7 - concurrent controllers sharing an outbox deduplicate one operation without clearing a newer one
+  ---
+  duration_ms: 75.665833
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1150.425958

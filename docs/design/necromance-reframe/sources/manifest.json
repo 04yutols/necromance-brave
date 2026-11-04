@@ -1,0 +1,30 @@
+{
+  "receivedOn": "2026-11-04",
+  "scope": "USER_PROVIDED_WORLD_REFERENCE_UNMODIFIED",
+  "files": [
+    {
+      "attachment": "1-36_第1部プロット詳細.md",
+      "savedAs": "36-part-one-plot.md",
+      "sha256": "8e392798376c35a1614bab1d3fd0de46956410d8aa1506fe275693adc67eb86e",
+      "sourceModified": false
+    },
+    {
+      "attachment": "2-00_全体相関図-概要.md",
+      "savedAs": "00-character-overview.md",
+      "sha256": "cea59c767fdb1f7da40a7c2d60e6ba5ea684c14174554288243a29e28fd68dc3",
+      "sourceModified": false
+    },
+    {
+      "attachment": "3-35_第1部ロア詳細設定.md",
+      "savedAs": "35-part-one-lore.md",
+      "sha256": "0eef19bda29c1915e60e3d3e2a5168172cbc9056491c89d4baffe609b0da6a19",
+      "sourceModified": false
+    },
+    {
+      "attachment": "4-33_世界観および全体プロット.md",
+      "savedAs": "33-world-and-overall-plot.md",
+      "sha256": "ec094ce584b9c02ca2b7454031c3061d4bd65590b0b73c43e9c5efa414b38a93",
+      "sourceModified": false
+    }
+  ]
+}

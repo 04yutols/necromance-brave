@@ -1,0 +1,110 @@
+{
+  "scope": "MCP_REFERENCE_PARTY_NOT_HUMAN_STRATEGY_COMPARISON",
+  "seed": 42,
+  "trialsPerScenario": 1000,
+  "totalBattles": 6000,
+  "results": [
+    {
+      "progressionRulesetVersion": "1.0.0",
+      "scalingRulesetVersion": "2.2.0",
+      "soulRulesetVersion": "1.0.0",
+      "equipmentProfile": "BASELINE_LEGACY_SKILL_PACKETS_NO_SOULS",
+      "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+      "floor": 1,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.217,
+      "winRateGimmickSealed": 0.799,
+      "averageTurnsToBreak": 8.489,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 217,
+        "winRate": 0.217,
+        "averageActions": 41.737,
+        "averageCounts": 100.81,
+        "averageTurnsToBreak": 11.897225077081192,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 799,
+        "winRate": 0.799,
+        "averageActions": 43.446,
+        "averageCounts": 90.253,
+        "averageTurnsToBreak": 8.489,
+        "errors": []
+      }
+    },
+    {
+      "progressionRulesetVersion": "1.0.0",
+      "scalingRulesetVersion": "2.2.0",
+      "soulRulesetVersion": "1.0.0",
+      "equipmentProfile": "BASELINE_LEGACY_SKILL_PACKETS_NO_SOULS",
+      "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+      "floor": 5,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.173,
+      "winRateGimmickSealed": 0.856,
+      "averageTurnsToBreak": 6.656,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 173,
+        "winRate": 0.173,
+        "averageActions": 19.625,
+        "averageCounts": 35.742,
+        "averageTurnsToBreak": 6.186,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 856,
+        "winRate": 0.856,
+        "averageActions": 29.554,
+        "averageCounts": 47.117,
+        "averageTurnsToBreak": 6.656,
+        "errors": []
+      }
+    },
+    {
+      "progressionRulesetVersion": "1.0.0",
+      "scalingRulesetVersion": "2.2.0",
+      "soulRulesetVersion": "1.0.0",
+      "equipmentProfile": "BASELINE_LEGACY_SKILL_PACKETS_NO_SOULS",
+      "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+      "floor": 10,
+      "trials": 1000,
+      "seed": 42,
+      "winRateGimmickUnsealed": 0.246,
+      "winRateGimmickSealed": 0.802,
+      "averageTurnsToBreak": 12.11,
+      "oneShotRiskDetected": false,
+      "errors": 0,
+      "balancePassed": true,
+      "unsealed": {
+        "trials": 1000,
+        "wins": 246,
+        "winRate": 0.246,
+        "averageActions": 41.59,
+        "averageCounts": 65.453,
+        "averageTurnsToBreak": 21.51453488372093,
+        "errors": []
+      },
+      "sealed": {
+        "trials": 1000,
+        "wins": 802,
+        "winRate": 0.802,
+        "averageActions": 43.926,
+        "averageCounts": 59.633,
+        "averageTurnsToBreak": 12.11,
+        "errors": []
+      }
+    }
+  ]
+}

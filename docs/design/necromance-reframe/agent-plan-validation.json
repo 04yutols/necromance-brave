@@ -1,0 +1,43 @@
+{
+  "scope": "DEVELOPMENT_PLAN_ONLY",
+  "planRevision": "2026-11-04-cardinal-agent-1",
+  "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+  "inputSha256": {
+    "plan": "901514d80f0cfe473a794cee5a47d1b8b0aa52e01c670931d9d22014248ed579",
+    "roadmap": "3f12445177fce77d6dcc9c76ce7fca305cffb5a717a9c5c6e38d96e05f38aa27",
+    "validator": "624c5a852d7b2df525492ae27cc111f007cec83527398dd010b469ef161930ba"
+  },
+  "passed": true,
+  "taskCount": 37,
+  "statusCounts": {
+    "NOT_STARTED": 36,
+    "IN_PROGRESS": 0,
+    "VERIFYING": 0,
+    "DONE": 1
+  },
+  "readyTasks": [
+    "NB0-01",
+    "NB0-02"
+  ],
+  "openDecisions": [
+    "D-GEOGRAPHY",
+    "D-UNDEAD",
+    "D-COMBAT",
+    "D-GROWTH",
+    "D-SKILLS",
+    "D-TRANSFORM",
+    "D-TIME",
+    "D-CHALLENGE",
+    "D-EVENTS"
+  ],
+  "checks": [
+    "plan-structure",
+    "task-ids-and-dependencies",
+    "decision-references",
+    "roadmap-consistency",
+    "existing-reference-and-evidence-paths",
+    "existing-command-registration",
+    "command-dependencies"
+  ],
+  "errors": []
+}

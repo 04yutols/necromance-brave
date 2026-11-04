@@ -1,0 +1,5495 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "evaluatorVersion": "1.0.0",
+    "rulesDigest": "9fbede3866baa0e35a7cad6fb8e7dd6facad2a093c607619cf0b5848fbce55ef",
+    "inputHash": "ef2bddab874d5e248463daf7c2d88e8e7fa8527263a8194a5cd0d91d66280aa3",
+    "evidenceSource": "CALLER_SUPPLIED_REFERENCED_OBSERVATIONS",
+    "modelStatus": "DESIGN_HEURISTIC_UNCALIBRATED",
+    "floor": 1,
+    "staticCounterRequirements": {
+      "scope": "MANDATORY_QUESTS_AT_ZERO_PROGRESS",
+      "counterMaximums": {
+        "QUEST_NORMAL_WINS": 120,
+        "QUEST_KILL_ENEMY_F001_0": 12,
+        "QUEST_KILL_ENEMY_F001_1": 12,
+        "QUEST_KILL_ENEMY_F001_4": 7,
+        "QUEST_KILL_ENEMY_F001_5": 7,
+        "monoliths": 2,
+        "QUEST_TACTICS": 22
+      },
+      "combinedBattleCount": null
+    },
+    "experienceCoverage": [
+      {
+        "profile": "TACTICS",
+        "status": "INCOMPLETE",
+        "opportunityCount": null
+      },
+      {
+        "profile": "EXPLORATION",
+        "status": "INCOMPLETE",
+        "opportunityCount": null
+      },
+      {
+        "profile": "GROWTH",
+        "status": "INCOMPLETE",
+        "opportunityCount": null
+      },
+      {
+        "profile": "STORY",
+        "status": "INCOMPLETE",
+        "opportunityCount": null
+      }
+    ],
+    "quests": [
+      {
+        "questId": "Q_F001_SUPPLY_1",
+        "definitionDigest": "3eb80b1e5f65a82f8d276ad47a51cc5cfdfcc0a5e11619080b0292e127ffd655",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F001_SUPPLY_2",
+        "definitionDigest": "d1ce0d37d436061b2d8ab25f637929e83646eba3563127329b0c8672ae8f72d6",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F001_SUPPLY_3",
+        "definitionDigest": "cbddedcb2edcf1ef766a686ebc75add50872a1bdb019dd7432f34a820b0c3635",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F001_ECOLOGY_1",
+        "definitionDigest": "2caa26b6f9a5a1c706ddba2b0ef411918cae86e5fee8d1e058d73d7ef6cc8309",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F001_ECOLOGY_2",
+        "definitionDigest": "18ecb629b62d53568249691040499451aebc53947a1cd6958c92dfce0b04cbf1",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F001_ECOLOGY_3",
+        "definitionDigest": "090fb9de56b7bb4c19f6d6a7323992e7bbf586e120dee97ff56017f05f0d121f",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F001_ARCHIVE_1",
+        "definitionDigest": "7a103ebd07004bb6b1843f592b623ec0cd3b55c38966856899edc4a129b7c4fa",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F001_ARCHIVE_2",
+        "definitionDigest": "a2229cfda851956c9215e4fd8ecac9153bf9a91beb35072d86974fa7e7119982",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F001_ARCHIVE_3",
+        "definitionDigest": "610835ffb0f141f9d84e054f69494c700dd17305d78326e25fbd6ee4cf461b40",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F001_COMPANION_1",
+        "definitionDigest": "e4de92a6269dcd117a1e4ed7b95f28a0e81c1be973298da30adfbf9e359eac81",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F001_COMPANION_2",
+        "definitionDigest": "42855896ba34c7c57b560466e4026f99af6342b4343fd73b0883876190119dbe",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F001_COMPANION_3",
+        "definitionDigest": "19d8945e6052fce85d781f4ffca0e2fa4f18e3c3c039f38bd6bc41c002ec425c",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "evaluatorVersion": "1.0.0",
+    "rulesDigest": "9fbede3866baa0e35a7cad6fb8e7dd6facad2a093c607619cf0b5848fbce55ef",
+    "inputHash": "ade3a45a027b06c19b83ff4f6189023c498faa3163cad7578c2057e9810e53a1",
+    "evidenceSource": "CALLER_SUPPLIED_REFERENCED_OBSERVATIONS",
+    "modelStatus": "DESIGN_HEURISTIC_UNCALIBRATED",
+    "floor": 5,
+    "staticCounterRequirements": {
+      "scope": "MANDATORY_QUESTS_AT_ZERO_PROGRESS",
+      "counterMaximums": {
+        "QUEST_NORMAL_WINS": 180,
+        "QUEST_KILL_ENEMY_F005_0": 20,
+        "QUEST_KILL_ENEMY_F005_1": 20,
+        "QUEST_KILL_ENEMY_F005_4": 11,
+        "QUEST_KILL_ENEMY_F005_5": 11,
+        "monoliths": 2,
+        "QUEST_TACTICS": 43,
+        "QUEST_KILL_ENEMY_F005_2": 20
+      },
+      "combinedBattleCount": null
+    },
+    "experienceCoverage": [
+      {
+        "profile": "TACTICS",
+        "status": "INCOMPLETE",
+        "opportunityCount": null
+      },
+      {
+        "profile": "EXPLORATION",
+        "status": "INCOMPLETE",
+        "opportunityCount": null
+      },
+      {
+        "profile": "GROWTH",
+        "status": "INCOMPLETE",
+        "opportunityCount": null
+      },
+      {
+        "profile": "STORY",
+        "status": "INCOMPLETE",
+        "opportunityCount": null
+      }
+    ],
+    "quests": [
+      {
+        "questId": "Q_F005_SUPPLY_1",
+        "definitionDigest": "a730e0e50449b89065fbfc83001cb80cb575d6b801d60a413e479b4915fdf1fc",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F005_SUPPLY_2",
+        "definitionDigest": "761b457b3254595ab20a05933eed89c1dfed592d4852398108f8fe27072f1a26",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F005_SUPPLY_3",
+        "definitionDigest": "fbad5c56e64f584f8478d66d0504236d887f7bc1173249814e6597ef2c328672",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F005_ECOLOGY_1",
+        "definitionDigest": "5d3d41461a1d7e8055ef7304cf634e0fd8509ae4973bc90fedb88129971ac0bb",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F005_ECOLOGY_2",
+        "definitionDigest": "f1dbfbcb50a8838781ce45d088fe2be2c85b1e0081166521f70d1b117aa0eab3",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F005_ECOLOGY_3",
+        "definitionDigest": "e870ead7afa283d7a9477f453f8b14b35de6fb28ca9a283b12aa62fb886311e7",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F005_ARCHIVE_1",
+        "definitionDigest": "e2a97bd2082a7398066587e6f4a4f08593d2ea921601035c008961d2e0853b6c",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F005_ARCHIVE_2",
+        "definitionDigest": "6cdef0921adce1d6291a75f679a805502b8659349812e2d567d1d829185cfec9",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F005_ARCHIVE_3",
+        "definitionDigest": "a34fd6fb2c5386d19213ba148f70cba86efad956e3e1a2d6893b1c0bbcbeacfe",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F005_COMPANION_1",
+        "definitionDigest": "038a34c6bc2d55fa978b25066613ff66f138c5d56a91d37ba5cacd29e3897c09",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F005_COMPANION_2",
+        "definitionDigest": "60f82b5aa98b1bece83330e985cc4023b7a8709f7a70eed30380ab7564af91a2",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F005_COMPANION_3",
+        "definitionDigest": "dd9461be90997cd98ec592530a9cd5b56689a088504a6781aa098a76a6db5ae3",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F005_BOUNDARY_1",
+        "definitionDigest": "57075234153da7f84c81de3085136f4bbed14b2b02df4563b1fb017fe9b6879c",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F005_BOUNDARY_2",
+        "definitionDigest": "40c16f8ae9f58c3d4f83682c855bcc5b723f52ab3405ddd61d49d19221c36cdd",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F005_BOUNDARY_3",
+        "definitionDigest": "4424c33f86dbc5216d20e252f0eb27ee22e3e4a6a7d1a75b1fe608a5e585ec96",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F005_BOUNDARY_4",
+        "definitionDigest": "818132d20e14f0a34666135942d8d0150f1e601f968b31ed3990c6c44178e502",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "evaluatorVersion": "1.0.0",
+    "rulesDigest": "9fbede3866baa0e35a7cad6fb8e7dd6facad2a093c607619cf0b5848fbce55ef",
+    "inputHash": "be05d611bc5280626f3133c97330aad8c1456479a761c36560991f1e2e0a8f04",
+    "evidenceSource": "CALLER_SUPPLIED_REFERENCED_OBSERVATIONS",
+    "modelStatus": "DESIGN_HEURISTIC_UNCALIBRATED",
+    "floor": 25,
+    "staticCounterRequirements": {
+      "scope": "MANDATORY_QUESTS_AT_ZERO_PROGRESS",
+      "counterMaximums": {
+        "QUEST_NORMAL_WINS": 280,
+        "QUEST_KILL_ENEMY_F025_0": 28,
+        "QUEST_KILL_ENEMY_F025_1": 28,
+        "QUEST_KILL_ENEMY_F025_4": 16,
+        "QUEST_KILL_ENEMY_F025_5": 16,
+        "monoliths": 2,
+        "QUEST_TACTICS": 72,
+        "QUEST_KILL_ENEMY_F025_2": 28,
+        "QUEST_KILL_ENEMY_F025_3": 28
+      },
+      "combinedBattleCount": null
+    },
+    "experienceCoverage": [
+      {
+        "profile": "TACTICS",
+        "status": "INCOMPLETE",
+        "opportunityCount": null
+      },
+      {
+        "profile": "EXPLORATION",
+        "status": "INCOMPLETE",
+        "opportunityCount": null
+      },
+      {
+        "profile": "GROWTH",
+        "status": "INCOMPLETE",
+        "opportunityCount": null
+      },
+      {
+        "profile": "STORY",
+        "status": "INCOMPLETE",
+        "opportunityCount": null
+      }
+    ],
+    "quests": [
+      {
+        "questId": "Q_F025_SUPPLY_1",
+        "definitionDigest": "24d97964b42b73234ba4769393ba22843d879dbf791f0d2ae719a6c99e0b0d0f",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_SUPPLY_2",
+        "definitionDigest": "e64567727fb4057335db5c7d22bb092feae9ceec9190191dc4d0cff3fe74bcf8",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_SUPPLY_3",
+        "definitionDigest": "4eae177ed77639d12c2c001fb2642c9348f6ce551e15fca090614784a76b0b91",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_ECOLOGY_1",
+        "definitionDigest": "b388d7c429e030480e8b5d95f3265686844e910869afd8de16f478a990d692f1",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_ECOLOGY_2",
+        "definitionDigest": "6207c4e75cc09dc3213b2858eac96aa9057ccf1ec4d2d7eca405e9d6e4caa9bf",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_ECOLOGY_3",
+        "definitionDigest": "ab7a52a7bd3c4efb3500a869102cc43ec134489bc40f747d65c4b7900e0fd1f0",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_ARCHIVE_1",
+        "definitionDigest": "98504828c6a73bf396c000a3b9ec9b0c53b59feb76e8f8a87286bb55a5c591e5",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_ARCHIVE_2",
+        "definitionDigest": "259fdcbe88d690e646eda4652e989744f472aa90074eb67e7d7fd54d389ffd24",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_ARCHIVE_3",
+        "definitionDigest": "0749b5de7f719fed6c2bd388fd8e877eedc2572138f215f4ef50342afc6b25ce",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_COMPANION_1",
+        "definitionDigest": "eaa5ab36432e247868a67fb8f08d14724397fa8fb353f3fb7386f67517dece20",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_COMPANION_2",
+        "definitionDigest": "ab5c8e90f81846253286b7857263cae60dc40f58d413087b86e5cc361d2c2a9d",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_COMPANION_3",
+        "definitionDigest": "76b6bde3f694992b9d7563d932739219957ecb908e9c3f362e1d13840177448d",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_BOUNDARY_1",
+        "definitionDigest": "97d59fe60b58561dbca023d948e4ff85419c51b06c30c2f30922825e948c57b9",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_BOUNDARY_2",
+        "definitionDigest": "ac94191eb961959ed8aae8d786643b1c594df9ea22745860ed7d2d9417433d53",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_BOUNDARY_3",
+        "definitionDigest": "11c12fe7dc34ab8903ede2d26371d35760fa498b0c1ea9560eb64605275fe060",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_BOUNDARY_4",
+        "definitionDigest": "49b5c4e9c2da53570057d0da80257a577a597f04efbfdd7f57feb479c8fde11f",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_CHAPTER_1",
+        "definitionDigest": "859d2f90fdadea48208799e760941cb6c93d2770b6157a3a81b6bb7a79c54aec",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_CHAPTER_2",
+        "definitionDigest": "20d6aed23e99c185c5bff28956b3d4fbcb2b64289fe6fc787332bd6e2820974d",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_CHAPTER_3",
+        "definitionDigest": "bf417e77656af559d1f1a45645755ae268a47dcb79e0cd3c4d41639015668314",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F025_CHAPTER_4",
+        "definitionDigest": "50658593411d3d9ad53cf09207bf14bcad5b4dd54cd1a299910c156ca911cde5",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "evaluatorVersion": "1.0.0",
+    "rulesDigest": "9fbede3866baa0e35a7cad6fb8e7dd6facad2a093c607619cf0b5848fbce55ef",
+    "inputHash": "ac479a52675bddbd2cf9a958eec5d97cb5947d23395b7579b33fe741d7e2d631",
+    "evidenceSource": "CALLER_SUPPLIED_REFERENCED_OBSERVATIONS",
+    "modelStatus": "DESIGN_HEURISTIC_UNCALIBRATED",
+    "floor": 100,
+    "staticCounterRequirements": {
+      "scope": "MANDATORY_QUESTS_AT_ZERO_PROGRESS",
+      "counterMaximums": {
+        "QUEST_NORMAL_WINS": 280,
+        "QUEST_KILL_ENEMY_F100_0": 28,
+        "QUEST_KILL_ENEMY_F100_1": 28,
+        "QUEST_KILL_ENEMY_F100_4": 16,
+        "QUEST_KILL_ENEMY_F100_5": 16,
+        "monoliths": 2,
+        "QUEST_TACTICS": 100,
+        "QUEST_KILL_ENEMY_F100_2": 28,
+        "QUEST_KILL_ENEMY_F100_3": 28
+      },
+      "combinedBattleCount": null
+    },
+    "experienceCoverage": [
+      {
+        "profile": "TACTICS",
+        "status": "INCOMPLETE",
+        "opportunityCount": null
+      },
+      {
+        "profile": "EXPLORATION",
+        "status": "INCOMPLETE",
+        "opportunityCount": null
+      },
+      {
+        "profile": "GROWTH",
+        "status": "INCOMPLETE",
+        "opportunityCount": null
+      },
+      {
+        "profile": "STORY",
+        "status": "INCOMPLETE",
+        "opportunityCount": null
+      }
+    ],
+    "quests": [
+      {
+        "questId": "Q_F100_SUPPLY_1",
+        "definitionDigest": "6aac4526d7db280d8f90f44bf94800c9957d3144fb215580f68c2c1546a0756c",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_SUPPLY_2",
+        "definitionDigest": "6e1cf9f7219af5f1711a0d6d780e9f27d833b9d04c984c7e01b7a01855b161df",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_SUPPLY_3",
+        "definitionDigest": "798d795998d3bdb542780c554852af6e8138cff33174c778d897372d0d2f7769",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_ECOLOGY_1",
+        "definitionDigest": "da918fcec681d4672714f0698eecb9c81f721e5a9ae20a73eadc70e9f99ed250",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_ECOLOGY_2",
+        "definitionDigest": "c5acafdffaf1a19354412d8e688c78c216c62623d094636042ab50d9b461a105",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_ECOLOGY_3",
+        "definitionDigest": "4e5e0196846c7c3ae47c3d959e6b7411f9c489b29da036e08ffaba279a79e8e7",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_ARCHIVE_1",
+        "definitionDigest": "f779d5dd8c15d0b7d9872252aa0b71c4884306d8274d8b3177022e6b0f5b3c49",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_ARCHIVE_2",
+        "definitionDigest": "b61fe80fa48476337ababd9087d48713d7f11f419393fff630083f836841aa8b",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_ARCHIVE_3",
+        "definitionDigest": "4a62d493e22005e92a550f9e30c65ce5d2f8b5e57cf7a3a2774268c150485c97",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_COMPANION_1",
+        "definitionDigest": "e360d843834b4af71e930c6e35bc19ba6c5e9efc58f0325ce195c61cb2d146eb",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_COMPANION_2",
+        "definitionDigest": "06a566b2fec149060ec4bd281445d9bc8b17e6d5277c15b02d353a418327de4a",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_COMPANION_3",
+        "definitionDigest": "91af2fc67c5aea08b7f4d8801c57dd2932ed8abad81fd5dee6cf0b3f907fb8f0",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_BOUNDARY_1",
+        "definitionDigest": "6ed21cbb465d4a379562fe9821bad323f0200a554f5ec3da5569d0d239df9ad6",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_BOUNDARY_2",
+        "definitionDigest": "1929d8a2c2fdc4035da29c0d88322060410fcff5ab1253d46126942a49ef6447",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_BOUNDARY_3",
+        "definitionDigest": "e63ae0eb1eb97b4c05709dc5c1c7d26bf6273483a937493779949f1d0c2054b4",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_BOUNDARY_4",
+        "definitionDigest": "fde7f71b83057058313688b8ffde3b44551abbf6c07eb121c9f2d4baaf528858",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_CHAPTER_1",
+        "definitionDigest": "c3a198f891bef27f174dfebd69841f92450ae1b7fcd990832425980dc3aded89",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_CHAPTER_2",
+        "definitionDigest": "3fc61adb87f306152bfe7b8c3e49cc7dd1b2b0e3623a3370c36ea3a38cf2d408",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_CHAPTER_3",
+        "definitionDigest": "74931b149e4a282ee05e4f77710eaaa3e6ac7fe53bddf8ad3590eec763d30e7c",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      },
+      {
+        "questId": "Q_F100_CHAPTER_4",
+        "definitionDigest": "c12cb5ccb4a5442d5ebeb7d4572f512c5e81b02cda3251da551c93e4555aa184",
+        "validity": "UNKNOWN",
+        "axes": {
+          "mastery": null,
+          "agency": null,
+          "discovery": null,
+          "novelty": null,
+          "rewardFit": null,
+          "pacing": null
+        },
+        "evidenceRefs": [],
+        "modeledSatisfaction": [
+          {
+            "preference": "TACTICS",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "EXPLORATION",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "GROWTH",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          },
+          {
+            "preference": "STORY",
+            "status": "BLOCKED",
+            "score": null,
+            "bounds": null,
+            "coverageBps": 0
+          }
+        ],
+        "prediction": {
+          "status": "UNTRAINED",
+          "independentPlayers": 0
+        },
+        "diagnostics": [
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "mastery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "agency"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "discovery"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "novelty"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "rewardFit"
+          },
+          {
+            "code": "EVIDENCE_MISSING",
+            "axis": "pacing"
+          },
+          {
+            "code": "REACHABILITY_UNPROVEN",
+            "axis": "pacing"
+          }
+        ]
+      }
+    ]
+  }
+]
