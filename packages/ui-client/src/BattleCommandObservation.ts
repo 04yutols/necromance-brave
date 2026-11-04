@@ -27,7 +27,8 @@ export class BattleCommandObservation {
  constructor(batch:BattleVisualBatch|undefined){
   const casts=new Map<string,NonNullable<BattleVisualEvent['enemyAction']>>();for(const e of batch?.events??[])if(e.enemyAction)casts.set(e.enemyAction.castId,e.enemyAction);
   const enemyActions=[...casts.values()].map(e=>({castId:e.castId,enemyId:e.enemyId,nodeId:e.node.id,results:e.results.map(r=>({actorId:r.actorId,hpBefore:r.hpBefore,hpAfter:r.hpAfter,hits:[...r.hits],parried:r.parried,evaded:r.evaded}))}));
-  this.resolution=batch?{before:viewEnemy(batch.before.enemy),after:viewEnemy(batch.after.enemy),eventCount:batch.events.length,omittedEvents:batch.omitted,phaseChanges:changes(batch.before,batch.events),enemyActions}:null;
+  const switchEntries=(batch?.events??[]).flatMap((e,eventIndex)=>e.switchEntry?[{eventIndex,actorId:e.actorId,damage:e.damage,hits:e.hits,frontIds:e.after.party.filter(a=>a.front).map(a=>a.id)}]:[]);
+  this.resolution=batch?{switchEntries,before:viewEnemy(batch.before.enemy),after:viewEnemy(batch.after.enemy),eventCount:batch.events.length,omittedEvents:batch.omitted,phaseChanges:changes(batch.before,batch.events),enemyActions}:null;
   this.playback={status:'NOT_STARTED',reason:null,speed:null,reducedMotion:null,sceneReady:false,bossRenderer:false,finalRenderedPhase:null,transitions:(this.resolution?.phaseChanges??[]).map(e=>({...e,playbackIndex:null,renderedFrames:0,firstRenderedPhase:null,lastRenderedPhase:null,clipCompleted:false,completed:false}))};
  }
  configure(speed:'NORMAL'|'FAST'|'SKIP',reducedMotion:boolean,sceneReady:boolean,bossRenderer:boolean){Object.assign(this.playback,{speed,reducedMotion,sceneReady,bossRenderer});}

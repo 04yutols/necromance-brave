@@ -35,7 +35,7 @@ export class CombatPresentationJournal {
    bus.on('ON_PARRY_SUCCESS',p=>{if(!this.combat)return;this.add({kind:'PARRY',actorId:p.actorId,targetId:p.enemyId,damage:0,hits:1,weight:'NORMAL',after:this.read(this.combat)});}),
    bus.on('ON_ENEMY_ATTACK_RESOLVED',p=>this.observeEnemy(p)),
    bus.on('ON_BOSS_PHASE_2',()=>{const c=this.combat;if(c?.enemy.definition.rank==='FLOOR_BOSS')this.add({kind:'PHASE_CHANGE',actorId:c.enemy.id,targetId:c.enemy.id,damage:0,hits:0,weight:'HEAVY',label:c.enemy.definition.phase2Concept,after:this.read(c)});}),
-   bus.on('ON_SWITCH_ENTRY',p=>{if(this.combat)this.switches.add(p.actorId);})
+   bus.on('ON_SWITCH_ENTRY',p=>{const c=this.combat;if(!c)return;this.switches.add(p.actorId);this.add({kind:'ATTACK',actorId:p.actorId,targetId:c.enemy.id,damage:0,hits:0,weight:'NORMAL',switchEntry:true,after:this.read(c)},true);})
   ];
  }
  private observeEnemy(p:EnemyAttackObservation){
