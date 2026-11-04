@@ -1,0 +1,48 @@
+{
+  "version": "iphone-load-breakdown-review-1",
+  "scope": "USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS",
+  "sourceCommit": "2aa6c25c82e72bb879c6ba87e1ce4a354c492b17",
+  "totalMs": 5689,
+  "frameNavigationMs": 1374,
+  "postLoadReadyMs": 4315,
+  "postLoadReadyShare": 0.7584812796625066,
+  "collectionMs": 0,
+  "milestonesSumMatches": true,
+  "resourceCount": 9,
+  "resourcesTruncated": false,
+  "lastReportedResourceResponseEndMs": 1367,
+  "materialResources": [
+    {
+      "path": "/pixel-studio/catalog.json",
+      "initiatorType": "fetch",
+      "startTime": 1360,
+      "duration": 7,
+      "workerStart": 1360,
+      "responseStart": 0,
+      "responseEnd": 1367,
+      "transferSize": 0,
+      "encodedBodySize": 0,
+      "decodedBodySize": 0
+    },
+    {
+      "path": "/pixel-studio/sword/polish-rig.json",
+      "initiatorType": "fetch",
+      "startTime": 1360,
+      "duration": 7,
+      "workerStart": 1360,
+      "responseStart": 0,
+      "responseEnd": 1367,
+      "transferSize": 0,
+      "encodedBodySize": 0,
+      "decodedBodySize": 0
+    }
+  ],
+  "physicalPerformanceAccepted": false,
+  "q5Complete": false,
+  "limits": [
+    "Milestones include execution and scheduling, not pure network versus CPU intervals.",
+    "Resource timestamps use the child time origin; parent milestones use the parent clock.",
+    "Zero transfer bytes do not prove cache hits. Unreported requests or work cannot be reconstructed.",
+    "One NORMAL replay. No controlled power, thermal, memory, campaign or touch measurements."
+  ]
+}

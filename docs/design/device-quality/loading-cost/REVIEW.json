@@ -1,0 +1,104 @@
+{
+  "version": "device-load-review-1",
+  "scope": "LOCAL_PREFLIGHT",
+  "rows": [
+    {
+      "file": "regression/chromium-normal.json",
+      "totalMs": 7016.699999809265,
+      "frameNavigationMs": 148.09999990463257,
+      "postLoadReadyMs": 6868.599999904633,
+      "collectionMs": 0.3000001907348633,
+      "resourceCount": 9,
+      "sameBattleStudy": true
+    },
+    {
+      "file": "regression/chromium-fast.json",
+      "totalMs": 7042.700000047684,
+      "frameNavigationMs": 153.29999995231628,
+      "postLoadReadyMs": 6889.400000095367,
+      "collectionMs": 0.2999999523162842,
+      "resourceCount": 9,
+      "sameBattleStudy": true
+    },
+    {
+      "file": "regression/chromium-skip.json",
+      "totalMs": 6996.5,
+      "frameNavigationMs": 150.59999990463257,
+      "postLoadReadyMs": 6845.900000095367,
+      "collectionMs": 0.39999985694885254,
+      "resourceCount": 9,
+      "sameBattleStudy": true
+    },
+    {
+      "file": "regression/chromium-loading-delayed.json",
+      "totalMs": 7595,
+      "frameNavigationMs": 219.29999995231628,
+      "postLoadReadyMs": 7375.700000047684,
+      "collectionMs": 0.7999999523162842,
+      "resourceCount": 9,
+      "sameBattleStudy": null
+    },
+    {
+      "file": "regression/chromium-loading-unavailable.json",
+      "totalMs": 7108.700000047684,
+      "frameNavigationMs": 155.60000014305115,
+      "postLoadReadyMs": 6953.099999904633,
+      "collectionMs": 0.20000004768371582,
+      "resourceCount": null,
+      "sameBattleStudy": null
+    },
+    {
+      "file": "regression/webkit-normal.json",
+      "totalMs": 7219,
+      "frameNavigationMs": 156,
+      "postLoadReadyMs": 7063,
+      "collectionMs": 1,
+      "resourceCount": 9,
+      "sameBattleStudy": true
+    },
+    {
+      "file": "regression/webkit-fast.json",
+      "totalMs": 7247,
+      "frameNavigationMs": 156,
+      "postLoadReadyMs": 7091,
+      "collectionMs": 1,
+      "resourceCount": 9,
+      "sameBattleStudy": true
+    },
+    {
+      "file": "regression/webkit-skip.json",
+      "totalMs": 5047,
+      "frameNavigationMs": 133,
+      "postLoadReadyMs": 4914,
+      "collectionMs": 0,
+      "resourceCount": 9,
+      "sameBattleStudy": true
+    },
+    {
+      "file": "regression/webkit-loading-delayed.json",
+      "totalMs": 9940,
+      "frameNavigationMs": 239,
+      "postLoadReadyMs": 9701,
+      "collectionMs": 1,
+      "resourceCount": 9,
+      "sameBattleStudy": null
+    },
+    {
+      "file": "regression/webkit-loading-unavailable.json",
+      "totalMs": 5050,
+      "frameNavigationMs": 179,
+      "postLoadReadyMs": 4871,
+      "collectionMs": 1,
+      "resourceCount": null,
+      "sameBattleStudy": null
+    }
+  ],
+  "invalidCopiesRejected": 7,
+  "physicalLoadingBreakdownMeasured": false,
+  "q5Complete": false,
+  "limits": [
+    "Synthetic delayed fetch and unavailable-API cases are desktop tests, not physical iPhone performance.",
+    "Document load and post-load ready milestones overlap network and execution; neither is a pure network or CPU phase.",
+    "Resource timing zero bytes or durations do not independently prove cache hits. Parallel resource durations must not be summed as elapsed loading time."
+  ]
+}

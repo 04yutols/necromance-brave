@@ -1,0 +1,34 @@
+{
+  "version": "sword-secondary-1",
+  "sourceSha256": "d0cf7a29d52b31d7bbcb220aaeb4734551ccf91fbdbcc78610cef48d77b67f1c",
+  "rigSha256": "d4190f401e81d275b266dad8b022e496bb0a9116077cd2c9fd762bd6a2cca782",
+  "layers": {
+    "CROWN": {
+      "crop": [
+        0,
+        0,
+        66,
+        20
+      ],
+      "pivot": [
+        37,
+        18
+      ],
+      "cut": "y < 16"
+    },
+    "BACK": {
+      "crop": [
+        0,
+        18,
+        22,
+        29
+      ],
+      "pivot": [
+        19,
+        5
+      ],
+      "cut": "x < 15 and 18 <= y < 45"
+    }
+  },
+  "method": "Split existing indexed pixel parts; original face pixels and palette retained"
+}

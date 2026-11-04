@@ -1,0 +1,314 @@
+{
+  "version": "iphone-versioned-old-entry-review-1",
+  "date": "2026-11-03",
+  "expectedSourceCommit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+  "measuredSourceMatchesExpected": false,
+  "source": "USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS",
+  "records": 1,
+  "deviceAsEntered": "iPhone13pro",
+  "deviceModelsAsEntered": [
+    "iPhone13pro"
+  ],
+  "successfulTrials": 1,
+  "provisionalP95TargetMs": 33,
+  "p95EvaluatedTrials": 1,
+  "targetMet": 1,
+  "performanceAccepted": false,
+  "q5Complete": false,
+  "rows": [
+    {
+      "file": "raw/demon-normal-1.json",
+      "trialIndex": 1,
+      "sha256": "0720da43c1c41838d07fac436c3321dd8e706030309265612e0f295ef53f3f66",
+      "startedAt": "2026-11-03T10:09:28.878Z",
+      "enemy": "SKEL_DEMON",
+      "code": {
+        "commit": "d64b348dec265a988861cb518675353b068c2935",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "d64b348dec265a988861cb518675353b068c2935",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "Wi-Fi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-d64b348dec26",
+        "viewport": {
+          "width": 390,
+          "height": 739,
+          "dpr": 3,
+          "visualWidth": 390,
+          "visualHeight": 739
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_DEMON",
+        "speed": "NORMAL",
+        "repeat": 1,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 9003,
+      "requestToFirstSampleMs": 176,
+      "elapsedMs": 2676,
+      "count": 134,
+      "meanMs": 18.5,
+      "p50Ms": 17,
+      "p95Ms": 29,
+      "maxMs": 49,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 0,
+      "viewportStart": {
+        "width": 390,
+        "height": 739,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 739
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 739,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 739
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 71,
+          "meanMs": 17.633802816901408,
+          "p50Ms": 17,
+          "p95Ms": 29,
+          "maxMs": 42,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 63,
+          "meanMs": 19.476190476190474,
+          "p50Ms": 17,
+          "p95Ms": 28,
+          "maxMs": 49,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 22,
+          "meanMs": 20,
+          "p50Ms": 17,
+          "p95Ms": 27,
+          "maxMs": 30,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 35,
+          "meanMs": 19.514285714285716,
+          "p50Ms": 17,
+          "p95Ms": 41,
+          "maxMs": 49,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 77,
+          "meanMs": 17.61038961038961,
+          "p50Ms": 17,
+          "p95Ms": 26,
+          "maxMs": 42,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": [
+        {
+          "file": "../iphone-demon-first/raw/demon-normal-1.json",
+          "sameStudy": true
+        },
+        {
+          "file": "../preparation-cost/after/chromium-SKEL_DEMON-390-fixed.json",
+          "sameStudy": true
+        }
+      ],
+      "loading": {
+        "version": "battle-load-timing-1",
+        "frameNavigationMs": 3672,
+        "postLoadReadyMs": 5331,
+        "collectionMs": 1,
+        "navigation": {
+          "path": "/battle-flow-d64b348dec26",
+          "startTime": 0,
+          "duration": 3647,
+          "workerStart": 2,
+          "fetchStart": 0,
+          "requestStart": 3369,
+          "responseStart": 3376,
+          "responseEnd": 3399,
+          "domInteractive": 3436,
+          "domContentLoadedEventEnd": 3647,
+          "loadEventEnd": 3647
+        },
+        "resources": [
+          {
+            "path": "/battle-flow-d64b348dec26",
+            "initiatorType": "iframe",
+            "startTime": 1,
+            "duration": 3398,
+            "workerStart": 2,
+            "responseStart": 0,
+            "responseEnd": 3399,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battleFlowLab-CcQTv4pf.js",
+            "initiatorType": "script",
+            "startTime": 3395,
+            "duration": 5,
+            "workerStart": 3396,
+            "responseStart": 0,
+            "responseEnd": 3400,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+            "initiatorType": "link",
+            "startTime": 3396,
+            "duration": 7,
+            "workerStart": 3397,
+            "responseStart": 0,
+            "responseEnd": 3403,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/dist-uBLkovTh.js",
+            "initiatorType": "link",
+            "startTime": 3397,
+            "duration": 9,
+            "workerStart": 3397,
+            "responseStart": 0,
+            "responseEnd": 3406,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/BattleStage-CIwPlrZA.js",
+            "initiatorType": "link",
+            "startTime": 3397,
+            "duration": 11,
+            "workerStart": 3398,
+            "responseStart": 0,
+            "responseEnd": 3408,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battle-CYDFt9dL.js",
+            "initiatorType": "link",
+            "startTime": 3397,
+            "duration": 23,
+            "workerStart": 3398,
+            "responseStart": 0,
+            "responseEnd": 3420,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battle-CYfhl_zL.css",
+            "initiatorType": "link",
+            "startTime": 3398,
+            "duration": 23,
+            "workerStart": 3398,
+            "responseStart": 0,
+            "responseEnd": 3421,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battleFlowLab--35yeapV.css",
+            "initiatorType": "link",
+            "startTime": 3398,
+            "duration": 27,
+            "workerStart": 3399,
+            "responseStart": 0,
+            "responseEnd": 3425,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/pixel-studio/catalog.json",
+            "initiatorType": "fetch",
+            "startTime": 3646,
+            "duration": 9,
+            "workerStart": 3647,
+            "responseStart": 0,
+            "responseEnd": 3655,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/pixel-studio/sword/polish-rig.json",
+            "initiatorType": "fetch",
+            "startTime": 3646,
+            "duration": 15,
+            "workerStart": 3647,
+            "responseStart": 0,
+            "responseEnd": 3661,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          }
+        ],
+        "resourceCount": 10,
+        "resourcesTruncated": false
+      }
+    }
+  ],
+  "limits": [
+    "One NORMAL replay per enemy; no repeated trials, FAST, SKIP, or sustained real battles.",
+    "Device model and environment are user-entered, not independently attested.",
+    "User-entered OS/browser and recorded UA are retained independently. The UA may expose different or fewer version details; actual OS is not independently confirmed.",
+    "Viewport conditions differ between runs; 0 runs change viewport during playback. Do not treat these as controlled enemy performance comparisons.",
+    "Reported build does not match the requested revision. Do not attribute differences to the rendering optimization.",
+    "Action groups use metadata visible when the callback was sampled. They locate observed gaps, not individual CPU costs or definitive causes.",
+    "Intervals are requestAnimationFrame callback gaps, not presented-frame FPS or touch latency. Histograms alone cannot identify CPU, raster, layout, or collection overhead.",
+    "Load-to-ready includes iframe navigation and artwork preparation; network-only and cold/warm loading are not isolated.",
+    "Reported outcome and cleanup checks and exported HP/SP consistency pass; this is not an independent audit of full gameplay saves.",
+    "Safari heap readings are unavailable (null). No memory stability or heat conclusion is supported."
+  ]
+}

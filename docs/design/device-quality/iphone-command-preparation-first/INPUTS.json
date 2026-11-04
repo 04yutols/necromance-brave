@@ -1,0 +1,12 @@
+{
+  "version": "iphone-prepared-command-inputs-1",
+  "files": [
+    {
+      "path": "raw/progression-device-report-5.json",
+      "submittedName": "progression-device-report 5.json",
+      "sha256": "a8a5d8377b5105016f21f1c848fbdf35f05721f23f863de8933e004b668518d6"
+    }
+  ],
+  "deployment": "../command-phases/delivery/DEPLOYMENT.json",
+  "previousSaveAnchor": "../iphone-progression-journal-first/REVIEW.json"
+}

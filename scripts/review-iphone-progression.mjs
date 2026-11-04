@@ -1,0 +1,9 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {resolve,join} from 'node:path';
+import assert from 'node:assert/strict';
+import {reviewSubmittedProgression,combineSubmittedProgression} from './lib/review-submitted-progression.mjs';
+const root=resolve(process.argv[2]??'docs/design/device-quality/iphone-progression-first'),manifest=JSON.parse(await readFile(join(root,'INPUTS.json'),'utf8')),deployment=JSON.parse(await readFile(resolve(manifest.deployment),'utf8')),rows=[];
+for(const input of manifest.files){const bytes=await readFile(join(root,input.path)),sha256=createHash('sha256').update(bytes).digest('hex');assert.equal(sha256,input.sha256,'Submitted original hash differs');rows.push({path:input.path,sha256,...reviewSubmittedProgression(JSON.parse(bytes),deployment)});}
+const review={version:'iphone-progression-submissions-1',rows,combined:combineSubmittedProgression(rows),limits:['Device model, OS and conditions are supplied by the user; UA is retained separately.','SHA-256 comparisons attest consistency of the submitted checkpoints, not a new runtime recomputation of a full save.','Per-action callback summaries do not provide raw intervals or a pooled P95, physical touch latency, or presented-frame FPS.','A slow callback can occur during command handling, persistence, presentation or rendering; this report does not locate its phase or identify a CPU, network, cache, GC or heat cause.','Submitted battle counts and matched return/reload checkpoints do not establish representative boss coverage or completion of Q5.']};
+await writeFile(join(root,'REVIEW.json'),JSON.stringify(review,null,2)+'\n');console.log(JSON.stringify({reports:rows.length,observedUniqueBattles:review.combined.observedUniqueBattles,reloadMatched:rows.every(r=>r.reload.matched),slowCallbacks:rows.reduce((n,r)=>n+r.battleCallbacks.over50Count,0),remainingToTwenty:review.combined.remainingToTarget,q5Complete:false}));

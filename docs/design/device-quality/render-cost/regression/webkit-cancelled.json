@@ -1,0 +1,182 @@
+{
+  "version": "battle-device-report-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "status": "INTERRUPTED",
+  "startedAt": "2026-11-02T08:37:11.441Z",
+  "code": {
+    "commit": "fb6dccdb508e79cc9684faffa29da11edbeaacf1",
+    "dirty": true
+  },
+  "device": {
+    "kind": "DESKTOP_PREFLIGHT",
+    "model": "",
+    "os": "",
+    "browser": "",
+    "conditions": "",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "online": true,
+    "secureContext": true,
+    "url": "http://127.0.0.1:4174/battle-device-lab.html",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "visualWidth": 390,
+      "visualHeight": 844
+    },
+    "reducedMotion": false
+  },
+  "config": {
+    "enemy": "SKEL_WRAITH",
+    "speed": "NORMAL",
+    "repeat": 20,
+    "profile": false,
+    "seed": 76544,
+    "floor": 1
+  },
+  "loadToReadyMs": 5094,
+  "trials": [
+    {
+      "samplerMs": 0,
+      "renderProfile": null,
+      "index": 1,
+      "status": "INTERRUPTED",
+      "requestToFirstSampleMs": 279,
+      "elapsedMs": 692,
+      "samples": [
+        {
+          "at": 313,
+          "interval": 34,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 50
+        },
+        {
+          "at": 336,
+          "interval": 23,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 84
+        },
+        {
+          "at": 386,
+          "interval": 50,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 107
+        },
+        {
+          "at": 402,
+          "interval": 16,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 157
+        },
+        {
+          "at": 420,
+          "interval": 18,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 173
+        },
+        {
+          "at": 445,
+          "interval": 25,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 191
+        },
+        {
+          "at": 462,
+          "interval": 17,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 215
+        },
+        {
+          "at": 478,
+          "interval": 16,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 232
+        },
+        {
+          "at": 512,
+          "interval": 34,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 248
+        },
+        {
+          "at": 550,
+          "interval": 38,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 283
+        },
+        {
+          "at": 582,
+          "interval": 32,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 321
+        },
+        {
+          "at": 616,
+          "interval": 34,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 352
+        },
+        {
+          "at": 659,
+          "interval": 43,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 386
+        }
+      ],
+      "metrics": {
+        "count": 13,
+        "meanMs": 29.23076923076923,
+        "p50Ms": 32,
+        "p95Ms": 50,
+        "maxMs": 50,
+        "over50": 0
+      },
+      "truncated": false,
+      "outcomeMatches": null,
+      "cleanup": null,
+      "heapBytes": null,
+      "viewportStart": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "reason": "CANCELLED"
+    }
+  ],
+  "reason": "CANCELLED"
+}

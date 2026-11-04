@@ -1,0 +1,110 @@
+{
+  "version": "battle-device-report-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "status": "INTERRUPTED",
+  "startedAt": "2026-11-02T08:34:49.636Z",
+  "code": {
+    "commit": "fb6dccdb508e79cc9684faffa29da11edbeaacf1",
+    "dirty": true
+  },
+  "device": {
+    "kind": "DESKTOP_PREFLIGHT",
+    "model": "",
+    "os": "",
+    "browser": "",
+    "conditions": "",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "online": true,
+    "secureContext": true,
+    "url": "http://127.0.0.1:4173/battle-device-lab.html",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "visualWidth": 390,
+      "visualHeight": 844
+    },
+    "reducedMotion": false
+  },
+  "config": {
+    "enemy": "SKEL_WRAITH",
+    "speed": "NORMAL",
+    "repeat": 20,
+    "profile": false,
+    "seed": 76544,
+    "floor": 1
+  },
+  "loadToReadyMs": 7058,
+  "trials": [
+    {
+      "samplerMs": 0.09999990463256836,
+      "renderProfile": null,
+      "index": 1,
+      "status": "INTERRUPTED",
+      "requestToFirstSampleMs": 480.2999999523163,
+      "elapsedMs": 606.2999999523163,
+      "samples": [
+        {
+          "at": 521.0999999046326,
+          "interval": 40.799999952316284,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 50
+        },
+        {
+          "at": 543.3999998569489,
+          "interval": 22.299999952316284,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 83
+        },
+        {
+          "at": 564.2999999523163,
+          "interval": 20.90000009536743,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 116
+        },
+        {
+          "at": 584.2999999523163,
+          "interval": 20,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 133
+        }
+      ],
+      "metrics": {
+        "count": 4,
+        "meanMs": 26,
+        "p50Ms": 20.90000009536743,
+        "p95Ms": 40.799999952316284,
+        "maxMs": 40.799999952316284,
+        "over50": 0
+      },
+      "truncated": false,
+      "outcomeMatches": null,
+      "cleanup": null,
+      "heapBytes": 300029456,
+      "viewportStart": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "reason": "PAGEHIDE"
+    }
+  ],
+  "reason": "PAGEHIDE"
+}

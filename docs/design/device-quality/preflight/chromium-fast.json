@@ -1,0 +1,2784 @@
+{
+  "version": "battle-device-report-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "status": "COMPLETE",
+  "startedAt": "2026-11-02T03:16:31.675Z",
+  "code": {
+    "commit": "74d96b8c3497bc2e12697510a3ceebb42d7f5ed9",
+    "dirty": true
+  },
+  "device": {
+    "kind": "DESKTOP_PREFLIGHT",
+    "model": "",
+    "os": "",
+    "browser": "",
+    "conditions": "",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "online": true,
+    "secureContext": true,
+    "url": "http://127.0.0.1:4173/battle-device-lab.html",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "visualWidth": 390,
+      "visualHeight": 844
+    },
+    "reducedMotion": false
+  },
+  "config": {
+    "enemy": "SKEL_WRAITH",
+    "speed": "FAST",
+    "repeat": 1,
+    "seed": 76544,
+    "floor": 1
+  },
+  "loadToReadyMs": 7096.200000047684,
+  "trials": [
+    {
+      "index": 1,
+      "status": "COMPLETE",
+      "requestToFirstSampleMs": 484.10000014305115,
+      "elapsedMs": 2293.300000190735,
+      "samples": [
+        {
+          "at": 526.8000001907349,
+          "interval": 42.700000047683716,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 562.2000000476837,
+          "interval": 35.39999985694885,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 599.4000000953674,
+          "interval": 37.200000047683716,
+          "phase": "HIT"
+        },
+        {
+          "at": 637.7000000476837,
+          "interval": 38.299999952316284,
+          "phase": "HIT"
+        },
+        {
+          "at": 670.9000000953674,
+          "interval": 33.200000047683716,
+          "phase": "HIT"
+        },
+        {
+          "at": 703.2000000476837,
+          "interval": 32.299999952316284,
+          "phase": "HIT"
+        },
+        {
+          "at": 735.9000000953674,
+          "interval": 32.700000047683716,
+          "phase": "HIT"
+        },
+        {
+          "at": 767,
+          "interval": 31.09999990463257,
+          "phase": "HIT"
+        },
+        {
+          "at": 985.4000000953674,
+          "interval": 218.40000009536743,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1020.3000001907349,
+          "interval": 34.90000009536743,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1050.4000000953674,
+          "interval": 30.09999990463257,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1082.3000001907349,
+          "interval": 31.90000009536743,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1115.1000001430511,
+          "interval": 32.799999952316284,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1147,
+          "interval": 31.899999856948853,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1178.3000001907349,
+          "interval": 31.300000190734863,
+          "phase": "HIT"
+        },
+        {
+          "at": 1210.1000001430511,
+          "interval": 31.799999952316284,
+          "phase": "HIT"
+        },
+        {
+          "at": 1254.1000001430511,
+          "interval": 44,
+          "phase": "HIT"
+        },
+        {
+          "at": 1294.2000000476837,
+          "interval": 40.09999990463257,
+          "phase": "HIT"
+        },
+        {
+          "at": 1333.7000000476837,
+          "interval": 39.5,
+          "phase": "HIT"
+        },
+        {
+          "at": 1372,
+          "interval": 38.299999952316284,
+          "phase": "HIT"
+        },
+        {
+          "at": 1413.3000001907349,
+          "interval": 41.30000019073486,
+          "phase": "HIT"
+        },
+        {
+          "at": 1427.9000000953674,
+          "interval": 14.599999904632568,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1436.3000001907349,
+          "interval": 8.400000095367432,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1450.4000000953674,
+          "interval": 14.099999904632568,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1465.7000000476837,
+          "interval": 15.299999952316284,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1484,
+          "interval": 18.299999952316284,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1499.4000000953674,
+          "interval": 15.400000095367432,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1517,
+          "interval": 17.59999990463257,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1532.7000000476837,
+          "interval": 15.700000047683716,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1550.5,
+          "interval": 17.799999952316284,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1567.3000001907349,
+          "interval": 16.800000190734863,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1583.9000000953674,
+          "interval": 16.59999990463257,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1600.5,
+          "interval": 16.59999990463257,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1617.2000000476837,
+          "interval": 16.700000047683716,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1633.9000000953674,
+          "interval": 16.700000047683716,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1650.5,
+          "interval": 16.59999990463257,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1666.4000000953674,
+          "interval": 15.900000095367432,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1683.9000000953674,
+          "interval": 17.5,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1700.6000001430511,
+          "interval": 16.700000047683716,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1717,
+          "interval": 16.399999856948853,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1734,
+          "interval": 17,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1750.5,
+          "interval": 16.5,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1767,
+          "interval": 16.5,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1783.9000000953674,
+          "interval": 16.90000009536743,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1800.6000001430511,
+          "interval": 16.700000047683716,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1817.2000000476837,
+          "interval": 16.59999990463257,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1834,
+          "interval": 16.799999952316284,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1850.7000000476837,
+          "interval": 16.700000047683716,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1867.3000001907349,
+          "interval": 16.600000143051147,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1883.8000001907349,
+          "interval": 16.5,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1899.3000001907349,
+          "interval": 15.5,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1917.2000000476837,
+          "interval": 17.899999856948853,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1933.9000000953674,
+          "interval": 16.700000047683716,
+          "phase": "WINDUP"
+        },
+        {
+          "at": 1950.6000001430511,
+          "interval": 16.700000047683716,
+          "phase": "HIT"
+        },
+        {
+          "at": 1967.2000000476837,
+          "interval": 16.59999990463257,
+          "phase": "HIT"
+        },
+        {
+          "at": 1983.9000000953674,
+          "interval": 16.700000047683716,
+          "phase": "HIT"
+        },
+        {
+          "at": 2000.7000000476837,
+          "interval": 16.799999952316284,
+          "phase": "HIT"
+        },
+        {
+          "at": 2017.1000001430511,
+          "interval": 16.40000009536743,
+          "phase": "HIT"
+        },
+        {
+          "at": 2033.8000001907349,
+          "interval": 16.700000047683716,
+          "phase": "HIT"
+        },
+        {
+          "at": 2050.600000143051,
+          "interval": 16.799999952316284,
+          "phase": "HIT"
+        },
+        {
+          "at": 2065.800000190735,
+          "interval": 15.200000047683716,
+          "phase": "HIT"
+        },
+        {
+          "at": 2083.800000190735,
+          "interval": 18,
+          "phase": "HIT"
+        },
+        {
+          "at": 2100.600000143051,
+          "interval": 16.799999952316284,
+          "phase": "HIT"
+        },
+        {
+          "at": 2117,
+          "interval": 16.399999856948853,
+          "phase": "HIT"
+        },
+        {
+          "at": 2133.9000000953674,
+          "interval": 16.90000009536743,
+          "phase": "HIT"
+        },
+        {
+          "at": 2149.100000143051,
+          "interval": 15.200000047683716,
+          "phase": "HIT"
+        },
+        {
+          "at": 2167.2000000476837,
+          "interval": 18.09999990463257,
+          "phase": "HIT"
+        },
+        {
+          "at": 2183.800000190735,
+          "interval": 16.600000143051147,
+          "phase": "HIT"
+        },
+        {
+          "at": 2200.4000000953674,
+          "interval": 16.59999990463257,
+          "phase": "HIT"
+        },
+        {
+          "at": 2217.2000000476837,
+          "interval": 16.799999952316284,
+          "phase": "HIT"
+        },
+        {
+          "at": 2233.9000000953674,
+          "interval": 16.700000047683716,
+          "phase": "HIT"
+        },
+        {
+          "at": 2250.5,
+          "interval": 16.59999990463257,
+          "phase": "HIT"
+        },
+        {
+          "at": 2267.2000000476837,
+          "interval": 16.700000047683716,
+          "phase": "HIT"
+        },
+        {
+          "at": 2283.800000190735,
+          "interval": 16.600000143051147,
+          "phase": "HIT"
+        }
+      ],
+      "metrics": {
+        "count": 74,
+        "meanMs": 24.320270270914644,
+        "p50Ms": 16.700000047683716,
+        "p95Ms": 41.30000019073486,
+        "maxMs": 218.40000009536743,
+        "over50": 1
+      },
+      "truncated": false,
+      "outcomeMatches": true,
+      "cleanup": true,
+      "heapBytes": 513473948,
+      "viewportStart": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      }
+    }
+  ],
+  "study": {
+    "version": "battle-study-probe-1",
+    "batch": {
+      "before": {
+        "enemy": {
+          "id": "ENEMY_F001_0",
+          "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+          "hp": 388,
+          "maxHp": 388,
+          "breakGauge": 0,
+          "maxBreak": 60,
+          "breakRemaining": 0,
+          "breakRecoveryRemaining": 0,
+          "activePostDelay": 0,
+          "parryRemaining": 0,
+          "definition": {
+            "id": "ENEMY_F001_0",
+            "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+            "floor": 1,
+            "rank": "NORMAL",
+            "xpReward": 250,
+            "progressionRulesetVersion": "1.0.0",
+            "skeleton": "SKEL_WRAITH",
+            "ai": "AI_03_HEXER",
+            "hp": 388,
+            "atk": 162,
+            "def": 12,
+            "agi": 9,
+            "maxBreak": 60,
+            "weakPhysical": "SLASH",
+            "resistPhysical": "STRIKE",
+            "weakElement": "ICE",
+            "element": "DARK",
+            "behaviorNodes": [
+              {
+                "id": "ENEMY_F001_0_NORMAL",
+                "name": "連撃",
+                "weight": 55,
+                "damageMult": 1,
+                "baseDelay": 12,
+                "postDelay": 0,
+                "targetRule": "HATE",
+                "isTelegraphedSkill": false,
+                "telegraphCounts": 0,
+                "cooldown": 0,
+                "phase": 1,
+                "ailment": "AIL_01_POISON"
+              },
+              {
+                "id": "ENEMY_F001_0_HEAVY",
+                "name": "崩撃",
+                "weight": 30,
+                "damageMult": 2.7,
+                "baseDelay": 14,
+                "postDelay": 28,
+                "targetRule": "HATE",
+                "isTelegraphedSkill": true,
+                "telegraphCounts": 6,
+                "cooldown": 24,
+                "phase": 1
+              },
+              {
+                "id": "ENEMY_F001_0_ULT",
+                "name": "深淵の咆哮",
+                "weight": 15,
+                "damageMult": 4.2,
+                "baseDelay": 18,
+                "postDelay": 45,
+                "targetRule": "ALL",
+                "isTelegraphedSkill": true,
+                "telegraphCounts": 8,
+                "cooldown": 40,
+                "phase": 2
+              }
+            ],
+            "phase2Concept": "武装変形",
+            "soul": {
+              "id": "SOUL_ENEMY_F001_0",
+              "monsterId": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士の魂",
+              "floor": 1,
+              "rank": 1,
+              "grade": "COMMON_SOUL",
+              "element": "DARK",
+              "passive": "HP_DRAIN_AND_MAX_SP",
+              "effectMultiplier": 1,
+              "craftCategory": "ABYSS_IMPRINT",
+              "skeleton": "SKEL_WRAITH",
+              "rulesetVersion": "1.0.0",
+              "burst": {
+                "spCost": 40,
+                "damageMult": 2.4099999999999997,
+                "element": "DARK",
+                "breakDamage": 40
+              }
+            },
+            "soulDropRate": 0.12
+          },
+          "mirror": false,
+          "phase2": false,
+          "intent": {
+            "node": {
+              "id": "ENEMY_F001_0_ULT",
+              "name": "深淵の咆哮",
+              "weight": 15,
+              "damageMult": 4.2,
+              "baseDelay": 18,
+              "postDelay": 45,
+              "targetRule": "ALL",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 8,
+              "cooldown": 40,
+              "phase": 2
+            },
+            "remainingCounts": 4
+          },
+          "parryReady": true
+        },
+        "party": [
+          {
+            "id": "PLAYER",
+            "name": "シリイン",
+            "role": "PLAYER",
+            "weapon": "SWORD_1H",
+            "element": "NONE",
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "front": true,
+            "subEquipment": "EMPTY"
+          },
+          {
+            "id": "DPS",
+            "name": "ジディク",
+            "role": "DPS",
+            "weapon": "RAPIER",
+            "element": "NONE",
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "front": false,
+            "subEquipment": "EMPTY"
+          },
+          {
+            "id": "TANK",
+            "name": "Flint",
+            "role": "TANK",
+            "weapon": "KATANA",
+            "element": "NONE",
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "front": true,
+            "subEquipment": "EMPTY"
+          },
+          {
+            "id": "HEAL",
+            "name": "Frost",
+            "role": "HEAL",
+            "weapon": "DAGGER",
+            "element": "NONE",
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "front": false,
+            "subEquipment": "EMPTY"
+          }
+        ],
+        "count": 0,
+        "targetId": "BODY"
+      },
+      "after": {
+        "enemy": {
+          "id": "ENEMY_F001_0",
+          "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+          "hp": 161,
+          "maxHp": 388,
+          "breakGauge": 28.448,
+          "maxBreak": 60,
+          "breakRemaining": 0,
+          "breakRecoveryRemaining": 0,
+          "activePostDelay": 42,
+          "parryRemaining": 0,
+          "definition": {
+            "id": "ENEMY_F001_0",
+            "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+            "floor": 1,
+            "rank": "NORMAL",
+            "xpReward": 250,
+            "progressionRulesetVersion": "1.0.0",
+            "skeleton": "SKEL_WRAITH",
+            "ai": "AI_03_HEXER",
+            "hp": 388,
+            "atk": 162,
+            "def": 12,
+            "agi": 9,
+            "maxBreak": 60,
+            "weakPhysical": "SLASH",
+            "resistPhysical": "STRIKE",
+            "weakElement": "ICE",
+            "element": "DARK",
+            "behaviorNodes": [
+              {
+                "id": "ENEMY_F001_0_NORMAL",
+                "name": "連撃",
+                "weight": 55,
+                "damageMult": 1,
+                "baseDelay": 12,
+                "postDelay": 0,
+                "targetRule": "HATE",
+                "isTelegraphedSkill": false,
+                "telegraphCounts": 0,
+                "cooldown": 0,
+                "phase": 1,
+                "ailment": "AIL_01_POISON"
+              },
+              {
+                "id": "ENEMY_F001_0_HEAVY",
+                "name": "崩撃",
+                "weight": 30,
+                "damageMult": 2.7,
+                "baseDelay": 14,
+                "postDelay": 28,
+                "targetRule": "HATE",
+                "isTelegraphedSkill": true,
+                "telegraphCounts": 6,
+                "cooldown": 24,
+                "phase": 1
+              },
+              {
+                "id": "ENEMY_F001_0_ULT",
+                "name": "深淵の咆哮",
+                "weight": 15,
+                "damageMult": 4.2,
+                "baseDelay": 18,
+                "postDelay": 45,
+                "targetRule": "ALL",
+                "isTelegraphedSkill": true,
+                "telegraphCounts": 8,
+                "cooldown": 40,
+                "phase": 2
+              }
+            ],
+            "phase2Concept": "武装変形",
+            "soul": {
+              "id": "SOUL_ENEMY_F001_0",
+              "monsterId": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士の魂",
+              "floor": 1,
+              "rank": 1,
+              "grade": "COMMON_SOUL",
+              "element": "DARK",
+              "passive": "HP_DRAIN_AND_MAX_SP",
+              "effectMultiplier": 1,
+              "craftCategory": "ABYSS_IMPRINT",
+              "skeleton": "SKEL_WRAITH",
+              "rulesetVersion": "1.0.0",
+              "burst": {
+                "spCost": 40,
+                "damageMult": 2.4099999999999997,
+                "element": "DARK",
+                "breakDamage": 40
+              }
+            },
+            "soulDropRate": 0.12
+          },
+          "mirror": false,
+          "phase2": true,
+          "parryReady": false
+        },
+        "party": [
+          {
+            "id": "PLAYER",
+            "name": "シリイン",
+            "role": "PLAYER",
+            "weapon": "SWORD_1H",
+            "element": "NONE",
+            "hp": 36,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "front": true,
+            "subEquipment": "EMPTY"
+          },
+          {
+            "id": "DPS",
+            "name": "ジディク",
+            "role": "DPS",
+            "weapon": "RAPIER",
+            "element": "NONE",
+            "hp": 61,
+            "maxHp": 429,
+            "sp": 80,
+            "maxSp": 100,
+            "front": false,
+            "subEquipment": "EMPTY"
+          },
+          {
+            "id": "TANK",
+            "name": "Flint",
+            "role": "TANK",
+            "weapon": "KATANA",
+            "element": "NONE",
+            "hp": 46,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "front": true,
+            "subEquipment": "EMPTY"
+          },
+          {
+            "id": "HEAL",
+            "name": "Frost",
+            "role": "HEAL",
+            "weapon": "DAGGER",
+            "element": "NONE",
+            "hp": 135,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "front": false,
+            "subEquipment": "EMPTY"
+          }
+        ],
+        "count": 4,
+        "targetId": "BODY"
+      },
+      "events": [
+        {
+          "kind": "ATTACK",
+          "actorId": "PLAYER",
+          "targetId": "ENEMY_F001_0",
+          "damage": 127,
+          "hits": 1,
+          "weight": "NORMAL",
+          "after": {
+            "enemy": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+              "hp": 261,
+              "maxHp": 388,
+              "breakGauge": 14.224,
+              "maxBreak": 60,
+              "breakRemaining": 0,
+              "breakRecoveryRemaining": 0,
+              "activePostDelay": 0,
+              "parryRemaining": 0,
+              "definition": {
+                "id": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+                "floor": 1,
+                "rank": "NORMAL",
+                "xpReward": 250,
+                "progressionRulesetVersion": "1.0.0",
+                "skeleton": "SKEL_WRAITH",
+                "ai": "AI_03_HEXER",
+                "hp": 388,
+                "atk": 162,
+                "def": 12,
+                "agi": 9,
+                "maxBreak": 60,
+                "weakPhysical": "SLASH",
+                "resistPhysical": "STRIKE",
+                "weakElement": "ICE",
+                "element": "DARK",
+                "behaviorNodes": [
+                  {
+                    "id": "ENEMY_F001_0_NORMAL",
+                    "name": "連撃",
+                    "weight": 55,
+                    "damageMult": 1,
+                    "baseDelay": 12,
+                    "postDelay": 0,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": false,
+                    "telegraphCounts": 0,
+                    "cooldown": 0,
+                    "phase": 1,
+                    "ailment": "AIL_01_POISON"
+                  },
+                  {
+                    "id": "ENEMY_F001_0_HEAVY",
+                    "name": "崩撃",
+                    "weight": 30,
+                    "damageMult": 2.7,
+                    "baseDelay": 14,
+                    "postDelay": 28,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 6,
+                    "cooldown": 24,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_ULT",
+                    "name": "深淵の咆哮",
+                    "weight": 15,
+                    "damageMult": 4.2,
+                    "baseDelay": 18,
+                    "postDelay": 45,
+                    "targetRule": "ALL",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 8,
+                    "cooldown": 40,
+                    "phase": 2
+                  }
+                ],
+                "phase2Concept": "武装変形",
+                "soul": {
+                  "id": "SOUL_ENEMY_F001_0",
+                  "monsterId": "ENEMY_F001_0",
+                  "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士の魂",
+                  "floor": 1,
+                  "rank": 1,
+                  "grade": "COMMON_SOUL",
+                  "element": "DARK",
+                  "passive": "HP_DRAIN_AND_MAX_SP",
+                  "effectMultiplier": 1,
+                  "craftCategory": "ABYSS_IMPRINT",
+                  "skeleton": "SKEL_WRAITH",
+                  "rulesetVersion": "1.0.0",
+                  "burst": {
+                    "spCost": 40,
+                    "damageMult": 2.4099999999999997,
+                    "element": "DARK",
+                    "breakDamage": 40
+                  }
+                },
+                "soulDropRate": 0.12
+              },
+              "mirror": false,
+              "phase2": false,
+              "intent": {
+                "node": {
+                  "id": "ENEMY_F001_0_ULT",
+                  "name": "深淵の咆哮",
+                  "weight": 15,
+                  "damageMult": 4.2,
+                  "baseDelay": 18,
+                  "postDelay": 45,
+                  "targetRule": "ALL",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 8,
+                  "cooldown": 40,
+                  "phase": 2
+                },
+                "remainingCounts": 4
+              },
+              "parryReady": true
+            },
+            "party": [
+              {
+                "id": "PLAYER",
+                "name": "シリイン",
+                "role": "PLAYER",
+                "weapon": "SWORD_1H",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "DPS",
+                "name": "ジディク",
+                "role": "DPS",
+                "weapon": "RAPIER",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "TANK",
+                "name": "Flint",
+                "role": "TANK",
+                "weapon": "KATANA",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "HEAL",
+                "name": "Frost",
+                "role": "HEAL",
+                "weapon": "DAGGER",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              }
+            ],
+            "count": 0,
+            "targetId": "BODY"
+          },
+          "switchEntry": false
+        },
+        {
+          "kind": "ATTACK",
+          "actorId": "DPS",
+          "targetId": "ENEMY_F001_0",
+          "damage": 100,
+          "hits": 1,
+          "weight": "LIGHT",
+          "skillId": "SK_RAP_01",
+          "after": {
+            "enemy": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+              "hp": 161,
+              "maxHp": 388,
+              "breakGauge": 28.448,
+              "maxBreak": 60,
+              "breakRemaining": 0,
+              "breakRecoveryRemaining": 0,
+              "activePostDelay": 0,
+              "parryRemaining": 0,
+              "definition": {
+                "id": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+                "floor": 1,
+                "rank": "NORMAL",
+                "xpReward": 250,
+                "progressionRulesetVersion": "1.0.0",
+                "skeleton": "SKEL_WRAITH",
+                "ai": "AI_03_HEXER",
+                "hp": 388,
+                "atk": 162,
+                "def": 12,
+                "agi": 9,
+                "maxBreak": 60,
+                "weakPhysical": "SLASH",
+                "resistPhysical": "STRIKE",
+                "weakElement": "ICE",
+                "element": "DARK",
+                "behaviorNodes": [
+                  {
+                    "id": "ENEMY_F001_0_NORMAL",
+                    "name": "連撃",
+                    "weight": 55,
+                    "damageMult": 1,
+                    "baseDelay": 12,
+                    "postDelay": 0,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": false,
+                    "telegraphCounts": 0,
+                    "cooldown": 0,
+                    "phase": 1,
+                    "ailment": "AIL_01_POISON"
+                  },
+                  {
+                    "id": "ENEMY_F001_0_HEAVY",
+                    "name": "崩撃",
+                    "weight": 30,
+                    "damageMult": 2.7,
+                    "baseDelay": 14,
+                    "postDelay": 28,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 6,
+                    "cooldown": 24,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_ULT",
+                    "name": "深淵の咆哮",
+                    "weight": 15,
+                    "damageMult": 4.2,
+                    "baseDelay": 18,
+                    "postDelay": 45,
+                    "targetRule": "ALL",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 8,
+                    "cooldown": 40,
+                    "phase": 2
+                  }
+                ],
+                "phase2Concept": "武装変形",
+                "soul": {
+                  "id": "SOUL_ENEMY_F001_0",
+                  "monsterId": "ENEMY_F001_0",
+                  "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士の魂",
+                  "floor": 1,
+                  "rank": 1,
+                  "grade": "COMMON_SOUL",
+                  "element": "DARK",
+                  "passive": "HP_DRAIN_AND_MAX_SP",
+                  "effectMultiplier": 1,
+                  "craftCategory": "ABYSS_IMPRINT",
+                  "skeleton": "SKEL_WRAITH",
+                  "rulesetVersion": "1.0.0",
+                  "burst": {
+                    "spCost": 40,
+                    "damageMult": 2.4099999999999997,
+                    "element": "DARK",
+                    "breakDamage": 40
+                  }
+                },
+                "soulDropRate": 0.12
+              },
+              "mirror": false,
+              "phase2": false,
+              "intent": {
+                "node": {
+                  "id": "ENEMY_F001_0_ULT",
+                  "name": "深淵の咆哮",
+                  "weight": 15,
+                  "damageMult": 4.2,
+                  "baseDelay": 18,
+                  "postDelay": 45,
+                  "targetRule": "ALL",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 8,
+                  "cooldown": 40,
+                  "phase": 2
+                },
+                "remainingCounts": 3
+              },
+              "parryReady": true
+            },
+            "party": [
+              {
+                "id": "PLAYER",
+                "name": "シリイン",
+                "role": "PLAYER",
+                "weapon": "SWORD_1H",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "DPS",
+                "name": "ジディク",
+                "role": "DPS",
+                "weapon": "RAPIER",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 80,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "TANK",
+                "name": "Flint",
+                "role": "TANK",
+                "weapon": "KATANA",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "HEAL",
+                "name": "Frost",
+                "role": "HEAL",
+                "weapon": "DAGGER",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              }
+            ],
+            "count": 1,
+            "targetId": "BODY"
+          },
+          "switchEntry": false
+        },
+        {
+          "kind": "HURT",
+          "actorId": "ENEMY_F001_0",
+          "targetId": "PLAYER",
+          "damage": 393,
+          "hits": 1,
+          "weight": "NORMAL",
+          "after": {
+            "enemy": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+              "hp": 161,
+              "maxHp": 388,
+              "breakGauge": 28.448,
+              "maxBreak": 60,
+              "breakRemaining": 0,
+              "breakRecoveryRemaining": 0,
+              "activePostDelay": 0,
+              "parryRemaining": 0,
+              "definition": {
+                "id": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+                "floor": 1,
+                "rank": "NORMAL",
+                "xpReward": 250,
+                "progressionRulesetVersion": "1.0.0",
+                "skeleton": "SKEL_WRAITH",
+                "ai": "AI_03_HEXER",
+                "hp": 388,
+                "atk": 162,
+                "def": 12,
+                "agi": 9,
+                "maxBreak": 60,
+                "weakPhysical": "SLASH",
+                "resistPhysical": "STRIKE",
+                "weakElement": "ICE",
+                "element": "DARK",
+                "behaviorNodes": [
+                  {
+                    "id": "ENEMY_F001_0_NORMAL",
+                    "name": "連撃",
+                    "weight": 55,
+                    "damageMult": 1,
+                    "baseDelay": 12,
+                    "postDelay": 0,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": false,
+                    "telegraphCounts": 0,
+                    "cooldown": 0,
+                    "phase": 1,
+                    "ailment": "AIL_01_POISON"
+                  },
+                  {
+                    "id": "ENEMY_F001_0_HEAVY",
+                    "name": "崩撃",
+                    "weight": 30,
+                    "damageMult": 2.7,
+                    "baseDelay": 14,
+                    "postDelay": 28,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 6,
+                    "cooldown": 24,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_ULT",
+                    "name": "深淵の咆哮",
+                    "weight": 15,
+                    "damageMult": 4.2,
+                    "baseDelay": 18,
+                    "postDelay": 45,
+                    "targetRule": "ALL",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 8,
+                    "cooldown": 40,
+                    "phase": 2
+                  }
+                ],
+                "phase2Concept": "武装変形",
+                "soul": {
+                  "id": "SOUL_ENEMY_F001_0",
+                  "monsterId": "ENEMY_F001_0",
+                  "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士の魂",
+                  "floor": 1,
+                  "rank": 1,
+                  "grade": "COMMON_SOUL",
+                  "element": "DARK",
+                  "passive": "HP_DRAIN_AND_MAX_SP",
+                  "effectMultiplier": 1,
+                  "craftCategory": "ABYSS_IMPRINT",
+                  "skeleton": "SKEL_WRAITH",
+                  "rulesetVersion": "1.0.0",
+                  "burst": {
+                    "spCost": 40,
+                    "damageMult": 2.4099999999999997,
+                    "element": "DARK",
+                    "breakDamage": 40
+                  }
+                },
+                "soulDropRate": 0.12
+              },
+              "mirror": false,
+              "phase2": true,
+              "parryReady": false
+            },
+            "party": [
+              {
+                "id": "PLAYER",
+                "name": "シリイン",
+                "role": "PLAYER",
+                "weapon": "SWORD_1H",
+                "element": "NONE",
+                "hp": 36,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "DPS",
+                "name": "ジディク",
+                "role": "DPS",
+                "weapon": "RAPIER",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 80,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "TANK",
+                "name": "Flint",
+                "role": "TANK",
+                "weapon": "KATANA",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "HEAL",
+                "name": "Frost",
+                "role": "HEAL",
+                "weapon": "DAGGER",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              }
+            ],
+            "count": 4,
+            "targetId": "BODY"
+          },
+          "enemyAction": {
+            "enemyId": "ENEMY_F001_0",
+            "castId": "ENEMY_F001_0/1/4",
+            "node": {
+              "id": "ENEMY_F001_0_ULT",
+              "name": "深淵の咆哮",
+              "weight": 15,
+              "damageMult": 4.2,
+              "baseDelay": 18,
+              "postDelay": 45,
+              "targetRule": "ALL",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 8,
+              "cooldown": 40,
+              "phase": 2
+            },
+            "results": [
+              {
+                "actorId": "PLAYER",
+                "hpBefore": 429,
+                "hpAfter": 36,
+                "hits": [
+                  393
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "DPS",
+                "hpBefore": 429,
+                "hpAfter": 61,
+                "hits": [
+                  368
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "TANK",
+                "hpBefore": 429,
+                "hpAfter": 46,
+                "hits": [
+                  383
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "HEAL",
+                "hpBefore": 429,
+                "hpAfter": 135,
+                "hits": [
+                  294
+                ],
+                "parried": false,
+                "evaded": false
+              }
+            ]
+          }
+        },
+        {
+          "kind": "HURT",
+          "actorId": "ENEMY_F001_0",
+          "targetId": "DPS",
+          "damage": 368,
+          "hits": 1,
+          "weight": "NORMAL",
+          "after": {
+            "enemy": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+              "hp": 161,
+              "maxHp": 388,
+              "breakGauge": 28.448,
+              "maxBreak": 60,
+              "breakRemaining": 0,
+              "breakRecoveryRemaining": 0,
+              "activePostDelay": 0,
+              "parryRemaining": 0,
+              "definition": {
+                "id": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+                "floor": 1,
+                "rank": "NORMAL",
+                "xpReward": 250,
+                "progressionRulesetVersion": "1.0.0",
+                "skeleton": "SKEL_WRAITH",
+                "ai": "AI_03_HEXER",
+                "hp": 388,
+                "atk": 162,
+                "def": 12,
+                "agi": 9,
+                "maxBreak": 60,
+                "weakPhysical": "SLASH",
+                "resistPhysical": "STRIKE",
+                "weakElement": "ICE",
+                "element": "DARK",
+                "behaviorNodes": [
+                  {
+                    "id": "ENEMY_F001_0_NORMAL",
+                    "name": "連撃",
+                    "weight": 55,
+                    "damageMult": 1,
+                    "baseDelay": 12,
+                    "postDelay": 0,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": false,
+                    "telegraphCounts": 0,
+                    "cooldown": 0,
+                    "phase": 1,
+                    "ailment": "AIL_01_POISON"
+                  },
+                  {
+                    "id": "ENEMY_F001_0_HEAVY",
+                    "name": "崩撃",
+                    "weight": 30,
+                    "damageMult": 2.7,
+                    "baseDelay": 14,
+                    "postDelay": 28,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 6,
+                    "cooldown": 24,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_ULT",
+                    "name": "深淵の咆哮",
+                    "weight": 15,
+                    "damageMult": 4.2,
+                    "baseDelay": 18,
+                    "postDelay": 45,
+                    "targetRule": "ALL",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 8,
+                    "cooldown": 40,
+                    "phase": 2
+                  }
+                ],
+                "phase2Concept": "武装変形",
+                "soul": {
+                  "id": "SOUL_ENEMY_F001_0",
+                  "monsterId": "ENEMY_F001_0",
+                  "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士の魂",
+                  "floor": 1,
+                  "rank": 1,
+                  "grade": "COMMON_SOUL",
+                  "element": "DARK",
+                  "passive": "HP_DRAIN_AND_MAX_SP",
+                  "effectMultiplier": 1,
+                  "craftCategory": "ABYSS_IMPRINT",
+                  "skeleton": "SKEL_WRAITH",
+                  "rulesetVersion": "1.0.0",
+                  "burst": {
+                    "spCost": 40,
+                    "damageMult": 2.4099999999999997,
+                    "element": "DARK",
+                    "breakDamage": 40
+                  }
+                },
+                "soulDropRate": 0.12
+              },
+              "mirror": false,
+              "phase2": true,
+              "parryReady": false
+            },
+            "party": [
+              {
+                "id": "PLAYER",
+                "name": "シリイン",
+                "role": "PLAYER",
+                "weapon": "SWORD_1H",
+                "element": "NONE",
+                "hp": 36,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "DPS",
+                "name": "ジディク",
+                "role": "DPS",
+                "weapon": "RAPIER",
+                "element": "NONE",
+                "hp": 61,
+                "maxHp": 429,
+                "sp": 80,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "TANK",
+                "name": "Flint",
+                "role": "TANK",
+                "weapon": "KATANA",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "HEAL",
+                "name": "Frost",
+                "role": "HEAL",
+                "weapon": "DAGGER",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              }
+            ],
+            "count": 4,
+            "targetId": "BODY"
+          },
+          "enemyAction": {
+            "enemyId": "ENEMY_F001_0",
+            "castId": "ENEMY_F001_0/1/4",
+            "node": {
+              "id": "ENEMY_F001_0_ULT",
+              "name": "深淵の咆哮",
+              "weight": 15,
+              "damageMult": 4.2,
+              "baseDelay": 18,
+              "postDelay": 45,
+              "targetRule": "ALL",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 8,
+              "cooldown": 40,
+              "phase": 2
+            },
+            "results": [
+              {
+                "actorId": "PLAYER",
+                "hpBefore": 429,
+                "hpAfter": 36,
+                "hits": [
+                  393
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "DPS",
+                "hpBefore": 429,
+                "hpAfter": 61,
+                "hits": [
+                  368
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "TANK",
+                "hpBefore": 429,
+                "hpAfter": 46,
+                "hits": [
+                  383
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "HEAL",
+                "hpBefore": 429,
+                "hpAfter": 135,
+                "hits": [
+                  294
+                ],
+                "parried": false,
+                "evaded": false
+              }
+            ]
+          }
+        },
+        {
+          "kind": "HURT",
+          "actorId": "ENEMY_F001_0",
+          "targetId": "TANK",
+          "damage": 383,
+          "hits": 1,
+          "weight": "NORMAL",
+          "after": {
+            "enemy": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+              "hp": 161,
+              "maxHp": 388,
+              "breakGauge": 28.448,
+              "maxBreak": 60,
+              "breakRemaining": 0,
+              "breakRecoveryRemaining": 0,
+              "activePostDelay": 0,
+              "parryRemaining": 0,
+              "definition": {
+                "id": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+                "floor": 1,
+                "rank": "NORMAL",
+                "xpReward": 250,
+                "progressionRulesetVersion": "1.0.0",
+                "skeleton": "SKEL_WRAITH",
+                "ai": "AI_03_HEXER",
+                "hp": 388,
+                "atk": 162,
+                "def": 12,
+                "agi": 9,
+                "maxBreak": 60,
+                "weakPhysical": "SLASH",
+                "resistPhysical": "STRIKE",
+                "weakElement": "ICE",
+                "element": "DARK",
+                "behaviorNodes": [
+                  {
+                    "id": "ENEMY_F001_0_NORMAL",
+                    "name": "連撃",
+                    "weight": 55,
+                    "damageMult": 1,
+                    "baseDelay": 12,
+                    "postDelay": 0,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": false,
+                    "telegraphCounts": 0,
+                    "cooldown": 0,
+                    "phase": 1,
+                    "ailment": "AIL_01_POISON"
+                  },
+                  {
+                    "id": "ENEMY_F001_0_HEAVY",
+                    "name": "崩撃",
+                    "weight": 30,
+                    "damageMult": 2.7,
+                    "baseDelay": 14,
+                    "postDelay": 28,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 6,
+                    "cooldown": 24,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_ULT",
+                    "name": "深淵の咆哮",
+                    "weight": 15,
+                    "damageMult": 4.2,
+                    "baseDelay": 18,
+                    "postDelay": 45,
+                    "targetRule": "ALL",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 8,
+                    "cooldown": 40,
+                    "phase": 2
+                  }
+                ],
+                "phase2Concept": "武装変形",
+                "soul": {
+                  "id": "SOUL_ENEMY_F001_0",
+                  "monsterId": "ENEMY_F001_0",
+                  "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士の魂",
+                  "floor": 1,
+                  "rank": 1,
+                  "grade": "COMMON_SOUL",
+                  "element": "DARK",
+                  "passive": "HP_DRAIN_AND_MAX_SP",
+                  "effectMultiplier": 1,
+                  "craftCategory": "ABYSS_IMPRINT",
+                  "skeleton": "SKEL_WRAITH",
+                  "rulesetVersion": "1.0.0",
+                  "burst": {
+                    "spCost": 40,
+                    "damageMult": 2.4099999999999997,
+                    "element": "DARK",
+                    "breakDamage": 40
+                  }
+                },
+                "soulDropRate": 0.12
+              },
+              "mirror": false,
+              "phase2": true,
+              "parryReady": false
+            },
+            "party": [
+              {
+                "id": "PLAYER",
+                "name": "シリイン",
+                "role": "PLAYER",
+                "weapon": "SWORD_1H",
+                "element": "NONE",
+                "hp": 36,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "DPS",
+                "name": "ジディク",
+                "role": "DPS",
+                "weapon": "RAPIER",
+                "element": "NONE",
+                "hp": 61,
+                "maxHp": 429,
+                "sp": 80,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "TANK",
+                "name": "Flint",
+                "role": "TANK",
+                "weapon": "KATANA",
+                "element": "NONE",
+                "hp": 46,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "HEAL",
+                "name": "Frost",
+                "role": "HEAL",
+                "weapon": "DAGGER",
+                "element": "NONE",
+                "hp": 429,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              }
+            ],
+            "count": 4,
+            "targetId": "BODY"
+          },
+          "enemyAction": {
+            "enemyId": "ENEMY_F001_0",
+            "castId": "ENEMY_F001_0/1/4",
+            "node": {
+              "id": "ENEMY_F001_0_ULT",
+              "name": "深淵の咆哮",
+              "weight": 15,
+              "damageMult": 4.2,
+              "baseDelay": 18,
+              "postDelay": 45,
+              "targetRule": "ALL",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 8,
+              "cooldown": 40,
+              "phase": 2
+            },
+            "results": [
+              {
+                "actorId": "PLAYER",
+                "hpBefore": 429,
+                "hpAfter": 36,
+                "hits": [
+                  393
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "DPS",
+                "hpBefore": 429,
+                "hpAfter": 61,
+                "hits": [
+                  368
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "TANK",
+                "hpBefore": 429,
+                "hpAfter": 46,
+                "hits": [
+                  383
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "HEAL",
+                "hpBefore": 429,
+                "hpAfter": 135,
+                "hits": [
+                  294
+                ],
+                "parried": false,
+                "evaded": false
+              }
+            ]
+          }
+        },
+        {
+          "kind": "HURT",
+          "actorId": "ENEMY_F001_0",
+          "targetId": "HEAL",
+          "damage": 294,
+          "hits": 1,
+          "weight": "NORMAL",
+          "after": {
+            "enemy": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+              "hp": 161,
+              "maxHp": 388,
+              "breakGauge": 28.448,
+              "maxBreak": 60,
+              "breakRemaining": 0,
+              "breakRecoveryRemaining": 0,
+              "activePostDelay": 0,
+              "parryRemaining": 0,
+              "definition": {
+                "id": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+                "floor": 1,
+                "rank": "NORMAL",
+                "xpReward": 250,
+                "progressionRulesetVersion": "1.0.0",
+                "skeleton": "SKEL_WRAITH",
+                "ai": "AI_03_HEXER",
+                "hp": 388,
+                "atk": 162,
+                "def": 12,
+                "agi": 9,
+                "maxBreak": 60,
+                "weakPhysical": "SLASH",
+                "resistPhysical": "STRIKE",
+                "weakElement": "ICE",
+                "element": "DARK",
+                "behaviorNodes": [
+                  {
+                    "id": "ENEMY_F001_0_NORMAL",
+                    "name": "連撃",
+                    "weight": 55,
+                    "damageMult": 1,
+                    "baseDelay": 12,
+                    "postDelay": 0,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": false,
+                    "telegraphCounts": 0,
+                    "cooldown": 0,
+                    "phase": 1,
+                    "ailment": "AIL_01_POISON"
+                  },
+                  {
+                    "id": "ENEMY_F001_0_HEAVY",
+                    "name": "崩撃",
+                    "weight": 30,
+                    "damageMult": 2.7,
+                    "baseDelay": 14,
+                    "postDelay": 28,
+                    "targetRule": "HATE",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 6,
+                    "cooldown": 24,
+                    "phase": 1
+                  },
+                  {
+                    "id": "ENEMY_F001_0_ULT",
+                    "name": "深淵の咆哮",
+                    "weight": 15,
+                    "damageMult": 4.2,
+                    "baseDelay": 18,
+                    "postDelay": 45,
+                    "targetRule": "ALL",
+                    "isTelegraphedSkill": true,
+                    "telegraphCounts": 8,
+                    "cooldown": 40,
+                    "phase": 2
+                  }
+                ],
+                "phase2Concept": "武装変形",
+                "soul": {
+                  "id": "SOUL_ENEMY_F001_0",
+                  "monsterId": "ENEMY_F001_0",
+                  "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士の魂",
+                  "floor": 1,
+                  "rank": 1,
+                  "grade": "COMMON_SOUL",
+                  "element": "DARK",
+                  "passive": "HP_DRAIN_AND_MAX_SP",
+                  "effectMultiplier": 1,
+                  "craftCategory": "ABYSS_IMPRINT",
+                  "skeleton": "SKEL_WRAITH",
+                  "rulesetVersion": "1.0.0",
+                  "burst": {
+                    "spCost": 40,
+                    "damageMult": 2.4099999999999997,
+                    "element": "DARK",
+                    "breakDamage": 40
+                  }
+                },
+                "soulDropRate": 0.12
+              },
+              "mirror": false,
+              "phase2": true,
+              "parryReady": false
+            },
+            "party": [
+              {
+                "id": "PLAYER",
+                "name": "シリイン",
+                "role": "PLAYER",
+                "weapon": "SWORD_1H",
+                "element": "NONE",
+                "hp": 36,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "DPS",
+                "name": "ジディク",
+                "role": "DPS",
+                "weapon": "RAPIER",
+                "element": "NONE",
+                "hp": 61,
+                "maxHp": 429,
+                "sp": 80,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "TANK",
+                "name": "Flint",
+                "role": "TANK",
+                "weapon": "KATANA",
+                "element": "NONE",
+                "hp": 46,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": true,
+                "subEquipment": "EMPTY"
+              },
+              {
+                "id": "HEAL",
+                "name": "Frost",
+                "role": "HEAL",
+                "weapon": "DAGGER",
+                "element": "NONE",
+                "hp": 135,
+                "maxHp": 429,
+                "sp": 100,
+                "maxSp": 100,
+                "front": false,
+                "subEquipment": "EMPTY"
+              }
+            ],
+            "count": 4,
+            "targetId": "BODY"
+          },
+          "enemyAction": {
+            "enemyId": "ENEMY_F001_0",
+            "castId": "ENEMY_F001_0/1/4",
+            "node": {
+              "id": "ENEMY_F001_0_ULT",
+              "name": "深淵の咆哮",
+              "weight": 15,
+              "damageMult": 4.2,
+              "baseDelay": 18,
+              "postDelay": 45,
+              "targetRule": "ALL",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 8,
+              "cooldown": 40,
+              "phase": 2
+            },
+            "results": [
+              {
+                "actorId": "PLAYER",
+                "hpBefore": 429,
+                "hpAfter": 36,
+                "hits": [
+                  393
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "DPS",
+                "hpBefore": 429,
+                "hpAfter": 61,
+                "hits": [
+                  368
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "TANK",
+                "hpBefore": 429,
+                "hpAfter": 46,
+                "hits": [
+                  383
+                ],
+                "parried": false,
+                "evaded": false
+              },
+              {
+                "actorId": "HEAL",
+                "hpBefore": 429,
+                "hpAfter": 135,
+                "hits": [
+                  294
+                ],
+                "parried": false,
+                "evaded": false
+              }
+            ]
+          }
+        }
+      ],
+      "omitted": 0
+    },
+    "snapshot": {
+      "formationRulesetVersion": "1.1.0",
+      "playerWeakBreaks": 0,
+      "mirrorMode": false,
+      "skillRulesetVersion": "2.0.0",
+      "legacySkills": false,
+      "telemetry": {
+        "rulesetVersion": "1.0.0",
+        "counts": {
+          "CRISIS_EDGE": 1
+        },
+        "parries": 0,
+        "tripleChains": 0,
+        "chainParticipants": []
+      },
+      "telemetryContext": {},
+      "bossRulesetVersion": "1.0.0",
+      "party": [
+        {
+          "id": "PLAYER",
+          "name": "シリイン",
+          "role": "PLAYER",
+          "level": 1,
+          "stats": {
+            "STR": 8,
+            "VIT": 8,
+            "AGI": 8,
+            "DEX": 8
+          },
+          "hp": 36,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "atk": 110,
+          "def": 14,
+          "weaponType": "SWORD_1H",
+          "physicalAttr": "SLASH",
+          "element": "NONE",
+          "proficiency": 0.15,
+          "totalWT": 7.5,
+          "waitCount": 7,
+          "activePostDelay": 0,
+          "hate": 93.09625,
+          "parryRemaining": 0,
+          "provokeRemaining": 0,
+          "guardRemaining": 996,
+          "buffs": [],
+          "ailments": {},
+          "resistance": {},
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "damageTaken": 393,
+          "experience": 0,
+          "progressionRulesetVersion": "1.0.0",
+          "skillMasteryRulesetVersion": "1.0.0",
+          "skillMastery": {},
+          "tier1Front": true,
+          "authorityOpening": false,
+          "authorityParryRemaining": 0,
+          "superArmorRemaining": 0,
+          "castDamageTakenMultiplier": 1,
+          "shieldHp": 0
+        },
+        {
+          "id": "DPS",
+          "name": "ジディク",
+          "role": "DPS",
+          "level": 1,
+          "stats": {
+            "STR": 8,
+            "VIT": 8,
+            "AGI": 8,
+            "DEX": 8
+          },
+          "hp": 61,
+          "maxHp": 429,
+          "sp": 80,
+          "maxSp": 100,
+          "atk": 102,
+          "def": 14,
+          "weaponType": "RAPIER",
+          "physicalAttr": "PIERCE",
+          "element": "NONE",
+          "proficiency": 0.3,
+          "totalWT": 4,
+          "waitCount": 13,
+          "activePostDelay": 7,
+          "hate": 31.875,
+          "parryRemaining": 0,
+          "provokeRemaining": 0,
+          "guardRemaining": 996,
+          "buffs": [],
+          "ailments": {},
+          "resistance": {},
+          "potions": {
+            "hp": 3,
+            "cleanse": 2
+          },
+          "damageTaken": 368,
+          "experience": 0,
+          "progressionRulesetVersion": "1.0.0",
+          "skillMasteryRulesetVersion": "1.0.0",
+          "skillMastery": {
+            "SK_RAP_01": 3
+          },
+          "tier1Front": false,
+          "authorityOpening": false,
+          "authorityParryRemaining": 0,
+          "superArmorRemaining": 0,
+          "castDamageTakenMultiplier": 1,
+          "shieldHp": 0
+        },
+        {
+          "id": "TANK",
+          "name": "Flint",
+          "role": "TANK",
+          "level": 1,
+          "stats": {
+            "STR": 8,
+            "VIT": 8,
+            "AGI": 8,
+            "DEX": 8
+          },
+          "hp": 46,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "atk": 117,
+          "def": 14,
+          "weaponType": "KATANA",
+          "physicalAttr": "SLASH",
+          "element": "NONE",
+          "proficiency": 0,
+          "totalWT": 11.5,
+          "waitCount": 996,
+          "activePostDelay": 0,
+          "hate": 85,
+          "parryRemaining": 0,
+          "provokeRemaining": 0,
+          "guardRemaining": 996,
+          "buffs": [],
+          "ailments": {},
+          "resistance": {},
+          "potions": {
+            "hp": 4,
+            "cleanse": 2
+          },
+          "damageTaken": 383,
+          "experience": 0,
+          "progressionRulesetVersion": "1.0.0",
+          "skillMasteryRulesetVersion": "1.0.0",
+          "skillMastery": {},
+          "tier1Front": true,
+          "authorityOpening": true,
+          "authorityParryRemaining": 0,
+          "superArmorRemaining": 0,
+          "shieldHp": 0
+        },
+        {
+          "id": "HEAL",
+          "name": "Frost",
+          "role": "HEAL",
+          "level": 1,
+          "stats": {
+            "STR": 8,
+            "VIT": 8,
+            "AGI": 8,
+            "DEX": 8
+          },
+          "hp": 135,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "atk": 96,
+          "def": 14,
+          "weaponType": "DAGGER",
+          "physicalAttr": "PIERCE",
+          "element": "NONE",
+          "proficiency": 0,
+          "totalWT": 3.5,
+          "waitCount": 996,
+          "activePostDelay": 0,
+          "hate": 25.5,
+          "parryRemaining": 0,
+          "provokeRemaining": 0,
+          "guardRemaining": 996,
+          "buffs": [],
+          "ailments": {},
+          "resistance": {},
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "damageTaken": 294,
+          "experience": 0,
+          "progressionRulesetVersion": "1.0.0",
+          "skillMasteryRulesetVersion": "1.0.0",
+          "skillMastery": {},
+          "tier1Front": false,
+          "authorityOpening": true,
+          "authorityParryRemaining": 0,
+          "superArmorRemaining": 0,
+          "shieldHp": 0
+        }
+      ],
+      "enemy": {
+        "id": "ENEMY_F001_0",
+        "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+        "role": "ENEMY",
+        "level": 10,
+        "stats": {
+          "STR": 8,
+          "VIT": 8,
+          "AGI": 9,
+          "DEX": 8
+        },
+        "hp": 161,
+        "maxHp": 388,
+        "sp": 100,
+        "maxSp": 100,
+        "atk": 194,
+        "def": 12,
+        "weaponType": "SWORD_1H",
+        "physicalAttr": "SLASH",
+        "element": "DARK",
+        "proficiency": 0,
+        "totalWT": 7.5,
+        "waitCount": 59,
+        "activePostDelay": 42,
+        "hate": 100,
+        "parryRemaining": 0,
+        "provokeRemaining": 0,
+        "guardRemaining": 0,
+        "buffs": [],
+        "ailments": {},
+        "resistance": {},
+        "potions": {
+          "hp": 6,
+          "cleanse": 4
+        },
+        "damageTaken": 227,
+        "definition": {
+          "id": "ENEMY_F001_0",
+          "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士",
+          "floor": 1,
+          "rank": "NORMAL",
+          "xpReward": 250,
+          "progressionRulesetVersion": "1.0.0",
+          "skeleton": "SKEL_WRAITH",
+          "ai": "AI_03_HEXER",
+          "hp": 388,
+          "atk": 162,
+          "def": 12,
+          "agi": 9,
+          "maxBreak": 60,
+          "weakPhysical": "SLASH",
+          "resistPhysical": "STRIKE",
+          "weakElement": "ICE",
+          "element": "DARK",
+          "behaviorNodes": [
+            {
+              "id": "ENEMY_F001_0_NORMAL",
+              "name": "連撃",
+              "weight": 55,
+              "damageMult": 1,
+              "baseDelay": 12,
+              "postDelay": 0,
+              "targetRule": "HATE",
+              "isTelegraphedSkill": false,
+              "telegraphCounts": 0,
+              "cooldown": 0,
+              "phase": 1,
+              "ailment": "AIL_01_POISON"
+            },
+            {
+              "id": "ENEMY_F001_0_HEAVY",
+              "name": "崩撃",
+              "weight": 30,
+              "damageMult": 2.7,
+              "baseDelay": 14,
+              "postDelay": 28,
+              "targetRule": "HATE",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 6,
+              "cooldown": 24,
+              "phase": 1
+            },
+            {
+              "id": "ENEMY_F001_0_ULT",
+              "name": "深淵の咆哮",
+              "weight": 15,
+              "damageMult": 4.2,
+              "baseDelay": 18,
+              "postDelay": 45,
+              "targetRule": "ALL",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 8,
+              "cooldown": 40,
+              "phase": 2
+            }
+          ],
+          "phase2Concept": "武装変形",
+          "soul": {
+            "id": "SOUL_ENEMY_F001_0",
+            "monsterId": "ENEMY_F001_0",
+            "name": "石造迷宮・黒鉄荒野死霊・怨霊騎士の魂",
+            "floor": 1,
+            "rank": 1,
+            "grade": "COMMON_SOUL",
+            "element": "DARK",
+            "passive": "HP_DRAIN_AND_MAX_SP",
+            "effectMultiplier": 1,
+            "craftCategory": "ABYSS_IMPRINT",
+            "skeleton": "SKEL_WRAITH",
+            "rulesetVersion": "1.0.0",
+            "burst": {
+              "spCost": 40,
+              "damageMult": 2.4099999999999997,
+              "element": "DARK",
+              "breakDamage": 40
+            }
+          },
+          "soulDropRate": 0.12
+        },
+        "maxBreak": 60,
+        "breakGauge": 28.448,
+        "breakRemaining": 0,
+        "breakRecoveryRemaining": 0,
+        "phase2": true,
+        "cooldowns": {
+          "ENEMY_F001_0_ULT": 40
+        },
+        "turns": 1,
+        "superArmorRemaining": 0,
+        "authorityParryRemaining": 0,
+        "shieldHp": 0
+      },
+      "count": 4,
+      "actions": 3,
+      "breaks": 0,
+      "firstBreakTurn": 0,
+      "parries": 0,
+      "switchCount": 0,
+      "log": [
+        "シリインの通常攻撃",
+        "ジディクのリニア・スラスト",
+        "武装変形",
+        "石造迷宮・黒鉄荒野死霊・怨霊騎士の深淵の咆哮：シリインに393",
+        "石造迷宮・黒鉄荒野死霊・怨霊騎士の深淵の咆哮：ジディクに368",
+        "石造迷宮・黒鉄荒野死霊・怨霊騎士の深淵の咆哮：Flintに383",
+        "石造迷宮・黒鉄荒野死霊・怨霊騎士の深淵の咆哮：Frostに294"
+      ],
+      "slots": [
+        "PLAYER",
+        "TANK",
+        "DPS",
+        "HEAL"
+      ],
+      "stance": "HATE_DIVERT",
+      "chain": 0,
+      "chainRemaining": 0,
+      "switchCooldown": 0,
+      "rearTicks": 4,
+      "auraTicks": 4,
+      "randomState": 1767624658,
+      "previousTiers": {
+        "PLAYER": 0,
+        "DPS": 1
+      },
+      "oneShotRiskDetected": false,
+      "targetId": "BODY"
+    },
+    "actorPresentationPlan": [
+      {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "c5bbea075dd38f782c9b462795f9e6d733520d59f941d5271bd95d27bea0ce2a",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "0d8e50efcb266b8d58a2441b5bdc59de5d3c02bfb577b056ac529d43ff60139f",
+          "seed": 765976805,
+          "actor": "PLAYER",
+          "enemy": "WRAITH",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER",
+          "itemId": "flow/PLAYER/SWORD_1H",
+          "enemyId": "ENEMY_F001_0",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 0,
+          "sparkSeed": 218924271
+        },
+        "skill": "FIRE_SWEEP",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "37e75e3cc44c38409080a520ef76b03991912b9348280ed2507e680cf5a5e4f0",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "0d8e50efcb266b8d58a2441b5bdc59de5d3c02bfb577b056ac529d43ff60139f",
+            "seed": 765976805,
+            "actor": "PLAYER",
+            "enemy": "WRAITH",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER",
+            "itemId": "flow/PLAYER/SWORD_1H",
+            "enemyId": "ENEMY_F001_0",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 0,
+            "sparkSeed": 218924271
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "FIRE_FINISH",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-3.0.0",
+            "style": "SWEEP",
+            "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+          }
+        },
+        "duration": 1180,
+        "impactAt": 500,
+        "stop": 52,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            90
+          ],
+          [
+            250,
+            200
+          ],
+          [
+            410,
+            248
+          ],
+          [
+            500,
+            320
+          ],
+          [
+            552,
+            368
+          ],
+          [
+            700,
+            450
+          ],
+          [
+            820,
+            520
+          ],
+          [
+            1000,
+            620
+          ],
+          [
+            1180,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 410,
+            "seed": 2485044734,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 582,
+            "seed": 1804566246,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 410,
+            "end": 647,
+            "seed": 4026342679,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 500,
+            "end": 650,
+            "seed": 323365976,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 535,
+            "end": 800,
+            "seed": 2192921044,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-3",
+        "character": {
+          "seed": 765976805,
+          "actor": "PLAYER",
+          "weapon": "SWORD_1H",
+          "subEquipment": "EMPTY",
+          "subjectId": "PLAYER",
+          "itemId": "flow/PLAYER/SWORD_1H",
+          "floor": 1,
+          "rarity": "COMMON",
+          "enemy": "WRAITH",
+          "enemyId": "ENEMY_F001_0"
+        },
+        "characterDigest": "f996250f7ea03efce0525534e08953ce0b7c3f49d9b3085c1185db6b3782c485"
+      },
+      {
+        "version": "combat-presentation-1.0.1",
+        "libraryDigest": "c5bbea075dd38f782c9b462795f9e6d733520d59f941d5271bd95d27bea0ce2a",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "0d8e50efcb266b8d58a2441b5bdc59de5d3c02bfb577b056ac529d43ff60139f",
+          "seed": 765976805,
+          "actor": "DPS",
+          "enemy": "WRAITH",
+          "weapon": "SWORD_1H",
+          "subjectId": "DPS",
+          "itemId": "flow/DPS/RAPIER",
+          "enemyId": "ENEMY_F001_0",
+          "cloth": 0,
+          "gem": 0,
+          "enemyTone": 0,
+          "sparkSeed": 661941680
+        },
+        "skill": "THUNDER_THRUST",
+        "tier": 2,
+        "motion": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "16fb34470bce3b9c61abb7678f210ec8bacd19de5e84637ff7e2f49882a2fedb",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "0d8e50efcb266b8d58a2441b5bdc59de5d3c02bfb577b056ac529d43ff60139f",
+            "seed": 765976805,
+            "actor": "DPS",
+            "enemy": "WRAITH",
+            "weapon": "SWORD_1H",
+            "subjectId": "DPS",
+            "itemId": "flow/DPS/RAPIER",
+            "enemyId": "ENEMY_F001_0",
+            "cloth": 0,
+            "gem": 0,
+            "enemyTone": 0,
+            "sparkSeed": 661941680
+          },
+          "accent": {
+            "version": "sword-skill-accent-1",
+            "style": "THUNDER_STEP",
+            "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+          },
+          "layout": "FIT_SCENE_1",
+          "motion": {
+            "version": "sword-motion-2.0.0",
+            "style": "THRUST",
+            "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+          }
+        },
+        "duration": 800,
+        "impactAt": 280,
+        "stop": 18,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            90
+          ],
+          [
+            155,
+            200
+          ],
+          [
+            215,
+            248
+          ],
+          [
+            280,
+            320
+          ],
+          [
+            298,
+            368
+          ],
+          [
+            365,
+            450
+          ],
+          [
+            650,
+            620
+          ],
+          [
+            800,
+            760
+          ]
+        ],
+        "cues": [
+          {
+            "role": "TELL",
+            "start": 0,
+            "end": 215,
+            "seed": 3495116779,
+            "limit": 2
+          },
+          {
+            "role": "COAT",
+            "start": 80,
+            "end": 328,
+            "seed": 1224042117,
+            "limit": 3
+          },
+          {
+            "role": "TRAIL",
+            "start": 215,
+            "end": 393,
+            "seed": 4072220134,
+            "limit": 2
+          },
+          {
+            "role": "CONTACT",
+            "start": 280,
+            "end": 430,
+            "seed": 2741531268,
+            "limit": 3
+          },
+          {
+            "role": "RESIDUE",
+            "start": 315,
+            "end": 470,
+            "seed": 780553984,
+            "limit": 5
+          }
+        ],
+        "characterVersion": "character-presentation-3",
+        "character": {
+          "seed": 765976805,
+          "actor": "DPS",
+          "weapon": "RAPIER",
+          "subEquipment": "EMPTY",
+          "subjectId": "DPS",
+          "itemId": "flow/DPS/RAPIER",
+          "floor": 1,
+          "rarity": "COMMON",
+          "enemy": "WRAITH",
+          "enemyId": "ENEMY_F001_0"
+        },
+        "characterDigest": "f996250f7ea03efce0525534e08953ce0b7c3f49d9b3085c1185db6b3782c485"
+      },
+      null
+    ],
+    "clocks": [
+      {
+        "duration": 301,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            124,
+            500
+          ],
+          [
+            158,
+            552
+          ],
+          [
+            301,
+            1180
+          ]
+        ],
+        "impacts": [
+          124
+        ],
+        "stops": [
+          33.800000000000004
+        ]
+      },
+      {
+        "duration": 405,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            195,
+            280
+          ],
+          [
+            223,
+            298
+          ],
+          [
+            405,
+            800
+          ]
+        ],
+        "impacts": [
+          195
+        ],
+        "stops": [
+          28
+        ]
+      },
+      {
+        "duration": 868,
+        "clock": [
+          [
+            0,
+            0
+          ],
+          [
+            520,
+            1160
+          ],
+          [
+            569,
+            1236
+          ],
+          [
+            868,
+            2140
+          ]
+        ],
+        "impacts": [
+          520
+        ],
+        "stops": [
+          49.4
+        ]
+      }
+    ]
+  }
+}

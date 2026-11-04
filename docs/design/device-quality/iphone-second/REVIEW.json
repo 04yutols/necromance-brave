@@ -1,0 +1,463 @@
+{
+  "version": "iphone-second-review-1",
+  "date": "2026-11-02",
+  "expectedSourceCommit": "bad9bc04680871631d6faf6ce11feb73561acd69",
+  "measuredSourceMatchesExpected": false,
+  "source": "USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS",
+  "records": 5,
+  "deviceAsEntered": "iPhone13pro",
+  "successfulTrials": 5,
+  "provisionalP95TargetMs": 33,
+  "targetMet": 0,
+  "performanceAccepted": false,
+  "q5Complete": false,
+  "rows": [
+    {
+      "file": "raw/wraith-normal-1.json",
+      "sha256": "e874e509d7dca7345ec78f34e96a7727be4bf095df01b3838d4caf7a21d3c758",
+      "startedAt": "2026-11-02T10:03:08.547Z",
+      "enemy": "SKEL_WRAITH",
+      "code": {
+        "commit": "ddaf2e0843594ec93d1fc923167654ea08e3f8d2",
+        "dirty": false
+      },
+      "sceneCode": null,
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone",
+        "viewport": {
+          "width": 366,
+          "height": 693,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 693
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WRAITH",
+        "speed": "NORMAL",
+        "repeat": 1,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 11171,
+      "requestToFirstSampleMs": 376,
+      "elapsedMs": 3124,
+      "count": 125,
+      "meanMs": 21.912,
+      "p50Ms": 17,
+      "p95Ms": 47,
+      "maxMs": 222,
+      "over50": 6,
+      "over50Percent": 4.8,
+      "provisionalP95Within33Ms": false,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "viewportStart": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 73,
+          "meanMs": 19.643835616438356,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 222,
+          "over50": 1
+        },
+        {
+          "phase": "HIT",
+          "count": 52,
+          "meanMs": 25.096153846153847,
+          "p50Ms": 17,
+          "p95Ms": 53,
+          "maxMs": 60,
+          "over50": 5
+        }
+      ]
+    },
+    {
+      "file": "raw/plant-normal-1.json",
+      "sha256": "dd71015cc52947cf8eeca0777aa9c2c02574e3693a056f552c07d09716a3c392",
+      "startedAt": "2026-11-02T10:03:35.847Z",
+      "enemy": "SKEL_PLANT",
+      "code": {
+        "commit": "ddaf2e0843594ec93d1fc923167654ea08e3f8d2",
+        "dirty": false
+      },
+      "sceneCode": null,
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone",
+        "viewport": {
+          "width": 366,
+          "height": 605,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 605
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_PLANT",
+        "speed": "NORMAL",
+        "repeat": 1,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 4704,
+      "requestToFirstSampleMs": 311,
+      "elapsedMs": 2903,
+      "count": 124,
+      "meanMs": 20.838709677419356,
+      "p50Ms": 17,
+      "p95Ms": 46,
+      "maxMs": 117,
+      "over50": 4,
+      "over50Percent": 3.225806451612903,
+      "provisionalP95Within33Ms": false,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "viewportStart": {
+        "width": 390,
+        "height": 645,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 645
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 645,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 645
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 72,
+          "meanMs": 18.48611111111111,
+          "p50Ms": 17,
+          "p95Ms": 20,
+          "maxMs": 117,
+          "over50": 1
+        },
+        {
+          "phase": "HIT",
+          "count": 52,
+          "meanMs": 24.096153846153847,
+          "p50Ms": 17,
+          "p95Ms": 55,
+          "maxMs": 64,
+          "over50": 3
+        }
+      ]
+    },
+    {
+      "file": "raw/wyvern-normal-1.json",
+      "sha256": "b754388cf95333f5a1e516b00517e2d287dbe3cdef13b2425038f4fc9109bb3e",
+      "startedAt": "2026-11-02T10:03:50.093Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "ddaf2e0843594ec93d1fc923167654ea08e3f8d2",
+        "dirty": false
+      },
+      "sceneCode": null,
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone",
+        "viewport": {
+          "width": 366,
+          "height": 622,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 622
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "NORMAL",
+        "repeat": 1,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 4625,
+      "requestToFirstSampleMs": 324,
+      "elapsedMs": 3201,
+      "count": 120,
+      "meanMs": 23.9,
+      "p50Ms": 17,
+      "p95Ms": 61,
+      "maxMs": 183,
+      "over50": 15,
+      "over50Percent": 12.5,
+      "provisionalP95Within33Ms": false,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "viewportStart": {
+        "width": 390,
+        "height": 645,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 645
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 645,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 645
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 70,
+          "meanMs": 20.557142857142857,
+          "p50Ms": 17,
+          "p95Ms": 24,
+          "maxMs": 183,
+          "over50": 2
+        },
+        {
+          "phase": "HIT",
+          "count": 50,
+          "meanMs": 28.58,
+          "p50Ms": 17,
+          "p95Ms": 64,
+          "maxMs": 86,
+          "over50": 13
+        }
+      ]
+    },
+    {
+      "file": "raw/drake-normal-1.json",
+      "sha256": "7b0b69ae34b3132f82a1fa531e96afaf02793f1223070f69c288472a53f8cb78",
+      "startedAt": "2026-11-02T10:04:03.347Z",
+      "enemy": "SKEL_DRAKE",
+      "code": {
+        "commit": "ddaf2e0843594ec93d1fc923167654ea08e3f8d2",
+        "dirty": false
+      },
+      "sceneCode": null,
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone",
+        "viewport": {
+          "width": 366,
+          "height": 605,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 605
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_DRAKE",
+        "speed": "NORMAL",
+        "repeat": 1,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 4589,
+      "requestToFirstSampleMs": 331,
+      "elapsedMs": 3101,
+      "count": 121,
+      "meanMs": 22.776859504132233,
+      "p50Ms": 17,
+      "p95Ms": 56,
+      "maxMs": 142,
+      "over50": 15,
+      "over50Percent": 12.396694214876034,
+      "provisionalP95Within33Ms": false,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "viewportStart": {
+        "width": 390,
+        "height": 645,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 645
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 645,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 645
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 71,
+          "meanMs": 19.549295774647888,
+          "p50Ms": 17,
+          "p95Ms": 21,
+          "maxMs": 142,
+          "over50": 2
+        },
+        {
+          "phase": "HIT",
+          "count": 50,
+          "meanMs": 27.36,
+          "p50Ms": 17,
+          "p95Ms": 63,
+          "maxMs": 64,
+          "over50": 13
+        }
+      ]
+    },
+    {
+      "file": "raw/demon-normal-1.json",
+      "sha256": "d23d49cc2f8aa029d83fcc457088177018c96a1a5fb1f1555829377581956191",
+      "startedAt": "2026-11-02T10:04:18.471Z",
+      "enemy": "SKEL_DEMON",
+      "code": {
+        "commit": "ddaf2e0843594ec93d1fc923167654ea08e3f8d2",
+        "dirty": false
+      },
+      "sceneCode": null,
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone",
+        "viewport": {
+          "width": 366,
+          "height": 605,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 605
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_DEMON",
+        "speed": "NORMAL",
+        "repeat": 1,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 4577,
+      "requestToFirstSampleMs": 350,
+      "elapsedMs": 3266,
+      "count": 119,
+      "meanMs": 24.386554621848738,
+      "p50Ms": 17,
+      "p95Ms": 77,
+      "maxMs": 173,
+      "over50": 14,
+      "over50Percent": 11.76470588235294,
+      "provisionalP95Within33Ms": false,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "viewportStart": {
+        "width": 390,
+        "height": 645,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 645
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 645,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 645
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 68,
+          "meanMs": 20.176470588235293,
+          "p50Ms": 17,
+          "p95Ms": 25,
+          "maxMs": 173,
+          "over50": 2
+        },
+        {
+          "phase": "HIT",
+          "count": 51,
+          "meanMs": 30,
+          "p50Ms": 17,
+          "p95Ms": 88,
+          "maxMs": 111,
+          "over50": 12
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "One NORMAL replay per enemy; no repeated trials, FAST, SKIP, or sustained real battles.",
+    "Device model and environment are user-entered, not independently attested.",
+    "Entered OS is 27.0.1; UA reports iPhone OS 18_7 and Safari Version/27.0.1. Retain both; actual OS remains unconfirmed.",
+    "Viewport conditions differ between runs; 0 runs change viewport during playback. Do not treat these as controlled enemy performance comparisons.",
+    "Reported build does not match the requested revision. Do not attribute differences to the rendering optimization.",
+    "No separate child battle build is recorded; matching parent and child revisions cannot be attested.",
+    "Intervals are requestAnimationFrame callback gaps, not presented-frame FPS or touch latency. Histograms alone cannot identify CPU, raster, layout, or collection overhead.",
+    "Load-to-ready includes iframe navigation and artwork preparation; network-only and cold/warm loading are not isolated.",
+    "Reported outcome and cleanup checks and exported HP/SP consistency pass; this is not an independent audit of full gameplay saves.",
+    "Safari heap readings are unavailable (null). No memory stability or heat conclusion is supported."
+  ]
+}

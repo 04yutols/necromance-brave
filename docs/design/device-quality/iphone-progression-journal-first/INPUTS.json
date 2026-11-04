@@ -1,0 +1,12 @@
+{
+  "version": "iphone-journal-inputs-1",
+  "files": [
+    {
+      "path": "raw/progression-device-report-4.json",
+      "sha256": "4fddbc170ca7e13b34c79751dd33909ad11e6bf3f360359c7ebc93aef56c0c84",
+      "submittedName": "progression-device-report 4.json"
+    }
+  ],
+  "deployment": "../progression-journal-fix/delivery/DEPLOYMENT.json",
+  "previousSaveAnchor": "../iphone-progression-long/REVIEW.json"
+}

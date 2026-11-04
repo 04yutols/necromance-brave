@@ -1,0 +1,132 @@
+{
+  "version": "iphone-shared-modes-review-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "code": {
+    "commit": "f2b8f8c0f507063b07cf886b769881bb150e187c",
+    "dirty": false
+  },
+  "sameBattleAndSnapshot": true,
+  "completedFixedReplays": 60,
+  "runs": [
+    {
+      "folder": "iphone-shared-20",
+      "sha256": "0443e3a6dd4aaf00583b5ff55d4768fb7c3ed9c951a1091dafb47efe09d62ce4",
+      "code": {
+        "commit": "f2b8f8c0f507063b07cf886b769881bb150e187c",
+        "dirty": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "NORMAL",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "successfulTrials": 20,
+      "p95EvaluatedTrials": 20,
+      "targetMet": 20,
+      "p95RangeMs": [
+        18,
+        25
+      ],
+      "pooled": {
+        "count": 2903,
+        "meanMs": 16.915604547020322,
+        "p95Ms": 19,
+        "maxMs": 36,
+        "over50": 0
+      },
+      "loadToReadyMs": 7934,
+      "trialViewport": {
+        "width": 390,
+        "height": 645,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 645
+      },
+      "allTrialViewportsStable": true
+    },
+    {
+      "folder": "iphone-shared-fast-20",
+      "sha256": "a6124e571c9873eb57475cf4d091a67a2b6621dc4c2f7df2aa213af7f649f82c",
+      "code": {
+        "commit": "f2b8f8c0f507063b07cf886b769881bb150e187c",
+        "dirty": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "successfulTrials": 20,
+      "p95EvaluatedTrials": 20,
+      "targetMet": 20,
+      "p95RangeMs": [
+        20,
+        29
+      ],
+      "pooled": {
+        "count": 1861,
+        "meanMs": 17.314347125201504,
+        "p95Ms": 23,
+        "maxMs": 38,
+        "over50": 0
+      },
+      "loadToReadyMs": 12061,
+      "trialViewport": {
+        "width": 390,
+        "height": 645,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 645
+      },
+      "allTrialViewportsStable": true
+    },
+    {
+      "folder": "iphone-shared-skip-20",
+      "sha256": "99bee22c02e74edd94101dc029b32c4eee73720dc9bedb02b906dd418f349fbd",
+      "code": {
+        "commit": "f2b8f8c0f507063b07cf886b769881bb150e187c",
+        "dirty": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "SKIP",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "successfulTrials": 20,
+      "p95EvaluatedTrials": 0,
+      "targetMet": null,
+      "p95RangeMs": null,
+      "pooled": {
+        "count": 0,
+        "meanMs": null,
+        "p95Ms": null,
+        "maxMs": null,
+        "over50": 0
+      },
+      "loadToReadyMs": 4844,
+      "trialViewport": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "allTrialViewportsStable": true
+    }
+  ],
+  "q5Complete": false,
+  "limits": [
+    "SKIP metrics are unavailable, not zero-ms passes.",
+    "Sixty fixed replays across three speeds are not sixty campaign battles.",
+    "Load-to-ready is a separate one-time interval per report; existing reports cannot separate document navigation and material readiness."
+  ]
+}

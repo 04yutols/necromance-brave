@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>連続スキルと操作復帰の比較</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b21;color:#e7e1d2;font:15px/1.7 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:28px 24px 56px}h1{font-size:25px}h2{font-size:17px}h3{font-size:14px}p,small{color:#b3bfb6}p{max-width:760px}a{color:#e6b28d}nav,.controls{display:flex;gap:18px;flex-wrap:wrap}.controls{margin:24px 0}label{display:grid;gap:5px;font-size:12px}select{padding:10px;min-height:44px;font:inherit;font-size:14px;background:#1c2b31;color:#e7e1d2;border:1px solid #637169}.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}article{min-width:0}video,img{display:block;max-width:100%;height:auto;background:#09151b;border:1px solid #42514d}section{border-top:1px solid #41514b;margin-top:28px;padding-top:12px}.result{color:#e6c49e}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}details{margin-top:20px}@media(max-width:630px){main{padding:20px 16px}.pair{grid-template-columns:1fr}}
+</style>
+<main>
+<nav><a href="README.md">結果と再現手順</a><a href="../quality-roadmap.md">品質ロードマップ</a></nav>
+<h1>技から、次の操作へ</h1>
+<p>剣・大斧・短剣の実スキルを続けて使った記録です。今回は採用済みの動作を確認し、SP不足で選んだ技が使えなくなった後の操作復帰を修正しました。</p>
+<div class="controls"><label>武器<select id="weapon"><option value="axe_2h">大斧：列技 → 通常 → 重撃</option><option value="sword_1h">片手剣：横薙ぎ → 通常 → 突き → 通常 → 重撃</option><option value="dagger">短剣：雷 → 通常 → 強攻撃 → 通常 → 強攻撃</option></select></label><label>画面<select id="size"><option value="320">320 × 568</option><option value="390">390 × 844</option></select></label></div>
+<div class="pair"><article><h2>修正前</h2><video id="before" controls playsinline preload="metadata"></video><p>選んだ技が無効になると、操作位置が戦場全体へ移る。</p></article><article><h2>修正後</h2><video id="after" controls playsinline preload="metadata"></video><p id="result" class="result"></p></article></div>
+<p><small>録画には読み込みや確認用の待機を含みます。同じ再生秒数が同じ技の時刻とは限りません。戦闘結果と表示時計は修正前後で一致しています。</small></p>
+<section><h2>最後の技から操作へ戻った画面</h2><div class="pair"><article><h3>修正前</h3><img id="before-return" alt="修正前の操作復帰画面"></article><article><h3>修正後</h3><img id="after-return" alt="使用できる操作へ戻る画面"></article></div></section>
+<details><summary>命中停止中の描画を見る</summary><p>その場で採取したCanvasです。DOMのHUDは別レイヤーのため含みません。先端・接点・支持足を確認できます。</p><label>行動<select id="action"></select></label><img id="contact" alt="命中停止中のキャラと攻撃対象"></details>
+</main>
+<script>
+const weapon=document.querySelector('#weapon'),size=document.querySelector('#size'),action=document.querySelector('#action'),steps={axe_2h:['列攻撃の技','通常攻撃','重撃'],sword_1h:['横薙ぎ','通常攻撃','突き','通常攻撃','重撃'],dagger:['雷の刺突','通常攻撃','強攻撃','通常攻撃','強攻撃']};function contact(){document.querySelector('#contact').src=`after/${weapon.value}-${size.value}-${action.value}-contact.png`;document.querySelector('#contact').style.width=size.value+'px';}function choose(){const name=`${weapon.value}-${size.value}`,last=steps[weapon.value].length-1;for(const stage of ['before','after']){const video=document.querySelector('#'+stage),img=document.querySelector('#'+stage+'-return');video.pause();video.src=`${stage}/${name}.webm`;video.style.width=size.value+'px';video.load();img.src=`${stage}/${name}-${last}-returned.png`;img.style.width=size.value+'px';}document.querySelector('#result').textContent=weapon.value==='sword_1h'?'敵の手番へ移った状態で、使用できる「次の行動へ」に戻る。':weapon.value==='dagger'?'使用できる通常攻撃へ戻り、EnterキーでSPを回復して技を再使用した。':'使用できる通常攻撃へ戻る。';action.replaceChildren(...steps[weapon.value].map((name,n)=>{const o=document.createElement('option');o.value=n;o.textContent=`${n+1}. ${name}`;return o;}));action.value=String(last);contact();}weapon.addEventListener('change',choose);size.addEventListener('change',choose);action.addEventListener('change',contact);choose();
+</script>
+</html>

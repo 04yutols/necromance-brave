@@ -1,0 +1,82 @@
+{
+  "expectedCommit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+  "version": "battle-device-report-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "status": "INTERRUPTED",
+  "startedAt": "2026-11-02T14:16:02.269Z",
+  "code": {
+    "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+    "dirty": false
+  },
+  "device": {
+    "kind": "IPHONE_SAFARI",
+    "model": "iPhone13pro",
+    "os": "27.0.0.1",
+    "browser": "Safari",
+    "conditions": "wifi",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+    "online": true,
+    "secureContext": true,
+    "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+    "viewport": {
+      "width": 366,
+      "height": 605,
+      "dpr": 3,
+      "visualWidth": 366,
+      "visualHeight": 605
+    },
+    "reducedMotion": false
+  },
+  "config": {
+    "enemy": "SKEL_WYVERN",
+    "speed": "NORMAL",
+    "repeat": 20,
+    "profile": false,
+    "seed": 76544,
+    "floor": 1
+  },
+  "loadToReadyMs": 8624,
+  "trials": [
+    {
+      "samplerMs": 0,
+      "renderProfile": null,
+      "index": 1,
+      "status": "INTERRUPTED",
+      "requestToFirstSampleMs": null,
+      "elapsedMs": 1478,
+      "samples": [],
+      "metrics": {
+        "count": 0,
+        "meanMs": null,
+        "p50Ms": null,
+        "p95Ms": null,
+        "maxMs": null,
+        "over50": 0
+      },
+      "truncated": false,
+      "outcomeMatches": null,
+      "cleanup": null,
+      "heapBytes": null,
+      "viewportStart": {
+        "width": 390,
+        "height": 645,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 645
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 645,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 645
+      },
+      "reason": "HIDDEN"
+    }
+  ],
+  "sceneCode": {
+    "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+    "dirty": false
+  },
+  "reason": "HIDDEN"
+}

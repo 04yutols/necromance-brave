@@ -1,0 +1,13 @@
+import{readFile,mkdir,writeFile}from'node:fs/promises';import{createHash}from'node:crypto';
+import{CardinalCharacterPresentation,CardinalEnemySkillPresentation,enemySkillStudyRecipes,enemySkillChainStudyRecipe,renderEnemySkillStudy,ENEMY_SKILL_FAMILIES}from'../packages/cardinal-engine/dist/index.js';import{encodePixelApng}from'./lib/pixel-apng.mjs';
+const root='docs/design/enemy-skill-identity';await mkdir(root,{recursive:true});
+const catalog=JSON.parse(await readFile('packages/ui-client/public/pixel-studio/catalog.json')),rig=JSON.parse(await readFile('packages/ui-client/public/pixel-studio/sword/polish-rig.json')),characters=new CardinalCharacterPresentation(catalog,rig),director=new CardinalEnemySkillPresentation(),actors=['PLAYER','DPS','TANK','HEAL'].map(actor=>characters.renderFrame(characters.recipe({seed:76544,actor,weapon:'SWORD_1H',subjectId:actor,itemId:'skill-variant/reference',enemyId:'study/target',enemy:'WOLF'},'FIRE_SWEEP'),0,{effects:false}).actor),records=[],width=1152,sheet=new Uint8Array(width*320*5*4);
+const patterns=(family,element='FIRE',rank='NORMAL')=>{const pair=enemySkillStudyRecipes(76544,family,element,rank);return[...pair,enemySkillChainStudyRecipe(pair[1])];};
+for(const[row,family]of ENEMY_SKILL_FAMILIES.entries()){
+ const recipes=patterns(family),frames=[];
+ for(let time=0;time<=Math.max(...recipes.map(r=>r.duration))+120;time+=40){const panel=new Uint8Array(width*320*4);for(const[n,r]of recipes.entries()){const f=renderEnemySkillStudy(r,time,actors);for(let y=0;y<320;y++)panel.set(f.pixels.subarray(y*384*4,(y+1)*384*4),(y*width+n*384)*4);}frames.push(panel);}
+ await writeFile(`${root}/${family.toLowerCase()}.png`,encodePixelApng(width,320,frames,40));
+ for(const[n,r]of recipes.entries()){const time=r.impacts.at(-1)+30,f=renderEnemySkillStudy(r,time,actors);for(let y=0;y<320;y++)sheet.set(f.pixels.subarray(y*384*4,(y+1)*384*4),((row*320+y)*width+n*384)*4);}
+ for(const element of ['FIRE','ICE','BOLT','DARK'])for(const rank of ['NORMAL','ELITE'])for(const recipe of patterns(family,element,rank)){const times=[0,recipe.impacts[0]-300,...recipe.impacts,recipe.impacts.at(-1)+recipe.stops.at(-1)+100,recipe.duration],hashes=times.map(time=>({time,sha256:createHash('sha256').update(renderEnemySkillStudy(recipe,time,actors).pixels).digest('hex')}));records.push({recipe,hashes});}
+}
+await writeFile(`${root}/contact-sheet.png`,encodePixelApng(width,1600,[sheet],40));await writeFile(`${root}/REVIEW.json`,JSON.stringify({version:'enemy-skill-study-2',brief:director.generationBrief(),records},null,2)+'\n');console.log(JSON.stringify({path:root,recipes:records.length,frames:records.reduce((n,r)=>n+r.hashes.length,0)}));

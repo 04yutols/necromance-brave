@@ -1,0 +1,365 @@
+{
+  "version": "enemy-presentation-1",
+  "records": [
+    {
+      "recipe": {
+        "version": "enemy-presentation-1",
+        "partsDigest": "e20af68ee7d8e2cdc4e32e42a7b72c4a292af7f1929c491085bfec50042383bd",
+        "seed": 76544,
+        "enemyId": "review/LIZARD",
+        "skeleton": "SKEL_LIZARD",
+        "rank": "NORMAL",
+        "asset": "LIZARD",
+        "tone": 1,
+        "duration": 1000,
+        "impactAt": 450,
+        "stop": 38
+      },
+      "hashes": [
+        {
+          "action": "IDLE",
+          "time": 0,
+          "sha256": "aa1ec943a0dd2ca7d7decbcac13a285da498eb1aa2b53b877455e093a4dc5eb0"
+        },
+        {
+          "action": "ATTACK",
+          "time": 293,
+          "sha256": "d381c881967fade27963c2fc523e7de2bd907f22de8c1ded10e66f845dcde927"
+        },
+        {
+          "action": "ATTACK",
+          "time": 450,
+          "sha256": "48733b3e6cef737ab58a1940d119fcf59de65af2eeaaf71ef5dc3582ed2f1972"
+        },
+        {
+          "action": "ATTACK",
+          "time": 800,
+          "sha256": "c2298d594e2e7932dfc46c722f3c3bb4091ef58e2be564c3ca905867def68116"
+        },
+        {
+          "action": "HURT",
+          "time": 70,
+          "sha256": "7467eb5d06b531d6e106ef29af9089db629bb1002b3553a60903311c29c1d62d"
+        },
+        {
+          "action": "DEFEAT",
+          "time": 250,
+          "sha256": "8d52bb0098237c230490ae22c2a8fe6511297f543c1f3c69ed996823ce889044"
+        }
+      ],
+      "brief": {
+        "version": "enemy-presentation-1",
+        "partsVersion": "enemy-parts-1",
+        "partsDigest": "e20af68ee7d8e2cdc4e32e42a7b72c4a292af7f1929c491085bfec50042383bd",
+        "skeleton": "SKEL_LIZARD",
+        "facing": "LEFT",
+        "locomotion": "WALK",
+        "shape": "A low reptile soldier with one side eye, a long muzzle and neck, two clawed planted feet, two spear grips and a hooked following tail",
+        "lighting": "Indexed color ramps, dark stepped outlines, upper-left light and sparse authored highlight clusters. Keep eyes and teeth distinct from material tints.",
+        "motion": "Draw the spear back, sink into the leading leg, drive the hips and both grips forward and let the tail follow. Keep claws planted and bend the knees on defeat",
+        "variant": "Large variants add separate armor, a crown, horns or thorn parts. Never replace another species or describe a simple image enlargement as a new enemy.",
+        "contract": "256 by 224 native pixels; ground reference 208. WALK has planted feet, FLOAT has no feet and an elevated hem, ROOTED has fixed roots even during a lunge. Rooted battlefield placement accepts a bounded rootOffset on a larger transparent surface. Draw at placement minus the returned origin, using the returned width and height; contact, feet and shadow remain in native placement coordinates. Contact is the visible weapon, claw, mandible or muzzle at impact. Keep source digests and seed/enemyId stable. Presentation never changes CTB, damage, drops or behavior trees."
+      }
+    },
+    {
+      "recipe": {
+        "version": "enemy-presentation-1",
+        "partsDigest": "a0bcddcfe6c8b63411171b4e45cc7843b8dc399ea1f9d0eb3525730a8517813f",
+        "seed": 76544,
+        "enemyId": "review/ARMOR",
+        "skeleton": "SKEL_ARMOR",
+        "rank": "NORMAL",
+        "asset": "ARMOR",
+        "tone": 1,
+        "duration": 1520,
+        "impactAt": 684,
+        "stop": 88
+      },
+      "hashes": [
+        {
+          "action": "IDLE",
+          "time": 0,
+          "sha256": "84e19cd6a0fcb22e4a55abd1ec33d6bdfdb0b97493d79ccbd5a0a29d118d56de"
+        },
+        {
+          "action": "ATTACK",
+          "time": 445,
+          "sha256": "7b621e50ce7d3edb886db371a9d84522c22c1a27ab09280ce54aea98abda5e90"
+        },
+        {
+          "action": "ATTACK",
+          "time": 684,
+          "sha256": "30d625bff19d6c44d91ecb44b6fdee2586c26b6c645888d555542cb31c445561"
+        },
+        {
+          "action": "ATTACK",
+          "time": 1216,
+          "sha256": "c900d98b25bba10dbf4e45075e9cf41375b44cd06459b135ac98566975465a95"
+        },
+        {
+          "action": "HURT",
+          "time": 70,
+          "sha256": "c1b3b0707e7d4ee53157923cfffdfc098c95a385a60a02f90b7797004d74f706"
+        },
+        {
+          "action": "DEFEAT",
+          "time": 250,
+          "sha256": "8b57c1d3e594a548a0e2a35cf7e0f32b263dc188bf4da33ff2449c33ba2d207b"
+        }
+      ],
+      "brief": {
+        "version": "enemy-presentation-1",
+        "partsVersion": "enemy-parts-1",
+        "partsDigest": "a0bcddcfe6c8b63411171b4e45cc7843b8dc399ea1f9d0eb3525730a8517813f",
+        "skeleton": "SKEL_ARMOR",
+        "facing": "LEFT",
+        "locomotion": "WALK",
+        "shape": "An empty closed iron helmet with one side visor, a broad segmented cuirass, heavy boots, separate pauldrons, a following cape and a spiked iron maul",
+        "lighting": "Indexed color ramps, dark stepped outlines, upper-left light and sparse authored highlight clusters. Keep eyes and teeth distinct from material tints.",
+        "motion": "Load slowly through the knees and hips, carry the heavy maul through a deep descending arc, stop on contact and recover late. Let helmet, cuirass and shoulder plates separate when defeated",
+        "variant": "Large variants add separate armor, a crown, horns or thorn parts. Never replace another species or describe a simple image enlargement as a new enemy.",
+        "contract": "256 by 224 native pixels; ground reference 208. WALK has planted feet, FLOAT has no feet and an elevated hem, ROOTED has fixed roots even during a lunge. Rooted battlefield placement accepts a bounded rootOffset on a larger transparent surface. Draw at placement minus the returned origin, using the returned width and height; contact, feet and shadow remain in native placement coordinates. Contact is the visible weapon, claw, mandible or muzzle at impact. Keep source digests and seed/enemyId stable. Presentation never changes CTB, damage, drops or behavior trees."
+      }
+    },
+    {
+      "recipe": {
+        "version": "enemy-presentation-1",
+        "partsDigest": "9ed7bee147090ae70c58ce633457f05091ee2a21de0bf7141b7a780729e0ab6d",
+        "seed": 76544,
+        "enemyId": "review/ASSASSIN",
+        "skeleton": "SKEL_ASSASSIN",
+        "rank": "NORMAL",
+        "asset": "ASSASSIN",
+        "tone": 0,
+        "duration": 760,
+        "impactAt": 342,
+        "stop": 42
+      },
+      "hashes": [
+        {
+          "action": "IDLE",
+          "time": 0,
+          "sha256": "e1ac09528a2f1f3277a34ca8ad5f1770e5c1292586a2e53d8775a3199f811833"
+        },
+        {
+          "action": "ATTACK",
+          "time": 222,
+          "sha256": "6d387bd05e9054119f6549e122de95a55e71a5e31b52614a8470514dca11ed0c"
+        },
+        {
+          "action": "ATTACK",
+          "time": 342,
+          "sha256": "c9d1476c53c95a4fb50dffb45b95db4bf869fdebfaef75c1ed84064a10cdba3c"
+        },
+        {
+          "action": "ATTACK",
+          "time": 608,
+          "sha256": "862565f9f25dfefa7f08890b3d9378a4c94a6248cb797c8f8514054db7ef9b8b"
+        },
+        {
+          "action": "HURT",
+          "time": 70,
+          "sha256": "4950e7477921e40a5ec46c9f0933a9271bb236176f5256888e89ffa5c1656bea"
+        },
+        {
+          "action": "DEFEAT",
+          "time": 250,
+          "sha256": "ade796bb38cc2e4ee34cb0f9d41b39e56f874b463219b9d5442c026549672eb2"
+        }
+      ],
+      "brief": {
+        "version": "enemy-presentation-1",
+        "partsVersion": "enemy-parts-1",
+        "partsDigest": "9ed7bee147090ae70c58ce633457f05091ee2a21de0bf7141b7a780729e0ab6d",
+        "skeleton": "SKEL_ASSASSIN",
+        "facing": "LEFT",
+        "locomotion": "WALK",
+        "shape": "A left-facing masked human with one open eye, cropped cloth armor, two separate daggers, planted leather boots and a trailing scarf",
+        "lighting": "Indexed color ramps, dark stepped outlines, upper-left light and sparse authored highlight clusters. Keep eyes and teeth distinct from material tints.",
+        "motion": "Open with a quick supporting-hand feint, then step through with the leading dagger. Only the real leading contact is a hit; never invent damage for the feint. Let the scarf follow and fold into the knees on defeat",
+        "variant": "Large variants add separate armor, a crown, horns or thorn parts. Never replace another species or describe a simple image enlargement as a new enemy.",
+        "contract": "256 by 224 native pixels; ground reference 208. WALK has planted feet, FLOAT has no feet and an elevated hem, ROOTED has fixed roots even during a lunge. Rooted battlefield placement accepts a bounded rootOffset on a larger transparent surface. Draw at placement minus the returned origin, using the returned width and height; contact, feet and shadow remain in native placement coordinates. Contact is the visible weapon, claw, mandible or muzzle at impact. Keep source digests and seed/enemyId stable. Presentation never changes CTB, damage, drops or behavior trees."
+      }
+    },
+    {
+      "recipe": {
+        "version": "enemy-presentation-1",
+        "partsDigest": "e20af68ee7d8e2cdc4e32e42a7b72c4a292af7f1929c491085bfec50042383bd",
+        "seed": 76544,
+        "enemyId": "review/LIZARD_LARGE",
+        "skeleton": "SKEL_LIZARD",
+        "rank": "ELITE",
+        "asset": "LIZARD_LARGE",
+        "tone": 1,
+        "duration": 1000,
+        "impactAt": 450,
+        "stop": 38
+      },
+      "hashes": [
+        {
+          "action": "IDLE",
+          "time": 0,
+          "sha256": "89ad4a8cbbdd7d0174317d2d9faecdf0534ef210897a151e5eb6fa271276d9fc"
+        },
+        {
+          "action": "ATTACK",
+          "time": 293,
+          "sha256": "7f493252aaa05258f4ec8a87c806db563d31b65f6674d4eec5ac022a4cb9c5e9"
+        },
+        {
+          "action": "ATTACK",
+          "time": 450,
+          "sha256": "48d8b8c8256e729320cce78b92de83a74dc6e3ab43a768e7aff7bd0a093f3e0a"
+        },
+        {
+          "action": "ATTACK",
+          "time": 800,
+          "sha256": "fddc4609231c05b2e3c077bc14a0a9b354fb2425023d4b2a89458229c01d0c77"
+        },
+        {
+          "action": "HURT",
+          "time": 70,
+          "sha256": "a2a425eea48f85263f0d8aa45a9659642591807f6d63ad3c8c200b0f6b5bc305"
+        },
+        {
+          "action": "DEFEAT",
+          "time": 250,
+          "sha256": "970207e2fda50f4fd8263b01377a1f4c4dd10193af38f74281f3279d111e397c"
+        }
+      ],
+      "brief": {
+        "version": "enemy-presentation-1",
+        "partsVersion": "enemy-parts-1",
+        "partsDigest": "e20af68ee7d8e2cdc4e32e42a7b72c4a292af7f1929c491085bfec50042383bd",
+        "skeleton": "SKEL_LIZARD",
+        "facing": "LEFT",
+        "locomotion": "WALK",
+        "shape": "A low reptile soldier with one side eye, a long muzzle and neck, two clawed planted feet, two spear grips and a hooked following tail",
+        "lighting": "Indexed color ramps, dark stepped outlines, upper-left light and sparse authored highlight clusters. Keep eyes and teeth distinct from material tints.",
+        "motion": "Draw the spear back, sink into the leading leg, drive the hips and both grips forward and let the tail follow. Keep claws planted and bend the knees on defeat",
+        "variant": "Large variants add separate armor, a crown, horns or thorn parts. Never replace another species or describe a simple image enlargement as a new enemy.",
+        "contract": "256 by 224 native pixels; ground reference 208. WALK has planted feet, FLOAT has no feet and an elevated hem, ROOTED has fixed roots even during a lunge. Rooted battlefield placement accepts a bounded rootOffset on a larger transparent surface. Draw at placement minus the returned origin, using the returned width and height; contact, feet and shadow remain in native placement coordinates. Contact is the visible weapon, claw, mandible or muzzle at impact. Keep source digests and seed/enemyId stable. Presentation never changes CTB, damage, drops or behavior trees."
+      }
+    },
+    {
+      "recipe": {
+        "version": "enemy-presentation-1",
+        "partsDigest": "a0bcddcfe6c8b63411171b4e45cc7843b8dc399ea1f9d0eb3525730a8517813f",
+        "seed": 76544,
+        "enemyId": "review/ARMOR_LARGE",
+        "skeleton": "SKEL_ARMOR",
+        "rank": "ELITE",
+        "asset": "ARMOR_LARGE",
+        "tone": 2,
+        "duration": 1520,
+        "impactAt": 684,
+        "stop": 88
+      },
+      "hashes": [
+        {
+          "action": "IDLE",
+          "time": 0,
+          "sha256": "8080ecfe51050023999093c5ce12aa4934bb8f72facee26e2c2fd9e03cf7a0e7"
+        },
+        {
+          "action": "ATTACK",
+          "time": 445,
+          "sha256": "9b4d4c67b58fb7d45e38d4e2a417e11e6068577c69f76ec416463c0109fa7c6b"
+        },
+        {
+          "action": "ATTACK",
+          "time": 684,
+          "sha256": "b16eefc8c9217177a3cef0dbb11b3a787f51db11dc7617984f9d54beb3ce115c"
+        },
+        {
+          "action": "ATTACK",
+          "time": 1216,
+          "sha256": "816316e814dd7853dcb5337ccd0ea03c7e68c19fedab94976567cc21854cb8d8"
+        },
+        {
+          "action": "HURT",
+          "time": 70,
+          "sha256": "a274eef23fe9995d79b7f7fbb3732addf273972f952d89c99f51873108acece9"
+        },
+        {
+          "action": "DEFEAT",
+          "time": 250,
+          "sha256": "eba38195fa9b91748fc16c99dea84ffd5b26bf4fde9537e00ce7e0823c6d1eec"
+        }
+      ],
+      "brief": {
+        "version": "enemy-presentation-1",
+        "partsVersion": "enemy-parts-1",
+        "partsDigest": "a0bcddcfe6c8b63411171b4e45cc7843b8dc399ea1f9d0eb3525730a8517813f",
+        "skeleton": "SKEL_ARMOR",
+        "facing": "LEFT",
+        "locomotion": "WALK",
+        "shape": "An empty closed iron helmet with one side visor, a broad segmented cuirass, heavy boots, separate pauldrons, a following cape and a spiked iron maul",
+        "lighting": "Indexed color ramps, dark stepped outlines, upper-left light and sparse authored highlight clusters. Keep eyes and teeth distinct from material tints.",
+        "motion": "Load slowly through the knees and hips, carry the heavy maul through a deep descending arc, stop on contact and recover late. Let helmet, cuirass and shoulder plates separate when defeated",
+        "variant": "Large variants add separate armor, a crown, horns or thorn parts. Never replace another species or describe a simple image enlargement as a new enemy.",
+        "contract": "256 by 224 native pixels; ground reference 208. WALK has planted feet, FLOAT has no feet and an elevated hem, ROOTED has fixed roots even during a lunge. Rooted battlefield placement accepts a bounded rootOffset on a larger transparent surface. Draw at placement minus the returned origin, using the returned width and height; contact, feet and shadow remain in native placement coordinates. Contact is the visible weapon, claw, mandible or muzzle at impact. Keep source digests and seed/enemyId stable. Presentation never changes CTB, damage, drops or behavior trees."
+      }
+    },
+    {
+      "recipe": {
+        "version": "enemy-presentation-1",
+        "partsDigest": "9ed7bee147090ae70c58ce633457f05091ee2a21de0bf7141b7a780729e0ab6d",
+        "seed": 76544,
+        "enemyId": "review/ASSASSIN_LARGE",
+        "skeleton": "SKEL_ASSASSIN",
+        "rank": "ELITE",
+        "asset": "ASSASSIN_LARGE",
+        "tone": 0,
+        "duration": 760,
+        "impactAt": 342,
+        "stop": 42
+      },
+      "hashes": [
+        {
+          "action": "IDLE",
+          "time": 0,
+          "sha256": "8e717d19929f00d8f1be0791d9592e3902cecfe1dd181e8504893d43ca9a8851"
+        },
+        {
+          "action": "ATTACK",
+          "time": 222,
+          "sha256": "cc512283f1f72d33cd1a2d41e23452284078b86cd3ff26010b74ea3dad46c4d6"
+        },
+        {
+          "action": "ATTACK",
+          "time": 342,
+          "sha256": "ad35bdfbb962563168c10e380587e1b00bb3116ec6e00412af02f1023b19b21d"
+        },
+        {
+          "action": "ATTACK",
+          "time": 608,
+          "sha256": "cd9b02c5914d418edc82371c93ed2cc692b99e28e54d4e7446abfa2c6586da23"
+        },
+        {
+          "action": "HURT",
+          "time": 70,
+          "sha256": "d5196eb4433aa04b96ca20521da79e801cabb1814aa89ddde00f350887b0471c"
+        },
+        {
+          "action": "DEFEAT",
+          "time": 250,
+          "sha256": "e2ec4669309fb6b2de158d6407ee49406eab934fd7ad748ea427e52a2ec5b80c"
+        }
+      ],
+      "brief": {
+        "version": "enemy-presentation-1",
+        "partsVersion": "enemy-parts-1",
+        "partsDigest": "9ed7bee147090ae70c58ce633457f05091ee2a21de0bf7141b7a780729e0ab6d",
+        "skeleton": "SKEL_ASSASSIN",
+        "facing": "LEFT",
+        "locomotion": "WALK",
+        "shape": "A left-facing masked human with one open eye, cropped cloth armor, two separate daggers, planted leather boots and a trailing scarf",
+        "lighting": "Indexed color ramps, dark stepped outlines, upper-left light and sparse authored highlight clusters. Keep eyes and teeth distinct from material tints.",
+        "motion": "Open with a quick supporting-hand feint, then step through with the leading dagger. Only the real leading contact is a hit; never invent damage for the feint. Let the scarf follow and fold into the knees on defeat",
+        "variant": "Large variants add separate armor, a crown, horns or thorn parts. Never replace another species or describe a simple image enlargement as a new enemy.",
+        "contract": "256 by 224 native pixels; ground reference 208. WALK has planted feet, FLOAT has no feet and an elevated hem, ROOTED has fixed roots even during a lunge. Rooted battlefield placement accepts a bounded rootOffset on a larger transparent surface. Draw at placement minus the returned origin, using the returned width and height; contact, feet and shadow remain in native placement coordinates. Contact is the visible weapon, claw, mandible or muzzle at impact. Keep source digests and seed/enemyId stable. Presentation never changes CTB, damage, drops or behavior trees."
+      }
+    }
+  ]
+}

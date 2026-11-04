@@ -1,0 +1,21 @@
+{
+  "version": "device-delivery-1",
+  "date": "2026-11-02",
+  "projectId": "appgprj_6ae8216f282081919fc601bbc1d17855",
+  "deploymentId": "appgdep_6ae82be29ed48191ba494608ab33a965",
+  "versionId": "appgprj_6ae8216f282081919fc601bbc1d17855~appgver_24e1a41651ac819198aaadcbd00596ed",
+  "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site",
+  "status": "succeeded",
+  "access": "OWNER_ONLY",
+  "sourceCommit": "70830a3d03f71993be4708dce1908d43e9b3907e",
+  "archiveSha256": "509d4f0dc2f3b12f124013a2ee735bdf26d4d4ad79f3eda260c13192c5ae66e4",
+  "packageFiles": 19,
+  "localWebKitChecksPassed": 3,
+  "deploymentVerifiedBy": "Sites get_deployment_status: succeeded",
+  "physicalIPhoneMeasured": false,
+  "authenticatedPhysicalBrowserChecked": false,
+  "limits": [
+    "Local tests cover the exact static package.",
+    "The owner must sign in from Safari before the first physical test."
+  ]
+}

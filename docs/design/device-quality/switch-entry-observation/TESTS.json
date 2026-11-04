@@ -1,0 +1,19 @@
+{
+  "core": 196,
+  "sourceUi": {
+    "chromium": 8,
+    "webkit": 8
+  },
+  "packagedWebkit": {
+    "switch": 8,
+    "reactionsAndGrowth": 7,
+    "progression": 8,
+    "legacy": 4,
+    "ordinaryEntryNotIncludedSkipped": 1
+  },
+  "passed": 239,
+  "headlessTrials": 1000,
+  "headlessErrors": 0,
+  "gameplayChanged": false,
+  "physicalFixVerified": false
+}

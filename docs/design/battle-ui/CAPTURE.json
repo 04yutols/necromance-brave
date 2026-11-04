@@ -1,0 +1,49 @@
+[
+  {
+    "name": "normal",
+    "width": 384,
+    "height": 192,
+    "frames": 9,
+    "timestamps": [
+      0,
+      133,
+      183,
+      233,
+      283,
+      333,
+      383,
+      433,
+      483
+    ],
+    "source": "Actual LiveBattleScene playback following GameRuntime.advance",
+    "seed": 76544
+  },
+  {
+    "name": "heavy",
+    "width": 384,
+    "height": 192,
+    "frames": 18,
+    "timestamps": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500,
+      550,
+      600,
+      650,
+      700,
+      750,
+      800,
+      817
+    ],
+    "source": "Actual LiveBattleScene playback following GameRuntime.advance",
+    "seed": 76544
+  }
+]

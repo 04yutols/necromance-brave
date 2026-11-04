@@ -1,0 +1,27 @@
+{
+  "version": "device-delivery-2",
+  "date": "2026-11-02",
+  "projectId": "appgprj_6ae8216f282081919fc601bbc1d17855",
+  "deploymentId": "appgdep_6ae8366a20c48191b14c04f0456dd083",
+  "versionId": "appgprj_6ae8216f282081919fc601bbc1d17855~appgver_b2ca9673086881918675d9c1799c077a",
+  "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site",
+  "status": "succeeded",
+  "access": "OWNER_ONLY",
+  "sourceCommit": "8bb11c61d4e36a03a5bbeefcc604ba2bc18df4fe",
+  "archiveSha256": "319e2dc2eb612ef603f3346192cc5a7ad914643390d474888031a20656ed1466",
+  "packageFiles": 20,
+  "localWebKitChecksPassed": 7,
+  "deploymentVerifiedBy": "Sites save_version_and_deploy_private: succeeded",
+  "physicalIPhoneMeasured": false,
+  "authenticatedPhysicalBrowserChecked": false,
+  "limits": [
+    "Published assets completed in desktop WebKit through a local authenticated reverse proxy with service workers blocked.",
+    "Local packaged WebKit tests cover canonical redirects and offline navigation.",
+    "The owner must retry the normal single run on physical iPhone Safari; no successful physical measurement has been received."
+  ],
+  "retryUrl": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone",
+  "implementationCommit": "ddaf2e0843594ec93d1fc923167654ea08e3f8d2",
+  "inputDigest": "2bb7abcc0df928b8957b5f1c4161e2a8a10081342ec320a61fefdf6d1262f370",
+  "publishedAssetWebKitCheck": "COMPLETE",
+  "publishedAssetEvidence": "../delivery-fix/live-after.json"
+}

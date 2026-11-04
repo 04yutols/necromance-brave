@@ -1,0 +1,24 @@
+{
+  "version": "iphone-submitted-inputs-1",
+  "receivedOn": "2026-11-03",
+  "records": [
+    {
+      "file": "raw/demon-normal-1.json",
+      "originalAttachment": "1-battle-device-report-30.json",
+      "sha256": "0e65e8df5136f0c721dd8438e266033a2ed6a1d12777ea2ecc4d42522821dd91"
+    }
+  ],
+  "sourceCommit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+  "expectedSourceCommit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+  "requireMatchedBuilds": true,
+  "requireLoadTiming": true,
+  "diagnostic": false,
+  "speed": "NORMAL",
+  "repeat": 1,
+  "reviewVersion": "iphone-versioned-first-review-1",
+  "trendVersion": "iphone-versioned-first-trend-1",
+  "baselineStudies": [
+    "../iphone-demon-first/raw/demon-normal-1.json",
+    "../preparation-cost/after/chromium-SKEL_DEMON-390-fixed.json"
+  ]
+}

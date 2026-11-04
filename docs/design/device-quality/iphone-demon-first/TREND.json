@@ -1,0 +1,72 @@
+{
+  "version": "iphone-demon-first-trend-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "trialCount": 1,
+  "completed": 1,
+  "targetMet": 1,
+  "p95RangeMs": [
+    28,
+    28
+  ],
+  "pooled": {
+    "count": 138,
+    "meanMs": 17.717391304347824,
+    "p95Ms": 28,
+    "maxMs": 51,
+    "over50": 1
+  },
+  "blocks": [
+    {
+      "trials": [
+        1,
+        1
+      ],
+      "p95PerTrial": [
+        28
+      ],
+      "pooled": {
+        "count": 138,
+        "meanMs": 17.717391304347824,
+        "p95Ms": 28,
+        "maxMs": 51,
+        "over50": 1
+      },
+      "meanRequestToFirstSampleMs": 236
+    }
+  ],
+  "over50Samples": [
+    {
+      "trialIndex": 1,
+      "at": 556,
+      "interval": 51,
+      "phase": "HIT",
+      "index": 0,
+      "actorId": "PLAYER",
+      "time": 319
+    }
+  ],
+  "dpsStarts": [
+    {
+      "trialIndex": 1,
+      "samples": [
+        {
+          "at": 711,
+          "interval": 32,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    }
+  ],
+  "observedViewport": {
+    "width": 390,
+    "height": 693,
+    "dpr": 3,
+    "visualWidth": 390,
+    "visualHeight": 693
+  },
+  "allTrialViewportsStable": true,
+  "q5Complete": false
+}

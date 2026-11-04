@@ -1,0 +1,6741 @@
+{
+  "version": "skill-vfx-1.0.0",
+  "motionDigest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f",
+  "rigDigest": "ab1ceef79c86b71a52be9d299f26fc0491b3880c640e7898da53f2d1863630ac",
+  "cases": 396,
+  "passed": true,
+  "rows": [
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 779,
+      "sha256": "8d5c7c4a5c777983e2d99bc01fcf036d41d3f4eaf0de6ae1e23a180d09d89ffe",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 780,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1100,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 292,
+      "sha256": "91e1798e93c193495c108426de5bae0ae03c9c7f9045abbe51e858c85dafb485",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 339,
+      "sha256": "ddb1733999cd6ff6b0a8645643d610443eaefa96bd614e2e4aaecaf5147566dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 340,
+      "sha256": "8ef5431c4c6a348daebbc67b8c07aef549981a3d68141acbd811a5029fd1b2b9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 357,
+      "sha256": "fc2a1b52cf9bfd035d8bac20431b517daf495e4156547b1cd41d62677b00ef17",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 373,
+      "sha256": "55b6325bd29971dd4332d21de474a2556ea063deab0f67d324e48ec6dda20318",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 374,
+      "sha256": "7a27a64822ea3128a4f62a7fa97ce7aadf028d744b07675a7c1033c2319ab155",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 454,
+      "sha256": "cc5556f3374ca5aec4066eefa5701b2a702d8439fe4284250e71c0b3789e0065",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 237,
+        "right": 321,
+        "top": 181,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 779,
+      "sha256": "8d5c7c4a5c777983e2d99bc01fcf036d41d3f4eaf0de6ae1e23a180d09d89ffe",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 780,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1100,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 292,
+      "sha256": "91e1798e93c193495c108426de5bae0ae03c9c7f9045abbe51e858c85dafb485",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 339,
+      "sha256": "ddb1733999cd6ff6b0a8645643d610443eaefa96bd614e2e4aaecaf5147566dc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 340,
+      "sha256": "8ef5431c4c6a348daebbc67b8c07aef549981a3d68141acbd811a5029fd1b2b9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 357,
+      "sha256": "fc2a1b52cf9bfd035d8bac20431b517daf495e4156547b1cd41d62677b00ef17",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 373,
+      "sha256": "55b6325bd29971dd4332d21de474a2556ea063deab0f67d324e48ec6dda20318",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 374,
+      "sha256": "7a27a64822ea3128a4f62a7fa97ce7aadf028d744b07675a7c1033c2319ab155",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 454,
+      "sha256": "cc5556f3374ca5aec4066eefa5701b2a702d8439fe4284250e71c0b3789e0065",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 237,
+        "right": 321,
+        "top": 181,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "38fdc52998c58eb7975a90b35ac05063fb044315a2ef21d65809528ab3495681",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 779,
+      "sha256": "fd84a0a4363c875933a0427b40c97c1efecd8eddd8d54fca76a25518b093e4ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 780,
+      "sha256": "38fdc52998c58eb7975a90b35ac05063fb044315a2ef21d65809528ab3495681",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1100,
+      "sha256": "38fdc52998c58eb7975a90b35ac05063fb044315a2ef21d65809528ab3495681",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 292,
+      "sha256": "2760230efcff4178ea47b4207bb7aad8cdeb82a8cf8fc6b3e11cd68eedb6bd6b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 339,
+      "sha256": "ef130de30d6efe2b2ea56b19b6100cc42b45b171d335893aa7fb20d525d2772c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 340,
+      "sha256": "fdb7af1741e230c3ca5376b81eb1b676ee1c83da6e4f7e9ce1759183e87a3d3b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 357,
+      "sha256": "256f3baf0baca1cdf379cf898e73b05c0326d19a20376619f44ef77f98a556b4",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 373,
+      "sha256": "68ed2021c361db37af296b6fd6a15ba010d137ead11954f94e4c9197340dbc32",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 374,
+      "sha256": "c022ebb70c53c5b9cdb2796e9cbd2907f38313cd62b13148fde4f4d56152343e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 454,
+      "sha256": "fd02a837154a6567478936ae1c5c5011bbde52ca34c4b5b25615d66f10e57a1a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 237,
+        "right": 321,
+        "top": 181,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 779,
+      "sha256": "53dac63d19dfb2b95f68781b144e3bd99894bdc681790165b231136fc38d83d2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 780,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1100,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 292,
+      "sha256": "77f67fdfc52aaea5ff6b50965e2270ccb5fda3b0c8b974f2281e50c24c61740d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 339,
+      "sha256": "56444f9dfbdaf61a25b2b0f736286e73a6f33dcf77d149ffd9b1f1d6f83e06e0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 340,
+      "sha256": "022a577cfa83dd184d362f753ceea9757f0f04bd5a7735411a38e218b4508cec",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 357,
+      "sha256": "b83d04a0b6467bb59b1979af6d0744ecc635e764f9157cc061c5437f4f6486fe",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 373,
+      "sha256": "51229c4c888d491ae002fe95517a729c09e35af7e14de898975074bb6b560eb2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 374,
+      "sha256": "ca0298468e4c2c4c3343c21651d798d2dee2e3664f26f2c5f9bcfe3632d4ade2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 454,
+      "sha256": "25e2245771438e17e9522311809a132e58991c65ade18df9c5ebc32f31a6703e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 246,
+        "right": 354,
+        "top": 150,
+        "bottom": 241
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 779,
+      "sha256": "53dac63d19dfb2b95f68781b144e3bd99894bdc681790165b231136fc38d83d2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 780,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1100,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 292,
+      "sha256": "77f67fdfc52aaea5ff6b50965e2270ccb5fda3b0c8b974f2281e50c24c61740d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 339,
+      "sha256": "56444f9dfbdaf61a25b2b0f736286e73a6f33dcf77d149ffd9b1f1d6f83e06e0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 340,
+      "sha256": "022a577cfa83dd184d362f753ceea9757f0f04bd5a7735411a38e218b4508cec",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 357,
+      "sha256": "b83d04a0b6467bb59b1979af6d0744ecc635e764f9157cc061c5437f4f6486fe",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 373,
+      "sha256": "51229c4c888d491ae002fe95517a729c09e35af7e14de898975074bb6b560eb2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 374,
+      "sha256": "ca0298468e4c2c4c3343c21651d798d2dee2e3664f26f2c5f9bcfe3632d4ade2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 454,
+      "sha256": "25e2245771438e17e9522311809a132e58991c65ade18df9c5ebc32f31a6703e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 246,
+        "right": 354,
+        "top": 150,
+        "bottom": 241
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "4779b92847c933329047aad1e08cfc5ba23365c54936ef6d0d3565a2ba3d7a70",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 779,
+      "sha256": "f30f5e3601f4df0483eb95a3b6d5dc8d4d7d04f88ee42c9b30e8492a2d4de5cf",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 780,
+      "sha256": "4779b92847c933329047aad1e08cfc5ba23365c54936ef6d0d3565a2ba3d7a70",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1100,
+      "sha256": "4779b92847c933329047aad1e08cfc5ba23365c54936ef6d0d3565a2ba3d7a70",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 292,
+      "sha256": "412afc6ee851d39f94f4809437ad36a4b73287fbf1b64f38560e54fef6fd10b2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 339,
+      "sha256": "01ff6ba0ca4526600148b6e6a60dbf2f135949a87148f4d7af483b1c0eec7f05",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 340,
+      "sha256": "d094317ea83ca91d8d1fa1830a716c9292d5a83640fa3c3ae9f2c4bbf196579d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 357,
+      "sha256": "c08d6629656cd312e339736ca7859d5f5228e78ab7fffa932d02f009f4d0d9e8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 373,
+      "sha256": "8edfe6e47dc59dba0c260e82904d31da123371c620c434860ecf50f63aabe2d7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 374,
+      "sha256": "e5ca0fe68cf789573ff42cef72beb0e7c4b7ac1e98f9c8e743b3e38a7e0fe15a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 454,
+      "sha256": "c486d10410893d6544496479a38ed1c88d4e8eeab5aa5748d1052850155f5315",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 246,
+        "right": 354,
+        "top": 150,
+        "bottom": 241
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 779,
+      "sha256": "16aa4027eeeb4ce0eaa0252e3d2274fa9128ee7e9134cd1a81105ccd550875d2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 780,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1100,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 292,
+      "sha256": "5189f2d4bf45ad3686c8786aae920f6283ead06469c4d48dcfecc335e5dc1ad8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 339,
+      "sha256": "68d72503d3bf2be6c103d0f2bc74cda7e6d3952fcb4fe27d08926959e5c81159",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 340,
+      "sha256": "929da4c68df65dea51b2d91e4946d775b186034dbfa32dc914087d99997cbb8b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 357,
+      "sha256": "6a45b795187d3a8157dc9dd0a1f540cae069e95ec033163a217b0689cea4b7ea",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 373,
+      "sha256": "a94c0910e6b1f18e56331799e9e64c459a4e15c1b1e67977286ed6c911555f9f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 374,
+      "sha256": "206390b0ca7c9cad1f8e4e866e7bbaa57a3cc8596f3ae0d77f52c4eb8b25e654",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 454,
+      "sha256": "a1179c9022a0d340786b18bec71d9143ec2a994f348c65ea5b30f92107883fdd",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 229,
+        "right": 379,
+        "top": 101,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 779,
+      "sha256": "16aa4027eeeb4ce0eaa0252e3d2274fa9128ee7e9134cd1a81105ccd550875d2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 780,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1100,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 292,
+      "sha256": "5189f2d4bf45ad3686c8786aae920f6283ead06469c4d48dcfecc335e5dc1ad8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 339,
+      "sha256": "68d72503d3bf2be6c103d0f2bc74cda7e6d3952fcb4fe27d08926959e5c81159",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 340,
+      "sha256": "929da4c68df65dea51b2d91e4946d775b186034dbfa32dc914087d99997cbb8b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 357,
+      "sha256": "6a45b795187d3a8157dc9dd0a1f540cae069e95ec033163a217b0689cea4b7ea",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 373,
+      "sha256": "a94c0910e6b1f18e56331799e9e64c459a4e15c1b1e67977286ed6c911555f9f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 374,
+      "sha256": "206390b0ca7c9cad1f8e4e866e7bbaa57a3cc8596f3ae0d77f52c4eb8b25e654",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 454,
+      "sha256": "a1179c9022a0d340786b18bec71d9143ec2a994f348c65ea5b30f92107883fdd",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 229,
+        "right": 379,
+        "top": 101,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "847c0c4393a0b5410a1ff9393548246d1f64623b1e2314ef4f894c32ebe09f8a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 779,
+      "sha256": "ebdd43ac2108f53f73c916204b63e2135ce4f2a3d9926fcde3c6471a9c2d09e7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 780,
+      "sha256": "847c0c4393a0b5410a1ff9393548246d1f64623b1e2314ef4f894c32ebe09f8a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1100,
+      "sha256": "847c0c4393a0b5410a1ff9393548246d1f64623b1e2314ef4f894c32ebe09f8a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 292,
+      "sha256": "2e1bbe5a4e7405617b6d150b69885000470154587929b4eaf158958f77e14037",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 339,
+      "sha256": "39ac100a3b0938a4e9aa0c3ae1a76592d3c6ebc29f0ccded9c16d7c0efddf205",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 340,
+      "sha256": "4a331d1a86c1bfedda759a23e87bc82b7f0ad315697f7fcb31a1856a07631ed1",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 357,
+      "sha256": "4f9ad7b594c53e4ad56d3c4bf1d00ed76437809a576f9a88b58c2a76ac11dc8c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 373,
+      "sha256": "f90732971537535b9fb7f31769a2155a52025706de64c73b968a120bff0f9d24",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 374,
+      "sha256": "9dad1bca07053433e3aa9d574bec0602a70eec75bf540d2b788973dcfe0737f1",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "NORMAL",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 454,
+      "sha256": "d2f7f769377f0f32e9ab1ae0eb1860f12f0d9bca45e077f0c173e219852a3579",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 229,
+        "right": 379,
+        "top": 101,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 943,
+      "sha256": "8d5c7c4a5c777983e2d99bc01fcf036d41d3f4eaf0de6ae1e23a180d09d89ffe",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 944,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1264,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 403,
+      "sha256": "5b6d473aa60c409c75ef29a972cab19b09922b0630b7ad1f96d19e1b0cc92ca9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 450,
+      "sha256": "bac095082e9630e85bde18155fbba2710951ed7ed08e06fe55f7127b4d8eeca3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 451,
+      "sha256": "9792f26bb840494b7a6f09f55833cf0d9cb10f7807367ff342576e0efae87347",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 470,
+      "sha256": "ed9c8dd0cee06e6a005834178e0d00f0eafc9646f36174ca54e8be50270ff58d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 488,
+      "sha256": "de32ad261bb6753ee9eaeef95ec47d414c8d0fd1b7419578833cf50e88e11c2b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 489,
+      "sha256": "e99b8823e81a4bde21d8ef537e1015d4b466da92b40587d0634cfed35a9f1f2f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 569,
+      "sha256": "370d0e3b4b00c7c2428d9700c93ab682fd63a759b17b57bf5de72681e7cff865",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 239,
+        "right": 322,
+        "top": 181,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 943,
+      "sha256": "8d5c7c4a5c777983e2d99bc01fcf036d41d3f4eaf0de6ae1e23a180d09d89ffe",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 944,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1264,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 403,
+      "sha256": "f77d99f8218eab99ebbb3d9f78ac4817dc047514d8edfdcd84b945370e30a511",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 450,
+      "sha256": "f370837cc6f64728dfee17564f25b66f28a2571ae59501191e0aa777a634f96a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 451,
+      "sha256": "56228393db72d90c3e6474cac38c5c3d72f193b6cebb5932f8c5384665f88b65",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 470,
+      "sha256": "beb350b7087d8f8f60e030e63d508d50865f645d2234c50dc7f009d2518a42c9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 488,
+      "sha256": "21f52f2ee64a4b5d50b69194f579e0ddf0c7c94ade9c5945f9b52c82df833ccf",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 489,
+      "sha256": "d406d8f32f3fb7bb3d42905b09a284f188a8e82067a1b72fb7315adb86263a7a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 569,
+      "sha256": "5e599c621be43427c3b870062ebdfc7b22f0d5ce2d6532faed5b2e3925fd65cb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 239,
+        "right": 322,
+        "top": 181,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "38fdc52998c58eb7975a90b35ac05063fb044315a2ef21d65809528ab3495681",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 943,
+      "sha256": "fd84a0a4363c875933a0427b40c97c1efecd8eddd8d54fca76a25518b093e4ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 944,
+      "sha256": "38fdc52998c58eb7975a90b35ac05063fb044315a2ef21d65809528ab3495681",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1264,
+      "sha256": "38fdc52998c58eb7975a90b35ac05063fb044315a2ef21d65809528ab3495681",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 403,
+      "sha256": "126b6697bf9841f32987427071359b971da612844ce351b9906b4adb6545fe03",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 450,
+      "sha256": "760f1c7d780e5d00b7d4d1632c13fbda8731c6f60f1f24a0f7bfa20e3c3f83ff",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 451,
+      "sha256": "9be9a8ecc0f9a4ced2b42e4f2964189f0cb3691ab357e5ad7c8a41d2ee2929d5",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 470,
+      "sha256": "5ed9560a7d517f97d7308f0a08193808314b5087e490a50a9722f19bb417f45b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 488,
+      "sha256": "2abb99ea4898b35a470fb3537319873be948de33c837b46efba9891a45540121",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 489,
+      "sha256": "3990064a1b1e957725e774cc7c4ee8ed25bdadb0cd338188578ff554d836cede",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 569,
+      "sha256": "c70aa9b38ce81c946713b3b0b66ddb57373cd183c5e4096fef8349632d26d424",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 239,
+        "right": 322,
+        "top": 181,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 943,
+      "sha256": "53dac63d19dfb2b95f68781b144e3bd99894bdc681790165b231136fc38d83d2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 944,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1264,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 403,
+      "sha256": "3256f8fbfba0b67ba1e4226d67cd71c1a3c1be7abf13a6f2b3086fc9db9d1e01",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 450,
+      "sha256": "d24afe9754d3cee723343fc834f5b95f9675f300cd897ec3f97f09208e04088f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 451,
+      "sha256": "ce868493b91be5444ab4344ada124159d27dbdea3e4cd564a0f49b4083b91665",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 470,
+      "sha256": "278216c523fac907df9f62612dbd2697765be3a301f9c47d4febcb00e1ff9779",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 488,
+      "sha256": "38629e2ddfbe347bd5f2bf1db22ea6c456a0a3cc1c15dea72be41c846c258f20",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 489,
+      "sha256": "fb7c9b3ada4ea4c4fb66c88dd8f45dd3edc2d86868a482fe77df102aac2b9a5b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 569,
+      "sha256": "32426c9f9c5bdf194dafb1786b1a59690c9c09e37a878d1d55bf46dfd92a59bb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 246,
+        "right": 355,
+        "top": 149,
+        "bottom": 242
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 943,
+      "sha256": "53dac63d19dfb2b95f68781b144e3bd99894bdc681790165b231136fc38d83d2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 944,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1264,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 403,
+      "sha256": "26ba65e9e189f3c9d70b31884ffee559752c4bd123a92d4c2518cf9e85599d5a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 450,
+      "sha256": "a2192a0b113df33da04aa3bc33bb513ea776a412868de7c5edce30dace1d4586",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 451,
+      "sha256": "5f38ee42aa9e27f79c39c8735789fc7df39e2065bd9a834ed2af434f972983ec",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 470,
+      "sha256": "0468ea47e562dc1407f80cb33deacd2aab881662b23563f9e8077b22ca4322cb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 488,
+      "sha256": "f54d9ed452444acd6720beeb2bf637e4a7d1552a13eaa6990628cff19510086a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 489,
+      "sha256": "4d4df698c5a342c564fe10890d42cc4bc3a29b061dcbbd5212cd7ea4365cb862",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 569,
+      "sha256": "7aa7f6c1c8e058a64a91d7a026132dde5ffa2fb787183d1b7f166844a02efde2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 246,
+        "right": 355,
+        "top": 149,
+        "bottom": 242
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "4779b92847c933329047aad1e08cfc5ba23365c54936ef6d0d3565a2ba3d7a70",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 943,
+      "sha256": "f30f5e3601f4df0483eb95a3b6d5dc8d4d7d04f88ee42c9b30e8492a2d4de5cf",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 944,
+      "sha256": "4779b92847c933329047aad1e08cfc5ba23365c54936ef6d0d3565a2ba3d7a70",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1264,
+      "sha256": "4779b92847c933329047aad1e08cfc5ba23365c54936ef6d0d3565a2ba3d7a70",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 403,
+      "sha256": "0472597b45e31c97114c1fd36e0c74e01e65cff33dd5db1e2c3360014b9bae7a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 450,
+      "sha256": "94765a26ebcf5f09e255ad6bd4157f9e3dee1fd3466bd8a5507547c563f4b25d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 451,
+      "sha256": "748ae1172d23ac5ca2f2fdca6fa370db941806ce4ac1c2aeff727f868c36f0bf",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 470,
+      "sha256": "0f095b4aaadf2a2b005dbf24cff35dda997a80bc2571e3092af69437838d3080",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 488,
+      "sha256": "95d8d0ca2aaf8c0d8be32f34dadfa8da4893937344869092c348b208f624fef8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 489,
+      "sha256": "54341ec474d3de01f433e7d7ab06373d75dad1e33a87737b9a08a21236fd3a85",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 569,
+      "sha256": "666d37153c0ceb6accae5f32037ef70597895469ce6c85dbc2bb399f8889dc30",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 246,
+        "right": 355,
+        "top": 149,
+        "bottom": 242
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 943,
+      "sha256": "16aa4027eeeb4ce0eaa0252e3d2274fa9128ee7e9134cd1a81105ccd550875d2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 944,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1264,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 403,
+      "sha256": "be3f95e64204b2cccdc2f73b79e0b89871c077448b6360c48dbc24a42b1c29c6",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 450,
+      "sha256": "ff69ea22b6945df9c3a13c5d0bc9519dbea45bbfb6be59eb0cb56a4b62fd66d4",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 451,
+      "sha256": "9cf20fe0569c7bfee32fd263f122223a34073f4d09916d2da9287a455e215b42",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 470,
+      "sha256": "fb5f55c0b2e8f40ae2da61e02052c5a835c5e30771ef79be0c2d3b5c606571a5",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 488,
+      "sha256": "b770d56c4abc2c5346d6f3f9aa3c7fe8c3adfbe3188f2ee7a095a26991d78011",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 489,
+      "sha256": "2c9a6767111f21bcf708a4f45bc1dac25c7f418e4ba857f4999cb59f849c5521",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 569,
+      "sha256": "d269433cfa5d0496e4a316d6d826ca8247e7e3a4dfebc0e8f87ff067193bd647",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 230,
+        "right": 380,
+        "top": 101,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 943,
+      "sha256": "16aa4027eeeb4ce0eaa0252e3d2274fa9128ee7e9134cd1a81105ccd550875d2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 944,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1264,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 403,
+      "sha256": "fd7ab68f281d5afece524094f4d5252de6f656d04c16f30670d2a0146315babc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 450,
+      "sha256": "c446ea4cf4322a14c76bf0a5098902890de0dd9813b4252a579dd6aa157b976e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 451,
+      "sha256": "f2f73bbc087f2230e36de682187d277a3efb82d7fffd78f092406dd212325c38",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 470,
+      "sha256": "8767e87c16a80b6b896fc1cadf7ddf7307064eecaad751b33690fd6c6cc9427c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 488,
+      "sha256": "63d5071063457485813be2addfef3e6f97df00a1491a12d29df27154983495e9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 489,
+      "sha256": "c29d32d44abfb61518f9efbf0110f84c95be158f87ae7a7c8b8dd85f60bebc4f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 569,
+      "sha256": "045ee62fdd4fe16abf82da0082c3c95f6a8a8fb232127c6fbbd4816ec3eecefd",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 230,
+        "right": 380,
+        "top": 101,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "847c0c4393a0b5410a1ff9393548246d1f64623b1e2314ef4f894c32ebe09f8a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 943,
+      "sha256": "ebdd43ac2108f53f73c916204b63e2135ce4f2a3d9926fcde3c6471a9c2d09e7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 944,
+      "sha256": "847c0c4393a0b5410a1ff9393548246d1f64623b1e2314ef4f894c32ebe09f8a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1264,
+      "sha256": "847c0c4393a0b5410a1ff9393548246d1f64623b1e2314ef4f894c32ebe09f8a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 403,
+      "sha256": "4371d6f152ebf8fd73a32476c2a7de1b52f1e5eef25a37ca1c8448a3eefddb66",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 450,
+      "sha256": "9e40b8281425422eba075a8ad1ff8e9ec022262402823b7fbe95fb7cc8f8cff3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 451,
+      "sha256": "2a3292c61455b3fd77af84e704ed8dea63b6918b97b63ae5dfbdfda4c92ee66f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 470,
+      "sha256": "86151ef3b2b49c7773cf46deb0adfb59e1aeb4de0a4df63b4fa1048ad8faf72d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 488,
+      "sha256": "f070e9d7778d7eddbf2662183ff7f67adce5ad73185573b6154c4b0389f83497",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 489,
+      "sha256": "eac3e81d35366b03a523e20e19cd813699eae8987dec1f1fc582541b9e8b3a02",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "FIRE",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 569,
+      "sha256": "b0a9f9c19499f8cbe6b7759eed6b32c82a78efffbaddb39f32acb82f6cc0eaf3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 230,
+        "right": 380,
+        "top": 101,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 592,
+      "sha256": "b0c74c686ef80fd37172e77bd61033bf59bf0faa746032e2341b5c060e62ec5e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 593,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 913,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 210,
+      "sha256": "3e53deba45b2d476839643815b72b224b963b8106734cce1ee3cdb50be9dc317",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 257,
+      "sha256": "4217f7443bf32e77a606706ea6dbed45e88cd94acaef695ecd859b7afb758df7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 258,
+      "sha256": "8b98b2f0fee569dba5df141bd4b83724eb3170d27819291e75687644b9e6e55c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 271,
+      "sha256": "c41fbbad8eeb193ce588ac75d57e83c0fd59093eac9fa26d348ad58eaaad9e9c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 283,
+      "sha256": "9bacc5da08541b7bcc63740a5484f323e33f533330cf954ad420c1d3274f8b06",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 284,
+      "sha256": "9d90bf035208354ded2c1dd9419ea3e5198037d3dc7924d1a57584bee53eb3d3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 364,
+      "sha256": "8a5fa767235ce8a9010c827541fc21fb37e4dc9098b643318c5b79d9b57af77c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 236,
+        "right": 319,
+        "top": 181,
+        "bottom": 242
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 592,
+      "sha256": "b0c74c686ef80fd37172e77bd61033bf59bf0faa746032e2341b5c060e62ec5e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 593,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 913,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 210,
+      "sha256": "3e53deba45b2d476839643815b72b224b963b8106734cce1ee3cdb50be9dc317",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 257,
+      "sha256": "4217f7443bf32e77a606706ea6dbed45e88cd94acaef695ecd859b7afb758df7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 258,
+      "sha256": "9d4de28f37964d22451bad6a77538e21cb6d3049053908fc524abad216087e60",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 271,
+      "sha256": "fd17df89fc654fc2be9fedc3365cd700fc9cf1945791d22f645cd8b9943fe504",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 283,
+      "sha256": "09c78cde045b4ccc73789203b68fa9b77690b862820210f708499038c2af30cb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 284,
+      "sha256": "f80763225abcc4cf0ceef1fb8c0ab4088ca85e4502c9ef133bc313bd977dd20d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 364,
+      "sha256": "b79a2f06c0492e155799e330e735f2883ca3a0201dcf8125e9df42484ee45016",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 236,
+        "right": 319,
+        "top": 181,
+        "bottom": 242
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "38fdc52998c58eb7975a90b35ac05063fb044315a2ef21d65809528ab3495681",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 592,
+      "sha256": "76a6cfe2109cbdc7be60eda499bbacaffea427770d00a6162a611f750a8afbf7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 593,
+      "sha256": "38fdc52998c58eb7975a90b35ac05063fb044315a2ef21d65809528ab3495681",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 913,
+      "sha256": "38fdc52998c58eb7975a90b35ac05063fb044315a2ef21d65809528ab3495681",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 210,
+      "sha256": "3fc3bf6a2478c3a8546c33aebad8ea7e5b91ed519bb48a23214e3a3e63c38b46",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 257,
+      "sha256": "1686dedb315c3368bad13e0a0c7422e57e9a2b5dd0469f2c525276b918d18798",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 258,
+      "sha256": "ab4364e955ad2ace9820f96128a199208bd7a74c6148aa534f383357aa043fa2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 271,
+      "sha256": "99c2b5a6ceadb447442884172784102de366387a3de7cc73f5dcc9571e350986",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 283,
+      "sha256": "c93bfcd8a2f6e5fd85d38edb26b0d329c1086263df23855cb7c3d34d1649aaa1",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 284,
+      "sha256": "a6b9eb0c61229f78ce9343f7242dcffd24b9eb59314b0d39cb8c386c6450f9b4",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 364,
+      "sha256": "3dd575bb8dd93720f1993b2f6ea0dba8e2ada25a23d7ef8e305e110be9cda191",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 236,
+        "right": 319,
+        "top": 181,
+        "bottom": 242
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 592,
+      "sha256": "5de5cdefe8725c29ba27ece45b27c6997c80f3e072dd2c21853b5f39709d8236",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 593,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 913,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 210,
+      "sha256": "fbb029a3d0c232ef837ca8234d44b1a939898d84cfbb805a896eac72b3f939bc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 257,
+      "sha256": "4913e8d95f6abe77da0e15480d36f7403b437aca80df7c917e9b4a84efbe65f7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 258,
+      "sha256": "aa476f9b99469ac20fbc40cc7b884d9d5e4e5b36f203d7df3d1ca8ac400645bd",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 271,
+      "sha256": "9c8ffd5968c01fb11fb6475e853e9cf7beb27582d5550df0d802a5c35c3c5bb4",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 283,
+      "sha256": "3e8bba44c71079d4c4fc1e127ba198cb931250fac8918d8e44f1c8baac806691",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 284,
+      "sha256": "ffbe7374a5b066a1e7aaaf839d513c6aa47eebd1ebabdbb6a38ec98787377879",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 364,
+      "sha256": "6b2ff44bac7c7db9603c39b84188321ecb993877d382552757518d0e0686e188",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 244,
+        "right": 353,
+        "top": 150,
+        "bottom": 241
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 592,
+      "sha256": "5de5cdefe8725c29ba27ece45b27c6997c80f3e072dd2c21853b5f39709d8236",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 593,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 913,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 210,
+      "sha256": "fbb029a3d0c232ef837ca8234d44b1a939898d84cfbb805a896eac72b3f939bc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 257,
+      "sha256": "4913e8d95f6abe77da0e15480d36f7403b437aca80df7c917e9b4a84efbe65f7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 258,
+      "sha256": "76571123463e70593cb56d9e1984c6f04d8147b36cb0fed4c6e4c0ba089f0522",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 271,
+      "sha256": "58549b06d54577fade049fedb36024fb42c64efb5fbe80a208c9ca63f5edc4a4",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 283,
+      "sha256": "27372d5a58f96de29576491ac601a8b3315653006aba5d925a1cc1227f587042",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 284,
+      "sha256": "4e6718a8968101940915e18a78c21e49b0fc8bca4e509c586c321deb75356097",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 364,
+      "sha256": "e8bd75b9eb86800e2b80f77385d00048df30a372298474b92d03206571c577c3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 244,
+        "right": 353,
+        "top": 150,
+        "bottom": 241
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "4779b92847c933329047aad1e08cfc5ba23365c54936ef6d0d3565a2ba3d7a70",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 592,
+      "sha256": "bab8d39f41b3f39047a5f0b0ca14c6db4af7de2c0878e6f8bf407f7d4730bc17",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 593,
+      "sha256": "4779b92847c933329047aad1e08cfc5ba23365c54936ef6d0d3565a2ba3d7a70",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 913,
+      "sha256": "4779b92847c933329047aad1e08cfc5ba23365c54936ef6d0d3565a2ba3d7a70",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 210,
+      "sha256": "a9b2cc264851d1b93276c2ba38aee35bee597836bf8d52877966be1ccbd8dc8b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 257,
+      "sha256": "d37ed57fce82fede0f93dd34cd31c1dbba6c0591e6c1839b6118b0eea8a618e7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 258,
+      "sha256": "d15888deda389f885a3026ca30e093490dc945353619e090514eb783056fd2c2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 271,
+      "sha256": "2efe9406466d2a6b690ea1a9ad83929ecc9606468f1a84e2aea84cb1dbb07865",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 283,
+      "sha256": "ad3d6795faf0035cce6948be958caa1d9f1c47336ca42ba1da3a47e1b20a95d0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 284,
+      "sha256": "e0e7aac065e80a93bc6296d1c968aaea12e7dcd194312ba0825af52ea3b669f1",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 364,
+      "sha256": "fe979fd52189469809710925ad1f1296821c1ea11e16c2fcfbbda526d4ca0dda",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 244,
+        "right": 353,
+        "top": 150,
+        "bottom": 241
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 592,
+      "sha256": "58c1a390ebd26257ba4512063ce88219420a417e18e1d6be37f07d2b91c8b731",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 593,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 913,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 210,
+      "sha256": "b6917afdbfc58b3efa33251f6ff89c389bd9b54c79aa694b5db63df7ab7dddb5",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 257,
+      "sha256": "9d14d5ffe78ff3298a824ab7cd3e92bdd7729f260aae6cc7fb743fb717d4a42c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 258,
+      "sha256": "7f9db8d657b6c0b4feee00290c6f3eeaa8075a1b92e4fd3e8b0621924278541c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 271,
+      "sha256": "4c3fae34517d35ce4fa61287189fa7dc63c4c9699d1a8849537234af7a013131",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 283,
+      "sha256": "7b6b39a53bee117c27e9d9e4b0c92c1fa7d640411bde2dc7807b305f85e096f2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 284,
+      "sha256": "50ec64c08037c1ca020af2fb84bb622e76511d83ba3fd21c51894e286d8c08ca",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 364,
+      "sha256": "5c1d51784426aca3fa6f82d4037ea79b860509d04ce69b931e6d4e4d6e946e6c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 228,
+        "right": 378,
+        "top": 101,
+        "bottom": 242
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 592,
+      "sha256": "58c1a390ebd26257ba4512063ce88219420a417e18e1d6be37f07d2b91c8b731",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 593,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 913,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 210,
+      "sha256": "b6917afdbfc58b3efa33251f6ff89c389bd9b54c79aa694b5db63df7ab7dddb5",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 257,
+      "sha256": "9d14d5ffe78ff3298a824ab7cd3e92bdd7729f260aae6cc7fb743fb717d4a42c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 258,
+      "sha256": "07c0d6f1e28674061a1b90c08a8ae53babd992769ec24c11f004a17244303a08",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 271,
+      "sha256": "c3776f102586a27db7e449274b37bcba3f08014954e7b23f68d375440ceba2a0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 283,
+      "sha256": "54e8bdebc82f1e695a613981789067b4dc397f39c81a836cdfacacdf4594675c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 284,
+      "sha256": "d0a5b8a6c2e42e771dcca6871df431101d79f6a6ae967aa325520e7d97c5bdb7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 364,
+      "sha256": "822506e5d9c176581b54ff8b2acdebe7aa9c53b5059babbe23ff4a4736b63bf9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 228,
+        "right": 378,
+        "top": 101,
+        "bottom": 242
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "847c0c4393a0b5410a1ff9393548246d1f64623b1e2314ef4f894c32ebe09f8a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 592,
+      "sha256": "33edea048c6542a67bdc7979f669ba65e08c3fb52f3ebfd4b298d34ce374606a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 593,
+      "sha256": "847c0c4393a0b5410a1ff9393548246d1f64623b1e2314ef4f894c32ebe09f8a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 913,
+      "sha256": "847c0c4393a0b5410a1ff9393548246d1f64623b1e2314ef4f894c32ebe09f8a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 210,
+      "sha256": "edca8a8010560a1831fe82e38540aa36872bb7a915433cde8b82382072a266f3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 257,
+      "sha256": "24b92d8374691c787131705d9a289e2bd6e8463ec5f4de054e6071de602cbd41",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 258,
+      "sha256": "9b88b3c268b9a30bc9e71004155ccb4938dadb241199563c228a9489d03b1fbf",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 271,
+      "sha256": "c32bdec6065fa50cb47b96fa1371132dd56e1e6d7c40091a117fa98f51b41c66",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 283,
+      "sha256": "fc08bbf1bd654b3a2ab1183c1c51fbe42132bbdeb68a684ba0372e5e50afe124",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 284,
+      "sha256": "cf28dbed665dbff4156a64b54ee7ec929ebfb42e9f5b63fb9c8a559325b1ef1e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "LIGHTNING",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 364,
+      "sha256": "b2d14a7f512b5f6cbfe53823ebedcf2adaa7b3fc2cb987bf41df4323b5a9542e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 228,
+        "right": 378,
+        "top": 101,
+        "bottom": 242
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1117,
+      "sha256": "8d5c7c4a5c777983e2d99bc01fcf036d41d3f4eaf0de6ae1e23a180d09d89ffe",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1118,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 1438,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 507,
+      "sha256": "9572a5fec642c35c6d9bf29053eeb2dcc4644d7d5214fc31e8d87988655eb25a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 554,
+      "sha256": "922b16f3c355cf2e4148c35931328e0cf439aed57756d1d1803db6e023e5f835",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 555,
+      "sha256": "2cc6bb9dab659260745d945cb8870f92bc928966e0d3a6240816f0c00cbe5408",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 577,
+      "sha256": "fd72baefb7168ae0301103b037c61d179af8aebedb0d1049d5edd383015da8ae",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 598,
+      "sha256": "90e9f043ab4b4b9dfbcf862e1d5d1f63141a0955214ca276d6014388669dd0ef",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 599,
+      "sha256": "317b62b4280806702862eeab7da0bb6e4f62cce265c53e63268388d524e6cecc",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 1,
+      "time": 679,
+      "sha256": "0352780c4a44ecc5e2be65484b0b21c08e61e540cffff46d12b03a33f04620fd",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 237,
+        "right": 321,
+        "top": 181,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1117,
+      "sha256": "8d5c7c4a5c777983e2d99bc01fcf036d41d3f4eaf0de6ae1e23a180d09d89ffe",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1118,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 1438,
+      "sha256": "833a508dad97c1d3585c39316e13ea120d45698ccd2adeca79e0d05b2d6b214f",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 507,
+      "sha256": "9572a5fec642c35c6d9bf29053eeb2dcc4644d7d5214fc31e8d87988655eb25a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 554,
+      "sha256": "922b16f3c355cf2e4148c35931328e0cf439aed57756d1d1803db6e023e5f835",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 555,
+      "sha256": "237b2a9d7273a8f290fea1a110c829ee1e1e5bae24140dcad8e76cd90261cc76",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 577,
+      "sha256": "df92acb73000c26ceeb2dfa1439412d8772319519bc5ba9e525bb477e9504167",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 598,
+      "sha256": "c1a6be650053636c6da52c693fe4aeb603a676ca139c646981aeb4d6d1266bb3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 599,
+      "sha256": "005dbebb5cd9a79d6fa00ed7bbeec144f5ef919acf0ed5a914be466ea006a77b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 2,
+      "time": 679,
+      "sha256": "fc22135561a321a15d2fa99f63c4e28bc241b7ab171fc4d290f649ce2c9e5eca",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 237,
+        "right": 321,
+        "top": 181,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "38fdc52998c58eb7975a90b35ac05063fb044315a2ef21d65809528ab3495681",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1117,
+      "sha256": "fd84a0a4363c875933a0427b40c97c1efecd8eddd8d54fca76a25518b093e4ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1118,
+      "sha256": "38fdc52998c58eb7975a90b35ac05063fb044315a2ef21d65809528ab3495681",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 1438,
+      "sha256": "38fdc52998c58eb7975a90b35ac05063fb044315a2ef21d65809528ab3495681",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 507,
+      "sha256": "eb23870c03211658ecd7577a695ed467716dc918db427f648f634f1e25e3418c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 554,
+      "sha256": "a65e3706cdd516bb661af56158b666830bea339eff416d838effe7374b009538",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 555,
+      "sha256": "231a7b85571d47742767abdffd65fd308ee859dd84a360f164dcdc5322f17087",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 577,
+      "sha256": "03b2579e70a9c517940f630ae9c8e8df9911428c5b4e0ef0b65c0dd1a8aee0d0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 598,
+      "sha256": "5cb11316490e101f00530f2dee0081ca810ca47e40f111af0fff9e666a779ea4",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 599,
+      "sha256": "a25119e2812eff28163aa8cee8b2681d31a200224000845b32e0d8dbab2faaba",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 227,
+        "right": 310,
+        "top": 180,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "SLIME",
+      "intensity": 3,
+      "time": 679,
+      "sha256": "1a15ea82fe39120d35b9657ce82f7493320cbc7a07fcf73551df026531f55c6d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 237,
+        "right": 321,
+        "top": 181,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1117,
+      "sha256": "53dac63d19dfb2b95f68781b144e3bd99894bdc681790165b231136fc38d83d2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1118,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 1438,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 507,
+      "sha256": "599247da9b0ddc5f5a14666af2146bf47a76718b92d5a74e5365be9b6bea5ce9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 554,
+      "sha256": "7c6ca2ff4071372284a8357937a8d2afc101e5bafe6aac23302b9db04a22e92c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 555,
+      "sha256": "97bae89b2dab7e030b6e33f04ac6bd01ab321bbaac5b3012856cf6b7abc2c4ed",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 577,
+      "sha256": "0440e7cf7c7eae0091c0469a5c1075856c021fa067977cca16d0b595c40de524",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 598,
+      "sha256": "cbf0d6fd053af910a290f7a8b1d6fc5b9873182024cc2497c2efde19ffcccb54",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 599,
+      "sha256": "ebb945186663e03400025f9855c1c9bcf9e11dd41287279ff39d3afb78370386",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 1,
+      "time": 679,
+      "sha256": "883980cf3b4c57bdfd6e44c26aed9a0d681a527fcf26e86716dbd89decc6b21e",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 246,
+        "right": 354,
+        "top": 150,
+        "bottom": 241
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1117,
+      "sha256": "53dac63d19dfb2b95f68781b144e3bd99894bdc681790165b231136fc38d83d2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1118,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 1438,
+      "sha256": "5704047ec7f7157119edb50c537c0c0eacfbe26f9165c63134d8bb021c87c813",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 507,
+      "sha256": "599247da9b0ddc5f5a14666af2146bf47a76718b92d5a74e5365be9b6bea5ce9",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 554,
+      "sha256": "7c6ca2ff4071372284a8357937a8d2afc101e5bafe6aac23302b9db04a22e92c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 555,
+      "sha256": "67de142b4debad1d59d21f111cb1844445d19aada07e81fc51c34560999ad8f0",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 577,
+      "sha256": "6f600a849244553b7b967a95b9968adfad167408bb68d70ffade665529e60beb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 598,
+      "sha256": "961e5f90737bbd779e2c873ef8d18c1798a3364c2faef437e295935ceaae4efb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 599,
+      "sha256": "2da228687647de90cae585551062c2fa3797fb7fec07604e808ddd72a8128fe8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 2,
+      "time": 679,
+      "sha256": "7bde37a4361438af0698c23c14f39e5ccb2ce1f0a6fc58245cef6486fdb2c7f5",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 246,
+        "right": 354,
+        "top": 150,
+        "bottom": 241
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "4779b92847c933329047aad1e08cfc5ba23365c54936ef6d0d3565a2ba3d7a70",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1117,
+      "sha256": "f30f5e3601f4df0483eb95a3b6d5dc8d4d7d04f88ee42c9b30e8492a2d4de5cf",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1118,
+      "sha256": "4779b92847c933329047aad1e08cfc5ba23365c54936ef6d0d3565a2ba3d7a70",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 1438,
+      "sha256": "4779b92847c933329047aad1e08cfc5ba23365c54936ef6d0d3565a2ba3d7a70",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 507,
+      "sha256": "747e7b32dec81ad64d298625072b79317f3ac09b016b173cedab5d7d78c3e690",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 554,
+      "sha256": "9be53123ef69bd091eba28fb0cfebacb71d15733deb1e2a6bcab54e06f68fbea",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 555,
+      "sha256": "eb1e989c06799dde28939e39dd765f55d6bde67a03cec74f13b4ff0e30e55953",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 577,
+      "sha256": "d6277ed99b5f82253050755fa618fe8293cbaa0cfb5ca89be53951803f5f3e38",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 598,
+      "sha256": "c0eb8e5ab1d0dd23df8214ced2a87ef8930cc7279a936e4c9709c0bec246c182",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 599,
+      "sha256": "8ef2611c0f4607160727b50da8c033fd5b3c0a133c5f7b1c8254e536ac1a241c",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 233,
+        "right": 342,
+        "top": 152,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "WOLF",
+      "intensity": 3,
+      "time": 679,
+      "sha256": "0bd51228d1bcdfa040034889e373682a84e7e1084779dd2bae6bae2adf931b0b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 246,
+        "right": 354,
+        "top": 150,
+        "bottom": 241
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 0,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1117,
+      "sha256": "16aa4027eeeb4ce0eaa0252e3d2274fa9128ee7e9134cd1a81105ccd550875d2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1118,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 1438,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 507,
+      "sha256": "d8fff2bf649fbc1944e12463de880b5e49a580704d218d6a3dbed6e7e12dfda5",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 554,
+      "sha256": "362f13c16897e960c8dfcaa719a46619476d08dccaa2649b256e929e21813d75",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 555,
+      "sha256": "eee3a3e05928ef5f09ce77a64a458cba30bad21905153c33e088850a64a26f2b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 577,
+      "sha256": "14eca815dc583b3af788b8313b3e05f4328b8228dff3dd6f7a90a5039b6ea124",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 598,
+      "sha256": "cdfeec6d76dfaf1094d7dbb969b8637a0a818fbe4564788eca5f724bbeb1ac20",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 599,
+      "sha256": "79578f6b49e941b93fb4a754d3d34c846cd66c8deb61b76b98b02fad72bfa500",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 1,
+      "time": 679,
+      "sha256": "d9a0eeebd1e6e4945e37e261a23c47a3e19a582b912ab27f95564a0b4453ce45",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 229,
+        "right": 379,
+        "top": 101,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 0,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1117,
+      "sha256": "16aa4027eeeb4ce0eaa0252e3d2274fa9128ee7e9134cd1a81105ccd550875d2",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1118,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 1438,
+      "sha256": "c6c97db46875891e6bda432639c6551cebbf68f162da8f3ed0192e8ee50568eb",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 507,
+      "sha256": "d8fff2bf649fbc1944e12463de880b5e49a580704d218d6a3dbed6e7e12dfda5",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 554,
+      "sha256": "362f13c16897e960c8dfcaa719a46619476d08dccaa2649b256e929e21813d75",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 555,
+      "sha256": "a23d639716f40f793e713ca3a3c68223e27354628a6b77fd5f406abe46ed957b",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 577,
+      "sha256": "257122dd8cb60ff768db3811f24f7487691c3b5d41f7061e74640847c644c4af",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 598,
+      "sha256": "1d092a87fff20fdad8277b900b8ab092670ba92cf8ec9978f7a5ad42a695291a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 599,
+      "sha256": "69dbabafc19677dce3adc1ccbb6dba8d9cfc578f0de600ee28fe64338e872db3",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 2,
+      "time": 679,
+      "sha256": "9c111e0a215d61ab8f11d08ae791e83a5d2d84d94e093e667522fe37a913c8dd",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 229,
+        "right": 379,
+        "top": 101,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 0,
+      "sha256": "847c0c4393a0b5410a1ff9393548246d1f64623b1e2314ef4f894c32ebe09f8a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1117,
+      "sha256": "ebdd43ac2108f53f73c916204b63e2135ce4f2a3d9926fcde3c6471a9c2d09e7",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1118,
+      "sha256": "847c0c4393a0b5410a1ff9393548246d1f64623b1e2314ef4f894c32ebe09f8a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 1438,
+      "sha256": "847c0c4393a0b5410a1ff9393548246d1f64623b1e2314ef4f894c32ebe09f8a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 507,
+      "sha256": "e25c403b765b77e833bc4f30704ae9cbc148e407f64f65874d92d243b1ad01c8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 554,
+      "sha256": "b628e601a4e3a8bba0dace95649e66944c730abecb74ebb31c6c31c8f64ff38d",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 555,
+      "sha256": "1d72c75958ff4d7fd92c5ea838ce33809e296fcadbb3f1482c771f0a4009451a",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 577,
+      "sha256": "7f5294ea4224def3eb7dfaec06db6561633218dbebf5bf4f51637ad0ac2763d1",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 598,
+      "sha256": "ef8dc2fa4a49ae3fe34067773639974e6fafb6429ab1f33da078cb4debda3550",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 599,
+      "sha256": "8648a4c1275e62e269e6d07869f553daa098ec7ed292935ad8267de0737916a8",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 220,
+        "right": 368,
+        "top": 100,
+        "bottom": 239
+      },
+      "enemyClipped": false
+    },
+    {
+      "motion": "SWEEP",
+      "family": "POWER",
+      "enemy": "GOLEM",
+      "intensity": 3,
+      "time": 679,
+      "sha256": "1bf74c19e9dc142ac83bcddafaf708c3a7edf709cfa162c151984951811684ce",
+      "nodeChromeMatch": true,
+      "borderDifferences": 0,
+      "enemyBounds": {
+        "left": 229,
+        "right": 379,
+        "top": 101,
+        "bottom": 243
+      },
+      "enemyClipped": false
+    }
+  ]
+}

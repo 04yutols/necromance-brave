@@ -1,0 +1,2532 @@
+{
+  "signatureRecipes": [
+    {
+      "version": "combat-presentation-1.0.1",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+      "scene": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "skill": "FIRE_SWEEP",
+      "tier": 2,
+      "motion": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "37e75e3cc44c38409080a520ef76b03991912b9348280ed2507e680cf5a5e4f0",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER/pixel-studio",
+          "itemId": "studio/SWORD_1H",
+          "enemyId": "studio/WOLF",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 0,
+          "sparkSeed": 1463699278
+        },
+        "accent": {
+          "version": "sword-skill-accent-1",
+          "style": "FIRE_FINISH",
+          "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+        },
+        "layout": "FIT_SCENE_1",
+        "motion": {
+          "version": "sword-motion-3.0.0",
+          "style": "SWEEP",
+          "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+        }
+      },
+      "duration": 1180,
+      "impactAt": 500,
+      "stop": 52,
+      "clock": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          90
+        ],
+        [
+          250,
+          200
+        ],
+        [
+          410,
+          248
+        ],
+        [
+          500,
+          320
+        ],
+        [
+          552,
+          368
+        ],
+        [
+          700,
+          450
+        ],
+        [
+          820,
+          520
+        ],
+        [
+          1000,
+          620
+        ],
+        [
+          1180,
+          760
+        ]
+      ],
+      "cues": [
+        {
+          "role": "TELL",
+          "start": 0,
+          "end": 410,
+          "seed": 3931597390,
+          "limit": 2
+        },
+        {
+          "role": "COAT",
+          "start": 80,
+          "end": 582,
+          "seed": 1674306527,
+          "limit": 3
+        },
+        {
+          "role": "TRAIL",
+          "start": 410,
+          "end": 647,
+          "seed": 2589209031,
+          "limit": 2
+        },
+        {
+          "role": "CONTACT",
+          "start": 500,
+          "end": 650,
+          "seed": 930330791,
+          "limit": 3
+        },
+        {
+          "role": "RESIDUE",
+          "start": 535,
+          "end": 800,
+          "seed": 2906355985,
+          "limit": 5
+        }
+      ]
+    },
+    {
+      "version": "combat-presentation-1.0.1",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+      "scene": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "skill": "THUNDER_THRUST",
+      "tier": 2,
+      "motion": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "37e75e3cc44c38409080a520ef76b03991912b9348280ed2507e680cf5a5e4f0",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER/pixel-studio",
+          "itemId": "studio/SWORD_1H",
+          "enemyId": "studio/WOLF",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 0,
+          "sparkSeed": 1463699278
+        },
+        "accent": {
+          "version": "sword-skill-accent-1",
+          "style": "THUNDER_STEP",
+          "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+        },
+        "layout": "FIT_SCENE_1",
+        "motion": {
+          "version": "sword-motion-2.0.0",
+          "style": "THRUST",
+          "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+        }
+      },
+      "duration": 800,
+      "impactAt": 280,
+      "stop": 18,
+      "clock": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          90
+        ],
+        [
+          155,
+          200
+        ],
+        [
+          215,
+          248
+        ],
+        [
+          280,
+          320
+        ],
+        [
+          298,
+          368
+        ],
+        [
+          365,
+          450
+        ],
+        [
+          650,
+          620
+        ],
+        [
+          800,
+          760
+        ]
+      ],
+      "cues": [
+        {
+          "role": "TELL",
+          "start": 0,
+          "end": 215,
+          "seed": 3931597390,
+          "limit": 2
+        },
+        {
+          "role": "COAT",
+          "start": 80,
+          "end": 328,
+          "seed": 1674306527,
+          "limit": 3
+        },
+        {
+          "role": "TRAIL",
+          "start": 215,
+          "end": 393,
+          "seed": 2589209031,
+          "limit": 2
+        },
+        {
+          "role": "CONTACT",
+          "start": 280,
+          "end": 430,
+          "seed": 930330791,
+          "limit": 3
+        },
+        {
+          "role": "RESIDUE",
+          "start": 315,
+          "end": 470,
+          "seed": 2906355985,
+          "limit": 5
+        }
+      ]
+    },
+    {
+      "version": "combat-presentation-1.0.1",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+      "scene": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "skill": "HEAVY_CLEAVE",
+      "tier": 2,
+      "motion": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "37e75e3cc44c38409080a520ef76b03991912b9348280ed2507e680cf5a5e4f0",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER/pixel-studio",
+          "itemId": "studio/SWORD_1H",
+          "enemyId": "studio/WOLF",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 0,
+          "sparkSeed": 1463699278
+        },
+        "accent": {
+          "version": "sword-skill-accent-1",
+          "style": "HEAVY_LOAD",
+          "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+        },
+        "layout": "FIT_SCENE_1",
+        "motion": {
+          "version": "sword-motion-2.0.0",
+          "style": "OVERHEAD",
+          "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+        }
+      },
+      "duration": 1580,
+      "impactAt": 760,
+      "stop": 88,
+      "clock": [
+        [
+          0,
+          0
+        ],
+        [
+          160,
+          90
+        ],
+        [
+          430,
+          200
+        ],
+        [
+          650,
+          248
+        ],
+        [
+          760,
+          320
+        ],
+        [
+          848,
+          368
+        ],
+        [
+          1080,
+          450
+        ],
+        [
+          1260,
+          520
+        ],
+        [
+          1400,
+          620
+        ],
+        [
+          1580,
+          760
+        ]
+      ],
+      "cues": [
+        {
+          "role": "TELL",
+          "start": 0,
+          "end": 650,
+          "seed": 3931597390,
+          "limit": 2
+        },
+        {
+          "role": "COAT",
+          "start": 80,
+          "end": 878,
+          "seed": 1674306527,
+          "limit": 3
+        },
+        {
+          "role": "TRAIL",
+          "start": 650,
+          "end": 943,
+          "seed": 2589209031,
+          "limit": 2
+        },
+        {
+          "role": "CONTACT",
+          "start": 760,
+          "end": 910,
+          "seed": 930330791,
+          "limit": 3
+        },
+        {
+          "role": "RESIDUE",
+          "start": 795,
+          "end": 950,
+          "seed": 2906355985,
+          "limit": 5
+        }
+      ]
+    },
+    {
+      "version": "combat-presentation-1.0.1",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+      "scene": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "DPS",
+        "enemy": "SLIME",
+        "weapon": "SWORD_1H",
+        "subjectId": "DPS/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/SLIME",
+        "cloth": 2,
+        "gem": 1,
+        "enemyTone": 2,
+        "sparkSeed": 1463699278
+      },
+      "skill": "THUNDER_THRUST",
+      "tier": 2,
+      "motion": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "cc1ebb0da63deccdbdd4ebfc2a9c07a70596dfff10d2bde8580bdae906485418",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "DPS",
+          "enemy": "SLIME",
+          "weapon": "SWORD_1H",
+          "subjectId": "DPS/pixel-studio",
+          "itemId": "studio/SWORD_1H",
+          "enemyId": "studio/SLIME",
+          "cloth": 2,
+          "gem": 1,
+          "enemyTone": 2,
+          "sparkSeed": 1463699278
+        },
+        "accent": {
+          "version": "sword-skill-accent-1",
+          "style": "THUNDER_STEP",
+          "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+        },
+        "layout": "FIT_SCENE_1",
+        "motion": {
+          "version": "sword-motion-2.0.0",
+          "style": "THRUST",
+          "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+        }
+      },
+      "duration": 800,
+      "impactAt": 280,
+      "stop": 18,
+      "clock": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          90
+        ],
+        [
+          155,
+          200
+        ],
+        [
+          215,
+          248
+        ],
+        [
+          280,
+          320
+        ],
+        [
+          298,
+          368
+        ],
+        [
+          365,
+          450
+        ],
+        [
+          650,
+          620
+        ],
+        [
+          800,
+          760
+        ]
+      ],
+      "cues": [
+        {
+          "role": "TELL",
+          "start": 0,
+          "end": 215,
+          "seed": 3931597390,
+          "limit": 2
+        },
+        {
+          "role": "COAT",
+          "start": 80,
+          "end": 328,
+          "seed": 1674306527,
+          "limit": 3
+        },
+        {
+          "role": "TRAIL",
+          "start": 215,
+          "end": 393,
+          "seed": 2589209031,
+          "limit": 2
+        },
+        {
+          "role": "CONTACT",
+          "start": 280,
+          "end": 430,
+          "seed": 930330791,
+          "limit": 3
+        },
+        {
+          "role": "RESIDUE",
+          "start": 315,
+          "end": 470,
+          "seed": 2906355985,
+          "limit": 5
+        }
+      ]
+    },
+    {
+      "version": "combat-presentation-1.0.1",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+      "scene": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "skill": "HEAVY_CLEAVE",
+      "tier": 2,
+      "motion": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "c0ef7aa1e5fc430a0aa5cd5cd409ed1d1c83335624dfa07a241bc51f1033bc08",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "TANK",
+          "enemy": "GOLEM",
+          "weapon": "AXE_2H",
+          "subjectId": "TANK/pixel-studio",
+          "itemId": "studio/AXE_2H",
+          "enemyId": "studio/GOLEM",
+          "cloth": 0,
+          "gem": 2,
+          "enemyTone": 0,
+          "sparkSeed": 4083577688
+        },
+        "accent": {
+          "version": "sword-skill-accent-1",
+          "style": "HEAVY_LOAD",
+          "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+        },
+        "layout": "FIT_SCENE_1",
+        "motion": {
+          "version": "sword-motion-2.0.0",
+          "style": "OVERHEAD",
+          "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+        }
+      },
+      "duration": 1580,
+      "impactAt": 760,
+      "stop": 88,
+      "clock": [
+        [
+          0,
+          0
+        ],
+        [
+          160,
+          90
+        ],
+        [
+          430,
+          200
+        ],
+        [
+          650,
+          248
+        ],
+        [
+          760,
+          320
+        ],
+        [
+          848,
+          368
+        ],
+        [
+          1080,
+          450
+        ],
+        [
+          1260,
+          520
+        ],
+        [
+          1400,
+          620
+        ],
+        [
+          1580,
+          760
+        ]
+      ],
+      "cues": [
+        {
+          "role": "TELL",
+          "start": 0,
+          "end": 650,
+          "seed": 317382306,
+          "limit": 2
+        },
+        {
+          "role": "COAT",
+          "start": 80,
+          "end": 878,
+          "seed": 512562645,
+          "limit": 3
+        },
+        {
+          "role": "TRAIL",
+          "start": 650,
+          "end": 943,
+          "seed": 2068146586,
+          "limit": 2
+        },
+        {
+          "role": "CONTACT",
+          "start": 760,
+          "end": 910,
+          "seed": 2470201199,
+          "limit": 3
+        },
+        {
+          "role": "RESIDUE",
+          "start": 795,
+          "end": 950,
+          "seed": 1917560161,
+          "limit": 5
+        }
+      ]
+    },
+    {
+      "version": "combat-presentation-1.0.1",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+      "scene": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "skill": "FIRE_SWEEP",
+      "tier": 2,
+      "motion": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "e9a99d7925c36ccb3a3a34c0c00665c0784651288a8c833458568e2edb75ae3f",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "TANK",
+          "enemy": "SLIME",
+          "weapon": "SCYTHE",
+          "subjectId": "TANK/pixel-studio",
+          "itemId": "studio/SCYTHE",
+          "enemyId": "studio/SLIME",
+          "cloth": 0,
+          "gem": 2,
+          "enemyTone": 2,
+          "sparkSeed": 3858719016
+        },
+        "accent": {
+          "version": "sword-skill-accent-1",
+          "style": "FIRE_FINISH",
+          "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+        },
+        "layout": "FIT_SCENE_1",
+        "motion": {
+          "version": "sword-motion-3.0.0",
+          "style": "SWEEP",
+          "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+        }
+      },
+      "duration": 1180,
+      "impactAt": 500,
+      "stop": 52,
+      "clock": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          90
+        ],
+        [
+          250,
+          200
+        ],
+        [
+          410,
+          248
+        ],
+        [
+          500,
+          320
+        ],
+        [
+          552,
+          368
+        ],
+        [
+          700,
+          450
+        ],
+        [
+          820,
+          520
+        ],
+        [
+          1000,
+          620
+        ],
+        [
+          1180,
+          760
+        ]
+      ],
+      "cues": [
+        {
+          "role": "TELL",
+          "start": 0,
+          "end": 410,
+          "seed": 3045062761,
+          "limit": 2
+        },
+        {
+          "role": "COAT",
+          "start": 80,
+          "end": 582,
+          "seed": 2643727834,
+          "limit": 3
+        },
+        {
+          "role": "TRAIL",
+          "start": 410,
+          "end": 647,
+          "seed": 823882938,
+          "limit": 2
+        },
+        {
+          "role": "CONTACT",
+          "start": 500,
+          "end": 650,
+          "seed": 1041424898,
+          "limit": 3
+        },
+        {
+          "role": "RESIDUE",
+          "start": 535,
+          "end": 800,
+          "seed": 2205405547,
+          "limit": 5
+        }
+      ]
+    },
+    {
+      "version": "combat-encounter-1",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+      "focus": "F0",
+      "casts": [
+        {
+          "id": "F0",
+          "start": 0,
+          "lane": 0,
+          "recipe": {
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+            "scene": {
+              "version": "pixel-studio-1.0.0",
+              "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+              "seed": 7,
+              "actor": "PLAYER",
+              "enemy": "WOLF",
+              "weapon": "SWORD_1H",
+              "subjectId": "PLAYER/pixel-studio",
+              "itemId": "studio/SWORD_1H",
+              "enemyId": "studio/WOLF",
+              "cloth": 0,
+              "gem": 1,
+              "enemyTone": 0,
+              "sparkSeed": 1463699278
+            },
+            "skill": "FIRE_SWEEP",
+            "tier": 2,
+            "motion": {
+              "version": "sword-study-1.0.0",
+              "rigDigest": "37e75e3cc44c38409080a520ef76b03991912b9348280ed2507e680cf5a5e4f0",
+              "scene": {
+                "version": "pixel-studio-1.0.0",
+                "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+                "seed": 7,
+                "actor": "PLAYER",
+                "enemy": "WOLF",
+                "weapon": "SWORD_1H",
+                "subjectId": "PLAYER/pixel-studio",
+                "itemId": "studio/SWORD_1H",
+                "enemyId": "studio/WOLF",
+                "cloth": 0,
+                "gem": 1,
+                "enemyTone": 0,
+                "sparkSeed": 1463699278
+              },
+              "accent": {
+                "version": "sword-skill-accent-1",
+                "style": "FIRE_FINISH",
+                "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+              },
+              "layout": "FIT_SCENE_1",
+              "motion": {
+                "version": "sword-motion-3.0.0",
+                "style": "SWEEP",
+                "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+              }
+            },
+            "duration": 1180,
+            "impactAt": 500,
+            "stop": 52,
+            "clock": [
+              [
+                0,
+                0
+              ],
+              [
+                100,
+                90
+              ],
+              [
+                250,
+                200
+              ],
+              [
+                410,
+                248
+              ],
+              [
+                500,
+                320
+              ],
+              [
+                552,
+                368
+              ],
+              [
+                700,
+                450
+              ],
+              [
+                820,
+                520
+              ],
+              [
+                1000,
+                620
+              ],
+              [
+                1180,
+                760
+              ]
+            ],
+            "cues": [
+              {
+                "role": "TELL",
+                "start": 0,
+                "end": 410,
+                "seed": 3931597390,
+                "limit": 2
+              },
+              {
+                "role": "COAT",
+                "start": 80,
+                "end": 582,
+                "seed": 1674306527,
+                "limit": 3
+              },
+              {
+                "role": "TRAIL",
+                "start": 410,
+                "end": 647,
+                "seed": 2589209031,
+                "limit": 2
+              },
+              {
+                "role": "CONTACT",
+                "start": 500,
+                "end": 650,
+                "seed": 930330791,
+                "limit": 3
+              },
+              {
+                "role": "RESIDUE",
+                "start": 535,
+                "end": 800,
+                "seed": 2906355985,
+                "limit": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "D0",
+          "start": 260,
+          "lane": 1,
+          "recipe": {
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+            "scene": {
+              "version": "pixel-studio-1.0.0",
+              "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+              "seed": 7,
+              "actor": "DPS",
+              "enemy": "SLIME",
+              "weapon": "SWORD_1H",
+              "subjectId": "DPS/pixel-studio",
+              "itemId": "studio/SWORD_1H",
+              "enemyId": "studio/SLIME",
+              "cloth": 2,
+              "gem": 1,
+              "enemyTone": 2,
+              "sparkSeed": 1463699278
+            },
+            "skill": "THUNDER_THRUST",
+            "tier": 2,
+            "motion": {
+              "version": "sword-study-1.0.0",
+              "rigDigest": "cc1ebb0da63deccdbdd4ebfc2a9c07a70596dfff10d2bde8580bdae906485418",
+              "scene": {
+                "version": "pixel-studio-1.0.0",
+                "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+                "seed": 7,
+                "actor": "DPS",
+                "enemy": "SLIME",
+                "weapon": "SWORD_1H",
+                "subjectId": "DPS/pixel-studio",
+                "itemId": "studio/SWORD_1H",
+                "enemyId": "studio/SLIME",
+                "cloth": 2,
+                "gem": 1,
+                "enemyTone": 2,
+                "sparkSeed": 1463699278
+              },
+              "accent": {
+                "version": "sword-skill-accent-1",
+                "style": "THUNDER_STEP",
+                "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+              },
+              "layout": "FIT_SCENE_1",
+              "motion": {
+                "version": "sword-motion-2.0.0",
+                "style": "THRUST",
+                "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+              }
+            },
+            "duration": 800,
+            "impactAt": 280,
+            "stop": 18,
+            "clock": [
+              [
+                0,
+                0
+              ],
+              [
+                60,
+                90
+              ],
+              [
+                155,
+                200
+              ],
+              [
+                215,
+                248
+              ],
+              [
+                280,
+                320
+              ],
+              [
+                298,
+                368
+              ],
+              [
+                365,
+                450
+              ],
+              [
+                650,
+                620
+              ],
+              [
+                800,
+                760
+              ]
+            ],
+            "cues": [
+              {
+                "role": "TELL",
+                "start": 0,
+                "end": 215,
+                "seed": 3931597390,
+                "limit": 2
+              },
+              {
+                "role": "COAT",
+                "start": 80,
+                "end": 328,
+                "seed": 1674306527,
+                "limit": 3
+              },
+              {
+                "role": "TRAIL",
+                "start": 215,
+                "end": 393,
+                "seed": 2589209031,
+                "limit": 2
+              },
+              {
+                "role": "CONTACT",
+                "start": 280,
+                "end": 430,
+                "seed": 930330791,
+                "limit": 3
+              },
+              {
+                "role": "RESIDUE",
+                "start": 315,
+                "end": 470,
+                "seed": 2906355985,
+                "limit": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "T0",
+          "start": 360,
+          "lane": 2,
+          "recipe": {
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+            "scene": {
+              "version": "pixel-studio-1.0.0",
+              "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+              "seed": 7,
+              "actor": "TANK",
+              "enemy": "GOLEM",
+              "weapon": "AXE_2H",
+              "subjectId": "TANK/pixel-studio",
+              "itemId": "studio/AXE_2H",
+              "enemyId": "studio/GOLEM",
+              "cloth": 0,
+              "gem": 2,
+              "enemyTone": 0,
+              "sparkSeed": 4083577688
+            },
+            "skill": "HEAVY_CLEAVE",
+            "tier": 2,
+            "motion": {
+              "version": "sword-study-1.0.0",
+              "rigDigest": "c0ef7aa1e5fc430a0aa5cd5cd409ed1d1c83335624dfa07a241bc51f1033bc08",
+              "scene": {
+                "version": "pixel-studio-1.0.0",
+                "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+                "seed": 7,
+                "actor": "TANK",
+                "enemy": "GOLEM",
+                "weapon": "AXE_2H",
+                "subjectId": "TANK/pixel-studio",
+                "itemId": "studio/AXE_2H",
+                "enemyId": "studio/GOLEM",
+                "cloth": 0,
+                "gem": 2,
+                "enemyTone": 0,
+                "sparkSeed": 4083577688
+              },
+              "accent": {
+                "version": "sword-skill-accent-1",
+                "style": "HEAVY_LOAD",
+                "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+              },
+              "layout": "FIT_SCENE_1",
+              "motion": {
+                "version": "sword-motion-2.0.0",
+                "style": "OVERHEAD",
+                "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+              }
+            },
+            "duration": 1580,
+            "impactAt": 760,
+            "stop": 88,
+            "clock": [
+              [
+                0,
+                0
+              ],
+              [
+                160,
+                90
+              ],
+              [
+                430,
+                200
+              ],
+              [
+                650,
+                248
+              ],
+              [
+                760,
+                320
+              ],
+              [
+                848,
+                368
+              ],
+              [
+                1080,
+                450
+              ],
+              [
+                1260,
+                520
+              ],
+              [
+                1400,
+                620
+              ],
+              [
+                1580,
+                760
+              ]
+            ],
+            "cues": [
+              {
+                "role": "TELL",
+                "start": 0,
+                "end": 650,
+                "seed": 317382306,
+                "limit": 2
+              },
+              {
+                "role": "COAT",
+                "start": 80,
+                "end": 878,
+                "seed": 512562645,
+                "limit": 3
+              },
+              {
+                "role": "TRAIL",
+                "start": 650,
+                "end": 943,
+                "seed": 2068146586,
+                "limit": 2
+              },
+              {
+                "role": "CONTACT",
+                "start": 760,
+                "end": 910,
+                "seed": 2470201199,
+                "limit": 3
+              },
+              {
+                "role": "RESIDUE",
+                "start": 795,
+                "end": 950,
+                "seed": 1917560161,
+                "limit": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "F1",
+          "start": 1800,
+          "lane": 0,
+          "recipe": {
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+            "scene": {
+              "version": "pixel-studio-1.0.0",
+              "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+              "seed": 7,
+              "actor": "PLAYER",
+              "enemy": "WOLF",
+              "weapon": "SWORD_1H",
+              "subjectId": "PLAYER/pixel-studio",
+              "itemId": "studio/SWORD_1H",
+              "enemyId": "studio/WOLF",
+              "cloth": 0,
+              "gem": 1,
+              "enemyTone": 0,
+              "sparkSeed": 1463699278
+            },
+            "skill": "FIRE_SWEEP",
+            "tier": 2,
+            "motion": {
+              "version": "sword-study-1.0.0",
+              "rigDigest": "37e75e3cc44c38409080a520ef76b03991912b9348280ed2507e680cf5a5e4f0",
+              "scene": {
+                "version": "pixel-studio-1.0.0",
+                "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+                "seed": 7,
+                "actor": "PLAYER",
+                "enemy": "WOLF",
+                "weapon": "SWORD_1H",
+                "subjectId": "PLAYER/pixel-studio",
+                "itemId": "studio/SWORD_1H",
+                "enemyId": "studio/WOLF",
+                "cloth": 0,
+                "gem": 1,
+                "enemyTone": 0,
+                "sparkSeed": 1463699278
+              },
+              "accent": {
+                "version": "sword-skill-accent-1",
+                "style": "FIRE_FINISH",
+                "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+              },
+              "layout": "FIT_SCENE_1",
+              "motion": {
+                "version": "sword-motion-3.0.0",
+                "style": "SWEEP",
+                "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+              }
+            },
+            "duration": 1180,
+            "impactAt": 500,
+            "stop": 52,
+            "clock": [
+              [
+                0,
+                0
+              ],
+              [
+                100,
+                90
+              ],
+              [
+                250,
+                200
+              ],
+              [
+                410,
+                248
+              ],
+              [
+                500,
+                320
+              ],
+              [
+                552,
+                368
+              ],
+              [
+                700,
+                450
+              ],
+              [
+                820,
+                520
+              ],
+              [
+                1000,
+                620
+              ],
+              [
+                1180,
+                760
+              ]
+            ],
+            "cues": [
+              {
+                "role": "TELL",
+                "start": 0,
+                "end": 410,
+                "seed": 3931597390,
+                "limit": 2
+              },
+              {
+                "role": "COAT",
+                "start": 80,
+                "end": 582,
+                "seed": 1674306527,
+                "limit": 3
+              },
+              {
+                "role": "TRAIL",
+                "start": 410,
+                "end": 647,
+                "seed": 2589209031,
+                "limit": 2
+              },
+              {
+                "role": "CONTACT",
+                "start": 500,
+                "end": 650,
+                "seed": 930330791,
+                "limit": 3
+              },
+              {
+                "role": "RESIDUE",
+                "start": 535,
+                "end": 800,
+                "seed": 2906355985,
+                "limit": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "D1",
+          "start": 1820,
+          "lane": 1,
+          "recipe": {
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+            "scene": {
+              "version": "pixel-studio-1.0.0",
+              "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+              "seed": 7,
+              "actor": "DPS",
+              "enemy": "SLIME",
+              "weapon": "SWORD_1H",
+              "subjectId": "DPS/pixel-studio",
+              "itemId": "studio/SWORD_1H",
+              "enemyId": "studio/SLIME",
+              "cloth": 2,
+              "gem": 1,
+              "enemyTone": 2,
+              "sparkSeed": 1463699278
+            },
+            "skill": "THUNDER_THRUST",
+            "tier": 2,
+            "motion": {
+              "version": "sword-study-1.0.0",
+              "rigDigest": "cc1ebb0da63deccdbdd4ebfc2a9c07a70596dfff10d2bde8580bdae906485418",
+              "scene": {
+                "version": "pixel-studio-1.0.0",
+                "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+                "seed": 7,
+                "actor": "DPS",
+                "enemy": "SLIME",
+                "weapon": "SWORD_1H",
+                "subjectId": "DPS/pixel-studio",
+                "itemId": "studio/SWORD_1H",
+                "enemyId": "studio/SLIME",
+                "cloth": 2,
+                "gem": 1,
+                "enemyTone": 2,
+                "sparkSeed": 1463699278
+              },
+              "accent": {
+                "version": "sword-skill-accent-1",
+                "style": "THUNDER_STEP",
+                "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+              },
+              "layout": "FIT_SCENE_1",
+              "motion": {
+                "version": "sword-motion-2.0.0",
+                "style": "THRUST",
+                "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+              }
+            },
+            "duration": 800,
+            "impactAt": 280,
+            "stop": 18,
+            "clock": [
+              [
+                0,
+                0
+              ],
+              [
+                60,
+                90
+              ],
+              [
+                155,
+                200
+              ],
+              [
+                215,
+                248
+              ],
+              [
+                280,
+                320
+              ],
+              [
+                298,
+                368
+              ],
+              [
+                365,
+                450
+              ],
+              [
+                650,
+                620
+              ],
+              [
+                800,
+                760
+              ]
+            ],
+            "cues": [
+              {
+                "role": "TELL",
+                "start": 0,
+                "end": 215,
+                "seed": 3931597390,
+                "limit": 2
+              },
+              {
+                "role": "COAT",
+                "start": 80,
+                "end": 328,
+                "seed": 1674306527,
+                "limit": 3
+              },
+              {
+                "role": "TRAIL",
+                "start": 215,
+                "end": 393,
+                "seed": 2589209031,
+                "limit": 2
+              },
+              {
+                "role": "CONTACT",
+                "start": 280,
+                "end": 430,
+                "seed": 930330791,
+                "limit": 3
+              },
+              {
+                "role": "RESIDUE",
+                "start": 315,
+                "end": 470,
+                "seed": 2906355985,
+                "limit": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "T1",
+          "start": 2100,
+          "lane": 2,
+          "recipe": {
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+            "scene": {
+              "version": "pixel-studio-1.0.0",
+              "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+              "seed": 7,
+              "actor": "TANK",
+              "enemy": "GOLEM",
+              "weapon": "AXE_2H",
+              "subjectId": "TANK/pixel-studio",
+              "itemId": "studio/AXE_2H",
+              "enemyId": "studio/GOLEM",
+              "cloth": 0,
+              "gem": 2,
+              "enemyTone": 0,
+              "sparkSeed": 4083577688
+            },
+            "skill": "HEAVY_CLEAVE",
+            "tier": 2,
+            "motion": {
+              "version": "sword-study-1.0.0",
+              "rigDigest": "c0ef7aa1e5fc430a0aa5cd5cd409ed1d1c83335624dfa07a241bc51f1033bc08",
+              "scene": {
+                "version": "pixel-studio-1.0.0",
+                "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+                "seed": 7,
+                "actor": "TANK",
+                "enemy": "GOLEM",
+                "weapon": "AXE_2H",
+                "subjectId": "TANK/pixel-studio",
+                "itemId": "studio/AXE_2H",
+                "enemyId": "studio/GOLEM",
+                "cloth": 0,
+                "gem": 2,
+                "enemyTone": 0,
+                "sparkSeed": 4083577688
+              },
+              "accent": {
+                "version": "sword-skill-accent-1",
+                "style": "HEAVY_LOAD",
+                "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+              },
+              "layout": "FIT_SCENE_1",
+              "motion": {
+                "version": "sword-motion-2.0.0",
+                "style": "OVERHEAD",
+                "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+              }
+            },
+            "duration": 1580,
+            "impactAt": 760,
+            "stop": 88,
+            "clock": [
+              [
+                0,
+                0
+              ],
+              [
+                160,
+                90
+              ],
+              [
+                430,
+                200
+              ],
+              [
+                650,
+                248
+              ],
+              [
+                760,
+                320
+              ],
+              [
+                848,
+                368
+              ],
+              [
+                1080,
+                450
+              ],
+              [
+                1260,
+                520
+              ],
+              [
+                1400,
+                620
+              ],
+              [
+                1580,
+                760
+              ]
+            ],
+            "cues": [
+              {
+                "role": "TELL",
+                "start": 0,
+                "end": 650,
+                "seed": 317382306,
+                "limit": 2
+              },
+              {
+                "role": "COAT",
+                "start": 80,
+                "end": 878,
+                "seed": 512562645,
+                "limit": 3
+              },
+              {
+                "role": "TRAIL",
+                "start": 650,
+                "end": 943,
+                "seed": 2068146586,
+                "limit": 2
+              },
+              {
+                "role": "CONTACT",
+                "start": 760,
+                "end": 910,
+                "seed": 2470201199,
+                "limit": 3
+              },
+              {
+                "role": "RESIDUE",
+                "start": 795,
+                "end": 950,
+                "seed": 1917560161,
+                "limit": 5
+              }
+            ]
+          }
+        }
+      ],
+      "duration": 3880
+    },
+    {
+      "version": "combat-encounter-1",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+      "focus": "F0",
+      "casts": [
+        {
+          "id": "F0",
+          "start": 260,
+          "lane": 0,
+          "recipe": {
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+            "scene": {
+              "version": "pixel-studio-1.0.0",
+              "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+              "seed": 7,
+              "actor": "PLAYER",
+              "enemy": "WOLF",
+              "weapon": "SWORD_1H",
+              "subjectId": "PLAYER/pixel-studio",
+              "itemId": "studio/SWORD_1H",
+              "enemyId": "studio/WOLF",
+              "cloth": 0,
+              "gem": 1,
+              "enemyTone": 0,
+              "sparkSeed": 1463699278
+            },
+            "skill": "FIRE_SWEEP",
+            "tier": 2,
+            "motion": {
+              "version": "sword-study-1.0.0",
+              "rigDigest": "37e75e3cc44c38409080a520ef76b03991912b9348280ed2507e680cf5a5e4f0",
+              "scene": {
+                "version": "pixel-studio-1.0.0",
+                "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+                "seed": 7,
+                "actor": "PLAYER",
+                "enemy": "WOLF",
+                "weapon": "SWORD_1H",
+                "subjectId": "PLAYER/pixel-studio",
+                "itemId": "studio/SWORD_1H",
+                "enemyId": "studio/WOLF",
+                "cloth": 0,
+                "gem": 1,
+                "enemyTone": 0,
+                "sparkSeed": 1463699278
+              },
+              "accent": {
+                "version": "sword-skill-accent-1",
+                "style": "FIRE_FINISH",
+                "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+              },
+              "layout": "FIT_SCENE_1",
+              "motion": {
+                "version": "sword-motion-3.0.0",
+                "style": "SWEEP",
+                "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+              }
+            },
+            "duration": 1180,
+            "impactAt": 500,
+            "stop": 52,
+            "clock": [
+              [
+                0,
+                0
+              ],
+              [
+                100,
+                90
+              ],
+              [
+                250,
+                200
+              ],
+              [
+                410,
+                248
+              ],
+              [
+                500,
+                320
+              ],
+              [
+                552,
+                368
+              ],
+              [
+                700,
+                450
+              ],
+              [
+                820,
+                520
+              ],
+              [
+                1000,
+                620
+              ],
+              [
+                1180,
+                760
+              ]
+            ],
+            "cues": [
+              {
+                "role": "TELL",
+                "start": 0,
+                "end": 410,
+                "seed": 3931597390,
+                "limit": 2
+              },
+              {
+                "role": "COAT",
+                "start": 80,
+                "end": 582,
+                "seed": 1674306527,
+                "limit": 3
+              },
+              {
+                "role": "TRAIL",
+                "start": 410,
+                "end": 647,
+                "seed": 2589209031,
+                "limit": 2
+              },
+              {
+                "role": "CONTACT",
+                "start": 500,
+                "end": 650,
+                "seed": 930330791,
+                "limit": 3
+              },
+              {
+                "role": "RESIDUE",
+                "start": 535,
+                "end": 800,
+                "seed": 2906355985,
+                "limit": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "D0",
+          "start": 480,
+          "lane": 1,
+          "recipe": {
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+            "scene": {
+              "version": "pixel-studio-1.0.0",
+              "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+              "seed": 7,
+              "actor": "DPS",
+              "enemy": "SLIME",
+              "weapon": "SWORD_1H",
+              "subjectId": "DPS/pixel-studio",
+              "itemId": "studio/SWORD_1H",
+              "enemyId": "studio/SLIME",
+              "cloth": 2,
+              "gem": 1,
+              "enemyTone": 2,
+              "sparkSeed": 1463699278
+            },
+            "skill": "THUNDER_THRUST",
+            "tier": 2,
+            "motion": {
+              "version": "sword-study-1.0.0",
+              "rigDigest": "cc1ebb0da63deccdbdd4ebfc2a9c07a70596dfff10d2bde8580bdae906485418",
+              "scene": {
+                "version": "pixel-studio-1.0.0",
+                "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+                "seed": 7,
+                "actor": "DPS",
+                "enemy": "SLIME",
+                "weapon": "SWORD_1H",
+                "subjectId": "DPS/pixel-studio",
+                "itemId": "studio/SWORD_1H",
+                "enemyId": "studio/SLIME",
+                "cloth": 2,
+                "gem": 1,
+                "enemyTone": 2,
+                "sparkSeed": 1463699278
+              },
+              "accent": {
+                "version": "sword-skill-accent-1",
+                "style": "THUNDER_STEP",
+                "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+              },
+              "layout": "FIT_SCENE_1",
+              "motion": {
+                "version": "sword-motion-2.0.0",
+                "style": "THRUST",
+                "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+              }
+            },
+            "duration": 800,
+            "impactAt": 280,
+            "stop": 18,
+            "clock": [
+              [
+                0,
+                0
+              ],
+              [
+                60,
+                90
+              ],
+              [
+                155,
+                200
+              ],
+              [
+                215,
+                248
+              ],
+              [
+                280,
+                320
+              ],
+              [
+                298,
+                368
+              ],
+              [
+                365,
+                450
+              ],
+              [
+                650,
+                620
+              ],
+              [
+                800,
+                760
+              ]
+            ],
+            "cues": [
+              {
+                "role": "TELL",
+                "start": 0,
+                "end": 215,
+                "seed": 3931597390,
+                "limit": 2
+              },
+              {
+                "role": "COAT",
+                "start": 80,
+                "end": 328,
+                "seed": 1674306527,
+                "limit": 3
+              },
+              {
+                "role": "TRAIL",
+                "start": 215,
+                "end": 393,
+                "seed": 2589209031,
+                "limit": 2
+              },
+              {
+                "role": "CONTACT",
+                "start": 280,
+                "end": 430,
+                "seed": 930330791,
+                "limit": 3
+              },
+              {
+                "role": "RESIDUE",
+                "start": 315,
+                "end": 470,
+                "seed": 2906355985,
+                "limit": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "T0",
+          "start": 0,
+          "lane": 2,
+          "recipe": {
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+            "scene": {
+              "version": "pixel-studio-1.0.0",
+              "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+              "seed": 7,
+              "actor": "TANK",
+              "enemy": "GOLEM",
+              "weapon": "AXE_2H",
+              "subjectId": "TANK/pixel-studio",
+              "itemId": "studio/AXE_2H",
+              "enemyId": "studio/GOLEM",
+              "cloth": 0,
+              "gem": 2,
+              "enemyTone": 0,
+              "sparkSeed": 4083577688
+            },
+            "skill": "HEAVY_CLEAVE",
+            "tier": 2,
+            "motion": {
+              "version": "sword-study-1.0.0",
+              "rigDigest": "c0ef7aa1e5fc430a0aa5cd5cd409ed1d1c83335624dfa07a241bc51f1033bc08",
+              "scene": {
+                "version": "pixel-studio-1.0.0",
+                "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+                "seed": 7,
+                "actor": "TANK",
+                "enemy": "GOLEM",
+                "weapon": "AXE_2H",
+                "subjectId": "TANK/pixel-studio",
+                "itemId": "studio/AXE_2H",
+                "enemyId": "studio/GOLEM",
+                "cloth": 0,
+                "gem": 2,
+                "enemyTone": 0,
+                "sparkSeed": 4083577688
+              },
+              "accent": {
+                "version": "sword-skill-accent-1",
+                "style": "HEAVY_LOAD",
+                "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+              },
+              "layout": "FIT_SCENE_1",
+              "motion": {
+                "version": "sword-motion-2.0.0",
+                "style": "OVERHEAD",
+                "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+              }
+            },
+            "duration": 1580,
+            "impactAt": 760,
+            "stop": 88,
+            "clock": [
+              [
+                0,
+                0
+              ],
+              [
+                160,
+                90
+              ],
+              [
+                430,
+                200
+              ],
+              [
+                650,
+                248
+              ],
+              [
+                760,
+                320
+              ],
+              [
+                848,
+                368
+              ],
+              [
+                1080,
+                450
+              ],
+              [
+                1260,
+                520
+              ],
+              [
+                1400,
+                620
+              ],
+              [
+                1580,
+                760
+              ]
+            ],
+            "cues": [
+              {
+                "role": "TELL",
+                "start": 0,
+                "end": 650,
+                "seed": 317382306,
+                "limit": 2
+              },
+              {
+                "role": "COAT",
+                "start": 80,
+                "end": 878,
+                "seed": 512562645,
+                "limit": 3
+              },
+              {
+                "role": "TRAIL",
+                "start": 650,
+                "end": 943,
+                "seed": 2068146586,
+                "limit": 2
+              },
+              {
+                "role": "CONTACT",
+                "start": 760,
+                "end": 910,
+                "seed": 2470201199,
+                "limit": 3
+              },
+              {
+                "role": "RESIDUE",
+                "start": 795,
+                "end": 950,
+                "seed": 1917560161,
+                "limit": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "F1",
+          "start": 2060,
+          "lane": 0,
+          "recipe": {
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+            "scene": {
+              "version": "pixel-studio-1.0.0",
+              "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+              "seed": 7,
+              "actor": "PLAYER",
+              "enemy": "WOLF",
+              "weapon": "SWORD_1H",
+              "subjectId": "PLAYER/pixel-studio",
+              "itemId": "studio/SWORD_1H",
+              "enemyId": "studio/WOLF",
+              "cloth": 0,
+              "gem": 1,
+              "enemyTone": 0,
+              "sparkSeed": 1463699278
+            },
+            "skill": "FIRE_SWEEP",
+            "tier": 2,
+            "motion": {
+              "version": "sword-study-1.0.0",
+              "rigDigest": "37e75e3cc44c38409080a520ef76b03991912b9348280ed2507e680cf5a5e4f0",
+              "scene": {
+                "version": "pixel-studio-1.0.0",
+                "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+                "seed": 7,
+                "actor": "PLAYER",
+                "enemy": "WOLF",
+                "weapon": "SWORD_1H",
+                "subjectId": "PLAYER/pixel-studio",
+                "itemId": "studio/SWORD_1H",
+                "enemyId": "studio/WOLF",
+                "cloth": 0,
+                "gem": 1,
+                "enemyTone": 0,
+                "sparkSeed": 1463699278
+              },
+              "accent": {
+                "version": "sword-skill-accent-1",
+                "style": "FIRE_FINISH",
+                "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+              },
+              "layout": "FIT_SCENE_1",
+              "motion": {
+                "version": "sword-motion-3.0.0",
+                "style": "SWEEP",
+                "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+              }
+            },
+            "duration": 1180,
+            "impactAt": 500,
+            "stop": 52,
+            "clock": [
+              [
+                0,
+                0
+              ],
+              [
+                100,
+                90
+              ],
+              [
+                250,
+                200
+              ],
+              [
+                410,
+                248
+              ],
+              [
+                500,
+                320
+              ],
+              [
+                552,
+                368
+              ],
+              [
+                700,
+                450
+              ],
+              [
+                820,
+                520
+              ],
+              [
+                1000,
+                620
+              ],
+              [
+                1180,
+                760
+              ]
+            ],
+            "cues": [
+              {
+                "role": "TELL",
+                "start": 0,
+                "end": 410,
+                "seed": 3931597390,
+                "limit": 2
+              },
+              {
+                "role": "COAT",
+                "start": 80,
+                "end": 582,
+                "seed": 1674306527,
+                "limit": 3
+              },
+              {
+                "role": "TRAIL",
+                "start": 410,
+                "end": 647,
+                "seed": 2589209031,
+                "limit": 2
+              },
+              {
+                "role": "CONTACT",
+                "start": 500,
+                "end": 650,
+                "seed": 930330791,
+                "limit": 3
+              },
+              {
+                "role": "RESIDUE",
+                "start": 535,
+                "end": 800,
+                "seed": 2906355985,
+                "limit": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "D1",
+          "start": 2280,
+          "lane": 1,
+          "recipe": {
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+            "scene": {
+              "version": "pixel-studio-1.0.0",
+              "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+              "seed": 7,
+              "actor": "DPS",
+              "enemy": "SLIME",
+              "weapon": "SWORD_1H",
+              "subjectId": "DPS/pixel-studio",
+              "itemId": "studio/SWORD_1H",
+              "enemyId": "studio/SLIME",
+              "cloth": 2,
+              "gem": 1,
+              "enemyTone": 2,
+              "sparkSeed": 1463699278
+            },
+            "skill": "THUNDER_THRUST",
+            "tier": 2,
+            "motion": {
+              "version": "sword-study-1.0.0",
+              "rigDigest": "cc1ebb0da63deccdbdd4ebfc2a9c07a70596dfff10d2bde8580bdae906485418",
+              "scene": {
+                "version": "pixel-studio-1.0.0",
+                "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+                "seed": 7,
+                "actor": "DPS",
+                "enemy": "SLIME",
+                "weapon": "SWORD_1H",
+                "subjectId": "DPS/pixel-studio",
+                "itemId": "studio/SWORD_1H",
+                "enemyId": "studio/SLIME",
+                "cloth": 2,
+                "gem": 1,
+                "enemyTone": 2,
+                "sparkSeed": 1463699278
+              },
+              "accent": {
+                "version": "sword-skill-accent-1",
+                "style": "THUNDER_STEP",
+                "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+              },
+              "layout": "FIT_SCENE_1",
+              "motion": {
+                "version": "sword-motion-2.0.0",
+                "style": "THRUST",
+                "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+              }
+            },
+            "duration": 800,
+            "impactAt": 280,
+            "stop": 18,
+            "clock": [
+              [
+                0,
+                0
+              ],
+              [
+                60,
+                90
+              ],
+              [
+                155,
+                200
+              ],
+              [
+                215,
+                248
+              ],
+              [
+                280,
+                320
+              ],
+              [
+                298,
+                368
+              ],
+              [
+                365,
+                450
+              ],
+              [
+                650,
+                620
+              ],
+              [
+                800,
+                760
+              ]
+            ],
+            "cues": [
+              {
+                "role": "TELL",
+                "start": 0,
+                "end": 215,
+                "seed": 3931597390,
+                "limit": 2
+              },
+              {
+                "role": "COAT",
+                "start": 80,
+                "end": 328,
+                "seed": 1674306527,
+                "limit": 3
+              },
+              {
+                "role": "TRAIL",
+                "start": 215,
+                "end": 393,
+                "seed": 2589209031,
+                "limit": 2
+              },
+              {
+                "role": "CONTACT",
+                "start": 280,
+                "end": 430,
+                "seed": 930330791,
+                "limit": 3
+              },
+              {
+                "role": "RESIDUE",
+                "start": 315,
+                "end": 470,
+                "seed": 2906355985,
+                "limit": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "T1",
+          "start": 1800,
+          "lane": 2,
+          "recipe": {
+            "version": "combat-presentation-1.0.1",
+            "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+            "scene": {
+              "version": "pixel-studio-1.0.0",
+              "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+              "seed": 7,
+              "actor": "TANK",
+              "enemy": "GOLEM",
+              "weapon": "AXE_2H",
+              "subjectId": "TANK/pixel-studio",
+              "itemId": "studio/AXE_2H",
+              "enemyId": "studio/GOLEM",
+              "cloth": 0,
+              "gem": 2,
+              "enemyTone": 0,
+              "sparkSeed": 4083577688
+            },
+            "skill": "HEAVY_CLEAVE",
+            "tier": 2,
+            "motion": {
+              "version": "sword-study-1.0.0",
+              "rigDigest": "c0ef7aa1e5fc430a0aa5cd5cd409ed1d1c83335624dfa07a241bc51f1033bc08",
+              "scene": {
+                "version": "pixel-studio-1.0.0",
+                "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+                "seed": 7,
+                "actor": "TANK",
+                "enemy": "GOLEM",
+                "weapon": "AXE_2H",
+                "subjectId": "TANK/pixel-studio",
+                "itemId": "studio/AXE_2H",
+                "enemyId": "studio/GOLEM",
+                "cloth": 0,
+                "gem": 2,
+                "enemyTone": 0,
+                "sparkSeed": 4083577688
+              },
+              "accent": {
+                "version": "sword-skill-accent-1",
+                "style": "HEAVY_LOAD",
+                "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+              },
+              "layout": "FIT_SCENE_1",
+              "motion": {
+                "version": "sword-motion-2.0.0",
+                "style": "OVERHEAD",
+                "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+              }
+            },
+            "duration": 1580,
+            "impactAt": 760,
+            "stop": 88,
+            "clock": [
+              [
+                0,
+                0
+              ],
+              [
+                160,
+                90
+              ],
+              [
+                430,
+                200
+              ],
+              [
+                650,
+                248
+              ],
+              [
+                760,
+                320
+              ],
+              [
+                848,
+                368
+              ],
+              [
+                1080,
+                450
+              ],
+              [
+                1260,
+                520
+              ],
+              [
+                1400,
+                620
+              ],
+              [
+                1580,
+                760
+              ]
+            ],
+            "cues": [
+              {
+                "role": "TELL",
+                "start": 0,
+                "end": 650,
+                "seed": 317382306,
+                "limit": 2
+              },
+              {
+                "role": "COAT",
+                "start": 80,
+                "end": 878,
+                "seed": 512562645,
+                "limit": 3
+              },
+              {
+                "role": "TRAIL",
+                "start": 650,
+                "end": 943,
+                "seed": 2068146586,
+                "limit": 2
+              },
+              {
+                "role": "CONTACT",
+                "start": 760,
+                "end": 910,
+                "seed": 2470201199,
+                "limit": 3
+              },
+              {
+                "role": "RESIDUE",
+                "start": 795,
+                "end": 950,
+                "seed": 1917560161,
+                "limit": 5
+              }
+            ]
+          }
+        }
+      ],
+      "duration": 3580
+    }
+  ],
+  "sharedPalette": 256,
+  "integerScale": 2,
+  "crop": [
+    24,
+    64,
+    360,
+    192
+  ],
+  "clips": [
+    {
+      "frames": 71,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/combat-presentation/gifs/fire-sweep.gif",
+      "width": 720,
+      "durationMs": 1420,
+      "bytes": 529973,
+      "sha256": "92356fef31790aa09d32a755e3d53ac9c0b298078c7732345296a6b585ee8093"
+    },
+    {
+      "frames": 52,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/combat-presentation/gifs/thunder-thrust.gif",
+      "width": 720,
+      "durationMs": 1040,
+      "bytes": 465880,
+      "sha256": "7f5dbc251382ac9d380d97e1f05807b8211fa2b0b85f2fb865568a44343ac66b"
+    },
+    {
+      "frames": 91,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/combat-presentation/gifs/heavy-cleave.gif",
+      "width": 720,
+      "durationMs": 1820,
+      "bytes": 765827,
+      "sha256": "c60107ecb8d03cc7fa5f60122b8124588a11da06e8f96e354d4a1d7df52977cd"
+    },
+    {
+      "frames": 52,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/combat-presentation/gifs/dps-thunder.gif",
+      "width": 720,
+      "durationMs": 1040,
+      "bytes": 439690,
+      "sha256": "8da8352916eabae21857b5326eed9ddd24a8071c12ea7a0cb215f82395cb2b1a"
+    },
+    {
+      "frames": 91,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/combat-presentation/gifs/tank-axe.gif",
+      "width": 720,
+      "durationMs": 1820,
+      "bytes": 1097189,
+      "sha256": "31608e4b1f4c4804f713280dcfc5608be06f490bc1c2c24ff70063bbfd2a432e"
+    },
+    {
+      "frames": 71,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/combat-presentation/gifs/tank-scythe.gif",
+      "width": 720,
+      "durationMs": 1420,
+      "bytes": 517794,
+      "sha256": "fc7e3621e0d04e9caa9725b0fd652e5a2c1991e275d687583deea700bfa2d988"
+    },
+    {
+      "frames": 194,
+      "height": 896,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/combat-presentation/gifs/party-chain.gif",
+      "width": 768,
+      "durationMs": 3880,
+      "bytes": 4700304,
+      "sha256": "1316640a060c58b54bb6f492cd6ac3294691ccf46015ab7fa4080e816fb2dc03"
+    },
+    {
+      "frames": 179,
+      "height": 896,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/combat-presentation/gifs/party-simultaneous.gif",
+      "width": 768,
+      "durationMs": 3580,
+      "bytes": 4144406,
+      "sha256": "c45855c9673916ad48cc60e9a40a8f0a9668888061e3e95a1ddb76914db69926"
+    }
+  ]
+}

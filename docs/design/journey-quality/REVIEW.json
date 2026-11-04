@@ -1,0 +1,561 @@
+{
+  "date": "2026-11-01",
+  "baseline": "07134cb",
+  "milestone": "Q3 primary journey pass",
+  "seed": 76544,
+  "screens": 32,
+  "comparisonImages": 64,
+  "sizes": [
+    [
+      320,
+      568
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "finalSavesEqual": [
+    320,
+    390
+  ],
+  "scenarios": [
+    {
+      "scene": "exploration",
+      "width": 320,
+      "height": 568,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "19px",
+      "headingAfter": "19px",
+      "footerMinimumHeight": 64.515625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "battle",
+      "width": 320,
+      "height": 568,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "15px",
+      "headingAfter": "15px",
+      "footerMinimumHeight": 44,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "result",
+      "width": 320,
+      "height": 568,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "26px",
+      "headingAfter": "26px",
+      "footerMinimumHeight": 64.515625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "exploration-after",
+      "width": 320,
+      "height": 568,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "19px",
+      "headingAfter": "19px",
+      "footerMinimumHeight": 64.515625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "journal",
+      "width": 320,
+      "height": 568,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "22px",
+      "headingAfter": "22px",
+      "footerMinimumHeight": 64.515625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "return",
+      "width": 320,
+      "height": 568,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "25px",
+      "headingAfter": "25px",
+      "footerMinimumHeight": 64.515625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "town",
+      "width": 320,
+      "height": 568,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "19px",
+      "headingAfter": "19px",
+      "footerMinimumHeight": 64.515625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "party",
+      "width": 320,
+      "height": 568,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "24px",
+      "headingAfter": "22px",
+      "footerMinimumHeight": 64.515625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "equipment",
+      "width": 320,
+      "height": 568,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "26px",
+      "headingAfter": "22px",
+      "footerMinimumHeight": 64.515625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "forge",
+      "width": 320,
+      "height": 568,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "23px",
+      "headingAfter": "22px",
+      "footerMinimumHeight": 64.515625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "lab",
+      "width": 320,
+      "height": 568,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "23px",
+      "headingAfter": "22px",
+      "footerMinimumHeight": 64.515625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "shop",
+      "width": 320,
+      "height": 568,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "23px",
+      "headingAfter": "22px",
+      "footerMinimumHeight": 64.515625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "supplies",
+      "width": 320,
+      "height": 568,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "23px",
+      "headingAfter": "22px",
+      "footerMinimumHeight": 64.515625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "record",
+      "width": 320,
+      "height": 568,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "25px",
+      "headingAfter": "25px",
+      "footerMinimumHeight": 64.515625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "map",
+      "width": 320,
+      "height": 568,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "21px",
+      "headingAfter": "22px",
+      "footerMinimumHeight": 64.515625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "redeparted",
+      "width": 320,
+      "height": 568,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "19px",
+      "headingAfter": "19px",
+      "footerMinimumHeight": 64.515625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "exploration",
+      "width": 390,
+      "height": 844,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "22px",
+      "headingAfter": "22px",
+      "footerMinimumHeight": 95.15625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "battle",
+      "width": 390,
+      "height": 844,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "15px",
+      "headingAfter": "15px",
+      "footerMinimumHeight": 44,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "result",
+      "width": 390,
+      "height": 844,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "30px",
+      "headingAfter": "30px",
+      "footerMinimumHeight": 95.15625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "exploration-after",
+      "width": 390,
+      "height": 844,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "22px",
+      "headingAfter": "22px",
+      "footerMinimumHeight": 95.15625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "journal",
+      "width": 390,
+      "height": 844,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "24px",
+      "headingAfter": "26px",
+      "footerMinimumHeight": 95.15625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "return",
+      "width": 390,
+      "height": 844,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "29px",
+      "headingAfter": "29px",
+      "footerMinimumHeight": 95.15625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "town",
+      "width": 390,
+      "height": 844,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "23px",
+      "headingAfter": "23px",
+      "footerMinimumHeight": 95.15625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "party",
+      "width": 390,
+      "height": 844,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "30px",
+      "headingAfter": "26px",
+      "footerMinimumHeight": 95.15625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "equipment",
+      "width": 390,
+      "height": 844,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "26px",
+      "headingAfter": "26px",
+      "footerMinimumHeight": 95.15625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "forge",
+      "width": 390,
+      "height": 844,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "27px",
+      "headingAfter": "26px",
+      "footerMinimumHeight": 95.15625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "lab",
+      "width": 390,
+      "height": 844,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "27px",
+      "headingAfter": "26px",
+      "footerMinimumHeight": 95.15625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "shop",
+      "width": 390,
+      "height": 844,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "27px",
+      "headingAfter": "26px",
+      "footerMinimumHeight": 95.15625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "supplies",
+      "width": 390,
+      "height": 844,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "27px",
+      "headingAfter": "26px",
+      "footerMinimumHeight": 95.15625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "record",
+      "width": 390,
+      "height": 844,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "29px",
+      "headingAfter": "29px",
+      "footerMinimumHeight": 95.15625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "map",
+      "width": 390,
+      "height": 844,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "24px",
+      "headingAfter": "26px",
+      "footerMinimumHeight": 95.15625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    },
+    {
+      "scene": "redeparted",
+      "width": 390,
+      "height": 844,
+      "stateEqual": {
+        "inventory": true,
+        "run": true,
+        "floors": true,
+        "profile": true
+      },
+      "headingBefore": "22px",
+      "headingAfter": "22px",
+      "footerMinimumHeight": 95.15625,
+      "horizontalOverflow": 0,
+      "playerPortraitsMatchEquippedItem": true
+    }
+  ],
+  "coverage": "Real normal battle, return settlement, preparation navigation, potion purchase and redeparture; rich journal pagination and lab restoration are separate fixtures.",
+  "remaining": [
+    "Auxiliary quests and skillbook screens",
+    "Long names, insufficient resources and exceptional states",
+    "Q4 generation combinations",
+    "Q5 physical devices and sustained performance"
+  ],
+  "validation": {
+    "build": "npm run build -w @necromance/ui-client: passed",
+    "uniqueRelatedTestsPassed": 19,
+    "newTests": {
+      "journey-quality.spec.ts": 2,
+      "journal-quality.spec.ts": 2
+    },
+    "existingTests": {
+      "exploration.spec.ts": 7,
+      "preparation-journey.spec.ts": 2,
+      "soul-lab.spec.ts": 2,
+      "game.spec.ts": 4
+    },
+    "execution": "Related cases passed across targeted runs. Final build reran both journey widths, both journal cases, both chest ailments and ordinary soul fusion. Other selected regressions passed before the additional journal panel/detail restoration, which changes no core/save code.",
+    "scope": "Chromium desktop emulating two mobile viewport sizes; no physical-device performance claim",
+    "journalReturnSaveWrites": 0
+  },
+  "implementation": "ba5588e"
+}

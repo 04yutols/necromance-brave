@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短い画面の戦場・比較</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b21;color:#e6e1d2;font:15px/1.7 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:28px 24px 56px}h1{font-size:25px}h2{font-size:16px}p{color:#b2bdb6;max-width:740px}a{color:#e5b28d}nav,.controls{display:flex;gap:18px;flex-wrap:wrap}.controls{margin:25px 0}label{display:grid;gap:5px;font-size:12px}select{padding:10px;font:inherit;font-size:14px;min-height:44px;background:#1b2a31;color:#e6e1d2;border:1px solid #66756d}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:28px}article{min-width:0}img,video{display:block;max-width:100%;height:auto;border:1px solid #42514c;background:#0b141a}details{margin-top:18px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}small{color:#aebbb1}@media(max-width:630px){main{padding:20px 16px}.comparison{grid-template-columns:1fr}}
+</style>
+<main>
+<nav><a href="README.md">確認結果</a><a href="../quality-roadmap.md">品質ロードマップ</a></nav>
+<h1>短い画面でも、キャラと攻防を見やすく</h1>
+<p>同じ初期戦闘を使った実画面です。余白の配分を整理し、体格や動作を変えずに表示を大きくしています。390×844の構図は維持しています。</p>
+<div class="controls"><label>場面<select id="encounter"><option value="boss_blade">ボス・抜刀形態</option><option value="boss_shield">ボス・大盾形態</option><option value="boss_transition">ボス・形態変化</option><option value="elite">精鋭・全体技への受け流し</option><option value="field">通常戦・仲間の刺突</option></select></label><label>画面<select id="size"><option value="320">320 × 568</option><option value="390">390 × 844</option></select></label></div>
+<div class="comparison"><article><h2>修正前</h2><img id="before" alt="修正前の戦場"><details><summary>攻防の録画を見る</summary><video id="before-video" controls playsinline preload="metadata"></video></details></article><article><h2>修正後</h2><img id="after" alt="余白を整理した戦場"><details><summary>攻防の録画を見る</summary><video id="after-video" controls playsinline preload="metadata"></video></details></article></div>
+<p><small>静止画は待機中の採取画面です。録画は読み込みも含み、同じ再生秒数が同じ技の時刻とは限りません。戦闘結果と表示時計は各記録に保存しています。</small></p>
+</main>
+<script>
+const encounter=document.querySelector('#encounter'),size=document.querySelector('#size');function choose(){const name=`${encounter.value}-${size.value}`;for(const stage of ['before','after']){const base=stage==='before'?'../battle-quality/after':'after',img=document.querySelector('#'+stage),video=document.querySelector('#'+stage+'-video');img.src=`${base}/${name}-ready.png`;img.style.width=size.value+'px';video.pause();video.src=`${base}/${name}.webm`;video.style.width=size.value+'px';video.load();}}encounter.addEventListener('change',choose);size.addEventListener('change',choose);choose();
+</script>
+</html>

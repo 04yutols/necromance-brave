@@ -1,0 +1,163 @@
+{
+  "version": "live-site-navigation-check-1",
+  "publishedUrl": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site",
+  "status": "計測を完了できませんでした。戦闘画面の読み込みが時間内に終わりませんでした。",
+  "requests": [
+    {
+      "path": "/",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/assets/battleDeviceLab-CHzQiTvy.js",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/assets/battleDeviceLab-DUSXYkoD.css",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/delivery.js",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/cdn-cgi/challenge-platform/scripts/jsd/main.js",
+      "status": 302,
+      "redirect": "/cdn-cgi/challenge-platform/h/g/scripts/jsd/c787ce48cf6b/main.js"
+    },
+    {
+      "path": "/cdn-cgi/challenge-platform/h/g/scripts/jsd/c787ce48cf6b/main.js",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/cdn-cgi/challenge-platform/h/g/jsd/oneshot/c787ce48cf6b/0.9225887365659934:1793600362:ryI346t4wBwnVwdP2u_ZkUy0isf0jnG1A3bRhuHGAHE/a54137c73a162645",
+      "status": 405,
+      "redirect": null
+    },
+    {
+      "path": "/battle-flow-lab.html",
+      "status": 307,
+      "redirect": "/battle-flow-lab"
+    },
+    {
+      "path": "/battle-flow-lab",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/assets/battleFlowLab-BBi_0YpQ.js",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/assets/BattleStage-BhQaUatw.js",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/assets/battle-s8TsX5r0.js",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/assets/dist-BPCaq-zJ.js",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/assets/battleFlowLab--35yeapV.css",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/assets/battle-CYfhl_zL.css",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/cdn-cgi/challenge-platform/scripts/jsd/main.js",
+      "status": 302,
+      "redirect": "/cdn-cgi/challenge-platform/h/g/scripts/jsd/c787ce48cf6b/main.js"
+    },
+    {
+      "path": "/cdn-cgi/challenge-platform/h/g/scripts/jsd/c787ce48cf6b/main.js",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/pixel-studio/sword/polish-rig.json",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/cdn-cgi/challenge-platform/h/g/jsd/oneshot/c787ce48cf6b/0.9225887365659934:1793600362:ryI346t4wBwnVwdP2u_ZkUy0isf0jnG1A3bRhuHGAHE/a54137de5aa72645",
+      "status": 405,
+      "redirect": null
+    },
+    {
+      "path": "/pixel-studio/catalog.json",
+      "status": 200,
+      "redirect": null
+    }
+  ],
+  "frames": [
+    "blank",
+    "blank",
+    "blank",
+    "/battle-flow-lab",
+    "blank",
+    "/battle-flow-lab",
+    "blank",
+    "blank"
+  ],
+  "errors": [],
+  "record": {
+    "version": "battle-device-report-1",
+    "scope": "ISOLATED_BATTLE_REPLAY",
+    "status": "FAILED",
+    "startedAt": "2026-11-02T06:52:44.998Z",
+    "code": {
+      "commit": "77773451444c1c5c7bbc534f0095a0ccff4bfbfc",
+      "dirty": false
+    },
+    "device": {
+      "kind": "DESKTOP_PREFLIGHT",
+      "model": "",
+      "os": "",
+      "browser": "",
+      "conditions": "",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "online": true,
+      "secureContext": true,
+      "url": "http://127.0.0.1:51724/",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "reducedMotion": false
+    },
+    "config": {
+      "enemy": "SKEL_WRAITH",
+      "speed": "NORMAL",
+      "repeat": 1,
+      "seed": 76544,
+      "floor": 1
+    },
+    "loadToReadyMs": null,
+    "trials": [],
+    "reason": "FRAME_LOAD_TIMEOUT"
+  },
+  "verification": "Published assets through a local authenticated reverse proxy preserving redirect paths; service header remains in Node; service workers blocked; not an iPhone login session."
+}

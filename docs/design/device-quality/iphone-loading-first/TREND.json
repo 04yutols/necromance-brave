@@ -1,0 +1,81 @@
+{
+  "version": "iphone-loading-first-trend-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "trialCount": 1,
+  "completed": 1,
+  "targetMet": 1,
+  "p95RangeMs": [
+    30,
+    30
+  ],
+  "pooled": {
+    "count": 133,
+    "meanMs": 18.781954887218046,
+    "p95Ms": 30,
+    "maxMs": 69,
+    "over50": 2
+  },
+  "blocks": [
+    {
+      "trials": [
+        1,
+        1
+      ],
+      "p95PerTrial": [
+        30
+      ],
+      "pooled": {
+        "count": 133,
+        "meanMs": 18.781954887218046,
+        "p95Ms": 30,
+        "maxMs": 69,
+        "over50": 2
+      },
+      "meanRequestToFirstSampleMs": 173
+    }
+  ],
+  "over50Samples": [
+    {
+      "trialIndex": 1,
+      "at": 384,
+      "interval": 69,
+      "phase": "HIT",
+      "index": 0,
+      "actorId": "PLAYER",
+      "time": 191
+    },
+    {
+      "trialIndex": 1,
+      "at": 512,
+      "interval": 57,
+      "phase": "HIT",
+      "index": 0,
+      "actorId": "PLAYER",
+      "time": 313
+    }
+  ],
+  "dpsStarts": [
+    {
+      "trialIndex": 1,
+      "samples": [
+        {
+          "at": 696,
+          "interval": 32,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    }
+  ],
+  "observedViewport": {
+    "width": 390,
+    "height": 693,
+    "dpr": 3,
+    "visualWidth": 390,
+    "visualHeight": 693
+  },
+  "allTrialViewportsStable": true,
+  "q5Complete": false
+}

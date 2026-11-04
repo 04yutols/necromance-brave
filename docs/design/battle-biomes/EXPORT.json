@@ -1,0 +1,9207 @@
+{
+  "version": "battle-playback-1",
+  "batch": {
+    "before": {
+      "enemy": {
+        "id": "ENEMY_F001_0",
+        "name": "石造迷宮・黒鉄荒野亜竜・結晶竜",
+        "hp": 654,
+        "maxHp": 654,
+        "breakGauge": 0,
+        "maxBreak": 60,
+        "breakRemaining": 0,
+        "breakRecoveryRemaining": 0,
+        "activePostDelay": 0,
+        "parryRemaining": 0,
+        "definition": {
+          "id": "ENEMY_F001_0",
+          "name": "石造迷宮・黒鉄荒野亜竜・結晶竜",
+          "floor": 1,
+          "rank": "NORMAL",
+          "xpReward": 250,
+          "progressionRulesetVersion": "1.0.0",
+          "skeleton": "SKEL_DRAKE",
+          "ai": "AI_04_GUARDIAN",
+          "hp": 654,
+          "atk": 175,
+          "def": 18,
+          "agi": 7,
+          "maxBreak": 60,
+          "weakPhysical": "PIERCE",
+          "resistPhysical": "STRIKE",
+          "weakElement": "ICE",
+          "element": "DARK",
+          "behaviorNodes": [
+            {
+              "id": "ENEMY_F001_0_NORMAL",
+              "name": "連撃",
+              "weight": 55,
+              "damageMult": 1,
+              "baseDelay": 12,
+              "postDelay": 0,
+              "targetRule": "HATE",
+              "isTelegraphedSkill": false,
+              "telegraphCounts": 0,
+              "cooldown": 0,
+              "phase": 1
+            },
+            {
+              "id": "ENEMY_F001_0_HEAVY",
+              "name": "崩撃",
+              "weight": 30,
+              "damageMult": 2.7,
+              "baseDelay": 14,
+              "postDelay": 28,
+              "targetRule": "HATE",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 6,
+              "cooldown": 24,
+              "phase": 1
+            },
+            {
+              "id": "ENEMY_F001_0_ULT",
+              "name": "深淵の咆哮",
+              "weight": 15,
+              "damageMult": 4.2,
+              "baseDelay": 18,
+              "postDelay": 45,
+              "targetRule": "ALL",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 8,
+              "cooldown": 40,
+              "phase": 2
+            }
+          ],
+          "phase2Concept": "武装変形",
+          "soul": {
+            "id": "SOUL_ENEMY_F001_0",
+            "monsterId": "ENEMY_F001_0",
+            "name": "石造迷宮・黒鉄荒野亜竜・結晶竜の魂",
+            "floor": 1,
+            "rank": 1,
+            "grade": "COMMON_SOUL",
+            "element": "DARK",
+            "passive": "ALL_STATS_PCT_UP",
+            "effectMultiplier": 1,
+            "craftCategory": "OVERLORD_IMPRINT",
+            "skeleton": "SKEL_DRAKE",
+            "rulesetVersion": "1.0.0",
+            "burst": {
+              "spCost": 40,
+              "damageMult": 2.4099999999999997,
+              "element": "DARK",
+              "breakDamage": 40
+            }
+          },
+          "soulDropRate": 0.12
+        },
+        "mirror": false,
+        "phase2": false,
+        "intent": {
+          "node": {
+            "id": "ENEMY_F001_0_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          },
+          "remainingCounts": 4
+        },
+        "parryReady": true
+      },
+      "party": [
+        {
+          "id": "PLAYER",
+          "name": "シリイン",
+          "role": "PLAYER",
+          "weapon": "SWORD_1H",
+          "element": "NONE",
+          "hp": 429,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "front": true,
+          "subEquipment": "EMPTY"
+        },
+        {
+          "id": "DPS",
+          "name": "ジディク",
+          "role": "DPS",
+          "weapon": "RAPIER",
+          "element": "NONE",
+          "hp": 429,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "front": false,
+          "subEquipment": "EMPTY"
+        },
+        {
+          "id": "TANK",
+          "name": "Flint",
+          "role": "TANK",
+          "weapon": "KATANA",
+          "element": "NONE",
+          "hp": 429,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "front": true,
+          "subEquipment": "EMPTY"
+        },
+        {
+          "id": "HEAL",
+          "name": "Frost",
+          "role": "HEAL",
+          "weapon": "DAGGER",
+          "element": "NONE",
+          "hp": 429,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "front": false,
+          "subEquipment": "EMPTY"
+        }
+      ],
+      "count": 0,
+      "targetId": "BODY"
+    },
+    "after": {
+      "enemy": {
+        "id": "ENEMY_F001_0",
+        "name": "石造迷宮・黒鉄荒野亜竜・結晶竜",
+        "hp": 437,
+        "maxHp": 654,
+        "breakGauge": 30.0736,
+        "maxBreak": 60,
+        "breakRemaining": 0,
+        "breakRecoveryRemaining": 0,
+        "activePostDelay": 43,
+        "parryRemaining": 0,
+        "definition": {
+          "id": "ENEMY_F001_0",
+          "name": "石造迷宮・黒鉄荒野亜竜・結晶竜",
+          "floor": 1,
+          "rank": "NORMAL",
+          "xpReward": 250,
+          "progressionRulesetVersion": "1.0.0",
+          "skeleton": "SKEL_DRAKE",
+          "ai": "AI_04_GUARDIAN",
+          "hp": 654,
+          "atk": 175,
+          "def": 18,
+          "agi": 7,
+          "maxBreak": 60,
+          "weakPhysical": "PIERCE",
+          "resistPhysical": "STRIKE",
+          "weakElement": "ICE",
+          "element": "DARK",
+          "behaviorNodes": [
+            {
+              "id": "ENEMY_F001_0_NORMAL",
+              "name": "連撃",
+              "weight": 55,
+              "damageMult": 1,
+              "baseDelay": 12,
+              "postDelay": 0,
+              "targetRule": "HATE",
+              "isTelegraphedSkill": false,
+              "telegraphCounts": 0,
+              "cooldown": 0,
+              "phase": 1
+            },
+            {
+              "id": "ENEMY_F001_0_HEAVY",
+              "name": "崩撃",
+              "weight": 30,
+              "damageMult": 2.7,
+              "baseDelay": 14,
+              "postDelay": 28,
+              "targetRule": "HATE",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 6,
+              "cooldown": 24,
+              "phase": 1
+            },
+            {
+              "id": "ENEMY_F001_0_ULT",
+              "name": "深淵の咆哮",
+              "weight": 15,
+              "damageMult": 4.2,
+              "baseDelay": 18,
+              "postDelay": 45,
+              "targetRule": "ALL",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 8,
+              "cooldown": 40,
+              "phase": 2
+            }
+          ],
+          "phase2Concept": "武装変形",
+          "soul": {
+            "id": "SOUL_ENEMY_F001_0",
+            "monsterId": "ENEMY_F001_0",
+            "name": "石造迷宮・黒鉄荒野亜竜・結晶竜の魂",
+            "floor": 1,
+            "rank": 1,
+            "grade": "COMMON_SOUL",
+            "element": "DARK",
+            "passive": "ALL_STATS_PCT_UP",
+            "effectMultiplier": 1,
+            "craftCategory": "OVERLORD_IMPRINT",
+            "skeleton": "SKEL_DRAKE",
+            "rulesetVersion": "1.0.0",
+            "burst": {
+              "spCost": 40,
+              "damageMult": 2.4099999999999997,
+              "element": "DARK",
+              "breakDamage": 40
+            }
+          },
+          "soulDropRate": 0.12
+        },
+        "mirror": false,
+        "phase2": false,
+        "parryReady": false
+      },
+      "party": [
+        {
+          "id": "PLAYER",
+          "name": "シリイン",
+          "role": "PLAYER",
+          "weapon": "SWORD_1H",
+          "element": "NONE",
+          "hp": 75,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "front": true,
+          "subEquipment": "EMPTY"
+        },
+        {
+          "id": "DPS",
+          "name": "ジディク",
+          "role": "DPS",
+          "weapon": "RAPIER",
+          "element": "NONE",
+          "hp": 97,
+          "maxHp": 429,
+          "sp": 80,
+          "maxSp": 100,
+          "front": false,
+          "subEquipment": "EMPTY"
+        },
+        {
+          "id": "TANK",
+          "name": "Flint",
+          "role": "TANK",
+          "weapon": "KATANA",
+          "element": "NONE",
+          "hp": 83,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "front": true,
+          "subEquipment": "EMPTY"
+        },
+        {
+          "id": "HEAL",
+          "name": "Frost",
+          "role": "HEAL",
+          "weapon": "DAGGER",
+          "element": "NONE",
+          "hp": 164,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "front": false,
+          "subEquipment": "EMPTY"
+        }
+      ],
+      "count": 4,
+      "targetId": "BODY"
+    },
+    "events": [
+      {
+        "kind": "ATTACK",
+        "actorId": "PLAYER",
+        "targetId": "ENEMY_F001_0",
+        "damage": 93,
+        "hits": 1,
+        "weight": "NORMAL",
+        "after": {
+          "enemy": {
+            "id": "ENEMY_F001_0",
+            "name": "石造迷宮・黒鉄荒野亜竜・結晶竜",
+            "hp": 561,
+            "maxHp": 654,
+            "breakGauge": 10.16,
+            "maxBreak": 60,
+            "breakRemaining": 0,
+            "breakRecoveryRemaining": 0,
+            "activePostDelay": 0,
+            "parryRemaining": 0,
+            "definition": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野亜竜・結晶竜",
+              "floor": 1,
+              "rank": "NORMAL",
+              "xpReward": 250,
+              "progressionRulesetVersion": "1.0.0",
+              "skeleton": "SKEL_DRAKE",
+              "ai": "AI_04_GUARDIAN",
+              "hp": 654,
+              "atk": 175,
+              "def": 18,
+              "agi": 7,
+              "maxBreak": 60,
+              "weakPhysical": "PIERCE",
+              "resistPhysical": "STRIKE",
+              "weakElement": "ICE",
+              "element": "DARK",
+              "behaviorNodes": [
+                {
+                  "id": "ENEMY_F001_0_NORMAL",
+                  "name": "連撃",
+                  "weight": 55,
+                  "damageMult": 1,
+                  "baseDelay": 12,
+                  "postDelay": 0,
+                  "targetRule": "HATE",
+                  "isTelegraphedSkill": false,
+                  "telegraphCounts": 0,
+                  "cooldown": 0,
+                  "phase": 1
+                },
+                {
+                  "id": "ENEMY_F001_0_HEAVY",
+                  "name": "崩撃",
+                  "weight": 30,
+                  "damageMult": 2.7,
+                  "baseDelay": 14,
+                  "postDelay": 28,
+                  "targetRule": "HATE",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 6,
+                  "cooldown": 24,
+                  "phase": 1
+                },
+                {
+                  "id": "ENEMY_F001_0_ULT",
+                  "name": "深淵の咆哮",
+                  "weight": 15,
+                  "damageMult": 4.2,
+                  "baseDelay": 18,
+                  "postDelay": 45,
+                  "targetRule": "ALL",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 8,
+                  "cooldown": 40,
+                  "phase": 2
+                }
+              ],
+              "phase2Concept": "武装変形",
+              "soul": {
+                "id": "SOUL_ENEMY_F001_0",
+                "monsterId": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野亜竜・結晶竜の魂",
+                "floor": 1,
+                "rank": 1,
+                "grade": "COMMON_SOUL",
+                "element": "DARK",
+                "passive": "ALL_STATS_PCT_UP",
+                "effectMultiplier": 1,
+                "craftCategory": "OVERLORD_IMPRINT",
+                "skeleton": "SKEL_DRAKE",
+                "rulesetVersion": "1.0.0",
+                "burst": {
+                  "spCost": 40,
+                  "damageMult": 2.4099999999999997,
+                  "element": "DARK",
+                  "breakDamage": 40
+                }
+              },
+              "soulDropRate": 0.12
+            },
+            "mirror": false,
+            "phase2": false,
+            "intent": {
+              "node": {
+                "id": "ENEMY_F001_0_ULT",
+                "name": "深淵の咆哮",
+                "weight": 15,
+                "damageMult": 4.2,
+                "baseDelay": 18,
+                "postDelay": 45,
+                "targetRule": "ALL",
+                "isTelegraphedSkill": true,
+                "telegraphCounts": 8,
+                "cooldown": 40,
+                "phase": 2
+              },
+              "remainingCounts": 4
+            },
+            "parryReady": true
+          },
+          "party": [
+            {
+              "id": "PLAYER",
+              "name": "シリイン",
+              "role": "PLAYER",
+              "weapon": "SWORD_1H",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": true,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "DPS",
+              "name": "ジディク",
+              "role": "DPS",
+              "weapon": "RAPIER",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": false,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "TANK",
+              "name": "Flint",
+              "role": "TANK",
+              "weapon": "KATANA",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": true,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "HEAL",
+              "name": "Frost",
+              "role": "HEAL",
+              "weapon": "DAGGER",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": false,
+              "subEquipment": "EMPTY"
+            }
+          ],
+          "count": 0,
+          "targetId": "BODY"
+        },
+        "switchEntry": false
+      },
+      {
+        "kind": "ATTACK",
+        "actorId": "DPS",
+        "targetId": "ENEMY_F001_0",
+        "damage": 124,
+        "hits": 1,
+        "weight": "LIGHT",
+        "skillId": "SK_RAP_01",
+        "after": {
+          "enemy": {
+            "id": "ENEMY_F001_0",
+            "name": "石造迷宮・黒鉄荒野亜竜・結晶竜",
+            "hp": 437,
+            "maxHp": 654,
+            "breakGauge": 30.0736,
+            "maxBreak": 60,
+            "breakRemaining": 0,
+            "breakRecoveryRemaining": 0,
+            "activePostDelay": 0,
+            "parryRemaining": 0,
+            "definition": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野亜竜・結晶竜",
+              "floor": 1,
+              "rank": "NORMAL",
+              "xpReward": 250,
+              "progressionRulesetVersion": "1.0.0",
+              "skeleton": "SKEL_DRAKE",
+              "ai": "AI_04_GUARDIAN",
+              "hp": 654,
+              "atk": 175,
+              "def": 18,
+              "agi": 7,
+              "maxBreak": 60,
+              "weakPhysical": "PIERCE",
+              "resistPhysical": "STRIKE",
+              "weakElement": "ICE",
+              "element": "DARK",
+              "behaviorNodes": [
+                {
+                  "id": "ENEMY_F001_0_NORMAL",
+                  "name": "連撃",
+                  "weight": 55,
+                  "damageMult": 1,
+                  "baseDelay": 12,
+                  "postDelay": 0,
+                  "targetRule": "HATE",
+                  "isTelegraphedSkill": false,
+                  "telegraphCounts": 0,
+                  "cooldown": 0,
+                  "phase": 1
+                },
+                {
+                  "id": "ENEMY_F001_0_HEAVY",
+                  "name": "崩撃",
+                  "weight": 30,
+                  "damageMult": 2.7,
+                  "baseDelay": 14,
+                  "postDelay": 28,
+                  "targetRule": "HATE",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 6,
+                  "cooldown": 24,
+                  "phase": 1
+                },
+                {
+                  "id": "ENEMY_F001_0_ULT",
+                  "name": "深淵の咆哮",
+                  "weight": 15,
+                  "damageMult": 4.2,
+                  "baseDelay": 18,
+                  "postDelay": 45,
+                  "targetRule": "ALL",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 8,
+                  "cooldown": 40,
+                  "phase": 2
+                }
+              ],
+              "phase2Concept": "武装変形",
+              "soul": {
+                "id": "SOUL_ENEMY_F001_0",
+                "monsterId": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野亜竜・結晶竜の魂",
+                "floor": 1,
+                "rank": 1,
+                "grade": "COMMON_SOUL",
+                "element": "DARK",
+                "passive": "ALL_STATS_PCT_UP",
+                "effectMultiplier": 1,
+                "craftCategory": "OVERLORD_IMPRINT",
+                "skeleton": "SKEL_DRAKE",
+                "rulesetVersion": "1.0.0",
+                "burst": {
+                  "spCost": 40,
+                  "damageMult": 2.4099999999999997,
+                  "element": "DARK",
+                  "breakDamage": 40
+                }
+              },
+              "soulDropRate": 0.12
+            },
+            "mirror": false,
+            "phase2": false,
+            "intent": {
+              "node": {
+                "id": "ENEMY_F001_0_ULT",
+                "name": "深淵の咆哮",
+                "weight": 15,
+                "damageMult": 4.2,
+                "baseDelay": 18,
+                "postDelay": 45,
+                "targetRule": "ALL",
+                "isTelegraphedSkill": true,
+                "telegraphCounts": 8,
+                "cooldown": 40,
+                "phase": 2
+              },
+              "remainingCounts": 3
+            },
+            "parryReady": true
+          },
+          "party": [
+            {
+              "id": "PLAYER",
+              "name": "シリイン",
+              "role": "PLAYER",
+              "weapon": "SWORD_1H",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": true,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "DPS",
+              "name": "ジディク",
+              "role": "DPS",
+              "weapon": "RAPIER",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 80,
+              "maxSp": 100,
+              "front": false,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "TANK",
+              "name": "Flint",
+              "role": "TANK",
+              "weapon": "KATANA",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": true,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "HEAL",
+              "name": "Frost",
+              "role": "HEAL",
+              "weapon": "DAGGER",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": false,
+              "subEquipment": "EMPTY"
+            }
+          ],
+          "count": 1,
+          "targetId": "BODY"
+        },
+        "switchEntry": false
+      },
+      {
+        "kind": "HURT",
+        "actorId": "ENEMY_F001_0",
+        "targetId": "PLAYER",
+        "damage": 354,
+        "hits": 1,
+        "weight": "NORMAL",
+        "after": {
+          "enemy": {
+            "id": "ENEMY_F001_0",
+            "name": "石造迷宮・黒鉄荒野亜竜・結晶竜",
+            "hp": 437,
+            "maxHp": 654,
+            "breakGauge": 30.0736,
+            "maxBreak": 60,
+            "breakRemaining": 0,
+            "breakRecoveryRemaining": 0,
+            "activePostDelay": 0,
+            "parryRemaining": 0,
+            "definition": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野亜竜・結晶竜",
+              "floor": 1,
+              "rank": "NORMAL",
+              "xpReward": 250,
+              "progressionRulesetVersion": "1.0.0",
+              "skeleton": "SKEL_DRAKE",
+              "ai": "AI_04_GUARDIAN",
+              "hp": 654,
+              "atk": 175,
+              "def": 18,
+              "agi": 7,
+              "maxBreak": 60,
+              "weakPhysical": "PIERCE",
+              "resistPhysical": "STRIKE",
+              "weakElement": "ICE",
+              "element": "DARK",
+              "behaviorNodes": [
+                {
+                  "id": "ENEMY_F001_0_NORMAL",
+                  "name": "連撃",
+                  "weight": 55,
+                  "damageMult": 1,
+                  "baseDelay": 12,
+                  "postDelay": 0,
+                  "targetRule": "HATE",
+                  "isTelegraphedSkill": false,
+                  "telegraphCounts": 0,
+                  "cooldown": 0,
+                  "phase": 1
+                },
+                {
+                  "id": "ENEMY_F001_0_HEAVY",
+                  "name": "崩撃",
+                  "weight": 30,
+                  "damageMult": 2.7,
+                  "baseDelay": 14,
+                  "postDelay": 28,
+                  "targetRule": "HATE",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 6,
+                  "cooldown": 24,
+                  "phase": 1
+                },
+                {
+                  "id": "ENEMY_F001_0_ULT",
+                  "name": "深淵の咆哮",
+                  "weight": 15,
+                  "damageMult": 4.2,
+                  "baseDelay": 18,
+                  "postDelay": 45,
+                  "targetRule": "ALL",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 8,
+                  "cooldown": 40,
+                  "phase": 2
+                }
+              ],
+              "phase2Concept": "武装変形",
+              "soul": {
+                "id": "SOUL_ENEMY_F001_0",
+                "monsterId": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野亜竜・結晶竜の魂",
+                "floor": 1,
+                "rank": 1,
+                "grade": "COMMON_SOUL",
+                "element": "DARK",
+                "passive": "ALL_STATS_PCT_UP",
+                "effectMultiplier": 1,
+                "craftCategory": "OVERLORD_IMPRINT",
+                "skeleton": "SKEL_DRAKE",
+                "rulesetVersion": "1.0.0",
+                "burst": {
+                  "spCost": 40,
+                  "damageMult": 2.4099999999999997,
+                  "element": "DARK",
+                  "breakDamage": 40
+                }
+              },
+              "soulDropRate": 0.12
+            },
+            "mirror": false,
+            "phase2": false,
+            "parryReady": false
+          },
+          "party": [
+            {
+              "id": "PLAYER",
+              "name": "シリイン",
+              "role": "PLAYER",
+              "weapon": "SWORD_1H",
+              "element": "NONE",
+              "hp": 75,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": true,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "DPS",
+              "name": "ジディク",
+              "role": "DPS",
+              "weapon": "RAPIER",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 80,
+              "maxSp": 100,
+              "front": false,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "TANK",
+              "name": "Flint",
+              "role": "TANK",
+              "weapon": "KATANA",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": true,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "HEAL",
+              "name": "Frost",
+              "role": "HEAL",
+              "weapon": "DAGGER",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": false,
+              "subEquipment": "EMPTY"
+            }
+          ],
+          "count": 4,
+          "targetId": "BODY"
+        },
+        "enemyAction": {
+          "enemyId": "ENEMY_F001_0",
+          "castId": "ENEMY_F001_0/1/4",
+          "node": {
+            "id": "ENEMY_F001_0_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          },
+          "results": [
+            {
+              "actorId": "PLAYER",
+              "hpBefore": 429,
+              "hpAfter": 75,
+              "hits": [
+                354
+              ],
+              "parried": false,
+              "evaded": false
+            },
+            {
+              "actorId": "DPS",
+              "hpBefore": 429,
+              "hpAfter": 97,
+              "hits": [
+                332
+              ],
+              "parried": false,
+              "evaded": false
+            },
+            {
+              "actorId": "TANK",
+              "hpBefore": 429,
+              "hpAfter": 83,
+              "hits": [
+                346
+              ],
+              "parried": false,
+              "evaded": false
+            },
+            {
+              "actorId": "HEAL",
+              "hpBefore": 429,
+              "hpAfter": 164,
+              "hits": [
+                265
+              ],
+              "parried": false,
+              "evaded": false
+            }
+          ]
+        }
+      },
+      {
+        "kind": "HURT",
+        "actorId": "ENEMY_F001_0",
+        "targetId": "DPS",
+        "damage": 332,
+        "hits": 1,
+        "weight": "NORMAL",
+        "after": {
+          "enemy": {
+            "id": "ENEMY_F001_0",
+            "name": "石造迷宮・黒鉄荒野亜竜・結晶竜",
+            "hp": 437,
+            "maxHp": 654,
+            "breakGauge": 30.0736,
+            "maxBreak": 60,
+            "breakRemaining": 0,
+            "breakRecoveryRemaining": 0,
+            "activePostDelay": 0,
+            "parryRemaining": 0,
+            "definition": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野亜竜・結晶竜",
+              "floor": 1,
+              "rank": "NORMAL",
+              "xpReward": 250,
+              "progressionRulesetVersion": "1.0.0",
+              "skeleton": "SKEL_DRAKE",
+              "ai": "AI_04_GUARDIAN",
+              "hp": 654,
+              "atk": 175,
+              "def": 18,
+              "agi": 7,
+              "maxBreak": 60,
+              "weakPhysical": "PIERCE",
+              "resistPhysical": "STRIKE",
+              "weakElement": "ICE",
+              "element": "DARK",
+              "behaviorNodes": [
+                {
+                  "id": "ENEMY_F001_0_NORMAL",
+                  "name": "連撃",
+                  "weight": 55,
+                  "damageMult": 1,
+                  "baseDelay": 12,
+                  "postDelay": 0,
+                  "targetRule": "HATE",
+                  "isTelegraphedSkill": false,
+                  "telegraphCounts": 0,
+                  "cooldown": 0,
+                  "phase": 1
+                },
+                {
+                  "id": "ENEMY_F001_0_HEAVY",
+                  "name": "崩撃",
+                  "weight": 30,
+                  "damageMult": 2.7,
+                  "baseDelay": 14,
+                  "postDelay": 28,
+                  "targetRule": "HATE",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 6,
+                  "cooldown": 24,
+                  "phase": 1
+                },
+                {
+                  "id": "ENEMY_F001_0_ULT",
+                  "name": "深淵の咆哮",
+                  "weight": 15,
+                  "damageMult": 4.2,
+                  "baseDelay": 18,
+                  "postDelay": 45,
+                  "targetRule": "ALL",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 8,
+                  "cooldown": 40,
+                  "phase": 2
+                }
+              ],
+              "phase2Concept": "武装変形",
+              "soul": {
+                "id": "SOUL_ENEMY_F001_0",
+                "monsterId": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野亜竜・結晶竜の魂",
+                "floor": 1,
+                "rank": 1,
+                "grade": "COMMON_SOUL",
+                "element": "DARK",
+                "passive": "ALL_STATS_PCT_UP",
+                "effectMultiplier": 1,
+                "craftCategory": "OVERLORD_IMPRINT",
+                "skeleton": "SKEL_DRAKE",
+                "rulesetVersion": "1.0.0",
+                "burst": {
+                  "spCost": 40,
+                  "damageMult": 2.4099999999999997,
+                  "element": "DARK",
+                  "breakDamage": 40
+                }
+              },
+              "soulDropRate": 0.12
+            },
+            "mirror": false,
+            "phase2": false,
+            "parryReady": false
+          },
+          "party": [
+            {
+              "id": "PLAYER",
+              "name": "シリイン",
+              "role": "PLAYER",
+              "weapon": "SWORD_1H",
+              "element": "NONE",
+              "hp": 75,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": true,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "DPS",
+              "name": "ジディク",
+              "role": "DPS",
+              "weapon": "RAPIER",
+              "element": "NONE",
+              "hp": 97,
+              "maxHp": 429,
+              "sp": 80,
+              "maxSp": 100,
+              "front": false,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "TANK",
+              "name": "Flint",
+              "role": "TANK",
+              "weapon": "KATANA",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": true,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "HEAL",
+              "name": "Frost",
+              "role": "HEAL",
+              "weapon": "DAGGER",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": false,
+              "subEquipment": "EMPTY"
+            }
+          ],
+          "count": 4,
+          "targetId": "BODY"
+        },
+        "enemyAction": {
+          "enemyId": "ENEMY_F001_0",
+          "castId": "ENEMY_F001_0/1/4",
+          "node": {
+            "id": "ENEMY_F001_0_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          },
+          "results": [
+            {
+              "actorId": "PLAYER",
+              "hpBefore": 429,
+              "hpAfter": 75,
+              "hits": [
+                354
+              ],
+              "parried": false,
+              "evaded": false
+            },
+            {
+              "actorId": "DPS",
+              "hpBefore": 429,
+              "hpAfter": 97,
+              "hits": [
+                332
+              ],
+              "parried": false,
+              "evaded": false
+            },
+            {
+              "actorId": "TANK",
+              "hpBefore": 429,
+              "hpAfter": 83,
+              "hits": [
+                346
+              ],
+              "parried": false,
+              "evaded": false
+            },
+            {
+              "actorId": "HEAL",
+              "hpBefore": 429,
+              "hpAfter": 164,
+              "hits": [
+                265
+              ],
+              "parried": false,
+              "evaded": false
+            }
+          ]
+        }
+      },
+      {
+        "kind": "HURT",
+        "actorId": "ENEMY_F001_0",
+        "targetId": "TANK",
+        "damage": 346,
+        "hits": 1,
+        "weight": "NORMAL",
+        "after": {
+          "enemy": {
+            "id": "ENEMY_F001_0",
+            "name": "石造迷宮・黒鉄荒野亜竜・結晶竜",
+            "hp": 437,
+            "maxHp": 654,
+            "breakGauge": 30.0736,
+            "maxBreak": 60,
+            "breakRemaining": 0,
+            "breakRecoveryRemaining": 0,
+            "activePostDelay": 0,
+            "parryRemaining": 0,
+            "definition": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野亜竜・結晶竜",
+              "floor": 1,
+              "rank": "NORMAL",
+              "xpReward": 250,
+              "progressionRulesetVersion": "1.0.0",
+              "skeleton": "SKEL_DRAKE",
+              "ai": "AI_04_GUARDIAN",
+              "hp": 654,
+              "atk": 175,
+              "def": 18,
+              "agi": 7,
+              "maxBreak": 60,
+              "weakPhysical": "PIERCE",
+              "resistPhysical": "STRIKE",
+              "weakElement": "ICE",
+              "element": "DARK",
+              "behaviorNodes": [
+                {
+                  "id": "ENEMY_F001_0_NORMAL",
+                  "name": "連撃",
+                  "weight": 55,
+                  "damageMult": 1,
+                  "baseDelay": 12,
+                  "postDelay": 0,
+                  "targetRule": "HATE",
+                  "isTelegraphedSkill": false,
+                  "telegraphCounts": 0,
+                  "cooldown": 0,
+                  "phase": 1
+                },
+                {
+                  "id": "ENEMY_F001_0_HEAVY",
+                  "name": "崩撃",
+                  "weight": 30,
+                  "damageMult": 2.7,
+                  "baseDelay": 14,
+                  "postDelay": 28,
+                  "targetRule": "HATE",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 6,
+                  "cooldown": 24,
+                  "phase": 1
+                },
+                {
+                  "id": "ENEMY_F001_0_ULT",
+                  "name": "深淵の咆哮",
+                  "weight": 15,
+                  "damageMult": 4.2,
+                  "baseDelay": 18,
+                  "postDelay": 45,
+                  "targetRule": "ALL",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 8,
+                  "cooldown": 40,
+                  "phase": 2
+                }
+              ],
+              "phase2Concept": "武装変形",
+              "soul": {
+                "id": "SOUL_ENEMY_F001_0",
+                "monsterId": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野亜竜・結晶竜の魂",
+                "floor": 1,
+                "rank": 1,
+                "grade": "COMMON_SOUL",
+                "element": "DARK",
+                "passive": "ALL_STATS_PCT_UP",
+                "effectMultiplier": 1,
+                "craftCategory": "OVERLORD_IMPRINT",
+                "skeleton": "SKEL_DRAKE",
+                "rulesetVersion": "1.0.0",
+                "burst": {
+                  "spCost": 40,
+                  "damageMult": 2.4099999999999997,
+                  "element": "DARK",
+                  "breakDamage": 40
+                }
+              },
+              "soulDropRate": 0.12
+            },
+            "mirror": false,
+            "phase2": false,
+            "parryReady": false
+          },
+          "party": [
+            {
+              "id": "PLAYER",
+              "name": "シリイン",
+              "role": "PLAYER",
+              "weapon": "SWORD_1H",
+              "element": "NONE",
+              "hp": 75,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": true,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "DPS",
+              "name": "ジディク",
+              "role": "DPS",
+              "weapon": "RAPIER",
+              "element": "NONE",
+              "hp": 97,
+              "maxHp": 429,
+              "sp": 80,
+              "maxSp": 100,
+              "front": false,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "TANK",
+              "name": "Flint",
+              "role": "TANK",
+              "weapon": "KATANA",
+              "element": "NONE",
+              "hp": 83,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": true,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "HEAL",
+              "name": "Frost",
+              "role": "HEAL",
+              "weapon": "DAGGER",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": false,
+              "subEquipment": "EMPTY"
+            }
+          ],
+          "count": 4,
+          "targetId": "BODY"
+        },
+        "enemyAction": {
+          "enemyId": "ENEMY_F001_0",
+          "castId": "ENEMY_F001_0/1/4",
+          "node": {
+            "id": "ENEMY_F001_0_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          },
+          "results": [
+            {
+              "actorId": "PLAYER",
+              "hpBefore": 429,
+              "hpAfter": 75,
+              "hits": [
+                354
+              ],
+              "parried": false,
+              "evaded": false
+            },
+            {
+              "actorId": "DPS",
+              "hpBefore": 429,
+              "hpAfter": 97,
+              "hits": [
+                332
+              ],
+              "parried": false,
+              "evaded": false
+            },
+            {
+              "actorId": "TANK",
+              "hpBefore": 429,
+              "hpAfter": 83,
+              "hits": [
+                346
+              ],
+              "parried": false,
+              "evaded": false
+            },
+            {
+              "actorId": "HEAL",
+              "hpBefore": 429,
+              "hpAfter": 164,
+              "hits": [
+                265
+              ],
+              "parried": false,
+              "evaded": false
+            }
+          ]
+        }
+      },
+      {
+        "kind": "HURT",
+        "actorId": "ENEMY_F001_0",
+        "targetId": "HEAL",
+        "damage": 265,
+        "hits": 1,
+        "weight": "NORMAL",
+        "after": {
+          "enemy": {
+            "id": "ENEMY_F001_0",
+            "name": "石造迷宮・黒鉄荒野亜竜・結晶竜",
+            "hp": 437,
+            "maxHp": 654,
+            "breakGauge": 30.0736,
+            "maxBreak": 60,
+            "breakRemaining": 0,
+            "breakRecoveryRemaining": 0,
+            "activePostDelay": 0,
+            "parryRemaining": 0,
+            "definition": {
+              "id": "ENEMY_F001_0",
+              "name": "石造迷宮・黒鉄荒野亜竜・結晶竜",
+              "floor": 1,
+              "rank": "NORMAL",
+              "xpReward": 250,
+              "progressionRulesetVersion": "1.0.0",
+              "skeleton": "SKEL_DRAKE",
+              "ai": "AI_04_GUARDIAN",
+              "hp": 654,
+              "atk": 175,
+              "def": 18,
+              "agi": 7,
+              "maxBreak": 60,
+              "weakPhysical": "PIERCE",
+              "resistPhysical": "STRIKE",
+              "weakElement": "ICE",
+              "element": "DARK",
+              "behaviorNodes": [
+                {
+                  "id": "ENEMY_F001_0_NORMAL",
+                  "name": "連撃",
+                  "weight": 55,
+                  "damageMult": 1,
+                  "baseDelay": 12,
+                  "postDelay": 0,
+                  "targetRule": "HATE",
+                  "isTelegraphedSkill": false,
+                  "telegraphCounts": 0,
+                  "cooldown": 0,
+                  "phase": 1
+                },
+                {
+                  "id": "ENEMY_F001_0_HEAVY",
+                  "name": "崩撃",
+                  "weight": 30,
+                  "damageMult": 2.7,
+                  "baseDelay": 14,
+                  "postDelay": 28,
+                  "targetRule": "HATE",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 6,
+                  "cooldown": 24,
+                  "phase": 1
+                },
+                {
+                  "id": "ENEMY_F001_0_ULT",
+                  "name": "深淵の咆哮",
+                  "weight": 15,
+                  "damageMult": 4.2,
+                  "baseDelay": 18,
+                  "postDelay": 45,
+                  "targetRule": "ALL",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 8,
+                  "cooldown": 40,
+                  "phase": 2
+                }
+              ],
+              "phase2Concept": "武装変形",
+              "soul": {
+                "id": "SOUL_ENEMY_F001_0",
+                "monsterId": "ENEMY_F001_0",
+                "name": "石造迷宮・黒鉄荒野亜竜・結晶竜の魂",
+                "floor": 1,
+                "rank": 1,
+                "grade": "COMMON_SOUL",
+                "element": "DARK",
+                "passive": "ALL_STATS_PCT_UP",
+                "effectMultiplier": 1,
+                "craftCategory": "OVERLORD_IMPRINT",
+                "skeleton": "SKEL_DRAKE",
+                "rulesetVersion": "1.0.0",
+                "burst": {
+                  "spCost": 40,
+                  "damageMult": 2.4099999999999997,
+                  "element": "DARK",
+                  "breakDamage": 40
+                }
+              },
+              "soulDropRate": 0.12
+            },
+            "mirror": false,
+            "phase2": false,
+            "parryReady": false
+          },
+          "party": [
+            {
+              "id": "PLAYER",
+              "name": "シリイン",
+              "role": "PLAYER",
+              "weapon": "SWORD_1H",
+              "element": "NONE",
+              "hp": 75,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": true,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "DPS",
+              "name": "ジディク",
+              "role": "DPS",
+              "weapon": "RAPIER",
+              "element": "NONE",
+              "hp": 97,
+              "maxHp": 429,
+              "sp": 80,
+              "maxSp": 100,
+              "front": false,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "TANK",
+              "name": "Flint",
+              "role": "TANK",
+              "weapon": "KATANA",
+              "element": "NONE",
+              "hp": 83,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": true,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "HEAL",
+              "name": "Frost",
+              "role": "HEAL",
+              "weapon": "DAGGER",
+              "element": "NONE",
+              "hp": 164,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": false,
+              "subEquipment": "EMPTY"
+            }
+          ],
+          "count": 4,
+          "targetId": "BODY"
+        },
+        "enemyAction": {
+          "enemyId": "ENEMY_F001_0",
+          "castId": "ENEMY_F001_0/1/4",
+          "node": {
+            "id": "ENEMY_F001_0_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          },
+          "results": [
+            {
+              "actorId": "PLAYER",
+              "hpBefore": 429,
+              "hpAfter": 75,
+              "hits": [
+                354
+              ],
+              "parried": false,
+              "evaded": false
+            },
+            {
+              "actorId": "DPS",
+              "hpBefore": 429,
+              "hpAfter": 97,
+              "hits": [
+                332
+              ],
+              "parried": false,
+              "evaded": false
+            },
+            {
+              "actorId": "TANK",
+              "hpBefore": 429,
+              "hpAfter": 83,
+              "hits": [
+                346
+              ],
+              "parried": false,
+              "evaded": false
+            },
+            {
+              "actorId": "HEAL",
+              "hpBefore": 429,
+              "hpAfter": 164,
+              "hits": [
+                265
+              ],
+              "parried": false,
+              "evaded": false
+            }
+          ]
+        }
+      }
+    ],
+    "omitted": 0
+  },
+  "scenario": "FLOW",
+  "art": {
+    "seed": 765976805,
+    "floor": 1,
+    "environmentSite": {
+      "floor": 3,
+      "spotId": "SPOT_04_SUB_DUNGEON"
+    },
+    "ruleset": "2.0.0",
+    "enemySvg": "",
+    "actors": {
+      "PLAYER": {
+        "floor": 1,
+        "sub": "EMPTY",
+        "subFloor": 1,
+        "identity": {
+          "seed": 765976805,
+          "subjectId": "PLAYER",
+          "mainItemId": "flow/PLAYER/SWORD_1H"
+        }
+      },
+      "DPS": {
+        "floor": 1,
+        "sub": "EMPTY",
+        "subFloor": 1,
+        "identity": {
+          "seed": 765976805,
+          "subjectId": "DPS",
+          "mainItemId": "flow/DPS/RAPIER"
+        }
+      },
+      "TANK": {
+        "floor": 1,
+        "sub": "EMPTY",
+        "subFloor": 1,
+        "identity": {
+          "seed": 765976805,
+          "subjectId": "TANK",
+          "mainItemId": "flow/TANK/KATANA"
+        }
+      },
+      "HEAL": {
+        "floor": 1,
+        "sub": "EMPTY",
+        "subFloor": 1,
+        "identity": {
+          "seed": 765976805,
+          "subjectId": "HEAL",
+          "mainItemId": "flow/HEAL/DAGGER"
+        }
+      }
+    }
+  },
+  "clocks": null,
+  "composition": {
+    "version": "battle-composition-2",
+    "top": 220.9811320754717,
+    "bottom": 405.7358490566038,
+    "depth": 50,
+    "partyScale": 0.88,
+    "partyGround": 393.80796226415094,
+    "enemyScale": 0.8471349704930515,
+    "enemyX": 277,
+    "enemyGround": 376.2079622641509,
+    "cssScale": 0.828125,
+    "height": 686,
+    "enemyWidth": 210.12,
+    "enemyHeight": 139.05
+  },
+  "environment": {
+    "version": "battle-environment-2",
+    "seed": 765976805,
+    "floor": 3,
+    "theme": "OVERGROWN_RUINS",
+    "palette": {
+      "void": "#111d1c",
+      "mortar": "#1c2a28",
+      "floorMortar": "#303d36",
+      "wall": [
+        "#303f38",
+        "#39483e",
+        "#3d4b40",
+        "#2b3a35"
+      ],
+      "floor": [
+        "#36443c",
+        "#3a483e",
+        "#3d4a3e",
+        "#334238"
+      ],
+      "edge": "#66735b",
+      "wear": "#7d8269",
+      "moss": "#566c47",
+      "cloth": "#464335",
+      "light": "#c4bd86"
+    },
+    "arch": {
+      "center": 206,
+      "width": 142,
+      "crown": 56
+    },
+    "pillars": [
+      26,
+      358
+    ],
+    "lamps": [
+      48,
+      336
+    ],
+    "light": {
+      "direction": [
+        6,
+        3
+      ],
+      "color": "#c4bd86",
+      "strength": 0.14
+    },
+    "wall": [
+      {
+        "x": -36,
+        "y": 0,
+        "width": 63,
+        "height": 30,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.35,
+          0.36,
+          0.13
+        ]
+      },
+      {
+        "x": 27,
+        "y": 0,
+        "width": 58,
+        "height": 30,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.25,
+          0.6,
+          0.15
+        ]
+      },
+      {
+        "x": 85,
+        "y": 0,
+        "width": 58,
+        "height": 30,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.17,
+          0.37,
+          0.17
+        ]
+      },
+      {
+        "x": 143,
+        "y": 0,
+        "width": 58,
+        "height": 30,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.15,
+          0.32,
+          0.11
+        ]
+      },
+      {
+        "x": 201,
+        "y": 0,
+        "width": 55,
+        "height": 30,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.16,
+          0.25,
+          0.17
+        ]
+      },
+      {
+        "x": 256,
+        "y": 0,
+        "width": 50,
+        "height": 30,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.29,
+          0.29,
+          0.05
+        ]
+      },
+      {
+        "x": 306,
+        "y": 0,
+        "width": 59,
+        "height": 30,
+        "tone": 2,
+        "chip": 2,
+        "grain": [
+          0.39,
+          0.74,
+          0.09
+        ]
+      },
+      {
+        "x": 365,
+        "y": 0,
+        "width": 60,
+        "height": 30,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.78,
+          0.39,
+          0.11
+        ]
+      },
+      {
+        "x": -51,
+        "y": 30,
+        "width": 71,
+        "height": 30,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.67,
+          0.75,
+          0.14
+        ]
+      },
+      {
+        "x": 20,
+        "y": 30,
+        "width": 52,
+        "height": 30,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.66,
+          0.64,
+          0.17
+        ]
+      },
+      {
+        "x": 72,
+        "y": 30,
+        "width": 57,
+        "height": 30,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.47,
+          0.22,
+          0.17
+        ]
+      },
+      {
+        "x": 129,
+        "y": 30,
+        "width": 53,
+        "height": 30,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.44,
+          0.66,
+          0.15
+        ]
+      },
+      {
+        "x": 182,
+        "y": 30,
+        "width": 50,
+        "height": 30,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.26,
+          0.64,
+          0.14
+        ]
+      },
+      {
+        "x": 232,
+        "y": 30,
+        "width": 48,
+        "height": 30,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.75,
+          0.37,
+          0.09
+        ]
+      },
+      {
+        "x": 280,
+        "y": 30,
+        "width": 72,
+        "height": 30,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.69,
+          0.63,
+          0.17
+        ]
+      },
+      {
+        "x": 352,
+        "y": 30,
+        "width": 53,
+        "height": 30,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.31,
+          0.25,
+          0.12
+        ]
+      },
+      {
+        "x": -25,
+        "y": 60,
+        "width": 70,
+        "height": 30,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.31,
+          0.45,
+          0.08
+        ]
+      },
+      {
+        "x": 45,
+        "y": 60,
+        "width": 51,
+        "height": 30,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.33,
+          0.29,
+          0.16
+        ]
+      },
+      {
+        "x": 96,
+        "y": 60,
+        "width": 63,
+        "height": 30,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.68,
+          0.29,
+          0.15
+        ]
+      },
+      {
+        "x": 159,
+        "y": 60,
+        "width": 69,
+        "height": 30,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.45,
+          0.53,
+          0.12
+        ]
+      },
+      {
+        "x": 228,
+        "y": 60,
+        "width": 73,
+        "height": 30,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.24,
+          0.45,
+          0.09
+        ]
+      },
+      {
+        "x": 301,
+        "y": 60,
+        "width": 56,
+        "height": 30,
+        "tone": 2,
+        "chip": 1,
+        "grain": [
+          0.55,
+          0.33,
+          0.14
+        ]
+      },
+      {
+        "x": 357,
+        "y": 60,
+        "width": 72,
+        "height": 30,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.15,
+          0.32,
+          0.07
+        ]
+      },
+      {
+        "x": -34,
+        "y": 90,
+        "width": 60,
+        "height": 30,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.69,
+          0.51,
+          0.16
+        ]
+      },
+      {
+        "x": 26,
+        "y": 90,
+        "width": 63,
+        "height": 30,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.26,
+          0.56,
+          0.06
+        ]
+      },
+      {
+        "x": 89,
+        "y": 90,
+        "width": 59,
+        "height": 30,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.46,
+          0.48,
+          0.16
+        ]
+      },
+      {
+        "x": 148,
+        "y": 90,
+        "width": 56,
+        "height": 30,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.34,
+          0.62,
+          0.06
+        ]
+      },
+      {
+        "x": 204,
+        "y": 90,
+        "width": 50,
+        "height": 30,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.35,
+          0.23,
+          0.11
+        ]
+      },
+      {
+        "x": 254,
+        "y": 90,
+        "width": 59,
+        "height": 30,
+        "tone": 2,
+        "chip": 2,
+        "grain": [
+          0.27,
+          0.35,
+          0.09
+        ]
+      },
+      {
+        "x": 313,
+        "y": 90,
+        "width": 72,
+        "height": 30,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.33,
+          0.25,
+          0.09
+        ]
+      },
+      {
+        "x": -14,
+        "y": 120,
+        "width": 57,
+        "height": 30,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.56,
+          0.72,
+          0.12
+        ]
+      },
+      {
+        "x": 43,
+        "y": 120,
+        "width": 65,
+        "height": 30,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.34,
+          0.47,
+          0.14
+        ]
+      },
+      {
+        "x": 108,
+        "y": 120,
+        "width": 62,
+        "height": 30,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.77,
+          0.62,
+          0.09
+        ]
+      },
+      {
+        "x": 170,
+        "y": 120,
+        "width": 50,
+        "height": 30,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.54,
+          0.41,
+          0.09
+        ]
+      },
+      {
+        "x": 220,
+        "y": 120,
+        "width": 49,
+        "height": 30,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.33,
+          0.27,
+          0.11
+        ]
+      },
+      {
+        "x": 269,
+        "y": 120,
+        "width": 49,
+        "height": 30,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.32,
+          0.31,
+          0.15
+        ]
+      },
+      {
+        "x": 318,
+        "y": 120,
+        "width": 67,
+        "height": 30,
+        "tone": 2,
+        "chip": 2,
+        "grain": [
+          0.34,
+          0.56,
+          0.09
+        ]
+      },
+      {
+        "x": -49,
+        "y": 150,
+        "width": 62,
+        "height": 30,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.49,
+          0.49,
+          0.11
+        ]
+      },
+      {
+        "x": 13,
+        "y": 150,
+        "width": 69,
+        "height": 30,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.77,
+          0.49,
+          0.05
+        ]
+      },
+      {
+        "x": 82,
+        "y": 150,
+        "width": 47,
+        "height": 30,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.14,
+          0.38,
+          0.05
+        ]
+      },
+      {
+        "x": 129,
+        "y": 150,
+        "width": 70,
+        "height": 30,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.52,
+          0.32,
+          0.15
+        ]
+      },
+      {
+        "x": 199,
+        "y": 150,
+        "width": 54,
+        "height": 30,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.46,
+          0.36,
+          0.16
+        ]
+      },
+      {
+        "x": 253,
+        "y": 150,
+        "width": 58,
+        "height": 30,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.35,
+          0.56,
+          0.12
+        ]
+      },
+      {
+        "x": 311,
+        "y": 150,
+        "width": 59,
+        "height": 30,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.32,
+          0.48,
+          0.13
+        ]
+      },
+      {
+        "x": 370,
+        "y": 150,
+        "width": 55,
+        "height": 30,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.41,
+          0.24,
+          0.17
+        ]
+      },
+      {
+        "x": -33,
+        "y": 180,
+        "width": 52,
+        "height": 30,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.47,
+          0.43,
+          0.08
+        ]
+      },
+      {
+        "x": 19,
+        "y": 180,
+        "width": 56,
+        "height": 30,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.32,
+          0.75,
+          0.05
+        ]
+      },
+      {
+        "x": 75,
+        "y": 180,
+        "width": 63,
+        "height": 30,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.25,
+          0.29,
+          0.06
+        ]
+      },
+      {
+        "x": 138,
+        "y": 180,
+        "width": 51,
+        "height": 30,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.64,
+          0.31,
+          0.08
+        ]
+      },
+      {
+        "x": 189,
+        "y": 180,
+        "width": 53,
+        "height": 30,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.21,
+          0.75,
+          0.17
+        ]
+      },
+      {
+        "x": 242,
+        "y": 180,
+        "width": 55,
+        "height": 30,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.6,
+          0.48,
+          0.13
+        ]
+      },
+      {
+        "x": 297,
+        "y": 180,
+        "width": 73,
+        "height": 30,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.3,
+          0.4,
+          0.15
+        ]
+      },
+      {
+        "x": 370,
+        "y": 180,
+        "width": 63,
+        "height": 30,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.64,
+          0.6,
+          0.1
+        ]
+      },
+      {
+        "x": -43,
+        "y": 210,
+        "width": 59,
+        "height": 30,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.33,
+          0.51,
+          0.15
+        ]
+      },
+      {
+        "x": 16,
+        "y": 210,
+        "width": 63,
+        "height": 30,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.48,
+          0.26,
+          0.17
+        ]
+      },
+      {
+        "x": 79,
+        "y": 210,
+        "width": 64,
+        "height": 30,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.28,
+          0.2,
+          0.08
+        ]
+      },
+      {
+        "x": 143,
+        "y": 210,
+        "width": 51,
+        "height": 30,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.6,
+          0.44,
+          0.11
+        ]
+      },
+      {
+        "x": 194,
+        "y": 210,
+        "width": 69,
+        "height": 30,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.28,
+          0.62,
+          0.15
+        ]
+      },
+      {
+        "x": 263,
+        "y": 210,
+        "width": 50,
+        "height": 30,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.22,
+          0.47,
+          0.15
+        ]
+      },
+      {
+        "x": 313,
+        "y": 210,
+        "width": 47,
+        "height": 30,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.33,
+          0.63,
+          0.17
+        ]
+      },
+      {
+        "x": 360,
+        "y": 210,
+        "width": 61,
+        "height": 30,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.47,
+          0.24,
+          0.1
+        ]
+      },
+      {
+        "x": -44,
+        "y": 240,
+        "width": 56,
+        "height": 30,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.6,
+          0.65,
+          0.17
+        ]
+      },
+      {
+        "x": 12,
+        "y": 240,
+        "width": 69,
+        "height": 30,
+        "tone": 2,
+        "chip": 1,
+        "grain": [
+          0.37,
+          0.62,
+          0.08
+        ]
+      },
+      {
+        "x": 81,
+        "y": 240,
+        "width": 57,
+        "height": 30,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.67,
+          0.31,
+          0.12
+        ]
+      },
+      {
+        "x": 138,
+        "y": 240,
+        "width": 64,
+        "height": 30,
+        "tone": 2,
+        "chip": 2,
+        "grain": [
+          0.54,
+          0.46,
+          0.11
+        ]
+      },
+      {
+        "x": 202,
+        "y": 240,
+        "width": 68,
+        "height": 30,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.67,
+          0.63,
+          0.08
+        ]
+      },
+      {
+        "x": 270,
+        "y": 240,
+        "width": 48,
+        "height": 30,
+        "tone": 2,
+        "chip": 1,
+        "grain": [
+          0.56,
+          0.59,
+          0.12
+        ]
+      },
+      {
+        "x": 318,
+        "y": 240,
+        "width": 49,
+        "height": 30,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.41,
+          0.27,
+          0.15
+        ]
+      },
+      {
+        "x": 367,
+        "y": 240,
+        "width": 56,
+        "height": 30,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.52,
+          0.63,
+          0.09
+        ]
+      }
+    ],
+    "paving": [
+      {
+        "row": 0,
+        "column": -28,
+        "tone": 2,
+        "chip": 1,
+        "grain": [
+          0.46,
+          0.39,
+          0.16
+        ]
+      },
+      {
+        "row": 0,
+        "column": -27,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.14,
+          0.54,
+          0.13
+        ]
+      },
+      {
+        "row": 0,
+        "column": -26,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.14,
+          0.54,
+          0.05
+        ]
+      },
+      {
+        "row": 0,
+        "column": -25,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.2,
+          0.34,
+          0.05
+        ]
+      },
+      {
+        "row": 0,
+        "column": -24,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.33,
+          0.34,
+          0.17
+        ]
+      },
+      {
+        "row": 0,
+        "column": -23,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.2,
+          0.49,
+          0.12
+        ]
+      },
+      {
+        "row": 0,
+        "column": -22,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.36,
+          0.36,
+          0.1
+        ]
+      },
+      {
+        "row": 0,
+        "column": -21,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.59,
+          0.49,
+          0.09
+        ]
+      },
+      {
+        "row": 0,
+        "column": -20,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.16,
+          0.65,
+          0.08
+        ]
+      },
+      {
+        "row": 0,
+        "column": -19,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.28,
+          0.3,
+          0.15
+        ]
+      },
+      {
+        "row": 0,
+        "column": -18,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.29,
+          0.62,
+          0.11
+        ]
+      },
+      {
+        "row": 0,
+        "column": -17,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.72,
+          0.23,
+          0.05
+        ]
+      },
+      {
+        "row": 0,
+        "column": -16,
+        "tone": 2,
+        "chip": 2,
+        "grain": [
+          0.35,
+          0.67,
+          0.16
+        ]
+      },
+      {
+        "row": 0,
+        "column": -15,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.6,
+          0.56,
+          0.15
+        ]
+      },
+      {
+        "row": 0,
+        "column": -14,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.57,
+          0.57,
+          0.1
+        ]
+      },
+      {
+        "row": 0,
+        "column": -13,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.47,
+          0.57,
+          0.13
+        ]
+      },
+      {
+        "row": 0,
+        "column": -12,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.74,
+          0.72,
+          0.11
+        ]
+      },
+      {
+        "row": 0,
+        "column": -11,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.58,
+          0.47,
+          0.07
+        ]
+      },
+      {
+        "row": 0,
+        "column": -10,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.7,
+          0.27,
+          0.08
+        ]
+      },
+      {
+        "row": 0,
+        "column": -9,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.23,
+          0.49,
+          0.16
+        ]
+      },
+      {
+        "row": 0,
+        "column": -8,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.15,
+          0.25,
+          0.15
+        ]
+      },
+      {
+        "row": 0,
+        "column": -7,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.74,
+          0.39,
+          0.09
+        ]
+      },
+      {
+        "row": 0,
+        "column": -6,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.49,
+          0.74,
+          0.06
+        ]
+      },
+      {
+        "row": 0,
+        "column": -5,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.71,
+          0.7,
+          0.06
+        ]
+      },
+      {
+        "row": 0,
+        "column": -4,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.41,
+          0.48,
+          0.07
+        ]
+      },
+      {
+        "row": 0,
+        "column": -3,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.26,
+          0.6,
+          0.08
+        ]
+      },
+      {
+        "row": 0,
+        "column": -2,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.61,
+          0.43,
+          0.12
+        ]
+      },
+      {
+        "row": 0,
+        "column": -1,
+        "tone": 2,
+        "chip": 1,
+        "grain": [
+          0.52,
+          0.28,
+          0.09
+        ]
+      },
+      {
+        "row": 0,
+        "column": 0,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.34,
+          0.2,
+          0.17
+        ]
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.33,
+          0.72,
+          0.16
+        ]
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.4,
+          0.67,
+          0.14
+        ]
+      },
+      {
+        "row": 0,
+        "column": 3,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.42,
+          0.45,
+          0.11
+        ]
+      },
+      {
+        "row": 0,
+        "column": 4,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.58,
+          0.2,
+          0.06
+        ]
+      },
+      {
+        "row": 0,
+        "column": 5,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.28,
+          0.34,
+          0.12
+        ]
+      },
+      {
+        "row": 0,
+        "column": 6,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.59,
+          0.7,
+          0.12
+        ]
+      },
+      {
+        "row": 0,
+        "column": 7,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.58,
+          0.25,
+          0.11
+        ]
+      },
+      {
+        "row": 0,
+        "column": 8,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.34,
+          0.67,
+          0.11
+        ]
+      },
+      {
+        "row": 0,
+        "column": 9,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.37,
+          0.5,
+          0.08
+        ]
+      },
+      {
+        "row": 0,
+        "column": 10,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.24,
+          0.46,
+          0.09
+        ]
+      },
+      {
+        "row": 0,
+        "column": 11,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.34,
+          0.59,
+          0.13
+        ]
+      },
+      {
+        "row": 0,
+        "column": 12,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.57,
+          0.22,
+          0.07
+        ]
+      },
+      {
+        "row": 0,
+        "column": 13,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.14,
+          0.38,
+          0.13
+        ]
+      },
+      {
+        "row": 0,
+        "column": 14,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.32,
+          0.72,
+          0.17
+        ]
+      },
+      {
+        "row": 0,
+        "column": 15,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.28,
+          0.22,
+          0.06
+        ]
+      },
+      {
+        "row": 0,
+        "column": 16,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.7,
+          0.4,
+          0.13
+        ]
+      },
+      {
+        "row": 0,
+        "column": 17,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.35,
+          0.64,
+          0.07
+        ]
+      },
+      {
+        "row": 0,
+        "column": 18,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.43,
+          0.53,
+          0.07
+        ]
+      },
+      {
+        "row": 0,
+        "column": 19,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.46,
+          0.32,
+          0.06
+        ]
+      },
+      {
+        "row": 0,
+        "column": 20,
+        "tone": 2,
+        "chip": 1,
+        "grain": [
+          0.73,
+          0.64,
+          0.16
+        ]
+      },
+      {
+        "row": 0,
+        "column": 21,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.71,
+          0.21,
+          0.12
+        ]
+      },
+      {
+        "row": 0,
+        "column": 22,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.7,
+          0.38,
+          0.06
+        ]
+      },
+      {
+        "row": 0,
+        "column": 23,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.76,
+          0.44,
+          0.11
+        ]
+      },
+      {
+        "row": 0,
+        "column": 24,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.71,
+          0.68,
+          0.13
+        ]
+      },
+      {
+        "row": 0,
+        "column": 25,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.38,
+          0.28,
+          0.15
+        ]
+      },
+      {
+        "row": 0,
+        "column": 26,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.6,
+          0.29,
+          0.08
+        ]
+      },
+      {
+        "row": 0,
+        "column": 27,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.28,
+          0.74,
+          0.05
+        ]
+      },
+      {
+        "row": 0,
+        "column": 28,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.6,
+          0.4,
+          0.15
+        ]
+      },
+      {
+        "row": 1,
+        "column": -28,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.45,
+          0.64,
+          0.13
+        ]
+      },
+      {
+        "row": 1,
+        "column": -27,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.5,
+          0.41,
+          0.14
+        ]
+      },
+      {
+        "row": 1,
+        "column": -26,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.56,
+          0.64,
+          0.13
+        ]
+      },
+      {
+        "row": 1,
+        "column": -25,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.23,
+          0.53,
+          0.17
+        ]
+      },
+      {
+        "row": 1,
+        "column": -24,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.35,
+          0.74,
+          0.09
+        ]
+      },
+      {
+        "row": 1,
+        "column": -23,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.75,
+          0.31,
+          0.17
+        ]
+      },
+      {
+        "row": 1,
+        "column": -22,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.28,
+          0.6,
+          0.14
+        ]
+      },
+      {
+        "row": 1,
+        "column": -21,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.53,
+          0.75,
+          0.13
+        ]
+      },
+      {
+        "row": 1,
+        "column": -20,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.72,
+          0.57,
+          0.13
+        ]
+      },
+      {
+        "row": 1,
+        "column": -19,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.15,
+          0.2,
+          0.13
+        ]
+      },
+      {
+        "row": 1,
+        "column": -18,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.69,
+          0.66,
+          0.17
+        ]
+      },
+      {
+        "row": 1,
+        "column": -17,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.44,
+          0.44,
+          0.07
+        ]
+      },
+      {
+        "row": 1,
+        "column": -16,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.28,
+          0.47,
+          0.11
+        ]
+      },
+      {
+        "row": 1,
+        "column": -15,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.35,
+          0.2,
+          0.05
+        ]
+      },
+      {
+        "row": 1,
+        "column": -14,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.54,
+          0.29,
+          0.09
+        ]
+      },
+      {
+        "row": 1,
+        "column": -13,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.33,
+          0.75,
+          0.15
+        ]
+      },
+      {
+        "row": 1,
+        "column": -12,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.22,
+          0.21,
+          0.07
+        ]
+      },
+      {
+        "row": 1,
+        "column": -11,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.22,
+          0.62,
+          0.05
+        ]
+      },
+      {
+        "row": 1,
+        "column": -10,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.16,
+          0.75,
+          0.16
+        ]
+      },
+      {
+        "row": 1,
+        "column": -9,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.23,
+          0.45,
+          0.16
+        ]
+      },
+      {
+        "row": 1,
+        "column": -8,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.62,
+          0.69,
+          0.15
+        ]
+      },
+      {
+        "row": 1,
+        "column": -7,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.38,
+          0.24,
+          0.1
+        ]
+      },
+      {
+        "row": 1,
+        "column": -6,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.15,
+          0.37,
+          0.11
+        ]
+      },
+      {
+        "row": 1,
+        "column": -5,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.49,
+          0.59,
+          0.05
+        ]
+      },
+      {
+        "row": 1,
+        "column": -4,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.59,
+          0.34,
+          0.06
+        ]
+      },
+      {
+        "row": 1,
+        "column": -3,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.52,
+          0.62,
+          0.14
+        ]
+      },
+      {
+        "row": 1,
+        "column": -2,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.36,
+          0.42,
+          0.06
+        ]
+      },
+      {
+        "row": 1,
+        "column": -1,
+        "tone": 2,
+        "chip": 2,
+        "grain": [
+          0.46,
+          0.73,
+          0.1
+        ]
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.7,
+          0.31,
+          0.11
+        ]
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.59,
+          0.55,
+          0.06
+        ]
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.21,
+          0.44,
+          0.12
+        ]
+      },
+      {
+        "row": 1,
+        "column": 3,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.31,
+          0.24,
+          0.16
+        ]
+      },
+      {
+        "row": 1,
+        "column": 4,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.34,
+          0.71,
+          0.07
+        ]
+      },
+      {
+        "row": 1,
+        "column": 5,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.18,
+          0.45,
+          0.1
+        ]
+      },
+      {
+        "row": 1,
+        "column": 6,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.2,
+          0.67,
+          0.09
+        ]
+      },
+      {
+        "row": 1,
+        "column": 7,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.2,
+          0.61,
+          0.12
+        ]
+      },
+      {
+        "row": 1,
+        "column": 8,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.72,
+          0.36,
+          0.08
+        ]
+      },
+      {
+        "row": 1,
+        "column": 9,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.6,
+          0.39,
+          0.09
+        ]
+      },
+      {
+        "row": 1,
+        "column": 10,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.76,
+          0.59,
+          0.14
+        ]
+      },
+      {
+        "row": 1,
+        "column": 11,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.5,
+          0.46,
+          0.13
+        ]
+      },
+      {
+        "row": 1,
+        "column": 12,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.35,
+          0.23,
+          0.09
+        ]
+      },
+      {
+        "row": 1,
+        "column": 13,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.31,
+          0.74,
+          0.06
+        ]
+      },
+      {
+        "row": 1,
+        "column": 14,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.78,
+          0.52,
+          0.05
+        ]
+      },
+      {
+        "row": 1,
+        "column": 15,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.22,
+          0.65,
+          0.16
+        ]
+      },
+      {
+        "row": 1,
+        "column": 16,
+        "tone": 2,
+        "chip": 2,
+        "grain": [
+          0.34,
+          0.51,
+          0.09
+        ]
+      },
+      {
+        "row": 1,
+        "column": 17,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.22,
+          0.37,
+          0.09
+        ]
+      },
+      {
+        "row": 1,
+        "column": 18,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.23,
+          0.75,
+          0.05
+        ]
+      },
+      {
+        "row": 1,
+        "column": 19,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.34,
+          0.63,
+          0.16
+        ]
+      },
+      {
+        "row": 1,
+        "column": 20,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.19,
+          0.28,
+          0.1
+        ]
+      },
+      {
+        "row": 1,
+        "column": 21,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.67,
+          0.49,
+          0.14
+        ]
+      },
+      {
+        "row": 1,
+        "column": 22,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.38,
+          0.61,
+          0.15
+        ]
+      },
+      {
+        "row": 1,
+        "column": 23,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.45,
+          0.75,
+          0.1
+        ]
+      },
+      {
+        "row": 1,
+        "column": 24,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.27,
+          0.57,
+          0.12
+        ]
+      },
+      {
+        "row": 1,
+        "column": 25,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.72,
+          0.43,
+          0.16
+        ]
+      },
+      {
+        "row": 1,
+        "column": 26,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.76,
+          0.55,
+          0.11
+        ]
+      },
+      {
+        "row": 1,
+        "column": 27,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.68,
+          0.28,
+          0.13
+        ]
+      },
+      {
+        "row": 1,
+        "column": 28,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.37,
+          0.64,
+          0.07
+        ]
+      },
+      {
+        "row": 2,
+        "column": -28,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.38,
+          0.5,
+          0.13
+        ]
+      },
+      {
+        "row": 2,
+        "column": -27,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.37,
+          0.66,
+          0.05
+        ]
+      },
+      {
+        "row": 2,
+        "column": -26,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.45,
+          0.42,
+          0.12
+        ]
+      },
+      {
+        "row": 2,
+        "column": -25,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.23,
+          0.35,
+          0.06
+        ]
+      },
+      {
+        "row": 2,
+        "column": -24,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.35,
+          0.44,
+          0.05
+        ]
+      },
+      {
+        "row": 2,
+        "column": -23,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.68,
+          0.65,
+          0.12
+        ]
+      },
+      {
+        "row": 2,
+        "column": -22,
+        "tone": 2,
+        "chip": 2,
+        "grain": [
+          0.44,
+          0.48,
+          0.16
+        ]
+      },
+      {
+        "row": 2,
+        "column": -21,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.53,
+          0.44,
+          0.16
+        ]
+      },
+      {
+        "row": 2,
+        "column": -20,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.65,
+          0.27,
+          0.1
+        ]
+      },
+      {
+        "row": 2,
+        "column": -19,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.48,
+          0.71,
+          0.07
+        ]
+      },
+      {
+        "row": 2,
+        "column": -18,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.77,
+          0.75,
+          0.16
+        ]
+      },
+      {
+        "row": 2,
+        "column": -17,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.66,
+          0.31,
+          0.06
+        ]
+      },
+      {
+        "row": 2,
+        "column": -16,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.49,
+          0.53,
+          0.12
+        ]
+      },
+      {
+        "row": 2,
+        "column": -15,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.62,
+          0.51,
+          0.12
+        ]
+      },
+      {
+        "row": 2,
+        "column": -14,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.14,
+          0.27,
+          0.1
+        ]
+      },
+      {
+        "row": 2,
+        "column": -13,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.69,
+          0.38,
+          0.07
+        ]
+      },
+      {
+        "row": 2,
+        "column": -12,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.39,
+          0.5,
+          0.14
+        ]
+      },
+      {
+        "row": 2,
+        "column": -11,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.72,
+          0.43,
+          0.15
+        ]
+      },
+      {
+        "row": 2,
+        "column": -10,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.68,
+          0.58,
+          0.11
+        ]
+      },
+      {
+        "row": 2,
+        "column": -9,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.58,
+          0.61,
+          0.15
+        ]
+      },
+      {
+        "row": 2,
+        "column": -8,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.56,
+          0.54,
+          0.11
+        ]
+      },
+      {
+        "row": 2,
+        "column": -7,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.69,
+          0.22,
+          0.11
+        ]
+      },
+      {
+        "row": 2,
+        "column": -6,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.45,
+          0.62,
+          0.09
+        ]
+      },
+      {
+        "row": 2,
+        "column": -5,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.71,
+          0.54,
+          0.06
+        ]
+      },
+      {
+        "row": 2,
+        "column": -4,
+        "tone": 2,
+        "chip": 2,
+        "grain": [
+          0.18,
+          0.58,
+          0.16
+        ]
+      },
+      {
+        "row": 2,
+        "column": -3,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.78,
+          0.52,
+          0.16
+        ]
+      },
+      {
+        "row": 2,
+        "column": -2,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.52,
+          0.42,
+          0.09
+        ]
+      },
+      {
+        "row": 2,
+        "column": -1,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.44,
+          0.34,
+          0.16
+        ]
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.67,
+          0.46,
+          0.09
+        ]
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "tone": 2,
+        "chip": 1,
+        "grain": [
+          0.14,
+          0.61,
+          0.12
+        ]
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.37,
+          0.46,
+          0.14
+        ]
+      },
+      {
+        "row": 2,
+        "column": 3,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.74,
+          0.42,
+          0.17
+        ]
+      },
+      {
+        "row": 2,
+        "column": 4,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.48,
+          0.49,
+          0.1
+        ]
+      },
+      {
+        "row": 2,
+        "column": 5,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.64,
+          0.25,
+          0.15
+        ]
+      },
+      {
+        "row": 2,
+        "column": 6,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.45,
+          0.62,
+          0.05
+        ]
+      },
+      {
+        "row": 2,
+        "column": 7,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.28,
+          0.23,
+          0.17
+        ]
+      },
+      {
+        "row": 2,
+        "column": 8,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.6,
+          0.47,
+          0.12
+        ]
+      },
+      {
+        "row": 2,
+        "column": 9,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.16,
+          0.32,
+          0.08
+        ]
+      },
+      {
+        "row": 2,
+        "column": 10,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.71,
+          0.69,
+          0.09
+        ]
+      },
+      {
+        "row": 2,
+        "column": 11,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.25,
+          0.65,
+          0.1
+        ]
+      },
+      {
+        "row": 2,
+        "column": 12,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.14,
+          0.2,
+          0.17
+        ]
+      },
+      {
+        "row": 2,
+        "column": 13,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.12,
+          0.23,
+          0.12
+        ]
+      },
+      {
+        "row": 2,
+        "column": 14,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.75,
+          0.29,
+          0.1
+        ]
+      },
+      {
+        "row": 2,
+        "column": 15,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.46,
+          0.44,
+          0.17
+        ]
+      },
+      {
+        "row": 2,
+        "column": 16,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.68,
+          0.55,
+          0.13
+        ]
+      },
+      {
+        "row": 2,
+        "column": 17,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.72,
+          0.49,
+          0.17
+        ]
+      },
+      {
+        "row": 2,
+        "column": 18,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.28,
+          0.24,
+          0.06
+        ]
+      },
+      {
+        "row": 2,
+        "column": 19,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.55,
+          0.62,
+          0.17
+        ]
+      },
+      {
+        "row": 2,
+        "column": 20,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.58,
+          0.6,
+          0.17
+        ]
+      },
+      {
+        "row": 2,
+        "column": 21,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.69,
+          0.37,
+          0.08
+        ]
+      },
+      {
+        "row": 2,
+        "column": 22,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.31,
+          0.6,
+          0.14
+        ]
+      },
+      {
+        "row": 2,
+        "column": 23,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.53,
+          0.63,
+          0.13
+        ]
+      },
+      {
+        "row": 2,
+        "column": 24,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.54,
+          0.75,
+          0.06
+        ]
+      },
+      {
+        "row": 2,
+        "column": 25,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.18,
+          0.35,
+          0.05
+        ]
+      },
+      {
+        "row": 2,
+        "column": 26,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.2,
+          0.53,
+          0.05
+        ]
+      },
+      {
+        "row": 2,
+        "column": 27,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.37,
+          0.45,
+          0.09
+        ]
+      },
+      {
+        "row": 2,
+        "column": 28,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.13,
+          0.68,
+          0.05
+        ]
+      },
+      {
+        "row": 3,
+        "column": -28,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.33,
+          0.55,
+          0.17
+        ]
+      },
+      {
+        "row": 3,
+        "column": -27,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.28,
+          0.55,
+          0.17
+        ]
+      },
+      {
+        "row": 3,
+        "column": -26,
+        "tone": 2,
+        "chip": 2,
+        "grain": [
+          0.68,
+          0.43,
+          0.13
+        ]
+      },
+      {
+        "row": 3,
+        "column": -25,
+        "tone": 2,
+        "chip": 2,
+        "grain": [
+          0.77,
+          0.42,
+          0.16
+        ]
+      },
+      {
+        "row": 3,
+        "column": -24,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.71,
+          0.65,
+          0.08
+        ]
+      },
+      {
+        "row": 3,
+        "column": -23,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.68,
+          0.29,
+          0.13
+        ]
+      },
+      {
+        "row": 3,
+        "column": -22,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.62,
+          0.6,
+          0.07
+        ]
+      },
+      {
+        "row": 3,
+        "column": -21,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.34,
+          0.45,
+          0.09
+        ]
+      },
+      {
+        "row": 3,
+        "column": -20,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.47,
+          0.71,
+          0.08
+        ]
+      },
+      {
+        "row": 3,
+        "column": -19,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.18,
+          0.62,
+          0.17
+        ]
+      },
+      {
+        "row": 3,
+        "column": -18,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.12,
+          0.32,
+          0.17
+        ]
+      },
+      {
+        "row": 3,
+        "column": -17,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.74,
+          0.21,
+          0.15
+        ]
+      },
+      {
+        "row": 3,
+        "column": -16,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.13,
+          0.54,
+          0.15
+        ]
+      },
+      {
+        "row": 3,
+        "column": -15,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.63,
+          0.53,
+          0.12
+        ]
+      },
+      {
+        "row": 3,
+        "column": -14,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.55,
+          0.28,
+          0.06
+        ]
+      },
+      {
+        "row": 3,
+        "column": -13,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.27,
+          0.66,
+          0.05
+        ]
+      },
+      {
+        "row": 3,
+        "column": -12,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.39,
+          0.71,
+          0.14
+        ]
+      },
+      {
+        "row": 3,
+        "column": -11,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.27,
+          0.67,
+          0.1
+        ]
+      },
+      {
+        "row": 3,
+        "column": -10,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.18,
+          0.36,
+          0.06
+        ]
+      },
+      {
+        "row": 3,
+        "column": -9,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.43,
+          0.64,
+          0.17
+        ]
+      },
+      {
+        "row": 3,
+        "column": -8,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.16,
+          0.35,
+          0.14
+        ]
+      },
+      {
+        "row": 3,
+        "column": -7,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.33,
+          0.67,
+          0.07
+        ]
+      },
+      {
+        "row": 3,
+        "column": -6,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.48,
+          0.58,
+          0.05
+        ]
+      },
+      {
+        "row": 3,
+        "column": -5,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.58,
+          0.54,
+          0.15
+        ]
+      },
+      {
+        "row": 3,
+        "column": -4,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.64,
+          0.75,
+          0.12
+        ]
+      },
+      {
+        "row": 3,
+        "column": -3,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.27,
+          0.29,
+          0.14
+        ]
+      },
+      {
+        "row": 3,
+        "column": -2,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.39,
+          0.4,
+          0.08
+        ]
+      },
+      {
+        "row": 3,
+        "column": -1,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.51,
+          0.55,
+          0.16
+        ]
+      },
+      {
+        "row": 3,
+        "column": 0,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.47,
+          0.36,
+          0.14
+        ]
+      },
+      {
+        "row": 3,
+        "column": 1,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.41,
+          0.59,
+          0.17
+        ]
+      },
+      {
+        "row": 3,
+        "column": 2,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.43,
+          0.59,
+          0.14
+        ]
+      },
+      {
+        "row": 3,
+        "column": 3,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.33,
+          0.7,
+          0.15
+        ]
+      },
+      {
+        "row": 3,
+        "column": 4,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.4,
+          0.4,
+          0.09
+        ]
+      },
+      {
+        "row": 3,
+        "column": 5,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.22,
+          0.72,
+          0.05
+        ]
+      },
+      {
+        "row": 3,
+        "column": 6,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.6,
+          0.2,
+          0.1
+        ]
+      },
+      {
+        "row": 3,
+        "column": 7,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.58,
+          0.48,
+          0.17
+        ]
+      },
+      {
+        "row": 3,
+        "column": 8,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.55,
+          0.63,
+          0.15
+        ]
+      },
+      {
+        "row": 3,
+        "column": 9,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.47,
+          0.43,
+          0.09
+        ]
+      },
+      {
+        "row": 3,
+        "column": 10,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.29,
+          0.24,
+          0.05
+        ]
+      },
+      {
+        "row": 3,
+        "column": 11,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.35,
+          0.49,
+          0.09
+        ]
+      },
+      {
+        "row": 3,
+        "column": 12,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.65,
+          0.26,
+          0.15
+        ]
+      },
+      {
+        "row": 3,
+        "column": 13,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.75,
+          0.72,
+          0.05
+        ]
+      },
+      {
+        "row": 3,
+        "column": 14,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.49,
+          0.71,
+          0.07
+        ]
+      },
+      {
+        "row": 3,
+        "column": 15,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.23,
+          0.45,
+          0.17
+        ]
+      },
+      {
+        "row": 3,
+        "column": 16,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.43,
+          0.74,
+          0.05
+        ]
+      },
+      {
+        "row": 3,
+        "column": 17,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.78,
+          0.61,
+          0.16
+        ]
+      },
+      {
+        "row": 3,
+        "column": 18,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.77,
+          0.34,
+          0.16
+        ]
+      },
+      {
+        "row": 3,
+        "column": 19,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.59,
+          0.4,
+          0.11
+        ]
+      },
+      {
+        "row": 3,
+        "column": 20,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.43,
+          0.22,
+          0.12
+        ]
+      },
+      {
+        "row": 3,
+        "column": 21,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.21,
+          0.59,
+          0.08
+        ]
+      },
+      {
+        "row": 3,
+        "column": 22,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.66,
+          0.23,
+          0.11
+        ]
+      },
+      {
+        "row": 3,
+        "column": 23,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.41,
+          0.55,
+          0.16
+        ]
+      },
+      {
+        "row": 3,
+        "column": 24,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.35,
+          0.39,
+          0.14
+        ]
+      },
+      {
+        "row": 3,
+        "column": 25,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.37,
+          0.32,
+          0.07
+        ]
+      },
+      {
+        "row": 3,
+        "column": 26,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.4,
+          0.47,
+          0.14
+        ]
+      },
+      {
+        "row": 3,
+        "column": 27,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.29,
+          0.41,
+          0.08
+        ]
+      },
+      {
+        "row": 3,
+        "column": 28,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.35,
+          0.53,
+          0.05
+        ]
+      },
+      {
+        "row": 4,
+        "column": -28,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.64,
+          0.25,
+          0.1
+        ]
+      },
+      {
+        "row": 4,
+        "column": -27,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.42,
+          0.47,
+          0.13
+        ]
+      },
+      {
+        "row": 4,
+        "column": -26,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.72,
+          0.53,
+          0.12
+        ]
+      },
+      {
+        "row": 4,
+        "column": -25,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.33,
+          0.63,
+          0.16
+        ]
+      },
+      {
+        "row": 4,
+        "column": -24,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.54,
+          0.24,
+          0.12
+        ]
+      },
+      {
+        "row": 4,
+        "column": -23,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.63,
+          0.41,
+          0.05
+        ]
+      },
+      {
+        "row": 4,
+        "column": -22,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.49,
+          0.22,
+          0.06
+        ]
+      },
+      {
+        "row": 4,
+        "column": -21,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.78,
+          0.41,
+          0.15
+        ]
+      },
+      {
+        "row": 4,
+        "column": -20,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.38,
+          0.36,
+          0.08
+        ]
+      },
+      {
+        "row": 4,
+        "column": -19,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.32,
+          0.36,
+          0.14
+        ]
+      },
+      {
+        "row": 4,
+        "column": -18,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.2,
+          0.66,
+          0.07
+        ]
+      },
+      {
+        "row": 4,
+        "column": -17,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.19,
+          0.5,
+          0.16
+        ]
+      },
+      {
+        "row": 4,
+        "column": -16,
+        "tone": 2,
+        "chip": 2,
+        "grain": [
+          0.33,
+          0.37,
+          0.16
+        ]
+      },
+      {
+        "row": 4,
+        "column": -15,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.42,
+          0.27,
+          0.1
+        ]
+      },
+      {
+        "row": 4,
+        "column": -14,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.31,
+          0.22,
+          0.08
+        ]
+      },
+      {
+        "row": 4,
+        "column": -13,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.45,
+          0.69,
+          0.1
+        ]
+      },
+      {
+        "row": 4,
+        "column": -12,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.64,
+          0.7,
+          0.14
+        ]
+      },
+      {
+        "row": 4,
+        "column": -11,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.16,
+          0.73,
+          0.14
+        ]
+      },
+      {
+        "row": 4,
+        "column": -10,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.39,
+          0.42,
+          0.1
+        ]
+      },
+      {
+        "row": 4,
+        "column": -9,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.75,
+          0.63,
+          0.08
+        ]
+      },
+      {
+        "row": 4,
+        "column": -8,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.42,
+          0.52,
+          0.17
+        ]
+      },
+      {
+        "row": 4,
+        "column": -7,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.68,
+          0.72,
+          0.08
+        ]
+      },
+      {
+        "row": 4,
+        "column": -6,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.64,
+          0.3,
+          0.16
+        ]
+      },
+      {
+        "row": 4,
+        "column": -5,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.21,
+          0.27,
+          0.16
+        ]
+      },
+      {
+        "row": 4,
+        "column": -4,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.35,
+          0.24,
+          0.1
+        ]
+      },
+      {
+        "row": 4,
+        "column": -3,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.56,
+          0.42,
+          0.17
+        ]
+      },
+      {
+        "row": 4,
+        "column": -2,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.24,
+          0.63,
+          0.07
+        ]
+      },
+      {
+        "row": 4,
+        "column": -1,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.15,
+          0.22,
+          0.09
+        ]
+      },
+      {
+        "row": 4,
+        "column": 0,
+        "tone": 2,
+        "chip": 1,
+        "grain": [
+          0.29,
+          0.64,
+          0.12
+        ]
+      },
+      {
+        "row": 4,
+        "column": 1,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.16,
+          0.39,
+          0.08
+        ]
+      },
+      {
+        "row": 4,
+        "column": 2,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.3,
+          0.56,
+          0.13
+        ]
+      },
+      {
+        "row": 4,
+        "column": 3,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.68,
+          0.48,
+          0.11
+        ]
+      },
+      {
+        "row": 4,
+        "column": 4,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.56,
+          0.6,
+          0.15
+        ]
+      },
+      {
+        "row": 4,
+        "column": 5,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.33,
+          0.49,
+          0.09
+        ]
+      },
+      {
+        "row": 4,
+        "column": 6,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.72,
+          0.74,
+          0.13
+        ]
+      },
+      {
+        "row": 4,
+        "column": 7,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.44,
+          0.32,
+          0.12
+        ]
+      },
+      {
+        "row": 4,
+        "column": 8,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.61,
+          0.62,
+          0.07
+        ]
+      },
+      {
+        "row": 4,
+        "column": 9,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.46,
+          0.59,
+          0.06
+        ]
+      },
+      {
+        "row": 4,
+        "column": 10,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.63,
+          0.56,
+          0.13
+        ]
+      },
+      {
+        "row": 4,
+        "column": 11,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.51,
+          0.38,
+          0.12
+        ]
+      },
+      {
+        "row": 4,
+        "column": 12,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.69,
+          0.48,
+          0.09
+        ]
+      },
+      {
+        "row": 4,
+        "column": 13,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.22,
+          0.62,
+          0.05
+        ]
+      },
+      {
+        "row": 4,
+        "column": 14,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.3,
+          0.49,
+          0.09
+        ]
+      },
+      {
+        "row": 4,
+        "column": 15,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.33,
+          0.41,
+          0.09
+        ]
+      },
+      {
+        "row": 4,
+        "column": 16,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.64,
+          0.45,
+          0.06
+        ]
+      },
+      {
+        "row": 4,
+        "column": 17,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.14,
+          0.32,
+          0.08
+        ]
+      },
+      {
+        "row": 4,
+        "column": 18,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.75,
+          0.38,
+          0.17
+        ]
+      },
+      {
+        "row": 4,
+        "column": 19,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.54,
+          0.54,
+          0.12
+        ]
+      },
+      {
+        "row": 4,
+        "column": 20,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.39,
+          0.23,
+          0.12
+        ]
+      },
+      {
+        "row": 4,
+        "column": 21,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.73,
+          0.47,
+          0.17
+        ]
+      },
+      {
+        "row": 4,
+        "column": 22,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.24,
+          0.51,
+          0.09
+        ]
+      },
+      {
+        "row": 4,
+        "column": 23,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.62,
+          0.27,
+          0.13
+        ]
+      },
+      {
+        "row": 4,
+        "column": 24,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.49,
+          0.53,
+          0.07
+        ]
+      },
+      {
+        "row": 4,
+        "column": 25,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.4,
+          0.32,
+          0.15
+        ]
+      },
+      {
+        "row": 4,
+        "column": 26,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.18,
+          0.62,
+          0.13
+        ]
+      },
+      {
+        "row": 4,
+        "column": 27,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.29,
+          0.6,
+          0.12
+        ]
+      },
+      {
+        "row": 4,
+        "column": 28,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.19,
+          0.59,
+          0.09
+        ]
+      },
+      {
+        "row": 5,
+        "column": -28,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.49,
+          0.53,
+          0.08
+        ]
+      },
+      {
+        "row": 5,
+        "column": -27,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.47,
+          0.58,
+          0.09
+        ]
+      },
+      {
+        "row": 5,
+        "column": -26,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.26,
+          0.33,
+          0.15
+        ]
+      },
+      {
+        "row": 5,
+        "column": -25,
+        "tone": 2,
+        "chip": 2,
+        "grain": [
+          0.36,
+          0.75,
+          0.17
+        ]
+      },
+      {
+        "row": 5,
+        "column": -24,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.28,
+          0.5,
+          0.05
+        ]
+      },
+      {
+        "row": 5,
+        "column": -23,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.12,
+          0.56,
+          0.11
+        ]
+      },
+      {
+        "row": 5,
+        "column": -22,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.7,
+          0.4,
+          0.14
+        ]
+      },
+      {
+        "row": 5,
+        "column": -21,
+        "tone": 2,
+        "chip": 1,
+        "grain": [
+          0.26,
+          0.23,
+          0.11
+        ]
+      },
+      {
+        "row": 5,
+        "column": -20,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.45,
+          0.64,
+          0.17
+        ]
+      },
+      {
+        "row": 5,
+        "column": -19,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.52,
+          0.49,
+          0.09
+        ]
+      },
+      {
+        "row": 5,
+        "column": -18,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.28,
+          0.5,
+          0.1
+        ]
+      },
+      {
+        "row": 5,
+        "column": -17,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.24,
+          0.67,
+          0.07
+        ]
+      },
+      {
+        "row": 5,
+        "column": -16,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.63,
+          0.31,
+          0.16
+        ]
+      },
+      {
+        "row": 5,
+        "column": -15,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.25,
+          0.52,
+          0.09
+        ]
+      },
+      {
+        "row": 5,
+        "column": -14,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.36,
+          0.74,
+          0.12
+        ]
+      },
+      {
+        "row": 5,
+        "column": -13,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.25,
+          0.23,
+          0.05
+        ]
+      },
+      {
+        "row": 5,
+        "column": -12,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.32,
+          0.73,
+          0.06
+        ]
+      },
+      {
+        "row": 5,
+        "column": -11,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.59,
+          0.62,
+          0.11
+        ]
+      },
+      {
+        "row": 5,
+        "column": -10,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.24,
+          0.26,
+          0.06
+        ]
+      },
+      {
+        "row": 5,
+        "column": -9,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.42,
+          0.74,
+          0.16
+        ]
+      },
+      {
+        "row": 5,
+        "column": -8,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.22,
+          0.36,
+          0.14
+        ]
+      },
+      {
+        "row": 5,
+        "column": -7,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.73,
+          0.4,
+          0.09
+        ]
+      },
+      {
+        "row": 5,
+        "column": -6,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.67,
+          0.21,
+          0.07
+        ]
+      },
+      {
+        "row": 5,
+        "column": -5,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.31,
+          0.4,
+          0.09
+        ]
+      },
+      {
+        "row": 5,
+        "column": -4,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.51,
+          0.25,
+          0.07
+        ]
+      },
+      {
+        "row": 5,
+        "column": -3,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.16,
+          0.59,
+          0.16
+        ]
+      },
+      {
+        "row": 5,
+        "column": -2,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.62,
+          0.23,
+          0.1
+        ]
+      },
+      {
+        "row": 5,
+        "column": -1,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.39,
+          0.2,
+          0.08
+        ]
+      },
+      {
+        "row": 5,
+        "column": 0,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.41,
+          0.58,
+          0.05
+        ]
+      },
+      {
+        "row": 5,
+        "column": 1,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.78,
+          0.2,
+          0.07
+        ]
+      },
+      {
+        "row": 5,
+        "column": 2,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.29,
+          0.57,
+          0.06
+        ]
+      },
+      {
+        "row": 5,
+        "column": 3,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.5,
+          0.52,
+          0.11
+        ]
+      },
+      {
+        "row": 5,
+        "column": 4,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.25,
+          0.75,
+          0.1
+        ]
+      },
+      {
+        "row": 5,
+        "column": 5,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.36,
+          0.38,
+          0.1
+        ]
+      },
+      {
+        "row": 5,
+        "column": 6,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.61,
+          0.36,
+          0.11
+        ]
+      },
+      {
+        "row": 5,
+        "column": 7,
+        "tone": 2,
+        "chip": 1,
+        "grain": [
+          0.28,
+          0.41,
+          0.15
+        ]
+      },
+      {
+        "row": 5,
+        "column": 8,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.44,
+          0.57,
+          0.12
+        ]
+      },
+      {
+        "row": 5,
+        "column": 9,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.72,
+          0.72,
+          0.06
+        ]
+      },
+      {
+        "row": 5,
+        "column": 10,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.75,
+          0.27,
+          0.11
+        ]
+      },
+      {
+        "row": 5,
+        "column": 11,
+        "tone": 2,
+        "chip": 2,
+        "grain": [
+          0.67,
+          0.22,
+          0.13
+        ]
+      },
+      {
+        "row": 5,
+        "column": 12,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.19,
+          0.72,
+          0.17
+        ]
+      },
+      {
+        "row": 5,
+        "column": 13,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.26,
+          0.41,
+          0.08
+        ]
+      },
+      {
+        "row": 5,
+        "column": 14,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.74,
+          0.2,
+          0.12
+        ]
+      },
+      {
+        "row": 5,
+        "column": 15,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.51,
+          0.28,
+          0.16
+        ]
+      },
+      {
+        "row": 5,
+        "column": 16,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.56,
+          0.67,
+          0.13
+        ]
+      },
+      {
+        "row": 5,
+        "column": 17,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.2,
+          0.32,
+          0.1
+        ]
+      },
+      {
+        "row": 5,
+        "column": 18,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.54,
+          0.71,
+          0.06
+        ]
+      },
+      {
+        "row": 5,
+        "column": 19,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.7,
+          0.47,
+          0.1
+        ]
+      },
+      {
+        "row": 5,
+        "column": 20,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.62,
+          0.52,
+          0.06
+        ]
+      },
+      {
+        "row": 5,
+        "column": 21,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.7,
+          0.62,
+          0.08
+        ]
+      },
+      {
+        "row": 5,
+        "column": 22,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.17,
+          0.65,
+          0.17
+        ]
+      },
+      {
+        "row": 5,
+        "column": 23,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.13,
+          0.48,
+          0.14
+        ]
+      },
+      {
+        "row": 5,
+        "column": 24,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.73,
+          0.68,
+          0.15
+        ]
+      },
+      {
+        "row": 5,
+        "column": 25,
+        "tone": 2,
+        "chip": 1,
+        "grain": [
+          0.72,
+          0.31,
+          0.08
+        ]
+      },
+      {
+        "row": 5,
+        "column": 26,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.5,
+          0.57,
+          0.1
+        ]
+      },
+      {
+        "row": 5,
+        "column": 27,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.32,
+          0.48,
+          0.13
+        ]
+      },
+      {
+        "row": 5,
+        "column": 28,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.69,
+          0.29,
+          0.08
+        ]
+      },
+      {
+        "row": 6,
+        "column": -28,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.69,
+          0.54,
+          0.09
+        ]
+      },
+      {
+        "row": 6,
+        "column": -27,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.36,
+          0.29,
+          0.07
+        ]
+      },
+      {
+        "row": 6,
+        "column": -26,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.34,
+          0.34,
+          0.15
+        ]
+      },
+      {
+        "row": 6,
+        "column": -25,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.16,
+          0.61,
+          0.11
+        ]
+      },
+      {
+        "row": 6,
+        "column": -24,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.51,
+          0.55,
+          0.1
+        ]
+      },
+      {
+        "row": 6,
+        "column": -23,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.53,
+          0.22,
+          0.09
+        ]
+      },
+      {
+        "row": 6,
+        "column": -22,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.56,
+          0.34,
+          0.11
+        ]
+      },
+      {
+        "row": 6,
+        "column": -21,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.16,
+          0.65,
+          0.13
+        ]
+      },
+      {
+        "row": 6,
+        "column": -20,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.7,
+          0.4,
+          0.09
+        ]
+      },
+      {
+        "row": 6,
+        "column": -19,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.38,
+          0.53,
+          0.07
+        ]
+      },
+      {
+        "row": 6,
+        "column": -18,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.29,
+          0.4,
+          0.14
+        ]
+      },
+      {
+        "row": 6,
+        "column": -17,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.61,
+          0.36,
+          0.05
+        ]
+      },
+      {
+        "row": 6,
+        "column": -16,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.3,
+          0.53,
+          0.17
+        ]
+      },
+      {
+        "row": 6,
+        "column": -15,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.51,
+          0.51,
+          0.15
+        ]
+      },
+      {
+        "row": 6,
+        "column": -14,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.21,
+          0.48,
+          0.12
+        ]
+      },
+      {
+        "row": 6,
+        "column": -13,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.45,
+          0.75,
+          0.08
+        ]
+      },
+      {
+        "row": 6,
+        "column": -12,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.41,
+          0.6,
+          0.13
+        ]
+      },
+      {
+        "row": 6,
+        "column": -11,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.36,
+          0.28,
+          0.13
+        ]
+      },
+      {
+        "row": 6,
+        "column": -10,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.52,
+          0.61,
+          0.08
+        ]
+      },
+      {
+        "row": 6,
+        "column": -9,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.16,
+          0.64,
+          0.12
+        ]
+      },
+      {
+        "row": 6,
+        "column": -8,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.21,
+          0.46,
+          0.06
+        ]
+      },
+      {
+        "row": 6,
+        "column": -7,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.49,
+          0.28,
+          0.07
+        ]
+      },
+      {
+        "row": 6,
+        "column": -6,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.4,
+          0.48,
+          0.09
+        ]
+      },
+      {
+        "row": 6,
+        "column": -5,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.42,
+          0.63,
+          0.15
+        ]
+      },
+      {
+        "row": 6,
+        "column": -4,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.77,
+          0.71,
+          0.17
+        ]
+      },
+      {
+        "row": 6,
+        "column": -3,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.6,
+          0.26,
+          0.09
+        ]
+      },
+      {
+        "row": 6,
+        "column": -2,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.63,
+          0.58,
+          0.06
+        ]
+      },
+      {
+        "row": 6,
+        "column": -1,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.17,
+          0.49,
+          0.15
+        ]
+      },
+      {
+        "row": 6,
+        "column": 0,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.19,
+          0.63,
+          0.08
+        ]
+      },
+      {
+        "row": 6,
+        "column": 1,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.58,
+          0.74,
+          0.17
+        ]
+      },
+      {
+        "row": 6,
+        "column": 2,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.71,
+          0.24,
+          0.12
+        ]
+      },
+      {
+        "row": 6,
+        "column": 3,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.2,
+          0.58,
+          0.08
+        ]
+      },
+      {
+        "row": 6,
+        "column": 4,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.26,
+          0.36,
+          0.05
+        ]
+      },
+      {
+        "row": 6,
+        "column": 5,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.71,
+          0.33,
+          0.05
+        ]
+      },
+      {
+        "row": 6,
+        "column": 6,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.5,
+          0.48,
+          0.07
+        ]
+      },
+      {
+        "row": 6,
+        "column": 7,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.3,
+          0.75,
+          0.15
+        ]
+      },
+      {
+        "row": 6,
+        "column": 8,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.37,
+          0.58,
+          0.16
+        ]
+      },
+      {
+        "row": 6,
+        "column": 9,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.68,
+          0.33,
+          0.17
+        ]
+      },
+      {
+        "row": 6,
+        "column": 10,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.36,
+          0.41,
+          0.14
+        ]
+      },
+      {
+        "row": 6,
+        "column": 11,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.67,
+          0.24,
+          0.06
+        ]
+      },
+      {
+        "row": 6,
+        "column": 12,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.3,
+          0.66,
+          0.1
+        ]
+      },
+      {
+        "row": 6,
+        "column": 13,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.35,
+          0.45,
+          0.16
+        ]
+      },
+      {
+        "row": 6,
+        "column": 14,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.38,
+          0.62,
+          0.1
+        ]
+      },
+      {
+        "row": 6,
+        "column": 15,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.61,
+          0.24,
+          0.12
+        ]
+      },
+      {
+        "row": 6,
+        "column": 16,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.6,
+          0.47,
+          0.11
+        ]
+      },
+      {
+        "row": 6,
+        "column": 17,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.66,
+          0.64,
+          0.14
+        ]
+      },
+      {
+        "row": 6,
+        "column": 18,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.4,
+          0.55,
+          0.11
+        ]
+      },
+      {
+        "row": 6,
+        "column": 19,
+        "tone": 2,
+        "chip": 2,
+        "grain": [
+          0.57,
+          0.52,
+          0.12
+        ]
+      },
+      {
+        "row": 6,
+        "column": 20,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.73,
+          0.21,
+          0.12
+        ]
+      },
+      {
+        "row": 6,
+        "column": 21,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.15,
+          0.56,
+          0.06
+        ]
+      },
+      {
+        "row": 6,
+        "column": 22,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.7,
+          0.27,
+          0.07
+        ]
+      },
+      {
+        "row": 6,
+        "column": 23,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.15,
+          0.35,
+          0.11
+        ]
+      },
+      {
+        "row": 6,
+        "column": 24,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.69,
+          0.46,
+          0.07
+        ]
+      },
+      {
+        "row": 6,
+        "column": 25,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.43,
+          0.66,
+          0.16
+        ]
+      },
+      {
+        "row": 6,
+        "column": 26,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.21,
+          0.28,
+          0.15
+        ]
+      },
+      {
+        "row": 6,
+        "column": 27,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.56,
+          0.32,
+          0.14
+        ]
+      },
+      {
+        "row": 6,
+        "column": 28,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.52,
+          0.6,
+          0.1
+        ]
+      },
+      {
+        "row": 7,
+        "column": -28,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.48,
+          0.63,
+          0.12
+        ]
+      },
+      {
+        "row": 7,
+        "column": -27,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.53,
+          0.64,
+          0.05
+        ]
+      },
+      {
+        "row": 7,
+        "column": -26,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.76,
+          0.52,
+          0.12
+        ]
+      },
+      {
+        "row": 7,
+        "column": -25,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.13,
+          0.37,
+          0.16
+        ]
+      },
+      {
+        "row": 7,
+        "column": -24,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.13,
+          0.73,
+          0.06
+        ]
+      },
+      {
+        "row": 7,
+        "column": -23,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.48,
+          0.46,
+          0.1
+        ]
+      },
+      {
+        "row": 7,
+        "column": -22,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.64,
+          0.54,
+          0.09
+        ]
+      },
+      {
+        "row": 7,
+        "column": -21,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.46,
+          0.62,
+          0.05
+        ]
+      },
+      {
+        "row": 7,
+        "column": -20,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.47,
+          0.73,
+          0.17
+        ]
+      },
+      {
+        "row": 7,
+        "column": -19,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.36,
+          0.64,
+          0.11
+        ]
+      },
+      {
+        "row": 7,
+        "column": -18,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.44,
+          0.57,
+          0.17
+        ]
+      },
+      {
+        "row": 7,
+        "column": -17,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.28,
+          0.33,
+          0.14
+        ]
+      },
+      {
+        "row": 7,
+        "column": -16,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.58,
+          0.32,
+          0.17
+        ]
+      },
+      {
+        "row": 7,
+        "column": -15,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.3,
+          0.32,
+          0.12
+        ]
+      },
+      {
+        "row": 7,
+        "column": -14,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.35,
+          0.71,
+          0.11
+        ]
+      },
+      {
+        "row": 7,
+        "column": -13,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.59,
+          0.65,
+          0.14
+        ]
+      },
+      {
+        "row": 7,
+        "column": -12,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.77,
+          0.45,
+          0.16
+        ]
+      },
+      {
+        "row": 7,
+        "column": -11,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.59,
+          0.68,
+          0.17
+        ]
+      },
+      {
+        "row": 7,
+        "column": -10,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.73,
+          0.67,
+          0.13
+        ]
+      },
+      {
+        "row": 7,
+        "column": -9,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.6,
+          0.39,
+          0.11
+        ]
+      },
+      {
+        "row": 7,
+        "column": -8,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.38,
+          0.23,
+          0.08
+        ]
+      },
+      {
+        "row": 7,
+        "column": -7,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.49,
+          0.57,
+          0.07
+        ]
+      },
+      {
+        "row": 7,
+        "column": -6,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.56,
+          0.62,
+          0.05
+        ]
+      },
+      {
+        "row": 7,
+        "column": -5,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.14,
+          0.25,
+          0.07
+        ]
+      },
+      {
+        "row": 7,
+        "column": -4,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.39,
+          0.3,
+          0.07
+        ]
+      },
+      {
+        "row": 7,
+        "column": -3,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.71,
+          0.51,
+          0.1
+        ]
+      },
+      {
+        "row": 7,
+        "column": -2,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.67,
+          0.74,
+          0.05
+        ]
+      },
+      {
+        "row": 7,
+        "column": -1,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.17,
+          0.7,
+          0.05
+        ]
+      },
+      {
+        "row": 7,
+        "column": 0,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.39,
+          0.74,
+          0.05
+        ]
+      },
+      {
+        "row": 7,
+        "column": 1,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.35,
+          0.36,
+          0.12
+        ]
+      },
+      {
+        "row": 7,
+        "column": 2,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.63,
+          0.42,
+          0.13
+        ]
+      },
+      {
+        "row": 7,
+        "column": 3,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.29,
+          0.46,
+          0.07
+        ]
+      },
+      {
+        "row": 7,
+        "column": 4,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.2,
+          0.35,
+          0.05
+        ]
+      },
+      {
+        "row": 7,
+        "column": 5,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.18,
+          0.42,
+          0.17
+        ]
+      },
+      {
+        "row": 7,
+        "column": 6,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.69,
+          0.71,
+          0.17
+        ]
+      },
+      {
+        "row": 7,
+        "column": 7,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.68,
+          0.57,
+          0.09
+        ]
+      },
+      {
+        "row": 7,
+        "column": 8,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.55,
+          0.26,
+          0.09
+        ]
+      },
+      {
+        "row": 7,
+        "column": 9,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.61,
+          0.59,
+          0.17
+        ]
+      },
+      {
+        "row": 7,
+        "column": 10,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.16,
+          0.48,
+          0.06
+        ]
+      },
+      {
+        "row": 7,
+        "column": 11,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.59,
+          0.45,
+          0.08
+        ]
+      },
+      {
+        "row": 7,
+        "column": 12,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.69,
+          0.63,
+          0.12
+        ]
+      },
+      {
+        "row": 7,
+        "column": 13,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.6,
+          0.71,
+          0.06
+        ]
+      },
+      {
+        "row": 7,
+        "column": 14,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.46,
+          0.33,
+          0.09
+        ]
+      },
+      {
+        "row": 7,
+        "column": 15,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.24,
+          0.55,
+          0.11
+        ]
+      },
+      {
+        "row": 7,
+        "column": 16,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.16,
+          0.7,
+          0.05
+        ]
+      },
+      {
+        "row": 7,
+        "column": 17,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.67,
+          0.56,
+          0.05
+        ]
+      },
+      {
+        "row": 7,
+        "column": 18,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.43,
+          0.32,
+          0.06
+        ]
+      },
+      {
+        "row": 7,
+        "column": 19,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.6,
+          0.74,
+          0.15
+        ]
+      },
+      {
+        "row": 7,
+        "column": 20,
+        "tone": 3,
+        "chip": 2,
+        "grain": [
+          0.2,
+          0.65,
+          0.05
+        ]
+      },
+      {
+        "row": 7,
+        "column": 21,
+        "tone": 1,
+        "chip": 1,
+        "grain": [
+          0.5,
+          0.41,
+          0.15
+        ]
+      },
+      {
+        "row": 7,
+        "column": 22,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.7,
+          0.27,
+          0.13
+        ]
+      },
+      {
+        "row": 7,
+        "column": 23,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.72,
+          0.52,
+          0.07
+        ]
+      },
+      {
+        "row": 7,
+        "column": 24,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.28,
+          0.74,
+          0.12
+        ]
+      },
+      {
+        "row": 7,
+        "column": 25,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.14,
+          0.26,
+          0.09
+        ]
+      },
+      {
+        "row": 7,
+        "column": 26,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.35,
+          0.53,
+          0.08
+        ]
+      },
+      {
+        "row": 7,
+        "column": 27,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.51,
+          0.3,
+          0.15
+        ]
+      },
+      {
+        "row": 7,
+        "column": 28,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.27,
+          0.5,
+          0.06
+        ]
+      },
+      {
+        "row": 8,
+        "column": -28,
+        "tone": 3,
+        "chip": 1,
+        "grain": [
+          0.34,
+          0.61,
+          0.14
+        ]
+      },
+      {
+        "row": 8,
+        "column": -27,
+        "tone": 1,
+        "chip": 5,
+        "grain": [
+          0.53,
+          0.67,
+          0.06
+        ]
+      },
+      {
+        "row": 8,
+        "column": -26,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.45,
+          0.38,
+          0.12
+        ]
+      },
+      {
+        "row": 8,
+        "column": -25,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.17,
+          0.44,
+          0.1
+        ]
+      },
+      {
+        "row": 8,
+        "column": -24,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.16,
+          0.31,
+          0.05
+        ]
+      },
+      {
+        "row": 8,
+        "column": -23,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.37,
+          0.3,
+          0.17
+        ]
+      },
+      {
+        "row": 8,
+        "column": -22,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.5,
+          0.21,
+          0.15
+        ]
+      },
+      {
+        "row": 8,
+        "column": -21,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.47,
+          0.71,
+          0.06
+        ]
+      },
+      {
+        "row": 8,
+        "column": -20,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.72,
+          0.71,
+          0.05
+        ]
+      },
+      {
+        "row": 8,
+        "column": -19,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.33,
+          0.22,
+          0.14
+        ]
+      },
+      {
+        "row": 8,
+        "column": -18,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.38,
+          0.47,
+          0.16
+        ]
+      },
+      {
+        "row": 8,
+        "column": -17,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.37,
+          0.46,
+          0.05
+        ]
+      },
+      {
+        "row": 8,
+        "column": -16,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.59,
+          0.23,
+          0.07
+        ]
+      },
+      {
+        "row": 8,
+        "column": -15,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.39,
+          0.37,
+          0.08
+        ]
+      },
+      {
+        "row": 8,
+        "column": -14,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.31,
+          0.26,
+          0.09
+        ]
+      },
+      {
+        "row": 8,
+        "column": -13,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.6,
+          0.69,
+          0.1
+        ]
+      },
+      {
+        "row": 8,
+        "column": -12,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.53,
+          0.66,
+          0.06
+        ]
+      },
+      {
+        "row": 8,
+        "column": -11,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.58,
+          0.5,
+          0.05
+        ]
+      },
+      {
+        "row": 8,
+        "column": -10,
+        "tone": 0,
+        "chip": 3,
+        "grain": [
+          0.28,
+          0.46,
+          0.15
+        ]
+      },
+      {
+        "row": 8,
+        "column": -9,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.75,
+          0.66,
+          0.09
+        ]
+      },
+      {
+        "row": 8,
+        "column": -8,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.49,
+          0.48,
+          0.05
+        ]
+      },
+      {
+        "row": 8,
+        "column": -7,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.74,
+          0.59,
+          0.15
+        ]
+      },
+      {
+        "row": 8,
+        "column": -6,
+        "tone": 2,
+        "chip": 1,
+        "grain": [
+          0.34,
+          0.55,
+          0.14
+        ]
+      },
+      {
+        "row": 8,
+        "column": -5,
+        "tone": 2,
+        "chip": 5,
+        "grain": [
+          0.67,
+          0.61,
+          0.06
+        ]
+      },
+      {
+        "row": 8,
+        "column": -4,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.37,
+          0.74,
+          0.11
+        ]
+      },
+      {
+        "row": 8,
+        "column": -3,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.14,
+          0.74,
+          0.08
+        ]
+      },
+      {
+        "row": 8,
+        "column": -2,
+        "tone": 3,
+        "chip": 3,
+        "grain": [
+          0.36,
+          0.69,
+          0.16
+        ]
+      },
+      {
+        "row": 8,
+        "column": -1,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.62,
+          0.51,
+          0.15
+        ]
+      },
+      {
+        "row": 8,
+        "column": 0,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.31,
+          0.24,
+          0.05
+        ]
+      },
+      {
+        "row": 8,
+        "column": 1,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.65,
+          0.23,
+          0.12
+        ]
+      },
+      {
+        "row": 8,
+        "column": 2,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.17,
+          0.32,
+          0.12
+        ]
+      },
+      {
+        "row": 8,
+        "column": 3,
+        "tone": 1,
+        "chip": 3,
+        "grain": [
+          0.73,
+          0.2,
+          0.09
+        ]
+      },
+      {
+        "row": 8,
+        "column": 4,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.16,
+          0.43,
+          0.09
+        ]
+      },
+      {
+        "row": 8,
+        "column": 5,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.53,
+          0.46,
+          0.16
+        ]
+      },
+      {
+        "row": 8,
+        "column": 6,
+        "tone": 0,
+        "chip": 0,
+        "grain": [
+          0.17,
+          0.45,
+          0.17
+        ]
+      },
+      {
+        "row": 8,
+        "column": 7,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.41,
+          0.61,
+          0.14
+        ]
+      },
+      {
+        "row": 8,
+        "column": 8,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.23,
+          0.65,
+          0.11
+        ]
+      },
+      {
+        "row": 8,
+        "column": 9,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.64,
+          0.68,
+          0.07
+        ]
+      },
+      {
+        "row": 8,
+        "column": 10,
+        "tone": 0,
+        "chip": 4,
+        "grain": [
+          0.18,
+          0.27,
+          0.11
+        ]
+      },
+      {
+        "row": 8,
+        "column": 11,
+        "tone": 1,
+        "chip": 2,
+        "grain": [
+          0.65,
+          0.22,
+          0.08
+        ]
+      },
+      {
+        "row": 8,
+        "column": 12,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.58,
+          0.72,
+          0.16
+        ]
+      },
+      {
+        "row": 8,
+        "column": 13,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.19,
+          0.4,
+          0.07
+        ]
+      },
+      {
+        "row": 8,
+        "column": 14,
+        "tone": 2,
+        "chip": 3,
+        "grain": [
+          0.24,
+          0.3,
+          0.05
+        ]
+      },
+      {
+        "row": 8,
+        "column": 15,
+        "tone": 0,
+        "chip": 2,
+        "grain": [
+          0.74,
+          0.63,
+          0.05
+        ]
+      },
+      {
+        "row": 8,
+        "column": 16,
+        "tone": 2,
+        "chip": 4,
+        "grain": [
+          0.7,
+          0.73,
+          0.15
+        ]
+      },
+      {
+        "row": 8,
+        "column": 17,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.26,
+          0.29,
+          0.12
+        ]
+      },
+      {
+        "row": 8,
+        "column": 18,
+        "tone": 1,
+        "chip": 4,
+        "grain": [
+          0.38,
+          0.59,
+          0.05
+        ]
+      },
+      {
+        "row": 8,
+        "column": 19,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.21,
+          0.72,
+          0.15
+        ]
+      },
+      {
+        "row": 8,
+        "column": 20,
+        "tone": 0,
+        "chip": 5,
+        "grain": [
+          0.51,
+          0.25,
+          0.09
+        ]
+      },
+      {
+        "row": 8,
+        "column": 21,
+        "tone": 3,
+        "chip": 5,
+        "grain": [
+          0.71,
+          0.52,
+          0.17
+        ]
+      },
+      {
+        "row": 8,
+        "column": 22,
+        "tone": 1,
+        "chip": 0,
+        "grain": [
+          0.21,
+          0.7,
+          0.12
+        ]
+      },
+      {
+        "row": 8,
+        "column": 23,
+        "tone": 3,
+        "chip": 4,
+        "grain": [
+          0.76,
+          0.27,
+          0.1
+        ]
+      },
+      {
+        "row": 8,
+        "column": 24,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.61,
+          0.55,
+          0.05
+        ]
+      },
+      {
+        "row": 8,
+        "column": 25,
+        "tone": 2,
+        "chip": 1,
+        "grain": [
+          0.34,
+          0.4,
+          0.13
+        ]
+      },
+      {
+        "row": 8,
+        "column": 26,
+        "tone": 0,
+        "chip": 1,
+        "grain": [
+          0.56,
+          0.39,
+          0.05
+        ]
+      },
+      {
+        "row": 8,
+        "column": 27,
+        "tone": 2,
+        "chip": 0,
+        "grain": [
+          0.42,
+          0.74,
+          0.16
+        ]
+      },
+      {
+        "row": 8,
+        "column": 28,
+        "tone": 3,
+        "chip": 0,
+        "grain": [
+          0.58,
+          0.44,
+          0.16
+        ]
+      }
+    ],
+    "site": {
+      "version": "battle-site-1",
+      "floor": 3,
+      "spotId": "SPOT_04_SUB_DUNGEON",
+      "spotName": "腐食根の地下神殿",
+      "tier": 1,
+      "floorTheme": "石造迷宮・黒鉄荒野",
+      "element": "DARK",
+      "theme": "OVERGROWN_RUINS"
+    },
+    "rocks": [
+      {
+        "points": [
+          [
+            -26,
+            -19.85
+          ],
+          [
+            4.800000000000001,
+            -40
+          ],
+          [
+            54.08,
+            -34.42
+          ],
+          [
+            86,
+            -12.719999999999999
+          ],
+          [
+            77.6,
+            8.98
+          ],
+          [
+            42.88,
+            22
+          ],
+          [
+            -7.520000000000003,
+            13.629999999999999
+          ],
+          [
+            -26,
+            -5.9
+          ]
+        ],
+        "tone": 2,
+        "edge": [
+          [
+            -26,
+            -19.85
+          ],
+          [
+            4.800000000000001,
+            -40
+          ],
+          [
+            54.08,
+            -34.42
+          ],
+          [
+            86,
+            -12.719999999999999
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            -32,
+            23.450000000000003
+          ],
+          [
+            -7.25,
+            2
+          ],
+          [
+            32.35,
+            7.940000000000001
+          ],
+          [
+            58,
+            31.04
+          ],
+          [
+            51.25,
+            54.14
+          ],
+          [
+            23.35,
+            68
+          ],
+          [
+            -17.150000000000002,
+            59.09
+          ],
+          [
+            -32,
+            38.3
+          ]
+        ],
+        "tone": 2,
+        "edge": [
+          [
+            -32,
+            23.450000000000003
+          ],
+          [
+            -7.25,
+            2
+          ],
+          [
+            32.35,
+            7.940000000000001
+          ],
+          [
+            58,
+            31.04
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            -42,
+            78.05
+          ],
+          [
+            -12.850000000000001,
+            54
+          ],
+          [
+            33.79,
+            60.66
+          ],
+          [
+            64,
+            86.56
+          ],
+          [
+            56.05,
+            112.46
+          ],
+          [
+            23.19,
+            128
+          ],
+          [
+            -24.510000000000005,
+            118.00999999999999
+          ],
+          [
+            -42,
+            94.7
+          ]
+        ],
+        "tone": 1,
+        "edge": [
+          [
+            -42,
+            78.05
+          ],
+          [
+            -12.850000000000001,
+            54
+          ],
+          [
+            33.79,
+            60.66
+          ],
+          [
+            64,
+            86.56
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            -25,
+            124.05
+          ],
+          [
+            3.0500000000000007,
+            100
+          ],
+          [
+            47.93,
+            106.66
+          ],
+          [
+            77,
+            132.56
+          ],
+          [
+            69.35,
+            158.46
+          ],
+          [
+            37.730000000000004,
+            174
+          ],
+          [
+            -8.170000000000002,
+            164.01
+          ],
+          [
+            -25,
+            140.7
+          ]
+        ],
+        "tone": 2,
+        "edge": [
+          [
+            -25,
+            124.05
+          ],
+          [
+            3.0500000000000007,
+            100
+          ],
+          [
+            47.93,
+            106.66
+          ],
+          [
+            77,
+            132.56
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            -35,
+            165
+          ],
+          [
+            -3.1000000000000014,
+            139
+          ],
+          [
+            47.94,
+            146.2
+          ],
+          [
+            81,
+            174.2
+          ],
+          [
+            72.3,
+            202.2
+          ],
+          [
+            36.34,
+            219
+          ],
+          [
+            -15.86,
+            208.2
+          ],
+          [
+            -35,
+            183
+          ]
+        ],
+        "tone": 2,
+        "edge": [
+          [
+            -35,
+            165
+          ],
+          [
+            -3.1000000000000014,
+            139
+          ],
+          [
+            47.94,
+            146.2
+          ],
+          [
+            81,
+            174.2
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            -21,
+            223.05
+          ],
+          [
+            6.5,
+            199
+          ],
+          [
+            50.5,
+            205.66
+          ],
+          [
+            79,
+            231.56
+          ],
+          [
+            71.5,
+            257.46
+          ],
+          [
+            40.5,
+            273
+          ],
+          [
+            -4.5,
+            263.01
+          ],
+          [
+            -21,
+            239.7
+          ]
+        ],
+        "tone": 1,
+        "edge": [
+          [
+            -21,
+            223.05
+          ],
+          [
+            6.5,
+            199
+          ],
+          [
+            50.5,
+            205.66
+          ],
+          [
+            79,
+            231.56
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            301,
+            -17.95
+          ],
+          [
+            331.25,
+            -42
+          ],
+          [
+            379.65,
+            -35.34
+          ],
+          [
+            411,
+            -9.44
+          ],
+          [
+            402.75,
+            16.459999999999997
+          ],
+          [
+            368.65,
+            32
+          ],
+          [
+            319.15,
+            22.009999999999998
+          ],
+          [
+            301,
+            -1.2999999999999998
+          ]
+        ],
+        "tone": 2,
+        "edge": [
+          [
+            301,
+            -17.95
+          ],
+          [
+            331.25,
+            -42
+          ],
+          [
+            379.65,
+            -35.34
+          ],
+          [
+            411,
+            -9.44
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            312,
+            32.15
+          ],
+          [
+            343.9,
+            12
+          ],
+          [
+            394.94,
+            17.580000000000002
+          ],
+          [
+            428,
+            39.28
+          ],
+          [
+            419.3,
+            60.980000000000004
+          ],
+          [
+            383.34,
+            74
+          ],
+          [
+            331.14,
+            65.63
+          ],
+          [
+            312,
+            46.1
+          ]
+        ],
+        "tone": 2,
+        "edge": [
+          [
+            312,
+            32.15
+          ],
+          [
+            343.9,
+            12
+          ],
+          [
+            394.94,
+            17.580000000000002
+          ],
+          [
+            428,
+            39.28
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            305,
+            79.7
+          ],
+          [
+            333.6,
+            55
+          ],
+          [
+            379.36,
+            61.84
+          ],
+          [
+            409,
+            88.44
+          ],
+          [
+            401.2,
+            115.03999999999999
+          ],
+          [
+            368.96,
+            131
+          ],
+          [
+            322.15999999999997,
+            120.74
+          ],
+          [
+            305,
+            96.8
+          ]
+        ],
+        "tone": 0,
+        "edge": [
+          [
+            305,
+            79.7
+          ],
+          [
+            333.6,
+            55
+          ],
+          [
+            379.36,
+            61.84
+          ],
+          [
+            409,
+            88.44
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            315,
+            119.1
+          ],
+          [
+            344.15,
+            97
+          ],
+          [
+            390.79,
+            103.12
+          ],
+          [
+            421,
+            126.92
+          ],
+          [
+            413.05,
+            150.72
+          ],
+          [
+            380.19,
+            165
+          ],
+          [
+            332.49,
+            155.82
+          ],
+          [
+            315,
+            134.4
+          ]
+        ],
+        "tone": 0,
+        "edge": [
+          [
+            315,
+            119.1
+          ],
+          [
+            344.15,
+            97
+          ],
+          [
+            390.79,
+            103.12
+          ],
+          [
+            421,
+            126.92
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            319,
+            181.15
+          ],
+          [
+            349.25,
+            161
+          ],
+          [
+            397.65,
+            166.58
+          ],
+          [
+            429,
+            188.28
+          ],
+          [
+            420.75,
+            209.98
+          ],
+          [
+            386.65,
+            223
+          ],
+          [
+            337.15,
+            214.63
+          ],
+          [
+            319,
+            195.1
+          ]
+        ],
+        "tone": 1,
+        "edge": [
+          [
+            319,
+            181.15
+          ],
+          [
+            349.25,
+            161
+          ],
+          [
+            397.65,
+            166.58
+          ],
+          [
+            429,
+            188.28
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            312,
+            226.35
+          ],
+          [
+            336.2,
+            201
+          ],
+          [
+            374.92,
+            208.02
+          ],
+          [
+            400,
+            235.32
+          ],
+          [
+            393.4,
+            262.62
+          ],
+          [
+            366.12,
+            279
+          ],
+          [
+            326.52,
+            268.47
+          ],
+          [
+            312,
+            243.9
+          ]
+        ],
+        "tone": 2,
+        "edge": [
+          [
+            312,
+            226.35
+          ],
+          [
+            336.2,
+            201
+          ],
+          [
+            374.92,
+            208.02
+          ],
+          [
+            400,
+            235.32
+          ]
+        ]
+      }
+    ],
+    "roots": [
+      {
+        "points": [
+          [
+            24,
+            0
+          ],
+          [
+            11,
+            52
+          ],
+          [
+            31,
+            112
+          ],
+          [
+            18,
+            182
+          ],
+          [
+            27,
+            251
+          ]
+        ],
+        "width": 9,
+        "leaves": [
+          [
+            8,
+            44,
+            1
+          ],
+          [
+            28,
+            104,
+            -1
+          ],
+          [
+            15,
+            174,
+            1
+          ],
+          [
+            30,
+            243,
+            -1
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            22,
+            53
+          ],
+          [
+            47,
+            88
+          ],
+          [
+            56,
+            141
+          ],
+          [
+            82,
+            194
+          ],
+          [
+            73,
+            253
+          ]
+        ],
+        "width": 5,
+        "leaves": [
+          [
+            44,
+            80,
+            1
+          ],
+          [
+            56,
+            133,
+            -1
+          ],
+          [
+            79,
+            186,
+            1
+          ],
+          [
+            74,
+            245,
+            -1
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            34,
+            112
+          ],
+          [
+            60,
+            133
+          ],
+          [
+            82,
+            166
+          ],
+          [
+            89,
+            203
+          ],
+          [
+            109,
+            236
+          ]
+        ],
+        "width": 3,
+        "leaves": [
+          [
+            61,
+            125,
+            1
+          ],
+          [
+            81,
+            158,
+            -1
+          ],
+          [
+            86,
+            195,
+            1
+          ],
+          [
+            106,
+            228,
+            -1
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            361,
+            0
+          ],
+          [
+            374,
+            52
+          ],
+          [
+            354,
+            112
+          ],
+          [
+            367,
+            182
+          ],
+          [
+            358,
+            251
+          ]
+        ],
+        "width": 9,
+        "leaves": [
+          [
+            377,
+            44,
+            -1
+          ],
+          [
+            355,
+            104,
+            1
+          ],
+          [
+            368,
+            174,
+            -1
+          ],
+          [
+            357,
+            243,
+            1
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            369,
+            53
+          ],
+          [
+            344,
+            88
+          ],
+          [
+            335,
+            141
+          ],
+          [
+            309,
+            194
+          ],
+          [
+            318,
+            253
+          ]
+        ],
+        "width": 5,
+        "leaves": [
+          [
+            346,
+            80,
+            -1
+          ],
+          [
+            336,
+            133,
+            1
+          ],
+          [
+            306,
+            186,
+            -1
+          ],
+          [
+            320,
+            245,
+            1
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            350,
+            112
+          ],
+          [
+            324,
+            133
+          ],
+          [
+            302,
+            166
+          ],
+          [
+            295,
+            203
+          ],
+          [
+            275,
+            236
+          ]
+        ],
+        "width": 3,
+        "leaves": [
+          [
+            325,
+            125,
+            -1
+          ],
+          [
+            300,
+            158,
+            1
+          ],
+          [
+            298,
+            195,
+            -1
+          ],
+          [
+            278,
+            228,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  "environmentProjection": {
+    "width": 384,
+    "height": 686,
+    "horizon": 220
+  },
+  "speed": "SKIP"
+}

@@ -1,0 +1,13 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {assertLoadTiming} from './lib/review-load-timing.mjs';
+const root=new URL('../docs/design/device-quality/versioned-load-cost/',import.meta.url),read=async p=>JSON.parse(await readFile(new URL(p,root),'utf8')),raw=await read('../iphone-demon-first/raw/demon-normal-1.json'),before=await read('before/webkit-versioned-cache.json'),after=[];
+assert.equal(before.policy,'network-first');for(const key of ['parent','child'])assert.equal(before[key],'NETWORK_WAIT');assert(before.requests.filter(r=>r.blocked).length>=2);
+for(const browser of ['chromium','webkit']){
+ const row=await read(`after/${browser}-versioned-cache.json`);assert.equal(row.policy,'versioned-cache-first');assert.equal(row.parent,'COMPLETE');assert.equal(row.child,'COMPLETE');assert.equal(row.genericEntryFresh,true);assert.equal(row.cacheMissFetched,true);assert.equal(row.cacheMissStudyMatches,true);assert(!row.requests.some(r=>r.blocked));
+ const data=row.record;assert.equal(data.status,'COMPLETE');assert.equal(data.config.enemy,'SKEL_DEMON');assert.equal(data.config.profile,false);assert.deepEqual(data.sceneCode,data.code);assert.equal(data.expectedCommit,data.code.commit);assert(data.trials.every(t=>t.status==='COMPLETE'&&t.outcomeMatches&&t.cleanup));assertLoadTiming(data);assert.deepEqual(data.study,raw.study);assert.deepEqual(data.study,before.record.study);
+ after.push({browser,parent:row.parent,child:row.child,genericEntryFresh:true,cacheMissFetched:true,sameStudyAsPhysical28:true});
+}
+const assets=await read('SHARED-ASSETS.json');for(const row of assets.assets)assert.equal(createHash('sha256').update(await readFile(new URL(`../packages/ui-client/dist/assets/${row.file}`,import.meta.url))).digest('hex'),row.sha256);
+await writeFile(new URL('REVIEW.json',root),JSON.stringify({version:'versioned-loading-review-1',scope:'LOCAL_PREFLIGHT',before:{parent:before.parent,child:before.child},after,unchangedSharedAssets:assets.assets.length,physicalAfterFix:false,q5Complete:false,limits:['Local HTTP responses were deliberately held; successful desktop replay does not measure physical iPhone latency.','Only prepared, exact versioned documents bypass the network wait. First loads and material preparation remain separate.','The physical 51ms callback gap remains a separate unresolved observation.']},null,2)+'\n');console.log(JSON.stringify({beforeWaits:true,afterIndependentOfHeldResponse:after.length,sameStudies:true,unchangedSharedAssets:assets.assets.length,physicalAfterFix:false}));

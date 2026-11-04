@@ -1,0 +1,317 @@
+[
+  {
+    "combatFloor": 1,
+    "element": "DARK",
+    "site": {
+      "version": "battle-site-1",
+      "floor": 1,
+      "spotId": "SPOT_02_FIELD",
+      "spotName": "白骨の荒野",
+      "tier": 1,
+      "floorTheme": "石造迷宮・黒鉄荒野",
+      "element": "DARK",
+      "theme": "ASHLAR_HALL"
+    },
+    "time": 716,
+    "impact": 800,
+    "enemyHp": 437,
+    "party": [
+      {
+        "id": "PLAYER",
+        "hp": 75
+      },
+      {
+        "id": "DPS",
+        "hp": 97
+      },
+      {
+        "id": "TANK",
+        "hp": 83
+      },
+      {
+        "id": "HEAL",
+        "hp": 164
+      }
+    ]
+  },
+  {
+    "combatFloor": 1,
+    "element": "DARK",
+    "site": {
+      "version": "battle-site-1",
+      "floor": 1,
+      "spotId": "SPOT_04_SUB_DUNGEON",
+      "spotName": "酸性鍾乳洞",
+      "tier": 1,
+      "floorTheme": "石造迷宮・黒鉄荒野",
+      "element": "DARK",
+      "theme": "CAVERN"
+    },
+    "time": 716,
+    "impact": 800,
+    "enemyHp": 437,
+    "party": [
+      {
+        "id": "PLAYER",
+        "hp": 75
+      },
+      {
+        "id": "DPS",
+        "hp": 97
+      },
+      {
+        "id": "TANK",
+        "hp": 83
+      },
+      {
+        "id": "HEAL",
+        "hp": 164
+      }
+    ]
+  },
+  {
+    "combatFloor": 1,
+    "element": "DARK",
+    "site": {
+      "version": "battle-site-1",
+      "floor": 3,
+      "spotId": "SPOT_04_SUB_DUNGEON",
+      "spotName": "腐食根の地下神殿",
+      "tier": 1,
+      "floorTheme": "石造迷宮・黒鉄荒野",
+      "element": "DARK",
+      "theme": "OVERGROWN_RUINS"
+    },
+    "time": 716,
+    "impact": 800,
+    "enemyHp": 437,
+    "party": [
+      {
+        "id": "PLAYER",
+        "hp": 75
+      },
+      {
+        "id": "DPS",
+        "hp": 97
+      },
+      {
+        "id": "TANK",
+        "hp": 83
+      },
+      {
+        "id": "HEAL",
+        "hp": 164
+      }
+    ]
+  },
+  {
+    "combatFloor": 31,
+    "element": "FIRE",
+    "site": {
+      "version": "battle-site-1",
+      "floor": 1,
+      "spotId": "SPOT_02_FIELD",
+      "spotName": "白骨の荒野",
+      "tier": 1,
+      "floorTheme": "石造迷宮・黒鉄荒野",
+      "element": "DARK",
+      "theme": "ASHLAR_HALL"
+    },
+    "time": 716,
+    "impact": 800,
+    "enemyHp": 8708,
+    "party": [
+      {
+        "id": "PLAYER",
+        "hp": 0
+      },
+      {
+        "id": "DPS",
+        "hp": 429
+      },
+      {
+        "id": "TANK",
+        "hp": 429
+      },
+      {
+        "id": "HEAL",
+        "hp": 429
+      }
+    ]
+  },
+  {
+    "combatFloor": 31,
+    "element": "FIRE",
+    "site": {
+      "version": "battle-site-1",
+      "floor": 1,
+      "spotId": "SPOT_04_SUB_DUNGEON",
+      "spotName": "酸性鍾乳洞",
+      "tier": 1,
+      "floorTheme": "石造迷宮・黒鉄荒野",
+      "element": "DARK",
+      "theme": "CAVERN"
+    },
+    "time": 716,
+    "impact": 800,
+    "enemyHp": 8708,
+    "party": [
+      {
+        "id": "PLAYER",
+        "hp": 0
+      },
+      {
+        "id": "DPS",
+        "hp": 429
+      },
+      {
+        "id": "TANK",
+        "hp": 429
+      },
+      {
+        "id": "HEAL",
+        "hp": 429
+      }
+    ]
+  },
+  {
+    "combatFloor": 31,
+    "element": "FIRE",
+    "site": {
+      "version": "battle-site-1",
+      "floor": 3,
+      "spotId": "SPOT_04_SUB_DUNGEON",
+      "spotName": "腐食根の地下神殿",
+      "tier": 1,
+      "floorTheme": "石造迷宮・黒鉄荒野",
+      "element": "DARK",
+      "theme": "OVERGROWN_RUINS"
+    },
+    "time": 716,
+    "impact": 800,
+    "enemyHp": 8708,
+    "party": [
+      {
+        "id": "PLAYER",
+        "hp": 0
+      },
+      {
+        "id": "DPS",
+        "hp": 429
+      },
+      {
+        "id": "TANK",
+        "hp": 429
+      },
+      {
+        "id": "HEAL",
+        "hp": 429
+      }
+    ]
+  },
+  {
+    "combatFloor": 51,
+    "element": "BOLT",
+    "site": {
+      "version": "battle-site-1",
+      "floor": 1,
+      "spotId": "SPOT_02_FIELD",
+      "spotName": "白骨の荒野",
+      "tier": 1,
+      "floorTheme": "石造迷宮・黒鉄荒野",
+      "element": "DARK",
+      "theme": "ASHLAR_HALL"
+    },
+    "time": 716,
+    "impact": 800,
+    "enemyHp": 33616,
+    "party": [
+      {
+        "id": "PLAYER",
+        "hp": 0
+      },
+      {
+        "id": "DPS",
+        "hp": 429
+      },
+      {
+        "id": "TANK",
+        "hp": 429
+      },
+      {
+        "id": "HEAL",
+        "hp": 429
+      }
+    ]
+  },
+  {
+    "combatFloor": 51,
+    "element": "BOLT",
+    "site": {
+      "version": "battle-site-1",
+      "floor": 1,
+      "spotId": "SPOT_04_SUB_DUNGEON",
+      "spotName": "酸性鍾乳洞",
+      "tier": 1,
+      "floorTheme": "石造迷宮・黒鉄荒野",
+      "element": "DARK",
+      "theme": "CAVERN"
+    },
+    "time": 716,
+    "impact": 800,
+    "enemyHp": 33616,
+    "party": [
+      {
+        "id": "PLAYER",
+        "hp": 0
+      },
+      {
+        "id": "DPS",
+        "hp": 429
+      },
+      {
+        "id": "TANK",
+        "hp": 429
+      },
+      {
+        "id": "HEAL",
+        "hp": 429
+      }
+    ]
+  },
+  {
+    "combatFloor": 51,
+    "element": "BOLT",
+    "site": {
+      "version": "battle-site-1",
+      "floor": 3,
+      "spotId": "SPOT_04_SUB_DUNGEON",
+      "spotName": "腐食根の地下神殿",
+      "tier": 1,
+      "floorTheme": "石造迷宮・黒鉄荒野",
+      "element": "DARK",
+      "theme": "OVERGROWN_RUINS"
+    },
+    "time": 716,
+    "impact": 800,
+    "enemyHp": 33616,
+    "party": [
+      {
+        "id": "PLAYER",
+        "hp": 0
+      },
+      {
+        "id": "DPS",
+        "hp": 429
+      },
+      {
+        "id": "TANK",
+        "hp": 429
+      },
+      {
+        "id": "HEAL",
+        "hp": 429
+      }
+    ]
+  }
+]

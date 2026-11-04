@@ -1,0 +1,232 @@
+{
+  "date": "2026-11-01",
+  "scenarioCount": 6,
+  "recordedPlayerActions": 26,
+  "scope": "Player skill sequences and command recovery; reviewed motion recipes retained",
+  "validation": {
+    "uiBuildPassed": true,
+    "relatedTestsPassed": 10,
+    "sequenceTests": 6,
+    "regressionTests": 4
+  },
+  "cases": [
+    {
+      "weapon": "AXE_2H",
+      "width": 320,
+      "height": 568,
+      "actions": [
+        "SK_AXE_02",
+        "NORMAL",
+        "SK_AXE_05"
+      ],
+      "finalSP": 27,
+      "sameInitialCombat": true,
+      "sameOutcomesAndClocks": true,
+      "beforeFocus": {
+        "tag": "MAIN",
+        "id": "zone-stage",
+        "disabled": false
+      },
+      "afterFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "act",
+        "value": "NORMAL",
+        "disabled": false
+      },
+      "maxContactError": 0.10936707126983096,
+      "maxGroundError": 0.0,
+      "signatures": [
+        "HEAVY_CLEAVE"
+      ],
+      "boltContact": false,
+      "before": "before/axe_2h-320.webm",
+      "after": "after/axe_2h-320.webm"
+    },
+    {
+      "weapon": "AXE_2H",
+      "width": 390,
+      "height": 844,
+      "actions": [
+        "SK_AXE_02",
+        "NORMAL",
+        "SK_AXE_05"
+      ],
+      "finalSP": 27,
+      "sameInitialCombat": true,
+      "sameOutcomesAndClocks": true,
+      "beforeFocus": {
+        "tag": "MAIN",
+        "id": "zone-stage",
+        "disabled": false
+      },
+      "afterFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "act",
+        "value": "NORMAL",
+        "disabled": false
+      },
+      "maxContactError": 0.1425513842731953,
+      "maxGroundError": 0.0,
+      "signatures": [
+        "HEAVY_CLEAVE"
+      ],
+      "boltContact": false,
+      "before": "before/axe_2h-390.webm",
+      "after": "after/axe_2h-390.webm"
+    },
+    {
+      "weapon": "DAGGER",
+      "width": 320,
+      "height": 568,
+      "actions": [
+        "SK_DAG_08",
+        "NORMAL",
+        "SK_DAG_05",
+        "NORMAL",
+        "SK_DAG_05"
+      ],
+      "finalSP": 14,
+      "sameInitialCombat": true,
+      "sameOutcomesAndClocks": true,
+      "beforeFocus": {
+        "tag": "MAIN",
+        "id": "zone-stage",
+        "disabled": false
+      },
+      "afterFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "act",
+        "value": "NORMAL",
+        "disabled": false
+      },
+      "maxContactError": 0.1214814795781247,
+      "maxGroundError": 0.0,
+      "signatures": [
+        "FIRE_SWEEP",
+        "HEAVY_CLEAVE",
+        "THUNDER_THRUST"
+      ],
+      "boltContact": true,
+      "before": "before/dagger-320.webm",
+      "after": "after/dagger-320.webm"
+    },
+    {
+      "weapon": "DAGGER",
+      "width": 390,
+      "height": 844,
+      "actions": [
+        "SK_DAG_08",
+        "NORMAL",
+        "SK_DAG_05",
+        "NORMAL",
+        "SK_DAG_05"
+      ],
+      "finalSP": 14,
+      "sameInitialCombat": true,
+      "sameOutcomesAndClocks": true,
+      "beforeFocus": {
+        "tag": "MAIN",
+        "id": "zone-stage",
+        "disabled": false
+      },
+      "afterFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "act",
+        "value": "NORMAL",
+        "disabled": false
+      },
+      "maxContactError": 0.15834156365673335,
+      "maxGroundError": 0.0,
+      "signatures": [
+        "FIRE_SWEEP",
+        "HEAVY_CLEAVE",
+        "THUNDER_THRUST"
+      ],
+      "boltContact": true,
+      "before": "before/dagger-390.webm",
+      "after": "after/dagger-390.webm"
+    },
+    {
+      "weapon": "SWORD_1H",
+      "width": 320,
+      "height": 568,
+      "actions": [
+        "SK_SW1_02",
+        "NORMAL",
+        "SK_SW1_04",
+        "NORMAL",
+        "SK_SW1_05"
+      ],
+      "finalSP": 14,
+      "sameInitialCombat": true,
+      "sameOutcomesAndClocks": true,
+      "beforeFocus": {
+        "tag": "MAIN",
+        "id": "zone-stage",
+        "disabled": false
+      },
+      "afterFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "wait",
+        "value": "",
+        "disabled": false
+      },
+      "maxContactError": 0.35594280822067426,
+      "maxGroundError": 0.0,
+      "signatures": [
+        "FIRE_SWEEP",
+        "HEAVY_CLEAVE",
+        "THUNDER_THRUST"
+      ],
+      "boltContact": false,
+      "before": "before/sword_1h-320.webm",
+      "after": "after/sword_1h-320.webm"
+    },
+    {
+      "weapon": "SWORD_1H",
+      "width": 390,
+      "height": 844,
+      "actions": [
+        "SK_SW1_02",
+        "NORMAL",
+        "SK_SW1_04",
+        "NORMAL",
+        "SK_SW1_05"
+      ],
+      "finalSP": 14,
+      "sameInitialCombat": true,
+      "sameOutcomesAndClocks": true,
+      "beforeFocus": {
+        "tag": "MAIN",
+        "id": "zone-stage",
+        "disabled": false
+      },
+      "afterFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "wait",
+        "value": "",
+        "disabled": false
+      },
+      "maxContactError": 0.46394348358077586,
+      "maxGroundError": 0.0,
+      "signatures": [
+        "FIRE_SWEEP",
+        "HEAVY_CLEAVE",
+        "THUNDER_THRUST"
+      ],
+      "boltContact": false,
+      "before": "before/sword_1h-390.webm",
+      "after": "after/sword_1h-390.webm"
+    }
+  ],
+  "implementation": "c1418c4",
+  "baseline": "1b3ce27",
+  "milestone": "Q2_REPRESENTATIVE_REVIEW_COMPLETE",
+  "next": "Q3: visual and Japanese-language consistency through exploration, return and preparation"
+}

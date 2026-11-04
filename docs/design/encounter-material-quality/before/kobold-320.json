@@ -1,0 +1,5243 @@
+{
+  "kind": "KOBOLD",
+  "width": 320,
+  "height": 568,
+  "initial": {
+    "version": 2,
+    "profile": {
+      "narrative": {
+        "schemaVersion": "1.0.0",
+        "receipts": [],
+        "entries": [],
+        "weaponLore": {}
+      },
+      "accountId": 76544,
+      "masterSeed": 765976805,
+      "playerName": "シリイン",
+      "playerLevel": 1,
+      "playerBaseStats": {
+        "STR": 8,
+        "VIT": 8,
+        "AGI": 8,
+        "DEX": 8
+      },
+      "unallocatedStatPoints": 0,
+      "highestFloorReached": 1,
+      "currentActiveFloor": 1,
+      "currentTacticsStance": "HATE_DIVERT",
+      "proficiencyMap": {
+        "SWORD_1H": 0,
+        "RAPIER": 850,
+        "AXE_2H": 0,
+        "SCYTHE": 0,
+        "KATANA": 0,
+        "DAGGER": 0,
+        "MACE_2H": 0
+      },
+      "unlockedSkillIds": [],
+      "combatTelemetry": {},
+      "synthesizedTier1Skills": [],
+      "recentTextRingBuffer": [],
+      "authority": {
+        "mainWeapon": "RAPIER",
+        "subEquipment": "DAGGER",
+        "skillUid": "T2_V1_TOPOLOGY_DUAL_RAPIER_DAGGER_STR_CLUTCH_HP10_NONE_1000_1000_1000_1000",
+        "rulesetVersion": "1.0.0",
+        "baseStats": {
+          "STR": 1000,
+          "AGI": 1000,
+          "VIT": 1000,
+          "DEX": 1000
+        },
+        "element": "NONE",
+        "passive": {
+          "trigger": "CLUTCH_HP10",
+          "opcode": "LOW_HP_DAMAGE",
+          "baseBps": 500,
+          "growthCapBps": 2000,
+          "bonusBps": 500
+        },
+        "equipmentRules": {
+          "dualSubAtkBps": 6500,
+          "dualNormalSp": 22,
+          "titanWeightBreakBpsPerWt": 200,
+          "aegisShieldAtkBps": 10000,
+          "aegisParryExtraCounts": 2,
+          "aegisCounterHpBps": 500,
+          "iaiBaseDelayBps": 5000,
+          "iaiCritDamageBps": 22500,
+          "iaiCastEvadeBps": 5000,
+          "shieldWeaponDefBps": 6500,
+          "shieldWeightWT": 8,
+          "titanSubAtkBps": 6500
+        },
+        "displayName": "《天稟の双連刃・細剣》",
+        "topology": "TOPOLOGY_DUAL",
+        "ultimate": {
+          "spCost": 75,
+          "hitCount": 19,
+          "totalDamageMult": 7.5,
+          "totalDamageUnits": 15000,
+          "totalDamageDenominator": 2000,
+          "hitFractions": [
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 1275000,
+              "denominator": 3500000
+            },
+            {
+              "numerator": 3300000,
+              "denominator": 3500000
+            }
+          ],
+          "ultimateName": "《神速・19連絶斬》"
+        }
+      }
+    },
+    "inventory": {
+      "playerShieldArsenal": [],
+      "playerIngredients": {
+        "meat": 0,
+        "herb": 0,
+        "rabbit": 0
+      },
+      "recoveryParcels": [],
+      "oreTier": 1,
+      "playerWallet": {
+        "col": 0,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 0,
+        "soulDust": 0
+      },
+      "player": {
+        "id": "PLAYER",
+        "name": "シリイン",
+        "role": "PLAYER",
+        "level": 1,
+        "stats": {
+          "STR": 8,
+          "VIT": 8,
+          "AGI": 8,
+          "DEX": 8
+        },
+        "hp": 429,
+        "maxHp": 429,
+        "sp": 100,
+        "maxSp": 100,
+        "atk": 151,
+        "def": 14,
+        "weaponType": "RAPIER",
+        "physicalAttr": "PIERCE",
+        "element": "NONE",
+        "proficiency": 850,
+        "totalWT": 8,
+        "waitCount": 0,
+        "activePostDelay": 0,
+        "hate": 100,
+        "parryRemaining": 0,
+        "provokeRemaining": 0,
+        "guardRemaining": 0,
+        "buffs": [],
+        "ailments": {},
+        "resistance": {},
+        "potions": {
+          "hp": 6,
+          "cleanse": 4
+        },
+        "damageTaken": 0,
+        "experience": 0,
+        "progressionRulesetVersion": "1.0.0",
+        "skillMasteryRulesetVersion": "1.0.0",
+        "skillMastery": {},
+        "baseStats": {
+          "STR": 8,
+          "VIT": 8,
+          "AGI": 8,
+          "DEX": 8
+        },
+        "soulEffects": {},
+        "equipmentEffects": {},
+        "equipmentRulesetVersion": "1.0.0",
+        "soulRulesetVersion": "1.0.0",
+        "signatures": [],
+        "authority": {
+          "mainWeapon": "RAPIER",
+          "subEquipment": "DAGGER",
+          "skillUid": "T2_V1_TOPOLOGY_DUAL_RAPIER_DAGGER_STR_CLUTCH_HP10_NONE_1000_1000_1000_1000",
+          "rulesetVersion": "1.0.0",
+          "baseStats": {
+            "STR": 1000,
+            "AGI": 1000,
+            "VIT": 1000,
+            "DEX": 1000
+          },
+          "element": "NONE",
+          "passive": {
+            "trigger": "CLUTCH_HP10",
+            "opcode": "LOW_HP_DAMAGE",
+            "baseBps": 500,
+            "growthCapBps": 2000,
+            "bonusBps": 500
+          },
+          "equipmentRules": {
+            "dualSubAtkBps": 6500,
+            "dualNormalSp": 22,
+            "titanWeightBreakBpsPerWt": 200,
+            "aegisShieldAtkBps": 10000,
+            "aegisParryExtraCounts": 2,
+            "aegisCounterHpBps": 500,
+            "iaiBaseDelayBps": 5000,
+            "iaiCritDamageBps": 22500,
+            "iaiCastEvadeBps": 5000,
+            "shieldWeaponDefBps": 6500,
+            "shieldWeightWT": 8,
+            "titanSubAtkBps": 6500
+          },
+          "displayName": "《天稟の双連刃・細剣》",
+          "topology": "TOPOLOGY_DUAL",
+          "ultimate": {
+            "spCost": 75,
+            "hitCount": 19,
+            "totalDamageMult": 7.5,
+            "totalDamageUnits": 15000,
+            "totalDamageDenominator": 2000,
+            "hitFractions": [
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 3300000,
+                "denominator": 3500000
+              }
+            ],
+            "ultimateName": "《神速・19連絶斬》"
+          }
+        },
+        "tier1Front": true,
+        "authorityOpening": true,
+        "authorityParryRemaining": 0
+      },
+      "playerEquippedWeapon": {
+        "id": "SHOP_F1_RAPIER_COMMON_261875211",
+        "name": "細剣・標準",
+        "floor": 1,
+        "weaponType": "RAPIER",
+        "rarity": "COMMON",
+        "baseAtk": 82,
+        "plusLevel": 0,
+        "maxPlusLevel": 5,
+        "atk": 82,
+        "weightWT": 2,
+        "price": 350,
+        "affixes": [],
+        "sockets": [
+          null
+        ]
+      },
+      "playerWeaponArsenal": [
+        {
+          "id": "SHOP_F1_SWORD_1H_COMMON",
+          "name": "片手直剣・標準",
+          "floor": 1,
+          "weaponType": "SWORD_1H",
+          "rarity": "COMMON",
+          "baseAtk": 90,
+          "plusLevel": 0,
+          "maxPlusLevel": 5,
+          "atk": 90,
+          "weightWT": 3,
+          "price": 350,
+          "affixes": [],
+          "sockets": [
+            null
+          ]
+        }
+      ],
+      "playerSoulInventory": [],
+      "allies": [
+        {
+          "actor": {
+            "id": "DPS",
+            "name": "ジディク",
+            "role": "DPS",
+            "level": 1,
+            "stats": {
+              "STR": 8,
+              "VIT": 8,
+              "AGI": 8,
+              "DEX": 8
+            },
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "atk": 102,
+            "def": 14,
+            "weaponType": "RAPIER",
+            "physicalAttr": "PIERCE",
+            "element": "NONE",
+            "proficiency": 0,
+            "totalWT": 4,
+            "waitCount": 1,
+            "activePostDelay": 0,
+            "hate": 30,
+            "parryRemaining": 0,
+            "provokeRemaining": 0,
+            "guardRemaining": 0,
+            "buffs": [],
+            "ailments": {},
+            "resistance": {},
+            "potions": {
+              "hp": 3,
+              "cleanse": 2
+            },
+            "damageTaken": 0,
+            "experience": 0,
+            "progressionRulesetVersion": "1.0.0",
+            "skillMasteryRulesetVersion": "1.0.0",
+            "skillMastery": {},
+            "baseStats": {
+              "STR": 8,
+              "VIT": 8,
+              "AGI": 8,
+              "DEX": 8
+            },
+            "soulEffects": {},
+            "equipmentEffects": {},
+            "equipmentRulesetVersion": "1.0.0",
+            "soulRulesetVersion": "1.0.0",
+            "signatures": [],
+            "tier1Front": false,
+            "authorityOpening": true,
+            "authorityParryRemaining": 0
+          },
+          "equippedWeapon": {
+            "id": "SHOP_F1_RAPIER_COMMON",
+            "name": "細剣・標準",
+            "floor": 1,
+            "weaponType": "RAPIER",
+            "rarity": "COMMON",
+            "baseAtk": 82,
+            "plusLevel": 0,
+            "maxPlusLevel": 5,
+            "atk": 82,
+            "weightWT": 2,
+            "price": 350,
+            "affixes": [],
+            "sockets": [
+              null
+            ]
+          },
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "pendingLoot": [],
+          "souls": [],
+          "actionDigestLog": []
+        },
+        {
+          "actor": {
+            "id": "TANK",
+            "name": "Flint",
+            "role": "TANK",
+            "level": 1,
+            "stats": {
+              "STR": 8,
+              "VIT": 8,
+              "AGI": 8,
+              "DEX": 8
+            },
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "atk": 117,
+            "def": 14,
+            "weaponType": "KATANA",
+            "physicalAttr": "SLASH",
+            "element": "NONE",
+            "proficiency": 0,
+            "totalWT": 11.5,
+            "waitCount": 2,
+            "activePostDelay": 0,
+            "hate": 100,
+            "parryRemaining": 0,
+            "provokeRemaining": 0,
+            "guardRemaining": 0,
+            "buffs": [],
+            "ailments": {},
+            "resistance": {},
+            "potions": {
+              "hp": 4,
+              "cleanse": 2
+            },
+            "damageTaken": 0,
+            "experience": 0,
+            "progressionRulesetVersion": "1.0.0",
+            "skillMasteryRulesetVersion": "1.0.0",
+            "skillMastery": {},
+            "baseStats": {
+              "STR": 8,
+              "VIT": 8,
+              "AGI": 8,
+              "DEX": 8
+            },
+            "soulEffects": {},
+            "equipmentEffects": {},
+            "equipmentRulesetVersion": "1.0.0",
+            "soulRulesetVersion": "1.0.0",
+            "signatures": [],
+            "tier1Front": true,
+            "authorityOpening": true,
+            "authorityParryRemaining": 0
+          },
+          "equippedWeapon": {
+            "id": "SHOP_F1_KATANA_COMMON",
+            "name": "刀・標準",
+            "floor": 1,
+            "weaponType": "KATANA",
+            "rarity": "COMMON",
+            "baseAtk": 97,
+            "plusLevel": 0,
+            "maxPlusLevel": 5,
+            "atk": 97,
+            "weightWT": 3.5,
+            "price": 350,
+            "affixes": [],
+            "sockets": [
+              null
+            ]
+          },
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "pendingLoot": [],
+          "souls": [],
+          "actionDigestLog": []
+        },
+        {
+          "actor": {
+            "id": "HEAL",
+            "name": "Frost",
+            "role": "HEAL",
+            "level": 1,
+            "stats": {
+              "STR": 8,
+              "VIT": 8,
+              "AGI": 8,
+              "DEX": 8
+            },
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "atk": 96,
+            "def": 14,
+            "weaponType": "DAGGER",
+            "physicalAttr": "PIERCE",
+            "element": "NONE",
+            "proficiency": 0,
+            "totalWT": 3.5,
+            "waitCount": 3,
+            "activePostDelay": 0,
+            "hate": 30,
+            "parryRemaining": 0,
+            "provokeRemaining": 0,
+            "guardRemaining": 0,
+            "buffs": [],
+            "ailments": {},
+            "resistance": {},
+            "potions": {
+              "hp": 6,
+              "cleanse": 4
+            },
+            "damageTaken": 0,
+            "experience": 0,
+            "progressionRulesetVersion": "1.0.0",
+            "skillMasteryRulesetVersion": "1.0.0",
+            "skillMastery": {},
+            "baseStats": {
+              "STR": 8,
+              "VIT": 8,
+              "AGI": 8,
+              "DEX": 8
+            },
+            "soulEffects": {},
+            "equipmentEffects": {},
+            "equipmentRulesetVersion": "1.0.0",
+            "soulRulesetVersion": "1.0.0",
+            "signatures": [],
+            "tier1Front": false,
+            "authorityOpening": true,
+            "authorityParryRemaining": 0
+          },
+          "equippedWeapon": {
+            "id": "SHOP_F1_DAGGER_COMMON",
+            "name": "短剣・標準",
+            "floor": 1,
+            "weaponType": "DAGGER",
+            "rarity": "COMMON",
+            "baseAtk": 76,
+            "plusLevel": 0,
+            "maxPlusLevel": 5,
+            "atk": 76,
+            "weightWT": 1.5,
+            "price": 350,
+            "affixes": [],
+            "sockets": [
+              null
+            ]
+          },
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "pendingLoot": [],
+          "souls": [],
+          "actionDigestLog": []
+        }
+      ],
+      "playerOffHand": {
+        "id": "SHOP_F1_DAGGER_COMMON",
+        "name": "短剣・標準",
+        "floor": 1,
+        "weaponType": "DAGGER",
+        "rarity": "COMMON",
+        "baseAtk": 76,
+        "plusLevel": 0,
+        "maxPlusLevel": 5,
+        "atk": 76,
+        "weightWT": 1.5,
+        "price": 350,
+        "affixes": [],
+        "sockets": [
+          null
+        ]
+      }
+    },
+    "floors": [
+      {
+        "floorNumber": 1,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 2,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 3,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 4,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 5,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 6,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 7,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 8,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 9,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 10,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 11,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 12,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 13,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 14,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 15,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 16,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 17,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 18,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 19,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 20,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 21,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 22,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 23,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 24,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 25,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 26,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 27,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 28,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 29,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 30,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 31,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 32,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 33,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 34,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 35,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 36,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 37,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 38,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 39,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 40,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 41,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 42,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 43,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 44,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 45,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 46,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 47,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 48,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 49,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 50,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 51,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 52,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 53,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 54,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 55,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 56,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 57,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 58,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 59,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 60,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 61,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 62,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 63,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 64,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 65,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 66,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 67,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 68,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 69,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 70,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 71,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 72,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 73,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 74,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 75,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 76,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 77,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 78,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 79,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 80,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 81,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 82,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 83,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 84,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 85,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 86,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 87,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 88,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 89,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 90,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 91,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 92,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 93,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 94,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 95,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 96,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 97,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 98,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 99,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      },
+      {
+        "floorNumber": 100,
+        "spotExplorePct": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exploreProgressPct": 0,
+        "soldMapMilestonePct": 0,
+        "milestoneFlags": 0,
+        "cachedBaseUniqueRate": 0,
+        "isPityActive": false,
+        "uniquePityPoints": 0,
+        "bossRoomState": 0,
+        "purchasedIntelFlags": 0,
+        "counters": {},
+        "resolvedNodes": []
+      }
+    ],
+    "run": {
+      "activeSpotId": "SPOT_04_SUB_DUNGEON",
+      "currentDepth": 1,
+      "formationSlots": [
+        "PLAYER",
+        "TANK",
+        "DPS",
+        "HEAL"
+      ],
+      "isAntiCrystalLocked": false,
+      "antiCrystalWaves": 0,
+      "unappraisedLoot": [],
+      "collectedOres": {
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 0
+      },
+      "collectedCol": 0,
+      "safeLootCount": 0,
+      "combatSnapshot": {
+        "formationRulesetVersion": "1.1.0",
+        "playerWeakBreaks": 0,
+        "mirrorMode": false,
+        "skillRulesetVersion": "2.0.0",
+        "legacySkills": false,
+        "telemetry": {
+          "rulesetVersion": "1.0.0",
+          "counts": {},
+          "parries": 0,
+          "tripleChains": 0,
+          "chainParticipants": []
+        },
+        "telemetryContext": {},
+        "bossRulesetVersion": "1.0.0",
+        "party": [
+          {
+            "id": "PLAYER",
+            "name": "シリイン",
+            "role": "PLAYER",
+            "level": 1,
+            "stats": {
+              "STR": 8,
+              "VIT": 8,
+              "AGI": 8,
+              "DEX": 8
+            },
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "atk": 151,
+            "def": 14,
+            "weaponType": "RAPIER",
+            "physicalAttr": "PIERCE",
+            "element": "NONE",
+            "proficiency": 850,
+            "totalWT": 8,
+            "waitCount": 0,
+            "activePostDelay": 0,
+            "hate": 100,
+            "parryRemaining": 0,
+            "provokeRemaining": 0,
+            "guardRemaining": 0,
+            "buffs": [],
+            "ailments": {},
+            "resistance": {},
+            "potions": {
+              "hp": 6,
+              "cleanse": 4
+            },
+            "damageTaken": 0,
+            "experience": 0,
+            "progressionRulesetVersion": "1.0.0",
+            "skillMasteryRulesetVersion": "1.0.0",
+            "skillMastery": {},
+            "baseStats": {
+              "STR": 8,
+              "VIT": 8,
+              "AGI": 8,
+              "DEX": 8
+            },
+            "soulEffects": {},
+            "equipmentEffects": {},
+            "equipmentRulesetVersion": "1.0.0",
+            "soulRulesetVersion": "1.0.0",
+            "signatures": [],
+            "authority": {
+              "mainWeapon": "RAPIER",
+              "subEquipment": "DAGGER",
+              "skillUid": "T2_V1_TOPOLOGY_DUAL_RAPIER_DAGGER_STR_CLUTCH_HP10_NONE_1000_1000_1000_1000",
+              "rulesetVersion": "1.0.0",
+              "baseStats": {
+                "STR": 1000,
+                "AGI": 1000,
+                "VIT": 1000,
+                "DEX": 1000
+              },
+              "element": "NONE",
+              "passive": {
+                "trigger": "CLUTCH_HP10",
+                "opcode": "LOW_HP_DAMAGE",
+                "baseBps": 500,
+                "growthCapBps": 2000,
+                "bonusBps": 500
+              },
+              "equipmentRules": {
+                "dualSubAtkBps": 6500,
+                "dualNormalSp": 22,
+                "titanWeightBreakBpsPerWt": 200,
+                "aegisShieldAtkBps": 10000,
+                "aegisParryExtraCounts": 2,
+                "aegisCounterHpBps": 500,
+                "iaiBaseDelayBps": 5000,
+                "iaiCritDamageBps": 22500,
+                "iaiCastEvadeBps": 5000,
+                "shieldWeaponDefBps": 6500,
+                "shieldWeightWT": 8,
+                "titanSubAtkBps": 6500
+              },
+              "displayName": "《天稟の双連刃・細剣》",
+              "topology": "TOPOLOGY_DUAL",
+              "ultimate": {
+                "spCost": 75,
+                "hitCount": 19,
+                "totalDamageMult": 7.5,
+                "totalDamageUnits": 15000,
+                "totalDamageDenominator": 2000,
+                "hitFractions": [
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 1275000,
+                    "denominator": 3500000
+                  },
+                  {
+                    "numerator": 3300000,
+                    "denominator": 3500000
+                  }
+                ],
+                "ultimateName": "《神速・19連絶斬》"
+              }
+            },
+            "tier1Front": true,
+            "authorityOpening": true,
+            "authorityParryRemaining": 0
+          },
+          {
+            "id": "DPS",
+            "name": "ジディク",
+            "role": "DPS",
+            "level": 1,
+            "stats": {
+              "STR": 8,
+              "VIT": 8,
+              "AGI": 8,
+              "DEX": 8
+            },
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "atk": 102,
+            "def": 14,
+            "weaponType": "RAPIER",
+            "physicalAttr": "PIERCE",
+            "element": "NONE",
+            "proficiency": 0,
+            "totalWT": 4,
+            "waitCount": 1,
+            "activePostDelay": 0,
+            "hate": 30,
+            "parryRemaining": 0,
+            "provokeRemaining": 0,
+            "guardRemaining": 0,
+            "buffs": [],
+            "ailments": {},
+            "resistance": {},
+            "potions": {
+              "hp": 3,
+              "cleanse": 2
+            },
+            "damageTaken": 0,
+            "experience": 0,
+            "progressionRulesetVersion": "1.0.0",
+            "skillMasteryRulesetVersion": "1.0.0",
+            "skillMastery": {},
+            "baseStats": {
+              "STR": 8,
+              "VIT": 8,
+              "AGI": 8,
+              "DEX": 8
+            },
+            "soulEffects": {},
+            "equipmentEffects": {},
+            "equipmentRulesetVersion": "1.0.0",
+            "soulRulesetVersion": "1.0.0",
+            "signatures": [],
+            "tier1Front": false,
+            "authorityOpening": true,
+            "authorityParryRemaining": 0
+          },
+          {
+            "id": "TANK",
+            "name": "Flint",
+            "role": "TANK",
+            "level": 1,
+            "stats": {
+              "STR": 8,
+              "VIT": 8,
+              "AGI": 8,
+              "DEX": 8
+            },
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "atk": 117,
+            "def": 14,
+            "weaponType": "KATANA",
+            "physicalAttr": "SLASH",
+            "element": "NONE",
+            "proficiency": 0,
+            "totalWT": 11.5,
+            "waitCount": 2,
+            "activePostDelay": 0,
+            "hate": 100,
+            "parryRemaining": 0,
+            "provokeRemaining": 0,
+            "guardRemaining": 0,
+            "buffs": [],
+            "ailments": {},
+            "resistance": {},
+            "potions": {
+              "hp": 4,
+              "cleanse": 2
+            },
+            "damageTaken": 0,
+            "experience": 0,
+            "progressionRulesetVersion": "1.0.0",
+            "skillMasteryRulesetVersion": "1.0.0",
+            "skillMastery": {},
+            "baseStats": {
+              "STR": 8,
+              "VIT": 8,
+              "AGI": 8,
+              "DEX": 8
+            },
+            "soulEffects": {},
+            "equipmentEffects": {},
+            "equipmentRulesetVersion": "1.0.0",
+            "soulRulesetVersion": "1.0.0",
+            "signatures": [],
+            "tier1Front": true,
+            "authorityOpening": true,
+            "authorityParryRemaining": 0
+          },
+          {
+            "id": "HEAL",
+            "name": "Frost",
+            "role": "HEAL",
+            "level": 1,
+            "stats": {
+              "STR": 8,
+              "VIT": 8,
+              "AGI": 8,
+              "DEX": 8
+            },
+            "hp": 429,
+            "maxHp": 429,
+            "sp": 100,
+            "maxSp": 100,
+            "atk": 96,
+            "def": 14,
+            "weaponType": "DAGGER",
+            "physicalAttr": "PIERCE",
+            "element": "NONE",
+            "proficiency": 0,
+            "totalWT": 3.5,
+            "waitCount": 3,
+            "activePostDelay": 0,
+            "hate": 30,
+            "parryRemaining": 0,
+            "provokeRemaining": 0,
+            "guardRemaining": 0,
+            "buffs": [],
+            "ailments": {},
+            "resistance": {},
+            "potions": {
+              "hp": 6,
+              "cleanse": 4
+            },
+            "damageTaken": 0,
+            "experience": 0,
+            "progressionRulesetVersion": "1.0.0",
+            "skillMasteryRulesetVersion": "1.0.0",
+            "skillMastery": {},
+            "baseStats": {
+              "STR": 8,
+              "VIT": 8,
+              "AGI": 8,
+              "DEX": 8
+            },
+            "soulEffects": {},
+            "equipmentEffects": {},
+            "equipmentRulesetVersion": "1.0.0",
+            "soulRulesetVersion": "1.0.0",
+            "signatures": [],
+            "tier1Front": false,
+            "authorityOpening": true,
+            "authorityParryRemaining": 0
+          }
+        ],
+        "enemy": {
+          "id": "ENEMY_F001_4",
+          "name": "劇毒の獣人戦士",
+          "role": "ENEMY",
+          "level": 10,
+          "stats": {
+            "STR": 8,
+            "VIT": 8,
+            "AGI": 8,
+            "DEX": 8
+          },
+          "hp": 1271,
+          "maxHp": 1271,
+          "sp": 100,
+          "maxSp": 100,
+          "atk": 191,
+          "def": 13,
+          "weaponType": "SWORD_1H",
+          "physicalAttr": "SLASH",
+          "element": "DARK",
+          "proficiency": 0,
+          "totalWT": 7.5,
+          "waitCount": 8,
+          "activePostDelay": 0,
+          "hate": 100,
+          "parryRemaining": 0,
+          "provokeRemaining": 0,
+          "guardRemaining": 0,
+          "buffs": [],
+          "ailments": {},
+          "resistance": {},
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "damageTaken": 0,
+          "definition": {
+            "id": "ENEMY_F001_4",
+            "name": "劇毒の獣人戦士",
+            "floor": 1,
+            "rank": "ELITE",
+            "mutationId": "MUT_05",
+            "xpReward": 500,
+            "progressionRulesetVersion": "1.0.0",
+            "skeleton": "SKEL_KOBOLD",
+            "ai": "AI_01_ASSASSIN",
+            "hp": 1271,
+            "atk": 191,
+            "def": 13,
+            "agi": 8,
+            "maxBreak": 100,
+            "weakPhysical": "PIERCE",
+            "resistPhysical": "NONE",
+            "weakElement": "ICE",
+            "element": "DARK",
+            "behaviorNodes": [
+              {
+                "id": "ENEMY_F001_4_NORMAL",
+                "name": "連撃",
+                "weight": 55,
+                "damageMult": 1,
+                "baseDelay": 12,
+                "postDelay": 0,
+                "targetRule": "SNIPE_DELAY",
+                "isTelegraphedSkill": false,
+                "telegraphCounts": 0,
+                "cooldown": 0,
+                "phase": 1
+              },
+              {
+                "id": "ENEMY_F001_4_HEAVY",
+                "name": "崩撃",
+                "weight": 30,
+                "damageMult": 2.7,
+                "baseDelay": 14,
+                "postDelay": 28,
+                "targetRule": "HATE",
+                "isTelegraphedSkill": true,
+                "telegraphCounts": 6,
+                "cooldown": 24,
+                "phase": 1
+              },
+              {
+                "id": "ENEMY_F001_4_ULT",
+                "name": "深淵の咆哮",
+                "weight": 15,
+                "damageMult": 4.2,
+                "baseDelay": 18,
+                "postDelay": 45,
+                "targetRule": "ALL",
+                "isTelegraphedSkill": true,
+                "telegraphCounts": 8,
+                "cooldown": 40,
+                "phase": 2
+              }
+            ],
+            "phase2Concept": "武装変形",
+            "soul": {
+              "id": "SOUL_ENEMY_F001_4",
+              "monsterId": "ENEMY_F001_4",
+              "name": "劇毒の獣人戦士の魂",
+              "floor": 1,
+              "rank": 1,
+              "grade": "ELITE_SOUL",
+              "element": "DARK",
+              "passive": "STR_DEX_BALANCED",
+              "effectMultiplier": 1,
+              "craftCategory": "GALE_IMPRINT",
+              "skeleton": "SKEL_KOBOLD",
+              "rulesetVersion": "1.0.0",
+              "burst": {
+                "spCost": 40,
+                "damageMult": 2.4099999999999997,
+                "element": "DARK",
+                "breakDamage": 40
+              }
+            },
+            "soulDropRate": 0.35
+          },
+          "maxBreak": 100,
+          "breakGauge": 0,
+          "breakRemaining": 0,
+          "breakRecoveryRemaining": 0,
+          "phase2": false,
+          "cooldowns": {},
+          "turns": 0
+        },
+        "count": 0,
+        "actions": 0,
+        "breaks": 0,
+        "firstBreakTurn": 0,
+        "parries": 0,
+        "switchCount": 0,
+        "log": [],
+        "slots": [
+          "PLAYER",
+          "TANK",
+          "DPS",
+          "HEAL"
+        ],
+        "stance": "HATE_DIVERT",
+        "chain": 0,
+        "chainRemaining": 0,
+        "switchCooldown": 0,
+        "rearTicks": 0,
+        "auraTicks": 0,
+        "randomState": 42,
+        "previousTiers": {},
+        "oneShotRiskDetected": false,
+        "targetId": "BODY"
+      }
+    },
+    "journal": []
+  },
+  "batch": {
+    "before": {
+      "enemy": {
+        "id": "ENEMY_F001_4",
+        "name": "劇毒の獣人戦士",
+        "hp": 1271,
+        "maxHp": 1271,
+        "breakGauge": 0,
+        "maxBreak": 100,
+        "breakRemaining": 0,
+        "breakRecoveryRemaining": 0,
+        "activePostDelay": 0,
+        "parryRemaining": 0,
+        "definition": {
+          "id": "ENEMY_F001_4",
+          "name": "劇毒の獣人戦士",
+          "floor": 1,
+          "rank": "ELITE",
+          "mutationId": "MUT_05",
+          "xpReward": 500,
+          "progressionRulesetVersion": "1.0.0",
+          "skeleton": "SKEL_KOBOLD",
+          "ai": "AI_01_ASSASSIN",
+          "hp": 1271,
+          "atk": 191,
+          "def": 13,
+          "agi": 8,
+          "maxBreak": 100,
+          "weakPhysical": "PIERCE",
+          "resistPhysical": "NONE",
+          "weakElement": "ICE",
+          "element": "DARK",
+          "behaviorNodes": [
+            {
+              "id": "ENEMY_F001_4_NORMAL",
+              "name": "連撃",
+              "weight": 55,
+              "damageMult": 1,
+              "baseDelay": 12,
+              "postDelay": 0,
+              "targetRule": "SNIPE_DELAY",
+              "isTelegraphedSkill": false,
+              "telegraphCounts": 0,
+              "cooldown": 0,
+              "phase": 1
+            },
+            {
+              "id": "ENEMY_F001_4_HEAVY",
+              "name": "崩撃",
+              "weight": 30,
+              "damageMult": 2.7,
+              "baseDelay": 14,
+              "postDelay": 28,
+              "targetRule": "HATE",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 6,
+              "cooldown": 24,
+              "phase": 1
+            },
+            {
+              "id": "ENEMY_F001_4_ULT",
+              "name": "深淵の咆哮",
+              "weight": 15,
+              "damageMult": 4.2,
+              "baseDelay": 18,
+              "postDelay": 45,
+              "targetRule": "ALL",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 8,
+              "cooldown": 40,
+              "phase": 2
+            }
+          ],
+          "phase2Concept": "武装変形",
+          "soul": {
+            "id": "SOUL_ENEMY_F001_4",
+            "monsterId": "ENEMY_F001_4",
+            "name": "劇毒の獣人戦士の魂",
+            "floor": 1,
+            "rank": 1,
+            "grade": "ELITE_SOUL",
+            "element": "DARK",
+            "passive": "STR_DEX_BALANCED",
+            "effectMultiplier": 1,
+            "craftCategory": "GALE_IMPRINT",
+            "skeleton": "SKEL_KOBOLD",
+            "rulesetVersion": "1.0.0",
+            "burst": {
+              "spCost": 40,
+              "damageMult": 2.4099999999999997,
+              "element": "DARK",
+              "breakDamage": 40
+            }
+          },
+          "soulDropRate": 0.35
+        },
+        "mirror": false,
+        "phase2": false,
+        "parryReady": false
+      },
+      "party": [
+        {
+          "id": "PLAYER",
+          "name": "シリイン",
+          "role": "PLAYER",
+          "weapon": "RAPIER",
+          "element": "NONE",
+          "hp": 429,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "front": true,
+          "subEquipment": "DAGGER"
+        },
+        {
+          "id": "DPS",
+          "name": "ジディク",
+          "role": "DPS",
+          "weapon": "RAPIER",
+          "element": "NONE",
+          "hp": 429,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "front": false,
+          "subEquipment": "EMPTY"
+        },
+        {
+          "id": "TANK",
+          "name": "Flint",
+          "role": "TANK",
+          "weapon": "KATANA",
+          "element": "NONE",
+          "hp": 429,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "front": true,
+          "subEquipment": "EMPTY"
+        },
+        {
+          "id": "HEAL",
+          "name": "Frost",
+          "role": "HEAL",
+          "weapon": "DAGGER",
+          "element": "NONE",
+          "hp": 429,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "front": false,
+          "subEquipment": "EMPTY"
+        }
+      ],
+      "count": 0,
+      "targetId": "BODY"
+    },
+    "after": {
+      "enemy": {
+        "id": "ENEMY_F001_4",
+        "name": "劇毒の獣人戦士",
+        "hp": 958,
+        "maxHp": 1271,
+        "breakGauge": 24.180799999999998,
+        "maxBreak": 100,
+        "breakRemaining": 0,
+        "breakRecoveryRemaining": 0,
+        "activePostDelay": 0,
+        "parryRemaining": 0,
+        "definition": {
+          "id": "ENEMY_F001_4",
+          "name": "劇毒の獣人戦士",
+          "floor": 1,
+          "rank": "ELITE",
+          "mutationId": "MUT_05",
+          "xpReward": 500,
+          "progressionRulesetVersion": "1.0.0",
+          "skeleton": "SKEL_KOBOLD",
+          "ai": "AI_01_ASSASSIN",
+          "hp": 1271,
+          "atk": 191,
+          "def": 13,
+          "agi": 8,
+          "maxBreak": 100,
+          "weakPhysical": "PIERCE",
+          "resistPhysical": "NONE",
+          "weakElement": "ICE",
+          "element": "DARK",
+          "behaviorNodes": [
+            {
+              "id": "ENEMY_F001_4_NORMAL",
+              "name": "連撃",
+              "weight": 55,
+              "damageMult": 1,
+              "baseDelay": 12,
+              "postDelay": 0,
+              "targetRule": "SNIPE_DELAY",
+              "isTelegraphedSkill": false,
+              "telegraphCounts": 0,
+              "cooldown": 0,
+              "phase": 1
+            },
+            {
+              "id": "ENEMY_F001_4_HEAVY",
+              "name": "崩撃",
+              "weight": 30,
+              "damageMult": 2.7,
+              "baseDelay": 14,
+              "postDelay": 28,
+              "targetRule": "HATE",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 6,
+              "cooldown": 24,
+              "phase": 1
+            },
+            {
+              "id": "ENEMY_F001_4_ULT",
+              "name": "深淵の咆哮",
+              "weight": 15,
+              "damageMult": 4.2,
+              "baseDelay": 18,
+              "postDelay": 45,
+              "targetRule": "ALL",
+              "isTelegraphedSkill": true,
+              "telegraphCounts": 8,
+              "cooldown": 40,
+              "phase": 2
+            }
+          ],
+          "phase2Concept": "武装変形",
+          "soul": {
+            "id": "SOUL_ENEMY_F001_4",
+            "monsterId": "ENEMY_F001_4",
+            "name": "劇毒の獣人戦士の魂",
+            "floor": 1,
+            "rank": 1,
+            "grade": "ELITE_SOUL",
+            "element": "DARK",
+            "passive": "STR_DEX_BALANCED",
+            "effectMultiplier": 1,
+            "craftCategory": "GALE_IMPRINT",
+            "skeleton": "SKEL_KOBOLD",
+            "rulesetVersion": "1.0.0",
+            "burst": {
+              "spCost": 40,
+              "damageMult": 2.4099999999999997,
+              "element": "DARK",
+              "breakDamage": 40
+            }
+          },
+          "soulDropRate": 0.35
+        },
+        "mirror": false,
+        "phase2": false,
+        "parryReady": false
+      },
+      "party": [
+        {
+          "id": "PLAYER",
+          "name": "シリイン",
+          "role": "PLAYER",
+          "weapon": "RAPIER",
+          "element": "NONE",
+          "hp": 429,
+          "maxHp": 429,
+          "sp": 80,
+          "maxSp": 100,
+          "front": true,
+          "subEquipment": "DAGGER"
+        },
+        {
+          "id": "DPS",
+          "name": "ジディク",
+          "role": "DPS",
+          "weapon": "RAPIER",
+          "element": "NONE",
+          "hp": 429,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "front": false,
+          "subEquipment": "EMPTY"
+        },
+        {
+          "id": "TANK",
+          "name": "Flint",
+          "role": "TANK",
+          "weapon": "KATANA",
+          "element": "NONE",
+          "hp": 429,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "front": true,
+          "subEquipment": "EMPTY"
+        },
+        {
+          "id": "HEAL",
+          "name": "Frost",
+          "role": "HEAL",
+          "weapon": "DAGGER",
+          "element": "NONE",
+          "hp": 429,
+          "maxHp": 429,
+          "sp": 100,
+          "maxSp": 100,
+          "front": false,
+          "subEquipment": "EMPTY"
+        }
+      ],
+      "count": 0,
+      "targetId": "BODY"
+    },
+    "events": [
+      {
+        "kind": "ATTACK",
+        "actorId": "PLAYER",
+        "targetId": "ENEMY_F001_4",
+        "damage": 313,
+        "hits": 1,
+        "weight": "LIGHT",
+        "skillId": "SK_RAP_01",
+        "after": {
+          "enemy": {
+            "id": "ENEMY_F001_4",
+            "name": "劇毒の獣人戦士",
+            "hp": 958,
+            "maxHp": 1271,
+            "breakGauge": 24.180799999999998,
+            "maxBreak": 100,
+            "breakRemaining": 0,
+            "breakRecoveryRemaining": 0,
+            "activePostDelay": 0,
+            "parryRemaining": 0,
+            "definition": {
+              "id": "ENEMY_F001_4",
+              "name": "劇毒の獣人戦士",
+              "floor": 1,
+              "rank": "ELITE",
+              "mutationId": "MUT_05",
+              "xpReward": 500,
+              "progressionRulesetVersion": "1.0.0",
+              "skeleton": "SKEL_KOBOLD",
+              "ai": "AI_01_ASSASSIN",
+              "hp": 1271,
+              "atk": 191,
+              "def": 13,
+              "agi": 8,
+              "maxBreak": 100,
+              "weakPhysical": "PIERCE",
+              "resistPhysical": "NONE",
+              "weakElement": "ICE",
+              "element": "DARK",
+              "behaviorNodes": [
+                {
+                  "id": "ENEMY_F001_4_NORMAL",
+                  "name": "連撃",
+                  "weight": 55,
+                  "damageMult": 1,
+                  "baseDelay": 12,
+                  "postDelay": 0,
+                  "targetRule": "SNIPE_DELAY",
+                  "isTelegraphedSkill": false,
+                  "telegraphCounts": 0,
+                  "cooldown": 0,
+                  "phase": 1
+                },
+                {
+                  "id": "ENEMY_F001_4_HEAVY",
+                  "name": "崩撃",
+                  "weight": 30,
+                  "damageMult": 2.7,
+                  "baseDelay": 14,
+                  "postDelay": 28,
+                  "targetRule": "HATE",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 6,
+                  "cooldown": 24,
+                  "phase": 1
+                },
+                {
+                  "id": "ENEMY_F001_4_ULT",
+                  "name": "深淵の咆哮",
+                  "weight": 15,
+                  "damageMult": 4.2,
+                  "baseDelay": 18,
+                  "postDelay": 45,
+                  "targetRule": "ALL",
+                  "isTelegraphedSkill": true,
+                  "telegraphCounts": 8,
+                  "cooldown": 40,
+                  "phase": 2
+                }
+              ],
+              "phase2Concept": "武装変形",
+              "soul": {
+                "id": "SOUL_ENEMY_F001_4",
+                "monsterId": "ENEMY_F001_4",
+                "name": "劇毒の獣人戦士の魂",
+                "floor": 1,
+                "rank": 1,
+                "grade": "ELITE_SOUL",
+                "element": "DARK",
+                "passive": "STR_DEX_BALANCED",
+                "effectMultiplier": 1,
+                "craftCategory": "GALE_IMPRINT",
+                "skeleton": "SKEL_KOBOLD",
+                "rulesetVersion": "1.0.0",
+                "burst": {
+                  "spCost": 40,
+                  "damageMult": 2.4099999999999997,
+                  "element": "DARK",
+                  "breakDamage": 40
+                }
+              },
+              "soulDropRate": 0.35
+            },
+            "mirror": false,
+            "phase2": false,
+            "parryReady": false
+          },
+          "party": [
+            {
+              "id": "PLAYER",
+              "name": "シリイン",
+              "role": "PLAYER",
+              "weapon": "RAPIER",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 80,
+              "maxSp": 100,
+              "front": true,
+              "subEquipment": "DAGGER"
+            },
+            {
+              "id": "DPS",
+              "name": "ジディク",
+              "role": "DPS",
+              "weapon": "RAPIER",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": false,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "TANK",
+              "name": "Flint",
+              "role": "TANK",
+              "weapon": "KATANA",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": true,
+              "subEquipment": "EMPTY"
+            },
+            {
+              "id": "HEAL",
+              "name": "Frost",
+              "role": "HEAL",
+              "weapon": "DAGGER",
+              "element": "NONE",
+              "hp": 429,
+              "maxHp": 429,
+              "sp": 100,
+              "maxSp": 100,
+              "front": false,
+              "subEquipment": "EMPTY"
+            }
+          ],
+          "count": 0,
+          "targetId": "BODY"
+        },
+        "switchEntry": false
+      }
+    ],
+    "omitted": 0
+  },
+  "expected": {
+    "formationRulesetVersion": "1.1.0",
+    "playerWeakBreaks": 0,
+    "mirrorMode": false,
+    "skillRulesetVersion": "2.0.0",
+    "legacySkills": false,
+    "telemetry": {
+      "rulesetVersion": "1.0.0",
+      "counts": {
+        "SKILL_SEEKER": 1
+      },
+      "parries": 0,
+      "tripleChains": 0,
+      "chainParticipants": []
+    },
+    "telemetryContext": {},
+    "bossRulesetVersion": "1.0.0",
+    "party": [
+      {
+        "id": "PLAYER",
+        "name": "シリイン",
+        "role": "PLAYER",
+        "level": 1,
+        "stats": {
+          "STR": 8,
+          "VIT": 8,
+          "AGI": 8,
+          "DEX": 8
+        },
+        "hp": 429,
+        "maxHp": 429,
+        "sp": 80,
+        "maxSp": 100,
+        "atk": 151,
+        "def": 14,
+        "weaponType": "RAPIER",
+        "physicalAttr": "PIERCE",
+        "element": "NONE",
+        "proficiency": 850,
+        "totalWT": 8,
+        "waitCount": 20,
+        "activePostDelay": 13,
+        "hate": 123.475,
+        "parryRemaining": 0,
+        "provokeRemaining": 0,
+        "guardRemaining": 0,
+        "buffs": [],
+        "ailments": {},
+        "resistance": {},
+        "potions": {
+          "hp": 6,
+          "cleanse": 4
+        },
+        "damageTaken": 0,
+        "experience": 0,
+        "progressionRulesetVersion": "1.0.0",
+        "skillMasteryRulesetVersion": "1.0.0",
+        "skillMastery": {
+          "SK_RAP_01": 3
+        },
+        "baseStats": {
+          "STR": 8,
+          "VIT": 8,
+          "AGI": 8,
+          "DEX": 8
+        },
+        "soulEffects": {},
+        "equipmentEffects": {},
+        "equipmentRulesetVersion": "1.0.0",
+        "soulRulesetVersion": "1.0.0",
+        "signatures": [],
+        "authority": {
+          "mainWeapon": "RAPIER",
+          "subEquipment": "DAGGER",
+          "skillUid": "T2_V1_TOPOLOGY_DUAL_RAPIER_DAGGER_STR_CLUTCH_HP10_NONE_1000_1000_1000_1000",
+          "rulesetVersion": "1.0.0",
+          "baseStats": {
+            "STR": 1000,
+            "AGI": 1000,
+            "VIT": 1000,
+            "DEX": 1000
+          },
+          "element": "NONE",
+          "passive": {
+            "trigger": "CLUTCH_HP10",
+            "opcode": "LOW_HP_DAMAGE",
+            "baseBps": 500,
+            "growthCapBps": 2000,
+            "bonusBps": 500
+          },
+          "equipmentRules": {
+            "dualSubAtkBps": 6500,
+            "dualNormalSp": 22,
+            "titanWeightBreakBpsPerWt": 200,
+            "aegisShieldAtkBps": 10000,
+            "aegisParryExtraCounts": 2,
+            "aegisCounterHpBps": 500,
+            "iaiBaseDelayBps": 5000,
+            "iaiCritDamageBps": 22500,
+            "iaiCastEvadeBps": 5000,
+            "shieldWeaponDefBps": 6500,
+            "shieldWeightWT": 8,
+            "titanSubAtkBps": 6500
+          },
+          "displayName": "《天稟の双連刃・細剣》",
+          "topology": "TOPOLOGY_DUAL",
+          "ultimate": {
+            "spCost": 75,
+            "hitCount": 19,
+            "totalDamageMult": 7.5,
+            "totalDamageUnits": 15000,
+            "totalDamageDenominator": 2000,
+            "hitFractions": [
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 1275000,
+                "denominator": 3500000
+              },
+              {
+                "numerator": 3300000,
+                "denominator": 3500000
+              }
+            ],
+            "ultimateName": "《神速・19連絶斬》"
+          }
+        },
+        "tier1Front": true,
+        "authorityOpening": false,
+        "authorityParryRemaining": 0,
+        "superArmorRemaining": 0,
+        "castDamageTakenMultiplier": 1
+      },
+      {
+        "id": "DPS",
+        "name": "ジディク",
+        "role": "DPS",
+        "level": 1,
+        "stats": {
+          "STR": 8,
+          "VIT": 8,
+          "AGI": 8,
+          "DEX": 8
+        },
+        "hp": 429,
+        "maxHp": 429,
+        "sp": 100,
+        "maxSp": 100,
+        "atk": 102,
+        "def": 14,
+        "weaponType": "RAPIER",
+        "physicalAttr": "PIERCE",
+        "element": "NONE",
+        "proficiency": 0,
+        "totalWT": 4,
+        "waitCount": 1,
+        "activePostDelay": 0,
+        "hate": 30,
+        "parryRemaining": 0,
+        "provokeRemaining": 0,
+        "guardRemaining": 0,
+        "buffs": [],
+        "ailments": {},
+        "resistance": {},
+        "potions": {
+          "hp": 3,
+          "cleanse": 2
+        },
+        "damageTaken": 0,
+        "experience": 0,
+        "progressionRulesetVersion": "1.0.0",
+        "skillMasteryRulesetVersion": "1.0.0",
+        "skillMastery": {},
+        "baseStats": {
+          "STR": 8,
+          "VIT": 8,
+          "AGI": 8,
+          "DEX": 8
+        },
+        "soulEffects": {},
+        "equipmentEffects": {},
+        "equipmentRulesetVersion": "1.0.0",
+        "soulRulesetVersion": "1.0.0",
+        "signatures": [],
+        "tier1Front": false,
+        "authorityOpening": true,
+        "authorityParryRemaining": 0,
+        "superArmorRemaining": 0
+      },
+      {
+        "id": "TANK",
+        "name": "Flint",
+        "role": "TANK",
+        "level": 1,
+        "stats": {
+          "STR": 8,
+          "VIT": 8,
+          "AGI": 8,
+          "DEX": 8
+        },
+        "hp": 429,
+        "maxHp": 429,
+        "sp": 100,
+        "maxSp": 100,
+        "atk": 117,
+        "def": 14,
+        "weaponType": "KATANA",
+        "physicalAttr": "SLASH",
+        "element": "NONE",
+        "proficiency": 0,
+        "totalWT": 11.5,
+        "waitCount": 2,
+        "activePostDelay": 0,
+        "hate": 100,
+        "parryRemaining": 0,
+        "provokeRemaining": 0,
+        "guardRemaining": 0,
+        "buffs": [],
+        "ailments": {},
+        "resistance": {},
+        "potions": {
+          "hp": 4,
+          "cleanse": 2
+        },
+        "damageTaken": 0,
+        "experience": 0,
+        "progressionRulesetVersion": "1.0.0",
+        "skillMasteryRulesetVersion": "1.0.0",
+        "skillMastery": {},
+        "baseStats": {
+          "STR": 8,
+          "VIT": 8,
+          "AGI": 8,
+          "DEX": 8
+        },
+        "soulEffects": {},
+        "equipmentEffects": {},
+        "equipmentRulesetVersion": "1.0.0",
+        "soulRulesetVersion": "1.0.0",
+        "signatures": [],
+        "tier1Front": true,
+        "authorityOpening": true,
+        "authorityParryRemaining": 0,
+        "superArmorRemaining": 0
+      },
+      {
+        "id": "HEAL",
+        "name": "Frost",
+        "role": "HEAL",
+        "level": 1,
+        "stats": {
+          "STR": 8,
+          "VIT": 8,
+          "AGI": 8,
+          "DEX": 8
+        },
+        "hp": 429,
+        "maxHp": 429,
+        "sp": 100,
+        "maxSp": 100,
+        "atk": 96,
+        "def": 14,
+        "weaponType": "DAGGER",
+        "physicalAttr": "PIERCE",
+        "element": "NONE",
+        "proficiency": 0,
+        "totalWT": 3.5,
+        "waitCount": 3,
+        "activePostDelay": 0,
+        "hate": 30,
+        "parryRemaining": 0,
+        "provokeRemaining": 0,
+        "guardRemaining": 0,
+        "buffs": [],
+        "ailments": {},
+        "resistance": {},
+        "potions": {
+          "hp": 6,
+          "cleanse": 4
+        },
+        "damageTaken": 0,
+        "experience": 0,
+        "progressionRulesetVersion": "1.0.0",
+        "skillMasteryRulesetVersion": "1.0.0",
+        "skillMastery": {},
+        "baseStats": {
+          "STR": 8,
+          "VIT": 8,
+          "AGI": 8,
+          "DEX": 8
+        },
+        "soulEffects": {},
+        "equipmentEffects": {},
+        "equipmentRulesetVersion": "1.0.0",
+        "soulRulesetVersion": "1.0.0",
+        "signatures": [],
+        "tier1Front": false,
+        "authorityOpening": true,
+        "authorityParryRemaining": 0,
+        "superArmorRemaining": 0
+      }
+    ],
+    "enemy": {
+      "id": "ENEMY_F001_4",
+      "name": "劇毒の獣人戦士",
+      "role": "ENEMY",
+      "level": 10,
+      "stats": {
+        "STR": 8,
+        "VIT": 8,
+        "AGI": 8,
+        "DEX": 8
+      },
+      "hp": 958,
+      "maxHp": 1271,
+      "sp": 100,
+      "maxSp": 100,
+      "atk": 191,
+      "def": 13,
+      "weaponType": "SWORD_1H",
+      "physicalAttr": "SLASH",
+      "element": "DARK",
+      "proficiency": 0,
+      "totalWT": 7.5,
+      "waitCount": 8,
+      "activePostDelay": 0,
+      "hate": 100,
+      "parryRemaining": 0,
+      "provokeRemaining": 0,
+      "guardRemaining": 0,
+      "buffs": [],
+      "ailments": {},
+      "resistance": {},
+      "potions": {
+        "hp": 6,
+        "cleanse": 4
+      },
+      "damageTaken": 313,
+      "definition": {
+        "id": "ENEMY_F001_4",
+        "name": "劇毒の獣人戦士",
+        "floor": 1,
+        "rank": "ELITE",
+        "mutationId": "MUT_05",
+        "xpReward": 500,
+        "progressionRulesetVersion": "1.0.0",
+        "skeleton": "SKEL_KOBOLD",
+        "ai": "AI_01_ASSASSIN",
+        "hp": 1271,
+        "atk": 191,
+        "def": 13,
+        "agi": 8,
+        "maxBreak": 100,
+        "weakPhysical": "PIERCE",
+        "resistPhysical": "NONE",
+        "weakElement": "ICE",
+        "element": "DARK",
+        "behaviorNodes": [
+          {
+            "id": "ENEMY_F001_4_NORMAL",
+            "name": "連撃",
+            "weight": 55,
+            "damageMult": 1,
+            "baseDelay": 12,
+            "postDelay": 0,
+            "targetRule": "SNIPE_DELAY",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F001_4_HEAVY",
+            "name": "崩撃",
+            "weight": 30,
+            "damageMult": 2.7,
+            "baseDelay": 14,
+            "postDelay": 28,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 24,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F001_4_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          }
+        ],
+        "phase2Concept": "武装変形",
+        "soul": {
+          "id": "SOUL_ENEMY_F001_4",
+          "monsterId": "ENEMY_F001_4",
+          "name": "劇毒の獣人戦士の魂",
+          "floor": 1,
+          "rank": 1,
+          "grade": "ELITE_SOUL",
+          "element": "DARK",
+          "passive": "STR_DEX_BALANCED",
+          "effectMultiplier": 1,
+          "craftCategory": "GALE_IMPRINT",
+          "skeleton": "SKEL_KOBOLD",
+          "rulesetVersion": "1.0.0",
+          "burst": {
+            "spCost": 40,
+            "damageMult": 2.4099999999999997,
+            "element": "DARK",
+            "breakDamage": 40
+          }
+        },
+        "soulDropRate": 0.35
+      },
+      "maxBreak": 100,
+      "breakGauge": 24.180799999999998,
+      "breakRemaining": 0,
+      "breakRecoveryRemaining": 0,
+      "phase2": false,
+      "cooldowns": {},
+      "turns": 0,
+      "superArmorRemaining": 0,
+      "authorityParryRemaining": 0,
+      "shieldHp": 0
+    },
+    "count": 0,
+    "actions": 1,
+    "breaks": 0,
+    "firstBreakTurn": 0,
+    "parries": 0,
+    "switchCount": 0,
+    "log": [
+      "シリインのリニア・スラスト"
+    ],
+    "slots": [
+      "PLAYER",
+      "TANK",
+      "DPS",
+      "HEAL"
+    ],
+    "stance": "HATE_DIVERT",
+    "chain": 0,
+    "chainRemaining": 0,
+    "switchCooldown": 0,
+    "rearTicks": 0,
+    "auraTicks": 0,
+    "randomState": 3663131668,
+    "previousTiers": {
+      "PLAYER": 1
+    },
+    "oneShotRiskDetected": false,
+    "targetId": "BODY"
+  },
+  "recipes": [
+    {
+      "version": "combat-presentation-1.0.1",
+      "libraryDigest": "dee6aa379d15daeba42189f963176eadaee2f6f487e162652e678b7783c39498",
+      "scene": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "0d8e50efcb266b8d58a2441b5bdc59de5d3c02bfb577b056ac529d43ff60139f",
+        "seed": 765976805,
+        "actor": "PLAYER",
+        "enemy": "KOBOLD_LARGE",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER",
+        "itemId": "SHOP_F1_RAPIER_COMMON_261875211",
+        "enemyId": "ENEMY_F001_4",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 2,
+        "sparkSeed": 3227668240
+      },
+      "skill": "THUNDER_THRUST",
+      "tier": 2,
+      "motion": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "bcbdcdd6932c4defbbb8cecdbfa88b0573fa66e51fc91241c322ac411a803c85",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "0d8e50efcb266b8d58a2441b5bdc59de5d3c02bfb577b056ac529d43ff60139f",
+          "seed": 765976805,
+          "actor": "PLAYER",
+          "enemy": "KOBOLD_LARGE",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER",
+          "itemId": "SHOP_F1_RAPIER_COMMON_261875211",
+          "enemyId": "ENEMY_F001_4",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 2,
+          "sparkSeed": 3227668240
+        },
+        "accent": {
+          "version": "sword-skill-accent-1",
+          "style": "THUNDER_STEP",
+          "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+        },
+        "layout": "FIT_SCENE_1",
+        "motion": {
+          "version": "sword-motion-2.0.0",
+          "style": "THRUST",
+          "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+        }
+      },
+      "duration": 800,
+      "impactAt": 280,
+      "stop": 18,
+      "clock": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          90
+        ],
+        [
+          155,
+          200
+        ],
+        [
+          215,
+          248
+        ],
+        [
+          280,
+          320
+        ],
+        [
+          298,
+          368
+        ],
+        [
+          365,
+          450
+        ],
+        [
+          650,
+          620
+        ],
+        [
+          800,
+          760
+        ]
+      ],
+      "cues": [
+        {
+          "role": "TELL",
+          "start": 0,
+          "end": 215,
+          "seed": 1538609054,
+          "limit": 2
+        },
+        {
+          "role": "COAT",
+          "start": 80,
+          "end": 328,
+          "seed": 507288277,
+          "limit": 3
+        },
+        {
+          "role": "TRAIL",
+          "start": 215,
+          "end": 393,
+          "seed": 1417290639,
+          "limit": 2
+        },
+        {
+          "role": "CONTACT",
+          "start": 280,
+          "end": 430,
+          "seed": 2210329561,
+          "limit": 3
+        },
+        {
+          "role": "RESIDUE",
+          "start": 315,
+          "end": 470,
+          "seed": 1050645599,
+          "limit": 5
+        }
+      ],
+      "characterVersion": "character-presentation-3",
+      "character": {
+        "seed": 765976805,
+        "actor": "PLAYER",
+        "weapon": "RAPIER",
+        "subEquipment": "DAGGER",
+        "subjectId": "PLAYER",
+        "itemId": "SHOP_F1_RAPIER_COMMON_261875211",
+        "floor": 1,
+        "rarity": "COMMON",
+        "enemy": "KOBOLD_LARGE",
+        "enemyId": "ENEMY_F001_4",
+        "subItemId": "SHOP_F1_DAGGER_COMMON",
+        "subFloor": 1,
+        "subRarity": "COMMON"
+      },
+      "characterDigest": "f996250f7ea03efce0525534e08953ce0b7c3f49d9b3085c1185db6b3782c485"
+    }
+  ],
+  "frames": [
+    {
+      "index": null,
+      "pose": null,
+      "labels": [],
+      "protected": [
+        [
+          125.42954568288224,
+          260.3324317988493,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          30.42954568288223,
+          251.4476955948051,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          142.42954568288224,
+          217.81262282235218,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          47.429545682882235,
+          208.2932626037334,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          19.32075471698113,
+          50.71698113207547,
+          345.35849056603774,
+          33.81132075471698
+        ],
+        [
+          19.32075471698113,
+          89.35849056603773,
+          345.35849056603774,
+          84.52830188679245
+        ],
+        [
+          19.32075471698113,
+          366.1509433962264,
+          345.35849056603774,
+          54.075471698113205
+        ],
+        [
+          19.32075471698113,
+          425.05660377358487,
+          345.35849056603774,
+          43.471698113207545
+        ]
+      ]
+    },
+    {
+      "index": 0,
+      "phase": "WINDUP",
+      "stage": "構え",
+      "pose": {
+        "version": "battle-actor-pose-1",
+        "actorId": "PLAYER",
+        "skillId": "SK_RAP_01",
+        "signature": "THUNDER_THRUST",
+        "time": 0,
+        "duration": 800,
+        "impactAt": 280,
+        "stop": 18,
+        "stage": "TELL",
+        "scale": 0.8366883008151319,
+        "home": [
+          143,
+          338.9811320754717
+        ],
+        "ground": [
+          143,
+          338.9811320754717
+        ],
+        "feet": [
+          [
+            118.73603927636117,
+            338.9811320754717
+          ],
+          [
+            155.55032451222695,
+            338.9811320754717
+          ]
+        ],
+        "tip": [
+          184.25919183394618,
+          254.86127470680034
+        ],
+        "contact": [
+          260.13636211411847,
+          289.6165223273789
+        ]
+      },
+      "labels": [],
+      "protected": [
+        [
+          125.42954568288224,
+          260.3324317988493,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          30.42954568288223,
+          251.4476955948051,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          142.42954568288224,
+          217.81262282235218,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          47.429545682882235,
+          208.2932626037334,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          19.32075471698113,
+          50.71698113207547,
+          345.35849056603774,
+          33.81132075471698
+        ],
+        [
+          19.32075471698113,
+          89.35849056603773,
+          345.35849056603774,
+          84.52830188679245
+        ],
+        [
+          19.32075471698113,
+          366.1509433962264,
+          345.35849056603774,
+          54.075471698113205
+        ],
+        [
+          19.32075471698113,
+          425.05660377358487,
+          210.1132075471698,
+          43.471698113207545
+        ]
+      ]
+    },
+    {
+      "index": 0,
+      "phase": "WINDUP",
+      "stage": "構え",
+      "pose": {
+        "version": "battle-actor-pose-1",
+        "actorId": "PLAYER",
+        "skillId": "SK_RAP_01",
+        "signature": "THUNDER_THRUST",
+        "time": 108,
+        "duration": 800,
+        "impactAt": 280,
+        "stop": 18,
+        "stage": "CHARGE",
+        "scale": 0.8366883008151319,
+        "home": [
+          143,
+          338.9811320754717
+        ],
+        "ground": [
+          132.46757509545716,
+          320.5188908118472
+        ],
+        "feet": [
+          [
+            112.78579014425121,
+            317.643208678435
+          ],
+          [
+            149.600075380117,
+            317.643208678435
+          ]
+        ],
+        "tip": [
+          212.10984272929755,
+          260.5490370888274
+        ],
+        "contact": [
+          254.18611298200852,
+          268.2785989303422
+        ]
+      },
+      "labels": [],
+      "protected": [
+        [
+          125.42954568288224,
+          260.3324317988493,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          30.42954568288223,
+          251.4476955948051,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          142.42954568288224,
+          217.81262282235218,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          47.429545682882235,
+          208.2932626037334,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          19.32075471698113,
+          50.71698113207547,
+          345.35849056603774,
+          33.81132075471698
+        ],
+        [
+          19.32075471698113,
+          89.35849056603773,
+          345.35849056603774,
+          84.52830188679245
+        ],
+        [
+          19.32075471698113,
+          366.1509433962264,
+          345.35849056603774,
+          54.075471698113205
+        ],
+        [
+          19.32075471698113,
+          425.05660377358487,
+          210.1132075471698,
+          43.471698113207545
+        ]
+      ]
+    },
+    {
+      "index": 0,
+      "phase": "WINDUP",
+      "stage": "構え",
+      "pose": {
+        "version": "battle-actor-pose-1",
+        "actorId": "PLAYER",
+        "skillId": "SK_RAP_01",
+        "signature": "THUNDER_THRUST",
+        "time": 217,
+        "duration": 800,
+        "impactAt": 280,
+        "stop": 18,
+        "stage": "RELEASE",
+        "scale": 0.8366883008151319,
+        "home": [
+          143,
+          338.9811320754717
+        ],
+        "ground": [
+          130.24724260386733,
+          309.96976705045506
+        ],
+        "feet": [
+          [
+            106.7676771622427,
+            309.96976705045506
+          ],
+          [
+            145.31416864588982,
+            306.62955047454466
+          ]
+        ],
+        "tip": [
+          207.1016386728823,
+          264.89645315771486
+        ],
+        "contact": [
+          248.168,
+          260.6051573023623
+        ]
+      },
+      "labels": [],
+      "protected": [
+        [
+          125.42954568288224,
+          260.3324317988493,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          30.42954568288223,
+          251.4476955948051,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          142.42954568288224,
+          217.81262282235218,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          47.429545682882235,
+          208.2932626037334,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          19.32075471698113,
+          50.71698113207547,
+          345.35849056603774,
+          33.81132075471698
+        ],
+        [
+          19.32075471698113,
+          89.35849056603773,
+          345.35849056603774,
+          84.52830188679245
+        ],
+        [
+          19.32075471698113,
+          366.1509433962264,
+          345.35849056603774,
+          54.075471698113205
+        ],
+        [
+          19.32075471698113,
+          425.05660377358487,
+          210.1132075471698,
+          43.471698113207545
+        ]
+      ]
+    },
+    {
+      "index": 0,
+      "phase": "HIT",
+      "stage": "命中",
+      "pose": {
+        "version": "battle-actor-pose-1",
+        "actorId": "PLAYER",
+        "skillId": "SK_RAP_01",
+        "signature": "THUNDER_THRUST",
+        "time": 280,
+        "duration": 800,
+        "impactAt": 280,
+        "stop": 18,
+        "stage": "HIT",
+        "scale": 0.8366883008151319,
+        "home": [
+          143,
+          338.9811320754717
+        ],
+        "ground": [
+          144.41865069892364,
+          309.96976705045506
+        ],
+        "feet": [
+          [
+            106.7676771622427,
+            309.96976705045506
+          ],
+          [
+            171.19267632500788,
+            309.96976705045506
+          ]
+        ],
+        "tip": [
+          248.01765757094728,
+          260.4646198143347
+        ],
+        "contact": [
+          248.168,
+          260.6051573023623
+        ]
+      },
+      "labels": [
+        [
+          257.168,
+          230.6039787309337,
+          30.0322265625,
+          23
+        ]
+      ],
+      "protected": [
+        [
+          125.42954568288224,
+          260.3324317988493,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          30.42954568288223,
+          251.4476955948051,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          142.42954568288224,
+          217.81262282235218,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          47.429545682882235,
+          208.2932626037334,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          19.32075471698113,
+          50.71698113207547,
+          345.35849056603774,
+          33.81132075471698
+        ],
+        [
+          19.32075471698113,
+          89.35849056603773,
+          345.35849056603774,
+          84.52830188679245
+        ],
+        [
+          19.32075471698113,
+          366.1509433962264,
+          345.35849056603774,
+          54.075471698113205
+        ],
+        [
+          19.32075471698113,
+          425.05660377358487,
+          210.1132075471698,
+          43.471698113207545
+        ]
+      ]
+    },
+    {
+      "index": 0,
+      "phase": "HIT",
+      "stage": "戻り",
+      "pose": {
+        "version": "battle-actor-pose-1",
+        "actorId": "PLAYER",
+        "skillId": "SK_RAP_01",
+        "signature": "THUNDER_THRUST",
+        "time": 342,
+        "duration": 800,
+        "impactAt": 280,
+        "stop": 18,
+        "stage": "AFTERMATH",
+        "scale": 0.8366883008151319,
+        "home": [
+          143,
+          338.9811320754717
+        ],
+        "ground": [
+          145.4056814287915,
+          309.96976705045506
+        ],
+        "feet": [
+          [
+            106.7676771622427,
+            309.96976705045506
+          ],
+          [
+            171.19267632500788,
+            309.96976705045506
+          ]
+        ],
+        "tip": [
+          247.54048377438863,
+          267.4718843336615
+        ],
+        "contact": [
+          248.168,
+          260.6051573023623
+        ]
+      },
+      "labels": [
+        [
+          257.168,
+          228.89235908807652,
+          30.0322265625,
+          23
+        ]
+      ],
+      "protected": [
+        [
+          125.42954568288224,
+          260.3324317988493,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          30.42954568288223,
+          251.4476955948051,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          142.42954568288224,
+          217.81262282235218,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          47.429545682882235,
+          208.2932626037334,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          19.32075471698113,
+          50.71698113207547,
+          345.35849056603774,
+          33.81132075471698
+        ],
+        [
+          19.32075471698113,
+          89.35849056603773,
+          345.35849056603774,
+          84.52830188679245
+        ],
+        [
+          19.32075471698113,
+          366.1509433962264,
+          345.35849056603774,
+          54.075471698113205
+        ],
+        [
+          19.32075471698113,
+          425.05660377358487,
+          210.1132075471698,
+          43.471698113207545
+        ]
+      ]
+    },
+    {
+      "index": 0,
+      "phase": "HIT",
+      "stage": "戻り",
+      "pose": {
+        "version": "battle-actor-pose-1",
+        "actorId": "PLAYER",
+        "skillId": "SK_RAP_01",
+        "signature": "THUNDER_THRUST",
+        "time": 671,
+        "duration": 800,
+        "impactAt": 280,
+        "stop": 18,
+        "stage": "SETTLE",
+        "scale": 0.8366883008151319,
+        "home": [
+          143,
+          338.9811320754717
+        ],
+        "ground": [
+          134.42414748059286,
+          309.96976705045506
+        ],
+        "feet": [
+          [
+            106.7676771622427,
+            309.96976705045506
+          ],
+          [
+            146.74242172189065,
+            308.38790323172645
+          ]
+        ],
+        "tip": [
+          200.86896449454457,
+          237.28247091714047
+        ],
+        "contact": [
+          248.168,
+          260.6051573023623
+        ]
+      },
+      "labels": [
+        [
+          257.168,
+          219.85008408807653,
+          30.0322265625,
+          23
+        ]
+      ],
+      "protected": [
+        [
+          125.42954568288224,
+          260.3324317988493,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          30.42954568288223,
+          251.4476955948051,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          142.42954568288224,
+          217.81262282235218,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          47.429545682882235,
+          208.2932626037334,
+          35.14090863423554,
+          35.97759693505067
+        ],
+        [
+          19.32075471698113,
+          50.71698113207547,
+          345.35849056603774,
+          33.81132075471698
+        ],
+        [
+          19.32075471698113,
+          89.35849056603773,
+          345.35849056603774,
+          84.52830188679245
+        ],
+        [
+          19.32075471698113,
+          366.1509433962264,
+          345.35849056603774,
+          54.075471698113205
+        ],
+        [
+          19.32075471698113,
+          425.05660377358487,
+          210.1132075471698,
+          43.471698113207545
+        ]
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "index": 0,
+      "stage": "構え",
+      "time": 0,
+      "face": [
+        125.42954568288222,
+        260.33243179884926,
+        35.14090863423554,
+        35.97759693505067
+      ],
+      "eye": [
+        150.53019470733616,
+        281.2496393192276
+      ],
+      "covered": true,
+      "numberOverlaps": 0
+    },
+    {
+      "index": 0,
+      "stage": "構え",
+      "time": 108,
+      "face": [
+        113.83165052027014,
+        240.57310390686612,
+        35.14090863423554,
+        35.97759693505067
+      ],
+      "eye": [
+        138.9322995447241,
+        261.4903114272444
+      ],
+      "covered": true,
+      "numberOverlaps": 0
+    },
+    {
+      "index": 0,
+      "stage": "構え",
+      "time": 217,
+      "face": [
+        111.0034116851193,
+        232.4976596968539,
+        35.14090863423554,
+        35.97759693505067
+      ],
+      "eye": [
+        136.10406070957325,
+        253.4148672172322
+      ],
+      "covered": false,
+      "numberOverlaps": 0
+    },
+    {
+      "index": 0,
+      "stage": "命中",
+      "time": 280,
+      "face": [
+        128.70459854923942,
+        230.61511102001984,
+        35.14090863423554,
+        35.97759693505067
+      ],
+      "eye": [
+        153.80524757369338,
+        251.53231854039814
+      ],
+      "covered": true,
+      "numberOverlaps": 0
+    },
+    {
+      "index": 0,
+      "stage": "戻り",
+      "time": 342,
+      "face": [
+        130.3452920141191,
+        231.28511532340704,
+        35.14090863423554,
+        35.97759693505067
+      ],
+      "eye": [
+        155.44594103857307,
+        252.20232284378534
+      ],
+      "covered": true,
+      "numberOverlaps": 0
+    },
+    {
+      "index": 0,
+      "stage": "戻り",
+      "time": 671,
+      "face": [
+        118.5270697651054,
+        231.3243350875077,
+        35.14090863423554,
+        35.97759693505067
+      ],
+      "eye": [
+        143.62771878955934,
+        252.241542607886
+      ],
+      "covered": true,
+      "numberOverlaps": 0
+    }
+  ],
+  "contacts": {
+    "0": {
+      "version": "battle-actor-pose-1",
+      "actorId": "PLAYER",
+      "skillId": "SK_RAP_01",
+      "signature": "THUNDER_THRUST",
+      "time": 280,
+      "duration": 800,
+      "impactAt": 280,
+      "stop": 18,
+      "stage": "HIT",
+      "scale": 0.8366883008151319,
+      "home": [
+        143,
+        338.9811320754717
+      ],
+      "ground": [
+        144.41865069892364,
+        309.96976705045506
+      ],
+      "feet": [
+        [
+          106.7676771622427,
+          309.96976705045506
+        ],
+        [
+          171.19267632500788,
+          309.96976705045506
+        ]
+      ],
+      "tip": [
+        248.01765757094728,
+        260.4646198143347
+      ],
+      "contact": [
+        248.168,
+        260.6051573023623
+      ]
+    }
+  }
+}

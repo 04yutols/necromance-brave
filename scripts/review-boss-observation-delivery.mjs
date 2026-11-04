@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {resolve} from 'node:path';
+const root=new URL('../docs/design/device-quality/boss-phase-observation/',import.meta.url),read=async p=>JSON.parse(await readFile(new URL(p,root),'utf8'));
+const d=await read('delivery/DEPLOYMENT.json'),b=await read('delivery/PROGRESSION_BUILD.json'),boss=await read('packaged-boss/REVIEW.json'),progress=await read('packaged-progress/REVIEW.json'),upgrade=await read('packaged-progress/webkit-v2-upgrade.json'),legacy=await read('legacy/webkit-versioned-cache.json');
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex'),site=resolve('.local/iphone-safari-probe-20261102/dist');
+assert.equal(d.deployment.status,'succeeded');assert.equal(d.projectId,b.projectId);assert.equal(d.implementationCommit,b.sourceCommit);assert.equal(d.entryUrl,new URL(b.entryPath,d.deployment.url).href);
+assert.deepEqual(d.audience,{mode:'custom',ownerUsers:1,totalUsers:1,groups:0,externalVisitors:0});assert.equal(b.saveDatabase,'necromance-brave-progression-device-v1');assert.equal(b.ordinaryGameEntryIncluded,false);assert.equal(b.serverIncluded,false);assert.equal(b.cloudEnabled,false);
+assert.equal(boss.rows.length,1);assert.deepEqual(boss.rows[0].build,{commit:b.sourceCommit,dirty:false});assert.equal(boss.rows[0].phaseTransitionFullyObserved,true);assert.equal(boss.rows[0].partialPlaybackNotCertified,true);assert.equal(boss.rows[0].fullSaveEquality,true);assert.equal(boss.rows[0].saveComparison,'HEADLESS_VS_OBSERVED');
+assert.equal(progress.rows.length,3);for(const row of progress.rows)assert.deepEqual(row.build,{commit:b.sourceCommit,dirty:false});
+assert.equal(upgrade.from.commit,'ab517a7cfbd9c404e768f0abaa19337a6f24bdd9');assert.deepEqual(upgrade.to,{commit:b.sourceCommit,dirty:false});for(const key of ['fullSavePreserved','existingJournalPreserved','oldRecordsKeepOriginalBuild','sessionPreserved','localCpuDiagnosticInactive'])assert.equal(upgrade[key],true);
+for(const file of [...b.retainedFiles,...b.addedFiles]){assert(!file.path.includes('..'));assert.equal(hash(await readFile(resolve(site,file.path))),file.sha256,file.path);}assert.equal(hash(await readFile(resolve(site,'sw.js'))),b.workerSha256);assert.equal(hash(await readFile(d.archive)),d.archiveSha256);
+assert.equal(legacy.parent,'COMPLETE');assert.equal(legacy.child,'COMPLETE');assert.equal(legacy.genericEntryFresh,true);assert.equal(legacy.cacheMissStudyMatches,true);
+execFileSync('git',['diff','--quiet',upgrade.from.commit,b.sourceCommit,'--','packages/core-runtime','packages/cardinal-engine','packages/cardinal-mcp','docs/specs']);
+const result={version:'boss-observation-delivery-review-1',siteVersionNumber:d.siteVersionNumber,implementationCommit:b.sourceCommit,sourceCommit:d.sourceCommit,entryUrl:d.entryUrl,ownerOnly:true,retainedFilesVerified:b.retainedFiles.length,addedFilesVerified:b.addedFiles.length,archiveHashVerified:true,workerHashVerified:true,oldV2SaveAndJournalPreserved:true,phaseAndPlaybackSeparated:true,inCombatMeasurementButtonClickable:true,gameplayRuntimeEngineAndMasterDataPreserved:true,localCases:32,packagedBossCases:10,packagedProgressCases:8,legacyCases:4,physicalBossMeasured:false,naturalUnlockMeasured:false,q5Complete:false};
+await writeFile(new URL('delivery/REVIEW.json',root),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({siteVersionNumber:d.siteVersionNumber,ownerOnly:true,phaseAndPlaybackSeparated:true,retainedFiles:b.retainedFiles.length,physicalBossMeasured:false}));

@@ -1,0 +1,217 @@
+{
+  "version": "iphone-speed-study-review-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "code": {
+    "commit": "f2b8f8c0f507063b07cf886b769881bb150e187c",
+    "dirty": false
+  },
+  "sameBattleSnapshotAndRecipes": true,
+  "samePlaybackClocks": false,
+  "bothPlaybackClocksMatchSourcePolicy": true,
+  "clockPolicySourceSha256": "bdfebe2b8dd4da6d11f71a9cdbd9c410ec407b9e01d7370769824cc85af30ff8",
+  "changedClockRejected": true,
+  "runs": [
+    {
+      "file": "../iphone-shared-20/raw/wyvern-normal-20.json",
+      "sha256": "0443e3a6dd4aaf00583b5ff55d4768fb7c3ed9c951a1091dafb47efe09d62ce4",
+      "speed": "NORMAL",
+      "trialCount": 20,
+      "targetMet": 20,
+      "p95RangeMs": [
+        18,
+        25
+      ],
+      "medianP95Ms": 19,
+      "over50": 0,
+      "maxMs": 36,
+      "loadToReadyMs": 7934,
+      "clocks": [
+        {
+          "duration": 462,
+          "clock": [
+            [
+              0,
+              0
+            ],
+            [
+              190,
+              500
+            ],
+            [
+              242,
+              552
+            ],
+            [
+              462,
+              1180
+            ]
+          ],
+          "impacts": [
+            190
+          ],
+          "stops": [
+            52
+          ]
+        },
+        {
+          "duration": 622,
+          "clock": [
+            [
+              0,
+              0
+            ],
+            [
+              300,
+              280
+            ],
+            [
+              342,
+              298
+            ],
+            [
+              622,
+              800
+            ]
+          ],
+          "impacts": [
+            300
+          ],
+          "stops": [
+            42
+          ]
+        },
+        {
+          "duration": 1344,
+          "clock": [
+            [
+              0,
+              0
+            ],
+            [
+              800,
+              1140
+            ],
+            [
+              884,
+              1224
+            ],
+            [
+              1344,
+              2140
+            ]
+          ],
+          "impacts": [
+            800
+          ],
+          "stops": [
+            84
+          ]
+        }
+      ]
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "sha256": "a6124e571c9873eb57475cf4d091a67a2b6621dc4c2f7df2aa213af7f649f82c",
+      "speed": "FAST",
+      "trialCount": 20,
+      "targetMet": 20,
+      "p95RangeMs": [
+        20,
+        29
+      ],
+      "medianP95Ms": 22.5,
+      "over50": 0,
+      "maxMs": 38,
+      "loadToReadyMs": 12061,
+      "clocks": [
+        {
+          "duration": 301,
+          "clock": [
+            [
+              0,
+              0
+            ],
+            [
+              124,
+              500
+            ],
+            [
+              158,
+              552
+            ],
+            [
+              301,
+              1180
+            ]
+          ],
+          "impacts": [
+            124
+          ],
+          "stops": [
+            33.800000000000004
+          ]
+        },
+        {
+          "duration": 405,
+          "clock": [
+            [
+              0,
+              0
+            ],
+            [
+              195,
+              280
+            ],
+            [
+              223,
+              298
+            ],
+            [
+              405,
+              800
+            ]
+          ],
+          "impacts": [
+            195
+          ],
+          "stops": [
+            28
+          ]
+        },
+        {
+          "duration": 874,
+          "clock": [
+            [
+              0,
+              0
+            ],
+            [
+              520,
+              1140
+            ],
+            [
+              575,
+              1224
+            ],
+            [
+              874,
+              2140
+            ]
+          ],
+          "impacts": [
+            520
+          ],
+          "stops": [
+            54.6
+          ]
+        }
+      ]
+    }
+  ],
+  "q5Complete": false,
+  "limits": [
+    "Playback speed changes the exported display clocks. Compare combat and native recipes separately from display timing.",
+    "Normal and fast samples cover different playback times and counts. Their P95 difference is not a code optimization estimate.",
+    "Only observed fixed battle replay, not presented FPS, touch response or campaign save verification."
+  ]
+}

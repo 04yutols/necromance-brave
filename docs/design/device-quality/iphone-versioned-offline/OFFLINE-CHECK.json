@@ -1,0 +1,449 @@
+{
+  "version": "iphone-offline-revisit-review-1",
+  "scope": "USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS",
+  "sameStudy": true,
+  "sameCode": true,
+  "sameUserAgent": true,
+  "sameEnteredDevice": true,
+  "sameParentViewport": true,
+  "sameTrialViewports": true,
+  "runs": [
+    {
+      "folder": "iphone-versioned-first",
+      "file": "raw/demon-normal-1.json",
+      "sha256": "0e65e8df5136f0c721dd8438e266033a2ed6a1d12777ea2ecc4d42522821dd91",
+      "startedAt": "2026-11-03T10:23:45.861Z",
+      "code": {
+        "commit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "Wi-Fi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-b03a0b501518",
+        "viewport": {
+          "width": 366,
+          "height": 693,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 693
+        },
+        "reducedMotion": false
+      },
+      "loading": {
+        "version": "battle-load-timing-1",
+        "frameNavigationMs": 197,
+        "postLoadReadyMs": 3206,
+        "collectionMs": 0,
+        "navigation": {
+          "path": "/battle-flow-b03a0b501518",
+          "startTime": 0,
+          "duration": 179,
+          "workerStart": 1,
+          "fetchStart": 0,
+          "requestStart": 2,
+          "responseStart": 4,
+          "responseEnd": 10,
+          "domInteractive": 34,
+          "domContentLoadedEventEnd": 179,
+          "loadEventEnd": 179
+        },
+        "resources": [
+          {
+            "path": "/assets/battleFlowLab-3ORmtM6_.js",
+            "initiatorType": "script",
+            "startTime": 8,
+            "duration": 4,
+            "workerStart": 9,
+            "responseStart": 0,
+            "responseEnd": 12,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+            "initiatorType": "link",
+            "startTime": 9,
+            "duration": 0,
+            "workerStart": 0,
+            "responseStart": 0,
+            "responseEnd": 9,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/dist-uBLkovTh.js",
+            "initiatorType": "link",
+            "startTime": 9,
+            "duration": 6,
+            "workerStart": 9,
+            "responseStart": 0,
+            "responseEnd": 15,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/BattleStage-CIwPlrZA.js",
+            "initiatorType": "link",
+            "startTime": 9,
+            "duration": 7,
+            "workerStart": 10,
+            "responseStart": 0,
+            "responseEnd": 16,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battle-CYDFt9dL.js",
+            "initiatorType": "link",
+            "startTime": 9,
+            "duration": 15,
+            "workerStart": 10,
+            "responseStart": 0,
+            "responseEnd": 24,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battle-CYfhl_zL.css",
+            "initiatorType": "link",
+            "startTime": 9,
+            "duration": 16,
+            "workerStart": 10,
+            "responseStart": 0,
+            "responseEnd": 25,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battleFlowLab--35yeapV.css",
+            "initiatorType": "link",
+            "startTime": 9,
+            "duration": 18,
+            "workerStart": 11,
+            "responseStart": 0,
+            "responseEnd": 27,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/pixel-studio/catalog.json",
+            "initiatorType": "fetch",
+            "startTime": 178,
+            "duration": 8,
+            "workerStart": 179,
+            "responseStart": 0,
+            "responseEnd": 186,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/pixel-studio/sword/polish-rig.json",
+            "initiatorType": "fetch",
+            "startTime": 178,
+            "duration": 14,
+            "workerStart": 179,
+            "responseStart": 0,
+            "responseEnd": 192,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          }
+        ],
+        "resourceCount": 9,
+        "resourcesTruncated": false
+      },
+      "loadToReadyMs": 3403,
+      "metrics": {
+        "count": 141,
+        "meanMs": 17.25531914893617,
+        "p50Ms": 17,
+        "p95Ms": 22,
+        "maxMs": 29,
+        "over50": 0
+      },
+      "requestToFirstSampleMs": 188,
+      "viewportStart": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "actionStarts": [
+        {
+          "at": 654,
+          "interval": 28,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        },
+        {
+          "at": 1287,
+          "interval": 17,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "folder": "iphone-versioned-offline",
+      "file": "raw/demon-normal-1.json",
+      "sha256": "611cabcdbaab86af1e5e311d5e1373d01947e1ab8481fccab894eda8b6e80cb8",
+      "startedAt": "2026-11-03T11:51:33.803Z",
+      "code": {
+        "commit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "オフライン",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+        "online": false,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-b03a0b501518",
+        "viewport": {
+          "width": 366,
+          "height": 693,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 693
+        },
+        "reducedMotion": false
+      },
+      "loading": {
+        "version": "battle-load-timing-1",
+        "frameNavigationMs": 204,
+        "postLoadReadyMs": 3235,
+        "collectionMs": 0,
+        "navigation": {
+          "path": "/battle-flow-b03a0b501518",
+          "startTime": 0,
+          "duration": 185,
+          "workerStart": 1,
+          "fetchStart": 0,
+          "requestStart": 2,
+          "responseStart": 5,
+          "responseEnd": 11,
+          "domInteractive": 41,
+          "domContentLoadedEventEnd": 185,
+          "loadEventEnd": 185
+        },
+        "resources": [
+          {
+            "path": "/battle-flow-b03a0b501518",
+            "initiatorType": "iframe",
+            "startTime": 1,
+            "duration": 10,
+            "workerStart": 1,
+            "responseStart": 0,
+            "responseEnd": 11,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+            "initiatorType": "link",
+            "startTime": 10,
+            "duration": 0,
+            "workerStart": 0,
+            "responseStart": 0,
+            "responseEnd": 10,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battleFlowLab-3ORmtM6_.js",
+            "initiatorType": "script",
+            "startTime": 10,
+            "duration": 4,
+            "workerStart": 11,
+            "responseStart": 0,
+            "responseEnd": 14,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/dist-uBLkovTh.js",
+            "initiatorType": "link",
+            "startTime": 10,
+            "duration": 13,
+            "workerStart": 11,
+            "responseStart": 0,
+            "responseEnd": 23,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/BattleStage-CIwPlrZA.js",
+            "initiatorType": "link",
+            "startTime": 10,
+            "duration": 14,
+            "workerStart": 11,
+            "responseStart": 0,
+            "responseEnd": 24,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battle-CYDFt9dL.js",
+            "initiatorType": "link",
+            "startTime": 11,
+            "duration": 21,
+            "workerStart": 12,
+            "responseStart": 0,
+            "responseEnd": 32,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battle-CYfhl_zL.css",
+            "initiatorType": "link",
+            "startTime": 11,
+            "duration": 22,
+            "workerStart": 12,
+            "responseStart": 0,
+            "responseEnd": 33,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battleFlowLab--35yeapV.css",
+            "initiatorType": "link",
+            "startTime": 11,
+            "duration": 24,
+            "workerStart": 12,
+            "responseStart": 0,
+            "responseEnd": 35,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/pixel-studio/catalog.json",
+            "initiatorType": "fetch",
+            "startTime": 184,
+            "duration": 12,
+            "workerStart": 185,
+            "responseStart": 0,
+            "responseEnd": 196,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/pixel-studio/sword/polish-rig.json",
+            "initiatorType": "fetch",
+            "startTime": 184,
+            "duration": 18,
+            "workerStart": 185,
+            "responseStart": 0,
+            "responseEnd": 202,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          }
+        ],
+        "resourceCount": 10,
+        "resourcesTruncated": false
+      },
+      "loadToReadyMs": 3439,
+      "metrics": {
+        "count": 140,
+        "meanMs": 17.52857142857143,
+        "p50Ms": 17,
+        "p95Ms": 23,
+        "maxMs": 37,
+        "over50": 0
+      },
+      "requestToFirstSampleMs": 164,
+      "viewportStart": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "actionStarts": [
+        {
+          "at": 643,
+          "interval": 32,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        },
+        {
+          "at": 1283,
+          "interval": 20,
+          "phase": "WINDUP",
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "time": 0
+        }
+      ]
+    }
+  ],
+  "offlineMinusOnlineMs": {
+    "totalMs": 36,
+    "frameNavigationMs": 7,
+    "postLoadReadyMs": 29
+  },
+  "reportedOfflineCondition": true,
+  "browserReportedOffline": true,
+  "offlineReplayComplete": true,
+  "parentReloadIndependentlyAttested": false,
+  "networkIsolationIndependentlyAttested": false,
+  "cacheHitIndependentlyAttested": false,
+  "sameTabContinuityAttested": false,
+  "singleOfflineReplayP95AndSlowGapThresholdsMet": true,
+  "stablePerformanceAccepted": false,
+  "q5Complete": false,
+  "limits": [
+    "The user-entered offline condition and navigator.onLine=false are retained together; network isolation, the parent reload and tab continuity are not independently attested.",
+    "Online and offline conditions each have one trial. Timing differences are observations, not a stable improvement or cache-hit rate.",
+    "The iframe resource entry overlaps document navigation and is not additional elapsed time. Zero resource bytes do not attest cache hits.",
+    "This prepared isolated replay does not verify a cold first visit, full gameplay saves, touch, app-switch recovery, sustained memory or thermal behavior."
+  ]
+}

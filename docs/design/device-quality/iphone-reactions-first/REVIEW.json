@@ -1,0 +1,239 @@
+{
+  "schema": "iphone-reactions-first-review-1",
+  "sha256": "410b3889a3115dd55b6a105a0da1dfd29623884e094fe711abd424b85eee012a",
+  "build": {
+    "commit": "43ee9771e79bc4b43cf3057ff6bba94df62dd7c2",
+    "dirty": false
+  },
+  "records": 131,
+  "actions": 27,
+  "pages": 1,
+  "newObservedWins": [
+    90,
+    91,
+    92,
+    93,
+    94,
+    95
+  ],
+  "newObservedLosses": [],
+  "totalObservedWins": 93,
+  "settledThrough": 95,
+  "oldUnobservedSerials": [
+    43
+  ],
+  "previousObservedLosses": [
+    67
+  ],
+  "checkpoints": [
+    {
+      "reason": "BOOT",
+      "revision": 516,
+      "sha256": "bb9dcec145a7fa2182619febc5a3301c10d246e2f2c9e1f047fa2f387653b8c8",
+      "matches": true,
+      "wallet": {
+        "col": 17796,
+        "lowOre": 253,
+        "midOre": 72,
+        "highOre": 23,
+        "soulDust": 4
+      }
+    },
+    {
+      "reason": "EXPORT",
+      "revision": 544,
+      "sha256": "0ddf5dc82fa9168159d3dcf69c521382218ead562e8b7fdadf3f6a7784b6eefc",
+      "matches": true,
+      "wallet": {
+        "col": 19382,
+        "lowOre": 269,
+        "midOre": 77,
+        "highOre": 24,
+        "soulDust": 4
+      }
+    }
+  ],
+  "switches": [
+    {
+      "serial": 90,
+      "pageMs": 40649,
+      "outgoingId": "PLAYER",
+      "incomingId": "DPS",
+      "spSpent": 25,
+      "enemyHpBefore": 1063,
+      "enemyHpAfter": 663,
+      "after": {
+        "switch": {
+          "enabled": true,
+          "code": "READY",
+          "hint": "1段 / 25 SP",
+          "outgoingId": "DPS",
+          "incomingId": "PLAYER"
+        },
+        "parry": {
+          "enabled": false,
+          "code": "REAR",
+          "hint": "自分は後衛",
+          "remainingCounts": null,
+          "windowCounts": 5
+        }
+      },
+      "playback": "COMPLETED",
+      "eventCount": 1
+    },
+    {
+      "serial": 90,
+      "pageMs": 42797,
+      "outgoingId": "DPS",
+      "incomingId": "PLAYER",
+      "spSpent": 25,
+      "enemyHpBefore": 663,
+      "enemyHpAfter": 663,
+      "after": {
+        "switch": {
+          "enabled": true,
+          "code": "READY",
+          "hint": "2段 / 25 SP",
+          "outgoingId": "PLAYER",
+          "incomingId": "DPS"
+        },
+        "parry": {
+          "enabled": false,
+          "code": "NO_TELEGRAPH",
+          "hint": "予兆を待つ",
+          "remainingCounts": null,
+          "windowCounts": 5
+        }
+      },
+      "playback": "NO_EVENTS",
+      "eventCount": 0
+    },
+    {
+      "serial": 90,
+      "pageMs": 44467,
+      "outgoingId": "PLAYER",
+      "incomingId": "DPS",
+      "spSpent": 25,
+      "enemyHpBefore": 663,
+      "enemyHpAfter": 11,
+      "after": {
+        "switch": {
+          "enabled": false,
+          "code": "COOLDOWN",
+          "hint": "あと30c",
+          "outgoingId": "DPS",
+          "incomingId": "PLAYER"
+        },
+        "parry": {
+          "enabled": false,
+          "code": "REAR",
+          "hint": "自分は後衛",
+          "remainingCounts": null,
+          "windowCounts": 5
+        }
+      },
+      "playback": "COMPLETED",
+      "eventCount": 1
+    },
+    {
+      "serial": 91,
+      "pageMs": 82777,
+      "outgoingId": "PLAYER",
+      "incomingId": "DPS",
+      "spSpent": 25,
+      "enemyHpBefore": 107,
+      "enemyHpAfter": 0,
+      "after": null,
+      "playback": "COMPLETED",
+      "eventCount": 1
+    },
+    {
+      "serial": 94,
+      "pageMs": 104452,
+      "outgoingId": "PLAYER",
+      "incomingId": "HEAL",
+      "spSpent": 25,
+      "enemyHpBefore": 531,
+      "enemyHpAfter": 329,
+      "after": {
+        "switch": {
+          "enabled": false,
+          "code": "NO_RESPONDER",
+          "hint": "後衛25 SP不足",
+          "outgoingId": "HEAL",
+          "incomingId": null
+        },
+        "parry": {
+          "enabled": false,
+          "code": "REAR",
+          "hint": "自分は後衛",
+          "remainingCounts": null,
+          "windowCounts": 5
+        }
+      },
+      "playback": "COMPLETED",
+      "eventCount": 1
+    }
+  ],
+  "thirdChainObserved": true,
+  "missingSwitchPlayback": [
+    {
+      "serial": 90,
+      "pageMs": 42797,
+      "outgoingId": "DPS",
+      "incomingId": "PLAYER",
+      "spSpent": 25,
+      "enemyHpBefore": 663,
+      "enemyHpAfter": 663,
+      "after": {
+        "switch": {
+          "enabled": true,
+          "code": "READY",
+          "hint": "2段 / 25 SP",
+          "outgoingId": "PLAYER",
+          "incomingId": "DPS"
+        },
+        "parry": {
+          "enabled": false,
+          "code": "NO_TELEGRAPH",
+          "hint": "予兆を待つ",
+          "remainingCounts": null,
+          "windowCounts": 5
+        }
+      },
+      "playback": "NO_EVENTS",
+      "eventCount": 0
+    }
+  ],
+  "xp": {
+    "allMembersAtCurrentCap": true,
+    "level": 10,
+    "xp": 999,
+    "cap": 10,
+    "canonicalGrantedAtCap": 0
+  },
+  "parryAttempts": 0,
+  "parryReasons": [
+    "NO_TELEGRAPH",
+    "REAR",
+    "SP"
+  ],
+  "bossActions": 0,
+  "phaseChanges": [],
+  "timing": {
+    "allActionsMaxCallbackIntervalMs": 50,
+    "combatActions": 14,
+    "combatCallbackIntervals": 628,
+    "combatMaxCallbackIntervalMs": 50,
+    "combatOver50": 0,
+    "combatP95Over33": 2
+  },
+  "visibilityChanges": 4,
+  "activeActionVisibilityChanges": 0,
+  "limits": {
+    "noReloadInThisReport": true,
+    "disabledButtonAttemptsNotReliablyRecorded": true,
+    "callbackIntervalsNotPresentedFps": true,
+    "physicalParrySuccessNotRetested": true
+  }
+}

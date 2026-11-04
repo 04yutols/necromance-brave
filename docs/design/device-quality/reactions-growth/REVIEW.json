@@ -1,0 +1,355 @@
+{
+  "schema": "progression-reactions-review-1",
+  "sha256": "744be3e7dad380268e1be5c1778bc741b52c2ea0dee2b38329f77538f92eda80",
+  "records": 715,
+  "build": {
+    "commit": "a7040e6466c531e0edff15b9ea59e7b582f86778",
+    "dirty": false
+  },
+  "pageOpens": 1,
+  "actions": 162,
+  "errors": [],
+  "actionErrors": 0,
+  "checks": [
+    {
+      "reason": "BOOT",
+      "revision": 344,
+      "sha256": "5bebeca26029cc840b84b7f87a2a4505431ab170608283c7d311d853a32118e2",
+      "matches": true,
+      "level": 8,
+      "wallet": {
+        "col": 10252,
+        "lowOre": 163,
+        "midOre": 42,
+        "highOre": 16,
+        "soulDust": 0
+      }
+    },
+    {
+      "reason": "EXPORT",
+      "revision": 516,
+      "sha256": "bb9dcec145a7fa2182619febc5a3301c10d246e2f2c9e1f047fa2f387653b8c8",
+      "matches": true,
+      "level": 10,
+      "wallet": {
+        "col": 17796,
+        "lowOre": 253,
+        "midOre": 72,
+        "highOre": 23,
+        "soulDust": 4
+      }
+    }
+  ],
+  "wins": [
+    {
+      "serial": 58,
+      "rank": "ELITE"
+    },
+    {
+      "serial": 59,
+      "rank": "NORMAL"
+    },
+    {
+      "serial": 60,
+      "rank": "NORMAL"
+    },
+    {
+      "serial": 61,
+      "rank": "ELITE"
+    },
+    {
+      "serial": 62,
+      "rank": "ELITE"
+    },
+    {
+      "serial": 63,
+      "rank": "ELITE"
+    },
+    {
+      "serial": 64,
+      "rank": "NORMAL"
+    },
+    {
+      "serial": 65,
+      "rank": "NORMAL"
+    },
+    {
+      "serial": 66,
+      "rank": "NORMAL"
+    },
+    {
+      "serial": 68,
+      "rank": "ELITE"
+    },
+    {
+      "serial": 69,
+      "rank": "NORMAL"
+    },
+    {
+      "serial": 70,
+      "rank": "NORMAL"
+    },
+    {
+      "serial": 71,
+      "rank": "NORMAL"
+    },
+    {
+      "serial": 72,
+      "rank": "NORMAL"
+    },
+    {
+      "serial": 73,
+      "rank": "ELITE"
+    },
+    {
+      "serial": 74,
+      "rank": "NORMAL"
+    },
+    {
+      "serial": 75,
+      "rank": "ELITE"
+    },
+    {
+      "serial": 76,
+      "rank": "NORMAL"
+    },
+    {
+      "serial": 77,
+      "rank": "ELITE"
+    },
+    {
+      "serial": 78,
+      "rank": "ELITE"
+    },
+    {
+      "serial": 79,
+      "rank": "ELITE"
+    },
+    {
+      "serial": 80,
+      "rank": "ELITE"
+    },
+    {
+      "serial": 81,
+      "rank": "NORMAL"
+    },
+    {
+      "serial": 82,
+      "rank": "NORMAL"
+    },
+    {
+      "serial": 83,
+      "rank": "SUB_BOSS"
+    },
+    {
+      "serial": 84,
+      "rank": "ELITE"
+    },
+    {
+      "serial": 85,
+      "rank": "ELITE"
+    },
+    {
+      "serial": 86,
+      "rank": "ELITE"
+    },
+    {
+      "serial": 87,
+      "rank": "NORMAL"
+    },
+    {
+      "serial": 88,
+      "rank": "ELITE"
+    },
+    {
+      "serial": 89,
+      "rank": "NORMAL"
+    }
+  ],
+  "losses": [
+    {
+      "serial": 67,
+      "rank": "ELITE"
+    }
+  ],
+  "winCount": 31,
+  "previousObservedWinCount": 56,
+  "totalObservedWins": 87,
+  "settledThrough": 89,
+  "oldUnobservedSerials": [
+    43
+  ],
+  "levelChanges": [
+    {
+      "action": "act",
+      "serial": 83,
+      "before": 8,
+      "after": 10
+    }
+  ],
+  "parries": [
+    {
+      "serial": 58,
+      "requestedNode": "ENEMY_F001_4_HEAVY",
+      "resolvedNodes": [
+        "ENEMY_F001_4_HEAVY"
+      ],
+      "targets": [
+        {
+          "id": "TANK",
+          "parried": false,
+          "evaded": true
+        }
+      ],
+      "selfParried": false,
+      "outcome": "COMPLETED"
+    },
+    {
+      "serial": 67,
+      "requestedNode": "ENEMY_F001_4_HEAVY",
+      "resolvedNodes": [
+        "ENEMY_F001_4_ULT"
+      ],
+      "targets": [
+        {
+          "id": "PLAYER",
+          "parried": false,
+          "evaded": false
+        }
+      ],
+      "selfParried": false,
+      "outcome": "COMPLETED"
+    },
+    {
+      "serial": 68,
+      "requestedNode": "ENEMY_F001_4_HEAVY",
+      "resolvedNodes": [
+        "ENEMY_F001_4_NORMAL"
+      ],
+      "targets": [
+        {
+          "id": "TANK",
+          "parried": false,
+          "evaded": false
+        }
+      ],
+      "selfParried": false,
+      "outcome": "COMPLETED"
+    },
+    {
+      "serial": 69,
+      "requestedNode": "ENEMY_F001_0_HEAVY",
+      "resolvedNodes": [
+        "ENEMY_F001_0_HEAVY"
+      ],
+      "targets": [
+        {
+          "id": "TANK",
+          "parried": false,
+          "evaded": false
+        }
+      ],
+      "selfParried": false,
+      "outcome": "COMPLETED"
+    },
+    {
+      "serial": 72,
+      "requestedNode": "ENEMY_F001_0_ULT",
+      "resolvedNodes": [],
+      "targets": [],
+      "selfParried": false,
+      "outcome": "COMPLETED"
+    },
+    {
+      "serial": 73,
+      "requestedNode": "ENEMY_F001_4_HEAVY",
+      "resolvedNodes": [
+        "ENEMY_F001_4_HEAVY"
+      ],
+      "targets": [
+        {
+          "id": "TANK",
+          "parried": false,
+          "evaded": false
+        }
+      ],
+      "selfParried": false,
+      "outcome": "COMPLETED"
+    },
+    {
+      "serial": 75,
+      "requestedNode": "ENEMY_F001_4_HEAVY",
+      "resolvedNodes": [
+        "ENEMY_F001_4_HEAVY"
+      ],
+      "targets": [
+        {
+          "id": "TANK",
+          "parried": false,
+          "evaded": false
+        }
+      ],
+      "selfParried": false,
+      "outcome": "COMPLETED"
+    },
+    {
+      "serial": 77,
+      "requestedNode": "ENEMY_F001_4_ULT",
+      "resolvedNodes": [],
+      "targets": [],
+      "selfParried": false,
+      "outcome": "COMPLETED"
+    },
+    {
+      "serial": 82,
+      "requestedNode": "ENEMY_F001_2_ULT",
+      "resolvedNodes": [],
+      "targets": [],
+      "selfParried": false,
+      "outcome": "COMPLETED"
+    },
+    {
+      "serial": 83,
+      "requestedNode": "ENEMY_F001_6_PART_RIGHT_ARM",
+      "resolvedNodes": [
+        "ENEMY_F001_6_PART_RIGHT_ARM"
+      ],
+      "targets": [
+        {
+          "id": "PLAYER",
+          "parried": true,
+          "evaded": false
+        }
+      ],
+      "selfParried": true,
+      "outcome": "COMPLETED"
+    },
+    {
+      "serial": 86,
+      "requestedNode": "ENEMY_F001_5_HEAVY",
+      "resolvedNodes": [
+        "ENEMY_F001_5_HEAVY"
+      ],
+      "targets": [
+        {
+          "id": "TANK",
+          "parried": false,
+          "evaded": false
+        }
+      ],
+      "selfParried": false,
+      "outcome": "COMPLETED"
+    }
+  ],
+  "parryAttempts": 11,
+  "selfParrySuccesses": 1,
+  "switchActions": 0,
+  "phaseChanges": [],
+  "bossActions": 0,
+  "limits": {
+    "xpBalancesNotRecordedInThisBuild": true,
+    "disabledButtonAttemptsNotReliablyRecorded": true,
+    "commandCompletionDoesNotProveParrySuccess": true,
+    "callbackIntervalsAreNotPresentedFps": true
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": "versioned-load-shared-assets-1",
+  "baselineImplementationCommit": "d64b348dec265a988861cb518675353b068c2935",
+  "assets": [
+    {
+      "file": "battle-CYfhl_zL.css",
+      "sha256": "479bdb82202d16334c690a7dc3c4da62162c465bc499bcfa16228bff1607e67b",
+      "unchanged": true
+    },
+    {
+      "file": "BattleStage-CIwPlrZA.js",
+      "sha256": "47f1ae608e843d94db24f6e56335d02bdb5c30b2025be5513acc20cf24872ef7",
+      "unchanged": true
+    },
+    {
+      "file": "dist-uBLkovTh.js",
+      "sha256": "5c124b550fe22c8db30beb89413a223dbf75250f358f23fd9edddb3a11e05c6b",
+      "unchanged": true
+    },
+    {
+      "file": "battle-CYDFt9dL.js",
+      "sha256": "bba904a7a63c82264827d68829c958ec28c7f2c0c1ca29abe839214e221f6a63",
+      "unchanged": true
+    }
+  ],
+  "scope": "Shared engine, battle scene and CSS remain byte-identical. Only delivery/cache policy and build metadata differ."
+}

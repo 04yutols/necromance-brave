@@ -1,0 +1,162 @@
+{
+  "version": "combat-heads-1",
+  "digest": "a3221d100e8ffeeb4a51fed06b66b79be9d7d3f81263a5cd5ef4523b38744eb5",
+  "previousCommit": "e72a2e4",
+  "comparison": {
+    "columns": [
+      "PREVIOUS",
+      "CORRECTED"
+    ],
+    "rows": [
+      "DPS",
+      "TANK"
+    ],
+    "integerScale": 4
+  },
+  "review": [
+    {
+      "actor": "DPS",
+      "source": {
+        "rig": "ONE_HAND",
+        "pose": "STRIKE",
+        "crop": [
+          28,
+          0,
+          66,
+          62
+        ],
+        "pivot": [
+          37,
+          58
+        ],
+        "outline": [
+          [
+            0,
+            0
+          ],
+          [
+            66,
+            0
+          ],
+          [
+            66,
+            39
+          ],
+          [
+            57,
+            43
+          ],
+          [
+            54,
+            48
+          ],
+          [
+            32,
+            48
+          ],
+          [
+            23,
+            42
+          ],
+          [
+            0,
+            42
+          ]
+        ]
+      },
+      "facing": "RIGHT",
+      "expression": "OPEN_EYES",
+      "headSha256": "885f448623d624dc3d04ec822859ef3c20e50581cd86c2b93a2ab36eb1a4d114"
+    },
+    {
+      "actor": "TANK",
+      "source": {
+        "rig": "TWO_HAND",
+        "pose": "STRIKE",
+        "crop": [
+          9,
+          -8,
+          66,
+          62
+        ],
+        "pivot": [
+          37,
+          58
+        ],
+        "outline": [
+          [
+            0,
+            0
+          ],
+          [
+            66,
+            0
+          ],
+          [
+            66,
+            36
+          ],
+          [
+            60,
+            40
+          ],
+          [
+            55,
+            48
+          ],
+          [
+            36,
+            48
+          ],
+          [
+            29,
+            40
+          ],
+          [
+            22,
+            37
+          ],
+          [
+            0,
+            37
+          ]
+        ]
+      },
+      "facing": "RIGHT",
+      "expression": "OPEN_EYES",
+      "headSha256": "fe3fbdbbe9e2c10185d07f1d24d135f2ba02c91996f751d7547fe1e05c2fde43"
+    }
+  ],
+  "poses": [
+    {
+      "actor": "DPS",
+      "time": 0,
+      "stage": "TELL"
+    },
+    {
+      "actor": "DPS",
+      "time": 280,
+      "stage": "HIT"
+    },
+    {
+      "actor": "DPS",
+      "time": 398,
+      "stage": "AFTERMATH"
+    },
+    {
+      "actor": "TANK",
+      "time": 0,
+      "stage": "TELL"
+    },
+    {
+      "actor": "TANK",
+      "time": 760,
+      "stage": "HIT"
+    },
+    {
+      "actor": "TANK",
+      "time": 948,
+      "stage": "AFTERMATH"
+    }
+  ]
+}

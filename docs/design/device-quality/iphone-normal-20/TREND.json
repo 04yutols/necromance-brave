@@ -1,0 +1,557 @@
+{
+  "version": "normal-20-trend-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "trialCount": 20,
+  "completed": 20,
+  "targetMet": 8,
+  "p95RangeMs": [
+    32,
+    40
+  ],
+  "pooled": {
+    "count": 2477,
+    "meanMs": 20.113039967702868,
+    "p95Ms": 35,
+    "maxMs": 124,
+    "over50": 20
+  },
+  "blocks": [
+    {
+      "trials": [
+        1,
+        5
+      ],
+      "p95PerTrial": [
+        37,
+        40,
+        39,
+        35,
+        33
+      ],
+      "pooled": {
+        "count": 609,
+        "meanMs": 20.60591133004926,
+        "p95Ms": 37,
+        "maxMs": 124,
+        "over50": 6
+      },
+      "meanRequestToFirstSampleMs": 193
+    },
+    {
+      "trials": [
+        6,
+        10
+      ],
+      "p95PerTrial": [
+        34,
+        33,
+        32,
+        32,
+        32
+      ],
+      "pooled": {
+        "count": 624,
+        "meanMs": 19.841346153846153,
+        "p95Ms": 33,
+        "maxMs": 55,
+        "over50": 5
+      },
+      "meanRequestToFirstSampleMs": 151.4
+    },
+    {
+      "trials": [
+        11,
+        15
+      ],
+      "p95PerTrial": [
+        33,
+        33,
+        35,
+        34,
+        35
+      ],
+      "pooled": {
+        "count": 621,
+        "meanMs": 19.933977455716587,
+        "p95Ms": 34,
+        "maxMs": 58,
+        "over50": 5
+      },
+      "meanRequestToFirstSampleMs": 155
+    },
+    {
+      "trials": [
+        16,
+        20
+      ],
+      "p95PerTrial": [
+        35,
+        33,
+        35,
+        35,
+        34
+      ],
+      "pooled": {
+        "count": 623,
+        "meanMs": 20.08186195826645,
+        "p95Ms": 35,
+        "maxMs": 56,
+        "over50": 4
+      },
+      "meanRequestToFirstSampleMs": 155.2
+    }
+  ],
+  "over50Samples": [
+    {
+      "trialIndex": 1,
+      "at": 899,
+      "interval": 124,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 2,
+      "at": 704,
+      "interval": 60,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 3,
+      "at": 699,
+      "interval": 58,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 4,
+      "at": 447,
+      "interval": 59,
+      "phase": "HIT",
+      "index": 0,
+      "actorId": "PLAYER",
+      "time": 261
+    },
+    {
+      "trialIndex": 4,
+      "at": 698,
+      "interval": 54,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 5,
+      "at": 663,
+      "interval": 54,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 6,
+      "at": 670,
+      "interval": 54,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 7,
+      "at": 661,
+      "interval": 54,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 8,
+      "at": 663,
+      "interval": 51,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 9,
+      "at": 658,
+      "interval": 52,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 10,
+      "at": 663,
+      "interval": 55,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 11,
+      "at": 662,
+      "interval": 51,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 12,
+      "at": 661,
+      "interval": 58,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 13,
+      "at": 676,
+      "interval": 53,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 14,
+      "at": 666,
+      "interval": 51,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 15,
+      "at": 676,
+      "interval": 53,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 16,
+      "at": 672,
+      "interval": 55,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 17,
+      "at": 671,
+      "interval": 55,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 18,
+      "at": 672,
+      "interval": 54,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    },
+    {
+      "trialIndex": 20,
+      "at": 684,
+      "interval": 56,
+      "phase": "WINDUP",
+      "index": 1,
+      "actorId": "DPS",
+      "time": 0
+    }
+  ],
+  "dpsStarts": [
+    {
+      "trialIndex": 1,
+      "samples": [
+        {
+          "at": 899,
+          "interval": 124,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 2,
+      "samples": [
+        {
+          "at": 704,
+          "interval": 60,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 3,
+      "samples": [
+        {
+          "at": 699,
+          "interval": 58,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 4,
+      "samples": [
+        {
+          "at": 698,
+          "interval": 54,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 5,
+      "samples": [
+        {
+          "at": 663,
+          "interval": 54,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 6,
+      "samples": [
+        {
+          "at": 670,
+          "interval": 54,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 7,
+      "samples": [
+        {
+          "at": 661,
+          "interval": 54,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 8,
+      "samples": [
+        {
+          "at": 663,
+          "interval": 51,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 9,
+      "samples": [
+        {
+          "at": 658,
+          "interval": 52,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 10,
+      "samples": [
+        {
+          "at": 663,
+          "interval": 55,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 11,
+      "samples": [
+        {
+          "at": 662,
+          "interval": 51,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 12,
+      "samples": [
+        {
+          "at": 661,
+          "interval": 58,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 13,
+      "samples": [
+        {
+          "at": 676,
+          "interval": 53,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 14,
+      "samples": [
+        {
+          "at": 666,
+          "interval": 51,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 15,
+      "samples": [
+        {
+          "at": 676,
+          "interval": 53,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 16,
+      "samples": [
+        {
+          "at": 672,
+          "interval": 55,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 17,
+      "samples": [
+        {
+          "at": 671,
+          "interval": 55,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 18,
+      "samples": [
+        {
+          "at": 672,
+          "interval": 54,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 19,
+      "samples": [
+        {
+          "at": 685,
+          "interval": 47,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "trialIndex": 20,
+      "samples": [
+        {
+          "at": 684,
+          "interval": 56,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ]
+    }
+  ],
+  "observedViewport": {
+    "width": 390,
+    "height": 645,
+    "dpr": 3,
+    "visualWidth": 390,
+    "visualHeight": 645
+  },
+  "allTrialViewportsStable": true,
+  "q5Complete": false
+}

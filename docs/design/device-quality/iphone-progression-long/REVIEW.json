@@ -1,0 +1,999 @@
+{
+  "inputSha256": "d85b3baa7e617e348987dbcdc3b5a1300fa132498943a738f66ab79e75520946",
+  "version": "iphone-progression-window-review-1",
+  "scope": "PARTIAL_USER_SUBMITTED_JOURNAL_WINDOW",
+  "build": {
+    "commit": "4019582c260a3623b8c5130cafcb6b25e5d00321",
+    "dirty": false
+  },
+  "sessionId": "ab038bed-76f2-4173-8f53-2cc1d20e6b46",
+  "recordCount": 1200,
+  "reportedDroppedRecords": 115,
+  "originalPrefixRecords": 108,
+  "recordsMissingBetweenExports": 7,
+  "fullJournalPreserved": false,
+  "completedActionsObserved": 274,
+  "recordedActionErrors": 0,
+  "continuationAnchor": {
+    "matched": true,
+    "revision": 22,
+    "serial": 3
+  },
+  "directlyObservedContinuationBattles": [
+    {
+      "seed": 4260564952,
+      "serial": 4,
+      "won": true,
+      "enemyId": "ENEMY_F001_1",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 5,
+      "won": true,
+      "enemyId": "ENEMY_F001_0",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 6,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 7,
+      "won": true,
+      "enemyId": "ENEMY_F001_1",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 8,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 9,
+      "won": true,
+      "enemyId": "ENEMY_F001_5",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 10,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 11,
+      "won": true,
+      "enemyId": "ENEMY_F001_0",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 12,
+      "won": true,
+      "enemyId": "RED_MIRROR_12",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 13,
+      "won": true,
+      "enemyId": "ENEMY_F001_1",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 14,
+      "won": true,
+      "enemyId": "ENEMY_F001_1",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 15,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 16,
+      "won": true,
+      "enemyId": "ENEMY_F001_1",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 17,
+      "won": true,
+      "enemyId": "ENEMY_F001_0",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 18,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 19,
+      "won": true,
+      "enemyId": "ENEMY_F001_1",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 20,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 21,
+      "won": true,
+      "enemyId": "ENEMY_F001_1",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 22,
+      "won": true,
+      "enemyId": "ENEMY_F001_0",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 23,
+      "won": true,
+      "enemyId": "RED_MIRROR_23",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 24,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 25,
+      "won": true,
+      "enemyId": "ENEMY_F001_5",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 26,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 27,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 28,
+      "won": true,
+      "enemyId": "RED_MIRROR_28",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 29,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 30,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 31,
+      "won": true,
+      "enemyId": "ENEMY_F001_0",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 32,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 33,
+      "won": true,
+      "enemyId": "ENEMY_F001_0",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 34,
+      "won": true,
+      "enemyId": "ENEMY_F001_1",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 35,
+      "won": true,
+      "enemyId": "RED_MIRROR_35",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 36,
+      "won": true,
+      "enemyId": "ENEMY_F001_1",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 37,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 38,
+      "won": true,
+      "enemyId": "ENEMY_F001_TRAP_MIMIC",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 39,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 40,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 41,
+      "won": true,
+      "enemyId": "ENEMY_F001_2",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 42,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 44,
+      "won": true,
+      "enemyId": "ENEMY_F001_3",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 45,
+      "won": true,
+      "enemyId": "ENEMY_F001_3",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 46,
+      "won": true,
+      "enemyId": "ENEMY_F001_TRAP_MIMIC",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 47,
+      "won": true,
+      "enemyId": "ENEMY_F001_5",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 48,
+      "won": true,
+      "enemyId": "ENEMY_F001_5",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 49,
+      "won": true,
+      "enemyId": "ENEMY_F001_5",
+      "rank": "ELITE"
+    }
+  ],
+  "combined": {
+    "observedUniqueBattles": 48,
+    "observedUniqueWins": 48,
+    "comparisonKey": "implementation commit + progression seed + combat serial",
+    "target": 20,
+    "remainingToTarget": 0,
+    "observationCountReachedTarget": true,
+    "naturalCampaign20BattlesIndependentlyCertified": false,
+    "q5Complete": false
+  },
+  "interruptedActions": [
+    {
+      "pageId": "fbed0260-ea3f-4a38-92c3-28cb444a5445",
+      "at": "2026-11-04T00:56:05.730Z",
+      "action": "act",
+      "value": "NORMAL",
+      "serial": 43,
+      "actionEndObserved": false,
+      "presentationCompletionObserved": false,
+      "won": null,
+      "nextBootPageId": "3c8175a2-8c68-4615-b4f7-98b8618ff212",
+      "nextBootSerial": 43,
+      "nextBootSettledSerial": 43,
+      "savedSettlementObserved": true,
+      "nextBootMemoryMatchesPersisted": true
+    }
+  ],
+  "matchedRequestedReloads": [
+    {
+      "beforePageId": "e36a8ad2-f9dd-40b6-9ead-83dc986af457",
+      "loadedPageId": "d1607140-a5fa-43ad-a3b0-acd7a6159ef3",
+      "revision": 85,
+      "serial": 12,
+      "matched": true
+    },
+    {
+      "beforePageId": "d1607140-a5fa-43ad-a3b0-acd7a6159ef3",
+      "loadedPageId": "dc2f6cb7-0512-4511-9839-bcfc02a34c1d",
+      "revision": 129,
+      "serial": 20,
+      "matched": true
+    },
+    {
+      "beforePageId": "dc2f6cb7-0512-4511-9839-bcfc02a34c1d",
+      "loadedPageId": "773907ed-1226-4106-98c6-b13f6c576e7b",
+      "revision": 223,
+      "serial": 36,
+      "matched": true
+    },
+    {
+      "beforePageId": "773907ed-1226-4106-98c6-b13f6c576e7b",
+      "loadedPageId": "fbed0260-ea3f-4a38-92c3-28cb444a5445",
+      "revision": 262,
+      "serial": 42,
+      "matched": true
+    }
+  ],
+  "finalExport": {
+    "matched": true,
+    "revision": 311,
+    "sha256": "4faf168c690b6dece4920ec53edb2174e03b5769ec8c2b61fc922424392d7fbd",
+    "state": {
+      "floor": 1,
+      "seed": 4260564952,
+      "level": 8,
+      "wallet": {
+        "col": 8846,
+        "lowOre": 136,
+        "midOre": 32,
+        "highOre": 14,
+        "soulDust": 0
+      },
+      "potions": {
+        "hp": 6,
+        "cleanse": 6
+      },
+      "spot": "SPOT_01_TOWN",
+      "depth": 1,
+      "combatSerial": 49,
+      "lastSettledCombatSerial": 49,
+      "collectedCol": 0,
+      "randomState": 586479191,
+      "actors": [
+        {
+          "id": "PLAYER",
+          "role": "PLAYER",
+          "hp": 800,
+          "sp": 100
+        },
+        {
+          "id": "DPS",
+          "role": "DPS",
+          "hp": 800,
+          "sp": 100
+        },
+        {
+          "id": "TANK",
+          "role": "TANK",
+          "hp": 1237,
+          "sp": 103
+        },
+        {
+          "id": "HEAL",
+          "role": "HEAL",
+          "hp": 972,
+          "sp": 103
+        }
+      ],
+      "pendingNode": null,
+      "hasCombatSnapshot": false
+    }
+  },
+  "returns": [
+    {
+      "at": "2026-11-04T00:42:18.397Z",
+      "collected": 213,
+      "walletIncrease": 213
+    },
+    {
+      "at": "2026-11-04T00:44:11.499Z",
+      "collected": 2865,
+      "walletIncrease": 2865
+    },
+    {
+      "at": "2026-11-04T00:45:36.718Z",
+      "collected": 1286,
+      "walletIncrease": 1286
+    },
+    {
+      "at": "2026-11-04T00:46:36.115Z",
+      "collected": 273,
+      "walletIncrease": 273
+    },
+    {
+      "at": "2026-11-04T00:47:00.165Z",
+      "collected": 21,
+      "walletIncrease": 21
+    },
+    {
+      "at": "2026-11-04T00:47:08.421Z",
+      "collected": 0,
+      "walletIncrease": 0
+    },
+    {
+      "at": "2026-11-04T00:50:22.199Z",
+      "collected": 2871,
+      "walletIncrease": 2871
+    },
+    {
+      "at": "2026-11-04T00:52:09.765Z",
+      "collected": 270,
+      "walletIncrease": 270
+    },
+    {
+      "at": "2026-11-04T00:53:43.046Z",
+      "collected": 1614,
+      "walletIncrease": 1614
+    },
+    {
+      "at": "2026-11-04T00:54:54.881Z",
+      "collected": 603,
+      "walletIncrease": 603
+    },
+    {
+      "at": "2026-11-04T00:55:45.612Z",
+      "collected": 635,
+      "walletIncrease": 635
+    },
+    {
+      "at": "2026-11-04T00:56:18.481Z",
+      "collected": 138,
+      "walletIncrease": 138
+    },
+    {
+      "at": "2026-11-04T00:57:17.301Z",
+      "collected": 1682,
+      "walletIncrease": 1682
+    },
+    {
+      "at": "2026-11-04T00:57:37.059Z",
+      "collected": 0,
+      "walletIncrease": 0
+    }
+  ],
+  "battleCallbacks": {
+    "actionCount": 106,
+    "intervalCount": 9775,
+    "perActionP95RangeMs": [
+      17,
+      50
+    ],
+    "maxMs": 140,
+    "over50Count": 18,
+    "pooledP95Ms": null
+  },
+  "allActionOver50Count": 28,
+  "slowActions": [
+    {
+      "at": "2026-11-04T00:41:44.029Z",
+      "action": "navigate",
+      "value": "map",
+      "battle": null,
+      "callbackIntervals": {
+        "count": 3,
+        "p95Ms": 69,
+        "maxMs": 69,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 192
+    },
+    {
+      "at": "2026-11-04T00:41:45.372Z",
+      "action": "spot",
+      "value": "1",
+      "battle": null,
+      "callbackIntervals": {
+        "count": 4,
+        "p95Ms": 73,
+        "maxMs": 73,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 152
+    },
+    {
+      "at": "2026-11-04T00:41:49.820Z",
+      "action": "node",
+      "value": "2",
+      "battle": null,
+      "callbackIntervals": {
+        "count": 3,
+        "p95Ms": 62,
+        "maxMs": 62,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 179
+    },
+    {
+      "at": "2026-11-04T00:41:54.857Z",
+      "action": "node",
+      "value": "1",
+      "battle": null,
+      "callbackIntervals": {
+        "count": 3,
+        "p95Ms": 65,
+        "maxMs": 65,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 185
+    },
+    {
+      "at": "2026-11-04T00:42:15.158Z",
+      "action": "act",
+      "value": "PARRY",
+      "battle": {
+        "finished": false,
+        "won": false,
+        "enemyId": "ENEMY_F001_0",
+        "enemyRank": "NORMAL",
+        "serial": 5
+      },
+      "callbackIntervals": {
+        "count": 245,
+        "p95Ms": 17,
+        "maxMs": 72,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 4179
+    },
+    {
+      "at": "2026-11-04T00:43:06.351Z",
+      "action": "act",
+      "value": "PARRY",
+      "battle": {
+        "finished": true,
+        "won": true,
+        "enemyId": "ENEMY_F001_1",
+        "enemyRank": "NORMAL",
+        "serial": 7
+      },
+      "callbackIntervals": {
+        "count": 21,
+        "p95Ms": 36,
+        "maxMs": 54,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 625
+    },
+    {
+      "at": "2026-11-04T00:45:13.273Z",
+      "action": "act",
+      "value": "NORMAL",
+      "battle": {
+        "finished": true,
+        "won": true,
+        "enemyId": "ENEMY_F001_1",
+        "enemyRank": "NORMAL",
+        "serial": 13
+      },
+      "callbackIntervals": {
+        "count": 50,
+        "p95Ms": 43,
+        "maxMs": 69,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 1315
+    },
+    {
+      "at": "2026-11-04T00:45:24.761Z",
+      "action": "act",
+      "value": "NORMAL",
+      "battle": {
+        "finished": false,
+        "won": false,
+        "enemyId": "ENEMY_F001_4",
+        "enemyRank": "ELITE",
+        "serial": 15
+      },
+      "callbackIntervals": {
+        "count": 144,
+        "p95Ms": 31,
+        "maxMs": 71,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 2807
+    },
+    {
+      "at": "2026-11-04T00:46:57.812Z",
+      "action": "act",
+      "value": "NORMAL",
+      "battle": {
+        "finished": true,
+        "won": true,
+        "enemyId": "ENEMY_F001_1",
+        "enemyRank": "NORMAL",
+        "serial": 21
+      },
+      "callbackIntervals": {
+        "count": 52,
+        "p95Ms": 50,
+        "maxMs": 80,
+        "over50Count": 2,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 1343
+    },
+    {
+      "at": "2026-11-04T00:47:18.838Z",
+      "action": "act",
+      "value": "NORMAL",
+      "battle": {
+        "finished": false,
+        "won": false,
+        "enemyId": "ENEMY_F001_0",
+        "enemyRank": "NORMAL",
+        "serial": 22
+      },
+      "callbackIntervals": {
+        "count": 217,
+        "p95Ms": 21,
+        "maxMs": 70,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 3726
+    },
+    {
+      "at": "2026-11-04T00:51:25.780Z",
+      "action": "upgrade",
+      "value": "BARGAIN_F1_0_3133375210",
+      "battle": null,
+      "callbackIntervals": {
+        "count": 2,
+        "p95Ms": 54,
+        "maxMs": 54,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 125
+    },
+    {
+      "at": "2026-11-04T00:51:40.498Z",
+      "action": "act",
+      "value": "NORMAL",
+      "battle": {
+        "finished": false,
+        "won": false,
+        "enemyId": "ENEMY_F001_4",
+        "enemyRank": "ELITE",
+        "serial": 29
+      },
+      "callbackIntervals": {
+        "count": 140,
+        "p95Ms": 37,
+        "maxMs": 72,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 2818
+    },
+    {
+      "at": "2026-11-04T00:51:56.224Z",
+      "action": "act",
+      "value": "PARRY",
+      "battle": {
+        "finished": false,
+        "won": false,
+        "enemyId": "ENEMY_F001_4",
+        "enemyRank": "ELITE",
+        "serial": 30
+      },
+      "callbackIntervals": {
+        "count": 137,
+        "p95Ms": 31,
+        "maxMs": 51,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 2536
+    },
+    {
+      "at": "2026-11-04T00:53:01.636Z",
+      "action": "spot",
+      "value": "1",
+      "battle": null,
+      "callbackIntervals": {
+        "count": 4,
+        "p95Ms": 57,
+        "maxMs": 57,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 119
+    },
+    {
+      "at": "2026-11-04T00:53:18.396Z",
+      "action": "act",
+      "value": "NORMAL",
+      "battle": {
+        "finished": true,
+        "won": true,
+        "enemyId": "ENEMY_F001_0",
+        "enemyRank": "NORMAL",
+        "serial": 33
+      },
+      "callbackIntervals": {
+        "count": 71,
+        "p95Ms": 24,
+        "maxMs": 53,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 1245
+    },
+    {
+      "at": "2026-11-04T00:53:26.876Z",
+      "action": "node",
+      "value": "0",
+      "battle": null,
+      "callbackIntervals": {
+        "count": 3,
+        "p95Ms": 54,
+        "maxMs": 54,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 111
+    },
+    {
+      "at": "2026-11-04T00:53:43.046Z",
+      "action": "return",
+      "value": "",
+      "battle": null,
+      "callbackIntervals": {
+        "count": 6,
+        "p95Ms": 56,
+        "maxMs": 56,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 172
+    },
+    {
+      "at": "2026-11-04T00:54:21.520Z",
+      "action": "act",
+      "value": "NORMAL",
+      "battle": {
+        "finished": false,
+        "won": false,
+        "enemyId": "ENEMY_F001_4",
+        "enemyRank": "ELITE",
+        "serial": 37
+      },
+      "callbackIntervals": {
+        "count": 248,
+        "p95Ms": 31,
+        "maxMs": 140,
+        "over50Count": 2,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 4647
+    },
+    {
+      "at": "2026-11-04T00:54:25.866Z",
+      "action": "act",
+      "value": "PARRY",
+      "battle": {
+        "finished": true,
+        "won": true,
+        "enemyId": "ENEMY_F001_4",
+        "enemyRank": "ELITE",
+        "serial": 37
+      },
+      "callbackIntervals": {
+        "count": 29,
+        "p95Ms": 46,
+        "maxMs": 69,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 822
+    },
+    {
+      "at": "2026-11-04T00:54:31.481Z",
+      "action": "chest",
+      "value": "DISARM",
+      "battle": null,
+      "callbackIntervals": {
+        "count": 3,
+        "p95Ms": 58,
+        "maxMs": 58,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 118
+    },
+    {
+      "at": "2026-11-04T00:54:41.658Z",
+      "action": "act",
+      "value": "NORMAL",
+      "battle": {
+        "finished": true,
+        "won": true,
+        "enemyId": "ENEMY_F001_TRAP_MIMIC",
+        "enemyRank": "ELITE",
+        "serial": 38
+      },
+      "callbackIntervals": {
+        "count": 100,
+        "p95Ms": 17,
+        "maxMs": 60,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 1761
+    },
+    {
+      "at": "2026-11-04T00:54:45.437Z",
+      "action": "act",
+      "value": "NORMAL",
+      "battle": {
+        "finished": false,
+        "won": false,
+        "enemyId": "ENEMY_F001_4",
+        "enemyRank": "ELITE",
+        "serial": 39
+      },
+      "callbackIntervals": {
+        "count": 49,
+        "p95Ms": 39,
+        "maxMs": 51,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 1099
+    },
+    {
+      "at": "2026-11-04T00:54:50.889Z",
+      "action": "act",
+      "value": "PARRY",
+      "battle": {
+        "finished": false,
+        "won": false,
+        "enemyId": "ENEMY_F001_4",
+        "enemyRank": "ELITE",
+        "serial": 39
+      },
+      "callbackIntervals": {
+        "count": 153,
+        "p95Ms": 33,
+        "maxMs": 58,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 2964
+    },
+    {
+      "at": "2026-11-04T00:55:10.317Z",
+      "action": "node",
+      "value": "2",
+      "battle": null,
+      "callbackIntervals": {
+        "count": 2,
+        "p95Ms": 101,
+        "maxMs": 101,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 159
+    },
+    {
+      "at": "2026-11-04T00:56:15.852Z",
+      "action": "act",
+      "value": "NORMAL",
+      "battle": {
+        "finished": true,
+        "won": true,
+        "enemyId": "ENEMY_F001_3",
+        "enemyRank": "NORMAL",
+        "serial": 44
+      },
+      "callbackIntervals": {
+        "count": 67,
+        "p95Ms": 23,
+        "maxMs": 66,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 1305
+    },
+    {
+      "at": "2026-11-04T00:57:11.638Z",
+      "action": "act",
+      "value": "NORMAL",
+      "battle": {
+        "finished": true,
+        "won": true,
+        "enemyId": "ENEMY_F001_5",
+        "enemyRank": "ELITE",
+        "serial": 49
+      },
+      "callbackIntervals": {
+        "count": 161,
+        "p95Ms": 17,
+        "maxMs": 67,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 2780
+    }
+  ],
+  "stablePerformanceAccepted": false,
+  "q5Complete": false
+}

@@ -1,0 +1,401 @@
+{
+  "motionRecipes": [
+    {
+      "version": "skill-vfx-1.0.0",
+      "libraryDigest": "48c66ddac0755edf51222f5b3d874faf50bc78db95888cd56a45cd01857e6d8a",
+      "sword": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "ab1ceef79c86b71a52be9d299f26fc0491b3880c640e7898da53f2d1863630ac",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER/pixel-studio",
+          "itemId": "studio/SWORD_1H",
+          "enemyId": "studio/WOLF",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 0,
+          "sparkSeed": 1463699278
+        },
+        "motion": {
+          "version": "sword-motion-3.0.0",
+          "style": "SWEEP",
+          "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+        }
+      },
+      "family": "NORMAL",
+      "intensity": 2,
+      "duration": 780,
+      "impactAt": 340,
+      "hits": [
+        {
+          "at": 340,
+          "native": 320,
+          "stop": 34,
+          "style": "SWEEP"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "version": "skill-vfx-1.0.0",
+      "libraryDigest": "48c66ddac0755edf51222f5b3d874faf50bc78db95888cd56a45cd01857e6d8a",
+      "sword": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "ab1ceef79c86b71a52be9d299f26fc0491b3880c640e7898da53f2d1863630ac",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER/pixel-studio",
+          "itemId": "studio/SWORD_1H",
+          "enemyId": "studio/WOLF",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 0,
+          "sparkSeed": 1463699278
+        },
+        "motion": {
+          "version": "sword-motion-3.0.0",
+          "style": "SWEEP",
+          "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+        }
+      },
+      "family": "FIRE",
+      "intensity": 2,
+      "duration": 944,
+      "impactAt": 451,
+      "hits": [
+        {
+          "at": 451,
+          "native": 320,
+          "stop": 38,
+          "style": "SWEEP"
+        }
+      ],
+      "parts": [
+        {
+          "id": "FIRE/AURA/1",
+          "start": 40,
+          "end": 547,
+          "seed": 2469981801,
+          "hit": 0
+        },
+        {
+          "id": "FIRE/SWEEP/1",
+          "start": 379,
+          "end": 595,
+          "seed": 2272002539,
+          "hit": 0
+        },
+        {
+          "id": "FIRE/IMPACT/1",
+          "start": 451,
+          "end": 579,
+          "seed": 1361123190,
+          "hit": 0
+        },
+        {
+          "id": "FIRE/RESIDUE/1",
+          "start": 451,
+          "end": 691,
+          "seed": 2390635043,
+          "hit": 0
+        }
+      ]
+    },
+    {
+      "version": "skill-vfx-1.0.0",
+      "libraryDigest": "48c66ddac0755edf51222f5b3d874faf50bc78db95888cd56a45cd01857e6d8a",
+      "sword": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "ab1ceef79c86b71a52be9d299f26fc0491b3880c640e7898da53f2d1863630ac",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER/pixel-studio",
+          "itemId": "studio/SWORD_1H",
+          "enemyId": "studio/WOLF",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 0,
+          "sparkSeed": 1463699278
+        },
+        "motion": {
+          "version": "sword-motion-3.0.0",
+          "style": "SWEEP",
+          "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+        }
+      },
+      "family": "LIGHTNING",
+      "intensity": 2,
+      "duration": 593,
+      "impactAt": 258,
+      "hits": [
+        {
+          "at": 258,
+          "native": 320,
+          "stop": 26,
+          "style": "SWEEP"
+        }
+      ],
+      "parts": [
+        {
+          "id": "LIGHTNING/AURA/1",
+          "start": 40,
+          "end": 354,
+          "seed": 2469981801,
+          "hit": 0
+        },
+        {
+          "id": "LIGHTNING/SWEEP/1",
+          "start": 186,
+          "end": 402,
+          "seed": 2272002539,
+          "hit": 0
+        },
+        {
+          "id": "LIGHTNING/IMPACT/1",
+          "start": 258,
+          "end": 386,
+          "seed": 1361123190,
+          "hit": 0
+        },
+        {
+          "id": "LIGHTNING/RESIDUE/1",
+          "start": 258,
+          "end": 498,
+          "seed": 2390635043,
+          "hit": 0
+        }
+      ]
+    },
+    {
+      "version": "skill-vfx-1.0.0",
+      "libraryDigest": "48c66ddac0755edf51222f5b3d874faf50bc78db95888cd56a45cd01857e6d8a",
+      "sword": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "ab1ceef79c86b71a52be9d299f26fc0491b3880c640e7898da53f2d1863630ac",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER/pixel-studio",
+          "itemId": "studio/SWORD_1H",
+          "enemyId": "studio/WOLF",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 0,
+          "sparkSeed": 1463699278
+        },
+        "motion": {
+          "version": "sword-motion-3.0.0",
+          "style": "SWEEP",
+          "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+        }
+      },
+      "family": "POWER",
+      "intensity": 2,
+      "duration": 1118,
+      "impactAt": 555,
+      "hits": [
+        {
+          "at": 555,
+          "native": 320,
+          "stop": 44,
+          "style": "SWEEP"
+        }
+      ],
+      "parts": [
+        {
+          "id": "POWER/AURA/1",
+          "start": 40,
+          "end": 651,
+          "seed": 2469981801,
+          "hit": 0
+        },
+        {
+          "id": "POWER/SWEEP/1",
+          "start": 483,
+          "end": 699,
+          "seed": 2272002539,
+          "hit": 0
+        },
+        {
+          "id": "POWER/IMPACT/1",
+          "start": 555,
+          "end": 683,
+          "seed": 1361123190,
+          "hit": 0
+        },
+        {
+          "id": "POWER/RESIDUE/1",
+          "start": 555,
+          "end": 795,
+          "seed": 2390635043,
+          "hit": 0
+        }
+      ]
+    },
+    {
+      "version": "skill-vfx-1.0.0",
+      "libraryDigest": "48c66ddac0755edf51222f5b3d874faf50bc78db95888cd56a45cd01857e6d8a",
+      "sword": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "ab1ceef79c86b71a52be9d299f26fc0491b3880c640e7898da53f2d1863630ac",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER/pixel-studio",
+          "itemId": "studio/SWORD_1H",
+          "enemyId": "studio/WOLF",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 0,
+          "sparkSeed": 1463699278
+        },
+        "motion": {
+          "version": "sword-motion-3.0.0",
+          "style": "SWEEP",
+          "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+        }
+      },
+      "family": "NORMAL",
+      "intensity": 2,
+      "duration": 780,
+      "impactAt": 340,
+      "hits": [
+        {
+          "at": 340,
+          "native": 320,
+          "stop": 34,
+          "style": "SWEEP"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "version": "skill-vfx-1.0.0",
+      "libraryDigest": "48c66ddac0755edf51222f5b3d874faf50bc78db95888cd56a45cd01857e6d8a",
+      "sword": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "ab1ceef79c86b71a52be9d299f26fc0491b3880c640e7898da53f2d1863630ac",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER/pixel-studio",
+          "itemId": "studio/SWORD_1H",
+          "enemyId": "studio/WOLF",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 0,
+          "sparkSeed": 1463699278
+        },
+        "motion": {
+          "version": "sword-motion-3.0.0",
+          "style": "SWEEP",
+          "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+        }
+      },
+      "family": "NORMAL",
+      "intensity": 2,
+      "duration": 780,
+      "impactAt": 340,
+      "hits": [
+        {
+          "at": 340,
+          "native": 320,
+          "stop": 34,
+          "style": "SWEEP"
+        }
+      ],
+      "parts": []
+    }
+  ],
+  "sharedPalette": 256,
+  "integerScale": 2,
+  "crop": [
+    24,
+    64,
+    360,
+    192
+  ],
+  "clips": [
+    {
+      "frames": 55,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/sword-horizontal/gifs/normal.gif",
+      "width": 720,
+      "durationMs": 1100,
+      "bytes": 455319,
+      "sha256": "b900cd5533a3e515eb235498399d36a41087c897f3fb1c81bc7c2ae5ec33bad1"
+    },
+    {
+      "frames": 64,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/sword-horizontal/gifs/fire.gif",
+      "width": 720,
+      "durationMs": 1280,
+      "bytes": 481360,
+      "sha256": "4d16963ebb4bb9858840e619965f33cdd46042f794aa31412058b1a1ffc85b48"
+    },
+    {
+      "frames": 46,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/sword-horizontal/gifs/lightning.gif",
+      "width": 720,
+      "durationMs": 920,
+      "bytes": 358211,
+      "sha256": "5484b550a037890c69c9f7367b465952dcb6678287ef676bd9328729fe910ee7"
+    },
+    {
+      "frames": 72,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/sword-horizontal/gifs/power.gif",
+      "width": 720,
+      "durationMs": 1440,
+      "bytes": 523612,
+      "sha256": "88b79504129be0c5c1bb22a6931b29b45b37cca0135fb2179eb5c4088fc3def8"
+    },
+    {
+      "frames": 55,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/sword-horizontal/gifs/normal-slow.gif",
+      "width": 720,
+      "durationMs": 2200,
+      "bytes": 455319,
+      "sha256": "72dc91e34fc7f4232baad3f35f61c3b62d2270badf6d48e19ed1fa907ac69b6e"
+    },
+    {
+      "frames": 55,
+      "height": 768,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/sword-horizontal/gifs/before-after.gif",
+      "width": 720,
+      "durationMs": 1100,
+      "bytes": 938265,
+      "sha256": "bbfa5fbfeefccef1588ff20c1ca34a5cb00270e8b9d8309395e9cea4f849d5ca"
+    }
+  ]
+}

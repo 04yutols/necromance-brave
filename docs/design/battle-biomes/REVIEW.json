@@ -1,0 +1,261 @@
+{
+  "generationBrief": {
+    "version": "battle-environment-2",
+    "themes": {
+      "ASHLAR_HALL": [
+        "chipped ashlar",
+        "recessed arch",
+        "framing piers",
+        "staggered paving",
+        "iron sconces",
+        "weathered cloth"
+      ],
+      "CAVERN": [
+        "layered rock cavity",
+        "angular side outcrops",
+        "irregular bedrock",
+        "cool mineral bounce"
+      ],
+      "OVERGROWN_RUINS": [
+        "broken ashlar",
+        "exposed root trunks",
+        "hanging vines",
+        "moss pockets",
+        "weathered steps"
+      ]
+    },
+    "composition": "Keep strong contours and light at the sides. Keep the central combat plane quiet. Roots end at the back wall; no foreground branches or glowing seams across faces.",
+    "grounding": "One upper-left light direction, diffuse cast shadow and narrow foot contact. Floating bodies keep a weaker ground shadow and no false foot contact.",
+    "identity": "Resolve authored spot identity before the broad tier biome. Preserve seed, floor and spot in the recipe. Viewport determines projection only. Never use the combat PRNG."
+  },
+  "records": [
+    {
+      "seed": 765976805,
+      "site": {
+        "version": "battle-site-1",
+        "floor": 1,
+        "spotId": "SPOT_02_FIELD",
+        "spotName": "白骨の荒野",
+        "tier": 1,
+        "floorTheme": "石造迷宮・黒鉄荒野",
+        "element": "DARK",
+        "theme": "ASHLAR_HALL"
+      },
+      "version": "battle-environment-2",
+      "projection": {
+        "width": 384,
+        "height": 835,
+        "horizon": 267
+      },
+      "composition": {
+        "version": "battle-composition-2",
+        "top": 204.86597938144328,
+        "bottom": 603.7113402061855,
+        "depth": 64,
+        "partyScale": 0.88,
+        "partyGround": 512.4611958762886,
+        "enemyScale": 0.8471349704930515,
+        "enemyX": 277,
+        "enemyGround": 494.86119587628855,
+        "cssScale": 1.0104166666666667,
+        "height": 835,
+        "enemyWidth": 210.12,
+        "enemyHeight": 139.05
+      },
+      "recipeDigest": "cf8579ec0d2ccc29bcca4e2970db64a4e6078e0609c7ebbeaba080b64e84774e",
+      "width": 390,
+      "height": 844,
+      "pngDigest": "3c38244008097e96ce52b2966555ebf1a82cc3cca253e2595ad3276ea2540a08"
+    },
+    {
+      "seed": 765976805,
+      "site": {
+        "version": "battle-site-1",
+        "floor": 1,
+        "spotId": "SPOT_02_FIELD",
+        "spotName": "白骨の荒野",
+        "tier": 1,
+        "floorTheme": "石造迷宮・黒鉄荒野",
+        "element": "DARK",
+        "theme": "ASHLAR_HALL"
+      },
+      "version": "battle-environment-2",
+      "projection": {
+        "width": 384,
+        "height": 686,
+        "horizon": 220
+      },
+      "composition": {
+        "version": "battle-composition-2",
+        "top": 220.9811320754717,
+        "bottom": 405.7358490566038,
+        "depth": 50,
+        "partyScale": 0.88,
+        "partyGround": 393.80796226415094,
+        "enemyScale": 0.8471349704930515,
+        "enemyX": 277,
+        "enemyGround": 376.2079622641509,
+        "cssScale": 0.828125,
+        "height": 686,
+        "enemyWidth": 210.12,
+        "enemyHeight": 139.05
+      },
+      "recipeDigest": "cf8579ec0d2ccc29bcca4e2970db64a4e6078e0609c7ebbeaba080b64e84774e",
+      "width": 320,
+      "height": 568,
+      "pngDigest": "8a7a29ac6ae5cd81383b456a642dfa5d74f91fc92c46dc2780599fe1e837fd35"
+    },
+    {
+      "seed": 765976805,
+      "site": {
+        "version": "battle-site-1",
+        "floor": 1,
+        "spotId": "SPOT_04_SUB_DUNGEON",
+        "spotName": "酸性鍾乳洞",
+        "tier": 1,
+        "floorTheme": "石造迷宮・黒鉄荒野",
+        "element": "DARK",
+        "theme": "CAVERN"
+      },
+      "version": "battle-environment-2",
+      "projection": {
+        "width": 384,
+        "height": 835,
+        "horizon": 267
+      },
+      "composition": {
+        "version": "battle-composition-2",
+        "top": 204.86597938144328,
+        "bottom": 603.7113402061855,
+        "depth": 64,
+        "partyScale": 0.88,
+        "partyGround": 512.4611958762886,
+        "enemyScale": 0.8471349704930515,
+        "enemyX": 277,
+        "enemyGround": 494.86119587628855,
+        "cssScale": 1.0104166666666667,
+        "height": 835,
+        "enemyWidth": 210.12,
+        "enemyHeight": 139.05
+      },
+      "recipeDigest": "5ad6d6f5b018c03deeaee44cb4d0e15a1b6e696b26f1a141ed21351001303975",
+      "width": 390,
+      "height": 844,
+      "pngDigest": "49586a620f79e73ef63b740b7fd48f5e5f356da53ea1ce194e57b3cd1f74bd31"
+    },
+    {
+      "seed": 765976805,
+      "site": {
+        "version": "battle-site-1",
+        "floor": 1,
+        "spotId": "SPOT_04_SUB_DUNGEON",
+        "spotName": "酸性鍾乳洞",
+        "tier": 1,
+        "floorTheme": "石造迷宮・黒鉄荒野",
+        "element": "DARK",
+        "theme": "CAVERN"
+      },
+      "version": "battle-environment-2",
+      "projection": {
+        "width": 384,
+        "height": 686,
+        "horizon": 220
+      },
+      "composition": {
+        "version": "battle-composition-2",
+        "top": 220.9811320754717,
+        "bottom": 405.7358490566038,
+        "depth": 50,
+        "partyScale": 0.88,
+        "partyGround": 393.80796226415094,
+        "enemyScale": 0.8471349704930515,
+        "enemyX": 277,
+        "enemyGround": 376.2079622641509,
+        "cssScale": 0.828125,
+        "height": 686,
+        "enemyWidth": 210.12,
+        "enemyHeight": 139.05
+      },
+      "recipeDigest": "5ad6d6f5b018c03deeaee44cb4d0e15a1b6e696b26f1a141ed21351001303975",
+      "width": 320,
+      "height": 568,
+      "pngDigest": "b6bd4b97ed14607cd27c8a9ebaacd53e79eaaa555e00d82bcbda4510ba229192"
+    },
+    {
+      "seed": 765976805,
+      "site": {
+        "version": "battle-site-1",
+        "floor": 3,
+        "spotId": "SPOT_04_SUB_DUNGEON",
+        "spotName": "腐食根の地下神殿",
+        "tier": 1,
+        "floorTheme": "石造迷宮・黒鉄荒野",
+        "element": "DARK",
+        "theme": "OVERGROWN_RUINS"
+      },
+      "version": "battle-environment-2",
+      "projection": {
+        "width": 384,
+        "height": 835,
+        "horizon": 267
+      },
+      "composition": {
+        "version": "battle-composition-2",
+        "top": 204.86597938144328,
+        "bottom": 603.7113402061855,
+        "depth": 64,
+        "partyScale": 0.88,
+        "partyGround": 512.4611958762886,
+        "enemyScale": 0.8471349704930515,
+        "enemyX": 277,
+        "enemyGround": 494.86119587628855,
+        "cssScale": 1.0104166666666667,
+        "height": 835,
+        "enemyWidth": 210.12,
+        "enemyHeight": 139.05
+      },
+      "recipeDigest": "cb672dc0d4e5cf33976a75ee973d98ae42bbb2a8de07a863bf0636a09640b559",
+      "width": 390,
+      "height": 844,
+      "pngDigest": "f2a867fb0dc298933676c1de041055579292bbb76108d1c598043d362da65408"
+    },
+    {
+      "seed": 765976805,
+      "site": {
+        "version": "battle-site-1",
+        "floor": 3,
+        "spotId": "SPOT_04_SUB_DUNGEON",
+        "spotName": "腐食根の地下神殿",
+        "tier": 1,
+        "floorTheme": "石造迷宮・黒鉄荒野",
+        "element": "DARK",
+        "theme": "OVERGROWN_RUINS"
+      },
+      "version": "battle-environment-2",
+      "projection": {
+        "width": 384,
+        "height": 686,
+        "horizon": 220
+      },
+      "composition": {
+        "version": "battle-composition-2",
+        "top": 220.9811320754717,
+        "bottom": 405.7358490566038,
+        "depth": 50,
+        "partyScale": 0.88,
+        "partyGround": 393.80796226415094,
+        "enemyScale": 0.8471349704930515,
+        "enemyX": 277,
+        "enemyGround": 376.2079622641509,
+        "cssScale": 0.828125,
+        "height": 686,
+        "enemyWidth": 210.12,
+        "enemyHeight": 139.05
+      },
+      "recipeDigest": "cb672dc0d4e5cf33976a75ee973d98ae42bbb2a8de07a863bf0636a09640b559",
+      "width": 320,
+      "height": 568,
+      "pngDigest": "5408916bcaffda4cc7266f9103ed2ecef62b832c4f8b9d9dd1bb3560c9cab92a"
+    }
+  ]
+}

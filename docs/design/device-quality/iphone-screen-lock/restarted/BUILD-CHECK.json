@@ -1,0 +1,215 @@
+{
+  "version": "iphone-requested-build-review-1",
+  "scope": "USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS",
+  "file": "../raw/restarted-normal-1.json",
+  "sha256": "2b1dd422da059a6ca99c0c0baa185df950aab4529724c375d1b5caa224230e4c",
+  "requestedDeployment": {
+    "implementationCommit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+    "versionNumber": 10,
+    "retryUrl": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-b03a0b501518"
+  },
+  "reported": {
+    "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-b03a0b501518",
+    "parent": {
+      "commit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+      "dirty": false
+    },
+    "child": {
+      "commit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+      "dirty": false
+    },
+    "expectedWithinReport": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+    "config": {
+      "enemy": "SKEL_DEMON",
+      "speed": "NORMAL",
+      "repeat": 1,
+      "profile": false,
+      "seed": 76544,
+      "floor": 1
+    },
+    "loadToReadyMs": 3693,
+    "loading": {
+      "version": "battle-load-timing-1",
+      "frameNavigationMs": 269,
+      "postLoadReadyMs": 3424,
+      "collectionMs": 1,
+      "navigation": {
+        "path": "/battle-flow-b03a0b501518",
+        "startTime": 0,
+        "duration": 239,
+        "workerStart": 3,
+        "fetchStart": 0,
+        "requestStart": 11,
+        "responseStart": 16,
+        "responseEnd": 52,
+        "domInteractive": 67,
+        "domContentLoadedEventEnd": 239,
+        "loadEventEnd": 239
+      },
+      "resources": [
+        {
+          "path": "/battle-flow-b03a0b501518",
+          "initiatorType": "iframe",
+          "startTime": 1,
+          "duration": 51,
+          "workerStart": 3,
+          "responseStart": 0,
+          "responseEnd": 52,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+          "initiatorType": "link",
+          "startTime": 51,
+          "duration": 0,
+          "workerStart": 0,
+          "responseStart": 0,
+          "responseEnd": 51,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/dist-uBLkovTh.js",
+          "initiatorType": "link",
+          "startTime": 51,
+          "duration": 0,
+          "workerStart": 0,
+          "responseStart": 0,
+          "responseEnd": 51,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/BattleStage-CIwPlrZA.js",
+          "initiatorType": "link",
+          "startTime": 51,
+          "duration": 0,
+          "workerStart": 0,
+          "responseStart": 0,
+          "responseEnd": 51,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battle-CYDFt9dL.js",
+          "initiatorType": "link",
+          "startTime": 51,
+          "duration": 0,
+          "workerStart": 0,
+          "responseStart": 0,
+          "responseEnd": 51,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battleFlowLab-3ORmtM6_.js",
+          "initiatorType": "script",
+          "startTime": 51,
+          "duration": 8,
+          "workerStart": 51,
+          "responseStart": 0,
+          "responseEnd": 59,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battle-CYfhl_zL.css",
+          "initiatorType": "link",
+          "startTime": 51,
+          "duration": 9,
+          "workerStart": 52,
+          "responseStart": 0,
+          "responseEnd": 60,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battleFlowLab--35yeapV.css",
+          "initiatorType": "link",
+          "startTime": 52,
+          "duration": 11,
+          "workerStart": 52,
+          "responseStart": 0,
+          "responseEnd": 63,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/pixel-studio/catalog.json",
+          "initiatorType": "fetch",
+          "startTime": 239,
+          "duration": 11,
+          "workerStart": 239,
+          "responseStart": 0,
+          "responseEnd": 250,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/pixel-studio/sword/polish-rig.json",
+          "initiatorType": "fetch",
+          "startTime": 239,
+          "duration": 17,
+          "workerStart": 239,
+          "responseStart": 0,
+          "responseEnd": 256,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        }
+      ],
+      "resourceCount": 10,
+      "resourcesTruncated": false
+    },
+    "trials": [
+      {
+        "index": 1,
+        "status": "COMPLETE",
+        "metrics": {
+          "count": 140,
+          "meanMs": 17.47142857142857,
+          "p50Ms": 17,
+          "p95Ms": 23,
+          "maxMs": 31,
+          "over50": 0
+        },
+        "viewportStart": {
+          "width": 390,
+          "height": 645,
+          "dpr": 3,
+          "visualWidth": 390,
+          "visualHeight": 645
+        },
+        "viewportEnd": {
+          "width": 390,
+          "height": 645,
+          "dpr": 3,
+          "visualWidth": 390,
+          "visualHeight": 645
+        }
+      }
+    ]
+  },
+  "selfMatchedBuilds": true,
+  "requestedCodeMatches": true,
+  "requestedUrlMatches": true,
+  "eligibleAsRequestedReleaseMeasurement": true,
+  "stablePerformanceAccepted": false,
+  "q5Complete": false,
+  "limits": [
+    "The report is internally consistent; this does not establish that the requested release was measured.",
+    "A record from another release cannot confirm or reject the requested cache-policy fix.",
+    "The JSON alone cannot establish why the earlier entry was used or attest the active Service Worker/cache state.",
+    "Callback gaps are not presented FPS or touch latency. Power, heat, memory and sustained gameplay remain unmeasured."
+  ]
+}

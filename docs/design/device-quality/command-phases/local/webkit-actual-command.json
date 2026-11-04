@@ -1,0 +1,5977 @@
+{
+  "version": "actual-command-phase-preflight-1",
+  "scope": "DESKTOP_REAL_CLIENT_CONTROLLED_INITIAL_SAVE",
+  "sameAsPhysicalBattle50": false,
+  "completeSaveEquality": true,
+  "seed": 3628095565,
+  "runs": [
+    {
+      "diagnostic": false,
+      "checkpoints": [
+        "984e52f9f33b95b4c289ce3cadde44ef64d2faf0f44fd0ab3e9c62ad5ab2fb89"
+      ],
+      "finalSha256": "984e52f9f33b95b4c289ce3cadde44ef64d2faf0f44fd0ab3e9c62ad5ab2fb89",
+      "profile": null,
+      "recordedErrors": []
+    },
+    {
+      "diagnostic": true,
+      "checkpoints": [
+        "984e52f9f33b95b4c289ce3cadde44ef64d2faf0f44fd0ab3e9c62ad5ab2fb89"
+      ],
+      "finalSha256": "984e52f9f33b95b4c289ce3cadde44ef64d2faf0f44fd0ab3e9c62ad5ab2fb89",
+      "profile": {
+        "version": "local-command-profile-1",
+        "scope": "LOCAL_DIAGNOSTIC_ASYNC_WALL_AND_FRAME_CPU",
+        "nestedSpans": true,
+        "timerOverheadIncluded": true,
+        "physicalDeviceEvidence": false,
+        "commands": [
+          {
+            "action": "navigate",
+            "value": "map",
+            "start": 4540,
+            "durationMs": 69,
+            "outcome": "COMPLETED",
+            "spans": [
+              {
+                "name": "input.setup",
+                "startMs": 0,
+                "endMs": 8
+              },
+              {
+                "name": "game.persist",
+                "startMs": 9,
+                "endMs": 35
+              },
+              {
+                "name": "game.handle",
+                "startMs": 8,
+                "endMs": 35
+              },
+              {
+                "name": "result.prepare",
+                "startMs": 35,
+                "endMs": 43
+              },
+              {
+                "name": "presentation.play",
+                "startMs": 43,
+                "endMs": 43
+              },
+              {
+                "name": "ui.render",
+                "startMs": 43,
+                "endMs": 69
+              },
+              {
+                "name": "probe.end",
+                "startMs": 69,
+                "endMs": 69
+              }
+            ],
+            "callbacks": [
+              {
+                "startMs": 14,
+                "endMs": 34,
+                "intervalMs": 20
+              }
+            ],
+            "firstCallbackMs": 14,
+            "hidden": false,
+            "truncated": false,
+            "render": {
+              "version": "battle-render-profile-1",
+              "scope": "DIAGNOSTIC_CPU",
+              "nestedSpans": true,
+              "timerOverheadIncluded": true,
+              "truncated": false,
+              "samples": []
+            }
+          },
+          {
+            "action": "spot",
+            "value": "1",
+            "start": 4622,
+            "durationMs": 66,
+            "outcome": "COMPLETED",
+            "spans": [
+              {
+                "name": "input.setup",
+                "startMs": 0,
+                "endMs": 7
+              },
+              {
+                "name": "game.persist",
+                "startMs": 7,
+                "endMs": 35
+              },
+              {
+                "name": "game.handle",
+                "startMs": 7,
+                "endMs": 35
+              },
+              {
+                "name": "result.prepare",
+                "startMs": 35,
+                "endMs": 44
+              },
+              {
+                "name": "presentation.play",
+                "startMs": 44,
+                "endMs": 44
+              },
+              {
+                "name": "ui.render",
+                "startMs": 44,
+                "endMs": 66
+              },
+              {
+                "name": "probe.end",
+                "startMs": 66,
+                "endMs": 66
+              }
+            ],
+            "callbacks": [],
+            "firstCallbackMs": 33,
+            "hidden": false,
+            "truncated": false,
+            "render": {
+              "version": "battle-render-profile-1",
+              "scope": "DIAGNOSTIC_CPU",
+              "nestedSpans": true,
+              "timerOverheadIncluded": true,
+              "truncated": false,
+              "samples": []
+            }
+          },
+          {
+            "action": "node",
+            "value": "1",
+            "start": 4722,
+            "durationMs": 73,
+            "outcome": "COMPLETED",
+            "spans": [
+              {
+                "name": "input.setup",
+                "startMs": 0,
+                "endMs": 7
+              },
+              {
+                "name": "game.persist",
+                "startMs": 8,
+                "endMs": 35
+              },
+              {
+                "name": "game.handle",
+                "startMs": 7,
+                "endMs": 35
+              },
+              {
+                "name": "result.prepare",
+                "startMs": 35,
+                "endMs": 51
+              },
+              {
+                "name": "presentation.play",
+                "startMs": 51,
+                "endMs": 51
+              },
+              {
+                "name": "ui.render",
+                "startMs": 51,
+                "endMs": 73
+              },
+              {
+                "name": "probe.end",
+                "startMs": 73,
+                "endMs": 73
+              }
+            ],
+            "callbacks": [],
+            "firstCallbackMs": 34,
+            "hidden": false,
+            "truncated": false,
+            "render": {
+              "version": "battle-render-profile-1",
+              "scope": "DIAGNOSTIC_CPU",
+              "nestedSpans": true,
+              "timerOverheadIncluded": true,
+              "truncated": false,
+              "samples": []
+            }
+          },
+          {
+            "action": "act",
+            "value": "NORMAL",
+            "start": 4873,
+            "durationMs": 2802,
+            "outcome": "COMPLETED",
+            "spans": [
+              {
+                "name": "input.setup",
+                "startMs": 0,
+                "endMs": 9
+              },
+              {
+                "name": "game.advance",
+                "startMs": 10,
+                "endMs": 16
+              },
+              {
+                "name": "game.persist",
+                "startMs": 16,
+                "endMs": 48
+              },
+              {
+                "name": "game.handle",
+                "startMs": 9,
+                "endMs": 48
+              },
+              {
+                "name": "result.prepare",
+                "startMs": 48,
+                "endMs": 56
+              },
+              {
+                "name": "presentation.prepare",
+                "startMs": 56,
+                "endMs": 135
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 137,
+                "endMs": 150,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 0
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 154,
+                "endMs": 163,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 0
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 166,
+                "endMs": 174,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 17
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 180,
+                "endMs": 189,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 29
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 196,
+                "endMs": 205,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 43
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 213,
+                "endMs": 222,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 59
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 230,
+                "endMs": 239,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 76
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 246,
+                "endMs": 255,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 93
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 264,
+                "endMs": 272,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 109
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 280,
+                "endMs": 288,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 127
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 296,
+                "endMs": 309,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 143
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 313,
+                "endMs": 326,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 159
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 330,
+                "endMs": 344,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 176
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 347,
+                "endMs": 358,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 193
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 363,
+                "endMs": 374,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 210
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 380,
+                "endMs": 393,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 226
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 398,
+                "endMs": 412,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 243
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 415,
+                "endMs": 428,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 261
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 431,
+                "endMs": 440,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 278
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 446,
+                "endMs": 456,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 294
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 463,
+                "endMs": 472,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 309
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 479,
+                "endMs": 488,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 326
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 496,
+                "endMs": 506,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 342
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 513,
+                "endMs": 522,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 359
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 530,
+                "endMs": 539,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 376
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 547,
+                "endMs": 555,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 393
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 563,
+                "endMs": 571,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 410
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 580,
+                "endMs": 588,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 426
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 596,
+                "endMs": 605,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 443
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 613,
+                "endMs": 620,
+                "detail": {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "elapsed": 459
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 629,
+                "endMs": 640,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 0
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 647,
+                "endMs": 656,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 0
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 663,
+                "endMs": 673,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 18
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 680,
+                "endMs": 689,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 34
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 696,
+                "endMs": 704,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 51
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 713,
+                "endMs": 721,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 67
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 730,
+                "endMs": 737,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 84
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 746,
+                "endMs": 755,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 101
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 763,
+                "endMs": 771,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 117
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 780,
+                "endMs": 788,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 134
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 796,
+                "endMs": 804,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 151
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 813,
+                "endMs": 820,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 167
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 830,
+                "endMs": 838,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 184
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 846,
+                "endMs": 854,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 201
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 861,
+                "endMs": 869,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 217
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 876,
+                "endMs": 884,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 232
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 892,
+                "endMs": 901,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 247
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 909,
+                "endMs": 917,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 263
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 925,
+                "endMs": 934,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 280
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 942,
+                "endMs": 958,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 296
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 961,
+                "endMs": 967,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 313
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 978,
+                "endMs": 986,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 332
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 992,
+                "endMs": 1000,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 349
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1009,
+                "endMs": 1016,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 363
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1026,
+                "endMs": 1033,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 380
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1042,
+                "endMs": 1050,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 396
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1058,
+                "endMs": 1065,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 413
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1076,
+                "endMs": 1083,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 429
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1092,
+                "endMs": 1100,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 447
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1109,
+                "endMs": 1117,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 463
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1125,
+                "endMs": 1133,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 480
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1143,
+                "endMs": 1151,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 496
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1159,
+                "endMs": 1167,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 514
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1175,
+                "endMs": 1184,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 530
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1192,
+                "endMs": 1201,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 546
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1209,
+                "endMs": 1217,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 563
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1226,
+                "endMs": 1234,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 580
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1242,
+                "endMs": 1250,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 597
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1259,
+                "endMs": 1265,
+                "detail": {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "elapsed": 613
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1276,
+                "endMs": 1279,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 0
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1292,
+                "endMs": 1295,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 0
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1309,
+                "endMs": 1311,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 16
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1326,
+                "endMs": 1328,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 33
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1342,
+                "endMs": 1345,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 50
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1359,
+                "endMs": 1361,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 66
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1376,
+                "endMs": 1378,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 83
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1392,
+                "endMs": 1394,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 100
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1409,
+                "endMs": 1411,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 116
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1426,
+                "endMs": 1428,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 133
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1441,
+                "endMs": 1444,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 150
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1459,
+                "endMs": 1461,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 165
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1476,
+                "endMs": 1478,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 183
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1492,
+                "endMs": 1494,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 200
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1509,
+                "endMs": 1511,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 216
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1526,
+                "endMs": 1528,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 233
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1542,
+                "endMs": 1544,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 250
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1558,
+                "endMs": 1560,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 266
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1576,
+                "endMs": 1578,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 282
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1591,
+                "endMs": 1594,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 300
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1608,
+                "endMs": 1610,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 315
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1625,
+                "endMs": 1627,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 332
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1642,
+                "endMs": 1645,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 349
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1659,
+                "endMs": 1661,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 366
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1676,
+                "endMs": 1678,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 383
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1692,
+                "endMs": 1695,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 400
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1709,
+                "endMs": 1711,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 416
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1726,
+                "endMs": 1729,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 433
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1742,
+                "endMs": 1745,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 450
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1759,
+                "endMs": 1761,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 466
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1776,
+                "endMs": 1779,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 483
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1792,
+                "endMs": 1795,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 500
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1809,
+                "endMs": 1811,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 516
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1826,
+                "endMs": 1828,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 533
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1842,
+                "endMs": 1845,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 549
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1859,
+                "endMs": 1861,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 566
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1876,
+                "endMs": 1878,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 583
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1892,
+                "endMs": 1895,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 600
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1910,
+                "endMs": 1912,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 616
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1926,
+                "endMs": 1928,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 634
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1942,
+                "endMs": 1944,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 650
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1959,
+                "endMs": 1961,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 666
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1976,
+                "endMs": 1978,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 683
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 1992,
+                "endMs": 1995,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 700
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2010,
+                "endMs": 2012,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 716
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2026,
+                "endMs": 2028,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 734
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2042,
+                "endMs": 2045,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 750
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2059,
+                "endMs": 2061,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 766
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2076,
+                "endMs": 2078,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 783
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2092,
+                "endMs": 2094,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 800
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2109,
+                "endMs": 2111,
+                "detail": {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "elapsed": 816
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2126,
+                "endMs": 2135,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 0
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2142,
+                "endMs": 2151,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 0
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2159,
+                "endMs": 2168,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 16
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2176,
+                "endMs": 2184,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 33
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2192,
+                "endMs": 2201,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 49
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2209,
+                "endMs": 2217,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 66
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2226,
+                "endMs": 2234,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 83
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2242,
+                "endMs": 2251,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 100
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2259,
+                "endMs": 2268,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 116
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2275,
+                "endMs": 2285,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 133
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2293,
+                "endMs": 2302,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 149
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2309,
+                "endMs": 2318,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 167
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2326,
+                "endMs": 2335,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 183
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2342,
+                "endMs": 2351,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 200
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2359,
+                "endMs": 2367,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 216
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2376,
+                "endMs": 2384,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 233
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2392,
+                "endMs": 2404,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 250
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2409,
+                "endMs": 2421,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 266
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2426,
+                "endMs": 2439,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 283
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2442,
+                "endMs": 2452,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 300
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2459,
+                "endMs": 2469,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 316
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2475,
+                "endMs": 2485,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 333
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2493,
+                "endMs": 2507,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 349
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2510,
+                "endMs": 2524,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 367
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2526,
+                "endMs": 2539,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 384
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2542,
+                "endMs": 2553,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 400
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2559,
+                "endMs": 2570,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 416
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2575,
+                "endMs": 2587,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 433
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2592,
+                "endMs": 2603,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 449
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2609,
+                "endMs": 2620,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 466
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2625,
+                "endMs": 2635,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 483
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2642,
+                "endMs": 2653,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 499
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2660,
+                "endMs": 2671,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 516
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2676,
+                "endMs": 2688,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 534
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2692,
+                "endMs": 2703,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 550
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2709,
+                "endMs": 2720,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 566
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2726,
+                "endMs": 2736,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 583
+                }
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2742,
+                "endMs": 2753,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 600
+                }
+              },
+              {
+                "name": "presentation.cleanup",
+                "startMs": 2768,
+                "endMs": 2771
+              },
+              {
+                "name": "presentation.frame",
+                "startMs": 2759,
+                "endMs": 2771,
+                "detail": {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "elapsed": 616
+                }
+              },
+              {
+                "name": "presentation.play",
+                "startMs": 56,
+                "endMs": 2771
+              },
+              {
+                "name": "ui.render",
+                "startMs": 2771,
+                "endMs": 2801
+              },
+              {
+                "name": "probe.end",
+                "startMs": 2801,
+                "endMs": 2802
+              }
+            ],
+            "callbacks": [
+              {
+                "startMs": 17,
+                "endMs": 44,
+                "intervalMs": 27
+              },
+              {
+                "startMs": 44,
+                "endMs": 47,
+                "intervalMs": 3
+              },
+              {
+                "startMs": 47,
+                "endMs": 137,
+                "intervalMs": 90
+              },
+              {
+                "startMs": 137,
+                "endMs": 154,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 154,
+                "endMs": 166,
+                "intervalMs": 12
+              },
+              {
+                "startMs": 166,
+                "endMs": 180,
+                "intervalMs": 14
+              },
+              {
+                "startMs": 180,
+                "endMs": 196,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 196,
+                "endMs": 213,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 213,
+                "endMs": 230,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 230,
+                "endMs": 246,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 246,
+                "endMs": 264,
+                "intervalMs": 18
+              },
+              {
+                "startMs": 264,
+                "endMs": 280,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 280,
+                "endMs": 296,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 296,
+                "endMs": 313,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 313,
+                "endMs": 330,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 330,
+                "endMs": 347,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 347,
+                "endMs": 363,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 363,
+                "endMs": 380,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 380,
+                "endMs": 398,
+                "intervalMs": 18
+              },
+              {
+                "startMs": 398,
+                "endMs": 415,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 415,
+                "endMs": 431,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 431,
+                "endMs": 446,
+                "intervalMs": 15
+              },
+              {
+                "startMs": 446,
+                "endMs": 463,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 463,
+                "endMs": 479,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 479,
+                "endMs": 496,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 496,
+                "endMs": 513,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 513,
+                "endMs": 530,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 530,
+                "endMs": 547,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 547,
+                "endMs": 563,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 563,
+                "endMs": 580,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 580,
+                "endMs": 596,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 596,
+                "endMs": 613,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 613,
+                "endMs": 629,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 629,
+                "endMs": 647,
+                "intervalMs": 18
+              },
+              {
+                "startMs": 647,
+                "endMs": 663,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 663,
+                "endMs": 680,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 680,
+                "endMs": 696,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 696,
+                "endMs": 713,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 713,
+                "endMs": 730,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 730,
+                "endMs": 746,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 746,
+                "endMs": 763,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 763,
+                "endMs": 780,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 780,
+                "endMs": 796,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 796,
+                "endMs": 813,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 813,
+                "endMs": 830,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 830,
+                "endMs": 846,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 846,
+                "endMs": 861,
+                "intervalMs": 15
+              },
+              {
+                "startMs": 861,
+                "endMs": 876,
+                "intervalMs": 15
+              },
+              {
+                "startMs": 876,
+                "endMs": 892,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 892,
+                "endMs": 909,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 909,
+                "endMs": 925,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 925,
+                "endMs": 942,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 942,
+                "endMs": 961,
+                "intervalMs": 19
+              },
+              {
+                "startMs": 961,
+                "endMs": 978,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 978,
+                "endMs": 992,
+                "intervalMs": 14
+              },
+              {
+                "startMs": 992,
+                "endMs": 1009,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1009,
+                "endMs": 1026,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1026,
+                "endMs": 1042,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1042,
+                "endMs": 1058,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1058,
+                "endMs": 1076,
+                "intervalMs": 18
+              },
+              {
+                "startMs": 1076,
+                "endMs": 1092,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1092,
+                "endMs": 1109,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1109,
+                "endMs": 1125,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1125,
+                "endMs": 1143,
+                "intervalMs": 18
+              },
+              {
+                "startMs": 1143,
+                "endMs": 1159,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1159,
+                "endMs": 1175,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1175,
+                "endMs": 1192,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1192,
+                "endMs": 1209,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1209,
+                "endMs": 1226,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1226,
+                "endMs": 1242,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1242,
+                "endMs": 1259,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1259,
+                "endMs": 1276,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1276,
+                "endMs": 1292,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1292,
+                "endMs": 1309,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1309,
+                "endMs": 1326,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1326,
+                "endMs": 1342,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1342,
+                "endMs": 1359,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1359,
+                "endMs": 1376,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1376,
+                "endMs": 1392,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1392,
+                "endMs": 1409,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1409,
+                "endMs": 1426,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1426,
+                "endMs": 1441,
+                "intervalMs": 15
+              },
+              {
+                "startMs": 1441,
+                "endMs": 1459,
+                "intervalMs": 18
+              },
+              {
+                "startMs": 1459,
+                "endMs": 1476,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1476,
+                "endMs": 1492,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1492,
+                "endMs": 1509,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1509,
+                "endMs": 1526,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1526,
+                "endMs": 1542,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1542,
+                "endMs": 1558,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1558,
+                "endMs": 1576,
+                "intervalMs": 18
+              },
+              {
+                "startMs": 1576,
+                "endMs": 1591,
+                "intervalMs": 15
+              },
+              {
+                "startMs": 1591,
+                "endMs": 1608,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1608,
+                "endMs": 1625,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1625,
+                "endMs": 1642,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1642,
+                "endMs": 1659,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1659,
+                "endMs": 1676,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1676,
+                "endMs": 1692,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1692,
+                "endMs": 1709,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1709,
+                "endMs": 1726,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1726,
+                "endMs": 1742,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1742,
+                "endMs": 1759,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1759,
+                "endMs": 1776,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1776,
+                "endMs": 1792,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1792,
+                "endMs": 1809,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1809,
+                "endMs": 1826,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1826,
+                "endMs": 1842,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1842,
+                "endMs": 1859,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1859,
+                "endMs": 1876,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1876,
+                "endMs": 1892,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1892,
+                "endMs": 1910,
+                "intervalMs": 18
+              },
+              {
+                "startMs": 1910,
+                "endMs": 1926,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1926,
+                "endMs": 1942,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1942,
+                "endMs": 1959,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1959,
+                "endMs": 1976,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 1976,
+                "endMs": 1992,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 1992,
+                "endMs": 2010,
+                "intervalMs": 18
+              },
+              {
+                "startMs": 2010,
+                "endMs": 2026,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2026,
+                "endMs": 2042,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2042,
+                "endMs": 2059,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2059,
+                "endMs": 2076,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2076,
+                "endMs": 2092,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2092,
+                "endMs": 2109,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2109,
+                "endMs": 2126,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2126,
+                "endMs": 2142,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2142,
+                "endMs": 2159,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2159,
+                "endMs": 2176,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2176,
+                "endMs": 2192,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2192,
+                "endMs": 2209,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2209,
+                "endMs": 2226,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2226,
+                "endMs": 2242,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2242,
+                "endMs": 2259,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2259,
+                "endMs": 2275,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2275,
+                "endMs": 2293,
+                "intervalMs": 18
+              },
+              {
+                "startMs": 2293,
+                "endMs": 2309,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2309,
+                "endMs": 2326,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2326,
+                "endMs": 2342,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2342,
+                "endMs": 2359,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2359,
+                "endMs": 2376,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2376,
+                "endMs": 2392,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2392,
+                "endMs": 2409,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2409,
+                "endMs": 2426,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2426,
+                "endMs": 2442,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2442,
+                "endMs": 2459,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2459,
+                "endMs": 2475,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2475,
+                "endMs": 2493,
+                "intervalMs": 18
+              },
+              {
+                "startMs": 2493,
+                "endMs": 2510,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2510,
+                "endMs": 2526,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2526,
+                "endMs": 2542,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2542,
+                "endMs": 2559,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2559,
+                "endMs": 2575,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2575,
+                "endMs": 2592,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2592,
+                "endMs": 2609,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2609,
+                "endMs": 2625,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2625,
+                "endMs": 2642,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2642,
+                "endMs": 2660,
+                "intervalMs": 18
+              },
+              {
+                "startMs": 2660,
+                "endMs": 2676,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2676,
+                "endMs": 2692,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2692,
+                "endMs": 2709,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2709,
+                "endMs": 2726,
+                "intervalMs": 17
+              },
+              {
+                "startMs": 2726,
+                "endMs": 2742,
+                "intervalMs": 16
+              },
+              {
+                "startMs": 2742,
+                "endMs": 2759,
+                "intervalMs": 17
+              }
+            ],
+            "firstCallbackMs": 17,
+            "hidden": false,
+            "truncated": false,
+            "render": {
+              "version": "battle-render-profile-1",
+              "scope": "DIAGNOSTIC_CPU",
+              "nestedSpans": true,
+              "timerOverheadIncluded": true,
+              "truncated": false,
+              "samples": [
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 0,
+                  "totalMs": 13,
+                  "work": {
+                    "actorPixels": 4,
+                    "actorReference": 2,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 3,
+                    "hud": 1
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "actorReference": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 17,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 29,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 43,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 59,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 76,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 93,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 109,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 127,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 143,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 159,
+                  "totalMs": 13,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 5,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 176,
+                  "totalMs": 13,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 1,
+                    "canvasTransfer": 0,
+                    "actorEffects": 5,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 193,
+                  "totalMs": 14,
+                  "work": {
+                    "hud": 0,
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 5
+                  },
+                  "calls": {
+                    "hud": 2,
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 210,
+                  "totalMs": 11,
+                  "work": {
+                    "actorPixels": 5,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 4,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 226,
+                  "totalMs": 11,
+                  "work": {
+                    "actorPixels": 5,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 5,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 243,
+                  "totalMs": 13,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 5,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 261,
+                  "totalMs": 14,
+                  "work": {
+                    "actorPixels": 8,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 5,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 278,
+                  "totalMs": 13,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 5,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 294,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 309,
+                  "totalMs": 10,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 326,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 342,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 359,
+                  "totalMs": 10,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 376,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 393,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 410,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 426,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 443,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 459,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 0,
+                  "actorId": "PLAYER",
+                  "kind": "ATTACK",
+                  "time": 476,
+                  "totalMs": 7,
+                  "work": {
+                    "actorPixels": 5,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 0,
+                  "totalMs": 11,
+                  "work": {
+                    "actorPixels": 5,
+                    "actorReference": 2,
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "actorReference": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 18,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 34,
+                  "totalMs": 10,
+                  "work": {
+                    "actorPixels": 8,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 51,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 1,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 67,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 5,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 84,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 101,
+                  "totalMs": 7,
+                  "work": {
+                    "actorPixels": 5,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 117,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 134,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 151,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 167,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 184,
+                  "totalMs": 7,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 201,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 2,
+                    "actorEffects": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 217,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 232,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 247,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 263,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 280,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 296,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 313,
+                  "totalMs": 16,
+                  "work": {
+                    "hud": 0,
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 6,
+                    "actorEffects": 3
+                  },
+                  "calls": {
+                    "hud": 2,
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 332,
+                  "totalMs": 6,
+                  "work": {
+                    "actorPixels": 4,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 349,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 363,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 380,
+                  "totalMs": 7,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 396,
+                  "totalMs": 7,
+                  "work": {
+                    "actorPixels": 5,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 413,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 429,
+                  "totalMs": 7,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 447,
+                  "totalMs": 7,
+                  "work": {
+                    "actorPixels": 5,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 463,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 2,
+                    "actorEffects": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 480,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 496,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 514,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 530,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 2,
+                    "actorEffects": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 546,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 563,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 580,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 0,
+                    "hud": 1
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 597,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 613,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 1,
+                  "actorId": "DPS",
+                  "kind": "ATTACK",
+                  "time": 630,
+                  "totalMs": 6,
+                  "work": {
+                    "actorPixels": 4,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 0,
+                  "totalMs": 3,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 16,
+                  "totalMs": 3,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 33,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 50,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 66,
+                  "totalMs": 3,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 83,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 100,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 116,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 133,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 150,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 165,
+                  "totalMs": 3,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 183,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 200,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 216,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 233,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 250,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 266,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 282,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 300,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 315,
+                  "totalMs": 3,
+                  "work": {
+                    "layout": 1,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 332,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 349,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 366,
+                  "totalMs": 3,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 383,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 400,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 416,
+                  "totalMs": 3,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 433,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 450,
+                  "totalMs": 3,
+                  "work": {
+                    "hud": 0,
+                    "layout": 0,
+                    "canvasTransfer": 0
+                  },
+                  "calls": {
+                    "hud": 2,
+                    "layout": 1,
+                    "canvasTransfer": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 466,
+                  "totalMs": 3,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 483,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 500,
+                  "totalMs": 3,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 516,
+                  "totalMs": 3,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 533,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 549,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 566,
+                  "totalMs": 3,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 583,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 600,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 616,
+                  "totalMs": 3,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 634,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 650,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 666,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 683,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 700,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 716,
+                  "totalMs": 3,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 1
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 734,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 750,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 766,
+                  "totalMs": 3,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 783,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 800,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 816,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 2,
+                  "actorId": "ENEMY_F001_0",
+                  "kind": "HURT",
+                  "time": 833,
+                  "totalMs": 2,
+                  "work": {
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 0,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 4,
+                    "actorReference": 2,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "actorReference": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 16,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 33,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 49,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 66,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 83,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 100,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 116,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 133,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 149,
+                  "totalMs": 10,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 167,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 183,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 200,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 216,
+                  "totalMs": 9,
+                  "work": {
+                    "actorPixels": 8,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 233,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 250,
+                  "totalMs": 8,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 266,
+                  "totalMs": 12,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 5,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 283,
+                  "totalMs": 12,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 5,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 300,
+                  "totalMs": 13,
+                  "work": {
+                    "hud": 0,
+                    "actorPixels": 7,
+                    "layout": 1,
+                    "canvasTransfer": 0,
+                    "actorEffects": 4
+                  },
+                  "calls": {
+                    "hud": 2,
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 316,
+                  "totalMs": 10,
+                  "work": {
+                    "actorPixels": 5,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 5,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 333,
+                  "totalMs": 10,
+                  "work": {
+                    "actorPixels": 5,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 5,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 349,
+                  "totalMs": 10,
+                  "work": {
+                    "actorPixels": 5,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 4,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 367,
+                  "totalMs": 14,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 5,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 384,
+                  "totalMs": 14,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 4,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 400,
+                  "totalMs": 13,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 5,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 416,
+                  "totalMs": 11,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 433,
+                  "totalMs": 11,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 449,
+                  "totalMs": 12,
+                  "work": {
+                    "actorPixels": 8,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 466,
+                  "totalMs": 11,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 483,
+                  "totalMs": 11,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 499,
+                  "totalMs": 10,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 516,
+                  "totalMs": 11,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 534,
+                  "totalMs": 11,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 550,
+                  "totalMs": 12,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 566,
+                  "totalMs": 11,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 1,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 583,
+                  "totalMs": 11,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 600,
+                  "totalMs": 10,
+                  "work": {
+                    "actorPixels": 6,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 616,
+                  "totalMs": 11,
+                  "work": {
+                    "actorPixels": 7,
+                    "layout": 0,
+                    "canvasTransfer": 0,
+                    "actorEffects": 2,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 1,
+                    "canvasTransfer": 5,
+                    "actorEffects": 1,
+                    "hud": 1
+                  },
+                  "bookkeepingMs": 0
+                },
+                {
+                  "index": 3,
+                  "actorId": "TANK",
+                  "kind": "ATTACK",
+                  "time": 633,
+                  "totalMs": 12,
+                  "work": {
+                    "actorPixels": 5,
+                    "layout": 1,
+                    "canvasTransfer": 1,
+                    "actorEffects": 1,
+                    "hud": 0
+                  },
+                  "calls": {
+                    "actorPixels": 1,
+                    "layout": 2,
+                    "canvasTransfer": 6,
+                    "actorEffects": 1,
+                    "hud": 2
+                  },
+                  "bookkeepingMs": 0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "recordedErrors": []
+    }
+  ]
+}

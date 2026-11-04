@@ -1,0 +1,544 @@
+{
+  "signatureRecipes": [
+    {
+      "version": "skill-director-1.0.0",
+      "libraryDigest": "45e6a98fd135833dec91783d7d4f324bc20107c2a3e95c048e7c42ddfc66b536",
+      "skill": "FIRE_SWEEP",
+      "tier": 2,
+      "motion": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "ab1ceef79c86b71a52be9d299f26fc0491b3880c640e7898da53f2d1863630ac",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER/pixel-studio",
+          "itemId": "studio/SWORD_1H",
+          "enemyId": "studio/WOLF",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 0,
+          "sparkSeed": 1463699278
+        },
+        "motion": {
+          "version": "sword-motion-3.0.0",
+          "style": "SWEEP",
+          "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+        }
+      },
+      "duration": 1120,
+      "impactAt": 500,
+      "stop": 48,
+      "clock": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          90
+        ],
+        [
+          240,
+          200
+        ],
+        [
+          420,
+          248
+        ],
+        [
+          500,
+          320
+        ],
+        [
+          548,
+          368
+        ],
+        [
+          720,
+          450
+        ],
+        [
+          950,
+          620
+        ],
+        [
+          1120,
+          760
+        ]
+      ],
+      "cues": [
+        {
+          "id": "FIRE_SWEEP/TELL/1",
+          "role": "TELL",
+          "anchor": "BLADE",
+          "layer": "BEHIND_ACTOR",
+          "start": 0,
+          "end": 180,
+          "seed": 3931597390,
+          "limit": 8
+        },
+        {
+          "id": "FIRE_SWEEP/COAT/1",
+          "role": "COAT",
+          "anchor": "BLADE",
+          "layer": "BEHIND_ACTOR",
+          "start": 100,
+          "end": 608,
+          "seed": 1674306527,
+          "limit": 7
+        },
+        {
+          "id": "FIRE_SWEEP/TRAIL/1",
+          "role": "TRAIL",
+          "anchor": "BLADE_PATH",
+          "layer": "BEHIND_ACTOR",
+          "start": 420,
+          "end": 648,
+          "seed": 2589209031,
+          "limit": 2
+        },
+        {
+          "id": "FIRE_SWEEP/CONTACT/1",
+          "role": "CONTACT",
+          "anchor": "TARGET",
+          "layer": "FRONT",
+          "start": 500,
+          "end": 680,
+          "seed": 930330791,
+          "limit": 9
+        },
+        {
+          "id": "FIRE_SWEEP/RESIDUE/1",
+          "role": "RESIDUE",
+          "anchor": "TARGET",
+          "layer": "FRONT",
+          "start": 520,
+          "end": 860,
+          "seed": 2906355985,
+          "limit": 10
+        }
+      ]
+    },
+    {
+      "version": "skill-director-1.0.0",
+      "libraryDigest": "45e6a98fd135833dec91783d7d4f324bc20107c2a3e95c048e7c42ddfc66b536",
+      "skill": "THUNDER_THRUST",
+      "tier": 2,
+      "motion": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "ab1ceef79c86b71a52be9d299f26fc0491b3880c640e7898da53f2d1863630ac",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER/pixel-studio",
+          "itemId": "studio/SWORD_1H",
+          "enemyId": "studio/WOLF",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 0,
+          "sparkSeed": 1463699278
+        },
+        "layout": "FIT_SCENE_1",
+        "motion": {
+          "version": "sword-motion-2.0.0",
+          "style": "THRUST",
+          "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+        }
+      },
+      "duration": 760,
+      "impactAt": 280,
+      "stop": 20,
+      "clock": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          90
+        ],
+        [
+          150,
+          200
+        ],
+        [
+          210,
+          248
+        ],
+        [
+          280,
+          320
+        ],
+        [
+          300,
+          368
+        ],
+        [
+          390,
+          450
+        ],
+        [
+          600,
+          620
+        ],
+        [
+          760,
+          760
+        ]
+      ],
+      "cues": [
+        {
+          "id": "THUNDER_THRUST/TELL/1",
+          "role": "TELL",
+          "anchor": "BLADE",
+          "layer": "BEHIND_ACTOR",
+          "start": 0,
+          "end": 140,
+          "seed": 3931597390,
+          "limit": 8
+        },
+        {
+          "id": "THUNDER_THRUST/COAT/1",
+          "role": "COAT",
+          "anchor": "BLADE",
+          "layer": "BEHIND_ACTOR",
+          "start": 60,
+          "end": 360,
+          "seed": 1674306527,
+          "limit": 7
+        },
+        {
+          "id": "THUNDER_THRUST/TRAIL/1",
+          "role": "TRAIL",
+          "anchor": "BLADE_PATH",
+          "layer": "BEHIND_ACTOR",
+          "start": 210,
+          "end": 400,
+          "seed": 2589209031,
+          "limit": 2
+        },
+        {
+          "id": "THUNDER_THRUST/CONTACT/1",
+          "role": "CONTACT",
+          "anchor": "TARGET",
+          "layer": "FRONT",
+          "start": 280,
+          "end": 400,
+          "seed": 930330791,
+          "limit": 9
+        },
+        {
+          "id": "THUNDER_THRUST/RESIDUE/1",
+          "role": "RESIDUE",
+          "anchor": "TARGET",
+          "layer": "FRONT",
+          "start": 300,
+          "end": 440,
+          "seed": 2906355985,
+          "limit": 10
+        }
+      ]
+    },
+    {
+      "version": "skill-director-1.0.0",
+      "libraryDigest": "45e6a98fd135833dec91783d7d4f324bc20107c2a3e95c048e7c42ddfc66b536",
+      "skill": "HEAVY_CLEAVE",
+      "tier": 2,
+      "motion": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "ab1ceef79c86b71a52be9d299f26fc0491b3880c640e7898da53f2d1863630ac",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER/pixel-studio",
+          "itemId": "studio/SWORD_1H",
+          "enemyId": "studio/WOLF",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 0,
+          "sparkSeed": 1463699278
+        },
+        "motion": {
+          "version": "sword-motion-2.0.0",
+          "style": "OVERHEAD",
+          "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+        }
+      },
+      "duration": 1480,
+      "impactAt": 700,
+      "stop": 100,
+      "clock": [
+        [
+          0,
+          0
+        ],
+        [
+          160,
+          90
+        ],
+        [
+          430,
+          200
+        ],
+        [
+          600,
+          248
+        ],
+        [
+          700,
+          320
+        ],
+        [
+          800,
+          368
+        ],
+        [
+          1060,
+          450
+        ],
+        [
+          1320,
+          620
+        ],
+        [
+          1480,
+          760
+        ]
+      ],
+      "cues": [
+        {
+          "id": "HEAVY_CLEAVE/TELL/1",
+          "role": "TELL",
+          "anchor": "FRONT_FOOT",
+          "layer": "BEHIND_ACTOR",
+          "start": 0,
+          "end": 240,
+          "seed": 3931597390,
+          "limit": 8
+        },
+        {
+          "id": "HEAVY_CLEAVE/COAT/1",
+          "role": "COAT",
+          "anchor": "BLADE",
+          "layer": "BEHIND_ACTOR",
+          "start": 160,
+          "end": 860,
+          "seed": 1674306527,
+          "limit": 7
+        },
+        {
+          "id": "HEAVY_CLEAVE/TRAIL/1",
+          "role": "TRAIL",
+          "anchor": "BLADE_PATH",
+          "layer": "BEHIND_ACTOR",
+          "start": 600,
+          "end": 900,
+          "seed": 2589209031,
+          "limit": 2
+        },
+        {
+          "id": "HEAVY_CLEAVE/CONTACT/1",
+          "role": "CONTACT",
+          "anchor": "TARGET",
+          "layer": "FRONT",
+          "start": 700,
+          "end": 880,
+          "seed": 930330791,
+          "limit": 9
+        },
+        {
+          "id": "HEAVY_CLEAVE/RESIDUE/1",
+          "role": "RESIDUE",
+          "anchor": "GROUND",
+          "layer": "FRONT",
+          "start": 720,
+          "end": 1100,
+          "seed": 2906355985,
+          "limit": 10
+        }
+      ]
+    },
+    {
+      "version": "skill-director-1.0.0",
+      "libraryDigest": "45e6a98fd135833dec91783d7d4f324bc20107c2a3e95c048e7c42ddfc66b536",
+      "skill": "THUNDER_THRUST",
+      "tier": 2,
+      "motion": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "ab1ceef79c86b71a52be9d299f26fc0491b3880c640e7898da53f2d1863630ac",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "PLAYER/pixel-studio",
+          "itemId": "studio/SWORD_1H",
+          "enemyId": "studio/WOLF",
+          "cloth": 0,
+          "gem": 1,
+          "enemyTone": 0,
+          "sparkSeed": 1463699278
+        },
+        "layout": "FIT_SCENE_1",
+        "motion": {
+          "version": "sword-motion-2.0.0",
+          "style": "THRUST",
+          "digest": "ee00cdeac90a1bca64df16bcbe83179b57eac51d4c7ef0a2ff5aac3631164899"
+        }
+      },
+      "duration": 760,
+      "impactAt": 280,
+      "stop": 20,
+      "clock": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          90
+        ],
+        [
+          150,
+          200
+        ],
+        [
+          210,
+          248
+        ],
+        [
+          280,
+          320
+        ],
+        [
+          300,
+          368
+        ],
+        [
+          390,
+          450
+        ],
+        [
+          600,
+          620
+        ],
+        [
+          760,
+          760
+        ]
+      ],
+      "cues": [
+        {
+          "id": "THUNDER_THRUST/TELL/1",
+          "role": "TELL",
+          "anchor": "BLADE",
+          "layer": "BEHIND_ACTOR",
+          "start": 0,
+          "end": 140,
+          "seed": 3931597390,
+          "limit": 8
+        },
+        {
+          "id": "THUNDER_THRUST/COAT/1",
+          "role": "COAT",
+          "anchor": "BLADE",
+          "layer": "BEHIND_ACTOR",
+          "start": 60,
+          "end": 360,
+          "seed": 1674306527,
+          "limit": 7
+        },
+        {
+          "id": "THUNDER_THRUST/TRAIL/1",
+          "role": "TRAIL",
+          "anchor": "BLADE_PATH",
+          "layer": "BEHIND_ACTOR",
+          "start": 210,
+          "end": 400,
+          "seed": 2589209031,
+          "limit": 2
+        },
+        {
+          "id": "THUNDER_THRUST/CONTACT/1",
+          "role": "CONTACT",
+          "anchor": "TARGET",
+          "layer": "FRONT",
+          "start": 280,
+          "end": 400,
+          "seed": 930330791,
+          "limit": 9
+        },
+        {
+          "id": "THUNDER_THRUST/RESIDUE/1",
+          "role": "RESIDUE",
+          "anchor": "TARGET",
+          "layer": "FRONT",
+          "start": 300,
+          "end": 440,
+          "seed": 2906355985,
+          "limit": 10
+        }
+      ]
+    }
+  ],
+  "sharedPalette": 256,
+  "integerScale": 2,
+  "crop": [
+    24,
+    64,
+    360,
+    192
+  ],
+  "clips": [
+    {
+      "frames": 72,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/skill-director/gifs/fire-sweep.gif",
+      "width": 720,
+      "durationMs": 1440,
+      "bytes": 552397,
+      "sha256": "ef2a145dbbe8493d7f55b79c0b3b718650026fc5bf65a947d9f6b06d72455cac"
+    },
+    {
+      "frames": 54,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/skill-director/gifs/thunder-thrust.gif",
+      "width": 720,
+      "durationMs": 1080,
+      "bytes": 473387,
+      "sha256": "317d52c3c1c0d64ff22f17b1b19bdf158e0c83401e92487f65ac44769226a3b4"
+    },
+    {
+      "frames": 90,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/skill-director/gifs/heavy-cleave.gif",
+      "width": 720,
+      "durationMs": 1800,
+      "bytes": 760712,
+      "sha256": "5d658cf58f0469a010550da1f94165cc612ab7d8337d98927ec9847ad9dc8797"
+    },
+    {
+      "frames": 54,
+      "height": 384,
+      "path": "/Users/yuto/workspace/necromance-brave/docs/design/skill-director/gifs/thunder-thrust-slow.gif",
+      "width": 720,
+      "durationMs": 2160,
+      "bytes": 473387,
+      "sha256": "35e62ee24fbaf05723e4e8a731549a2371d83a89e11400b23f8f6576ffa03920"
+    }
+  ]
+}

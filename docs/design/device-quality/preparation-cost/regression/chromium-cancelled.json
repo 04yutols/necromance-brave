@@ -1,0 +1,286 @@
+{
+  "expectedCommit": "a5f20b639a0901a1880f7af5c87c9e55e689c8fc",
+  "version": "battle-device-report-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "status": "INTERRUPTED",
+  "startedAt": "2026-11-03T08:31:22.224Z",
+  "code": {
+    "commit": "a5f20b639a0901a1880f7af5c87c9e55e689c8fc",
+    "dirty": true
+  },
+  "device": {
+    "kind": "DESKTOP_PREFLIGHT",
+    "model": "",
+    "os": "",
+    "browser": "",
+    "conditions": "",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "online": true,
+    "secureContext": true,
+    "url": "http://127.0.0.1:4173/battle-device-lab.html",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "visualWidth": 390,
+      "visualHeight": 844
+    },
+    "reducedMotion": false
+  },
+  "config": {
+    "enemy": "SKEL_WRAITH",
+    "speed": "NORMAL",
+    "repeat": 20,
+    "profile": false,
+    "seed": 76544,
+    "floor": 1
+  },
+  "loadToReadyMs": 5607.39999961853,
+  "trials": [
+    {
+      "samplerMs": 0.5000004768371582,
+      "renderProfile": null,
+      "index": 1,
+      "status": "INTERRUPTED",
+      "requestToFirstSampleMs": 245.7000002861023,
+      "elapsedMs": 402.2000002861023,
+      "samples": [
+        {
+          "at": 267.7000002861023,
+          "interval": 22,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 33
+        },
+        {
+          "at": 278,
+          "interval": 10.299999713897705,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 49
+        },
+        {
+          "at": 288.5,
+          "interval": 10.5,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 66
+        },
+        {
+          "at": 304.7000002861023,
+          "interval": 16.200000286102295,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 83
+        },
+        {
+          "at": 321.30000019073486,
+          "interval": 16.59999990463257,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 99
+        },
+        {
+          "at": 338,
+          "interval": 16.699999809265137,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 116
+        },
+        {
+          "at": 353.6000003814697,
+          "interval": 15.600000381469727,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 133
+        },
+        {
+          "at": 371.30000019073486,
+          "interval": 17.699999809265137,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 149
+        },
+        {
+          "at": 388,
+          "interval": 16.699999809265137,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 166
+        }
+      ],
+      "metrics": {
+        "count": 9,
+        "meanMs": 15.811111079321968,
+        "p50Ms": 16.59999990463257,
+        "p95Ms": 22,
+        "maxMs": 22,
+        "over50": 0
+      },
+      "truncated": false,
+      "outcomeMatches": null,
+      "cleanup": null,
+      "heapBytes": 299388089,
+      "viewportStart": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "reason": "CANCELLED"
+    }
+  ],
+  "loading": {
+    "version": "battle-load-timing-1",
+    "frameNavigationMs": 161.2999997138977,
+    "postLoadReadyMs": 5446.099999904633,
+    "collectionMs": 0.3000001907348633,
+    "navigation": {
+      "path": "/battle-flow-lab.html",
+      "startTime": 0,
+      "duration": 160.7000002861023,
+      "workerStart": 0,
+      "fetchStart": 0.6000003814697266,
+      "requestStart": 1.1000003814697266,
+      "responseStart": 2,
+      "responseEnd": 2.3000001907348633,
+      "domInteractive": 44.40000009536743,
+      "domContentLoadedEventEnd": 159.90000009536743,
+      "loadEventEnd": 160.7000002861023
+    },
+    "resources": [
+      {
+        "path": "/assets/battleFlowLab-CGLhPwnk.js",
+        "initiatorType": "script",
+        "startTime": 4.700000286102295,
+        "duration": 2.5,
+        "workerStart": 0,
+        "responseStart": 6.900000095367432,
+        "responseEnd": 7.200000286102295,
+        "transferSize": 4138,
+        "encodedBodySize": 3838,
+        "decodedBodySize": 8738
+      },
+      {
+        "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+        "initiatorType": "other",
+        "startTime": 4.800000190734863,
+        "duration": 1.4000000953674316,
+        "workerStart": 0,
+        "responseStart": 6,
+        "responseEnd": 6.200000286102295,
+        "transferSize": 300,
+        "encodedBodySize": 0,
+        "decodedBodySize": 0
+      },
+      {
+        "path": "/assets/battle-CYfhl_zL.css",
+        "initiatorType": "link",
+        "startTime": 4.900000095367432,
+        "duration": 4.800000190734863,
+        "workerStart": 0,
+        "responseStart": 9.200000286102295,
+        "responseEnd": 9.700000286102295,
+        "transferSize": 13432,
+        "encodedBodySize": 13132,
+        "decodedBodySize": 64691
+      },
+      {
+        "path": "/assets/BattleStage-CIwPlrZA.js",
+        "initiatorType": "other",
+        "startTime": 4.900000095367432,
+        "duration": 3.8000001907348633,
+        "workerStart": 0,
+        "responseStart": 8.300000190734863,
+        "responseEnd": 8.700000286102295,
+        "transferSize": 6126,
+        "encodedBodySize": 5826,
+        "decodedBodySize": 14002
+      },
+      {
+        "path": "/assets/battle-CYDFt9dL.js",
+        "initiatorType": "other",
+        "startTime": 4.900000095367432,
+        "duration": 10.900000095367432,
+        "workerStart": 0,
+        "responseStart": 8.100000381469727,
+        "responseEnd": 15.800000190734863,
+        "transferSize": 114021,
+        "encodedBodySize": 113721,
+        "decodedBodySize": 376417
+      },
+      {
+        "path": "/assets/dist-uBLkovTh.js",
+        "initiatorType": "other",
+        "startTime": 4.900000095367432,
+        "duration": 14.700000286102295,
+        "workerStart": 0,
+        "responseStart": 7.400000095367432,
+        "responseEnd": 19.600000381469727,
+        "transferSize": 159629,
+        "encodedBodySize": 159329,
+        "decodedBodySize": 533871
+      },
+      {
+        "path": "/assets/battleFlowLab--35yeapV.css",
+        "initiatorType": "link",
+        "startTime": 5,
+        "duration": 3.200000286102295,
+        "workerStart": 0,
+        "responseStart": 7.600000381469727,
+        "responseEnd": 8.200000286102295,
+        "transferSize": 1428,
+        "encodedBodySize": 1128,
+        "decodedBodySize": 3631
+      },
+      {
+        "path": "/pixel-studio/sword/polish-rig.json",
+        "initiatorType": "fetch",
+        "startTime": 159.80000019073486,
+        "duration": 4.199999809265137,
+        "workerStart": 0,
+        "responseStart": 163.30000019073486,
+        "responseEnd": 164,
+        "transferSize": 10505,
+        "encodedBodySize": 10205,
+        "decodedBodySize": 47476
+      },
+      {
+        "path": "/pixel-studio/catalog.json",
+        "initiatorType": "fetch",
+        "startTime": 159.80000019073486,
+        "duration": 45.30000019073486,
+        "workerStart": 0,
+        "responseStart": 164.40000009536743,
+        "responseEnd": 205.10000038146973,
+        "transferSize": 327202,
+        "encodedBodySize": 326902,
+        "decodedBodySize": 1418037
+      }
+    ],
+    "resourceCount": 9,
+    "resourcesTruncated": false
+  },
+  "sceneCode": {
+    "commit": "a5f20b639a0901a1880f7af5c87c9e55e689c8fc",
+    "dirty": true
+  },
+  "reason": "CANCELLED"
+}

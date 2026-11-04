@@ -1,0 +1,213 @@
+{
+  "expectedCommit": "a5f20b639a0901a1880f7af5c87c9e55e689c8fc",
+  "version": "battle-device-report-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "status": "INTERRUPTED",
+  "startedAt": "2026-11-03T08:29:47.874Z",
+  "code": {
+    "commit": "a5f20b639a0901a1880f7af5c87c9e55e689c8fc",
+    "dirty": true
+  },
+  "device": {
+    "kind": "DESKTOP_PREFLIGHT",
+    "model": "",
+    "os": "",
+    "browser": "",
+    "conditions": "",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "online": true,
+    "secureContext": true,
+    "url": "http://127.0.0.1:4174/battle-device-lab.html",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "visualWidth": 390,
+      "visualHeight": 844
+    },
+    "reducedMotion": false
+  },
+  "config": {
+    "enemy": "SKEL_WRAITH",
+    "speed": "NORMAL",
+    "repeat": 20,
+    "profile": false,
+    "seed": 76544,
+    "floor": 1
+  },
+  "loadToReadyMs": 3972,
+  "trials": [
+    {
+      "samplerMs": 0,
+      "renderProfile": null,
+      "index": 1,
+      "status": "INTERRUPTED",
+      "requestToFirstSampleMs": null,
+      "elapsedMs": 167,
+      "samples": [],
+      "metrics": {
+        "count": 0,
+        "meanMs": null,
+        "p50Ms": null,
+        "p95Ms": null,
+        "maxMs": null,
+        "over50": 0
+      },
+      "truncated": false,
+      "outcomeMatches": null,
+      "cleanup": null,
+      "heapBytes": null,
+      "viewportStart": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "reason": "PAGEHIDE"
+    }
+  ],
+  "loading": {
+    "version": "battle-load-timing-1",
+    "frameNavigationMs": 210,
+    "postLoadReadyMs": 3762,
+    "collectionMs": 2,
+    "navigation": {
+      "path": "/battle-flow-lab.html",
+      "startTime": 0,
+      "duration": 206,
+      "workerStart": 0,
+      "fetchStart": 1,
+      "requestStart": 1,
+      "responseStart": 2,
+      "responseEnd": 3,
+      "domInteractive": 6,
+      "domContentLoadedEventEnd": 206,
+      "loadEventEnd": 206
+    },
+    "resources": [
+      {
+        "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+        "initiatorType": "link",
+        "startTime": 5,
+        "duration": 0,
+        "workerStart": 0,
+        "responseStart": 0,
+        "responseEnd": 5,
+        "transferSize": 0,
+        "encodedBodySize": 0,
+        "decodedBodySize": 0
+      },
+      {
+        "path": "/assets/battleFlowLab-CGLhPwnk.js",
+        "initiatorType": "script",
+        "startTime": 5,
+        "duration": 6,
+        "workerStart": 0,
+        "responseStart": 9,
+        "responseEnd": 11,
+        "transferSize": 4155,
+        "encodedBodySize": 3855,
+        "decodedBodySize": 8738
+      },
+      {
+        "path": "/assets/BattleStage-CIwPlrZA.js",
+        "initiatorType": "link",
+        "startTime": 6,
+        "duration": 5,
+        "workerStart": 0,
+        "responseStart": 10,
+        "responseEnd": 11,
+        "transferSize": 6144,
+        "encodedBodySize": 5844,
+        "decodedBodySize": 14002
+      },
+      {
+        "path": "/assets/battle-CYfhl_zL.css",
+        "initiatorType": "link",
+        "startTime": 6,
+        "duration": 9,
+        "workerStart": 0,
+        "responseStart": 15,
+        "responseEnd": 15,
+        "transferSize": 13450,
+        "encodedBodySize": 13150,
+        "decodedBodySize": 64691
+      },
+      {
+        "path": "/assets/battleFlowLab--35yeapV.css",
+        "initiatorType": "link",
+        "startTime": 6,
+        "duration": 11,
+        "workerStart": 0,
+        "responseStart": 16,
+        "responseEnd": 17,
+        "transferSize": 1445,
+        "encodedBodySize": 1145,
+        "decodedBodySize": 3631
+      },
+      {
+        "path": "/assets/battle-CYDFt9dL.js",
+        "initiatorType": "link",
+        "startTime": 6,
+        "duration": 23,
+        "workerStart": 0,
+        "responseStart": 15,
+        "responseEnd": 29,
+        "transferSize": 114116,
+        "encodedBodySize": 113816,
+        "decodedBodySize": 376417
+      },
+      {
+        "path": "/assets/dist-uBLkovTh.js",
+        "initiatorType": "link",
+        "startTime": 6,
+        "duration": 24,
+        "workerStart": 0,
+        "responseStart": 10,
+        "responseEnd": 30,
+        "transferSize": 159764,
+        "encodedBodySize": 159464,
+        "decodedBodySize": 533871
+      },
+      {
+        "path": "/pixel-studio/sword/polish-rig.json",
+        "initiatorType": "fetch",
+        "startTime": 206,
+        "duration": 4,
+        "workerStart": 0,
+        "responseStart": 210,
+        "responseEnd": 210,
+        "transferSize": 10523,
+        "encodedBodySize": 10223,
+        "decodedBodySize": 47476
+      },
+      {
+        "path": "/pixel-studio/catalog.json",
+        "initiatorType": "fetch",
+        "startTime": 206,
+        "duration": 50,
+        "workerStart": 0,
+        "responseStart": 211,
+        "responseEnd": 256,
+        "transferSize": 327451,
+        "encodedBodySize": 327151,
+        "decodedBodySize": 1418037
+      }
+    ],
+    "resourceCount": 9,
+    "resourcesTruncated": false
+  },
+  "sceneCode": {
+    "commit": "a5f20b639a0901a1880f7af5c87c9e55e689c8fc",
+    "dirty": true
+  },
+  "reason": "PAGEHIDE"
+}

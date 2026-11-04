@@ -1,0 +1,78 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "composition": {
+      "version": "battle-composition-2",
+      "top": 216.1509433962264,
+      "bottom": 416.60377358490564,
+      "depth": 50,
+      "partyScale": 0.88,
+      "partyGround": 398.39664150943395,
+      "enemyScale": 0.8471349704930515,
+      "enemyX": 277,
+      "enemyGround": 380.7966415094339,
+      "cssScale": 0.828125,
+      "height": 686,
+      "enemyWidth": 210.12,
+      "enemyHeight": 141.11
+    }
+  },
+  {
+    "width": 390,
+    "height": 620,
+    "composition": {
+      "version": "battle-composition-2",
+      "top": 198.08645533141208,
+      "bottom": 439.3314121037464,
+      "depth": 56.24899135446687,
+      "partyScale": 0.88,
+      "partyGround": 407.6257244956772,
+      "enemyScale": 0.8471349704930515,
+      "enemyX": 277,
+      "enemyGround": 390.0257244956772,
+      "cssScale": 0.9036458333333334,
+      "height": 686,
+      "enemyWidth": 210.12,
+      "enemyHeight": 141.11
+    }
+  },
+  {
+    "width": 390,
+    "height": 621,
+    "composition": {
+      "version": "battle-composition-2",
+      "top": 211.36599423631122,
+      "bottom": 430.47838616714694,
+      "depth": 51.82247838616714,
+      "partyScale": 0.88,
+      "partyGround": 405.62936714697406,
+      "enemyScale": 0.8471349704930515,
+      "enemyX": 277,
+      "enemyGround": 388.02936714697404,
+      "cssScale": 0.9036458333333334,
+      "height": 687,
+      "enemyWidth": 210.12,
+      "enemyHeight": 141.11
+    }
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "composition": {
+      "version": "battle-composition-2",
+      "top": 204.86597938144328,
+      "bottom": 603.7113402061855,
+      "depth": 64,
+      "partyScale": 0.88,
+      "partyGround": 512.4611958762886,
+      "enemyScale": 0.8471349704930515,
+      "enemyX": 277,
+      "enemyGround": 494.86119587628855,
+      "cssScale": 1.0104166666666667,
+      "height": 835,
+      "enemyWidth": 210.12,
+      "enemyHeight": 141.11
+    }
+  }
+]

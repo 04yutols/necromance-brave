@@ -1,0 +1,13 @@
+{
+  "sourceSha256": "c3ff952505250ffc27127e895734dc85d9fdaecb30d44cc95286d09735f4e06c",
+  "rigSha256": "d0cf7a29d52b31d7bbcb220aaeb4734551ccf91fbdbcc78610cef48d77b67f1c",
+  "pivot": [
+    37,
+    58
+  ],
+  "native": [
+    66,
+    62
+  ],
+  "facing": "RIGHT"
+}

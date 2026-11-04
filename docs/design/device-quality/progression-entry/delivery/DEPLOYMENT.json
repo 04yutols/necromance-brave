@@ -1,0 +1,49 @@
+{
+  "version": "progression-site-deployment-1",
+  "projectId": "appgprj_6ae8216f282081919fc601bbc1d17855",
+  "siteVersionNumber": 11,
+  "implementationCommit": "4019582c260a3623b8c5130cafcb6b25e5d00321",
+  "behaviorImplementationCommit": "79c9883",
+  "sourceCommit": "c626ba07c544c83e79e5e5130cf3ec7f3a16f524",
+  "archive": "/Users/yuto/workspace/necromance-brave/.local/iphone-safari-probe-progression-20261103.tar.gz",
+  "deployment": {
+    "id": "appgdep_6ae9f7895f348191af3cf13e206719ea",
+    "project_id": "appgprj_6ae8216f282081919fc601bbc1d17855",
+    "title": "ネクロマンスブレイブ / iPhone計測",
+    "version_id": "appgprj_6ae8216f282081919fc601bbc1d17855~appgver_e9d4fb25b46c8191876afd75a203fc8e",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "site---6ae8216f282081919fc601bbc1d17855",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-11-03T15:02:53.415936+00:00"
+  },
+  "entryUrl": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/progression-4019582c260a",
+  "audience": {
+    "mode": "custom",
+    "currentUserRole": "owner",
+    "ownerUsers": 1,
+    "totalUsers": 1,
+    "groups": 0,
+    "externalVisitors": 0
+  },
+  "verification": {
+    "sourceDesktopBrowserCases": 10,
+    "finalPackagedProgressionCases": 4,
+    "legacyDeliveryCases": 4,
+    "publishedUiOpened": true,
+    "physicalDeviceAfterPublish": false,
+    "naturalCampaign20BattlesMeasured": false,
+    "q5Complete": false
+  },
+  "archiveSha256": "07d509389056b4244dab900a2b60d925152d6b6aea6cedd6814df0bc273e4bbd",
+  "implementationProvenance": {
+    "sourcePreflightBuild": "79c9883",
+    "packagedBuild": "4019582c260a3623b8c5130cafcb6b25e5d00321",
+    "productionSourceAndWorkerBuilderMatch": true,
+    "difference": "Only the additional regression test and embedded build identifier changed between the source preflight and final packaged build."
+  }
+}

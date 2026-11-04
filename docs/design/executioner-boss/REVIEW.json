@@ -1,0 +1,444 @@
+{
+  "version": "boss-presentation-1",
+  "recipes": [
+    {
+      "version": "boss-presentation-1",
+      "libraryDigest": "bcab502c77641c7822118ea05ec5dde058f7a45228b8c4ddda6216647a076f1b",
+      "partsDigest": "a78181a0a580c6edc0fed6bba7c3dd4415104d23265c187bd0d65216e5036a4f",
+      "profile": "FLOOR_1_EXECUTIONER",
+      "seed": 76544,
+      "enemyId": "ENEMY_F001_7",
+      "phase": 1,
+      "asset": "KOBOLD_LORD_SHIELD",
+      "tone": 0
+    },
+    {
+      "version": "boss-presentation-1",
+      "libraryDigest": "bcab502c77641c7822118ea05ec5dde058f7a45228b8c4ddda6216647a076f1b",
+      "partsDigest": "a78181a0a580c6edc0fed6bba7c3dd4415104d23265c187bd0d65216e5036a4f",
+      "profile": "FLOOR_1_EXECUTIONER",
+      "seed": 76544,
+      "enemyId": "ENEMY_F001_7",
+      "phase": 2,
+      "asset": "KOBOLD_LORD_BLADE",
+      "tone": 0
+    }
+  ],
+  "brief": {
+    "version": "boss-presentation-1",
+    "partsVersion": "executioner-parts-1",
+    "partsDigest": "a78181a0a580c6edc0fed6bba7c3dd4415104d23265c187bd0d65216e5036a4f",
+    "profile": "FLOOR_1_EXECUTIONER",
+    "source": "BOSS_F001_KOBOLD_LORD",
+    "name": "執行者コボルドロード",
+    "facing": "LEFT",
+    "shape": "Armored beast executioner, one visible side eye, pale muzzle, iron brow and crown, broad segmented cuirass, asymmetrical pauldrons, two planted armored boots and a following tail.",
+    "phases": [
+      "A bone-crested greatshield and an executioner cleaver",
+      "Discard the shield, expose the leading arm and hold a long curved blade with two reachable grips"
+    ],
+    "motion": "The shield form strikes with the shield edge for its guard stamp. Load hips and shoulders, hold a readable telegraph, then alternate descending, returning, descending and finishing cuts. Delay the head and tail, hold each true impact, and return through a weighted recovery.",
+    "effects": "One tapered ivory crescent per cut, a dark outside edge, a restrained vermilion secondary line and small contact sparks. No flame, lightning or full-screen white flash. Protect all party faces.",
+    "contract": "Native pixels 256 by 224, ground 208. Fixed authored boss appearance overrides the random baseline skeleton only for this identified floor boss; never change stats, behavior, target choice or RNG. Telegraph time is remaining CTB counts, not a wall-clock countdown. Show group targets from ALL or FRONT; never guess a future random HATE target. Animate only the recorded hit ledger, one parry response per actual parry, and no damage to a target after its recorded last hit. Keep source and recipe digests stable."
+  },
+  "timings": [
+    {
+      "motion": "CLEAVE",
+      "duration": 1120,
+      "impacts": [
+        504
+      ],
+      "stops": [
+        48
+      ],
+      "angles": [
+        -104
+      ]
+    },
+    {
+      "motion": "STAMP",
+      "duration": 1040,
+      "impacts": [
+        468
+      ],
+      "stops": [
+        44
+      ],
+      "angles": [
+        -65
+      ]
+    },
+    {
+      "motion": "HEAVY",
+      "duration": 1540,
+      "impacts": [
+        690
+      ],
+      "stops": [
+        76
+      ],
+      "angles": [
+        -112
+      ]
+    },
+    {
+      "motion": "FOUR_CUT",
+      "duration": 2180,
+      "impacts": [
+        620,
+        960,
+        1300,
+        1670
+      ],
+      "stops": [
+        48,
+        38,
+        52,
+        86
+      ],
+      "angles": [
+        -106,
+        31,
+        -116,
+        -101
+      ],
+      "turn": [
+        [
+          0,
+          0
+        ],
+        [
+          440,
+          -9
+        ],
+        [
+          620,
+          13
+        ],
+        [
+          668,
+          13
+        ],
+        [
+          820,
+          6
+        ],
+        [
+          960,
+          -9
+        ],
+        [
+          998,
+          -9
+        ],
+        [
+          1140,
+          -10
+        ],
+        [
+          1300,
+          15
+        ],
+        [
+          1352,
+          15
+        ],
+        [
+          1510,
+          -9
+        ],
+        [
+          1670,
+          18
+        ],
+        [
+          1756,
+          18
+        ],
+        [
+          2010,
+          -4
+        ],
+        [
+          2180,
+          0
+        ]
+      ],
+      "root": [
+        [
+          0,
+          0
+        ],
+        [
+          440,
+          3
+        ],
+        [
+          620,
+          -10
+        ],
+        [
+          668,
+          -10
+        ],
+        [
+          820,
+          -2
+        ],
+        [
+          960,
+          -4
+        ],
+        [
+          998,
+          -4
+        ],
+        [
+          1140,
+          2
+        ],
+        [
+          1300,
+          -13
+        ],
+        [
+          1352,
+          -13
+        ],
+        [
+          1510,
+          -1
+        ],
+        [
+          1670,
+          -16
+        ],
+        [
+          1756,
+          -16
+        ],
+        [
+          2050,
+          0
+        ],
+        [
+          2180,
+          0
+        ]
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "phase": 1,
+      "action": "IDLE",
+      "time": 0,
+      "motion": "CLEAVE",
+      "sha256": "9d9920c2bd6c1ae2461108ab1f7be0c15b6ec7b2a202c5a60e8c529793cf8f9d"
+    },
+    {
+      "phase": 1,
+      "action": "CHARGE",
+      "time": 0,
+      "motion": "HEAVY",
+      "sha256": "a8c076ff02cfaaa895c808dbf49aa8fa5591aff6b55b97ba52df5d7adeab03cc"
+    },
+    {
+      "phase": 1,
+      "action": "ATTACK",
+      "time": 504,
+      "motion": "CLEAVE",
+      "sha256": "a10913887902b39ba3cc187b5ef12b2bc89a507c3395c8bdb2ad4689c7d9bcf6"
+    },
+    {
+      "phase": 1,
+      "action": "ATTACK",
+      "time": 468,
+      "motion": "STAMP",
+      "sha256": "4ae89788b6ad647226058ba239e55db47a72880f7e95145223e007ea9268eb85"
+    },
+    {
+      "phase": 1,
+      "action": "HURT",
+      "time": 70,
+      "motion": "CLEAVE",
+      "sha256": "90cc0d4f3f8d5cd66d0434f0933e38a79f701b41da63a9390ea1ce4cf9ed1332"
+    },
+    {
+      "phase": 1,
+      "action": "DEFEAT",
+      "time": 280,
+      "motion": "CLEAVE",
+      "sha256": "2c11fb9c34cb336620b043eaf326b4ac84856453db1b022f2a2f748c9090c491"
+    },
+    {
+      "phase": 2,
+      "action": "IDLE",
+      "time": 0,
+      "motion": "CLEAVE",
+      "sha256": "07ba37ba1e43d60b2057bcaf25aa84d14747b261ade10bbefa892b4a706bc119"
+    },
+    {
+      "phase": 2,
+      "action": "CHARGE",
+      "time": 0,
+      "motion": "FOUR_CUT",
+      "sha256": "51e10e09d443e39bde134195c2d44dd3ce34c31ba1235f950274a1a81e41e6d1"
+    },
+    {
+      "phase": 2,
+      "action": "ATTACK",
+      "time": 620,
+      "motion": "FOUR_CUT",
+      "sha256": "cc2eab01d3f9d9b01b208cb70f3a6ad48e24e346cda081e7541cb0ff943c5fea"
+    },
+    {
+      "phase": 2,
+      "action": "ATTACK",
+      "time": 960,
+      "motion": "FOUR_CUT",
+      "sha256": "e330499f63a56b97b86a3b44ada621511c99652462b17dba8c3ca52aa609c065"
+    },
+    {
+      "phase": 2,
+      "action": "ATTACK",
+      "time": 1300,
+      "motion": "FOUR_CUT",
+      "sha256": "52c3836b0ad356fc78f2c30ce014af853f758df51cb9766cdfcfd3d1682b324e"
+    },
+    {
+      "phase": 2,
+      "action": "ATTACK",
+      "time": 1670,
+      "motion": "FOUR_CUT",
+      "sha256": "fccb29a68b537df5058a2780ab6bc9f1ec0ac9d71d46e32d135b957d51708baf"
+    },
+    {
+      "phase": 2,
+      "action": "TRANSITION",
+      "time": 0,
+      "motion": "CLEAVE",
+      "sha256": "9d9920c2bd6c1ae2461108ab1f7be0c15b6ec7b2a202c5a60e8c529793cf8f9d"
+    },
+    {
+      "phase": 2,
+      "action": "TRANSITION",
+      "time": 150,
+      "motion": "CLEAVE",
+      "sha256": "3a0a0e41d41438445efc374f0614098d7a9777251093dc68154b83a8c9c96f86"
+    },
+    {
+      "phase": 2,
+      "action": "TRANSITION",
+      "time": 240,
+      "motion": "CLEAVE",
+      "sha256": "34bdc5cd99c6fa6e5d62cf1017c2ae947dd172d9a400ebf9356638c3ef665876"
+    },
+    {
+      "phase": 2,
+      "action": "TRANSITION",
+      "time": 420,
+      "motion": "CLEAVE",
+      "sha256": "33b97632559abbc19928fd8b17b7bb838b30a689f7ad603f4e14f2e46c483a4e"
+    },
+    {
+      "phase": 2,
+      "action": "TRANSITION",
+      "time": 620,
+      "motion": "CLEAVE",
+      "sha256": "7ef99e427f33608e8a6e54ef325bd96fec56506223e6ccb7ea225da3ac5a50a8"
+    },
+    {
+      "phase": 2,
+      "action": "TRANSITION",
+      "time": 760,
+      "motion": "CLEAVE",
+      "sha256": "07ba37ba1e43d60b2057bcaf25aa84d14747b261ade10bbefa892b4a706bc119"
+    }
+  ],
+  "actualAttack": {
+    "enemyId": "ENEMY_F001_7",
+    "castId": "ENEMY_F001_7/1/0",
+    "node": {
+      "id": "ENEMY_F001_7_ULT",
+      "name": "滅びの円月四連斬",
+      "weight": 7.142857142857142,
+      "damageMult": 1.4400000000000002,
+      "baseDelay": 4,
+      "postDelay": 0,
+      "targetRule": "ALL",
+      "isTelegraphedSkill": true,
+      "telegraphCounts": 8,
+      "cooldown": 40,
+      "phase": 2,
+      "execution": {
+        "hitCount": 4,
+        "targetRule": "ALL",
+        "ailments": [
+          {
+            "id": "AIL_03_BLEED",
+            "stacks": 1,
+            "chance": 1
+          }
+        ],
+        "defIgnoreBps": 0,
+        "defDownBps": 0,
+        "defDownCounts": 0
+      }
+    },
+    "results": [
+      {
+        "actorId": "PLAYER",
+        "hpBefore": 429,
+        "hpAfter": 164,
+        "hits": [
+          66,
+          66,
+          66,
+          67
+        ],
+        "parried": false,
+        "evaded": false
+      },
+      {
+        "actorId": "DPS",
+        "hpBefore": 429,
+        "hpAfter": 231,
+        "hits": [
+          49,
+          49,
+          49,
+          51
+        ],
+        "parried": false,
+        "evaded": false
+      },
+      {
+        "actorId": "TANK",
+        "hpBefore": 429,
+        "hpAfter": 171,
+        "hits": [
+          64,
+          64,
+          64,
+          66
+        ],
+        "parried": false,
+        "evaded": false
+      },
+      {
+        "actorId": "HEAL",
+        "hpBefore": 429,
+        "hpAfter": 231,
+        "hits": [
+          49,
+          49,
+          49,
+          51
+        ],
+        "parried": false,
+        "evaded": false
+      }
+    ]
+  }
+}

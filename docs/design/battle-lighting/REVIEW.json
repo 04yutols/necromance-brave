@@ -1,0 +1,956 @@
+[
+  {
+    "floor": 1,
+    "element": "DARK",
+    "theme": "ASHLAR_HALL",
+    "plan": {
+      "version": "battle-lighting-1",
+      "recipes": [
+        null,
+        null,
+        {
+          "version": "battle-lighting-1",
+          "sourceId": "7f71b5ed963ec07e2806966319577b5dc77649ec92fb4b597a039d70dc86ad21/ENEMY_F001_0_ULT",
+          "element": "DARK",
+          "style": "GRAND",
+          "duration": 1900,
+          "impacts": [
+            1020
+          ],
+          "stops": [
+            76
+          ],
+          "color": "#59516d",
+          "blend": "multiply",
+          "opacity": 0.14,
+          "lead": 180,
+          "tail": 190,
+          "sourceRadius": [
+            69,
+            17
+          ],
+          "targetRadius": [
+            48,
+            11
+          ],
+          "wallRadius": [
+            56,
+            36
+          ],
+          "digest": "1cc518335e2b10a9862ef3a64069bcb628e549e981ca9396635c79e54e127010"
+        }
+      ]
+    },
+    "peak": {
+      "version": "battle-lighting-1",
+      "recipeDigest": "1cc518335e2b10a9862ef3a64069bcb628e549e981ca9396635c79e54e127010",
+      "element": "DARK",
+      "time": 1020,
+      "color": "#59516d",
+      "blend": "multiply",
+      "opacity": 0.14,
+      "pools": [
+        {
+          "point": [
+            198.84551164215685,
+            494.86119587628855
+          ],
+          "radius": [
+            67.43058823529412,
+            16.613333333333337
+          ],
+          "strength": 0.75,
+          "surface": "FLOOR",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            198.84551164215685,
+            249
+          ],
+          "radius": [
+            54.72627450980393,
+            35.18117647058824
+          ],
+          "strength": 0.28,
+          "surface": "WALL",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            143,
+            512.4611958762886
+          ],
+          "radius": [
+            46.90823529411765,
+            10.74980392156863
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        },
+        {
+          "point": [
+            48,
+            500.1411958762886
+          ],
+          "radius": [
+            46.90823529411765,
+            10.74980392156863
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        },
+        {
+          "point": [
+            160,
+            453.5011958762886
+          ],
+          "radius": [
+            46.90823529411765,
+            10.74980392156863
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        },
+        {
+          "point": [
+            65,
+            440.3011958762886
+          ],
+          "radius": [
+            46.90823529411765,
+            10.74980392156863
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        }
+      ]
+    }
+  },
+  {
+    "floor": 1,
+    "element": "DARK",
+    "theme": "CAVERN",
+    "plan": {
+      "version": "battle-lighting-1",
+      "recipes": [
+        null,
+        null,
+        {
+          "version": "battle-lighting-1",
+          "sourceId": "7f71b5ed963ec07e2806966319577b5dc77649ec92fb4b597a039d70dc86ad21/ENEMY_F001_0_ULT",
+          "element": "DARK",
+          "style": "GRAND",
+          "duration": 1900,
+          "impacts": [
+            1020
+          ],
+          "stops": [
+            76
+          ],
+          "color": "#59516d",
+          "blend": "multiply",
+          "opacity": 0.14,
+          "lead": 180,
+          "tail": 190,
+          "sourceRadius": [
+            69,
+            17
+          ],
+          "targetRadius": [
+            48,
+            11
+          ],
+          "wallRadius": [
+            56,
+            36
+          ],
+          "digest": "1cc518335e2b10a9862ef3a64069bcb628e549e981ca9396635c79e54e127010"
+        }
+      ]
+    },
+    "peak": {
+      "version": "battle-lighting-1",
+      "recipeDigest": "1cc518335e2b10a9862ef3a64069bcb628e549e981ca9396635c79e54e127010",
+      "element": "DARK",
+      "time": 1036,
+      "color": "#59516d",
+      "blend": "multiply",
+      "opacity": 0.14,
+      "pools": [
+        {
+          "point": [
+            198.81483609068627,
+            494.86119587628855
+          ],
+          "radius": [
+            67.43058823529412,
+            16.613333333333337
+          ],
+          "strength": 0.75,
+          "surface": "FLOOR",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            198.81483609068627,
+            249
+          ],
+          "radius": [
+            54.72627450980393,
+            35.18117647058824
+          ],
+          "strength": 0.28,
+          "surface": "WALL",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            143,
+            512.4611958762886
+          ],
+          "radius": [
+            46.90823529411765,
+            10.74980392156863
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        },
+        {
+          "point": [
+            48,
+            500.1411958762886
+          ],
+          "radius": [
+            46.90823529411765,
+            10.74980392156863
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        },
+        {
+          "point": [
+            160,
+            453.5011958762886
+          ],
+          "radius": [
+            46.90823529411765,
+            10.74980392156863
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        },
+        {
+          "point": [
+            65,
+            440.3011958762886
+          ],
+          "radius": [
+            46.90823529411765,
+            10.74980392156863
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        }
+      ]
+    }
+  },
+  {
+    "floor": 1,
+    "element": "DARK",
+    "theme": "OVERGROWN_RUINS",
+    "plan": {
+      "version": "battle-lighting-1",
+      "recipes": [
+        null,
+        null,
+        {
+          "version": "battle-lighting-1",
+          "sourceId": "7f71b5ed963ec07e2806966319577b5dc77649ec92fb4b597a039d70dc86ad21/ENEMY_F001_0_ULT",
+          "element": "DARK",
+          "style": "GRAND",
+          "duration": 1900,
+          "impacts": [
+            1020
+          ],
+          "stops": [
+            76
+          ],
+          "color": "#59516d",
+          "blend": "multiply",
+          "opacity": 0.14,
+          "lead": 180,
+          "tail": 190,
+          "sourceRadius": [
+            69,
+            17
+          ],
+          "targetRadius": [
+            48,
+            11
+          ],
+          "wallRadius": [
+            56,
+            36
+          ],
+          "digest": "1cc518335e2b10a9862ef3a64069bcb628e549e981ca9396635c79e54e127010"
+        }
+      ]
+    },
+    "peak": {
+      "version": "battle-lighting-1",
+      "recipeDigest": "1cc518335e2b10a9862ef3a64069bcb628e549e981ca9396635c79e54e127010",
+      "element": "DARK",
+      "time": 1020,
+      "color": "#59516d",
+      "blend": "multiply",
+      "opacity": 0.14,
+      "pools": [
+        {
+          "point": [
+            198.84551164215685,
+            494.86119587628855
+          ],
+          "radius": [
+            67.43058823529412,
+            16.613333333333337
+          ],
+          "strength": 0.75,
+          "surface": "FLOOR",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            198.84551164215685,
+            249
+          ],
+          "radius": [
+            54.72627450980393,
+            35.18117647058824
+          ],
+          "strength": 0.28,
+          "surface": "WALL",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            143,
+            512.4611958762886
+          ],
+          "radius": [
+            46.90823529411765,
+            10.74980392156863
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        },
+        {
+          "point": [
+            48,
+            500.1411958762886
+          ],
+          "radius": [
+            46.90823529411765,
+            10.74980392156863
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        },
+        {
+          "point": [
+            160,
+            453.5011958762886
+          ],
+          "radius": [
+            46.90823529411765,
+            10.74980392156863
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        },
+        {
+          "point": [
+            65,
+            440.3011958762886
+          ],
+          "radius": [
+            46.90823529411765,
+            10.74980392156863
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        }
+      ]
+    }
+  },
+  {
+    "floor": 31,
+    "element": "FIRE",
+    "theme": "ASHLAR_HALL",
+    "plan": {
+      "version": "battle-lighting-1",
+      "recipes": [
+        null,
+        null,
+        {
+          "version": "battle-lighting-1",
+          "sourceId": "7f71b5ed963ec07e2806966319577b5dc77649ec92fb4b597a039d70dc86ad21/ENEMY_F031_0_ULT",
+          "element": "FIRE",
+          "style": "GRAND",
+          "duration": 1900,
+          "impacts": [
+            1020
+          ],
+          "stops": [
+            76
+          ],
+          "color": "#dc9858",
+          "blend": "screen",
+          "opacity": 0.18,
+          "lead": 180,
+          "tail": 180,
+          "sourceRadius": [
+            74,
+            17
+          ],
+          "targetRadius": [
+            47,
+            11
+          ],
+          "wallRadius": [
+            72,
+            48
+          ],
+          "digest": "238a0fec1ff1596b683dac7cb67ef115cf8793e32f4f73b3f0182e54310ef37d"
+        }
+      ]
+    },
+    "peak": {
+      "version": "battle-lighting-1",
+      "recipeDigest": "238a0fec1ff1596b683dac7cb67ef115cf8793e32f4f73b3f0182e54310ef37d",
+      "element": "FIRE",
+      "time": 1020,
+      "color": "#dc9858",
+      "blend": "screen",
+      "opacity": 0.18,
+      "pools": [
+        {
+          "point": [
+            198.84551164215685,
+            494.86119587628855
+          ],
+          "radius": [
+            72.31686274509805,
+            16.613333333333337
+          ],
+          "strength": 0.75,
+          "surface": "FLOOR",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            198.84551164215685,
+            249
+          ],
+          "radius": [
+            70.36235294117648,
+            46.90823529411765
+          ],
+          "strength": 0.28,
+          "surface": "WALL",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            143,
+            512.4611958762886
+          ],
+          "radius": [
+            45.93098039215687,
+            10.74980392156863
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        }
+      ]
+    }
+  },
+  {
+    "floor": 31,
+    "element": "FIRE",
+    "theme": "CAVERN",
+    "plan": {
+      "version": "battle-lighting-1",
+      "recipes": [
+        null,
+        null,
+        {
+          "version": "battle-lighting-1",
+          "sourceId": "7f71b5ed963ec07e2806966319577b5dc77649ec92fb4b597a039d70dc86ad21/ENEMY_F031_0_ULT",
+          "element": "FIRE",
+          "style": "GRAND",
+          "duration": 1900,
+          "impacts": [
+            1020
+          ],
+          "stops": [
+            76
+          ],
+          "color": "#dc9858",
+          "blend": "screen",
+          "opacity": 0.18,
+          "lead": 180,
+          "tail": 180,
+          "sourceRadius": [
+            74,
+            17
+          ],
+          "targetRadius": [
+            47,
+            11
+          ],
+          "wallRadius": [
+            72,
+            48
+          ],
+          "digest": "238a0fec1ff1596b683dac7cb67ef115cf8793e32f4f73b3f0182e54310ef37d"
+        }
+      ]
+    },
+    "peak": {
+      "version": "battle-lighting-1",
+      "recipeDigest": "238a0fec1ff1596b683dac7cb67ef115cf8793e32f4f73b3f0182e54310ef37d",
+      "element": "FIRE",
+      "time": 1020,
+      "color": "#dc9858",
+      "blend": "screen",
+      "opacity": 0.18,
+      "pools": [
+        {
+          "point": [
+            198.84551164215685,
+            494.86119587628855
+          ],
+          "radius": [
+            72.31686274509805,
+            16.613333333333337
+          ],
+          "strength": 0.75,
+          "surface": "FLOOR",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            198.84551164215685,
+            249
+          ],
+          "radius": [
+            70.36235294117648,
+            46.90823529411765
+          ],
+          "strength": 0.28,
+          "surface": "WALL",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            143,
+            512.4611958762886
+          ],
+          "radius": [
+            45.93098039215687,
+            10.74980392156863
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        }
+      ]
+    }
+  },
+  {
+    "floor": 31,
+    "element": "FIRE",
+    "theme": "OVERGROWN_RUINS",
+    "plan": {
+      "version": "battle-lighting-1",
+      "recipes": [
+        null,
+        null,
+        {
+          "version": "battle-lighting-1",
+          "sourceId": "7f71b5ed963ec07e2806966319577b5dc77649ec92fb4b597a039d70dc86ad21/ENEMY_F031_0_ULT",
+          "element": "FIRE",
+          "style": "GRAND",
+          "duration": 1900,
+          "impacts": [
+            1020
+          ],
+          "stops": [
+            76
+          ],
+          "color": "#dc9858",
+          "blend": "screen",
+          "opacity": 0.18,
+          "lead": 180,
+          "tail": 180,
+          "sourceRadius": [
+            74,
+            17
+          ],
+          "targetRadius": [
+            47,
+            11
+          ],
+          "wallRadius": [
+            72,
+            48
+          ],
+          "digest": "238a0fec1ff1596b683dac7cb67ef115cf8793e32f4f73b3f0182e54310ef37d"
+        }
+      ]
+    },
+    "peak": {
+      "version": "battle-lighting-1",
+      "recipeDigest": "238a0fec1ff1596b683dac7cb67ef115cf8793e32f4f73b3f0182e54310ef37d",
+      "element": "FIRE",
+      "time": 1020,
+      "color": "#dc9858",
+      "blend": "screen",
+      "opacity": 0.18,
+      "pools": [
+        {
+          "point": [
+            198.84551164215685,
+            494.86119587628855
+          ],
+          "radius": [
+            72.31686274509805,
+            16.613333333333337
+          ],
+          "strength": 0.75,
+          "surface": "FLOOR",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            198.84551164215685,
+            249
+          ],
+          "radius": [
+            70.36235294117648,
+            46.90823529411765
+          ],
+          "strength": 0.28,
+          "surface": "WALL",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            143,
+            512.4611958762886
+          ],
+          "radius": [
+            45.93098039215687,
+            10.74980392156863
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        }
+      ]
+    }
+  },
+  {
+    "floor": 51,
+    "element": "BOLT",
+    "theme": "ASHLAR_HALL",
+    "plan": {
+      "version": "battle-lighting-1",
+      "recipes": [
+        null,
+        null,
+        {
+          "version": "battle-lighting-1",
+          "sourceId": "7f71b5ed963ec07e2806966319577b5dc77649ec92fb4b597a039d70dc86ad21/ENEMY_F051_0_ULT",
+          "element": "BOLT",
+          "style": "GRAND",
+          "duration": 1900,
+          "impacts": [
+            1020
+          ],
+          "stops": [
+            76
+          ],
+          "color": "#b7b3e0",
+          "blend": "screen",
+          "opacity": 0.14,
+          "lead": 95,
+          "tail": 90,
+          "sourceRadius": [
+            64,
+            14
+          ],
+          "targetRadius": [
+            43,
+            10
+          ],
+          "wallRadius": [
+            60,
+            44
+          ],
+          "digest": "6959aa982e6afd2dc543fc9caf21f372e9cb650d3494155c1347262b4aec8b10"
+        }
+      ]
+    },
+    "peak": {
+      "version": "battle-lighting-1",
+      "recipeDigest": "6959aa982e6afd2dc543fc9caf21f372e9cb650d3494155c1347262b4aec8b10",
+      "element": "BOLT",
+      "time": 1020,
+      "color": "#b7b3e0",
+      "blend": "screen",
+      "opacity": 0.14,
+      "pools": [
+        {
+          "point": [
+            198.84551164215685,
+            494.86119587628855
+          ],
+          "radius": [
+            62.544313725490206,
+            13.681568627450982
+          ],
+          "strength": 0.75,
+          "surface": "FLOOR",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            198.84551164215685,
+            249
+          ],
+          "radius": [
+            58.63529411764707,
+            42.99921568627452
+          ],
+          "strength": 0.28,
+          "surface": "WALL",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            143,
+            512.4611958762886
+          ],
+          "radius": [
+            42.021960784313734,
+            9.772549019607844
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        }
+      ]
+    }
+  },
+  {
+    "floor": 51,
+    "element": "BOLT",
+    "theme": "CAVERN",
+    "plan": {
+      "version": "battle-lighting-1",
+      "recipes": [
+        null,
+        null,
+        {
+          "version": "battle-lighting-1",
+          "sourceId": "7f71b5ed963ec07e2806966319577b5dc77649ec92fb4b597a039d70dc86ad21/ENEMY_F051_0_ULT",
+          "element": "BOLT",
+          "style": "GRAND",
+          "duration": 1900,
+          "impacts": [
+            1020
+          ],
+          "stops": [
+            76
+          ],
+          "color": "#b7b3e0",
+          "blend": "screen",
+          "opacity": 0.14,
+          "lead": 95,
+          "tail": 90,
+          "sourceRadius": [
+            64,
+            14
+          ],
+          "targetRadius": [
+            43,
+            10
+          ],
+          "wallRadius": [
+            60,
+            44
+          ],
+          "digest": "6959aa982e6afd2dc543fc9caf21f372e9cb650d3494155c1347262b4aec8b10"
+        }
+      ]
+    },
+    "peak": {
+      "version": "battle-lighting-1",
+      "recipeDigest": "6959aa982e6afd2dc543fc9caf21f372e9cb650d3494155c1347262b4aec8b10",
+      "element": "BOLT",
+      "time": 1020,
+      "color": "#b7b3e0",
+      "blend": "screen",
+      "opacity": 0.14,
+      "pools": [
+        {
+          "point": [
+            198.84551164215685,
+            494.86119587628855
+          ],
+          "radius": [
+            62.544313725490206,
+            13.681568627450982
+          ],
+          "strength": 0.75,
+          "surface": "FLOOR",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            198.84551164215685,
+            249
+          ],
+          "radius": [
+            58.63529411764707,
+            42.99921568627452
+          ],
+          "strength": 0.28,
+          "surface": "WALL",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            143,
+            512.4611958762886
+          ],
+          "radius": [
+            42.021960784313734,
+            9.772549019607844
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        }
+      ]
+    }
+  },
+  {
+    "floor": 51,
+    "element": "BOLT",
+    "theme": "OVERGROWN_RUINS",
+    "plan": {
+      "version": "battle-lighting-1",
+      "recipes": [
+        null,
+        null,
+        {
+          "version": "battle-lighting-1",
+          "sourceId": "7f71b5ed963ec07e2806966319577b5dc77649ec92fb4b597a039d70dc86ad21/ENEMY_F051_0_ULT",
+          "element": "BOLT",
+          "style": "GRAND",
+          "duration": 1900,
+          "impacts": [
+            1020
+          ],
+          "stops": [
+            76
+          ],
+          "color": "#b7b3e0",
+          "blend": "screen",
+          "opacity": 0.14,
+          "lead": 95,
+          "tail": 90,
+          "sourceRadius": [
+            64,
+            14
+          ],
+          "targetRadius": [
+            43,
+            10
+          ],
+          "wallRadius": [
+            60,
+            44
+          ],
+          "digest": "6959aa982e6afd2dc543fc9caf21f372e9cb650d3494155c1347262b4aec8b10"
+        }
+      ]
+    },
+    "peak": {
+      "version": "battle-lighting-1",
+      "recipeDigest": "6959aa982e6afd2dc543fc9caf21f372e9cb650d3494155c1347262b4aec8b10",
+      "element": "BOLT",
+      "time": 1020,
+      "color": "#b7b3e0",
+      "blend": "screen",
+      "opacity": 0.14,
+      "pools": [
+        {
+          "point": [
+            198.84551164215685,
+            494.86119587628855
+          ],
+          "radius": [
+            62.544313725490206,
+            13.681568627450982
+          ],
+          "strength": 0.75,
+          "surface": "FLOOR",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            198.84551164215685,
+            249
+          ],
+          "radius": [
+            58.63529411764707,
+            42.99921568627452
+          ],
+          "strength": 0.28,
+          "surface": "WALL",
+          "role": "SOURCE"
+        },
+        {
+          "point": [
+            143,
+            512.4611958762886
+          ],
+          "radius": [
+            42.021960784313734,
+            9.772549019607844
+          ],
+          "strength": 1,
+          "surface": "FLOOR",
+          "role": "CONTACT"
+        }
+      ]
+    }
+  }
+]

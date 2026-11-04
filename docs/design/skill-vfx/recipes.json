@@ -1,0 +1,1285 @@
+{
+  "version": "skill-vfx-1.0.0",
+  "libraryDigest": "42584c16eb7ce3c0c5f66ba83ea24d17d56d273562a63b67899722b7c9771ada",
+  "parts": [
+    {
+      "id": "FIRE/AURA/1",
+      "family": "FIRE",
+      "role": "AURA",
+      "anchor": "BLADE",
+      "layer": "BEHIND_ACTOR",
+      "nativeSize": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        20
+      ],
+      "frameMs": 48,
+      "orientation": "RIGHT",
+      "frames": 4
+    },
+    {
+      "id": "FIRE/SWEEP/1",
+      "family": "FIRE",
+      "role": "SWEEP",
+      "anchor": "BLADE_PATH",
+      "layer": "BEHIND_ACTOR",
+      "nativeSize": [
+        64,
+        48
+      ],
+      "pivot": [
+        0,
+        24
+      ],
+      "frameMs": 24,
+      "orientation": "RIGHT",
+      "frames": 4
+    },
+    {
+      "id": "FIRE/IMPACT/1",
+      "family": "FIRE",
+      "role": "IMPACT",
+      "anchor": "TARGET",
+      "layer": "FRONT",
+      "nativeSize": [
+        48,
+        48
+      ],
+      "pivot": [
+        24,
+        24
+      ],
+      "frameMs": 32,
+      "orientation": "RIGHT",
+      "frames": 4
+    },
+    {
+      "id": "FIRE/RESIDUE/1",
+      "family": "FIRE",
+      "role": "RESIDUE",
+      "anchor": "TARGET",
+      "layer": "FRONT",
+      "nativeSize": [
+        64,
+        24
+      ],
+      "pivot": [
+        32,
+        20
+      ],
+      "frameMs": 48,
+      "orientation": "RIGHT",
+      "frames": 4
+    },
+    {
+      "id": "LIGHTNING/AURA/1",
+      "family": "LIGHTNING",
+      "role": "AURA",
+      "anchor": "BLADE",
+      "layer": "BEHIND_ACTOR",
+      "nativeSize": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        20
+      ],
+      "frameMs": 48,
+      "orientation": "RIGHT",
+      "frames": 4
+    },
+    {
+      "id": "LIGHTNING/SWEEP/1",
+      "family": "LIGHTNING",
+      "role": "SWEEP",
+      "anchor": "BLADE_PATH",
+      "layer": "BEHIND_ACTOR",
+      "nativeSize": [
+        64,
+        48
+      ],
+      "pivot": [
+        0,
+        24
+      ],
+      "frameMs": 24,
+      "orientation": "RIGHT",
+      "frames": 4
+    },
+    {
+      "id": "LIGHTNING/IMPACT/1",
+      "family": "LIGHTNING",
+      "role": "IMPACT",
+      "anchor": "TARGET",
+      "layer": "FRONT",
+      "nativeSize": [
+        48,
+        48
+      ],
+      "pivot": [
+        24,
+        24
+      ],
+      "frameMs": 32,
+      "orientation": "RIGHT",
+      "frames": 4
+    },
+    {
+      "id": "LIGHTNING/RESIDUE/1",
+      "family": "LIGHTNING",
+      "role": "RESIDUE",
+      "anchor": "TARGET",
+      "layer": "FRONT",
+      "nativeSize": [
+        64,
+        24
+      ],
+      "pivot": [
+        32,
+        20
+      ],
+      "frameMs": 48,
+      "orientation": "RIGHT",
+      "frames": 4
+    },
+    {
+      "id": "POWER/AURA/1",
+      "family": "POWER",
+      "role": "AURA",
+      "anchor": "BLADE",
+      "layer": "BEHIND_ACTOR",
+      "nativeSize": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        20
+      ],
+      "frameMs": 48,
+      "orientation": "RIGHT",
+      "frames": 4
+    },
+    {
+      "id": "POWER/SWEEP/1",
+      "family": "POWER",
+      "role": "SWEEP",
+      "anchor": "BLADE_PATH",
+      "layer": "BEHIND_ACTOR",
+      "nativeSize": [
+        64,
+        48
+      ],
+      "pivot": [
+        0,
+        24
+      ],
+      "frameMs": 24,
+      "orientation": "RIGHT",
+      "frames": 4
+    },
+    {
+      "id": "POWER/IMPACT/1",
+      "family": "POWER",
+      "role": "IMPACT",
+      "anchor": "TARGET",
+      "layer": "FRONT",
+      "nativeSize": [
+        48,
+        48
+      ],
+      "pivot": [
+        24,
+        24
+      ],
+      "frameMs": 32,
+      "orientation": "RIGHT",
+      "frames": 4
+    },
+    {
+      "id": "POWER/RESIDUE/1",
+      "family": "POWER",
+      "role": "RESIDUE",
+      "anchor": "GROUND",
+      "layer": "FRONT",
+      "nativeSize": [
+        64,
+        24
+      ],
+      "pivot": [
+        32,
+        20
+      ],
+      "frameMs": 48,
+      "orientation": "RIGHT",
+      "frames": 4
+    }
+  ],
+  "clips": [
+    {
+      "name": "normal",
+      "recipe": {
+        "version": "skill-vfx-1.0.0",
+        "libraryDigest": "42584c16eb7ce3c0c5f66ba83ea24d17d56d273562a63b67899722b7c9771ada",
+        "sword": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "2bede7a80e8fc76aa9e8e56e6575b30c28d5961b4d6ff32b4e76099149ef8c8e",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+            "seed": 7,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER/pixel-studio",
+            "itemId": "studio/SWORD_1H",
+            "enemyId": "studio/WOLF",
+            "cloth": 0,
+            "gem": 1,
+            "enemyTone": 0,
+            "sparkSeed": 1463699278
+          }
+        },
+        "family": "NORMAL",
+        "intensity": 2,
+        "duration": 760,
+        "impactAt": 320,
+        "parts": []
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 32,
+          "sha256": "c429352e725665631de5d8ebc5e23f21720446817b9944cdc078a9a845ba8b16"
+        },
+        {
+          "time": 64,
+          "sha256": "74eac547c80e8a86b8c0ca59ac061af1abb516245f34ca19af063fd1be6d39e9"
+        },
+        {
+          "time": 96,
+          "sha256": "156465bf4dc10ae9cf5175243be38027beec962aaf65837f44fca7618f29aad1"
+        },
+        {
+          "time": 128,
+          "sha256": "132b65fa8b4c2e746c2b8ddb4e131e76fd4c6efc0165da04f0fdc23acdef3046"
+        },
+        {
+          "time": 160,
+          "sha256": "69bc886d9ec065d392aaa40b47a30ba028db642b2d1e0da1db994aa6059dde4b"
+        },
+        {
+          "time": 192,
+          "sha256": "2c5f7b023ea105d04e200b2e5297261af8284299916a3647f6150f80937e0a7d"
+        },
+        {
+          "time": 224,
+          "sha256": "38c67e11193fbf8f9ca274cc1b136eb9ac98718aa160309891c7e3d865a48420"
+        },
+        {
+          "time": 256,
+          "sha256": "d3256ef1c542f3e9655038a5b57bd8d91ae1828ef60c7ef893f1958281740c06"
+        },
+        {
+          "time": 288,
+          "sha256": "b36c23d64f7e0a3fedcc51fb95449b395c90ed7f974fcaa950437c65489a60b0"
+        },
+        {
+          "time": 320,
+          "sha256": "2ce6fe644138e97bba4d213d64d10e5284af50927b0b7256fb801623ef41bfae"
+        },
+        {
+          "time": 352,
+          "sha256": "be8ab80e11b838aec051398289f66a6cb60dea53be6338c77ceb35366437c048"
+        },
+        {
+          "time": 384,
+          "sha256": "f7528c3cf94c49b044f7f79ab39e6b2059f2b951cc5354ad8bee34d122369b9e"
+        },
+        {
+          "time": 416,
+          "sha256": "25409902eabddd661fa77084407c289faa2d7021b4b6c04523985a7712cae026"
+        },
+        {
+          "time": 448,
+          "sha256": "1d3d41483f474444eff5110b18dfe2cfe317c6a348b6efa38ad4a10ce1fa939d"
+        },
+        {
+          "time": 480,
+          "sha256": "bd0a247c0d68e82d8da143d5e18bd4d19aa6f6fe3f7b66013313a98cd3d3466f"
+        },
+        {
+          "time": 512,
+          "sha256": "225f3f6608935462aab10f63d49f91f4083a1ac569abee5652bb280415bd8077"
+        },
+        {
+          "time": 544,
+          "sha256": "77024163dde3b708d4e38ee7213fe1a7e8d3c21ff9ddb80c7fa172247cbda5ec"
+        },
+        {
+          "time": 576,
+          "sha256": "3f900d4930c254ca3c316d3b2cbb4f68895d704e5b599a8b4fe020ecb99abbb5"
+        },
+        {
+          "time": 608,
+          "sha256": "7d0ea514cb32e35bd3fe6fc2e0c7ff295417ce8a5980cc2a64b7c68d93c0236b"
+        },
+        {
+          "time": 640,
+          "sha256": "63c0f92dd2e6eb6e300da67dadc60ff4be5672eff8258a3575c7a6a17d548e48"
+        },
+        {
+          "time": 672,
+          "sha256": "bbf3e0a4dc2ba525c01cd5003e44dacc0a5503761daa0bf7900000961b58c8fe"
+        },
+        {
+          "time": 704,
+          "sha256": "96abab7c4386dda22204d8368e9fdcfeccc007d5b074eb4ee456ab99727cf16a"
+        },
+        {
+          "time": 736,
+          "sha256": "4e5949a3e5ef06d8c32fb5a4b842cf2a96d841a303c821ab9cd37f3c59b2f5c4"
+        },
+        {
+          "time": 768,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 800,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 832,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 864,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 896,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 928,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 960,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 992,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1024,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1056,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        }
+      ]
+    },
+    {
+      "name": "fire",
+      "recipe": {
+        "version": "skill-vfx-1.0.0",
+        "libraryDigest": "42584c16eb7ce3c0c5f66ba83ea24d17d56d273562a63b67899722b7c9771ada",
+        "sword": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "2bede7a80e8fc76aa9e8e56e6575b30c28d5961b4d6ff32b4e76099149ef8c8e",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+            "seed": 7,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER/pixel-studio",
+            "itemId": "studio/SWORD_1H",
+            "enemyId": "studio/WOLF",
+            "cloth": 0,
+            "gem": 1,
+            "enemyTone": 0,
+            "sparkSeed": 1463699278
+          }
+        },
+        "family": "FIRE",
+        "intensity": 2,
+        "duration": 960,
+        "impactAt": 412,
+        "parts": [
+          {
+            "id": "FIRE/AURA/1",
+            "start": 40,
+            "end": 508,
+            "seed": 2469981801
+          },
+          {
+            "id": "FIRE/SWEEP/1",
+            "start": 340,
+            "end": 556,
+            "seed": 2272002539
+          },
+          {
+            "id": "FIRE/IMPACT/1",
+            "start": 412,
+            "end": 540,
+            "seed": 1361123190
+          },
+          {
+            "id": "FIRE/RESIDUE/1",
+            "start": 412,
+            "end": 652,
+            "seed": 2390635043
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 32,
+          "sha256": "60422ebf6f9969f0c8f0dc696f6f8ed92cbda0981593c7f2fc36958122a1aa21"
+        },
+        {
+          "time": 64,
+          "sha256": "12754c17bf58dbc0584de0e60162365eb75827cc2e48d112301cd4ccd3db80ea"
+        },
+        {
+          "time": 96,
+          "sha256": "5ec2f58283bc9333c8dd30bd17d00f1d12fce70a4efd304428e585c227a73b61"
+        },
+        {
+          "time": 128,
+          "sha256": "c7591c29d93511559042ffd6aec44f50b16b4e963bfb98d2892aabb23e3914b9"
+        },
+        {
+          "time": 160,
+          "sha256": "a30ea6319360f6b5b179cc525a25d99ec2d2fa1250a9e09abf89373ea4512548"
+        },
+        {
+          "time": 192,
+          "sha256": "0811ae3435b0d240e75708fb29d5a87b8d31624f447cd8cc1862e1bfc581a296"
+        },
+        {
+          "time": 224,
+          "sha256": "c38b2d8440fb78ed57d7bb2bed261fc05d616cae0f5d1692a62fefd89ff3099c"
+        },
+        {
+          "time": 256,
+          "sha256": "e5132e1e7f7bbdad6433b20f2c95c290fe1fa0c1542b42c75a968f4edee99c7d"
+        },
+        {
+          "time": 288,
+          "sha256": "c0b59dc5866811b126c5b905d1bf15f5aa4e6ea433e232cbe4a18f6a91fa0b6c"
+        },
+        {
+          "time": 320,
+          "sha256": "89293e33f0d463ed62aa4fe98af8a720357c0d283dbf9ebd13f2aeb3188180df"
+        },
+        {
+          "time": 352,
+          "sha256": "6789dd1e08f921bce04ebf23f63e97b77f8d8af4258457e8f0e7839e0aba5e09"
+        },
+        {
+          "time": 384,
+          "sha256": "f999cd3c75b6a1954dfb52ad5de183f5563611193a3baab7f0e3b2ceb3db162b"
+        },
+        {
+          "time": 416,
+          "sha256": "4da87223620e53d74b15b93704bce5dfb164f3bff93130cf8341ea061d3a7ea5"
+        },
+        {
+          "time": 448,
+          "sha256": "0e9ba2c23c68068b329229f6e4aad9691c4b35839c899a88a223c6741e61a2f7"
+        },
+        {
+          "time": 480,
+          "sha256": "c30605c118de11c4184e79bf5d44d2fdc32537afc4ab77c85caf4773430db53e"
+        },
+        {
+          "time": 512,
+          "sha256": "d884b58f73d585c6ce7c8f753b07a9660262eda0d60116a657f6fc8a3151a10b"
+        },
+        {
+          "time": 544,
+          "sha256": "71812bb7b54fe0e7dd4e89c071eec2f3ce367f80940ccbcb160f40ef7f820f3c"
+        },
+        {
+          "time": 576,
+          "sha256": "c1d8aead1a634efd15c54b73c4d5d56b930050903a0266675352724e1eda0a60"
+        },
+        {
+          "time": 608,
+          "sha256": "cb1c99dabf5df78e18f2b82b9e004f3e4062991577493c78e045ff21569058fe"
+        },
+        {
+          "time": 640,
+          "sha256": "3dc9e8daea3b99f2046eb35d05665f61f1b1c362f3ff7389a9720ed3b47e70ae"
+        },
+        {
+          "time": 672,
+          "sha256": "a4ed1cde84a8e520dfec8646bd6fa86863882a495b87889c5a874a1e55d83f29"
+        },
+        {
+          "time": 704,
+          "sha256": "d1171f1d647ca5e0c3f153f66e27dd72c5d83ce931a029692106da85ff8acfa6"
+        },
+        {
+          "time": 736,
+          "sha256": "5df2f30a470f635a86250dc35b03f5ef0186c3f0f170d23df0dcbdfd3699d556"
+        },
+        {
+          "time": 768,
+          "sha256": "c7a30c1073094d96bc136e35e1f7ba98803c38e70799a7c6ed4f7c708cc382d7"
+        },
+        {
+          "time": 800,
+          "sha256": "00c11bae636673dc3b5f3c7eef5632eeeaac3a37f11dce0637bb132dfd5a5a64"
+        },
+        {
+          "time": 832,
+          "sha256": "d8f2fc305d085ed037855a9c0f73562d4da64621e9bef27020ce3bc9816fe196"
+        },
+        {
+          "time": 864,
+          "sha256": "3385332a4b82551e939521f8ba43969ac9a0b74f3a0c0e039ef5133d79d51ebd"
+        },
+        {
+          "time": 896,
+          "sha256": "2347b0c20587dd8532f7a1da83f97b617126d646d09d19a07eb40cb34d39e7f9"
+        },
+        {
+          "time": 928,
+          "sha256": "676dfa6e904dabfabecfd4b80844351de1e1a0a049f85d3c36617df40de919d0"
+        },
+        {
+          "time": 960,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 992,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1024,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1056,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1088,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1120,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1152,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1184,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1216,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1248,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        }
+      ]
+    },
+    {
+      "name": "lightning",
+      "recipe": {
+        "version": "skill-vfx-1.0.0",
+        "libraryDigest": "42584c16eb7ce3c0c5f66ba83ea24d17d56d273562a63b67899722b7c9771ada",
+        "sword": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "2bede7a80e8fc76aa9e8e56e6575b30c28d5961b4d6ff32b4e76099149ef8c8e",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+            "seed": 7,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER/pixel-studio",
+            "itemId": "studio/SWORD_1H",
+            "enemyId": "studio/WOLF",
+            "cloth": 0,
+            "gem": 1,
+            "enemyTone": 0,
+            "sparkSeed": 1463699278
+          }
+        },
+        "family": "LIGHTNING",
+        "intensity": 2,
+        "duration": 520,
+        "impactAt": 194,
+        "parts": [
+          {
+            "id": "LIGHTNING/AURA/1",
+            "start": 40,
+            "end": 290,
+            "seed": 2469981801
+          },
+          {
+            "id": "LIGHTNING/SWEEP/1",
+            "start": 122,
+            "end": 338,
+            "seed": 2272002539
+          },
+          {
+            "id": "LIGHTNING/IMPACT/1",
+            "start": 194,
+            "end": 322,
+            "seed": 1361123190
+          },
+          {
+            "id": "LIGHTNING/RESIDUE/1",
+            "start": 194,
+            "end": 434,
+            "seed": 2390635043
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 32,
+          "sha256": "6d21a40077ffa994ab1a566343c2ed90306447d2e3ea448c464206b26142cb9a"
+        },
+        {
+          "time": 64,
+          "sha256": "eae4e5132e1eb89dfd87ba4af3062023cf655d8026e9840741319df37dbb0bd4"
+        },
+        {
+          "time": 96,
+          "sha256": "8b5d931b403416417be1333b2a3d201bb0476acfa96d19562fac0189263c14a0"
+        },
+        {
+          "time": 128,
+          "sha256": "c5915bc6264f53e6220ccc36af18736372c73e1b3669e5f5d0a8557109a830f2"
+        },
+        {
+          "time": 160,
+          "sha256": "e9729d5be55df940e38de681282839533b9eed59fb218120f82a998d9907c40a"
+        },
+        {
+          "time": 192,
+          "sha256": "c8aadef90f512fe2d672d53076698ac6c35e11b4103bbb62afa8d1c1b5658027"
+        },
+        {
+          "time": 224,
+          "sha256": "98b3c62044a6ca6476345e7035bad74e16b14574cf30e6cf2625fea4a86d8f68"
+        },
+        {
+          "time": 256,
+          "sha256": "f6bb96031e1b2568702d315248d3f569c1104f5eeffeb5cb5db5f3e6fa20c1a0"
+        },
+        {
+          "time": 288,
+          "sha256": "b211c1b9d2054dbcb65f770bc1523f33c125e9a35e245bab9803371119a9caba"
+        },
+        {
+          "time": 320,
+          "sha256": "dfaea0f88abb9c540e64bf222e28800133b8712aaad39feac9ce8b7f33a38e88"
+        },
+        {
+          "time": 352,
+          "sha256": "2bd33e02f384e8562f92e431e09ea45ee13708b891755ea5181b6e7da9ef6deb"
+        },
+        {
+          "time": 384,
+          "sha256": "e034839036ad38f0935ef8f716e335ec22a0319fd84555f0d429d1c6b090df7e"
+        },
+        {
+          "time": 416,
+          "sha256": "dbafb881db18d3d290a82e4596c572548b784f49c1e083939261d7165ed6066d"
+        },
+        {
+          "time": 448,
+          "sha256": "a4e95eb1814a8de2fe09cd8f2aa303649f35bfcef845b5cd36228af736f5982a"
+        },
+        {
+          "time": 480,
+          "sha256": "96abab7c4386dda22204d8368e9fdcfeccc007d5b074eb4ee456ab99727cf16a"
+        },
+        {
+          "time": 512,
+          "sha256": "41e3dc5b8f5ed38980f9f05cb46afff13089880da4e07c2e76b556806f241150"
+        },
+        {
+          "time": 544,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 576,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 608,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 640,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 672,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 704,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 736,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 768,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 800,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 832,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        }
+      ]
+    },
+    {
+      "name": "power",
+      "recipe": {
+        "version": "skill-vfx-1.0.0",
+        "libraryDigest": "42584c16eb7ce3c0c5f66ba83ea24d17d56d273562a63b67899722b7c9771ada",
+        "sword": {
+          "version": "sword-study-1.0.0",
+          "rigDigest": "2bede7a80e8fc76aa9e8e56e6575b30c28d5961b4d6ff32b4e76099149ef8c8e",
+          "scene": {
+            "version": "pixel-studio-1.0.0",
+            "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+            "seed": 7,
+            "actor": "PLAYER",
+            "enemy": "WOLF",
+            "weapon": "SWORD_1H",
+            "subjectId": "PLAYER/pixel-studio",
+            "itemId": "studio/SWORD_1H",
+            "enemyId": "studio/WOLF",
+            "cloth": 0,
+            "gem": 1,
+            "enemyTone": 0,
+            "sparkSeed": 1463699278
+          }
+        },
+        "family": "POWER",
+        "intensity": 2,
+        "duration": 1220,
+        "impactAt": 540,
+        "parts": [
+          {
+            "id": "POWER/AURA/1",
+            "start": 40,
+            "end": 636,
+            "seed": 2469981801
+          },
+          {
+            "id": "POWER/SWEEP/1",
+            "start": 468,
+            "end": 684,
+            "seed": 2272002539
+          },
+          {
+            "id": "POWER/IMPACT/1",
+            "start": 540,
+            "end": 668,
+            "seed": 1361123190
+          },
+          {
+            "id": "POWER/RESIDUE/1",
+            "start": 540,
+            "end": 780,
+            "seed": 2390635043
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 32,
+          "sha256": "364d7f11af8810e4188f5ae51d1aa144273701f36e8dbb988b81f1563ca2cd9c"
+        },
+        {
+          "time": 64,
+          "sha256": "c429352e725665631de5d8ebc5e23f21720446817b9944cdc078a9a845ba8b16"
+        },
+        {
+          "time": 96,
+          "sha256": "6d21a40077ffa994ab1a566343c2ed90306447d2e3ea448c464206b26142cb9a"
+        },
+        {
+          "time": 128,
+          "sha256": "74eac547c80e8a86b8c0ca59ac061af1abb516245f34ca19af063fd1be6d39e9"
+        },
+        {
+          "time": 160,
+          "sha256": "2f7b07987c1900ff12c05eb45a538bf09d1b8506dd31f8bfc6ba195ca804ba5a"
+        },
+        {
+          "time": 192,
+          "sha256": "5938289683cae63bab6a41c2761e80b6b9fc21ca76d00bc07cb2eafcbf7609a4"
+        },
+        {
+          "time": 224,
+          "sha256": "699cc22eff75c18e228c3b33c1099f10379a4e44d54ed74c47345ef5c6d6f6cc"
+        },
+        {
+          "time": 256,
+          "sha256": "fdfdc62cb0aff16d6c86ed28f48ca087dd1f1de29ac595b5cc76cbde6377cff1"
+        },
+        {
+          "time": 288,
+          "sha256": "11f182b269653e8d82210215351068cc029fb31793328f65a32247d5f9f4bf95"
+        },
+        {
+          "time": 320,
+          "sha256": "bbe7b9b9ea45da9d4e31837b00a6dac75e251bb7da6d52e2038d80f5e362cfae"
+        },
+        {
+          "time": 352,
+          "sha256": "36ea42e8e20cb87018a18d926271096f8a6ab36ebfdae0dea58a1529f483773e"
+        },
+        {
+          "time": 384,
+          "sha256": "95e40030e5a674ae06386c152bef7d8559bde9e0b6ddd4605459988dfa4ac75a"
+        },
+        {
+          "time": 416,
+          "sha256": "c2c280890456a98de7b17f16957670356e7b2b85c5c136307ff56e509e23cae4"
+        },
+        {
+          "time": 448,
+          "sha256": "78fd7b4ba1bb2aaa28234eedef46b3e1a8eae2d39b132b22b59b19b94383f9aa"
+        },
+        {
+          "time": 480,
+          "sha256": "178aaf48c0444fec7d243816dd8e744b5d2dddc4aec91fc70843bd18e090dd07"
+        },
+        {
+          "time": 512,
+          "sha256": "6f7b4692832bf794f0f44b1a1969f7f22f62c0524c63f87d54a2b6ae308fd411"
+        },
+        {
+          "time": 544,
+          "sha256": "cebe49cdd6664f147b4723e2fe64ca5f0838b677f2ba59f43796db6f25d891b2"
+        },
+        {
+          "time": 576,
+          "sha256": "90446d1017c3ee1672cb906b18e4609c87e22680e431eee5ebc9add71d3166f4"
+        },
+        {
+          "time": 608,
+          "sha256": "0aa52b2508e74c9a731dcb455ba6149de422512f18c9cd2b9a6da56a0ca2d0bd"
+        },
+        {
+          "time": 640,
+          "sha256": "e37ee24edbee4526ee966c24a39597510178dcabbf27df2e568892bfc4a239f7"
+        },
+        {
+          "time": 672,
+          "sha256": "30e65271ba7f43ff9009b7fccdb2853df8d7c7271983936e99f845a6c3fddeab"
+        },
+        {
+          "time": 704,
+          "sha256": "f3fefadccaa0aa8692ab0fda84c00f3a7237b12d781cc83dfe3e278da7d3ca01"
+        },
+        {
+          "time": 736,
+          "sha256": "59df3bc6c5c7a4037709a9406d01f84d7f1a6ad5ee3272a55d7ab9618da50d38"
+        },
+        {
+          "time": 768,
+          "sha256": "d5903233f507a415161b6bc9039444cc99596ca6f9011f71245248c057fc6cbf"
+        },
+        {
+          "time": 800,
+          "sha256": "1c86471bd9f59586d13cc5e1e776a427ea2eb0ed80eab5d64dadeb05a70de46f"
+        },
+        {
+          "time": 832,
+          "sha256": "cd8ca49f29802687844e79f6f66bb7f388ab4bb6ffc775530ff245d2669dc880"
+        },
+        {
+          "time": 864,
+          "sha256": "2b9932c433d2240182b89bd5f2ab0a8d2dea2fb09523b639cc9117a170eb52ec"
+        },
+        {
+          "time": 896,
+          "sha256": "9fba585a24c0b34dc628fe358b9253e10a54e01f28015215200436ea2ab322f9"
+        },
+        {
+          "time": 928,
+          "sha256": "3e557342e000e49397867b795ec4cd79132981b7fefe52e236f0c7dd333fe835"
+        },
+        {
+          "time": 960,
+          "sha256": "e205ed9286ca364a01626302cc6df3fccb09435b645e25dd9e846df4906931da"
+        },
+        {
+          "time": 992,
+          "sha256": "466ab48357dd3ec2129251ba0020cb74226a388415baf89bf3d6cf548bf2b852"
+        },
+        {
+          "time": 1024,
+          "sha256": "dfacef25bf5e2af1dce65e9dce4bdb43de237b2a1aa2cd5e6a9c285b3c693d17"
+        },
+        {
+          "time": 1056,
+          "sha256": "806edd45d5ccf3c69bb267dac09d77799fa3345e7dc95c673603fcc924095ef4"
+        },
+        {
+          "time": 1088,
+          "sha256": "f5319f7c66522d4aa4ebd65b3195d786d8331bcad6602cd05f5c10ef1eaf5449"
+        },
+        {
+          "time": 1120,
+          "sha256": "b548a0c9b7c09703563e1e743049bc41441114a6d3279e7d868f175b9a84c40f"
+        },
+        {
+          "time": 1152,
+          "sha256": "1edbdd6a4f5ebd4648c83fea126f45cfa44d4f5b4086d244a3ab14681bdb6f03"
+        },
+        {
+          "time": 1184,
+          "sha256": "0d603d6691b68ed19a7d6de6788176bc937950389609dff628321a18596c4061"
+        },
+        {
+          "time": 1216,
+          "sha256": "8a1249640d997427e13b1e698953f80149cbb06b2fdf42a430ef86fb6f7c9d78"
+        },
+        {
+          "time": 1248,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1280,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1312,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1344,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1376,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1408,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1440,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1472,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1504,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        },
+        {
+          "time": 1536,
+          "sha256": "853857699882c286aebe6f6d90fc22a34ef3daa91033d02e4b8efa62e65cb779"
+        }
+      ]
+    }
+  ],
+  "briefs": [
+    {
+      "part": {
+        "id": "FIRE/AURA/1",
+        "family": "FIRE",
+        "role": "AURA",
+        "anchor": "BLADE",
+        "layer": "BEHIND_ACTOR",
+        "nativeSize": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          20
+        ],
+        "frameMs": 48,
+        "orientation": "RIGHT",
+        "frames": 4
+      },
+      "prompt": "Create FIRE/AURA/1: Japanese fantasy RPG pixel art, FIRE AURA. Four lifetime frames in one horizontal strip; each frame 24x24 native pixels. Right-facing local orientation, pivot 12,20, attachment BLADE. Palette #7c2624, #e44d21, #ffa93a, #ffefab. True transparent background, binary alpha, clustered pixels, no bloom, text, character or weapon. Keep pivot and silhouette continuity across frames. The compositor controls movement and attachment; do not bake camera motion into the sheet."
+    },
+    {
+      "part": {
+        "id": "FIRE/SWEEP/1",
+        "family": "FIRE",
+        "role": "SWEEP",
+        "anchor": "BLADE_PATH",
+        "layer": "BEHIND_ACTOR",
+        "nativeSize": [
+          64,
+          48
+        ],
+        "pivot": [
+          0,
+          24
+        ],
+        "frameMs": 24,
+        "orientation": "RIGHT",
+        "frames": 4
+      },
+      "prompt": "Create FIRE/SWEEP/1: Japanese fantasy RPG pixel art, FIRE SWEEP. Four lifetime frames in one horizontal strip; each frame 64x48 native pixels. Right-facing local orientation, pivot 0,24, attachment BLADE_PATH. Palette #7c2624, #e44d21, #ffa93a, #ffefab. True transparent background, binary alpha, clustered pixels, no bloom, text, character or weapon. Keep pivot and silhouette continuity across frames. The compositor controls movement and attachment; do not bake camera motion into the sheet."
+    },
+    {
+      "part": {
+        "id": "FIRE/IMPACT/1",
+        "family": "FIRE",
+        "role": "IMPACT",
+        "anchor": "TARGET",
+        "layer": "FRONT",
+        "nativeSize": [
+          48,
+          48
+        ],
+        "pivot": [
+          24,
+          24
+        ],
+        "frameMs": 32,
+        "orientation": "RIGHT",
+        "frames": 4
+      },
+      "prompt": "Create FIRE/IMPACT/1: Japanese fantasy RPG pixel art, FIRE IMPACT. Four lifetime frames in one horizontal strip; each frame 48x48 native pixels. Right-facing local orientation, pivot 24,24, attachment TARGET. Palette #7c2624, #e44d21, #ffa93a, #ffefab. True transparent background, binary alpha, clustered pixels, no bloom, text, character or weapon. Keep pivot and silhouette continuity across frames. The compositor controls movement and attachment; do not bake camera motion into the sheet."
+    },
+    {
+      "part": {
+        "id": "FIRE/RESIDUE/1",
+        "family": "FIRE",
+        "role": "RESIDUE",
+        "anchor": "TARGET",
+        "layer": "FRONT",
+        "nativeSize": [
+          64,
+          24
+        ],
+        "pivot": [
+          32,
+          20
+        ],
+        "frameMs": 48,
+        "orientation": "RIGHT",
+        "frames": 4
+      },
+      "prompt": "Create FIRE/RESIDUE/1: Japanese fantasy RPG pixel art, FIRE RESIDUE. Four lifetime frames in one horizontal strip; each frame 64x24 native pixels. Right-facing local orientation, pivot 32,20, attachment TARGET. Palette #7c2624, #e44d21, #ffa93a, #ffefab. True transparent background, binary alpha, clustered pixels, no bloom, text, character or weapon. Keep pivot and silhouette continuity across frames. The compositor controls movement and attachment; do not bake camera motion into the sheet."
+    },
+    {
+      "part": {
+        "id": "LIGHTNING/AURA/1",
+        "family": "LIGHTNING",
+        "role": "AURA",
+        "anchor": "BLADE",
+        "layer": "BEHIND_ACTOR",
+        "nativeSize": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          20
+        ],
+        "frameMs": 48,
+        "orientation": "RIGHT",
+        "frames": 4
+      },
+      "prompt": "Create LIGHTNING/AURA/1: Japanese fantasy RPG pixel art, LIGHTNING AURA. Four lifetime frames in one horizontal strip; each frame 24x24 native pixels. Right-facing local orientation, pivot 12,20, attachment BLADE. Palette #493a85, #637adc, #bcdcff, #fffde1. True transparent background, binary alpha, clustered pixels, no bloom, text, character or weapon. Keep pivot and silhouette continuity across frames. The compositor controls movement and attachment; do not bake camera motion into the sheet."
+    },
+    {
+      "part": {
+        "id": "LIGHTNING/SWEEP/1",
+        "family": "LIGHTNING",
+        "role": "SWEEP",
+        "anchor": "BLADE_PATH",
+        "layer": "BEHIND_ACTOR",
+        "nativeSize": [
+          64,
+          48
+        ],
+        "pivot": [
+          0,
+          24
+        ],
+        "frameMs": 24,
+        "orientation": "RIGHT",
+        "frames": 4
+      },
+      "prompt": "Create LIGHTNING/SWEEP/1: Japanese fantasy RPG pixel art, LIGHTNING SWEEP. Four lifetime frames in one horizontal strip; each frame 64x48 native pixels. Right-facing local orientation, pivot 0,24, attachment BLADE_PATH. Palette #493a85, #637adc, #bcdcff, #fffde1. True transparent background, binary alpha, clustered pixels, no bloom, text, character or weapon. Keep pivot and silhouette continuity across frames. The compositor controls movement and attachment; do not bake camera motion into the sheet."
+    },
+    {
+      "part": {
+        "id": "LIGHTNING/IMPACT/1",
+        "family": "LIGHTNING",
+        "role": "IMPACT",
+        "anchor": "TARGET",
+        "layer": "FRONT",
+        "nativeSize": [
+          48,
+          48
+        ],
+        "pivot": [
+          24,
+          24
+        ],
+        "frameMs": 32,
+        "orientation": "RIGHT",
+        "frames": 4
+      },
+      "prompt": "Create LIGHTNING/IMPACT/1: Japanese fantasy RPG pixel art, LIGHTNING IMPACT. Four lifetime frames in one horizontal strip; each frame 48x48 native pixels. Right-facing local orientation, pivot 24,24, attachment TARGET. Palette #493a85, #637adc, #bcdcff, #fffde1. True transparent background, binary alpha, clustered pixels, no bloom, text, character or weapon. Keep pivot and silhouette continuity across frames. The compositor controls movement and attachment; do not bake camera motion into the sheet."
+    },
+    {
+      "part": {
+        "id": "LIGHTNING/RESIDUE/1",
+        "family": "LIGHTNING",
+        "role": "RESIDUE",
+        "anchor": "TARGET",
+        "layer": "FRONT",
+        "nativeSize": [
+          64,
+          24
+        ],
+        "pivot": [
+          32,
+          20
+        ],
+        "frameMs": 48,
+        "orientation": "RIGHT",
+        "frames": 4
+      },
+      "prompt": "Create LIGHTNING/RESIDUE/1: Japanese fantasy RPG pixel art, LIGHTNING RESIDUE. Four lifetime frames in one horizontal strip; each frame 64x24 native pixels. Right-facing local orientation, pivot 32,20, attachment TARGET. Palette #493a85, #637adc, #bcdcff, #fffde1. True transparent background, binary alpha, clustered pixels, no bloom, text, character or weapon. Keep pivot and silhouette continuity across frames. The compositor controls movement and attachment; do not bake camera motion into the sheet."
+    },
+    {
+      "part": {
+        "id": "POWER/AURA/1",
+        "family": "POWER",
+        "role": "AURA",
+        "anchor": "BLADE",
+        "layer": "BEHIND_ACTOR",
+        "nativeSize": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          20
+        ],
+        "frameMs": 48,
+        "orientation": "RIGHT",
+        "frames": 4
+      },
+      "prompt": "Create POWER/AURA/1: Japanese fantasy RPG pixel art, POWER AURA. Four lifetime frames in one horizontal strip; each frame 24x24 native pixels. Right-facing local orientation, pivot 12,20, attachment BLADE. Palette #2f4e5d, #5c8b9d, #d5cba4, #fff8db. True transparent background, binary alpha, clustered pixels, no bloom, text, character or weapon. Keep pivot and silhouette continuity across frames. The compositor controls movement and attachment; do not bake camera motion into the sheet."
+    },
+    {
+      "part": {
+        "id": "POWER/SWEEP/1",
+        "family": "POWER",
+        "role": "SWEEP",
+        "anchor": "BLADE_PATH",
+        "layer": "BEHIND_ACTOR",
+        "nativeSize": [
+          64,
+          48
+        ],
+        "pivot": [
+          0,
+          24
+        ],
+        "frameMs": 24,
+        "orientation": "RIGHT",
+        "frames": 4
+      },
+      "prompt": "Create POWER/SWEEP/1: Japanese fantasy RPG pixel art, POWER SWEEP. Four lifetime frames in one horizontal strip; each frame 64x48 native pixels. Right-facing local orientation, pivot 0,24, attachment BLADE_PATH. Palette #2f4e5d, #5c8b9d, #d5cba4, #fff8db. True transparent background, binary alpha, clustered pixels, no bloom, text, character or weapon. Keep pivot and silhouette continuity across frames. The compositor controls movement and attachment; do not bake camera motion into the sheet."
+    },
+    {
+      "part": {
+        "id": "POWER/IMPACT/1",
+        "family": "POWER",
+        "role": "IMPACT",
+        "anchor": "TARGET",
+        "layer": "FRONT",
+        "nativeSize": [
+          48,
+          48
+        ],
+        "pivot": [
+          24,
+          24
+        ],
+        "frameMs": 32,
+        "orientation": "RIGHT",
+        "frames": 4
+      },
+      "prompt": "Create POWER/IMPACT/1: Japanese fantasy RPG pixel art, POWER IMPACT. Four lifetime frames in one horizontal strip; each frame 48x48 native pixels. Right-facing local orientation, pivot 24,24, attachment TARGET. Palette #2f4e5d, #5c8b9d, #d5cba4, #fff8db. True transparent background, binary alpha, clustered pixels, no bloom, text, character or weapon. Keep pivot and silhouette continuity across frames. The compositor controls movement and attachment; do not bake camera motion into the sheet."
+    },
+    {
+      "part": {
+        "id": "POWER/RESIDUE/1",
+        "family": "POWER",
+        "role": "RESIDUE",
+        "anchor": "GROUND",
+        "layer": "FRONT",
+        "nativeSize": [
+          64,
+          24
+        ],
+        "pivot": [
+          32,
+          20
+        ],
+        "frameMs": 48,
+        "orientation": "RIGHT",
+        "frames": 4
+      },
+      "prompt": "Create POWER/RESIDUE/1: Japanese fantasy RPG pixel art, POWER RESIDUE. Four lifetime frames in one horizontal strip; each frame 64x24 native pixels. Right-facing local orientation, pivot 32,20, attachment GROUND. Palette #2f4e5d, #5c8b9d, #d5cba4, #fff8db. True transparent background, binary alpha, clustered pixels, no bloom, text, character or weapon. Keep pivot and silhouette continuity across frames. The compositor controls movement and attachment; do not bake camera motion into the sheet."
+    }
+  ]
+}

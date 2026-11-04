@@ -1,0 +1,88 @@
+{
+  "version": "iphone-recovery-review-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "source": "USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS",
+  "code": {
+    "commit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+    "dirty": false
+  },
+  "records": [
+    {
+      "file": "raw/interrupted-normal-3.json",
+      "originalAttachment": "1-battle-device-report-34.json",
+      "role": "INTERRUPTED",
+      "sha256": "52fb10496f5c93a029c98cf3418cd5ddf3a8bb2c90dfdd87375223281271f025"
+    },
+    {
+      "file": "raw/restarted-normal-1.json",
+      "originalAttachment": "2-battle-device-report-35.json",
+      "role": "RESTARTED",
+      "sha256": "2b1dd422da059a6ca99c0c0baa185df950aab4529724c375d1b5caa224230e4c"
+    }
+  ],
+  "reportStartSeparationMs": 67218,
+  "interrupted": {
+    "status": "INTERRUPTED",
+    "reason": "HIDDEN",
+    "requestedTrials": 3,
+    "completedTrials": 1,
+    "interruptedTrials": 1,
+    "studyAvailable": true,
+    "trialIndex": 2,
+    "elapsedMs": 2013,
+    "sampleCount": 63,
+    "requestToFirstSampleMs": 92,
+    "metrics": {
+      "count": 63,
+      "meanMs": 19.53968253968254,
+      "p50Ms": 17,
+      "p95Ms": 28,
+      "maxMs": 39,
+      "over50": 0
+    },
+    "outcomeMatches": null,
+    "cleanup": null,
+    "viewportStart": {
+      "width": 390,
+      "height": 693,
+      "dpr": 3,
+      "visualWidth": 390,
+      "visualHeight": 693
+    },
+    "viewportEnd": {
+      "width": 390,
+      "height": 693,
+      "dpr": 3,
+      "visualWidth": 390,
+      "visualHeight": 693
+    },
+    "coverage": "OBSERVED_PLAYBACK_INTERRUPTION"
+  },
+  "restarted": {
+    "status": "COMPLETE",
+    "requestedTrials": 1,
+    "completedTrials": 1,
+    "p95RangeMs": [
+      23,
+      23
+    ],
+    "targetMet": 1,
+    "maxMs": 31,
+    "over50": 0,
+    "completionReview": "restarted/REVIEW.json"
+  },
+  "interruptedReportThenNewCompletionObserved": true,
+  "midPlaybackInterruptionObserved": true,
+  "interruptedTrialOutcomeVerified": false,
+  "interruptedTrialCleanupVerified": false,
+  "sameTabContinuityAttested": false,
+  "hiddenDurationMs": null,
+  "returnLatencyMs": null,
+  "q5Complete": false,
+  "limits": [
+    "Two exported reports show a hidden interruption followed by a later complete run; no unique tab/session identifier proves continuity.",
+    "No visibility or return timestamps are exported. Start separation is not hidden duration or return latency.",
+    "Interrupted trial outcome and cleanup remain unobserved; later completion does not retroactively verify them.",
+    "No campaign save, double settlement, touch latency, memory or thermal conclusion follows from this isolated replay."
+  ]
+}

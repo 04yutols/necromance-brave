@@ -1,0 +1,361 @@
+{
+  "inputSha256": "a8a5d8377b5105016f21f1c848fbdf35f05721f23f863de8933e004b668518d6",
+  "version": "prepared-command-device-review-1",
+  "scope": "USER_SUBMITTED_PREPARATION_FIX_WINDOW",
+  "build": {
+    "commit": "ab517a7cfbd9c404e768f0abaa19337a6f24bdd9",
+    "dirty": false
+  },
+  "device": {
+    "classification": "IPHONE_SAFARI",
+    "model": "iPhone13pro",
+    "os": "27.0.1",
+    "browser": "Safari",
+    "conditions": "モバイル"
+  },
+  "environment": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+    "online": true,
+    "viewport": {
+      "width": 366,
+      "height": 605,
+      "dpr": 3,
+      "visual": {
+        "width": 366,
+        "height": 605
+      },
+      "reducedMotion": false
+    },
+    "memory": null
+  },
+  "recordCount": 109,
+  "completedActions": 23,
+  "recordedErrors": 0,
+  "pendingRecords": 0,
+  "droppedRecords": 0,
+  "journalFailure": null,
+  "saveAnchorAcrossBuilds": {
+    "matched": true,
+    "revision": 320,
+    "sha256": "6fca1ce1f5a7911ab7f386136107e9fa22aaa2f864da22b6741612bf435dd8e8",
+    "serial": 50
+  },
+  "observedNewBattles": [
+    {
+      "seed": 4260564952,
+      "serial": 51,
+      "won": true,
+      "enemyId": "ENEMY_F001_TRAP_MIMIC",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 52,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 53,
+      "won": true,
+      "enemyId": "ENEMY_F001_1",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 54,
+      "won": true,
+      "enemyId": "ENEMY_F001_0",
+      "rank": "NORMAL"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 55,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 56,
+      "won": true,
+      "enemyId": "ENEMY_F001_5",
+      "rank": "ELITE"
+    },
+    {
+      "seed": 4260564952,
+      "serial": 57,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    }
+  ],
+  "observedCombatStarts": [
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57
+  ],
+  "cumulativeDirectWins": 56,
+  "unobservedEarlierBattleSerials": [
+    43
+  ],
+  "finalSavedSerial": 57,
+  "finalSettledSerial": 57,
+  "finalExport": {
+    "revision": 344,
+    "sha256": "5bebeca26029cc840b84b7f87a2a4505431ab170608283c7d311d853a32118e2",
+    "state": {
+      "floor": 1,
+      "seed": 4260564952,
+      "level": 8,
+      "wallet": {
+        "col": 10252,
+        "lowOre": 163,
+        "midOre": 42,
+        "highOre": 16,
+        "soulDust": 0
+      },
+      "potions": {
+        "hp": 6,
+        "cleanse": 6
+      },
+      "spot": "SPOT_01_TOWN",
+      "depth": 1,
+      "combatSerial": 57,
+      "lastSettledCombatSerial": 57,
+      "collectedCol": 0,
+      "randomState": 653751185,
+      "actors": [
+        {
+          "id": "PLAYER",
+          "role": "PLAYER",
+          "hp": 800,
+          "sp": 100
+        },
+        {
+          "id": "DPS",
+          "role": "DPS",
+          "hp": 800,
+          "sp": 100
+        },
+        {
+          "id": "TANK",
+          "role": "TANK",
+          "hp": 1237,
+          "sp": 103
+        },
+        {
+          "id": "HEAL",
+          "role": "HEAL",
+          "hp": 972,
+          "sp": 103
+        }
+      ],
+      "pendingNode": null,
+      "hasCombatSnapshot": false
+    }
+  },
+  "exportCount": 1,
+  "reloadObserved": false,
+  "sameBuildReloadVerified": false,
+  "returns": [
+    {
+      "collected": 1131,
+      "walletIncrease": 1131,
+      "runColAfter": 0
+    }
+  ],
+  "battleCallbacks": {
+    "actions": 14,
+    "intervals": 1291,
+    "perActionP95RangeMs": [
+      17,
+      50
+    ],
+    "maxMs": 55,
+    "over50Count": 2,
+    "perActionP95Over33": 4,
+    "pooledP95Ms": null
+  },
+  "allActionCallbacks": {
+    "actions": 23,
+    "intervals": 1320,
+    "perActionP95RangeMs": [
+      17,
+      73
+    ],
+    "maxMs": 73,
+    "over50Count": 4,
+    "perActionP95Over33": 13,
+    "pooledP95Ms": null
+  },
+  "firstBattleCommand": {
+    "action": "act",
+    "value": "NORMAL",
+    "at": "2026-11-04T03:06:33.796Z",
+    "battle": {
+      "finished": false,
+      "won": false,
+      "enemyId": "ENEMY_F001_TRAP_MIMIC",
+      "enemyRank": "ELITE",
+      "serial": 51
+    },
+    "callbackIntervals": {
+      "count": 200,
+      "p95Ms": 27,
+      "maxMs": 37,
+      "over50Count": 0,
+      "omittedCount": 0
+    },
+    "handlerAndPresentationMs": 3400,
+    "visibilityChanged": false
+  },
+  "comparison": {
+    "previousFirstCommand": {
+      "action": "act",
+      "value": "NORMAL",
+      "at": "2026-11-04T01:20:08.936Z",
+      "battle": {
+        "finished": false,
+        "won": false,
+        "enemyId": "ENEMY_F001_4",
+        "enemyRank": "ELITE",
+        "serial": 50
+      },
+      "callbackIntervals": {
+        "count": 267,
+        "p95Ms": 21,
+        "maxMs": 136,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 4661,
+      "visibilityChanged": false
+    },
+    "firstMatchingEnemyCommand": {
+      "action": "act",
+      "value": "NORMAL",
+      "at": "2026-11-04T03:07:04.786Z",
+      "battle": {
+        "finished": false,
+        "won": false,
+        "enemyId": "ENEMY_F001_4",
+        "enemyRank": "ELITE",
+        "serial": 52
+      },
+      "callbackIntervals": {
+        "count": 66,
+        "p95Ms": 26,
+        "maxMs": 33,
+        "over50Count": 0,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 1267,
+      "visibilityChanged": false
+    },
+    "firstCommandIsTrapMimic": true,
+    "initial136MsGapObservedInThisWindow": false,
+    "stablePhysicalImprovementVerified": false,
+    "causalPercentageReduction": null,
+    "conditionsDiffer": true
+  },
+  "slowActions": [
+    {
+      "action": "spot",
+      "value": "1",
+      "at": "2026-11-04T03:06:25.006Z",
+      "battle": null,
+      "callbackIntervals": {
+        "count": 2,
+        "p95Ms": 52,
+        "maxMs": 52,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 111,
+      "visibilityChanged": false
+    },
+    {
+      "action": "node",
+      "value": "0",
+      "at": "2026-11-04T03:07:02.501Z",
+      "battle": null,
+      "callbackIntervals": {
+        "count": 4,
+        "p95Ms": 73,
+        "maxMs": 73,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 194,
+      "visibilityChanged": false
+    },
+    {
+      "action": "act",
+      "value": "NORMAL",
+      "at": "2026-11-04T03:07:09.728Z",
+      "battle": {
+        "finished": false,
+        "won": false,
+        "enemyId": "ENEMY_F001_4",
+        "enemyRank": "ELITE",
+        "serial": 52
+      },
+      "callbackIntervals": {
+        "count": 24,
+        "p95Ms": 50,
+        "maxMs": 55,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 638,
+      "visibilityChanged": false
+    },
+    {
+      "action": "act",
+      "value": "PARRY",
+      "at": "2026-11-04T03:07:36.260Z",
+      "battle": {
+        "finished": true,
+        "won": true,
+        "enemyId": "ENEMY_F001_4",
+        "enemyRank": "ELITE",
+        "serial": 55
+      },
+      "callbackIntervals": {
+        "count": 34,
+        "p95Ms": 40,
+        "maxMs": 51,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "handlerAndPresentationMs": 767,
+      "visibilityChanged": false
+    }
+  ],
+  "visibility": [
+    {
+      "kind": "VISIBILITY",
+      "at": "2026-11-04T03:06:40.602Z",
+      "pageMs": 80330,
+      "pageId": "b19dee89-5db3-49b5-a696-7f4402b8a934",
+      "hidden": true
+    },
+    {
+      "kind": "VISIBILITY",
+      "at": "2026-11-04T03:07:00.704Z",
+      "pageMs": 100432,
+      "pageId": "b19dee89-5db3-49b5-a696-7f4402b8a934",
+      "hidden": false
+    }
+  ],
+  "allActionsHadNoVisibilityChange": true,
+  "bossPhaseTransitionMeasured": false,
+  "longJournalRetentionOnPhysicalDeviceVerified": false,
+  "q5Complete": false
+}

@@ -1,0 +1,146 @@
+{
+  "version": "battle-recovery-quality-1",
+  "date": "2026-11-02",
+  "baseline": "af57a68",
+  "formationVersion": "battle-formation-transition-2",
+  "passed": true,
+  "normalScreens": 6,
+  "comparedPolicyConditions": 8,
+  "additionalSettlementConditions": 2,
+  "rows": [
+    {
+      "mode": "ALLY_DOWN",
+      "width": 390,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "finalSave"
+      ],
+      "events": 4,
+      "samples": 112,
+      "movements": {
+        "DPS": {
+          "before": 121.32307942019936,
+          "after": 8.923580171357129
+        },
+        "TANK": {
+          "before": 121.32307942019936,
+          "after": 8.923580171357129
+        }
+      },
+      "formationSamples": 21,
+      "motionFiles": [
+        "000.png",
+        "001.png",
+        "002.png",
+        "003.png",
+        "004.png",
+        "005.png",
+        "006.png"
+      ]
+    },
+    {
+      "mode": "ALLY_DOWN",
+      "width": 320,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "finalSave"
+      ],
+      "events": 4,
+      "samples": 112,
+      "movements": {
+        "DPS": {
+          "before": 115.44001136348058,
+          "after": 8.4335530170926
+        },
+        "TANK": {
+          "before": 115.03168551677085,
+          "after": 8.4335530170926
+        }
+      },
+      "formationSamples": 21,
+      "motionFiles": [
+        "000.png",
+        "001.png",
+        "002.png",
+        "003.png",
+        "004.png",
+        "005.png",
+        "006.png"
+      ]
+    },
+    {
+      "mode": "EVADE_WOLF",
+      "width": 390,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "finalSave"
+      ],
+      "events": 1,
+      "samples": 80,
+      "avoidedRecoil": {
+        "before": 3.999738988507403,
+        "after": 0
+      }
+    },
+    {
+      "mode": "EVADE_WOLF",
+      "width": 320,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "finalSave"
+      ],
+      "events": 1,
+      "samples": 79,
+      "avoidedRecoil": {
+        "before": 3.999776671690995,
+        "after": 0
+      }
+    },
+    {
+      "mode": "EVADE_PLANT",
+      "width": 390,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "finalSave"
+      ],
+      "events": 1,
+      "samples": 78,
+      "avoidedRecoil": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    {
+      "mode": "EVADE_PLANT",
+      "width": 320,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "finalSave"
+      ],
+      "events": 1,
+      "samples": 77,
+      "avoidedRecoil": {
+        "before": 0,
+        "after": 0
+      }
+    }
+  ],
+  "limits": [
+    "Desktop Chrome CSS viewports are not physical mobile devices.",
+    "HIDDEN simulates visibilitychange; reload and page navigation are actual browser operations.",
+    "Sample displacement is capture-dependent and is not an FPS or velocity measurement.",
+    "No new character, weapon, native attack recipe or gameplay rule was generated."
+  ]
+}

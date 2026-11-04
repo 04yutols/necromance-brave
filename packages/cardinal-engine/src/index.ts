@@ -1,4 +1,9 @@
 export * from "./prng/SeededPRNG.js";
+export * from './visual/CardinalVisualGenerator.js';
+export * from './visual/CardinalPixelPilot.js';
+export * from './visual/CardinalPixelStudio.js';
+export * from './visual/CardinalSwordStudy.js';
+export * from './visual/CardinalSkillVfx.js';
 export * from "./naming/SyllableNameGenerator.js";
 export * from './world/CardinalWorldRules.js';
 export * from './world/CardinalAdventurerGenerator.js';
@@ -54,3 +59,38 @@ export * from './floors/CanonicalDigest.js';
 export * from './floors/FloorDefinition.js';
 export * from './floors/CardinalFloorPackage.js';
 export * from './floors/AuthoredFloorResolver.js';
+
+export * from './visual/SwordMotionTemplates.js';
+
+export * from './visual/SwordPolishMotion.js';
+
+export * from './visual/SwordHorizontalMotion.js';
+
+export * from './visual/CardinalSkillDirector.js';
+
+export * from './visual/CardinalCombatPresentation.js';
+export * from './visual/CardinalCharacterPresentation.js';
+export {CHARACTER_WEAPONS} from './visual/CharacterEquipmentParts.js';
+export * from './visual/CardinalCombatRigFactory.js';
+export * from './visual/SwordSkillAccent.js';
+
+export * from './visual/CardinalEnemyPresentation.js';
+export {NEW_ENEMY_ASSETS,type EnemyPartAsset} from './visual/EnemyPixelParts.js';
+export * from './visual/CardinalBossPresentation.js';
+export * from './visual/BossEffectParts.js';
+
+export * from './visual/CardinalEnemyCastPresentation.js';
+export * from './visual/EnemyCastStudy.js';
+
+export * from './visual/CardinalEnemyCastTransitions.js';
+
+export * from './visual/EnemyCastTransitionStudy.js';
+
+export * from './visual/CardinalEnemySkillPresentation.js';
+export * from './visual/EnemySkillStudy.js';
+
+export * from './visual/EnemySkillGrammar.js';
+export * from './visual/CardinalBattleEnvironment.js';
+export * from './visual/BattleEnvironmentSite.js';
+export * from './visual/CardinalBattleLighting.js';
+export * from './visual/StudioEnemyReadability.js';

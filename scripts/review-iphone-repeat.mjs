@@ -1,0 +1,13 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const folder=process.argv[2];if(!folder)throw new Error('Use a submitted report folder');
+const root=new URL(`../${folder.replace(/\/$/,'')}/`,import.meta.url),read=async name=>JSON.parse(await readFile(new URL(name,root),'utf8'));
+const manifest=await read('INPUTS.json'),review=await read('REVIEW.json');assert.equal(manifest.records.length,1);assert.equal(review.measuredSourceMatchesExpected,true);
+const data=await read(manifest.records[0].file),trials=data.trials,target=review.provisionalP95TargetMs;
+assert.equal(trials.length,manifest.repeat);assert.equal(review.successfulTrials,trials.length);assert(trials.every(t=>t.status==='COMPLETE'&&t.outcomeMatches&&t.cleanup&&!t.truncated));
+const stats=ss=>{const v=ss.map(s=>s.interval).sort((a,b)=>a-b),n=v.length;return{count:n,meanMs:n?v.reduce((a,b)=>a+b,0)/n:null,p95Ms:n?v[Math.ceil(.95*n)-1]:null,maxMs:n?v.at(-1):null,over50:v.filter(x=>x>50).length};};
+const meanAvailable=values=>{const ns=values.filter(v=>typeof v==='number'&&Number.isFinite(v));return ns.length?ns.reduce((n,v)=>n+v,0)/ns.length:null;};
+const p95s=trials.map(t=>t.metrics.p95Ms).filter(v=>v!==null);
+const blocks=[];for(let start=0;start<trials.length;start+=5){const ts=trials.slice(start,start+5);blocks.push({trials:[start+1,start+ts.length],p95PerTrial:ts.map(t=>t.metrics.p95Ms),pooled:stats(ts.flatMap(t=>t.samples)),meanRequestToFirstSampleMs:meanAvailable(ts.map(t=>t.requestToFirstSampleMs))});}
+const result={version:manifest.trendVersion??'normal-20-trend-1',scope:'ISOLATED_BATTLE_REPLAY',trialCount:trials.length,completed:trials.length,targetMet:p95s.length?p95s.filter(v=>v<=target).length:null,p95RangeMs:p95s.length?[Math.min(...p95s),Math.max(...p95s)]:null,pooled:stats(trials.flatMap(t=>t.samples)),blocks,over50Samples:trials.flatMap(t=>t.samples.filter(s=>s.interval>50).map(s=>({trialIndex:t.index,...s}))),dpsStarts:trials.map(t=>({trialIndex:t.index,samples:t.samples.filter(s=>s.actorId==='DPS'&&s.time===0)})),observedViewport:trials[0].viewportStart,allTrialViewportsStable:trials.every(t=>JSON.stringify(t.viewportStart)===JSON.stringify(trials[0].viewportStart)&&JSON.stringify(t.viewportStart)===JSON.stringify(t.viewportEnd)),q5Complete:false};
+await writeFile(new URL('TREND.json',root),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({trials:result.trialCount,targetMet:result.targetMet,p95RangeMs:result.p95RangeMs,pooled:result.pooled,dpsStartOver50:result.over50Samples.filter(s=>s.actorId==='DPS'&&s.time===0).length}));

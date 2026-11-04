@@ -1,0 +1,14 @@
+{
+  "reviewScriptExistingInputChecks": [
+    {
+      "dataset": "iphone-first",
+      "records": 5,
+      "originalStatisticsMatch": true
+    },
+    {
+      "dataset": "iphone-second",
+      "records": 5,
+      "originalStatisticsMatch": true
+    }
+  ]
+}

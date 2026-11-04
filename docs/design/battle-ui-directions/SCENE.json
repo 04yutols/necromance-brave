@@ -1,0 +1,70 @@
+{
+  "seed": 76544,
+  "floor": 1,
+  "proficiency": 850,
+  "width": 384,
+  "height": 835,
+  "enemy": {
+    "name": "石造迷宮・黒鉄荒野魔狼・疾風獣",
+    "hp": 363,
+    "maxHp": 363,
+    "breakGauge": 0,
+    "maxBreak": 60
+  },
+  "party": [
+    {
+      "id": "PLAYER",
+      "name": "シリイン",
+      "role": "PLAYER",
+      "hp": 429,
+      "maxHp": 429,
+      "sp": 100,
+      "maxSp": 100
+    },
+    {
+      "id": "DPS",
+      "name": "ジディク",
+      "role": "DPS",
+      "hp": 429,
+      "maxHp": 429,
+      "sp": 100,
+      "maxSp": 100
+    },
+    {
+      "id": "TANK",
+      "name": "Flint",
+      "role": "TANK",
+      "hp": 429,
+      "maxHp": 429,
+      "sp": 100,
+      "maxSp": 100
+    },
+    {
+      "id": "HEAL",
+      "name": "Frost",
+      "role": "HEAL",
+      "hp": 429,
+      "maxHp": 429,
+      "sp": 100,
+      "maxSp": 100
+    }
+  ],
+  "skills": [
+    {
+      "id": "SK_SW1_01",
+      "cost": 22
+    },
+    {
+      "id": "SK_SW1_02",
+      "cost": 26
+    },
+    {
+      "id": "SK_SW1_04",
+      "cost": 38
+    },
+    {
+      "id": "SK_SW1_07",
+      "cost": 20
+    }
+  ]
+}

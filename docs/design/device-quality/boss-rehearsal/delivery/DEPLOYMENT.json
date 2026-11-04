@@ -1,0 +1,44 @@
+{
+  "schema": "boss-rehearsal-deployment-1",
+  "projectId": "appgprj_6ae8216f282081919fc601bbc1d17855",
+  "siteVersionNumber": 17,
+  "implementationCommit": "21036b97823bf14078f5d3b15bb1ef138ccbd700",
+  "sourceCommit": "d8dc9b14c7c2279680de8bce15b140774030b3cf",
+  "archive": "/Users/yuto/workspace/necromance-brave/.local/iphone-safari-probe-boss-rehearsal-20261104.tar.gz",
+  "archiveSha256": "7bdf132f5b5ee4ee1cde56dd7c811d74f75b8f1ed3ef8cefd4b78eacc4b1a206",
+  "archiveStorage": {
+    "archive_format": "tar",
+    "sediment_file_id": "file_00000000b3c882308d733b423e63fd32",
+    "content_hash": "sha256:d8c4075dc29461649bfb255bd4438fa37eda8dcf39124d993765aa311fb0da04",
+    "size_bytes": 8939520,
+    "file_count": 61
+  },
+  "audience": {
+    "mode": "custom",
+    "ownerUsers": 1,
+    "totalUsers": 1,
+    "groups": 0,
+    "externalVisitors": 0
+  },
+  "deployment": {
+    "id": "appgdep_6aeade74b13081918806902f1f6e692b",
+    "project_id": "appgprj_6ae8216f282081919fc601bbc1d17855",
+    "title": "ネクロマンスブレイブ / iPhone計測",
+    "version_id": "appgprj_6ae8216f282081919fc601bbc1d17855~appgver_3906ab9e32488191a28a90f7362d5ec4",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "site---6ae8216f282081919fc601bbc1d17855",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-11-04T07:28:06.343551+00:00"
+  },
+  "testEntryUrl": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/boss-test-21036b97823b",
+  "normalEntryUrl": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/progression-21036b97823b",
+  "browserHandoff": "QUEUED",
+  "physicalRehearsalObserved": false,
+  "naturalBossUnlockObserved": false
+}
+

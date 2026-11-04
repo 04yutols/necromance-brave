@@ -1,0 +1,14 @@
+{
+  "headlessFullSaveEqual": true,
+  "mode": "FAST",
+  "playback": {
+    "status": "COMPLETED",
+    "reason": null,
+    "speed": "FAST",
+    "reducedMotion": false,
+    "sceneReady": true,
+    "bossRenderer": false,
+    "finalRenderedPhase": null,
+    "transitions": []
+  }
+}

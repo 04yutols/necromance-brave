@@ -1,0 +1,11 @@
+{
+  "version": "iphone-progression-submitted-inputs-1",
+  "deployment": "docs/design/device-quality/progression-entry/delivery/DEPLOYMENT.json",
+  "files": [
+    {
+      "path": "raw/progression-device-report.json",
+      "sha256": "eddf2b098a574eeac32a2062b0c0fe0bb90a588f06a1e73a22c8776c9b2fd99b",
+      "submittedName": "progression-device-report.json"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "source": [
+    {
+      "path": "packages/ui-client/src/BattleCommandObservation.ts",
+      "sha256": "098855cebd8b20ddce71c78704b26ded79cf40eec8fa5710ff99dd354aaaec1a"
+    },
+    {
+      "path": "packages/ui-client/src/ProgressionDeviceProbe.ts",
+      "sha256": "a3405746a5cb64648acd765f5f9adb9df855f9378612d4d1c79d7085e052d4ff"
+    },
+    {
+      "path": "packages/ui-client/src/main.ts",
+      "sha256": "4964da219315b8d403291419b0c7492f532bb61dcf778df869c86d999f0bff05"
+    },
+    {
+      "path": "packages/ui-client/src/renderer/LiveBattleScene.ts",
+      "sha256": "ae18546b1d1ee3dd54652b221cf5043737b9e6d74b9a130ae8ce6a9928f95039"
+    },
+    {
+      "path": "packages/ui-client/src/progression-probe.css",
+      "sha256": "20b2ab557fd965f4c23136877c593e556569abb4a98352770b6a551c2d0bc95f"
+    }
+  ],
+  "version": "boss-observation-preflight-review-1",
+  "inputs": [
+    {
+      "path": "webkit-transition.json",
+      "sha256": "fc13f0ad714d96d01aac10236ef0309ae8982b096c95271e2e8852eb88dc81f4"
+    },
+    {
+      "path": "webkit-button.json",
+      "sha256": "e956057a29159655267a003192bea290d19505661eb0b962637082152cac760d"
+    },
+    {
+      "path": "webkit-speed.json",
+      "sha256": "de4879a97f29dbd458f7cc41e651d802c60f93d191430c6347b74b9160dabc85"
+    },
+    {
+      "path": "webkit-hidden.json",
+      "sha256": "b25454272e6c53f4a0e24e62980b95d816f51fea75cd62ade686d19db3bda568"
+    },
+    {
+      "path": "webkit-missing.json",
+      "sha256": "6dcf20e9e8a819f0afb5a860cc8c688af9efe4a84b3239eb5f32684b934b3123"
+    },
+    {
+      "path": "webkit-error.json",
+      "sha256": "c75598e53eedd03543d26ecf22722562d379302b40aeb78e536b69377e0a20da"
+    },
+    {
+      "path": "webkit-multi-hit.json",
+      "sha256": "a4f9423bcbc889e151d235eb999614a0b40fd4e6a40fe34c348de37dc87ed8ef"
+    },
+    {
+      "path": "webkit-save-equality.json",
+      "sha256": "48ef2de3272bc97aaaabd174b3d276599726953126d21091e259227776a03769"
+    },
+    {
+      "path": "webkit-button-320.json",
+      "sha256": "861476420b95948cc83f1204474f5563675953fa16ac576a2dddca6eab5df77d"
+    },
+    {
+      "path": "webkit-button-390.json",
+      "sha256": "e5dd89f8a9fb2f57700fa703028dc94f2a10b34966b70f6aa89373570998b6f7"
+    }
+  ],
+  "rows": [
+    {
+      "browser": "webkit",
+      "build": {
+        "commit": "a7040e6466c531e0edff15b9ea59e7b582f86778",
+        "dirty": false
+      },
+      "scope": "LOCAL_CONTROLLED_FIXTURES",
+      "phaseTransitionFullyObserved": true,
+      "reloadKeepsPhaseTwo": true,
+      "partialPlaybackNotCertified": true,
+      "multiHitCastCount": 1,
+      "fullSaveEquality": true,
+      "saveSha256": "e09c21fa1b8cd45930102ef9f7ef85844cb28d97474887b770abfc31a0c46873",
+      "saveComparison": "HEADLESS_VS_OBSERVED",
+      "measurementButtonWidths": [
+        320,
+        390
+      ]
+    }
+  ],
+  "physicalBossMeasured": false,
+  "naturalUnlockMeasured": false,
+  "q5Complete": false
+}

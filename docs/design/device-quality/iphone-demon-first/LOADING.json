@@ -1,0 +1,322 @@
+{
+  "version": "demon-load-observation-1",
+  "scope": "USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS",
+  "sameImplementation": true,
+  "sameEnemy": false,
+  "sameStudy": false,
+  "rows": [
+    {
+      "record": "27/WYVERN",
+      "sourceCommit": "d64b348dec265a988861cb518675353b068c2935",
+      "enemy": "SKEL_WYVERN",
+      "totalMs": 3533,
+      "loading": {
+        "version": "battle-load-timing-1",
+        "frameNavigationMs": 313,
+        "postLoadReadyMs": 3220,
+        "collectionMs": 1,
+        "navigation": {
+          "path": "/battle-flow-d64b348dec26",
+          "startTime": 0,
+          "duration": 298,
+          "workerStart": 1,
+          "fetchStart": 0,
+          "requestStart": 0,
+          "responseStart": 0,
+          "responseEnd": 93,
+          "domInteractive": 93,
+          "domContentLoadedEventEnd": 298,
+          "loadEventEnd": 298
+        },
+        "resources": [
+          {
+            "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+            "initiatorType": "link",
+            "startTime": 91,
+            "duration": 0,
+            "workerStart": 0,
+            "responseStart": 0,
+            "responseEnd": 91,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battleFlowLab-CcQTv4pf.js",
+            "initiatorType": "script",
+            "startTime": 91,
+            "duration": 6,
+            "workerStart": 91,
+            "responseStart": 0,
+            "responseEnd": 97,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/dist-uBLkovTh.js",
+            "initiatorType": "link",
+            "startTime": 91,
+            "duration": 8,
+            "workerStart": 92,
+            "responseStart": 0,
+            "responseEnd": 99,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/BattleStage-CIwPlrZA.js",
+            "initiatorType": "link",
+            "startTime": 91,
+            "duration": 9,
+            "workerStart": 92,
+            "responseStart": 0,
+            "responseEnd": 100,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battle-CYDFt9dL.js",
+            "initiatorType": "link",
+            "startTime": 92,
+            "duration": 21,
+            "workerStart": 93,
+            "responseStart": 0,
+            "responseEnd": 113,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battle-CYfhl_zL.css",
+            "initiatorType": "link",
+            "startTime": 92,
+            "duration": 21,
+            "workerStart": 93,
+            "responseStart": 0,
+            "responseEnd": 113,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battleFlowLab--35yeapV.css",
+            "initiatorType": "link",
+            "startTime": 92,
+            "duration": 26,
+            "workerStart": 93,
+            "responseStart": 0,
+            "responseEnd": 118,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/pixel-studio/catalog.json",
+            "initiatorType": "fetch",
+            "startTime": 297,
+            "duration": 6,
+            "workerStart": 298,
+            "responseStart": 0,
+            "responseEnd": 303,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/pixel-studio/sword/polish-rig.json",
+            "initiatorType": "fetch",
+            "startTime": 297,
+            "duration": 6,
+            "workerStart": 298,
+            "responseStart": 0,
+            "responseEnd": 303,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          }
+        ],
+        "resourceCount": 9,
+        "resourcesTruncated": false
+      },
+      "metrics": {
+        "count": 140,
+        "meanMs": 17.492857142857144,
+        "p50Ms": 17,
+        "p95Ms": 22,
+        "maxMs": 38,
+        "over50": 0
+      }
+    },
+    {
+      "record": "28/DEMON",
+      "sourceCommit": "d64b348dec265a988861cb518675353b068c2935",
+      "enemy": "SKEL_DEMON",
+      "totalMs": 7184,
+      "loading": {
+        "version": "battle-load-timing-1",
+        "frameNavigationMs": 3715,
+        "postLoadReadyMs": 3469,
+        "collectionMs": 1,
+        "navigation": {
+          "path": "/battle-flow-d64b348dec26",
+          "startTime": 0,
+          "duration": 3699,
+          "workerStart": 3,
+          "fetchStart": 0,
+          "requestStart": 0,
+          "responseStart": 0,
+          "responseEnd": 3493,
+          "domInteractive": 3525,
+          "domContentLoadedEventEnd": 3699,
+          "loadEventEnd": 3699
+        },
+        "resources": [
+          {
+            "path": "/battle-flow-d64b348dec26",
+            "initiatorType": "iframe",
+            "startTime": 1,
+            "duration": 3492,
+            "workerStart": 3,
+            "responseStart": 0,
+            "responseEnd": 3493,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battleFlowLab-CcQTv4pf.js",
+            "initiatorType": "script",
+            "startTime": 3490,
+            "duration": 5,
+            "workerStart": 3491,
+            "responseStart": 0,
+            "responseEnd": 3495,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+            "initiatorType": "link",
+            "startTime": 3491,
+            "duration": 0,
+            "workerStart": 0,
+            "responseStart": 0,
+            "responseEnd": 3491,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/dist-uBLkovTh.js",
+            "initiatorType": "link",
+            "startTime": 3491,
+            "duration": 0,
+            "workerStart": 0,
+            "responseStart": 0,
+            "responseEnd": 3491,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/BattleStage-CIwPlrZA.js",
+            "initiatorType": "link",
+            "startTime": 3491,
+            "duration": 0,
+            "workerStart": 0,
+            "responseStart": 0,
+            "responseEnd": 3491,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battle-CYDFt9dL.js",
+            "initiatorType": "link",
+            "startTime": 3491,
+            "duration": 0,
+            "workerStart": 0,
+            "responseStart": 0,
+            "responseEnd": 3491,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battle-CYfhl_zL.css",
+            "initiatorType": "link",
+            "startTime": 3492,
+            "duration": 8,
+            "workerStart": 3492,
+            "responseStart": 0,
+            "responseEnd": 3500,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/assets/battleFlowLab--35yeapV.css",
+            "initiatorType": "link",
+            "startTime": 3492,
+            "duration": 12,
+            "workerStart": 3493,
+            "responseStart": 0,
+            "responseEnd": 3504,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/pixel-studio/catalog.json",
+            "initiatorType": "fetch",
+            "startTime": 3698,
+            "duration": 27,
+            "workerStart": 3698,
+            "responseStart": 0,
+            "responseEnd": 3725,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "path": "/pixel-studio/sword/polish-rig.json",
+            "initiatorType": "fetch",
+            "startTime": 3698,
+            "duration": 27,
+            "workerStart": 3698,
+            "responseStart": 0,
+            "responseEnd": 3725,
+            "transferSize": 0,
+            "encodedBodySize": 0,
+            "decodedBodySize": 0
+          }
+        ],
+        "resourceCount": 10,
+        "resourcesTruncated": false
+      },
+      "metrics": {
+        "count": 138,
+        "meanMs": 17.717391304347824,
+        "p50Ms": 17,
+        "p95Ms": 28,
+        "maxMs": 51,
+        "over50": 1
+      }
+    }
+  ],
+  "deltasMs": {
+    "totalMs": 3651,
+    "frameNavigationMs": 3402,
+    "postLoadReadyMs": 249
+  },
+  "q5Complete": false,
+  "limits": [
+    "Different enemies and single replays. These are phase observations, not an enemy-performance comparison.",
+    "Iframe resource timing overlaps the navigation entry and is not an additional 3492ms delay.",
+    "No cache hit, pure network/CPU time or phone Service Worker state can be attested from zero byte counts or workerStart alone."
+  ]
+}

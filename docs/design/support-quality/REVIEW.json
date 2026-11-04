@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-01",
+  "baseline": "389704b",
+  "seed": 76544,
+  "sizes": [
+    [
+      320,
+      568
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "comparisonImages": 20,
+  "states": [
+    {
+      "width": 320,
+      "scene": "quests",
+      "completeSaveEqual": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "width": 320,
+      "scene": "skills",
+      "completeSaveEqual": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "width": 320,
+      "scene": "skills-dagger",
+      "completeSaveEqual": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "width": 320,
+      "scene": "broker",
+      "completeSaveEqual": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "width": 320,
+      "scene": "recovery",
+      "completeSaveEqual": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "width": 390,
+      "scene": "quests",
+      "completeSaveEqual": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "width": 390,
+      "scene": "skills",
+      "completeSaveEqual": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "width": 390,
+      "scene": "skills-dagger",
+      "completeSaveEqual": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "width": 390,
+      "scene": "broker",
+      "completeSaveEqual": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "width": 390,
+      "scene": "recovery",
+      "completeSaveEqual": true,
+      "horizontalOverflow": 0
+    }
+  ],
+  "completeFinalSavesEqual": [
+    320,
+    390
+  ],
+  "relatedUniqueTestsPassed": 9,
+  "newTests": 3,
+  "existingTests": {
+    "game.spec.ts": [
+      "paid intel, potion purchase and recovery",
+      "broker isolated solo trial",
+      "broker milestone and partial supplies"
+    ],
+    "town-hub.spec.ts": [
+      "report guidance",
+      "unaccepted party quests",
+      "unaffordable recovery guidance"
+    ]
+  },
+  "execution": "Eight related cases passed on the first implementation build. After moving long skill explanations into details, initializing the book from the equipped weapon and adding actual scout-rate display, the three new cases and report guidance passed again on the final build. UI build passed.",
+  "additionalChecks": [
+    "Actual dagger purchase and equip initialize skillbook correctly",
+    "Selected rapier survives journal and return to party",
+    "Real map sale follows core result and cannot be repeated after reload",
+    "No read-only navigation changes save data"
+  ],
+  "scope": "Representative auxiliary facilities and states; physical device, exhaustive generated combinations and save/settings layout remain separate work.",
+  "implementation": "2a4e49b"
+}

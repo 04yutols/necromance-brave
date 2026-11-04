@@ -1,0 +1,755 @@
+{
+  "version": "iphone-app-recovery-detail-1",
+  "scope": "USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS",
+  "requestedCode": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+  "sameStudyAsOnline30": true,
+  "baselineOnline30": {
+    "code": {
+      "commit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+      "dirty": false
+    },
+    "conditions": "Wi-Fi",
+    "online": true,
+    "reportStatus": "COMPLETE",
+    "trialIndex": 1,
+    "status": "COMPLETE",
+    "reason": null,
+    "metrics": {
+      "count": 141,
+      "meanMs": 17.25531914893617,
+      "p50Ms": 17,
+      "p95Ms": 22,
+      "maxMs": 29,
+      "over50": 0
+    },
+    "outcomeMatches": true,
+    "cleanup": true,
+    "samples": 141,
+    "over50Samples": [],
+    "viewportStart": {
+      "width": 390,
+      "height": 693,
+      "dpr": 3,
+      "visualWidth": 390,
+      "visualHeight": 693
+    },
+    "viewportEnd": {
+      "width": 390,
+      "height": 693,
+      "dpr": 3,
+      "visualWidth": 390,
+      "visualHeight": 693
+    },
+    "loading": {
+      "version": "battle-load-timing-1",
+      "frameNavigationMs": 197,
+      "postLoadReadyMs": 3206,
+      "collectionMs": 0,
+      "navigation": {
+        "path": "/battle-flow-b03a0b501518",
+        "startTime": 0,
+        "duration": 179,
+        "workerStart": 1,
+        "fetchStart": 0,
+        "requestStart": 2,
+        "responseStart": 4,
+        "responseEnd": 10,
+        "domInteractive": 34,
+        "domContentLoadedEventEnd": 179,
+        "loadEventEnd": 179
+      },
+      "resources": [
+        {
+          "path": "/assets/battleFlowLab-3ORmtM6_.js",
+          "initiatorType": "script",
+          "startTime": 8,
+          "duration": 4,
+          "workerStart": 9,
+          "responseStart": 0,
+          "responseEnd": 12,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+          "initiatorType": "link",
+          "startTime": 9,
+          "duration": 0,
+          "workerStart": 0,
+          "responseStart": 0,
+          "responseEnd": 9,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/dist-uBLkovTh.js",
+          "initiatorType": "link",
+          "startTime": 9,
+          "duration": 6,
+          "workerStart": 9,
+          "responseStart": 0,
+          "responseEnd": 15,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/BattleStage-CIwPlrZA.js",
+          "initiatorType": "link",
+          "startTime": 9,
+          "duration": 7,
+          "workerStart": 10,
+          "responseStart": 0,
+          "responseEnd": 16,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battle-CYDFt9dL.js",
+          "initiatorType": "link",
+          "startTime": 9,
+          "duration": 15,
+          "workerStart": 10,
+          "responseStart": 0,
+          "responseEnd": 24,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battle-CYfhl_zL.css",
+          "initiatorType": "link",
+          "startTime": 9,
+          "duration": 16,
+          "workerStart": 10,
+          "responseStart": 0,
+          "responseEnd": 25,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battleFlowLab--35yeapV.css",
+          "initiatorType": "link",
+          "startTime": 9,
+          "duration": 18,
+          "workerStart": 11,
+          "responseStart": 0,
+          "responseEnd": 27,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/pixel-studio/catalog.json",
+          "initiatorType": "fetch",
+          "startTime": 178,
+          "duration": 8,
+          "workerStart": 179,
+          "responseStart": 0,
+          "responseEnd": 186,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/pixel-studio/sword/polish-rig.json",
+          "initiatorType": "fetch",
+          "startTime": 178,
+          "duration": 14,
+          "workerStart": 179,
+          "responseStart": 0,
+          "responseEnd": 192,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        }
+      ],
+      "resourceCount": 9,
+      "resourcesTruncated": false
+    },
+    "loadToReadyMs": 3403
+  },
+  "completedBeforeInterruption": {
+    "code": {
+      "commit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+      "dirty": false
+    },
+    "conditions": "Wi-Fi",
+    "online": true,
+    "reportStatus": "INTERRUPTED",
+    "trialIndex": 1,
+    "status": "COMPLETE",
+    "reason": null,
+    "metrics": {
+      "count": 141,
+      "meanMs": 17.27659574468085,
+      "p50Ms": 17,
+      "p95Ms": 21,
+      "maxMs": 34,
+      "over50": 0
+    },
+    "outcomeMatches": true,
+    "cleanup": true,
+    "samples": 141,
+    "over50Samples": [],
+    "viewportStart": {
+      "width": 390,
+      "height": 693,
+      "dpr": 3,
+      "visualWidth": 390,
+      "visualHeight": 693
+    },
+    "viewportEnd": {
+      "width": 390,
+      "height": 693,
+      "dpr": 3,
+      "visualWidth": 390,
+      "visualHeight": 693
+    },
+    "loading": {
+      "version": "battle-load-timing-1",
+      "frameNavigationMs": 229,
+      "postLoadReadyMs": 3192,
+      "collectionMs": 1,
+      "navigation": {
+        "path": "/battle-flow-b03a0b501518",
+        "startTime": 0,
+        "duration": 204,
+        "workerStart": 1,
+        "fetchStart": 0,
+        "requestStart": 1,
+        "responseStart": 2,
+        "responseEnd": 7,
+        "domInteractive": 35,
+        "domContentLoadedEventEnd": 204,
+        "loadEventEnd": 204
+      },
+      "resources": [
+        {
+          "path": "/battle-flow-b03a0b501518",
+          "initiatorType": "iframe",
+          "startTime": 1,
+          "duration": 6,
+          "workerStart": 1,
+          "responseStart": 0,
+          "responseEnd": 7,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+          "initiatorType": "link",
+          "startTime": 6,
+          "duration": 0,
+          "workerStart": 0,
+          "responseStart": 0,
+          "responseEnd": 6,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battleFlowLab-3ORmtM6_.js",
+          "initiatorType": "script",
+          "startTime": 6,
+          "duration": 4,
+          "workerStart": 7,
+          "responseStart": 0,
+          "responseEnd": 10,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/dist-uBLkovTh.js",
+          "initiatorType": "link",
+          "startTime": 6,
+          "duration": 12,
+          "workerStart": 7,
+          "responseStart": 0,
+          "responseEnd": 18,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/BattleStage-CIwPlrZA.js",
+          "initiatorType": "link",
+          "startTime": 7,
+          "duration": 12,
+          "workerStart": 7,
+          "responseStart": 0,
+          "responseEnd": 19,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battle-CYDFt9dL.js",
+          "initiatorType": "link",
+          "startTime": 7,
+          "duration": 20,
+          "workerStart": 7,
+          "responseStart": 0,
+          "responseEnd": 27,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battle-CYfhl_zL.css",
+          "initiatorType": "link",
+          "startTime": 7,
+          "duration": 20,
+          "workerStart": 8,
+          "responseStart": 0,
+          "responseEnd": 27,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battleFlowLab--35yeapV.css",
+          "initiatorType": "link",
+          "startTime": 7,
+          "duration": 22,
+          "workerStart": 8,
+          "responseStart": 0,
+          "responseEnd": 29,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/pixel-studio/catalog.json",
+          "initiatorType": "fetch",
+          "startTime": 203,
+          "duration": 12,
+          "workerStart": 204,
+          "responseStart": 0,
+          "responseEnd": 215,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/pixel-studio/sword/polish-rig.json",
+          "initiatorType": "fetch",
+          "startTime": 204,
+          "duration": 18,
+          "workerStart": 204,
+          "responseStart": 0,
+          "responseEnd": 222,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        }
+      ],
+      "resourceCount": 10,
+      "resourcesTruncated": false
+    },
+    "loadToReadyMs": 3421
+  },
+  "interrupted": {
+    "code": {
+      "commit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+      "dirty": false
+    },
+    "conditions": "Wi-Fi",
+    "online": true,
+    "reportStatus": "INTERRUPTED",
+    "trialIndex": 2,
+    "status": "INTERRUPTED",
+    "reason": "HIDDEN",
+    "metrics": {
+      "count": 60,
+      "meanMs": 20.3,
+      "p50Ms": 18,
+      "p95Ms": 31,
+      "maxMs": 89,
+      "over50": 1
+    },
+    "outcomeMatches": null,
+    "cleanup": null,
+    "samples": 60,
+    "over50Samples": [
+      {
+        "at": 654,
+        "interval": 89,
+        "phase": "WINDUP",
+        "index": 1,
+        "actorId": "DPS",
+        "time": 0
+      }
+    ],
+    "viewportStart": {
+      "width": 390,
+      "height": 693,
+      "dpr": 3,
+      "visualWidth": 390,
+      "visualHeight": 693
+    },
+    "viewportEnd": {
+      "width": 390,
+      "height": 693,
+      "dpr": 3,
+      "visualWidth": 390,
+      "visualHeight": 693
+    },
+    "loading": {
+      "version": "battle-load-timing-1",
+      "frameNavigationMs": 229,
+      "postLoadReadyMs": 3192,
+      "collectionMs": 1,
+      "navigation": {
+        "path": "/battle-flow-b03a0b501518",
+        "startTime": 0,
+        "duration": 204,
+        "workerStart": 1,
+        "fetchStart": 0,
+        "requestStart": 1,
+        "responseStart": 2,
+        "responseEnd": 7,
+        "domInteractive": 35,
+        "domContentLoadedEventEnd": 204,
+        "loadEventEnd": 204
+      },
+      "resources": [
+        {
+          "path": "/battle-flow-b03a0b501518",
+          "initiatorType": "iframe",
+          "startTime": 1,
+          "duration": 6,
+          "workerStart": 1,
+          "responseStart": 0,
+          "responseEnd": 7,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+          "initiatorType": "link",
+          "startTime": 6,
+          "duration": 0,
+          "workerStart": 0,
+          "responseStart": 0,
+          "responseEnd": 6,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battleFlowLab-3ORmtM6_.js",
+          "initiatorType": "script",
+          "startTime": 6,
+          "duration": 4,
+          "workerStart": 7,
+          "responseStart": 0,
+          "responseEnd": 10,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/dist-uBLkovTh.js",
+          "initiatorType": "link",
+          "startTime": 6,
+          "duration": 12,
+          "workerStart": 7,
+          "responseStart": 0,
+          "responseEnd": 18,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/BattleStage-CIwPlrZA.js",
+          "initiatorType": "link",
+          "startTime": 7,
+          "duration": 12,
+          "workerStart": 7,
+          "responseStart": 0,
+          "responseEnd": 19,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battle-CYDFt9dL.js",
+          "initiatorType": "link",
+          "startTime": 7,
+          "duration": 20,
+          "workerStart": 7,
+          "responseStart": 0,
+          "responseEnd": 27,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battle-CYfhl_zL.css",
+          "initiatorType": "link",
+          "startTime": 7,
+          "duration": 20,
+          "workerStart": 8,
+          "responseStart": 0,
+          "responseEnd": 27,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battleFlowLab--35yeapV.css",
+          "initiatorType": "link",
+          "startTime": 7,
+          "duration": 22,
+          "workerStart": 8,
+          "responseStart": 0,
+          "responseEnd": 29,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/pixel-studio/catalog.json",
+          "initiatorType": "fetch",
+          "startTime": 203,
+          "duration": 12,
+          "workerStart": 204,
+          "responseStart": 0,
+          "responseEnd": 215,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/pixel-studio/sword/polish-rig.json",
+          "initiatorType": "fetch",
+          "startTime": 204,
+          "duration": 18,
+          "workerStart": 204,
+          "responseStart": 0,
+          "responseEnd": 222,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        }
+      ],
+      "resourceCount": 10,
+      "resourcesTruncated": false
+    },
+    "loadToReadyMs": 3421
+  },
+  "laterCompletion": {
+    "code": {
+      "commit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+      "dirty": false
+    },
+    "conditions": "Wi-Fi",
+    "online": true,
+    "reportStatus": "COMPLETE",
+    "trialIndex": 1,
+    "status": "COMPLETE",
+    "reason": null,
+    "metrics": {
+      "count": 142,
+      "meanMs": 17.239436619718308,
+      "p50Ms": 17,
+      "p95Ms": 22,
+      "maxMs": 30,
+      "over50": 0
+    },
+    "outcomeMatches": true,
+    "cleanup": true,
+    "samples": 142,
+    "over50Samples": [],
+    "viewportStart": {
+      "width": 390,
+      "height": 645,
+      "dpr": 3,
+      "visualWidth": 390,
+      "visualHeight": 645
+    },
+    "viewportEnd": {
+      "width": 390,
+      "height": 645,
+      "dpr": 3,
+      "visualWidth": 390,
+      "visualHeight": 645
+    },
+    "loading": {
+      "version": "battle-load-timing-1",
+      "frameNavigationMs": 222,
+      "postLoadReadyMs": 5315,
+      "collectionMs": 0,
+      "navigation": {
+        "path": "/battle-flow-b03a0b501518",
+        "startTime": 0,
+        "duration": 195,
+        "workerStart": 1,
+        "fetchStart": 0,
+        "requestStart": 2,
+        "responseStart": 3,
+        "responseEnd": 8,
+        "domInteractive": 28,
+        "domContentLoadedEventEnd": 195,
+        "loadEventEnd": 195
+      },
+      "resources": [
+        {
+          "path": "/battle-flow-b03a0b501518",
+          "initiatorType": "iframe",
+          "startTime": 1,
+          "duration": 7,
+          "workerStart": 1,
+          "responseStart": 0,
+          "responseEnd": 8,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+          "initiatorType": "link",
+          "startTime": 8,
+          "duration": 0,
+          "workerStart": 0,
+          "responseStart": 0,
+          "responseEnd": 8,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/dist-uBLkovTh.js",
+          "initiatorType": "link",
+          "startTime": 8,
+          "duration": 0,
+          "workerStart": 0,
+          "responseStart": 0,
+          "responseEnd": 8,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/BattleStage-CIwPlrZA.js",
+          "initiatorType": "link",
+          "startTime": 8,
+          "duration": 0,
+          "workerStart": 0,
+          "responseStart": 0,
+          "responseEnd": 8,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battle-CYDFt9dL.js",
+          "initiatorType": "link",
+          "startTime": 8,
+          "duration": 0,
+          "workerStart": 0,
+          "responseStart": 0,
+          "responseEnd": 8,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battleFlowLab-3ORmtM6_.js",
+          "initiatorType": "script",
+          "startTime": 8,
+          "duration": 3,
+          "workerStart": 9,
+          "responseStart": 0,
+          "responseEnd": 11,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battle-CYfhl_zL.css",
+          "initiatorType": "link",
+          "startTime": 8,
+          "duration": 5,
+          "workerStart": 9,
+          "responseStart": 0,
+          "responseEnd": 13,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/assets/battleFlowLab--35yeapV.css",
+          "initiatorType": "link",
+          "startTime": 8,
+          "duration": 8,
+          "workerStart": 9,
+          "responseStart": 0,
+          "responseEnd": 16,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/pixel-studio/catalog.json",
+          "initiatorType": "fetch",
+          "startTime": 194,
+          "duration": 8,
+          "workerStart": 195,
+          "responseStart": 0,
+          "responseEnd": 202,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        },
+        {
+          "path": "/pixel-studio/sword/polish-rig.json",
+          "initiatorType": "fetch",
+          "startTime": 194,
+          "duration": 15,
+          "workerStart": 195,
+          "responseStart": 0,
+          "responseEnd": 209,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0
+        }
+      ],
+      "resourceCount": 10,
+      "resourcesTruncated": false
+    },
+    "loadToReadyMs": 5537
+  },
+  "sameParentViewportBeforeAndAfter": false,
+  "sameTrialViewportsBeforeAndAfter": false,
+  "sameUserAgent": true,
+  "reportStartSeparationMs": 25380,
+  "midPlaybackHiddenObserved": true,
+  "laterCompleteRunObserved": true,
+  "appIdentityIndependentlyAttested": false,
+  "sameTabContinuityAttested": false,
+  "hiddenDurationMs": null,
+  "returnLatencyMs": null,
+  "interruptedTrialOutcomeVerified": false,
+  "interruptedTrialCleanupVerified": false,
+  "interruptedTrialPerformanceAccepted": false,
+  "singleLaterReplayP95AndSlowGapThresholdsMet": true,
+  "stablePerformanceAccepted": false,
+  "q5Complete": false,
+  "limits": [
+    "The submissions follow the app-switch procedure, but condition fields only say Wi-Fi. The JSON records HIDDEN, not the identity of the other app or tab continuity.",
+    "The interrupted trial remains partial; its 89ms DPS-start gap is retained without assigning a cause to app switching or heat.",
+    "Report start separation is not hidden duration or return latency. Interrupted-trial outcome and cleanup remain null.",
+    "Parent and child viewports change before the later run, so this is not a controlled performance comparison.",
+    "The later load-ready interval grows mainly after document load; material-preparation and scheduling causes remain unresolved.",
+    "No campaign saves, double settlement, touch latency, long-session memory or thermal conclusion follows from these isolated replays."
+  ]
+}

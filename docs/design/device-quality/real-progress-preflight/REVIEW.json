@@ -1,0 +1,87 @@
+{
+  "version": "real-progress-preflight-review-1",
+  "scope": "DESKTOP_CONTROLLED_SAVE_PREFLIGHT",
+  "baseImplementationCommit": "b03a0b5015187e050f88141d626eb6ef7c346f37",
+  "productionSourceUnchangedSinceBase": true,
+  "testSources": {
+    "journey-quality.spec.ts": "e371ee265c1eefade3d895a0605a587b30dc84bde8a46cc65761025d0bb59da2",
+    "save-quality.spec.ts": "3c0524e07e68523283915598a6095ea74de711df0b46ebcc3c73a742d11b42b7",
+    "playwright.real-progress.config.ts": "3fbdbac12b719847d883c2740b86b451f8261bc294b82e6a6b31570f03ebcda4"
+  },
+  "uiEntry": {
+    "indexSha256": "4a4a648706332782fd4fc784337eb09858db58358dfb023c86ff471d13ba9b1a",
+    "script": "/assets/game-BjAvEPU4.js",
+    "scriptSha256": "6b0a3bd434a1085cb109685e83c9d5386a4264213b1d00cf436da6614c56c12e"
+  },
+  "rows": [
+    {
+      "browser": "chromium",
+      "width": 320,
+      "height": 568,
+      "controlledJourneyScenes": 16,
+      "controlledBattleActions": 1,
+      "returnSettlementMatches": true,
+      "readOnlyTownNavigationPreservesInventory": true,
+      "potionPurchaseMatchesCanonicalPrice": true,
+      "redepartureInventoryMatches": true,
+      "saveScreens": 4,
+      "staleTabProgressProtected": true,
+      "corruptOriginalPreserved": true
+    },
+    {
+      "browser": "chromium",
+      "width": 390,
+      "height": 844,
+      "controlledJourneyScenes": 16,
+      "controlledBattleActions": 1,
+      "returnSettlementMatches": true,
+      "readOnlyTownNavigationPreservesInventory": true,
+      "potionPurchaseMatchesCanonicalPrice": true,
+      "redepartureInventoryMatches": true,
+      "saveScreens": 4,
+      "staleTabProgressProtected": true,
+      "corruptOriginalPreserved": true
+    },
+    {
+      "browser": "webkit",
+      "width": 320,
+      "height": 568,
+      "controlledJourneyScenes": 16,
+      "controlledBattleActions": 1,
+      "returnSettlementMatches": true,
+      "readOnlyTownNavigationPreservesInventory": true,
+      "potionPurchaseMatchesCanonicalPrice": true,
+      "redepartureInventoryMatches": true,
+      "saveScreens": 4,
+      "staleTabProgressProtected": true,
+      "corruptOriginalPreserved": true
+    },
+    {
+      "browser": "webkit",
+      "width": 390,
+      "height": 844,
+      "controlledJourneyScenes": 16,
+      "controlledBattleActions": 1,
+      "returnSettlementMatches": true,
+      "readOnlyTownNavigationPreservesInventory": true,
+      "potionPurchaseMatchesCanonicalPrice": true,
+      "redepartureInventoryMatches": true,
+      "saveScreens": 4,
+      "staleTabProgressProtected": true,
+      "corruptOriginalPreserved": true
+    }
+  ],
+  "uniqueBrowserCases": 8,
+  "physicalGameInputsMeasured": false,
+  "naturalCampaign20BattlesMeasured": false,
+  "touchLatencyMeasured": false,
+  "cloudSyncMeasured": false,
+  "q5Complete": false,
+  "limits": [
+    "Controlled saves provide starting resources and a selected normal encounter; this is not natural first registration followed by twenty campaign battles.",
+    "Journey playback uses reduced motion. Browser checks do not establish physical iPhone responsiveness or presented-frame FPS.",
+    "Save tests verify conflict protection and corrupt-original preservation, not a completed real-device backup restoration.",
+    "A fixture-bootstrap material-read race failed initially in WebKit; the setup now waits before save replacement and navigation, keeping the zero-error assertion.",
+    "The current private measurement Site still serves isolated replay only. A real-game measurement entry and device reports remain to be prepared."
+  ]
+}

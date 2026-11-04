@@ -1,0 +1,321 @@
+{
+  "version": "reaction-cost-review-1",
+  "scope": "LOCAL_PREFLIGHT",
+  "engine": {
+    "records": 1920,
+    "bodyFrames": 3840,
+    "samePixelsAndSerializedMetadata": true,
+    "before": {
+      "bodyMs": 23.365897266664735,
+      "effectsMs": 17.849124866666777
+    },
+    "after": {
+      "bodyMs": 6.072675066667094,
+      "effectsMs": 0.5643776666668904
+    }
+  },
+  "frames": [
+    {
+      "enemy": "SKEL_DEMON",
+      "width": 320,
+      "count": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_DEMON",
+      "width": 390,
+      "count": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_DRAKE",
+      "width": 320,
+      "count": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_DRAKE",
+      "width": 390,
+      "count": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_PLANT",
+      "width": 320,
+      "count": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_PLANT",
+      "width": 390,
+      "count": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_WRAITH",
+      "width": 320,
+      "count": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_WRAITH",
+      "width": 390,
+      "count": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_WYVERN",
+      "width": 320,
+      "count": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_WYVERN",
+      "width": 390,
+      "count": 3,
+      "sameStudy": true,
+      "samePixels": true
+    }
+  ],
+  "browser": [
+    {
+      "enemy": "SKEL_WRAITH",
+      "runs": [
+        {
+          "stage": "before",
+          "actions": [
+            {
+              "index": 0,
+              "count": 16,
+              "meanTotalMs": 42.85625000298023,
+              "meanWorkMs": {
+                "actorPixels": 17.875000029802322,
+                "enemyPixels": 3.9125000089406967,
+                "enemyEffects": 5.40625
+              }
+            },
+            {
+              "index": 1,
+              "count": 26,
+              "meanTotalMs": 31.53846153846154,
+              "meanWorkMs": {
+                "actorPixels": 16.93461537361145,
+                "enemyPixels": 2.661538463372451,
+                "enemyEffects": 3.338461545797495
+              }
+            },
+            {
+              "index": 2,
+              "count": 82,
+              "meanTotalMs": 7.302439047069084,
+              "meanWorkMs": {
+                "actorPixels": 0,
+                "enemyPixels": 1.9682926782747594,
+                "enemyEffects": 3.6670731771283034
+              }
+            }
+          ]
+        },
+        {
+          "stage": "after",
+          "actions": [
+            {
+              "index": 0,
+              "count": 18,
+              "meanTotalMs": 35.49444443649716,
+              "meanWorkMs": {
+                "actorPixels": 17.405555526415508,
+                "enemyPixels": 1.2833333677715726,
+                "enemyEffects": 2.6611111164093018
+              }
+            },
+            {
+              "index": 1,
+              "count": 30,
+              "meanTotalMs": 27.576666657129923,
+              "meanWorkMs": {
+                "actorPixels": 17.08999999364217,
+                "enemyPixels": 0.9366666793823242,
+                "enemyEffects": 1.7699999888737996
+              }
+            },
+            {
+              "index": 2,
+              "count": 82,
+              "meanTotalMs": 7.380487802552014,
+              "meanWorkMs": {
+                "actorPixels": 0,
+                "enemyPixels": 1.984146344952467,
+                "enemyEffects": 3.791463430334882
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "enemy": "SKEL_WYVERN",
+      "runs": [
+        {
+          "stage": "before",
+          "actions": [
+            {
+              "index": 0,
+              "count": 16,
+              "meanTotalMs": 48.59375001490116,
+              "meanWorkMs": {
+                "actorPixels": 15.262500002980232,
+                "enemyPixels": 8.793750002980232,
+                "enemyEffects": 9.056250005960464
+              }
+            },
+            {
+              "index": 1,
+              "count": 23,
+              "meanTotalMs": 40.43913039953812,
+              "meanWorkMs": {
+                "actorPixels": 18.900000022805255,
+                "enemyPixels": 6.004347832306571,
+                "enemyEffects": 5.830434768096261
+              }
+            },
+            {
+              "index": 2,
+              "count": 82,
+              "meanTotalMs": 9.249999985462281,
+              "meanWorkMs": {
+                "actorPixels": 0,
+                "enemyPixels": 4.208536575480205,
+                "enemyEffects": 3.531707315910153
+              }
+            }
+          ]
+        },
+        {
+          "stage": "after",
+          "actions": [
+            {
+              "index": 0,
+              "count": 16,
+              "meanTotalMs": 42.743750005960464,
+              "meanWorkMs": {
+                "actorPixels": 21.424999952316284,
+                "enemyPixels": 2.6937499940395355,
+                "enemyEffects": 3.0375000089406967
+              }
+            },
+            {
+              "index": 1,
+              "count": 25,
+              "meanTotalMs": 34.092000007629395,
+              "meanWorkMs": {
+                "actorPixels": 20.56800001144409,
+                "enemyPixels": 2.0760000133514405,
+                "enemyEffects": 1.835999984741211
+              }
+            },
+            {
+              "index": 2,
+              "count": 82,
+              "meanTotalMs": 9.449999977902669,
+              "meanWorkMs": {
+                "actorPixels": 0,
+                "enemyPixels": 4.225609756097561,
+                "enemyEffects": 3.6792682787267172
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "enemy": "SKEL_DEMON",
+      "runs": [
+        {
+          "stage": "before",
+          "actions": [
+            {
+              "index": 0,
+              "count": 14,
+              "meanTotalMs": 56.86428574153355,
+              "meanWorkMs": {
+                "actorPixels": 20.44285719735282,
+                "enemyPixels": 9.164285727909633,
+                "enemyEffects": 9.200000030653817
+              }
+            },
+            {
+              "index": 1,
+              "count": 22,
+              "meanTotalMs": 42.09545457363129,
+              "meanWorkMs": {
+                "actorPixels": 20.268181800842285,
+                "enemyPixels": 5.722727277062156,
+                "enemyEffects": 5.581818168813532
+              }
+            },
+            {
+              "index": 2,
+              "count": 82,
+              "meanTotalMs": 9.504878049943505,
+              "meanWorkMs": {
+                "actorPixels": 0,
+                "enemyPixels": 4.173170732288826,
+                "enemyEffects": 3.7365853728317635
+              }
+            }
+          ]
+        },
+        {
+          "stage": "after",
+          "actions": [
+            {
+              "index": 0,
+              "count": 16,
+              "meanTotalMs": 41.3374999910593,
+              "meanWorkMs": {
+                "actorPixels": 20.06249998509884,
+                "enemyPixels": 2.9312499910593033,
+                "enemyEffects": 2.675000011920929
+              }
+            },
+            {
+              "index": 1,
+              "count": 26,
+              "meanTotalMs": 32.407692294854385,
+              "meanWorkMs": {
+                "actorPixels": 19.730769249109123,
+                "enemyPixels": 2.084615395619319,
+                "enemyEffects": 1.7730769377488356
+              }
+            },
+            {
+              "index": 2,
+              "count": 82,
+              "meanTotalMs": 9.492682913454567,
+              "meanWorkMs": {
+                "actorPixels": 0,
+                "enemyPixels": 4.26707316026455,
+                "enemyEffects": 3.593902436698355
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Fixed-input Node timings are warm local observations, not iPhone rAF or presented FPS.",
+    "One diagnostic browser replay per enemy and revision; observed times and frame counts differ.",
+    "The supplied physical profile is pre-optimization. A new diagnostic-off physical run is needed."
+  ]
+}

@@ -1,0 +1,24 @@
+
+> @necromance/ui-client@2.0.0 test
+> playwright test --config playwright.boss-rehearsal.config.ts
+
+[WebServer] (node:31102) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 11 tests using 1 worker
+
+(node:31148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/boss-rehearsal.spec.ts:13:77 › copy unlocks only test eligibility without granting assets {} (33ms)
+  ✓   2 tests/boss-rehearsal.spec.ts:13:77 › copy unlocks only test eligibility without granting assets {"campaign":true} (13ms)
+  ✓   3 tests/boss-rehearsal.spec.ts:13:77 › copy unlocks only test eligibility without granting assets {"partyQuests":"STANDARD"} (80ms)
+  ✓   4 tests/boss-rehearsal.spec.ts:15:1 › a source that is still exploring is rejected without changing it (9ms)
+  ✓   5 tests/boss-rehearsal.spec.ts:17:30 › boss unlock, report isolation and normal return preserve all original storage at 390 (19.3s)
+  ✓   6 tests/boss-rehearsal.spec.ts:17:30 › boss unlock, report isolation and normal return preserve all original storage at 320 (18.9s)
+  ✓   7 tests/boss-rehearsal.spec.ts:21:1 › reload resumes the test copy, restart re-copies normal progress, and neither affects normal state (12.7s)
+  ✓   8 tests/boss-rehearsal.spec.ts:23:1 › missing normal progress leaves an actionable return and never fabricates a normal game (651ms)
+  ✓   9 tests/boss-rehearsal.spec.ts:25:1 › test victory rewards and next-floor unlock stay isolated when returning to normal (19.7s)
+  ✓  10 tests/boss-rehearsal.spec.ts:27:1 › return keeps newer normal progress instead of restoring an old copied snapshot (4.8s)
+  ✓  11 tests/boss-rehearsal.spec.ts:29:1 › test reports capture a rendered phase transition and a second-phase attack without changing normal progress (25.3s)
+
+  11 passed (1.7m)

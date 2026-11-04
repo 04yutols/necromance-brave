@@ -1,0 +1,23 @@
+{
+  "version": "iphone-submitted-inputs-1",
+  "receivedOn": "2026-11-03",
+  "records": [
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "originalAttachment": "1-battle-device-report-24.json",
+      "sha256": "a6124e571c9873eb57475cf4d091a67a2b6621dc4c2f7df2aa213af7f649f82c"
+    }
+  ],
+  "sourceCommit": "f2b8f8c0f507063b07cf886b769881bb150e187c",
+  "expectedSourceCommit": "f2b8f8c0f507063b07cf886b769881bb150e187c",
+  "requireMatchedBuilds": true,
+  "diagnostic": false,
+  "speed": "FAST",
+  "repeat": 20,
+  "reviewVersion": "iphone-shared-fast-20-review-1",
+  "trendVersion": "shared-fast-20-trend-1",
+  "baselineStudies": [
+    "../iphone-fast-20/raw/wyvern-fast-20.json"
+  ],
+  "baselineSpeedStudy": "../iphone-shared-20/raw/wyvern-normal-20.json"
+}

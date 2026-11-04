@@ -1,0 +1,40 @@
+{
+  "scope": "LOCAL_IMPLEMENTATION_AND_TEST_DIAGNOSTICS",
+  "initialImplementationCommit": "cff792b8605e917cc020c3c6e710c74af077b7ef",
+  "findings": [
+    {
+      "kind": "PRODUCT_CONTROL",
+      "observed": "The generic client action disabled the new measurement opener, but rerender only replaced existing game controls.",
+      "fix": "Restore the measurement opener from the actual busy state."
+    },
+    {
+      "kind": "PRODUCT_CACHE",
+      "observed": "The ordinary client Service Worker did not list progression-device.html, so a cached navigation could return the ordinary index document.",
+      "fix": "Include the progression entry in the immutable build asset list and content digest."
+    },
+    {
+      "kind": "PRODUCT_BOOT_ORDER",
+      "observed": "An update-ready render could precede save loading. An early export had a new page ID and null memory hash before any BOOT checkpoint, while the persisted hash stayed unchanged.",
+      "evidence": "early-export-before-boot.json",
+      "fix": "Hold the opt-in client busy until save loading and BOOT comparison complete; keep the measurement opener disabled and guard dialog operations until ready."
+    },
+    {
+      "kind": "TEST_EXPECTATION",
+      "observed": "A naturally selected route can contain several chained battles or end in emergency return; the test assumed victory and serial 1.",
+      "fix": "Compare actual serials and runtime outcomes without modifying initial resources or forcing victory."
+    },
+    {
+      "kind": "TEST_EXPECTATION",
+      "observed": "The first stale navigation already attempted persistence and correctly raised CONFLICT; the test then looked for an unavailable map button.",
+      "fix": "Assert preservation at the first rejected action."
+    },
+    {
+      "kind": "ENVIRONMENT",
+      "observed": "The first Site-source open lacked sandbox DNS access; authorized network access succeeded. An archive helper option was unavailable in local Python; validated members were copied individually.",
+      "fix": "Keep the Site ID and original fixed replay source, preserve unpublished packages separately, and validate the final package."
+    }
+  ],
+  "gameplayStatsChanged": false,
+  "failedAssertionsWeakened": false,
+  "verification": "Dedicated browser checks retain zero page errors, save equality across reload, actual runtime outcomes, ordinary-entry isolation, and stale-tab rejection."
+}

@@ -1,0 +1,14 @@
+{
+  "headlessFullSaveEqual": true,
+  "mode": "HIDDEN",
+  "playback": {
+    "status": "INTERRUPTED",
+    "reason": "HIDDEN",
+    "speed": "NORMAL",
+    "reducedMotion": false,
+    "sceneReady": true,
+    "bossRenderer": false,
+    "finalRenderedPhase": null,
+    "transitions": []
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "inputSha256": "4fddbc170ca7e13b34c79751dd33909ad11e6bf3f360359c7ebc93aef56c0c84",
+  "version": "journal-device-submission-review-1",
+  "scope": "USER_SUBMITTED_SHORT_V2_PROGRESSION",
+  "build": {
+    "commit": "f0b5df0b2cd346796c9e5dd72865f5441bed0081",
+    "dirty": false
+  },
+  "device": {
+    "classification": "IPHONE_SAFARI",
+    "model": "iPhone13pro",
+    "os": "27.0.1",
+    "browser": "Safari",
+    "conditions": "Wi-Fi"
+  },
+  "environment": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+    "online": true,
+    "viewport": {
+      "width": 366,
+      "height": 605,
+      "dpr": 3,
+      "visual": {
+        "width": 366,
+        "height": 605
+      },
+      "reducedMotion": false
+    },
+    "memory": null
+  },
+  "recordCount": 56,
+  "completedActions": 8,
+  "recordedActionErrors": 0,
+  "backend": "INDEXED_DB_APPEND_ONLY",
+  "pendingRecords": 0,
+  "droppedRecords": 0,
+  "journalFailure": null,
+  "continuationMetadata": null,
+  "saveAnchorAcrossBuilds": {
+    "matched": true,
+    "revision": 311,
+    "serial": 49,
+    "sha256": "4faf168c690b6dece4920ec53edb2174e03b5769ec8c2b61fc922424392d7fbd"
+  },
+  "observedNewBattles": [
+    {
+      "seed": 4260564952,
+      "serial": 50,
+      "won": true,
+      "enemyId": "ENEMY_F001_4",
+      "rank": "ELITE"
+    }
+  ],
+  "cumulativeDirectWins": 49,
+  "unobservedEarlierBattleSerials": [
+    43
+  ],
+  "finalSavedSerial": 50,
+  "reload": {
+    "matched": true,
+    "revision": 320,
+    "sha256": "6fca1ce1f5a7911ab7f386136107e9fa22aaa2f864da22b6741612bf435dd8e8",
+    "summaryPreserved": true
+  },
+  "exportCount": 2,
+  "exportsPreserveSameSave": true,
+  "finalSave": {
+    "floor": 1,
+    "seed": 4260564952,
+    "level": 8,
+    "wallet": {
+      "col": 9121,
+      "lowOre": 142,
+      "midOre": 35,
+      "highOre": 14,
+      "soulDust": 0
+    },
+    "potions": {
+      "hp": 6,
+      "cleanse": 6
+    },
+    "spot": "SPOT_01_TOWN",
+    "depth": 1,
+    "combatSerial": 50,
+    "lastSettledCombatSerial": 50,
+    "collectedCol": 0,
+    "randomState": 3354434059,
+    "actors": [
+      {
+        "id": "PLAYER",
+        "role": "PLAYER",
+        "hp": 800,
+        "sp": 100
+      },
+      {
+        "id": "DPS",
+        "role": "DPS",
+        "hp": 800,
+        "sp": 100
+      },
+      {
+        "id": "TANK",
+        "role": "TANK",
+        "hp": 1237,
+        "sp": 103
+      },
+      {
+        "id": "HEAL",
+        "role": "HEAL",
+        "hp": 972,
+        "sp": 103
+      }
+    ],
+    "pendingNode": null,
+    "hasCombatSnapshot": false
+  },
+  "returns": [
+    {
+      "collected": 275,
+      "walletIncrease": 275
+    }
+  ],
+  "battleCallbacks": {
+    "actions": 2,
+    "intervals": 336,
+    "perActionP95RangeMs": [
+      21,
+      22
+    ],
+    "maxMs": 136,
+    "over50Count": 1,
+    "pooledP95Ms": null
+  },
+  "allActionCallbackCount": 356,
+  "slowActions": [
+    {
+      "at": "2026-11-04T01:20:08.936Z",
+      "action": "act",
+      "value": "NORMAL",
+      "battle": {
+        "finished": false,
+        "won": false,
+        "enemyId": "ENEMY_F001_4",
+        "enemyRank": "ELITE",
+        "serial": 50
+      },
+      "handlerAndPresentationMs": 4661,
+      "callbackIntervals": {
+        "count": 267,
+        "p95Ms": 21,
+        "maxMs": 136,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "visibilityChanged": false
+    }
+  ],
+  "shortJournalRoundTripVerified": true,
+  "longJournalRetentionOnPhysicalDeviceVerified": false,
+  "physicalPerformanceImprovementVerified": false,
+  "q5Complete": false
+}

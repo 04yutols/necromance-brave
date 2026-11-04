@@ -1,0 +1,150 @@
+{
+  "source": [
+    {
+      "path": "packages/ui-client/src/BattleCommandObservation.ts",
+      "sha256": "098855cebd8b20ddce71c78704b26ded79cf40eec8fa5710ff99dd354aaaec1a"
+    },
+    {
+      "path": "packages/ui-client/src/ProgressionDeviceProbe.ts",
+      "sha256": "a3405746a5cb64648acd765f5f9adb9df855f9378612d4d1c79d7085e052d4ff"
+    },
+    {
+      "path": "packages/ui-client/src/main.ts",
+      "sha256": "4964da219315b8d403291419b0c7492f532bb61dcf778df869c86d999f0bff05"
+    },
+    {
+      "path": "packages/ui-client/src/renderer/LiveBattleScene.ts",
+      "sha256": "ae18546b1d1ee3dd54652b221cf5043737b9e6d74b9a130ae8ce6a9928f95039"
+    },
+    {
+      "path": "packages/ui-client/src/progression-probe.css",
+      "sha256": "20b2ab557fd965f4c23136877c593e556569abb4a98352770b6a551c2d0bc95f"
+    }
+  ],
+  "version": "boss-observation-preflight-review-1",
+  "inputs": [
+    {
+      "path": "chromium-transition.json",
+      "sha256": "e294f5485c0b26a9b2d3f76f6de908c57327d231c11003686f19a4dd7a14d388"
+    },
+    {
+      "path": "chromium-button.json",
+      "sha256": "fe5ba58d127437bd3fac5a33516f261914dde13e9d381d23fe7114fc2a84fc9c"
+    },
+    {
+      "path": "chromium-speed.json",
+      "sha256": "19a138334ce8745e93f056846b032ca032f104ad85c1876e1f0b362b66f7dfb8"
+    },
+    {
+      "path": "chromium-hidden.json",
+      "sha256": "92545f1e39c0a5fe5d5cf24dafbd9680cb45899bbbd632a2c4dce123c675bf98"
+    },
+    {
+      "path": "chromium-missing.json",
+      "sha256": "afacf2b0a18389b936e083e01cda4e846db0dab609488a13de0835ba21c37bec"
+    },
+    {
+      "path": "chromium-error.json",
+      "sha256": "e8ae78b45ef7ca7cc2c98309f4efaba02433121594cd10eed20659614d003af6"
+    },
+    {
+      "path": "chromium-multi-hit.json",
+      "sha256": "06bc500a65ca97ccd65d7414406a04a093cf08ea9cd0e31a7fb686842c863455"
+    },
+    {
+      "path": "chromium-save-equality.json",
+      "sha256": "971436920e269d5bc3094c77f2e7719f715da46c7ba180bb267ffda28b14a3b6"
+    },
+    {
+      "path": "chromium-button-320.json",
+      "sha256": "861476420b95948cc83f1204474f5563675953fa16ac576a2dddca6eab5df77d"
+    },
+    {
+      "path": "chromium-button-390.json",
+      "sha256": "e5dd89f8a9fb2f57700fa703028dc94f2a10b34966b70f6aa89373570998b6f7"
+    },
+    {
+      "path": "webkit-transition.json",
+      "sha256": "f5e8cfa802c573c33e206efe4068e1b6dc8f3573c35708ab098b178be9d21221"
+    },
+    {
+      "path": "webkit-button.json",
+      "sha256": "e057a9ccbd4d2cd234ba3a2b349337ded6ff4ca9d6ce73b94e32e540a7e89c69"
+    },
+    {
+      "path": "webkit-speed.json",
+      "sha256": "f12f1c729e75d04db097b9d69d8c881a1b72bf9ea651ef1df1d6e8b5364c0fda"
+    },
+    {
+      "path": "webkit-hidden.json",
+      "sha256": "7cae80010a6ec77f5025afbb3be7d920c5ec541e75a55852bf92bed65f5e4a01"
+    },
+    {
+      "path": "webkit-missing.json",
+      "sha256": "40def3b4ee09992cf45f39ed8896b5e06cce18d09ac4ddb0d5625813b0db5dd8"
+    },
+    {
+      "path": "webkit-error.json",
+      "sha256": "2dae00ea54f4ac7dfcb6614230e8b6ecba345a9f525d76ab753743b3dbb29523"
+    },
+    {
+      "path": "webkit-multi-hit.json",
+      "sha256": "3d10ce0a0bf63f54b95f0db9208210a7cd233fc636f02707e508dc9eec167891"
+    },
+    {
+      "path": "webkit-save-equality.json",
+      "sha256": "971436920e269d5bc3094c77f2e7719f715da46c7ba180bb267ffda28b14a3b6"
+    },
+    {
+      "path": "webkit-button-320.json",
+      "sha256": "861476420b95948cc83f1204474f5563675953fa16ac576a2dddca6eab5df77d"
+    },
+    {
+      "path": "webkit-button-390.json",
+      "sha256": "e5dd89f8a9fb2f57700fa703028dc94f2a10b34966b70f6aa89373570998b6f7"
+    }
+  ],
+  "rows": [
+    {
+      "browser": "chromium",
+      "build": {
+        "commit": "fa6ba3bd4a846ebf00d0acc763cc257af86b9e58",
+        "dirty": true
+      },
+      "scope": "LOCAL_CONTROLLED_FIXTURES",
+      "phaseTransitionFullyObserved": true,
+      "reloadKeepsPhaseTwo": true,
+      "partialPlaybackNotCertified": true,
+      "multiHitCastCount": 1,
+      "fullSaveEquality": true,
+      "saveSha256": "e09c21fa1b8cd45930102ef9f7ef85844cb28d97474887b770abfc31a0c46873",
+      "saveComparison": "ORDINARY_VS_OBSERVED",
+      "measurementButtonWidths": [
+        320,
+        390
+      ]
+    },
+    {
+      "browser": "webkit",
+      "build": {
+        "commit": "fa6ba3bd4a846ebf00d0acc763cc257af86b9e58",
+        "dirty": true
+      },
+      "scope": "LOCAL_CONTROLLED_FIXTURES",
+      "phaseTransitionFullyObserved": true,
+      "reloadKeepsPhaseTwo": true,
+      "partialPlaybackNotCertified": true,
+      "multiHitCastCount": 1,
+      "fullSaveEquality": true,
+      "saveSha256": "e09c21fa1b8cd45930102ef9f7ef85844cb28d97474887b770abfc31a0c46873",
+      "saveComparison": "ORDINARY_VS_OBSERVED",
+      "measurementButtonWidths": [
+        320,
+        390
+      ]
+    }
+  ],
+  "physicalBossMeasured": false,
+  "naturalUnlockMeasured": false,
+  "q5Complete": false
+}

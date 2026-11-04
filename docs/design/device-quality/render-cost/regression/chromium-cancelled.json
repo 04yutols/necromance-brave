@@ -1,0 +1,230 @@
+{
+  "version": "battle-device-report-1",
+  "scope": "ISOLATED_BATTLE_REPLAY",
+  "status": "INTERRUPTED",
+  "startedAt": "2026-11-02T08:34:17.072Z",
+  "code": {
+    "commit": "fb6dccdb508e79cc9684faffa29da11edbeaacf1",
+    "dirty": true
+  },
+  "device": {
+    "kind": "DESKTOP_PREFLIGHT",
+    "model": "",
+    "os": "",
+    "browser": "",
+    "conditions": "",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "online": true,
+    "secureContext": true,
+    "url": "http://127.0.0.1:4173/battle-device-lab.html",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "visualWidth": 390,
+      "visualHeight": 844
+    },
+    "reducedMotion": false
+  },
+  "config": {
+    "enemy": "SKEL_WRAITH",
+    "speed": "NORMAL",
+    "repeat": 20,
+    "profile": false,
+    "seed": 76544,
+    "floor": 1
+  },
+  "loadToReadyMs": 7131.599999904633,
+  "trials": [
+    {
+      "samplerMs": 0.19999980926513672,
+      "renderProfile": null,
+      "index": 1,
+      "status": "INTERRUPTED",
+      "requestToFirstSampleMs": 530.5,
+      "elapsedMs": 1338.1000001430511,
+      "samples": [
+        {
+          "at": 576.6000001430511,
+          "interval": 46.10000014305115,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 50
+        },
+        {
+          "at": 612.2999999523163,
+          "interval": 35.69999980926514,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 100
+        },
+        {
+          "at": 632.6000001430511,
+          "interval": 20.300000190734863,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 133
+        },
+        {
+          "at": 657.7000000476837,
+          "interval": 25.09999990463257,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 166
+        },
+        {
+          "at": 681.6000001430511,
+          "interval": 23.90000009536743,
+          "phase": "WINDUP",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 183
+        },
+        {
+          "at": 708.1000001430511,
+          "interval": 26.5,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 199
+        },
+        {
+          "at": 728.4000000953674,
+          "interval": 20.299999952316284,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 233
+        },
+        {
+          "at": 777.6000001430511,
+          "interval": 49.200000047683716,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 250
+        },
+        {
+          "at": 814.6000001430511,
+          "interval": 37,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 300
+        },
+        {
+          "at": 851.4000000953674,
+          "interval": 36.799999952316284,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 349
+        },
+        {
+          "at": 888.9000000953674,
+          "interval": 37.5,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 383
+        },
+        {
+          "at": 925.7000000476837,
+          "interval": 36.799999952316284,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 416
+        },
+        {
+          "at": 963.6000001430511,
+          "interval": 37.90000009536743,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 450
+        },
+        {
+          "at": 997.7999999523163,
+          "interval": 34.19999980926514,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 483
+        },
+        {
+          "at": 1239.7999999523163,
+          "interval": 242,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        },
+        {
+          "at": 1258.7000000476837,
+          "interval": 18.90000009536743,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 50
+        },
+        {
+          "at": 1279.2000000476837,
+          "interval": 20.5,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 66
+        },
+        {
+          "at": 1299,
+          "interval": 19.799999952316284,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 83
+        },
+        {
+          "at": 1320.2000000476837,
+          "interval": 21.200000047683716,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 116
+        }
+      ],
+      "metrics": {
+        "count": 19,
+        "meanMs": 41.56315789724651,
+        "p50Ms": 34.19999980926514,
+        "p95Ms": 242,
+        "maxMs": 242,
+        "over50": 1
+      },
+      "truncated": false,
+      "outcomeMatches": null,
+      "cleanup": null,
+      "heapBytes": 402478350,
+      "viewportStart": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualWidth": 390,
+        "visualHeight": 844
+      },
+      "reason": "CANCELLED"
+    }
+  ],
+  "reason": "CANCELLED"
+}

@@ -1,0 +1,34 @@
+{
+  "version": "iphone-submitted-inputs-1",
+  "receivedOn": "2026-11-02",
+  "records": [
+    {
+      "file": "raw/demon-normal-1.json",
+      "originalAttachment": "1-battle-device-report-10.json",
+      "sha256": "d23d49cc2f8aa029d83fcc457088177018c96a1a5fb1f1555829377581956191"
+    },
+    {
+      "file": "raw/wyvern-normal-1.json",
+      "originalAttachment": "2-battle-device-report-8.json",
+      "sha256": "b754388cf95333f5a1e516b00517e2d287dbe3cdef13b2425038f4fc9109bb3e"
+    },
+    {
+      "file": "raw/wraith-normal-1.json",
+      "originalAttachment": "3-battle-device-report-6.json",
+      "sha256": "e874e509d7dca7345ec78f34e96a7727be4bf095df01b3838d4caf7a21d3c758"
+    },
+    {
+      "file": "raw/drake-normal-1.json",
+      "originalAttachment": "4-battle-device-report-9.json",
+      "sha256": "7b0b69ae34b3132f82a1fa531e96afaf02793f1223070f69c288472a53f8cb78"
+    },
+    {
+      "file": "raw/plant-normal-1.json",
+      "originalAttachment": "5-battle-device-report-7.json",
+      "sha256": "dd71015cc52947cf8eeca0777aa9c2c02574e3693a056f552c07d09716a3c392"
+    }
+  ],
+  "sourceCommit": "ddaf2e0843594ec93d1fc923167654ea08e3f8d2",
+  "expectedSourceCommit": "bad9bc04680871631d6faf6ce11feb73561acd69",
+  "reviewVersion": "iphone-second-review-1"
+}

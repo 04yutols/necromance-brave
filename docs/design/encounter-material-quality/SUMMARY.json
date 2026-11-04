@@ -1,0 +1,140 @@
+{
+  "version": "encounter-material-review-1",
+  "readability": "battle-face-protection-1",
+  "rows": [
+    {
+      "name": "kobold-390",
+      "initialMatch": true,
+      "outcomeMatch": true,
+      "recipesMatch": true,
+      "stepsMatch": true,
+      "unprotectedBefore": 4,
+      "unprotectedAfter": 0,
+      "steps": 1,
+      "events": 1
+    },
+    {
+      "name": "kobold-320",
+      "initialMatch": true,
+      "outcomeMatch": true,
+      "recipesMatch": true,
+      "stepsMatch": true,
+      "unprotectedBefore": 1,
+      "unprotectedAfter": 0,
+      "steps": 1,
+      "events": 1
+    },
+    {
+      "name": "wraith-390",
+      "initialMatch": true,
+      "outcomeMatch": true,
+      "recipesMatch": true,
+      "stepsMatch": true,
+      "unprotectedBefore": 4,
+      "unprotectedAfter": 0,
+      "steps": 1,
+      "events": 1
+    },
+    {
+      "name": "wraith-320",
+      "initialMatch": true,
+      "outcomeMatch": true,
+      "recipesMatch": true,
+      "stepsMatch": true,
+      "unprotectedBefore": 5,
+      "unprotectedAfter": 0,
+      "steps": 1,
+      "events": 1
+    },
+    {
+      "name": "plant-390",
+      "initialMatch": true,
+      "outcomeMatch": true,
+      "recipesMatch": true,
+      "stepsMatch": true,
+      "unprotectedBefore": 4,
+      "unprotectedAfter": 0,
+      "steps": 1,
+      "events": 1
+    },
+    {
+      "name": "plant-320",
+      "initialMatch": true,
+      "outcomeMatch": true,
+      "recipesMatch": true,
+      "stepsMatch": true,
+      "unprotectedBefore": 3,
+      "unprotectedAfter": 0,
+      "steps": 1,
+      "events": 1
+    },
+    {
+      "name": "drake-390",
+      "initialMatch": true,
+      "outcomeMatch": true,
+      "recipesMatch": true,
+      "stepsMatch": true,
+      "unprotectedBefore": 7,
+      "unprotectedAfter": 0,
+      "steps": 5,
+      "events": 12
+    },
+    {
+      "name": "drake-320",
+      "initialMatch": true,
+      "outcomeMatch": true,
+      "recipesMatch": true,
+      "stepsMatch": true,
+      "unprotectedBefore": 33,
+      "unprotectedAfter": 0,
+      "steps": 5,
+      "events": 12
+    },
+    {
+      "name": "boss_shield-390",
+      "initialMatch": true,
+      "outcomeMatch": true,
+      "recipesMatch": true,
+      "stepsMatch": true,
+      "unprotectedBefore": 5,
+      "unprotectedAfter": 0,
+      "steps": 1,
+      "events": 1
+    },
+    {
+      "name": "boss_shield-320",
+      "initialMatch": true,
+      "outcomeMatch": true,
+      "recipesMatch": true,
+      "stepsMatch": true,
+      "unprotectedBefore": 5,
+      "unprotectedAfter": 0,
+      "steps": 1,
+      "events": 1
+    },
+    {
+      "name": "boss_blade-390",
+      "initialMatch": true,
+      "outcomeMatch": true,
+      "recipesMatch": true,
+      "stepsMatch": true,
+      "unprotectedBefore": 13,
+      "unprotectedAfter": 0,
+      "steps": 4,
+      "events": 13
+    },
+    {
+      "name": "boss_blade-320",
+      "initialMatch": true,
+      "outcomeMatch": true,
+      "recipesMatch": true,
+      "stepsMatch": true,
+      "unprotectedBefore": 18,
+      "unprotectedAfter": 0,
+      "steps": 4,
+      "events": 13
+    }
+  ],
+  "unprotectedBefore": 102,
+  "unprotectedAfter": 0
+}

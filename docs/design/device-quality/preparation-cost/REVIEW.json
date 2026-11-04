@@ -1,0 +1,157 @@
+{
+  "version": "preparation-cost-review-1",
+  "scope": "LOCAL_PREFLIGHT",
+  "recipes": 63,
+  "frames": 756,
+  "existingSignatureGoldenFrames": 684,
+  "parity": true,
+  "constructorTimings": [
+    {
+      "name": "extendEnemyCatalog",
+      "beforeMs": 885.548,
+      "afterMs": 873.8462079999999
+    },
+    {
+      "name": "extendBossCatalog",
+      "beforeMs": 247.467042,
+      "afterMs": 254.50766700000008
+    },
+    {
+      "name": "CardinalCharacterPresentation",
+      "beforeMs": 4810.77125,
+      "afterMs": 2999.9832499999998
+    },
+    {
+      "name": "CardinalPixelStudio",
+      "beforeMs": 517.9031250000007,
+      "afterMs": 513.2705420000002
+    },
+    {
+      "name": "CardinalSkillDirector/source",
+      "beforeMs": 430.8738749999993,
+      "afterMs": 130.28337499999998
+    },
+    {
+      "name": "CardinalSkillDirector/extended",
+      "beforeMs": 2541.107167,
+      "afterMs": 1033.9677919999995
+    }
+  ],
+  "fixed": [
+    {
+      "enemy": "SKEL_DEMON",
+      "width": 320,
+      "frames": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_DEMON",
+      "width": 390,
+      "frames": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_DRAKE",
+      "width": 320,
+      "frames": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_DRAKE",
+      "width": 390,
+      "frames": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_PLANT",
+      "width": 320,
+      "frames": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_PLANT",
+      "width": 390,
+      "frames": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_WRAITH",
+      "width": 320,
+      "frames": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_WRAITH",
+      "width": 390,
+      "frames": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_WYVERN",
+      "width": 320,
+      "frames": 3,
+      "sameStudy": true,
+      "samePixels": true
+    },
+    {
+      "enemy": "SKEL_WYVERN",
+      "width": 390,
+      "frames": 3,
+      "sameStudy": true,
+      "samePixels": true
+    }
+  ],
+  "regression": [
+    {
+      "browser": "chromium",
+      "speed": "normal",
+      "complete": true,
+      "sameStudy": true
+    },
+    {
+      "browser": "chromium",
+      "speed": "fast",
+      "complete": true,
+      "sameStudy": true
+    },
+    {
+      "browser": "chromium",
+      "speed": "skip",
+      "complete": true,
+      "sameStudy": true
+    },
+    {
+      "browser": "webkit",
+      "speed": "normal",
+      "complete": true,
+      "sameStudy": true
+    },
+    {
+      "browser": "webkit",
+      "speed": "fast",
+      "complete": true,
+      "sameStudy": true
+    },
+    {
+      "browser": "webkit",
+      "speed": "skip",
+      "complete": true,
+      "sameStudy": true
+    }
+  ],
+  "physicalAfterFix": false,
+  "q5Complete": false,
+  "limits": [
+    "Constructor measurements are one local Node run per revision, not physical iPhone loading or an accepted improvement rate.",
+    "All material setup remains in the loading measurement; no deferred validation or moved work is used.",
+    "Physical report26 still has two intervals over50ms; one replay cannot establish stable performance."
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-01",
+  "baseline": "cb4577d",
+  "sizes": [
+    [
+      320,
+      568
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "comparisonImages": 24,
+  "additionalImages": 2,
+  "states": [
+    {
+      "width": 320,
+      "scene": "settings",
+      "completeSaveEqual": true
+    },
+    {
+      "width": 320,
+      "scene": "cloud",
+      "completeSaveEqual": true
+    },
+    {
+      "width": 320,
+      "scene": "tab-conflict",
+      "completeSaveEqual": true
+    },
+    {
+      "width": 320,
+      "scene": "recovery",
+      "completeSaveEqual": true
+    },
+    {
+      "width": 390,
+      "scene": "settings",
+      "completeSaveEqual": true
+    },
+    {
+      "width": 390,
+      "scene": "cloud",
+      "completeSaveEqual": true
+    },
+    {
+      "width": 390,
+      "scene": "tab-conflict",
+      "completeSaveEqual": true
+    },
+    {
+      "width": 390,
+      "scene": "recovery",
+      "completeSaveEqual": true
+    }
+  ],
+  "httpScenes": [
+    "connected",
+    "offline",
+    "cloud-conflict",
+    "cloud-restored"
+  ],
+  "httpScope": "Real authenticated loopback HTTP sync service, isolated browser contexts; port numbers and timestamps vary",
+  "validation": {
+    "uiBuild": "passed",
+    "uniqueRelatedTestsPassed": 10,
+    "newTests": 2,
+    "existingTests": 8,
+    "scope": [
+      "JSON import/export, corrupt-original recovery, stale local writes, explicit adoption, quota rollback, package validation",
+      "Authenticated HTTP sync with offline writes, remote adoption and backup restore",
+      "Stale live battle tab recovers without clipped layout"
+    ],
+    "execution": "Related cases passed across targeted runs. Six existing storage regressions passed on the first UI build; authenticated HTTP sync and the new viewport cases passed after the copy refinements. Final recovery polish (phrase wrapping, accessible title, in-page feedback, unknown-balance label and removal of stale battle commands) was verified again by both viewport cases and the stale-battle recovery test. UI build passed. No core storage or sync protocol changed."
+  },
+  "remaining": [
+    "Q3 cross-screen edge states and initial registration/scout presentation",
+    "Q4 procedural art combinations",
+    "Q5 physical devices and long-duration measurements"
+  ],
+  "implementation": "20d9a9e"
+}

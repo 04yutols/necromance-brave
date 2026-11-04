@@ -1,0 +1,143 @@
+{
+  "version": "iphone-shared-first-comparison-1",
+  "scope": "USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS",
+  "sameStudy": true,
+  "sameUserAgent": true,
+  "sameParentViewport": true,
+  "sameTrialViewports": true,
+  "runs": [
+    {
+      "file": "iphone-fresh-first/raw/wyvern-normal-1.json",
+      "sha256": "c6f19786bfa0ba8e167f11c10ed519829b16ce7ec9d7fa3b395dfbb572f659ea",
+      "startedAt": "2026-11-02T15:30:59.045Z",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "repeat": 1,
+      "diagnostic": false,
+      "metrics": {
+        "count": 138,
+        "meanMs": 17.905797101449274,
+        "p50Ms": 17,
+        "p95Ms": 23,
+        "maxMs": 89,
+        "over50": 1
+      },
+      "dpsStartSamples": [
+        {
+          "at": 756,
+          "interval": 89,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ],
+      "largestGapSamples": [
+        {
+          "at": 756,
+          "interval": 89,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ],
+      "loadToReadyMs": 4966,
+      "requestToFirstSampleMs": 232,
+      "hostViewport": {
+        "width": 366,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 366,
+        "visualHeight": 693
+      },
+      "viewportStart": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      }
+    },
+    {
+      "file": "iphone-shared-first/raw/wyvern-normal-1.json",
+      "sha256": "e452779481cf3a5ebaae5eaa351422a0e534446d8a73f7ee528ab20ee936b4b3",
+      "startedAt": "2026-11-03T03:39:28.380Z",
+      "code": {
+        "commit": "f2b8f8c0f507063b07cf886b769881bb150e187c",
+        "dirty": false
+      },
+      "repeat": 1,
+      "diagnostic": false,
+      "metrics": {
+        "count": 137,
+        "meanMs": 17.766423357664234,
+        "p50Ms": 17,
+        "p95Ms": 25,
+        "maxMs": 38,
+        "over50": 0
+      },
+      "dpsStartSamples": [
+        {
+          "at": 663,
+          "interval": 31,
+          "phase": "WINDUP",
+          "index": 1,
+          "actorId": "DPS",
+          "time": 0
+        }
+      ],
+      "largestGapSamples": [
+        {
+          "at": 426,
+          "interval": 38,
+          "phase": "HIT",
+          "index": 0,
+          "actorId": "PLAYER",
+          "time": 250
+        }
+      ],
+      "loadToReadyMs": 4724,
+      "requestToFirstSampleMs": 188,
+      "hostViewport": {
+        "width": 366,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 366,
+        "visualHeight": 693
+      },
+      "viewportStart": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      }
+    }
+  ],
+  "singleReplayP95TargetMet": true,
+  "over50ObservedAfterFix": false,
+  "stablePerformanceAccepted": false,
+  "q5Complete": false,
+  "limits": [
+    "One diagnostic-off replay per version. Matching recorded conditions do not control power, heat or all Safari state.",
+    "Do not use the timing difference as a stable or causal optimization rate. The earlier twenty-run slowdown remains a separate unresolved observation.",
+    "No thermal, memory, campaign save or touch-latency conclusion follows from this isolated replay."
+  ]
+}

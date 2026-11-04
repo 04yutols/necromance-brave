@@ -1,0 +1,53 @@
+{
+  "version": "command-preparation-deployment-1",
+  "projectId": "appgprj_6ae8216f282081919fc601bbc1d17855",
+  "siteVersionNumber": 13,
+  "implementationCommit": "ab517a7cfbd9c404e768f0abaa19337a6f24bdd9",
+  "sourceCommit": "1d56db42070347c2b9e021dd097c6d33cbeeee97",
+  "archive": "/Users/yuto/workspace/necromance-brave/.local/iphone-safari-probe-outline-20261104.tar.gz",
+  "archiveSha256": "983c29e05bad588d1ab9d6bf9dbeef6528d7f9f9a1d0353c82b88d6eab293a43",
+  "nativeStoredArchive": {
+    "archive_format": "tar",
+    "sediment_file_id": "file_000000001b20820b9cb83c1f14b8a646",
+    "content_hash": "sha256:c32e7b1febbc115a97b1489e77a646f605ce4134d8cc85577e77f9b8245e690b",
+    "size_bytes": 6338560,
+    "file_count": 45
+  },
+  "deployment": {
+    "id": "appgdep_6aea91e556548191be8b73c222ab0e14",
+    "project_id": "appgprj_6ae8216f282081919fc601bbc1d17855",
+    "title": "ネクロマンスブレイブ / iPhone計測",
+    "version_id": "appgprj_6ae8216f282081919fc601bbc1d17855~appgver_91b15a4181b481919aab561b42997be9",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "site---6ae8216f282081919fc601bbc1d17855",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-11-04T02:01:25.465329+00:00"
+  },
+  "entryUrl": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/progression-ab517a7cfbd9",
+  "audience": {
+    "mode": "custom",
+    "ownerUsers": 1,
+    "totalUsers": 1,
+    "groups": 0,
+    "externalVisitors": 0
+  },
+  "verification": {
+    "engineCases": 40,
+    "nativeFramesMatched": 1134,
+    "fixedSceneFramesMatched": 30,
+    "localChromiumCases": 20,
+    "localWebkitCases": 3,
+    "packagedCases": 8,
+    "legacyCases": 4,
+    "previousV2FullSaveAndJournalPreserved": true,
+    "publishedUiHandoff": "QUEUED",
+    "physicalDeviceAfterPublish": false,
+    "physicalPerformanceImprovementVerified": false,
+    "q5Complete": false
+  }
+}

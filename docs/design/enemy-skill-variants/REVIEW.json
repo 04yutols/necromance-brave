@@ -1,0 +1,5305 @@
+{
+  "version": "enemy-skill-study-1",
+  "brief": {
+    "version": "enemy-skill-1",
+    "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+    "selection": "SINGLE HATE or SNIPE_DELAY with one hit uses STANDARD. ALL, FRONT or multiple recorded hits use GRAND. Never infer damage or alter combat rules.",
+    "parts": {
+      "BREATH": "Four planted feet, deep chest load, withdrawn neck, open jaw, forward pulse, delayed tail and crystals.",
+      "SIGIL": "Fixed hooves and blade grip, raised casting hand, wider shoulder and wing silhouette, hand-driven release.",
+      "WRAITH_RITE": "Suspended robe, two raised claws, trailing sleeves and wisps.",
+      "ROOT_BURST": "Fixed roots, deeper stem bend, open flower and forward seed release.",
+      "WING_BREATH": "Planted feet, crouched body, wider wings, neck-driven release and delayed tail."
+    },
+    "effects": [
+      "converging charge arcs",
+      "dominant stream volume",
+      "quiet outer rim",
+      "seed or orb cluster",
+      "observed contact wave"
+    ],
+    "contract": "Keep the real node name, target rule, hit count and element. Same seed, source cast, recipe, time, charge and prepared flags reproduce the same pixels. Grand charge must survive a non-interrupting hit; cancel only on an observed interruption. Never launch a projectile after cancellation; never add damaging contact waves on parry or evasion. Protect faces and HUD. Leave accepted base casts and transition recipes replayable."
+  },
+  "records": [
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_DRAKE",
+            "rank": "NORMAL",
+            "asset": "DRAKE",
+            "tone": 1,
+            "duration": 1480,
+            "impactAt": 666,
+            "stop": 72
+          },
+          "kind": "BREATH",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1340,
+          "impacts": [
+            720
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1340,
+        "impacts": [
+          720
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "b56374aae577d548c807e963ce1572d5161bfb3b4fb8d985d9d0792ca8e6a61b"
+        },
+        {
+          "time": 460,
+          "sha256": "45fde7acfac996f15c07b796dcb91f089d077bb3b06c828b045f99706c7720a7"
+        },
+        {
+          "time": 720,
+          "sha256": "c95a6b2589624da4412d18cd581fc73372d74c9d534c7b3b9ef3b86c485afbca"
+        },
+        {
+          "time": 884,
+          "sha256": "29738e89938f80661b1d0370692583e89a2e69efea94d5584591b7e4e1755f8e"
+        },
+        {
+          "time": 1340,
+          "sha256": "b56374aae577d548c807e963ce1572d5161bfb3b4fb8d985d9d0792ca8e6a61b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_DRAKE",
+            "rank": "NORMAL",
+            "asset": "DRAKE",
+            "tone": 1,
+            "duration": 1480,
+            "impactAt": 666,
+            "stop": 72
+          },
+          "kind": "BREATH",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1340,
+          "impacts": [
+            720
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "GRAND",
+        "duration": 1900,
+        "impacts": [
+          1020
+        ],
+        "stops": [
+          76
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "b56374aae577d548c807e963ce1572d5161bfb3b4fb8d985d9d0792ca8e6a61b"
+        },
+        {
+          "time": 760,
+          "sha256": "c5cceddc3c124254fe542d9fc90026f1e407eede295fb007d06e9526391944d7"
+        },
+        {
+          "time": 1020,
+          "sha256": "261812d1bde65a06327b3890de2819212c4540d6cdb461118068fd558c44bee5"
+        },
+        {
+          "time": 1196,
+          "sha256": "f02bf5fbaf731e97ce6c48e812ea6d6393c054a3e3c8a3ea9b0c4764cdbe38e6"
+        },
+        {
+          "time": 1900,
+          "sha256": "b56374aae577d548c807e963ce1572d5161bfb3b4fb8d985d9d0792ca8e6a61b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_DRAKE",
+            "rank": "ELITE",
+            "asset": "DRAKE_LARGE",
+            "tone": 0,
+            "duration": 1480,
+            "impactAt": 666,
+            "stop": 72
+          },
+          "kind": "BREATH",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1340,
+          "impacts": [
+            720
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1340,
+        "impacts": [
+          720
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "696f07dd17061d74fe96c9a8fe008f3522a9b81ddaf672e4922047a8e3c08fec"
+        },
+        {
+          "time": 460,
+          "sha256": "97093155179bf0ad9692bbff1e0a02b75132a6599071655e179016ff6b84eed5"
+        },
+        {
+          "time": 720,
+          "sha256": "63acffd6eed273faf22e8ce492e0335b285e753932c7bebfc8ad1b3555bdf8fa"
+        },
+        {
+          "time": 884,
+          "sha256": "0bfbcf8b7fee59b8a89894df6485bf76d8cc9ad298b8d5690ce12d4fd0ead085"
+        },
+        {
+          "time": 1340,
+          "sha256": "696f07dd17061d74fe96c9a8fe008f3522a9b81ddaf672e4922047a8e3c08fec"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_DRAKE",
+            "rank": "ELITE",
+            "asset": "DRAKE_LARGE",
+            "tone": 0,
+            "duration": 1480,
+            "impactAt": 666,
+            "stop": 72
+          },
+          "kind": "BREATH",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1340,
+          "impacts": [
+            720
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "GRAND",
+        "duration": 1900,
+        "impacts": [
+          1020
+        ],
+        "stops": [
+          76
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "696f07dd17061d74fe96c9a8fe008f3522a9b81ddaf672e4922047a8e3c08fec"
+        },
+        {
+          "time": 760,
+          "sha256": "752989a6733e4d5d030593c1d6780873dc20942c8d26ceec5fcd4a5b6642fa9a"
+        },
+        {
+          "time": 1020,
+          "sha256": "88a85486516004fc52e794c518f47c86a2e46b0f56058ff7dae5d8f6fff3c049"
+        },
+        {
+          "time": 1196,
+          "sha256": "e0b75c9ee47486a40df060bf22e11f5d51a3efc5a798b15e0c8f937928bcf49c"
+        },
+        {
+          "time": 1900,
+          "sha256": "696f07dd17061d74fe96c9a8fe008f3522a9b81ddaf672e4922047a8e3c08fec"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_DRAKE",
+            "rank": "NORMAL",
+            "asset": "DRAKE",
+            "tone": 1,
+            "duration": 1480,
+            "impactAt": 666,
+            "stop": 72
+          },
+          "kind": "BREATH",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1340,
+          "impacts": [
+            720
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1340,
+        "impacts": [
+          720
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "b56374aae577d548c807e963ce1572d5161bfb3b4fb8d985d9d0792ca8e6a61b"
+        },
+        {
+          "time": 460,
+          "sha256": "f5b13a7a17189dec691e81088a84e2865306829bf864c55773146db102587ea2"
+        },
+        {
+          "time": 720,
+          "sha256": "d67ab7c8aa6dd61081dc4358853556ca192164e9225a9f485aad4ce6589fb105"
+        },
+        {
+          "time": 884,
+          "sha256": "dc1488bc0cd84b4e39b043007600bf9efdacca5fe744d29cad9be65fc4dd13f4"
+        },
+        {
+          "time": 1340,
+          "sha256": "b56374aae577d548c807e963ce1572d5161bfb3b4fb8d985d9d0792ca8e6a61b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_DRAKE",
+            "rank": "NORMAL",
+            "asset": "DRAKE",
+            "tone": 1,
+            "duration": 1480,
+            "impactAt": 666,
+            "stop": 72
+          },
+          "kind": "BREATH",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1340,
+          "impacts": [
+            720
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "GRAND",
+        "duration": 1900,
+        "impacts": [
+          1020
+        ],
+        "stops": [
+          76
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "b56374aae577d548c807e963ce1572d5161bfb3b4fb8d985d9d0792ca8e6a61b"
+        },
+        {
+          "time": 760,
+          "sha256": "33bb268119beca179c757ceb345b05d906247ac89b2f7a68b7624ec881454824"
+        },
+        {
+          "time": 1020,
+          "sha256": "b5e528808b6d18d9c79eb055e12f337da1425721d300f8fcbd01da4b71025eb0"
+        },
+        {
+          "time": 1196,
+          "sha256": "0acdffd9f7bec0bac898aad657dac79de3caae21080aaf093d85c2f7ac4088b7"
+        },
+        {
+          "time": 1900,
+          "sha256": "b56374aae577d548c807e963ce1572d5161bfb3b4fb8d985d9d0792ca8e6a61b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_DRAKE",
+            "rank": "ELITE",
+            "asset": "DRAKE_LARGE",
+            "tone": 0,
+            "duration": 1480,
+            "impactAt": 666,
+            "stop": 72
+          },
+          "kind": "BREATH",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1340,
+          "impacts": [
+            720
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1340,
+        "impacts": [
+          720
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "696f07dd17061d74fe96c9a8fe008f3522a9b81ddaf672e4922047a8e3c08fec"
+        },
+        {
+          "time": 460,
+          "sha256": "a27848359442ae32962228fbf1bca52b7e4cdcb8ee4cd88f325ff881e7ecf165"
+        },
+        {
+          "time": 720,
+          "sha256": "196cbbdbdc98f5a79e8e56a6ab87cbc69f82d3c1e6230245079ddaac677c32a7"
+        },
+        {
+          "time": 884,
+          "sha256": "4a1f24362e6fc39c261b134c1505aed10297bc7e9a24b0b6a975d1cffc2805e7"
+        },
+        {
+          "time": 1340,
+          "sha256": "696f07dd17061d74fe96c9a8fe008f3522a9b81ddaf672e4922047a8e3c08fec"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_DRAKE",
+            "rank": "ELITE",
+            "asset": "DRAKE_LARGE",
+            "tone": 0,
+            "duration": 1480,
+            "impactAt": 666,
+            "stop": 72
+          },
+          "kind": "BREATH",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1340,
+          "impacts": [
+            720
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "GRAND",
+        "duration": 1900,
+        "impacts": [
+          1020
+        ],
+        "stops": [
+          76
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "696f07dd17061d74fe96c9a8fe008f3522a9b81ddaf672e4922047a8e3c08fec"
+        },
+        {
+          "time": 760,
+          "sha256": "7a83658139fd7e9717c37c9ea64b71333252942ffa1c8ea1899c7affa4e9fc23"
+        },
+        {
+          "time": 1020,
+          "sha256": "1c8b93e9aebb7a6e1c4df65edf3146d0354730eff9c2104322d46a2f484fd5b7"
+        },
+        {
+          "time": 1196,
+          "sha256": "202ac026b0d33b2dbbfdd075be36f5699bc2f29d6b383b1ababdeab198c37037"
+        },
+        {
+          "time": 1900,
+          "sha256": "696f07dd17061d74fe96c9a8fe008f3522a9b81ddaf672e4922047a8e3c08fec"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_DRAKE",
+            "rank": "NORMAL",
+            "asset": "DRAKE",
+            "tone": 1,
+            "duration": 1480,
+            "impactAt": 666,
+            "stop": 72
+          },
+          "kind": "BREATH",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1340,
+          "impacts": [
+            720
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1340,
+        "impacts": [
+          720
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "b56374aae577d548c807e963ce1572d5161bfb3b4fb8d985d9d0792ca8e6a61b"
+        },
+        {
+          "time": 460,
+          "sha256": "c800d08630bd1b5a4380f3633d28c87ae160bb8b1dff5b43eddaa0ebdba6afef"
+        },
+        {
+          "time": 720,
+          "sha256": "cf68117dfd342e7c7735d82b06833b21cc0eb9c657305e891a76f113d90a2a11"
+        },
+        {
+          "time": 884,
+          "sha256": "5ca341352a79d71285255734b9b61fe619ef0e6147bd77281b9569c7d3b0b1b8"
+        },
+        {
+          "time": 1340,
+          "sha256": "b56374aae577d548c807e963ce1572d5161bfb3b4fb8d985d9d0792ca8e6a61b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_DRAKE",
+            "rank": "NORMAL",
+            "asset": "DRAKE",
+            "tone": 1,
+            "duration": 1480,
+            "impactAt": 666,
+            "stop": 72
+          },
+          "kind": "BREATH",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1340,
+          "impacts": [
+            720
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "GRAND",
+        "duration": 1900,
+        "impacts": [
+          1020
+        ],
+        "stops": [
+          76
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "b56374aae577d548c807e963ce1572d5161bfb3b4fb8d985d9d0792ca8e6a61b"
+        },
+        {
+          "time": 760,
+          "sha256": "a65d98c2cf3fa88592e874e21bbcb77abacead610f5a0a12f0be9865104925cb"
+        },
+        {
+          "time": 1020,
+          "sha256": "2e749285212a59191df22b0879053a94aa6fd4087c1673c63f2ac0abbdf3da20"
+        },
+        {
+          "time": 1196,
+          "sha256": "03b81773aac198d5e1343d355c98d00e0d2f1692ea1139527bfdb6f491f909f9"
+        },
+        {
+          "time": 1900,
+          "sha256": "b56374aae577d548c807e963ce1572d5161bfb3b4fb8d985d9d0792ca8e6a61b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_DRAKE",
+            "rank": "ELITE",
+            "asset": "DRAKE_LARGE",
+            "tone": 0,
+            "duration": 1480,
+            "impactAt": 666,
+            "stop": 72
+          },
+          "kind": "BREATH",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1340,
+          "impacts": [
+            720
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1340,
+        "impacts": [
+          720
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "696f07dd17061d74fe96c9a8fe008f3522a9b81ddaf672e4922047a8e3c08fec"
+        },
+        {
+          "time": 460,
+          "sha256": "1d9c887c5527ecd3b75ef88f46291f120828306fa785a5eadb897bfeee209770"
+        },
+        {
+          "time": 720,
+          "sha256": "e815736417d3531cdda762600824261b66bbe096d65a357b6f3f0590e93992bb"
+        },
+        {
+          "time": 884,
+          "sha256": "98faa55a23ab802eccdd77a69d1e48e367d0209ba1a27f1ab643f83687439afd"
+        },
+        {
+          "time": 1340,
+          "sha256": "696f07dd17061d74fe96c9a8fe008f3522a9b81ddaf672e4922047a8e3c08fec"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_DRAKE",
+            "rank": "ELITE",
+            "asset": "DRAKE_LARGE",
+            "tone": 0,
+            "duration": 1480,
+            "impactAt": 666,
+            "stop": 72
+          },
+          "kind": "BREATH",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1340,
+          "impacts": [
+            720
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "GRAND",
+        "duration": 1900,
+        "impacts": [
+          1020
+        ],
+        "stops": [
+          76
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "696f07dd17061d74fe96c9a8fe008f3522a9b81ddaf672e4922047a8e3c08fec"
+        },
+        {
+          "time": 760,
+          "sha256": "8991568818a63b9980c8ad7888a088ec0a600760d90942a345297a486f4e0066"
+        },
+        {
+          "time": 1020,
+          "sha256": "414df79ae70e8cf8c230f06b7357084b0c464532d2137d6387fb8ee06c5c9b4d"
+        },
+        {
+          "time": 1196,
+          "sha256": "434e949894a18e506cc64d550162022c62d9acf759615603b12b6bbe0da1f179"
+        },
+        {
+          "time": 1900,
+          "sha256": "696f07dd17061d74fe96c9a8fe008f3522a9b81ddaf672e4922047a8e3c08fec"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_DRAKE",
+            "rank": "NORMAL",
+            "asset": "DRAKE",
+            "tone": 1,
+            "duration": 1480,
+            "impactAt": 666,
+            "stop": 72
+          },
+          "kind": "BREATH",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1340,
+          "impacts": [
+            720
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1340,
+        "impacts": [
+          720
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "b56374aae577d548c807e963ce1572d5161bfb3b4fb8d985d9d0792ca8e6a61b"
+        },
+        {
+          "time": 460,
+          "sha256": "3665d5b1943a6206242471e3f36afd4a1bcb520e525a31a1ae6cd572a8f23356"
+        },
+        {
+          "time": 720,
+          "sha256": "af1d0326f652c163ee05a46b926efb156f6aa6b07ba391da03fb8085247c871e"
+        },
+        {
+          "time": 884,
+          "sha256": "63bdba95b788d23edc50c3230c88a8b57381cc7059df31f105810b0ea24f2a48"
+        },
+        {
+          "time": 1340,
+          "sha256": "b56374aae577d548c807e963ce1572d5161bfb3b4fb8d985d9d0792ca8e6a61b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_DRAKE",
+            "rank": "NORMAL",
+            "asset": "DRAKE",
+            "tone": 1,
+            "duration": 1480,
+            "impactAt": 666,
+            "stop": 72
+          },
+          "kind": "BREATH",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1340,
+          "impacts": [
+            720
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "GRAND",
+        "duration": 1900,
+        "impacts": [
+          1020
+        ],
+        "stops": [
+          76
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "b56374aae577d548c807e963ce1572d5161bfb3b4fb8d985d9d0792ca8e6a61b"
+        },
+        {
+          "time": 760,
+          "sha256": "4006accfb5178afb3218560d2a7450f2b460e19faa45eeac1a8fbf9b852107a3"
+        },
+        {
+          "time": 1020,
+          "sha256": "f584a2045be02412efb1b5ce5fc629bb2c91a99c49e856111364248b9e43e771"
+        },
+        {
+          "time": 1196,
+          "sha256": "f80dd40cf09955d7e5c658d105c0b23a215bd32463ec6f5d9df142ace1b0b702"
+        },
+        {
+          "time": 1900,
+          "sha256": "b56374aae577d548c807e963ce1572d5161bfb3b4fb8d985d9d0792ca8e6a61b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_DRAKE",
+            "rank": "ELITE",
+            "asset": "DRAKE_LARGE",
+            "tone": 0,
+            "duration": 1480,
+            "impactAt": 666,
+            "stop": 72
+          },
+          "kind": "BREATH",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1340,
+          "impacts": [
+            720
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1340,
+        "impacts": [
+          720
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "696f07dd17061d74fe96c9a8fe008f3522a9b81ddaf672e4922047a8e3c08fec"
+        },
+        {
+          "time": 460,
+          "sha256": "25f7135c6e511373881a7bc9596a45f48545c84f950df9ceaf94eb77f88e1629"
+        },
+        {
+          "time": 720,
+          "sha256": "1b9b3d67f9a2f44b26158f1e632ed864275eea35f451d9beeb83b7172788cf12"
+        },
+        {
+          "time": 884,
+          "sha256": "679c6ddfaf047b922deea3106ae7dd3cd888b1ba90c6950389bef4546e458b9f"
+        },
+        {
+          "time": 1340,
+          "sha256": "696f07dd17061d74fe96c9a8fe008f3522a9b81ddaf672e4922047a8e3c08fec"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_DRAKE",
+            "rank": "ELITE",
+            "asset": "DRAKE_LARGE",
+            "tone": 0,
+            "duration": 1480,
+            "impactAt": 666,
+            "stop": 72
+          },
+          "kind": "BREATH",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1340,
+          "impacts": [
+            720
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "GRAND",
+        "duration": 1900,
+        "impacts": [
+          1020
+        ],
+        "stops": [
+          76
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "696f07dd17061d74fe96c9a8fe008f3522a9b81ddaf672e4922047a8e3c08fec"
+        },
+        {
+          "time": 760,
+          "sha256": "f39d7b251dbdb8e8d1849b5538351b72ddb8418bf276374fd4b1991b74faf763"
+        },
+        {
+          "time": 1020,
+          "sha256": "2bd1d4a5463acf0ff8bbd1352b8106b520c8ca48de707618f5773f569e5b3cb5"
+        },
+        {
+          "time": 1196,
+          "sha256": "54997c8e6e20c373461e805f4e08be903d12597b0732e04a58551633b0cefbea"
+        },
+        {
+          "time": 1900,
+          "sha256": "696f07dd17061d74fe96c9a8fe008f3522a9b81ddaf672e4922047a8e3c08fec"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_DEMON",
+            "rank": "NORMAL",
+            "asset": "DEMON",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 78
+          },
+          "kind": "SIGIL",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1420,
+          "impacts": [
+            800
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1420,
+        "impacts": [
+          800
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "eb8c9e0fdd81f0de4e06fdc966c9d547489198943e533cdc027ae16cc603ea6b"
+        },
+        {
+          "time": 540,
+          "sha256": "e016c6a4cbad21c948113fa386364fabd8e53cd886a57c113564f7eb012bf5a0"
+        },
+        {
+          "time": 800,
+          "sha256": "c1049332730d425eb17bb1559d5e67a4e5a14b1a8cbe7df64913b0876f77644a"
+        },
+        {
+          "time": 972,
+          "sha256": "c930553c765e9e3c67d635d0fc99226a00d22fc55e3f51d9b0d9614e0046134c"
+        },
+        {
+          "time": 1420,
+          "sha256": "eb8c9e0fdd81f0de4e06fdc966c9d547489198943e533cdc027ae16cc603ea6b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_DEMON",
+            "rank": "NORMAL",
+            "asset": "DEMON",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 78
+          },
+          "kind": "SIGIL",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1420,
+          "impacts": [
+            800
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "GRAND",
+        "duration": 1980,
+        "impacts": [
+          1100
+        ],
+        "stops": [
+          84
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "eb8c9e0fdd81f0de4e06fdc966c9d547489198943e533cdc027ae16cc603ea6b"
+        },
+        {
+          "time": 840,
+          "sha256": "1da455d94d152d479051f25050a9e01f47faded10beeeef123f023c34d2f4d23"
+        },
+        {
+          "time": 1100,
+          "sha256": "7bdc0378f9eb72aaa30d337174f33cf7306dc207a076e4b3bab698401317d662"
+        },
+        {
+          "time": 1284,
+          "sha256": "526b5e7799716e0bc4b275f993a0f6e35735155b62e0097e602ad04c33ab535a"
+        },
+        {
+          "time": 1980,
+          "sha256": "eb8c9e0fdd81f0de4e06fdc966c9d547489198943e533cdc027ae16cc603ea6b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_DEMON",
+            "rank": "ELITE",
+            "asset": "DEMON_LARGE",
+            "tone": 0,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 78
+          },
+          "kind": "SIGIL",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1420,
+          "impacts": [
+            800
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1420,
+        "impacts": [
+          800
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "9c7d2042b1e2c8cfdb6fc8ab156daa9de28e8237b449f40baf33fc3cc11b3ea4"
+        },
+        {
+          "time": 540,
+          "sha256": "0a42cb55b182b5b1e0e3ea81cb607e09e7a7fa0304e97a0690cd8d9720236928"
+        },
+        {
+          "time": 800,
+          "sha256": "899ed083d7b07d06e2eec9afae9e6143065fb99d9a3a8179046c4bbfb336c734"
+        },
+        {
+          "time": 972,
+          "sha256": "a23365a19aee38d956c3901c7075cf1b92a83a20aea0492fe811019a9cc5f99f"
+        },
+        {
+          "time": 1420,
+          "sha256": "9c7d2042b1e2c8cfdb6fc8ab156daa9de28e8237b449f40baf33fc3cc11b3ea4"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_DEMON",
+            "rank": "ELITE",
+            "asset": "DEMON_LARGE",
+            "tone": 0,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 78
+          },
+          "kind": "SIGIL",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1420,
+          "impacts": [
+            800
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "GRAND",
+        "duration": 1980,
+        "impacts": [
+          1100
+        ],
+        "stops": [
+          84
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "9c7d2042b1e2c8cfdb6fc8ab156daa9de28e8237b449f40baf33fc3cc11b3ea4"
+        },
+        {
+          "time": 840,
+          "sha256": "1fba7f3edfd500022251786dea673b5dba005f2965e5061526e6679502f253c0"
+        },
+        {
+          "time": 1100,
+          "sha256": "f5d4c3b12f705f3320a13e49d7f8441f529904a0d26d5faa21adb5252a6539e8"
+        },
+        {
+          "time": 1284,
+          "sha256": "fb8b4574bf9620dc09ba0310d53cd5e930796f69faf6a981acbfdc549021ece4"
+        },
+        {
+          "time": 1980,
+          "sha256": "9c7d2042b1e2c8cfdb6fc8ab156daa9de28e8237b449f40baf33fc3cc11b3ea4"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_DEMON",
+            "rank": "NORMAL",
+            "asset": "DEMON",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 78
+          },
+          "kind": "SIGIL",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1420,
+          "impacts": [
+            800
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1420,
+        "impacts": [
+          800
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "eb8c9e0fdd81f0de4e06fdc966c9d547489198943e533cdc027ae16cc603ea6b"
+        },
+        {
+          "time": 540,
+          "sha256": "5111b314b344c6e41413231d6fd735d342545494188a5bbeca48ee42edeed825"
+        },
+        {
+          "time": 800,
+          "sha256": "d170703cf2ce5b8f31154c6c9bd63b5a46706092d8c444bfaa65027eee198295"
+        },
+        {
+          "time": 972,
+          "sha256": "1e19549dcd8103eafb795aeb05ea99f8c0165386e21471625b4e43b87f335c8c"
+        },
+        {
+          "time": 1420,
+          "sha256": "eb8c9e0fdd81f0de4e06fdc966c9d547489198943e533cdc027ae16cc603ea6b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_DEMON",
+            "rank": "NORMAL",
+            "asset": "DEMON",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 78
+          },
+          "kind": "SIGIL",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1420,
+          "impacts": [
+            800
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "GRAND",
+        "duration": 1980,
+        "impacts": [
+          1100
+        ],
+        "stops": [
+          84
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "eb8c9e0fdd81f0de4e06fdc966c9d547489198943e533cdc027ae16cc603ea6b"
+        },
+        {
+          "time": 840,
+          "sha256": "17bb99449d7488122df35ae346620a6a536f36ea91e252b89c1c5f39b4d5c83e"
+        },
+        {
+          "time": 1100,
+          "sha256": "dc0511960119707917eb7656a84e00d847fc5f6eeeec2464874586b1e4f22f92"
+        },
+        {
+          "time": 1284,
+          "sha256": "85feb81cd0716d601af475fe80096375f670afbb8da2d89122eb65a480c6c944"
+        },
+        {
+          "time": 1980,
+          "sha256": "eb8c9e0fdd81f0de4e06fdc966c9d547489198943e533cdc027ae16cc603ea6b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_DEMON",
+            "rank": "ELITE",
+            "asset": "DEMON_LARGE",
+            "tone": 0,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 78
+          },
+          "kind": "SIGIL",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1420,
+          "impacts": [
+            800
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1420,
+        "impacts": [
+          800
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "9c7d2042b1e2c8cfdb6fc8ab156daa9de28e8237b449f40baf33fc3cc11b3ea4"
+        },
+        {
+          "time": 540,
+          "sha256": "17df8fa33262d7a8fcd968e888e5b7d75a0294281088e54f78359cc390be8b34"
+        },
+        {
+          "time": 800,
+          "sha256": "ba545e5f6c45442a863fb3269590931bab944d895781e11ce0d465340f0ab594"
+        },
+        {
+          "time": 972,
+          "sha256": "8400c2a64ad4e16e61279b800da6c8acf7bb05aef218279d6c937f72467fafe9"
+        },
+        {
+          "time": 1420,
+          "sha256": "9c7d2042b1e2c8cfdb6fc8ab156daa9de28e8237b449f40baf33fc3cc11b3ea4"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_DEMON",
+            "rank": "ELITE",
+            "asset": "DEMON_LARGE",
+            "tone": 0,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 78
+          },
+          "kind": "SIGIL",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1420,
+          "impacts": [
+            800
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "GRAND",
+        "duration": 1980,
+        "impacts": [
+          1100
+        ],
+        "stops": [
+          84
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "9c7d2042b1e2c8cfdb6fc8ab156daa9de28e8237b449f40baf33fc3cc11b3ea4"
+        },
+        {
+          "time": 840,
+          "sha256": "f744086c988f6d4369e3c8373b60588c5148a90930b3a3363e222798cc8d7cf6"
+        },
+        {
+          "time": 1100,
+          "sha256": "2a87266f2eeec95e9ce5425db01d124386b8d1affc935cf2b5ad74c2fa9b3740"
+        },
+        {
+          "time": 1284,
+          "sha256": "f8d3d9f09ad3a4806849c6292f5982f7af89af6b9930e903d9d391c9ba3f3f01"
+        },
+        {
+          "time": 1980,
+          "sha256": "9c7d2042b1e2c8cfdb6fc8ab156daa9de28e8237b449f40baf33fc3cc11b3ea4"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_DEMON",
+            "rank": "NORMAL",
+            "asset": "DEMON",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 78
+          },
+          "kind": "SIGIL",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1420,
+          "impacts": [
+            800
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1420,
+        "impacts": [
+          800
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "eb8c9e0fdd81f0de4e06fdc966c9d547489198943e533cdc027ae16cc603ea6b"
+        },
+        {
+          "time": 540,
+          "sha256": "59c9ed7fbadb94e0b3a4b2a7278b2f12e6bbe2d342ab889aa9e2f0cefd02f122"
+        },
+        {
+          "time": 800,
+          "sha256": "be9ee10fdc40724a955c257802769f93ade85a54b9abdfd3acbbc01dfed91f73"
+        },
+        {
+          "time": 972,
+          "sha256": "656faae2472bf649ee7fc1bcbb4a4de7fa101e02306440bf57ffebe3311cddd2"
+        },
+        {
+          "time": 1420,
+          "sha256": "eb8c9e0fdd81f0de4e06fdc966c9d547489198943e533cdc027ae16cc603ea6b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_DEMON",
+            "rank": "NORMAL",
+            "asset": "DEMON",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 78
+          },
+          "kind": "SIGIL",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1420,
+          "impacts": [
+            800
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "GRAND",
+        "duration": 1980,
+        "impacts": [
+          1100
+        ],
+        "stops": [
+          84
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "eb8c9e0fdd81f0de4e06fdc966c9d547489198943e533cdc027ae16cc603ea6b"
+        },
+        {
+          "time": 840,
+          "sha256": "ea4a165810c2b4ed86d95574f2c3774ff74232d5a7332227587d95a414838374"
+        },
+        {
+          "time": 1100,
+          "sha256": "4d120cd0f5e664e0a18fdc4afd9ccba5c87e5bfa95a5cdaa73c49f6d9c659e98"
+        },
+        {
+          "time": 1284,
+          "sha256": "208d8c78146756764dca0e14a5d15b59d14ab75a14fa39b8643c08e3a587bf74"
+        },
+        {
+          "time": 1980,
+          "sha256": "eb8c9e0fdd81f0de4e06fdc966c9d547489198943e533cdc027ae16cc603ea6b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_DEMON",
+            "rank": "ELITE",
+            "asset": "DEMON_LARGE",
+            "tone": 0,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 78
+          },
+          "kind": "SIGIL",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1420,
+          "impacts": [
+            800
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1420,
+        "impacts": [
+          800
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "9c7d2042b1e2c8cfdb6fc8ab156daa9de28e8237b449f40baf33fc3cc11b3ea4"
+        },
+        {
+          "time": 540,
+          "sha256": "af361eb38027682ef4c64280470af2f7a5bfad33c82770bee0aa7a6956ac79a5"
+        },
+        {
+          "time": 800,
+          "sha256": "75787a767648c5e7fd9370f78b365cdf89f638c8d6b2cfbb96a9d613f82677f0"
+        },
+        {
+          "time": 972,
+          "sha256": "ece8fbaf034c6013dd1985fda6ef19fe71c765a296d553bfbf3e84c379f80ea7"
+        },
+        {
+          "time": 1420,
+          "sha256": "9c7d2042b1e2c8cfdb6fc8ab156daa9de28e8237b449f40baf33fc3cc11b3ea4"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_DEMON",
+            "rank": "ELITE",
+            "asset": "DEMON_LARGE",
+            "tone": 0,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 78
+          },
+          "kind": "SIGIL",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1420,
+          "impacts": [
+            800
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "GRAND",
+        "duration": 1980,
+        "impacts": [
+          1100
+        ],
+        "stops": [
+          84
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "9c7d2042b1e2c8cfdb6fc8ab156daa9de28e8237b449f40baf33fc3cc11b3ea4"
+        },
+        {
+          "time": 840,
+          "sha256": "d227ba05d3a6591737cc3da9b76399aab87315a586d2f4943bd782e00595876b"
+        },
+        {
+          "time": 1100,
+          "sha256": "38f56dcb7593c2cfde66df4bb9b8ad984e4b50df737a4d46b90f9122ff328b61"
+        },
+        {
+          "time": 1284,
+          "sha256": "a9bd6ad3f0e8df7ff5d04c00e9482f01d4f015bc9d87aea740ef574cf5575b85"
+        },
+        {
+          "time": 1980,
+          "sha256": "9c7d2042b1e2c8cfdb6fc8ab156daa9de28e8237b449f40baf33fc3cc11b3ea4"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_DEMON",
+            "rank": "NORMAL",
+            "asset": "DEMON",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 78
+          },
+          "kind": "SIGIL",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1420,
+          "impacts": [
+            800
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1420,
+        "impacts": [
+          800
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "eb8c9e0fdd81f0de4e06fdc966c9d547489198943e533cdc027ae16cc603ea6b"
+        },
+        {
+          "time": 540,
+          "sha256": "5797eea67cb9018bae688012a61212edb1664647a16b63da96b949df780a23a3"
+        },
+        {
+          "time": 800,
+          "sha256": "20456e1e44b83aa6413eb40e991c97a32c39e9794eacb8d58989fe22cb6fb038"
+        },
+        {
+          "time": 972,
+          "sha256": "00f56ebb14042b1060e4a930907394933648ffec252c0ae071ccbb3fad30b7b0"
+        },
+        {
+          "time": 1420,
+          "sha256": "eb8c9e0fdd81f0de4e06fdc966c9d547489198943e533cdc027ae16cc603ea6b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_DEMON",
+            "rank": "NORMAL",
+            "asset": "DEMON",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 78
+          },
+          "kind": "SIGIL",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1420,
+          "impacts": [
+            800
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "GRAND",
+        "duration": 1980,
+        "impacts": [
+          1100
+        ],
+        "stops": [
+          84
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "eb8c9e0fdd81f0de4e06fdc966c9d547489198943e533cdc027ae16cc603ea6b"
+        },
+        {
+          "time": 840,
+          "sha256": "9d7eb19a38a810f5459b024f6af770ebbd9eaf5b9bb2185fe7ff0d917e71f900"
+        },
+        {
+          "time": 1100,
+          "sha256": "b79646926fbd6b1780cbe3d5d63cf2ce0b42ab32d69012cb0454b639c6b6df04"
+        },
+        {
+          "time": 1284,
+          "sha256": "d720a01bcadd636940546b05cd645e8f725ea63008089184ea6fb2e43b8979bc"
+        },
+        {
+          "time": 1980,
+          "sha256": "eb8c9e0fdd81f0de4e06fdc966c9d547489198943e533cdc027ae16cc603ea6b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_DEMON",
+            "rank": "ELITE",
+            "asset": "DEMON_LARGE",
+            "tone": 0,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 78
+          },
+          "kind": "SIGIL",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1420,
+          "impacts": [
+            800
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1420,
+        "impacts": [
+          800
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "9c7d2042b1e2c8cfdb6fc8ab156daa9de28e8237b449f40baf33fc3cc11b3ea4"
+        },
+        {
+          "time": 540,
+          "sha256": "820b51687b524853ade74dce1213231d3fd6dac256132e7fab311546698c3bf8"
+        },
+        {
+          "time": 800,
+          "sha256": "90a36adf3f7eefa559fce665278b870495300cfc1b1f561769f185455ceb0f72"
+        },
+        {
+          "time": 972,
+          "sha256": "71aaf9293528c879f84033488b18fd87dcaf44777dc1c7f00770a7ec299d2768"
+        },
+        {
+          "time": 1420,
+          "sha256": "9c7d2042b1e2c8cfdb6fc8ab156daa9de28e8237b449f40baf33fc3cc11b3ea4"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "e3dd9111a6b4b702ebb7910f2e9ba09cd826287e555c4dd4ba148cc328e2fe01",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_DEMON",
+            "rank": "ELITE",
+            "asset": "DEMON_LARGE",
+            "tone": 0,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 78
+          },
+          "kind": "SIGIL",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1420,
+          "impacts": [
+            800
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "GRAND",
+        "duration": 1980,
+        "impacts": [
+          1100
+        ],
+        "stops": [
+          84
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "9c7d2042b1e2c8cfdb6fc8ab156daa9de28e8237b449f40baf33fc3cc11b3ea4"
+        },
+        {
+          "time": 840,
+          "sha256": "5eb068879ce40cb4d2777ff5f636364a63c10cef4b9f8f7a262548ac0bb1ec90"
+        },
+        {
+          "time": 1100,
+          "sha256": "3f232c3de5e33033216a5bdc1ace8bc2f2236c8343b64881c61b450ac64b2f64"
+        },
+        {
+          "time": 1284,
+          "sha256": "11364e0c47e15bba23cbf23c601e51c68f35ed4a0e040e5c8acdeefa1cced2cd"
+        },
+        {
+          "time": 1980,
+          "sha256": "9c7d2042b1e2c8cfdb6fc8ab156daa9de28e8237b449f40baf33fc3cc11b3ea4"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "NORMAL",
+            "asset": "WRAITH",
+            "tone": 1,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1580,
+        "impacts": [
+          860
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "cd74ff434555e1d80834e260ecae35a4204594f054df4f64d9e26ff2a8e0bc22"
+        },
+        {
+          "time": 600,
+          "sha256": "a2edd9629f54b9103d219b010b43da448fb1f37d509941a19ef526a8821da318"
+        },
+        {
+          "time": 860,
+          "sha256": "42d8837e687976afd47f59e798244e5af9020b092dbdc5aecbdd2cc71097c92a"
+        },
+        {
+          "time": 1024,
+          "sha256": "2c8a0d1dd4bc4d4a1af20a9b5b8ac5150a5330558acf2557b580a380063f5031"
+        },
+        {
+          "time": 1580,
+          "sha256": "51f81b676012d724bee0e5b238ab42feb9df38e0048a54923e01fda3a579ed2b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "NORMAL",
+            "asset": "WRAITH",
+            "tone": 1,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2140,
+        "impacts": [
+          1160
+        ],
+        "stops": [
+          76
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "cd74ff434555e1d80834e260ecae35a4204594f054df4f64d9e26ff2a8e0bc22"
+        },
+        {
+          "time": 900,
+          "sha256": "485592276b031c06dfb1f99e7a7852752a98e2b3de5287f501a874a460d16479"
+        },
+        {
+          "time": 1160,
+          "sha256": "860f7e8bc7cbcf1a0157a5f8ce7887cbab6193206814c3aac8b0e5f1bf80a7ea"
+        },
+        {
+          "time": 1336,
+          "sha256": "e04b713d95cdf942003fcf1829a1e62135fccfdcb38884c3bf91ec90c60cbd0e"
+        },
+        {
+          "time": 2140,
+          "sha256": "51f81b676012d724bee0e5b238ab42feb9df38e0048a54923e01fda3a579ed2b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "ELITE",
+            "asset": "WRAITH_LARGE",
+            "tone": 0,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1580,
+        "impacts": [
+          860
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a9d46f0002fa4982b172a5f95f5d89c458abd9de1f4f48402c8ff027eb1ac70d"
+        },
+        {
+          "time": 600,
+          "sha256": "d1a5751bd026bd68d5cdfc54442f9b4d56829d6817d498fe614d0dfd7254288a"
+        },
+        {
+          "time": 860,
+          "sha256": "8424a16688b86fc215be2a0be3e286bc76d62f7518ae9c88437467d0c7e1c93c"
+        },
+        {
+          "time": 1024,
+          "sha256": "4c651078a07e7cefc35aceb37d6a19173ea05ec21d686a9d938ff446d0f8b3b2"
+        },
+        {
+          "time": 1580,
+          "sha256": "f83840b3f584cd61cbb19c0b9373ba7449c965fa1e168f407617af35f8fd1581"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "ELITE",
+            "asset": "WRAITH_LARGE",
+            "tone": 0,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2140,
+        "impacts": [
+          1160
+        ],
+        "stops": [
+          76
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a9d46f0002fa4982b172a5f95f5d89c458abd9de1f4f48402c8ff027eb1ac70d"
+        },
+        {
+          "time": 900,
+          "sha256": "c565554f848d6b0e7dbe77710382ae6f7755d715860916a63ef8ef6e11730348"
+        },
+        {
+          "time": 1160,
+          "sha256": "205f4255c751d31f92a3849acd372d1de3fb0ae39f1ebf87d4b1950ea74dc54b"
+        },
+        {
+          "time": 1336,
+          "sha256": "a1a66cfeda400723e08f4603d92e842d8f49ad1a451f4088553d96f6d679767b"
+        },
+        {
+          "time": 2140,
+          "sha256": "f83840b3f584cd61cbb19c0b9373ba7449c965fa1e168f407617af35f8fd1581"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "NORMAL",
+            "asset": "WRAITH",
+            "tone": 1,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1580,
+        "impacts": [
+          860
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "1c232aade2d01b73a215b4c571a7d33b8bfd34059e5869dce84fab1192278ec5"
+        },
+        {
+          "time": 600,
+          "sha256": "9c2615149bdd0da6a4a097ec30df17e8b0a9bde11c81ab9f63da97704697cbf3"
+        },
+        {
+          "time": 860,
+          "sha256": "d81e69b3feb31665db0a8bb19ca1534f5be055b69e8872fee4bfc66fb87939d0"
+        },
+        {
+          "time": 1024,
+          "sha256": "23a85705d879366db40a863802f38cd464697117a12ba65925ca7fd26ff4aeb3"
+        },
+        {
+          "time": 1580,
+          "sha256": "51f81b676012d724bee0e5b238ab42feb9df38e0048a54923e01fda3a579ed2b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "NORMAL",
+            "asset": "WRAITH",
+            "tone": 1,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2140,
+        "impacts": [
+          1160
+        ],
+        "stops": [
+          76
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "1c232aade2d01b73a215b4c571a7d33b8bfd34059e5869dce84fab1192278ec5"
+        },
+        {
+          "time": 900,
+          "sha256": "3c107a6645cfd04c979fbf742e8660ae54cc932f692bb1c7e87c1fc4d4bf3051"
+        },
+        {
+          "time": 1160,
+          "sha256": "b6baffc8aa1a2b42d4733ddc933956a9b7ad0e4c54ea351c293c36b66588b2c8"
+        },
+        {
+          "time": 1336,
+          "sha256": "cb1ad01e9b2bcdfe617daa2e976193d9520bd20443eef29446b9c694ebf584c1"
+        },
+        {
+          "time": 2140,
+          "sha256": "51f81b676012d724bee0e5b238ab42feb9df38e0048a54923e01fda3a579ed2b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "ELITE",
+            "asset": "WRAITH_LARGE",
+            "tone": 0,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1580,
+        "impacts": [
+          860
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "5486fbd31cddc0d290cfdbf1eb1cb1f485717ce43bf0d99d9f491403651e8fab"
+        },
+        {
+          "time": 600,
+          "sha256": "b62267f36efd241eaa4caad6bd01c71281af73a472ec00a68a514b1344a25c4c"
+        },
+        {
+          "time": 860,
+          "sha256": "9045949aec17e2ebf40027fe429582a09b1f5e6738dc8c02b55264c7cd684e1f"
+        },
+        {
+          "time": 1024,
+          "sha256": "aac035854e7e5f9575cb1f9d7a2fbcb7e7b3b88fd26442dd267e4e1e093e69ee"
+        },
+        {
+          "time": 1580,
+          "sha256": "f83840b3f584cd61cbb19c0b9373ba7449c965fa1e168f407617af35f8fd1581"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "ELITE",
+            "asset": "WRAITH_LARGE",
+            "tone": 0,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2140,
+        "impacts": [
+          1160
+        ],
+        "stops": [
+          76
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "5486fbd31cddc0d290cfdbf1eb1cb1f485717ce43bf0d99d9f491403651e8fab"
+        },
+        {
+          "time": 900,
+          "sha256": "07ebd89107bbe801531f1694864c655c9bbdb5ffab416df7360df17a80d0f9b5"
+        },
+        {
+          "time": 1160,
+          "sha256": "4ce8d96729bcaac08d2176f6ee55bddc5e5c0d90b1a1448998489a657237b1a6"
+        },
+        {
+          "time": 1336,
+          "sha256": "573ffcaa45b7fc0f9756d6ef62df6709fee670dad82a36b4f29ec8ad30b68601"
+        },
+        {
+          "time": 2140,
+          "sha256": "f83840b3f584cd61cbb19c0b9373ba7449c965fa1e168f407617af35f8fd1581"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "NORMAL",
+            "asset": "WRAITH",
+            "tone": 1,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1580,
+        "impacts": [
+          860
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "70b877b0a3e43b2dc61522271b9d4c604b00ffd77e89a3e102570c54b871ec9f"
+        },
+        {
+          "time": 600,
+          "sha256": "77e04aace89618a01eb6a0080c6e89b98514cd0690388c4f4c6899191a0231b9"
+        },
+        {
+          "time": 860,
+          "sha256": "8a336f9e755d459a5894344178a939eba0785abc4795a2ba62d055d80c45f386"
+        },
+        {
+          "time": 1024,
+          "sha256": "1c9ebaac92764c6d2d7805ceca4d05351170b8cd2549227c6b6e24e58dba4db7"
+        },
+        {
+          "time": 1580,
+          "sha256": "51f81b676012d724bee0e5b238ab42feb9df38e0048a54923e01fda3a579ed2b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "NORMAL",
+            "asset": "WRAITH",
+            "tone": 1,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2140,
+        "impacts": [
+          1160
+        ],
+        "stops": [
+          76
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "70b877b0a3e43b2dc61522271b9d4c604b00ffd77e89a3e102570c54b871ec9f"
+        },
+        {
+          "time": 900,
+          "sha256": "68a1d49f645535c7b0dc514dea117bf59813a75ec8bf381de12847b66014eb72"
+        },
+        {
+          "time": 1160,
+          "sha256": "f35401a527178b83713daa265845005c7d265d14369240d4502c48923d115d87"
+        },
+        {
+          "time": 1336,
+          "sha256": "820cbb3f6c158becdb245bb25b599bd17cc638f452c3816a84d23c77ed8fc04a"
+        },
+        {
+          "time": 2140,
+          "sha256": "51f81b676012d724bee0e5b238ab42feb9df38e0048a54923e01fda3a579ed2b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "ELITE",
+            "asset": "WRAITH_LARGE",
+            "tone": 0,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1580,
+        "impacts": [
+          860
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "3b9e30a07c436811f63fe7794cacd8422e848bc1f26ff84c63bc431a8dd0ea06"
+        },
+        {
+          "time": 600,
+          "sha256": "de533d7c72f8266a430e6f264463be964b51353d3e121d282648e4310708c300"
+        },
+        {
+          "time": 860,
+          "sha256": "7f318096cc61a89a84e0789f11d1c90a8e4c1f2c8c5f8821af7abb402926396f"
+        },
+        {
+          "time": 1024,
+          "sha256": "d2edc152e19edb8aa5d161846184c234fff3afdb8c136e08122b2bf2a6c2a20c"
+        },
+        {
+          "time": 1580,
+          "sha256": "f83840b3f584cd61cbb19c0b9373ba7449c965fa1e168f407617af35f8fd1581"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "ELITE",
+            "asset": "WRAITH_LARGE",
+            "tone": 0,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2140,
+        "impacts": [
+          1160
+        ],
+        "stops": [
+          76
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "3b9e30a07c436811f63fe7794cacd8422e848bc1f26ff84c63bc431a8dd0ea06"
+        },
+        {
+          "time": 900,
+          "sha256": "7cfc32fc68372d775bbdf8bb05989946f44324af561b90549d26fe31bb6b6528"
+        },
+        {
+          "time": 1160,
+          "sha256": "ef6a0aa5b538d3880476926673f176866de2b12e4583c0cf847aaa85f79cf6b7"
+        },
+        {
+          "time": 1336,
+          "sha256": "23578a236939c3bb458a6224720abbb8acd3094c88244461c71dc379b3b72309"
+        },
+        {
+          "time": 2140,
+          "sha256": "f83840b3f584cd61cbb19c0b9373ba7449c965fa1e168f407617af35f8fd1581"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "NORMAL",
+            "asset": "WRAITH",
+            "tone": 1,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1580,
+        "impacts": [
+          860
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "02690364f73ed78f88873ca85b3115f6c731755195e4700d523d9d312ac6b70a"
+        },
+        {
+          "time": 600,
+          "sha256": "286b9d54a33b577dc09a521065e1d838f898fc00a25fd7be85f5905f60f0714c"
+        },
+        {
+          "time": 860,
+          "sha256": "18f55f8eefbc148b0a97ec4eee20c4b53befaf960bd22ac8a3ae3934b11ea2c3"
+        },
+        {
+          "time": 1024,
+          "sha256": "582ee205f569eeca3a0c28245dd093402e59ade0b5f8f31a67bc2f3cd44c4ea4"
+        },
+        {
+          "time": 1580,
+          "sha256": "51f81b676012d724bee0e5b238ab42feb9df38e0048a54923e01fda3a579ed2b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "NORMAL",
+            "asset": "WRAITH",
+            "tone": 1,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2140,
+        "impacts": [
+          1160
+        ],
+        "stops": [
+          76
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "02690364f73ed78f88873ca85b3115f6c731755195e4700d523d9d312ac6b70a"
+        },
+        {
+          "time": 900,
+          "sha256": "ecbcefd0ba9dd0ac3ef182e93d5acec27f5ca30783b33b1d9991197d221c0809"
+        },
+        {
+          "time": 1160,
+          "sha256": "68144f5b10330fb8f5627081d8b1ad446d65aa35017461f765d2020b211152c8"
+        },
+        {
+          "time": 1336,
+          "sha256": "3d3c7e18dc16ef23c8907f8feb8c52a5042b4466798e7d050b25bb24ef6e48d7"
+        },
+        {
+          "time": 2140,
+          "sha256": "51f81b676012d724bee0e5b238ab42feb9df38e0048a54923e01fda3a579ed2b"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "ELITE",
+            "asset": "WRAITH_LARGE",
+            "tone": 0,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1580,
+        "impacts": [
+          860
+        ],
+        "stops": [
+          64
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "0dfbb8b6b324aa9fff8836fa9d4f41f361d0debc0c4e636e6e146d45d45357ab"
+        },
+        {
+          "time": 600,
+          "sha256": "7fb029301bc16921c58a8d5e06102fb0c77e8fd335918acae66cf433b06102df"
+        },
+        {
+          "time": 860,
+          "sha256": "6592df8da20bc821d77508f70d391b705fa47609b7c8966135eb840ba322b3a1"
+        },
+        {
+          "time": 1024,
+          "sha256": "e992fc7cd2199e6b79dc7a22b171d018b5e3e5f946083e31478b403459c77ef7"
+        },
+        {
+          "time": 1580,
+          "sha256": "f83840b3f584cd61cbb19c0b9373ba7449c965fa1e168f407617af35f8fd1581"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "ELITE",
+            "asset": "WRAITH_LARGE",
+            "tone": 0,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2140,
+        "impacts": [
+          1160
+        ],
+        "stops": [
+          76
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "0dfbb8b6b324aa9fff8836fa9d4f41f361d0debc0c4e636e6e146d45d45357ab"
+        },
+        {
+          "time": 900,
+          "sha256": "73969a88b7aabcfd638b32aacb22006c1a58d8f6d20985b54f65fcf1d32cd4ff"
+        },
+        {
+          "time": 1160,
+          "sha256": "775d547155604aff7d4c22e03875a971983d60e10e8b5f6dcfa5b888d92a3984"
+        },
+        {
+          "time": 1336,
+          "sha256": "f4a168da2a0bdc7c4effd9b12542644e21e463d71298f0357bb705c9cf18531b"
+        },
+        {
+          "time": 2140,
+          "sha256": "f83840b3f584cd61cbb19c0b9373ba7449c965fa1e168f407617af35f8fd1581"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_PLANT",
+            "rank": "NORMAL",
+            "asset": "PLANT",
+            "tone": 1,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1480,
+        "impacts": [
+          780
+        ],
+        "stops": [
+          70
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "65c6ae24ddd1a5423346fdb147a8d20b266e021d9f1985842542a5c475b2bb21"
+        },
+        {
+          "time": 520,
+          "sha256": "a742a00905d051f70761f101e646cde8f3150d759f35164b953cbb6b5589598f"
+        },
+        {
+          "time": 780,
+          "sha256": "dd87aa63e07e424ddcd0c49c809e4a6a3e809499b9ad9bb09e4cd22259c460e9"
+        },
+        {
+          "time": 950,
+          "sha256": "d3f4d581a12160da1cb3e0d38b1203299a117233e8dbe1ff2b954e3f2c193e6d"
+        },
+        {
+          "time": 1480,
+          "sha256": "65c6ae24ddd1a5423346fdb147a8d20b266e021d9f1985842542a5c475b2bb21"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_PLANT",
+            "rank": "NORMAL",
+            "asset": "PLANT",
+            "tone": 1,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2040,
+        "impacts": [
+          1080
+        ],
+        "stops": [
+          82
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "65c6ae24ddd1a5423346fdb147a8d20b266e021d9f1985842542a5c475b2bb21"
+        },
+        {
+          "time": 820,
+          "sha256": "7f0f3b2b939bb0c66352bcae5c136ff2e43dfaac59cccabad9cfb9778ecf06df"
+        },
+        {
+          "time": 1080,
+          "sha256": "2358f3595264b241b141a1dc19e707d6b70a8c42da13ca1cb4c4fe348d4db9ad"
+        },
+        {
+          "time": 1262,
+          "sha256": "906c132f3ca242af54957ae1f2996f67f7c290a79e007798fca147da90c4c078"
+        },
+        {
+          "time": 2040,
+          "sha256": "65c6ae24ddd1a5423346fdb147a8d20b266e021d9f1985842542a5c475b2bb21"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_PLANT",
+            "rank": "ELITE",
+            "asset": "PLANT_LARGE",
+            "tone": 0,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1480,
+        "impacts": [
+          780
+        ],
+        "stops": [
+          70
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "f5ae76737c70f2cdfac7a7aa049e1a8b788518dacd1f4c79a4f83759b19bfc90"
+        },
+        {
+          "time": 520,
+          "sha256": "b586ff4edd97b9dae746d08ab4ab056ca196a8a99513e08e555b1e9712b33e9a"
+        },
+        {
+          "time": 780,
+          "sha256": "53230db0ef532b162e45aba59a0865334cfc3af0a1858c65ee1e8fb868ec60a5"
+        },
+        {
+          "time": 950,
+          "sha256": "49acacccc999719c6185fe88c05698b003a1a8408d2048069ee02d16c30dafe8"
+        },
+        {
+          "time": 1480,
+          "sha256": "f5ae76737c70f2cdfac7a7aa049e1a8b788518dacd1f4c79a4f83759b19bfc90"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_PLANT",
+            "rank": "ELITE",
+            "asset": "PLANT_LARGE",
+            "tone": 0,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2040,
+        "impacts": [
+          1080
+        ],
+        "stops": [
+          82
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "f5ae76737c70f2cdfac7a7aa049e1a8b788518dacd1f4c79a4f83759b19bfc90"
+        },
+        {
+          "time": 820,
+          "sha256": "578a6facdac4a50c49388bcc36bc2c3c074367f0aad77c0a1fb15677cb12930d"
+        },
+        {
+          "time": 1080,
+          "sha256": "52b3b50262e8a551c6a5819bd3f5dd467ee5fe53e8160bf866f7f9874a98be30"
+        },
+        {
+          "time": 1262,
+          "sha256": "6e394a1f8bfe6398cb62c87dafbcace26f5596d6bb837e50e43afa7b444a04f1"
+        },
+        {
+          "time": 2040,
+          "sha256": "f5ae76737c70f2cdfac7a7aa049e1a8b788518dacd1f4c79a4f83759b19bfc90"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_PLANT",
+            "rank": "NORMAL",
+            "asset": "PLANT",
+            "tone": 1,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1480,
+        "impacts": [
+          780
+        ],
+        "stops": [
+          70
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "65c6ae24ddd1a5423346fdb147a8d20b266e021d9f1985842542a5c475b2bb21"
+        },
+        {
+          "time": 520,
+          "sha256": "8c5cc45f824ad27fe6217a1ff20a33859618a44c389e16f457b90af765ec26c4"
+        },
+        {
+          "time": 780,
+          "sha256": "23b143d644046710aa3955f509fb81edd473196d15e2f6b309c388ea013572b7"
+        },
+        {
+          "time": 950,
+          "sha256": "bf8236e1a82fca3884eb5a43d4a621aed807654b5fa6980bcfe92be39bc1fd67"
+        },
+        {
+          "time": 1480,
+          "sha256": "65c6ae24ddd1a5423346fdb147a8d20b266e021d9f1985842542a5c475b2bb21"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_PLANT",
+            "rank": "NORMAL",
+            "asset": "PLANT",
+            "tone": 1,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2040,
+        "impacts": [
+          1080
+        ],
+        "stops": [
+          82
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "65c6ae24ddd1a5423346fdb147a8d20b266e021d9f1985842542a5c475b2bb21"
+        },
+        {
+          "time": 820,
+          "sha256": "aafdb8119b04c0dd14084a071e69ac3bbedaa48d5653b4342017175b9d9d66e2"
+        },
+        {
+          "time": 1080,
+          "sha256": "46006cef694dd096f4120aceb1eb80fbc97a904f1fb644bad48f7013389e8b72"
+        },
+        {
+          "time": 1262,
+          "sha256": "b6dd4af2dfb2c4b5e3057918221c899646e314a4c4674be66dc68a0906c76658"
+        },
+        {
+          "time": 2040,
+          "sha256": "65c6ae24ddd1a5423346fdb147a8d20b266e021d9f1985842542a5c475b2bb21"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_PLANT",
+            "rank": "ELITE",
+            "asset": "PLANT_LARGE",
+            "tone": 0,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1480,
+        "impacts": [
+          780
+        ],
+        "stops": [
+          70
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "f5ae76737c70f2cdfac7a7aa049e1a8b788518dacd1f4c79a4f83759b19bfc90"
+        },
+        {
+          "time": 520,
+          "sha256": "ff74f140f0b0f8865b6bbf4883298b8842734dea1f53c14ac38ec1c20188538e"
+        },
+        {
+          "time": 780,
+          "sha256": "67e3daded6e3d27404c44516f54562bcd53f4c1cb6586a3b903108fafe5a6225"
+        },
+        {
+          "time": 950,
+          "sha256": "12eb1176a9d027770da5d97dd50c7d6e95ddf26c4a3ebb0a52d95504d6af9496"
+        },
+        {
+          "time": 1480,
+          "sha256": "f5ae76737c70f2cdfac7a7aa049e1a8b788518dacd1f4c79a4f83759b19bfc90"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_PLANT",
+            "rank": "ELITE",
+            "asset": "PLANT_LARGE",
+            "tone": 0,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2040,
+        "impacts": [
+          1080
+        ],
+        "stops": [
+          82
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "f5ae76737c70f2cdfac7a7aa049e1a8b788518dacd1f4c79a4f83759b19bfc90"
+        },
+        {
+          "time": 820,
+          "sha256": "cf230e19f4593825c505526a040c0c8d4c1cf84e86e90475ecf5d1ee7916193a"
+        },
+        {
+          "time": 1080,
+          "sha256": "b1363940fca51886d1411d3cdc1a9def3d13672e963bbe04a0ddb4b1b8c3c604"
+        },
+        {
+          "time": 1262,
+          "sha256": "dfd2d807f7de1497a7f36e8bed8925ebd6ffda9ff260d2931d9acc44befc2100"
+        },
+        {
+          "time": 2040,
+          "sha256": "f5ae76737c70f2cdfac7a7aa049e1a8b788518dacd1f4c79a4f83759b19bfc90"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_PLANT",
+            "rank": "NORMAL",
+            "asset": "PLANT",
+            "tone": 1,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1480,
+        "impacts": [
+          780
+        ],
+        "stops": [
+          70
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "65c6ae24ddd1a5423346fdb147a8d20b266e021d9f1985842542a5c475b2bb21"
+        },
+        {
+          "time": 520,
+          "sha256": "5707ded3ad31408695e9fbec38bcc723b75147c702948886379d745a372dbe6e"
+        },
+        {
+          "time": 780,
+          "sha256": "93a8f0a6693e9831679374435f3fb28c0af25021b060f9ca17032005544dd9ab"
+        },
+        {
+          "time": 950,
+          "sha256": "9efec974e09794902bc10a55dae3b923d5ee973533560cf0b92a4db34dd34b32"
+        },
+        {
+          "time": 1480,
+          "sha256": "65c6ae24ddd1a5423346fdb147a8d20b266e021d9f1985842542a5c475b2bb21"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_PLANT",
+            "rank": "NORMAL",
+            "asset": "PLANT",
+            "tone": 1,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2040,
+        "impacts": [
+          1080
+        ],
+        "stops": [
+          82
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "65c6ae24ddd1a5423346fdb147a8d20b266e021d9f1985842542a5c475b2bb21"
+        },
+        {
+          "time": 820,
+          "sha256": "5763738592263ec5afabe139340495899cf8565abf229c8b56ddffbe417d7108"
+        },
+        {
+          "time": 1080,
+          "sha256": "607c78722459a0b01364e05bde7fa408336542ebd31cf1de8b8bbc6e630c0948"
+        },
+        {
+          "time": 1262,
+          "sha256": "919ad7417f090655c99813311691a222c05dd7cf4c5fdf8ead3125926d95da09"
+        },
+        {
+          "time": 2040,
+          "sha256": "65c6ae24ddd1a5423346fdb147a8d20b266e021d9f1985842542a5c475b2bb21"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_PLANT",
+            "rank": "ELITE",
+            "asset": "PLANT_LARGE",
+            "tone": 0,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1480,
+        "impacts": [
+          780
+        ],
+        "stops": [
+          70
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "f5ae76737c70f2cdfac7a7aa049e1a8b788518dacd1f4c79a4f83759b19bfc90"
+        },
+        {
+          "time": 520,
+          "sha256": "603f16654b277b79ecb8870e92670dbd15017c46aa65bdbf78ad90e808bd5b69"
+        },
+        {
+          "time": 780,
+          "sha256": "58a53d3466fc24baec79564b5327215c6ee6381dab88d5296f1e028abab28af2"
+        },
+        {
+          "time": 950,
+          "sha256": "872bd87f943d531f42d64c5af0f1fa89e6dd9269b32a4f4ec70213da216df566"
+        },
+        {
+          "time": 1480,
+          "sha256": "f5ae76737c70f2cdfac7a7aa049e1a8b788518dacd1f4c79a4f83759b19bfc90"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_PLANT",
+            "rank": "ELITE",
+            "asset": "PLANT_LARGE",
+            "tone": 0,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2040,
+        "impacts": [
+          1080
+        ],
+        "stops": [
+          82
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "f5ae76737c70f2cdfac7a7aa049e1a8b788518dacd1f4c79a4f83759b19bfc90"
+        },
+        {
+          "time": 820,
+          "sha256": "66cb1bc5ee6f1b31b3f451f9ef9cff88c8c54bd3de4bdd3912ef45cf17b09695"
+        },
+        {
+          "time": 1080,
+          "sha256": "37521e29f4167c1b54a5e368d906fd8b43bf0499130c60fd29e018f0c58f24ad"
+        },
+        {
+          "time": 1262,
+          "sha256": "ac7e5096251cc4df9ebac0e4cf1f035a0b7371099e39a302de7efe2f30eda8a6"
+        },
+        {
+          "time": 2040,
+          "sha256": "f5ae76737c70f2cdfac7a7aa049e1a8b788518dacd1f4c79a4f83759b19bfc90"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_PLANT",
+            "rank": "NORMAL",
+            "asset": "PLANT",
+            "tone": 1,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1480,
+        "impacts": [
+          780
+        ],
+        "stops": [
+          70
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "65c6ae24ddd1a5423346fdb147a8d20b266e021d9f1985842542a5c475b2bb21"
+        },
+        {
+          "time": 520,
+          "sha256": "1b52380edd7820a0cced860d238182138fa5c0c0a7e6e0d95c57bcc856e49451"
+        },
+        {
+          "time": 780,
+          "sha256": "1834e5b25f47410826dc4bd7acca7ba4242fc79b43184ca2c0ddbec4b2f0df4e"
+        },
+        {
+          "time": 950,
+          "sha256": "850aa527ee30fffb7e55a1b915cb4088ca93d7b0baf0a25428c90a60fcddb42d"
+        },
+        {
+          "time": 1480,
+          "sha256": "65c6ae24ddd1a5423346fdb147a8d20b266e021d9f1985842542a5c475b2bb21"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_PLANT",
+            "rank": "NORMAL",
+            "asset": "PLANT",
+            "tone": 1,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2040,
+        "impacts": [
+          1080
+        ],
+        "stops": [
+          82
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "65c6ae24ddd1a5423346fdb147a8d20b266e021d9f1985842542a5c475b2bb21"
+        },
+        {
+          "time": 820,
+          "sha256": "e3ff40d26c87fdc7aac5b17261977a98a45dfa4aa58a5205192980b4e4c20587"
+        },
+        {
+          "time": 1080,
+          "sha256": "c67ea97a1937f214db34a7967fdfc7e4efe1062a4b77f4614082cb7790992b21"
+        },
+        {
+          "time": 1262,
+          "sha256": "70e01506dec8b77d1187b79e4f6d9aa55a3457460c0426adb98af5591148c26a"
+        },
+        {
+          "time": 2040,
+          "sha256": "65c6ae24ddd1a5423346fdb147a8d20b266e021d9f1985842542a5c475b2bb21"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_PLANT",
+            "rank": "ELITE",
+            "asset": "PLANT_LARGE",
+            "tone": 0,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1480,
+        "impacts": [
+          780
+        ],
+        "stops": [
+          70
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "f5ae76737c70f2cdfac7a7aa049e1a8b788518dacd1f4c79a4f83759b19bfc90"
+        },
+        {
+          "time": 520,
+          "sha256": "92d803eb2668383e624075a938bd616bf0078578669b6e1b451c21bee2be3f8c"
+        },
+        {
+          "time": 780,
+          "sha256": "d16719c92ceb78c4e01fefa56097d9e536aae4c4bb0a82b3e624fcc7b0d96932"
+        },
+        {
+          "time": 950,
+          "sha256": "57766e06b00fb3d711ab4bcb1e9b88693887db9aa2a584c0d1705b5b364c9b55"
+        },
+        {
+          "time": 1480,
+          "sha256": "f5ae76737c70f2cdfac7a7aa049e1a8b788518dacd1f4c79a4f83759b19bfc90"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_PLANT",
+            "rank": "ELITE",
+            "asset": "PLANT_LARGE",
+            "tone": 0,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2040,
+        "impacts": [
+          1080
+        ],
+        "stops": [
+          82
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "f5ae76737c70f2cdfac7a7aa049e1a8b788518dacd1f4c79a4f83759b19bfc90"
+        },
+        {
+          "time": 820,
+          "sha256": "9220304b30b83c30995937462e3ae530b11c808fece1ff6b73b52aa74fc91afb"
+        },
+        {
+          "time": 1080,
+          "sha256": "8cec68f9846b2a3e2af01b85207dfe09221bca69d71a572314daed6959706343"
+        },
+        {
+          "time": 1262,
+          "sha256": "5d9082ea0cd6d09895f075eecffc4b802ed5ac9b4eb4b4bccb86d80bcd6dbe5e"
+        },
+        {
+          "time": 2040,
+          "sha256": "f5ae76737c70f2cdfac7a7aa049e1a8b788518dacd1f4c79a4f83759b19bfc90"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "NORMAL",
+            "asset": "WYVERN",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1580,
+        "impacts": [
+          840
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "3230fe0766514ff5793e43187b7536182db9e517a9a864e87164f0f4420b9827"
+        },
+        {
+          "time": 580,
+          "sha256": "97698e80d2b11b5694039bd4816e13b238a1e34325862ea0f7aeeb8ae07bc742"
+        },
+        {
+          "time": 840,
+          "sha256": "e6e3bf28625d1b5731b51ca393bf3a81eae85ff7acf1218a23f3c798241fc2ab"
+        },
+        {
+          "time": 1012,
+          "sha256": "2a074b0b4b841ec3c268149f39ef5dadc87c8f91ea82daa06bc44b8b11d9e100"
+        },
+        {
+          "time": 1580,
+          "sha256": "3230fe0766514ff5793e43187b7536182db9e517a9a864e87164f0f4420b9827"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "NORMAL",
+            "asset": "WYVERN",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2140,
+        "impacts": [
+          1140
+        ],
+        "stops": [
+          84
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "3230fe0766514ff5793e43187b7536182db9e517a9a864e87164f0f4420b9827"
+        },
+        {
+          "time": 880,
+          "sha256": "4e54809006ed3007c67ba9fd2afa966861dd793333e6037e632010304f3e554a"
+        },
+        {
+          "time": 1140,
+          "sha256": "ea8f3bdcf5b95ae6b7396ec42427c9daf02ee968cd7bc52fe57c18cfbe407a0c"
+        },
+        {
+          "time": 1324,
+          "sha256": "ed0b3ee30ff34e4e11f69160bc46a06614238572cec98f290f23ada1fd18fad5"
+        },
+        {
+          "time": 2140,
+          "sha256": "3230fe0766514ff5793e43187b7536182db9e517a9a864e87164f0f4420b9827"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "ELITE",
+            "asset": "WYVERN_LARGE",
+            "tone": 0,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1580,
+        "impacts": [
+          840
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a251c0a800aef21e47719bb11deadeb17d08283f881d8e4d233784155b3cf39a"
+        },
+        {
+          "time": 580,
+          "sha256": "5dc5050049ff7e8f75076b0a921c2d1a49811c511fdb07f1972ca67033790e5a"
+        },
+        {
+          "time": 840,
+          "sha256": "89a9bf7f9d7afe9a1899a3e32f4f42369b46ad0427212ae3ab6c7e97361d2209"
+        },
+        {
+          "time": 1012,
+          "sha256": "b14855d62899d1698ff29b767b907e79a6c97711c1e9ac80398eb26cc1786c33"
+        },
+        {
+          "time": 1580,
+          "sha256": "a251c0a800aef21e47719bb11deadeb17d08283f881d8e4d233784155b3cf39a"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "ELITE",
+            "asset": "WYVERN_LARGE",
+            "tone": 0,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "FIRE",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2140,
+        "impacts": [
+          1140
+        ],
+        "stops": [
+          84
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a251c0a800aef21e47719bb11deadeb17d08283f881d8e4d233784155b3cf39a"
+        },
+        {
+          "time": 880,
+          "sha256": "a081cd61a21ffc9eeab5aeadca31a43ef81038998e380640ba09ab2c40132597"
+        },
+        {
+          "time": 1140,
+          "sha256": "a1c3d98a627aee475eb5b78acc74c4da99ae1a67c9839f47f1ecc484e577e854"
+        },
+        {
+          "time": 1324,
+          "sha256": "98db346a5f2e1f2cc3a5f7c54a1a301c484df08faf085e69789651a409c08e12"
+        },
+        {
+          "time": 2140,
+          "sha256": "a251c0a800aef21e47719bb11deadeb17d08283f881d8e4d233784155b3cf39a"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "NORMAL",
+            "asset": "WYVERN",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1580,
+        "impacts": [
+          840
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "3230fe0766514ff5793e43187b7536182db9e517a9a864e87164f0f4420b9827"
+        },
+        {
+          "time": 580,
+          "sha256": "2d1a687358c95e3bc602f3aee24c30c57a46137ae7d160e515fbdc02f3023e7f"
+        },
+        {
+          "time": 840,
+          "sha256": "5fba9e879b02013c022885fefc5cf338f2eb7782cb1719a48da725fb95070ef2"
+        },
+        {
+          "time": 1012,
+          "sha256": "b4eaf9f155ef9213576cfcd9b7d8bb9148febf0330baab4be462001e18d75162"
+        },
+        {
+          "time": 1580,
+          "sha256": "3230fe0766514ff5793e43187b7536182db9e517a9a864e87164f0f4420b9827"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "NORMAL",
+            "asset": "WYVERN",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2140,
+        "impacts": [
+          1140
+        ],
+        "stops": [
+          84
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "3230fe0766514ff5793e43187b7536182db9e517a9a864e87164f0f4420b9827"
+        },
+        {
+          "time": 880,
+          "sha256": "0e99069193d3d71e538bc7a18e33a3bee7fa8063f6b387101084e712afbb3bd7"
+        },
+        {
+          "time": 1140,
+          "sha256": "93fd2726823223ce0b8060e0cdbf0a8c374a4307063ad0a943627b137f16e864"
+        },
+        {
+          "time": 1324,
+          "sha256": "6add4c20b5d7abbf4dbd231312e1618e59b629c848960c3b247946166269395a"
+        },
+        {
+          "time": 2140,
+          "sha256": "3230fe0766514ff5793e43187b7536182db9e517a9a864e87164f0f4420b9827"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "ELITE",
+            "asset": "WYVERN_LARGE",
+            "tone": 0,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1580,
+        "impacts": [
+          840
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a251c0a800aef21e47719bb11deadeb17d08283f881d8e4d233784155b3cf39a"
+        },
+        {
+          "time": 580,
+          "sha256": "fd9b1df57cfb41f44b66ecd6bc3ff6e431e39232ad6eac367154506960eb5cd4"
+        },
+        {
+          "time": 840,
+          "sha256": "be232cd58ce193578c048db163e19f886d2163e123a09ad671c8daa08fde2eb3"
+        },
+        {
+          "time": 1012,
+          "sha256": "07f370e34fd27506997b59a325d7661de7ed8f7f5158eb8bcb295e829c77c6e3"
+        },
+        {
+          "time": 1580,
+          "sha256": "a251c0a800aef21e47719bb11deadeb17d08283f881d8e4d233784155b3cf39a"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "ELITE",
+            "asset": "WYVERN_LARGE",
+            "tone": 0,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "ICE",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2140,
+        "impacts": [
+          1140
+        ],
+        "stops": [
+          84
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a251c0a800aef21e47719bb11deadeb17d08283f881d8e4d233784155b3cf39a"
+        },
+        {
+          "time": 880,
+          "sha256": "fada37f0a767c4c168c5dc84acd07786daa87cb5d5f83799b97005d32fe51933"
+        },
+        {
+          "time": 1140,
+          "sha256": "1fcca376ad6d9421e74078c9e836f97cb4357a0d36fd08bbc07764959feb81bc"
+        },
+        {
+          "time": 1324,
+          "sha256": "505409a61316a275586667c90cd98b2ec6ec389679be4f3e26b5bdd9c90eb8b8"
+        },
+        {
+          "time": 2140,
+          "sha256": "a251c0a800aef21e47719bb11deadeb17d08283f881d8e4d233784155b3cf39a"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "NORMAL",
+            "asset": "WYVERN",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1580,
+        "impacts": [
+          840
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "3230fe0766514ff5793e43187b7536182db9e517a9a864e87164f0f4420b9827"
+        },
+        {
+          "time": 580,
+          "sha256": "75d55d5f0a3a20ab0bca9a2126da1eb616d56fee73a4f5616fcbf4e5ae83eb5d"
+        },
+        {
+          "time": 840,
+          "sha256": "3231bd874f11953cfc6c599b9e99054c6ab807f5700f3a47d532320674f03ffa"
+        },
+        {
+          "time": 1012,
+          "sha256": "1a1f9e97fa7b3b19c624489f4aa6732276eded898c5b1ba1dddb38d2d0ad1f31"
+        },
+        {
+          "time": 1580,
+          "sha256": "3230fe0766514ff5793e43187b7536182db9e517a9a864e87164f0f4420b9827"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "NORMAL",
+            "asset": "WYVERN",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2140,
+        "impacts": [
+          1140
+        ],
+        "stops": [
+          84
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "3230fe0766514ff5793e43187b7536182db9e517a9a864e87164f0f4420b9827"
+        },
+        {
+          "time": 880,
+          "sha256": "0ede0c542f1f91079d2693fe3a52ad6c4d26bc1ae67b19ded23e9f48e3f41030"
+        },
+        {
+          "time": 1140,
+          "sha256": "5410d829e2d68631715a285ef9bfd2a693a872f7fd4279d7cf49121467b85be7"
+        },
+        {
+          "time": 1324,
+          "sha256": "0fc3f464aed3860ba6578784d22dcbf0b17b643094203517e7f7376d73b28fee"
+        },
+        {
+          "time": 2140,
+          "sha256": "3230fe0766514ff5793e43187b7536182db9e517a9a864e87164f0f4420b9827"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "ELITE",
+            "asset": "WYVERN_LARGE",
+            "tone": 0,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1580,
+        "impacts": [
+          840
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a251c0a800aef21e47719bb11deadeb17d08283f881d8e4d233784155b3cf39a"
+        },
+        {
+          "time": 580,
+          "sha256": "c0976bd8e3cea04fb858ced36136d88f83e1b02b7602d28a798c767611a598bd"
+        },
+        {
+          "time": 840,
+          "sha256": "c3527a169643ddfa2cf0b2b124bac618f25f95fa12017b406f5f5aed27cb5087"
+        },
+        {
+          "time": 1012,
+          "sha256": "a701e93cb705feb49a0796a92f214c22a6eeb7042f6ade6f96a19faa955d3a71"
+        },
+        {
+          "time": 1580,
+          "sha256": "a251c0a800aef21e47719bb11deadeb17d08283f881d8e4d233784155b3cf39a"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "ELITE",
+            "asset": "WYVERN_LARGE",
+            "tone": 0,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "BOLT",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2140,
+        "impacts": [
+          1140
+        ],
+        "stops": [
+          84
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a251c0a800aef21e47719bb11deadeb17d08283f881d8e4d233784155b3cf39a"
+        },
+        {
+          "time": 880,
+          "sha256": "3f1dce6f6eb9c96a9e3b2c52b414546ac7e17c7249d5c43a034611c7d2568276"
+        },
+        {
+          "time": 1140,
+          "sha256": "ee9420fb5313c9b4d5351e883ad41168b5fc1801f88a3ca7bab880453ae15678"
+        },
+        {
+          "time": 1324,
+          "sha256": "1d8e6a9320ca993f4dddffe8106efa7b76c0136b958495b2b5b6cfbba514935d"
+        },
+        {
+          "time": 2140,
+          "sha256": "a251c0a800aef21e47719bb11deadeb17d08283f881d8e4d233784155b3cf39a"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "NORMAL",
+            "asset": "WYVERN",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1580,
+        "impacts": [
+          840
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "3230fe0766514ff5793e43187b7536182db9e517a9a864e87164f0f4420b9827"
+        },
+        {
+          "time": 580,
+          "sha256": "37f91e802641e9072e7a0abae643a67459de2022685c500ea247a007e936bd4b"
+        },
+        {
+          "time": 840,
+          "sha256": "a528a63ba0ff0d6c0b6cd2af4ce43a2aadcdae2a5927b4af1a40bf82e0cd9923"
+        },
+        {
+          "time": 1012,
+          "sha256": "cd3a4dd67cca755dda0160ffc16841b69dc00366e9dd5ea5679c313c41eda2b1"
+        },
+        {
+          "time": 1580,
+          "sha256": "3230fe0766514ff5793e43187b7536182db9e517a9a864e87164f0f4420b9827"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "NORMAL",
+            "asset": "WYVERN",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2140,
+        "impacts": [
+          1140
+        ],
+        "stops": [
+          84
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "3230fe0766514ff5793e43187b7536182db9e517a9a864e87164f0f4420b9827"
+        },
+        {
+          "time": 880,
+          "sha256": "4f74193212709aae088bd6e48124a5566ecc27c1eb40fddbbec6c8200287ffdb"
+        },
+        {
+          "time": 1140,
+          "sha256": "5000f639a0b692ec5dcb44803c951ce764bb53bf41a7c1a17a28570a84bb789d"
+        },
+        {
+          "time": 1324,
+          "sha256": "46b6e46951cdac218d3c35e77b85cfcfb2611967bdfd1b701d190120f303ce51"
+        },
+        {
+          "time": 2140,
+          "sha256": "3230fe0766514ff5793e43187b7536182db9e517a9a864e87164f0f4420b9827"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "ELITE",
+            "asset": "WYVERN_LARGE",
+            "tone": 0,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_4_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "STANDARD",
+        "duration": 1580,
+        "impacts": [
+          840
+        ],
+        "stops": [
+          72
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a251c0a800aef21e47719bb11deadeb17d08283f881d8e4d233784155b3cf39a"
+        },
+        {
+          "time": 580,
+          "sha256": "6c9cde49ab1d769bed8cdba57ee612b12c0101fce83fa5ef6d1e4d360c4bbaf0"
+        },
+        {
+          "time": 840,
+          "sha256": "0186c8b7670660c2928c12f77474fa19c478f3e5266fdb2d071d094600b5dcb3"
+        },
+        {
+          "time": 1012,
+          "sha256": "ddacca1e2cf409e1174fa3ec91db5bc452fed06e5b3bc90c11e152492ffd7e03"
+        },
+        {
+          "time": 1580,
+          "sha256": "a251c0a800aef21e47719bb11deadeb17d08283f881d8e4d233784155b3cf39a"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-skill-1",
+        "libraryDigest": "74918fb0b60ecac465d4d9b550a219153df3eb4cccec83e49f37d36707c63922",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_4",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "ELITE",
+            "asset": "WYVERN_LARGE",
+            "tone": 0,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_4_ULT",
+          "name": "深淵の咆哮",
+          "targetRule": "ALL",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "style": "GRAND",
+        "duration": 2140,
+        "impacts": [
+          1140
+        ],
+        "stops": [
+          84
+        ]
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a251c0a800aef21e47719bb11deadeb17d08283f881d8e4d233784155b3cf39a"
+        },
+        {
+          "time": 880,
+          "sha256": "3edf3741e253e690a86ec7bd7ad139a51697aa60ccf56d7e8d40e64b32ed62dc"
+        },
+        {
+          "time": 1140,
+          "sha256": "eb252d8c80ea253d537eaf52f0afab84ee7ff0bf480e26ca1592c4e45d739e51"
+        },
+        {
+          "time": 1324,
+          "sha256": "b8e731006df7f65f77f64644157bc35d6d24e4ed40c1d06ac7ed99b4cbbd70bc"
+        },
+        {
+          "time": 2140,
+          "sha256": "a251c0a800aef21e47719bb11deadeb17d08283f881d8e4d233784155b3cf39a"
+        }
+      ]
+    }
+  ]
+}

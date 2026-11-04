@@ -1,0 +1,368 @@
+{
+  "schema": "iphone-switch-entry-first-review-1",
+  "sha256": "0780f496431367dff3f4b072231e83cdb7003fb4ee3e54389de43819cf0dca47",
+  "build": {
+    "commit": "433fe0e7e0b1b4ac7e5367664a75d14929a3a1f1",
+    "dirty": false
+  },
+  "records": 125,
+  "actions": 28,
+  "pages": 1,
+  "newObservedWins": [
+    96,
+    97,
+    98,
+    99,
+    100
+  ],
+  "newObservedLosses": [],
+  "totalObservedWins": 98,
+  "settledThrough": 100,
+  "oldUnobservedSerials": [
+    43
+  ],
+  "previousObservedLosses": [
+    67
+  ],
+  "checkpoints": [
+    {
+      "reason": "BOOT",
+      "revision": 544,
+      "sha256": "0ddf5dc82fa9168159d3dcf69c521382218ead562e8b7fdadf3f6a7784b6eefc",
+      "matches": true,
+      "wallet": {
+        "col": 19382,
+        "lowOre": 269,
+        "midOre": 77,
+        "highOre": 24,
+        "soulDust": 4
+      }
+    },
+    {
+      "reason": "EXPORT",
+      "revision": 573,
+      "sha256": "7f44bd5c2bc84a5b7f084e935431c74ed28a9b80d7fbaa51b8f6c2c279c5ee63",
+      "matches": true,
+      "wallet": {
+        "col": 21042,
+        "lowOre": 291,
+        "midOre": 83,
+        "highOre": 26,
+        "soulDust": 4
+      }
+    }
+  ],
+  "switches": {
+    "commands": [
+      {
+        "pageMs": 48575,
+        "serial": 96,
+        "outgoingId": "PLAYER",
+        "incomingId": "DPS",
+        "spSpent": 25,
+        "entry": {
+          "eventIndex": 0,
+          "actorId": "DPS",
+          "damage": 400,
+          "hits": 1,
+          "frontIds": [
+            "DPS",
+            "TANK"
+          ]
+        },
+        "observedEntry": true,
+        "zeroDamage": false,
+        "playbackStatus": "COMPLETED",
+        "playbackCompleted": true,
+        "inputUnlocked": true,
+        "nextActionWhenIdle": true,
+        "nextAction": {
+          "action": "switch",
+          "value": "",
+          "pageMs": 49581
+        },
+        "verified": true
+      },
+      {
+        "pageMs": 50158,
+        "serial": 96,
+        "outgoingId": "DPS",
+        "incomingId": "PLAYER",
+        "spSpent": 25,
+        "entry": {
+          "eventIndex": 0,
+          "actorId": "PLAYER",
+          "damage": 388,
+          "hits": 1,
+          "frontIds": [
+            "PLAYER",
+            "TANK"
+          ]
+        },
+        "observedEntry": true,
+        "zeroDamage": false,
+        "playbackStatus": "COMPLETED",
+        "playbackCompleted": true,
+        "inputUnlocked": true,
+        "nextActionWhenIdle": true,
+        "nextAction": {
+          "action": "switch",
+          "value": "",
+          "pageMs": 51114
+        },
+        "verified": true
+      },
+      {
+        "pageMs": 51716,
+        "serial": 96,
+        "outgoingId": "PLAYER",
+        "incomingId": "DPS",
+        "spSpent": 25,
+        "entry": {
+          "eventIndex": 0,
+          "actorId": "DPS",
+          "damage": 274,
+          "hits": 1,
+          "frontIds": [
+            "DPS",
+            "TANK"
+          ]
+        },
+        "observedEntry": true,
+        "zeroDamage": false,
+        "playbackStatus": "COMPLETED",
+        "playbackCompleted": true,
+        "inputUnlocked": true,
+        "nextActionWhenIdle": true,
+        "nextAction": {
+          "action": "node",
+          "value": "0",
+          "pageMs": 54600
+        },
+        "verified": true
+      },
+      {
+        "pageMs": 58146,
+        "serial": 97,
+        "outgoingId": "PLAYER",
+        "incomingId": "DPS",
+        "spSpent": 25,
+        "entry": {
+          "eventIndex": 0,
+          "actorId": "DPS",
+          "damage": 74,
+          "hits": 1,
+          "frontIds": [
+            "DPS",
+            "TANK"
+          ]
+        },
+        "observedEntry": true,
+        "zeroDamage": false,
+        "playbackStatus": "COMPLETED",
+        "playbackCompleted": true,
+        "inputUnlocked": true,
+        "nextActionWhenIdle": true,
+        "nextAction": {
+          "action": "node",
+          "value": "0",
+          "pageMs": 61119
+        },
+        "verified": true
+      },
+      {
+        "pageMs": 77072,
+        "serial": 99,
+        "outgoingId": "PLAYER",
+        "incomingId": "DPS",
+        "spSpent": 25,
+        "entry": {
+          "eventIndex": 0,
+          "actorId": "DPS",
+          "damage": 0,
+          "hits": 0,
+          "frontIds": [
+            "DPS",
+            "TANK"
+          ]
+        },
+        "observedEntry": true,
+        "zeroDamage": true,
+        "playbackStatus": "COMPLETED",
+        "playbackCompleted": true,
+        "inputUnlocked": true,
+        "nextActionWhenIdle": true,
+        "nextAction": {
+          "action": "switch",
+          "value": "",
+          "pageMs": 78178
+        },
+        "verified": true
+      },
+      {
+        "pageMs": 78783,
+        "serial": 99,
+        "outgoingId": "DPS",
+        "incomingId": "PLAYER",
+        "spSpent": 25,
+        "entry": {
+          "eventIndex": 0,
+          "actorId": "PLAYER",
+          "damage": 448,
+          "hits": 1,
+          "frontIds": [
+            "PLAYER",
+            "TANK"
+          ]
+        },
+        "observedEntry": true,
+        "zeroDamage": false,
+        "playbackStatus": "COMPLETED",
+        "playbackCompleted": true,
+        "inputUnlocked": true,
+        "nextActionWhenIdle": true,
+        "nextAction": {
+          "action": "switch",
+          "value": "",
+          "pageMs": 79627
+        },
+        "verified": true
+      },
+      {
+        "pageMs": 80218,
+        "serial": 99,
+        "outgoingId": "PLAYER",
+        "incomingId": "HEAL",
+        "spSpent": 25,
+        "entry": {
+          "eventIndex": 0,
+          "actorId": "HEAL",
+          "damage": 322,
+          "hits": 1,
+          "frontIds": [
+            "TANK",
+            "HEAL"
+          ]
+        },
+        "observedEntry": true,
+        "zeroDamage": false,
+        "playbackStatus": "COMPLETED",
+        "playbackCompleted": true,
+        "inputUnlocked": true,
+        "nextActionWhenIdle": true,
+        "nextAction": {
+          "action": "act",
+          "value": "NORMAL",
+          "pageMs": 81603
+        },
+        "verified": true
+      }
+    ],
+    "verifiedCount": 7,
+    "zeroDamage": [
+      {
+        "pageMs": 77072,
+        "serial": 99,
+        "outgoingId": "PLAYER",
+        "incomingId": "DPS",
+        "spSpent": 25,
+        "entry": {
+          "eventIndex": 0,
+          "actorId": "DPS",
+          "damage": 0,
+          "hits": 0,
+          "frontIds": [
+            "DPS",
+            "TANK"
+          ]
+        },
+        "observedEntry": true,
+        "zeroDamage": true,
+        "playbackStatus": "COMPLETED",
+        "playbackCompleted": true,
+        "inputUnlocked": true,
+        "nextActionWhenIdle": true,
+        "nextAction": {
+          "action": "switch",
+          "value": "",
+          "pageMs": 78178
+        },
+        "verified": true
+      }
+    ],
+    "verifiedZeroDamage": [
+      {
+        "pageMs": 77072,
+        "serial": 99,
+        "outgoingId": "PLAYER",
+        "incomingId": "DPS",
+        "spSpent": 25,
+        "entry": {
+          "eventIndex": 0,
+          "actorId": "DPS",
+          "damage": 0,
+          "hits": 0,
+          "frontIds": [
+            "DPS",
+            "TANK"
+          ]
+        },
+        "observedEntry": true,
+        "zeroDamage": true,
+        "playbackStatus": "COMPLETED",
+        "playbackCompleted": true,
+        "inputUnlocked": true,
+        "nextActionWhenIdle": true,
+        "nextAction": {
+          "action": "switch",
+          "value": "",
+          "pageMs": 78178
+        },
+        "verified": true
+      }
+    ],
+    "limits": {
+      "recordedCallbacksAreNotPresentedFrames": true,
+      "textLegibilityNotMeasured": true,
+      "subjectiveMotionNotMeasured": true
+    }
+  },
+  "parries": [
+    {
+      "serial": 98,
+      "accepted": true,
+      "spSpent": 10,
+      "enemyHpBefore": 46,
+      "enemyHpAfter": 0,
+      "resolvedEnemyAttacks": 0,
+      "selfParried": false,
+      "playback": "COMPLETED",
+      "inputUnlocked": true
+    }
+  ],
+  "phaseChanges": [],
+  "xp": {
+    "allMembersAtCap": true,
+    "level": 10,
+    "xp": 999,
+    "cap": 10,
+    "canonicalGrantedAtCap": 0
+  },
+  "timing": {
+    "allActionsMaxCallbackIntervalMs": 47,
+    "combatActions": 14,
+    "combatCallbackIntervals": 603,
+    "combatMaxCallbackIntervalMs": 45,
+    "combatOver50": 0,
+    "combatP95Over33": 0
+  },
+  "errors": [],
+  "visibilityChanges": 0,
+  "scope": {
+    "requestedSwitchCheckComplete": true,
+    "zeroDamageSwitchPlaybackObserved": true,
+    "parrySuccessConfirmedThisWindow": false,
+    "bossPhasesConfirmedThisWindow": false,
+    "q5Complete": false
+  }
+}

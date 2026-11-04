@@ -1,0 +1,2630 @@
+{
+  "version": "iphone-fast-20-review-1",
+  "date": "2026-11-02",
+  "expectedSourceCommit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+  "measuredSourceMatchesExpected": true,
+  "source": "USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS",
+  "records": 1,
+  "deviceAsEntered": "iPhone13pro",
+  "deviceModelsAsEntered": [
+    "iPhone13pro"
+  ],
+  "successfulTrials": 20,
+  "provisionalP95TargetMs": 33,
+  "targetMet": 20,
+  "performanceAccepted": false,
+  "q5Complete": false,
+  "rows": [
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 1,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 231,
+      "elapsedMs": 1875,
+      "count": 90,
+      "meanMs": 18.144444444444446,
+      "p50Ms": 17,
+      "p95Ms": 24,
+      "maxMs": 87,
+      "over50": 1,
+      "over50Percent": 1.1111111111111112,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 0,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 47,
+          "meanMs": 17.95744680851064,
+          "p50Ms": 17,
+          "p95Ms": 19,
+          "maxMs": 87,
+          "over50": 1
+        },
+        {
+          "phase": "HIT",
+          "count": 43,
+          "meanMs": 18.348837209302324,
+          "p50Ms": 17,
+          "p95Ms": 24,
+          "maxMs": 25,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 14,
+          "meanMs": 20.857142857142858,
+          "p50Ms": 22,
+          "p95Ms": 26,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 23,
+          "meanMs": 20.217391304347824,
+          "p50Ms": 17,
+          "p95Ms": 22,
+          "maxMs": 87,
+          "over50": 1
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 53,
+          "meanMs": 16.528301886792452,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 18,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 2,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 84,
+      "elapsedMs": 1713,
+      "count": 93,
+      "meanMs": 17.419354838709676,
+      "p50Ms": 17,
+      "p95Ms": 23,
+      "maxMs": 29,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 2,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 51,
+          "meanMs": 16.41176470588235,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 29,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 42,
+          "meanMs": 18.642857142857142,
+          "p50Ms": 17,
+          "p95Ms": 23,
+          "maxMs": 24,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 17,
+          "meanMs": 17.764705882352942,
+          "p50Ms": 17,
+          "p95Ms": 24,
+          "maxMs": 24,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 23,
+          "meanMs": 18.91304347826087,
+          "p50Ms": 17,
+          "p95Ms": 24,
+          "maxMs": 29,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 53,
+          "meanMs": 16.660377358490567,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 21,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 3,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 85,
+      "elapsedMs": 1699,
+      "count": 95,
+      "meanMs": 16.894736842105264,
+      "p50Ms": 17,
+      "p95Ms": 20,
+      "maxMs": 26,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 1,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 51,
+          "meanMs": 16.333333333333332,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 25,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 44,
+          "meanMs": 17.545454545454547,
+          "p50Ms": 17,
+          "p95Ms": 21,
+          "maxMs": 26,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 17,
+          "meanMs": 17.235294117647058,
+          "p50Ms": 17,
+          "p95Ms": 26,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 25,
+          "meanMs": 17.16,
+          "p50Ms": 17,
+          "p95Ms": 21,
+          "maxMs": 25,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 53,
+          "meanMs": 16.660377358490567,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 17,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 4,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 80,
+      "elapsedMs": 1699,
+      "count": 96,
+      "meanMs": 16.770833333333332,
+      "p50Ms": 17,
+      "p95Ms": 19,
+      "maxMs": 26,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 0,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 51,
+          "meanMs": 16.254901960784313,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 45,
+          "meanMs": 17.355555555555554,
+          "p50Ms": 17,
+          "p95Ms": 20,
+          "maxMs": 21,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 17,
+          "meanMs": 17.58823529411765,
+          "p50Ms": 17,
+          "p95Ms": 21,
+          "maxMs": 21,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 26,
+          "meanMs": 16.807692307692307,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 53,
+          "meanMs": 16.49056603773585,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 19,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 5,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 81,
+      "elapsedMs": 1715,
+      "count": 98,
+      "meanMs": 16.581632653061224,
+      "p50Ms": 17,
+      "p95Ms": 19,
+      "maxMs": 25,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 0,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 52,
+          "meanMs": 16.173076923076923,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 25,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 46,
+          "meanMs": 17.043478260869566,
+          "p50Ms": 17,
+          "p95Ms": 19,
+          "maxMs": 23,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 18,
+          "meanMs": 16.61111111111111,
+          "p50Ms": 17,
+          "p95Ms": 19,
+          "maxMs": 19,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 26,
+          "meanMs": 16.76923076923077,
+          "p50Ms": 17,
+          "p95Ms": 23,
+          "maxMs": 25,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 54,
+          "meanMs": 16.48148148148148,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 19,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 6,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 84,
+      "elapsedMs": 1700,
+      "count": 97,
+      "meanMs": 16.556701030927837,
+      "p50Ms": 17,
+      "p95Ms": 18,
+      "maxMs": 25,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 1,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 52,
+          "meanMs": 16.23076923076923,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 25,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 45,
+          "meanMs": 16.933333333333334,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 24,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 18,
+          "meanMs": 16.444444444444443,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 18,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 26,
+          "meanMs": 16.615384615384617,
+          "p50Ms": 17,
+          "p95Ms": 24,
+          "maxMs": 25,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 53,
+          "meanMs": 16.566037735849058,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 18,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 7,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 78,
+      "elapsedMs": 1716,
+      "count": 96,
+      "meanMs": 16.958333333333332,
+      "p50Ms": 17,
+      "p95Ms": 19,
+      "maxMs": 26,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 0,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 51,
+          "meanMs": 16.58823529411765,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 45,
+          "meanMs": 17.377777777777776,
+          "p50Ms": 17,
+          "p95Ms": 19,
+          "maxMs": 24,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 18,
+          "meanMs": 17.11111111111111,
+          "p50Ms": 17,
+          "p95Ms": 20,
+          "maxMs": 20,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 25,
+          "meanMs": 17.52,
+          "p50Ms": 17,
+          "p95Ms": 24,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 53,
+          "meanMs": 16.641509433962263,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 18,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 8,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 82,
+      "elapsedMs": 1698,
+      "count": 97,
+      "meanMs": 16.567010309278352,
+      "p50Ms": 17,
+      "p95Ms": 18,
+      "maxMs": 26,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 1,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 51,
+          "meanMs": 16.254901960784313,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 46,
+          "meanMs": 16.91304347826087,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 20,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 18,
+          "meanMs": 16.444444444444443,
+          "p50Ms": 17,
+          "p95Ms": 20,
+          "maxMs": 20,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 26,
+          "meanMs": 16.653846153846153,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 53,
+          "meanMs": 16.566037735849058,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 17,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 9,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 80,
+      "elapsedMs": 1715,
+      "count": 95,
+      "meanMs": 17.11578947368421,
+      "p50Ms": 17,
+      "p95Ms": 18,
+      "maxMs": 69,
+      "over50": 1,
+      "over50Percent": 1.0526315789473684,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 0,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 50,
+          "meanMs": 17.32,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 69,
+          "over50": 1
+        },
+        {
+          "phase": "HIT",
+          "count": 45,
+          "meanMs": 16.88888888888889,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 19,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 18,
+          "meanMs": 16.61111111111111,
+          "p50Ms": 17,
+          "p95Ms": 19,
+          "maxMs": 19,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 26,
+          "meanMs": 16.53846153846154,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 51,
+          "meanMs": 17.58823529411765,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 69,
+          "over50": 1
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 10,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 78,
+      "elapsedMs": 1699,
+      "count": 96,
+      "meanMs": 16.791666666666668,
+      "p50Ms": 17,
+      "p95Ms": 18,
+      "maxMs": 25,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 1,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 51,
+          "meanMs": 16.627450980392158,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 25,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 45,
+          "meanMs": 16.977777777777778,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 20,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 18,
+          "meanMs": 16.944444444444443,
+          "p50Ms": 17,
+          "p95Ms": 20,
+          "maxMs": 20,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 25,
+          "meanMs": 17.2,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 25,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 53,
+          "meanMs": 16.547169811320753,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 17,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 11,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 78,
+      "elapsedMs": 1699,
+      "count": 97,
+      "meanMs": 16.61855670103093,
+      "p50Ms": 17,
+      "p95Ms": 18,
+      "maxMs": 25,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 0,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 52,
+          "meanMs": 16.403846153846153,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 25,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 45,
+          "meanMs": 16.866666666666667,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 19,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 18,
+          "meanMs": 16.77777777777778,
+          "p50Ms": 17,
+          "p95Ms": 19,
+          "maxMs": 19,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 26,
+          "meanMs": 16.5,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 25,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 53,
+          "meanMs": 16.62264150943396,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 17,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 12,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 78,
+      "elapsedMs": 1698,
+      "count": 97,
+      "meanMs": 16.608247422680414,
+      "p50Ms": 17,
+      "p95Ms": 18,
+      "maxMs": 26,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 1,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 52,
+          "meanMs": 16.326923076923077,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 45,
+          "meanMs": 16.933333333333334,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 23,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 18,
+          "meanMs": 16.72222222222222,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 18,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 26,
+          "meanMs": 16.653846153846153,
+          "p50Ms": 17,
+          "p95Ms": 23,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 53,
+          "meanMs": 16.547169811320753,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 17,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 13,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 78,
+      "elapsedMs": 1698,
+      "count": 97,
+      "meanMs": 16.61855670103093,
+      "p50Ms": 17,
+      "p95Ms": 18,
+      "maxMs": 25,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 0,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 52,
+          "meanMs": 16.26923076923077,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 25,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 45,
+          "meanMs": 17.022222222222222,
+          "p50Ms": 17,
+          "p95Ms": 19,
+          "maxMs": 24,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 18,
+          "meanMs": 16.833333333333332,
+          "p50Ms": 17,
+          "p95Ms": 19,
+          "maxMs": 19,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 26,
+          "meanMs": 16.692307692307693,
+          "p50Ms": 17,
+          "p95Ms": 24,
+          "maxMs": 25,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 53,
+          "meanMs": 16.50943396226415,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 17,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 14,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 77,
+      "elapsedMs": 1698,
+      "count": 97,
+      "meanMs": 16.628865979381445,
+      "p50Ms": 17,
+      "p95Ms": 18,
+      "maxMs": 26,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 1,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 52,
+          "meanMs": 16.423076923076923,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 45,
+          "meanMs": 16.866666666666667,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 19,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 18,
+          "meanMs": 16.77777777777778,
+          "p50Ms": 17,
+          "p95Ms": 19,
+          "maxMs": 19,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 26,
+          "meanMs": 16.653846153846153,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 53,
+          "meanMs": 16.566037735849058,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 17,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 15,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 81,
+      "elapsedMs": 1682,
+      "count": 95,
+      "meanMs": 16.757894736842104,
+      "p50Ms": 17,
+      "p95Ms": 18,
+      "maxMs": 26,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 4,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 51,
+          "meanMs": 16.470588235294116,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 44,
+          "meanMs": 17.09090909090909,
+          "p50Ms": 17,
+          "p95Ms": 19,
+          "maxMs": 22,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 17,
+          "meanMs": 16.941176470588236,
+          "p50Ms": 17,
+          "p95Ms": 22,
+          "maxMs": 22,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 25,
+          "meanMs": 17.08,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 53,
+          "meanMs": 16.547169811320753,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 17,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 16,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 79,
+      "elapsedMs": 1682,
+      "count": 95,
+      "meanMs": 16.789473684210527,
+      "p50Ms": 17,
+      "p95Ms": 18,
+      "maxMs": 27,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 0,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 51,
+          "meanMs": 16.54901960784314,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 27,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 44,
+          "meanMs": 17.068181818181817,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 24,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 17,
+          "meanMs": 17.11764705882353,
+          "p50Ms": 17,
+          "p95Ms": 24,
+          "maxMs": 24,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 25,
+          "meanMs": 16.96,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 27,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 53,
+          "meanMs": 16.60377358490566,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 17,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 17,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 81,
+      "elapsedMs": 1698,
+      "count": 96,
+      "meanMs": 16.760416666666668,
+      "p50Ms": 17,
+      "p95Ms": 18,
+      "maxMs": 25,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 1,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 51,
+          "meanMs": 16.41176470588235,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 25,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 45,
+          "meanMs": 17.155555555555555,
+          "p50Ms": 17,
+          "p95Ms": 19,
+          "maxMs": 25,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 18,
+          "meanMs": 17.11111111111111,
+          "p50Ms": 17,
+          "p95Ms": 25,
+          "maxMs": 25,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 25,
+          "meanMs": 16.96,
+          "p50Ms": 17,
+          "p95Ms": 19,
+          "maxMs": 25,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 53,
+          "meanMs": 16.547169811320753,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 17,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 18,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 78,
+      "elapsedMs": 1699,
+      "count": 97,
+      "meanMs": 16.61855670103093,
+      "p50Ms": 17,
+      "p95Ms": 18,
+      "maxMs": 26,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 1,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 52,
+          "meanMs": 16.326923076923077,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 45,
+          "meanMs": 16.955555555555556,
+          "p50Ms": 17,
+          "p95Ms": 19,
+          "maxMs": 19,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 18,
+          "meanMs": 16.77777777777778,
+          "p50Ms": 17,
+          "p95Ms": 19,
+          "maxMs": 19,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 26,
+          "meanMs": 16.653846153846153,
+          "p50Ms": 17,
+          "p95Ms": 19,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 53,
+          "meanMs": 16.547169811320753,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 17,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 19,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 79,
+      "elapsedMs": 1699,
+      "count": 97,
+      "meanMs": 16.608247422680414,
+      "p50Ms": 17,
+      "p95Ms": 18,
+      "maxMs": 26,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 1,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 53,
+          "meanMs": 16.132075471698112,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 44,
+          "meanMs": 17.181818181818183,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 25,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 18,
+          "meanMs": 16.72222222222222,
+          "p50Ms": 17,
+          "p95Ms": 19,
+          "maxMs": 19,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 25,
+          "meanMs": 17.04,
+          "p50Ms": 17,
+          "p95Ms": 25,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 54,
+          "meanMs": 16.37037037037037,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 17,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    },
+    {
+      "file": "raw/wyvern-fast-20.json",
+      "trialIndex": 20,
+      "sha256": "9c80b8f4e050c422c4b778cc632ad9b0df1cbe981aee2e07bd31cfdf85c87d81",
+      "startedAt": "2026-11-02T13:59:26.602Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "6f55eefdcf3d51c44f9e351cc491eb750f0c1403",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "wifi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-6f55eefdcf3d",
+        "viewport": {
+          "width": 366,
+          "height": 655,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 655
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "FAST",
+        "repeat": 20,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 8875,
+      "requestToFirstSampleMs": 80,
+      "elapsedMs": 1682,
+      "count": 95,
+      "meanMs": 16.768421052631577,
+      "p50Ms": 17,
+      "p95Ms": 18,
+      "maxMs": 26,
+      "over50": 0,
+      "over50Percent": 0,
+      "provisionalP95Within33Ms": true,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 1,
+      "viewportStart": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 699,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 699
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 51,
+          "meanMs": 16.54901960784314,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "phase": "HIT",
+          "count": 44,
+          "meanMs": 17.022727272727273,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 23,
+          "over50": 0
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 17,
+          "meanMs": 17,
+          "p50Ms": 17,
+          "p95Ms": 23,
+          "maxMs": 23,
+          "over50": 0
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 25,
+          "meanMs": 16.96,
+          "p50Ms": 17,
+          "p95Ms": 18,
+          "maxMs": 26,
+          "over50": 0
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 53,
+          "meanMs": 16.60377358490566,
+          "p50Ms": 17,
+          "p95Ms": 17,
+          "maxMs": 17,
+          "over50": 0
+        }
+      ],
+      "renderProfile": null,
+      "baselineStudies": []
+    }
+  ],
+  "limits": [
+    "Repeated isolated replay of one fixed battle; not a streak of real campaign battles. FAST, SKIP and recovery require separate records.",
+    "Device model and environment are user-entered, not independently attested.",
+    "User-entered OS/browser and recorded UA are retained independently. The UA may expose different or fewer version details; actual OS is not independently confirmed.",
+    "Viewport conditions differ between runs; 0 runs change viewport during playback. Do not treat these as controlled enemy performance comparisons.",
+    "Action groups use metadata visible when the callback was sampled. They locate observed gaps, not individual CPU costs or definitive causes.",
+    "Intervals are requestAnimationFrame callback gaps, not presented-frame FPS or touch latency. Histograms alone cannot identify CPU, raster, layout, or collection overhead.",
+    "Load-to-ready includes iframe navigation and artwork preparation; network-only and cold/warm loading are not isolated.",
+    "Reported outcome and cleanup checks and exported HP/SP consistency pass; this is not an independent audit of full gameplay saves.",
+    "Safari heap readings are unavailable (null). No memory stability or heat conclusion is supported."
+  ]
+}

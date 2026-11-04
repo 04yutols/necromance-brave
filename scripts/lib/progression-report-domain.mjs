@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';
+const ACTUAL='ACTUAL_GAME_INPUT_AND_SAVE_OBSERVATION',DATABASE='necromance-brave-progression-device-v1';
+function noRehearsal(value){assert.notEqual(value.testResultNotNaturalProgression,true,'Test results must stay outside ordinary progression');assert.equal(value.rehearsal,undefined,'Rehearsal provenance cannot be counted as ordinary progression');}
+export function assertOrdinaryProgressionReport(report){assert.equal(report.scope,ACTUAL);assert.equal(report.saveDatabase,DATABASE);noRehearsal(report);for(const page of report.records??[])if(page.kind==='PAGE_OPEN'&&page.scope!==undefined)assert.equal(page.scope,ACTUAL,'Do not mix rehearsal pages into an ordinary report');}
+export function assertOrdinaryProgressionReview(review){assert.equal(review.scope,'USER_SUBMITTED_ACTUAL_PROGRESSION_REPORT','Only reviewed ordinary progression can be combined');noRehearsal(review);if(review.sourceScope!==undefined)assert.equal(review.sourceScope,ACTUAL);if(review.sourceSaveDatabase!==undefined)assert.equal(review.sourceSaveDatabase,DATABASE);}
+export function ordinaryReviewProvenance(report){assertOrdinaryProgressionReport(report);return{scope:'USER_SUBMITTED_ACTUAL_PROGRESSION_REPORT',sourceScope:report.scope,sourceSaveDatabase:report.saveDatabase};}

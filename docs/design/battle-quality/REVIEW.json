@@ -1,0 +1,136 @@
+{
+  "date": "2026-11-01",
+  "caseCount": 10,
+  "status": "Q2_IN_PROGRESS",
+  "relatedTests": {
+    "new": 12,
+    "regression": 3
+  },
+  "remaining": [
+    "Short-screen battlefield allocation",
+    "Repeated player skills and heavy attacks",
+    "Real-device measurements in Q5"
+  ],
+  "cases": [
+    {
+      "case": "BOSS_BLADE",
+      "width": 320,
+      "height": 568,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "realPlaybackClips": 1,
+      "sampledFrameCount": 117,
+      "partyScale": 0.45,
+      "before": "before/boss_blade-320.webm",
+      "after": "after/boss_blade-320.webm"
+    },
+    {
+      "case": "BOSS_BLADE",
+      "width": 390,
+      "height": 844,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "realPlaybackClips": 1,
+      "sampledFrameCount": 117,
+      "partyScale": 0.88,
+      "before": "before/boss_blade-390.webm",
+      "after": "after/boss_blade-390.webm"
+    },
+    {
+      "case": "BOSS_SHIELD",
+      "width": 320,
+      "height": 568,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "realPlaybackClips": 1,
+      "sampledFrameCount": 55,
+      "partyScale": 0.46938734502782964,
+      "before": "before/boss_shield-320.webm",
+      "after": "after/boss_shield-320.webm"
+    },
+    {
+      "case": "BOSS_SHIELD",
+      "width": 390,
+      "height": 844,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "realPlaybackClips": 1,
+      "sampledFrameCount": 54,
+      "partyScale": 0.88,
+      "before": "before/boss_shield-390.webm",
+      "after": "after/boss_shield-390.webm"
+    },
+    {
+      "case": "BOSS_TRANSITION",
+      "width": 320,
+      "height": 568,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "realPlaybackClips": 3,
+      "sampledFrameCount": 104,
+      "partyScale": 0.46938734502782964,
+      "before": "before/boss_transition-320.webm",
+      "after": "after/boss_transition-320.webm"
+    },
+    {
+      "case": "BOSS_TRANSITION",
+      "width": 390,
+      "height": 844,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "realPlaybackClips": 3,
+      "sampledFrameCount": 107,
+      "partyScale": 0.88,
+      "before": "before/boss_transition-390.webm",
+      "after": "after/boss_transition-390.webm"
+    },
+    {
+      "case": "ELITE",
+      "width": 320,
+      "height": 568,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "realPlaybackClips": 1,
+      "sampledFrameCount": 81,
+      "partyScale": 0.49682185651804067,
+      "before": "before/elite-320.webm",
+      "after": "after/elite-320.webm"
+    },
+    {
+      "case": "ELITE",
+      "width": 390,
+      "height": 844,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "realPlaybackClips": 1,
+      "sampledFrameCount": 81,
+      "partyScale": 0.88,
+      "before": "before/elite-390.webm",
+      "after": "after/elite-390.webm"
+    },
+    {
+      "case": "FIELD",
+      "width": 320,
+      "height": 568,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "realPlaybackClips": 3,
+      "sampledFrameCount": 103,
+      "partyScale": 0.6682875533318597,
+      "before": "before/field-320.webm",
+      "after": "after/field-320.webm"
+    },
+    {
+      "case": "FIELD",
+      "width": 390,
+      "height": 844,
+      "sameInitialCombat": true,
+      "sameFinalCombat": true,
+      "realPlaybackClips": 3,
+      "sampledFrameCount": 103,
+      "partyScale": 0.88,
+      "before": "before/field-390.webm",
+      "after": "after/field-390.webm"
+    }
+  ]
+}

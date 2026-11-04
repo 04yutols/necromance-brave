@@ -1,0 +1,164 @@
+{
+  "version": "iphone-render-first-review-1",
+  "date": "2026-11-02",
+  "expectedSourceCommit": "82e08def119ed9fb39aa80cceaf89cc20d9e960a",
+  "measuredSourceMatchesExpected": true,
+  "source": "USER_SUBMITTED_PHYSICAL_DEVICE_REPORTS",
+  "records": 1,
+  "deviceAsEntered": "iPhone13pro",
+  "successfulTrials": 1,
+  "provisionalP95TargetMs": 33,
+  "targetMet": 0,
+  "performanceAccepted": false,
+  "q5Complete": false,
+  "rows": [
+    {
+      "file": "raw/wyvern-normal-1.json",
+      "sha256": "d75162bfe2998aa1466fe8f16c6ff9a21dc25c1669cc28c2ca8d3e517c6ae43d",
+      "startedAt": "2026-11-02T10:47:31.179Z",
+      "enemy": "SKEL_WYVERN",
+      "code": {
+        "commit": "82e08def119ed9fb39aa80cceaf89cc20d9e960a",
+        "dirty": false
+      },
+      "sceneCode": {
+        "commit": "82e08def119ed9fb39aa80cceaf89cc20d9e960a",
+        "dirty": false
+      },
+      "device": {
+        "kind": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "Wi-Fi",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+        "online": true,
+        "secureContext": true,
+        "url": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/iphone-82e08def119e",
+        "viewport": {
+          "width": 366,
+          "height": 693,
+          "dpr": 3,
+          "visualWidth": 366,
+          "visualHeight": 693
+        },
+        "reducedMotion": false
+      },
+      "config": {
+        "enemy": "SKEL_WYVERN",
+        "speed": "NORMAL",
+        "repeat": 1,
+        "profile": false,
+        "seed": 76544,
+        "floor": 1
+      },
+      "status": "COMPLETE",
+      "loadToReadyMs": 5691,
+      "requestToFirstSampleMs": 309,
+      "elapsedMs": 3058,
+      "count": 120,
+      "meanMs": 22.825,
+      "p50Ms": 17,
+      "p95Ms": 57,
+      "maxMs": 137,
+      "over50": 15,
+      "over50Percent": 12.5,
+      "provisionalP95Within33Ms": false,
+      "reportedOutcomeMatches": true,
+      "reportedCleanup": true,
+      "snapshotHpSpMatches": true,
+      "heapBytes": null,
+      "samplerMs": 1,
+      "viewportStart": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "viewportEnd": {
+        "width": 390,
+        "height": 693,
+        "dpr": 3,
+        "visualWidth": 390,
+        "visualHeight": 693
+      },
+      "phases": [
+        {
+          "phase": "WINDUP",
+          "count": 70,
+          "meanMs": 19.8,
+          "p50Ms": 17,
+          "p95Ms": 24,
+          "maxMs": 137,
+          "over50": 2
+        },
+        {
+          "phase": "HIT",
+          "count": 50,
+          "meanMs": 27.06,
+          "p50Ms": 17,
+          "p95Ms": 59,
+          "maxMs": 62,
+          "over50": 13
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "actorId": "PLAYER",
+          "role": "PLAYER",
+          "count": 14,
+          "meanMs": 40.714285714285715,
+          "p50Ms": 25,
+          "p95Ms": 64,
+          "maxMs": 64,
+          "over50": 7
+        },
+        {
+          "index": 1,
+          "actorId": "DPS",
+          "role": "DPS",
+          "count": 25,
+          "meanMs": 32.44,
+          "p50Ms": 18,
+          "p95Ms": 57,
+          "maxMs": 137,
+          "over50": 8
+        },
+        {
+          "index": 2,
+          "actorId": "ENEMY_F001_0",
+          "role": "ENEMY",
+          "count": 81,
+          "meanMs": 16.765432098765434,
+          "p50Ms": 17,
+          "p95Ms": 20,
+          "maxMs": 24,
+          "over50": 0
+        }
+      ],
+      "baselineStudies": [
+        {
+          "file": "../iphone-first/raw/wyvern-normal-1.json",
+          "sameStudy": true
+        },
+        {
+          "file": "../iphone-second/raw/wyvern-normal-1.json",
+          "sameStudy": true
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "One NORMAL replay per enemy; no repeated trials, FAST, SKIP, or sustained real battles.",
+    "Device model and environment are user-entered, not independently attested.",
+    "Entered OS is 27.0.1; UA reports iPhone OS 18_7 and Safari Version/27.0.1. Retain both; actual OS remains unconfirmed.",
+    "Viewport conditions differ between runs; 0 runs change viewport during playback. Do not treat these as controlled enemy performance comparisons.",
+    "Action groups use metadata visible when the callback was sampled. They locate observed gaps, not individual CPU costs or definitive causes.",
+    "Intervals are requestAnimationFrame callback gaps, not presented-frame FPS or touch latency. Histograms alone cannot identify CPU, raster, layout, or collection overhead.",
+    "Load-to-ready includes iframe navigation and artwork preparation; network-only and cold/warm loading are not isolated.",
+    "Reported outcome and cleanup checks and exported HP/SP consistency pass; this is not an independent audit of full gameplay saves.",
+    "Safari heap readings are unavailable (null). No memory stability or heat conclusion is supported."
+  ]
+}

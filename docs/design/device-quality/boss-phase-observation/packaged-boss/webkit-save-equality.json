@@ -1,0 +1,6 @@
+{
+  "scope": "LOCAL_CONTROLLED_FIXTURE",
+  "comparison": "HEADLESS_VS_OBSERVED",
+  "fullSaveEquality": true,
+  "sha256": "e09c21fa1b8cd45930102ef9f7ef85844cb28d97474887b770abfc31a0c46873"
+}

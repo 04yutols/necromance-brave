@@ -1,0 +1,16 @@
+<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>端末での戦闘計測 / Necromance Brave</title></head><body><main>
+<header><p class="eyebrow">Q5 / iPhone・Safariを優先</p><h1>端末での戦闘計測</h1><p>同じ戦闘記録を反復再生し、読み込み待ちと描画間隔を記録します。</p></header>
+<form id="probe-form"><fieldset><legend>計測条件</legend><div class="fields">
+<label>測定環境<select id="kind"><option value="DESKTOP_PREFLIGHT">デスクトップの予備測定</option><option value="IPHONE_SAFARI">iPhone実機・Safari</option><option value="OTHER_DEVICE">その他の実機</option></select></label>
+<label>機種名<input id="model" maxlength="80" placeholder="実機では機種名を入力"></label><label>OSの版<input id="os" maxlength="80" placeholder="実機ではiOSなどの版を入力"></label><label>ブラウザーの版<input id="browser" maxlength="80" placeholder="実機ではSafariなどの版を入力"></label>
+<label>通信・電源など<input id="conditions" maxlength="240" placeholder="Wi-Fi、省電力設定など"></label>
+<label>敵<select id="enemy"><option value="SKEL_WRAITH">レイス</option><option value="SKEL_PLANT">植物</option><option value="SKEL_WYVERN">ワイバーン</option><option value="SKEL_DRAKE">結晶竜</option><option value="SKEL_DEMON">執行者</option></select></label>
+<label>演出<select id="speed"><option value="NORMAL">通常</option><option value="FAST">高速</option><option value="SKIP">省略</option></select></label>
+<label>反復再生の回数<input id="repeat" type="number" min="1" max="60" step="1" value="1" required></label>
+</div><label><input id="profile" type="checkbox">処理別の時間も記録する（原因調査用）</label><p class="note">原因調査用の記録は計測負荷を含みます。描画間隔の比較はチェックを外して行ってください。</p><p class="note">反復再生は描画の負荷試験です。実際の進行で20戦・60戦する確認とは区別します。省略では描画間隔を計測できません。</p></fieldset>
+<div class="actions"><button id="start" type="submit">計測を始める</button><button id="export" type="button" disabled>結果をJSONで保存</button></div></form>
+<p id="status" tabindex="-1" role="status" aria-live="polite">条件を選んで開始してください。</p>
+<section id="results" aria-labelledby="results-title" hidden><h2 id="results-title">計測結果</h2><p id="summary"></p><div class="table-scroll"><table><thead><tr><th>回</th><th>状態</th><th>初回サンプルまで</th><th>描画間隔 P95</th><th>最大間隔</th><th>50ms超</th></tr></thead><tbody id="rows"></tbody></table></div><p class="note">値はrequestAnimationFrameの呼び出し間隔です。実際の画面表示のFPSや、ゲームのタップ応答時間を直接測った値ではありません。機種名と実機の区分は入力情報として保存します。</p></section>
+<details><summary>記録する情報と確認範囲</summary><p>ビルド元・端末情報・画面サイズ・動きを抑える設定、反復ごとの間隔と中断理由、実際の戦闘イベント・描画レシピ・表示結果を保存します。取得できないメモリー情報は未取得とし、0にはしません。</p><p>通常のゲーム保存は変更しません。初回起動・実進行・実機のタップ操作・オフライン復帰は別途確認します。結果はこのタブへ退避し、JSONで保存できます。</p></details>
+<p class="note" id="build"></p><p><a href="/battle-flow-lab.html">戦闘ラボへ</a></p>
+</main><div id="replay" hidden><iframe id="probe-frame" title="計測中の戦闘記録" tabindex="-1"></iframe><p id="replay-progress" role="status" aria-live="polite"></p><button id="stop" type="button">中断して戻る</button></div><script type="module" src="/src/battle-device-lab.ts"></script></body></html>

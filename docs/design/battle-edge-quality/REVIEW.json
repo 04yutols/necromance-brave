@@ -1,0 +1,268 @@
+{
+  "version": "battle-edge-quality-1",
+  "baseline": "4e66423 plus actor anchor telemetry",
+  "date": "2026-11-02",
+  "passed": true,
+  "screenConditions": 14,
+  "policyConditions": 4,
+  "additionalPolicy": "switch skipped during playback retains the headless final formation",
+  "nativeFrames": 63,
+  "landmarks": {
+    "version": "studio-enemy-face-1",
+    "canvas": [
+      256,
+      224
+    ],
+    "anchors": {
+      "SLIME": [
+        108,
+        187
+      ],
+      "WOLF": [
+        103,
+        151
+      ],
+      "GOLEM": [
+        132,
+        104
+      ]
+    },
+    "contract": "Protect damage text around the reviewed face center. Project through the same reaction, offset and scale as the artwork. Keep impact effects at the real contact."
+  },
+  "formation": {
+    "version": "battle-formation-transition-1",
+    "start": "switch windup",
+    "end": "first real impact",
+    "curve": "smoothstep",
+    "clearedOn": [
+      "finish",
+      "skip",
+      "clear"
+    ]
+  },
+  "rows": [
+    {
+      "mode": "SLIME",
+      "width": 390,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "recipes",
+        "finalSave"
+      ],
+      "events": 1,
+      "recordedSamples": 4,
+      "faceSamples": 4,
+      "settled": "BATTLE"
+    },
+    {
+      "mode": "SLIME",
+      "width": 320,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "recipes",
+        "finalSave"
+      ],
+      "events": 1,
+      "recordedSamples": 4,
+      "faceSamples": 4,
+      "settled": "BATTLE"
+    },
+    {
+      "mode": "WOLF",
+      "width": 390,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "recipes",
+        "finalSave"
+      ],
+      "events": 1,
+      "recordedSamples": 4,
+      "faceSamples": 4,
+      "settled": "BATTLE"
+    },
+    {
+      "mode": "WOLF",
+      "width": 320,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "recipes",
+        "finalSave"
+      ],
+      "events": 1,
+      "recordedSamples": 4,
+      "faceSamples": 4,
+      "settled": "BATTLE"
+    },
+    {
+      "mode": "GOLEM",
+      "width": 390,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "recipes",
+        "finalSave"
+      ],
+      "events": 1,
+      "recordedSamples": 4,
+      "faceSamples": 4,
+      "settled": "BATTLE"
+    },
+    {
+      "mode": "GOLEM",
+      "width": 320,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "recipes",
+        "finalSave"
+      ],
+      "events": 1,
+      "recordedSamples": 4,
+      "faceSamples": 4,
+      "settled": "BATTLE"
+    },
+    {
+      "mode": "SWITCH",
+      "width": 390,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "recipes",
+        "finalSave"
+      ],
+      "events": 1,
+      "recordedSamples": 20,
+      "faceSamples": 20,
+      "settled": "BATTLE",
+      "outgoingMaxSampleStep": {
+        "before": 95,
+        "after": 24.64870612188379
+      }
+    },
+    {
+      "mode": "SWITCH",
+      "width": 320,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "recipes",
+        "finalSave"
+      ],
+      "events": 1,
+      "recordedSamples": 22,
+      "faceSamples": 22,
+      "settled": "BATTLE",
+      "outgoingMaxSampleStep": {
+        "before": 95,
+        "after": 20.649329999999466
+      }
+    },
+    {
+      "mode": "DOWN",
+      "width": 390,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "recipes",
+        "finalSave"
+      ],
+      "events": 1,
+      "recordedSamples": 4,
+      "faceSamples": 4,
+      "settled": "EMERGENCY_RETURN"
+    },
+    {
+      "mode": "DOWN",
+      "width": 320,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "recipes",
+        "finalSave"
+      ],
+      "events": 1,
+      "recordedSamples": 4,
+      "faceSamples": 4,
+      "settled": "EMERGENCY_RETURN"
+    },
+    {
+      "mode": "BREAK",
+      "width": 390,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "recipes",
+        "finalSave"
+      ],
+      "events": 1,
+      "recordedSamples": 4,
+      "faceSamples": 4,
+      "settled": "BATTLE"
+    },
+    {
+      "mode": "BREAK",
+      "width": 320,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "recipes",
+        "finalSave"
+      ],
+      "events": 1,
+      "recordedSamples": 4,
+      "faceSamples": 4,
+      "settled": "BATTLE"
+    },
+    {
+      "mode": "CAST_DEFEAT",
+      "width": 390,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "recipes",
+        "finalSave"
+      ],
+      "events": 1,
+      "recordedSamples": 4,
+      "faceSamples": 4,
+      "settled": "VICTORY"
+    },
+    {
+      "mode": "CAST_DEFEAT",
+      "width": 320,
+      "identical": [
+        "initial",
+        "batch",
+        "expected",
+        "recipes",
+        "finalSave"
+      ],
+      "events": 1,
+      "recordedSamples": 4,
+      "faceSamples": 4,
+      "settled": "VICTORY"
+    }
+  ],
+  "limits": [
+    "Desktop Chrome at two CSS viewport sizes; no physical-device timing claim.",
+    "DOWN is player KO followed by the existing emergency return, not ally KO with automatic formation changes.",
+    "Sample steps depend on capture cadence; they are not velocity or performance measurements."
+  ]
+}

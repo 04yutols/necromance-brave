@@ -1,0 +1,2078 @@
+{
+  "width": 384,
+  "height": 256,
+  "frameDurationMs": 32,
+  "frames": [
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 0,
+      "sha256": "ab17ded9d290b8c3c89204788301d445fad73319102930024693c92d157d82c2"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 32,
+      "sha256": "ab17ded9d290b8c3c89204788301d445fad73319102930024693c92d157d82c2"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 64,
+      "sha256": "ab17ded9d290b8c3c89204788301d445fad73319102930024693c92d157d82c2"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 96,
+      "sha256": "ab17ded9d290b8c3c89204788301d445fad73319102930024693c92d157d82c2"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 128,
+      "sha256": "ac744b52938b3b1cf7966c38748a81fbfea9f17ff1fc1cdff868d7dd0178fbc5"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 160,
+      "sha256": "ac744b52938b3b1cf7966c38748a81fbfea9f17ff1fc1cdff868d7dd0178fbc5"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 192,
+      "sha256": "79515963ccf6cd0d3e8d5a09111475eda9c5c9f50536d5182d53448e2a1b8b2c"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 224,
+      "sha256": "79515963ccf6cd0d3e8d5a09111475eda9c5c9f50536d5182d53448e2a1b8b2c"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 256,
+      "sha256": "79515963ccf6cd0d3e8d5a09111475eda9c5c9f50536d5182d53448e2a1b8b2c"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 288,
+      "sha256": "da9d4986338357c2a5709c67f31c8b26d0da2bf70181019a3dfe6266b36845be"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 320,
+      "sha256": "0ebdb93a8aea586149b7c0b3aec5ba592f61e29f6b5cbd26accc9299632e9f19"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 352,
+      "sha256": "b22a87db88163a2fe36d0ea3e7b348c41b81264ba48067403efd8f0742d47793"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 384,
+      "sha256": "bfe5914776eaa75897597703f63d1e13a36bd1a05e75b9c61e3a1a44c4de89cb"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 416,
+      "sha256": "4c9b5247fed26b1d535cf85c406f60ef318bb7f0090c2f80b06c23cc6e8ca3af"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 448,
+      "sha256": "30da2ddb0404ab94c121d24f981f7f2d2a413bb880bfa79be652b2c1a5330b37"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 480,
+      "sha256": "9346948e6e66a4b0a910838bc693d25de472395deac6970884c3cc180803275c"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 512,
+      "sha256": "1a3aa855899eac0a86534bf3ed83a7fb67b75f600b18389503cb3fd8d0fbd4e0"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 544,
+      "sha256": "ae35b1f8acc10e36cada5a4598cb6caa96681064c3a09e05c66a733166c65dbb"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 576,
+      "sha256": "e599fc263d61078668425a0335feda2ce8fcb8129bd67a07d26dd09dcaa8ccf7"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 608,
+      "sha256": "e599fc263d61078668425a0335feda2ce8fcb8129bd67a07d26dd09dcaa8ccf7"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 640,
+      "sha256": "ab17ded9d290b8c3c89204788301d445fad73319102930024693c92d157d82c2"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 672,
+      "sha256": "ab17ded9d290b8c3c89204788301d445fad73319102930024693c92d157d82c2"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 704,
+      "sha256": "ab17ded9d290b8c3c89204788301d445fad73319102930024693c92d157d82c2"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 736,
+      "sha256": "ab17ded9d290b8c3c89204788301d445fad73319102930024693c92d157d82c2"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 768,
+      "sha256": "ab17ded9d290b8c3c89204788301d445fad73319102930024693c92d157d82c2"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 800,
+      "sha256": "ab17ded9d290b8c3c89204788301d445fad73319102930024693c92d157d82c2"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 832,
+      "sha256": "ab17ded9d290b8c3c89204788301d445fad73319102930024693c92d157d82c2"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 864,
+      "sha256": "ab17ded9d290b8c3c89204788301d445fad73319102930024693c92d157d82c2"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 896,
+      "sha256": "ab17ded9d290b8c3c89204788301d445fad73319102930024693c92d157d82c2"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SWORD_1H",
+        "enemyId": "studio/WOLF",
+        "cloth": 0,
+        "gem": 1,
+        "enemyTone": 0,
+        "sparkSeed": 1463699278
+      },
+      "time": 928,
+      "sha256": "ab17ded9d290b8c3c89204788301d445fad73319102930024693c92d157d82c2"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 0,
+      "sha256": "35d630f28a5902bf63adca4b4e44f3317bb4c99c9bae4361a03e3b568f4880fe"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 32,
+      "sha256": "35d630f28a5902bf63adca4b4e44f3317bb4c99c9bae4361a03e3b568f4880fe"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 64,
+      "sha256": "35d630f28a5902bf63adca4b4e44f3317bb4c99c9bae4361a03e3b568f4880fe"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 96,
+      "sha256": "35d630f28a5902bf63adca4b4e44f3317bb4c99c9bae4361a03e3b568f4880fe"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 128,
+      "sha256": "35d630f28a5902bf63adca4b4e44f3317bb4c99c9bae4361a03e3b568f4880fe"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 160,
+      "sha256": "aae21396da802c2912dc3fd6a1829b69f7e58d71a009bd2912950bfb94f67739"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 192,
+      "sha256": "aae21396da802c2912dc3fd6a1829b69f7e58d71a009bd2912950bfb94f67739"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 224,
+      "sha256": "aae21396da802c2912dc3fd6a1829b69f7e58d71a009bd2912950bfb94f67739"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 256,
+      "sha256": "aae21396da802c2912dc3fd6a1829b69f7e58d71a009bd2912950bfb94f67739"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 288,
+      "sha256": "9ac2fd6ee4e8a78a4a6e1f45a908598f192ab770ef47f6c9fda9a78d32aaea97"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 320,
+      "sha256": "9ac2fd6ee4e8a78a4a6e1f45a908598f192ab770ef47f6c9fda9a78d32aaea97"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 352,
+      "sha256": "9ac2fd6ee4e8a78a4a6e1f45a908598f192ab770ef47f6c9fda9a78d32aaea97"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 384,
+      "sha256": "9ac2fd6ee4e8a78a4a6e1f45a908598f192ab770ef47f6c9fda9a78d32aaea97"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 416,
+      "sha256": "9ac2fd6ee4e8a78a4a6e1f45a908598f192ab770ef47f6c9fda9a78d32aaea97"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 448,
+      "sha256": "ff7a1b929b01479aa8803479f8a6c1503bd343c4ecaf6f845ea2d64f180afb08"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 480,
+      "sha256": "ff7a1b929b01479aa8803479f8a6c1503bd343c4ecaf6f845ea2d64f180afb08"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 512,
+      "sha256": "f611b11927f1afabaacd249b78a0197fbb39179914cf63359b6513afaf9e9e4a"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 544,
+      "sha256": "a9999728f71a75fca85c7d40cf3d26387082c840fa67d0f47c739c5339892829"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 576,
+      "sha256": "1e651e91ee35d4ced8efb5156f1a84b288cba0ff18bcbcf42b7988cf50efb598"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 608,
+      "sha256": "c9531f8d84983ba342e4b938ee56495451476f91cd4c43860312af69fdb2eb91"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 640,
+      "sha256": "0b2168193c1c01e9830d2c2aa30019123b981e53fe69c8b09d93f353b443ccd8"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 672,
+      "sha256": "75b86a4680fd62defc7c211b13be7119d0e84b2a7047722b9d2cdc78f035be88"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 704,
+      "sha256": "ff4cc64374aab3f68945aa525826a1b006c085d2c4a21e431bafba31a2a2e281"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 736,
+      "sha256": "39acd7700d3b1d3bea7bc644e3caa7bc3ae1171cd910d12f0fe1185ee77253ed"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 768,
+      "sha256": "e4ee9ca4549593706e71da3980651820aa1202237d05c6879f7570057e63df7c"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 800,
+      "sha256": "e4ee9ca4549593706e71da3980651820aa1202237d05c6879f7570057e63df7c"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 832,
+      "sha256": "e4ee9ca4549593706e71da3980651820aa1202237d05c6879f7570057e63df7c"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 864,
+      "sha256": "bf49d46ae068e2f3589a37829bd94c1575fda1d6ceedb95317406c7092e656a3"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 896,
+      "sha256": "bf49d46ae068e2f3589a37829bd94c1575fda1d6ceedb95317406c7092e656a3"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 928,
+      "sha256": "bf49d46ae068e2f3589a37829bd94c1575fda1d6ceedb95317406c7092e656a3"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 960,
+      "sha256": "bf49d46ae068e2f3589a37829bd94c1575fda1d6ceedb95317406c7092e656a3"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 992,
+      "sha256": "bf49d46ae068e2f3589a37829bd94c1575fda1d6ceedb95317406c7092e656a3"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 1024,
+      "sha256": "35d630f28a5902bf63adca4b4e44f3317bb4c99c9bae4361a03e3b568f4880fe"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 1056,
+      "sha256": "35d630f28a5902bf63adca4b4e44f3317bb4c99c9bae4361a03e3b568f4880fe"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 1088,
+      "sha256": "35d630f28a5902bf63adca4b4e44f3317bb4c99c9bae4361a03e3b568f4880fe"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 1120,
+      "sha256": "35d630f28a5902bf63adca4b4e44f3317bb4c99c9bae4361a03e3b568f4880fe"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 1152,
+      "sha256": "35d630f28a5902bf63adca4b4e44f3317bb4c99c9bae4361a03e3b568f4880fe"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 1184,
+      "sha256": "35d630f28a5902bf63adca4b4e44f3317bb4c99c9bae4361a03e3b568f4880fe"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 1216,
+      "sha256": "35d630f28a5902bf63adca4b4e44f3317bb4c99c9bae4361a03e3b568f4880fe"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 1248,
+      "sha256": "35d630f28a5902bf63adca4b4e44f3317bb4c99c9bae4361a03e3b568f4880fe"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 1280,
+      "sha256": "35d630f28a5902bf63adca4b4e44f3317bb4c99c9bae4361a03e3b568f4880fe"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "TANK",
+        "enemy": "GOLEM",
+        "weapon": "AXE_2H",
+        "subjectId": "TANK/pixel-studio",
+        "itemId": "studio/AXE_2H",
+        "enemyId": "studio/GOLEM",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 4083577688
+      },
+      "time": 1312,
+      "sha256": "35d630f28a5902bf63adca4b4e44f3317bb4c99c9bae4361a03e3b568f4880fe"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 0,
+      "sha256": "33aa95f000bde977eb18fa8956cc91d22327a28064dbc0c7cbaabf0c058d6496"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 32,
+      "sha256": "33aa95f000bde977eb18fa8956cc91d22327a28064dbc0c7cbaabf0c058d6496"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 64,
+      "sha256": "33aa95f000bde977eb18fa8956cc91d22327a28064dbc0c7cbaabf0c058d6496"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 96,
+      "sha256": "33aa95f000bde977eb18fa8956cc91d22327a28064dbc0c7cbaabf0c058d6496"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 128,
+      "sha256": "ba13601ccfb396d5e3fb110ae95e6ee54241f2a22415434ed65d4f727aaa6fdf"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 160,
+      "sha256": "ba13601ccfb396d5e3fb110ae95e6ee54241f2a22415434ed65d4f727aaa6fdf"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 192,
+      "sha256": "ba13601ccfb396d5e3fb110ae95e6ee54241f2a22415434ed65d4f727aaa6fdf"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 224,
+      "sha256": "ba13601ccfb396d5e3fb110ae95e6ee54241f2a22415434ed65d4f727aaa6fdf"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 256,
+      "sha256": "a1707a8ad8fbc6c9782679da3a2c42f9d61ea823b9eb3353d110943ccd124956"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 288,
+      "sha256": "a1707a8ad8fbc6c9782679da3a2c42f9d61ea823b9eb3353d110943ccd124956"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 320,
+      "sha256": "a1707a8ad8fbc6c9782679da3a2c42f9d61ea823b9eb3353d110943ccd124956"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 352,
+      "sha256": "a1707a8ad8fbc6c9782679da3a2c42f9d61ea823b9eb3353d110943ccd124956"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 384,
+      "sha256": "cb0b05b3feaf7e837c06ebdb87941cb01f62fbdbf42d11de4504c45ad288460f"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 416,
+      "sha256": "142d3ef9ffc291d1a13f6e405e946cf428c204a0d2575889fa09bdb3342d9f7c"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 448,
+      "sha256": "080e74537ccd1e9cedf016ab09b7c665578997f0c0a6fd5031e40ad3105b0c72"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 480,
+      "sha256": "43c1b2baee76bddf1139fb48a9be0062fd9bc75f795a98cd6f00c3053465dfd7"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 512,
+      "sha256": "1776b639f4f6bbda184c32760c4c4de4ab2dc0f311d8ef59f048049770e67b8f"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 544,
+      "sha256": "9e4db97e5b60495f35bdccde03aaa0577531da089c66249bca5e1224bdc77865"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 576,
+      "sha256": "930c014145f5b0abbaeb38f70a7237b105a035fb5062730f0d37ade8eb3c4fb0"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 608,
+      "sha256": "7fea4b557474ea8ef6676f1f476482901a7c32c74c1dca2da9025aaad6e8aad3"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 640,
+      "sha256": "52a05fd85eed9f6f5164dec545df657f1cf96d6b6493ae8aa1dc6111eaa9f3fa"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 672,
+      "sha256": "473187d3845e2addd493be47cb81124aee3227c94ddcc77c5290d5fd91cd16d6"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 704,
+      "sha256": "891e40a014e594bf75a90dff35bcfd34dd959ab27b87cf0754780e62e3019492"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 736,
+      "sha256": "891e40a014e594bf75a90dff35bcfd34dd959ab27b87cf0754780e62e3019492"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 768,
+      "sha256": "891e40a014e594bf75a90dff35bcfd34dd959ab27b87cf0754780e62e3019492"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 800,
+      "sha256": "891e40a014e594bf75a90dff35bcfd34dd959ab27b87cf0754780e62e3019492"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 832,
+      "sha256": "891e40a014e594bf75a90dff35bcfd34dd959ab27b87cf0754780e62e3019492"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 864,
+      "sha256": "33aa95f000bde977eb18fa8956cc91d22327a28064dbc0c7cbaabf0c058d6496"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 896,
+      "sha256": "33aa95f000bde977eb18fa8956cc91d22327a28064dbc0c7cbaabf0c058d6496"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 928,
+      "sha256": "33aa95f000bde977eb18fa8956cc91d22327a28064dbc0c7cbaabf0c058d6496"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 960,
+      "sha256": "33aa95f000bde977eb18fa8956cc91d22327a28064dbc0c7cbaabf0c058d6496"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 992,
+      "sha256": "33aa95f000bde977eb18fa8956cc91d22327a28064dbc0c7cbaabf0c058d6496"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 1024,
+      "sha256": "33aa95f000bde977eb18fa8956cc91d22327a28064dbc0c7cbaabf0c058d6496"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 1056,
+      "sha256": "33aa95f000bde977eb18fa8956cc91d22327a28064dbc0c7cbaabf0c058d6496"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 1088,
+      "sha256": "33aa95f000bde977eb18fa8956cc91d22327a28064dbc0c7cbaabf0c058d6496"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 1120,
+      "sha256": "33aa95f000bde977eb18fa8956cc91d22327a28064dbc0c7cbaabf0c058d6496"
+    },
+    {
+      "recipe": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "SLIME",
+        "weapon": "SCYTHE",
+        "subjectId": "PLAYER/pixel-studio",
+        "itemId": "studio/SCYTHE",
+        "enemyId": "studio/SLIME",
+        "cloth": 0,
+        "gem": 2,
+        "enemyTone": 2,
+        "sparkSeed": 3858719016
+      },
+      "time": 1152,
+      "sha256": "33aa95f000bde977eb18fa8956cc91d22327a28064dbc0c7cbaabf0c058d6496"
+    }
+  ]
+}

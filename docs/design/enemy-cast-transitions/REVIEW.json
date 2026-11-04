@@ -1,0 +1,1457 @@
+{
+  "version": "enemy-cast-transition-study-1",
+  "brief": {
+    "version": "enemy-cast-transition-1",
+    "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+    "modes": [
+      "HOLD",
+      "CANCEL",
+      "DEFEAT",
+      "RECOVER"
+    ],
+    "motion": "Retain the prepared load during a non-interrupting hit and recoil the torso, head and arms around fixed supports. Cancel only when an observed action actually clears the intent. Drop arms or fold the neck, dissipate the gathered light without launching a projectile, then settle to idle. After a real cast, return the torso first and let sleeves, flower and wings lag. Keep roots and planted feet fixed and keep floating bodies above the floor.",
+    "contract": "Input is the real before/after intent, HP and break state. A resolved enemy attack or parry result is not a canceled telegraph. Killing hits use DEFEAT and never restore the charge. Reproduction includes the cast recipe, transition mode, time and whether actual damage was recorded. No new CTB steps, damage, RNG, rewards or save writes."
+  },
+  "records": [
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "NORMAL",
+            "asset": "WRAITH",
+            "tone": 1,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "mode": "HOLD",
+        "duration": 320
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a5c05d4b92794a314a41368cac2f42e5f5962f31a31b45122336a907ad3a28e1"
+        },
+        {
+          "time": 36,
+          "sha256": "759335c3a0bd2353d95fa9186cd8d96319afa1acd4b40762288633d4e6a980eb"
+        },
+        {
+          "time": 120,
+          "sha256": "876b1249a81302b04b299b78d236fd67bf7e15ce18a35c042d44573ee47c9949"
+        },
+        {
+          "time": 208,
+          "sha256": "8d4c3700b29cbf6ade3e60625c6f835beb80cbbafd2a617c4aaff59c2308d410"
+        },
+        {
+          "time": 320,
+          "sha256": "a5c05d4b92794a314a41368cac2f42e5f5962f31a31b45122336a907ad3a28e1"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "ELITE",
+            "asset": "WRAITH_LARGE",
+            "tone": 1,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "mode": "HOLD",
+        "duration": 320
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "16b4dc47e93dcd8eea26e5324eab78421e17e7d84d49a2f9bdb0e391b8e39767"
+        },
+        {
+          "time": 36,
+          "sha256": "31633561fe12d83e3caf2e1da82f5a8cec45a0f7ae6a84ed2f04cae533c860bb"
+        },
+        {
+          "time": 120,
+          "sha256": "7cf46835a341a0130e82ac4f8551e4be2d67b7e43df885c11208032ca811de99"
+        },
+        {
+          "time": 208,
+          "sha256": "2e3241c0f41e5847239aea474a55c1b5d152b09eb470aaadcb8352c214e0c6fb"
+        },
+        {
+          "time": 320,
+          "sha256": "16b4dc47e93dcd8eea26e5324eab78421e17e7d84d49a2f9bdb0e391b8e39767"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_PLANT",
+            "rank": "NORMAL",
+            "asset": "PLANT",
+            "tone": 1,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "mode": "HOLD",
+        "duration": 320
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "6d5e0edaf1006efa242419a47c793fc21043cba5b4064a4d5ecb2728726ef140"
+        },
+        {
+          "time": 36,
+          "sha256": "596280066ac3fdca5da4b7f4f6fc0c2a69ff08127baba387ada75e4d9f959b2f"
+        },
+        {
+          "time": 120,
+          "sha256": "91016e81a67375938838c51ea22616cb6a49f629ed6bfc02d6ef2d45dd78a3af"
+        },
+        {
+          "time": 208,
+          "sha256": "a8b8d50fa6ed2c195b515a557cce8d06899139e1dc241a142e68a9cf7f3353de"
+        },
+        {
+          "time": 320,
+          "sha256": "6d5e0edaf1006efa242419a47c793fc21043cba5b4064a4d5ecb2728726ef140"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_PLANT",
+            "rank": "ELITE",
+            "asset": "PLANT_LARGE",
+            "tone": 1,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "mode": "HOLD",
+        "duration": 320
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "448923453615745d114ec984fa509e584e1d8ac34fd7cf6760e84858e69ff177"
+        },
+        {
+          "time": 36,
+          "sha256": "80c26cdbf40a9c1e1bec4bc3821217bfb7014ac6359c437574fe9bd1e06181b2"
+        },
+        {
+          "time": 120,
+          "sha256": "a68c3a90ec66193b63a330d11eb2bc2edc63c42b85d8f0c3f54e8918a13d72b9"
+        },
+        {
+          "time": 208,
+          "sha256": "5fa426d677b86f623156fc3512f9147f5adac091f477743a1a5f07d9dabeea70"
+        },
+        {
+          "time": 320,
+          "sha256": "448923453615745d114ec984fa509e584e1d8ac34fd7cf6760e84858e69ff177"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "NORMAL",
+            "asset": "WYVERN",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "mode": "HOLD",
+        "duration": 320
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "5f854a13a031722c3700b3e234f933f7b39f61f9731a699c9979a24e340d93cc"
+        },
+        {
+          "time": 36,
+          "sha256": "85c06e94f2e7b3a4a79dfa5513c3abadc316522e9ea3c6e1cab5b1e2804b6e09"
+        },
+        {
+          "time": 120,
+          "sha256": "d93d9d66f777eed7fa675432e5e25bb3491b26d6eab2b7ce13aa68c0b3250c75"
+        },
+        {
+          "time": 208,
+          "sha256": "25789921a216c5b93b563a9a95cb7fffb417266c862cd7b04c11c4a48ba64319"
+        },
+        {
+          "time": 320,
+          "sha256": "5f854a13a031722c3700b3e234f933f7b39f61f9731a699c9979a24e340d93cc"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "ELITE",
+            "asset": "WYVERN_LARGE",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "mode": "HOLD",
+        "duration": 320
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "bd72e0fca781f962ea636899a1303b097e8b6f69db28ed1569869af0043bcc10"
+        },
+        {
+          "time": 36,
+          "sha256": "82ad0335957ff8ef29132ab8a3c35fcd7176b3ec7973bf9d72c13f67976bf03c"
+        },
+        {
+          "time": 120,
+          "sha256": "4ac59ec75a995f51fa06eeb82459d2b627d51fc653139c2086d237b593ed148f"
+        },
+        {
+          "time": 208,
+          "sha256": "6a68035529233633cd9f15114c19acb0c148a9fecfb444c21602ee06a254e5a5"
+        },
+        {
+          "time": 320,
+          "sha256": "bd72e0fca781f962ea636899a1303b097e8b6f69db28ed1569869af0043bcc10"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "NORMAL",
+            "asset": "WRAITH",
+            "tone": 1,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "mode": "CANCEL",
+        "duration": 520
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a5c05d4b92794a314a41368cac2f42e5f5962f31a31b45122336a907ad3a28e1"
+        },
+        {
+          "time": 36,
+          "sha256": "cada134846c9fa46f9350e96d81a40e6e24d2571c959e4a4c7f3d398a940de20"
+        },
+        {
+          "time": 120,
+          "sha256": "264b921f05004ee438b354b668a133ddcd6dd669229b062d7b2b04e159576fca"
+        },
+        {
+          "time": 338,
+          "sha256": "33e9866712cd73ae39b71014e9a14139d3cebee5aba81d4f27bd96b7e4876124"
+        },
+        {
+          "time": 520,
+          "sha256": "8d1df653ced04b2359c22ad2ed0f9ec2a005878e67a3c3e2cfe595350ff18fc0"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "ELITE",
+            "asset": "WRAITH_LARGE",
+            "tone": 1,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "mode": "CANCEL",
+        "duration": 520
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "16b4dc47e93dcd8eea26e5324eab78421e17e7d84d49a2f9bdb0e391b8e39767"
+        },
+        {
+          "time": 36,
+          "sha256": "b8e04db6a6821059e25dce057120f851fc4e03f522fa3ccce59691ae6128e96f"
+        },
+        {
+          "time": 120,
+          "sha256": "c416731173066fcc3827ace880044a66c9cb9074202419891de3dc05e5d324fa"
+        },
+        {
+          "time": 338,
+          "sha256": "0653c28767221e9f13e2b297709dddc227ee15b27366f56c910c8ecf61bafac4"
+        },
+        {
+          "time": 520,
+          "sha256": "c8cd5d5b033ef701970455bfaf3624ca6761cbaac92346b2f31afb12bbe5127e"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_PLANT",
+            "rank": "NORMAL",
+            "asset": "PLANT",
+            "tone": 1,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "mode": "CANCEL",
+        "duration": 520
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "6d5e0edaf1006efa242419a47c793fc21043cba5b4064a4d5ecb2728726ef140"
+        },
+        {
+          "time": 36,
+          "sha256": "9b53457b55637bf7e6b5bf7368ade132aba590ff6a091d57c2da13c0b73ec440"
+        },
+        {
+          "time": 120,
+          "sha256": "cfce2c8f822d3890b8b941a5a01588ddf48340cd505c675d8ae08038eeeae9a8"
+        },
+        {
+          "time": 338,
+          "sha256": "52b5197dff15d8422abef884cf8db3b4a818d2a06cafa873924a550a7a52a0ff"
+        },
+        {
+          "time": 520,
+          "sha256": "c3afafe10d2ee3dfded7150e8174cb47652259feb5f244763cd53b3b35489c1c"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_PLANT",
+            "rank": "ELITE",
+            "asset": "PLANT_LARGE",
+            "tone": 1,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "mode": "CANCEL",
+        "duration": 520
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "448923453615745d114ec984fa509e584e1d8ac34fd7cf6760e84858e69ff177"
+        },
+        {
+          "time": 36,
+          "sha256": "8a5b379e2de6b714ba88547d01ebc2e4cc97094e09f0de2b6b875bc234016d28"
+        },
+        {
+          "time": 120,
+          "sha256": "ddb1bdd73ed7b1f0c5eb51031669cc931abc53b3613df91460dc2aa796d2c775"
+        },
+        {
+          "time": 338,
+          "sha256": "1db7746c18743dbf43a5f573d7e0139f8314b61fdfca380c0cc267e1aca88406"
+        },
+        {
+          "time": 520,
+          "sha256": "e2ca2eced254d3f1fdbdb24dc74c936db90c157db3987465a2890f6945994f53"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "NORMAL",
+            "asset": "WYVERN",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "mode": "CANCEL",
+        "duration": 520
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "5f854a13a031722c3700b3e234f933f7b39f61f9731a699c9979a24e340d93cc"
+        },
+        {
+          "time": 36,
+          "sha256": "2131bfe731788cd5bb9585adc91e53eb8cc05da25111cf8ef9d4746b003342c1"
+        },
+        {
+          "time": 120,
+          "sha256": "a789efa4cd171c08a8de7f5ad99045332759504605d425639989f560dee7b883"
+        },
+        {
+          "time": 338,
+          "sha256": "dbb723c3fece02d4f1dc2160ad50eb65c8c926edd38b19b697f6d203f8eef752"
+        },
+        {
+          "time": 520,
+          "sha256": "5951f859fd91497fd4a018d551e2607f0976035e63bf922001be0628bbc8a4e8"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "ELITE",
+            "asset": "WYVERN_LARGE",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "mode": "CANCEL",
+        "duration": 520
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "bd72e0fca781f962ea636899a1303b097e8b6f69db28ed1569869af0043bcc10"
+        },
+        {
+          "time": 36,
+          "sha256": "79635acd6dee04564c64a4addc9b0f0d937aae756d4c8947c8ebab42412aee5f"
+        },
+        {
+          "time": 120,
+          "sha256": "6f1f4a89c7c3d8afa9e182631d77ccc42a39f72a911a1b7a791c335c694445b6"
+        },
+        {
+          "time": 338,
+          "sha256": "e127842666fb11c2f0a6626b21a92112bf38a3146282177249dc1224d79aa9ff"
+        },
+        {
+          "time": 520,
+          "sha256": "7e20cd328b5418ad728ea1d13f0a467b6946616741bdcb386b13e4f0afe47e21"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "NORMAL",
+            "asset": "WRAITH",
+            "tone": 1,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "mode": "DEFEAT",
+        "duration": 640
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a5c05d4b92794a314a41368cac2f42e5f5962f31a31b45122336a907ad3a28e1"
+        },
+        {
+          "time": 36,
+          "sha256": "cada134846c9fa46f9350e96d81a40e6e24d2571c959e4a4c7f3d398a940de20"
+        },
+        {
+          "time": 120,
+          "sha256": "ff4360c57303a5600bfe5cacfe1c3dce8f8f36bf43cfe4529016f8215c0b4d8b"
+        },
+        {
+          "time": 416,
+          "sha256": "efcef6c1bb3800431228209200aeba218e73dd335a9e3670f938c65a83ecd10e"
+        },
+        {
+          "time": 640,
+          "sha256": "73b1a4fb3243f87bae46636e538bece448abe9a9329961626f6d3c29265e2595"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "ELITE",
+            "asset": "WRAITH_LARGE",
+            "tone": 1,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "mode": "DEFEAT",
+        "duration": 640
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "16b4dc47e93dcd8eea26e5324eab78421e17e7d84d49a2f9bdb0e391b8e39767"
+        },
+        {
+          "time": 36,
+          "sha256": "b8e04db6a6821059e25dce057120f851fc4e03f522fa3ccce59691ae6128e96f"
+        },
+        {
+          "time": 120,
+          "sha256": "02c3ab91a2f0b28e0cf9b2270101727f55d0eaee9fbdf5e6c0867b414ff66f25"
+        },
+        {
+          "time": 416,
+          "sha256": "c2c4624513ca88bd729f1614a050309aad2a71add04faf71d4e564fec4832c0e"
+        },
+        {
+          "time": 640,
+          "sha256": "73b1a4fb3243f87bae46636e538bece448abe9a9329961626f6d3c29265e2595"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_PLANT",
+            "rank": "NORMAL",
+            "asset": "PLANT",
+            "tone": 1,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "mode": "DEFEAT",
+        "duration": 640
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "6d5e0edaf1006efa242419a47c793fc21043cba5b4064a4d5ecb2728726ef140"
+        },
+        {
+          "time": 36,
+          "sha256": "9b53457b55637bf7e6b5bf7368ade132aba590ff6a091d57c2da13c0b73ec440"
+        },
+        {
+          "time": 120,
+          "sha256": "e8bb90f904d851df626c379ce0da6eec1511031d700582b4887ad15b7e55a941"
+        },
+        {
+          "time": 416,
+          "sha256": "75381e0a60f826e157d29ee4f2d86459813ca8d12e4c2d10f67f9639197826a7"
+        },
+        {
+          "time": 640,
+          "sha256": "73b1a4fb3243f87bae46636e538bece448abe9a9329961626f6d3c29265e2595"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_PLANT",
+            "rank": "ELITE",
+            "asset": "PLANT_LARGE",
+            "tone": 1,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "mode": "DEFEAT",
+        "duration": 640
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "448923453615745d114ec984fa509e584e1d8ac34fd7cf6760e84858e69ff177"
+        },
+        {
+          "time": 36,
+          "sha256": "8a5b379e2de6b714ba88547d01ebc2e4cc97094e09f0de2b6b875bc234016d28"
+        },
+        {
+          "time": 120,
+          "sha256": "719ceb0da8f4741070c4abfad19fd53bf74fe5d9c1695ed549395fe44b0999a6"
+        },
+        {
+          "time": 416,
+          "sha256": "94c039bb47fe9aab94da2565f330e8bf67f923097ab7cf311e6b5f65d311743a"
+        },
+        {
+          "time": 640,
+          "sha256": "73b1a4fb3243f87bae46636e538bece448abe9a9329961626f6d3c29265e2595"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "NORMAL",
+            "asset": "WYVERN",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "mode": "DEFEAT",
+        "duration": 640
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "5f854a13a031722c3700b3e234f933f7b39f61f9731a699c9979a24e340d93cc"
+        },
+        {
+          "time": 36,
+          "sha256": "2131bfe731788cd5bb9585adc91e53eb8cc05da25111cf8ef9d4746b003342c1"
+        },
+        {
+          "time": 120,
+          "sha256": "db69634996d958684bd3a40a9201569c18deadb70ec9493f49e9fe62793ac30e"
+        },
+        {
+          "time": 416,
+          "sha256": "7be32334db7c7e80f8d38b2456d2089b6306543a4dce617f5dd71981108157fd"
+        },
+        {
+          "time": 640,
+          "sha256": "73b1a4fb3243f87bae46636e538bece448abe9a9329961626f6d3c29265e2595"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "ELITE",
+            "asset": "WYVERN_LARGE",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "mode": "DEFEAT",
+        "duration": 640
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "bd72e0fca781f962ea636899a1303b097e8b6f69db28ed1569869af0043bcc10"
+        },
+        {
+          "time": 36,
+          "sha256": "79635acd6dee04564c64a4addc9b0f0d937aae756d4c8947c8ebab42412aee5f"
+        },
+        {
+          "time": 120,
+          "sha256": "e6f978d0df03078eb341e80e7f1eef40f4ac8513ba38ff4b983237a27af995af"
+        },
+        {
+          "time": 416,
+          "sha256": "fff64bcf9b9f87faf5fa3bc7a98225a1e8bc04e05245ad392e8576f02eec9d22"
+        },
+        {
+          "time": 640,
+          "sha256": "73b1a4fb3243f87bae46636e538bece448abe9a9329961626f6d3c29265e2595"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "NORMAL",
+            "asset": "WRAITH",
+            "tone": 1,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "mode": "RECOVER",
+        "duration": 600
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "a8a221e28764c96e65054f209bea413559952d2f400a14feb26a37c4ac0a7554"
+        },
+        {
+          "time": 36,
+          "sha256": "b9ed2753212f2945b7385e8111fbcf90b0e2f3b40a10ee55295513c6f09dc580"
+        },
+        {
+          "time": 120,
+          "sha256": "8f78fdb7af1bd0310c443540fd86d0cc048d430f9ac7f1f96c3f27be36d2e4d0"
+        },
+        {
+          "time": 390,
+          "sha256": "7ddea8996699166edf26245ee2fbdff21fa590aef0f6fe68c05240a74f39a546"
+        },
+        {
+          "time": 600,
+          "sha256": "8d1df653ced04b2359c22ad2ed0f9ec2a005878e67a3c3e2cfe595350ff18fc0"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "9d79cba3eca0082edd1687a370ea4d4460c26a4dc36bc0ea463b7046526057f7",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WRAITH",
+            "rank": "ELITE",
+            "asset": "WRAITH_LARGE",
+            "tone": 1,
+            "duration": 1400,
+            "impactAt": 630,
+            "stop": 46
+          },
+          "kind": "WRAITH_RITE",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            860
+          ],
+          "stops": [
+            64
+          ]
+        },
+        "mode": "RECOVER",
+        "duration": 600
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "e97bae2d7a79ee6e1c86b01ba46ce0d19a10aae855f2860fe830cb37732486df"
+        },
+        {
+          "time": 36,
+          "sha256": "ddcdc06bf54b3c5dee842ce73c677a24b818e65aa6587e5286e41625b628f4e5"
+        },
+        {
+          "time": 120,
+          "sha256": "f8395c8866fe36f1d631f1d46cfbc431e655c2db0ff658a580786dc3bba59c2d"
+        },
+        {
+          "time": 390,
+          "sha256": "ecf310812e135ae751ec7fec341ab8bb83dea7ae1faa65a72c0efc6836caa658"
+        },
+        {
+          "time": 600,
+          "sha256": "c8cd5d5b033ef701970455bfaf3624ca6761cbaac92346b2f31afb12bbe5127e"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_PLANT",
+            "rank": "NORMAL",
+            "asset": "PLANT",
+            "tone": 1,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "mode": "RECOVER",
+        "duration": 580
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "0fe86a2081a371d356fa20710170cffdfa88bfe91fffd8a1dab0cf019bc37cbd"
+        },
+        {
+          "time": 36,
+          "sha256": "74a3792f88e9b61e9c9a14fe02c522666a3e8f797e47cb48670008ee2d24bfcc"
+        },
+        {
+          "time": 120,
+          "sha256": "f7579c911a5bf69d24c02c8c01b60b3bd3e916f738f22cc6f7eb612f9e18bcad"
+        },
+        {
+          "time": 377,
+          "sha256": "b44b2e2bdd6949036308e3100e2f521240c50db8939211cc20c8cbc03d317fb4"
+        },
+        {
+          "time": 580,
+          "sha256": "c3afafe10d2ee3dfded7150e8174cb47652259feb5f244763cd53b3b35489c1c"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "15f815431efec09e2308c0d96058d8910c261f953e66027d0fcd6063e8935f51",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "f040451d4111df5847da7bb5a9a9e0b8ec9b16a33e7a20a4db8efc3ffdd69427",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_PLANT",
+            "rank": "ELITE",
+            "asset": "PLANT_LARGE",
+            "tone": 1,
+            "duration": 1280,
+            "impactAt": 576,
+            "stop": 62
+          },
+          "kind": "ROOT_BURST",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1480,
+          "impacts": [
+            780
+          ],
+          "stops": [
+            70
+          ]
+        },
+        "mode": "RECOVER",
+        "duration": 580
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "efc2642dc16626e2dcb80481ab16e2d847d5ab886d254e763d80061bb3312891"
+        },
+        {
+          "time": 36,
+          "sha256": "f407c340832aef6661a4438511a27aed33868eacf0bb355db57ba1a43b1865a6"
+        },
+        {
+          "time": 120,
+          "sha256": "e01ead2e47cb3461ccd1069a8bd6f9496c1e58bed06679bae0a4d1125f55ef0d"
+        },
+        {
+          "time": 377,
+          "sha256": "9ab5db23eac0622c84f1510478997d8cfe4f261f2e6c1e3a042151e2246d717b"
+        },
+        {
+          "time": 580,
+          "sha256": "e2ca2eced254d3f1fdbdb24dc74c936db90c157db3987465a2890f6945994f53"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "NORMAL",
+            "asset": "WYVERN",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "mode": "RECOVER",
+        "duration": 620
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "4e5f42a69bf2b590ba7e5fac0e9b1767e065232c36ba34a3aa8c0d45bfcedd49"
+        },
+        {
+          "time": 36,
+          "sha256": "9539438f899cc38f549b37ad7a11c707f3415cc08a96f9def1e8eb3e5a7dc127"
+        },
+        {
+          "time": 120,
+          "sha256": "19c188995939d939cae0206fb7c16eaba96e3e646754140089a051315bc250f6"
+        },
+        {
+          "time": 403,
+          "sha256": "a3bd64196392b6780d4f2c40374fec84cfce6383a0cb51c512cfa396ab4fda09"
+        },
+        {
+          "time": 620,
+          "sha256": "5951f859fd91497fd4a018d551e2607f0976035e63bf922001be0628bbc8a4e8"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "version": "enemy-cast-transition-1",
+        "libraryDigest": "679154144e5d38b3ac8b3cdd331747733e5f3cae7562352ef39f0fbbe5174631",
+        "cast": {
+          "version": "enemy-cast-1",
+          "libraryDigest": "1e5ec05e2addb7c1cbb8203f7ba2219be80141f6ae1c219f3f7cc36c20ff956c",
+          "body": {
+            "version": "enemy-presentation-1",
+            "partsDigest": "9287dd77e088a9aed2cd729124172f9990b178ed6f4d23272c33e91d30b6b0f2",
+            "seed": 76544,
+            "enemyId": "ENEMY_F001_0",
+            "skeleton": "SKEL_WYVERN",
+            "rank": "ELITE",
+            "asset": "WYVERN_LARGE",
+            "tone": 1,
+            "duration": 1320,
+            "impactAt": 594,
+            "stop": 76
+          },
+          "kind": "WING_BREATH",
+          "element": "DARK",
+          "nodeId": "ENEMY_F001_0_HEAVY",
+          "name": "崩撃",
+          "targetRule": "HATE",
+          "hitCount": 1,
+          "duration": 1580,
+          "impacts": [
+            840
+          ],
+          "stops": [
+            72
+          ]
+        },
+        "mode": "RECOVER",
+        "duration": 620
+      },
+      "hashes": [
+        {
+          "time": 0,
+          "sha256": "5a8338d9ea036ca8643b21bd60f4e3b75978fb5f51cb456c9070165c4792eff5"
+        },
+        {
+          "time": 36,
+          "sha256": "09937bc94706b28a3ccd40d3b7beb82d6a21f1e6c8ffa678587cd08f9e24644b"
+        },
+        {
+          "time": 120,
+          "sha256": "014156db6e3df914a2d773e94c6fd64fedb4a45b268833f349da455da604631a"
+        },
+        {
+          "time": 403,
+          "sha256": "c78c146d6cca250f6e2d0b9f55f8c7606de6f96018d92757f0799e5928775417"
+        },
+        {
+          "time": 620,
+          "sha256": "7e20cd328b5418ad728ea1d13f0a467b6946616741bdcb386b13e4f0afe47e21"
+        }
+      ]
+    }
+  ]
+}

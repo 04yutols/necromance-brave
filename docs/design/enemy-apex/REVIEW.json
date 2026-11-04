@@ -1,0 +1,245 @@
+{
+  "version": "enemy-presentation-1",
+  "records": [
+    {
+      "recipe": {
+        "version": "enemy-presentation-1",
+        "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+        "seed": 76544,
+        "enemyId": "review/DRAKE",
+        "skeleton": "SKEL_DRAKE",
+        "rank": "NORMAL",
+        "asset": "DRAKE",
+        "tone": 2,
+        "duration": 1480,
+        "impactAt": 666,
+        "stop": 72
+      },
+      "hashes": [
+        {
+          "action": "IDLE",
+          "time": 0,
+          "sha256": "8a3dfffdcc19378865523d6f6c1645ab9aef2f9222ff80205b5dce8acedb62fc"
+        },
+        {
+          "action": "ATTACK",
+          "time": 433,
+          "sha256": "260534074ba11405ab4fee0407f43326e810a2264a8c2449ac3f86e8cedaa6b1"
+        },
+        {
+          "action": "ATTACK",
+          "time": 666,
+          "sha256": "2adc35dce036d4d5144296c410c99a36ad0a78493d38144b2b1c12b31d1b4cd6"
+        },
+        {
+          "action": "ATTACK",
+          "time": 1184,
+          "sha256": "6230acaf01e6b56be06d14de07fd5537cbb2119d81569b6eeaf6e402964cef25"
+        },
+        {
+          "action": "HURT",
+          "time": 70,
+          "sha256": "0c77461afcecf0d2cbf8389dafe39821482ac6b2ebb444bc4731d6e97c139a6f"
+        },
+        {
+          "action": "DEFEAT",
+          "time": 250,
+          "sha256": "aaec23465e66ea3cb0bf01db08c045689a55ed307230676dd9d9a468e48a9066"
+        }
+      ],
+      "brief": {
+        "version": "enemy-presentation-1",
+        "partsVersion": "enemy-parts-1",
+        "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+        "skeleton": "SKEL_DRAKE",
+        "facing": "LEFT",
+        "locomotion": "WALK",
+        "shape": "A left-facing wingless quadruped with a long jaw, one visible side eye, a thick articulated neck, four clawed feet, a hooked tail and separate crystal ridges. Unlike the two-legged wyvern it never flies",
+        "lighting": "Indexed color ramps, dark stepped outlines, upper-left light and sparse authored highlight clusters. Keep eyes and teeth distinct from material tints.",
+        "motion": "Compress four legs, lift the neck and open the separate jaw, then drive the muzzle down and forward. Follow with the neck, crystal back and tail. Fold the forelegs and lower the jaw on defeat. A bite contact never invents elemental breath or extra hits",
+        "variant": "Strong drakes add separate forehead, shoulder and tail crystals. Preserve the four-legged anatomy; do not enlarge the entire image as a substitute for new parts.",
+        "contract": "256 by 224 native pixels; ground reference 208. WALK has planted feet, FLOAT has no feet and an elevated hem, ROOTED has fixed roots even during a lunge. Rooted battlefield placement accepts a bounded rootOffset on a larger transparent surface. Draw at placement minus the returned origin, using the returned width and height; contact, feet and shadow remain in native placement coordinates. Contact is the visible weapon, claw, mandible or muzzle at impact. Keep source digests and seed/enemyId stable. Presentation never changes CTB, damage, drops or behavior trees."
+      }
+    },
+    {
+      "recipe": {
+        "version": "enemy-presentation-1",
+        "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+        "seed": 76544,
+        "enemyId": "review/DEMON",
+        "skeleton": "SKEL_DEMON",
+        "rank": "NORMAL",
+        "asset": "DEMON",
+        "tone": 1,
+        "duration": 1320,
+        "impactAt": 594,
+        "stop": 78
+      },
+      "hashes": [
+        {
+          "action": "IDLE",
+          "time": 0,
+          "sha256": "22ffa398a09320c549ff201aa681cd691623524aff79d4eb3fdd5079873a395b"
+        },
+        {
+          "action": "ATTACK",
+          "time": 386,
+          "sha256": "5aad6dfb36f33e873255581b01c6748d7d38ead62820240113c687d0746d6068"
+        },
+        {
+          "action": "ATTACK",
+          "time": 594,
+          "sha256": "8eee5c00a6418fbb19ee37e6f4e69c5d945a017d926a1aedf0f21a9b0c4d8694"
+        },
+        {
+          "action": "ATTACK",
+          "time": 1056,
+          "sha256": "d56554fe69f6dfd494bd6cc6b05ac639304aa58f97e7e52cf69a2f1984af2f7a"
+        },
+        {
+          "action": "HURT",
+          "time": 70,
+          "sha256": "9162b1d2916e0a49edcfd6b06a5699abaf4823dade5b5b5be5d532fffd002538"
+        },
+        {
+          "action": "DEFEAT",
+          "time": 250,
+          "sha256": "91db18999f40b018d6b6b5256404ff73f9a99bfedd61b1ae9c3bf4f5eb35fb2f"
+        }
+      ],
+      "brief": {
+        "version": "enemy-presentation-1",
+        "partsVersion": "enemy-parts-1",
+        "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+        "skeleton": "SKEL_DEMON",
+        "facing": "LEFT",
+        "locomotion": "WALK",
+        "shape": "A left-facing horned executioner with one visible side eye, tusks, a broad chest, cloven hooves, a folded membrane mantle and one broad hooked blade. Keep curved horns and the weapon separate",
+        "lighting": "Indexed color ramps, dark stepped outlines, upper-left light and sparse authored highlight clusters. Keep eyes and teeth distinct from material tints.",
+        "motion": "Load the hips and leading shoulder, raise the broad blade and cut diagonally across the body, then recover with a delayed head and membrane mantle. Keep the hand on the grip and both hooves planted. Bend the knees and lower the head on defeat; do not invent spells or extra hits",
+        "variant": "Strong demons add a separate iron crown, a second pauldron and a layered membrane mantle. Preserve the one true weapon contact and the side eye.",
+        "contract": "256 by 224 native pixels; ground reference 208. WALK has planted feet, FLOAT has no feet and an elevated hem, ROOTED has fixed roots even during a lunge. Rooted battlefield placement accepts a bounded rootOffset on a larger transparent surface. Draw at placement minus the returned origin, using the returned width and height; contact, feet and shadow remain in native placement coordinates. Contact is the visible weapon, claw, mandible or muzzle at impact. Keep source digests and seed/enemyId stable. Presentation never changes CTB, damage, drops or behavior trees."
+      }
+    },
+    {
+      "recipe": {
+        "version": "enemy-presentation-1",
+        "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+        "seed": 76544,
+        "enemyId": "review/DRAKE_LARGE",
+        "skeleton": "SKEL_DRAKE",
+        "rank": "ELITE",
+        "asset": "DRAKE_LARGE",
+        "tone": 2,
+        "duration": 1480,
+        "impactAt": 666,
+        "stop": 72
+      },
+      "hashes": [
+        {
+          "action": "IDLE",
+          "time": 0,
+          "sha256": "1df701c45f4ca8adfda4550af3818196e57e70cb70a462fca6bcff50df1b23e5"
+        },
+        {
+          "action": "ATTACK",
+          "time": 433,
+          "sha256": "be9abd05d12b22ae6962aa79b415e50fe7b9b2d04539c06b8ccee65b316e1fb6"
+        },
+        {
+          "action": "ATTACK",
+          "time": 666,
+          "sha256": "75ed1a073fcf3090c1cc140c3d924245096de0b3b5033c6338dd3ccdda8c311b"
+        },
+        {
+          "action": "ATTACK",
+          "time": 1184,
+          "sha256": "5cfc19666ff34ee7447255680ee5b430481b6de0dfd59f2d513518ea3c0fca85"
+        },
+        {
+          "action": "HURT",
+          "time": 70,
+          "sha256": "a1bf2d0daee9f85609122fb95ebcf34e49356f1504b4d1ac61623e50463a12b4"
+        },
+        {
+          "action": "DEFEAT",
+          "time": 250,
+          "sha256": "ccc26fec2c7c39c824e13fac07d6b19bd3b1039b63e77933cc1e6ac22952e838"
+        }
+      ],
+      "brief": {
+        "version": "enemy-presentation-1",
+        "partsVersion": "enemy-parts-1",
+        "partsDigest": "19e7358657a46832f4258a1b3071f301eb7d452a21f4d28e49f859a330018915",
+        "skeleton": "SKEL_DRAKE",
+        "facing": "LEFT",
+        "locomotion": "WALK",
+        "shape": "A left-facing wingless quadruped with a long jaw, one visible side eye, a thick articulated neck, four clawed feet, a hooked tail and separate crystal ridges. Unlike the two-legged wyvern it never flies",
+        "lighting": "Indexed color ramps, dark stepped outlines, upper-left light and sparse authored highlight clusters. Keep eyes and teeth distinct from material tints.",
+        "motion": "Compress four legs, lift the neck and open the separate jaw, then drive the muzzle down and forward. Follow with the neck, crystal back and tail. Fold the forelegs and lower the jaw on defeat. A bite contact never invents elemental breath or extra hits",
+        "variant": "Strong drakes add separate forehead, shoulder and tail crystals. Preserve the four-legged anatomy; do not enlarge the entire image as a substitute for new parts.",
+        "contract": "256 by 224 native pixels; ground reference 208. WALK has planted feet, FLOAT has no feet and an elevated hem, ROOTED has fixed roots even during a lunge. Rooted battlefield placement accepts a bounded rootOffset on a larger transparent surface. Draw at placement minus the returned origin, using the returned width and height; contact, feet and shadow remain in native placement coordinates. Contact is the visible weapon, claw, mandible or muzzle at impact. Keep source digests and seed/enemyId stable. Presentation never changes CTB, damage, drops or behavior trees."
+      }
+    },
+    {
+      "recipe": {
+        "version": "enemy-presentation-1",
+        "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+        "seed": 76544,
+        "enemyId": "review/DEMON_LARGE",
+        "skeleton": "SKEL_DEMON",
+        "rank": "ELITE",
+        "asset": "DEMON_LARGE",
+        "tone": 0,
+        "duration": 1320,
+        "impactAt": 594,
+        "stop": 78
+      },
+      "hashes": [
+        {
+          "action": "IDLE",
+          "time": 0,
+          "sha256": "13af59cd1a1be5603bc28c73c06557155780b20f6f2ee14c8ac43b73bf874481"
+        },
+        {
+          "action": "ATTACK",
+          "time": 386,
+          "sha256": "9739810c5be843f9fc59cc523e9445771c27877bfa74d9fe32e55566105cc408"
+        },
+        {
+          "action": "ATTACK",
+          "time": 594,
+          "sha256": "9cda201b8f975536037889662eb567a020dffc85d495873db6a2d1ed92efc030"
+        },
+        {
+          "action": "ATTACK",
+          "time": 1056,
+          "sha256": "8fd3993856b9bc374854492277927a31ade90b1d1317aa5aba9f90f7f5e2bdaa"
+        },
+        {
+          "action": "HURT",
+          "time": 70,
+          "sha256": "2ddc61c3bb5efc308293ec9e383aa02d51706cdfedb032bb3f28918174773e65"
+        },
+        {
+          "action": "DEFEAT",
+          "time": 250,
+          "sha256": "708e26005d5b04da200b35bf3cf34b88edda37ed081308884a78db6716a1ba97"
+        }
+      ],
+      "brief": {
+        "version": "enemy-presentation-1",
+        "partsVersion": "enemy-parts-1",
+        "partsDigest": "b5f4c71ac7a48b7e2a11e1adff2ab14dcc11b2c5e1713bd149b5ab3cc80e30f8",
+        "skeleton": "SKEL_DEMON",
+        "facing": "LEFT",
+        "locomotion": "WALK",
+        "shape": "A left-facing horned executioner with one visible side eye, tusks, a broad chest, cloven hooves, a folded membrane mantle and one broad hooked blade. Keep curved horns and the weapon separate",
+        "lighting": "Indexed color ramps, dark stepped outlines, upper-left light and sparse authored highlight clusters. Keep eyes and teeth distinct from material tints.",
+        "motion": "Load the hips and leading shoulder, raise the broad blade and cut diagonally across the body, then recover with a delayed head and membrane mantle. Keep the hand on the grip and both hooves planted. Bend the knees and lower the head on defeat; do not invent spells or extra hits",
+        "variant": "Strong demons add a separate iron crown, a second pauldron and a layered membrane mantle. Preserve the one true weapon contact and the side eye.",
+        "contract": "256 by 224 native pixels; ground reference 208. WALK has planted feet, FLOAT has no feet and an elevated hem, ROOTED has fixed roots even during a lunge. Rooted battlefield placement accepts a bounded rootOffset on a larger transparent surface. Draw at placement minus the returned origin, using the returned width and height; contact, feet and shadow remain in native placement coordinates. Contact is the visible weapon, claw, mandible or muzzle at impact. Keep source digests and seed/enemyId stable. Presentation never changes CTB, damage, drops or behavior trees."
+      }
+    }
+  ]
+}
