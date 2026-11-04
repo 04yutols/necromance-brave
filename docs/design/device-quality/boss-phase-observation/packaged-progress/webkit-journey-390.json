@@ -1,0 +1,2549 @@
+{
+  "version": "progression-device-report-2",
+  "sessionId": "107e5bdf-22fd-455d-9c22-07c0089172d5",
+  "startedAt": "2026-11-04T05:35:33.951Z",
+  "device": {
+    "classification": "DESKTOP_PREFLIGHT",
+    "model": "",
+    "os": "",
+    "browser": "",
+    "conditions": ""
+  },
+  "droppedRecords": 0,
+  "records": [
+    {
+      "kind": "PAGE_OPEN",
+      "at": "2026-11-04T05:35:33.953Z",
+      "pageMs": 170,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "build": {
+        "commit": "a7040e6466c531e0edff15b9ea59e7b582f86778",
+        "dirty": false
+      },
+      "observationVersion": "battle-command-observation-1",
+      "url": "http://127.0.0.1:4191/progression-a7040e6466c5",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "online": true,
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visual": {
+          "width": 390,
+          "height": 844
+        },
+        "reducedMotion": true
+      },
+      "resumed": false,
+      "navigation": [
+        {
+          "type": "navigate"
+        }
+      ]
+    },
+    {
+      "kind": "PAGESHOW",
+      "at": "2026-11-04T05:35:33.963Z",
+      "pageMs": 180,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "persisted": false
+    },
+    {
+      "kind": "CHECKPOINT",
+      "at": "2026-11-04T05:35:34.096Z",
+      "pageMs": 313,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "reason": "BOOT",
+      "state": {
+        "screen": "registration",
+        "townTab": "hub",
+        "busy": true,
+        "atTown": null,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": null
+      },
+      "memorySha256": null,
+      "persistedSha256": null,
+      "revision": null,
+      "matches": null,
+      "inconsistent": false,
+      "issue": null,
+      "previousPagePersistedSha256": null,
+      "persistedMatchesPreviousPage": null
+    },
+    {
+      "kind": "STATE",
+      "at": "2026-11-04T05:35:34.117Z",
+      "pageMs": 334,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "state": {
+        "screen": "registration",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": null,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": null
+      }
+    },
+    {
+      "kind": "CONDITIONS",
+      "at": "2026-11-04T05:35:37.471Z",
+      "pageMs": 3688,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "device": {
+        "classification": "DESKTOP_PREFLIGHT",
+        "model": "",
+        "os": "",
+        "browser": "",
+        "conditions": ""
+      }
+    },
+    {
+      "kind": "UI_CLICK",
+      "at": "2026-11-04T05:35:37.502Z",
+      "pageMs": 3719,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "id": null,
+      "action": "register",
+      "value": "",
+      "trusted": true,
+      "disabled": false
+    },
+    {
+      "kind": "ACTION_BEGIN",
+      "at": "2026-11-04T05:35:37.502Z",
+      "pageMs": 3720,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "action": "register",
+      "value": "",
+      "trusted": true,
+      "state": {
+        "screen": "registration",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": null,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": null
+      }
+    },
+    {
+      "kind": "STATE",
+      "at": "2026-11-04T05:35:37.518Z",
+      "pageMs": 3735,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "state": {
+        "screen": "scout",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": null,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": null
+      }
+    },
+    {
+      "kind": "ACTION_END",
+      "at": "2026-11-04T05:35:37.518Z",
+      "pageMs": 3735,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "action": "register",
+      "value": "",
+      "outcome": "COMPLETED",
+      "before": {
+        "screen": "registration",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": null,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": null
+      },
+      "after": {
+        "screen": "scout",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": null,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": null
+      },
+      "battle": null,
+      "battleObservation": {
+        "version": "battle-command-observation-1",
+        "resolution": null,
+        "playback": {
+          "status": "NO_EVENTS",
+          "reason": null,
+          "speed": "SKIP",
+          "reducedMotion": true,
+          "sceneReady": false,
+          "bossRenderer": false,
+          "finalRenderedPhase": null,
+          "transitions": []
+        },
+        "phaseTransition": null,
+        "limits": {
+          "resolvedEventIsNotVisualCompletion": true,
+          "renderCallbacksAreNotPresentedFrames": true
+        }
+      },
+      "handlerAndPresentationMs": 15,
+      "clickDispatchMs": 2,
+      "visibilityChanged": false,
+      "callbackIntervals": {
+        "count": 0,
+        "p95Ms": null,
+        "maxMs": null,
+        "over50Count": 0,
+        "omittedCount": 0
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visual": {
+          "width": 390,
+          "height": 844
+        },
+        "reducedMotion": true
+      }
+    },
+    {
+      "kind": "UI_CLICK",
+      "at": "2026-11-04T05:35:37.818Z",
+      "pageMs": 4035,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "id": null,
+      "action": "confirm-party",
+      "value": "",
+      "trusted": true,
+      "disabled": false
+    },
+    {
+      "kind": "ACTION_BEGIN",
+      "at": "2026-11-04T05:35:37.818Z",
+      "pageMs": 4035,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "action": "confirm-party",
+      "value": "",
+      "trusted": true,
+      "state": {
+        "screen": "scout",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": null,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": null
+      }
+    },
+    {
+      "kind": "STATE",
+      "at": "2026-11-04T05:35:37.940Z",
+      "pageMs": 4157,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "state": {
+        "screen": "town",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": true,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 1,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_01_TOWN",
+          "depth": 1,
+          "combatSerial": 0,
+          "lastSettledCombatSerial": null,
+          "collectedCol": 0,
+          "randomState": 104038970,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 429,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      }
+    },
+    {
+      "kind": "ACTION_END",
+      "at": "2026-11-04T05:35:37.940Z",
+      "pageMs": 4157,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "action": "confirm-party",
+      "value": "",
+      "outcome": "COMPLETED",
+      "before": {
+        "screen": "scout",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": null,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": null
+      },
+      "after": {
+        "screen": "town",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": true,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 1,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_01_TOWN",
+          "depth": 1,
+          "combatSerial": 0,
+          "lastSettledCombatSerial": null,
+          "collectedCol": 0,
+          "randomState": 104038970,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 429,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      },
+      "battle": null,
+      "battleObservation": {
+        "version": "battle-command-observation-1",
+        "resolution": null,
+        "playback": {
+          "status": "NO_EVENTS",
+          "reason": null,
+          "speed": "SKIP",
+          "reducedMotion": true,
+          "sceneReady": false,
+          "bossRenderer": false,
+          "finalRenderedPhase": null,
+          "transitions": []
+        },
+        "phaseTransition": null,
+        "limits": {
+          "resolvedEventIsNotVisualCompletion": true,
+          "renderCallbacksAreNotPresentedFrames": true
+        }
+      },
+      "handlerAndPresentationMs": 122,
+      "clickDispatchMs": 0,
+      "visibilityChanged": false,
+      "callbackIntervals": {
+        "count": 1,
+        "p95Ms": 36,
+        "maxMs": 36,
+        "over50Count": 0,
+        "omittedCount": 0
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visual": {
+          "width": 390,
+          "height": 844
+        },
+        "reducedMotion": true
+      }
+    },
+    {
+      "kind": "UI_CLICK",
+      "at": "2026-11-04T05:35:37.988Z",
+      "pageMs": 4205,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "id": "town-depart",
+      "action": "navigate",
+      "value": "map",
+      "trusted": true,
+      "disabled": false
+    },
+    {
+      "kind": "ACTION_BEGIN",
+      "at": "2026-11-04T05:35:37.988Z",
+      "pageMs": 4206,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "action": "navigate",
+      "value": "map",
+      "trusted": true,
+      "state": {
+        "screen": "town",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": true,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 1,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_01_TOWN",
+          "depth": 1,
+          "combatSerial": 0,
+          "lastSettledCombatSerial": null,
+          "collectedCol": 0,
+          "randomState": 104038970,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 429,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      }
+    },
+    {
+      "kind": "STATE",
+      "at": "2026-11-04T05:35:38.142Z",
+      "pageMs": 4359,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "state": {
+        "screen": "map",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": true,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 1,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_01_TOWN",
+          "depth": 1,
+          "combatSerial": 0,
+          "lastSettledCombatSerial": null,
+          "collectedCol": 0,
+          "randomState": 104038970,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 429,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      }
+    },
+    {
+      "kind": "ACTION_END",
+      "at": "2026-11-04T05:35:38.142Z",
+      "pageMs": 4359,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "action": "navigate",
+      "value": "map",
+      "outcome": "COMPLETED",
+      "before": {
+        "screen": "town",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": true,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 1,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_01_TOWN",
+          "depth": 1,
+          "combatSerial": 0,
+          "lastSettledCombatSerial": null,
+          "collectedCol": 0,
+          "randomState": 104038970,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 429,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      },
+      "after": {
+        "screen": "map",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": true,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 1,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_01_TOWN",
+          "depth": 1,
+          "combatSerial": 0,
+          "lastSettledCombatSerial": null,
+          "collectedCol": 0,
+          "randomState": 104038970,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 429,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      },
+      "battle": null,
+      "battleObservation": {
+        "version": "battle-command-observation-1",
+        "resolution": null,
+        "playback": {
+          "status": "NO_EVENTS",
+          "reason": null,
+          "speed": "SKIP",
+          "reducedMotion": true,
+          "sceneReady": false,
+          "bossRenderer": false,
+          "finalRenderedPhase": null,
+          "transitions": []
+        },
+        "phaseTransition": null,
+        "limits": {
+          "resolvedEventIsNotVisualCompletion": true,
+          "renderCallbacksAreNotPresentedFrames": true
+        }
+      },
+      "handlerAndPresentationMs": 154,
+      "clickDispatchMs": 5,
+      "visibilityChanged": false,
+      "callbackIntervals": {
+        "count": 1,
+        "p95Ms": 26,
+        "maxMs": 26,
+        "over50Count": 0,
+        "omittedCount": 0
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visual": {
+          "width": 390,
+          "height": 844
+        },
+        "reducedMotion": true
+      }
+    },
+    {
+      "kind": "UI_CLICK",
+      "at": "2026-11-04T05:35:38.188Z",
+      "pageMs": 4406,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "id": "map-depart",
+      "action": "spot",
+      "value": "1",
+      "trusted": true,
+      "disabled": false
+    },
+    {
+      "kind": "ACTION_BEGIN",
+      "at": "2026-11-04T05:35:38.189Z",
+      "pageMs": 4406,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "action": "spot",
+      "value": "1",
+      "trusted": true,
+      "state": {
+        "screen": "map",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": true,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 1,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_01_TOWN",
+          "depth": 1,
+          "combatSerial": 0,
+          "lastSettledCombatSerial": null,
+          "collectedCol": 0,
+          "randomState": 104038970,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 429,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      }
+    },
+    {
+      "kind": "STATE",
+      "at": "2026-11-04T05:35:38.415Z",
+      "pageMs": 4632,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "state": {
+        "screen": "explore",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": false,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 1,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_02_FIELD",
+          "depth": 1,
+          "combatSerial": 0,
+          "lastSettledCombatSerial": null,
+          "collectedCol": 0,
+          "randomState": 104038970,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 429,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      }
+    },
+    {
+      "kind": "ACTION_END",
+      "at": "2026-11-04T05:35:38.415Z",
+      "pageMs": 4632,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "action": "spot",
+      "value": "1",
+      "outcome": "COMPLETED",
+      "before": {
+        "screen": "map",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": true,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 1,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_01_TOWN",
+          "depth": 1,
+          "combatSerial": 0,
+          "lastSettledCombatSerial": null,
+          "collectedCol": 0,
+          "randomState": 104038970,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 429,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      },
+      "after": {
+        "screen": "explore",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": false,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 1,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_02_FIELD",
+          "depth": 1,
+          "combatSerial": 0,
+          "lastSettledCombatSerial": null,
+          "collectedCol": 0,
+          "randomState": 104038970,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 429,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      },
+      "battle": null,
+      "battleObservation": {
+        "version": "battle-command-observation-1",
+        "resolution": null,
+        "playback": {
+          "status": "NO_EVENTS",
+          "reason": null,
+          "speed": "SKIP",
+          "reducedMotion": true,
+          "sceneReady": false,
+          "bossRenderer": false,
+          "finalRenderedPhase": null,
+          "transitions": []
+        },
+        "phaseTransition": null,
+        "limits": {
+          "resolvedEventIsNotVisualCompletion": true,
+          "renderCallbacksAreNotPresentedFrames": true
+        }
+      },
+      "handlerAndPresentationMs": 226,
+      "clickDispatchMs": 5,
+      "visibilityChanged": false,
+      "callbackIntervals": {
+        "count": 1,
+        "p95Ms": 70,
+        "maxMs": 70,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visual": {
+          "width": 390,
+          "height": 844
+        },
+        "reducedMotion": true
+      }
+    },
+    {
+      "kind": "UI_CLICK",
+      "at": "2026-11-04T05:35:38.434Z",
+      "pageMs": 4651,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "id": "route-lane-1",
+      "action": "node",
+      "value": "1",
+      "trusted": true,
+      "disabled": false
+    },
+    {
+      "kind": "ACTION_BEGIN",
+      "at": "2026-11-04T05:35:38.434Z",
+      "pageMs": 4652,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "action": "node",
+      "value": "1",
+      "trusted": true,
+      "state": {
+        "screen": "explore",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": false,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 1,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_02_FIELD",
+          "depth": 1,
+          "combatSerial": 0,
+          "lastSettledCombatSerial": null,
+          "collectedCol": 0,
+          "randomState": 104038970,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 429,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      }
+    },
+    {
+      "kind": "STATE",
+      "at": "2026-11-04T05:35:38.665Z",
+      "pageMs": 4882,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "state": {
+        "screen": "explore",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": false,
+        "combat": true,
+        "storageIssue": null,
+        "enemy": {
+          "id": "ENEMY_F001_0",
+          "rank": "NORMAL",
+          "phase": null,
+          "hp": 606,
+          "maxHp": 606,
+          "intent": null
+        },
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 1,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_02_FIELD",
+          "depth": 1,
+          "combatSerial": 1,
+          "lastSettledCombatSerial": null,
+          "collectedCol": 0,
+          "randomState": 104038970,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 429,
+              "sp": 100
+            }
+          ],
+          "pendingNode": "SPOT_02_FIELD_1_1",
+          "hasCombatSnapshot": true
+        }
+      }
+    },
+    {
+      "kind": "ACTION_END",
+      "at": "2026-11-04T05:35:38.665Z",
+      "pageMs": 4882,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "action": "node",
+      "value": "1",
+      "outcome": "COMPLETED",
+      "before": {
+        "screen": "explore",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": false,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 1,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_02_FIELD",
+          "depth": 1,
+          "combatSerial": 0,
+          "lastSettledCombatSerial": null,
+          "collectedCol": 0,
+          "randomState": 104038970,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 429,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      },
+      "after": {
+        "screen": "explore",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": false,
+        "combat": true,
+        "storageIssue": null,
+        "enemy": {
+          "id": "ENEMY_F001_0",
+          "rank": "NORMAL",
+          "phase": null,
+          "hp": 606,
+          "maxHp": 606,
+          "intent": null
+        },
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 1,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_02_FIELD",
+          "depth": 1,
+          "combatSerial": 1,
+          "lastSettledCombatSerial": null,
+          "collectedCol": 0,
+          "randomState": 104038970,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 429,
+              "sp": 100
+            }
+          ],
+          "pendingNode": "SPOT_02_FIELD_1_1",
+          "hasCombatSnapshot": true
+        }
+      },
+      "battle": null,
+      "battleObservation": {
+        "version": "battle-command-observation-1",
+        "resolution": null,
+        "playback": {
+          "status": "NO_EVENTS",
+          "reason": null,
+          "speed": "SKIP",
+          "reducedMotion": true,
+          "sceneReady": false,
+          "bossRenderer": false,
+          "finalRenderedPhase": null,
+          "transitions": []
+        },
+        "phaseTransition": null,
+        "limits": {
+          "resolvedEventIsNotVisualCompletion": true,
+          "renderCallbacksAreNotPresentedFrames": true
+        }
+      },
+      "handlerAndPresentationMs": 230,
+      "clickDispatchMs": 1,
+      "visibilityChanged": false,
+      "callbackIntervals": {
+        "count": 1,
+        "p95Ms": 67,
+        "maxMs": 67,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visual": {
+          "width": 390,
+          "height": 844
+        },
+        "reducedMotion": true
+      }
+    },
+    {
+      "kind": "UI_CLICK",
+      "at": "2026-11-04T05:35:38.735Z",
+      "pageMs": 4952,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "id": null,
+      "action": "act",
+      "value": "NORMAL",
+      "trusted": true,
+      "disabled": false
+    },
+    {
+      "kind": "ACTION_BEGIN",
+      "at": "2026-11-04T05:35:38.735Z",
+      "pageMs": 4952,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "action": "act",
+      "value": "NORMAL",
+      "trusted": true,
+      "state": {
+        "screen": "explore",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": false,
+        "combat": true,
+        "storageIssue": null,
+        "enemy": {
+          "id": "ENEMY_F001_0",
+          "rank": "NORMAL",
+          "phase": null,
+          "hp": 606,
+          "maxHp": 606,
+          "intent": null
+        },
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 1,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_02_FIELD",
+          "depth": 1,
+          "combatSerial": 1,
+          "lastSettledCombatSerial": null,
+          "collectedCol": 0,
+          "randomState": 104038970,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 429,
+              "sp": 100
+            }
+          ],
+          "pendingNode": "SPOT_02_FIELD_1_1",
+          "hasCombatSnapshot": true
+        }
+      }
+    },
+    {
+      "kind": "STATE",
+      "at": "2026-11-04T05:35:39.003Z",
+      "pageMs": 5220,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "state": {
+        "screen": "explore",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": false,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 2,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_02_FIELD",
+          "depth": 2,
+          "combatSerial": 1,
+          "lastSettledCombatSerial": 1,
+          "collectedCol": 32,
+          "randomState": 3887476690,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 482,
+              "sp": 80
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 427,
+              "sp": 62
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 500,
+              "sp": 62
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      }
+    },
+    {
+      "kind": "ACTION_END",
+      "at": "2026-11-04T05:35:39.003Z",
+      "pageMs": 5221,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "action": "act",
+      "value": "NORMAL",
+      "outcome": "COMPLETED",
+      "before": {
+        "screen": "explore",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": false,
+        "combat": true,
+        "storageIssue": null,
+        "enemy": {
+          "id": "ENEMY_F001_0",
+          "rank": "NORMAL",
+          "phase": null,
+          "hp": 606,
+          "maxHp": 606,
+          "intent": null
+        },
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 1,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_02_FIELD",
+          "depth": 1,
+          "combatSerial": 1,
+          "lastSettledCombatSerial": null,
+          "collectedCol": 0,
+          "randomState": 104038970,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 429,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 429,
+              "sp": 100
+            }
+          ],
+          "pendingNode": "SPOT_02_FIELD_1_1",
+          "hasCombatSnapshot": true
+        }
+      },
+      "after": {
+        "screen": "explore",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": false,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 2,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_02_FIELD",
+          "depth": 2,
+          "combatSerial": 1,
+          "lastSettledCombatSerial": 1,
+          "collectedCol": 32,
+          "randomState": 3887476690,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 482,
+              "sp": 80
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 427,
+              "sp": 62
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 500,
+              "sp": 62
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      },
+      "battle": {
+        "finished": true,
+        "won": true,
+        "enemyId": "ENEMY_F001_0",
+        "enemyRank": "NORMAL",
+        "serial": 1
+      },
+      "battleObservation": {
+        "version": "battle-command-observation-1",
+        "resolution": {
+          "before": {
+            "id": "ENEMY_F001_0",
+            "rank": "NORMAL",
+            "phase": null,
+            "hp": 606,
+            "maxHp": 606,
+            "intent": null
+          },
+          "after": {
+            "id": "ENEMY_F001_0",
+            "rank": "NORMAL",
+            "phase": null,
+            "hp": 0,
+            "maxHp": 606,
+            "intent": null
+          },
+          "eventCount": 5,
+          "omittedEvents": 0,
+          "phaseChanges": [],
+          "enemyActions": [
+            {
+              "castId": "ENEMY_F001_0/1/0",
+              "enemyId": "ENEMY_F001_0",
+              "nodeId": "ENEMY_F001_0_NORMAL",
+              "results": [
+                {
+                  "actorId": "TANK",
+                  "hpBefore": 429,
+                  "hpAfter": 320,
+                  "hits": [
+                    109
+                  ],
+                  "parried": false,
+                  "evaded": false
+                }
+              ]
+            }
+          ]
+        },
+        "playback": {
+          "status": "SKIPPED",
+          "reason": "SPEED_SKIP",
+          "speed": "SKIP",
+          "reducedMotion": true,
+          "sceneReady": true,
+          "bossRenderer": false,
+          "finalRenderedPhase": null,
+          "transitions": []
+        },
+        "phaseTransition": null,
+        "limits": {
+          "resolvedEventIsNotVisualCompletion": true,
+          "renderCallbacksAreNotPresentedFrames": true
+        }
+      },
+      "handlerAndPresentationMs": 268,
+      "clickDispatchMs": 1,
+      "visibilityChanged": false,
+      "callbackIntervals": {
+        "count": 1,
+        "p95Ms": 66,
+        "maxMs": 66,
+        "over50Count": 1,
+        "omittedCount": 0
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visual": {
+          "width": 390,
+          "height": 844
+        },
+        "reducedMotion": true
+      }
+    },
+    {
+      "kind": "UI_CLICK",
+      "at": "2026-11-04T05:35:39.035Z",
+      "pageMs": 5252,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "id": "result-continue",
+      "action": null,
+      "value": null,
+      "trusted": true,
+      "disabled": false
+    },
+    {
+      "kind": "UI_CLICK",
+      "at": "2026-11-04T05:35:39.185Z",
+      "pageMs": 5402,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "id": "expedition-return",
+      "action": "return",
+      "value": "",
+      "trusted": true,
+      "disabled": false
+    },
+    {
+      "kind": "ACTION_BEGIN",
+      "at": "2026-11-04T05:35:39.185Z",
+      "pageMs": 5402,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "action": "return",
+      "value": "",
+      "trusted": true,
+      "state": {
+        "screen": "explore",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": false,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 2,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_02_FIELD",
+          "depth": 2,
+          "combatSerial": 1,
+          "lastSettledCombatSerial": 1,
+          "collectedCol": 32,
+          "randomState": 3887476690,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 482,
+              "sp": 80
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 427,
+              "sp": 62
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 500,
+              "sp": 62
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      }
+    },
+    {
+      "kind": "STATE",
+      "at": "2026-11-04T05:35:39.537Z",
+      "pageMs": 5754,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "state": {
+        "screen": "town",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": true,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 2,
+          "wallet": {
+            "col": 32,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_01_TOWN",
+          "depth": 1,
+          "combatSerial": 1,
+          "lastSettledCombatSerial": 1,
+          "collectedCol": 0,
+          "randomState": 3887476690,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 536,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 500,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      }
+    },
+    {
+      "kind": "ACTION_END",
+      "at": "2026-11-04T05:35:39.537Z",
+      "pageMs": 5755,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "action": "return",
+      "value": "",
+      "outcome": "COMPLETED",
+      "before": {
+        "screen": "explore",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": false,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 2,
+          "wallet": {
+            "col": 0,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_02_FIELD",
+          "depth": 2,
+          "combatSerial": 1,
+          "lastSettledCombatSerial": 1,
+          "collectedCol": 32,
+          "randomState": 3887476690,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 482,
+              "sp": 80
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 427,
+              "sp": 62
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 500,
+              "sp": 62
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      },
+      "after": {
+        "screen": "town",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": true,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 2,
+          "wallet": {
+            "col": 32,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_01_TOWN",
+          "depth": 1,
+          "combatSerial": 1,
+          "lastSettledCombatSerial": 1,
+          "collectedCol": 0,
+          "randomState": 3887476690,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 536,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 500,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      },
+      "battle": null,
+      "battleObservation": {
+        "version": "battle-command-observation-1",
+        "resolution": null,
+        "playback": {
+          "status": "NO_EVENTS",
+          "reason": null,
+          "speed": "SKIP",
+          "reducedMotion": true,
+          "sceneReady": false,
+          "bossRenderer": false,
+          "finalRenderedPhase": null,
+          "transitions": []
+        },
+        "phaseTransition": null,
+        "limits": {
+          "resolvedEventIsNotVisualCompletion": true,
+          "renderCallbacksAreNotPresentedFrames": true
+        }
+      },
+      "handlerAndPresentationMs": 352,
+      "clickDispatchMs": 1,
+      "visibilityChanged": false,
+      "callbackIntervals": {
+        "count": 3,
+        "p95Ms": 70,
+        "maxMs": 70,
+        "over50Count": 2,
+        "omittedCount": 0
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visual": {
+          "width": 390,
+          "height": 844
+        },
+        "reducedMotion": true
+      }
+    },
+    {
+      "kind": "CONDITIONS",
+      "at": "2026-11-04T05:35:39.752Z",
+      "pageMs": 5969,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "device": {
+        "classification": "DESKTOP_PREFLIGHT",
+        "model": "",
+        "os": "",
+        "browser": "",
+        "conditions": ""
+      }
+    },
+    {
+      "kind": "CHECKPOINT",
+      "at": "2026-11-04T05:35:39.756Z",
+      "pageMs": 5973,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "reason": "MANUAL",
+      "state": {
+        "screen": "town",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": true,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 2,
+          "wallet": {
+            "col": 32,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_01_TOWN",
+          "depth": 1,
+          "combatSerial": 1,
+          "lastSettledCombatSerial": 1,
+          "collectedCol": 0,
+          "randomState": 3887476690,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 536,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 500,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      },
+      "memorySha256": "9d17be6e969da363dafc83e89b48833ab8a01e090879c0c57f6ce2138720aba7",
+      "persistedSha256": "9d17be6e969da363dafc83e89b48833ab8a01e090879c0c57f6ce2138720aba7",
+      "revision": 7,
+      "matches": true,
+      "inconsistent": false,
+      "issue": null,
+      "previousPagePersistedSha256": null,
+      "persistedMatchesPreviousPage": null
+    },
+    {
+      "kind": "CONDITIONS",
+      "at": "2026-11-04T05:35:39.803Z",
+      "pageMs": 6020,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "device": {
+        "classification": "DESKTOP_PREFLIGHT",
+        "model": "",
+        "os": "",
+        "browser": "",
+        "conditions": ""
+      }
+    },
+    {
+      "kind": "CHECKPOINT",
+      "at": "2026-11-04T05:35:39.806Z",
+      "pageMs": 6023,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6",
+      "reason": "BEFORE_RELOAD",
+      "state": {
+        "screen": "town",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": true,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 2,
+          "wallet": {
+            "col": 32,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_01_TOWN",
+          "depth": 1,
+          "combatSerial": 1,
+          "lastSettledCombatSerial": 1,
+          "collectedCol": 0,
+          "randomState": 3887476690,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 536,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 500,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      },
+      "memorySha256": "9d17be6e969da363dafc83e89b48833ab8a01e090879c0c57f6ce2138720aba7",
+      "persistedSha256": "9d17be6e969da363dafc83e89b48833ab8a01e090879c0c57f6ce2138720aba7",
+      "revision": 7,
+      "matches": true,
+      "inconsistent": false,
+      "issue": null,
+      "previousPagePersistedSha256": null,
+      "persistedMatchesPreviousPage": null
+    },
+    {
+      "kind": "RELOAD_REQUEST",
+      "at": "2026-11-04T05:35:39.806Z",
+      "pageMs": 6023,
+      "pageId": "4aa17c2e-ea28-4417-91eb-de556c56d0f6"
+    },
+    {
+      "kind": "PAGE_OPEN",
+      "at": "2026-11-04T05:35:40.958Z",
+      "pageMs": 1149,
+      "pageId": "2b4b1eb4-e8ca-4459-90c2-e341e7bf1ec0",
+      "build": {
+        "commit": "a7040e6466c531e0edff15b9ea59e7b582f86778",
+        "dirty": false
+      },
+      "observationVersion": "battle-command-observation-1",
+      "url": "http://127.0.0.1:4191/progression-a7040e6466c5",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "online": true,
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visual": {
+          "width": 390,
+          "height": 844
+        },
+        "reducedMotion": true
+      },
+      "resumed": true,
+      "navigation": [
+        {
+          "type": "reload"
+        }
+      ]
+    },
+    {
+      "kind": "PAGESHOW",
+      "at": "2026-11-04T05:35:40.959Z",
+      "pageMs": 1150,
+      "pageId": "2b4b1eb4-e8ca-4459-90c2-e341e7bf1ec0",
+      "persisted": false
+    },
+    {
+      "kind": "CHECKPOINT",
+      "at": "2026-11-04T05:35:41.094Z",
+      "pageMs": 1285,
+      "pageId": "2b4b1eb4-e8ca-4459-90c2-e341e7bf1ec0",
+      "reason": "BOOT",
+      "state": {
+        "screen": "town",
+        "townTab": "hub",
+        "busy": true,
+        "atTown": true,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 2,
+          "wallet": {
+            "col": 32,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_01_TOWN",
+          "depth": 1,
+          "combatSerial": 1,
+          "lastSettledCombatSerial": 1,
+          "collectedCol": 0,
+          "randomState": 3887476690,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 536,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 500,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      },
+      "memorySha256": "9d17be6e969da363dafc83e89b48833ab8a01e090879c0c57f6ce2138720aba7",
+      "persistedSha256": "9d17be6e969da363dafc83e89b48833ab8a01e090879c0c57f6ce2138720aba7",
+      "revision": 7,
+      "matches": true,
+      "inconsistent": false,
+      "issue": null,
+      "previousPagePersistedSha256": "9d17be6e969da363dafc83e89b48833ab8a01e090879c0c57f6ce2138720aba7",
+      "persistedMatchesPreviousPage": true
+    },
+    {
+      "kind": "STATE",
+      "at": "2026-11-04T05:35:41.122Z",
+      "pageMs": 1313,
+      "pageId": "2b4b1eb4-e8ca-4459-90c2-e341e7bf1ec0",
+      "state": {
+        "screen": "town",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": true,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 2,
+          "wallet": {
+            "col": 32,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_01_TOWN",
+          "depth": 1,
+          "combatSerial": 1,
+          "lastSettledCombatSerial": 1,
+          "collectedCol": 0,
+          "randomState": 3887476690,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 536,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 500,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      }
+    },
+    {
+      "kind": "CONDITIONS",
+      "at": "2026-11-04T05:35:44.722Z",
+      "pageMs": 4913,
+      "pageId": "2b4b1eb4-e8ca-4459-90c2-e341e7bf1ec0",
+      "device": {
+        "classification": "DESKTOP_PREFLIGHT",
+        "model": "",
+        "os": "",
+        "browser": "",
+        "conditions": ""
+      }
+    },
+    {
+      "kind": "CHECKPOINT",
+      "at": "2026-11-04T05:35:44.726Z",
+      "pageMs": 4917,
+      "pageId": "2b4b1eb4-e8ca-4459-90c2-e341e7bf1ec0",
+      "reason": "EXPORT",
+      "state": {
+        "screen": "town",
+        "townTab": "hub",
+        "busy": false,
+        "atTown": true,
+        "combat": false,
+        "storageIssue": null,
+        "enemy": null,
+        "save": {
+          "floor": 1,
+          "seed": 3399674227,
+          "level": 2,
+          "wallet": {
+            "col": 32,
+            "lowOre": 0,
+            "midOre": 0,
+            "highOre": 0,
+            "soulDust": 0
+          },
+          "potions": {
+            "hp": 6,
+            "cleanse": 4
+          },
+          "spot": "SPOT_01_TOWN",
+          "depth": 1,
+          "combatSerial": 1,
+          "lastSettledCombatSerial": 1,
+          "collectedCol": 0,
+          "randomState": 3887476690,
+          "actors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 482,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 536,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 500,
+              "sp": 100
+            }
+          ],
+          "pendingNode": null,
+          "hasCombatSnapshot": false
+        }
+      },
+      "memorySha256": "9d17be6e969da363dafc83e89b48833ab8a01e090879c0c57f6ce2138720aba7",
+      "persistedSha256": "9d17be6e969da363dafc83e89b48833ab8a01e090879c0c57f6ce2138720aba7",
+      "revision": 7,
+      "matches": true,
+      "inconsistent": false,
+      "issue": null,
+      "previousPagePersistedSha256": null,
+      "persistedMatchesPreviousPage": null
+    }
+  ],
+  "journalBackend": "INDEXED_DB_APPEND_ONLY",
+  "pendingJournalRecords": 0,
+  "exportedAt": "2026-11-04T05:35:44.727Z",
+  "currentBuild": {
+    "commit": "a7040e6466c531e0edff15b9ea59e7b582f86778",
+    "dirty": false
+  },
+  "journalFailure": null,
+  "saveDatabase": "necromance-brave-progression-device-v1",
+  "scope": "ACTUAL_GAME_INPUT_AND_SAVE_OBSERVATION",
+  "limits": {
+    "deviceIdentityIndependentlyAttested": false,
+    "physicalTouchLatencyMeasured": false,
+    "presentedFrameFpsMeasured": false,
+    "cloudSyncMeasured": false,
+    "twentyBattlesAutomaticallyCertified": false,
+    "unexpectedUnloadTailGuaranteed": false
+  },
+  "environment": {
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "online": true,
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "visual": {
+        "width": 390,
+        "height": 844
+      },
+      "reducedMotion": true
+    },
+    "memory": null
+  }
+}

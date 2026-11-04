@@ -1,0 +1,23 @@
+{
+  "version": "boss-observation-delivery-review-1",
+  "siteVersionNumber": 14,
+  "implementationCommit": "a7040e6466c531e0edff15b9ea59e7b582f86778",
+  "sourceCommit": "80fa6736d82400d9708ebf8b20a64041e503a965",
+  "entryUrl": "https://necromance-brave-iphone-probe.pebblydance.chatgpt.site/progression-a7040e6466c5",
+  "ownerOnly": true,
+  "retainedFilesVerified": 41,
+  "addedFilesVerified": 21,
+  "archiveHashVerified": true,
+  "workerHashVerified": true,
+  "oldV2SaveAndJournalPreserved": true,
+  "phaseAndPlaybackSeparated": true,
+  "inCombatMeasurementButtonClickable": true,
+  "gameplayRuntimeEngineAndMasterDataPreserved": true,
+  "localCases": 32,
+  "packagedBossCases": 10,
+  "packagedProgressCases": 8,
+  "legacyCases": 4,
+  "physicalBossMeasured": false,
+  "naturalUnlockMeasured": false,
+  "q5Complete": false
+}
