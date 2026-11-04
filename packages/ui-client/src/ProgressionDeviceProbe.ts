@@ -1,4 +1,5 @@
-import type {GameSave,SaveAdapter} from '@necromance/core-runtime';
+import type {GameSave,SaveAdapter,BattleVisualBatch} from '@necromance/core-runtime';
+import {BattleCommandObservation,observeCombatEnemy} from './BattleCommandObservation.js';
 import {uiEscape as esc} from './UIPrimitives.js';
 import {ProgressionJournal} from './ProgressionJournal.js';
 declare const __BUILD_COMMIT__:string;
@@ -6,7 +7,7 @@ declare const __BUILD_DIRTY__:boolean;
 
 export const PROGRESSION_SAVE_DATABASE='necromance-brave-progression-device-v1';
 const SESSION_KEY='necromance-progression-device-session-v2',LEGACY_KEY='necromance-progression-device-session-v1';
-type State={screen:string;townTab:string;busy:boolean;atTown?:boolean;combat:boolean;save?:GameSave;storageIssue?:string};
+type State={screen:string;townTab:string;busy:boolean;atTown?:boolean;combat:boolean;save?:GameSave;storageIssue?:string;enemy?:ReturnType<typeof observeCombatEnemy>};
 type RecordRow={kind:string;at:string;pageMs:number;pageId:string;[key:string]:unknown};
 type Checkpoint={persistedSha256:string|null;memorySha256:string|null;revision:number|null;matches:boolean|null};
 type Session={version:'progression-device-report-2';sessionId:string;startedAt:string;device:{classification:string;model:string;os:string;browser:string;conditions:string};records:RecordRow[];droppedRecords:number;continuation?:{sessionId:string;recordCount:number;droppedRecords:number;checkpoint:RecordRow|null}};
@@ -14,7 +15,7 @@ const hash=async(value:unknown)=>value===undefined?null:Array.from(new Uint8Arra
 const stamp=()=>new Date().toISOString();
 function summary(s:State){
  const g=s.save;
- return {screen:s.screen,townTab:s.townTab,busy:s.busy,atTown:s.atTown??null,combat:s.combat,storageIssue:s.storageIssue??null,save:g?{floor:g.profile.currentActiveFloor,seed:g.profile.masterSeed,level:g.profile.playerLevel,wallet:{...g.inventory.playerWallet},potions:{...g.inventory.player.potions},spot:g.run.activeSpotId,depth:g.run.currentDepth,combatSerial:g.run.combatSerial??0,lastSettledCombatSerial:g.run.lastSettledCombatSerial??null,collectedCol:g.run.collectedCol,randomState:g.run.randomState??null,actors:[g.inventory.player,...g.inventory.allies.map(a=>a.actor)].map(a=>({id:a.id,role:a.role,hp:a.hp,sp:a.sp})),pendingNode:g.run.pendingNode?.id??null,hasCombatSnapshot:!!g.run.combatSnapshot}:null};
+ return {screen:s.screen,townTab:s.townTab,busy:s.busy,atTown:s.atTown??null,combat:s.combat,storageIssue:s.storageIssue??null,enemy:s.enemy??null,save:g?{floor:g.profile.currentActiveFloor,seed:g.profile.masterSeed,level:g.profile.playerLevel,wallet:{...g.inventory.playerWallet},potions:{...g.inventory.player.potions},spot:g.run.activeSpotId,depth:g.run.currentDepth,combatSerial:g.run.combatSerial??0,lastSettledCombatSerial:g.run.lastSettledCombatSerial??null,collectedCol:g.run.collectedCol,randomState:g.run.randomState??null,actors:[g.inventory.player,...g.inventory.allies.map(a=>a.actor)].map(a=>({id:a.id,role:a.role,hp:a.hp,sp:a.sp})),pendingNode:g.run.pendingNode?.id??null,hasCombatSnapshot:!!g.run.combatSnapshot}:null};
 }
 
 /** Opt-in observer of the actual client. It never writes to the game save adapter. */
@@ -30,7 +31,7 @@ export class ProgressionDeviceProbe {
  private restored:Promise<void>;
  private ready=false;
  private raf=0;
- private active?:{action:string;value:string;start:number;before:ReturnType<typeof summary>;previous?:number;intervals:number[];omittedIntervals:number;hidden:boolean;trusted:boolean;clickDispatchMs:number|null};
+ private active?:{action:string;value:string;start:number;before:ReturnType<typeof summary>;previous?:number;intervals:number[];omittedIntervals:number;hidden:boolean;trusted:boolean;clickDispatchMs:number|null;observation?:BattleCommandObservation};
  constructor(private readonly adapter:SaveAdapter,private readonly read:()=>State){
   let previous:Omit<Session,'records'>|undefined,legacy:{sessionId:string;records:RecordRow[];droppedRecords:number;device:Session['device']}|undefined;
   try{const raw=sessionStorage.getItem(SESSION_KEY);if(raw){const value=JSON.parse(raw);if(value.version==='progression-device-report-2'&&value.device&&typeof value.sessionId==='string')previous=value;}else{const old=sessionStorage.getItem(LEGACY_KEY);if(old){const value=JSON.parse(old);if(value.version==='progression-device-report-1'&&Array.isArray(value.records)&&value.device){legacy=value;previous=undefined;}}}}catch{this.journalFailure='SESSION_UNAVAILABLE';}
@@ -49,7 +50,7 @@ export class ProgressionDeviceProbe {
   window.addEventListener('pageshow',e=>{this.record('PAGESHOW',{persisted:e.persisted});});
   window.addEventListener('error',()=>this.record('PAGE_ERROR',{observed:true}));
   window.addEventListener('unhandledrejection',()=>this.record('UNHANDLED_REJECTION',{observed:true}));
-  this.record('PAGE_OPEN',{build:{commit:__BUILD_COMMIT__,dirty:__BUILD_DIRTY__},url:location.origin+location.pathname,ua:navigator.userAgent,online:navigator.onLine,viewport:this.viewport(),resumed:!!previous||!!legacy,navigation:performance.getEntriesByType('navigation').map(e=>({type:(e as PerformanceNavigationTiming).type}))});
+  this.record('PAGE_OPEN',{build:{commit:__BUILD_COMMIT__,dirty:__BUILD_DIRTY__},observationVersion:'battle-command-observation-1',url:location.origin+location.pathname,ua:navigator.userAgent,online:navigator.onLine,viewport:this.viewport(),resumed:!!previous||!!legacy,navigation:performance.getEntriesByType('navigation').map(e=>({type:(e as PerformanceNavigationTiming).type}))});
   if(!previous)this.open();
  }
  private viewport(){return{width:innerWidth,height:innerHeight,dpr:devicePixelRatio,visual:visualViewport?{width:visualViewport.width,height:visualViewport.height}:null,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches};}
@@ -64,10 +65,11 @@ export class ProgressionDeviceProbe {
   this.record('ACTION_BEGIN',{action,value,trusted:event.isTrusted,state:this.active.before});
   const tick=(time:number)=>{const a=this.active;if(!a)return;if(!document.hidden&&a.previous!==undefined){if(a.intervals.length<3600)a.intervals.push(Math.round((time-a.previous)*100)/100);else a.omittedIntervals++;}a.previous=document.hidden?undefined:time;this.raf=requestAnimationFrame(tick);};this.raf=requestAnimationFrame(tick);
  }
+ resolved(batch:BattleVisualBatch|undefined){if(!this.active)return;return this.active.observation=new BattleCommandObservation(batch);}
  end(outcome:'COMPLETED'|'ERROR',battle?:{finished:boolean;won:boolean;enemyId:string;enemyRank:string}){
   cancelAnimationFrame(this.raf);const a=this.active;this.active=undefined;if(!a)return;
-  const sorted=[...a.intervals].sort((x,y)=>x-y),after=summary(this.read());
-  this.record('ACTION_END',{action:a.action,value:a.value,outcome,before:a.before,after,battle:battle?{...battle,serial:a.before.save?.combatSerial??null}:null,handlerAndPresentationMs:Math.round((performance.now()-a.start)*100)/100,clickDispatchMs:a.clickDispatchMs,visibilityChanged:a.hidden,callbackIntervals:{count:sorted.length,p95Ms:sorted.length?sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)]:null,maxMs:sorted.at(-1)??null,over50Count:sorted.filter(n=>n>50).length,omittedCount:a.omittedIntervals},viewport:this.viewport()});
+  const sorted=[...a.intervals].sort((x,y)=>x-y),after=summary(this.read());if(outcome==='ERROR')a.observation?.fail();
+  this.record('ACTION_END',{action:a.action,value:a.value,outcome,before:a.before,after,battle:battle?{...battle,serial:a.before.save?.combatSerial??null}:null,battleObservation:a.observation?.read()??null,handlerAndPresentationMs:Math.round((performance.now()-a.start)*100)/100,clickDispatchMs:a.clickDispatchMs,visibilityChanged:a.hidden,callbackIntervals:{count:sorted.length,p95Ms:sorted.length?sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)]:null,maxMs:sorted.at(-1)??null,over50Count:sorted.filter(n=>n>50).length,omittedCount:a.omittedIntervals},viewport:this.viewport()});
  }
  checkpoint(reason:string){
   // Snapshot memory now; inspect(true) deliberately preserves the adapter's write cursor.

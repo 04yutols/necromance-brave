@@ -47,6 +47,7 @@ import './save.css';
 import './entry.css';
 import './progression-probe.css';
 import {ProgressionDeviceProbe,PROGRESSION_SAVE_DATABASE} from './ProgressionDeviceProbe.js';
+import {observeCombatEnemy} from './BattleCommandObservation.js';
 import {CommandPhaseProfile,localCommandProfiling} from './CommandPhaseProfile.js';
 import { CardinalSwordSkillRules as SwordRules, CardinalFloorScaler, CardinalQuestAndTrialGenerator, HybridCardinalTextProvider, TIER1_STORIES, SeededPRNG, SyllableNameGenerator, SPOTS, skills, CardinalProgressionRules, CardinalEconomyRules as Economy, type MealGrade, CardinalTelemetryRules as TelemetryRules } from '@necromance/cardinal-engine';
 import { createGameSave, GameRuntime, GameSaveStore, IndexedDbSaveAdapter, MemorySaveAdapter, BlacksmithAndSoulLabEngine as Forge, AuthorityTrialManager as Trial, CloudSyncController, type CloudStatus, type GameSave, type TacticsStance, type AllyAction } from '@necromance/core-runtime';
@@ -75,7 +76,7 @@ let world:WorldRuntime|undefined,worldAvailable=false,worldError='',worldReading
 const store=new GameSaveStore(saveAdapter),cloud=new CloudSyncController(saveAdapter);store.attachCloud(cloud);
 let cloudStatus:CloudStatus={connected:false,pending:false,hasBackup:false};
 let game: GameRuntime | undefined, draft: GameSave | undefined, screen = 'registration', townTab = 'hub', message = '', toastTimer: ReturnType<typeof setTimeout> | undefined, busy = progressionMeasurement;
-const progressionProbe=progressionMeasurement?new ProgressionDeviceProbe(saveAdapter,()=>({screen,townTab,busy,atTown:game?.atTown,combat:!!game?.combat,save:game?.save,storageIssue:store.storageIssue?.code})):undefined;
+const progressionProbe=progressionMeasurement?new ProgressionDeviceProbe(saveAdapter,()=>({screen,townTab,busy,atTown:game?.atTown,combat:!!game?.combat,save:game?.save,storageIssue:store.storageIssue?.code,enemy:observeCombatEnemy(game?.combat)})):undefined;
 let floorCatalog:AuthoredFloorDefinition[]=[];
 let catalogError='';
 let storyPage=0,lorePage=0;
@@ -487,7 +488,7 @@ document.addEventListener('click', async event => {
   const returnToken=game&&screen!=='world'?returnReports.begin(game,action):undefined;
   const resultToken=game&&screen!=='world'?battleResults.begin(game):undefined;
   setup?.();
-  try { const handled=commandProfile?.span('game.handle');try{await handle(action,value);}finally{handled?.();}const settled=commandProfile?.span('result.prepare');if(game&&screen!=='world'){battleResults.finish(game,resultToken);returnReports.finish(game,returnToken);if(returnToken?.before&&game.atTown&&!game.combat){screen='town';townTab='hub';}}const batch=journal?.finish();if(consoleZone.dataset.feedback){consoleZone.dataset.feedback='playing';consoleZone.querySelector('[data-command-phase]')!.textContent='実行中';}settled?.();const played=commandProfile?.span('presentation.play');try{await liveBattle.play(batch);}finally{played?.();} } catch (error) { measuredOutcome='ERROR';journal?.cancel();notice(error instanceof Error ? error.message : String(error)); }
+  try { const handled=commandProfile?.span('game.handle');try{await handle(action,value);}finally{handled?.();}const settled=commandProfile?.span('result.prepare');if(game&&screen!=='world'){battleResults.finish(game,resultToken);returnReports.finish(game,returnToken);if(returnToken?.before&&game.atTown&&!game.combat){screen='town';townTab='hub';}}const batch=journal?.finish(),observation=progressionProbe?.resolved(batch);if(consoleZone.dataset.feedback){consoleZone.dataset.feedback='playing';consoleZone.querySelector('[data-command-phase]')!.textContent='実行中';}settled?.();const played=commandProfile?.span('presentation.play');try{await liveBattle.play(batch,observation);}finally{played?.();} } catch (error) { measuredOutcome='ERROR';journal?.cancel();notice(error instanceof Error ? error.message : String(error)); }
   finally { const rendered=commandProfile?.span('ui.render');busy = false;try{render();}finally{rendered?.();}if(action==='equip'&&equippedReceipt&&screen==='town'&&townTab==='equipment'){stage.querySelector<HTMLElement>('.equipment-receipt')?.focus({preventScroll:true});stage.scrollTop=0;}if(['socket','limit','salvage','extract','expand'].includes(action)&&labReceipt&&screen==='lab'){stage.querySelector<HTMLElement>('.lab-receipt')?.focus({preventScroll:true});stage.scrollTop=0;}if(['buy','buy-shield','sell-weapon'].includes(action)&&shopReceipt&&screen==='town'&&townTab==='shop'){stage.querySelector<HTMLElement>('.shop-receipt')?.focus({preventScroll:true});stage.scrollTop=0;}if(action==='item-lore'&&screen==='town'&&townTab==='forge'){const lore=stage.querySelector<HTMLElement>('.forge-lore');lore?.focus({preventScroll:true});lore?.scrollIntoView({block:'start'});} }
   const recorded=commandProfile?.span('probe.end');
   progressionProbe?.end(measuredOutcome,combat?{finished:combat.finished,won:combat.won,enemyId:combat.enemy.definition.id,enemyRank:combat.enemy.definition.rank}:undefined);
