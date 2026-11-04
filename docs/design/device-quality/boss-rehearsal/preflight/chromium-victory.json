@@ -1,0 +1,6 @@
+{
+  "controlledHpBoundary": true,
+  "normalRewardsAndUnlockUnchanged": true,
+  "testBossCleared": true,
+  "returnPreservesOriginal": true
+}

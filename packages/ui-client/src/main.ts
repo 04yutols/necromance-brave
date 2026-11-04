@@ -1,3 +1,5 @@
+import {BossRehearsal,BOSS_TEST_DATABASE,BOSS_TEST_SESSION,BOSS_TEST_JOURNAL,rehearsalPresentationStorage} from './BossRehearsal.js';
+declare const __BUILD_COMMIT__:string;
 import type {CombatSession} from '@necromance/core-runtime';
 import {battleReactions,parryOutcome} from './BattleReactions.js';
 import {preparationContinuation,equipmentReceipt,departureButton,returnRecordButton,type EquipmentReceipt} from './TownPreparationFlow.js';
@@ -68,17 +70,19 @@ const icon = (key: keyof typeof paths) => `<svg class="nav-icon" viewBox="0 0 24
 let provider = new HybridCardinalTextProvider(); TIER1_STORIES.forEach(pack => provider.register(pack));
 const nameRng = new SeededPRNG(crypto.getRandomValues(new Uint32Array(1))[0]);
 const stage = document.querySelector<HTMLElement>('#zone-stage')!, consoleZone = document.querySelector<HTMLElement>('#zone-console')!;
+const bossTest=document.documentElement.dataset.bossRehearsal==='1';
 const progressionMeasurement=document.documentElement.dataset.progressionProbe==='1';
 const commandProfile=localCommandProfiling(location,progressionMeasurement)?new CommandPhaseProfile():undefined;
 if(commandProfile)Object.defineProperty(window,'__necromanceCommandProfile',{value:{read:()=>commandProfile.read()}});
-const saveAdapter=globalThis.indexedDB?new IndexedDbSaveAdapter(indexedDB,progressionMeasurement?PROGRESSION_SAVE_DATABASE:'necromance-brave'):new MemorySaveAdapter();
-const worldAdapter=globalThis.indexedDB?new IndexedDbSaveAdapter<WorldSaveV3>(indexedDB,progressionMeasurement?PROGRESSION_SAVE_DATABASE+'-world':'necromance-brave-world',decodeWorldSave):new MemorySaveAdapter<WorldSaveV3>(undefined,decodeWorldSave);
+const saveAdapter=globalThis.indexedDB?new IndexedDbSaveAdapter(indexedDB,bossTest?BOSS_TEST_DATABASE:progressionMeasurement?PROGRESSION_SAVE_DATABASE:'necromance-brave'):new MemorySaveAdapter();
+const worldAdapter=globalThis.indexedDB?new IndexedDbSaveAdapter<WorldSaveV3>(indexedDB,bossTest?BOSS_TEST_DATABASE+'-world':progressionMeasurement?PROGRESSION_SAVE_DATABASE+'-world':'necromance-brave-world',decodeWorldSave):new MemorySaveAdapter<WorldSaveV3>(undefined,decodeWorldSave);
 const worldStore=new WorldSaveStore(worldAdapter);
 let world:WorldRuntime|undefined,worldAvailable=false,worldError='',worldReading=false,worldPulseBusy=false,lastWorldTime=performance.now();
+const rehearsal=bossTest&&globalThis.indexedDB?new BossRehearsal(new IndexedDbSaveAdapter(indexedDB,PROGRESSION_SAVE_DATABASE),saveAdapter,indexedDB,PROGRESSION_SAVE_DATABASE):undefined;
 const store=new GameSaveStore(saveAdapter),cloud=new CloudSyncController(saveAdapter);store.attachCloud(cloud);
 let cloudStatus:CloudStatus={connected:false,pending:false,hasBackup:false};
 let game: GameRuntime | undefined, draft: GameSave | undefined, screen = 'registration', townTab = 'hub', message = '', toastTimer: ReturnType<typeof setTimeout> | undefined, busy = progressionMeasurement;
-const progressionProbe=progressionMeasurement?new ProgressionDeviceProbe(saveAdapter,()=>({screen,townTab,busy,atTown:game?.atTown,combat:!!game?.combat,save:game?.save,storageIssue:store.storageIssue?.code,enemy:observeCombatEnemy(game?.combat),reactions:game?.combat?battleReactions(game.combat):null})):undefined;
+const progressionProbe=progressionMeasurement?new ProgressionDeviceProbe(saveAdapter,()=>({screen,townTab,busy,atTown:game?.atTown,combat:!!game?.combat,save:game?.save,storageIssue:store.storageIssue?.code,enemy:observeCombatEnemy(game?.combat),reactions:game?.combat?battleReactions(game.combat):null}),bossTest?{saveDatabase:BOSS_TEST_DATABASE,sessionKey:BOSS_TEST_SESSION,journalDatabase:BOSS_TEST_JOURNAL,rehearsal:{normalHref:document.documentElement.dataset.normalEntry??'/progression-'+__BUILD_COMMIT__.slice(0,12),context:()=>rehearsal?.origin??null,restart:async()=>{if(!rehearsal)throw new Error('テスト保存には端末の保存機能が必要です');await rehearsal.prepare(true);}}}:undefined):undefined;
 let floorCatalog:AuthoredFloorDefinition[]=[];
 let catalogError='';
 let storyPage=0,lorePage=0;
@@ -132,13 +136,13 @@ function goPreparation(route:PreparationRoute,id:string){
  if(route==='lab'){labMode='socket';labSoulId=undefined;}
  equippedReceipt=undefined;message='';showPreparation(route);
 }
-const liveBattle=new LiveBattleScene({profile:!!commandProfile,commandProfile});let battleJournal:CombatPresentationJournal|undefined;
+const liveBattle=new LiveBattleScene({persistSpeed:!bossTest,profile:!!commandProfile,commandProfile});let battleJournal:CombatPresentationJournal|undefined;
 let targetCombat:GameRuntime['combat'];
 let battleTab:BattleTab='skills',battleSheetOpen=false,battleOpener:BattleTab='skills',battleReturnTarget=false;
 let battlePanelOffsets=new Map<string,number>();
-const returnReports=new ReturnReports((()=>{try{return localStorage;}catch{return undefined;}})());
-const battleResults=new BattleResults((()=>{try{return localStorage;}catch{return undefined;}})());
-const quickSkills=new BattleQuickSkills((()=>{try{return localStorage;}catch{return undefined;}})());
+const returnReports=new ReturnReports((()=>{try{return bossTest?rehearsalPresentationStorage(localStorage):localStorage;}catch{return undefined;}})());
+const battleResults=new BattleResults((()=>{try{return bossTest?rehearsalPresentationStorage(localStorage):localStorage;}catch{return undefined;}})());
+const quickSkills=new BattleQuickSkills((()=>{try{return bossTest?rehearsalPresentationStorage(localStorage):localStorage;}catch{return undefined;}})());
 let battleDetailReturn='',battleDetailStandalone=false,battleReturnSelector='',quickEditSlot=0;
 let quickHold:ReturnType<typeof setTimeout>|undefined,quickHoldPoint:[number,number]|undefined,suppressQuickClick=false;
 function cancelQuickHold(){clearTimeout(quickHold);quickHold=undefined;quickHoldPoint=undefined;}
@@ -298,7 +302,7 @@ function render() {
   }
   if(store.storageIssue?.code==='CONFLICT')screen='local-conflict';
   stage.setAttribute('aria-busy', String(busy));
-  document.querySelector('#hdr-floor')!.textContent = game ? `第${game.floor}層 / ${(game.combat||!game.atTown?Object.values(game.ecosystem.context.spots)[SPOTS.indexOf(game.save.run.activeSpotId)]??'戦闘中':game.ecosystem.context.spots.town)}` : 'NECROMANCE BRAVE';
+  document.querySelector('#hdr-floor')!.textContent = game ? `${bossTest?'テスト / ':''}第${game.floor}層 / ${(game.combat||!game.atTown?Object.values(game.ecosystem.context.spots)[SPOTS.indexOf(game.save.run.activeSpotId)]??'戦闘中':game.ecosystem.context.spots.town)}` : 'NECROMANCE BRAVE';
   document.querySelector('#hdr-wallet')!.textContent = game?`${game.save.inventory.playerWallet.col} Col`:['recovery','local-conflict'].includes(screen)?'保存の確認中':'0 Col';
   if(['recovery','local-conflict'].includes(screen)){stage.innerHTML=localRecoveryScreen()+`<details class="save-other-world"><summary>競争世界の保存を開く</summary>${worldEntry()}</details>`;navigation();restoreFocus();return;}
   if(game&&!['recovery','local-conflict'].includes(screen)){battleResults.sync(game);returnReports.sync(game);}
@@ -557,7 +561,7 @@ document.addEventListener('change',async event=>{const target=event.target as HT
 document.addEventListener('change', async event => {const id=(event.target as Element).id;if(id==='skill-tier'){skillTierFilter=Number((event.target as HTMLSelectElement).value);render();}if(id==='skillbook-weapon'){bookWeapon=(event.target as HTMLSelectElement).value as typeof bookWeapon;render();}if(id==='smith-weapon'&&!busy){preparationWeaponId=(event.target as HTMLSelectElement).value;forgeFeedback=undefined;render();}if(id==='trial-sub'){trialSubId=(event.target as HTMLSelectElement).value;render();}if((id==='lab-weapon'||id==='lab-soul')&&!busy&&game?.atTown&&!game.combat&&screen==='lab'){const value=(event.target as HTMLSelectElement).value;if(id==='lab-weapon'&&game.ownedPlayerWeapons().some(w=>w.id===value))preparationWeaponId=value;if(id==='lab-soul'&&game.save.inventory.playerSoulInventory.some(s=>s.id===value))labSoulId=value;labReceipt=undefined;labConfirmId=undefined;render();} if(id==='target-row'&&!busy){targetRow=(event.target as HTMLSelectElement).value as 'FRONT'|'BACK';render();} if ((event.target as Element).id === 'stance-select') { if(busy||!game)return;beginAction();const resultToken=battleResults.begin(game),returnToken=returnReports.begin(game,'stance');try{game.changeStance((event.target as HTMLSelectElement).value as TacticsStance);await game.persist();battleResults.finish(game,resultToken);returnReports.finish(game,returnToken);}catch(error){notice(error instanceof Error?error.message:String(error));}finally{busy=false;render();} } });
 cloud.onChange=()=>{void cloud.status().then(status=>{const changed=JSON.stringify(cloudStatus)!==JSON.stringify(status);cloudStatus=status;if(changed&&screen==='town'&&townTab==='cloud'&&!busy&&!(document.activeElement instanceof HTMLInputElement))render();}).catch(()=>{});};
 window.addEventListener('online',()=>{if(!['recovery','local-conflict'].includes(screen))void cloud.flush();});
-async function boot() {try{cloudStatus=await cloud.status();}catch{notice('同期設定を読み込めませんでした');}try{for(let floor=1;floor<=10;floor++){const response=await fetch('/floors/floor_'+String(floor).padStart(3,'0')+'_manifest.json');if(response.status===404)continue;if(!response.ok)throw new Error('階層データを読み込めませんでした');floorCatalog.push(AuthoredFloorResolver.fromPackage(await response.json()));}}catch(error){catalogError=error instanceof Error?error.message:String(error);notice(catalogError);}try{await useLocalSave(await store.load());}catch(error){screen='recovery';notice(error instanceof Error?error.message:'保存データを読み込めませんでした');}try{const saved=await worldStore.load();worldAvailable=!!saved;if(saved&&sessionStorage.getItem('necromance-world-active')==='1')activateWorld(saved);}catch(error){worldError=error instanceof Error?error.message:String(error);}if(progressionProbe){await progressionProbe.checkpoint('BOOT');busy=false;}render();progressionProbe?.booted();}
+async function boot() {try{cloudStatus=await cloud.status();}catch{notice('同期設定を読み込めませんでした');}try{for(let floor=1;floor<=10;floor++){const response=await fetch('/floors/floor_'+String(floor).padStart(3,'0')+'_manifest.json');if(response.status===404)continue;if(!response.ok)throw new Error('階層データを読み込めませんでした');floorCatalog.push(AuthoredFloorResolver.fromPackage(await response.json()));}}catch(error){catalogError=error instanceof Error?error.message:String(error);notice(catalogError);}try{if(bossTest){if(!rehearsal)throw new Error('ボス戦テストには端末の保存機能が必要です');await rehearsal.prepare();}await useLocalSave(await store.load());if(bossTest&&game?.atTown)screen='map';}catch(error){screen='recovery';notice(error instanceof Error?error.message:'保存データを読み込めませんでした');}if(!bossTest)try{const saved=await worldStore.load();worldAvailable=!!saved;if(saved&&sessionStorage.getItem('necromance-world-active')==='1')activateWorld(saved);}catch(error){worldError=error instanceof Error?error.message:String(error);}if(progressionProbe){await progressionProbe.checkpoint('BOOT');busy=false;}render();progressionProbe?.booted();}
 document.addEventListener('change',async event=>{
  const target=event.target as HTMLInputElement;if(target.id!=='floor-package-file'||!target.files?.[0]||busy)return;beginAction();
  try{if(!game)throw new Error('街で読み込んでください');if(target.files[0].size>32*1024*1024)throw new Error('階層パックが大きすぎます');const definition=game.installFloorPackage(JSON.parse(await target.files[0].text()));connectNarrative(game);await game.persist();notice('第'+definition.floor+'層のパックを読み込みました');}

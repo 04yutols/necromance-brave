@@ -6,13 +6,13 @@ export class ProgressionJournal<T> {
  private chain:Promise<void>=Promise.resolve();
  private initial:Promise<T[]>;
  public commits=0;
- constructor(private readonly sessionId:string,private readonly failed:()=>void,private readonly factory:IDBFactory|undefined=globalThis.indexedDB){
+ constructor(private readonly sessionId:string,private readonly failed:()=>void,private readonly factory:IDBFactory|undefined=globalThis.indexedDB,private readonly databaseName='necromance-brave-progression-journal-v2'){
   this.initial=this.open().then(()=>this.readStored());
   void this.initial.catch(failed);
  }
  private async open(){
   if(!this.factory)throw new Error('Measurement journal storage unavailable');
-  this.db=await new Promise<IDBDatabase>((resolve,reject)=>{const request=this.factory!.open('necromance-brave-progression-journal-v2',1);request.onupgradeneeded=()=>{const records=request.result.createObjectStore('records',{autoIncrement:true});records.createIndex('sessionId','sessionId');};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);request.onblocked=()=>reject(new Error('Measurement journal blocked'));});
+  this.db=await new Promise<IDBDatabase>((resolve,reject)=>{const request=this.factory!.open(this.databaseName,1);request.onupgradeneeded=()=>{const records=request.result.createObjectStore('records',{autoIncrement:true});records.createIndex('sessionId','sessionId');};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);request.onblocked=()=>reject(new Error('Measurement journal blocked'));});
  }
  private readStored(){return new Promise<T[]>((resolve,reject)=>{const tx=this.db!.transaction('records'),request=tx.objectStore('records').index('sessionId').getAll(IDBKeyRange.only(this.sessionId));tx.oncomplete=()=>resolve(request.result.map(row=>row.record as T));tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}
  restore(){return this.initial;}
