@@ -1,0 +1,6 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {reviewProgressionWindow} from './lib/review-progression-window.mjs';
+const root=new URL('../docs/design/device-quality/',import.meta.url),read=async p=>JSON.parse(await readFile(new URL(p,root),'utf8')),bytes=await readFile(new URL('iphone-progression-long/raw/progression-device-report-2.json',root)),sha256=createHash('sha256').update(bytes).digest('hex');assert.equal(sha256,'d85b3baa7e617e348987dbcdc3b5a1300fa132498943a738f66ab79e75520946');
+const review={inputSha256:sha256,...reviewProgressionWindow(JSON.parse(bytes),await read('iphone-progression-first/raw/progression-device-report.json'),await read('progression-entry/delivery/DEPLOYMENT.json'))};await writeFile(new URL('iphone-progression-long/REVIEW.json',root),JSON.stringify(review,null,2)+'\n');console.log(JSON.stringify({directlyObservedWins:review.combined.observedUniqueWins,highestSavedSerial:review.finalExport.state.combatSerial,interrupted:review.interruptedActions.map(a=>a.serial),dropped:review.reportedDroppedRecords,matchedRequestedReloads:review.matchedRequestedReloads.length,finalSaveMatches:review.finalExport.matched,battleMaxMs:review.battleCallbacks.maxMs,q5Complete:false}));

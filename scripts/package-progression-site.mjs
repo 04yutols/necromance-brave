@@ -22,9 +22,9 @@ for(const name of await readdir(join(build,'floors')))if(/^floor_\d{3}_manifest\
 for(const name of ['pixel-studio/catalog.json','pixel-studio/sword/polish-rig.json'])await add(name);
 added.set(entryPath.slice(1)+'.html',added.get('progression-device.html'));
 // Keep all existing fixed-replay entry documents and their referenced assets byte-for-byte.
-const retained=[];async function walk(dir,prefix=''){for(const e of await readdir(dir,{withFileTypes:true})){const name=prefix+e.name;if(e.isDirectory())await walk(join(dir,e.name),name+'/');else if(!['sw.js','PROGRESSION_BUILD.json'].includes(name))retained.push({path:name,sha256:hash(await readFile(join(out,name)))});}}
+const retained=[];async function walk(dir,prefix=''){for(const e of await readdir(dir,{withFileTypes:true})){const name=prefix+e.name;if(e.isDirectory())await walk(join(dir,e.name),name+'/');else if(!['sw.js','PROGRESSION_BUILD.json','progression-device.html'].includes(name))retained.push({path:name,sha256:hash(await readFile(join(out,name)))});}}
 await walk(out);
-for(const [name,bytes]of added){try{await stat(join(out,name));if(hash(await readFile(join(out,name)))!==hash(bytes))throw new Error('Refusing to replace retained asset: '+name);}catch(error){if(error.code!=='ENOENT')throw error;}await mkdir(dirname(join(out,name)),{recursive:true});await writeFile(join(out,name),bytes);}
+for(const [name,bytes]of added){try{await stat(join(out,name));if(name!=='progression-device.html'&&hash(await readFile(join(out,name)))!==hash(bytes))throw new Error('Refusing to replace retained asset: '+name);}catch(error){if(error.code!=='ENOENT')throw error;}await mkdir(dirname(join(out,name)),{recursive:true});await writeFile(join(out,name),bytes);}
 const inputs=[...new Map([...retained,...[...added].map(([path,b])=>({path,sha256:hash(b)}))].map(f=>[f.path,f])).values()].sort((a,b)=>a.path.localeCompare(b.path)),digest=hash(JSON.stringify(inputs));
 const files=['/',...inputs.map(f=>'/'+f.path)],immutable=files.filter(f=>/^\/(?:iphone|battle-flow|progression)-[a-f0-9]{12}\.html$/.test(f));
 const sw=`const CACHE=${JSON.stringify('necromance-device-'+digest.slice(0,16))},FILES=${JSON.stringify(files)},IMMUTABLE=${JSON.stringify(immutable)};
