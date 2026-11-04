@@ -47,6 +47,7 @@ import './save.css';
 import './entry.css';
 import './progression-probe.css';
 import {ProgressionDeviceProbe,PROGRESSION_SAVE_DATABASE} from './ProgressionDeviceProbe.js';
+import {CommandPhaseProfile,localCommandProfiling} from './CommandPhaseProfile.js';
 import { CardinalSwordSkillRules as SwordRules, CardinalFloorScaler, CardinalQuestAndTrialGenerator, HybridCardinalTextProvider, TIER1_STORIES, SeededPRNG, SyllableNameGenerator, SPOTS, skills, CardinalProgressionRules, CardinalEconomyRules as Economy, type MealGrade, CardinalTelemetryRules as TelemetryRules } from '@necromance/cardinal-engine';
 import { createGameSave, GameRuntime, GameSaveStore, IndexedDbSaveAdapter, MemorySaveAdapter, BlacksmithAndSoulLabEngine as Forge, AuthorityTrialManager as Trial, CloudSyncController, type CloudStatus, type GameSave, type TacticsStance, type AllyAction } from '@necromance/core-runtime';
 import { ProceduralWeaponAndPaperDollRenderer as Art } from './renderer/ProceduralWeaponAndPaperDollRenderer.js';
@@ -65,6 +66,8 @@ let provider = new HybridCardinalTextProvider(); TIER1_STORIES.forEach(pack => p
 const nameRng = new SeededPRNG(crypto.getRandomValues(new Uint32Array(1))[0]);
 const stage = document.querySelector<HTMLElement>('#zone-stage')!, consoleZone = document.querySelector<HTMLElement>('#zone-console')!;
 const progressionMeasurement=document.documentElement.dataset.progressionProbe==='1';
+const commandProfile=localCommandProfiling(location,progressionMeasurement)?new CommandPhaseProfile():undefined;
+if(commandProfile)Object.defineProperty(window,'__necromanceCommandProfile',{value:{read:()=>commandProfile.read()}});
 const saveAdapter=globalThis.indexedDB?new IndexedDbSaveAdapter(indexedDB,progressionMeasurement?PROGRESSION_SAVE_DATABASE:'necromance-brave'):new MemorySaveAdapter();
 const worldAdapter=globalThis.indexedDB?new IndexedDbSaveAdapter<WorldSaveV3>(indexedDB,progressionMeasurement?PROGRESSION_SAVE_DATABASE+'-world':'necromance-brave-world',decodeWorldSave):new MemorySaveAdapter<WorldSaveV3>(undefined,decodeWorldSave);
 const worldStore=new WorldSaveStore(worldAdapter);
@@ -126,7 +129,7 @@ function goPreparation(route:PreparationRoute,id:string){
  if(route==='lab'){labMode='socket';labSoulId=undefined;}
  equippedReceipt=undefined;message='';showPreparation(route);
 }
-const liveBattle=new LiveBattleScene();let battleJournal:CombatPresentationJournal|undefined;
+const liveBattle=new LiveBattleScene({profile:!!commandProfile,commandProfile});let battleJournal:CombatPresentationJournal|undefined;
 let targetCombat:GameRuntime['combat'];
 let battleTab:BattleTab='skills',battleSheetOpen=false,battleOpener:BattleTab='skills',battleReturnTarget=false;
 let battlePanelOffsets=new Map<string,number>();
@@ -343,6 +346,7 @@ async function handle(action: string, value: string) {
   if (action === 'reroll-ally') { const a = draft!.inventory.allies[Number(value)]; a.actor.name = SyllableNameGenerator.generateCharacterName(nameRng, a.actor.role as 'DPS' | 'TANK' | 'HEAL', [draft!.profile.playerName, ...draft!.inventory.allies.map(x => x.actor.name)]); return; }
   if (action === 'confirm-party') { game = new GameRuntime(draft!, store); connectNarrative(game); game.events.emit('ON_GAME_INITIALIZED', { accountId: draft!.profile.accountId }); game.events.emit('ON_TAVERN_SCOUT_INIT', { masterSeed: draft!.profile.masterSeed, floor: 1 }); screen = 'town'; notice(game.narrative.arrival()); await game.persist(); return; }
   const g = game!;let pendingForgeFeedback:ForgeFeedback|undefined,pendingShopReceipt:ShopReceipt|undefined,pendingLabReceipt:LabReceipt|undefined,pendingEquipmentReceipt:EquipmentReceipt|undefined;
+  const advance=(input?:Parameters<GameRuntime['advance']>[0])=>{const advanced=commandProfile?.span('game.advance');try{g.advance(input);}finally{advanced?.();}};
   if(action.startsWith('cloud-')){
     if(['cloud-connect','cloud-local','cloud-remote','cloud-backup'].includes(action)&&(!g.atTown||g.combat))throw new Error('Return to town before restoring cloud data');
     if(action==='cloud-connect'){await cloud.configure(document.querySelector<HTMLInputElement>('#cloud-endpoint')!.value.trim(),document.querySelector<HTMLInputElement>('#cloud-token')!.value.trim());await g.persist('ON_TOWN_ENTER');await cloud.flush();}
@@ -384,11 +388,11 @@ async function handle(action: string, value: string) {
     case 'close-lore': selectedLoreId=undefined;break;
     case 'node': g.chooseNode(Number(value)); screen = 'explore'; notice(g.message); break;
     case 'boss': g.startBoss(); screen = 'combat'; notice(g.narrative.lastText); break;
-    case 'skill': g.advance({kind:'SKILL',skillId:value,targetRow});if(!g.combat){screen=g.atTown?'town':'explore';notice(g.message);}break;
-    case 'act': g.advance({ kind: value as AllyAction['kind'] }); if (!g.combat) { screen = g.atTown ? 'town' : 'explore'; notice(g.message); } break;
-    case 'wait': g.advance(); break;
-    case 'cleanse': g.advance({ kind: 'CLEANSE', targetId: 'PLAYER' }); break;
-    case 'potion': g.advance({ kind: 'POTION', targetId: 'PLAYER' }); break;
+    case 'skill': advance({kind:'SKILL',skillId:value,targetRow});if(!g.combat){screen=g.atTown?'town':'explore';notice(g.message);}break;
+    case 'act': advance({ kind: value as AllyAction['kind'] }); if (!g.combat) { screen = g.atTown ? 'town' : 'explore'; notice(g.message); } break;
+    case 'wait': advance(); break;
+    case 'cleanse': advance({ kind: 'CLEANSE', targetId: 'PLAYER' }); break;
+    case 'potion': advance({ kind: 'POTION', targetId: 'PLAYER' }); break;
     case 'target': if(g.combat){g.combat.targetId=value;targetRow=g.combat.rules?.state.targets.find(t=>t.id===value)?.row??g.combat.enemy.definition.row??'FRONT';}break;
     case 'switch': g.switch(); if (!g.combat) screen = 'explore'; break;
     case 'return': { const result = g.returnToTown(); notice(result.banner.join(' / ') || '街へ帰還。全員のHP/SPが回復した'); screen = 'town'; await g.persist('ON_TOWN_ENTER'); break; }
@@ -411,7 +415,8 @@ async function handle(action: string, value: string) {
 
   }
   if (!g.combat && g.atTown) g.refreshEquipment();
-  await g.persist(g.state.bossRoomState === 2 && action === 'act' ? 'ON_FLOOR_BOSS_VICTORY' : undefined);if(pendingForgeFeedback)forgeFeedback=pendingForgeFeedback;if(pendingShopReceipt)shopReceipt=pendingShopReceipt;if(pendingLabReceipt)labReceipt=pendingLabReceipt;if(pendingEquipmentReceipt)equippedReceipt=pendingEquipmentReceipt;
+  const saved=commandProfile?.span('game.persist');
+  try{await g.persist(g.state.bossRoomState === 2 && action === 'act' ? 'ON_FLOOR_BOSS_VICTORY' : undefined);}finally{saved?.();}if(pendingForgeFeedback)forgeFeedback=pendingForgeFeedback;if(pendingShopReceipt)shopReceipt=pendingShopReceipt;if(pendingLabReceipt)labReceipt=pendingLabReceipt;if(pendingEquipmentReceipt)equippedReceipt=pendingEquipmentReceipt;
 }
 document.addEventListener('click',event=>{
  const target=(event.target as Element).closest<HTMLButtonElement>('[data-map-preview],[data-map-select]');if(!target||target.disabled||busy||!game||game.combat||screen!=='map')return;const index=Number(target.dataset.mapPreview??target.dataset.mapSelect);if(!Number.isInteger(index)||index<0||index>=SPOTS.length)return;mapSelection=index;render();const node=mapDestination(game,index);document.querySelector('#status-message')!.textContent=`${node.kind}。${node.name}。${node.status}。${node.hint}`;if(target.dataset.mapSelect!==undefined){const details=stage.querySelector<HTMLElement>('#map-details');details?.setAttribute('tabindex','-1');details?.focus({preventScroll:true});details?.scrollIntoView({block:'start'});}
@@ -474,15 +479,19 @@ function battleCommandFeedback(action:string,value:string,button:HTMLButtonEleme
 document.addEventListener('click', async event => {
   const target = (event.target as Element).closest<HTMLButtonElement>('button[data-action],button[data-quick-cast],button[data-quick-legacy]'); if (!target || target.disabled || busy) return;
   const journal=battleJournal,combat=game?.combat,action=target.dataset.quickCast?'skill':target.dataset.quickLegacy?'act':target.dataset.action!,value=target.dataset.quickCast??target.dataset.quickLegacy??target.dataset.value??'';
+  commandProfile?.begin(action,value);const setup=commandProfile?.span('input.setup');
   progressionProbe?.begin(action,value,event);let measuredOutcome:'COMPLETED'|'ERROR'='COMPLETED';
   beginAction();stage.setAttribute('aria-busy','true');
   const planned:PresentationAction|undefined=action==='act'?{kind:value as PresentationAction['kind']}:action==='skill'?{kind:'SKILL',skillId:value}:undefined;
   if(combat&&screen!=='world'){battleCommandFeedback(action,value,target);journal?.begin(combat,planned);if(['act','skill','potion','cleanse','switch','wait','abandon-trial'].includes(action))closeBattleSheet();}
   const returnToken=game&&screen!=='world'?returnReports.begin(game,action):undefined;
   const resultToken=game&&screen!=='world'?battleResults.begin(game):undefined;
-  try { await handle(action,value);if(game&&screen!=='world'){battleResults.finish(game,resultToken);returnReports.finish(game,returnToken);if(returnToken?.before&&game.atTown&&!game.combat){screen='town';townTab='hub';}}const batch=journal?.finish();if(consoleZone.dataset.feedback){consoleZone.dataset.feedback='playing';consoleZone.querySelector('[data-command-phase]')!.textContent='実行中';}await liveBattle.play(batch); } catch (error) { measuredOutcome='ERROR';journal?.cancel();notice(error instanceof Error ? error.message : String(error)); }
-  finally { busy = false; render();if(action==='equip'&&equippedReceipt&&screen==='town'&&townTab==='equipment'){stage.querySelector<HTMLElement>('.equipment-receipt')?.focus({preventScroll:true});stage.scrollTop=0;}if(['socket','limit','salvage','extract','expand'].includes(action)&&labReceipt&&screen==='lab'){stage.querySelector<HTMLElement>('.lab-receipt')?.focus({preventScroll:true});stage.scrollTop=0;}if(['buy','buy-shield','sell-weapon'].includes(action)&&shopReceipt&&screen==='town'&&townTab==='shop'){stage.querySelector<HTMLElement>('.shop-receipt')?.focus({preventScroll:true});stage.scrollTop=0;}if(action==='item-lore'&&screen==='town'&&townTab==='forge'){const lore=stage.querySelector<HTMLElement>('.forge-lore');lore?.focus({preventScroll:true});lore?.scrollIntoView({block:'start'});} }
+  setup?.();
+  try { const handled=commandProfile?.span('game.handle');try{await handle(action,value);}finally{handled?.();}const settled=commandProfile?.span('result.prepare');if(game&&screen!=='world'){battleResults.finish(game,resultToken);returnReports.finish(game,returnToken);if(returnToken?.before&&game.atTown&&!game.combat){screen='town';townTab='hub';}}const batch=journal?.finish();if(consoleZone.dataset.feedback){consoleZone.dataset.feedback='playing';consoleZone.querySelector('[data-command-phase]')!.textContent='実行中';}settled?.();const played=commandProfile?.span('presentation.play');try{await liveBattle.play(batch);}finally{played?.();} } catch (error) { measuredOutcome='ERROR';journal?.cancel();notice(error instanceof Error ? error.message : String(error)); }
+  finally { const rendered=commandProfile?.span('ui.render');busy = false;try{render();}finally{rendered?.();}if(action==='equip'&&equippedReceipt&&screen==='town'&&townTab==='equipment'){stage.querySelector<HTMLElement>('.equipment-receipt')?.focus({preventScroll:true});stage.scrollTop=0;}if(['socket','limit','salvage','extract','expand'].includes(action)&&labReceipt&&screen==='lab'){stage.querySelector<HTMLElement>('.lab-receipt')?.focus({preventScroll:true});stage.scrollTop=0;}if(['buy','buy-shield','sell-weapon'].includes(action)&&shopReceipt&&screen==='town'&&townTab==='shop'){stage.querySelector<HTMLElement>('.shop-receipt')?.focus({preventScroll:true});stage.scrollTop=0;}if(action==='item-lore'&&screen==='town'&&townTab==='forge'){const lore=stage.querySelector<HTMLElement>('.forge-lore');lore?.focus({preventScroll:true});lore?.scrollIntoView({block:'start'});} }
+  const recorded=commandProfile?.span('probe.end');
   progressionProbe?.end(measuredOutcome,combat?{finished:combat.finished,won:combat.won,enemyId:combat.enemy.definition.id,enemyRank:combat.enemy.definition.rank}:undefined);
+  recorded?.();commandProfile?.finish(measuredOutcome,liveBattle.renderProfile());
 });
 document.addEventListener('click',event=>{
  const target=(event.target as Element).closest<HTMLButtonElement>('[data-town-return],[data-town-depart],[data-town-map-back]');if(!target||target.disabled||busy||!game?.atTown||game.combat||store.storageIssue?.code==='CONFLICT'||['recovery','local-conflict','world'].includes(screen))return;

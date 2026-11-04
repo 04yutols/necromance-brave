@@ -1,0 +1,46 @@
+{
+  "version": "sword-outline-comparison-1",
+  "scope": "LOCAL_RENDER_EQUIVALENCE_NOT_DEVICE_PERFORMANCE",
+  "stage": "after",
+  "enemyCount": 27,
+  "frameCount": 1134,
+  "matchedBefore": true,
+  "constructors": [
+    {
+      "motion": "REFERENCE",
+      "edition": "CLASSIC",
+      "wallMs": 21.18154199999981
+    },
+    {
+      "motion": "THRUST",
+      "edition": "CLASSIC",
+      "wallMs": 9.105125000000044
+    },
+    {
+      "motion": "THRUST",
+      "edition": "POLISHED",
+      "wallMs": 10.06408300000021
+    },
+    {
+      "motion": "CROSSCUT",
+      "edition": "POLISHED",
+      "wallMs": 10.853874999999789
+    },
+    {
+      "motion": "OVERHEAD",
+      "edition": "POLISHED",
+      "wallMs": 11.583749999999782
+    },
+    {
+      "motion": "SWEEP",
+      "edition": "HORIZONTAL",
+      "wallMs": 15.562666999999237
+    },
+    {
+      "motion": "TRIPLE",
+      "edition": "POLISHED",
+      "wallMs": 10.456500000000233
+    }
+  ],
+  "rowsSha256": "930a7ac04eaa180a89c1f52259ea91ed78376af185f8cb40c943aa744ebab72b"
+}

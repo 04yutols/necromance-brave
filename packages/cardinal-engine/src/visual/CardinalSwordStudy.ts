@@ -47,7 +47,7 @@ export class CardinalSwordStudy {
  public static readonly version='sword-study-1.0.0' as const;
  public readonly digest:string;
  private readonly rig:SwordRig;
- private readonly catalog:StudioCatalog;
+ private readonly enemies:Record<string,{poses:Record<'IDLE'|'HURT'|'RECOVER',{x:number;y:number;width:number;height:number;fronts:number[]}>}>;
  private readonly baseline:CardinalPixelStudio;
  private readonly actorCache=new Map<string,Uint8ClampedArray>();
  private readonly clothMasks=new Map<PartName,Set<number>>();
@@ -56,7 +56,16 @@ export class CardinalSwordStudy {
 
  public constructor(catalog:StudioCatalog,rig:SwordRig,public readonly motion:SwordMotion='REFERENCE',public readonly edition:SwordEdition=motion==='SWEEP'?'HORIZONTAL':motion==='TRIPLE'?'POLISHED':'CLASSIC',public readonly fitScene=false,public readonly accent?:SwordSkillAccent,baseline?:CardinalPixelStudio){
   if(accent!==undefined&&!SWORD_SKILL_ACCENTS.includes(accent)||accent!==undefined&&!['SWEEP','THRUST','OVERHEAD'].includes(motion)||typeof fitScene!=='boolean'||fitScene&&motion==='TRIPLE'||!ALL_SWORD_MOTIONS.includes(motion)||!['CLASSIC','POLISHED','HORIZONTAL'].includes(edition)||motion==='TRIPLE'&&edition!=='POLISHED'||motion==='SWEEP'&&edition!=='HORIZONTAL'||edition==='HORIZONTAL'&&motion!=='SWEEP')throw new RangeError('Unsupported sword motion');
-  this.catalog=structuredClone(catalog);this.baseline=baseline??new CardinalPixelStudio(catalog);this.rig=structuredClone(rig);
+  this.baseline=baseline??new CardinalPixelStudio(catalog);this.rig=structuredClone(rig);
+  // Geometry needs dimensions and the first opaque pixel in each row, not a
+  // second copy of every actor, weapon and enemy pixel. Keep an isolated snapshot.
+  this.enemies=Object.fromEntries(Object.entries(catalog.enemies).map(([id,enemy])=>[id,{poses:Object.fromEntries((['IDLE','HURT','RECOVER'] as const).map(name=>{
+   const pose=enemy.poses[name],fronts=Array.from({length:pose.height},(_,y)=>{
+    for(let x=0;x<pose.width;x++)if(enemy.palette[pose.pixels[y*pose.width+x]][3])return x;
+    return -1;
+   });
+   return[name,{x:pose.x,y:pose.y,width:pose.width,height:pose.height,fronts}];
+  })) as Record<'IDLE'|'HURT'|'RECOVER',{x:number;y:number;width:number;height:number;fronts:number[]}>}]));
   if(rig.version!=='sword-rig-assets-1'||rig.width!==256||rig.height!==224||rig.ground!==208)throw new Error('Unsupported sword rig');
   if(rig.restingBlade&&(rig.restingBlade.version!=='weapon-rest-1'||!Number.isFinite(rig.restingBlade.turn)||Math.abs(rig.restingBlade.turn)>45))throw new Error('Invalid resting blade policy');
   const grip=rig.secondaryWeapon?.grip;if(grip&&(grip.version!=='secondary-grip-1'||grip.offset.length!==2||grip.offset.some(v=>!Number.isFinite(v)||Math.abs(v)>40)))throw new Error('Invalid secondary grip policy');
@@ -85,14 +94,14 @@ export class CardinalSwordStudy {
   return plus(hand,rotate([local[0]-this.rig.weapon.pivot[0],local[1]-this.rig.weapon.pivot[1]],angle));
  }
  private aim(enemy:string):number{
-  const e=this.catalog.enemies[enemy].poses.IDLE,target=clamp(e.y+e.height*.45,145,177),w=this.rig.weapon;let best=90,error=Infinity;
+  const e=this.enemies[enemy].poses.IDLE,target=clamp(e.y+e.height*.45,145,177),w=this.rig.weapon;let best=90,error=Infinity;
   for(let angle=60;angle<=110;angle+=.5){const tip=this.bladePoint([158,153],angle,w.tip),distance=Math.abs(tip[1]-target);if(distance<error){best=angle;error=distance;}}
   return best;
  }
  public sample(recipe:SwordStudyRecipe,elapsed:number):SwordGeometry{this.validate(recipe);if(!validTime(elapsed))throw new RangeError('Invalid sword time');return this.geometry(recipe,elapsed);}
  private geometry(r:SwordStudyRecipe,elapsed:number):SwordGeometry{
   const raw=this.rawGeometry(r,elapsed),g=this.restingGeometry(this.accent?accentSword(raw,this.rig.weapon,this.accent):raw);if(!this.fitScene)return this.offhandGeometry(g);
-  const hit=elapsed===320?g:this.accent?accentSword(this.rawGeometry(r,320),this.rig.weapon,this.accent):this.rawGeometry(r,320),enemy=this.catalog.enemies[r.scene.enemy],right=Math.max(...(['IDLE','HURT','RECOVER'] as const).map(p=>enemy.poses[p].x+enemy.poses[p].width-1)),front=this.frontAt(r,'IDLE',Math.round(hit.tip[1])),limit=370-(right-front),delta=Math.min(0,limit-hit.tip[0]);
+  const hit=elapsed===320?g:this.accent?accentSword(this.rawGeometry(r,320),this.rig.weapon,this.accent):this.rawGeometry(r,320),enemy=this.enemies[r.scene.enemy],right=Math.max(...(['IDLE','HURT','RECOVER'] as const).map(p=>enemy.poses[p].x+enemy.poses[p].width-1)),front=this.frontAt(r,'IDLE',Math.round(hit.tip[1])),limit=370-(right-front),delta=Math.min(0,limit-hit.tip[0]);
   if(delta){const shift=delta*track(g.effectiveTime,[[0,0],[200,0],[320,1],[368,1],[500,1],[620,0],[760,0]]);for(const key of ['hips','head','shoulder','elbow','hand','frontFoot','tip','inner'] as const)g[key]=point(g[key][0]+shift,g[key][1]);}return this.offhandGeometry(g);
  }
  private restingGeometry(g:SwordGeometry):SwordGeometry{
@@ -111,7 +120,7 @@ export class CardinalSwordStudy {
   g.offShoulder=plus(g.hips,rotate([8,-16],g.lean));g.offHand=plus(g.hand,[b[0]*x+b[2]*y,b[1]*x+b[3]*y]);const dx=g.offHand[0]-g.offShoulder[0],dy=g.offHand[1]-g.offShoulder[1],distance=Math.hypot(dx,dy);if(distance>34.8)g.offShoulder=plus(g.offShoulder,[dx/distance*(distance-34.8),dy/distance*(distance-34.8)]);const arm=solveArm(g.offShoulder,g.offHand);g.offElbow=arm.elbow;return g;
  }
  private rawGeometry(r:SwordStudyRecipe,elapsed:number):SwordGeometry{
-  if(this.motion!=='REFERENCE'){const e=this.catalog.enemies[r.scene.enemy].poses.IDLE,target=clamp(e.y+e.height*.45,145,177);if(this.motion==='SWEEP')return sampleHorizontalSword(elapsed,target,this.rig.weapon,Math.min(242,368-(e.x+e.width-1-this.frontAt(r,'IDLE',Math.round(target)))));return this.polished?samplePolishedSwordMotion(this.motion,elapsed,target,this.rig.weapon,Math.min(242,368-(e.x+e.width-1-this.frontAt(r,'IDLE',Math.round(target))))):sampleSwordMotion(this.motion as 'THRUST'|'CROSSCUT'|'OVERHEAD',elapsed,target,this.rig.weapon);}
+  if(this.motion!=='REFERENCE'){const e=this.enemies[r.scene.enemy].poses.IDLE,target=clamp(e.y+e.height*.45,145,177);if(this.motion==='SWEEP')return sampleHorizontalSword(elapsed,target,this.rig.weapon,Math.min(242,368-(e.x+e.width-1-this.frontAt(r,'IDLE',Math.round(target)))));return this.polished?samplePolishedSwordMotion(this.motion,elapsed,target,this.rig.weapon,Math.min(242,368-(e.x+e.width-1-this.frontAt(r,'IDLE',Math.round(target))))):sampleSwordMotion(this.motion as 'THRUST'|'CROSSCUT'|'OVERHEAD',elapsed,target,this.rig.weapon);}
   const ended=elapsed>=760,t=ended?0:elapsed>=320&&elapsed<368?320:elapsed,aim=this.aim(r.scene.enemy);
   let index=0;while(index<7&&elapsed>=BOUNDS[index+1])index++;
   const hips: SwordPoint=[track(t,[[0,104],[90,102],[200,100],[248,100],[320,107],[368,107],[450,110],[620,102],[760,104]]),track(t,[[0,171],[90,172],[200,173],[248,173],[320,170],[368,170],[450,174],[620,172],[760,171]])];
@@ -233,8 +242,8 @@ export class CardinalSwordStudy {
   return out.pixels;
  }
  private frontAt(r:SwordStudyRecipe,pose:'IDLE'|'HURT'|'RECOVER',y:number):number{
-  const e=this.catalog.enemies[r.scene.enemy],p=e.poses[pose],row=Math.round(y)-p.y;
-  for(let delta=0;delta<12;delta++)for(const yy of delta?[row-delta,row+delta]:[row]){if(yy<0||yy>=p.height)continue;for(let x=0;x<p.width;x++)if(e.palette[p.pixels[yy*p.width+x]][3])return p.x+x;}
+  const p=this.enemies[r.scene.enemy].poses[pose],row=Math.round(y)-p.y;
+  for(let delta=0;delta<12;delta++)for(const yy of delta?[row-delta,row+delta]:[row]){if(yy<0||yy>=p.height)continue;const x=p.fronts[yy];if(x>=0)return p.x+x;}
   return p.x;
  }
  public contact(recipe:SwordStudyRecipe,index=0):SwordPoint{if(!Number.isInteger(index)||index<0||index>=this.impactTimes.length)throw new RangeError('Invalid strike index');const g=this.sample(recipe,this.impactTimes[index]);return[Math.round(g.tip[0]),Math.round(g.tip[1])];}
@@ -270,7 +279,7 @@ export class CardinalSwordStudy {
   if(poseOverride&&!Object.hasOwn(SWORD_PHASE_TIMES,poseOverride))throw new RangeError('Unsupported sword pose');
   const actualTime=poseOverride?this.poseTime(poseOverride):time,g=this.geometry(recipe,actualTime),out=surface(384,256);out.pixels.set(this.background());
   const hit=this.geometry(recipe,g.impactAt),contact:SwordPoint=[Math.round(hit.tip[0]),Math.round(hit.tip[1])],age=poseOverride?-1:g.impactAge,enemyPose=this.polished?(age>=(g.stopDuration??48)&&age<(g.stopDuration??48)+120?'HURT':age>=(g.stopDuration??48)+120&&age<(g.stopDuration??48)+240?'RECOVER':'IDLE'):age>=16&&age<120?'HURT':age>=120&&age<240?'RECOVER':'IDLE',enemy=this.baseline.renderEnemy(recipe.scene,this.motion==='SWEEP'?'IDLE':enemyPose);
-  const reactionAge=this.polished?age-(g.stopDuration??48):age,recoil=reactionAge<0?0:reactionAge<48?mix(0,4,reactionAge/48):reactionAge<160?mix(4,0,(reactionAge-48)/112):0,reactionScale=this.motion==='SWEEP'?Math.min(1,96/this.catalog.enemies[recipe.scene.enemy].poses.IDLE.width):1,force=(hit.reaction??[4,0]).map(v=>v*reactionScale),enemyX=contact[0]-this.frontAt(recipe,'IDLE',contact[1])+Math.round(recoil*force[0]/4),enemyY=32+Math.round(recoil*force[1]/4);
+  const reactionAge=this.polished?age-(g.stopDuration??48):age,recoil=reactionAge<0?0:reactionAge<48?mix(0,4,reactionAge/48):reactionAge<160?mix(4,0,(reactionAge-48)/112):0,reactionScale=this.motion==='SWEEP'?Math.min(1,96/this.enemies[recipe.scene.enemy].poses.IDLE.width):1,force=(hit.reaction??[4,0]).map(v=>v*reactionScale),enemyX=contact[0]-this.frontAt(recipe,'IDLE',contact[1])+Math.round(recoil*force[0]/4),enemyY=32+Math.round(recoil*force[1]/4);
   for(const[cx,rx]of [[(g.rearFoot[0]+g.frontFoot[0])/2,43],[128+enemyX,36]])for(let y=234;y<=244;y++)for(let x=Math.floor(cx-rx);x<=cx+rx;x++)if((x-cx)**2/rx**2+(y-239)**2/25<1)put(out,x,y,[29,39,40,255]);
   if(effects&&age>=0&&age<16)for(let i=0;i<enemy.length;i+=4)if(enemy[i+3])for(let j=0;j<3;j++)enemy[i+j]=Math.round(enemy[i+j]*.7+255*.3);
   const reaction=this.polished?swordImpactProfile((hit.strikeMotion??'OVERHEAD') as SwordImpactStyle):null,reacted=reaction?this.enemyReaction(enemy,reaction.tilt*recoil/4*reactionScale,1+(reaction.squash-1)*recoil/4):enemy;
