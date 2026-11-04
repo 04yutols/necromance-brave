@@ -1,0 +1,231 @@
+{
+  "version": "iphone-progression-submissions-1",
+  "rows": [
+    {
+      "path": "raw/progression-device-report.json",
+      "sha256": "eddf2b098a574eeac32a2062b0c0fe0bb90a588f06a1e73a22c8776c9b2fd99b",
+      "version": "iphone-progression-submission-review-1",
+      "scope": "USER_SUBMITTED_ACTUAL_PROGRESSION_REPORT",
+      "build": {
+        "commit": "4019582c260a3623b8c5130cafcb6b25e5d00321",
+        "dirty": false
+      },
+      "sessionId": "ab038bed-76f2-4173-8f53-2cc1d20e6b46",
+      "device": {
+        "classification": "IPHONE_SAFARI",
+        "model": "iPhone13pro",
+        "os": "27.0.1",
+        "browser": "Safari",
+        "conditions": "Wi-Fi"
+      },
+      "environment": {
+        "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+        "online": true,
+        "viewport": {
+          "width": 366,
+          "height": 605,
+          "dpr": 3,
+          "visual": {
+            "width": 366,
+            "height": 605
+          },
+          "reducedMotion": false
+        },
+        "memory": null
+      },
+      "pages": [
+        {
+          "pageId": "b984d07e-5e22-40c3-b6b8-eb6d286e97f0",
+          "navigation": [
+            {
+              "type": "navigate"
+            }
+          ],
+          "viewport": {
+            "width": 390,
+            "height": 645,
+            "dpr": 3,
+            "visual": {
+              "width": 390,
+              "height": 645
+            },
+            "reducedMotion": false
+          },
+          "online": true,
+          "resumed": false
+        },
+        {
+          "pageId": "73f7160f-c04f-45e2-9cc6-48615675b2bb",
+          "navigation": [
+            {
+              "type": "reload"
+            }
+          ],
+          "viewport": {
+            "width": 390,
+            "height": 645,
+            "dpr": 3,
+            "visual": {
+              "width": 390,
+              "height": 645
+            },
+            "reducedMotion": false
+          },
+          "online": true,
+          "resumed": true
+        }
+      ],
+      "recordCount": 108,
+      "completedActions": 22,
+      "actionErrors": 0,
+      "recordDrops": 0,
+      "initialRegistrationObserved": true,
+      "gameplayImportOrResetObserved": false,
+      "observedCompletedBattles": [
+        {
+          "seed": 4260564952,
+          "serial": 1,
+          "won": true,
+          "enemyId": "ENEMY_F001_4",
+          "rank": "ELITE"
+        },
+        {
+          "seed": 4260564952,
+          "serial": 2,
+          "won": true,
+          "enemyId": "ENEMY_F001_1",
+          "rank": "NORMAL"
+        },
+        {
+          "seed": 4260564952,
+          "serial": 3,
+          "won": true,
+          "enemyId": "ENEMY_F001_1",
+          "rank": "NORMAL"
+        }
+      ],
+      "observedBattleCount": 3,
+      "observedWins": 3,
+      "downedActors": [
+        "TANK",
+        "DPS",
+        "HEAL"
+      ],
+      "restoredAtTownActors": [
+        "DPS",
+        "TANK",
+        "HEAL"
+      ],
+      "returns": [
+        {
+          "pageId": "b984d07e-5e22-40c3-b6b8-eb6d286e97f0",
+          "at": "2026-11-04T00:22:50.533Z",
+          "collectedCol": 365,
+          "walletIncrease": 365,
+          "finalWallet": {
+            "col": 365,
+            "lowOre": 3,
+            "midOre": 5,
+            "highOre": 1,
+            "soulDust": 0
+          },
+          "finalActors": [
+            {
+              "id": "PLAYER",
+              "role": "PLAYER",
+              "hp": 641,
+              "sp": 100
+            },
+            {
+              "id": "DPS",
+              "role": "DPS",
+              "hp": 641,
+              "sp": 100
+            },
+            {
+              "id": "TANK",
+              "role": "TANK",
+              "hp": 891,
+              "sp": 100
+            },
+            {
+              "id": "HEAL",
+              "role": "HEAL",
+              "hp": 741,
+              "sp": 100
+            }
+          ]
+        }
+      ],
+      "reload": {
+        "matched": true,
+        "revision": 22,
+        "sha256": "a8a2d0b17ee9b415d1b51c9135e3940dd24431a9240941008c552e828b8b00b7",
+        "previousPageId": "b984d07e-5e22-40c3-b6b8-eb6d286e97f0",
+        "loadedPageId": "73f7160f-c04f-45e2-9cc6-48615675b2bb",
+        "navigation": [
+          {
+            "type": "reload"
+          }
+        ],
+        "summaryPreserved": true
+      },
+      "battleCallbacks": {
+        "observedIntervals": 1174,
+        "perActionP95RangeMs": [
+          17,
+          29
+        ],
+        "maxMs": 123,
+        "over50Count": 1,
+        "pooledP95Ms": null
+      },
+      "slowActions": [
+        {
+          "at": "2026-11-04T00:22:01.412Z",
+          "action": "act",
+          "value": "NORMAL",
+          "battle": {
+            "finished": false,
+            "won": false,
+            "enemyId": "ENEMY_F001_4",
+            "enemyRank": "ELITE",
+            "serial": 1
+          },
+          "handlerAndPresentationMs": 3478,
+          "callbackIntervals": {
+            "count": 198,
+            "p95Ms": 20,
+            "maxMs": 123,
+            "over50Count": 1,
+            "omittedCount": 0
+          },
+          "visibilityChanged": false
+        }
+      ],
+      "deviceIdentityIndependentlyAttested": false,
+      "fullSaveRecomputedFromRuntime": false,
+      "physicalTouchLatencyMeasured": false,
+      "stablePerformanceAccepted": false,
+      "naturalCampaign20BattlesMeasured": false,
+      "q5Complete": false
+    }
+  ],
+  "combined": {
+    "observedUniqueBattles": 3,
+    "observedUniqueWins": 3,
+    "comparisonKey": "implementation commit + progression seed + combat serial",
+    "target": 20,
+    "remainingToTarget": 17,
+    "observationCountReachedTarget": false,
+    "naturalCampaign20BattlesIndependentlyCertified": false,
+    "q5Complete": false
+  },
+  "limits": [
+    "Device model, OS and conditions are supplied by the user; UA is retained separately.",
+    "SHA-256 comparisons attest consistency of the submitted checkpoints, not a new runtime recomputation of a full save.",
+    "Per-action callback summaries do not provide raw intervals or a pooled P95, physical touch latency, or presented-frame FPS.",
+    "A slow callback can occur during command handling, persistence, presentation or rendering; this report does not locate its phase or identify a CPU, network, cache, GC or heat cause.",
+    "Submitted battle counts and matched return/reload checkpoints do not establish representative boss coverage or completion of Q5."
+  ]
+}

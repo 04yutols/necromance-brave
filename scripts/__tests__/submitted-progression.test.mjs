@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {reviewSubmittedProgression,combineSubmittedProgression} from '../lib/review-submitted-progression.mjs';
+const data=JSON.parse(await readFile(new URL('../../docs/design/device-quality/iphone-progression-first/raw/progression-device-report.json',import.meta.url),'utf8')),deployment=JSON.parse(await readFile(new URL('../../docs/design/device-quality/progression-entry/delivery/DEPLOYMENT.json',import.meta.url),'utf8'));
+test('overlapping exports preserve three unique victories instead of doubling the count',()=>{const r=reviewSubmittedProgression(data,deployment),combined=combineSubmittedProgression([r,r]);assert.equal(combined.observedUniqueBattles,3);assert.equal(combined.remainingToTarget,17);assert.equal(r.reload.revision,22);assert.equal(r.battleCallbacks.over50Count,1);});
+test('a checkpoint mismatch cannot pass a completed reload audit',()=>{const r=structuredClone(data);r.records.findLast(e=>e.kind==='CHECKPOINT'&&e.reason==='BOOT').matches=false;assert.throws(()=>reviewSubmittedProgression(r,deployment));});
+test('a different deployment cannot be counted as the requested build',()=>{assert.throws(()=>reviewSubmittedProgression(data,{...deployment,implementationCommit:'0'.repeat(40)}));});
+test('a missing action end cannot be treated as a completed run',()=>{const r=structuredClone(data);r.records.splice(r.records.findLastIndex(e=>e.kind==='ACTION_END'),1);assert.throws(()=>reviewSubmittedProgression(r,deployment));});
+test('conflicting observations of the same combat serial are rejected',()=>{const first=reviewSubmittedProgression(data,deployment),second=structuredClone(first);second.observedCompletedBattles[0].won=false;assert.throws(()=>combineSubmittedProgression([first,second]));});
+test('separate new progressions cannot be pooled into one continuous twenty-battle count',()=>{const first=reviewSubmittedProgression(data,deployment),second=structuredClone(first);for(const battle of second.observedCompletedBattles)battle.seed++;assert.throws(()=>combineSubmittedProgression([first,second]));});
