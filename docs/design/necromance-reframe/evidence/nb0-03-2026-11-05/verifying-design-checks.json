@@ -1,0 +1,249 @@
+{
+  "scope": "DESIGN_DOCUMENT_AND_PAPER_ARITHMETIC_ONLY",
+  "baseHead": "46b414975f1fd46c4d52f8a78f9a118991858bfd",
+  "branch": "main",
+  "node": "v22.22.0",
+  "remotes": "",
+  "command": "node docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/check-design.mjs",
+  "gameRulesetVersion": null,
+  "observationKind": "PAPER_DESIGN",
+  "inputSha256": {
+    ".agents/skills/cardinal-story-weaver/references/forbidden_terms.md": "25298a80f7f931e3838be369fb7d7f7a08e541f2db63d7f2646a9f7071066921",
+    "AGENTS.md": "b21c3170a0c052eee36c065c3efd7461c51dafe4d9e0efdcc9cb083af87d5a4a",
+    "docs/design/necromance-reframe/HANDOFF-2026-11-05.md": "b4c83117681c49cd8fa2ba1f5e6b956923b505ecb74e92682555c26630344056",
+    "docs/design/necromance-reframe/HANDOFF.md": "a69d52589b2cbc058065a496158ad2930cab95404bda8407edbb15ab737a0f37",
+    "docs/design/necromance-reframe/README.md": "e5d52e2fd0ca3745ae260164b59d011aa547c92461615864f9fa9102a63e2bb5",
+    "docs/design/necromance-reframe/abyss-chapter-design.md": "ea2cc3619c71a05c7fb15399c5c4ae3fe4f5f6559f630270ff48adbd3683819c",
+    "docs/design/necromance-reframe/agent-plan-validation.json": "52efba3042120d65b7dcd60c0d7f4e812694f1fb51cafa11bf6134ee42e39a66",
+    "docs/design/necromance-reframe/agent-tasks.json": "38a059efda1b0a5bc9877a7df2bf8c88963973eebb4b0886d38a452e86fbcda4",
+    "docs/design/necromance-reframe/cardinal-agent-execution-design.md": "b8c578c2842dac2d4d5c73d793524d13c3dcfe78330259834fa3016a58dd582f",
+    "docs/design/necromance-reframe/combat-command-order-design.md": "01d6718328e6dd84ea09ac576ee7e5de6e43e981e2a4af7ddde48465ddf92856",
+    "docs/design/necromance-reframe/core-systems-redesign.md": "b88170aeb909e847dc8685322feeecc727a0c453bd4343b2a7ba3610822784a8",
+    "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/check-design.mjs": "5bd56f14be4dbe128aa0173480b5b9f797af395721d80b235eedb820c6260f3f",
+    "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/paper-comparison.json": "e9fe4cbfae92f5fa52c3bf73e087a433a48a28561612473fa632f0e2e7cf80e8",
+    "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/review.md": "0b4d4e61429b051d6fe05950e2bdfd3f167812d416022a088eacac6e8dc31f40",
+    "docs/design/necromance-reframe/party-abyss-and-cpu.md": "05aa06c4d5b00e0e13fc907a8eb8c854349f656d22679a2125da5724bc036f45",
+    "docs/design/necromance-reframe/sources/00-character-overview.md": "cea59c767fdb1f7da40a7c2d60e6ba5ea684c14174554288243a29e28fd68dc3",
+    "docs/design/necromance-reframe/sources/33-world-and-overall-plot.md": "ec094ce584b9c02ca2b7454031c3061d4bd65590b0b73c43e9c5efa414b38a93",
+    "docs/design/necromance-reframe/sources/35-part-one-lore.md": "0eef19bda29c1915e60e3d3e2a5168172cbc9056491c89d4baffe609b0da6a19",
+    "docs/design/necromance-reframe/sources/36-part-one-plot.md": "8e392798376c35a1614bab1d3fd0de46956410d8aa1506fe275693adc67eb86e",
+    "docs/design/necromance-reframe/sources/manifest.json": "3146ff83fd7bb947a94459731c8f551869270437622b228ae5ec5688582f8386",
+    "docs/design/necromance-reframe/undead-operation-design.md": "a0489dc12c03a1aa2362ac706711a4fe5885fe9f6aed9f56a1d52b29d2d5f066",
+    "docs/design/necromance-reframe/validate-agent-plan.mjs": "624c5a852d7b2df525492ae27cc111f007cec83527398dd010b469ef161930ba",
+    "docs/design/quality-improvement-roadmap.md": "7489a45b14d5c8e80f1795ca2097d557552d95ae6baa3888c8a5e94710003acf",
+    "packages/cardinal-mcp/src/simulator/MonteCarloCTBSimulator.ts": "a8f06be4f84a920d7eddc7ba2cf224635045dfee246549ab06ec7c18ca9ff662",
+    "packages/core-runtime/src/combat/CTBTimelineEngine.ts": "9fe056094b20a10db0cc1f729cbed07e2e995ea996a82b29faf0b32eef0c651d",
+    "packages/core-runtime/src/combat/CombatSession.ts": "5ba2953daa85394a1d51cc704c01bd368c546f5364c6aa367c80502511f3d51d"
+  },
+  "passed": true,
+  "checks": [
+    {
+      "check": "source-sha256:36-part-one-plot.md",
+      "passed": true,
+      "detail": "8e392798376c35a1614bab1d3fd0de46956410d8aa1506fe275693adc67eb86e"
+    },
+    {
+      "check": "source-sha256:00-character-overview.md",
+      "passed": true,
+      "detail": "cea59c767fdb1f7da40a7c2d60e6ba5ea684c14174554288243a29e28fd68dc3"
+    },
+    {
+      "check": "source-sha256:35-part-one-lore.md",
+      "passed": true,
+      "detail": "0eef19bda29c1915e60e3d3e2a5168172cbc9056491c89d4baffe609b0da6a19"
+    },
+    {
+      "check": "source-sha256:33-world-and-overall-plot.md",
+      "passed": true,
+      "detail": "ec094ce584b9c02ca2b7454031c3061d4bd65590b0b73c43e9c5efa414b38a93"
+    },
+    {
+      "check": "prior-design-and-evidence-preserved",
+      "passed": true,
+      "detail": "unchanged against base HEAD"
+    },
+    {
+      "check": "scope-distinction",
+      "passed": true,
+      "detail": "No executable new ruleset is claimed"
+    },
+    {
+      "check": "complete-comparison-matrix",
+      "passed": true,
+      "detail": "3 cases x 4 candidates"
+    },
+    {
+      "check": "markdown-comparison-row-count",
+      "passed": true,
+      "detail": 12
+    },
+    {
+      "check": "paper-arithmetic:N/M-C",
+      "passed": true,
+      "detail": {
+        "choices": 6,
+        "confirms": 6,
+        "operations": 18,
+        "measuredOutcome": null
+      }
+    },
+    {
+      "check": "paper-arithmetic:N/M-R",
+      "passed": true,
+      "detail": {
+        "choices": 6,
+        "confirms": 2,
+        "operations": 14,
+        "measuredOutcome": null
+      }
+    },
+    {
+      "check": "paper-arithmetic:N/A-C",
+      "passed": true,
+      "detail": {
+        "choices": 2,
+        "confirms": 2,
+        "operations": 6,
+        "measuredOutcome": null
+      }
+    },
+    {
+      "check": "paper-arithmetic:N/A-R",
+      "passed": true,
+      "detail": {
+        "choices": 2,
+        "confirms": 2,
+        "operations": 6,
+        "measuredOutcome": null
+      }
+    },
+    {
+      "check": "paper-arithmetic:S/M-C",
+      "passed": true,
+      "detail": {
+        "choices": 6,
+        "confirms": 6,
+        "operations": 18,
+        "measuredOutcome": null
+      }
+    },
+    {
+      "check": "paper-arithmetic:S/M-R",
+      "passed": true,
+      "detail": {
+        "choices": 6,
+        "confirms": 2,
+        "operations": 14,
+        "measuredOutcome": null
+      }
+    },
+    {
+      "check": "paper-arithmetic:S/A-C",
+      "passed": true,
+      "detail": {
+        "choices": 3,
+        "confirms": 2,
+        "operations": 9,
+        "measuredOutcome": null
+      }
+    },
+    {
+      "check": "paper-arithmetic:S/A-R",
+      "passed": true,
+      "detail": {
+        "choices": 3,
+        "confirms": 2,
+        "operations": 9,
+        "measuredOutcome": null
+      }
+    },
+    {
+      "check": "paper-arithmetic:R/M-C",
+      "passed": true,
+      "detail": {
+        "choices": 6,
+        "confirms": 6,
+        "operations": 18,
+        "measuredOutcome": null
+      }
+    },
+    {
+      "check": "paper-arithmetic:R/M-R",
+      "passed": true,
+      "detail": {
+        "choices": 6,
+        "confirms": 2,
+        "operations": 14,
+        "measuredOutcome": null
+      }
+    },
+    {
+      "check": "paper-arithmetic:R/A-C",
+      "passed": true,
+      "detail": {
+        "choices": 4,
+        "confirms": 2,
+        "operations": 12,
+        "measuredOutcome": null
+      }
+    },
+    {
+      "check": "paper-arithmetic:R/A-R",
+      "passed": true,
+      "detail": {
+        "choices": 4,
+        "confirms": 2,
+        "operations": 12,
+        "measuredOutcome": null
+      }
+    },
+    {
+      "check": "decision-and-task-evidence",
+      "passed": true,
+      "detail": {
+        "status": "VERIFYING",
+        "decision": "ADOPTED"
+      }
+    },
+    {
+      "check": "remaining-decisions-open",
+      "passed": true,
+      "detail": "NB0-04/05/06 are unresolved"
+    },
+    {
+      "check": "change-scope",
+      "passed": true,
+      "detail": [
+        "docs/design/necromance-reframe/README.md",
+        "docs/design/necromance-reframe/agent-tasks.json",
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/combat-command-order-design.md",
+        "docs/design/necromance-reframe/core-systems-redesign.md",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/check-design.mjs",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/in-progress-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/paper-comparison.json",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/start-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/verifying-design-checks.json",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/verifying-plan-validation.json",
+        "docs/design/necromance-reframe/party-abyss-and-cpu.md",
+        "docs/design/quality-improvement-roadmap.md"
+      ]
+    },
+    {
+      "check": "local-markdown-links",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "document-governance",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "git-diff-check",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

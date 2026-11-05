@@ -1,0 +1,766 @@
+{
+  "scope": "PAPER_DESIGN_COMPARISON_NOT_RUNTIME",
+  "designId": "NB0-COMBAT-1",
+  "gameRulesetVersion": null,
+  "normalization": "Two protagonist opportunities and two opportunities per undead; not a schedule or battle length guarantee.",
+  "operationModel": {
+    "actionSelection": 1,
+    "targetSelection": 1,
+    "confirmationPerWindow": 1,
+    "directiveActorSelection": 1,
+    "excluded": [
+      "menu navigation",
+      "cancellation",
+      "policy changes in combat",
+      "detail reading",
+      "UI rendering",
+      "measured human understanding"
+    ]
+  },
+  "cases": [
+    {
+      "id": "N",
+      "kind": "NORMAL",
+      "directives": [],
+      "playerActions": [
+        "visible threat restraint",
+        "respond to changed threat"
+      ],
+      "focus": "guard and disruption versus pursuit; no directive required",
+      "normalizedAllyOpportunities": [
+        "P1",
+        "A1",
+        "B1",
+        "P2",
+        "A2",
+        "B2"
+      ],
+      "observationKind": "PAPER_DESIGN",
+      "visibleStateChange": "after B1 and before P2; round candidates commit before in-round events"
+    },
+    {
+      "id": "S",
+      "kind": "SOLO_ELITE",
+      "directives": [
+        {
+          "window": "P2",
+          "actor": "B",
+          "opportunity": "B2",
+          "action": "disrupt specified preparation",
+          "target": "ENEMY_1"
+        }
+      ],
+      "playerActions": [
+        "protect against heavy strike",
+        "respond to new preparation"
+      ],
+      "focus": "no corpses or adds; reservation does not move B before the enemy",
+      "normalizedAllyOpportunities": [
+        "P1",
+        "A1",
+        "B1",
+        "P2",
+        "A2",
+        "B2"
+      ],
+      "observationKind": "PAPER_DESIGN",
+      "visibleStateChange": "after B1 and before P2; round candidates commit before in-round events"
+    },
+    {
+      "id": "R",
+      "kind": "RESCUE",
+      "directives": [
+        {
+          "window": "P1",
+          "actor": "A",
+          "opportunity": "A1",
+          "action": "protect specified participant",
+          "target": "RESCUE_TARGET"
+        },
+        {
+          "window": "P2",
+          "actor": "B",
+          "opportunity": "B2",
+          "action": "disrupt specified preparation",
+          "target": "ENEMY_2"
+        }
+      ],
+      "playerActions": [
+        "protect rescue target",
+        "restrain new threat"
+      ],
+      "focus": "multiple threats can differ from default policy priority; target is not commandable",
+      "normalizedAllyOpportunities": [
+        "P1",
+        "A1",
+        "B1",
+        "P2",
+        "A2",
+        "B2"
+      ],
+      "observationKind": "PAPER_DESIGN",
+      "visibleStateChange": "after B1 and before P2; round candidates commit before in-round events"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "M-C",
+      "control": "MANUAL",
+      "order": "CTB"
+    },
+    {
+      "id": "M-R",
+      "control": "MANUAL",
+      "order": "ROUND"
+    },
+    {
+      "id": "A-C",
+      "control": "POLICY",
+      "order": "CTB"
+    },
+    {
+      "id": "A-R",
+      "control": "POLICY",
+      "order": "ROUND"
+    }
+  ],
+  "comparisons": [
+    {
+      "caseId": "N",
+      "candidate": "M-C",
+      "observationKind": "PAPER_DESIGN",
+      "ruleset": null,
+      "seed": null,
+      "initialStateDigest": null,
+      "inputSequence": [
+        {
+          "opportunity": "P1",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "P1"
+        },
+        {
+          "opportunity": "A1",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "A1"
+        },
+        {
+          "opportunity": "B1",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "B1"
+        },
+        {
+          "opportunity": "P2",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "P2"
+        },
+        {
+          "opportunity": "A2",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "A2"
+        },
+        {
+          "opportunity": "B2",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "B2"
+        }
+      ],
+      "playerActionChoices": 6,
+      "inputStops": 6,
+      "confirmationCount": 6,
+      "autonomousActions": 0,
+      "directives": 0,
+      "modeledOperations": 18,
+      "initialPolicySetupOperations": 0,
+      "result": null,
+      "actualUiOperations": null,
+      "judgmentTime": null,
+      "comprehension": null,
+      "invalidations": null,
+      "fallbackReasons": null
+    },
+    {
+      "caseId": "N",
+      "candidate": "M-R",
+      "observationKind": "PAPER_DESIGN",
+      "ruleset": null,
+      "seed": null,
+      "initialStateDigest": null,
+      "inputSequence": [
+        {
+          "opportunity": "P1",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "R1"
+        },
+        {
+          "opportunity": "A1",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "R1"
+        },
+        {
+          "opportunity": "B1",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "R1"
+        },
+        {
+          "opportunity": "P2",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "R2"
+        },
+        {
+          "opportunity": "A2",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "R2"
+        },
+        {
+          "opportunity": "B2",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "R2"
+        }
+      ],
+      "playerActionChoices": 6,
+      "inputStops": 2,
+      "confirmationCount": 2,
+      "autonomousActions": 0,
+      "directives": 0,
+      "modeledOperations": 14,
+      "initialPolicySetupOperations": 0,
+      "result": null,
+      "actualUiOperations": null,
+      "judgmentTime": null,
+      "comprehension": null,
+      "invalidations": null,
+      "fallbackReasons": null
+    },
+    {
+      "caseId": "N",
+      "candidate": "A-C",
+      "observationKind": "PAPER_DESIGN",
+      "ruleset": null,
+      "seed": null,
+      "initialStateDigest": null,
+      "inputSequence": [
+        {
+          "opportunity": "P1",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "P1"
+        },
+        {
+          "opportunity": "A1",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        },
+        {
+          "opportunity": "B1",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        },
+        {
+          "opportunity": "P2",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "P2"
+        },
+        {
+          "opportunity": "A2",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        },
+        {
+          "opportunity": "B2",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        }
+      ],
+      "playerActionChoices": 2,
+      "inputStops": 2,
+      "confirmationCount": 2,
+      "autonomousActions": 4,
+      "directives": 0,
+      "modeledOperations": 6,
+      "initialPolicySetupOperations": 6,
+      "result": null,
+      "actualUiOperations": null,
+      "judgmentTime": null,
+      "comprehension": null,
+      "invalidations": null,
+      "fallbackReasons": null
+    },
+    {
+      "caseId": "N",
+      "candidate": "A-R",
+      "observationKind": "PAPER_DESIGN",
+      "ruleset": null,
+      "seed": null,
+      "initialStateDigest": null,
+      "inputSequence": [
+        {
+          "opportunity": "P1",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "R1"
+        },
+        {
+          "opportunity": "A1",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        },
+        {
+          "opportunity": "B1",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        },
+        {
+          "opportunity": "P2",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "R2"
+        },
+        {
+          "opportunity": "A2",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        },
+        {
+          "opportunity": "B2",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        }
+      ],
+      "playerActionChoices": 2,
+      "inputStops": 2,
+      "confirmationCount": 2,
+      "autonomousActions": 4,
+      "directives": 0,
+      "modeledOperations": 6,
+      "initialPolicySetupOperations": 6,
+      "result": null,
+      "actualUiOperations": null,
+      "judgmentTime": null,
+      "comprehension": null,
+      "invalidations": null,
+      "fallbackReasons": null
+    },
+    {
+      "caseId": "S",
+      "candidate": "M-C",
+      "observationKind": "PAPER_DESIGN",
+      "ruleset": null,
+      "seed": null,
+      "initialStateDigest": null,
+      "inputSequence": [
+        {
+          "opportunity": "P1",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "P1"
+        },
+        {
+          "opportunity": "A1",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "A1"
+        },
+        {
+          "opportunity": "B1",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "B1"
+        },
+        {
+          "opportunity": "P2",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "P2"
+        },
+        {
+          "opportunity": "A2",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "A2"
+        },
+        {
+          "opportunity": "B2",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "B2"
+        }
+      ],
+      "playerActionChoices": 6,
+      "inputStops": 6,
+      "confirmationCount": 6,
+      "autonomousActions": 0,
+      "directives": 0,
+      "modeledOperations": 18,
+      "initialPolicySetupOperations": 0,
+      "result": null,
+      "actualUiOperations": null,
+      "judgmentTime": null,
+      "comprehension": null,
+      "invalidations": null,
+      "fallbackReasons": null
+    },
+    {
+      "caseId": "S",
+      "candidate": "M-R",
+      "observationKind": "PAPER_DESIGN",
+      "ruleset": null,
+      "seed": null,
+      "initialStateDigest": null,
+      "inputSequence": [
+        {
+          "opportunity": "P1",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "R1"
+        },
+        {
+          "opportunity": "A1",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "R1"
+        },
+        {
+          "opportunity": "B1",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "R1"
+        },
+        {
+          "opportunity": "P2",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "R2"
+        },
+        {
+          "opportunity": "A2",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "R2"
+        },
+        {
+          "opportunity": "B2",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "R2"
+        }
+      ],
+      "playerActionChoices": 6,
+      "inputStops": 2,
+      "confirmationCount": 2,
+      "autonomousActions": 0,
+      "directives": 0,
+      "modeledOperations": 14,
+      "initialPolicySetupOperations": 0,
+      "result": null,
+      "actualUiOperations": null,
+      "judgmentTime": null,
+      "comprehension": null,
+      "invalidations": null,
+      "fallbackReasons": null
+    },
+    {
+      "caseId": "S",
+      "candidate": "A-C",
+      "observationKind": "PAPER_DESIGN",
+      "ruleset": null,
+      "seed": null,
+      "initialStateDigest": null,
+      "inputSequence": [
+        {
+          "opportunity": "P1",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "P1"
+        },
+        {
+          "opportunity": "A1",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        },
+        {
+          "opportunity": "B1",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        },
+        {
+          "opportunity": "P2",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "P2"
+        },
+        {
+          "opportunity": "A2",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        },
+        {
+          "opportunity": "B2",
+          "origin": "DIRECTIVE",
+          "selectionWindow": "P2"
+        }
+      ],
+      "playerActionChoices": 3,
+      "inputStops": 2,
+      "confirmationCount": 2,
+      "autonomousActions": 3,
+      "directives": 1,
+      "modeledOperations": 9,
+      "initialPolicySetupOperations": 6,
+      "result": null,
+      "actualUiOperations": null,
+      "judgmentTime": null,
+      "comprehension": null,
+      "invalidations": null,
+      "fallbackReasons": null
+    },
+    {
+      "caseId": "S",
+      "candidate": "A-R",
+      "observationKind": "PAPER_DESIGN",
+      "ruleset": null,
+      "seed": null,
+      "initialStateDigest": null,
+      "inputSequence": [
+        {
+          "opportunity": "P1",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "R1"
+        },
+        {
+          "opportunity": "A1",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        },
+        {
+          "opportunity": "B1",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        },
+        {
+          "opportunity": "P2",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "R2"
+        },
+        {
+          "opportunity": "A2",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        },
+        {
+          "opportunity": "B2",
+          "origin": "DIRECTIVE",
+          "selectionWindow": "R2"
+        }
+      ],
+      "playerActionChoices": 3,
+      "inputStops": 2,
+      "confirmationCount": 2,
+      "autonomousActions": 3,
+      "directives": 1,
+      "modeledOperations": 9,
+      "initialPolicySetupOperations": 6,
+      "result": null,
+      "actualUiOperations": null,
+      "judgmentTime": null,
+      "comprehension": null,
+      "invalidations": null,
+      "fallbackReasons": null
+    },
+    {
+      "caseId": "R",
+      "candidate": "M-C",
+      "observationKind": "PAPER_DESIGN",
+      "ruleset": null,
+      "seed": null,
+      "initialStateDigest": null,
+      "inputSequence": [
+        {
+          "opportunity": "P1",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "P1"
+        },
+        {
+          "opportunity": "A1",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "A1"
+        },
+        {
+          "opportunity": "B1",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "B1"
+        },
+        {
+          "opportunity": "P2",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "P2"
+        },
+        {
+          "opportunity": "A2",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "A2"
+        },
+        {
+          "opportunity": "B2",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "B2"
+        }
+      ],
+      "playerActionChoices": 6,
+      "inputStops": 6,
+      "confirmationCount": 6,
+      "autonomousActions": 0,
+      "directives": 0,
+      "modeledOperations": 18,
+      "initialPolicySetupOperations": 0,
+      "result": null,
+      "actualUiOperations": null,
+      "judgmentTime": null,
+      "comprehension": null,
+      "invalidations": null,
+      "fallbackReasons": null
+    },
+    {
+      "caseId": "R",
+      "candidate": "M-R",
+      "observationKind": "PAPER_DESIGN",
+      "ruleset": null,
+      "seed": null,
+      "initialStateDigest": null,
+      "inputSequence": [
+        {
+          "opportunity": "P1",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "R1"
+        },
+        {
+          "opportunity": "A1",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "R1"
+        },
+        {
+          "opportunity": "B1",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "R1"
+        },
+        {
+          "opportunity": "P2",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "R2"
+        },
+        {
+          "opportunity": "A2",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "R2"
+        },
+        {
+          "opportunity": "B2",
+          "origin": "MANUAL_ACTION",
+          "selectionWindow": "R2"
+        }
+      ],
+      "playerActionChoices": 6,
+      "inputStops": 2,
+      "confirmationCount": 2,
+      "autonomousActions": 0,
+      "directives": 0,
+      "modeledOperations": 14,
+      "initialPolicySetupOperations": 0,
+      "result": null,
+      "actualUiOperations": null,
+      "judgmentTime": null,
+      "comprehension": null,
+      "invalidations": null,
+      "fallbackReasons": null
+    },
+    {
+      "caseId": "R",
+      "candidate": "A-C",
+      "observationKind": "PAPER_DESIGN",
+      "ruleset": null,
+      "seed": null,
+      "initialStateDigest": null,
+      "inputSequence": [
+        {
+          "opportunity": "P1",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "P1"
+        },
+        {
+          "opportunity": "A1",
+          "origin": "DIRECTIVE",
+          "selectionWindow": "P1"
+        },
+        {
+          "opportunity": "B1",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        },
+        {
+          "opportunity": "P2",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "P2"
+        },
+        {
+          "opportunity": "A2",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        },
+        {
+          "opportunity": "B2",
+          "origin": "DIRECTIVE",
+          "selectionWindow": "P2"
+        }
+      ],
+      "playerActionChoices": 4,
+      "inputStops": 2,
+      "confirmationCount": 2,
+      "autonomousActions": 2,
+      "directives": 2,
+      "modeledOperations": 12,
+      "initialPolicySetupOperations": 6,
+      "result": null,
+      "actualUiOperations": null,
+      "judgmentTime": null,
+      "comprehension": null,
+      "invalidations": null,
+      "fallbackReasons": null
+    },
+    {
+      "caseId": "R",
+      "candidate": "A-R",
+      "observationKind": "PAPER_DESIGN",
+      "ruleset": null,
+      "seed": null,
+      "initialStateDigest": null,
+      "inputSequence": [
+        {
+          "opportunity": "P1",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "R1"
+        },
+        {
+          "opportunity": "A1",
+          "origin": "DIRECTIVE",
+          "selectionWindow": "R1"
+        },
+        {
+          "opportunity": "B1",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        },
+        {
+          "opportunity": "P2",
+          "origin": "PLAYER_ACTION",
+          "selectionWindow": "R2"
+        },
+        {
+          "opportunity": "A2",
+          "origin": "AUTONOMOUS_POLICY",
+          "selectionWindow": null
+        },
+        {
+          "opportunity": "B2",
+          "origin": "DIRECTIVE",
+          "selectionWindow": "R2"
+        }
+      ],
+      "playerActionChoices": 4,
+      "inputStops": 2,
+      "confirmationCount": 2,
+      "autonomousActions": 2,
+      "directives": 2,
+      "modeledOperations": 12,
+      "initialPolicySetupOperations": 6,
+      "result": null,
+      "actualUiOperations": null,
+      "judgmentTime": null,
+      "comprehension": null,
+      "invalidations": null,
+      "fallbackReasons": null
+    }
+  ],
+  "adoptedCandidate": "A-C"
+}

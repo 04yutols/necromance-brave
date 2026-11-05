@@ -1,0 +1,40 @@
+{
+  "scope": "DEVELOPMENT_PLAN_ONLY",
+  "planRevision": "2026-11-05-nb0-combat-1",
+  "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+  "inputSha256": {
+    "plan": "38a059efda1b0a5bc9877a7df2bf8c88963973eebb4b0886d38a452e86fbcda4",
+    "roadmap": "7489a45b14d5c8e80f1795ca2097d557552d95ae6baa3888c8a5e94710003acf",
+    "validator": "624c5a852d7b2df525492ae27cc111f007cec83527398dd010b469ef161930ba"
+  },
+  "passed": true,
+  "taskCount": 37,
+  "statusCounts": {
+    "NOT_STARTED": 33,
+    "IN_PROGRESS": 0,
+    "VERIFYING": 1,
+    "DONE": 3
+  },
+  "readyTasks": [
+    "NB0-04",
+    "NB0-06"
+  ],
+  "openDecisions": [
+    "D-GROWTH",
+    "D-SKILLS",
+    "D-TRANSFORM",
+    "D-TIME",
+    "D-CHALLENGE",
+    "D-EVENTS"
+  ],
+  "checks": [
+    "plan-structure",
+    "task-ids-and-dependencies",
+    "decision-references",
+    "roadmap-consistency",
+    "existing-reference-and-evidence-paths",
+    "existing-command-registration",
+    "command-dependencies"
+  ],
+  "errors": []
+}
