@@ -1,0 +1,1420 @@
+{
+  "kind": "NECROMANCE_FOUNDATION",
+  "schemaVersion": "1.0.0",
+  "foundationVersion": "1.0.0",
+  "capabilities": [
+    "TYPE_VALIDATION",
+    "STAT_CALCULATION",
+    "ACTOR_GENERATION"
+  ],
+  "input": {
+    "foundationVersion": "1.0.0",
+    "seed": 42,
+    "protagonistId": "PROTAGONIST",
+    "depth": 1,
+    "highestSafeDepth": 0,
+    "growth": {
+      "hero": {
+        "level": 1,
+        "xp": 0
+      },
+      "necromancy": {
+        "level": 1,
+        "xp": 0
+      }
+    },
+    "core": "DOMINION",
+    "undead": [
+      {
+        "individualId": "U0",
+        "growth": {
+          "level": 1,
+          "xp": 0
+        },
+        "policy": "ASSAULT",
+        "origin": {
+          "kind": "ECOLOGICAL_MONSTER",
+          "speciesId": "NRS_WOLF",
+          "encounterId": "ENCOUNTER_0",
+          "bodyId": "BODY_0",
+          "opportunityId": "OPPORTUNITY_0",
+          "victoryResultId": "RESULT_0"
+        }
+      },
+      {
+        "individualId": "U1",
+        "growth": {
+          "level": 1,
+          "xp": 0
+        },
+        "policy": "ASSAULT",
+        "origin": {
+          "kind": "ECOLOGICAL_MONSTER",
+          "speciesId": "NRS_SHELL",
+          "encounterId": "ENCOUNTER_1",
+          "bodyId": "BODY_1",
+          "opportunityId": "OPPORTUNITY_1",
+          "victoryResultId": "RESULT_1"
+        }
+      },
+      {
+        "individualId": "U10",
+        "growth": {
+          "level": 1,
+          "xp": 0
+        },
+        "policy": "ASSAULT",
+        "origin": {
+          "kind": "ECOLOGICAL_MONSTER",
+          "speciesId": "NRS_SHELL",
+          "encounterId": "ENCOUNTER_10",
+          "bodyId": "BODY_10",
+          "opportunityId": "OPPORTUNITY_10",
+          "victoryResultId": "RESULT_10"
+        }
+      },
+      {
+        "individualId": "U11",
+        "growth": {
+          "level": 1,
+          "xp": 0
+        },
+        "policy": "ASSAULT",
+        "origin": {
+          "kind": "ECOLOGICAL_MONSTER",
+          "speciesId": "NRS_WISP",
+          "encounterId": "ENCOUNTER_11",
+          "bodyId": "BODY_11",
+          "opportunityId": "OPPORTUNITY_11",
+          "victoryResultId": "RESULT_11"
+        }
+      },
+      {
+        "individualId": "U2",
+        "growth": {
+          "level": 1,
+          "xp": 0
+        },
+        "policy": "ASSAULT",
+        "origin": {
+          "kind": "ECOLOGICAL_MONSTER",
+          "speciesId": "NRS_WISP",
+          "encounterId": "ENCOUNTER_2",
+          "bodyId": "BODY_2",
+          "opportunityId": "OPPORTUNITY_2",
+          "victoryResultId": "RESULT_2"
+        }
+      },
+      {
+        "individualId": "U3",
+        "growth": {
+          "level": 1,
+          "xp": 0
+        },
+        "policy": "ASSAULT",
+        "origin": {
+          "kind": "ECOLOGICAL_MONSTER",
+          "speciesId": "NRS_WOLF",
+          "encounterId": "ENCOUNTER_3",
+          "bodyId": "BODY_3",
+          "opportunityId": "OPPORTUNITY_3",
+          "victoryResultId": "RESULT_3"
+        }
+      },
+      {
+        "individualId": "U4",
+        "growth": {
+          "level": 1,
+          "xp": 0
+        },
+        "policy": "ASSAULT",
+        "origin": {
+          "kind": "ECOLOGICAL_MONSTER",
+          "speciesId": "NRS_SHELL",
+          "encounterId": "ENCOUNTER_4",
+          "bodyId": "BODY_4",
+          "opportunityId": "OPPORTUNITY_4",
+          "victoryResultId": "RESULT_4"
+        }
+      },
+      {
+        "individualId": "U5",
+        "growth": {
+          "level": 1,
+          "xp": 0
+        },
+        "policy": "ASSAULT",
+        "origin": {
+          "kind": "ECOLOGICAL_MONSTER",
+          "speciesId": "NRS_WISP",
+          "encounterId": "ENCOUNTER_5",
+          "bodyId": "BODY_5",
+          "opportunityId": "OPPORTUNITY_5",
+          "victoryResultId": "RESULT_5"
+        }
+      },
+      {
+        "individualId": "U6",
+        "growth": {
+          "level": 1,
+          "xp": 0
+        },
+        "policy": "ASSAULT",
+        "origin": {
+          "kind": "ECOLOGICAL_MONSTER",
+          "speciesId": "NRS_WOLF",
+          "encounterId": "ENCOUNTER_6",
+          "bodyId": "BODY_6",
+          "opportunityId": "OPPORTUNITY_6",
+          "victoryResultId": "RESULT_6"
+        }
+      },
+      {
+        "individualId": "U7",
+        "growth": {
+          "level": 1,
+          "xp": 0
+        },
+        "policy": "ASSAULT",
+        "origin": {
+          "kind": "ECOLOGICAL_MONSTER",
+          "speciesId": "NRS_SHELL",
+          "encounterId": "ENCOUNTER_7",
+          "bodyId": "BODY_7",
+          "opportunityId": "OPPORTUNITY_7",
+          "victoryResultId": "RESULT_7"
+        }
+      },
+      {
+        "individualId": "U8",
+        "growth": {
+          "level": 1,
+          "xp": 0
+        },
+        "policy": "ASSAULT",
+        "origin": {
+          "kind": "ECOLOGICAL_MONSTER",
+          "speciesId": "NRS_WISP",
+          "encounterId": "ENCOUNTER_8",
+          "bodyId": "BODY_8",
+          "opportunityId": "OPPORTUNITY_8",
+          "victoryResultId": "RESULT_8"
+        }
+      },
+      {
+        "individualId": "U9",
+        "growth": {
+          "level": 1,
+          "xp": 0
+        },
+        "policy": "ASSAULT",
+        "origin": {
+          "kind": "ECOLOGICAL_MONSTER",
+          "speciesId": "NRS_WOLF",
+          "encounterId": "ENCOUNTER_9",
+          "bodyId": "BODY_9",
+          "opportunityId": "OPPORTUNITY_9",
+          "victoryResultId": "RESULT_9"
+        }
+      }
+    ],
+    "deployedIds": [
+      "U0",
+      "U1",
+      "U2"
+    ]
+  },
+  "provenance": {
+    "foundationVersion": "1.0.0",
+    "source": "SOURCE_RULES_AND_EXPLICIT_MANIFEST",
+    "files": {
+      "docs/specs/cardinal_procedural_generators_config.json": "a1ae317713bd95af5daa95fe45f35dcf787570cf1a500e2a602c16ab832485c9",
+      "docs/specs/necromance_foundation_manifest.json": "526a59bb823ca3ef24123f3fca4651f0f45f55b85439f10a304bb5fdb418785c",
+      "packages/cardinal-engine/src/floors/CanonicalDigest.ts": "0841cfb6953cbea8ee04cf68ca878259417c113f93b10d2e54e3c1334ff946b4",
+      "packages/cardinal-engine/src/naming/SyllableNameGenerator.ts": "fe932bc596e2b3330de6bdcbcd7ad3ce11cc5ed9e6b031a176c04f7759c5653d",
+      "packages/cardinal-engine/src/necromance/NecromanceFoundation.ts": "e8d58cdc3df0bd58aa827b54280920d855e56b8cf0a34470c7f486d19567567e",
+      "packages/cardinal-engine/src/necromance/NecromanceRules.ts": "a33e1b3f90732cf70a9764ef403a2e07c6a0844bdb47fe1d95892479009c8034",
+      "packages/cardinal-engine/src/necromance/NecromanceTypes.ts": "76212260d68614124c7c4ad86fb36050da4a2b91d74134b05646a04a4e8c704b",
+      "packages/cardinal-engine/src/prng/SeededPRNG.ts": "f9411cf085010c3f4d0d169f61f68de4d1d73c56dd80705bf7cfeff77145b100",
+      "packages/cardinal-engine/src/scaling/CardinalFloorScaler.ts": "44ee16f358d0a008e5fd4d16162fbb5185229fd6b0efe6d6f73a1172c76da563",
+      "packages/cardinal-engine/src/scaling/CardinalProgressionRules.ts": "b4b475f74fb17edf3f1afc1c3d728732e8e377116297ecb33312c182b0c56687",
+      "packages/cardinal-engine/src/text/NarrativeGovernance.ts": "be7211ddf2b4b7fb50c79003827a9dbaf483d07a316b92b65d09c2b3c7c7260a",
+      "scripts/sync-necromance-foundation.mjs": "9fb3f5c471adf224b57bde981544179b269916fd6befe5e6877d6eb64f1a3e06"
+    },
+    "digest": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+    "legacyMasterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+  },
+  "scaling": {
+    "depth": 1,
+    "floor": 1,
+    "policy": "DEPTH_EQUALS_FLOOR_1_TO_100",
+    "snapshot": {
+      "scalingRulesetVersion": "2.2.0",
+      "floor": 1,
+      "tier": 1,
+      "levelCapInitial": 8,
+      "levelCapMax": 10,
+      "proficiencyCap": 200,
+      "baseCol": 140,
+      "baseMapReward": 250,
+      "totalMapRewardCol": 1375,
+      "enemyBaseHp": 485,
+      "enemyBaseAtk": 135,
+      "enemyBaseDef": 14,
+      "enemyBaseAgi": 8,
+      "subBossHp": 1237,
+      "floorBossHp": 2750,
+      "weaponBaseAtk": 90,
+      "commonMaxPlus5Atk": 117,
+      "lateBloomerMaxPlus15Atk": 180,
+      "floorUniqueMaxPlus10Atk": 208
+    }
+  },
+  "growthCap": 10,
+  "rules": {
+    "foundationVersion": "1.0.0",
+    "tuning": {
+      "party": {
+        "owned": 12,
+        "deployed": 3,
+        "pendingDirectives": 1
+      },
+      "heroGains": {
+        "STR": 2,
+        "VIT": 2,
+        "AGI": 2,
+        "DEX": 1
+      },
+      "maxSp": 100,
+      "hpFlat": 250,
+      "hpPerLevel": 35,
+      "hpPerVit": 18,
+      "attackNumerator": 5,
+      "attackDenominator": 2,
+      "defenseNumerator": 9,
+      "defenseDenominator": 5,
+      "linkPerLevelBps": {
+        "maxHp": 3,
+        "maxSp": 0,
+        "atk": 3,
+        "def": 3,
+        "agi": 0,
+        "dex": 0
+      },
+      "linkCapBps": {
+        "maxHp": 3000,
+        "maxSp": 0,
+        "atk": 3000,
+        "def": 3000,
+        "agi": 0,
+        "dex": 0
+      },
+      "form": {
+        "opportunities": 3,
+        "recoveryNormalActions": 2,
+        "activationSp": 20
+      }
+    },
+    "species": [
+      {
+        "id": "NRS_WOLF",
+        "skeleton": "SKEL_WOLF",
+        "gains": {
+          "STR": 3,
+          "VIT": 1,
+          "AGI": 2,
+          "DEX": 1
+        },
+        "abilityId": "NRA_PURSUIT"
+      },
+      {
+        "id": "NRS_SHELL",
+        "skeleton": "SKEL_INSECT",
+        "gains": {
+          "STR": 2,
+          "VIT": 3,
+          "AGI": 1,
+          "DEX": 1
+        },
+        "abilityId": "NRA_CARAPACE"
+      },
+      {
+        "id": "NRS_WISP",
+        "skeleton": "SKEL_WRAITH",
+        "gains": {
+          "STR": 1,
+          "VIT": 2,
+          "AGI": 1,
+          "DEX": 3
+        },
+        "abilityId": "NRA_DISRUPT"
+      }
+    ],
+    "abilities": [
+      {
+        "id": "NRA_WEAPON_APPLICATION",
+        "source": "WEAPON",
+        "user": "PROTAGONIST",
+        "target": "ENEMY",
+        "effect": "DAMAGE",
+        "spCost": 10,
+        "nextWait": 16,
+        "potencyBps": 12000,
+        "duration": {
+          "unit": "ACTION_RESOLUTION"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": null
+      },
+      {
+        "id": "NRA_HERO_ATTACK",
+        "source": "HERO",
+        "user": "PROTAGONIST",
+        "target": "ENEMY",
+        "effect": "DAMAGE",
+        "spCost": 0,
+        "nextWait": 12,
+        "potencyBps": 10000,
+        "duration": {
+          "unit": "ACTION_RESOLUTION"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "HERO"
+      },
+      {
+        "id": "NRA_HERO_DEFEND",
+        "source": "HERO",
+        "user": "PROTAGONIST",
+        "target": "SELF",
+        "effect": "GUARD",
+        "spCost": 0,
+        "nextWait": 12,
+        "potencyBps": 5000,
+        "duration": {
+          "unit": "ACTOR_OPPORTUNITY",
+          "owner": "USER",
+          "opportunities": 1,
+          "expiresAt": "FUTURE_OPPORTUNITY_START"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "HERO"
+      },
+      {
+        "id": "NRA_HERO_BREAK",
+        "source": "HERO",
+        "user": "PROTAGONIST",
+        "target": "ENEMY",
+        "effect": "DAMAGE",
+        "spCost": 15,
+        "nextWait": 18,
+        "potencyBps": 15000,
+        "duration": {
+          "unit": "ACTION_RESOLUTION"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "HERO"
+      },
+      {
+        "id": "NRA_HERO_GUARD",
+        "source": "HERO",
+        "user": "PROTAGONIST",
+        "target": "ALLY",
+        "effect": "GUARD",
+        "spCost": 10,
+        "nextWait": 14,
+        "potencyBps": 5000,
+        "duration": {
+          "unit": "ACTOR_OPPORTUNITY",
+          "owner": "USER",
+          "opportunities": 1,
+          "expiresAt": "FUTURE_OPPORTUNITY_START"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "HERO"
+      },
+      {
+        "id": "NRA_UNDEAD_ATTACK",
+        "source": "UNDEAD",
+        "user": "UNDEAD",
+        "target": "ENEMY",
+        "effect": "DAMAGE",
+        "spCost": 0,
+        "nextWait": 14,
+        "potencyBps": 10000,
+        "duration": {
+          "unit": "ACTION_RESOLUTION"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "NECROMANCY"
+      },
+      {
+        "id": "NRA_UNDEAD_GUARD",
+        "source": "UNDEAD",
+        "user": "UNDEAD",
+        "target": "SELF",
+        "effect": "GUARD",
+        "spCost": 0,
+        "nextWait": 14,
+        "potencyBps": 5000,
+        "duration": {
+          "unit": "ACTOR_OPPORTUNITY",
+          "owner": "USER",
+          "opportunities": 1,
+          "expiresAt": "FUTURE_OPPORTUNITY_START"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "NECROMANCY"
+      },
+      {
+        "id": "NRA_PURSUIT",
+        "source": "UNDEAD",
+        "user": "UNDEAD",
+        "target": "ENEMY",
+        "effect": "DAMAGE",
+        "spCost": 12,
+        "nextWait": 16,
+        "potencyBps": 12500,
+        "duration": {
+          "unit": "ACTION_RESOLUTION"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "NECROMANCY"
+      },
+      {
+        "id": "NRA_CARAPACE",
+        "source": "UNDEAD",
+        "user": "UNDEAD",
+        "target": "ALLY",
+        "effect": "GUARD",
+        "spCost": 12,
+        "nextWait": 18,
+        "potencyBps": 6500,
+        "duration": {
+          "unit": "ACTOR_OPPORTUNITY",
+          "owner": "USER",
+          "opportunities": 1,
+          "expiresAt": "FUTURE_OPPORTUNITY_START"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "NECROMANCY"
+      },
+      {
+        "id": "NRA_DISRUPT",
+        "source": "UNDEAD",
+        "user": "UNDEAD",
+        "target": "ENEMY",
+        "effect": "INTERRUPT",
+        "spCost": 12,
+        "nextWait": 18,
+        "potencyBps": 10000,
+        "duration": {
+          "unit": "ACTION_RESOLUTION"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "NECROMANCY"
+      },
+      {
+        "id": "NRA_BIND",
+        "source": "NECROMANCY",
+        "user": "PROTAGONIST",
+        "target": "ENEMY",
+        "effect": "BIND",
+        "spCost": 12,
+        "nextWait": 16,
+        "potencyBps": 10000,
+        "duration": {
+          "unit": "ACTOR_OPPORTUNITY",
+          "owner": "USER",
+          "opportunities": 1,
+          "expiresAt": "FUTURE_OPPORTUNITY_START"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "NECROMANCY"
+      },
+      {
+        "id": "NRA_DOMINION",
+        "source": "NECROMANCY",
+        "user": "PROTAGONIST",
+        "target": "DEPLOYED_UNDEAD",
+        "effect": "SUPPORT",
+        "spCost": 12,
+        "nextWait": 16,
+        "potencyBps": 12000,
+        "duration": {
+          "unit": "ACTOR_OPPORTUNITY",
+          "owner": "USER",
+          "opportunities": 1,
+          "expiresAt": "FUTURE_OPPORTUNITY_START"
+        },
+        "requiredCore": "DOMINION",
+        "requiredForm": "ANY",
+        "preparationSource": "NECROMANCY"
+      },
+      {
+        "id": "NRA_BINDING",
+        "source": "NECROMANCY",
+        "user": "PROTAGONIST",
+        "target": "ENEMY",
+        "effect": "BIND",
+        "spCost": 15,
+        "nextWait": 18,
+        "potencyBps": 12500,
+        "duration": {
+          "unit": "ACTOR_OPPORTUNITY",
+          "owner": "USER",
+          "opportunities": 1,
+          "expiresAt": "FUTURE_OPPORTUNITY_START"
+        },
+        "requiredCore": "BINDING",
+        "requiredForm": "ANY",
+        "preparationSource": "NECROMANCY"
+      },
+      {
+        "id": "NRA_WARD",
+        "source": "NECROMANCY",
+        "user": "PROTAGONIST",
+        "target": "ALLY",
+        "effect": "GUARD",
+        "spCost": 12,
+        "nextWait": 16,
+        "potencyBps": 6500,
+        "duration": {
+          "unit": "ACTOR_OPPORTUNITY",
+          "owner": "USER",
+          "opportunities": 1,
+          "expiresAt": "FUTURE_OPPORTUNITY_START"
+        },
+        "requiredCore": "WARD",
+        "requiredForm": "ANY",
+        "preparationSource": "NECROMANCY"
+      },
+      {
+        "id": "NRA_RESONANCE",
+        "source": "RESONANCE",
+        "user": "PROTAGONIST",
+        "target": "ENEMY",
+        "effect": "DAMAGE",
+        "spCost": 20,
+        "nextWait": 20,
+        "potencyBps": 17500,
+        "duration": {
+          "unit": "ACTION_RESOLUTION"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": null
+      },
+      {
+        "id": "NRA_DEMON_STRIKE",
+        "source": "DEMON_FORM",
+        "user": "PROTAGONIST",
+        "target": "ENEMY",
+        "effect": "DAMAGE",
+        "spCost": 20,
+        "nextWait": 18,
+        "potencyBps": 18000,
+        "duration": {
+          "unit": "ACTION_RESOLUTION"
+        },
+        "requiredCore": null,
+        "requiredForm": "ACTIVE",
+        "preparationSource": null
+      },
+      {
+        "id": "NRA_DEMON_GUARD",
+        "source": "DEMON_FORM",
+        "user": "PROTAGONIST",
+        "target": "ALLY",
+        "effect": "GUARD",
+        "spCost": 20,
+        "nextWait": 18,
+        "potencyBps": 8000,
+        "duration": {
+          "unit": "ACTOR_OPPORTUNITY",
+          "owner": "USER",
+          "opportunities": 1,
+          "expiresAt": "FUTURE_OPPORTUNITY_START"
+        },
+        "requiredCore": null,
+        "requiredForm": "ACTIVE",
+        "preparationSource": null
+      },
+      {
+        "id": "NRA_DEMON_SUPPORT",
+        "source": "DEMON_FORM",
+        "user": "PROTAGONIST",
+        "target": "DEPLOYED_UNDEAD",
+        "effect": "SUPPORT",
+        "spCost": 20,
+        "nextWait": 18,
+        "potencyBps": 14000,
+        "duration": {
+          "unit": "ACTOR_OPPORTUNITY",
+          "owner": "USER",
+          "opportunities": 1,
+          "expiresAt": "FUTURE_OPPORTUNITY_START"
+        },
+        "requiredCore": null,
+        "requiredForm": "ACTIVE",
+        "preparationSource": null
+      }
+    ]
+  },
+  "sourceSpecies": [
+    {
+      "speciesId": "NRS_WOLF",
+      "skeleton": "SKEL_WOLF",
+      "originKind": "ECOLOGICAL_MONSTER",
+      "physicalWeakness": "SLASH",
+      "physicalResistance": "NONE",
+      "abilityIds": [
+        "NRA_UNDEAD_ATTACK",
+        "NRA_UNDEAD_GUARD",
+        "NRA_PURSUIT"
+      ]
+    },
+    {
+      "speciesId": "NRS_SHELL",
+      "skeleton": "SKEL_INSECT",
+      "originKind": "ECOLOGICAL_MONSTER",
+      "physicalWeakness": "STRIKE",
+      "physicalResistance": "SLASH",
+      "abilityIds": [
+        "NRA_UNDEAD_ATTACK",
+        "NRA_UNDEAD_GUARD",
+        "NRA_CARAPACE"
+      ]
+    },
+    {
+      "speciesId": "NRS_WISP",
+      "skeleton": "SKEL_WRAITH",
+      "originKind": "ECOLOGICAL_MONSTER",
+      "physicalWeakness": "SLASH",
+      "physicalResistance": "STRIKE",
+      "abilityIds": [
+        "NRA_UNDEAD_ATTACK",
+        "NRA_UNDEAD_GUARD",
+        "NRA_DISRUPT"
+      ]
+    }
+  ],
+  "protagonist": {
+    "kind": "PROTAGONIST",
+    "id": "PROTAGONIST",
+    "name": "Blade",
+    "identity": "DARK_DEMON_HERO_NECROMANCER",
+    "growth": {
+      "hero": {
+        "level": 1,
+        "xp": 0
+      },
+      "necromancy": {
+        "level": 1,
+        "xp": 0
+      }
+    },
+    "stats": {
+      "maxHp": 429,
+      "maxSp": 100,
+      "atk": 110,
+      "def": 14,
+      "agi": 8,
+      "dex": 8
+    },
+    "core": "DOMINION",
+    "weaponReference": {
+      "kind": "SCALER_COMPARISON_BASE",
+      "depth": 1,
+      "atk": 90
+    },
+    "basicAbilityIds": [
+      "NRA_HERO_ATTACK",
+      "NRA_HERO_DEFEND"
+    ],
+    "skillSlotSources": [
+      "HERO",
+      "HERO",
+      "NECROMANCY",
+      "FREE"
+    ],
+    "abilityCatalogIds": [
+      "NRA_WEAPON_APPLICATION",
+      "NRA_HERO_ATTACK",
+      "NRA_HERO_DEFEND",
+      "NRA_HERO_BREAK",
+      "NRA_HERO_GUARD",
+      "NRA_BIND",
+      "NRA_DOMINION",
+      "NRA_RESONANCE",
+      "NRA_DEMON_STRIKE",
+      "NRA_DEMON_GUARD",
+      "NRA_DEMON_SUPPORT"
+    ],
+    "learnedAbilityIds": [
+      "NRA_HERO_ATTACK",
+      "NRA_HERO_DEFEND",
+      "NRA_BIND"
+    ],
+    "form": {
+      "kind": "UNLEARNED"
+    },
+    "companionSoul": {
+      "kind": "PERSONAL_COMPANION_SOUL",
+      "independentActor": false,
+      "commandable": false
+    }
+  },
+  "individuals": [
+    {
+      "kind": "UNDEAD",
+      "individualId": "U0",
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_WOLF",
+        "encounterId": "ENCOUNTER_0",
+        "bodyId": "BODY_0",
+        "opportunityId": "OPPORTUNITY_0",
+        "victoryResultId": "RESULT_0"
+      },
+      "name": "シレアン",
+      "skeleton": "SKEL_WOLF",
+      "physicalWeakness": "SLASH",
+      "physicalResistance": "NONE",
+      "abilityIds": [
+        "NRA_UNDEAD_ATTACK",
+        "NRA_UNDEAD_GUARD",
+        "NRA_PURSUIT"
+      ],
+      "stats": {
+        "base": {
+          "maxHp": 321,
+          "maxSp": 100,
+          "atk": 23,
+          "def": 9,
+          "agi": 10,
+          "dex": 8
+        },
+        "linkBps": {
+          "maxHp": 0,
+          "maxSp": 0,
+          "atk": 0,
+          "def": 0,
+          "agi": 0,
+          "dex": 0
+        },
+        "effective": {
+          "maxHp": 321,
+          "maxSp": 100,
+          "atk": 23,
+          "def": 9,
+          "agi": 10,
+          "dex": 8
+        }
+      }
+    },
+    {
+      "kind": "UNDEAD",
+      "individualId": "U1",
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_SHELL",
+        "encounterId": "ENCOUNTER_1",
+        "bodyId": "BODY_1",
+        "opportunityId": "OPPORTUNITY_1",
+        "victoryResultId": "RESULT_1"
+      },
+      "name": "セシフィ",
+      "skeleton": "SKEL_INSECT",
+      "physicalWeakness": "STRIKE",
+      "physicalResistance": "SLASH",
+      "abilityIds": [
+        "NRA_UNDEAD_ATTACK",
+        "NRA_UNDEAD_GUARD",
+        "NRA_CARAPACE"
+      ],
+      "stats": {
+        "base": {
+          "maxHp": 407,
+          "maxSp": 100,
+          "atk": 20,
+          "def": 17,
+          "agi": 8,
+          "dex": 8
+        },
+        "linkBps": {
+          "maxHp": 0,
+          "maxSp": 0,
+          "atk": 0,
+          "def": 0,
+          "agi": 0,
+          "dex": 0
+        },
+        "effective": {
+          "maxHp": 407,
+          "maxSp": 100,
+          "atk": 20,
+          "def": 17,
+          "agi": 8,
+          "dex": 8
+        }
+      }
+    },
+    {
+      "kind": "UNDEAD",
+      "individualId": "U10",
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_SHELL",
+        "encounterId": "ENCOUNTER_10",
+        "bodyId": "BODY_10",
+        "opportunityId": "OPPORTUNITY_10",
+        "victoryResultId": "RESULT_10"
+      },
+      "name": "Falcon",
+      "skeleton": "SKEL_INSECT",
+      "physicalWeakness": "STRIKE",
+      "physicalResistance": "SLASH",
+      "abilityIds": [
+        "NRA_UNDEAD_ATTACK",
+        "NRA_UNDEAD_GUARD",
+        "NRA_CARAPACE"
+      ],
+      "stats": {
+        "base": {
+          "maxHp": 407,
+          "maxSp": 100,
+          "atk": 20,
+          "def": 17,
+          "agi": 8,
+          "dex": 8
+        },
+        "linkBps": {
+          "maxHp": 0,
+          "maxSp": 0,
+          "atk": 0,
+          "def": 0,
+          "agi": 0,
+          "dex": 0
+        },
+        "effective": {
+          "maxHp": 407,
+          "maxSp": 100,
+          "atk": 20,
+          "def": 17,
+          "agi": 8,
+          "dex": 8
+        }
+      }
+    },
+    {
+      "kind": "UNDEAD",
+      "individualId": "U11",
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_WISP",
+        "encounterId": "ENCOUNTER_11",
+        "bodyId": "BODY_11",
+        "opportunityId": "OPPORTUNITY_11",
+        "victoryResultId": "RESULT_11"
+      },
+      "name": "オディアン",
+      "skeleton": "SKEL_WRAITH",
+      "physicalWeakness": "SLASH",
+      "physicalResistance": "STRIKE",
+      "abilityIds": [
+        "NRA_UNDEAD_ATTACK",
+        "NRA_UNDEAD_GUARD",
+        "NRA_DISRUPT"
+      ],
+      "stats": {
+        "base": {
+          "maxHp": 343,
+          "maxSp": 100,
+          "atk": 24,
+          "def": 11,
+          "agi": 9,
+          "dex": 8
+        },
+        "linkBps": {
+          "maxHp": 0,
+          "maxSp": 0,
+          "atk": 0,
+          "def": 0,
+          "agi": 0,
+          "dex": 0
+        },
+        "effective": {
+          "maxHp": 343,
+          "maxSp": 100,
+          "atk": 24,
+          "def": 11,
+          "agi": 9,
+          "dex": 8
+        }
+      }
+    },
+    {
+      "kind": "UNDEAD",
+      "individualId": "U2",
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_WISP",
+        "encounterId": "ENCOUNTER_2",
+        "bodyId": "BODY_2",
+        "opportunityId": "OPPORTUNITY_2",
+        "victoryResultId": "RESULT_2"
+      },
+      "name": "エライン",
+      "skeleton": "SKEL_WRAITH",
+      "physicalWeakness": "SLASH",
+      "physicalResistance": "STRIKE",
+      "abilityIds": [
+        "NRA_UNDEAD_ATTACK",
+        "NRA_UNDEAD_GUARD",
+        "NRA_DISRUPT"
+      ],
+      "stats": {
+        "base": {
+          "maxHp": 343,
+          "maxSp": 100,
+          "atk": 24,
+          "def": 11,
+          "agi": 9,
+          "dex": 8
+        },
+        "linkBps": {
+          "maxHp": 0,
+          "maxSp": 0,
+          "atk": 0,
+          "def": 0,
+          "agi": 0,
+          "dex": 0
+        },
+        "effective": {
+          "maxHp": 343,
+          "maxSp": 100,
+          "atk": 24,
+          "def": 11,
+          "agi": 9,
+          "dex": 8
+        }
+      }
+    },
+    {
+      "kind": "UNDEAD",
+      "individualId": "U3",
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_WOLF",
+        "encounterId": "ENCOUNTER_3",
+        "bodyId": "BODY_3",
+        "opportunityId": "OPPORTUNITY_3",
+        "victoryResultId": "RESULT_3"
+      },
+      "name": "エドアン",
+      "skeleton": "SKEL_WOLF",
+      "physicalWeakness": "SLASH",
+      "physicalResistance": "NONE",
+      "abilityIds": [
+        "NRA_UNDEAD_ATTACK",
+        "NRA_UNDEAD_GUARD",
+        "NRA_PURSUIT"
+      ],
+      "stats": {
+        "base": {
+          "maxHp": 321,
+          "maxSp": 100,
+          "atk": 23,
+          "def": 9,
+          "agi": 10,
+          "dex": 8
+        },
+        "linkBps": {
+          "maxHp": 0,
+          "maxSp": 0,
+          "atk": 0,
+          "def": 0,
+          "agi": 0,
+          "dex": 0
+        },
+        "effective": {
+          "maxHp": 321,
+          "maxSp": 100,
+          "atk": 23,
+          "def": 9,
+          "agi": 10,
+          "dex": 8
+        }
+      }
+    },
+    {
+      "kind": "UNDEAD",
+      "individualId": "U4",
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_SHELL",
+        "encounterId": "ENCOUNTER_4",
+        "bodyId": "BODY_4",
+        "opportunityId": "OPPORTUNITY_4",
+        "victoryResultId": "RESULT_4"
+      },
+      "name": "Silver",
+      "skeleton": "SKEL_INSECT",
+      "physicalWeakness": "STRIKE",
+      "physicalResistance": "SLASH",
+      "abilityIds": [
+        "NRA_UNDEAD_ATTACK",
+        "NRA_UNDEAD_GUARD",
+        "NRA_CARAPACE"
+      ],
+      "stats": {
+        "base": {
+          "maxHp": 407,
+          "maxSp": 100,
+          "atk": 20,
+          "def": 17,
+          "agi": 8,
+          "dex": 8
+        },
+        "linkBps": {
+          "maxHp": 0,
+          "maxSp": 0,
+          "atk": 0,
+          "def": 0,
+          "agi": 0,
+          "dex": 0
+        },
+        "effective": {
+          "maxHp": 407,
+          "maxSp": 100,
+          "atk": 20,
+          "def": 17,
+          "agi": 8,
+          "dex": 8
+        }
+      }
+    },
+    {
+      "kind": "UNDEAD",
+      "individualId": "U5",
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_WISP",
+        "encounterId": "ENCOUNTER_5",
+        "bodyId": "BODY_5",
+        "opportunityId": "OPPORTUNITY_5",
+        "victoryResultId": "RESULT_5"
+      },
+      "name": "ルレイン",
+      "skeleton": "SKEL_WRAITH",
+      "physicalWeakness": "SLASH",
+      "physicalResistance": "STRIKE",
+      "abilityIds": [
+        "NRA_UNDEAD_ATTACK",
+        "NRA_UNDEAD_GUARD",
+        "NRA_DISRUPT"
+      ],
+      "stats": {
+        "base": {
+          "maxHp": 343,
+          "maxSp": 100,
+          "atk": 24,
+          "def": 11,
+          "agi": 9,
+          "dex": 8
+        },
+        "linkBps": {
+          "maxHp": 0,
+          "maxSp": 0,
+          "atk": 0,
+          "def": 0,
+          "agi": 0,
+          "dex": 0
+        },
+        "effective": {
+          "maxHp": 343,
+          "maxSp": 100,
+          "atk": 24,
+          "def": 11,
+          "agi": 9,
+          "dex": 8
+        }
+      }
+    },
+    {
+      "kind": "UNDEAD",
+      "individualId": "U6",
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_WOLF",
+        "encounterId": "ENCOUNTER_6",
+        "bodyId": "BODY_6",
+        "opportunityId": "OPPORTUNITY_6",
+        "victoryResultId": "RESULT_6"
+      },
+      "name": "セスアス",
+      "skeleton": "SKEL_WOLF",
+      "physicalWeakness": "SLASH",
+      "physicalResistance": "NONE",
+      "abilityIds": [
+        "NRA_UNDEAD_ATTACK",
+        "NRA_UNDEAD_GUARD",
+        "NRA_PURSUIT"
+      ],
+      "stats": {
+        "base": {
+          "maxHp": 321,
+          "maxSp": 100,
+          "atk": 23,
+          "def": 9,
+          "agi": 10,
+          "dex": 8
+        },
+        "linkBps": {
+          "maxHp": 0,
+          "maxSp": 0,
+          "atk": 0,
+          "def": 0,
+          "agi": 0,
+          "dex": 0
+        },
+        "effective": {
+          "maxHp": 321,
+          "maxSp": 100,
+          "atk": 23,
+          "def": 9,
+          "agi": 10,
+          "dex": 8
+        }
+      }
+    },
+    {
+      "kind": "UNDEAD",
+      "individualId": "U7",
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_SHELL",
+        "encounterId": "ENCOUNTER_7",
+        "bodyId": "BODY_7",
+        "opportunityId": "OPPORTUNITY_7",
+        "victoryResultId": "RESULT_7"
+      },
+      "name": "ヴラアス",
+      "skeleton": "SKEL_INSECT",
+      "physicalWeakness": "STRIKE",
+      "physicalResistance": "SLASH",
+      "abilityIds": [
+        "NRA_UNDEAD_ATTACK",
+        "NRA_UNDEAD_GUARD",
+        "NRA_CARAPACE"
+      ],
+      "stats": {
+        "base": {
+          "maxHp": 407,
+          "maxSp": 100,
+          "atk": 20,
+          "def": 17,
+          "agi": 8,
+          "dex": 8
+        },
+        "linkBps": {
+          "maxHp": 0,
+          "maxSp": 0,
+          "atk": 0,
+          "def": 0,
+          "agi": 0,
+          "dex": 0
+        },
+        "effective": {
+          "maxHp": 407,
+          "maxSp": 100,
+          "atk": 20,
+          "def": 17,
+          "agi": 8,
+          "dex": 8
+        }
+      }
+    },
+    {
+      "kind": "UNDEAD",
+      "individualId": "U8",
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_WISP",
+        "encounterId": "ENCOUNTER_8",
+        "bodyId": "BODY_8",
+        "opportunityId": "OPPORTUNITY_8",
+        "victoryResultId": "RESULT_8"
+      },
+      "name": "ヴンイン",
+      "skeleton": "SKEL_WRAITH",
+      "physicalWeakness": "SLASH",
+      "physicalResistance": "STRIKE",
+      "abilityIds": [
+        "NRA_UNDEAD_ATTACK",
+        "NRA_UNDEAD_GUARD",
+        "NRA_DISRUPT"
+      ],
+      "stats": {
+        "base": {
+          "maxHp": 343,
+          "maxSp": 100,
+          "atk": 24,
+          "def": 11,
+          "agi": 9,
+          "dex": 8
+        },
+        "linkBps": {
+          "maxHp": 0,
+          "maxSp": 0,
+          "atk": 0,
+          "def": 0,
+          "agi": 0,
+          "dex": 0
+        },
+        "effective": {
+          "maxHp": 343,
+          "maxSp": 100,
+          "atk": 24,
+          "def": 11,
+          "agi": 9,
+          "dex": 8
+        }
+      }
+    },
+    {
+      "kind": "UNDEAD",
+      "individualId": "U9",
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_WOLF",
+        "encounterId": "ENCOUNTER_9",
+        "bodyId": "BODY_9",
+        "opportunityId": "OPPORTUNITY_9",
+        "victoryResultId": "RESULT_9"
+      },
+      "name": "カンイン",
+      "skeleton": "SKEL_WOLF",
+      "physicalWeakness": "SLASH",
+      "physicalResistance": "NONE",
+      "abilityIds": [
+        "NRA_UNDEAD_ATTACK",
+        "NRA_UNDEAD_GUARD",
+        "NRA_PURSUIT"
+      ],
+      "stats": {
+        "base": {
+          "maxHp": 321,
+          "maxSp": 100,
+          "atk": 23,
+          "def": 9,
+          "agi": 10,
+          "dex": 8
+        },
+        "linkBps": {
+          "maxHp": 0,
+          "maxSp": 0,
+          "atk": 0,
+          "def": 0,
+          "agi": 0,
+          "dex": 0
+        },
+        "effective": {
+          "maxHp": 321,
+          "maxSp": 100,
+          "atk": 23,
+          "def": 9,
+          "agi": 10,
+          "dex": 8
+        }
+      }
+    }
+  ],
+  "actors": [
+    "PROTAGONIST",
+    "U0",
+    "U1",
+    "U2"
+  ],
+  "unimplemented": [
+    "ACQUISITION_TRANSACTION",
+    "COMBAT_RUNTIME",
+    "FORM_TRANSITIONS",
+    "SAVE_CODEC",
+    "WORLD_RUNTIME",
+    "NARRATIVE_BAKE",
+    "UI"
+  ],
+  "digest": "d4876b6be12ddd1f4a0879a27e5e5671a418214700adbeec930e365ce02274f5"
+}

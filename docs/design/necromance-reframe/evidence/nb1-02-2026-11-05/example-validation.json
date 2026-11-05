@@ -1,0 +1,10 @@
+{
+  "scope": "MAX_OWNED_FOUNDATION_INPUT_NOT_ACQUISITION",
+  "bytes": 21110,
+  "report": {
+    "valid": true,
+    "foundationVersion": "1.0.0",
+    "digest": "d4876b6be12ddd1f4a0879a27e5e5671a418214700adbeec930e365ce02274f5",
+    "diagnostics": []
+  }
+}

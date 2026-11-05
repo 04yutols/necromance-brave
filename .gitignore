@@ -1,4 +1,5 @@
 node_modules/
+packages/cardinal-engine/src/generated/necromance/
 **/dist/
 **/test-results/
 **/playwright-report/

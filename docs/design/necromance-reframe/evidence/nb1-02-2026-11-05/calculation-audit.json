@@ -1,0 +1,55 @@
+{
+  "scope": "FOUNDATION_CALCULATIONS_NOT_COMBAT_OR_REACHABILITY",
+  "passed": true,
+  "foundationVersion": "1.0.0",
+  "calculationCases": 200,
+  "seeds": [
+    42,
+    1729
+  ],
+  "depths": [
+    1,
+    100
+  ],
+  "packageSetDigest": "50a6d3a595ae18f73ad690ae791f2b492e4758798e2cd7ffbbb74f85e8cc71f4",
+  "ruleValidation": {
+    "passed": true,
+    "species": 3,
+    "abilities": 18
+  },
+  "legacy": {
+    "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+    "ecosystems": [
+      {
+        "seed": 42,
+        "digest": "eef0e13820d397f69ada1e7772905c0642f8df45eb56598392b1c5fb72fcf4b8"
+      },
+      {
+        "seed": 1729,
+        "digest": "9755c4797b9b8cd158c37e36383aae811d1e0a027d9b96eecdf7d1613146cbc3"
+      }
+    ],
+    "crossover": {
+      "passed": true,
+      "violations": [],
+      "checkedPairs": {
+        "threeFloor": 97,
+        "fiveFloor": 95
+      },
+      "minimumFiveFloorRatio": {
+        "floor": 27,
+        "futureFloor": 32,
+        "currentUniqueAtk": 1841,
+        "futureRareAtk": 2156,
+        "ratio": 1.1711026615969582
+      }
+    }
+  },
+  "notExecuted": [
+    "Combat and form transitions",
+    "Headless 1000 trial battle audit",
+    "Acquisition/save/event transactions",
+    "World clock and CPU expeditions",
+    "Narrative bake, natural progression and devices"
+  ]
+}

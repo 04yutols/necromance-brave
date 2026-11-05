@@ -60,7 +60,7 @@ test('SDK SSE transport accepts initialize and serves all registered tools', asy
   const client = new Client({ name: 'cardinal-test', version: '1' });
   try {
     await client.connect(new SSEClientTransport(new URL(`http://127.0.0.1:${port}/sse`)));
-    const listed = await client.listTools(); assert.equal(listed.tools.length, 10);
+    const listed = await client.listTools(); assert.equal(listed.tools.length, 12);
     const proseTool=listed.tools.find(t=>t.name==='cardinal_validate_narrative_and_script')!;assert.deepEqual(proseTool.inputSchema.required,['floor']);assert.ok(proseTool.inputSchema.properties?.textPayload);const prose=await client.callTool({name:proseTool.name,arguments:{floor:1,textPayload:'古い道筋を記した碑文が残る。'}});assert.equal(JSON.parse((prose.content as {text:string}[])[0].text).valid,true);
     const scaling = await client.callTool({ name: 'cardinal_compute_floor_scaling', arguments: { floorStart: 1, floorEnd: 100 } });
     assert.equal(JSON.parse((scaling.content as { text: string }[])[0].text).length, 100);

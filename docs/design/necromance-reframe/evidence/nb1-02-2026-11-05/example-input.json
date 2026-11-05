@@ -1,0 +1,217 @@
+{
+  "foundationVersion": "1.0.0",
+  "seed": 42,
+  "protagonistId": "PROTAGONIST",
+  "depth": 1,
+  "highestSafeDepth": 0,
+  "growth": {
+    "hero": {
+      "level": 1,
+      "xp": 0
+    },
+    "necromancy": {
+      "level": 1,
+      "xp": 0
+    }
+  },
+  "core": "DOMINION",
+  "undead": [
+    {
+      "individualId": "U0",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_WOLF",
+        "encounterId": "ENCOUNTER_0",
+        "bodyId": "BODY_0",
+        "opportunityId": "OPPORTUNITY_0",
+        "victoryResultId": "RESULT_0"
+      },
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT"
+    },
+    {
+      "individualId": "U1",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_SHELL",
+        "encounterId": "ENCOUNTER_1",
+        "bodyId": "BODY_1",
+        "opportunityId": "OPPORTUNITY_1",
+        "victoryResultId": "RESULT_1"
+      },
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT"
+    },
+    {
+      "individualId": "U2",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_WISP",
+        "encounterId": "ENCOUNTER_2",
+        "bodyId": "BODY_2",
+        "opportunityId": "OPPORTUNITY_2",
+        "victoryResultId": "RESULT_2"
+      },
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT"
+    },
+    {
+      "individualId": "U3",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_WOLF",
+        "encounterId": "ENCOUNTER_3",
+        "bodyId": "BODY_3",
+        "opportunityId": "OPPORTUNITY_3",
+        "victoryResultId": "RESULT_3"
+      },
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT"
+    },
+    {
+      "individualId": "U4",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_SHELL",
+        "encounterId": "ENCOUNTER_4",
+        "bodyId": "BODY_4",
+        "opportunityId": "OPPORTUNITY_4",
+        "victoryResultId": "RESULT_4"
+      },
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT"
+    },
+    {
+      "individualId": "U5",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_WISP",
+        "encounterId": "ENCOUNTER_5",
+        "bodyId": "BODY_5",
+        "opportunityId": "OPPORTUNITY_5",
+        "victoryResultId": "RESULT_5"
+      },
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT"
+    },
+    {
+      "individualId": "U6",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_WOLF",
+        "encounterId": "ENCOUNTER_6",
+        "bodyId": "BODY_6",
+        "opportunityId": "OPPORTUNITY_6",
+        "victoryResultId": "RESULT_6"
+      },
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT"
+    },
+    {
+      "individualId": "U7",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_SHELL",
+        "encounterId": "ENCOUNTER_7",
+        "bodyId": "BODY_7",
+        "opportunityId": "OPPORTUNITY_7",
+        "victoryResultId": "RESULT_7"
+      },
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT"
+    },
+    {
+      "individualId": "U8",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_WISP",
+        "encounterId": "ENCOUNTER_8",
+        "bodyId": "BODY_8",
+        "opportunityId": "OPPORTUNITY_8",
+        "victoryResultId": "RESULT_8"
+      },
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT"
+    },
+    {
+      "individualId": "U9",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_WOLF",
+        "encounterId": "ENCOUNTER_9",
+        "bodyId": "BODY_9",
+        "opportunityId": "OPPORTUNITY_9",
+        "victoryResultId": "RESULT_9"
+      },
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT"
+    },
+    {
+      "individualId": "U10",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_SHELL",
+        "encounterId": "ENCOUNTER_10",
+        "bodyId": "BODY_10",
+        "opportunityId": "OPPORTUNITY_10",
+        "victoryResultId": "RESULT_10"
+      },
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT"
+    },
+    {
+      "individualId": "U11",
+      "origin": {
+        "kind": "ECOLOGICAL_MONSTER",
+        "speciesId": "NRS_WISP",
+        "encounterId": "ENCOUNTER_11",
+        "bodyId": "BODY_11",
+        "opportunityId": "OPPORTUNITY_11",
+        "victoryResultId": "RESULT_11"
+      },
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "policy": "ASSAULT"
+    }
+  ],
+  "deployedIds": [
+    "U0",
+    "U1",
+    "U2"
+  ]
+}

@@ -1,0 +1,160 @@
+import { config } from '../data/masters.js';
+import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
+import { CardinalProgressionRules } from '../scaling/CardinalProgressionRules.js';
+import type { GrowthStats } from '../scaling/CardinalProgressionRules.js';
+import { NecromanceContractError } from './NecromanceTypes.js';
+import type { NecromanceAbility, NecromanceGrowth, NecromanceStats, NecromanceCore, NecromanceFormState } from './NecromanceTypes.js';
+
+export const NECROMANCE_FOUNDATION_VERSION = '1.0.0';
+// Foundation calculations only. These coefficients require live balance review in NB2.
+const tuning = {
+  party: { owned: 12, deployed: 3, pendingDirectives: 1 },
+  heroGains: { STR: 2, VIT: 2, AGI: 2, DEX: 1 },
+  maxSp: 100, hpFlat: 250, hpPerLevel: 35, hpPerVit: 18,
+  attackNumerator: 5, attackDenominator: 2, defenseNumerator: 9, defenseDenominator: 5,
+  linkPerLevelBps: { maxHp: 3, maxSp: 0, atk: 3, def: 3, agi: 0, dex: 0 },
+  linkCapBps: { maxHp: 3000, maxSp: 0, atk: 3000, def: 3000, agi: 0, dex: 0 },
+  form: { opportunities: 3, recoveryNormalActions: 2, activationSp: 20 },
+} as const;
+const species = [
+  { id: 'NRS_WOLF', skeleton: 'SKEL_WOLF', gains: { STR: 3, VIT: 1, AGI: 2, DEX: 1 }, abilityId: 'NRA_PURSUIT' },
+  { id: 'NRS_SHELL', skeleton: 'SKEL_INSECT', gains: { STR: 2, VIT: 3, AGI: 1, DEX: 1 }, abilityId: 'NRA_CARAPACE' },
+  { id: 'NRS_WISP', skeleton: 'SKEL_WRAITH', gains: { STR: 1, VIT: 2, AGI: 1, DEX: 3 }, abilityId: 'NRA_DISRUPT' },
+] as const;
+const action = (id: string, source: NecromanceAbility['source'], effect: NecromanceAbility['effect'], spCost: number, nextWait: number, potencyBps: number,
+  target: NecromanceAbility['target'] = 'ENEMY', requiredCore: NecromanceCore | null = null): NecromanceAbility => ({
+  id, source, user: source === 'UNDEAD' ? 'UNDEAD' : 'PROTAGONIST', target, effect, spCost, nextWait, potencyBps,
+  duration: effect === 'DAMAGE' || effect === 'INTERRUPT' ? { unit: 'ACTION_RESOLUTION' } : { unit: 'ACTOR_OPPORTUNITY', owner: 'USER', opportunities: 1, expiresAt: 'FUTURE_OPPORTUNITY_START' },
+  requiredCore, requiredForm: source === 'DEMON_FORM' ? 'ACTIVE' : 'ANY',
+  preparationSource: source === 'HERO' ? 'HERO' : source === 'UNDEAD' || source === 'NECROMANCY' ? 'NECROMANCY' : null,
+});
+const abilities: NecromanceAbility[] = [
+  action('NRA_WEAPON_APPLICATION', 'WEAPON', 'DAMAGE', 10, 16, 12000),
+  action('NRA_HERO_ATTACK', 'HERO', 'DAMAGE', 0, 12, 10000),
+  action('NRA_HERO_DEFEND', 'HERO', 'GUARD', 0, 12, 5000, 'SELF'),
+  action('NRA_HERO_BREAK', 'HERO', 'DAMAGE', 15, 18, 15000),
+  action('NRA_HERO_GUARD', 'HERO', 'GUARD', 10, 14, 5000, 'ALLY'),
+  action('NRA_UNDEAD_ATTACK', 'UNDEAD', 'DAMAGE', 0, 14, 10000),
+  action('NRA_UNDEAD_GUARD', 'UNDEAD', 'GUARD', 0, 14, 5000, 'SELF'),
+  action('NRA_PURSUIT', 'UNDEAD', 'DAMAGE', 12, 16, 12500),
+  action('NRA_CARAPACE', 'UNDEAD', 'GUARD', 12, 18, 6500, 'ALLY'),
+  action('NRA_DISRUPT', 'UNDEAD', 'INTERRUPT', 12, 18, 10000),
+  action('NRA_BIND', 'NECROMANCY', 'BIND', 12, 16, 10000),
+  action('NRA_DOMINION', 'NECROMANCY', 'SUPPORT', 12, 16, 12000, 'DEPLOYED_UNDEAD', 'DOMINION'),
+  action('NRA_BINDING', 'NECROMANCY', 'BIND', 15, 18, 12500, 'ENEMY', 'BINDING'),
+  action('NRA_WARD', 'NECROMANCY', 'GUARD', 12, 16, 6500, 'ALLY', 'WARD'),
+  action('NRA_RESONANCE', 'RESONANCE', 'DAMAGE', 20, 20, 17500),
+  action('NRA_DEMON_STRIKE', 'DEMON_FORM', 'DAMAGE', 20, 18, 18000),
+  action('NRA_DEMON_GUARD', 'DEMON_FORM', 'GUARD', 20, 18, 8000, 'ALLY'),
+  action('NRA_DEMON_SUPPORT', 'DEMON_FORM', 'SUPPORT', 20, 18, 14000, 'DEPLOYED_UNDEAD'),
+];
+export function necromanceFail(code: string, path: string, ruleId: string, message: string): never {
+  throw new NecromanceContractError({ code, severity: 'ERROR', path, ruleId, relatedIds: [], message, repairHint: 'Use the foundation contract and canonical catalog; do not coerce legacy data.' });
+}
+export function necromanceInteger(value: number, min: number, max: number, path: string): void {
+  if (!Number.isSafeInteger(value) || value < min || value > max) necromanceFail('INVALID_INTEGER', path, 'GOV-02', `Expected safe integer ${min}..${max}`);
+}
+const statsKeys = ['maxHp', 'maxSp', 'atk', 'def', 'agi', 'dex'] as const;
+const skeletonScale = (value: number, multiplier: number) => {
+  const bps = multiplier * 10000;
+  necromanceInteger(bps, 1, 100000, 'skeleton.multiplierBps');
+  return Math.floor(value * bps / 10000);
+};
+const derive = (level: number, gains: GrowthStats): NecromanceStats => {
+  CardinalProgressionRules.assertLevel(level);
+  const attrs = { ...config.progressionRules.initialStats };
+  for (const key of ['STR', 'VIT', 'AGI', 'DEX'] as const) attrs[key] += (level - 1) * gains[key];
+  return { maxHp: tuning.hpFlat + level * tuning.hpPerLevel + attrs.VIT * tuning.hpPerVit, maxSp: tuning.maxSp,
+    atk: Math.floor(attrs.STR * tuning.attackNumerator / tuning.attackDenominator), def: Math.floor(attrs.VIT * tuning.defenseNumerator / tuning.defenseDenominator), agi: attrs.AGI, dex: attrs.DEX };
+};
+
+export class NecromanceRules {
+  static readonly version = NECROMANCE_FOUNDATION_VERSION;
+  static snapshot() { return structuredClone({ foundationVersion: this.version, tuning, species, abilities }); }
+  static species(id: string) {
+    const found = species.find(s => s.id === id);
+    if (!found) necromanceFail('UNKNOWN_SPECIES', 'speciesId', 'HERO-04', 'Species has no explicit ecological eligibility');
+    const skeleton = config.monsterAndSoulGenerator.speciesSkeletons.find(s => s.code === found.skeleton)!;
+    return { ...structuredClone(found), skeletonDefinition: structuredClone(skeleton) };
+  }
+  static ability(id: string): NecromanceAbility {
+    const found = abilities.find(a => a.id === id);
+    if (!found) necromanceFail('UNKNOWN_ABILITY', 'abilityId', 'SKILL-03', 'Unknown foundation ability');
+    return structuredClone(found);
+  }
+  static levelCap(highestSafeDepth: number) {
+    necromanceInteger(highestSafeDepth, 0, 100, 'highestSafeDepth');
+    return CardinalFloorScaler.computeFloorSnapshot(Math.max(1, highestSafeDepth)).levelCapMax;
+  }
+  static assertGrowth(growth: NecromanceGrowth, path = 'growth') {
+    if (!growth || typeof growth !== 'object' || Object.keys(growth).sort().join(',') !== 'level,xp') necromanceFail('INVALID_GROWTH', path, 'GROWTH-03', 'Expected level and xp');
+    necromanceInteger(growth.level, 1, 1000, path + '.level');
+    necromanceInteger(growth.xp, 0, Math.max(0, CardinalProgressionRules.requiredXp(growth.level) - 1), path + '.xp');
+  }
+  static grantGrowth(growth: NecromanceGrowth, reward: number, highestSafeDepth: number) {
+    this.assertGrowth(growth); necromanceInteger(reward, 0, Number.MAX_SAFE_INTEGER, 'reward');
+    const cap = this.levelCap(highestSafeDepth);
+    let { level, xp } = growth;
+    necromanceInteger(xp + reward, 0, Number.MAX_SAFE_INTEGER, 'growth.xp+reward');
+    xp += reward;
+    while (level < cap && xp >= CardinalProgressionRules.requiredXp(level)) { xp -= CardinalProgressionRules.requiredXp(level); level++; }
+    const discardedXp = level >= cap ? xp : 0;
+    if (level >= cap) xp = 0;
+    return { growth: { level, xp }, discardedXp, cap };
+  }
+  static heroStats(heroLevel: number, depth: number) {
+    CardinalFloorScaler.assertFloor(depth);
+    const stats = derive(heroLevel, tuning.heroGains);
+    return { ...stats, atk: stats.atk + CardinalFloorScaler.getWeaponBaseAtk(depth) };
+  }
+  static undeadStats(speciesId: string, individualLevel: number, necromancyLevel: number) {
+    CardinalProgressionRules.assertLevel(necromancyLevel);
+    const s = this.species(speciesId), skeleton = s.skeletonDefinition;
+    const raw = derive(individualLevel, s.gains);
+    const base = { ...raw, maxHp: skeletonScale(raw.maxHp, skeleton.hpMod), atk: skeletonScale(raw.atk, skeleton.atkMod), def: skeletonScale(raw.def, skeleton.defMod), agi: Math.max(1, skeletonScale(raw.agi, skeleton.agiMod)) };
+    const linkBps = { ...tuning.linkPerLevelBps } as Record<keyof NecromanceStats, number>;
+    const effective = { ...base };
+    for (const key of statsKeys) {
+      linkBps[key] = Math.min(tuning.linkCapBps[key], (necromancyLevel - 1) * tuning.linkPerLevelBps[key]);
+      effective[key] = Math.floor(base[key] * (10000 + linkBps[key]) / 10000);
+    }
+    return { base, linkBps, effective };
+  }
+  static calculateAbility(id: string, growth: { hero: NecromanceGrowth; necromancy: NecromanceGrowth }, depth: number, undead?: { speciesId: string; level: number }) {
+    this.assertGrowth(growth.hero, 'growth.hero'); this.assertGrowth(growth.necromancy, 'growth.necromancy');
+    CardinalFloorScaler.assertFloor(depth);
+    const ability = this.ability(id);
+    let basis: NecromanceStats, sourceLevel: number;
+    if (ability.user === 'UNDEAD') {
+      if (!undead) necromanceFail('MISSING_USER', 'ability.user', 'SKILL-03', 'Undead ability requires its own species and growth');
+      const species = this.species(undead.speciesId);
+      if (!['NRA_UNDEAD_ATTACK', 'NRA_UNDEAD_GUARD', species.abilityId].includes(id)) necromanceFail('INELIGIBLE_ABILITY', 'ability.id', 'SKILL-03', 'Ability does not belong to this species');
+      basis = this.undeadStats(undead.speciesId, undead.level, growth.necromancy.level).effective; sourceLevel = undead.level;
+    } else if (ability.source === 'NECROMANCY') {
+      sourceLevel = growth.necromancy.level; basis = derive(sourceLevel, tuning.heroGains);
+    } else {
+      sourceLevel = ability.source === 'RESONANCE' ? Math.min(growth.hero.level, growth.necromancy.level) : growth.hero.level;
+      basis = this.heroStats(sourceLevel, depth);
+    }
+    const basisStat = ability.effect === 'GUARD' ? 'def' : ability.effect === 'BIND' || ability.effect === 'SUPPORT' ? 'dex' : 'atk';
+    return { ...ability, resourceOwner: ability.user, sourceLevel, basisStat, rawPower: Math.floor(basis[basisStat] * ability.potencyBps / 10000) };
+  }
+  static validateFormState(value: NecromanceFormState) {
+    const shape: Record<NecromanceFormState['kind'], string[]> = { UNLEARNED: ['kind'], PREPARING: ['kind', 'periodId', 'heroActionId', 'necromancyActionId'], READY: ['kind', 'periodId', 'heroActionId', 'necromancyActionId'], ACTIVE: ['kind', 'activationResultId', 'remainingOpportunities'], RECOVERING: ['kind', 'remainingNormalActions'] };
+    if (!value || !Object.hasOwn(shape, value.kind) || Object.keys(value).sort().join(',') !== [...shape[value.kind]].sort().join(',')) necromanceFail('INVALID_FORM', 'form', 'FORM-01', 'Unknown or inconsistent form state');
+    const id = (v: unknown) => typeof v === 'string' && /^[A-Za-z0-9_-]{1,96}$/.test(v);
+    if ((value.kind === 'PREPARING' || value.kind === 'READY') && (!id(value.periodId) || ![value.heroActionId, value.necromancyActionId].every(v => v === null && value.kind === 'PREPARING' || id(v)) || value.heroActionId !== null && value.heroActionId === value.necromancyActionId || value.kind === 'PREPARING' && value.heroActionId !== null && value.necromancyActionId !== null)) necromanceFail('INVALID_PREPARATION', 'form', 'FORM-01', 'Preparation requires different result sources in one period');
+    if (value.kind === 'ACTIVE') { if (!id(value.activationResultId)) necromanceFail('INVALID_FORM', 'form.activationResultId', 'FORM-02', 'Activation result required'); necromanceInteger(value.remainingOpportunities, 1, tuning.form.opportunities, 'form.remainingOpportunities'); }
+    if (value.kind === 'RECOVERING') necromanceInteger(value.remainingNormalActions, 1, tuning.form.recoveryNormalActions, 'form.remainingNormalActions');
+    return structuredClone(value);
+  }
+  static validate() {
+    for (const s of species) { this.species(s.id); if (this.ability(s.abilityId).user !== 'UNDEAD') throw new Error('Invalid species ability'); }
+    if (new Set(abilities.map(a => a.id)).size !== abilities.length) throw new Error('Duplicate foundation ability');
+    for (const a of abilities) {
+      necromanceInteger(a.spCost, 0, tuning.maxSp, a.id + '.spCost'); necromanceInteger(a.nextWait, 1, 1000, a.id + '.nextWait');
+      necromanceInteger(a.potencyBps, 1, 100000, a.id + '.potencyBps');
+    }
+    return { passed: true, species: species.length, abilities: abilities.length };
+  }
+}

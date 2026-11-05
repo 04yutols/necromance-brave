@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "1.0.0",
+  "foundationVersion": "1.0.0",
+  "scope": "FOUNDATION_CALCULATION_NOT_GAME_RUNTIME",
+  "tools": [
+    {
+      "name": "cardinal_compile_necromance_foundation",
+      "description": "Generate canonical necromance actors and calculation definitions. Does not grant actors or execute combat.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "foundationVersion",
+          "seed",
+          "protagonistId",
+          "depth",
+          "highestSafeDepth",
+          "growth",
+          "core",
+          "undead",
+          "deployedIds"
+        ],
+        "properties": {
+          "foundationVersion": {
+            "const": "1.0.0"
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "protagonistId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "highestSafeDepth": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "growth": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "hero",
+              "necromancy"
+            ],
+            "properties": {
+              "hero": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "level",
+                  "xp"
+                ],
+                "properties": {
+                  "level": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000
+                  },
+                  "xp": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                }
+              },
+              "necromancy": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "level",
+                  "xp"
+                ],
+                "properties": {
+                  "level": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000
+                  },
+                  "xp": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                }
+              }
+            }
+          },
+          "core": {
+            "type": "string",
+            "enum": [
+              "DOMINION",
+              "BINDING",
+              "WARD"
+            ]
+          },
+          "undead": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "individualId",
+                "origin",
+                "growth",
+                "policy"
+              ],
+              "properties": {
+                "individualId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "origin": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "speciesId",
+                    "encounterId",
+                    "bodyId",
+                    "opportunityId",
+                    "victoryResultId"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "ECOLOGICAL_MONSTER"
+                    },
+                    "speciesId": {
+                      "type": "string",
+                      "enum": [
+                        "NRS_WOLF",
+                        "NRS_SHELL",
+                        "NRS_WISP"
+                      ]
+                    },
+                    "encounterId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "bodyId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "opportunityId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "victoryResultId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    }
+                  }
+                },
+                "growth": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "level",
+                    "xp"
+                  ],
+                  "properties": {
+                    "level": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000
+                    },
+                    "xp": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  }
+                },
+                "policy": {
+                  "type": "string",
+                  "enum": [
+                    "ASSAULT",
+                    "GUARD",
+                    "DISRUPT"
+                  ]
+                }
+              }
+            }
+          },
+          "deployedIds": {
+            "type": "array",
+            "maxItems": 3,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "cardinal_validate_necromance_foundation",
+      "description": "Validate foundation types, origin references, canonical stats and provenance by regeneration. Rejects modified or unsupported packages.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "package"
+        ],
+        "properties": {
+          "package": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}

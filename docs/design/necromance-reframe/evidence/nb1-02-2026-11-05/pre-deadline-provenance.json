@@ -1,0 +1,19 @@
+{
+  "foundationVersion": "1.0.0",
+  "source": "SOURCE_RULES_AND_EXPLICIT_MANIFEST",
+  "files": {
+    "docs/specs/cardinal_procedural_generators_config.json": "a1ae317713bd95af5daa95fe45f35dcf787570cf1a500e2a602c16ab832485c9",
+    "docs/specs/necromance_foundation_manifest.json": "526a59bb823ca3ef24123f3fca4651f0f45f55b85439f10a304bb5fdb418785c",
+    "packages/cardinal-engine/src/floors/CanonicalDigest.ts": "0841cfb6953cbea8ee04cf68ca878259417c113f93b10d2e54e3c1334ff946b4",
+    "packages/cardinal-engine/src/naming/SyllableNameGenerator.ts": "fe932bc596e2b3330de6bdcbcd7ad3ce11cc5ed9e6b031a176c04f7759c5653d",
+    "packages/cardinal-engine/src/necromance/NecromanceFoundation.ts": "e8d58cdc3df0bd58aa827b54280920d855e56b8cf0a34470c7f486d19567567e",
+    "packages/cardinal-engine/src/necromance/NecromanceRules.ts": "f4f91931c7d350b5d91545e52e73fc3b3a5c80c6a6d3b2cd5c9be52748bf5c1a",
+    "packages/cardinal-engine/src/necromance/NecromanceTypes.ts": "b8ba0cb8f1af3a9b6e031ba429e39a18a47efe259002d9b24315e03e8ef0a596",
+    "packages/cardinal-engine/src/prng/SeededPRNG.ts": "f9411cf085010c3f4d0d169f61f68de4d1d73c56dd80705bf7cfeff77145b100",
+    "packages/cardinal-engine/src/scaling/CardinalFloorScaler.ts": "44ee16f358d0a008e5fd4d16162fbb5185229fd6b0efe6d6f73a1172c76da563",
+    "packages/cardinal-engine/src/scaling/CardinalProgressionRules.ts": "b4b475f74fb17edf3f1afc1c3d728732e8e377116297ecb33312c182b0c56687",
+    "packages/cardinal-engine/src/text/NarrativeGovernance.ts": "be7211ddf2b4b7fb50c79003827a9dbaf483d07a316b92b65d09c2b3c7c7260a",
+    "scripts/sync-necromance-foundation.mjs": "9fb3f5c471adf224b57bde981544179b269916fd6befe5e6877d6eb64f1a3e06"
+  },
+  "digest": "62b0f9d743529b8f643e83cf528f55d3bd07dcb7cffa2089ab306081473271a5"
+}

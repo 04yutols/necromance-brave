@@ -1,0 +1,47 @@
+{
+  "scope": "FOUNDATION_AND_LEGACY_REGRESSION_COMMANDS",
+  "results": [
+    {
+      "command": "npm run build -w @necromance/cardinal-engine",
+      "exitCode": 0,
+      "elapsedMs": 2859,
+      "log": "docs/design/necromance-reframe/evidence/nb1-02-2026-11-05/build-engine.log"
+    },
+    {
+      "command": "npm run build -w @necromance/core-runtime",
+      "exitCode": 0,
+      "elapsedMs": 1835,
+      "log": "docs/design/necromance-reframe/evidence/nb1-02-2026-11-05/build-runtime.log"
+    },
+    {
+      "command": "npm run build -w @necromance/cardinal-mcp",
+      "exitCode": 0,
+      "elapsedMs": 1389,
+      "log": "docs/design/necromance-reframe/evidence/nb1-02-2026-11-05/build-mcp.log"
+    },
+    {
+      "command": "npm run check:masters",
+      "exitCode": 0,
+      "elapsedMs": 620,
+      "log": "docs/design/necromance-reframe/evidence/nb1-02-2026-11-05/check-masters.log"
+    },
+    {
+      "command": "node scripts/audit-necromance-foundation.mjs",
+      "exitCode": 0,
+      "elapsedMs": 2393,
+      "log": "docs/design/necromance-reframe/evidence/nb1-02-2026-11-05/calculation-audit.json"
+    },
+    {
+      "command": "npm run test -w @necromance/cardinal-mcp",
+      "exitCode": 1,
+      "elapsedMs": 84734,
+      "log": "docs/design/necromance-reframe/evidence/nb1-02-2026-11-05/mcp-tests.log"
+    },
+    {
+      "command": "npm run test -w @necromance/cardinal-engine",
+      "exitCode": 0,
+      "elapsedMs": 98936,
+      "log": "docs/design/necromance-reframe/evidence/nb1-02-2026-11-05/engine-tests.log"
+    }
+  ]
+}

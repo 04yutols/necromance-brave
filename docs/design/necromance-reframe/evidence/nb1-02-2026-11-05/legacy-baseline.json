@@ -1,0 +1,30 @@
+{
+  "scope": "LEGACY_GENERATOR_REGRESSION_BASELINE",
+  "baseHead": "887b9b7",
+  "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+  "ecosystems": [
+    {
+      "seed": 42,
+      "digest": "eef0e13820d397f69ada1e7772905c0642f8df45eb56598392b1c5fb72fcf4b8"
+    },
+    {
+      "seed": 1729,
+      "digest": "9755c4797b9b8cd158c37e36383aae811d1e0a027d9b96eecdf7d1613146cbc3"
+    }
+  ],
+  "crossover": {
+    "passed": true,
+    "violations": [],
+    "checkedPairs": {
+      "threeFloor": 97,
+      "fiveFloor": 95
+    },
+    "minimumFiveFloorRatio": {
+      "floor": 27,
+      "futureFloor": 32,
+      "currentUniqueAtk": 1841,
+      "futureRareAtk": 2156,
+      "ratio": 1.1711026615969582
+    }
+  }
+}

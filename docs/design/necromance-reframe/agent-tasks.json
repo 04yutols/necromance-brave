@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-05-nb1-authority-governance-1",
+  "planRevision": "2026-11-05-nb1-foundation-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -308,6 +308,15 @@
       "command": "node docs/design/necromance-reframe/evidence/nb1-01-2026-11-05/check-authority.mjs",
       "availability": "EXISTING",
       "prerequisites": []
+    },
+    "audit-necromance-foundation": {
+      "kind": "NODE_SCRIPT",
+      "command": "node scripts/audit-necromance-foundation.mjs",
+      "prerequisites": [
+        "build-engine"
+      ],
+      "availability": "EXISTING",
+      "note": "基礎計算と旧出力の回帰。新戦闘の勝率や到達の検査ではない。"
     }
   },
   "verificationProfiles": {
@@ -453,6 +462,16 @@
       "plannedChecks": [
         "規則IDとNB0採用資料・後続工程の対応をレビューする",
         "技能の新旧分岐と旧仕様注記をレビューし、原本/旧実装/過去証跡を保全する"
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-foundation": {
+      "commands": [
+        "audit-necromance-foundation"
+      ],
+      "plannedChecks": [
+        "型・由来・能力/費用・二重成長・一度だけの連結補正と不正入力を確認する",
+        "公開マニフェスト・CLI・実stdioの生成/検証と改変拒否を照合する"
       ],
       "requiresHumanOrDevice": false
     }
@@ -1016,7 +1035,7 @@
       "id": "NB1-02",
       "stage": "NB1",
       "title": "死霊・術式・魔神化・成長の型と生成経路",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB1-01"
@@ -1061,19 +1080,35 @@
         "package.json",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/evidence/nb1-02-2026-11-05/",
+        ".gitignore"
       ],
       "deliverables": [
-        "死霊・術式・魔神化・成長の型と生成経路"
+        "docs/specs/necromance_foundation_spec.md",
+        "docs/specs/necromance_foundation_manifest.json",
+        "packages/cardinal-engine/src/necromance/",
+        "新方式MCP/CLIの基礎生成・型/出所検証",
+        "基礎計算の同期・監査と旧100層/命名/武器寿命の回帰証跡"
       ],
       "verificationProfiles": [
         "engine",
-        "contract"
+        "contract",
+        "necromance-foundation"
       ],
       "acceptanceCriteria": [
         "元の魔物の骨格・行動・耐性を個体へ接続。能力・費用・成長・深度スケールを正規のRules/Scalerから取得し、MCPで検証できる。既存100層・命名・武器寿命の検証も保つ"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/specs/necromance_foundation_spec.md",
+        "docs/specs/necromance_foundation_manifest.json",
+        "docs/design/necromance-reframe/evidence/nb1-02-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb1-02-2026-11-05/verification.json",
+        "docs/design/necromance-reframe/evidence/nb1-02-2026-11-05/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb1-02-2026-11-05/calculation-audit.json",
+        "docs/design/necromance-reframe/evidence/nb1-02-2026-11-05/preserved-inputs.json",
+        "docs/design/necromance-reframe/evidence/nb1-02-2026-11-05/final-command-results.json"
+      ]
     },
     {
       "id": "NB1-03",
