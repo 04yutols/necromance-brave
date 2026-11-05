@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-04-nb0-geography-undead-1",
+  "planRevision": "2026-11-05-nb0-combat-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -79,13 +79,17 @@
     },
     {
       "id": "D-COMBAT",
-      "status": "OPEN",
-      "statement": "指揮と自律、CTB/ラウンド等の採用方式",
-      "source": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+      "status": "ADOPTED",
+      "statement": "主人公手番で停止するCTB。死霊は方針＋自律、各主人公手番に任意の個別指示1件を添える。指示は本人の次の行動機会への予約で追加手番を与えず、編成全体で未実行1件まで",
+      "source": "docs/design/necromance-reframe/combat-command-order-design.md",
       "resolvedBy": [
         "NB0-03"
       ],
-      "resolutionEvidence": []
+      "resolutionEvidence": [
+        "docs/design/necromance-reframe/combat-command-order-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/paper-comparison.json",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/review.md"
+      ]
     },
     {
       "id": "D-GROWTH",
@@ -505,7 +509,7 @@
       "id": "NB0-03",
       "stage": "NB0",
       "title": "指揮と行動順の比較手順・採用理由",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "DESIGN",
       "dependsOn": [
         "NB0-02"
@@ -519,13 +523,20 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/README.md",
+        "docs/design/necromance-reframe/core-systems-redesign.md",
+        "docs/design/necromance-reframe/party-abyss-and-cpu.md",
+        "docs/design/necromance-reframe/undead-operation-design.md",
+        "docs/design/necromance-reframe/abyss-chapter-design.md",
+        "docs/design/necromance-reframe/HANDOFF-2026-11-05.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/README.md",
         "packages/core-runtime/src/combat/CombatSession.ts",
         "packages/cardinal-mcp/src/simulator/MonteCarloCTBSimulator.ts",
-        "docs/design/necromance-reframe/undead-operation-design.md"
+        "docs/design/necromance-reframe/undead-operation-design.md",
+        "docs/design/necromance-reframe/combat-command-order-design.md"
       ],
       "changeScope": [
         "docs/design/necromance-reframe/",
@@ -534,7 +545,10 @@
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
       ],
       "deliverables": [
-        "指揮と行動順の比較手順・採用理由"
+        "指揮と行動順の比較手順・採用理由",
+        "docs/design/necromance-reframe/combat-command-order-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/paper-comparison.json",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/review.md"
       ],
       "verificationProfiles": [
         "design"
@@ -542,7 +556,18 @@
       "acceptanceCriteria": [
         "個別命令と方針＋自律、CTBとラウンド制を、通常戦・取り巻きのいない強敵・救援で比較。主人公の介入と死霊の特性が勝ち方を変え、入力回数と理解の負担を記録できる"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/combat-command-order-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/paper-comparison.json",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/check-design.mjs",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/start-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/in-progress-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/verifying-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/verifying-design-checks.json",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/design-checks.json"
+      ]
     },
     {
       "id": "NB0-04",
@@ -563,7 +588,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/combat-command-order-design.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/core-systems-redesign.md",
@@ -608,7 +634,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/combat-command-order-design.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/core-systems-redesign.md",
@@ -654,7 +681,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/combat-command-order-design.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/party-abyss-and-cpu.md",
