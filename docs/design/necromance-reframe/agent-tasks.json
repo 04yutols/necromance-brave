@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-05-nb1-foundation-1",
+  "planRevision": "2026-11-05-nb1-ledger-save-contract-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -317,6 +317,13 @@
       ],
       "availability": "EXISTING",
       "note": "基礎計算と旧出力の回帰。新戦闘の勝率や到達の検査ではない。"
+    },
+    "audit-necromance-legacy-ledger": {
+      "kind": "NODE_SCRIPT",
+      "command": "node scripts/audit-necromance-legacy-ledger.mjs",
+      "prerequisites": [],
+      "availability": "EXISTING",
+      "note": "設計台帳の全件対応と現行参照の検査。新技能の実装/戦闘/移行の検査ではない。"
     }
   },
   "verificationProfiles": {
@@ -472,6 +479,16 @@
       "plannedChecks": [
         "型・由来・能力/費用・二重成長・一度だけの連結補正と不正入力を確認する",
         "公開マニフェスト・CLI・実stdioの生成/検証と改変拒否を照合する"
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "legacy-ledger": {
+      "commands": [
+        "audit-necromance-legacy-ledger"
+      ],
+      "plannedChecks": [
+        "84件の個別採否・理由と現行の全参照経路をレビューする",
+        "旧ソウルと核/同居魂の非変換を確認する"
       ],
       "requiresHumanOrDevice": false
     }
@@ -1114,7 +1131,7 @@
       "id": "NB1-03",
       "stage": "NB1",
       "title": "旧84技とソウル等の対応台帳",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "DESIGN",
       "dependsOn": [
         "NB1-01"
@@ -1156,19 +1173,31 @@
         "package.json",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/evidence/nb1-03-2026-11-05/"
       ],
       "deliverables": [
-        "旧84技とソウル等の対応台帳"
+        "docs/specs/necromance_legacy_skill_ledger.json",
+        "docs/specs/necromance_legacy_skill_ledger_spec.md",
+        "旧84技・14骨格ソウルとID/熟練/AI/鏡像/演出/手帳の参照監査"
       ],
       "verificationProfiles": [
         "design",
-        "engine"
+        "engine",
+        "legacy-ledger"
       ],
       "acceptanceCriteria": [
         "旧技ごとに武器技として残す/効果を再利用/新技として再構築/旧版限定を記録。ID、熟練、AI、鏡像、演出、手帳の参照先を追える。一般ソウルを勇者本人の魂へ自動変換しない"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/specs/necromance_legacy_skill_ledger.json",
+        "docs/specs/necromance_legacy_skill_ledger_spec.md",
+        "docs/design/necromance-reframe/evidence/nb1-03-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb1-03-2026-11-05/verification.json",
+        "docs/design/necromance-reframe/evidence/nb1-03-2026-11-05/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb1-03-2026-11-05/ledger-audit.json",
+        "docs/design/necromance-reframe/evidence/nb1-03-2026-11-05/commands.json"
+      ]
     },
     {
       "id": "NB1-04",

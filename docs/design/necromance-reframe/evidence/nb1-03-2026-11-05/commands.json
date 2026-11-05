@@ -1,0 +1,29 @@
+{
+  "scope": "NB1_03_DESIGN_AND_EXISTING_ENGINE_REGRESSION",
+  "results": [
+    {
+      "command": "npm run build -w @necromance/cardinal-engine",
+      "exitCode": 0,
+      "elapsedMs": 3067,
+      "output": "docs/design/necromance-reframe/evidence/nb1-03-2026-11-05/build-engine.txt"
+    },
+    {
+      "command": "npm run check:masters",
+      "exitCode": 0,
+      "elapsedMs": 329,
+      "output": "docs/design/necromance-reframe/evidence/nb1-03-2026-11-05/check-masters.txt"
+    },
+    {
+      "command": "node --test packages/cardinal-engine/dist/__tests__/phase1.test.js packages/cardinal-engine/dist/__tests__/soul-rules.test.js packages/cardinal-engine/dist/__tests__/necromance-foundation.test.js",
+      "exitCode": 0,
+      "elapsedMs": 367,
+      "output": "docs/design/necromance-reframe/evidence/nb1-03-2026-11-05/engine-regression.txt"
+    },
+    {
+      "command": "node scripts/audit-necromance-legacy-ledger.mjs",
+      "exitCode": 0,
+      "elapsedMs": 42,
+      "output": "docs/design/necromance-reframe/evidence/nb1-03-2026-11-05/ledger-audit.json"
+    }
+  ]
+}

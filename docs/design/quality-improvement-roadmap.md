@@ -209,3 +209,5 @@ NB1-01で[新規則正本](../specs/necromance_rules_authority_spec.md)（文書
 NB0-01/02に続き、NB0-03/04/05/06でも設計成果物・関連資料・採用決定・タスクJSON・検証証跡を更新した。その時点ではゲーム本体・正本・専門スキルは未変更だった。NB1-01では文書正本と専門スキルを改訂したが、ゲーム本体・数値・マスタ・保存・公開版は未変更。実行用rulesetVersionは未発行のまま、後続で正規Rules/MCP/保存と監査を実装する。
 
 NB1-02では[基礎計算版](../specs/necromance_foundation_spec.md)を実装し、[新しい検証証跡](necromance-reframe/evidence/nb1-02-2026-11-05/review.md)へ型・生成・成長・出所・MCP/CLIと旧契約の回帰結果を残す。ゲーム実行用rulesetVersionは未発行で、戦闘/世界/保存/UIの導通は後続工程である。
+
+NB1-03では[旧84技・ソウル等の採否台帳](../specs/necromance_legacy_skill_ledger_spec.md)を整備した。武器動作7件、効果の抽出52件、新出所への再構築16件、旧版限定9件に整理し、実装・習得・移行とは別の設計採用として扱う。

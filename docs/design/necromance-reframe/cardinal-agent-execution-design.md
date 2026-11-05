@@ -137,3 +137,5 @@ NB0-01/02の具体的な採用判断は[魔界・章](abyss-chapter-design.md)�
 NB1-01では採用済み規則を文書契約版 `NB-RULES-DESIGN-1.0.0`へ正本化し、AGENTS/技能と旧仕様の適用範囲を整合した。[今回の証跡](evidence/nb1-01-2026-11-05/review.md)は文書と保全の検査。実行用rulesetVersionはnullのままで、旧MCP/旧四人の検証を新方式の実証にしない。後続の着手入力に新正本を追加し、既存のタスクID・依存・完了条件は維持する。
 
 NB1-02の[基礎計算契約](../../specs/necromance_foundation_spec.md)と[公開マニフェスト](../../specs/necromance_foundation_manifest.json)は型・能力/費用・二重成長/連結補正・深度スケール・個体生成の実装入口である。基礎計算版1.0.0とゲーム実行用rulesetVersionを分離し、旧4大マスタの出所は保持する。新規則のMCP/CLIの全体対応はNB1-05、物語を含むコンパイル/ベイクはNB1-06、保存/Runtimeは対応する後続へ渡す。
+
+NB1-03の[採否台帳](../../specs/necromance_legacy_skill_ledger_spec.md)は旧84技と14骨格の装備ソウル、熟練/AI/鏡像/表示/手帳の現行参照を追う設計契約。新しい候補IDは実行用カタログや移行先へ解決しない。

@@ -1,0 +1,3778 @@
+{
+  "ledgerSchemaVersion": "1.0.0",
+  "designContractVersion": "NB-LEGACY-ASSET-LEDGER-1.0.0",
+  "scope": "DESIGN_DECISIONS_NOT_RUNTIME_CONVERSION",
+  "source": {
+    "path": "docs/specs/weapon_sword_skills_master.json",
+    "sha256": "c8714702c6dc21bea83419a4113f011954bbafe7d34bdaeb86ac0beb015a85a4",
+    "skillCount": 84
+  },
+  "referenceCatalog": {
+    "catalog": {
+      "path": "packages/cardinal-engine/src/skills/CardinalSwordSkillRules.ts",
+      "symbol": "public static get",
+      "line": 16,
+      "sha256": "21e13c0d078ab81f5e2ab3c982e9053b718fb6155f3e5056fae1b8722c8732eb"
+    },
+    "proficiency": {
+      "path": "packages/core-runtime/src/combat/WeaponProficiencyManager.ts",
+      "symbol": "WeaponProficiencyManager",
+      "line": 3,
+      "sha256": "4a996f0c2b443a2a5885c964e60ac38d970cc4e36b118db993ee77f7c8780f66"
+    },
+    "mastery": {
+      "path": "packages/cardinal-engine/src/skills/CardinalSkillMasteryRules.ts",
+      "symbol": "public static apply",
+      "line": 21,
+      "sha256": "c363ed835b450a67411b4edc0f38ac8cecc59246e987850429a3bc59d17f62df"
+    },
+    "masteryRuntime": {
+      "path": "packages/core-runtime/src/combat/SkillMasteryManager.ts",
+      "symbol": "SkillMasteryManager",
+      "line": 3,
+      "sha256": "47669582a14bbe1f84f70e7a99429bdf7142a9786727ebe864e52b26158f9941"
+    },
+    "ai": {
+      "path": "packages/core-runtime/src/ai/AllyCombatAIEngine.ts",
+      "symbol": "decideTurnAction",
+      "line": 7,
+      "sha256": "10377400b2dd5a9d56e53a797071a05f432085a65780e9800eef1b35448f0b0b"
+    },
+    "prediction": {
+      "path": "packages/core-runtime/src/combat/SwordSkillPlanner.ts",
+      "symbol": "planSwordSkill",
+      "line": 9,
+      "sha256": "8add44f9595a7fc0d39dd7c6b58e068fe12e1efdabed2421c24509649fe59b24"
+    },
+    "execution": {
+      "path": "packages/core-runtime/src/combat/CombatSession.ts",
+      "symbol": "performSwordSkill",
+      "line": 236,
+      "sha256": "5ba2953daa85394a1d51cc704c01bd368c546f5364c6aa367c80502511f3d51d"
+    },
+    "mirror": {
+      "path": "packages/core-runtime/src/combat/CombatSession.ts",
+      "symbol": "private mirrorTurn",
+      "line": 446,
+      "sha256": "5ba2953daa85394a1d51cc704c01bd368c546f5364c6aa367c80502511f3d51d"
+    },
+    "presentation": {
+      "path": "packages/ui-client/src/renderer/BattleVisualPolicy.ts",
+      "symbol": "battleVisualPolicy",
+      "line": 13,
+      "sha256": "b4d78bc99138226f844202a1fbaedb07814f2aae08f65bc728707e008ba74554"
+    },
+    "signature": {
+      "path": "packages/cardinal-engine/src/visual/CardinalSkillDirector.ts",
+      "symbol": "SIGNATURE_SKILLS",
+      "line": 9,
+      "sha256": "746620af0f8eadcd0af8fc0f5d109fc6c6adf1605b40a179b7b18519ed9f0d46"
+    },
+    "handbook": {
+      "path": "packages/ui-client/src/SupportScreens.ts",
+      "symbol": "skillBookScreen",
+      "line": 10,
+      "sha256": "385850ab4b6641ea0cc553e6272734da2424cb4c16ab7d1a4aa067fc3833255e"
+    },
+    "preferences": {
+      "path": "packages/ui-client/src/BattleQuickSkills.ts",
+      "symbol": "BattleQuickSkills",
+      "line": 6,
+      "sha256": "5610e47dea546eaa302586fdcf13a7558690ed50464c906fedef13950030f017"
+    },
+    "save": {
+      "path": "packages/core-runtime/src/store/LocalSaveCodec.ts",
+      "symbol": "decodeLocalSave",
+      "line": 26,
+      "sha256": "e697049f8f67821d44522791d1f6d6eb3a5b61df3e181a0da2e5cef31e8fdda1"
+    }
+  },
+  "dispositions": {
+    "K": "KEEP_AS_WEAPON",
+    "E": "REUSE_EFFECT",
+    "R": "REBUILD_NEW_SKILL",
+    "L": "LEGACY_ONLY"
+  },
+  "commonAdaptation": [
+    "旧ID・catalogVersion・熟練・保存は旧版で維持し、新規IDへ読み替えない。",
+    "名称/動作/効果の採用は旧数値/費用/期間/取得条件の承認ではない。",
+    "新方式に使用回数型熟練・前後衛固定・必須三段交代を導入しない。",
+    "DESIGN_ONLYのIDはMCP/Runtimeで解決不能。新技能の正式発行時に新正本へ明示登録する。",
+    "AI/予測/実解決/表示は新しい能力資格・対象・費用・効果を同一Rulesから取得する。"
+  ],
+  "effectPatterns": [
+    {
+      "designId": "NBE_PARALYSIS",
+      "status": "DESIGN_ONLY",
+      "meaning": "有限の麻痺。旧スイッチ阻害を新規則へ移さず、期間と耐性を別定義する。"
+    },
+    {
+      "designId": "NBE_ATTACK_WEAKEN",
+      "status": "DESIGN_ONLY",
+      "meaning": "公開された攻撃低下。期間・重複・下限を新状態Rulesで定義する。"
+    },
+    {
+      "designId": "NBE_GUARD_BREAK",
+      "status": "DESIGN_ONLY",
+      "meaning": "防御姿勢に応じる崩し。完全耐性無視や強制BREAKにはしない。"
+    },
+    {
+      "designId": "NBE_CAST_INTERRUPT",
+      "status": "DESIGN_ONLY",
+      "meaning": "現在の可視な準備へ合法な機会で作用。次回待ちを0へ戻さない。"
+    },
+    {
+      "designId": "NBE_DEFENSE_PIERCE",
+      "status": "DESIGN_ONLY",
+      "meaning": "対象の防御に対する限定貫通。倍率/範囲は新正本で計算する。"
+    },
+    {
+      "designId": "NBE_BLEED",
+      "status": "DESIGN_ONLY",
+      "meaning": "新状態規則に定義した出血。命中数/付与/準備印の単位を分ける。"
+    },
+    {
+      "designId": "NBE_SELF_EVASION",
+      "status": "DESIGN_ONLY",
+      "meaning": "本人への有限の回避姿勢。別身体や全員の速度上昇ではない。"
+    },
+    {
+      "designId": "NBE_CONDITIONAL_STRIKE",
+      "status": "DESIGN_ONLY",
+      "meaning": "既知の状態を条件とする一行動の攻勢。架空の命中を生成しない。"
+    },
+    {
+      "designId": "NBE_DEFENSE_WEAKEN",
+      "status": "DESIGN_ONLY",
+      "meaning": "有限の防御低下。世界の物理封鎖や物語条件を消さない。"
+    },
+    {
+      "designId": "NBE_BURN",
+      "status": "DESIGN_ONLY",
+      "meaning": "火傷の意味を候補化。係数/周期/耐性を再定義する。"
+    },
+    {
+      "designId": "NBE_SHATTER",
+      "status": "DESIGN_ONLY",
+      "meaning": "凍結と適格な打撃等の相互作用。旧値や旧パリィを必須にしない。"
+    },
+    {
+      "designId": "NBE_POISON",
+      "status": "DESIGN_ONLY",
+      "meaning": "一般の毒状態。核/勇者本人の魂を素材や損耗ゲージにしない。"
+    },
+    {
+      "designId": "NBE_LIFE_DRAIN",
+      "status": "DESIGN_ONLY",
+      "meaning": "使用者の正規の命中結果に属する有限回復。永久魂や他者の資源を奪わない。"
+    },
+    {
+      "designId": "NBE_STATUS_EXPLOIT",
+      "status": "DESIGN_ONLY",
+      "meaning": "公開済み状態を活用する攻勢。上限/消費/維持を明示する。"
+    },
+    {
+      "designId": "NBE_CURSE",
+      "status": "DESIGN_ONLY",
+      "meaning": "有限の呪詛。旧交代阻害を暗黙に継承しない。"
+    },
+    {
+      "designId": "NBE_FREEZE",
+      "status": "DESIGN_ONLY",
+      "meaning": "有限の凍結。未知耐性をAIが先読みしない。"
+    },
+    {
+      "designId": "NBE_FINITE_RESIST",
+      "status": "DESIGN_ONLY",
+      "meaning": "期限と対象を持つ防護/耐性。形態と解決済み効果を別に保存する。"
+    }
+  ],
+  "skillCandidates": [
+    {
+      "designId": "NBD_WEAPON_SWORD_1H",
+      "source": "WEAPON",
+      "weaponType": "SWORD_1H",
+      "purpose": "共通実地講習後に選ぶ当該武器の応用一行動",
+      "status": "DESIGN_ONLY",
+      "runtimeAbilityId": null,
+      "implementationTasks": [
+        "NB2-02",
+        "NB4-03",
+        "NB6-03"
+      ]
+    },
+    {
+      "designId": "NBD_WEAPON_RAPIER",
+      "source": "WEAPON",
+      "weaponType": "RAPIER",
+      "purpose": "共通実地講習後に選ぶ当該武器の応用一行動",
+      "status": "DESIGN_ONLY",
+      "runtimeAbilityId": null,
+      "implementationTasks": [
+        "NB2-02",
+        "NB4-03",
+        "NB6-03"
+      ]
+    },
+    {
+      "designId": "NBD_WEAPON_AXE_2H",
+      "source": "WEAPON",
+      "weaponType": "AXE_2H",
+      "purpose": "共通実地講習後に選ぶ当該武器の応用一行動",
+      "status": "DESIGN_ONLY",
+      "runtimeAbilityId": null,
+      "implementationTasks": [
+        "NB2-02",
+        "NB4-03",
+        "NB6-03"
+      ]
+    },
+    {
+      "designId": "NBD_WEAPON_SCYTHE",
+      "source": "WEAPON",
+      "weaponType": "SCYTHE",
+      "purpose": "共通実地講習後に選ぶ当該武器の応用一行動",
+      "status": "DESIGN_ONLY",
+      "runtimeAbilityId": null,
+      "implementationTasks": [
+        "NB2-02",
+        "NB4-03",
+        "NB6-03"
+      ]
+    },
+    {
+      "designId": "NBD_WEAPON_KATANA",
+      "source": "WEAPON",
+      "weaponType": "KATANA",
+      "purpose": "共通実地講習後に選ぶ当該武器の応用一行動",
+      "status": "DESIGN_ONLY",
+      "runtimeAbilityId": null,
+      "implementationTasks": [
+        "NB2-02",
+        "NB4-03",
+        "NB6-03"
+      ]
+    },
+    {
+      "designId": "NBD_WEAPON_DAGGER",
+      "source": "WEAPON",
+      "weaponType": "DAGGER",
+      "purpose": "共通実地講習後に選ぶ当該武器の応用一行動",
+      "status": "DESIGN_ONLY",
+      "runtimeAbilityId": null,
+      "implementationTasks": [
+        "NB2-02",
+        "NB4-03",
+        "NB6-03"
+      ]
+    },
+    {
+      "designId": "NBD_WEAPON_MACE_2H",
+      "source": "WEAPON",
+      "weaponType": "MACE_2H",
+      "purpose": "共通実地講習後に選ぶ当該武器の応用一行動",
+      "status": "DESIGN_ONLY",
+      "runtimeAbilityId": null,
+      "implementationTasks": [
+        "NB2-02",
+        "NB4-03",
+        "NB6-03"
+      ]
+    },
+    {
+      "designId": "NBD_RESONANCE_BREAK",
+      "source": "RESONANCE",
+      "purpose": "本人の拘束と突破の協力。通常一行動で解決する。",
+      "status": "DESIGN_ONLY",
+      "runtimeAbilityId": null,
+      "implementationTasks": [
+        "NB2-02",
+        "NB4-03",
+        "NB6-03"
+      ]
+    },
+    {
+      "designId": "NBD_HERO_PROTECTION",
+      "source": "HERO",
+      "purpose": "本人が勇者として攻勢か有限防護を選ぶ。",
+      "status": "DESIGN_ONLY",
+      "runtimeAbilityId": null,
+      "implementationTasks": [
+        "NB2-02",
+        "NB4-03",
+        "NB6-03"
+      ]
+    },
+    {
+      "designId": "NBD_NECROMANCY_CURSE",
+      "source": "NECROMANCY",
+      "purpose": "中核と到達に属する拘束/呪詛の用途。",
+      "status": "DESIGN_ONLY",
+      "runtimeAbilityId": null,
+      "implementationTasks": [
+        "NB2-02",
+        "NB4-03",
+        "NB6-03"
+      ]
+    },
+    {
+      "designId": "NBD_DEMON_AREA",
+      "source": "DEMON_FORM",
+      "purpose": "習得と形態資格を要する本人の攻勢候補。",
+      "status": "DESIGN_ONLY",
+      "runtimeAbilityId": null,
+      "implementationTasks": [
+        "NB2-02",
+        "NB4-03",
+        "NB6-03"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "legacySkillId": "SK_SW1_01",
+      "weaponType": "SWORD_1H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 1,
+      "branch": "A",
+      "legacyUnlockProf": 0,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "critBps"
+      ],
+      "legacyDefinitionSha256": "14232ba7ae4a34e0cd26dc45bfbafa2f61d985600075cb107515fef9edd00d3a",
+      "disposition": "KEEP_AS_WEAPON",
+      "adoptionReason": "単体へ踏み込む一撃を直剣の応用見本として残す。旧クリティカル率は引き継がない。",
+      "successor": {
+        "kind": "WEAPON_APPLICATION",
+        "designId": "NBD_WEAPON_SWORD_1H",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SW1_02",
+      "weaponType": "SWORD_1H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 1,
+      "branch": "B",
+      "legacyUnlockProf": 50,
+      "legacyTarget": "ROW_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "debuffs"
+      ],
+      "legacyDefinitionSha256": "ee4611d30e260756680b31df1116b52fb6fd608f077ec87e89b5da679064103f",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "横薙ぎに伴う攻撃低下だけを候補化。前列一括指定は新しい到達範囲へ置換する。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_ATTACK_WEAKEN",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SW1_03",
+      "weaponType": "SWORD_1H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 2,
+      "branch": "A",
+      "legacyUnlockProf": 120,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "guardBreakMult"
+      ],
+      "legacyDefinitionSha256": "cb31b86453679efcd83b73c74cb7ae641eacce6b12e9485c496540eee48a7bd3",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "二閃による防御姿勢の崩しを再利用し、旧コンボ段階補正を切り離す。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_GUARD_BREAK",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SW1_04",
+      "weaponType": "SWORD_1H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 2,
+      "branch": "B",
+      "legacyUnlockProf": 350,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "castingBreakFlat"
+      ],
+      "legacyDefinitionSha256": "5f5ea0d5e645ba501b889aee1813c3bceab1c0398bf5512e0e054812ad1cb435",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "踏込みで準備を妨げる用途を残し、実際の予兆/耐性を条件にする。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_CAST_INTERRUPT",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SW1_05",
+      "weaponType": "SWORD_1H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 3,
+      "branch": "A",
+      "legacyUnlockProf": 200,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "defIgnoreBps",
+        "shatterBonusBps"
+      ],
+      "legacyDefinitionSha256": "459c02cc62b148420f36918985d70e4d062df761e226c6dd7b2b7508bb98963b",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "一点突破の防御貫通を候補化。氷砕き条件と常時貫通を同じ倍率にしない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_DEFENSE_PIERCE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SW1_06",
+      "weaponType": "SWORD_1H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 3,
+      "branch": "B",
+      "legacyUnlockProf": 500,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 4,
+      "legacyEffectKeys": [
+        "enemyWait",
+        "finalCrit"
+      ],
+      "legacyDefinitionSha256": "30ebec5b3bc574420a45abe8b7a2fa25f09588f20b19fbf96f08e3fd65c1cdae",
+      "disposition": "REBUILD_NEW_SKILL",
+      "adoptionReason": "最終段と敵遅延の複合を、本人の拘束と突破をつなぐ一行動へ再構築する。",
+      "successor": {
+        "kind": "NEW_SOURCE_SKILL",
+        "designId": "NBD_RESONANCE_BREAK",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SW1_07",
+      "weaponType": "SWORD_1H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 1,
+      "branch": "C",
+      "legacyUnlockProf": 25,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "guardBreakMult"
+      ],
+      "legacyDefinitionSha256": "0b5f4bd93cefdc94e43f1e459607645ab20692be6d0e2dafc0988cc2caaefb71",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "構えを崩す小技の役割を抽出。二命中を無料の二行動にはしない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_GUARD_BREAK",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SW1_08",
+      "weaponType": "SWORD_1H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 1,
+      "branch": "D",
+      "legacyUnlockProf": 80,
+      "legacyTarget": "ROW_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "buffs"
+      ],
+      "legacyDefinitionSha256": "3889c9c7b870a513a07f03071cc2a1a780bfd647bfb26db7c5f143e37090ea86",
+      "disposition": "REBUILD_NEW_SKILL",
+      "adoptionReason": "攻撃後の自己防護を勇者由来の攻防選択へ再構築。旧前列効果は持ち込まない。",
+      "successor": {
+        "kind": "NEW_SOURCE_SKILL",
+        "designId": "NBD_HERO_PROTECTION",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SW1_09",
+      "weaponType": "SWORD_1H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 2,
+      "branch": "C",
+      "legacyUnlockProf": 240,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "allySp"
+      ],
+      "legacyDefinitionSha256": "f3d8554b525ee4d6894539cae50c2f9313cd61d447e2208a9adc9645ca015e83",
+      "disposition": "LEGACY_ONLY",
+      "adoptionReason": "命中だけで味方全員へSPを配る旧循環は採用しない。自身の資源と死霊本人の資源を分離する。",
+      "successor": null,
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SW1_10",
+      "weaponType": "SWORD_1H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 2,
+      "branch": "D",
+      "legacyUnlockProf": 420,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 3,
+      "legacyEffectKeys": [
+        "castingBreakFlat",
+        "defIgnoreBps"
+      ],
+      "legacyDefinitionSha256": "f921fe184b865865a792f67e2ee4d24d523c16e370892e16267114d6a93db2b7",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "貫通と準備崩しのうち、準備崩しを抽出。二効果の同時倍率を自動採用しない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_CAST_INTERRUPT",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SW1_11",
+      "weaponType": "SWORD_1H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 3,
+      "branch": "C",
+      "legacyUnlockProf": 650,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "defIgnoreBps"
+      ],
+      "legacyDefinitionSha256": "4426522be3a7adf6d783a7cc1e3840099b61ff4910b41f989e5a687951d65a6c",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "直線の重い貫通を比較候補にする。旧Tier3や熟練650を取得条件にしない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_DEFENSE_PIERCE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SW1_12",
+      "weaponType": "SWORD_1H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 3,
+      "branch": "D",
+      "legacyUnlockProf": 850,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 6,
+      "legacyEffectKeys": [
+        "finalCrit",
+        "onBreakAllySp"
+      ],
+      "legacyDefinitionSha256": "b70542506891b58ea173e3e965eda9596c992d75725f4436f1f35c04e68f4069",
+      "disposition": "REBUILD_NEW_SKILL",
+      "adoptionReason": "六連の終端を有効な拘束との協力へ再設計し、BREAK時の全員SP還元を除く。",
+      "successor": {
+        "kind": "NEW_SOURCE_SKILL",
+        "designId": "NBD_RESONANCE_BREAK",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_RAP_01",
+      "weaponType": "RAPIER",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 1,
+      "branch": "A",
+      "legacyUnlockProf": 0,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "critBps",
+        "onCritBuff"
+      ],
+      "legacyDefinitionSha256": "27bc0ef72f6d38a5508edfd20f3dfc983fb045816b6b4cd55becb42b5607b45d",
+      "disposition": "KEEP_AS_WEAPON",
+      "adoptionReason": "届く一点への刺突を細剣の応用見本にする。会心からAGIが連鎖増幅する旧補正は外す。",
+      "successor": {
+        "kind": "WEAPON_APPLICATION",
+        "designId": "NBD_WEAPON_RAPIER",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_RAP_02",
+      "weaponType": "RAPIER",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 1,
+      "branch": "B",
+      "legacyUnlockProf": 50,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "ailments"
+      ],
+      "legacyDefinitionSha256": "fef1e6c86641bcad69a7643df042373333e51e5e35abebecdcfae1339c6b7aca",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "刺傷の出血を抽出。命中数と状態付与の単位を別に定義する。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_BLEED",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_RAP_03",
+      "weaponType": "RAPIER",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 2,
+      "branch": "A",
+      "legacyUnlockProf": 120,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 3,
+      "legacyEffectKeys": [
+        "buffs"
+      ],
+      "legacyDefinitionSha256": "e0a0d3d17ff7bda860cc687e24186a7ad7c0a78eacfbce065e10e277bdc51dd1",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "刺突後の回避姿勢を候補化。前後衛の回避役固定を要求しない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_SELF_EVASION",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_RAP_04",
+      "weaponType": "RAPIER",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 2,
+      "branch": "B",
+      "legacyUnlockProf": 350,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 4,
+      "legacyEffectKeys": [
+        "switchCritDamageBps"
+      ],
+      "legacyDefinitionSha256": "57aa03e50ba43aa61d5e10e8b6ee33129249857e0a71db53bf0e283764159281",
+      "disposition": "LEGACY_ONLY",
+      "adoptionReason": "旧スイッチ会心倍率専用。新方式に硬直取消しや交代成功を前提とした技を追加しない。",
+      "successor": null,
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_RAP_05",
+      "weaponType": "RAPIER",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 3,
+      "branch": "A",
+      "legacyUnlockProf": 200,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 4,
+      "legacyEffectKeys": [
+        "ailments",
+        "enemyWait"
+      ],
+      "legacyDefinitionSha256": "1ba5da311dd050d9974d98e54cc71277d277adfb0e34f9eb57e68628ad025b1d",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "複数刺傷の出血だけを候補化。累積耐性と遅延の永久拘束を新Runtimeで再検査する。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_BLEED",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_RAP_06",
+      "weaponType": "RAPIER",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 3,
+      "branch": "B",
+      "legacyUnlockProf": 500,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 6,
+      "legacyEffectKeys": [
+        "defIgnoreBps",
+        "nextBaseMultiplier"
+      ],
+      "legacyDefinitionSha256": "83dd30eb84d30e970f241b2bcc6402117ff88fabe89f3e26f382ce55e6ca92a9",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "多段貫通の用途を抽出。次技のBaseDelay短縮はゼロ待ち連鎖を避けるため継承しない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_DEFENSE_PIERCE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_RAP_07",
+      "weaponType": "RAPIER",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 1,
+      "branch": "C",
+      "legacyUnlockProf": 25,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "ailments"
+      ],
+      "legacyDefinitionSha256": "2bb4eb7b20344a4ee17b422beae856f911b6f9dccb5a2bf4b235938e4f1fe6f5",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "浅い傷を与える低負担の出血を候補化。技別熟練稼ぎの専用技にしない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_BLEED",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_RAP_08",
+      "weaponType": "RAPIER",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 1,
+      "branch": "D",
+      "legacyUnlockProf": 80,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "critBps",
+        "defIgnoreBps"
+      ],
+      "legacyDefinitionSha256": "e33e207a4b418e79e22564def1789f6660472a190a30103c86baec25c7e4a4a3",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "隙を狙う刺突の貫通を抽出。旧会心率との合算値は未採用。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_DEFENSE_PIERCE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_RAP_09",
+      "weaponType": "RAPIER",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 2,
+      "branch": "C",
+      "legacyUnlockProf": 240,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 3,
+      "legacyEffectKeys": [
+        "castingBreakFlat"
+      ],
+      "legacyDefinitionSha256": "4fd2ed472a0736a1cf9634b838513b1c300d4f29587019ad3a35996c2d9b5b1b",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "準備を縫い止める作用を抽出。準備不能な相手への必中中断にはしない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_CAST_INTERRUPT",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_RAP_10",
+      "weaponType": "RAPIER",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 2,
+      "branch": "D",
+      "legacyUnlockProf": 420,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 3,
+      "legacyEffectKeys": [
+        "critSp"
+      ],
+      "legacyDefinitionSha256": "71cb16fc5113e7aad127fcfd3b25f19ec97206a6eaaf6de3d093d8599cc72bdd",
+      "disposition": "LEGACY_ONLY",
+      "adoptionReason": "会心命中ごとのSP返却に依存する三穿は旧版限定。多段から資源を無限生成しない。",
+      "successor": null,
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_RAP_11",
+      "weaponType": "RAPIER",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 3,
+      "branch": "C",
+      "legacyUnlockProf": 650,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 5,
+      "legacyEffectKeys": [
+        "debuffs"
+      ],
+      "legacyDefinitionSha256": "1480f9b1168d9aa4ee1c42db6f6e6a5b663c27eb681af9bfa1518a0936bf3fd6",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "防御低下を候補化。技名の霜という語だけで氷属性や凍結資格を付けない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_DEFENSE_WEAKEN",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_RAP_12",
+      "weaponType": "RAPIER",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 3,
+      "branch": "D",
+      "legacyUnlockProf": 850,
+      "legacyTarget": "SINGLE_BACK",
+      "legacyHits": 6,
+      "legacyEffectKeys": [
+        "conditionalCrit",
+        "defIgnoreBps"
+      ],
+      "legacyDefinitionSha256": "57bb3381384881162ce85337dddd123480816e6387979fe6d7747fadd694cdf4",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "条件付き集中攻撃を候補化。旧後列対象を新しい対象資格と到達可能性へ置換する。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_CONDITIONAL_STRIKE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_AXE_01",
+      "weaponType": "AXE_2H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 1,
+      "branch": "A",
+      "legacyUnlockProf": 0,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "shatter"
+      ],
+      "legacyDefinitionSha256": "4631bfdd5e561c636f5e1eeb1684ed13af2fc34564bc8b90943b4bfde9c1edd3",
+      "disposition": "KEEP_AS_WEAPON",
+      "adoptionReason": "一回の重い振り下ろしを大斧の応用見本にする。氷砕きの成立は別の状態/属性条件で扱う。",
+      "successor": {
+        "kind": "WEAPON_APPLICATION",
+        "designId": "NBD_WEAPON_AXE_2H",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_AXE_02",
+      "weaponType": "AXE_2H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 1,
+      "branch": "B",
+      "legacyUnlockProf": 50,
+      "legacyTarget": "ROW_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "hateMult"
+      ],
+      "legacyDefinitionSha256": "70993bd8bf005f40e239e175c29dff3b9411f75e71613bfc9b92aed821adea2a",
+      "disposition": "LEGACY_ONLY",
+      "adoptionReason": "前列一括攻撃とヘイト倍率だけの差分は旧版限定。役割固定のタンク技を増やさない。",
+      "successor": null,
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_AXE_03",
+      "weaponType": "AXE_2H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 2,
+      "branch": "A",
+      "legacyUnlockProf": 120,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "debuffs"
+      ],
+      "legacyDefinitionSha256": "068db26a25776603f99b08b6c4f326e3a176d271820fc62e41f88c356d9b9166",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "甲冑を割る防御低下を抽出。旧威力と三ターンをそのまま移植しない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_DEFENSE_WEAKEN",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_AXE_04",
+      "weaponType": "AXE_2H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 2,
+      "branch": "B",
+      "legacyUnlockProf": 350,
+      "legacyTarget": "ROW_FRONT",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "ailments",
+        "burnDamageMult"
+      ],
+      "legacyDefinitionSha256": "2591a6371f84c90a5d66399efb7ddfd8aa37deec6a9dd9c6b19eec0232a40c64",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "火傷と火傷中の攻勢を候補化。出所を武器名から魔神技へ読み替えない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_BURN",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_AXE_05",
+      "weaponType": "AXE_2H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 3,
+      "branch": "A",
+      "legacyUnlockProf": 200,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "executeMult",
+        "shatter"
+      ],
+      "legacyDefinitionSha256": "55a3db179bb6b9413ecb6cff577d00a34c5ad41a40139ea1fb5d7e2323b614d0",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "弱った敵への決着という条件を抽出。通常攻撃へ常時処刑倍率を加えない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_CONDITIONAL_STRIKE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_AXE_06",
+      "weaponType": "AXE_2H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 3,
+      "branch": "B",
+      "legacyUnlockProf": 500,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 3,
+      "legacyEffectKeys": [
+        "debuffs",
+        "shatter",
+        "superArmor"
+      ],
+      "legacyDefinitionSha256": "c351df74d5ef587b3c6e945f24b8742c8f268583b9e50f3faaf023c709db552e",
+      "disposition": "REBUILD_NEW_SKILL",
+      "adoptionReason": "重い突破と防御低下を本人の変容時の攻勢候補へ再構築。常時の強靭と複合弱体化は切り離す。",
+      "successor": {
+        "kind": "NEW_SOURCE_SKILL",
+        "designId": "NBD_DEMON_AREA",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_AXE_07",
+      "weaponType": "AXE_2H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 1,
+      "branch": "C",
+      "legacyUnlockProf": 25,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "guardBreakMult"
+      ],
+      "legacyDefinitionSha256": "b6b1e7171ed03a3cd35a88cfe5d3b566173ac719c27477a1fca834a900f9a005",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "柄で姿勢を崩す作用を抽出。別の追加手番や無料追撃にはしない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_GUARD_BREAK",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_AXE_08",
+      "weaponType": "AXE_2H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 1,
+      "branch": "D",
+      "legacyUnlockProf": 80,
+      "legacyTarget": "ROW_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "debuffs"
+      ],
+      "legacyDefinitionSha256": "b133cd6c6f9eace92d685e4d42715bbf263669b694c06eb4887114ce749550d7",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "広い払いの攻撃低下を抽出。対象ごとの命中/作用を実結果として解決する。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_ATTACK_WEAKEN",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_AXE_09",
+      "weaponType": "AXE_2H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 2,
+      "branch": "C",
+      "legacyUnlockProf": 240,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "ignoreGuard"
+      ],
+      "legacyDefinitionSha256": "d4754a99e3ab0af3b143edc99dd59435d2446453809e5a2a0bc107a175b8eed9",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "防御姿勢への圧力を抽出。すべての耐性や防護を無視する規則にしない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_GUARD_BREAK",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_AXE_10",
+      "weaponType": "AXE_2H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 2,
+      "branch": "D",
+      "legacyUnlockProf": 420,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "defIgnoreBps"
+      ],
+      "legacyDefinitionSha256": "fe82a18810e307a785d4565f0f2de538140646945faae03e99071eb75ead41c9",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "高さを越えて届く攻撃を候補化。射程/対象の新定義なしに全対象可としない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_DEFENSE_PIERCE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_AXE_11",
+      "weaponType": "AXE_2H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 3,
+      "branch": "C",
+      "legacyUnlockProf": 650,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 3,
+      "legacyEffectKeys": [
+        "shatterBreak",
+        "shatterMult"
+      ],
+      "legacyDefinitionSha256": "898c9fca0285aa354967485564d9a2653e9b590188e38326f1ce4d918295f0b7",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "凍結を割る相性作用を抽出。旧倍率/体幹値は新しい状態規則の監査まで未採用。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_SHATTER",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_AXE_12",
+      "weaponType": "AXE_2H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 3,
+      "branch": "D",
+      "legacyUnlockProf": 850,
+      "legacyTarget": "ALL_FRONT",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "executeMult",
+        "superArmor"
+      ],
+      "legacyDefinitionSha256": "cbd7e19f232c2d1bccca8c1e8e521ef3a13a8374caaad591a75b55b3286f4763",
+      "disposition": "REBUILD_NEW_SKILL",
+      "adoptionReason": "大きな薙ぎの選択を変容時の範囲攻勢へ再構築。旧ALL_FRONTを全敵への無条件効果にしない。",
+      "successor": {
+        "kind": "NEW_SOURCE_SKILL",
+        "designId": "NBD_DEMON_AREA",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SCY_01",
+      "weaponType": "SCYTHE",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 1,
+      "branch": "A",
+      "legacyUnlockProf": 0,
+      "legacyTarget": "ROW_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "ailments"
+      ],
+      "legacyDefinitionSha256": "409f806f0531e60ee4504de58eb2ba7e7bcc47f7eca4d14524243dd130849d97",
+      "disposition": "KEEP_AS_WEAPON",
+      "adoptionReason": "長い刃の払いを大鎌の応用見本にする。前列一括指定と出血量は新対象規則で設計する。",
+      "successor": {
+        "kind": "WEAPON_APPLICATION",
+        "designId": "NBD_WEAPON_SCYTHE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SCY_02",
+      "weaponType": "SCYTHE",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 1,
+      "branch": "B",
+      "legacyUnlockProf": 50,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "ailments"
+      ],
+      "legacyDefinitionSha256": "7ec7db89aa43cd931c037609eb63b548616ab06329808c463c75347576afd03b",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "毒を与える作用を抽出。一般毒と固有の魂消費を混同しない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_POISON",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SCY_03",
+      "weaponType": "SCYTHE",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 2,
+      "branch": "A",
+      "legacyUnlockProf": 120,
+      "legacyTarget": "ROW_FRONT",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "ailments",
+        "drainBps"
+      ],
+      "legacyDefinitionSha256": "5af4c68554b9b74a0f2d8d76df531e7dd9b6a2bd36aad15a9960d85619e2b6d0",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "命中した本人への有限吸収を候補化。死霊全員や勇者本人の魂の回復へ転用しない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_LIFE_DRAIN",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SCY_04",
+      "weaponType": "SCYTHE",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 2,
+      "branch": "B",
+      "legacyUnlockProf": 350,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "ailments",
+        "enhancedCurse"
+      ],
+      "legacyDefinitionSha256": "d9296e03c86c71fdb49c1c7f904876bb28d54a02d9344d9df24c4d67d08aaaa7",
+      "disposition": "REBUILD_NEW_SKILL",
+      "adoptionReason": "強化呪詛を呪縛中核の術へ再構築。大鎌装備だけで死霊術資格を与えない。",
+      "successor": {
+        "kind": "NEW_SOURCE_SKILL",
+        "designId": "NBD_NECROMANCY_CURSE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SCY_05",
+      "weaponType": "SCYTHE",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 3,
+      "branch": "A",
+      "legacyUnlockProf": 200,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 3,
+      "legacyEffectKeys": [
+        "ailmentDamageBps",
+        "ailmentDamageCapBps"
+      ],
+      "legacyDefinitionSha256": "591688e0395d02505b7689023961fcb8f00124f248123d3c6ac6b439d64e0c7c",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "既存異常を利用する攻勢の条件を抽出。異常数だけで無制限倍率を掛けない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_STATUS_EXPLOIT",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SCY_06",
+      "weaponType": "SCYTHE",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 3,
+      "branch": "B",
+      "legacyUnlockProf": 500,
+      "legacyTarget": "ALL_ENEMIES",
+      "legacyHits": 3,
+      "legacyEffectKeys": [
+        "ailments",
+        "drainBps"
+      ],
+      "legacyDefinitionSha256": "ebdc7820713f0f33cb3db014b86979f7920aa905be62eb332432587f6f0864b6",
+      "disposition": "REBUILD_NEW_SKILL",
+      "adoptionReason": "広域の呪いを新しい術の出所/費用/対象へ再構築。全体出血・呪い・吸収を一括継承しない。",
+      "successor": {
+        "kind": "NEW_SOURCE_SKILL",
+        "designId": "NBD_NECROMANCY_CURSE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SCY_07",
+      "weaponType": "SCYTHE",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 1,
+      "branch": "C",
+      "legacyUnlockProf": 25,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "ailments"
+      ],
+      "legacyDefinitionSha256": "9b81166e4bd9fe01b5e3f8479bb7ecb1a70dcefff38669385c96121ab08c0e96",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "払いに毒を添える作用を抽出。見送り身体や核の消費を毒素材にしない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_POISON",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SCY_08",
+      "weaponType": "SCYTHE",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 1,
+      "branch": "D",
+      "legacyUnlockProf": 80,
+      "legacyTarget": "ROW_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "drainBps"
+      ],
+      "legacyDefinitionSha256": "86e05e813822f06619bc88f86efc9a491af130a3e7feeb63bacef2108ffde5f3",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "自身の吸収という効果を抽出。多対象命中で回復上限を迂回しない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_LIFE_DRAIN",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SCY_09",
+      "weaponType": "SCYTHE",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 2,
+      "branch": "C",
+      "legacyUnlockProf": 240,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "ailmentDamageBps",
+        "ailmentDamageCapBps"
+      ],
+      "legacyDefinitionSha256": "0af21ca3883f13f32125ee4793158d6c9512307227cad1fc1bff04d139b5c670",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "影を縫う名称とは別に、実装の異常依存攻勢を抽出。名前から新拘束を付け足さない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_STATUS_EXPLOIT",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SCY_10",
+      "weaponType": "SCYTHE",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 2,
+      "branch": "D",
+      "legacyUnlockProf": 420,
+      "legacyTarget": "ROW_FRONT",
+      "legacyHits": 3,
+      "legacyEffectKeys": [
+        "ailments"
+      ],
+      "legacyDefinitionSha256": "d46131e3f2c1131f31ce37c6f5fde2979a2b89b9cd5e71411d5c949ae525ef81",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "通常呪詛の付与だけを候補化。多段での重複付与を新状態規則で定義する。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_CURSE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SCY_11",
+      "weaponType": "SCYTHE",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 3,
+      "branch": "C",
+      "legacyUnlockProf": 650,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 4,
+      "legacyEffectKeys": [
+        "defIgnoreBps",
+        "drainBps"
+      ],
+      "legacyDefinitionSha256": "eb995f90d1a10aa7529c60fc7c3392887e608cc6abf72423b65782d879375985",
+      "disposition": "REBUILD_NEW_SKILL",
+      "adoptionReason": "吸収と貫通の複合を拘束した敵への本人の突破へ再構築。永久寿命や核を吸収資源にしない。",
+      "successor": {
+        "kind": "NEW_SOURCE_SKILL",
+        "designId": "NBD_RESONANCE_BREAK",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_SCY_12",
+      "weaponType": "SCYTHE",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 3,
+      "branch": "D",
+      "legacyUnlockProf": 850,
+      "legacyTarget": "ALL_FRONT",
+      "legacyHits": 3,
+      "legacyEffectKeys": [
+        "ailments",
+        "enhancedCurse"
+      ],
+      "legacyDefinitionSha256": "582a6203805fee8f555809e9a366d85dc247e8c68a8a45c85aa384033cf65479",
+      "disposition": "REBUILD_NEW_SKILL",
+      "adoptionReason": "強化呪詛の範囲化を新術として設計。旧前列限定や付与確率を自動継承しない。",
+      "successor": {
+        "kind": "NEW_SOURCE_SKILL",
+        "designId": "NBD_NECROMANCY_CURSE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_KAT_01",
+      "weaponType": "KATANA",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 1,
+      "branch": "A",
+      "legacyUnlockProf": 0,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "ailments",
+        "critBps"
+      ],
+      "legacyDefinitionSha256": "4cf0102e4c6de0f4c549f716b14bca7ee816140c9edcb006855cdc71114bf8d9",
+      "disposition": "KEEP_AS_WEAPON",
+      "adoptionReason": "抜刀の一撃を刀の応用見本にする。会心/出血の複合補正は基礎動作から分離する。",
+      "successor": {
+        "kind": "WEAPON_APPLICATION",
+        "designId": "NBD_WEAPON_KATANA",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_KAT_02",
+      "weaponType": "KATANA",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 1,
+      "branch": "B",
+      "legacyUnlockProf": 50,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "buffs",
+        "hateFlat",
+        "hateMult"
+      ],
+      "legacyDefinitionSha256": "accaf9a36c994b8902b16f84cec5ed3ab8c8697f397240905f92fe30bb314c11",
+      "disposition": "REBUILD_NEW_SKILL",
+      "adoptionReason": "脅威を引き受ける構えを勇者の有限防護へ再構築。旧ヘイト加算を強制的な全攻撃肩代わりにしない。",
+      "successor": {
+        "kind": "NEW_SOURCE_SKILL",
+        "designId": "NBD_HERO_PROTECTION",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_KAT_03",
+      "weaponType": "KATANA",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 2,
+      "branch": "A",
+      "legacyUnlockProf": 120,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "ailments",
+        "critBps"
+      ],
+      "legacyDefinitionSha256": "2637717146583550a5b47ec3e6caf9abe84b25a99bd80d709bdfc5fdd8e08a89",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "二閃の出血を抽出。命中ごとの効果を一回の行動結果へ帰属させる。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_BLEED",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_KAT_04",
+      "weaponType": "KATANA",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 2,
+      "branch": "B",
+      "legacyUnlockProf": 350,
+      "legacyTarget": "ROW_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "ailments"
+      ],
+      "legacyDefinitionSha256": "38cd45b1f554ea4e5a25ef31fca532a223968ea4877406af884955fc82c4d404",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "凍結付与を候補化。刀の装備資格だけで由来不明な氷術を習得させない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_FREEZE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_KAT_05",
+      "weaponType": "KATANA",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 3,
+      "branch": "A",
+      "legacyUnlockProf": 200,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "defIgnoreBps",
+        "ignoreGuard",
+        "shatter"
+      ],
+      "legacyDefinitionSha256": "8aa8a408e4ecaca4dff869f4599a983690aa242c5816ca6ee33c26d714fdd212",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "防御を崩す一撃を抽出。貫通・ガード無視・氷砕きの全条件を統合しない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_GUARD_BREAK",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_KAT_06",
+      "weaponType": "KATANA",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 3,
+      "branch": "B",
+      "legacyUnlockProf": 500,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 8,
+      "legacyEffectKeys": [
+        "critBps",
+        "parryDamageMult"
+      ],
+      "legacyDefinitionSha256": "bf0c905fa2bc513bdf52a89c9eee7e0dc050e0bec1069a4681f099b2527d85ae",
+      "disposition": "LEGACY_ONLY",
+      "adoptionReason": "旧パリィ後の八連倍率が中心。新方式に実時間パリィを習得の必須条件として残さない。",
+      "successor": null,
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_KAT_07",
+      "weaponType": "KATANA",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 1,
+      "branch": "C",
+      "legacyUnlockProf": 25,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "parryDamageMult"
+      ],
+      "legacyDefinitionSha256": "681ba639fe8e448bb39be6d473c229d832c4a4fbc49dc775d11a9330892c00a0",
+      "disposition": "LEGACY_ONLY",
+      "adoptionReason": "パリィ成功直後の倍率専用。勇者技能への自動改名で旧反応窓を復活させない。",
+      "successor": null,
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_KAT_08",
+      "weaponType": "KATANA",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 1,
+      "branch": "D",
+      "legacyUnlockProf": 80,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "buffs"
+      ],
+      "legacyDefinitionSha256": "fd308881b6e290bfad351ce378bc6ff3307525ed0eb9ba28966e7106b9f0c724",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "移動と自己回避の作用を抽出。演出上の残像を別の召喚個体にしない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_SELF_EVASION",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_KAT_09",
+      "weaponType": "KATANA",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 2,
+      "branch": "C",
+      "legacyUnlockProf": 240,
+      "legacyTarget": "ROW_FRONT",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "debuffs"
+      ],
+      "legacyDefinitionSha256": "e3db91f1b5ba5b779e9232d7c9662d347b495eab669006990319aa08864dc996",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "払いの攻撃低下を候補化。列指定は合法な範囲定義へ置換する。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_ATTACK_WEAKEN",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_KAT_10",
+      "weaponType": "KATANA",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 2,
+      "branch": "D",
+      "legacyUnlockProf": 420,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 3,
+      "legacyEffectKeys": [
+        "switchCritDamageBps"
+      ],
+      "legacyDefinitionSha256": "01e469745f2a9982de013c4d8e2dd350ac772f28df46e45174081a9f310898a6",
+      "disposition": "LEGACY_ONLY",
+      "adoptionReason": "旧スイッチ会心への依存を維持する旧版技。指示予約を即時交代へ変えない。",
+      "successor": null,
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_KAT_11",
+      "weaponType": "KATANA",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 3,
+      "branch": "C",
+      "legacyUnlockProf": 650,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "buffs",
+        "superArmor"
+      ],
+      "legacyDefinitionSha256": "2103cba7b5a195a05b5272045c9ff5c751f2fb39c6e2aa73c2c2dfb19501ead5",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "一時耐性を候補化。行動妨害の完全無効や無期限強靭へ自動拡張しない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_FINITE_RESIST",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_KAT_12",
+      "weaponType": "KATANA",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 3,
+      "branch": "D",
+      "legacyUnlockProf": 850,
+      "legacyTarget": "ROW_FRONT",
+      "legacyHits": 5,
+      "legacyEffectKeys": [
+        "finalCrit"
+      ],
+      "legacyDefinitionSha256": "151288edbbcd4ef85660f77139d632b5b093c8b542d7d45ddad39d5ac7767263",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "最後の一撃に役割を持たせる条件を抽出。架空の命中や常時確定会心を表示へ足さない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_CONDITIONAL_STRIKE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_DAG_01",
+      "weaponType": "DAGGER",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 1,
+      "branch": "A",
+      "legacyUnlockProf": 0,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "critSp"
+      ],
+      "legacyDefinitionSha256": "f42faedfa0e959f8ee2f7028858eb3d03c96e0e967492eb4bfe228f00d0b960c",
+      "disposition": "KEEP_AS_WEAPON",
+      "adoptionReason": "近接の短い二連を短剣の応用見本にする。会心からのSP返却は除き、一機会一行動を維持する。",
+      "successor": {
+        "kind": "WEAPON_APPLICATION",
+        "designId": "NBD_WEAPON_DAGGER",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_DAG_02",
+      "weaponType": "DAGGER",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 1,
+      "branch": "B",
+      "legacyUnlockProf": 50,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "ailments"
+      ],
+      "legacyDefinitionSha256": "52f953fa511784394f44ad28cd267011cb6bd1fe16db7ab20a45c71427302a7e",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "毒の用途を抽出。毒と麻痺を同時に無料付与する複合値は継承しない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_POISON",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_DAG_03",
+      "weaponType": "DAGGER",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 2,
+      "branch": "A",
+      "legacyUnlockProf": 120,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "debuffs",
+        "enemyWait"
+      ],
+      "legacyDefinitionSha256": "f18687555907dc2fdc38bf82407637dd04001827ea2bea6444384165ff3b3da5",
+      "disposition": "REBUILD_NEW_SKILL",
+      "adoptionReason": "影を縫う妨害を呪縛術として再構築。武器持替えと術式到達を分ける。",
+      "successor": {
+        "kind": "NEW_SOURCE_SKILL",
+        "designId": "NBD_NECROMANCY_CURSE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_DAG_04",
+      "weaponType": "DAGGER",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 2,
+      "branch": "B",
+      "legacyUnlockProf": 350,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 3,
+      "legacyEffectKeys": [
+        "allyPostMultiplier",
+        "allySp"
+      ],
+      "legacyDefinitionSha256": "e3b609f59b69f9cf2f09b39c6001fbf2d15fe16d36a253a32eeda7124fad101d",
+      "disposition": "LEGACY_ONLY",
+      "adoptionReason": "味方全員の硬直短縮とSP回復は新指揮契約に合わない。追加手番や待ち初期化の代用にしない。",
+      "successor": null,
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_DAG_05",
+      "weaponType": "DAGGER",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 3,
+      "branch": "A",
+      "legacyUnlockProf": 200,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 3,
+      "legacyEffectKeys": [
+        "conditionalCrit"
+      ],
+      "legacyDefinitionSha256": "3f2a46ac3f58444ea60143fd9e4fd51aba7afa687474d900484188c21d3f3453",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "既知の条件を満たす精密攻撃を抽出。知らない敵状態をAIが先読みしない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_CONDITIONAL_STRIKE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_DAG_06",
+      "weaponType": "DAGGER",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 3,
+      "branch": "B",
+      "legacyUnlockProf": 500,
+      "legacyTarget": "ROW_ANY",
+      "legacyHits": 5,
+      "legacyEffectKeys": [
+        "ailments"
+      ],
+      "legacyDefinitionSha256": "f5f4be4e49d26f3525fc610716bccec237bac5b8a3d41a7266bdec067e212177",
+      "disposition": "REBUILD_NEW_SKILL",
+      "adoptionReason": "三異常の一括散布を新術の候補へ再構築。毒・出血・麻痺を無条件セットにしない。",
+      "successor": {
+        "kind": "NEW_SOURCE_SKILL",
+        "designId": "NBD_NECROMANCY_CURSE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_DAG_07",
+      "weaponType": "DAGGER",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 1,
+      "branch": "C",
+      "legacyUnlockProf": 25,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "critBps"
+      ],
+      "legacyDefinitionSha256": "a57fb96500f990508fd769df6b1fa3cd0f397b8c75e0ee0589065560e61254d8",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "隙を狙う軽い一撃を比較候補にする。旧会心数値より判断条件を先に定義する。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_CONDITIONAL_STRIKE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_DAG_08",
+      "weaponType": "DAGGER",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 1,
+      "branch": "D",
+      "legacyUnlockProf": 80,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "ailments"
+      ],
+      "legacyDefinitionSha256": "7c4c263787b1524a9f6c5e6c39f894b909db3d63a47bcb0986857160ffbb8af6",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "麻痺作用を抽出。旧スイッチ阻害を新規則の追加効果として残さない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_PARALYSIS",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_DAG_09",
+      "weaponType": "DAGGER",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 2,
+      "branch": "C",
+      "legacyUnlockProf": 240,
+      "legacyTarget": "SINGLE_BACK",
+      "legacyHits": 3,
+      "legacyEffectKeys": [
+        "defIgnoreBps"
+      ],
+      "legacyDefinitionSha256": "10e10f607c4e568758f5d79ce8062e522b53ddef8eed46d2eda2f9f1f5705c63",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "死角への貫通を抽出。旧後列の存在を前提にせず対象可否を新Rulesで検査する。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_DEFENSE_PIERCE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_DAG_10",
+      "weaponType": "DAGGER",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 2,
+      "branch": "D",
+      "legacyUnlockProf": 420,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 3,
+      "legacyEffectKeys": [
+        "buffs",
+        "hateMult"
+      ],
+      "legacyDefinitionSha256": "20a5d1fb52e55b037bf3b7ba6fa1e135acf3e9b8944019d71eec8b44f96d085a",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "退避の自己回避を抽出。旧ヘイト倍率変更だけで安全を保証しない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_SELF_EVASION",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_DAG_11",
+      "weaponType": "DAGGER",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 3,
+      "branch": "C",
+      "legacyUnlockProf": 650,
+      "legacyTarget": "ROW_FRONT",
+      "legacyHits": 6,
+      "legacyEffectKeys": [
+        "ailments"
+      ],
+      "legacyDefinitionSha256": "96ff54e8a4b2662f9f87829776f2894ab4010c57d6b84ae7e5a1a121da645efb",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "毒の多段付与を候補化。六命中から六回の成長/準備印を生まない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_POISON",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_DAG_12",
+      "weaponType": "DAGGER",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 3,
+      "branch": "D",
+      "legacyUnlockProf": 850,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 5,
+      "legacyEffectKeys": [
+        "critSp",
+        "executeMult"
+      ],
+      "legacyDefinitionSha256": "1797d2e3b3c16041d0e08c7e89919863b12dae5ef7676add8b7fae0acd9594a6",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "追い詰めた相手への攻勢を抽出。会心SPによる自己循環は除く。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_CONDITIONAL_STRIKE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_MAC_01",
+      "weaponType": "MACE_2H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 1,
+      "branch": "A",
+      "legacyUnlockProf": 0,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "enemyWait",
+        "shatter"
+      ],
+      "legacyDefinitionSha256": "9ee09acd39e2439e368c2a90f9bc2bebe15b76a08d540460a14b542d8584815d",
+      "disposition": "KEEP_AS_WEAPON",
+      "adoptionReason": "一回の重い打撃を大槌の応用見本にする。遅延/氷砕きの量は別の状態規則で設計する。",
+      "successor": {
+        "kind": "WEAPON_APPLICATION",
+        "designId": "NBD_WEAPON_MACE_2H",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_MAC_02",
+      "weaponType": "MACE_2H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 1,
+      "branch": "B",
+      "legacyUnlockProf": 50,
+      "legacyTarget": "ROW_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "buffs",
+        "hateFlat",
+        "hateMult"
+      ],
+      "legacyDefinitionSha256": "a19991c4ea0ce04b2e2655f252f42ca9eba52cbcb146984e889d1e8f8ebe9ec4",
+      "disposition": "REBUILD_NEW_SKILL",
+      "adoptionReason": "攻撃と防護の選択を勇者の守護へ再構築。旧タンクのヘイト/耐性を全部加算しない。",
+      "successor": {
+        "kind": "NEW_SOURCE_SKILL",
+        "designId": "NBD_HERO_PROTECTION",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_MAC_03",
+      "weaponType": "MACE_2H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 2,
+      "branch": "A",
+      "legacyUnlockProf": 120,
+      "legacyTarget": "ROW_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "enemyWait",
+        "shatter"
+      ],
+      "legacyDefinitionSha256": "53810e79c1e9f0ba1061c97741949429a94e99b3e2c59d5aa4a1073b722d99e4",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "地面を揺らす準備妨害を候補化。対象のない単独強敵にも必ず中断可能とはしない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_CAST_INTERRUPT",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_MAC_04",
+      "weaponType": "MACE_2H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 2,
+      "branch": "B",
+      "legacyUnlockProf": 350,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "ailments",
+        "shatterBreak",
+        "shatterMult"
+      ],
+      "legacyDefinitionSha256": "896da28bd3a51c1b1604ba78330f75f3ca5df9a4cad51ad59c54d0ead05483e2",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "氷砕きの作用を抽出。麻痺・倍率・体幹固定値を一括で継承しない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_SHATTER",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_MAC_05",
+      "weaponType": "MACE_2H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 3,
+      "branch": "A",
+      "legacyUnlockProf": 200,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "onBreakAllySp",
+        "shatter"
+      ],
+      "legacyDefinitionSha256": "eb59b8f40f301f0c7d2c659b69021ab02315375139d08dafba4c9f2e2e9bd3a5",
+      "disposition": "LEGACY_ONLY",
+      "adoptionReason": "BREAK時の味方全員SP配布を旧版限定とする。三死霊の資源を主人公の一撃で無条件補充しない。",
+      "successor": null,
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_MAC_06",
+      "weaponType": "MACE_2H",
+      "legacyCatalogVersion": "1.0.0",
+      "tier": 3,
+      "branch": "B",
+      "legacyUnlockProf": 500,
+      "legacyTarget": "ROW_FRONT",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "debuffs",
+        "frontShieldBps",
+        "shatter",
+        "superArmor"
+      ],
+      "legacyDefinitionSha256": "41684db4e6c6672440dc2c75b00b1ffe0fce005760f1c93cb43e56c1389fa1c5",
+      "disposition": "REBUILD_NEW_SKILL",
+      "adoptionReason": "重い攻勢と防護の複合を本人の変容時の用途へ分解再構築。全体弱体化/全前衛防壁を同時自動付与しない。",
+      "successor": {
+        "kind": "NEW_SOURCE_SKILL",
+        "designId": "NBD_DEMON_AREA",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_MAC_07",
+      "weaponType": "MACE_2H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 1,
+      "branch": "C",
+      "legacyUnlockProf": 25,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "guardBreakMult"
+      ],
+      "legacyDefinitionSha256": "35d1c24ee0a351a55833f49f3928e5edd8286af4ab7a12d7c6f34f8e582cebd2",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "盾越しの姿勢崩しを抽出。完全耐性を名前や武器重量で無視しない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_GUARD_BREAK",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_MAC_08",
+      "weaponType": "MACE_2H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 1,
+      "branch": "D",
+      "legacyUnlockProf": 80,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "frontShieldBps"
+      ],
+      "legacyDefinitionSha256": "b33e58f30fa24ce1e4fa9cd9bdaf6444c96d1f99d45b8bb9e51fae2807a7a8c5",
+      "disposition": "REBUILD_NEW_SKILL",
+      "adoptionReason": "庇護する打撃を有限の勇者防護へ再構築。出撃者全員へ常時シールドを張らない。",
+      "successor": {
+        "kind": "NEW_SOURCE_SKILL",
+        "designId": "NBD_HERO_PROTECTION",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_MAC_09",
+      "weaponType": "MACE_2H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 2,
+      "branch": "C",
+      "legacyUnlockProf": 240,
+      "legacyTarget": "ROW_FRONT",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "castingBreakFlat"
+      ],
+      "legacyDefinitionSha256": "3afb049e08f265caddc61fddfe368efa2ee6b62e8f5b4bb6b82158ac8176ae61",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "響きで準備を妨げる用途を抽出。技名の残響を共鳴の自動資格にしない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_CAST_INTERRUPT",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_MAC_10",
+      "weaponType": "MACE_2H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 2,
+      "branch": "D",
+      "legacyUnlockProf": 420,
+      "legacyTarget": "SINGLE_FRONT",
+      "legacyHits": 2,
+      "legacyEffectKeys": [
+        "buffs",
+        "hateFlat"
+      ],
+      "legacyDefinitionSha256": "3cc3f0b26d0af94a6f6f962330a03bc4d383c89612ef48894a31b0056d5e45bb",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "重い構えの自己防護を候補化。旧ヘイト加算と防御上昇を常時の個体成長へ混ぜない。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_FINITE_RESIST",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_MAC_11",
+      "weaponType": "MACE_2H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 3,
+      "branch": "C",
+      "legacyUnlockProf": 650,
+      "legacyTarget": "SINGLE_ANY",
+      "legacyHits": 1,
+      "legacyEffectKeys": [
+        "defIgnoreBps",
+        "ignoreGuard"
+      ],
+      "legacyDefinitionSha256": "0349656b9a6f1ded96430bf280315cd42f4e9355e467ca488afdcc77f1967049",
+      "disposition": "REUSE_EFFECT",
+      "adoptionReason": "防壁を崩す一撃を抽出。無視できる防護と物語上の封鎖を区別する。",
+      "successor": {
+        "kind": "EFFECT_PATTERN",
+        "designId": "NBE_DEFENSE_PIERCE",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    },
+    {
+      "legacySkillId": "SK_MAC_12",
+      "weaponType": "MACE_2H",
+      "legacyCatalogVersion": "2.0.0",
+      "tier": 3,
+      "branch": "D",
+      "legacyUnlockProf": 850,
+      "legacyTarget": "ALL_FRONT",
+      "legacyHits": 3,
+      "legacyEffectKeys": [
+        "frontShieldBps",
+        "onBreakAllySp"
+      ],
+      "legacyDefinitionSha256": "bbee0e454f107b08ae692f276d3e9b01c0232995685d8038a03056e87f1d2012",
+      "disposition": "REBUILD_NEW_SKILL",
+      "adoptionReason": "三打と護りの用途を勇者の攻防選択へ再構築。BREAK時の全員SP還元は外す。",
+      "successor": {
+        "kind": "NEW_SOURCE_SKILL",
+        "designId": "NBD_HERO_PROTECTION",
+        "status": "DESIGN_ONLY",
+        "runtimeAbilityId": null
+      },
+      "legacyRuntime": "RETAIN_UNCHANGED",
+      "newMastery": "NO_USAGE_COUNTER_OR_AUTOMATIC_CONVERSION",
+      "traceRefs": [
+        "catalog",
+        "proficiency",
+        "mastery",
+        "masteryRuntime",
+        "ai",
+        "prediction",
+        "execution",
+        "mirror",
+        "presentation",
+        "signature",
+        "handbook",
+        "preferences",
+        "save"
+      ]
+    }
+  ],
+  "souls": [
+    {
+      "legacySkeleton": "SKEL_WOLF",
+      "legacyPassive": "AGI_AND_POST_DELAY_REDUCTION",
+      "disposition": "LEGACY_EQUIPMENT_SOUL_ONLY",
+      "newIndividualConversion": false,
+      "heroSoulConversion": false,
+      "note": "骨格由来の装備効果は旧版で保持。新規個体は適格な身体/機会/勝利結果から別経路で生成する。"
+    },
+    {
+      "legacySkeleton": "SKEL_KOBOLD",
+      "legacyPassive": "STR_DEX_BALANCED",
+      "disposition": "LEGACY_EQUIPMENT_SOUL_ONLY",
+      "newIndividualConversion": false,
+      "heroSoulConversion": false,
+      "note": "骨格由来の装備効果は旧版で保持。新規個体は適格な身体/機会/勝利結果から別経路で生成する。"
+    },
+    {
+      "legacySkeleton": "SKEL_SLIME",
+      "legacyPassive": "AILMENT_RESIST_AND_HP",
+      "disposition": "LEGACY_EQUIPMENT_SOUL_ONLY",
+      "newIndividualConversion": false,
+      "heroSoulConversion": false,
+      "note": "骨格由来の装備効果は旧版で保持。新規個体は適格な身体/機会/勝利結果から別経路で生成する。"
+    },
+    {
+      "legacySkeleton": "SKEL_SKELETON",
+      "legacyPassive": "CRIT_DMG_AND_DEF_IGNORE",
+      "disposition": "LEGACY_EQUIPMENT_SOUL_ONLY",
+      "newIndividualConversion": false,
+      "heroSoulConversion": false,
+      "note": "骨格由来の装備効果は旧版で保持。新規個体は適格な身体/機会/勝利結果から別経路で生成する。"
+    },
+    {
+      "legacySkeleton": "SKEL_INSECT",
+      "legacyPassive": "AILMENT_INFLICT_UP",
+      "disposition": "LEGACY_EQUIPMENT_SOUL_ONLY",
+      "newIndividualConversion": false,
+      "heroSoulConversion": false,
+      "note": "骨格由来の装備効果は旧版で保持。新規個体は適格な身体/機会/勝利結果から別経路で生成する。"
+    },
+    {
+      "legacySkeleton": "SKEL_WYVERN",
+      "legacyPassive": "EVA_AND_SWITCH_DMG",
+      "disposition": "LEGACY_EQUIPMENT_SOUL_ONLY",
+      "newIndividualConversion": false,
+      "heroSoulConversion": false,
+      "note": "骨格由来の装備効果は旧版で保持。新規個体は適格な身体/機会/勝利結果から別経路で生成する。"
+    },
+    {
+      "legacySkeleton": "SKEL_GOLEM",
+      "legacyPassive": "VIT_AND_DEF_UP",
+      "disposition": "LEGACY_EQUIPMENT_SOUL_ONLY",
+      "newIndividualConversion": false,
+      "heroSoulConversion": false,
+      "note": "骨格由来の装備効果は旧版で保持。新規個体は適格な身体/機会/勝利結果から別経路で生成する。"
+    },
+    {
+      "legacySkeleton": "SKEL_WRAITH",
+      "legacyPassive": "HP_DRAIN_AND_MAX_SP",
+      "disposition": "LEGACY_EQUIPMENT_SOUL_ONLY",
+      "newIndividualConversion": false,
+      "heroSoulConversion": false,
+      "note": "骨格由来の装備効果は旧版で保持。新規個体は適格な身体/機会/勝利結果から別経路で生成する。"
+    },
+    {
+      "legacySkeleton": "SKEL_LIZARD",
+      "legacyPassive": "ELEMENT_ATK_AND_BREAK",
+      "disposition": "LEGACY_EQUIPMENT_SOUL_ONLY",
+      "newIndividualConversion": false,
+      "heroSoulConversion": false,
+      "note": "骨格由来の装備効果は旧版で保持。新規個体は適格な身体/機会/勝利結果から別経路で生成する。"
+    },
+    {
+      "legacySkeleton": "SKEL_PLANT",
+      "legacyPassive": "TURN_HP_SP_REGEN",
+      "disposition": "LEGACY_EQUIPMENT_SOUL_ONLY",
+      "newIndividualConversion": false,
+      "heroSoulConversion": false,
+      "note": "骨格由来の装備効果は旧版で保持。新規個体は適格な身体/機会/勝利結果から別経路で生成する。"
+    },
+    {
+      "legacySkeleton": "SKEL_ARMOR",
+      "legacyPassive": "PARRY_BREAK_AND_GUARD",
+      "disposition": "LEGACY_EQUIPMENT_SOUL_ONLY",
+      "newIndividualConversion": false,
+      "heroSoulConversion": false,
+      "note": "骨格由来の装備効果は旧版で保持。新規個体は適格な身体/機会/勝利結果から別経路で生成する。"
+    },
+    {
+      "legacySkeleton": "SKEL_ASSASSIN",
+      "legacyPassive": "CRIT_RATE_AND_BLEED",
+      "disposition": "LEGACY_EQUIPMENT_SOUL_ONLY",
+      "newIndividualConversion": false,
+      "heroSoulConversion": false,
+      "note": "骨格由来の装備効果は旧版で保持。新規個体は適格な身体/機会/勝利結果から別経路で生成する。"
+    },
+    {
+      "legacySkeleton": "SKEL_DRAKE",
+      "legacyPassive": "ALL_STATS_PCT_UP",
+      "disposition": "LEGACY_EQUIPMENT_SOUL_ONLY",
+      "newIndividualConversion": false,
+      "heroSoulConversion": false,
+      "note": "骨格由来の装備効果は旧版で保持。新規個体は適格な身体/機会/勝利結果から別経路で生成する。"
+    },
+    {
+      "legacySkeleton": "SKEL_DEMON",
+      "legacyPassive": "SKILL_MULT_AND_SP_SAVER",
+      "disposition": "LEGACY_EQUIPMENT_SOUL_ONLY",
+      "newIndividualConversion": false,
+      "heroSoulConversion": false,
+      "note": "骨格由来の装備効果は旧版で保持。新規個体は適格な身体/機会/勝利結果から別経路で生成する。"
+    }
+  ],
+  "soulTaxonomy": [
+    {
+      "kind": "EQUIPMENT_SOUL",
+      "scope": "旧COMMON/ELITE/BOSS結晶とランク/ソケット/バースト",
+      "conversion": "NONE"
+    },
+    {
+      "kind": "GENERAL_RESIDUE",
+      "scope": "研究素材や死霊術の派生出所。適格性と別用途を明示。",
+      "conversion": "NOT_A_PERSON_OR_HERO_SOUL"
+    },
+    {
+      "kind": "UNDEAD_CORE",
+      "scope": "継続個体IDと核。旧結晶のランク合成から生成しない。",
+      "conversion": "ONLY_AUTHORIZED_ACQUISITION"
+    },
+    {
+      "kind": "PERSONAL_COMPANION_SOUL",
+      "scope": "親友本人の意志を持つ同居魂。所持/指揮/売買/融合/服従から除外。",
+      "conversion": "NEVER"
+    },
+    {
+      "kind": "BOUND_OR_COPIED_PERSONALITY",
+      "scope": "固有事件の対象。通常の身体/核/素材へ格下げしない。",
+      "conversion": "NEVER"
+    }
+  ],
+  "relatedAssets": [
+    {
+      "asset": "旧剣技派生変異",
+      "source": "packages/cardinal-engine/src/skills/CardinalSkillMutationEngine.ts",
+      "disposition": "LEGACY_ONLY",
+      "reason": "使用熟練と装備属性による旧補正。新派生は発見/到達と資格で別設計する。"
+    },
+    {
+      "asset": "旧戦績/秘匿権能",
+      "source": "packages/cardinal-engine/src/skills/CardinalUniqueSkillSynthesizer.ts",
+      "disposition": "LEGACY_ONLY",
+      "reason": "旧ゲート/ロール/パリィ/交代を魔神化の習得条件へ移さない。"
+    },
+    {
+      "asset": "旧ソウル係数/バースト",
+      "source": "packages/cardinal-engine/src/ecosystem/CardinalSoulRules.ts",
+      "disposition": "LEGACY_ONLY",
+      "reason": "装備品契約を保持し、勇者本人や核への自動変換を禁止する。"
+    },
+    {
+      "asset": "新基礎18能力",
+      "source": "packages/cardinal-engine/src/necromance/NecromanceRules.ts",
+      "disposition": "FOUNDATION_REFERENCE_NOT_SUCCESSOR_MAPPING",
+      "reason": "NRA_*は計算版の定義で、旧84技の解禁/取得/保存移行先ではない。"
+    }
+  ]
+}

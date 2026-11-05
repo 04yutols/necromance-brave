@@ -1,0 +1,21 @@
+
+> necromance-brave-monorepo@2.0.0 check:masters
+> node scripts/check-masters.mjs
+
+{
+  "passed": true,
+  "economyRulesetVersion": "1.0.0",
+  "scalingRulesetVersion": "2.2.0",
+  "trapRulesetVersion": "1.0.0",
+  "soulRulesetVersion": "1.0.0",
+  "progressionRulesetVersion": "1.0.0",
+  "soulRules": {
+    "passed": true,
+    "errors": [],
+    "skeletons": 14,
+    "fixedBosses": 10
+  },
+  "checkedFloors": 10,
+  "checkedFields": 188,
+  "drift": []
+}

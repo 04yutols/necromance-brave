@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: new actors preserve ecological source actions and resistances without creating an actor for the companion soul
+ok 1 - new actors preserve ecological source actions and resistances without creating an actor for the companion soul
+  ---
+  duration_ms: 9.847417
+  type: 'test'
+  ...
+# Subtest: generation, naming domains and canonical output are deterministic and independent of input object/owned order
+ok 2 - generation, naming domains and canonical output are deterministic and independent of input object/owned order
+  ---
+  duration_ms: 5.859334
+  type: 'test'
+  ...
+# Subtest: link contribution applies once, is bounded per stat, and never copies individual levels or grants speed
+ok 3 - link contribution applies once, is bounded per stat, and never copies individual levels or grants speed
+  ---
+  duration_ms: 11.95875
+  type: 'test'
+  ...
+# Subtest: one reward preview gives full simultaneous growth to both tracks and all pre-acquisition individuals
+ok 4 - one reward preview gives full simultaneous growth to both tracks and all pre-acquisition individuals
+  ---
+  duration_ms: 0.707
+  type: 'test'
+  ...
+# Subtest: depth scaling delegates all one hundred depths to Scaler and preserves legacy generation
+ok 5 - depth scaling delegates all one hundred depths to Scaler and preserves legacy generation
+  ---
+  duration_ms: 60.311708
+  type: 'test'
+  ...
+# Subtest: prohibited origins, mixed old inputs, duplicate bodies/individuals and unknown fields are rejected
+ok 6 - prohibited origins, mixed old inputs, duplicate bodies/individuals and unknown fields are rejected
+  ---
+  duration_ms: 0.714125
+  type: 'test'
+  ...
+# Subtest: regeneration rejects tampered stats, abilities, origin lineage, provenance and recomputed attacker digests
+ok 7 - regeneration rejects tampered stats, abilities, origin lineage, provenance and recomputed attacker digests
+  ---
+  duration_ms: 11.489833
+  type: 'test'
+  ...
+# Subtest: typed form states reject reused contributions, wrong phase fields and invalid opportunity counts
+ok 8 - typed form states reject reused contributions, wrong phase fields and invalid opportunity counts
+  ---
+  duration_ms: 0.432667
+  type: 'test'
+  ...
+# Subtest: ability calculations use the correct growth and resource owner; species cannot borrow other actions
+ok 9 - ability calculations use the correct growth and resource owner; species cannot borrow other actions
+  ---
+  duration_ms: 1.431458
+  type: 'test'
+  ...
+# Subtest: returned provenance is detached from the internal source registry
+ok 10 - returned provenance is detached from the internal source registry
+  ---
+  duration_ms: 3.657125
+  type: 'test'
+  ...
+# Subtest: all 100 floors: formulas, 3/5-floor crossovers and complete deterministic manifests
+ok 11 - all 100 floors: formulas, 3/5-floor crossovers and complete deterministic manifests
+  ---
+  duration_ms: 57.684083
+  type: 'test'
+  ...
+# Subtest: seeded character names are safe and unique within each party; full blacklist is enforced
+ok 12 - seeded character names are safe and unique within each party; full blacklist is enforced
+  ---
+  duration_ms: 56.826042
+  type: 'test'
+  ...
+# Subtest: governance rejects unknown, malformed and unresolved variables and all emoji forms
+ok 13 - governance rejects unknown, malformed and unresolved variables and all emoji forms
+  ---
+  duration_ms: 0.180041
+  type: 'test'
+  ...
+# Subtest: the complete 2688-candidate grammar is auditable and generated names fit 4–6 characters
+ok 14 - the complete 2688-candidate grammar is auditable and generated names fit 4–6 characters
+  ---
+  duration_ms: 9.59275
+  type: 'test'
+  ...
+# Subtest: 1680 mutations preserve the base skill and expose effect opcodes; Tier 1 story packs pass governance
+ok 15 - 1680 mutations preserve the base skill and expose effect opcodes; Tier 1 story packs pass governance
+  ---
+  duration_ms: 6.4845
+  type: 'test'
+  ...
+# Subtest: soul coefficients cover all 14 skeletons, 100 floors and five ranks with deterministic integer rounding
+ok 16 - soul coefficients cover all 14 skeletons, 100 floors and five ranks with deterministic integer rounding
+  ---
+  duration_ms: 39.932333
+  type: 'test'
+  ...
+# Subtest: fixed boss soul passives override random skeletons and match the authored rank 1 and rank 5 amounts
+ok 17 - fixed boss soul passives override random skeletons and match the authored rank 1 and rank 5 amounts
+  ---
+  duration_ms: 3.001416
+  type: 'test'
+  ...
+# Subtest: souls reject malformed inputs, enforce monster identity and aggregate same effects across different monsters
+ok 18 - souls reject malformed inputs, enforce monster identity and aggregate same effects across different monsters
+  ---
+  duration_ms: 3.663875
+  type: 'test'
+  ...
+# Subtest: generated soul coefficient, boss and cap tables reject numeric drift and ambiguous markers
+ok 19 - generated soul coefficient, boss and cap tables reject numeric drift and ambiguous markers
+  ---
+  duration_ms: 6.267083
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 334.692208
