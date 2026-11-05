@@ -1,0 +1,24 @@
+import { canonicalJson } from '@necromance/cardinal-engine';
+import { createNecromanceGame, applyNecromanceCommand } from './NecromanceRuntime.js';
+import type { NecromanceSave } from './NecromanceState.js';
+import { strictJson, exact, fail } from './NecromanceValidation.js';
+
+/** Full deterministic replay validates both the shape and the meaning of every saved field. */
+export function decodeNecromanceSave(raw: unknown): NecromanceSave {
+  let value: unknown = raw;
+  if (typeof raw === 'string') {
+    if (new TextEncoder().encode(raw).length > 33554432) fail('SAVE_TOO_LARGE');
+    try { value = JSON.parse(raw); } catch { fail('CORRUPT_SAVE'); }
+  }
+  const json = strictJson(value);
+  exact(value, ['kind', 'schemaVersion', 'rules', 'worldId', 'revision', 'identity', 'actors', 'ownership', 'inventory', 'progression', 'expedition', 'combat', 'events', 'receipts']);
+  if (value.kind !== 'NECROMANCE' || value.schemaVersion !== '1.0.0') fail('UNSUPPORTED_SAVE');
+  const candidate = value as unknown as NecromanceSave;
+  exact(candidate.receipts, ['initial', 'commands', 'byProducer']);
+  if (!Array.isArray(candidate.receipts.commands)) fail('INVALID_HISTORY');
+  let replay = createNecromanceGame(candidate.receipts.initial);
+  for (const c of candidate.receipts.commands) replay = applyNecromanceCommand(replay, c).save;
+  if (canonicalJson(replay) !== json) fail('SAVE_REPLAY_MISMATCH');
+  return replay;
+}
+export function encodeNecromanceSave(save: NecromanceSave) { return strictJson(decodeNecromanceSave(save)); }

@@ -102,3 +102,4 @@ export * from './authoring/necromance/AuthoringTypes.js';
 export * from './authoring/necromance/AuthoringInput.js';
 export * from './authoring/necromance/AuthoringCatalog.js';
 export * from './authoring/necromance/NecromanceAuthoring.js';
+export * from './execution/NecromanceExecutionRules.js';

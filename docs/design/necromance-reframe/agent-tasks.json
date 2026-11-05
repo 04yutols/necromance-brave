@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-05-nb1-verification-gates-1",
+  "planRevision": "2026-11-05-nb2-runtime-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -17,7 +17,7 @@
     "ADOPTED"
   ],
   "taskOrder": "DEPENDENCY_GRAPH_NOT_ARRAY_ORDER",
-  "rulesetVersion": null,
+  "rulesetVersion": "NB-ACQUISITION-1.0.0",
   "decisions": [
     {
       "id": "D-WORLD",
@@ -429,6 +429,13 @@
       "availability": "EXISTING",
       "prerequisites": [],
       "note": "Self-builds prerequisites; requires explicit fresh --output. Selected audit scope only, not full NB1 or game completion."
+    },
+    "verify-necromance-lifecycle": {
+      "kind": "NPM_SCRIPT",
+      "command": "npm run verify:necromance:lifecycle",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Use a fresh output directory for every run."
     }
   },
   "verificationProfiles": {
@@ -649,6 +656,15 @@
       "plannedChecks": [
         "Require actual step execution, matching source inputs and structured nonzero failures.",
         "Keep later game runtime, 1000 trials, reachability, natural progression and devices explicitly unexecuted."
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-lifecycle": {
+      "commands": [
+        "verify-necromance-lifecycle"
+      ],
+      "plannedChecks": [
+        "正規勝利からの獲得・排他選択・全所持育成・編成・再生保存・CAS失敗・再送を検査する"
       ],
       "requiresHumanOrDevice": false
     }
@@ -1758,7 +1774,7 @@
       "id": "NB2-01",
       "stage": "NB2",
       "title": "獲得・編成・個体成長の一連の処理",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB1-08"
@@ -1785,7 +1801,9 @@
       "entryPoints": [
         "packages/cardinal-engine/src/ecosystem/CardinalMonsterAndSoulGenerator.ts",
         "packages/core-runtime/src/store/GameSaveStore.ts",
-        "packages/core-runtime/src/combat/CombatSession.ts"
+        "packages/core-runtime/src/combat/CombatSession.ts",
+        "packages/core-runtime/src/necromance/NecromanceRuntime.ts",
+        "docs/specs/necromance_execution_spec.md"
       ],
       "changeScope": [
         "packages/cardinal-engine/",
@@ -1795,18 +1813,26 @@
         "scripts/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/evidence/nb2-01-2026-11-05/"
       ],
       "deliverables": [
-        "獲得・編成・個体成長の一連の処理"
+        "獲得・編成・個体成長の一連の処理",
+        "docs/specs/necromance_execution_spec.md",
+        "packages/core-runtime/src/necromance/"
       ],
       "verificationProfiles": [
-        "runtime"
+        "necromance-lifecycle"
       ],
       "acceptanceCriteria": [
         "正規の戦利品/獲得条件から死霊を得て、編成と待機を入れ替え、出撃・帰還・再読込まで個体が一致する。獲得と報酬を重複処理しない"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb2-01-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb2-01-2026-11-05/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb2-01-2026-11-05/compat/report.json",
+        "docs/design/necromance-reframe/evidence/nb2-01-2026-11-05/save-v1.json"
+      ]
     },
     {
       "id": "NB2-02",
@@ -1850,7 +1876,8 @@
         "scripts/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/evidence/nb2-02-2026-11-05/"
       ],
       "deliverables": [
         "指揮・自律・術式・勇者の介入"
@@ -1904,7 +1931,8 @@
         "scripts/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/"
       ],
       "deliverables": [
         "魔神化の一形態と途中再開"
@@ -1959,7 +1987,8 @@
         "scripts/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/evidence/nb2-04-2026-11-05/"
       ],
       "deliverables": [
         "決定論と新方式のバランス監査"

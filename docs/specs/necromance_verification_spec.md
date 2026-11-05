@@ -51,3 +51,7 @@ node scripts/verify-necromance.mjs --profile game --output dist/necromance-verif
 用途ごとに新しい検査を選び、前提を自動実行し、入力と実ログを同じ報告へ結び付けることで、エージェントが旧全件テストの合格だけを新方式完了と扱うのを防ぐ。既存の検査実装を共用し、MCP/Runtimeに別の計算式や疑似戦闘を追加しない。新正本と検証コードは明示出所レジストリへ登録する。
 
 後続NB2-04は新Rules/Runtimeの実戦入力と1,000試行の再現条件・採用基準をこの入口へ追加する。NB3/5/4/7の各担当は正式な到達/世界/表示/実機の監査を実装してnotExecutedとゲートを版付きで更新する。task.statusだけを見て自動合格へ昇格させない。未対応gameの拒否はNB1-08の検証対象としては期待結果だが、ゲーム完成の成功結果にはしない。
+
+## NB2-01の追加入口
+
+lifecycle profileは共通前提の後に新Runtimeの獲得/保存9テストとゲート回帰を実行する。成功した実行だけacquisition-save-runtimeをnotExecutedから除く。nb1単体には新Runtime実証を推測しない。reportのrulesetVersionは当該計画の発行版を記録する。gameは後続の未実装を残しNOT_READYを維持する。

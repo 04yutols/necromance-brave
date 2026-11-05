@@ -1,0 +1,197 @@
+import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
+  SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
+import type { NecromanceSave, NewNecromanceGame, Command, CommandResult, Operation, Participant, GrowthReceipt } from './NecromanceState.js';
+import { fail, exact, integer, identifier, member, strictJson, digest } from './NecromanceValidation.js';
+export const stableId = (domain: string, ...parts: (string | number)[]) => 'N_' + domain + '_' + sha256(canonicalJson(parts)).slice(0, 32);
+export function createNecromanceGame(input: NewNecromanceGame): NecromanceSave {
+  strictJson(input); exact(input, ['worldId', 'seed', 'rulesetVersion']); identifier(input.worldId); integer(input.seed, 0, 0xffffffff);
+  const rules = Rules.binding(input.rulesetVersion), protagonistId = stableId('hero', input.worldId);
+  const stats = Foundation.heroStats(1, 1);
+  return { kind: 'NECROMANCE', schemaVersion: '1.0.0', rules, worldId: input.worldId, revision: 0,
+    identity: { protagonistId, cohabitingSoulId: stableId('soul', input.worldId), name: SyllableNameGenerator.generateCharacterName(new SeededPRNG(input.seed)), seed: input.seed, prngStates: { combat: input.seed } },
+    actors: { undeadById: {}, releasedIds: [] }, ownership: { ownedIds: [], deployedIds: [], opportunities: [] },
+    inventory: { resourcesByOwner: { [protagonistId]: { hp: stats.maxHp, sp: stats.maxSp } }, wallet: { col: 0, researchRemnants: 0 }, weapon: { id: stableId('weapon', input.worldId), depth: 1 } },
+    progression: { hero: { level: 1, xp: 0 }, necromancy: { level: 1, xp: 0 }, core: 'DOMINION', highestSafeDepth: 0, rewards: {} },
+    expedition: { id: null, serial: 0, location: 'SAFE', depth: 1, registeredSafeDepths: [0], encounterSerial: 0 }, combat: null,
+    events: { nextSeq: 1, outbox: [] }, receipts: { initial: structuredClone(input), commands: [], byProducer: {} } };
+}
+export function actorStats(s: NecromanceSave, id: string) {
+  if (id === s.identity.protagonistId) return Foundation.heroStats(s.progression.hero.level, s.inventory.weapon.depth);
+  const u = s.actors.undeadById[id];
+  if (u) return Foundation.undeadStats(u.origin.speciesId, u.growth.level, s.progression.necromancy.level).effective;
+  const p = s.combat?.participants.find(p => p.id === id); if (p) return p.stats;
+  return fail('UNKNOWN_ACTOR');
+}
+const canFight = (s: NecromanceSave, p: Participant) => s.inventory.resourcesByOwner[p.id].hp > 0;
+function validateCommand(c: Command) {
+  strictJson(c); exact(c, ['producerId', 'actionSeq', 'commandId', 'expectedRevision', 'operation']);
+  identifier(c.producerId); identifier(c.commandId); integer(c.actionSeq, 1); integer(c.expectedRevision);
+  const shapes: Record<Operation['kind'], string[]> = {
+    PREPARE: ['deployedIds', 'core'], DEPART: [], ENCOUNTER: ['speciesId', 'rank'], ACT: ['abilityId', 'targetId'], ADVANCE: [],
+    ACQUIRE: ['opportunityId', 'choice'], RETURN: [], RECONSTRUCT: ['individualId'], RECOVER: [], CATCH_UP: ['individualId'],
+    FAVORITE: ['individualId', 'value'], RELEASE: ['individualId', 'confirmedId'],
+  };
+  if (!c.operation || !Object.hasOwn(shapes, c.operation.kind)) fail('UNKNOWN_OPERATION');
+  exact(c.operation, ['kind', ...shapes[c.operation.kind]]);
+  for (const [k, v] of Object.entries(c.operation)) if (k.endsWith('Id')) identifier(v);
+}
+export function applyNecromanceCommand(state: NecromanceSave, command: Command): { save: NecromanceSave; result: CommandResult } {
+  validateCommand(command);
+  const prior = state.receipts.byProducer[command.producerId];
+  const inputDigest = digest(command), existing = prior?.entries[String(command.actionSeq)];
+  if (existing) {
+    if (existing.digest !== inputDigest || existing.commandId !== command.commandId) fail('ID_CONFLICT');
+    return { save: state, result: structuredClone(existing.result) };
+  }
+  if (command.actionSeq <= (prior?.highWater ?? 0)) fail('RESULT_EVICTED');
+  if (command.actionSeq !== (prior?.highWater ?? 0) + 1) fail('SEQUENCE_GAP');
+  if (state.receipts.commands.some(c => c.commandId === command.commandId)) fail('ID_CONFLICT');
+  if (command.expectedRevision !== state.revision) fail('REVISION_CONFLICT');
+  const s = structuredClone(state), firstEvent = s.events.nextSeq;
+  resolveOperation(s, command);
+  s.revision++;
+  const result = { commandId: command.commandId, revision: s.revision, eventIds: s.events.outbox.filter(e => e.seq >= firstEvent).map(e => e.eventId) };
+  s.receipts.commands.push(structuredClone(command));
+  const producer = s.receipts.byProducer[command.producerId] ??= { highWater: 0, entries: {} };
+  producer.highWater = command.actionSeq; producer.entries[String(command.actionSeq)] = { digest: inputDigest, commandId: command.commandId, result };
+  return { save: s, result: structuredClone(result) };
+}
+function emit(s: NecromanceSave, c: Command, kind: string, payload: Record<string, unknown>) {
+  const seq = s.events.nextSeq++;
+  s.events.outbox.push({ eventId: stableId('event', s.worldId, seq), seq, causeCommandId: c.commandId, kind, payload, encounterCount: s.combat?.count ?? null });
+}
+function safe(s: NecromanceSave) { if (s.expedition.location !== 'SAFE' || s.combat && s.combat.phase !== 'SETTLED') fail('SAFE_POINT_REQUIRED'); }
+function noPending(s: NecromanceSave) { if (s.ownership.opportunities.some(o => o.choice === null)) fail('ACQUISITION_CHOICE_REQUIRED'); }
+function resolveOperation(s: NecromanceSave, c: Command) {
+  const op = c.operation, hero = s.identity.protagonistId;
+  switch (op.kind) {
+    case 'PREPARE': {
+      safe(s); noPending(s);
+      if (!Array.isArray(op.deployedIds) || op.deployedIds.length > 3 || new Set(op.deployedIds).size !== op.deployedIds.length) fail('INVALID_FORMATION');
+      for (const id of op.deployedIds) { identifier(id); if (!s.ownership.ownedIds.includes(id)) fail('NOT_OWNED'); if (s.actors.undeadById[id].dispersedExpeditionId !== null) fail('RECONSTRUCTION_REQUIRED'); }
+      member(op.core, ['DOMINION', 'BINDING', 'WARD']); s.ownership.deployedIds = [...op.deployedIds]; s.progression.core = op.core;
+      emit(s, c, 'PARTY_PREPARED', { deployedIds: [...op.deployedIds], core: op.core }); break;
+    }
+    case 'DEPART': {
+      safe(s); noPending(s); if (s.inventory.resourcesByOwner[hero].hp <= 0) fail('RECOVERY_REQUIRED');
+      if (s.ownership.deployedIds.some(id => s.actors.undeadById[id].dispersedExpeditionId !== null)) fail('RECONSTRUCTION_REQUIRED');
+      s.expedition.serial++; s.expedition.id = stableId('expedition', s.worldId, s.expedition.serial); s.expedition.location = 'FIELD'; s.combat = null; break;
+    }
+    case 'ENCOUNTER': {
+      if (s.expedition.location !== 'FIELD' || s.combat && s.combat.phase !== 'SETTLED') fail('ENCOUNTER_UNAVAILABLE'); noPending(s);
+      const definition = Rules.encounter(s.expedition.depth, op.speciesId, op.rank);
+      const encounterId = stableId('encounter', s.worldId, ++s.expedition.encounterSerial), enemyId = stableId('enemy', encounterId);
+      const ids = [hero, ...s.ownership.deployedIds.filter(id => s.actors.undeadById[id].dispersedExpeditionId === null)];
+      const participants: Participant[] = ids.map((id, tieKey) => ({ id, role: id === hero ? 'PROTAGONIST' : 'UNDEAD', tieKey, nextAt: 0, opportunitySeq: 0, stats: actorStats(s, id), guardUntilSeq: 0, guardPower: 0 }));
+      participants.push({ id: enemyId, role: 'ENEMY', tieKey: participants.length, nextAt: 0, opportunitySeq: 0, stats: { maxHp: definition.maxHp, maxSp: definition.maxSp, atk: definition.atk, def: definition.def, agi: definition.agi, dex: definition.dex }, guardUntilSeq: 0, guardPower: 0 });
+      s.inventory.resourcesByOwner[enemyId] = { hp: definition.maxHp, sp: definition.maxSp };
+      s.combat = { encounterId, definition, depth: s.expedition.depth, count: 0, participants, phase: 'AUTO_PENDING', activeId: null, outcome: null, actionCount: 0 };
+      selectNext(s); break;
+    }
+    case 'ACT': {
+      const b = s.combat; if (!b || b.phase !== 'WAITING_INPUT' || b.activeId !== hero) fail('NOT_HERO_TURN');
+      member(op.abilityId, ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND']);
+      basicAction(s, c, b.participants.find(p => p.id === hero)!, op.abilityId, op.targetId); break;
+    }
+    case 'ADVANCE': {
+      const b = s.combat; if (!b || b.phase !== 'AUTO_PENDING' || !b.activeId) fail('NOT_AUTOMATIC_TURN');
+      const actor = b.participants.find(p => p.id === b.activeId)!;
+      const target = actor.role === 'ENEMY' ? hero : b.participants.find(p => p.role === 'ENEMY')!.id;
+      basicAction(s, c, actor, actor.role === 'ENEMY' ? 'ENEMY_ATTACK' : 'NRA_UNDEAD_ATTACK', target); break;
+    }
+    case 'ACQUIRE': {
+      const o = s.ownership.opportunities.find(o => o.opportunityId === op.opportunityId); if (!o || o.choice !== null) fail('OPPORTUNITY_CONSUMED');
+      member(op.choice, ['ACQUIRE', 'MATERIAL', 'PASS']);
+      if (op.choice === 'ACQUIRE') {
+        if (s.ownership.ownedIds.length >= 12) fail('OWNERSHIP_FULL');
+        const id = stableId('individual', s.worldId, o.opportunityId), coreId = stableId('core', s.worldId, o.opportunityId);
+        const growth = { level: 1, xp: 0 };
+        s.actors.undeadById[id] = { individualId: id, coreId, name: SyllableNameGenerator.generateCharacterName(new SeededPRNG(parseInt(sha256(id).slice(0, 8), 16))),
+          origin: { kind: 'ECOLOGICAL_MONSTER', speciesId: o.speciesId, encounterId: o.encounterId, bodyId: o.bodyId, opportunityId: o.opportunityId, victoryResultId: o.victoryResultId },
+          growth, policy: 'ASSAULT', favorite: false, dispersedExpeditionId: null };
+        s.ownership.ownedIds.push(id); o.individualId = id;
+        const stats = actorStats(s, id); s.inventory.resourcesByOwner[id] = { hp: stats.maxHp, sp: stats.maxSp };
+      } else if (op.choice === 'MATERIAL') s.inventory.wallet.researchRemnants += T.materialPerBody;
+      o.choice = op.choice; emit(s, c, 'ACQUISITION_RESOLVED', { ...o }); break;
+    }
+    case 'RETURN': {
+      if (s.combat && s.combat.phase !== 'SETTLED') fail('COMBAT_ACTIVE'); noPending(s);
+      if (s.expedition.location !== 'FIELD') fail('NOT_ON_EXPEDITION');
+      s.expedition.location = 'SAFE'; s.expedition.id = null;
+      if (s.combat?.outcome === 'VICTORY') {
+        s.progression.highestSafeDepth = Math.max(s.progression.highestSafeDepth, s.expedition.depth);
+        if (!s.expedition.registeredSafeDepths.includes(s.expedition.depth)) s.expedition.registeredSafeDepths.push(s.expedition.depth);
+      }
+      break;
+    }
+    case 'RECONSTRUCT': {
+      safe(s); const u = s.actors.undeadById[op.individualId]; if (!u || u.dispersedExpeditionId === null) fail('NOT_DISPERSED');
+      u.dispersedExpeditionId = null; const stats = actorStats(s, u.individualId); s.inventory.resourcesByOwner[u.individualId] = { hp: stats.maxHp, sp: stats.maxSp }; break;
+    }
+    case 'RECOVER': {
+      safe(s); for (const id of [hero, ...s.ownership.ownedIds.filter(id => s.actors.undeadById[id].dispersedExpeditionId === null)]) {
+        const stats = actorStats(s, id); s.inventory.resourcesByOwner[id] = { hp: stats.maxHp, sp: stats.maxSp };
+      } break;
+    }
+    case 'CATCH_UP': {
+      safe(s); const u = s.actors.undeadById[op.individualId]; if (!u) fail('NOT_OWNED');
+      const target = Rules.catchUpLevel(s.progression.highestSafeDepth); if (u.growth.level < target) u.growth = { level: target, xp: 0 }; break;
+    }
+    case 'FAVORITE': {
+      safe(s); const u = s.actors.undeadById[op.individualId]; if (!u) fail('NOT_OWNED'); if (typeof op.value !== 'boolean') fail('INVALID_BOOLEAN'); u.favorite = op.value; break;
+    }
+    case 'RELEASE': {
+      safe(s); const u = s.actors.undeadById[op.individualId]; if (!u) fail('NOT_OWNED');
+      if (op.confirmedId !== op.individualId || u.favorite || s.ownership.deployedIds.includes(u.individualId) || s.ownership.ownedIds.length <= 1) fail('RELEASE_PROTECTED');
+      s.actors.releasedIds.push(u.individualId); s.ownership.ownedIds = s.ownership.ownedIds.filter(id => id !== u.individualId);
+      delete s.actors.undeadById[u.individualId]; delete s.inventory.resourcesByOwner[u.individualId]; break;
+    }
+  }
+}
+function selectNext(s: NecromanceSave) {
+  const b = s.combat!;
+  const next = b.participants.filter(p => canFight(s, p)).sort((a, z) => a.nextAt - z.nextAt || a.tieKey - z.tieKey)[0];
+  b.count = next.nextAt; b.activeId = next.id; b.phase = next.role === 'PROTAGONIST' ? 'WAITING_INPUT' : 'AUTO_PENDING';
+}
+function basicAction(s: NecromanceSave, c: Command, actor: Participant, abilityId: string, targetId: string) {
+  const b = s.combat!, target = b.participants.find(p => p.id === targetId);
+  const guarding = abilityId.endsWith('DEFEND');
+  if (!target || !canFight(s, target) || guarding && target.id !== actor.id || !guarding && (target.role === 'ENEMY') === (actor.role === 'ENEMY')) fail('INVALID_TARGET');
+  actor.opportunitySeq++;
+  if (actor.opportunitySeq >= actor.guardUntilSeq) actor.guardPower = 0;
+  if (guarding) { actor.guardPower = Foundation.calculateAbility(abilityId, s.progression, s.inventory.weapon.depth).rawPower; actor.guardUntilSeq = actor.opportunitySeq + 1; }
+  const resource = s.inventory.resourcesByOwner[actor.id];
+  let damage = 0;
+  if (!guarding) {
+    const rng = new SeededPRNG(s.identity.prngStates.combat), roll = rng.nextInt(T.damageMinBps, T.damageMaxBps);
+    s.identity.prngStates.combat = rng.getState(); damage = Math.max(1, Rules.damage(actor.stats.atk, target.stats.def, roll) - target.guardPower);
+    const tr = s.inventory.resourcesByOwner[target.id]; tr.hp = Math.max(0, tr.hp - damage);
+    if (tr.hp === 0 && target.role === 'UNDEAD') s.actors.undeadById[target.id].dispersedExpeditionId = s.expedition.id;
+  }
+  resource.sp = Math.min(actor.stats.maxSp, resource.sp + T.basicSpRecovery);
+  actor.nextAt = b.count + Rules.wait(actor.role === 'ENEMY' ? T.enemyWait : Foundation.ability(abilityId).nextWait, actor.stats.agi);
+  b.actionCount++;
+  emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId, abilityId, damage, opportunitySeq: actor.opportunitySeq });
+  const heroAlive = s.inventory.resourcesByOwner[s.identity.protagonistId].hp > 0;
+  const enemyAlive = b.participants.some(p => p.role === 'ENEMY' && canFight(s, p));
+  if (!heroAlive || !enemyAlive) {
+    b.outcome = heroAlive ? 'VICTORY' : 'DEFEAT'; b.phase = 'SETTLED'; b.activeId = null;
+    if (b.outcome === 'VICTORY') settleVictory(s, c);
+    else { s.expedition.location = 'SAFE'; s.expedition.id = null; }
+    emit(s, c, 'COMBAT_SETTLED', { encounterId: b.encounterId, outcome: b.outcome });
+  } else selectNext(s);
+}
+function settleVictory(s: NecromanceSave, c: Command) {
+  const b = s.combat!, victoryResultId = stableId('victory', b.encounterId), rewardId = stableId('reward', b.encounterId);
+  if (s.progression.rewards[rewardId]) fail('DUPLICATE_REWARD');
+  const grants: GrowthReceipt[] = [], owned = [...s.ownership.ownedIds];
+  const grant = (recipientId: string, track: string, growth: { level: number; xp: number }) => {
+    const before = { ...growth }, result = Foundation.grantGrowth(growth, b.definition.xp, s.progression.highestSafeDepth);
+    Object.assign(growth, result.growth); grants.push({ recipientId, track, before, after: { ...growth }, cap: result.cap, discardedXp: result.discardedXp });
+  };
+  grant(s.identity.protagonistId, 'HERO', s.progression.hero); grant(s.identity.protagonistId, 'NECROMANCY', s.progression.necromancy);
+  for (const id of owned) grant(id, 'INDIVIDUAL', s.actors.undeadById[id].growth);
+  s.progression.rewards[rewardId] = { preAcquisitionOwnedIds: owned, grants }; s.inventory.wallet.col += b.definition.col;
+  s.ownership.opportunities.push({ opportunityId: stableId('opportunity', b.encounterId), bodyId: stableId('body', b.encounterId), encounterId: b.encounterId, victoryResultId, speciesId: b.definition.speciesId, choice: null, individualId: null });
+  emit(s, c, 'GROWTH_GRANTED', { rewardId, preAcquisitionOwnedIds: owned, grants });
+}

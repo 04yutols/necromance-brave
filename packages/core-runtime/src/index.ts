@@ -55,3 +55,7 @@ export * from './world/WorldRuntime.js';
 export * from './world/WorldSaveStore.js';
 
 export * from './combat/CombatPresentationJournal.js';
+export * from './necromance/NecromanceState.js';
+export * from './necromance/NecromanceRuntime.js';
+export * from './necromance/NecromanceSaveCodec.js';
+export * from './necromance/NecromanceSaveStore.js';

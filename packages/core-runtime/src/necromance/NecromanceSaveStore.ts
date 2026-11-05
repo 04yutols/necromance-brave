@@ -1,0 +1,98 @@
+import { sha256 } from '@necromance/cardinal-engine';
+import type { Command, CommandResult, NecromanceSave, NewNecromanceGame } from './NecromanceState.js';
+import { createNecromanceGame, applyNecromanceCommand } from './NecromanceRuntime.js';
+import { decodeNecromanceSave, encodeNecromanceSave } from './NecromanceSaveCodec.js';
+import { digest, fail } from './NecromanceValidation.js';
+export const NECROMANCE_DATABASE = 'necromance-brave-necromance-v1';
+export interface StoredNecromance { current: string | null; generation: number; backups: string[]; archives: { reason: string; raw: string; sha256: string; generation: number; backups: string[] }[] }
+export interface NecromanceSaveAdapter {
+  read(): Promise<StoredNecromance>;
+  compareAndSwap(expected: StoredNecromance, next: StoredNecromance): Promise<void>;
+}
+export class MemoryNecromanceAdapter implements NecromanceSaveAdapter {
+  constructor(public backend: { record: StoredNecromance } = { record: { current: null, generation: 0, backups: [], archives: [] } }) {}
+  async read() { return structuredClone(this.backend.record); }
+  async compareAndSwap(expected: StoredNecromance, next: StoredNecromance) {
+    if (digest(expected) !== digest(this.backend.record)) fail('STORAGE_CONFLICT');
+    this.backend.record = structuredClone(next);
+  }
+}
+export class IndexedDbNecromanceAdapter implements NecromanceSaveAdapter {
+  constructor(private readonly factory: any) {}
+  private async database() {
+    return new Promise<any>((resolve, reject) => {
+      const r = this.factory.open(NECROMANCE_DATABASE, 1);
+      r.onupgradeneeded = () => { r.result.createObjectStore('save'); };
+      r.onerror = () => reject(r.error); r.onsuccess = () => resolve(r.result); r.onblocked = () => reject(new Error('STORAGE_BLOCKED'));
+    });
+  }
+  async read(): Promise<StoredNecromance> {
+    const db = await this.database();
+    try { return await new Promise((resolve, reject) => {
+      const tx = db.transaction('save', 'readonly'), request = tx.objectStore('save').get('current');
+      tx.oncomplete = () => resolve(request.result ?? { current: null, generation: 0, backups: [], archives: [] });
+      tx.onabort = () => reject(tx.error); tx.onerror = () => reject(tx.error);
+    }); } finally { db.close(); }
+  }
+  async compareAndSwap(expected: StoredNecromance, next: StoredNecromance) {
+    const db = await this.database();
+    try { await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction('save', 'readwrite'), store = tx.objectStore('save'), request = store.get('current');
+      let failure: unknown;
+      request.onsuccess = () => {
+        const current = request.result ?? { current: null, generation: 0, backups: [], archives: [] };
+        try { if (digest(current) !== digest(expected)) fail('STORAGE_CONFLICT'); store.put(next, 'current'); }
+        catch (e) { failure = e; tx.abort(); }
+      };
+      tx.oncomplete = () => resolve(); tx.onabort = () => reject(failure ?? new Error(tx.error?.message ?? 'STORAGE_ABORTED'));
+      tx.onerror = () => reject(tx.error);
+    }); } finally { db.close(); }
+  }
+}
+/** Publishes a candidate and its outbox only after the CAS transaction completes. */
+export class NecromanceSaveStore {
+  private record?: StoredNecromance;
+  private state?: NecromanceSave;
+  private busy = false;
+  private stopped = false;
+  constructor(private readonly adapter: NecromanceSaveAdapter, private readonly observe?: (save: Readonly<NecromanceSave>) => void) {}
+  snapshot() { if (!this.state) fail('NO_SAVE'); return structuredClone(this.state); }
+  async load() {
+    if (this.busy) fail('STORE_BUSY');
+    const record = await this.adapter.read();
+    this.record = record; this.state = undefined; this.stopped = true;
+    const state = record.current === null ? undefined : decodeNecromanceSave(record.current);
+    this.state = state; this.stopped = false;
+    return state ? structuredClone(state) : undefined;
+  }
+  async start(input: NewNecromanceGame) {
+    if (!this.record) await this.load();
+    if (this.record!.current !== null) fail('EXPLICIT_REPLACEMENT_REQUIRED');
+    await this.commit(createNecromanceGame(input)); return this.snapshot();
+  }
+  async dispatch(command: Command): Promise<CommandResult> {
+    if (this.busy || this.stopped) fail(this.busy ? 'STORE_BUSY' : 'STORE_STOPPED');
+    if (!this.state) fail('NO_SAVE');
+    const candidate = applyNecromanceCommand(this.state, command);
+    if (candidate.save !== this.state) await this.commit(candidate.save);
+    return candidate.result;
+  }
+  async restoreBackup(index: number) {
+    if (!this.record || !Number.isSafeInteger(index) || index < 0 || !this.record.backups[index]) fail('NO_BACKUP');
+    const candidate = decodeNecromanceSave(this.record.backups[index]); this.stopped = false; await this.commit(candidate, 'RESTORE_BACKUP'); return this.snapshot();
+  }
+  async import(raw: string) { if (!this.record) await this.load(); const candidate = decodeNecromanceSave(raw); this.stopped = false; await this.commit(candidate, 'EXPLICIT_IMPORT'); return this.snapshot(); }
+  exportOriginal() { if (!this.record?.current) fail('NO_ORIGINAL'); return this.record.current; }
+  private async commit(candidate: NecromanceSave, reason?: string) {
+    if (this.busy || this.stopped || !this.record) fail('STORE_STOPPED');
+    const raw = encodeNecromanceSave(candidate), previous = this.record;
+    const next: StoredNecromance = { current: raw, generation: previous.generation + 1,
+      backups: previous.current === null ? previous.backups : [previous.current, ...previous.backups].slice(0, 3),
+      archives: reason && previous.current !== null ? [...previous.archives, { reason, raw: previous.current, sha256: sha256(previous.current), generation: previous.generation, backups: [...previous.backups] }] : previous.archives };
+    this.busy = true;
+    try { await this.adapter.compareAndSwap(previous, next); this.record = next; this.state = candidate; }
+    catch (e) { this.stopped = true; throw e; }
+    finally { this.busy = false; }
+    try { this.observe?.(Object.freeze(structuredClone(candidate))); } catch { /* Observers cannot roll back a committed transaction. */ }
+  }
+}

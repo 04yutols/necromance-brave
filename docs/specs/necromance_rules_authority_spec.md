@@ -1,3 +1,5 @@
+> NB2-01追加: 実行版`NB-ACQUISITION-1.0.0`を[ヘッドレス実行契約](necromance_execution_spec.md)で発行。以下のNB1時点の未実装/null記述は当時の範囲。新実行版は獲得・基本遭遇・独立保存だけを対応し、世界/物語/UIの実装を意味しない。
+
 # NB1-01 魔界・死霊方式の規則正本
 
 制定日: 2026-11-05。文書契約版: `NB-RULES-DESIGN-1.7.0`（NB1-08で用途別検証入口と完了ゲートを接続）。状態: 採用済み設計と一部基礎計算の正本。実行用`rulesetVersion`は未発行（タスクJSONは`null`）。本書の版をセーブ、MCP入力、生成パックへ代入してはならない。[NB1-02基礎計算版](necromance_foundation_spec.md)で型・Rules・個体生成とMCP検証を実装した。戦闘/世界Runtime・保存・UIは未実装である。

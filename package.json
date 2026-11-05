@@ -99,7 +99,8 @@
     "verify:necromance:generation": "node scripts/verify-necromance.mjs --profile generation",
     "verify:necromance:contract": "node scripts/verify-necromance.mjs --profile contract",
     "verify:necromance:bake": "node scripts/verify-necromance.mjs --profile bake",
-    "verify:necromance:audit": "node scripts/verify-necromance.mjs --profile audit"
+    "verify:necromance:audit": "node scripts/verify-necromance.mjs --profile audit",
+    "verify:necromance:lifecycle": "node scripts/verify-necromance.mjs --profile lifecycle"
   },
   "engines": {
     "node": ">=22.22.0 <23",

@@ -1,0 +1,31 @@
+
+> @necromance/cardinal-engine@2.0.0 build
+> npm run compile && node ../../scripts/check-masters.mjs && node ../../scripts/sync-necromance-foundation.mjs --check && node ../../scripts/sync-necromance-authoring.mjs --check && node ../../scripts/sync-necromance-provenance.mjs --write --engine
+
+
+> @necromance/cardinal-engine@2.0.0 compile
+> node ../../scripts/sync-necromance-provenance.mjs --preflight && node ../../scripts/sync-masters.mjs && node ../../scripts/sync-necromance-foundation.mjs && node ../../scripts/sync-necromance-authoring.mjs && tsc -p tsconfig.json
+
+{"passed":true,"scope":"SOURCE_PROVENANCE_AND_OWNED_COPIES_ONLY","inventoryCount":4}
+{"scope":"NECROMANCE_FOUNDATION_PROVENANCE_ONLY","passed":true,"check":false,"files":12,"digest":"dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc"}
+{"passed":true,"scope":"AUTHORING_SOURCES_AND_PINNED_FOUNDATION_NOT_GAME_RULESET","check":false,"files":33,"digest":"a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8"}
+{
+  "passed": true,
+  "economyRulesetVersion": "1.0.0",
+  "scalingRulesetVersion": "2.2.0",
+  "trapRulesetVersion": "1.0.0",
+  "soulRulesetVersion": "1.0.0",
+  "progressionRulesetVersion": "1.0.0",
+  "soulRules": {
+    "passed": true,
+    "errors": [],
+    "skeletons": 14,
+    "fixedBosses": 10
+  },
+  "checkedFloors": 10,
+  "checkedFields": 188,
+  "drift": []
+}
+{"scope":"NECROMANCE_FOUNDATION_PROVENANCE_ONLY","passed":true,"check":true,"files":12,"digest":"dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc"}
+{"passed":true,"scope":"AUTHORING_SOURCES_AND_PINNED_FOUNDATION_NOT_GAME_RULESET","check":true,"files":33,"digest":"a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8"}
+{"passed":true,"scope":"SOURCE_PROVENANCE_AND_OWNED_COPIES_ONLY","expectedCopies":112,"graphDigest":"a93abb58430ad0b662506642b13f96b6c8432c30ec1f343cce71b25e7c3b1e46","sourceFiles":246}

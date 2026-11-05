@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: registry is strict about versions, namespaces, duplicate ownership and paths
+ok 1 - registry is strict about versions, namespaces, duplicate ownership and paths
+  ---
+  duration_ms: 1.909792
+  type: 'test'
+  ...
+# Subtest: current graph recomputes from all registered source bytes, with independently checked hashes
+ok 2 - current graph recomputes from all registered source bytes, with independently checked hashes
+  ---
+  duration_ms: 192.619916
+  type: 'test'
+  ...
+# Subtest: unregistered source files are refused instead of silently joining a directory digest
+ok 3 - unregistered source files are refused instead of silently joining a directory digest
+  ---
+  duration_ms: 101.498833
+  type: 'test'
+  ...
+# Subtest: unregistered canonical documents and changed pinned fixtures are refused
+ok 4 - unregistered canonical documents and changed pinned fixtures are refused
+  ---
+  duration_ms: 109.722375
+  type: 'test'
+  ...
+# Subtest: registered source edits invalidate old component provenance despite a newly hashed graph
+ok 5 - registered source edits invalidate old component provenance despite a newly hashed graph
+  ---
+  duration_ms: 222.98975
+  type: 'test'
+  ...
+# Subtest: governance-only changes update the global graph while preserving immutable calculation identities
+ok 6 - governance-only changes update the global graph while preserving immutable calculation identities
+  ---
+  duration_ms: 274.44625
+  type: 'test'
+  ...
+# Subtest: changed built copies and unowned generated files are refused
+ok 7 - changed built copies and unowned generated files are refused
+  ---
+  duration_ms: 191.126459
+  type: 'test'
+  ...
+# Subtest: self-rehashed provenance metadata cannot replace source-derived expectations
+ok 8 - self-rehashed provenance metadata cannot replace source-derived expectations
+  ---
+  duration_ms: 115.491417
+  type: 'test'
+  ...
+# Subtest: source and output symlinks cannot bypass provenance ownership
+ok 9 - source and output symlinks cannot bypass provenance ownership
+  ---
+  duration_ms: 104.596708
+  type: 'test'
+  ...
+# Subtest: a changed original cannot be laundered through an edited source manifest
+ok 10 - a changed original cannot be laundered through an edited source manifest
+  ---
+  duration_ms: 106.056917
+  type: 'test'
+  ...
+# Subtest: generated JSON formatting is compatible while additional values remain invalid
+ok 11 - generated JSON formatting is compatible while additional values remain invalid
+  ---
+  duration_ms: 221.190875
+  type: 'test'
+  ...
+# Subtest: mirror writing refuses output symlinks without replacing the target
+ok 12 - mirror writing refuses output symlinks without replacing the target
+  ---
+  duration_ms: 111.758584
+  type: 'test'
+  ...
+# Subtest: orphan compiler outputs are detected independently of equal repeated build trees
+ok 13 - orphan compiler outputs are detected independently of equal repeated build trees
+  ---
+  duration_ms: 4.732541
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1857.570459

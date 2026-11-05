@@ -1,0 +1,35 @@
+import { CardinalFloorScaler as Scaler } from '../scaling/CardinalFloorScaler.js';
+import { CardinalProgressionRules as Progression } from '../scaling/CardinalProgressionRules.js';
+import { NecromanceRules as Foundation } from '../necromance/NecromanceRules.js';
+import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
+import foundationProvenance from '../generated/necromance/provenance.json' with { type: 'json' };
+
+/** Published subset: lifecycle and basic headless encounters. World/story/UI are separate capabilities. */
+export const NECROMANCE_EXECUTION_VERSION = 'NB-ACQUISITION-1.0.0';
+export const executionTuning = {
+  waitNumerator: 20, minimumWait: 1, enemyWait: 24, defenseDivisor: 2,
+  damageMinBps: 9500, damageMaxBps: 10500, basicSpRecovery: 6,
+  materialPerBody: 1, catchUpLevelsPerDepth: 2, safeRecovery: 'EXPLICIT_ONLY',
+} as const;
+export class NecromanceExecutionRules {
+  static binding(version = NECROMANCE_EXECUTION_VERSION) {
+    if (version !== NECROMANCE_EXECUTION_VERSION) throw new Error('UNSUPPORTED_EXECUTION_RULESET');
+    return { family: 'NECROMANCE', rulesetVersion: version, foundationVersion: Foundation.version,
+      foundationDigest: foundationProvenance.digest, scalingVersion: Scaler.version,
+      abilityVersion: 'NRA-FOUNDATION-1.0.0', eventVersion: 'NB-HEADLESS-EVENT-1.0.0',
+      rulesDigest: sha256(canonicalJson({ version, executionTuning, foundation: Foundation.snapshot() })) };
+  }
+  static encounter(depth: number, speciesId: string, rank: 'NORMAL' | 'ELITE' = 'NORMAL') {
+    Scaler.assertFloor(depth);
+    if (!['NORMAL', 'ELITE'].includes(rank)) throw new Error('UNKNOWN_RANK');
+    const s = Foundation.species(speciesId).skeletonDefinition;
+    return { speciesId, rank, maxHp: Math.floor(Scaler.getEnemyBaseHp(depth) * s.hpMod * (rank === 'ELITE' ? 2.4 : 1)), maxSp: 100,
+      atk: Scaler.getEnemyAtk(depth, rank, s.atkMod), def: Scaler.getEnemyDef(depth, rank, s.defMod),
+      agi: Scaler.getEnemyAgi(depth, s.agiMod), dex: Scaler.getEnemyBaseStat(depth),
+      xp: Progression.enemyXp(depth, rank), col: Scaler.getBaseCol(depth),
+      weakPhysical: s.weakPhys, resistPhysical: s.resistPhys };
+  }
+  static wait(base: number, agi: number) { return Math.max(executionTuning.minimumWait, Math.ceil(base * executionTuning.waitNumerator / Math.max(1, agi))); }
+  static damage(power: number, defense: number, roll: number) { return Math.max(1, Math.floor(power * roll / 10000) - Math.floor(defense / executionTuning.defenseDivisor)); }
+  static catchUpLevel(depth: number) { return Math.min(Foundation.levelCap(depth), Math.max(1, depth * executionTuning.catchUpLevelsPerDepth)); }
+}

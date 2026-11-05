@@ -25,6 +25,7 @@ export const STEPS = {
   'bake-export': audit('check-necromance-bake-export'),
   audit: audit('audit-necromance-provenance'),
   'audit-tests': tests('scripts/__tests__/necromance-provenance.test.mjs'),
+  'lifecycle-tests': tests('packages/core-runtime/dist/__tests__/necromance-lifecycle.test.js'),
   'gate-tests': tests('scripts/__tests__/necromance-verification.test.mjs'),
 };
 const common = ['plan', 'build-engine', 'build-runtime', 'build-mcp', 'provenance'];
@@ -36,6 +37,7 @@ const groups = {
 };
 export const PROFILES = Object.fromEntries(Object.entries(groups).map(([name, steps]) => [name, [...common, ...steps]]));
 PROFILES.nb1 = [...common, ...Object.values(groups).flat(), 'gate-tests'];
+PROFILES.lifecycle = [...common, 'lifecycle-tests', 'gate-tests'];
 PROFILES.game = [];
 export const NOT_EXECUTED = [
   { id: 'acquisition-save-runtime', tasks: ['NB2-01'], status: 'NOT_IMPLEMENTED', reason: 'No new acquisition, reward transactions or save codec runtime.' },
@@ -162,7 +164,7 @@ export function completion(profile, steps) {
 export async function runVerification({ root, profile, output, executor = executeStep, snapshot = inputSnapshot }) {
   const directory = await claimOutput(root, output);
   const report = { schemaVersion: '1.0.0', scope: 'NECROMANCE_DEVELOPMENT_VERIFICATION_NOT_GAME_COMPLETION',
-    profile, rulesetVersion: null, startedAt: new Date().toISOString(), nodeVersion: process.version,
+    profile, rulesetVersion: JSON.parse(await readFile(resolve(root, 'docs/design/necromance-reframe/agent-tasks.json'), 'utf8')).rulesetVersion, startedAt: new Date().toISOString(), nodeVersion: process.version,
     selectedSteps: PROFILES[profile], steps: [], diagnostics: [], notExecuted: structuredClone(NOT_EXECUTED) };
   let exitCode = profile === 'game' ? 3 : 1;
   try {
@@ -179,6 +181,7 @@ export async function runVerification({ root, profile, output, executor = execut
         logs: Object.fromEntries([['stdout', stdout], ['stderr', stderr]].map(([name, bytes]) => [name, { path: id + '/' + name + '.txt', sha256: sha(bytes) }])) });
       report.diagnostics.push(...diagnostics);
     }
+    if (profile === 'lifecycle' && report.steps.some(s => s.id === 'lifecycle-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'acquisition-save-runtime');
     const after = await snapshot(root);
     if (report.inputs.digest !== after.digest) report.diagnostics.push(diagnostic('VERIFICATION_INPUT_DRIFT', '$.inputs', 'Source, plan or test inputs changed during the run'));
     Object.assign(report, completion(profile, report.steps));
