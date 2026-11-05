@@ -1,0 +1,493 @@
+{
+  "scope": "DESIGN_AND_ASSUMED_PAPER_CASES_ONLY",
+  "baseHead": "bfc923d1dc4109e4e56ea87b722c942caa175a2e",
+  "branch": "main",
+  "node": "v22.22.0",
+  "designId": "NB0-WORLD-TIME-EVENTS-1",
+  "inputSha256": {
+    ".agents/skills/cardinal-story-weaver/references/forbidden_terms.md": "25298a80f7f931e3838be369fb7d7f7a08e541f2db63d7f2646a9f7071066921",
+    "AGENTS.md": "b21c3170a0c052eee36c065c3efd7461c51dafe4d9e0efdcc9cb083af87d5a4a",
+    "docs/design/necromance-reframe/README.md": "9abe605adb1462b0d0745b191b51342e06da8dde281eba9b43df9462f5b5c112",
+    "docs/design/necromance-reframe/abyss-chapter-design.md": "ea2cc3619c71a05c7fb15399c5c4ae3fe4f5f6559f630270ff48adbd3683819c",
+    "docs/design/necromance-reframe/agent-tasks.json": "2a74658c94daa6d4eb752b4f9ff3a60f98c7a87815fb0643691eb0267052b4a9",
+    "docs/design/necromance-reframe/cardinal-agent-execution-design.md": "5096e4b832432035d4b71f7e5a488873a3a16477d3541b0921bb44b4a62ab509",
+    "docs/design/necromance-reframe/core-systems-redesign.md": "a93650f85d16b98ea92c0e9c5b36cfcb28a06d46ffaeeff67329293f5dec45e6",
+    "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/check-design.mjs": "c6da4503e7355bb66f34aef9eb0b372b9d633c29e5d8475c5a95db7b7e74c089",
+    "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/design-contract.json": "f7a99af213e4d4bc87dbed8f60848409875b0f9fb0a09e0c1c66154ebe72e19e",
+    "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/paper-world-cases.json": "55643ae4a4fa014c61464fac2c07ede45b36f7c2fdc7cd55c0f2c88aef95dab0",
+    "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/preserved-inputs.json": "f0ab6e45fe1aee0f2b872e32c9035f916f6192d71a0f3765322fad168ea6245e",
+    "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/review.md": "bd3b3435124b2d2802c616ac6e493e020ec62276813259ead07d6ae8113ab41e",
+    "docs/design/necromance-reframe/party-abyss-and-cpu.md": "9bccbeca8a5bab00d834d3eb9de366c5e6a7df05e1af220af93bfcbe77f36cfc",
+    "docs/design/necromance-reframe/party-growth-balance-design.md": "5405a9174b53883637526646be415dc89628cb0855f06cc4a174e3864bda9a16",
+    "docs/design/necromance-reframe/sources/00-character-overview.md": "cea59c767fdb1f7da40a7c2d60e6ba5ea684c14174554288243a29e28fd68dc3",
+    "docs/design/necromance-reframe/sources/33-world-and-overall-plot.md": "ec094ce584b9c02ca2b7454031c3061d4bd65590b0b73c43e9c5efa414b38a93",
+    "docs/design/necromance-reframe/sources/35-part-one-lore.md": "0eef19bda29c1915e60e3d3e2a5168172cbc9056491c89d4baffe609b0da6a19",
+    "docs/design/necromance-reframe/sources/36-part-one-plot.md": "8e392798376c35a1614bab1d3fd0de46956410d8aa1506fe275693adc67eb86e",
+    "docs/design/necromance-reframe/sources/manifest.json": "3146ff83fd7bb947a94459731c8f551869270437622b228ae5ec5688582f8386",
+    "docs/design/necromance-reframe/transformation-soul-cost-design.md": "9c432a023005434e4e09702a9dc1ea9e67b63e60e1bf9fa85e5d7060a47942b3",
+    "docs/design/necromance-reframe/validate-agent-plan.mjs": "624c5a852d7b2df525492ae27cc111f007cec83527398dd010b469ef161930ba",
+    "docs/design/necromance-reframe/world-time-events-design.md": "c84c32ca6766ae0880643221d0dc0d57f6a94e205208acec5861914eaa90a2aa",
+    "docs/design/quality-improvement-roadmap.md": "b0b55054b42fba60c5245a0115689699a71e340cc9e3c73fade154b72ed5aa42",
+    "docs/specs/world_runtime_implementation_spec.md": "0f4409e47adf0c0c328c5beff71dad0afb1d81e4738ed1f4e44fa09a42078fa5",
+    "packages/cardinal-engine/src/world/CardinalWorldRules.ts": "3c009d2a3db1629dc5f03972fc6a3967b66d00bd94ae1ce121186cc5cf6baeed",
+    "packages/core-runtime/src/world/CpuExpeditionPlanner.ts": "acd352a251f89fc87fe2f4d110f06e2cfcf90b84ab00ac777ea41960dc1f90a8",
+    "packages/core-runtime/src/world/WorldRuntime.ts": "5bf21e5bf45dfd984bd95bbd21a71899f3f52a7a3776532f29c7397ec2403ce8",
+    "packages/core-runtime/src/world/WorldTypes.ts": "db9c80d6d5efa93dbd2e4ef8043050ebcae9760a05895b0f97735b69f539468f"
+  },
+  "passed": true,
+  "checks": [
+    {
+      "check": "source:36-part-one-plot.md",
+      "passed": true,
+      "detail": "8e392798376c35a1614bab1d3fd0de46956410d8aa1506fe275693adc67eb86e"
+    },
+    {
+      "check": "source:00-character-overview.md",
+      "passed": true,
+      "detail": "cea59c767fdb1f7da40a7c2d60e6ba5ea684c14174554288243a29e28fd68dc3"
+    },
+    {
+      "check": "source:35-part-one-lore.md",
+      "passed": true,
+      "detail": "0eef19bda29c1915e60e3d3e2a5168172cbc9056491c89d4baffe609b0da6a19"
+    },
+    {
+      "check": "source:33-world-and-overall-plot.md",
+      "passed": true,
+      "detail": "ec094ce584b9c02ca2b7454031c3061d4bd65590b0b73c43e9c5efa414b38a93"
+    },
+    {
+      "check": "previous-inputs-and-evidence-preserved",
+      "passed": true,
+      "detail": "59 preserved files"
+    },
+    {
+      "check": "game-and-authority-unmodified",
+      "passed": true,
+      "detail": "unchanged against base HEAD"
+    },
+    {
+      "check": "design-only",
+      "passed": true,
+      "detail": "Paper fixture costs are not adopted game values or measured results"
+    },
+    {
+      "check": "five-time-domains",
+      "passed": true,
+      "detail": [
+        "WORLD_TICK",
+        "ENCOUNTER_CTB",
+        "ACTOR_OPPORTUNITY",
+        "PERSONAL_STORY",
+        "PRESENTATION"
+      ]
+    },
+    {
+      "check": "action-clock-and-no-double-advance",
+      "passed": true,
+      "detail": {
+        "source": "COMMITTED_ACTION_DURATIONS_AND_CTB_ELAPSED",
+        "idleForegroundAdvances": false,
+        "offlineCatchup": false,
+        "presentationAdvances": false,
+        "worldUnit": "NONNEGATIVE_INTEGER_TICK",
+        "battleMapping": "EXACT_POSITIVE_RATIONAL_P_OVER_Q",
+        "ratio": null,
+        "carryScope": "PARTY_TIME_DOMAIN_PERSIST_ACROSS_ENCOUNTERS",
+        "sameCtbCountAddsTime": false,
+        "cpuExtendsRequestedTime": false,
+        "inputBarrierBlocksUnusedActionBudget": true,
+        "storyProgressFromTimeOnly": false
+      }
+    },
+    {
+      "check": "paper-exact-clock:SPLIT_CTB",
+      "passed": true,
+      "detail": {
+        "worldDeltas": [
+          0,
+          1,
+          1
+        ],
+        "carry": 0,
+        "fixtureOnly": true
+      }
+    },
+    {
+      "check": "paper-exact-clock:COMBINED_CTB",
+      "passed": true,
+      "detail": {
+        "worldDeltas": [
+          2
+        ],
+        "carry": 0,
+        "fixtureOnly": true
+      }
+    },
+    {
+      "check": "paper-exact-clock:FIRST_SHORT_ENCOUNTER",
+      "passed": true,
+      "detail": {
+        "worldDeltas": [
+          0
+        ],
+        "carry": 2,
+        "fixtureOnly": true
+      }
+    },
+    {
+      "check": "paper-exact-clock:NEXT_ENCOUNTER_KEEPS_CARRY",
+      "passed": true,
+      "detail": {
+        "worldDeltas": [
+          2
+        ],
+        "carry": 0,
+        "fixtureOnly": true
+      }
+    },
+    {
+      "check": "paper-exact-clock:SAME_CTB_COUNT",
+      "passed": true,
+      "detail": {
+        "worldDeltas": [
+          0,
+          0,
+          0
+        ],
+        "carry": 1,
+        "fixtureOnly": true
+      }
+    },
+    {
+      "check": "paper-display-invariance",
+      "passed": true,
+      "detail": [
+        {
+          "mode": "NORMAL",
+          "readingMs": 1000,
+          "authorisedWorldDurations": [
+            3,
+            2,
+            3
+          ],
+          "expectedWorldElapsed": 8
+        },
+        {
+          "mode": "FAST",
+          "readingMs": 60000,
+          "authorisedWorldDurations": [
+            3,
+            2,
+            3
+          ],
+          "expectedWorldElapsed": 8
+        },
+        {
+          "mode": "SKIP",
+          "readingMs": 300000,
+          "authorisedWorldDurations": [
+            3,
+            2,
+            3
+          ],
+          "expectedWorldElapsed": 8
+        }
+      ]
+    },
+    {
+      "check": "paper-cpu-budget-not-self-extending",
+      "passed": true,
+      "detail": {
+        "startTick": 10,
+        "requestedTick": 14,
+        "cpuDueTicks": [
+          12,
+          14,
+          16
+        ],
+        "expectedSettled": [
+          12,
+          14
+        ],
+        "expectedWorldTick": 14,
+        "remainingDueTicks": [
+          16
+        ]
+      }
+    },
+    {
+      "check": "paper-input-barrier",
+      "passed": true,
+      "detail": {
+        "currentTick": 12,
+        "requestedTick": 18,
+        "inputBarrierTick": 14,
+        "expectedPublishedTick": 14,
+        "expectedDeferredTicks": 4
+      }
+    },
+    {
+      "check": "paper-pause-reason-set",
+      "passed": true,
+      "detail": {
+        "initialReasons": [
+          "MANUAL",
+          "HIDDEN",
+          "READING"
+        ],
+        "remove": [
+          "READING",
+          "HIDDEN"
+        ],
+        "expectedRemaining": [
+          "MANUAL"
+        ]
+      }
+    },
+    {
+      "check": "paper-phase-order-and-causal-layer",
+      "passed": true,
+      "detail": [
+        "expiry",
+        "combat-result",
+        "arrival-A",
+        "arrival-B",
+        "cpu-plan",
+        "zero-time-followup"
+      ]
+    },
+    {
+      "check": "paper-candidate-canonicalization",
+      "passed": true,
+      "detail": {
+        "candidates": [
+          "arrival-A",
+          "arrival-B"
+        ],
+        "actualWinner": null
+      }
+    },
+    {
+      "check": "paper-expiry-boundary",
+      "passed": true,
+      "detail": [
+        {
+          "arrival": 9,
+          "expiresAt": 10,
+          "expectedEligible": true
+        },
+        {
+          "arrival": 10,
+          "expiresAt": 10,
+          "expectedEligible": false
+        }
+      ]
+    },
+    {
+      "check": "first-faction-real-results-and-protection",
+      "passed": true,
+      "detail": {
+        "role": "B0_SUPPLY_RECOVERY_TEAM",
+        "count": 1,
+        "goal": "RECOVER_AND_RETURN_SUPPLIES",
+        "cycle": [
+          "RESUPPLY",
+          "TRAVEL_KNOWN_ROUTE",
+          "REAL_COMBAT_OR_RECOVERY",
+          "RETREAT_IF_NEEDED",
+          "RETURN",
+          "TRANSFER_ACTUAL_CARGO"
+        ],
+        "clonesProtagonistIdentity": false,
+        "directlyGrantsInventoryOrXp": false,
+        "observables": [
+          "SUPPLY_STOCK",
+          "RETURN_REPORT",
+          "OPTIONAL_RESOURCE_REMAINING"
+        ],
+        "protected": [
+          "FIRST_ACQUISITION_BODY",
+          "MANDATORY_STORY_ACCESS",
+          "FREE_RETREAT_ROUTE"
+        ]
+      }
+    },
+    {
+      "check": "challenge-victory-not-death",
+      "passed": true,
+      "detail": {
+        "purpose": "ACCESS_QUALIFICATION_AND_MILITARY_RANK",
+        "trialOpponent": "DELEGATED_EXAMINER_NOT_MONARCH",
+        "trialIsNonlethal": true,
+        "victoryImpliesDeath": false,
+        "npcQualificationCompletesPersonalFinale": false,
+        "mandatoryForRevengeRoute": false,
+        "cpuOnlyForcedDefeat": false,
+        "hiddenCpuDepthCap": false
+      }
+    },
+    {
+      "check": "event-and-fact-separation",
+      "passed": true,
+      "detail": {
+        "scopes": [
+          "PERSONAL_STORY",
+          "SHARED_OPTIONAL",
+          "FACTION_JOB",
+          "REPEATABLE_EXPLORATION"
+        ],
+        "facts": [
+          "ARRIVAL",
+          "KNOWLEDGE",
+          "COMBAT_OR_OBJECTIVE_RESULT",
+          "DEATH_OR_RELEASE",
+          "REPORT_OR_REWARD"
+        ],
+        "personalOwner": "PROTAGONIST",
+        "personalCompletionByCpu": false,
+        "sharedFirstClearAutoGrantsOthers": false,
+        "missedOptionalStatus": "MISSED_OR_AUTHORED_ALTERNATIVE",
+        "replayCreatesReward": false,
+        "reportedKillIsPersonalKill": false,
+        "genericKnockoutIsStoryDeath": false
+      }
+    },
+    {
+      "check": "paper-event-boundaries",
+      "passed": true,
+      "detail": [
+        {
+          "id": "CPU_PERSONAL_COMPLETION_REJECTED",
+          "scope": "PERSONAL_STORY",
+          "actor": "CPU",
+          "requested": "COMPLETE",
+          "expectedAllowed": false
+        },
+        {
+          "id": "PERSONAL_OWNER_CAN_COMPLETE",
+          "scope": "PERSONAL_STORY",
+          "actor": "PROTAGONIST",
+          "requested": "COMPLETE",
+          "expectedAllowed": true
+        },
+        {
+          "id": "NPC_SHARED_WIN_IS_NOT_PLAYER_WIN",
+          "scope": "SHARED_OPTIONAL",
+          "actor": "CPU",
+          "personalKill": false,
+          "personalStoryComplete": false
+        },
+        {
+          "id": "NONLETHAL_QUALIFICATION",
+          "scope": "FACTION_JOB",
+          "actor": "CPU",
+          "qualificationGranted": true,
+          "monarchDead": false,
+          "personalStoryComplete": false
+        },
+        {
+          "id": "REPORTED_KILL_NOT_PERSONAL_ARRIVAL",
+          "scope": "SHARED_OPTIONAL",
+          "actor": "PROTAGONIST",
+          "knowledgeReceived": true,
+          "personalArrived": false,
+          "personalKill": false
+        }
+      ]
+    },
+    {
+      "check": "paper-notification-knowledge-and-dedup",
+      "passed": true,
+      "detail": [
+        {
+          "id": "HIDDEN_TRUTH",
+          "known": false,
+          "disclosureAllowed": false,
+          "relevant": true,
+          "expectedVisibleCount": 0
+        },
+        {
+          "id": "KNOWN_SUPPLY_RETURN",
+          "known": true,
+          "disclosureAllowed": true,
+          "relevant": true,
+          "expectedVisibleCount": 1
+        },
+        {
+          "id": "KNOWN_BUT_UNDISCLOSED",
+          "known": true,
+          "disclosureAllowed": false,
+          "relevant": true,
+          "expectedVisibleCount": 0
+        }
+      ]
+    },
+    {
+      "check": "ui-party-focus-and-regions",
+      "passed": true,
+      "detail": {
+        "partyFocus": "DARK_HERO_PROTAGONIST_AND_THREE_UNDEAD",
+        "headerStageConsolePercent": [
+          6,
+          80,
+          14
+        ],
+        "screens": [
+          "PREPARATION",
+          "MAP_EXPLORATION",
+          "COMBAT",
+          "TOWN_TRADE",
+          "STORY_JOURNAL"
+        ],
+        "permanentCpuRankings": false,
+        "detailReadingAdvancesTime": false
+      }
+    },
+    {
+      "check": "decisions-and-task-state",
+      "passed": true,
+      "detail": {
+        "task": "DONE"
+      }
+    },
+    {
+      "check": "change-scope",
+      "passed": true,
+      "detail": [
+        "docs/design/necromance-reframe/README.md",
+        "docs/design/necromance-reframe/agent-tasks.json",
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/core-systems-redesign.md",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/check-design.mjs",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/design-checks.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/in-progress-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/paper-world-cases.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/preserved-inputs.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/start-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/verifying-plan-validation.json",
+        "docs/design/necromance-reframe/party-abyss-and-cpu.md",
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/design/quality-improvement-roadmap.md"
+      ]
+    },
+    {
+      "check": "local-markdown-links",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "document-governance",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "git-diff-check",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

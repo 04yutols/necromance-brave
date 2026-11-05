@@ -1,0 +1,279 @@
+{
+  "scope": "PAPER_CLOCK_ORDERING_AND_FACT_CASES_NOT_GAME_EXECUTION",
+  "designId": "NB0-WORLD-TIME-EVENTS-1",
+  "fixtureValues": "ASSUMED_FOR_ARITHMETIC_ONLY_NOT_ADOPTED_GAME_COSTS",
+  "clockPartitions": [
+    {
+      "id": "SPLIT_CTB",
+      "p": 2,
+      "q": 3,
+      "initialCarry": 0,
+      "ctbDeltas": [
+        1,
+        1,
+        1
+      ],
+      "expectedWorldDeltas": [
+        0,
+        1,
+        1
+      ],
+      "expectedFinalCarry": 0
+    },
+    {
+      "id": "COMBINED_CTB",
+      "p": 2,
+      "q": 3,
+      "initialCarry": 0,
+      "ctbDeltas": [
+        3
+      ],
+      "expectedWorldDeltas": [
+        2
+      ],
+      "expectedFinalCarry": 0
+    },
+    {
+      "id": "FIRST_SHORT_ENCOUNTER",
+      "p": 2,
+      "q": 3,
+      "initialCarry": 0,
+      "ctbDeltas": [
+        1
+      ],
+      "expectedWorldDeltas": [
+        0
+      ],
+      "expectedFinalCarry": 2
+    },
+    {
+      "id": "NEXT_ENCOUNTER_KEEPS_CARRY",
+      "p": 2,
+      "q": 3,
+      "initialCarry": 2,
+      "ctbDeltas": [
+        2
+      ],
+      "expectedWorldDeltas": [
+        2
+      ],
+      "expectedFinalCarry": 0
+    },
+    {
+      "id": "SAME_CTB_COUNT",
+      "p": 1,
+      "q": 2,
+      "initialCarry": 1,
+      "ctbDeltas": [
+        0,
+        0,
+        0
+      ],
+      "expectedWorldDeltas": [
+        0,
+        0,
+        0
+      ],
+      "expectedFinalCarry": 1
+    }
+  ],
+  "displayVariants": [
+    {
+      "mode": "NORMAL",
+      "readingMs": 1000,
+      "authorisedWorldDurations": [
+        3,
+        2,
+        3
+      ],
+      "expectedWorldElapsed": 8
+    },
+    {
+      "mode": "FAST",
+      "readingMs": 60000,
+      "authorisedWorldDurations": [
+        3,
+        2,
+        3
+      ],
+      "expectedWorldElapsed": 8
+    },
+    {
+      "mode": "SKIP",
+      "readingMs": 300000,
+      "authorisedWorldDurations": [
+        3,
+        2,
+        3
+      ],
+      "expectedWorldElapsed": 8
+    }
+  ],
+  "cpuBudget": {
+    "startTick": 10,
+    "requestedTick": 14,
+    "cpuDueTicks": [
+      12,
+      14,
+      16
+    ],
+    "expectedSettled": [
+      12,
+      14
+    ],
+    "expectedWorldTick": 14,
+    "remainingDueTicks": [
+      16
+    ]
+  },
+  "inputBarrier": {
+    "currentTick": 12,
+    "requestedTick": 18,
+    "inputBarrierTick": 14,
+    "expectedPublishedTick": 14,
+    "expectedDeferredTicks": 4
+  },
+  "pauseExample": {
+    "initialReasons": [
+      "MANUAL",
+      "HIDDEN",
+      "READING"
+    ],
+    "remove": [
+      "READING",
+      "HIDDEN"
+    ],
+    "expectedRemaining": [
+      "MANUAL"
+    ]
+  },
+  "phaseExample": {
+    "tick": 20,
+    "events": [
+      {
+        "id": "cpu-plan",
+        "phase": "DECISION",
+        "causalLayer": 0
+      },
+      {
+        "id": "arrival-B",
+        "phase": "CLAIM",
+        "causalLayer": 0
+      },
+      {
+        "id": "expiry",
+        "phase": "EXPIRY",
+        "causalLayer": 0
+      },
+      {
+        "id": "combat-result",
+        "phase": "SETTLEMENT",
+        "causalLayer": 0
+      },
+      {
+        "id": "arrival-A",
+        "phase": "CLAIM",
+        "causalLayer": 0
+      },
+      {
+        "id": "zero-time-followup",
+        "phase": "SETTLEMENT",
+        "causalLayer": 1
+      }
+    ],
+    "expectedOrder": [
+      "expiry",
+      "combat-result",
+      "arrival-A",
+      "arrival-B",
+      "cpu-plan",
+      "zero-time-followup"
+    ],
+    "expectedTieCandidates": [
+      "arrival-A",
+      "arrival-B"
+    ],
+    "actualWinner": null
+  },
+  "expiryCases": [
+    {
+      "arrival": 9,
+      "expiresAt": 10,
+      "expectedEligible": true
+    },
+    {
+      "arrival": 10,
+      "expiresAt": 10,
+      "expectedEligible": false
+    }
+  ],
+  "eventCases": [
+    {
+      "id": "CPU_PERSONAL_COMPLETION_REJECTED",
+      "scope": "PERSONAL_STORY",
+      "actor": "CPU",
+      "requested": "COMPLETE",
+      "expectedAllowed": false
+    },
+    {
+      "id": "PERSONAL_OWNER_CAN_COMPLETE",
+      "scope": "PERSONAL_STORY",
+      "actor": "PROTAGONIST",
+      "requested": "COMPLETE",
+      "expectedAllowed": true
+    },
+    {
+      "id": "NPC_SHARED_WIN_IS_NOT_PLAYER_WIN",
+      "scope": "SHARED_OPTIONAL",
+      "actor": "CPU",
+      "personalKill": false,
+      "personalStoryComplete": false
+    },
+    {
+      "id": "NONLETHAL_QUALIFICATION",
+      "scope": "FACTION_JOB",
+      "actor": "CPU",
+      "qualificationGranted": true,
+      "monarchDead": false,
+      "personalStoryComplete": false
+    },
+    {
+      "id": "REPORTED_KILL_NOT_PERSONAL_ARRIVAL",
+      "scope": "SHARED_OPTIONAL",
+      "actor": "PROTAGONIST",
+      "knowledgeReceived": true,
+      "personalArrived": false,
+      "personalKill": false
+    }
+  ],
+  "notificationCases": [
+    {
+      "id": "HIDDEN_TRUTH",
+      "known": false,
+      "disclosureAllowed": false,
+      "relevant": true,
+      "expectedVisibleCount": 0
+    },
+    {
+      "id": "KNOWN_SUPPLY_RETURN",
+      "known": true,
+      "disclosureAllowed": true,
+      "relevant": true,
+      "expectedVisibleCount": 1
+    },
+    {
+      "id": "KNOWN_BUT_UNDISCLOSED",
+      "known": true,
+      "disclosureAllowed": false,
+      "relevant": true,
+      "expectedVisibleCount": 0
+    }
+  ],
+  "duplicateNotificationCauses": [
+    "SUPPLY_JOB_1_RETURN",
+    "SUPPLY_JOB_1_RETURN"
+  ],
+  "expectedUniqueNotificationCount": 1,
+  "runtimeWinRate": null,
+  "actualUiOperations": null
+}

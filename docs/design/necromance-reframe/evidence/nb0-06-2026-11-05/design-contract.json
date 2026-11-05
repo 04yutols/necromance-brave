@@ -1,0 +1,153 @@
+{
+  "scope": "DESIGN_CONTRACT_NOT_EXECUTABLE_RULES",
+  "designId": "NB0-WORLD-TIME-EVENTS-1",
+  "rulesetVersion": null,
+  "measuredRuntimeResults": null,
+  "authority": "docs/design/necromance-reframe/world-time-events-design.md",
+  "clock": {
+    "source": "COMMITTED_ACTION_DURATIONS_AND_CTB_ELAPSED",
+    "idleForegroundAdvances": false,
+    "offlineCatchup": false,
+    "presentationAdvances": false,
+    "worldUnit": "NONNEGATIVE_INTEGER_TICK",
+    "battleMapping": "EXACT_POSITIVE_RATIONAL_P_OVER_Q",
+    "ratio": null,
+    "carryScope": "PARTY_TIME_DOMAIN_PERSIST_ACROSS_ENCOUNTERS",
+    "sameCtbCountAddsTime": false,
+    "cpuExtendsRequestedTime": false,
+    "inputBarrierBlocksUnusedActionBudget": true,
+    "storyProgressFromTimeOnly": false
+  },
+  "timeDomains": [
+    "WORLD_TICK",
+    "ENCOUNTER_CTB",
+    "ACTOR_OPPORTUNITY",
+    "PERSONAL_STORY",
+    "PRESENTATION"
+  ],
+  "pause": {
+    "reasonsAreSet": true,
+    "offlineDebt": false,
+    "persistManualIntent": true,
+    "technicalFaultAutoClears": false,
+    "replayIsNewCommand": false
+  },
+  "scheduler": {
+    "key": [
+      "dueTick",
+      "causalLayer",
+      "phase",
+      "stableOwnerKey",
+      "actionSeq"
+    ],
+    "phaseOrder": [
+      "EXPIRY",
+      "SETTLEMENT",
+      "CLAIM",
+      "DECISION"
+    ],
+    "newZeroDurationContinuation": "NEXT_CAUSAL_LAYER",
+    "sameTickAtomicPublish": true,
+    "expiryRule": "arrivalTick < expiresAt",
+    "contention": "UNIFORM_SEEDED_DOMAIN_SEPARATED_CANDIDATE_SET",
+    "contentionInput": [
+      "worldSeed",
+      "resourceInstanceId",
+      "tick",
+      "causalLayer",
+      "attempt",
+      "sortedCandidateIds"
+    ],
+    "humanPriority": false,
+    "engagedExpiresByReading": false
+  },
+  "firstFaction": {
+    "role": "B0_SUPPLY_RECOVERY_TEAM",
+    "count": 1,
+    "goal": "RECOVER_AND_RETURN_SUPPLIES",
+    "cycle": [
+      "RESUPPLY",
+      "TRAVEL_KNOWN_ROUTE",
+      "REAL_COMBAT_OR_RECOVERY",
+      "RETREAT_IF_NEEDED",
+      "RETURN",
+      "TRANSFER_ACTUAL_CARGO"
+    ],
+    "clonesProtagonistIdentity": false,
+    "directlyGrantsInventoryOrXp": false,
+    "observables": [
+      "SUPPLY_STOCK",
+      "RETURN_REPORT",
+      "OPTIONAL_RESOURCE_REMAINING"
+    ],
+    "protected": [
+      "FIRST_ACQUISITION_BODY",
+      "MANDATORY_STORY_ACCESS",
+      "FREE_RETREAT_ROUTE"
+    ]
+  },
+  "challenge": {
+    "purpose": "ACCESS_QUALIFICATION_AND_MILITARY_RANK",
+    "trialOpponent": "DELEGATED_EXAMINER_NOT_MONARCH",
+    "trialIsNonlethal": true,
+    "victoryImpliesDeath": false,
+    "npcQualificationCompletesPersonalFinale": false,
+    "mandatoryForRevengeRoute": false,
+    "cpuOnlyForcedDefeat": false,
+    "hiddenCpuDepthCap": false
+  },
+  "events": {
+    "scopes": [
+      "PERSONAL_STORY",
+      "SHARED_OPTIONAL",
+      "FACTION_JOB",
+      "REPEATABLE_EXPLORATION"
+    ],
+    "facts": [
+      "ARRIVAL",
+      "KNOWLEDGE",
+      "COMBAT_OR_OBJECTIVE_RESULT",
+      "DEATH_OR_RELEASE",
+      "REPORT_OR_REWARD"
+    ],
+    "personalOwner": "PROTAGONIST",
+    "personalCompletionByCpu": false,
+    "sharedFirstClearAutoGrantsOthers": false,
+    "missedOptionalStatus": "MISSED_OR_AUTHORED_ALTERNATIVE",
+    "replayCreatesReward": false,
+    "reportedKillIsPersonalKill": false,
+    "genericKnockoutIsStoryDeath": false
+  },
+  "notifications": {
+    "materializeAfterTickCommit": true,
+    "requiresKnowledgeAndDisclosure": true,
+    "hiddenFactsAffectBadgeCount": false,
+    "deduplicateByCausalResult": true,
+    "mergeByFactionTargetJob": true,
+    "readMarksStoryComplete": false,
+    "revealUnknownPartyCurrentEquipment": false
+  },
+  "ui": {
+    "partyFocus": "DARK_HERO_PROTAGONIST_AND_THREE_UNDEAD",
+    "headerStageConsolePercent": [
+      6,
+      80,
+      14
+    ],
+    "screens": [
+      "PREPARATION",
+      "MAP_EXPLORATION",
+      "COMBAT",
+      "TOWN_TRADE",
+      "STORY_JOURNAL"
+    ],
+    "permanentCpuRankings": false,
+    "detailReadingAdvancesTime": false
+  },
+  "deferred": [
+    "NUMERIC_DURATION_RATIO_AND_CAPS_NB1",
+    "REAL_FACTION_AND_WORLD_RUNTIME_NB5",
+    "NARRATIVE_CENSORSHIP_BAKE_AND_ARRIVAL_NB3_NB6",
+    "UI_NATURAL_PLAY_AND_DEVICE_NB4_NB7"
+  ]
+}
