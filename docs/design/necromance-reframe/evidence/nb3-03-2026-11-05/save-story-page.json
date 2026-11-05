@@ -1,0 +1,264 @@
+{
+  "kind": "NECROMANCE",
+  "schemaVersion": "1.2.0",
+  "rules": {
+    "family": "NECROMANCE",
+    "rulesetVersion": "NB-NARRATIVE-1.0.0",
+    "foundationVersion": "1.0.0",
+    "foundationDigest": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+    "scalingVersion": "2.2.0",
+    "abilityVersion": "NRA-FOUNDATION-1.0.0",
+    "eventVersion": "NB-NARRATIVE-EVENT-1.0.0",
+    "rulesDigest": "d4871cb23ddcc2d17ae3f46ad809256babe7fed9ce00e3056aa18a657fc74e9b"
+  },
+  "worldId": "NB3_OPENING_ONE_42",
+  "revision": 5,
+  "identity": {
+    "protagonistId": "N_hero_086670781664b02e41ce046ec3b20be9",
+    "cohabitingSoulId": "N_soul_086670781664b02e41ce046ec3b20be9",
+    "name": "レディイン",
+    "seed": 42,
+    "prngStates": {
+      "combat": 42
+    }
+  },
+  "actors": {
+    "undeadById": {},
+    "releasedIds": []
+  },
+  "ownership": {
+    "ownedIds": [],
+    "deployedIds": [],
+    "opportunities": []
+  },
+  "inventory": {
+    "resourcesByOwner": {
+      "N_hero_086670781664b02e41ce046ec3b20be9": {
+        "hp": 429,
+        "sp": 100
+      }
+    },
+    "wallet": {
+      "col": 0,
+      "researchRemnants": 0
+    },
+    "weapon": {
+      "id": "N_weapon_086670781664b02e41ce046ec3b20be9",
+      "depth": 1
+    }
+  },
+  "progression": {
+    "formLearning": null,
+    "training": {
+      "learned": [
+        "NRA_HERO_ATTACK",
+        "NRA_HERO_DEFEND",
+        "NRA_BIND"
+      ],
+      "lessonResults": [],
+      "loadout": {
+        "hero": [],
+        "necromancy": "NRA_BIND",
+        "free": null
+      }
+    },
+    "hero": {
+      "level": 1,
+      "xp": 0
+    },
+    "necromancy": {
+      "level": 1,
+      "xp": 0
+    },
+    "core": "DOMINION",
+    "highestSafeDepth": 0,
+    "rewards": {}
+  },
+  "expedition": {
+    "id": null,
+    "serial": 0,
+    "location": "SAFE",
+    "depth": 1,
+    "registeredSafeDepths": [
+      0
+    ],
+    "encounterSerial": 0,
+    "siteId": "B0",
+    "visitedSiteIds": [
+      "B0"
+    ],
+    "registeredSafeSiteIds": [
+      "B0"
+    ]
+  },
+  "combat": null,
+  "events": {
+    "nextSeq": 1,
+    "outbox": []
+  },
+  "receipts": {
+    "initial": {
+      "rulesetVersion": "NB-NARRATIVE-1.0.0",
+      "seed": 42,
+      "worldId": "NB3_OPENING_ONE_42"
+    },
+    "commands": [
+      {
+        "actionSeq": 1,
+        "commandId": "READ_1",
+        "expectedRevision": 0,
+        "operation": {
+          "kind": "STORY_SET_MODE",
+          "mode": "NORMAL"
+        },
+        "producerId": "READER"
+      },
+      {
+        "actionSeq": 2,
+        "commandId": "READ_2",
+        "expectedRevision": 1,
+        "operation": {
+          "entryId": "N_story_entry_4f48d00e3c24f38dbc19fec102cbc672",
+          "kind": "STORY_OPEN",
+          "pageIndex": 0
+        },
+        "producerId": "READER"
+      },
+      {
+        "actionSeq": 3,
+        "commandId": "READ_3",
+        "expectedRevision": 2,
+        "operation": {
+          "kind": "STORY_CLOSE"
+        },
+        "producerId": "READER"
+      },
+      {
+        "actionSeq": 4,
+        "commandId": "READ_4",
+        "expectedRevision": 3,
+        "operation": {
+          "entryId": "N_story_entry_4f48d00e3c24f38dbc19fec102cbc672",
+          "kind": "STORY_OPEN",
+          "pageIndex": null
+        },
+        "producerId": "READER"
+      },
+      {
+        "actionSeq": 5,
+        "commandId": "READ_5",
+        "expectedRevision": 4,
+        "operation": {
+          "kind": "STORY_NEXT"
+        },
+        "producerId": "READER"
+      }
+    ],
+    "byProducer": {
+      "READER": {
+        "highWater": 5,
+        "entries": {
+          "1": {
+            "digest": "74fd9e31d7c345f062597ff8750c201cedb6677aaef00b489f0d3c4603b30cfb",
+            "commandId": "READ_1",
+            "result": {
+              "commandId": "READ_1",
+              "revision": 1,
+              "eventIds": []
+            }
+          },
+          "2": {
+            "digest": "b556a5cb9e9f455435481062a05da590367fde386136593d18e61131fb01aac3",
+            "commandId": "READ_2",
+            "result": {
+              "commandId": "READ_2",
+              "revision": 2,
+              "eventIds": []
+            }
+          },
+          "3": {
+            "digest": "f836effe0ed70d8551940f9194b80b814a15512a172fe8d84653a59d37599c9f",
+            "commandId": "READ_3",
+            "result": {
+              "commandId": "READ_3",
+              "revision": 3,
+              "eventIds": []
+            }
+          },
+          "4": {
+            "digest": "ae0a297321cc304962e06fc98cc1a9703118e011d0fda4a52c297e9fffc4581a",
+            "commandId": "READ_4",
+            "result": {
+              "commandId": "READ_4",
+              "revision": 4,
+              "eventIds": []
+            }
+          },
+          "5": {
+            "digest": "d932c831adcceee29075e8ac600cf177457b6761af52eadbf22f8a8abee95cac",
+            "commandId": "READ_5",
+            "result": {
+              "commandId": "READ_5",
+              "revision": 5,
+              "eventIds": []
+            }
+          }
+        }
+      }
+    }
+  },
+  "story": {
+    "version": "NB-OPENING-1.0.0",
+    "results": {},
+    "facts": {},
+    "firstOpportunityId": null,
+    "activeEncounterId": null,
+    "encounters": {}
+  },
+  "knowledge": {
+    "factsByViewer": {
+      "N_hero_086670781664b02e41ce046ec3b20be9": {
+        "NB_FACT_BOUND_FRIEND": {
+          "sourceResultId": "N_initial_identity_086670781664b02e41ce046ec3b20be9",
+          "observationId": "N_initial_knowledge_086670781664b02e41ce046ec3b20be9",
+          "observedByCommandId": null,
+          "observedAtRevision": 0
+        }
+      }
+    }
+  },
+  "presentation": {
+    "acknowledgedResultIds": [],
+    "narrative": {
+      "packageDigest": "7809da0b4ef589180495c21ebfb9d0cdca2cfdc20120f63a8c86acc4ea0001d6",
+      "entries": [
+        {
+          "entryId": "N_story_entry_4f48d00e3c24f38dbc19fec102cbc672",
+          "sceneId": "NBO_TEXT_BEGIN",
+          "groupKey": "N_initial_identity_086670781664b02e41ce046ec3b20be9:NBO_TEXT_BEGIN",
+          "sourceResultId": "N_initial_identity_086670781664b02e41ce046ec3b20be9",
+          "observedAtRevision": 0,
+          "siteId": "B0",
+          "bindings": {
+            "player_name": "レディイン"
+          }
+        }
+      ],
+      "seenPages": {
+        "N_story_entry_4f48d00e3c24f38dbc19fec102cbc672": [
+          0,
+          1
+        ]
+      },
+      "skippedEntryIds": [],
+      "resumePages": {
+        "N_story_entry_4f48d00e3c24f38dbc19fec102cbc672": 1
+      },
+      "cursor": {
+        "entryId": "N_story_entry_4f48d00e3c24f38dbc19fec102cbc672",
+        "pageIndex": 1
+      },
+      "mode": "NORMAL"
+    }
+  }
+}

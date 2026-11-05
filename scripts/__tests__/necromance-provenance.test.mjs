@@ -95,3 +95,13 @@ test('orphan compiler outputs are detected independently of equal repeated build
     await rejects(() => assertNoOrphanOutputs(dir), 'ORPHAN_BUILD_OUTPUT');
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
+test('narrative component is explicit while the older registry shape stays versioned', () => {
+  const missing = structuredClone(registry); missing.components = missing.components.filter(c => c.id !== 'narrative'); assert.throws(() => validateRegistry(missing));
+  const legacy = structuredClone(registry); legacy.schemaVersion = '1.0.0'; legacy.components = legacy.components.filter(c => c.id !== 'narrative'); legacy.copyGroups = legacy.copyGroups.filter(c => c.id !== 'narrative'); assert.doesNotThrow(() => validateRegistry(legacy));
+});
+test('narrative source changes cannot retain its old generated provenance or alter frozen authoring identities', async () => fixture(async dir => {
+  const p = resolve(dir, 'docs/specs/necromance_story_intent.json'), story = JSON.parse(await readFile(p)); story.scenes[0].title = '改変'; await writeFile(p, JSON.stringify(story));
+  const changed = await buildGraph(dir); assert.notEqual(changed.components.narrative.digest, graph.components.narrative.digest);
+  assert.equal(changed.components.foundation.digest, graph.components.foundation.digest); assert.equal(changed.components.authoring.digest, graph.components.authoring.digest);
+  await writeGraph(dir, changed, registry); await rejects(() => verifyGenerated(dir, changed, registry), 'PROVENANCE_SOURCE_DRIFT');
+}));

@@ -1,0 +1,1309 @@
+{
+  "kind": "NECROMANCE_STORY_PACKAGE",
+  "schemaVersion": "1.0.0",
+  "storyVersion": "1.0.0",
+  "usage": "GAME_NARRATIVE_DEFINITION_NOT_SAVE",
+  "intent": {
+    "storyVersion": "1.0.0",
+    "id": "NB_STORY_OPENING",
+    "sourceDesignVersion": "NB-OPENING-STORY-DESIGN-1.0.0",
+    "scenes": [
+      {
+        "id": "NBO_TEXT_BEGIN",
+        "eventId": "NBO_BEGIN",
+        "phase": "BEFORE",
+        "channel": "SCENE",
+        "condition": "ALWAYS",
+        "title": "下り道の入口",
+        "objective": "魔界の下り道を調べる",
+        "usesFacts": [],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "魔王は、親友だった勇者を殺した。そして、その魂を{player_name}の魂へ縛り付けた。仇である魔王への道を求め、今は魔界縁辺の拠点にいる。ここから先は、陥没した王都へ下る道だ。"
+          },
+          {
+            "speaker": "PROTAGONIST",
+            "text": "魔王を追う。奪われた命の報いは、あいつに受けさせる。"
+          },
+          {
+            "speaker": "COMPANION_SOUL",
+            "text": "声は届いているね。歩く身体は一つでも、ここにいる。"
+          },
+          {
+            "speaker": "NARRATOR",
+            "text": "{player_name}は闇の力を持つ魔族のネクロマンサーであり、勇者でもある。武器を振るうのも術を結ぶのも、同じ一つの身体だ。親友の声は、その内側から届く。"
+          }
+        ],
+        "bindings": {
+          "player_name": {
+            "kind": "PROTAGONIST_NAME"
+          }
+        }
+      },
+      {
+        "id": "NBO_TEXT_BEGIN_AFTER",
+        "eventId": "NBO_BEGIN",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "ALWAYS",
+        "title": "王都へ",
+        "objective": "王都へ下り、通れる街道を調べる",
+        "usesFacts": [
+          "NBO_PURPOSE"
+        ],
+        "lines": [
+          {
+            "speaker": "PROTAGONIST",
+            "text": "まずは王都へ。通れる道を確かめる。"
+          },
+          {
+            "speaker": "COMPANION_SOUL",
+            "text": "戻る道も見ておこう。進めなくなってからでは遅い。"
+          }
+        ],
+        "bindings": {}
+      },
+      {
+        "id": "NBO_TEXT_EDGE",
+        "eventId": "NBO_EDGE",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "ALWAYS",
+        "title": "陥没した王都",
+        "objective": "街道の入口を確保する",
+        "usesFacts": [
+          "NBO_EDGE_REACHED"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "崩れた街並みの向こうで、街道がさらに下へ続いている。入口を塞いでいた獣が、こちらを向いた。"
+          },
+          {
+            "speaker": "COMPANION_SOUL",
+            "text": "来るぞ。"
+          },
+          {
+            "speaker": "NARRATOR",
+            "text": "{player_name}は自分の武器を構えた。闇を宿すその身体で、勇者の力を振るう。"
+          }
+        ],
+        "bindings": {
+          "player_name": {
+            "kind": "PROTAGONIST_NAME"
+          }
+        }
+      },
+      {
+        "id": "NBO_TEXT_FIRST",
+        "eventId": "NBO_FIRST",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "ALWAYS",
+        "title": "残された身体",
+        "objective": "身体に残るものを確かめる",
+        "usesFacts": [
+          "NBO_FIRST_VICTORY"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "獣は動かなくなった。身体には、かつての動きをなぞるような残滓が留まっている。"
+          },
+          {
+            "speaker": "PROTAGONIST",
+            "text": "この身体なら、残滓を核に死霊を結べる。死んだ獣そのものを、生き返らせるわけじゃない。"
+          },
+          {
+            "speaker": "COMPANION_SOUL",
+            "text": "こうして内側にいるのとは、違うんだな。"
+          },
+          {
+            "speaker": "PROTAGONIST",
+            "text": "ああ。親友のままだ。"
+          }
+        ],
+        "bindings": {}
+      },
+      {
+        "id": "NBO_TEXT_ACQUIRED",
+        "eventId": "NBO_DECIDE",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "FIRST_CHOICE_ACQUIRE",
+        "title": "ひとつの核",
+        "objective": "近くの準備点で編成を確かめる",
+        "usesFacts": [
+          "NBO_BODY_DECIDED"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "ひとつの核が結ばれた。生まれた死霊は、これから同じ個体として戦いを重ねていく。"
+          },
+          {
+            "speaker": "PROTAGONIST",
+            "text": "連れていくなら、先に形を整える。"
+          }
+        ],
+        "bindings": {}
+      },
+      {
+        "id": "NBO_TEXT_MATERIAL",
+        "eventId": "NBO_DECIDE",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "FIRST_CHOICE_MATERIAL",
+        "title": "残滓を収める",
+        "objective": "近くの準備点へ進む",
+        "usesFacts": [
+          "NBO_BODY_DECIDED"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "{player_name}は身体から一般の残滓を収めた。死霊の核は作らなかった。"
+          }
+        ],
+        "bindings": {
+          "player_name": {
+            "kind": "PROTAGONIST_NAME"
+          }
+        }
+      },
+      {
+        "id": "NBO_TEXT_PASS",
+        "eventId": "NBO_DECIDE",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "FIRST_CHOICE_PASS",
+        "title": "身体を残す",
+        "objective": "近くの準備点へ進む",
+        "usesFacts": [
+          "NBO_BODY_DECIDED"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "{player_name}は身体をその場に残した。先で出会う魔物からも、死霊を得る機会はある。"
+          }
+        ],
+        "bindings": {
+          "player_name": {
+            "kind": "PROTAGONIST_NAME"
+          }
+        }
+      },
+      {
+        "id": "NBO_TEXT_PREPARE",
+        "eventId": "NBO_PREPARE",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "ALWAYS",
+        "title": "引き返せる場所",
+        "objective": "編成を確かめて街道へ進む",
+        "usesFacts": [
+          "NBO_SAFE_REGISTERED"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "入口近くの退避場所から、拠点への帰路を確かめた。ここなら準備を整えられる。"
+          },
+          {
+            "speaker": "COMPANION_SOUL",
+            "text": "進むか、いったん戻るか。ここなら選べる。"
+          }
+        ],
+        "bindings": {}
+      },
+      {
+        "id": "NBO_TEXT_PREPARE_OWNED",
+        "eventId": "NBO_PREPARE",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "OWNED_POSITIVE",
+        "title": "連れていく死霊",
+        "objective": "出撃する個体と方針を選ぶ",
+        "usesFacts": [
+          "NBO_SAFE_REGISTERED"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "所持する核から、連れていく死霊を選べる。編成できるのは三体まで。今いる個体を連れるか、一人で進むかを決める。"
+          }
+        ],
+        "bindings": {}
+      },
+      {
+        "id": "NBO_TEXT_PREPARE_SOLO",
+        "eventId": "NBO_PREPARE",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "OWNED_ZERO",
+        "title": "一人で進む",
+        "objective": "武器と状態を確かめる",
+        "usesFacts": [
+          "NBO_SAFE_REGISTERED"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "今は連れていける死霊がいない。{player_name}自身の武器と力で進める。道中では、魔物から新たな核を結べるか確かめることもできる。"
+          }
+        ],
+        "bindings": {
+          "player_name": {
+            "kind": "PROTAGONIST_NAME"
+          }
+        }
+      },
+      {
+        "id": "NBO_TEXT_SURVEY",
+        "eventId": "NBO_SURVEY",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "ALWAYS",
+        "title": "崩落した街道",
+        "objective": "街道の奥で下り道を確かめる",
+        "usesFacts": [
+          "NBO_STREET_SURVEYED"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "崩落した街道の奥に、大きな影がうずくまっている。足元の横道には硬い殻を引きずる跡、崩れた回廊には浮遊する灯が見えた。"
+          },
+          {
+            "speaker": "PROTAGONIST",
+            "text": "奥を通る前に、脇を調べてもいい。戻るなら今だ。"
+          }
+        ],
+        "bindings": {}
+      },
+      {
+        "id": "NBO_TEXT_SHELL",
+        "eventId": "NBO_SHELL",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "ALWAYS",
+        "title": "殻を持つ魔物",
+        "objective": "獲得するか決め、準備点で比較する",
+        "usesFacts": [
+          "NBO_SHELL_VICTORY"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "硬い殻を持つ魔物が倒れた。その身体には、身をかばう動きの残滓がある。"
+          },
+          {
+            "speaker": "PROTAGONIST",
+            "text": "核を結べば、護りを担う個体になる。連れていくかは、戻ってから決める。"
+          }
+        ],
+        "bindings": {}
+      },
+      {
+        "id": "NBO_TEXT_WISP",
+        "eventId": "NBO_WISP",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "ALWAYS",
+        "title": "回廊の灯",
+        "objective": "獲得するか決め、準備点で比較する",
+        "usesFacts": [
+          "NBO_WISP_VICTORY"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "灯をまとった魔物が倒れた。残された身体には、揺らぎをまとった残滓がある。"
+          },
+          {
+            "speaker": "COMPANION_SOUL",
+            "text": "この揺らぎを、敵の構えを乱す術にできるだろうか。"
+          },
+          {
+            "speaker": "PROTAGONIST",
+            "text": "相手と順番次第だ。試すなら、まず核を結ぶ。"
+          }
+        ],
+        "bindings": {}
+      },
+      {
+        "id": "NBO_TEXT_GUARDIAN_BEFORE",
+        "eventId": "NBO_GUARDIAN",
+        "phase": "BEFORE",
+        "channel": "SCENE",
+        "condition": "ALWAYS",
+        "title": "街道の番獣",
+        "objective": "番獣の構えを見て対処する",
+        "usesFacts": [],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "街道を塞ぐ番獣が身を起こした。肩を沈め、重い一撃の構えを取る。"
+          },
+          {
+            "speaker": "COMPANION_SOUL",
+            "text": "構えている。踏み込むなら、次の動きを見てからだ。"
+          }
+        ],
+        "bindings": {}
+      },
+      {
+        "id": "NBO_TEXT_GUARDIAN_AFTER",
+        "eventId": "NBO_GUARDIAN",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "ALWAYS",
+        "title": "静まった街道",
+        "objective": "亡骸と通路を調べる",
+        "usesFacts": [
+          "NBO_GUARDIAN_DEFEATED"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "番獣は倒れた。通路を調べようとした{player_name}が、その亡骸の前で足を止める。"
+          }
+        ],
+        "bindings": {
+          "player_name": {
+            "kind": "PROTAGONIST_NAME"
+          }
+        }
+      },
+      {
+        "id": "NBO_TEXT_REMNANT",
+        "eventId": "NBO_REMNANT",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "ALWAYS",
+        "title": "同じ動きの残るもの",
+        "objective": "見た異常を記録する",
+        "usesFacts": [
+          "NB_FACT_REMNANT"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "亡骸に残る影が、途切れたはずの動きをもう一度なぞった。身体の動きとは、わずかにずれている。"
+          },
+          {
+            "speaker": "PROTAGONIST",
+            "text": "さっきの残滓とは違う。同じ形を写して、繰り返している。"
+          },
+          {
+            "speaker": "COMPANION_SOUL",
+            "text": "誰かが、そこにいるのか。"
+          },
+          {
+            "speaker": "PROTAGONIST",
+            "text": "分からない。今は結ばない。見たことだけ覚えておく。"
+          }
+        ],
+        "bindings": {}
+      },
+      {
+        "id": "NBO_NOTICE_REMNANT",
+        "eventId": "NBO_REMNANT",
+        "phase": "AFTER",
+        "channel": "NOTICE",
+        "condition": "ALWAYS",
+        "title": "亡骸の観測",
+        "objective": "街道の先を調べる",
+        "usesFacts": [
+          "NB_FACT_REMNANT"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "亡骸で通常と異なる残り方を観測した。由来はまだ分からない。"
+          }
+        ],
+        "bindings": {}
+      },
+      {
+        "id": "NBO_TEXT_BANDIT",
+        "eventId": "NBO_BANDIT",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "ALWAYS",
+        "title": "頭上の飛空艇",
+        "objective": "手元の成果と帰路を確かめる",
+        "usesFacts": [
+          "NB_FACT_BANDIT_MET"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "大空洞の上方から、飛空艇の影が街道を横切った。盗賊団の首領が、番獣から得た戦利品へ目を向ける。"
+          },
+          {
+            "speaker": "BANDIT_LEADER",
+            "text": "その獲物、もう自分のものにしたつもりか。"
+          },
+          {
+            "speaker": "PROTAGONIST",
+            "text": "欲しいなら、自分で探せ。"
+          },
+          {
+            "speaker": "NARRATOR",
+            "text": "首領は返事を残さず、艇へ身を戻した。艇影は王都の天井沿いを進み、同じ大空洞の柱の陰へ消えた。"
+          }
+        ],
+        "bindings": {}
+      },
+      {
+        "id": "NBO_TEXT_PASSAGE",
+        "eventId": "NBO_PASSAGE",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "ALWAYS",
+        "title": "街道の先",
+        "objective": "いったん拠点へ戻り、次の探索を整える",
+        "usesFacts": [
+          "NBO_PASSAGE_CONFIRMED"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "瓦礫の間から、さらに下へ続く道が見つかった。先はまだ歩いていない。ここまでの道と退避場所を確かめ、帰路へ向き直る。"
+          },
+          {
+            "speaker": "PROTAGONIST",
+            "text": "先には進める。だが、今は戻る。見たものを整理する。"
+          }
+        ],
+        "bindings": {}
+      },
+      {
+        "id": "NBO_TEXT_RETURN",
+        "eventId": "NBO_RETURN",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "ALWAYS",
+        "title": "帰路の向こう",
+        "objective": "状態を整え、街道の先へ再出撃する",
+        "usesFacts": [
+          "NBO_FIRST_LOOP_RETURNED",
+          "NB_FACT_REMNANT"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "魔界縁辺の拠点へ戻った。王都へ続く帰路も、亡骸で見た異常も、消えてはいない。"
+          },
+          {
+            "speaker": "COMPANION_SOUL",
+            "text": "あの影のこと、まだ分からないままだ。"
+          },
+          {
+            "speaker": "PROTAGONIST",
+            "text": "だから調べる。魔王への道も、その先にある。"
+          }
+        ],
+        "bindings": {}
+      },
+      {
+        "id": "NBO_TEXT_RETURN_OWNED",
+        "eventId": "NBO_RETURN",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "OWNED_POSITIVE",
+        "title": "残った核",
+        "objective": "個体の状態と編成を比較する",
+        "usesFacts": [
+          "NBO_FIRST_LOOP_RETURNED"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "持ち帰った核は、それぞれ獲得した同じ個体のものだ。離散した死霊がいれば、ここで同じ核から再構成できる。次に連れる個体と方針を選び直す。"
+          }
+        ],
+        "bindings": {}
+      },
+      {
+        "id": "NBO_TEXT_RETURN_SOLO",
+        "eventId": "NBO_RETURN",
+        "phase": "AFTER",
+        "channel": "SCENE",
+        "condition": "OWNED_ZERO",
+        "title": "次の備え",
+        "objective": "状態を整え、獲得の機会を選ぶ",
+        "usesFacts": [
+          "NBO_FIRST_LOOP_RETURNED"
+        ],
+        "lines": [
+          {
+            "speaker": "NARRATOR",
+            "text": "今は連れていける死霊がいない。状態を整えて、また出発できる。道中で新たな核を結ぶかどうかも、選び直せる。"
+          }
+        ],
+        "bindings": {}
+      }
+    ]
+  },
+  "definition": [
+    {
+      "id": "NBO_TEXT_BEGIN",
+      "eventId": "NBO_BEGIN",
+      "phase": "BEFORE",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "下り道の入口",
+      "objective": "魔界の下り道を調べる",
+      "usesFacts": [],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "魔王は、親友だった勇者を殺した。そして、その魂を{player_name}の魂へ縛り付けた。仇である魔王への道を求め、今は魔界縁辺の拠点にいる。ここから先は、陥没した王都へ下る道だ。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "魔王を追う。奪われた命の報いは、あいつに受けさせる。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "声は届いているね。歩く身体は一つでも、ここにいる。"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "{player_name}は闇の力を持つ魔族のネクロマンサーであり、勇者でもある。武器を振るうのも術を結ぶのも、同じ一つの身体だ。親友の声は、その内側から届く。"
+        }
+      ],
+      "bindings": {
+        "player_name": {
+          "kind": "PROTAGONIST_NAME"
+        }
+      },
+      "siteId": "B0",
+      "gate": "BEFORE_OBJECTIVE",
+      "conditionGroup": "NBO_TEXT_BEGIN"
+    },
+    {
+      "id": "NBO_TEXT_BEGIN_AFTER",
+      "eventId": "NBO_BEGIN",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "王都へ",
+      "objective": "王都へ下り、通れる街道を調べる",
+      "usesFacts": [
+        "NBO_PURPOSE"
+      ],
+      "lines": [
+        {
+          "speaker": "PROTAGONIST",
+          "text": "まずは王都へ。通れる道を確かめる。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "戻る道も見ておこう。進めなくなってからでは遅い。"
+        }
+      ],
+      "bindings": {},
+      "siteId": "B0",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_TEXT_BEGIN_AFTER"
+    },
+    {
+      "id": "NBO_TEXT_EDGE",
+      "eventId": "NBO_EDGE",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "陥没した王都",
+      "objective": "街道の入口を確保する",
+      "usesFacts": [
+        "NBO_EDGE_REACHED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "崩れた街並みの向こうで、街道がさらに下へ続いている。入口を塞いでいた獣が、こちらを向いた。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "来るぞ。"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "{player_name}は自分の武器を構えた。闇を宿すその身体で、勇者の力を振るう。"
+        }
+      ],
+      "bindings": {
+        "player_name": {
+          "kind": "PROTAGONIST_NAME"
+        }
+      },
+      "siteId": "D1_ENTRY",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_TEXT_EDGE"
+    },
+    {
+      "id": "NBO_TEXT_FIRST",
+      "eventId": "NBO_FIRST",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "残された身体",
+      "objective": "身体に残るものを確かめる",
+      "usesFacts": [
+        "NBO_FIRST_VICTORY"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "獣は動かなくなった。身体には、かつての動きをなぞるような残滓が留まっている。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "この身体なら、残滓を核に死霊を結べる。死んだ獣そのものを、生き返らせるわけじゃない。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "こうして内側にいるのとは、違うんだな。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "ああ。親友のままだ。"
+        }
+      ],
+      "bindings": {},
+      "siteId": "D1_ENTRY",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_TEXT_FIRST"
+    },
+    {
+      "id": "NBO_TEXT_ACQUIRED",
+      "eventId": "NBO_DECIDE",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "FIRST_CHOICE_ACQUIRE",
+      "title": "ひとつの核",
+      "objective": "近くの準備点で編成を確かめる",
+      "usesFacts": [
+        "NBO_BODY_DECIDED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "ひとつの核が結ばれた。生まれた死霊は、これから同じ個体として戦いを重ねていく。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "連れていくなら、先に形を整える。"
+        }
+      ],
+      "bindings": {},
+      "siteId": "D1_ENTRY",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_DECIDE:BODY_CHOICE"
+    },
+    {
+      "id": "NBO_TEXT_MATERIAL",
+      "eventId": "NBO_DECIDE",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "FIRST_CHOICE_MATERIAL",
+      "title": "残滓を収める",
+      "objective": "近くの準備点へ進む",
+      "usesFacts": [
+        "NBO_BODY_DECIDED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "{player_name}は身体から一般の残滓を収めた。死霊の核は作らなかった。"
+        }
+      ],
+      "bindings": {
+        "player_name": {
+          "kind": "PROTAGONIST_NAME"
+        }
+      },
+      "siteId": "D1_ENTRY",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_DECIDE:BODY_CHOICE"
+    },
+    {
+      "id": "NBO_TEXT_PASS",
+      "eventId": "NBO_DECIDE",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "FIRST_CHOICE_PASS",
+      "title": "身体を残す",
+      "objective": "近くの準備点へ進む",
+      "usesFacts": [
+        "NBO_BODY_DECIDED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "{player_name}は身体をその場に残した。先で出会う魔物からも、死霊を得る機会はある。"
+        }
+      ],
+      "bindings": {
+        "player_name": {
+          "kind": "PROTAGONIST_NAME"
+        }
+      },
+      "siteId": "D1_ENTRY",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_DECIDE:BODY_CHOICE"
+    },
+    {
+      "id": "NBO_TEXT_PREPARE",
+      "eventId": "NBO_PREPARE",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "引き返せる場所",
+      "objective": "編成を確かめて街道へ進む",
+      "usesFacts": [
+        "NBO_SAFE_REGISTERED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "入口近くの退避場所から、拠点への帰路を確かめた。ここなら準備を整えられる。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "進むか、いったん戻るか。ここなら選べる。"
+        }
+      ],
+      "bindings": {},
+      "siteId": "D1_SAFE",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_TEXT_PREPARE"
+    },
+    {
+      "id": "NBO_TEXT_PREPARE_OWNED",
+      "eventId": "NBO_PREPARE",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "OWNED_POSITIVE",
+      "title": "連れていく死霊",
+      "objective": "出撃する個体と方針を選ぶ",
+      "usesFacts": [
+        "NBO_SAFE_REGISTERED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "所持する核から、連れていく死霊を選べる。編成できるのは三体まで。今いる個体を連れるか、一人で進むかを決める。"
+        }
+      ],
+      "bindings": {},
+      "siteId": "D1_SAFE",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_PREPARE:OWNED"
+    },
+    {
+      "id": "NBO_TEXT_PREPARE_SOLO",
+      "eventId": "NBO_PREPARE",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "OWNED_ZERO",
+      "title": "一人で進む",
+      "objective": "武器と状態を確かめる",
+      "usesFacts": [
+        "NBO_SAFE_REGISTERED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "今は連れていける死霊がいない。{player_name}自身の武器と力で進める。道中では、魔物から新たな核を結べるか確かめることもできる。"
+        }
+      ],
+      "bindings": {
+        "player_name": {
+          "kind": "PROTAGONIST_NAME"
+        }
+      },
+      "siteId": "D1_SAFE",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_PREPARE:OWNED"
+    },
+    {
+      "id": "NBO_TEXT_SURVEY",
+      "eventId": "NBO_SURVEY",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "崩落した街道",
+      "objective": "街道の奥で下り道を確かめる",
+      "usesFacts": [
+        "NBO_STREET_SURVEYED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "崩落した街道の奥に、大きな影がうずくまっている。足元の横道には硬い殻を引きずる跡、崩れた回廊には浮遊する灯が見えた。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "奥を通る前に、脇を調べてもいい。戻るなら今だ。"
+        }
+      ],
+      "bindings": {},
+      "siteId": "D1_STREET",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_TEXT_SURVEY"
+    },
+    {
+      "id": "NBO_TEXT_SHELL",
+      "eventId": "NBO_SHELL",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "殻を持つ魔物",
+      "objective": "獲得するか決め、準備点で比較する",
+      "usesFacts": [
+        "NBO_SHELL_VICTORY"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "硬い殻を持つ魔物が倒れた。その身体には、身をかばう動きの残滓がある。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "核を結べば、護りを担う個体になる。連れていくかは、戻ってから決める。"
+        }
+      ],
+      "bindings": {},
+      "siteId": "D1_SIDE_SHELL",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_TEXT_SHELL"
+    },
+    {
+      "id": "NBO_TEXT_WISP",
+      "eventId": "NBO_WISP",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "回廊の灯",
+      "objective": "獲得するか決め、準備点で比較する",
+      "usesFacts": [
+        "NBO_WISP_VICTORY"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "灯をまとった魔物が倒れた。残された身体には、揺らぎをまとった残滓がある。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "この揺らぎを、敵の構えを乱す術にできるだろうか。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "相手と順番次第だ。試すなら、まず核を結ぶ。"
+        }
+      ],
+      "bindings": {},
+      "siteId": "D1_SIDE_WISP",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_TEXT_WISP"
+    },
+    {
+      "id": "NBO_TEXT_GUARDIAN_BEFORE",
+      "eventId": "NBO_GUARDIAN",
+      "phase": "BEFORE",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "街道の番獣",
+      "objective": "番獣の構えを見て対処する",
+      "usesFacts": [],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "街道を塞ぐ番獣が身を起こした。肩を沈め、重い一撃の構えを取る。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "構えている。踏み込むなら、次の動きを見てからだ。"
+        }
+      ],
+      "bindings": {},
+      "siteId": "D1_GATE",
+      "gate": "VISIBLE_HEAVY_PREPARATION",
+      "conditionGroup": "NBO_TEXT_GUARDIAN_BEFORE"
+    },
+    {
+      "id": "NBO_TEXT_GUARDIAN_AFTER",
+      "eventId": "NBO_GUARDIAN",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "静まった街道",
+      "objective": "亡骸と通路を調べる",
+      "usesFacts": [
+        "NBO_GUARDIAN_DEFEATED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "番獣は倒れた。通路を調べようとした{player_name}が、その亡骸の前で足を止める。"
+        }
+      ],
+      "bindings": {
+        "player_name": {
+          "kind": "PROTAGONIST_NAME"
+        }
+      },
+      "siteId": "D1_GATE",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_TEXT_GUARDIAN_AFTER"
+    },
+    {
+      "id": "NBO_TEXT_REMNANT",
+      "eventId": "NBO_REMNANT",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "同じ動きの残るもの",
+      "objective": "見た異常を記録する",
+      "usesFacts": [
+        "NB_FACT_REMNANT"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "亡骸に残る影が、途切れたはずの動きをもう一度なぞった。身体の動きとは、わずかにずれている。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "さっきの残滓とは違う。同じ形を写して、繰り返している。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "誰かが、そこにいるのか。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "分からない。今は結ばない。見たことだけ覚えておく。"
+        }
+      ],
+      "bindings": {},
+      "siteId": "D1_GATE",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_TEXT_REMNANT"
+    },
+    {
+      "id": "NBO_NOTICE_REMNANT",
+      "eventId": "NBO_REMNANT",
+      "phase": "AFTER",
+      "channel": "NOTICE",
+      "condition": "ALWAYS",
+      "title": "亡骸の観測",
+      "objective": "街道の先を調べる",
+      "usesFacts": [
+        "NB_FACT_REMNANT"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "亡骸で通常と異なる残り方を観測した。由来はまだ分からない。"
+        }
+      ],
+      "bindings": {},
+      "siteId": "D1_GATE",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_NOTICE_REMNANT"
+    },
+    {
+      "id": "NBO_TEXT_BANDIT",
+      "eventId": "NBO_BANDIT",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "頭上の飛空艇",
+      "objective": "手元の成果と帰路を確かめる",
+      "usesFacts": [
+        "NB_FACT_BANDIT_MET"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "大空洞の上方から、飛空艇の影が街道を横切った。盗賊団の首領が、番獣から得た戦利品へ目を向ける。"
+        },
+        {
+          "speaker": "BANDIT_LEADER",
+          "text": "その獲物、もう自分のものにしたつもりか。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "欲しいなら、自分で探せ。"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "首領は返事を残さず、艇へ身を戻した。艇影は王都の天井沿いを進み、同じ大空洞の柱の陰へ消えた。"
+        }
+      ],
+      "bindings": {},
+      "siteId": "D1_GATE",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_TEXT_BANDIT"
+    },
+    {
+      "id": "NBO_TEXT_PASSAGE",
+      "eventId": "NBO_PASSAGE",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "街道の先",
+      "objective": "いったん拠点へ戻り、次の探索を整える",
+      "usesFacts": [
+        "NBO_PASSAGE_CONFIRMED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "瓦礫の間から、さらに下へ続く道が見つかった。先はまだ歩いていない。ここまでの道と退避場所を確かめ、帰路へ向き直る。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "先には進める。だが、今は戻る。見たものを整理する。"
+        }
+      ],
+      "bindings": {},
+      "siteId": "D1_GATE",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_TEXT_PASSAGE"
+    },
+    {
+      "id": "NBO_TEXT_RETURN",
+      "eventId": "NBO_RETURN",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "帰路の向こう",
+      "objective": "状態を整え、街道の先へ再出撃する",
+      "usesFacts": [
+        "NBO_FIRST_LOOP_RETURNED",
+        "NB_FACT_REMNANT"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "魔界縁辺の拠点へ戻った。王都へ続く帰路も、亡骸で見た異常も、消えてはいない。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "あの影のこと、まだ分からないままだ。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "だから調べる。魔王への道も、その先にある。"
+        }
+      ],
+      "bindings": {},
+      "siteId": "B0",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_TEXT_RETURN"
+    },
+    {
+      "id": "NBO_TEXT_RETURN_OWNED",
+      "eventId": "NBO_RETURN",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "OWNED_POSITIVE",
+      "title": "残った核",
+      "objective": "個体の状態と編成を比較する",
+      "usesFacts": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "持ち帰った核は、それぞれ獲得した同じ個体のものだ。離散した死霊がいれば、ここで同じ核から再構成できる。次に連れる個体と方針を選び直す。"
+        }
+      ],
+      "bindings": {},
+      "siteId": "B0",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_RETURN:OWNED"
+    },
+    {
+      "id": "NBO_TEXT_RETURN_SOLO",
+      "eventId": "NBO_RETURN",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "OWNED_ZERO",
+      "title": "次の備え",
+      "objective": "状態を整え、獲得の機会を選ぶ",
+      "usesFacts": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "今は連れていける死霊がいない。状態を整えて、また出発できる。道中で新たな核を結ぶかどうかも、選び直せる。"
+        }
+      ],
+      "bindings": {},
+      "siteId": "B0",
+      "gate": "OBSERVED_PERSONAL_RESULT",
+      "conditionGroup": "NBO_RETURN:OWNED"
+    }
+  ],
+  "contract": {
+    "storyVersion": "1.0.0",
+    "runtimeVersions": [
+      "NB-OPENING-1.0.0",
+      "NB-NARRATIVE-1.0.0"
+    ],
+    "scope": "REGISTERED_OPENING_STORY_DEFINITION_NOT_SAVE",
+    "maxBytes": 524288,
+    "maxNodes": 50000,
+    "maxDepth": 40,
+    "maxScenes": 128,
+    "maxPagesPerScene": 32,
+    "eventSites": {
+      "NBO_BEGIN": "B0",
+      "NBO_EDGE": "D1_ENTRY",
+      "NBO_FIRST": "D1_ENTRY",
+      "NBO_DECIDE": "D1_ENTRY",
+      "NBO_PREPARE": "D1_SAFE",
+      "NBO_SURVEY": "D1_STREET",
+      "NBO_SHELL": "D1_SIDE_SHELL",
+      "NBO_WISP": "D1_SIDE_WISP",
+      "NBO_GUARDIAN": "D1_GATE",
+      "NBO_REMNANT": "D1_GATE",
+      "NBO_BANDIT": "D1_GATE",
+      "NBO_PASSAGE": "D1_GATE",
+      "NBO_RETURN": "B0"
+    },
+    "variables": [
+      {
+        "name": "player_name",
+        "handling": "BOUND_FROM_OBSERVED_RUNTIME_CONTEXT"
+      },
+      {
+        "name": "player_weapon",
+        "handling": "UNSUPPORTED_IN_OPENING_1_0"
+      },
+      {
+        "name": "player_weapon_type",
+        "handling": "UNSUPPORTED_IN_OPENING_1_0"
+      },
+      {
+        "name": "ally_dps",
+        "handling": "UNSUPPORTED_IN_OPENING_1_0"
+      },
+      {
+        "name": "ally_dps_weapon",
+        "handling": "UNSUPPORTED_IN_OPENING_1_0"
+      },
+      {
+        "name": "ally_tank",
+        "handling": "UNSUPPORTED_IN_OPENING_1_0"
+      },
+      {
+        "name": "ally_tank_weapon",
+        "handling": "UNSUPPORTED_IN_OPENING_1_0"
+      },
+      {
+        "name": "ally_heal",
+        "handling": "UNSUPPORTED_IN_OPENING_1_0"
+      },
+      {
+        "name": "floor",
+        "handling": "BOUND_FROM_OBSERVED_RUNTIME_CONTEXT"
+      },
+      {
+        "name": "tier_theme",
+        "handling": "BOUND_FROM_OBSERVED_RUNTIME_CONTEXT"
+      },
+      {
+        "name": "boss_name",
+        "handling": "UNSUPPORTED_IN_OPENING_1_0"
+      },
+      {
+        "name": "gimmick_name",
+        "handling": "UNSUPPORTED_IN_OPENING_1_0"
+      },
+      {
+        "name": "sub_dungeon_name",
+        "handling": "UNSUPPORTED_IN_OPENING_1_0"
+      },
+      {
+        "name": "unique_weapon",
+        "handling": "UNSUPPORTED_IN_OPENING_1_0"
+      },
+      {
+        "name": "tier_low_ore",
+        "handling": "UNSUPPORTED_IN_OPENING_1_0"
+      },
+      {
+        "name": "tier_high_ore",
+        "handling": "UNSUPPORTED_IN_OPENING_1_0"
+      }
+    ],
+    "availableBindings": {
+      "player_name": "PROTAGONIST_NAME",
+      "floor": "SITE_DEPTH",
+      "tier_theme": "SITE_LABEL"
+    },
+    "absentActors": "NEVER_FILL_WITH_LIVING_ALLIES_OR_COMPANION_SOUL",
+    "gameplayFromPresentation": false,
+    "beforeGuardian": "ACTUAL_PUBLIC_HEAVY_PREPARATION",
+    "modes": [
+      "NORMAL",
+      "FAST"
+    ],
+    "bakePolicy": "CANONICAL_REGISTERED_SOURCE_ONLY",
+    "semanticReview": "REGISTERED_SOURCE_REVIEW_PLUS_STATIC_CHECKS_NOT_ARBITRARY_PROSE_PROOF"
+  },
+  "canon": {
+    "chapters": 13,
+    "beats": 18,
+    "facts": 25,
+    "digest": "c6d9fc1de8b49f7505868e4e0c2b732a9b6cab0a9f35104d43eddc570c40305a",
+    "coverage": "FIXED_CAUSALITY_DEFINITIONS_NOT_FULL_CHAPTER_REACHABILITY"
+  },
+  "provenance": {
+    "storyVersion": "1.0.0",
+    "scope": "REGISTERED_OPENING_STORY_SOURCES_NOT_SAVE_OR_PROGRESS",
+    "files": {
+      "docs/design/necromance-reframe/sources/00-character-overview.md": "cea59c767fdb1f7da40a7c2d60e6ba5ea684c14174554288243a29e28fd68dc3",
+      "docs/design/necromance-reframe/sources/33-world-and-overall-plot.md": "ec094ce584b9c02ca2b7454031c3061d4bd65590b0b73c43e9c5efa414b38a93",
+      "docs/design/necromance-reframe/sources/35-part-one-lore.md": "0eef19bda29c1915e60e3d3e2a5168172cbc9056491c89d4baffe609b0da6a19",
+      "docs/design/necromance-reframe/sources/36-part-one-plot.md": "8e392798376c35a1614bab1d3fd0de46956410d8aa1506fe275693adc67eb86e",
+      "docs/specs/necromance_authoring_catalog.json": "a924782e52d2401479953da672fd815bb290491958a6d0db0835ec765def0a4d",
+      "docs/specs/necromance_opening_story_design.json": "90325acae100f54ca70c3da3398ec88c6e1f8f1670469d8b4244af0a0b998630",
+      "docs/specs/necromance_story_intent.json": "91d0c51a09fa4cf87e4d1dca6cc986131a1f875df3ec825334f656d6a46cb508",
+      "packages/cardinal-engine/src/execution/NecromanceOpeningRules.ts": "ecaaabc8c1aa70f2716340bce5bb52c27dfbd882054b8e14044a02492fb8e0c9",
+      "packages/cardinal-engine/src/floors/CanonicalDigest.ts": "0841cfb6953cbea8ee04cf68ca878259417c113f93b10d2e54e3c1334ff946b4",
+      "packages/cardinal-engine/src/story/NecromanceStoryContract.ts": "2f11c3f4d732fb4ec263c4d0882cc72b2ff0b19ac62c98afff812cb30552f475",
+      "packages/cardinal-engine/src/story/NecromanceStoryPackage.ts": "73422e92e54449528575003527a3fe0a54a547d28d774c038e71e5433a17d7c7",
+      "packages/cardinal-engine/src/text/NarrativeGovernance.ts": "be7211ddf2b4b7fb50c79003827a9dbaf483d07a316b92b65d09c2b3c7c7260a",
+      "scripts/sync-necromance-story.mjs": "c0cc4d7fc3e83f988b4496dcc2051a1d9e360ea627f47c34258b4b16063db5cd"
+    },
+    "digest": "e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709"
+  },
+  "validation": {
+    "canonicalRegisteredSource": true,
+    "checks": [
+      "STRICT_JSON_AND_VERSION",
+      "SHARED_VOCABULARY",
+      "SIXTEEN_VARIABLE_POLICIES",
+      "PERSONAL_RESULT_AND_KNOWLEDGE_GATES",
+      "CURRENT_PUBLIC_PREPARATION",
+      "FIXED_TRAGEDY_RELEASE_ENDING_CAUSALITY"
+    ],
+    "semanticReview": "REGISTERED_SOURCE_REVIEW",
+    "compiledDigest": "c720e4caa563a9a66bd05244c2f057d143d5d8f29fd57695dc5e9c1246c4c6fe",
+    "canonicalRegeneration": true
+  },
+  "digest": "7809da0b4ef589180495c21ebfb9d0cdca2cfdc20120f63a8c86acc4ea0001d6"
+}

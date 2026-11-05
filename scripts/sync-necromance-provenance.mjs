@@ -11,7 +11,7 @@ try {
   if (!args.includes('--preflight')) {
     const graph = await buildGraph(root, registry);
     const target = args.includes('--engine') ? 'engine' : 'all';
-    for (const name of ['sync-masters.mjs', 'sync-necromance-foundation.mjs', 'sync-necromance-authoring.mjs', ...(target === 'all' ? ['sync-necromance-mcp.mjs'] : [])]) {
+    for (const name of ['sync-masters.mjs', 'sync-necromance-foundation.mjs', 'sync-necromance-authoring.mjs', ...(registry.schemaVersion === '1.1.0' ? ['sync-necromance-story.mjs'] : []), ...(target === 'all' ? ['sync-necromance-mcp.mjs'] : [])]) {
       const result = spawnSync(process.execPath, [resolve(root, 'scripts', name), '--check'], { cwd: root, encoding: 'utf8' });
       if (result.status !== 0) throw new Error(result.stderr || result.stdout || 'Existing component check failed');
     }

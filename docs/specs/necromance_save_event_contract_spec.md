@@ -1,3 +1,5 @@
+> NB3-03追加: [正規物語契約](necromance_story_runtime_spec.md)がNB-NARRATIVE-1.0.0/schema 1.2.0の観測本文/既読/ページ/再開と旧序盤版からの明示移行を定義する。以下の設計JSONはNB1-04当時の非実行契約として保持する。
+
 # NB1-04 保存・イベント・移行の設計契約
 
 制定日: 2026-11-05。設計契約版 `NB-SAVE-EVENT-CONTRACT-1.0.0`。[構造化契約](necromance_save_event_contract.json)を保存のフィールド・不変条件・イベント・移行表の正本とする。[規則正本](necromance_rules_authority_spec.md)、[基礎計算版](necromance_foundation_spec.md)、[旧資産台帳](necromance_legacy_skill_ledger_spec.md)を入力にしたDESIGN成果物である。新しいcodec/DB/Runtime/APIは今回実装しない。

@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: formal story export regenerates exactly, refuses reuse and detects altered exported prose
+ok 1 - formal story export regenerates exactly, refuses reuse and detects altered exported prose
+  ---
+  duration_ms: 1034.628292
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1078.604667

@@ -1,0 +1,109 @@
+import { NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_VERSION, NecromanceStoryPackage, NecromanceOpeningRules } from '@necromance/cardinal-engine';
+import type { NecromanceSave, NarrativePresentation, Command } from '../necromance/NecromanceState.js';
+import { stableId, createNecromanceGame, applyNecromanceCommand } from '../necromance/NecromanceRuntime.js';
+import { fail, integer, member } from '../necromance/NecromanceValidation.js';
+
+export const hasNarrativeRuntime = (s: NecromanceSave) => s.rules.rulesetVersion === NECROMANCE_NARRATIVE_VERSION;
+function empty(): NarrativePresentation {
+  return { packageDigest: NecromanceStoryPackage.registered().digest, entries: [], seenPages: {}, skippedEntryIds: [], resumePages: {}, cursor: null, mode: 'NORMAL' };
+}
+/** Observation captures the selected variant and context once, separately from reads and results. */
+export function captureNecromanceStory(s: NecromanceSave, commandId: string | null, revision: number) {
+  const n = s.presentation!.narrative!, facts = s.knowledge!.factsByViewer[s.identity.protagonistId], pkg = NecromanceStoryPackage.registered();
+  for (const scene of pkg.definition) {
+    if (s.expedition.siteId !== scene.siteId || scene.usesFacts.some(f => !Object.hasOwn(facts, f))) continue;
+    let source: string;
+    if (scene.gate === 'OBSERVED_PERSONAL_RESULT') {
+      const result = s.story!.results[scene.eventId];
+      if (!result || result.ownerId !== s.identity.protagonistId || result.causeCommandId !== commandId) continue;
+      source = result.resultId;
+    } else if (scene.gate === 'BEFORE_OBJECTIVE') {
+      if (commandId !== null || s.story!.results.NBO_BEGIN || !facts.NB_FACT_BOUND_FRIEND) continue;
+      source = facts.NB_FACT_BOUND_FRIEND.sourceResultId;
+    } else {
+      const b = s.combat, encounter = b && s.story!.encounters[b.encounterId];
+      if (!b || b.phase === 'SETTLED' || encounter?.definitionId !== 'NBO_ENCOUNTER_GUARDIAN' || b.control?.enemyIntent?.kind !== 'HEAVY') continue;
+      const preparation = [...s.events.outbox].reverse().find(e => e.causeCommandId === commandId && e.kind === 'ENEMY_PREPARED' && e.payload.kind === 'HEAVY' && e.payload.actorId === b.participants.find(p => p.role === 'ENEMY')?.id);
+      if (!preparation) continue;
+      source = b.encounterId;
+    }
+    const first = s.ownership.opportunities.find(o => o.opportunityId === s.story!.firstOpportunityId)?.choice;
+    if (scene.condition === 'OWNED_ZERO' && s.ownership.ownedIds.length !== 0 || scene.condition === 'OWNED_POSITIVE' && s.ownership.ownedIds.length === 0
+      || scene.condition.startsWith('FIRST_CHOICE_') && scene.condition !== 'FIRST_CHOICE_' + first) continue;
+    const groupKey = source + ':' + scene.conditionGroup;
+    if (n.entries.some(e => e.groupKey === groupKey)) continue;
+    const site = NecromanceOpeningRules.site(s.expedition.siteId!);
+    const values: Record<string, string> = { player_name: s.identity.name, floor: String(site.depth), tier_theme: site.label };
+    const bindings = Object.fromEntries(Object.keys(scene.bindings).map(key => [key, values[key]]));
+    n.entries.push({ entryId: stableId('story_entry', s.worldId, groupKey), sceneId: scene.id, groupKey, sourceResultId: source, observedAtRevision: revision, siteId: site.id, bindings });
+  }
+}
+export function initializeNecromanceStory(s: NecromanceSave) {
+  s.schemaVersion = '1.2.0'; s.presentation!.narrative = empty(); captureNecromanceStory(s, null, s.revision);
+}
+/** Reconstruct observations at each historical state; never infer past ownership from the present. */
+function reconstruct(s: NecromanceSave) {
+  if (s.receipts.initial.rulesetVersion !== NECROMANCE_OPENING_VERSION) return fail('UNSUPPORTED_NARRATIVE_HISTORY');
+  let replay = createNecromanceGame(s.receipts.initial), narrative = empty();
+  replay.presentation!.narrative = narrative; captureNecromanceStory(replay, null, 0);
+  for (const c of s.receipts.commands) {
+    replay = applyNecromanceCommand(replay, c).save;
+    replay.presentation!.narrative = narrative; captureNecromanceStory(replay, c.commandId, replay.revision); narrative = replay.presentation!.narrative!;
+  }
+  return narrative;
+}
+export function upgradeNecromanceStory(s: NecromanceSave) { const n = reconstruct(s); s.schemaVersion = '1.2.0'; s.presentation!.narrative = n; }
+function entry(s: NecromanceSave, entryId: string) {
+  const n = s.presentation!.narrative!, e = n.entries.find(e => e.entryId === entryId);
+  if (!e) return fail('UNKNOWN_OBSERVED_STORY_ENTRY');
+  const scene = NecromanceStoryPackage.registered().definition.find(d => d.id === e.sceneId)!;
+  return { n, e, scene };
+}
+function seen(n: NarrativePresentation, entryId: string, pageIndex: number) {
+  const pages = n.seenPages[entryId] ??= []; if (!pages.includes(pageIndex)) pages.push(pageIndex);
+  n.resumePages[entryId] = pageIndex;
+}
+/** Presentation operations produce no gameplay/domain events or knowledge. */
+export function resolveNecromanceStoryOperation(s: NecromanceSave, c: Command) {
+  const op = c.operation; if (!op.kind.startsWith('STORY_')) return false;
+  if (!hasNarrativeRuntime(s)) return fail('NARRATIVE_RUNTIME_REQUIRED');
+  const n = s.presentation!.narrative!;
+  switch (op.kind) {
+    case 'STORY_SET_MODE': member(op.mode, ['NORMAL', 'FAST']); n.mode = op.mode; break;
+    case 'STORY_OPEN': {
+      const { scene } = entry(s, op.entryId), page = op.pageIndex === null ? n.resumePages[op.entryId] ?? 0 : op.pageIndex;
+      integer(page, 0, scene.lines.length - 1); n.cursor = { entryId: op.entryId, pageIndex: page }; seen(n, op.entryId, page); break;
+    }
+    case 'STORY_NEXT': {
+      if (!n.cursor) return fail('STORY_CURSOR_REQUIRED'); const { scene } = entry(s, n.cursor.entryId);
+      if (n.cursor.pageIndex + 1 === scene.lines.length) n.cursor = null;
+      else { n.cursor.pageIndex++; seen(n, n.cursor.entryId, n.cursor.pageIndex); } break;
+    }
+    case 'STORY_CLOSE': n.cursor = null; break;
+    case 'STORY_SKIP': {
+      const { scene } = entry(s, op.entryId); for (let page = 0; page < scene.lines.length; page++) seen(n, op.entryId, page);
+      if (!n.skippedEntryIds.includes(op.entryId)) n.skippedEntryIds.push(op.entryId);
+      if (n.cursor?.entryId === op.entryId) n.cursor = null; break;
+    }
+  }
+  return true;
+}
+/** Pure projection: callers cannot supply knowledge, a viewer or a replacement package. */
+export function projectNecromanceStory(s: NecromanceSave, view: 'CURRENT' | 'HISTORY' = 'CURRENT') {
+  member(view, ['CURRENT', 'HISTORY']);
+  if (![NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION].includes(s.rules.rulesetVersion)) return fail('NARRATIVE_RUNTIME_REQUIRED');
+  const n = hasNarrativeRuntime(s) ? s.presentation!.narrative! : reconstruct(s), pkg = NecromanceStoryPackage.registered();
+  if (n.packageDigest !== pkg.digest) return fail('STORY_PACKAGE_BINDING_MISMATCH');
+  const observed = n.entries.map(e => {
+    const scene = pkg.definition.find(d => d.id === e.sceneId)!;
+    const render = (t: string) => t.replace(/\{([^{}]+)\}/g, (_, key: string) => e.bindings[key]);
+    const pages = scene.lines.map((line, pageIndex) => ({ pageIndex, role: line.speaker,
+      speaker: line.speaker === 'NARRATOR' ? null : line.speaker === 'PROTAGONIST' ? s.identity.name : line.speaker === 'COMPANION_SOUL' ? '同居する親友' : '盗賊団の首領', text: render(line.text), seen: n.seenPages[e.entryId]?.includes(pageIndex) ?? false }));
+    return { entryId: e.entryId, sceneId: e.sceneId, sourceResultId: e.sourceResultId, siteId: e.siteId, observedAtRevision: e.observedAtRevision,
+      title: render(scene.title), objective: render(scene.objective), channel: scene.channel, pages,
+      read: pages.every(p => p.seen), skipped: n.skippedEntryIds.includes(e.entryId), resumePage: n.resumePages[e.entryId] ?? 0 };
+  });
+  return { scope: 'OBSERVED_OPENING_NARRATIVE_NOT_FULL_CHAPTER_REACHABILITY', rulesetVersion: s.rules.rulesetVersion, packageDigest: n.packageDigest,
+    stateChanged: false, mode: n.mode, cursor: structuredClone(n.cursor), unreadCount: observed.filter(e => !e.read).length,
+    entries: observed.filter(e => view === 'HISTORY' || !e.read || n.cursor?.entryId === e.entryId) };
+}

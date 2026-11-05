@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-05-nb3-02-complete-1",
+  "planRevision": "2026-11-05-nb3-03-complete-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -17,7 +17,7 @@
     "ADOPTED"
   ],
   "taskOrder": "DEPENDENCY_GRAPH_NOT_ARRAY_ORDER",
-  "rulesetVersion": "NB-OPENING-1.0.0",
+  "rulesetVersion": "NB-NARRATIVE-1.0.0",
   "decisions": [
     {
       "id": "D-WORLD",
@@ -473,6 +473,13 @@
       "availability": "EXISTING",
       "prerequisites": [],
       "note": "Requires a fresh --output. Runs 48 normal-command paths, runtime tests, CLI/stdio/localhost SSE, legacy replay and the NB2 1000-trial audit. Game remains NOT_READY."
+    },
+    "verify-necromance-story": {
+      "command": "npm run verify:necromance:story",
+      "kind": "NPM_SCRIPT",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Fresh --output required. Registered opening story compile/bake, presentation/save, 48 paths in three modes, CLI/stdio/localhost SSE and old replay. Later chapters and game remain unverified."
     }
   },
   "verificationProfiles": {
@@ -751,6 +758,16 @@
       "plannedChecks": [
         "Execute normal starting state, body choices, 0-3 formations, route/survey/acquisition/return and checkpoint replay; keep formal narrative bake separate.",
         "Reject unknown body qualification, forged personal results/knowledge, replay/receipt/storage conflicts and preserve all four older execution versions."
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-story": {
+      "commands": [
+        "verify-necromance-story"
+      ],
+      "plannedChecks": [
+        "Regenerate the reviewed source, reject modified/foreign packages and unsupported variable bindings.",
+        "Audit all 22 opening scenes in normal paths, display modes, cursor reload and retry without changing gameplay; keep later chapter reachability unimplemented."
       ],
       "requiresHumanOrDevice": false
     }
@@ -2269,7 +2286,7 @@
       "id": "NB3-03",
       "stage": "NB3",
       "title": "検閲・変数整合・ベイク・到達監査",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB3-02",
@@ -2305,7 +2322,12 @@
         "scripts/bake-tier1.mjs",
         "docs/specs/necromance_opening_story_design.json",
         "packages/cardinal-engine/src/execution/NecromanceOpeningRules.ts",
-        "packages/core-runtime/src/narrative/NecromanceOpeningRuntime.ts"
+        "packages/core-runtime/src/narrative/NecromanceOpeningRuntime.ts",
+        "docs/specs/necromance_story_runtime_spec.md",
+        "docs/specs/necromance_story_intent.json",
+        "packages/cardinal-engine/src/story/NecromanceStoryPackage.ts",
+        "packages/core-runtime/src/narrative/NecromanceStoryRuntime.ts",
+        "packages/cardinal-mcp/src/simulator/NecromanceStoryAuditor.ts"
       ],
       "changeScope": [
         "docs/specs/",
@@ -2314,19 +2336,35 @@
         "scripts/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "packages/core-runtime/",
+        "packages/cardinal-mcp/",
+        "package.json",
+        "AGENTS.md",
+        "docs/design/necromance-reframe/evidence/nb3-03-2026-11-05/"
       ],
       "deliverables": [
-        "検閲・変数整合・ベイク・到達監査"
+        "登録済み序盤22場面の検閲/16変数/正式ベイクと出所",
+        "NB-NARRATIVE-1.0.0の観測分岐/ページ既読/途中保存/旧5版再生",
+        "48通常経路×表示3方式の到達証跡、独立MCP/CLI/stdio/localhost SSE契約"
       ],
       "verificationProfiles": [
-        "design",
-        "bake"
+        "necromance-story"
       ],
       "acceptanceCriteria": [
         "世界観へ整合したstory-weaverの手順で、禁止語・絵文字・16変数を検証し、物語パックをベイク。固定の悲劇、選べる行動、人物の知識、事件の順序と到達条件が一致する"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb3-03-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb3-03-2026-11-05/verification.json",
+        "docs/design/necromance-reframe/evidence/nb3-03-2026-11-05/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb3-03-2026-11-05/story-summary.json",
+        "docs/design/necromance-reframe/evidence/nb3-03-2026-11-05/save-story-page.json",
+        "docs/design/necromance-reframe/evidence/nb3-03-2026-11-05/save-story-return.json",
+        "docs/design/necromance-reframe/evidence/nb3-03-2026-11-05/bake/package.json",
+        "docs/design/necromance-reframe/evidence/nb3-03-2026-11-05/nb1-compat/report.json",
+        "docs/design/necromance-reframe/evidence/nb3-03-2026-11-05/game-not-ready/report.json"
+      ]
     },
     {
       "id": "NB4-01",

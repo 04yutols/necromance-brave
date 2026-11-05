@@ -1,0 +1,33 @@
+
+> @necromance/cardinal-engine@2.0.0 build
+> npm run compile && node ../../scripts/check-masters.mjs && node ../../scripts/sync-necromance-foundation.mjs --check && node ../../scripts/sync-necromance-authoring.mjs --check && node ../../scripts/sync-necromance-story.mjs --check && node ../../scripts/sync-necromance-provenance.mjs --write --engine
+
+
+> @necromance/cardinal-engine@2.0.0 compile
+> node ../../scripts/sync-necromance-provenance.mjs --preflight && node ../../scripts/sync-masters.mjs && node ../../scripts/sync-necromance-foundation.mjs && node ../../scripts/sync-necromance-authoring.mjs && node ../../scripts/sync-necromance-story.mjs && tsc -p tsconfig.json
+
+{"passed":true,"scope":"SOURCE_PROVENANCE_AND_OWNED_COPIES_ONLY","inventoryCount":4}
+{"scope":"NECROMANCE_FOUNDATION_PROVENANCE_ONLY","passed":true,"check":false,"files":12,"digest":"dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc"}
+{"passed":true,"scope":"AUTHORING_SOURCES_AND_PINNED_FOUNDATION_NOT_GAME_RULESET","check":false,"files":33,"digest":"a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8"}
+{"passed":true,"scope":"REGISTERED_OPENING_STORY_SOURCES_NOT_SAVE_OR_PROGRESS","check":false,"digest":"e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709","files":13}
+{
+  "passed": true,
+  "economyRulesetVersion": "1.0.0",
+  "scalingRulesetVersion": "2.2.0",
+  "trapRulesetVersion": "1.0.0",
+  "soulRulesetVersion": "1.0.0",
+  "progressionRulesetVersion": "1.0.0",
+  "soulRules": {
+    "passed": true,
+    "errors": [],
+    "skeletons": 14,
+    "fixedBosses": 10
+  },
+  "checkedFloors": 10,
+  "checkedFields": 188,
+  "drift": []
+}
+{"scope":"NECROMANCE_FOUNDATION_PROVENANCE_ONLY","passed":true,"check":true,"files":12,"digest":"dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc"}
+{"passed":true,"scope":"AUTHORING_SOURCES_AND_PINNED_FOUNDATION_NOT_GAME_RULESET","check":true,"files":33,"digest":"a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8"}
+{"passed":true,"scope":"REGISTERED_OPENING_STORY_SOURCES_NOT_SAVE_OR_PROGRESS","check":true,"digest":"e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709","files":13}
+{"passed":true,"scope":"SOURCE_PROVENANCE_AND_OWNED_COPIES_ONLY","expectedCopies":130,"graphDigest":"e0d159c1444a89e82d57d6b470695433e1a00afda1a324cdb6bad17bc359551a","sourceFiles":274}

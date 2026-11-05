@@ -1,3 +1,5 @@
+> NB3-03追加: 独立実行APIは[正規物語契約](necromance_story_runtime_spec.md)のcompile/validate/bake/project/auditを追加し、計11 tools/5 resourcesとなる。最新はNB-NARRATIVE-1.0.0。旧制作APIの予約操作は変更せず、全章/世界/UIは未対応とする。
+
 # NB2 実行・監査API
 
 2026-11-05。API 1.0.0。正本はpackages/cardinal-mcp/src/execution/api.tsのEXECUTION_TOOLS。宣言・厳格入力・CLI/stdio/SSE・resourceが同じ実装を呼ぶ。旧NB1の制作APIと固定authoring 1.0.0のsource digestを保つため、独立した実行入口を追加した。

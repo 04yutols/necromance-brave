@@ -79,3 +79,9 @@ engineをビルド後、`node scripts/audit-necromance-opening-design.mjs`で[�
 opening-progressはNB3-OPENING-PROGRESS-AUDIT-1.0.0の6条件（見送り単独、素材化単独、核を待機、1/2/3体）×既定8seed、2回実行、勝利後観測前/観測後接触前の二つの保存境界を要求する。監査による成長/個体/深度の付与は使用しない。全ルートの帰還、本人結果の順序、番獣の獲得不可、既存個体IDの保持、300コマンド以内の各戦闘/500コマンド以内の経路を検査する。各試行の完全操作列、成長/資源/行動と終端digestをgzip artifactへ保存する。
 
 圧縮/展開SHA-256とtraceDigest、件数/条件/出力要約の一致を照合し、SMOKE・欠落/重複・弱めた制限・監査操作の混入・改変artifactを拒否する。opening-testsとopening-progressの両方が成功した場合だけopening-runtimeをnotExecutedから外す。本文の正式検閲/ベイクを含むplayable-narrativeはNB3-03へ残す。新openingゲートは小区間の経路/本人結果/知識/保存の実証だけで、gameはNOT_READY/終了3を維持する。
+
+## NB3-03の正式物語profile
+
+`npm run verify:necromance:story -- --output dist/necromance-verification/story-UNIQUE`は既存opening profileへ物語engine/Runtime/exportテストと正式到達監査を追加する。独立MCPのCLI/stdio/localhost SSEで5個の新操作と版付きリソースも実行する。`story-reachability`は48通常経路をNORMAL/FAST/SKIPの144組で各2回実行し、22場面、途中のページ再開と再送、通常ゲーム状態の一致を要求する。パック/圧縮記録/展開/操作列のdigestと要約の対応を照合する。
+
+storyの専用engine/runtime/export/APIテストと完全到達監査が成功した場合だけplayable-narrativeをnotExecutedから除く。full-chapter-narrative、world-runtime、ui-natural-device-releaseは残す。storyゲートは登録済み序盤の本文/表示/到達だけを判定し、gameはNOT_READY/終了3を維持する。

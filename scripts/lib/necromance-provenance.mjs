@@ -38,7 +38,7 @@ const uniquePaths = paths => {
   return paths.map(safePath);
 };
 export function validateRegistry(r) {
-  if (!r || r.schemaVersion !== '1.0.0' || r.scope !== 'EXPLICIT_SOURCE_AND_COPY_OWNERSHIP_NOT_GAME_RULESET' || r.rulesetVersion !== null) fail('UNSUPPORTED_PROVENANCE_REGISTRY', '$', 'Unsupported source registry');
+  if (!r || !['1.0.0', '1.1.0'].includes(r.schemaVersion) || r.scope !== 'EXPLICIT_SOURCE_AND_COPY_OWNERSHIP_NOT_GAME_RULESET' || r.rulesetVersion !== null) fail('UNSUPPORTED_PROVENANCE_REGISTRY', '$', 'Unsupported source registry');
   const keys = ['schemaVersion', 'scope', 'rulesetVersion', 'inventories', 'documents', 'components', 'buildInputs', 'originals', 'compatibilityFixtures', 'copyGroups', 'canonicalDirectory'];
   if (Object.keys(r).sort().join(',') !== keys.sort().join(',')) fail('INVALID_PROVENANCE_REGISTRY', '$', 'Unknown or missing registry fields');
   uniquePaths(r.documents); uniquePaths(r.buildInputs);
@@ -51,7 +51,9 @@ export function validateRegistry(r) {
   for (const f of r.compatibilityFixtures) exact(f, ['kind', 'path', 'sha256']);
   exact(r.canonicalDirectory, ['root', 'prefix', 'files']);
   if (r.inventories.map(i => i.root).sort().join(',') !== '.agents/skills,packages/cardinal-engine/src,packages/cardinal-mcp/src,packages/core-runtime/src' || r.canonicalDirectory.root !== 'docs/specs' || r.canonicalDirectory.prefix !== 'necromance_') fail('INVALID_PROVENANCE_REGISTRY', '$', 'Required source and canonical document inventories cannot be omitted');
-  if (r.components.map(c => c.id).sort().join(',') !== 'authoring,foundation,mcp' || r.copyGroups.map(c => c.id).sort().join(',') !== 'authoring,foundation,legacy,mcp' || r.originals.length !== 4 || r.compatibilityFixtures.map(f => f.kind).sort().join(',') !== 'AUTHORING_COMPILED_1_0,AUTHORING_PACKAGE_1_0,FOUNDATION_1_0') fail('INVALID_PROVENANCE_REGISTRY', '$', 'Required generation components, originals or replay fixtures are missing');
+  const componentIds = r.schemaVersion === '1.1.0' ? 'authoring,foundation,mcp,narrative' : 'authoring,foundation,mcp';
+  const groupIds = r.schemaVersion === '1.1.0' ? 'authoring,foundation,legacy,mcp,narrative' : 'authoring,foundation,legacy,mcp';
+  if (r.components.map(c => c.id).sort().join(',') !== componentIds || r.copyGroups.map(c => c.id).sort().join(',') !== groupIds || r.originals.length !== 4 || r.compatibilityFixtures.map(f => f.kind).sort().join(',') !== 'AUTHORING_COMPILED_1_0,AUTHORING_PACKAGE_1_0,FOUNDATION_1_0') fail('INVALID_PROVENANCE_REGISTRY', '$', 'Required generation components, originals or replay fixtures are missing');
   if (r.documents.some(p => p !== 'AGENTS.md' && !p.startsWith('docs/') && !p.startsWith('.agents/skills/'))) fail('INVALID_PROVENANCE_REGISTRY', '$.documents', 'Governance mirrors must stay in registered document namespaces');
   for (const i of r.inventories) { safePath(i.root); uniquePaths(i.files); if (!Array.isArray(i.exclude) || i.exclude.some(p => typeof p !== 'string' || !p.endsWith('/') || p.includes('..')) || !Array.isArray(i.extensions) || i.extensions.some(x => !/^\.[a-z]+$/.test(x))) fail('INVALID_PROVENANCE_REGISTRY', i.root, 'Invalid inventory filters'); }
   for (const c of r.components) { uniquePaths(c.sourceFiles); safePath(c.provenancePath); if (c.digestField !== 'digest') fail('INVALID_PROVENANCE_REGISTRY', c.provenancePath, 'Unsupported component digest algorithm'); }

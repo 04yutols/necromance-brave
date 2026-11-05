@@ -1,0 +1,1562 @@
+{
+  "scope": "AUTHORING_COMPILE_STATIC_VALIDATION_BAKE_AND_PROJECTION_NOT_GAME_RUNTIME",
+  "passed": true,
+  "checks": [
+    {
+      "id": "public-input-output-contract-and-dispatch",
+      "passed": true,
+      "detail": [
+        "cardinal_compile_necromance_authoring",
+        "cardinal_validate_necromance_authoring",
+        "cardinal_bake_necromance_authoring",
+        "cardinal_project_necromance_narrative"
+      ]
+    },
+    {
+      "id": "catalog-bands-match-adopted-source-table",
+      "passed": true,
+      "detail": [
+        {
+          "id": "CH01",
+          "minDepth": 1,
+          "maxDepth": 8
+        },
+        {
+          "id": "CH02",
+          "minDepth": 9,
+          "maxDepth": 16
+        },
+        {
+          "id": "CH03",
+          "minDepth": 17,
+          "maxDepth": 24
+        },
+        {
+          "id": "CH04",
+          "minDepth": 25,
+          "maxDepth": 33
+        },
+        {
+          "id": "CH05",
+          "minDepth": 34,
+          "maxDepth": 42
+        },
+        {
+          "id": "CH06",
+          "minDepth": 43,
+          "maxDepth": 50
+        },
+        {
+          "id": "CH07",
+          "minDepth": 51,
+          "maxDepth": 60
+        },
+        {
+          "id": "CH08",
+          "minDepth": 61,
+          "maxDepth": 72
+        },
+        {
+          "id": "CH09",
+          "minDepth": 73,
+          "maxDepth": 82
+        },
+        {
+          "id": "CH10",
+          "minDepth": 83,
+          "maxDepth": 92
+        },
+        {
+          "id": "CH11",
+          "minDepth": 93,
+          "maxDepth": 99
+        },
+        {
+          "id": "CH12",
+          "minDepth": 100,
+          "maxDepth": 100
+        }
+      ]
+    },
+    {
+      "id": "pinned-provenance-and-original-source-preservation",
+      "passed": true,
+      "detail": {
+        "files": 33,
+        "digest": "a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8",
+        "originals": 4
+      }
+    },
+    {
+      "id": "separate-authoring-resources-have-current-source-content",
+      "passed": true,
+      "detail": [
+        {
+          "uri": "cardinal://necromance-authoring/v1/contract",
+          "type": "MANIFEST"
+        },
+        {
+          "uri": "cardinal://necromance-authoring/v1/geography",
+          "type": "CATALOG"
+        },
+        {
+          "uri": "cardinal://necromance-authoring/v1/ability-presentation",
+          "type": "ABILITIES"
+        },
+        {
+          "uri": "cardinal://necromance-authoring/v1/narrative-bindings",
+          "type": "BINDINGS"
+        }
+      ]
+    },
+    {
+      "id": "chapter-boundaries-seeds-and-zero-through-three-undead",
+      "passed": true,
+      "detail": [
+        {
+          "chapterId": "CH01",
+          "depth": 1,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "d15b7cf205b761dd4e6d0f03779af710c280eb10edb4769e83c05090698e610d"
+        },
+        {
+          "chapterId": "CH01",
+          "depth": 1,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "c9063187a85ae0fe453db3014eeab052d12debc42e41b9455dfb85f9018d2b83"
+        },
+        {
+          "chapterId": "CH01",
+          "depth": 1,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "a8439397d09d78b8fd1a6ac7c68bba06e68b5d67c200f3460c44ae6641b70ef1"
+        },
+        {
+          "chapterId": "CH01",
+          "depth": 1,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "39af48686890f1ab0eb6093862473b760f5b843cd3ebff429e6dbb38aa6abf49"
+        },
+        {
+          "chapterId": "CH01",
+          "depth": 1,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "701815060dffe87298f22d4c387ae21287612ddd7dbe0dfe58a9de97e8caacbc"
+        },
+        {
+          "chapterId": "CH01",
+          "depth": 1,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "adf5c45264aae202ddf44ae0d2e75fdcbc21ef9ebb7daae76d493d1c393063af"
+        },
+        {
+          "chapterId": "CH01",
+          "depth": 1,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "eab048e8f35a3e3b647d057112fb0b979dc6c00a965d9a982444ee06e0db50ae"
+        },
+        {
+          "chapterId": "CH01",
+          "depth": 1,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "b0ff10cd789f41ca89a5c0d0b81aa4ac66ce955d23286a647825771d79a74007"
+        },
+        {
+          "chapterId": "CH01",
+          "depth": 8,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "7769fe2b7972047d0243913d303a3346385084aaf65f8e757fd8a06c0d545153"
+        },
+        {
+          "chapterId": "CH01",
+          "depth": 8,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "b21598da03f9dc927791e8dadb1bc57f41db1e0ea1b7c542b977c7b3bb0e13a9"
+        },
+        {
+          "chapterId": "CH01",
+          "depth": 8,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "884e9588bf708fbbde000597db82ff621a584326cc4792967447af30480b403b"
+        },
+        {
+          "chapterId": "CH01",
+          "depth": 8,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "a645262d7df64e43b9a4fe70c99ca0f300ea3b47f774759c5312d43ddaa19370"
+        },
+        {
+          "chapterId": "CH01",
+          "depth": 8,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "8fbaa5db371c3e2ddf9ab77ebfb7dc1c035c822327c9dec7dcd143cce862d517"
+        },
+        {
+          "chapterId": "CH01",
+          "depth": 8,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "c28dcdfb9a4b7698385c802589cefd329b81e96fca076b60f97ac38aecb9a767"
+        },
+        {
+          "chapterId": "CH01",
+          "depth": 8,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "ee3f968b1892c685087c17b66cab56eb7b0125aad56d6ad2ece2bbc08c3a9d1c"
+        },
+        {
+          "chapterId": "CH01",
+          "depth": 8,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "acee63c3aa6bd9c157f5e4e34a26349e982842613b5a69cd995e07826a2aad92"
+        },
+        {
+          "chapterId": "CH02",
+          "depth": 9,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "e97eb1747c3567c8b0ffbd6aae025f54ba660e74fc882355ba526d447bd10f0f"
+        },
+        {
+          "chapterId": "CH02",
+          "depth": 9,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "8f61d4bee633125e354fd0163bd5cbd38cc03007e5dd4a7d2611f6200d9f2d32"
+        },
+        {
+          "chapterId": "CH02",
+          "depth": 9,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "facb730aea11e15999b4787d15084eb19f7546abc85e472dfd2c61d8a3d1ccbf"
+        },
+        {
+          "chapterId": "CH02",
+          "depth": 9,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "eedd8184e51c51c085c1ae0fa827da0dd1ff9136b3e3428db1ec78bf1edcb095"
+        },
+        {
+          "chapterId": "CH02",
+          "depth": 9,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "f6092637b545c856155e11be872daef83e62860618cd04236957d6bef1cd67fa"
+        },
+        {
+          "chapterId": "CH02",
+          "depth": 9,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "c9d5115f1b5506729f3225a10e58ec5d9347c8132d66e856a714d27cc3827d92"
+        },
+        {
+          "chapterId": "CH02",
+          "depth": 9,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "172bcb9229903a3ee98db064cc997b6a259be1b5140d42815e30ded3a55e6452"
+        },
+        {
+          "chapterId": "CH02",
+          "depth": 9,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "b825cf4dcdd06ac79f8033087168e706dfd777e2bb35ac128dbcd11e79e31c48"
+        },
+        {
+          "chapterId": "CH02",
+          "depth": 16,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "b12f6bc96c2eebe81d0b5eb49e8003dccc5e7fe1b564a2848f05a00bada084b4"
+        },
+        {
+          "chapterId": "CH02",
+          "depth": 16,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "44612eb7b19651e12ab5a50776db93f50ac408f7affa77fb7299ab13e5dc9e57"
+        },
+        {
+          "chapterId": "CH02",
+          "depth": 16,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "b302d5641d4f3012ce235c9fc7a8ef0b78b852bcd5574c6f2fd278ede58d9069"
+        },
+        {
+          "chapterId": "CH02",
+          "depth": 16,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "21c2bbcd70458a3fa77497e912b677450a221830aaaf9c40531f7ea63d79c333"
+        },
+        {
+          "chapterId": "CH02",
+          "depth": 16,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "e764300594f52f57633bce54d56ad84b44beff2eb3aa296e6964463501baa655"
+        },
+        {
+          "chapterId": "CH02",
+          "depth": 16,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "1360a941a6cc9b1ff83244fdb2d645b2fc8d78c366ae504f3b86d7a06ada6391"
+        },
+        {
+          "chapterId": "CH02",
+          "depth": 16,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "5dd88b505865ed9d011ead9b9be03d67511338087b1d589723c431cf0aeb678d"
+        },
+        {
+          "chapterId": "CH02",
+          "depth": 16,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "a9d5b09bfe2302b229454e68934d6501260c4916895464a90329019cfe5a0aba"
+        },
+        {
+          "chapterId": "CH03",
+          "depth": 17,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "db8eaf2c0d5c4018844594e964db70741d6def4be9a77702239f4c5722252ec5"
+        },
+        {
+          "chapterId": "CH03",
+          "depth": 17,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "0686dd2885497c6ef821f8248236f534e0096a5a3afddbb2da683f1ecb97717b"
+        },
+        {
+          "chapterId": "CH03",
+          "depth": 17,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "4e6577ae6735901892bc41c2c0279d1d1befc1b7ecb5df3840dc86dd74e08127"
+        },
+        {
+          "chapterId": "CH03",
+          "depth": 17,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "d4538da73a4071375bcb0ae4c9abda12a651d6452d3ac00dc64855471e76095a"
+        },
+        {
+          "chapterId": "CH03",
+          "depth": 17,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "c249e63ae15602bcaf8ba3a372fc872fdd73ae928825c542099841c29018bb3d"
+        },
+        {
+          "chapterId": "CH03",
+          "depth": 17,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "784a2fdfdf2da91449edff51b4e350dc7c59cdb2168049cb23cda82c3eb8029c"
+        },
+        {
+          "chapterId": "CH03",
+          "depth": 17,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "b2b02ef2f1a6638df2e534c4f39f11a4eecfc425ed88726de3d11acc8ca975d0"
+        },
+        {
+          "chapterId": "CH03",
+          "depth": 17,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "4b968577f1495c17e91b890fbf88375ea327b47c8f61caa18903b80f6b071b48"
+        },
+        {
+          "chapterId": "CH03",
+          "depth": 24,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "23d94134f723466690c22ad888fe0eb43320b299d6e8a6405e5247e468cb0e11"
+        },
+        {
+          "chapterId": "CH03",
+          "depth": 24,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "f94a91b14bd6d8f2adc2ab3f987abdf9702c1065b8868c2b5603af6c8d4ec6c9"
+        },
+        {
+          "chapterId": "CH03",
+          "depth": 24,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "39a8fc5142fca13630c7b16366d8134263b05ce860f4e816669c0399dd0b0701"
+        },
+        {
+          "chapterId": "CH03",
+          "depth": 24,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "9bfe019edbc89ea1216b34cf09a18865a763af115a7584afe6b61ec61f33b342"
+        },
+        {
+          "chapterId": "CH03",
+          "depth": 24,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "8ac94a42f2a43fa8f609a10e935e21b55b1de0ea0f34c43717d706ecfdf7541b"
+        },
+        {
+          "chapterId": "CH03",
+          "depth": 24,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "26dc726a0f11d666f030dc6734c3bc59b6509b2e50ab42807a3aa0d15483791b"
+        },
+        {
+          "chapterId": "CH03",
+          "depth": 24,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "ae61ec9867a0271e93055890a4b2244d8904c99e2dcba346a763e1da5ab50f75"
+        },
+        {
+          "chapterId": "CH03",
+          "depth": 24,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "9d53482439ce3dddcbf482255f92c2f3c3fb10aa6b0ef6ca81a73b5d427eff26"
+        },
+        {
+          "chapterId": "CH04",
+          "depth": 25,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "00a28eaf2d5fce4e69a3794b24d7d05eb2466585577d6c136a6ea3e4fe44aae3"
+        },
+        {
+          "chapterId": "CH04",
+          "depth": 25,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "f9304261269b13f522c7f05853314dea656aed3fe130245a3470026501af0c69"
+        },
+        {
+          "chapterId": "CH04",
+          "depth": 25,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "49de3f825b1a2e0db26934a851b885512d5741a4a2d8090ff6993eb5a1f946a2"
+        },
+        {
+          "chapterId": "CH04",
+          "depth": 25,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "ea0ab7c0214ad467191dfb06d5486d7bea02a43d0de12c96d47c9cb820a75f01"
+        },
+        {
+          "chapterId": "CH04",
+          "depth": 25,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "a9beba8a48b6b1c56a019b7cc841151db234952b898bd187889991530f1913f7"
+        },
+        {
+          "chapterId": "CH04",
+          "depth": 25,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "e0cc9ddad4e956f2a858f6c1d02381914c0296b30de3ffc14e495b0c3ced256d"
+        },
+        {
+          "chapterId": "CH04",
+          "depth": 25,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "175bb59249c7f9882bdc5e76271ed8b14baec63a252fe6ce67f6bc164cfe1e93"
+        },
+        {
+          "chapterId": "CH04",
+          "depth": 25,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "0ee91e946b7c6c0710cba56e6534d5de3342839c38f3d0ccac540b7f05b52e61"
+        },
+        {
+          "chapterId": "CH04",
+          "depth": 33,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "065e8de875ea88358d46a972a2c68d1fc52a20b1aff1bf3f952646fd63ac0275"
+        },
+        {
+          "chapterId": "CH04",
+          "depth": 33,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "33934ad51b2e43a3a903bc56ae1451dcca2f3c4bf2e5e955208afec412675a73"
+        },
+        {
+          "chapterId": "CH04",
+          "depth": 33,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "a0b5572530ec6fb56bbdc9dfa7f7052f59ad35e82154273163e8ed96c5d84cbc"
+        },
+        {
+          "chapterId": "CH04",
+          "depth": 33,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "147d16de2fb296fab24e7c2701af753f47b9a59bf9d5f0bcc901add0dbed3096"
+        },
+        {
+          "chapterId": "CH04",
+          "depth": 33,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "132463e9a50f1eb1ec9e3172110de0d409ca0a901fb8ce411fac6a0ef99cd33f"
+        },
+        {
+          "chapterId": "CH04",
+          "depth": 33,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "cf1cc858d1e54e9e13869f06bdc0d5fa0852557137dc7218e3f6ae5d366139c7"
+        },
+        {
+          "chapterId": "CH04",
+          "depth": 33,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "fcd6b96e196ac2d81ff94c2313353c3c4dfd53e9e3c9f672cca3f9a798093ac0"
+        },
+        {
+          "chapterId": "CH04",
+          "depth": 33,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "99d9450ea095b2b99884c1b0f25c2d128ee9c04ef7ead8659e97bec088cd1fd5"
+        },
+        {
+          "chapterId": "CH05",
+          "depth": 34,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "060120cb59af4977420d32abc38b76a5897e8aade8946f5c81389cb6e92e6fd1"
+        },
+        {
+          "chapterId": "CH05",
+          "depth": 34,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "93cb5566728e34e6ebfa64bbc896b46f0c498553a97b35ab13bb7386fb8cf168"
+        },
+        {
+          "chapterId": "CH05",
+          "depth": 34,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "a6a53a33c924f4559f9914214ce9757a0f6c0b82f12d07a7f0c1b30d8050016d"
+        },
+        {
+          "chapterId": "CH05",
+          "depth": 34,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "8c9ec382bc449404f7600dc7f7f20f5ed3534e2b963ea609a8aa0ef31e98b94a"
+        },
+        {
+          "chapterId": "CH05",
+          "depth": 34,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "0f0a4a455d9f6563d2133925c827046c0ecf227689da5efb09fe7c478ac16809"
+        },
+        {
+          "chapterId": "CH05",
+          "depth": 34,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "b976865e2c208ba8335a5ee6957ba40da303ae761903b97c2e347c9e1e9eaf0b"
+        },
+        {
+          "chapterId": "CH05",
+          "depth": 34,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "2ced1df75f41bb9b5f87939e6c5e737abebb14322438dbd220e505d76eaa1652"
+        },
+        {
+          "chapterId": "CH05",
+          "depth": 34,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "836cde34e1b8c07f50fd9da32e0e07d4d2b0d6c2676a2da7672d0ed43af7829e"
+        },
+        {
+          "chapterId": "CH05",
+          "depth": 42,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "ed2f86ac1fa51da2dcf23e4c16f4713269d55f55c33a52c1736453df937e92aa"
+        },
+        {
+          "chapterId": "CH05",
+          "depth": 42,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "ee96b187a94720cc8f00475918cfbd1d4cfb221602f0630230af9bda6069861c"
+        },
+        {
+          "chapterId": "CH05",
+          "depth": 42,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "1df860448fbb5b3fc271438aa17a61479b900043f3621c69a9f10a3c9b58b094"
+        },
+        {
+          "chapterId": "CH05",
+          "depth": 42,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "178ddee12159d05a237f5fc46dc43d525069563d327143cb34c92f6bc26c9f02"
+        },
+        {
+          "chapterId": "CH05",
+          "depth": 42,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "edcb5846b4c85f83f193ff19cf813974c7759a1dc30038a260ce1a5c50522ffd"
+        },
+        {
+          "chapterId": "CH05",
+          "depth": 42,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "989872f841173eccd6171862647e31480e7c1c8a550b5b567f75200a65c6cb95"
+        },
+        {
+          "chapterId": "CH05",
+          "depth": 42,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "561b01c72f06991004f630630997a2b941dc338cefa336b98e6d042de2fccaae"
+        },
+        {
+          "chapterId": "CH05",
+          "depth": 42,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "28df4ead1b4d44bb43596b0768c4b510f407616711024d91d2b29614444a805c"
+        },
+        {
+          "chapterId": "CH06",
+          "depth": 43,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "1f2d51ea1be2d0ced86e2ae22d31fc76cfb32a20f49774cba15a21726f8c91aa"
+        },
+        {
+          "chapterId": "CH06",
+          "depth": 43,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "649a983685724cc009347b99cc02bdf1df3d9aa8ec0d18424940c9d9ad72c01f"
+        },
+        {
+          "chapterId": "CH06",
+          "depth": 43,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "b96667213f0da1048cde4e15a30f1716db0cc5f4ac2670a6a39b3154b29d3815"
+        },
+        {
+          "chapterId": "CH06",
+          "depth": 43,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "41cf7511d37636b45494cefec1600c4012aeda68f2b4f7c0810f821b2ea226b9"
+        },
+        {
+          "chapterId": "CH06",
+          "depth": 43,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "7a9cef90970bc9f7d7e1eabd14e205da6fc0110556c02e256e437534b3305d2e"
+        },
+        {
+          "chapterId": "CH06",
+          "depth": 43,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "45ff4435692a9cbafbb178e948b4f02348e79e46715356539ddce81c9dcf8f8a"
+        },
+        {
+          "chapterId": "CH06",
+          "depth": 43,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "b7fc266798f70c3113945a18172049b115a4ac14947d1e1dd1207e3bc652cebb"
+        },
+        {
+          "chapterId": "CH06",
+          "depth": 43,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "70b8c623a3ce5ecf498028c3bd668316a34cbbb3a39477dc4e7201dfc182220c"
+        },
+        {
+          "chapterId": "CH06",
+          "depth": 50,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "56b58ef46b9faa073cfb0df4f723fa3b1d7942c87e6fbf6eb06dd671198e4696"
+        },
+        {
+          "chapterId": "CH06",
+          "depth": 50,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "a9e610149e49c5e84065a351cbced95db627d6601478c89b9f6ccadf30451151"
+        },
+        {
+          "chapterId": "CH06",
+          "depth": 50,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "d159517d00b5d91767c0293ccb6a8e9b5990afb27dc4ea50f688fe0b6c46bbe8"
+        },
+        {
+          "chapterId": "CH06",
+          "depth": 50,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "36282ddb8e0bfe8324d68f829a7091172a6c108509fafe807d113590f7e7dd87"
+        },
+        {
+          "chapterId": "CH06",
+          "depth": 50,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "1cd4ff223c10cae130a6debf1c58b214ee5f40e66ceafb8d83e9730a1e0ab2dc"
+        },
+        {
+          "chapterId": "CH06",
+          "depth": 50,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "6d9962579a25ce8c18ac9876b710a25263d11ec238e156c54cb568eaa1f19d69"
+        },
+        {
+          "chapterId": "CH06",
+          "depth": 50,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "51e55d1164a05bc0f57a7ff5f16af0d19acf5198e17aa45b81e207afe028ea1a"
+        },
+        {
+          "chapterId": "CH06",
+          "depth": 50,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "8369cb66c4db3a17a56cf1a6420b3e912e5c7bdf4a0c8f7105fe186b51978049"
+        },
+        {
+          "chapterId": "CH07",
+          "depth": 51,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "bc63fcce49247cf0884f06a7c05b953d57ab875f537c1a6ac3c32e98ff36f3fc"
+        },
+        {
+          "chapterId": "CH07",
+          "depth": 51,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "602837f32bb024f5ec8d66b5b7671101485f46dfe0841ab7ab68776aff528a6e"
+        },
+        {
+          "chapterId": "CH07",
+          "depth": 51,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "69e2b8413dcc625b0313eac54b554afb002e847b8d789d76c7473f4d579caa30"
+        },
+        {
+          "chapterId": "CH07",
+          "depth": 51,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "6cb8c5a8c3c82bd64b86f7832b9cf0c554d8c3d75b0b8fb4ef37ea9d7db3339b"
+        },
+        {
+          "chapterId": "CH07",
+          "depth": 51,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "1b1c18b109d7865b239664e27fb570d52b57f2ee7b2aa419d744dd1893d8e328"
+        },
+        {
+          "chapterId": "CH07",
+          "depth": 51,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "0c986cfc343340be0ac105de00d2ce29d670dda06095083b40744211db8ec5e4"
+        },
+        {
+          "chapterId": "CH07",
+          "depth": 51,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "9bb38ad3f878e5bd5567fadb8184eedba1d089891de1a818f93afd5a296ea483"
+        },
+        {
+          "chapterId": "CH07",
+          "depth": 51,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "7ca2aedba7c552c28292a90935f1d0bcc8d4930429bc7b8e04977aad977ddc9e"
+        },
+        {
+          "chapterId": "CH07",
+          "depth": 60,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "b782062a48b01eb7b5b950c89d9e8a85c6fd851cf53f6e8825d1bf29a38763ac"
+        },
+        {
+          "chapterId": "CH07",
+          "depth": 60,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "b3f71b3cd00b903bcb2832ad6483343e3c00343e681164eac31808584d8d0090"
+        },
+        {
+          "chapterId": "CH07",
+          "depth": 60,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "bb9d0ee242c22e81ac25c345b79c2a9f0d25380f8f05f82147340de95634c439"
+        },
+        {
+          "chapterId": "CH07",
+          "depth": 60,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "191e978571f8c3085902ca752e87f7ec43f2bef8a752230d9127868b9aac3983"
+        },
+        {
+          "chapterId": "CH07",
+          "depth": 60,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "0d80704d058584c6ae63d035907a3907ffe562df05943abfa3df58dfb237da84"
+        },
+        {
+          "chapterId": "CH07",
+          "depth": 60,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "3f7cc1d986aed4c04fee1879e8ac4801b440b1108ac24ee964a4398a3ebc2337"
+        },
+        {
+          "chapterId": "CH07",
+          "depth": 60,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "5fbdbd45845433dd192fc096d1c70b1c89c1e6174b8a773de10ae3eb226f750b"
+        },
+        {
+          "chapterId": "CH07",
+          "depth": 60,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "259d42d0b40768c466ff41056a4c1ebc142c67e4f0693be2535de452b9e6791e"
+        },
+        {
+          "chapterId": "CH08",
+          "depth": 61,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "9b22afe469c0ddf861da11962bbfd562db8302817daad7b14ddd8808d420b61b"
+        },
+        {
+          "chapterId": "CH08",
+          "depth": 61,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "4cfd534b07bc77791e92aa348da6babf1e177af3d441d013954b67361b4ebfe6"
+        },
+        {
+          "chapterId": "CH08",
+          "depth": 61,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "57ac7408c6432af4ce5345c8f12bc01dc14e31c5dd35544d6904d398e9fe553e"
+        },
+        {
+          "chapterId": "CH08",
+          "depth": 61,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "eef8c63ca4d5be8894ccea97e4e9a6f32f48cd9014f845ab2a09b1613a1ac4b5"
+        },
+        {
+          "chapterId": "CH08",
+          "depth": 61,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "7be60c6780636a0b2f32dab752654b1fd72cde47eb29fb1bdd9a392b6a0b174f"
+        },
+        {
+          "chapterId": "CH08",
+          "depth": 61,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "b99f85383d4533579f933fdc89152857b26244b505ae8d0323b352f5a3ead37a"
+        },
+        {
+          "chapterId": "CH08",
+          "depth": 61,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "6572c5c31c9d56387e9113c939a10a1c66935e75c1a638e311108c2e2340b83d"
+        },
+        {
+          "chapterId": "CH08",
+          "depth": 61,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "0f7d55b7982eb28f7e10dcf0eeb64ec5fdb40c8d8040ac071d215e6334f27bf5"
+        },
+        {
+          "chapterId": "CH08",
+          "depth": 72,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "2d305167ed5fa047f70de71ded120e39e248ae62fe0e1f5d8f6726ea49c366e0"
+        },
+        {
+          "chapterId": "CH08",
+          "depth": 72,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "8eaa571b1741715e8d73df6bd5c17fc45d436be0cdc792203b160688262490bc"
+        },
+        {
+          "chapterId": "CH08",
+          "depth": 72,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "4657628d57823484142265654184800ba6cf80395728c90fe961c034903f69e4"
+        },
+        {
+          "chapterId": "CH08",
+          "depth": 72,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "354af972527bdd010c064ecf16000d0f08b113206ab4ec5cbd32eba67ea8f2e4"
+        },
+        {
+          "chapterId": "CH08",
+          "depth": 72,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "4c238f074bb990971116e94f6b88cce803ef4edde66df61bbdc2cf884cec11d7"
+        },
+        {
+          "chapterId": "CH08",
+          "depth": 72,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "5a92bdfc305fae816fae2b62026ce4994204cc74a45150aea2b8c5267beadff7"
+        },
+        {
+          "chapterId": "CH08",
+          "depth": 72,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "2c811e94702a18eb732350a1e510d7e8ba779d59f172624b985d437873082051"
+        },
+        {
+          "chapterId": "CH08",
+          "depth": 72,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "9734b4f25275b338d0bc66add4d02db68b8cdab67edc3296dd571e743ee71da9"
+        },
+        {
+          "chapterId": "CH09",
+          "depth": 73,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "0cb66be75af2f853d97f2f2be0c7e036e5950c93ddc7d4eac709992cb85e6fd3"
+        },
+        {
+          "chapterId": "CH09",
+          "depth": 73,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "c830119fd683845ab9110adef47f0b7275298b5d64ffc28acbcf3e28354b420d"
+        },
+        {
+          "chapterId": "CH09",
+          "depth": 73,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "254c58ed09a34c8e5ed8c81c5a961a113a88c6a243931b2e494727fa906bcd0b"
+        },
+        {
+          "chapterId": "CH09",
+          "depth": 73,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "510ee38c7df5c43d0826ee0a0d683fa452b17637cde4c4889fdaf4639a7107a6"
+        },
+        {
+          "chapterId": "CH09",
+          "depth": 73,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "a18fc45f59059fd2ef277380705d56c50172738136971ac2238a465b27696d3c"
+        },
+        {
+          "chapterId": "CH09",
+          "depth": 73,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "9d85a3ef9f9a192a6d7e6660823166b333b391084b49e21e3d39416b6bcbd349"
+        },
+        {
+          "chapterId": "CH09",
+          "depth": 73,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "8b526c78268c4a8d9ea30d1b3f0d0568dcd2b7fc2d84075dfdf0f54d644df3fd"
+        },
+        {
+          "chapterId": "CH09",
+          "depth": 73,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "84f6b355f6319884fe9bbb1584947b887e3fc8541d380c14b81db5a303842251"
+        },
+        {
+          "chapterId": "CH09",
+          "depth": 82,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "57ebe1694ca5d98aa07d89bb01323bdb2f45e9a55e4010a3a0a94a749e8f11ea"
+        },
+        {
+          "chapterId": "CH09",
+          "depth": 82,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "747021fc97b3d7bcf91aa0ac2b7308630d50ffc44395c1e38cb8e15232db1cec"
+        },
+        {
+          "chapterId": "CH09",
+          "depth": 82,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "a67b585deb98de76123ea0c05d821a0eb0a32083d40774d1f59a994ce7ef7d96"
+        },
+        {
+          "chapterId": "CH09",
+          "depth": 82,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "bbc044079090315f455dda0103099c3e9fd78870f9a62006c83789c8f0faf4ac"
+        },
+        {
+          "chapterId": "CH09",
+          "depth": 82,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "2cf59d2b7a6358c6ceba977a3bb866e57f4687cc4f7038d93659ab8c23c96ef6"
+        },
+        {
+          "chapterId": "CH09",
+          "depth": 82,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "f4178e0205b50f6bcf84dd162acb3558e7f1d964d9060dac458efead5fa5fdd0"
+        },
+        {
+          "chapterId": "CH09",
+          "depth": 82,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "bf6f405f1bd7d9917bb6b69e91d4f6deb6af9d994983ed87c54a074bafba7c90"
+        },
+        {
+          "chapterId": "CH09",
+          "depth": 82,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "397bd6ad2dfc04cd89983bfece9846b9e2c086e5d54701eaa9286f8b2f8befa2"
+        },
+        {
+          "chapterId": "CH10",
+          "depth": 83,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "5afaa8020049fc9b39c1bb9e52117812d67cf38611e71809919e31b27794f67a"
+        },
+        {
+          "chapterId": "CH10",
+          "depth": 83,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "ec4ef2fc87075b3b6f62b8e00c2c9b6532fbd07a7dd7ed8161fb44a0fd404d98"
+        },
+        {
+          "chapterId": "CH10",
+          "depth": 83,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "9d77558a5dbb366b17889c3d97ea73b5c11a4b2e17136f85006750a6d49619f3"
+        },
+        {
+          "chapterId": "CH10",
+          "depth": 83,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "54a8e8fa50929fbe7b057e5c67b7f7506237af4abeb694f5b4ad15132955f744"
+        },
+        {
+          "chapterId": "CH10",
+          "depth": 83,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "2292085603f54dd8abed42b3c69ff36507fd2843e241d2885c32a49f46530935"
+        },
+        {
+          "chapterId": "CH10",
+          "depth": 83,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "0aba44affaab66ba9d466afea62760641a7d6d06ef52c59c0489a71a56450121"
+        },
+        {
+          "chapterId": "CH10",
+          "depth": 83,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "2e528d3b764a4078ff50137c4aea05a777e07a8b87f8feb78620e0319e11a8a7"
+        },
+        {
+          "chapterId": "CH10",
+          "depth": 83,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "8eb7460d78dacc0e93aa978b3a96898e6bd8b6f7280f84726c2349bb9325f166"
+        },
+        {
+          "chapterId": "CH10",
+          "depth": 92,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "e6ec5f63ffe2f91e856c7bd308d2d3330a6f4189116270c763f6dc0dace71c91"
+        },
+        {
+          "chapterId": "CH10",
+          "depth": 92,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "3edd3799362154d1b34822c4b9c4f16c91afd9851b4a622ccd14d1f69a1475b9"
+        },
+        {
+          "chapterId": "CH10",
+          "depth": 92,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "de4b1e446171e0c24c9837f0aaf6a467761454ec401cc6641ef1cd36684bab7b"
+        },
+        {
+          "chapterId": "CH10",
+          "depth": 92,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "d7cd2c25026ecccdf7f64dc6a41c9a544bef0ce5e0bf76a5effdd8cabaa3748a"
+        },
+        {
+          "chapterId": "CH10",
+          "depth": 92,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "f2d7fabf904c07980b8e09c842d10b88bc80fc564d285fd8b21be36bacbd2322"
+        },
+        {
+          "chapterId": "CH10",
+          "depth": 92,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "2b15125529d47147af3c65a5983311f891fc7dc3d1a08d243b594da35e075773"
+        },
+        {
+          "chapterId": "CH10",
+          "depth": 92,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "067e88a30daec5c04a050a2b37bc71448c7be70ce1c3a9f4e5ecef477e81248f"
+        },
+        {
+          "chapterId": "CH10",
+          "depth": 92,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "b416950d9beea9736a7278878b26eeebe2cfa800007bbbe40d5933a5c5b99678"
+        },
+        {
+          "chapterId": "CH11",
+          "depth": 93,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "d9f5286ee68b903d331817b80dc06c81a5ca13b795fb5ec13b6b8de79e0d4146"
+        },
+        {
+          "chapterId": "CH11",
+          "depth": 93,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "fd1b43117903e21b0201886ab3f7290666c2f289d6154fb8fd1c4a2a2f2c7a95"
+        },
+        {
+          "chapterId": "CH11",
+          "depth": 93,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "b2487e52f4b7eb6f306884c41ce2436e7ca8b80cd4b29d06664aa0e640d27b88"
+        },
+        {
+          "chapterId": "CH11",
+          "depth": 93,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "bd1f8d84211e8d8ddd97f83a614da19e9038334a34a01479596ce93ccc51092a"
+        },
+        {
+          "chapterId": "CH11",
+          "depth": 93,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "fbe33dab8cf855610178392b11038a90ad347f88e3d94605280ac70da6203d43"
+        },
+        {
+          "chapterId": "CH11",
+          "depth": 93,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "387dca0270d55d133222e4ba9923f677f5ed301d7d386635a56ef7ec49630bbd"
+        },
+        {
+          "chapterId": "CH11",
+          "depth": 93,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "e952f8a8f073fe8208cb1c68eb92ff0f5d17f30055d3b8f7a7a440b400635241"
+        },
+        {
+          "chapterId": "CH11",
+          "depth": 93,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "5fa2667693a2eed69d30a22b85f60cf0aebdc8f7e48c469ef2e943fb21d8fd00"
+        },
+        {
+          "chapterId": "CH11",
+          "depth": 99,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "bd11fe7ae74b96179b398e5d89bba4eaf4ff352c13b09f1f513f1151dbc64431"
+        },
+        {
+          "chapterId": "CH11",
+          "depth": 99,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "a6fe5b58d7194362f81afc8858b8b58d8d888edcfcdf0dc6fb14a79ea96bf972"
+        },
+        {
+          "chapterId": "CH11",
+          "depth": 99,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "880ca9c56fc4273c7f42ade129b334984699e2f6a4f340ce81c75e094487e37c"
+        },
+        {
+          "chapterId": "CH11",
+          "depth": 99,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "8c2311b8aa0714183ea211ea7606767318822012b3b4d67922ffe8206e8b46b6"
+        },
+        {
+          "chapterId": "CH11",
+          "depth": 99,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "bc699e502129218649822b94f18fbe7a564add59631f8b37948dcc9b86c48c8d"
+        },
+        {
+          "chapterId": "CH11",
+          "depth": 99,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "b745ecf02b6d891c669608516bf1db5c3a45b8e78657c4925c3f095af8f80dcd"
+        },
+        {
+          "chapterId": "CH11",
+          "depth": 99,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "55cc7c3d60d88759e4cbf26ea6b638351a94870020efd94023b7c24f34b617dd"
+        },
+        {
+          "chapterId": "CH11",
+          "depth": 99,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "9162b89d3aeb4da98befc6cf7ce9acc6bdf8c64dbb1dac2b8dc092d258bf69b0"
+        },
+        {
+          "chapterId": "CH12",
+          "depth": 100,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "2427ca27aa0fdd14228c0cb8805be06b383c9419a065c250af48fcf704cae92c"
+        },
+        {
+          "chapterId": "CH12",
+          "depth": 100,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "771cafadfc44ae303b27b6b068cb5f5689a4c5629f55a7f69f3f74b899b5306c"
+        },
+        {
+          "chapterId": "CH12",
+          "depth": 100,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "a6f44a67e35a1514201fc0a984c332864d863d37cf94b9efcdd0469455b9dbd7"
+        },
+        {
+          "chapterId": "CH12",
+          "depth": 100,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "ea52d748a56c7441c370e7e569c7e27ad5d8e8b3705181a40ef71a639eb96926"
+        },
+        {
+          "chapterId": "CH12",
+          "depth": 100,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "967da1b9fdcd0ad8bfba1571624ceca50bceed6f8fec765bab867cd656509404"
+        },
+        {
+          "chapterId": "CH12",
+          "depth": 100,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "84ce254c0af945d0438ca363b473a454d073eb0553e71f4f444bac116eb89c3a"
+        },
+        {
+          "chapterId": "CH12",
+          "depth": 100,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "1edd1a832fbf9e29a860234e1754e34e52a0d8d2df31b0b27eea4944d7a586f9"
+        },
+        {
+          "chapterId": "CH12",
+          "depth": 100,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "a4077d013c05e90e4eb6e5e8443bf89896b143586ee454749e4ba61fd5a42792"
+        },
+        {
+          "chapterId": "EX",
+          "depth": 100,
+          "seed": 42,
+          "deployed": 0,
+          "digest": "71919b4aa5d37dcdb491e9e82f907274f1e8c4eb9bae6c7a2754b6080d52e881"
+        },
+        {
+          "chapterId": "EX",
+          "depth": 100,
+          "seed": 42,
+          "deployed": 1,
+          "digest": "ced459298ba155c731fd334c46a8752b10c1eb348c201d9fdc35559e08844a43"
+        },
+        {
+          "chapterId": "EX",
+          "depth": 100,
+          "seed": 42,
+          "deployed": 2,
+          "digest": "237a54fba3b2f3a1697363d5a92b93c07e2aee0899beb2a51d955a26fdc4a0bc"
+        },
+        {
+          "chapterId": "EX",
+          "depth": 100,
+          "seed": 42,
+          "deployed": 3,
+          "digest": "d906d42e244e6d9812f313374a06e7ff067736f2a5339848c9cb598fee0139a7"
+        },
+        {
+          "chapterId": "EX",
+          "depth": 100,
+          "seed": 1729,
+          "deployed": 0,
+          "digest": "67a5f0134bac8f6c8bffc9d18cf18207ebb1d415404d99500f61d8ba3adf4c7a"
+        },
+        {
+          "chapterId": "EX",
+          "depth": 100,
+          "seed": 1729,
+          "deployed": 1,
+          "digest": "b2992d14161b1f24acd8909c41ac16b274178958a6e52da4df85da565a8f7410"
+        },
+        {
+          "chapterId": "EX",
+          "depth": 100,
+          "seed": 1729,
+          "deployed": 2,
+          "digest": "893da4a96dd1fece8d725fec1b0c9b8c155515cf86565e7e1651727b454cd78f"
+        },
+        {
+          "chapterId": "EX",
+          "depth": 100,
+          "seed": 1729,
+          "deployed": 3,
+          "digest": "27dac7ce4e38a225f6c0bb63b351bed3408ac7544a666a0abe005ddd9ae247d8"
+        }
+      ]
+    },
+    {
+      "id": "outside-depth-b0-is-not-floor-zero-or-an-ex-encounter",
+      "passed": true,
+      "detail": {
+        "chapterId": "CH01",
+        "regionId": "NR_B0",
+        "depth": null,
+        "regionLabel": "魔界縁辺の拠点",
+        "chapterOrder": 1,
+        "encounterScaling": "UNASSIGNED_B0",
+        "encounterComparison": null
+      }
+    },
+    {
+      "id": "mcp-and-engine-return-the-same-baked-package",
+      "passed": true,
+      "detail": {
+        "compiledDigest": "593bdbc6d391630fdd91078cd3bedf7ff5dcdb0721733c4b4136cd9561e98b8c",
+        "packageDigest": "ffba5afc8ebc3cadefbea24ccfc047891d1d0b2b17af93a65f9a0205f555b14d"
+      }
+    },
+    {
+      "id": "hidden-results-and-absent-actor-projection",
+      "passed": true,
+      "detail": {
+        "kind": "NECROMANCE_NARRATIVE_PROJECTION",
+        "authoringVersion": "1.0.0",
+        "scope": "CALLER_SUPPLIED_PREVIEW_NOT_RUNTIME_KNOWLEDGE",
+        "stateChanged": false,
+        "entries": [
+          {
+            "id": "TEXT_ROUTE",
+            "channel": "SCENE",
+            "text": "ロディクは陥没した王都の縁に立った。第1深度の崩落した街道を確かめる。",
+            "speakerName": null
+          }
+        ],
+        "absencePolicy": "OMIT_ENTIRE_ENTRY"
+      }
+    },
+    {
+      "id": "rehash-cannot-bypass-regeneration",
+      "passed": true,
+      "detail": [
+        {
+          "code": "AUTHORING_ARTIFACT_DRIFT",
+          "severity": "ERROR",
+          "path": "$",
+          "ruleId": "GOV-04",
+          "relatedIds": [],
+          "message": "Artifact, input, validation, provenance or digest differs from canonical regeneration",
+          "repairHint": "Use the foundation contract and canonical catalog; do not coerce legacy data."
+        }
+      ]
+    },
+    {
+      "id": "existing-save-readers-refuse-both-authoring-kinds",
+      "passed": true,
+      "detail": [
+        {
+          "reader": "decodeLocalSave",
+          "kind": "NECROMANCE_AUTHORING_COMPILED",
+          "rejected": true
+        },
+        {
+          "reader": "decodeWorldSave",
+          "kind": "NECROMANCE_AUTHORING_COMPILED",
+          "rejected": true
+        },
+        {
+          "reader": "decodeLocalSave",
+          "kind": "NECROMANCE_AUTHORING_PACKAGE",
+          "rejected": true
+        },
+        {
+          "reader": "decodeWorldSave",
+          "kind": "NECROMANCE_AUTHORING_PACKAGE",
+          "rejected": true
+        }
+      ]
+    },
+    {
+      "id": "previous-foundation-evidence-still-replays-exactly",
+      "passed": true,
+      "detail": "d4876b6be12ddd1f4a0879a27e5e5671a418214700adbeec930e365ce02274f5"
+    }
+  ],
+  "inputSha256": {
+    "docs/specs/examples/necromance_authoring_ch01.json": "c910020a6739808e289e6e3c79fd5219fb087d26ea50a94cd8a2215f0ae5563b",
+    "docs/specs/necromance_authoring_manifest.json": "06278dcbf262917bc79fd952b14c36bd12366d07e5c78c9bc980d0dc0eee71ad",
+    "docs/specs/necromance_authoring_catalog.json": "a924782e52d2401479953da672fd815bb290491958a6d0db0835ec765def0a4d",
+    "docs/specs/necromance_authoring_bindings.json": "4937ec998c4436dffab0ff278d8fb607eed9837f3038d555a4752f9ab7f00fbf",
+    "docs/specs/necromance_ability_presentation.json": "ad434ccc6240a603280cbe75381b17c9fd98439830ad4a69b587d4e51142dde2",
+    "scripts/audit-necromance-authoring.mjs": "690ac79c305263d39bd0b04637d44648a829583f4091a703c57b2594ddcb37d5"
+  },
+  "notExecuted": [
+    "Playable chapter story packs and free-prose semantic certainty",
+    "Acquisition/combat/form/save/world runtime and 1000 trials",
+    "UI, natural progression, devices and publication"
+  ]
+}

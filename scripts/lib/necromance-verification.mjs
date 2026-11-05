@@ -30,6 +30,10 @@ export const STEPS = {
   'combat-1000': { ...audit('audit-necromance-combat'), evidence: 'combat1000' },
   'opening-progress': { ...audit('audit-necromance-opening'), evidence: 'openingProgress' },
   'opening-tests': tests('packages/core-runtime/dist/__tests__/necromance-opening.test.js'),
+  'story-engine-tests': tests('packages/cardinal-engine/dist/__tests__/necromance-story.test.js'),
+  'story-runtime-tests': tests('packages/core-runtime/dist/__tests__/necromance-story.test.js'),
+  'story-export-tests': tests('scripts/__tests__/necromance-story.test.mjs'),
+  'story-reachability': { ...audit('audit-necromance-story'), evidence: 'storyReachability' },
   'form-tests': tests('packages/core-runtime/dist/__tests__/necromance-form.test.js'),
   'command-tests': tests('packages/core-runtime/dist/__tests__/necromance-combat.test.js'),
   'lifecycle-tests': tests('packages/core-runtime/dist/__tests__/necromance-lifecycle.test.js'),
@@ -49,6 +53,7 @@ PROFILES.command = [...common, 'lifecycle-tests', 'command-tests', 'gate-tests']
 PROFILES.form = [...common, 'lifecycle-tests', 'command-tests', 'form-tests', 'gate-tests'];
 PROFILES.nb2 = [...common, 'lifecycle-tests', 'command-tests', 'form-tests', 'execution-contract-tests', 'combat-1000', 'gate-tests'];
 PROFILES.opening = [...common, 'lifecycle-tests', 'command-tests', 'form-tests', 'opening-tests', 'execution-contract-tests', 'opening-progress', 'audit', 'combat-1000', 'gate-tests'];
+PROFILES.story = [...common, 'lifecycle-tests', 'command-tests', 'form-tests', 'opening-tests', 'story-engine-tests', 'story-runtime-tests', 'story-export-tests', 'execution-contract-tests', 'opening-progress', 'story-reachability', 'audit', 'audit-tests', 'combat-1000', 'gate-tests'];
 PROFILES.game = [];
 export const NOT_EXECUTED = [
   { id: 'acquisition-save-runtime', tasks: ['NB2-01'], status: 'NOT_EXECUTED', reason: 'Implemented lifecycle requires its explicit runtime tests in this run.' },
@@ -56,7 +61,8 @@ export const NOT_EXECUTED = [
   { id: 'form-runtime', tasks: ['NB2-03'], status: 'NOT_EXECUTED', reason: 'Implemented transformation requires its explicit runtime tests in this run.' },
   { id: 'combat-1000', tasks: ['NB2-04'], status: 'NOT_EXECUTED', reason: 'Implemented 1000-trial audit requires its complete runtime evidence in this run; legacy trials cannot satisfy it.' },
   { id: 'opening-runtime', tasks: ['NB3-02'], status: 'NOT_EXECUTED', reason: 'Implemented opening routes/results/knowledge require their runtime tests and full normal-command paths in this run.' },
-  { id: 'playable-narrative', tasks: ['NB3-03'], status: 'NOT_IMPLEMENTED', reason: 'Opening facts and static authoring bake do not prove formal narrative package reachability.' },
+  { id: 'playable-narrative', tasks: ['NB3-03'], status: 'NOT_EXECUTED', reason: 'Registered opening narrative requires its engine/runtime/export tests and full normal-command reachability evidence in this run.' },
+  { id: 'full-chapter-narrative', tasks: ['NB6-01', 'NB6-02'], status: 'NOT_IMPLEMENTED', reason: 'Twelve chapters and EX have static causal definitions only; opening reachability does not establish later chapter runtime or prose.' },
   { id: 'world-runtime', tasks: ['NB5-01', 'NB5-02', 'NB5-03'], status: 'NOT_IMPLEMENTED', reason: 'No new clock, CPU expeditions or event runtime audit.' },
   { id: 'ui-natural-device-release', tasks: ['NB4-05', 'NB7-01', 'NB7-02', 'NB7-03'], status: 'NOT_EXECUTED', reason: 'New UI, natural progression, devices and publication are outside NB1.' },
 ];
@@ -145,6 +151,7 @@ export function inspectResult(step, execution, stdout, stderr, id) {
       const result = JSON.parse(stdout);
       if (step.evidence === 'combat1000' && !validCombatEvidence(result)) return [diagnostic('INCOMPLETE_COMBAT_EVIDENCE', path, 'Require the complete new-rules 1000-trial audit and explicit acceptance checks', [id])];
       if (step.evidence === 'openingProgress' && !validOpeningEvidence(result)) return [diagnostic('INCOMPLETE_OPENING_EVIDENCE', path, 'Require all declared normal-command opening paths and complete recorded evidence', [id])];
+      if (step.evidence === 'storyReachability' && !validStoryEvidence(result)) return [diagnostic('INCOMPLETE_STORY_EVIDENCE', path, 'Require all 48 normal paths in three modes, 22 scenes, repeat/reload checks and the bound story artifact', [id])];
       if (result.passed !== true) return [diagnostic('VERIFICATION_NEGATIVE_RESULT', path, 'Child JSON did not report passed:true', [id])];
     } catch { return [diagnostic('VERIFICATION_INVALID_RESULT', path, 'Child did not emit exactly one JSON report', [id])]; }
   }
@@ -193,6 +200,28 @@ export async function verifyOpeningArtifact(logs, result) {
   if (artifact.records?.length !== 48 || artifact.errors !== 0 || !artifact.passed || artifact.records.some(r => r.input?.purpose || r.input?.rulesetVersion !== 'NB-OPENING-1.0.0' || !r.complete || !Array.isArray(r.commands) || !r.commands.length || r.commands.length > 500 || r.commands.some(c => c.operation.kind.startsWith('AUDIT_')))
     || sha(stable(artifact.records)) !== result.traceDigest) throw new Error('Incomplete or inconsistent normal opening artifact');
 }
+export function validStoryEvidence(r) {
+  const ids = ['SOLO_PASS', 'SOLO_MATERIAL', 'RESERVE_FIRST', 'ONE', 'TWO', 'THREE'], seeds = [0, 1, 2, 42, 101, 255, 65535, 4294967295], modes = ['NORMAL', 'FAST', 'SKIP'];
+  const checks = ['complete-matrix', 'all-opening-scenes-reachable', 'display-modes-preserve-gameplay', 'normal-command-only', 'cursor-checkpoint-and-retry'];
+  return r?.passed === true && r.scope === 'REGISTERED_OPENING_NARRATIVE_REACHABILITY_NOT_FULL_CHAPTER_GAME' && r.mode === 'FULL'
+    && r.contract?.version === 'NB3-STORY-AUDIT-1.0.0' && r.contract.fullPaths === 48 && r.contract.expectedScenes === 22 && r.contract.repetitions === 2 && stable(r.contract.modes) === stable(modes)
+    && r.binding?.rulesetVersion === 'NB-NARRATIVE-1.0.0' && /^[a-f0-9]{64}$/.test(r.packageDigest) && r.trials === 144 && r.completedTrials === 144 && r.errors === 0 && r.deterministicRepetitions === 2
+    && r.sceneIds?.length === 22 && new Set(r.sceneIds).size === 22 && r.checks?.length === 5 && checks.every(id => r.checks.some(c => c.id === id && c.passed === true))
+    && r.recordSummaries?.length === 144 && ids.every(id => seeds.every(seed => modes.every(mode => r.recordSummaries.filter(v => v.caseId === id && v.seed === seed && v.mode === mode && v.complete === true && /^[a-f0-9]{64}$/.test(v.terminalDigest) && /^[a-f0-9]{64}$/.test(v.gameplayDigest)).length === 1)))
+    && r.artifacts?.paths?.path === 'story-artifacts/paths.json.gz' && /^[a-f0-9]{64}$/.test(r.artifacts.paths.sha256);
+}
+export async function verifyStoryArtifact(logs, result) {
+  const bytes = await readFile(resolve(logs, 'story-artifacts/paths.json.gz'));
+  if (sha(bytes) !== result.artifacts.paths.sha256) throw new Error('Story artifact digest mismatch');
+  const raw = gunzipSync(bytes); if (sha(raw) !== result.artifacts.paths.rawSha256) throw new Error('Story artifact raw digest mismatch');
+  const artifact = JSON.parse(raw), pkg = JSON.parse(await readFile(resolve(logs, 'story-artifacts/package.json'), 'utf8'));
+  for (const key of ['scope', 'mode', 'contract', 'binding', 'packageDigest', 'sourceSha256', 'trials', 'completedTrials', 'errors', 'deterministicRepetitions', 'sceneIds', 'checks', 'passed']) if (stable(artifact[key]) !== stable(result[key])) throw new Error('Story summary/artifact mismatch');
+  const { digest, ...body } = pkg;
+  if (digest !== result.packageDigest || sha(stable(body)) !== digest || pkg.kind !== 'NECROMANCE_STORY_PACKAGE' || stable(pkg.definition.map(s => s.id).sort()) !== stable(result.sceneIds)) throw new Error('Story package binding mismatch');
+  if (artifact.records?.length !== 144 || sha(stable(artifact.records)) !== result.traceDigest || artifact.records.some(r => r.input?.purpose || r.input?.rulesetVersion !== 'NB-NARRATIVE-1.0.0' || !r.complete || !r.commands?.length || r.commands.some(c => c.operation.kind.startsWith('AUDIT_')))) throw new Error('Incomplete or inconsistent story artifact');
+  const summaries = artifact.records.map(r => ({ caseId: r.caseId, seed: r.input.seed, mode: r.mode, complete: r.complete, terminalDigest: r.terminalDigest, gameplayDigest: r.gameplayDigest }));
+  if (stable(summaries) !== stable(result.recordSummaries)) throw new Error('Story record summary mismatch');
+}
 export async function inputSnapshot(root) {
   const registryPath = 'docs/specs/necromance_provenance_registry.json';
   const registry = JSON.parse(await readFile(resolve(root, registryPath), 'utf8'));
@@ -211,6 +240,7 @@ export function completion(profile, steps) {
   const expected = PROFILES[profile];
   const passed = profile !== 'game' && expected.length === steps.length && expected.every((id, i) => steps[i].id === id && steps[i].status === 'PASSED');
   return { passed, gates: {
+    story: { status: profile === 'story' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'REGISTERED_OPENING_NARRATIVE_ONLY_NOT_FULL_CHAPTER_GAME' },
     opening: { status: profile === 'opening' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'HEADLESS_OPENING_ROUTES_RESULTS_KNOWLEDGE_NOT_FORMAL_NARRATIVE_BAKE' },
     nb2: { status: profile === 'nb2' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'HEADLESS_LIFECYCLE_COMMAND_FORM_AND_CONTROLLED_COMBAT_ONLY' },
     nb1: { status: profile === 'nb1' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'FOUNDATION_CONTRACT_STATIC_AUTHORING_AND_PROVENANCE_ONLY' },
@@ -239,19 +269,23 @@ export async function runVerification({ root, profile, output, executor = execut
       if (!diagnostics.length && step.evidence === 'openingProgress') {
         try { await verifyOpeningArtifact(logs, JSON.parse(stdout)); } catch (e) { diagnostics.push(diagnostic('INVALID_OPENING_ARTIFACT', '$.steps.' + id, e.message)); }
       }
+      if (!diagnostics.length && step.evidence === 'storyReachability') {
+        try { await verifyStoryArtifact(logs, JSON.parse(stdout)); } catch (e) { diagnostics.push(diagnostic('INVALID_STORY_ARTIFACT', '$.steps.' + id, e.message)); }
+      }
       report.steps.push({ id, status: diagnostics.length ? 'FAILED' : 'PASSED', command: [step.executable, ...step.args], ...execution,
         logs: Object.fromEntries([['stdout', stdout], ['stderr', stderr]].map(([name, bytes]) => [name, { path: id + '/' + name + '.txt', sha256: sha(bytes) }])) });
       report.diagnostics.push(...diagnostics);
     }
-    if (['lifecycle', 'command', 'form', 'nb2', 'opening'].includes(profile) && report.steps.some(s => s.id === 'lifecycle-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'acquisition-save-runtime');
-    if (['command', 'form', 'nb2', 'opening'].includes(profile) && report.steps.some(s => s.id === 'command-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'combat-runtime');
-    if (['form', 'nb2', 'opening'].includes(profile) && report.steps.some(s => s.id === 'form-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'form-runtime');
-    if (['nb2', 'opening'].includes(profile) && report.steps.some(s => s.id === 'combat-1000' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'combat-1000');
-    if (profile === 'opening' && ['opening-tests', 'opening-progress'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'opening-runtime');
+    if (['lifecycle', 'command', 'form', 'nb2', 'opening', 'story'].includes(profile) && report.steps.some(s => s.id === 'lifecycle-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'acquisition-save-runtime');
+    if (['command', 'form', 'nb2', 'opening', 'story'].includes(profile) && report.steps.some(s => s.id === 'command-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'combat-runtime');
+    if (['form', 'nb2', 'opening', 'story'].includes(profile) && report.steps.some(s => s.id === 'form-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'form-runtime');
+    if (['nb2', 'opening', 'story'].includes(profile) && report.steps.some(s => s.id === 'combat-1000' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'combat-1000');
+    if (['opening', 'story'].includes(profile) && ['opening-tests', 'opening-progress'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'opening-runtime');
+    if (profile === 'story' && ['story-engine-tests', 'story-runtime-tests', 'story-export-tests', 'execution-contract-tests', 'story-reachability'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'playable-narrative');
     const after = await snapshot(root);
     if (report.inputs.digest !== after.digest) report.diagnostics.push(diagnostic('VERIFICATION_INPUT_DRIFT', '$.inputs', 'Source, plan or test inputs changed during the run'));
     Object.assign(report, completion(profile, report.steps));
-    if (report.diagnostics.length) { report.passed = false; if (profile === 'nb1') report.gates.nb1.status = 'FAILED'; if (profile === 'nb2') report.gates.nb2.status = 'FAILED'; if (profile === 'opening') report.gates.opening.status = 'FAILED'; }
+    if (report.diagnostics.length) { report.passed = false; if (profile === 'nb1') report.gates.nb1.status = 'FAILED'; if (profile === 'nb2') report.gates.nb2.status = 'FAILED'; if (profile === 'opening') report.gates.opening.status = 'FAILED'; if (profile === 'story') report.gates.story.status = 'FAILED'; }
     if (report.passed) exitCode = 0;
   } catch (e) {
     exitCode = 1;

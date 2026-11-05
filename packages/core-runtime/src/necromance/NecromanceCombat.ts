@@ -4,7 +4,7 @@ import { NecromanceRules as F, NecromanceExecutionRules as R, executionTuning as
 import type { NecromanceSave, Command, Participant, Directive, CombatControl, Loadout, Operation } from './NecromanceState.js';
 import { fail, exact, identifier, member } from './NecromanceValidation.js';
 import { stableId, actorStats, emitNecromanceEvent as emit, settleNecromanceVictory } from './NecromanceRuntime.js';
-const hasAuditedCombat = (s: NecromanceSave) => ['NB-AUDIT-1.0.0', 'NB-OPENING-1.0.0'].includes(s.rules.rulesetVersion);
+const hasAuditedCombat = (s: NecromanceSave) => ['NB-AUDIT-1.0.0', 'NB-OPENING-1.0.0', 'NB-NARRATIVE-1.0.0'].includes(s.rules.rulesetVersion);
 export const hasTacticalCombat = (s: NecromanceSave) => s.rules.rulesetVersion !== 'NB-ACQUISITION-1.0.0';
 export const initialTraining = () => ({ learned: ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', 'NRA_BIND'], lessonResults: [] as string[], loadout: { hero: [], necromancy: 'NRA_BIND', free: null } as Loadout });
 export function trainNecromance(s: NecromanceSave, c: Command, lessonId: string) {

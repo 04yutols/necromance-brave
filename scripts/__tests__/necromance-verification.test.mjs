@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { parseOptions, PROFILES, STEPS, completion, claimOutput, executeStep, inspectResult, runVerification, inputSnapshot } from '../lib/necromance-verification.mjs';
+import { parseOptions, PROFILES, STEPS, completion, claimOutput, executeStep, inspectResult, runVerification, inputSnapshot, validStoryEvidence, verifyStoryArtifact } from '../lib/necromance-verification.mjs';
 import { sha } from '../lib/necromance-provenance.mjs';
 const root = fileURLToPath(new URL('../../', import.meta.url)).replace(/\/$/, '');
 const ok = { exitCode: 0, signal: null, timedOut: false, launchError: null, elapsedMs: 1 };
@@ -160,4 +160,33 @@ test('opening artifact refuses corrupted bytes, summary drift and rehashed audit
   await writeFile(join(base, 'opening-artifacts/paths.json.gz'), 'corrupt'); await assert.rejects(verifyOpeningArtifact(base, summary), /digest mismatch/);
   const changed = structuredClone(artifact); changed.records[0].commands.push({ operation: { kind: 'AUDIT_BATTLE_PROFILE' } }); summary = await write(changed);
   await assert.rejects(verifyOpeningArtifact(base, summary), /Incomplete or inconsistent/);
+}));
+test('story completion requires its formal engine/runtime/export/reachability and remains separate from the game gate', () => {
+  const steps = PROFILES.story.map(id => ({ id, status: 'PASSED' }));
+  assert.equal(completion('story', steps).gates.story.status, 'PASSED'); assert.equal(completion('story', steps).gates.game.status, 'NOT_READY');
+  for (const id of ['story-engine-tests', 'story-runtime-tests', 'story-export-tests', 'story-reachability', 'execution-contract-tests']) assert.equal(completion('story', steps.filter(s => s.id !== id)).passed, false);
+});
+test('story evidence refuses smoke, missing display modes/scenes, duplicate paths and changed package binding', () => {
+  const ids = ['SOLO_PASS', 'SOLO_MATERIAL', 'RESERVE_FIRST', 'ONE', 'TWO', 'THREE'], seeds = [0, 1, 2, 42, 101, 255, 65535, 4294967295], modes = ['NORMAL', 'FAST', 'SKIP'];
+  const r = { passed: true, scope: 'REGISTERED_OPENING_NARRATIVE_REACHABILITY_NOT_FULL_CHAPTER_GAME', mode: 'FULL', contract: { version: 'NB3-STORY-AUDIT-1.0.0', fullPaths: 48, expectedScenes: 22, repetitions: 2, modes }, binding: { rulesetVersion: 'NB-NARRATIVE-1.0.0' }, packageDigest: 'a'.repeat(64),
+    trials: 144, completedTrials: 144, errors: 0, deterministicRepetitions: 2, sceneIds: Array.from({ length: 22 }, (_, i) => 'S' + i),
+    checks: ['complete-matrix', 'all-opening-scenes-reachable', 'display-modes-preserve-gameplay', 'normal-command-only', 'cursor-checkpoint-and-retry'].map(id => ({ id, passed: true })),
+    recordSummaries: ids.flatMap(caseId => seeds.flatMap(seed => modes.map(mode => ({ caseId, seed, mode, complete: true, terminalDigest: 'b'.repeat(64), gameplayDigest: 'c'.repeat(64) })))), artifacts: { paths: { path: 'story-artifacts/paths.json.gz', sha256: 'd'.repeat(64) } } };
+  assert.equal(validStoryEvidence(r), true);
+  for (const patch of [{ mode: 'SMOKE' }, { completedTrials: 143 }, { sceneIds: r.sceneIds.slice(1) }, { recordSummaries: Array.from({ length: 144 }, () => r.recordSummaries[0]) }, { packageDigest: null }, { checks: [] }]) assert.equal(validStoryEvidence({ ...r, ...patch }), false);
+  assert.equal(inspectResult({ format: 'json', evidence: 'storyReachability' }, ok, '{"passed":true}', '', 'story-reachability')[0].code, 'INCOMPLETE_STORY_EVIDENCE');
+});
+test('story artifact refuses corruption, rehashed audit commands, package and summary drift', async () => isolated(async base => {
+  const { gzipSync } = await import('node:zlib'), { stable } = await import('../lib/necromance-provenance.mjs');
+  await mkdir(join(base, 'story-artifacts'));
+  const body = { kind: 'NECROMANCE_STORY_PACKAGE', definition: [{ id: 'SCENE' }] }, pkg = { ...body, digest: sha(stable(body)) };
+  await writeFile(join(base, 'story-artifacts/package.json'), JSON.stringify(pkg));
+  const record = { input: { rulesetVersion: 'NB-NARRATIVE-1.0.0', seed: 42 }, complete: true, mode: 'NORMAL', caseId: 'ONE', terminalDigest: 'a', gameplayDigest: 'b', commands: [{ operation: { kind: 'STORY_NEXT' } }] };
+  const artifact = { passed: true, errors: 0, packageDigest: pkg.digest, sceneIds: ['SCENE'], records: Array.from({ length: 144 }, () => record) };
+  async function write(value) { const raw = JSON.stringify(value), bytes = gzipSync(raw); await writeFile(join(base, 'story-artifacts/paths.json.gz'), bytes); return { ...value, recordSummaries: value.records.map(r => ({ caseId: r.caseId, seed: r.input.seed, mode: r.mode, complete: r.complete, terminalDigest: r.terminalDigest, gameplayDigest: r.gameplayDigest })), traceDigest: sha(stable(value.records)), artifacts: { paths: { sha256: sha(bytes), rawSha256: sha(raw) } } }; }
+  let summary = await write(artifact); await verifyStoryArtifact(base, summary);
+  await assert.rejects(verifyStoryArtifact(base, { ...summary, packageDigest: 'x' }), /summary\/artifact/);
+  await writeFile(join(base, 'story-artifacts/paths.json.gz'), 'corrupt'); await assert.rejects(verifyStoryArtifact(base, summary), /digest mismatch/);
+  const injected = structuredClone(artifact); injected.records[0].commands.push({ operation: { kind: 'AUDIT_BATTLE_PROFILE' } }); summary = await write(injected); await assert.rejects(verifyStoryArtifact(base, summary), /Incomplete or inconsistent/);
+  summary = await write(artifact); pkg.definition[0].id = 'CHANGED'; await writeFile(join(base, 'story-artifacts/package.json'), JSON.stringify(pkg)); await assert.rejects(verifyStoryArtifact(base, summary), /package binding/);
 }));

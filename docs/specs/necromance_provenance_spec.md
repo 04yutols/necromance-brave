@@ -1,3 +1,5 @@
+> NB3-03追加: レジストリschema 1.1.0に独立narrative構成要素とコピー所有を追加した。[正規物語契約](necromance_story_runtime_spec.md)の登録済み本文/Rules/原本から再生成する。従来schema 1.0.0の構造検査、旧固定成果物とfoundation/authoring 1.0.0のidentityを保持する。
+
 # NB1-07 正本同期・出所・決定論・互換監査
 
 制定日: 2026-11-05。出所グラフschema 1.0.0。実行rulesetVersionは未発行/null。[明示レジストリ](necromance_provenance_registry.json)を正本・本番ソース・出力所有・原本/過去成果物の固定参照の正本とする。

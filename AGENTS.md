@@ -1,3 +1,5 @@
+> NB3-03で[正規物語パックと表示契約](docs/specs/necromance_story_runtime_spec.md)を追加した。最新実行版は`NB-NARRATIVE-1.0.0`/保存schema 1.2.0で、旧5版の再生とNB2監査の既定版を保持する。登録済み序盤22場面の検閲/16変数/正式ベイクと、本人観測・表示/既読/途中再開を分離する。`npm run verify:necromance:story -- --output dist/necromance-verification/story-UNIQUE`で48正常経路×表示3方式を監査する。全12章＋EX、世界、UI/自然進行/実機の合格へ推測しない。
+
 # AGENTS.md - Necromance Brave Coding Agent Instructions (v2.1)
 
 本リポジトリは、2DハクスラコマンドRPG『ネクロマンスブレイブ（Necromance Brave）』および決定論的自律生成エンジン『カーディナル・システム（Cardinal System）』のTypeScriptモノレポである。

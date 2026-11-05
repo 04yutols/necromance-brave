@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: opening uses a separate schema, one body, no initial undead, and a pure known-state reader
+ok 1 - opening uses a separate schema, one body, no initial undead, and a pure known-state reader
+  ---
+  duration_ms: 5.986375
+  type: 'test'
+  ...
+# Subtest: route gates and exact operations reject teleportation, unqualified encounters and forged story fields
+ok 2 - route gates and exact operations reject teleportation, unqualified encounters and forged story fields
+  ---
+  duration_ms: 3.953166
+  type: 'test'
+  ...
+# Subtest: each first-body choice has one result and reaches the preparation point without requiring an individual
+ok 3 - each first-body choice has one result and reaches the preparation point without requiring an individual
+  ---
+  duration_ms: 49.156875
+  type: 'test'
+  ...
+# Subtest: pending body decisions and active CTB prevent movement, while acknowledgement cannot commit a result
+ok 4 - pending body decisions and active CTB prevent movement, while acknowledgement cannot commit a result
+  ---
+  duration_ms: 3.9275
+  type: 'test'
+  ...
+# Subtest: the guardian grants normal growth once but no body, material, remnant knowledge or first contact
+ok 5 - the guardian grants normal growth once but no body, material, remnant knowledge or first contact
+  ---
+  duration_ms: 30.229792
+  type: 'test'
+  ...
+# Subtest: observation, contact, passage and return require distinct personal actions and survive checkpoint replay
+ok 6 - observation, contact, passage and return require distinct personal actions and survive checkpoint replay
+  ---
+  duration_ms: 65.151042
+  type: 'test'
+  ...
+# Subtest: early return and retry retain knowledge and resources without inventing a completed loop or a safe-depth reward
+ok 7 - early return and retry retain knowledge and resources without inventing a completed loop or a safe-depth reward
+  ---
+  duration_ms: 4.951208
+  type: 'test'
+  ...
+# Subtest: repeat exploration yields distinct same-species individuals and reserve growth, without repeating the first story result
+ok 8 - repeat exploration yields distinct same-species individuals and reserve growth, without repeating the first story result
+  ---
+  duration_ms: 15.129875
+  type: 'test'
+  ...
+# Subtest: codec refuses changed ownership, observations, sites, history, fields and schema even after a caller recomputes JSON
+ok 9 - codec refuses changed ownership, observations, sites, history, fields and schema even after a caller recomputes JSON
+  ---
+  duration_ms: 102.929458
+  type: 'test'
+  ...
+# Subtest: new opening version does not implicitly upgrade old executions or accept the unbaked design as a save
+ok 10 - new opening version does not implicitly upgrade old executions or accept the unbaked design as a save
+  ---
+  duration_ms: 9.285958
+  type: 'test'
+  ...
+# Subtest: opening store publishes knowledge only after durable CAS and retains old originals during restoration
+ok 11 - opening store publishes knowledge only after durable CAS and retains old originals during restoration
+  ---
+  duration_ms: 6.518125
+  type: 'test'
+  ...
+# Subtest: opening save failures and concurrent owners never publish uncommitted story results
+ok 12 - opening save failures and concurrent owners never publish uncommitted story results
+  ---
+  duration_ms: 7.198
+  type: 'test'
+  ...
+# Subtest: reading known progress never exposes a future contact name, count or result or changes gameplay
+ok 13 - reading known progress never exposes a future contact name, count or result or changes gameplay
+  ---
+  duration_ms: 42.959167
+  type: 'test'
+  ...
+# Subtest: naturally dispersed individual cannot reenter the same expedition and reconstructs with the same core at a safe point
+ok 14 - naturally dispersed individual cannot reenter the same expedition and reconstructs with the same core at a safe point
+  ---
+  duration_ms: 24.268834
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 611.618416

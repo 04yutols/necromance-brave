@@ -1,3 +1,5 @@
+> NB3-03追加: NB-OPENING-1.0.0の再生を保持し、[正規物語契約](necromance_story_runtime_spec.md)のNB-NARRATIVE-1.0.0/schema 1.2.0へ正式本文と表示状態を追加した。以下のNB3-02時点の未ベイク記述は旧版の範囲である。
+
 # NB3-02 序盤の目的・獲得・報酬・帰還Runtime
 
 2026-11-05。追加実行版`NB-OPENING-1.0.0`、保存schema `1.1.0`。規則の正本はengineの`NecromanceOpeningRules`、実行はcore-runtimeの`NecromanceOpeningRuntime`と既存`applyNecromanceCommand`。原稿は[NB3-01](necromance_opening_story_design_spec.md)。正式な本文の検閲/ベイク・表示/既読カーソル・全章の到達はNB3-03以降で扱う。制作パックを通常保存へ使用しない。

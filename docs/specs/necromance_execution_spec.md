@@ -1,3 +1,5 @@
+> NB3-03追加: 最新実行版は`NB-NARRATIVE-1.0.0`/保存schema 1.2.0。[正規物語契約](necromance_story_runtime_spec.md)で正式ベイクと観測表示を追加し、旧5版を保持する。NB2監査の既定版はNB-AUDIT-1.0.0のまま。以下は各版の追加時点の範囲。
+
 # NB2 ヘッドレス実行契約
 
 > NB3-02で[序盤Runtime契約](necromance_opening_runtime_spec.md)を追加した。最新はNB-OPENING-1.0.0/schema 1.1.0で、旧4実行版の再生とNB2監査の既定版を保持する。以下は各版を追加した時点の対応範囲。

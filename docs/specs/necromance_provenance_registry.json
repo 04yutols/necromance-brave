@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "scope": "EXPLICIT_SOURCE_AND_COPY_OWNERSHIP_NOT_GAME_RULESET",
   "rulesetVersion": null,
   "inventories": [
@@ -72,6 +72,8 @@
         "packages/cardinal-engine/src/skills/CardinalTelemetryRules.ts",
         "packages/cardinal-engine/src/skills/CardinalTelemetrySynthesizer.ts",
         "packages/cardinal-engine/src/skills/CardinalUniqueSkillSynthesizer.ts",
+        "packages/cardinal-engine/src/story/NecromanceStoryContract.ts",
+        "packages/cardinal-engine/src/story/NecromanceStoryPackage.ts",
         "packages/cardinal-engine/src/text/HybridCardinalTextProvider.ts",
         "packages/cardinal-engine/src/text/NarrativeGovernance.ts",
         "packages/cardinal-engine/src/visual/BattleEnvironmentSite.ts",
@@ -174,6 +176,7 @@
         "packages/core-runtime/src/loot/CardinalLootResolver.ts",
         "packages/core-runtime/src/narrative/NarrativeRuntime.ts",
         "packages/core-runtime/src/narrative/NecromanceOpeningRuntime.ts",
+        "packages/core-runtime/src/narrative/NecromanceStoryRuntime.ts",
         "packages/core-runtime/src/necromance/NecromanceCombat.ts",
         "packages/core-runtime/src/necromance/NecromanceForm.ts",
         "packages/core-runtime/src/necromance/NecromanceRuntime.ts",
@@ -227,6 +230,7 @@
         "packages/cardinal-mcp/src/simulator/MonteCarloCTBSimulator.ts",
         "packages/cardinal-mcp/src/simulator/NecromanceCombatAuditor.ts",
         "packages/cardinal-mcp/src/simulator/NecromanceOpeningAuditor.ts",
+        "packages/cardinal-mcp/src/simulator/NecromanceStoryAuditor.ts",
         "packages/cardinal-mcp/src/simulator/WorldSimulationAuditor.ts",
         "packages/cardinal-mcp/src/toolDefinitions.ts",
         "packages/cardinal-mcp/src/tools.ts",
@@ -306,6 +310,8 @@
     "docs/specs/necromance_rules_authority_spec.md",
     "docs/specs/necromance_save_event_contract.json",
     "docs/specs/necromance_save_event_contract_spec.md",
+    "docs/specs/necromance_story_intent.json",
+    "docs/specs/necromance_story_runtime_spec.md",
     "docs/specs/necromance_verification_spec.md",
     "docs/specs/spec01_master_data_authority_spec.md"
   ],
@@ -386,37 +392,60 @@
         "scripts/sync-necromance-mcp.mjs"
       ],
       "digestField": "digest"
+    },
+    {
+      "id": "narrative",
+      "provenancePath": "packages/cardinal-engine/src/generated/necromance/story/provenance.json",
+      "sourceFiles": [
+        "docs/design/necromance-reframe/sources/00-character-overview.md",
+        "docs/design/necromance-reframe/sources/33-world-and-overall-plot.md",
+        "docs/design/necromance-reframe/sources/35-part-one-lore.md",
+        "docs/design/necromance-reframe/sources/36-part-one-plot.md",
+        "docs/specs/necromance_authoring_catalog.json",
+        "docs/specs/necromance_opening_story_design.json",
+        "docs/specs/necromance_story_intent.json",
+        "packages/cardinal-engine/src/execution/NecromanceOpeningRules.ts",
+        "packages/cardinal-engine/src/floors/CanonicalDigest.ts",
+        "packages/cardinal-engine/src/story/NecromanceStoryContract.ts",
+        "packages/cardinal-engine/src/story/NecromanceStoryPackage.ts",
+        "packages/cardinal-engine/src/text/NarrativeGovernance.ts",
+        "scripts/sync-necromance-story.mjs"
+      ],
+      "digestField": "digest"
     }
   ],
   "buildInputs": [
-    "package.json",
     "package-lock.json",
-    "tsconfig.base.json",
+    "package.json",
     "packages/cardinal-engine/package.json",
     "packages/cardinal-engine/tsconfig.json",
-    "packages/core-runtime/package.json",
-    "packages/core-runtime/tsconfig.json",
     "packages/cardinal-mcp/package.json",
     "packages/cardinal-mcp/tsconfig.json",
+    "packages/core-runtime/package.json",
+    "packages/core-runtime/tsconfig.json",
+    "scripts/audit-necromance-authoring.mjs",
+    "scripts/audit-necromance-combat.mjs",
+    "scripts/audit-necromance-foundation.mjs",
+    "scripts/audit-necromance-legacy-ledger.mjs",
+    "scripts/audit-necromance-mcp.mjs",
+    "scripts/audit-necromance-opening-design.mjs",
+    "scripts/audit-necromance-opening.mjs",
+    "scripts/audit-necromance-provenance.mjs",
+    "scripts/audit-necromance-save-contract.mjs",
+    "scripts/audit-necromance-story.mjs",
+    "scripts/bake-necromance-story.mjs",
+    "scripts/check-necromance-bake-export.mjs",
+    "scripts/check-reproducible-build.mjs",
+    "scripts/lib/necromance-provenance.mjs",
+    "scripts/lib/necromance-verification.mjs",
     "scripts/sync-masters.mjs",
-    "scripts/sync-necromance-foundation.mjs",
     "scripts/sync-necromance-authoring.mjs",
+    "scripts/sync-necromance-foundation.mjs",
     "scripts/sync-necromance-mcp.mjs",
     "scripts/sync-necromance-provenance.mjs",
-    "scripts/lib/necromance-provenance.mjs",
-    "scripts/check-reproducible-build.mjs",
+    "scripts/sync-necromance-story.mjs",
     "scripts/verify-necromance.mjs",
-    "scripts/lib/necromance-verification.mjs",
-    "scripts/check-necromance-bake-export.mjs",
-    "scripts/audit-necromance-foundation.mjs",
-    "scripts/audit-necromance-mcp.mjs",
-    "scripts/audit-necromance-authoring.mjs",
-    "scripts/audit-necromance-provenance.mjs",
-    "scripts/audit-necromance-legacy-ledger.mjs",
-    "scripts/audit-necromance-save-contract.mjs",
-    "scripts/audit-necromance-combat.mjs",
-    "scripts/audit-necromance-opening-design.mjs",
-    "scripts/audit-necromance-opening.mjs"
+    "tsconfig.base.json"
   ],
   "originals": [
     {
@@ -498,6 +527,16 @@
         "narrative-policy.json": "docs/specs/necromance_narrative_policy.json"
       },
       "provenanceFile": "provenance.json"
+    },
+    {
+      "id": "narrative",
+      "sourceDirectory": "packages/cardinal-engine/src/generated/necromance/story",
+      "builtDirectory": "packages/cardinal-engine/dist/generated/necromance/story",
+      "copies": {
+        "intent.json": "docs/specs/necromance_story_intent.json",
+        "catalog.json": "docs/specs/necromance_authoring_catalog.json"
+      },
+      "provenanceFile": "provenance.json"
     }
   ],
   "canonicalDirectory": {
@@ -527,6 +566,8 @@
       "docs/specs/necromance_rules_authority_spec.md",
       "docs/specs/necromance_save_event_contract.json",
       "docs/specs/necromance_save_event_contract_spec.md",
+      "docs/specs/necromance_story_intent.json",
+      "docs/specs/necromance_story_runtime_spec.md",
       "docs/specs/necromance_verification_spec.md"
     ]
   }
