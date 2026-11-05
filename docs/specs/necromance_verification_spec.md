@@ -55,3 +55,5 @@ node scripts/verify-necromance.mjs --profile game --output dist/necromance-verif
 ## NB2-01の追加入口
 
 lifecycle profileは共通前提の後に新Runtimeの獲得/保存9テストとゲート回帰を実行する。成功した実行だけacquisition-save-runtimeをnotExecutedから除く。nb1単体には新Runtime実証を推測しない。reportのrulesetVersionは当該計画の発行版を記録する。gameは後続の未実装を残しNOT_READYを維持する。
+
+NB2-02のcommand profileはlifecycleに指揮CTBの11テストを追加する。成功したstepに対応する獲得/戦闘実証だけをnotExecutedから除き、魔神化と1,000試行は別に残す。旧保存の明示アップグレードと固定チェックポイントの再生を含む。

@@ -1,0 +1,212 @@
+import { NecromanceRules as F, NecromanceExecutionRules as R, executionTuning as T, necromanceCombatTuning as C,
+  chooseNecromanceAutonomy, SeededPRNG } from '@necromance/cardinal-engine';
+import type { NecromanceSave, Command, Participant, Directive, CombatControl, Loadout, Operation } from './NecromanceState.js';
+import { fail, exact, identifier, member } from './NecromanceValidation.js';
+import { stableId, actorStats, emitNecromanceEvent as emit, settleNecromanceVictory } from './NecromanceRuntime.js';
+export const hasTacticalCombat = (s: NecromanceSave) => s.rules.rulesetVersion !== 'NB-ACQUISITION-1.0.0';
+export const initialTraining = () => ({ learned: ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', 'NRA_BIND'], lessonResults: [] as string[], loadout: { hero: [], necromancy: 'NRA_BIND', free: null } as Loadout });
+export function trainNecromance(s: NecromanceSave, c: Command, lessonId: string) {
+  member(lessonId, ['CORE', 'HERO', 'RESONANCE', 'WEAPON']);
+  if (Math.min(s.progression.hero.level, s.progression.necromancy.level) < C.learnedMinimumLevel) fail('GROWTH_REQUIRED');
+  const training = s.progression.training!, resultId = stableId('lesson', s.worldId, lessonId);
+  if (training.lessonResults.includes(resultId)) fail('LESSON_ALREADY_LEARNED');
+  const lessons = { CORE: ['NRA_DOMINION', 'NRA_BINDING', 'NRA_WARD'], HERO: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], RESONANCE: ['NRA_RESONANCE'], WEAPON: ['NRA_WEAPON_APPLICATION'] };
+  for (const id of lessons[lessonId]) { if (!training.learned.includes(id)) { training.learned.push(id); emit(s, c, 'ABILITY_LEARNED', { actorId: s.identity.protagonistId, abilityId: id, sourceResultId: resultId }); } }
+  training.lessonResults.push(resultId);
+}
+export function prepareTactics(s: NecromanceSave, loadout: Loadout, policies: Record<string, string>) {
+  exact(loadout, ['hero', 'necromancy', 'free']); exactPolicyMap(s, policies, false);
+  if (!Array.isArray(loadout.hero) || loadout.hero.length > 2) fail('INVALID_LOADOUT');
+  const ids = [...loadout.hero, ...[loadout.necromancy, loadout.free].filter((id): id is string => id !== null)];
+  if (new Set(ids).size !== ids.length) fail('DUPLICATE_LOADOUT');
+  for (const id of ids) { if (!s.progression.training!.learned.includes(id)) fail('NOT_LEARNED'); const a = F.ability(id);
+    if (a.user !== 'PROTAGONIST' || a.requiredForm !== 'ANY' || a.requiredCore && a.requiredCore !== s.progression.core) fail('INELIGIBLE_LOADOUT'); }
+  if (loadout.hero.some(id => F.ability(id).source !== 'HERO') || loadout.necromancy && F.ability(loadout.necromancy).source !== 'NECROMANCY' || loadout.free && !['WEAPON', 'HERO', 'NECROMANCY', 'RESONANCE'].includes(F.ability(loadout.free).source)) fail('INVALID_SLOT_SOURCE');
+  s.progression.training!.loadout = structuredClone(loadout);
+  for (const [id, policy] of Object.entries(policies)) s.actors.undeadById[id].policy = policy as 'ASSAULT' | 'GUARD' | 'DISRUPT';
+}
+function exactPolicyMap(s: NecromanceSave, policies: Record<string, string>, deployedOnly: boolean) {
+  if (!policies || typeof policies !== 'object' || Array.isArray(policies)) fail('INVALID_POLICIES');
+  for (const [id, policy] of Object.entries(policies)) { identifier(id); if (!(deployedOnly ? s.ownership.deployedIds : s.ownership.ownedIds).includes(id)) fail('POLICY_NOT_OWNED'); member(policy, ['ASSAULT', 'GUARD', 'DISRUPT']); }
+}
+export function beginTacticalEncounter(s: NecromanceSave, options?: Extract<Operation, { kind: 'TACTICAL_ENCOUNTER' }>) {
+  const b = s.combat!, objective = options?.objective ?? 'DEFEAT', hazard = options?.hazard ?? 'NONE';
+  member(objective, ['DEFEAT', 'RESCUE']); member(hazard, ['NONE', 'POISON', 'STUN']);
+  if (options && typeof options.enemyInitiative !== 'boolean') fail('INVALID_BOOLEAN');
+  b.control = { objective, hazard, pendingDirective: null, policies: Object.fromEntries(s.ownership.deployedIds.map(id => [id, s.actors.undeadById[id].policy])),
+    enemyIntent: null, interruptImmuneUntil: 0, effects: [], statuses: [], skipActorId: null,
+    metrics: { heroDamage: 0, undeadDamage: 0, enemyDamage: 0, prevented: 0, interrupts: 0, expiredDirectives: 0, heroOpportunities: 0, undeadOpportunities: 0, enemyOpportunities: 0, spSpent: 0, dispersed: 0 } };
+  if (objective === 'RESCUE') {
+    const stats = F.heroStats(1, s.inventory.weapon.depth), id = stableId('rescue', b.encounterId);
+    b.participants.push({ id, role: 'RESCUE', tieKey: b.participants.length, nextAt: 0, opportunitySeq: 0, stats, guardPower: 0, guardUntilSeq: 0 });
+    s.inventory.resourcesByOwner[id] = { hp: stats.maxHp, sp: 0 };
+  }
+  if (options?.enemyInitiative) for (const p of b.participants) if (p.role !== 'ENEMY' && p.role !== 'RESCUE') p.nextAt = R.wait(F.ability(p.role === 'PROTAGONIST' ? 'NRA_HERO_ATTACK' : 'NRA_UNDEAD_ATTACK').nextWait, p.stats.agi);
+}
+function alive(s: NecromanceSave, id: string) { return (s.inventory.resourcesByOwner[id]?.hp ?? 0) > 0; }
+export function abilityUnavailable(s: NecromanceSave, actorId: string, abilityId: string, targetId: string, checkCost = true): string | null {
+  const b = s.combat!, p = b.participants.find(p => p.id === actorId), target = b.participants.find(p => p.id === targetId);
+  if (!p || !alive(s, actorId) || p.role === 'RESCUE' || p.role === 'ENEMY') return 'INELIGIBLE_USER';
+  const a = F.ability(abilityId);
+  if (p.role === 'PROTAGONIST') {
+    if (a.user !== 'PROTAGONIST') return 'INELIGIBLE_USER';
+    const tr = s.progression.training!;
+    if (!tr.learned.includes(abilityId)) return 'NOT_LEARNED';
+    if (!['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND'].includes(abilityId) && ![...tr.loadout.hero, tr.loadout.necromancy, tr.loadout.free].includes(abilityId)) return 'NOT_EQUIPPED';
+    if (a.requiredCore && a.requiredCore !== s.progression.core) return 'WRONG_CORE';
+    if (a.requiredForm === 'ACTIVE') return 'FORM_REQUIRED';
+  } else {
+    const u = s.actors.undeadById[actorId]; if (!u || !['NRA_UNDEAD_ATTACK', 'NRA_UNDEAD_GUARD', F.species(u.origin.speciesId).abilityId].includes(abilityId)) return 'SPECIES_ABILITY_REQUIRED';
+  }
+  if (checkCost && s.inventory.resourcesByOwner[actorId].sp < a.spCost) return 'INSUFFICIENT_OWN_SP';
+  if (!target || !alive(s, targetId)) return 'TARGET_UNAVAILABLE';
+  if (a.target === 'SELF' && targetId !== actorId || a.target === 'ENEMY' && target.role !== 'ENEMY' || a.target === 'ALLY' && target.role === 'ENEMY' || a.target === 'DEPLOYED_UNDEAD' && target.role !== 'UNDEAD') return 'INVALID_TARGET';
+  return null;
+}
+export function predictNecromanceAutonomy(s: NecromanceSave, actorId: string) {
+  const b = s.combat; if (!b?.control) fail('TACTICAL_COMBAT_REQUIRED');
+  const u = s.actors.undeadById[actorId]; if (!u || !s.ownership.deployedIds.includes(actorId) || !alive(s, actorId)) fail('INELIGIBLE_USER');
+  const ability = F.ability(F.species(u.origin.speciesId).abilityId), enemyId = b.participants.find(p => p.role === 'ENEMY')!.id;
+  return chooseNecromanceAutonomy({ actorId, speciesAbility: ability.id, policy: b.control.policies[actorId], sp: s.inventory.resourcesByOwner[actorId].sp,
+    abilityCost: ability.spCost, enemyId, intentTargetId: b.control.enemyIntent?.targetId ?? null,
+    interruptible: b.control.enemyIntent !== null && b.count >= b.control.interruptImmuneUntil,
+    targetAlreadyGuarded: b.control.effects.some(e => e.kind === 'GUARD' && e.targetId === b.control!.enemyIntent?.targetId) });
+}
+export function resolveTacticalInput(s: NecromanceSave, c: Command, abilityId: string, targetId: string, directive: Directive | 'CANCEL' | null, policyChanges: Record<string, string>) {
+  const b = s.combat!, ctrl = b.control!, hero = s.identity.protagonistId;
+  if (b.phase !== 'WAITING_INPUT' || b.activeId !== hero || ctrl.skipActorId === hero) fail('NOT_HERO_TURN');
+  const reason = abilityUnavailable(s, hero, abilityId, targetId); if (reason) fail(reason);
+  exactPolicyMap(s, policyChanges, true);
+  if (directive !== null && directive !== 'CANCEL') {
+    exact(directive, ['actorId', 'abilityId', 'targetId']); for (const id of Object.values(directive)) identifier(id);
+    if (!s.ownership.deployedIds.includes(directive.actorId)) fail('DIRECTIVE_NOT_DEPLOYED');
+    const reason = abilityUnavailable(s, directive.actorId, directive.abilityId, directive.targetId, false); if (reason) fail(reason);
+  }
+  for (const [id, value] of Object.entries(policyChanges)) ctrl.policies[id] = value as 'ASSAULT' | 'GUARD' | 'DISRUPT';
+  if (directive === 'CANCEL') expireDirective(s, c, 'CANCELLED');
+  else if (directive) {
+    if (ctrl.pendingDirective) expireDirective(s, c, 'REPLACED');
+    ctrl.pendingDirective = { ...directive, sourceCommandId: c.commandId };
+  }
+  executeFriendly(s, c, b.participants.find(p => p.id === hero)!, abilityId, targetId, 'PLAYER', null);
+}
+export function advanceTactical(s: NecromanceSave, c: Command) {
+  const b = s.combat!, ctrl = b.control!;
+  if (b.phase !== 'AUTO_PENDING' || !b.activeId) fail('NOT_AUTOMATIC_TURN');
+  const actor = b.participants.find(p => p.id === b.activeId)!;
+  if (ctrl.skipActorId === actor.id) {
+    if (ctrl.pendingDirective?.actorId === actor.id) expireDirective(s, c, 'OPPORTUNITY_SKIPPED');
+    emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, abilityId: 'SKIP', opportunitySeq: actor.opportunitySeq, effective: false });
+    endOpportunity(s, c, actor, T.enemyWait); return;
+  }
+  if (actor.role === 'ENEMY') { executeEnemy(s, c, actor); return; }
+  let decision: { abilityId: string; targetId: string; reason: string; fallbackReason: string | null };
+  const reserved = ctrl.pendingDirective;
+  if (reserved?.actorId === actor.id) {
+    const reason = abilityUnavailable(s, actor.id, reserved.abilityId, reserved.targetId);
+    ctrl.pendingDirective = null;
+    if (!reason) decision = { abilityId: reserved.abilityId, targetId: reserved.targetId, reason: 'RESERVATION', fallbackReason: null };
+    else { ctrl.metrics.expiredDirectives++; decision = { ...predictNecromanceAutonomy(s, actor.id), fallbackReason: reason }; }
+  } else decision = predictNecromanceAutonomy(s, actor.id);
+  executeFriendly(s, c, actor, decision.abilityId, decision.targetId, decision.reason, decision.fallbackReason);
+}
+function expireDirective(s: NecromanceSave, c: Command, reason: string) {
+  const ctrl = s.combat!.control!;
+  if (ctrl.pendingDirective) { emit(s, c, 'DIRECTIVE_EXPIRED', { ...ctrl.pendingDirective, reason }); ctrl.metrics.expiredDirectives++; ctrl.pendingDirective = null; }
+}
+function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abilityId: string, targetId: string, reason: string, fallbackReason: string | null) {
+  const b = s.combat!, ctrl = b.control!, target = b.participants.find(p => p.id === targetId)!;
+  const u = s.actors.undeadById[actor.id];
+  const a = F.calculateAbility(abilityId, s.progression, s.inventory.weapon.depth, u ? { speciesId: u.origin.speciesId, level: u.growth.level } : undefined);
+  const resource = s.inventory.resourcesByOwner[actor.id]; resource.sp -= a.spCost; ctrl.metrics.spSpent += a.spCost;
+  let effective = false, damage = 0;
+  if (a.effect === 'DAMAGE') {
+    const support = ctrl.effects.filter(e => e.kind === 'SUPPORT' && e.targetId === actor.id).reduce((best, e) => Math.max(best, e.power), 0);
+    damage = hit(s, c, actor, target, a.rawPower + support); effective = damage > 0;
+  } else if (a.effect === 'GUARD' || a.effect === 'SUPPORT') {
+    const kind = a.effect, power = a.rawPower * (kind === 'GUARD' ? C.guardPowerScale : C.supportPowerScale);
+    const existing = ctrl.effects.find(e => e.kind === kind && e.targetId === targetId);
+    if (!existing || existing.power < power) {
+      if (existing) ctrl.effects = ctrl.effects.filter(e => e.id !== existing.id);
+      const duration = a.duration.unit === 'ACTOR_OPPORTUNITY' ? a.duration.opportunities : 1;
+      ctrl.effects.push({ id: stableId('effect', c.commandId, actor.id), kind, targetId, ownerId: actor.id, sourceActionId: c.commandId, sourceAbilityId: abilityId,
+        power, expiresAtOpportunity: actor.opportunitySeq + duration, scope: 'SKILL_DEADLINE' }); effective = true;
+    }
+  } else if ((a.effect === 'INTERRUPT' || a.effect === 'BIND') && b.count >= ctrl.interruptImmuneUntil && (a.effect === 'BIND' || ctrl.enemyIntent)) {
+    target.nextAt = Math.max(target.nextAt, b.count + C.bindDelay); ctrl.enemyIntent = null; ctrl.interruptImmuneUntil = b.count + C.interruptImmunityCounts;
+    ctrl.metrics.interrupts++; effective = true;
+  }
+  if (a.spCost === 0) resource.sp = Math.min(actor.stats.maxSp, resource.sp + T.basicSpRecovery);
+  emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId, abilityId, opportunitySeq: actor.opportunitySeq, reason, fallbackReason, spCost: a.spCost, damage, effective });
+  endOpportunity(s, c, actor, a.nextWait);
+}
+function hit(s: NecromanceSave, c: Command, actor: Participant, target: Participant, power: number) {
+  const b = s.combat!, ctrl = b.control!, rng = new SeededPRNG(s.identity.prngStates.combat);
+  const raw = R.damage(power, target.stats.def, rng.nextInt(T.damageMinBps, T.damageMaxBps)); s.identity.prngStates.combat = rng.getState();
+  const guard = ctrl.effects.filter(e => e.kind === 'GUARD' && e.targetId === target.id).sort((a, z) => z.power - a.power || a.id.localeCompare(z.id))[0];
+  const damage = Math.max(1, raw - (guard?.power ?? 0)), resource = s.inventory.resourcesByOwner[target.id], actual = Math.min(resource.hp, damage);
+  if (guard) ctrl.metrics.prevented += raw - damage;
+  resource.hp -= actual;
+  if (actor.role === 'PROTAGONIST') ctrl.metrics.heroDamage += actual; else if (actor.role === 'UNDEAD') ctrl.metrics.undeadDamage += actual; else ctrl.metrics.enemyDamage += actual;
+  if (resource.hp === 0 && target.role === 'UNDEAD') { s.actors.undeadById[target.id].dispersedExpeditionId = s.expedition.id; ctrl.metrics.dispersed++; if (ctrl.pendingDirective?.actorId === target.id) expireDirective(s, c, 'DISPERSED'); }
+  return actual;
+}
+function executeEnemy(s: NecromanceSave, c: Command, actor: Participant) {
+  const b = s.combat!, ctrl = b.control!;
+  if (!ctrl.enemyIntent) {
+    const rng = new SeededPRNG(s.identity.prngStates.combat), rescue = b.participants.find(p => p.role === 'RESCUE');
+    const targets = b.participants.filter(p => p.role !== 'ENEMY' && alive(s, p.id)).sort((a, z) => a.tieKey - z.tieKey);
+    const target = rescue ?? targets[rng.nextInt(0, targets.length - 1)];
+    const heavy = b.definition.rank === 'ELITE' || actor.opportunitySeq % 2 === 0;
+    const kind = ctrl.hazard !== 'NONE' && actor.opportunitySeq % 2 === 1 ? 'HEX' : 'HEAVY';
+    s.identity.prngStates.combat = rng.getState();
+    if (heavy || kind === 'HEX') {
+      ctrl.enemyIntent = { kind, targetId: target.id, resolveAt: b.count + C.windupCounts }; actor.nextAt = ctrl.enemyIntent.resolveAt;
+      emit(s, c, 'ENEMY_PREPARED', { actorId: actor.id, ...ctrl.enemyIntent }); b.actionCount++; selectTacticalNext(s, c); return;
+    }
+    const damage = hit(s, c, actor, target, actor.stats.atk);
+    emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId: target.id, abilityId: 'ENEMY_ATTACK', damage, effective: damage > 0 });
+  } else {
+    const intent = ctrl.enemyIntent; ctrl.enemyIntent = null;
+    const target = b.participants.find(p => p.id === intent.targetId);
+    if (target && alive(s, target.id)) {
+      const damage = hit(s, c, actor, target, Math.floor(actor.stats.atk * (intent.kind === 'HEAVY' ? C.heavyPowerBps : 10000) / 10000));
+      if (intent.kind === 'HEX') {
+        const kind = ctrl.hazard === 'STUN' ? 'STUN' : 'POISON';
+        ctrl.statuses = ctrl.statuses.filter(e => !(e.targetId === target.id && e.kind === kind));
+        ctrl.statuses.push({ id: stableId('status', c.commandId, target.id), targetId: target.id, ownerId: target.role === 'RESCUE' ? actor.id : target.id, kind, remainingOpportunities: kind === 'STUN' ? 1 : C.poisonOpportunities,
+          power: Math.max(1, Math.floor(target.stats.maxHp * C.poisonPowerBps / 10000)) });
+      }
+      emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId: target.id, abilityId: intent.kind, damage, effective: damage > 0 });
+    }
+  }
+  endOpportunity(s, c, actor, T.enemyWait);
+}
+function endOpportunity(s: NecromanceSave, c: Command, actor: Participant, wait: number) {
+  actor.nextAt = s.combat!.count + R.wait(wait, actor.stats.agi); s.combat!.actionCount++; selectTacticalNext(s, c);
+}
+function checkEnd(s: NecromanceSave, c: Command) {
+  const b = s.combat!, ctrl = b.control!;
+  const lost = !alive(s, s.identity.protagonistId) || b.participants.some(p => p.role === 'RESCUE' && !alive(s, p.id));
+  const won = !b.participants.some(p => p.role === 'ENEMY' && alive(s, p.id));
+  if (!lost && !won) return false;
+  b.outcome = lost ? 'DEFEAT' : 'VICTORY'; b.phase = 'SETTLED'; b.activeId = null; expireDirective(s, c, 'COMBAT_ENDED');
+  if (b.outcome === 'VICTORY') settleNecromanceVictory(s, c); else { s.expedition.location = 'SAFE'; s.expedition.id = null; }
+  emit(s, c, 'COMBAT_SETTLED', { encounterId: b.encounterId, outcome: b.outcome, objective: ctrl.objective }); return true;
+}
+export function selectTacticalNext(s: NecromanceSave, c: Command) {
+  const b = s.combat!, ctrl = b.control!; if (checkEnd(s, c)) return;
+  const next = b.participants.filter(p => p.role !== 'RESCUE' && alive(s, p.id)).sort((a, z) => a.nextAt - z.nextAt || a.tieKey - z.tieKey)[0];
+  b.count = next.nextAt; next.opportunitySeq++; ctrl.skipActorId = null;
+  ctrl.effects = ctrl.effects.filter(e => e.ownerId !== next.id || e.expiresAtOpportunity > next.opportunitySeq);
+  for (const e of ctrl.statuses.filter(e => e.ownerId === next.id).sort((a, z) => a.id.localeCompare(z.id))) {
+    if (e.kind === 'STUN' && e.targetId === next.id) ctrl.skipActorId = next.id;
+    else { const target = b.participants.find(p => p.id === e.targetId)!; const r = s.inventory.resourcesByOwner[target.id]; r.hp = Math.max(0, r.hp - e.power); if (r.hp === 0 && target.role === 'UNDEAD') { s.actors.undeadById[target.id].dispersedExpeditionId = s.expedition.id; ctrl.metrics.dispersed++; if (ctrl.pendingDirective?.actorId === target.id) expireDirective(s, c, 'DISPERSED'); } }
+    e.remainingOpportunities--; emit(s, c, 'STATUS_RESOLVED', { actorId: next.id, statusId: e.id, kind: e.kind });
+    if (checkEnd(s, c)) return;
+  }
+  ctrl.statuses = ctrl.statuses.filter(e => e.remainingOpportunities > 0);
+  if (!alive(s, next.id)) { selectTacticalNext(s, c); return; }
+  if (next.role === 'PROTAGONIST') ctrl.metrics.heroOpportunities++; else if (next.role === 'UNDEAD') ctrl.metrics.undeadOpportunities++; else ctrl.metrics.enemyOpportunities++;
+  b.activeId = next.id; b.phase = next.role === 'PROTAGONIST' && ctrl.skipActorId !== next.id ? 'WAITING_INPUT' : 'AUTO_PENDING';
+}

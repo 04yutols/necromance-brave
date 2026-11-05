@@ -25,6 +25,7 @@ export const STEPS = {
   'bake-export': audit('check-necromance-bake-export'),
   audit: audit('audit-necromance-provenance'),
   'audit-tests': tests('scripts/__tests__/necromance-provenance.test.mjs'),
+  'command-tests': tests('packages/core-runtime/dist/__tests__/necromance-combat.test.js'),
   'lifecycle-tests': tests('packages/core-runtime/dist/__tests__/necromance-lifecycle.test.js'),
   'gate-tests': tests('scripts/__tests__/necromance-verification.test.mjs'),
 };
@@ -38,10 +39,12 @@ const groups = {
 export const PROFILES = Object.fromEntries(Object.entries(groups).map(([name, steps]) => [name, [...common, ...steps]]));
 PROFILES.nb1 = [...common, ...Object.values(groups).flat(), 'gate-tests'];
 PROFILES.lifecycle = [...common, 'lifecycle-tests', 'gate-tests'];
+PROFILES.command = [...common, 'lifecycle-tests', 'command-tests', 'gate-tests'];
 PROFILES.game = [];
 export const NOT_EXECUTED = [
   { id: 'acquisition-save-runtime', tasks: ['NB2-01'], status: 'NOT_IMPLEMENTED', reason: 'No new acquisition, reward transactions or save codec runtime.' },
-  { id: 'combat-form-runtime', tasks: ['NB2-02', 'NB2-03'], status: 'NOT_IMPLEMENTED', reason: 'No new command, autonomous combat or transformation runtime.' },
+  { id: 'combat-runtime', tasks: ['NB2-02'], status: 'NOT_IMPLEMENTED', reason: 'Command combat is only verified by its explicit runtime profile.' },
+  { id: 'form-runtime', tasks: ['NB2-03'], status: 'NOT_IMPLEMENTED', reason: 'Transformation runtime has not been verified.' },
   { id: 'combat-1000', tasks: ['NB2-04'], status: 'NOT_IMPLEMENTED', reason: 'No new-rules headless 1000-trial audit; legacy trials cannot satisfy it.' },
   { id: 'playable-narrative', tasks: ['NB3-02', 'NB3-03'], status: 'NOT_IMPLEMENTED', reason: 'Static authoring bake is not playable story reachability.' },
   { id: 'world-runtime', tasks: ['NB5-01', 'NB5-02', 'NB5-03'], status: 'NOT_IMPLEMENTED', reason: 'No new clock, CPU expeditions or event runtime audit.' },
@@ -181,7 +184,8 @@ export async function runVerification({ root, profile, output, executor = execut
         logs: Object.fromEntries([['stdout', stdout], ['stderr', stderr]].map(([name, bytes]) => [name, { path: id + '/' + name + '.txt', sha256: sha(bytes) }])) });
       report.diagnostics.push(...diagnostics);
     }
-    if (profile === 'lifecycle' && report.steps.some(s => s.id === 'lifecycle-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'acquisition-save-runtime');
+    if (['lifecycle', 'command'].includes(profile) && report.steps.some(s => s.id === 'lifecycle-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'acquisition-save-runtime');
+    if (profile === 'command' && report.steps.some(s => s.id === 'command-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'combat-runtime');
     const after = await snapshot(root);
     if (report.inputs.digest !== after.digest) report.diagnostics.push(diagnostic('VERIFICATION_INPUT_DRIFT', '$.inputs', 'Source, plan or test inputs changed during the run'));
     Object.assign(report, completion(profile, report.steps));

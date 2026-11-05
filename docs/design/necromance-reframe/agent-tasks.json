@@ -17,7 +17,7 @@
     "ADOPTED"
   ],
   "taskOrder": "DEPENDENCY_GRAPH_NOT_ARRAY_ORDER",
-  "rulesetVersion": "NB-ACQUISITION-1.0.0",
+  "rulesetVersion": "NB-CTB-1.0.0",
   "decisions": [
     {
       "id": "D-WORLD",
@@ -436,6 +436,13 @@
       "availability": "EXISTING",
       "prerequisites": [],
       "note": "Use a fresh output directory for every run."
+    },
+    "verify-necromance-command": {
+      "kind": "NPM_SCRIPT",
+      "command": "npm run verify:necromance:command",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Requires a fresh output path."
     }
   },
   "verificationProfiles": {
@@ -665,6 +672,15 @@
       ],
       "plannedChecks": [
         "正規勝利からの獲得・排他選択・全所持育成・編成・再生保存・CAS失敗・再送を検査する"
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-command": {
+      "commands": [
+        "verify-necromance-command"
+      ],
+      "plannedChecks": [
+        "新CTB・自律/予測・予約/失効・術式/本人行動・効果期限・再開・旧実行版の再生を検査"
       ],
       "requiresHumanOrDevice": false
     }
@@ -1838,7 +1854,7 @@
       "id": "NB2-02",
       "stage": "NB2",
       "title": "指揮・自律・術式・勇者の介入",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB2-01"
@@ -1866,7 +1882,8 @@
       "entryPoints": [
         "packages/core-runtime/src/combat/CombatSession.ts",
         "packages/cardinal-engine/src/skills/CardinalSwordSkillRules.ts",
-        "packages/cardinal-mcp/src/simulator/MonteCarloCTBSimulator.ts"
+        "packages/cardinal-mcp/src/simulator/MonteCarloCTBSimulator.ts",
+        "packages/core-runtime/src/necromance/NecromanceCombat.ts"
       ],
       "changeScope": [
         "packages/cardinal-engine/",
@@ -1880,15 +1897,21 @@
         "docs/design/necromance-reframe/evidence/nb2-02-2026-11-05/"
       ],
       "deliverables": [
-        "指揮・自律・術式・勇者の介入"
+        "指揮・自律・術式・勇者の介入",
+        "packages/core-runtime/src/necromance/NecromanceCombat.ts",
+        "packages/cardinal-engine/src/execution/NecromanceCombatRules.ts"
       ],
       "verificationProfiles": [
-        "runtime"
+        "necromance-command"
       ],
       "acceptanceCriteria": [
         "採用方式で命令、対象、行動順、維持/解除、戦闘不能を解決。強敵に取り巻きがいなくても成立し、同育成度で異なる編成と対処に使う理由がある。旧三段交代を全敵の共通解法にしない"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb2-02-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb2-02-2026-11-05/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb2-02-2026-11-05/save-v2.json"
+      ]
     },
     {
       "id": "NB2-03",

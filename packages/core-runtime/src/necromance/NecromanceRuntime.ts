@@ -1,3 +1,4 @@
+import { hasTacticalCombat, initialTraining, trainNecromance, prepareTactics, beginTacticalEncounter, resolveTacticalInput, advanceTactical, selectTacticalNext } from './NecromanceCombat.js';
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
   SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
 import type { NecromanceSave, NewNecromanceGame, Command, CommandResult, Operation, Participant, GrowthReceipt } from './NecromanceState.js';
@@ -11,7 +12,7 @@ export function createNecromanceGame(input: NewNecromanceGame): NecromanceSave {
     identity: { protagonistId, cohabitingSoulId: stableId('soul', input.worldId), name: SyllableNameGenerator.generateCharacterName(new SeededPRNG(input.seed)), seed: input.seed, prngStates: { combat: input.seed } },
     actors: { undeadById: {}, releasedIds: [] }, ownership: { ownedIds: [], deployedIds: [], opportunities: [] },
     inventory: { resourcesByOwner: { [protagonistId]: { hp: stats.maxHp, sp: stats.maxSp } }, wallet: { col: 0, researchRemnants: 0 }, weapon: { id: stableId('weapon', input.worldId), depth: 1 } },
-    progression: { hero: { level: 1, xp: 0 }, necromancy: { level: 1, xp: 0 }, core: 'DOMINION', highestSafeDepth: 0, rewards: {} },
+    progression: { ...(input.rulesetVersion === 'NB-ACQUISITION-1.0.0' ? {} : { training: initialTraining() }), hero: { level: 1, xp: 0 }, necromancy: { level: 1, xp: 0 }, core: 'DOMINION', highestSafeDepth: 0, rewards: {} },
     expedition: { id: null, serial: 0, location: 'SAFE', depth: 1, registeredSafeDepths: [0], encounterSerial: 0 }, combat: null,
     events: { nextSeq: 1, outbox: [] }, receipts: { initial: structuredClone(input), commands: [], byProducer: {} } };
 }
@@ -27,8 +28,9 @@ function validateCommand(c: Command) {
   strictJson(c); exact(c, ['producerId', 'actionSeq', 'commandId', 'expectedRevision', 'operation']);
   identifier(c.producerId); identifier(c.commandId); integer(c.actionSeq, 1); integer(c.expectedRevision);
   const shapes: Record<Operation['kind'], string[]> = {
-    PREPARE: ['deployedIds', 'core'], DEPART: [], ENCOUNTER: ['speciesId', 'rank'], ACT: ['abilityId', 'targetId'], ADVANCE: [],
+    PREPARE: ['deployedIds', 'core'], UPGRADE_EXECUTION: ['rulesetVersion'], DEPART: [], ENCOUNTER: ['speciesId', 'rank'], ACT: ['abilityId', 'targetId'], ADVANCE: [],
     ACQUIRE: ['opportunityId', 'choice'], RETURN: [], RECONSTRUCT: ['individualId'], RECOVER: [], CATCH_UP: ['individualId'],
+    TACTICAL_ENCOUNTER: ['speciesId', 'rank', 'objective', 'hazard', 'enemyInitiative'], ACT_TACTICAL: ['abilityId', 'targetId', 'directive', 'policyChanges'], TRAIN: ['lessonId'], PREPARE_TACTICS: ['loadout', 'policies'],
     FAVORITE: ['individualId', 'value'], RELEASE: ['individualId', 'confirmedId'],
   };
   if (!c.operation || !Object.hasOwn(shapes, c.operation.kind)) fail('UNKNOWN_OPERATION');
@@ -56,7 +58,7 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command):
   producer.highWater = command.actionSeq; producer.entries[String(command.actionSeq)] = { digest: inputDigest, commandId: command.commandId, result };
   return { save: s, result: structuredClone(result) };
 }
-function emit(s: NecromanceSave, c: Command, kind: string, payload: Record<string, unknown>) {
+export function emitNecromanceEvent(s: NecromanceSave, c: Command, kind: string, payload: Record<string, unknown>) {
   const seq = s.events.nextSeq++;
   s.events.outbox.push({ eventId: stableId('event', s.worldId, seq), seq, causeCommandId: c.commandId, kind, payload, encounterCount: s.combat?.count ?? null });
 }
@@ -70,13 +72,20 @@ function resolveOperation(s: NecromanceSave, c: Command) {
       if (!Array.isArray(op.deployedIds) || op.deployedIds.length > 3 || new Set(op.deployedIds).size !== op.deployedIds.length) fail('INVALID_FORMATION');
       for (const id of op.deployedIds) { identifier(id); if (!s.ownership.ownedIds.includes(id)) fail('NOT_OWNED'); if (s.actors.undeadById[id].dispersedExpeditionId !== null) fail('RECONSTRUCTION_REQUIRED'); }
       member(op.core, ['DOMINION', 'BINDING', 'WARD']); s.ownership.deployedIds = [...op.deployedIds]; s.progression.core = op.core;
-      emit(s, c, 'PARTY_PREPARED', { deployedIds: [...op.deployedIds], core: op.core }); break;
+      emitNecromanceEvent(s, c, 'PARTY_PREPARED', { deployedIds: [...op.deployedIds], core: op.core }); break;
     }
     case 'DEPART': {
       safe(s); noPending(s); if (s.inventory.resourcesByOwner[hero].hp <= 0) fail('RECOVERY_REQUIRED');
       if (s.ownership.deployedIds.some(id => s.actors.undeadById[id].dispersedExpeditionId !== null)) fail('RECONSTRUCTION_REQUIRED');
       s.expedition.serial++; s.expedition.id = stableId('expedition', s.worldId, s.expedition.serial); s.expedition.location = 'FIELD'; s.combat = null; break;
     }
+    case 'UPGRADE_EXECUTION': {
+      safe(s); noPending(s); if (s.rules.rulesetVersion !== 'NB-ACQUISITION-1.0.0' || op.rulesetVersion !== 'NB-CTB-1.0.0') fail('UNSUPPORTED_UPGRADE');
+      s.rules = Rules.binding(op.rulesetVersion); s.progression.training = initialTraining(); break;
+    }
+    case 'TRAIN': { safe(s); if (!hasTacticalCombat(s)) fail('CAPABILITY_UNAVAILABLE'); trainNecromance(s, c, op.lessonId); break; }
+    case 'PREPARE_TACTICS': { safe(s); if (!hasTacticalCombat(s)) fail('CAPABILITY_UNAVAILABLE'); prepareTactics(s, op.loadout, op.policies); break; }
+    case 'TACTICAL_ENCOUNTER':
     case 'ENCOUNTER': {
       if (s.expedition.location !== 'FIELD' || s.combat && s.combat.phase !== 'SETTLED') fail('ENCOUNTER_UNAVAILABLE'); noPending(s);
       const definition = Rules.encounter(s.expedition.depth, op.speciesId, op.rank);
@@ -86,14 +95,18 @@ function resolveOperation(s: NecromanceSave, c: Command) {
       participants.push({ id: enemyId, role: 'ENEMY', tieKey: participants.length, nextAt: 0, opportunitySeq: 0, stats: { maxHp: definition.maxHp, maxSp: definition.maxSp, atk: definition.atk, def: definition.def, agi: definition.agi, dex: definition.dex }, guardUntilSeq: 0, guardPower: 0 });
       s.inventory.resourcesByOwner[enemyId] = { hp: definition.maxHp, sp: definition.maxSp };
       s.combat = { encounterId, definition, depth: s.expedition.depth, count: 0, participants, phase: 'AUTO_PENDING', activeId: null, outcome: null, actionCount: 0 };
-      selectNext(s); break;
+      if (hasTacticalCombat(s)) { beginTacticalEncounter(s, op.kind === 'TACTICAL_ENCOUNTER' ? op : undefined); selectTacticalNext(s, c); }
+      else { if (op.kind === 'TACTICAL_ENCOUNTER') fail('CAPABILITY_UNAVAILABLE'); selectNext(s); } break;
     }
+    case 'ACT_TACTICAL': { if (!s.combat?.control) fail('CAPABILITY_UNAVAILABLE'); resolveTacticalInput(s, c, op.abilityId, op.targetId, op.directive, op.policyChanges); break; }
     case 'ACT': {
+      if (s.combat?.control) { resolveTacticalInput(s, c, op.abilityId, op.targetId, null, {}); break; }
       const b = s.combat; if (!b || b.phase !== 'WAITING_INPUT' || b.activeId !== hero) fail('NOT_HERO_TURN');
       member(op.abilityId, ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND']);
       basicAction(s, c, b.participants.find(p => p.id === hero)!, op.abilityId, op.targetId); break;
     }
     case 'ADVANCE': {
+      if (s.combat?.control) { advanceTactical(s, c); break; }
       const b = s.combat; if (!b || b.phase !== 'AUTO_PENDING' || !b.activeId) fail('NOT_AUTOMATIC_TURN');
       const actor = b.participants.find(p => p.id === b.activeId)!;
       const target = actor.role === 'ENEMY' ? hero : b.participants.find(p => p.role === 'ENEMY')!.id;
@@ -112,7 +125,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
         s.ownership.ownedIds.push(id); o.individualId = id;
         const stats = actorStats(s, id); s.inventory.resourcesByOwner[id] = { hp: stats.maxHp, sp: stats.maxSp };
       } else if (op.choice === 'MATERIAL') s.inventory.wallet.researchRemnants += T.materialPerBody;
-      o.choice = op.choice; emit(s, c, 'ACQUISITION_RESOLVED', { ...o }); break;
+      o.choice = op.choice; emitNecromanceEvent(s, c, 'ACQUISITION_RESOLVED', { ...o }); break;
     }
     case 'RETURN': {
       if (s.combat && s.combat.phase !== 'SETTLED') fail('COMBAT_ACTIVE'); noPending(s);
@@ -171,17 +184,17 @@ function basicAction(s: NecromanceSave, c: Command, actor: Participant, abilityI
   resource.sp = Math.min(actor.stats.maxSp, resource.sp + T.basicSpRecovery);
   actor.nextAt = b.count + Rules.wait(actor.role === 'ENEMY' ? T.enemyWait : Foundation.ability(abilityId).nextWait, actor.stats.agi);
   b.actionCount++;
-  emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId, abilityId, damage, opportunitySeq: actor.opportunitySeq });
+  emitNecromanceEvent(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId, abilityId, damage, opportunitySeq: actor.opportunitySeq });
   const heroAlive = s.inventory.resourcesByOwner[s.identity.protagonistId].hp > 0;
   const enemyAlive = b.participants.some(p => p.role === 'ENEMY' && canFight(s, p));
   if (!heroAlive || !enemyAlive) {
     b.outcome = heroAlive ? 'VICTORY' : 'DEFEAT'; b.phase = 'SETTLED'; b.activeId = null;
-    if (b.outcome === 'VICTORY') settleVictory(s, c);
+    if (b.outcome === 'VICTORY') settleNecromanceVictory(s, c);
     else { s.expedition.location = 'SAFE'; s.expedition.id = null; }
-    emit(s, c, 'COMBAT_SETTLED', { encounterId: b.encounterId, outcome: b.outcome });
+    emitNecromanceEvent(s, c, 'COMBAT_SETTLED', { encounterId: b.encounterId, outcome: b.outcome });
   } else selectNext(s);
 }
-function settleVictory(s: NecromanceSave, c: Command) {
+export function settleNecromanceVictory(s: NecromanceSave, c: Command) {
   const b = s.combat!, victoryResultId = stableId('victory', b.encounterId), rewardId = stableId('reward', b.encounterId);
   if (s.progression.rewards[rewardId]) fail('DUPLICATE_REWARD');
   const grants: GrowthReceipt[] = [], owned = [...s.ownership.ownedIds];
@@ -193,5 +206,5 @@ function settleVictory(s: NecromanceSave, c: Command) {
   for (const id of owned) grant(id, 'INDIVIDUAL', s.actors.undeadById[id].growth);
   s.progression.rewards[rewardId] = { preAcquisitionOwnedIds: owned, grants }; s.inventory.wallet.col += b.definition.col;
   s.ownership.opportunities.push({ opportunityId: stableId('opportunity', b.encounterId), bodyId: stableId('body', b.encounterId), encounterId: b.encounterId, victoryResultId, speciesId: b.definition.speciesId, choice: null, individualId: null });
-  emit(s, c, 'GROWTH_GRANTED', { rewardId, preAcquisitionOwnedIds: owned, grants });
+  emitNecromanceEvent(s, c, 'GROWTH_GRANTED', { rewardId, preAcquisitionOwnedIds: owned, grants });
 }
