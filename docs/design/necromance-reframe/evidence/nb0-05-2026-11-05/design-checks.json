@@ -1,0 +1,343 @@
+{
+  "scope": "DESIGN_TOPOLOGY_AND_PAPER_BOOKKEEPING_ONLY",
+  "baseHead": "008386a58da95c6a648ada843836e29c3fe4c3de",
+  "branch": "main",
+  "node": "v22.22.0",
+  "designId": "NB0-TRANSFORM-1",
+  "inputSha256": {
+    ".agents/skills/cardinal-story-weaver/references/forbidden_terms.md": "25298a80f7f931e3838be369fb7d7f7a08e541f2db63d7f2646a9f7071066921",
+    "AGENTS.md": "b21c3170a0c052eee36c065c3efd7461c51dafe4d9e0efdcc9cb083af87d5a4a",
+    "docs/design/necromance-reframe/README.md": "7370d5476a05376d76a46ea2743b14d40f5d71aae6b7cb30fef1805e41acd317",
+    "docs/design/necromance-reframe/agent-tasks.json": "af2436f6103efd649a554055f277d2f8a8626f5d007ac0b63e49535b3e7fe62a",
+    "docs/design/necromance-reframe/cardinal-agent-execution-design.md": "c99aa703a56775972710e79dff6db7e5909ebf48e7ff332b7013d5a00f663453",
+    "docs/design/necromance-reframe/combat-command-order-design.md": "ec39c43f0efa7043383ae021b159ff10a63f97d34a79d69d0949db36f7d021b5",
+    "docs/design/necromance-reframe/core-systems-redesign.md": "360eb2aa4db1c0223ab0f806cc58945b0810c60a3d5ea725d5f8c0ee10baec82",
+    "docs/design/necromance-reframe/evidence/nb0-05-2026-11-05/check-design.mjs": "ff9356b79b31e9d36da90011d70ebba39d8cc95242e12ba45a73c64e03e608f7",
+    "docs/design/necromance-reframe/evidence/nb0-05-2026-11-05/design-contract.json": "9d21743e1832b470f62883d607a858022dbc7db8bec6f9c6b5524b031c0889dc",
+    "docs/design/necromance-reframe/evidence/nb0-05-2026-11-05/paper-state-traces.json": "1e6e035e4bc9bfe7298eb6580cbf9045980620a023683c7179800c8c4a8746e3",
+    "docs/design/necromance-reframe/evidence/nb0-05-2026-11-05/preserved-inputs.json": "0ea7542863b63e56eefa558ef88d339a77f77c87a439d26e7c97adb3645f3883",
+    "docs/design/necromance-reframe/evidence/nb0-05-2026-11-05/review.md": "74dd55c187accd5a08b9e14f13d1a8b468c1d90f0854c45ec374da0fb0456558",
+    "docs/design/necromance-reframe/growth-skill-design.md": "36f17f96878cc7726d37ac93c976fecbc4ae086e74f81d395a14715d82989b25",
+    "docs/design/necromance-reframe/hero-identity-clarification.md": "5aded7364fbf1e1c51e6a9e88872fffa8953dc72f8d378ccb01d57f50222e28b",
+    "docs/design/necromance-reframe/party-growth-balance-design.md": "5405a9174b53883637526646be415dc89628cb0855f06cc4a174e3864bda9a16",
+    "docs/design/necromance-reframe/sources/00-character-overview.md": "cea59c767fdb1f7da40a7c2d60e6ba5ea684c14174554288243a29e28fd68dc3",
+    "docs/design/necromance-reframe/sources/33-world-and-overall-plot.md": "ec094ce584b9c02ca2b7454031c3061d4bd65590b0b73c43e9c5efa414b38a93",
+    "docs/design/necromance-reframe/sources/35-part-one-lore.md": "0eef19bda29c1915e60e3d3e2a5168172cbc9056491c89d4baffe609b0da6a19",
+    "docs/design/necromance-reframe/sources/36-part-one-plot.md": "8e392798376c35a1614bab1d3fd0de46956410d8aa1506fe275693adc67eb86e",
+    "docs/design/necromance-reframe/sources/manifest.json": "3146ff83fd7bb947a94459731c8f551869270437622b228ae5ec5688582f8386",
+    "docs/design/necromance-reframe/transformation-soul-cost-design.md": "9c432a023005434e4e09702a9dc1ea9e67b63e60e1bf9fa85e5d7060a47942b3",
+    "docs/design/necromance-reframe/validate-agent-plan.mjs": "624c5a852d7b2df525492ae27cc111f007cec83527398dd010b469ef161930ba",
+    "docs/design/quality-improvement-roadmap.md": "2c60886faabf0fd25b33392327f63e2cebeca170e4e583242533083e13b11ea2",
+    "packages/core-runtime/src/combat/CombatSession.ts": "5ba2953daa85394a1d51cc704c01bd368c546f5364c6aa367c80502511f3d51d",
+    "packages/core-runtime/src/store/GameSaveStore.ts": "01b669b0cf90a190a139add93ee1987f52e3d469e6c327e1ddc0bbc2b56c4ae0",
+    "packages/core-runtime/src/store/LocalSaveCodec.ts": "e697049f8f67821d44522791d1f6d6eb3a5b61df3e181a0da2e5cef31e8fdda1"
+  },
+  "passed": true,
+  "checks": [
+    {
+      "check": "source:36-part-one-plot.md",
+      "passed": true,
+      "detail": "8e392798376c35a1614bab1d3fd0de46956410d8aa1506fe275693adc67eb86e"
+    },
+    {
+      "check": "source:00-character-overview.md",
+      "passed": true,
+      "detail": "cea59c767fdb1f7da40a7c2d60e6ba5ea684c14174554288243a29e28fd68dc3"
+    },
+    {
+      "check": "source:35-part-one-lore.md",
+      "passed": true,
+      "detail": "0eef19bda29c1915e60e3d3e2a5168172cbc9056491c89d4baffe609b0da6a19"
+    },
+    {
+      "check": "source:33-world-and-overall-plot.md",
+      "passed": true,
+      "detail": "ec094ce584b9c02ca2b7454031c3061d4bd65590b0b73c43e9c5efa414b38a93"
+    },
+    {
+      "check": "previous-inputs-and-evidence-preserved",
+      "passed": true,
+      "detail": "46 preserved files"
+    },
+    {
+      "check": "game-and-authority-unmodified",
+      "passed": true,
+      "detail": "unchanged against base HEAD"
+    },
+    {
+      "check": "design-only",
+      "passed": true,
+      "detail": "No executable new rules or observed gameplay results"
+    },
+    {
+      "check": "protagonist-and-three-undead",
+      "passed": true,
+      "detail": {
+        "subject": "PROTAGONIST_DEMON_HERO_AND_NECROMANCER",
+        "heroWill": "INDEPENDENT_NOT_COMMANDED",
+        "forms": 1,
+        "activeUndeadCap": 3,
+        "directiveLimit": 1,
+        "pendingDirectiveLimit": 1,
+        "consumeNuclei": false,
+        "separateHeroActor": false
+      }
+    },
+    {
+      "check": "state-references-and-reachability",
+      "passed": true,
+      "detail": [
+        "UNLEARNED",
+        "PREPARING",
+        "READY",
+        "ACTIVE",
+        "RECOVERING"
+      ]
+    },
+    {
+      "check": "transition-guards-and-battle-end",
+      "passed": true,
+      "detail": 13
+    },
+    {
+      "check": "entry-duration-recovery-contract",
+      "passed": true,
+      "detail": {
+        "duration": 3,
+        "recovery": 2
+      }
+    },
+    {
+      "check": "paper-duration:FULL_DURATION",
+      "passed": true,
+      "detail": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "check": "paper-duration:SKIPPED_OPPORTUNITY",
+      "passed": true,
+      "detail": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "check": "paper-ignored-events",
+      "passed": true,
+      "detail": [
+        "OTHER_ACTOR",
+        "DISPLAY_TIME",
+        "WORLD_TICK",
+        "PREVIEW",
+        "REPLAY",
+        "INVALID_INPUT",
+        "CANCEL"
+      ]
+    },
+    {
+      "check": "paper-recovery-counts",
+      "passed": true,
+      "detail": [
+        {
+          "event": "EXIT_NORMAL_ACTION",
+          "before": 2,
+          "after": 2,
+          "to": "RECOVERING"
+        },
+        {
+          "event": "OWNER_SKIP",
+          "before": 2,
+          "after": 2,
+          "to": "RECOVERING"
+        },
+        {
+          "event": "NORMAL_ACTION",
+          "before": 2,
+          "after": 1,
+          "to": "RECOVERING"
+        },
+        {
+          "event": "NORMAL_ACTION",
+          "before": 1,
+          "after": 0,
+          "to": "PREPARING"
+        }
+      ]
+    },
+    {
+      "check": "paper-preparation:HERO_THEN_UNDEAD",
+      "passed": true,
+      "detail": {
+        "assumedEffectiveInputs": true,
+        "state": "READY",
+        "tokens": [
+          "HERO",
+          "NECROMANCY"
+        ]
+      }
+    },
+    {
+      "check": "paper-preparation:ZERO_UNDEAD_SELF_NECROMANCY",
+      "passed": true,
+      "detail": {
+        "assumedEffectiveInputs": true,
+        "state": "READY",
+        "tokens": [
+          "NECROMANCY",
+          "HERO"
+        ]
+      }
+    },
+    {
+      "check": "paper-preparation:ONE_ACTION_CANNOT_CHARGE_BOTH",
+      "passed": true,
+      "detail": {
+        "assumedEffectiveInputs": true,
+        "state": "PREPARING",
+        "tokens": [
+          "HERO"
+        ]
+      }
+    },
+    {
+      "check": "paper-preparation:REPLAY_IS_NOT_NEW_TOKEN",
+      "passed": true,
+      "detail": {
+        "assumedEffectiveInputs": true,
+        "state": "PREPARING",
+        "tokens": [
+          "HERO"
+        ]
+      }
+    },
+    {
+      "check": "paper-preparation:OLD_EFFECT_CANNOT_CHARGE_NEW_EPOCH",
+      "passed": true,
+      "detail": {
+        "assumedEffectiveInputs": true,
+        "state": "PREPARING",
+        "tokens": [
+          "NECROMANCY"
+        ]
+      }
+    },
+    {
+      "check": "paper-preparation:INEFFECTIVE_ACTION",
+      "passed": true,
+      "detail": {
+        "assumedEffectiveInputs": true,
+        "state": "PREPARING",
+        "tokens": [
+          "NECROMANCY"
+        ]
+      }
+    },
+    {
+      "check": "special-actions-and-bounded-support",
+      "passed": true,
+      "detail": [
+        "冥光断",
+        "魂環守護",
+        "残響指揮"
+      ]
+    },
+    {
+      "check": "last-opportunity-effect-scopes",
+      "passed": true,
+      "detail": [
+        {
+          "effectScope": "FORM_BOUND",
+          "event": "FORM_END",
+          "expectedActive": false
+        },
+        {
+          "effectScope": "RESOLVED_PROTECTION",
+          "event": "FORM_END",
+          "expectedActive": true
+        },
+        {
+          "effectScope": "RESOLVED_LINK_SUPPORT",
+          "event": "FORM_END",
+          "expectedActive": true
+        },
+        {
+          "effectScope": "RESOLVED_PROTECTION",
+          "event": "OWNER_NEXT_OPPORTUNITY",
+          "expectedActive": false
+        },
+        {
+          "effectScope": "RESOLVED_LINK_SUPPORT",
+          "event": "TARGET_OPPORTUNITY",
+          "expectedActive": false
+        }
+      ]
+    },
+    {
+      "check": "temporary-load-and-story-cost-separated",
+      "passed": true,
+      "detail": {
+        "temporaryLoad": "RECOVERING",
+        "permanentSource": "AUTHORED_STORY_EVENT_RECEIPT_ONLY",
+        "narrativeCausality": "POWER_USE_ERODES_FRIEND_SOUL",
+        "runtimeCastCountToPermanentWear": false,
+        "normalExperimentCanKillFriend": false,
+        "replayCanAdvanceStoryWear": false,
+        "earlyTruthDisclosure": false
+      }
+    },
+    {
+      "check": "decision-and-task-state",
+      "passed": true,
+      "detail": {
+        "task": "DONE",
+        "decision": "ADOPTED"
+      }
+    },
+    {
+      "check": "world-time-and-event-decisions-open",
+      "passed": true,
+      "detail": "NB0-06 is unresolved"
+    },
+    {
+      "check": "change-scope",
+      "passed": true,
+      "detail": [
+        "docs/design/necromance-reframe/README.md",
+        "docs/design/necromance-reframe/agent-tasks.json",
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/core-systems-redesign.md",
+        "docs/design/necromance-reframe/evidence/nb0-05-2026-11-05/check-design.mjs",
+        "docs/design/necromance-reframe/evidence/nb0-05-2026-11-05/design-checks.json",
+        "docs/design/necromance-reframe/evidence/nb0-05-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-05-2026-11-05/in-progress-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-05-2026-11-05/paper-state-traces.json",
+        "docs/design/necromance-reframe/evidence/nb0-05-2026-11-05/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-05-2026-11-05/preserved-inputs.json",
+        "docs/design/necromance-reframe/evidence/nb0-05-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb0-05-2026-11-05/start-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-05-2026-11-05/verifying-plan-validation.json",
+        "docs/design/necromance-reframe/transformation-soul-cost-design.md",
+        "docs/design/quality-improvement-roadmap.md"
+      ]
+    },
+    {
+      "check": "local-markdown-links",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "document-governance",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "git-diff-check",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}
