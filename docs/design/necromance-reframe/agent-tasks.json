@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-05-nb0-transform-1",
+  "planRevision": "2026-11-05-nb0-world-time-events-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -151,33 +151,48 @@
     },
     {
       "id": "D-TIME",
-      "status": "OPEN",
-      "statement": "世界/戦闘/物語/表示の時間と停止・復帰の境界",
-      "source": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+      "status": "ADOPTED",
+      "statement": "確定した行動の所要時間と戦闘CTBの正確な整数比変換で世界tickを進める。剰余はパーティー領域で戦闘を跨いで保持。読む/判断/演出/非表示/オフラインでは加算せず、CPUは受理済み時間内の予定だけ実行。本人の機会/物語/表示時間を分離し、同tickの因果層と原子的保存を採用",
+      "source": "docs/design/necromance-reframe/world-time-events-design.md",
       "resolvedBy": [
         "NB0-06"
       ],
-      "resolutionEvidence": []
+      "resolutionEvidence": [
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/paper-world-cases.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/review.md"
+      ]
     },
     {
       "id": "D-CHALLENGE",
-      "status": "OPEN",
-      "statement": "魔族の挑戦権の具体的な制度と勝敗の意味",
-      "source": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+      "status": "ADOPTED",
+      "statement": "一部魔族の接近資格・委任された審査者との非殺傷の武力試験・将位認定。資格/試験勝利と死亡を分離し、主人公の復讐と魔王の決着/EXをCPUの認定で消化しない。全CPUを魔王討伐レースにせず、隠れたCPU敗北/到達制限を使わない",
+      "source": "docs/design/necromance-reframe/world-time-events-design.md",
       "resolvedBy": [
         "NB0-06"
       ],
-      "resolutionEvidence": []
+      "resolutionEvidence": [
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/paper-world-cases.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/review.md"
+      ]
     },
     {
       "id": "D-EVENTS",
-      "status": "OPEN",
-      "statement": "固有事件・共有目標・人物の死亡・到達・報告の所有契約",
-      "source": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+      "status": "ADOPTED",
+      "statement": "主人公固有/共有任意/勢力の仕事/再訪探索の4区分。到達・知識・勝敗/目的・死亡/解放・報告/報酬を分離。初期はB0の回収補給隊一組を実結果で動かし、主人公の必須事件/無料退避を保護。知識と開示に沿う通知を因果結果IDで重複排除し、本人＋三死霊を常用画面の中心にする",
+      "source": "docs/design/necromance-reframe/world-time-events-design.md",
       "resolvedBy": [
         "NB0-06"
       ],
-      "resolutionEvidence": []
+      "resolutionEvidence": [
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/paper-world-cases.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/review.md"
+      ]
     }
   ],
   "commandCatalog": {
@@ -388,7 +403,9 @@
         "mcp-tests"
       ],
       "plannedChecks": [
-        "目的と能力が異なる勢力の実行・資源・事件所有・停止/復帰・決定論を新方式で監査する"
+        "目的と能力が異なる勢力の実行・資源・事件所有・停止/復帰・決定論を新方式で監査する",
+        "行動時間の到達点とCTB剰余の戦闘跨ぎ、CPUによる時間自己増殖防止、入力障壁、同tick因果層/期限/競合、slice幅と再開の一致を新方式で検査する",
+        "4事件区分と本人到達/知識/勝敗/死亡/報告、非殺傷の資格試験、必須事件の保護、補給隊の実資源、通知/既読/開示の分離を検査する"
       ],
       "requiresHumanOrDevice": false
     },
@@ -777,7 +794,7 @@
       "id": "NB0-06",
       "stage": "NB0",
       "title": "世界時間・CPU・事件所有・通知の契約と画面構成案",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "DESIGN",
       "dependsOn": [
         "NB0-01",
@@ -785,7 +802,11 @@
       ],
       "decisionInputs": [
         "D-GEOGRAPHY",
-        "D-UNDEAD"
+        "D-UNDEAD",
+        "D-COMBAT",
+        "D-GROWTH",
+        "D-SKILLS",
+        "D-TRANSFORM"
       ],
       "decisionsToResolve": [
         "D-TIME",
@@ -799,14 +820,24 @@
         "docs/design/necromance-reframe/combat-command-order-design.md",
         "docs/design/necromance-reframe/growth-skill-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
-        "docs/design/necromance-reframe/transformation-soul-cost-design.md"
+        "docs/design/necromance-reframe/transformation-soul-cost-design.md",
+        "docs/design/necromance-reframe/sources/manifest.json",
+        "docs/design/necromance-reframe/sources/33-world-and-overall-plot.md",
+        "docs/design/necromance-reframe/sources/35-part-one-lore.md",
+        "docs/design/necromance-reframe/sources/36-part-one-plot.md",
+        "docs/design/necromance-reframe/sources/00-character-overview.md",
+        "docs/design/necromance-reframe/hero-identity-clarification.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/party-abyss-and-cpu.md",
         "packages/core-runtime/src/world/WorldRuntime.ts",
         "packages/cardinal-engine/src/world/CardinalWorldRules.ts",
         "docs/design/necromance-reframe/undead-operation-design.md",
-        "docs/design/necromance-reframe/abyss-chapter-design.md"
+        "docs/design/necromance-reframe/abyss-chapter-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "packages/core-runtime/src/world/WorldTypes.ts",
+        "packages/core-runtime/src/world/CpuExpeditionPlanner.ts",
+        "docs/specs/world_runtime_implementation_spec.md"
       ],
       "changeScope": [
         "docs/design/necromance-reframe/",
@@ -815,7 +846,11 @@
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
       ],
       "deliverables": [
-        "世界時間・CPU・事件所有・通知の契約と画面構成案"
+        "世界時間・CPU・事件所有・通知の契約と画面構成案",
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/paper-world-cases.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/review.md"
       ],
       "verificationProfiles": [
         "design"
@@ -823,7 +858,19 @@
       "acceptanceCriteria": [
         "世界tick、戦闘論理時間、物語到達、表示時間を分離。読む画面の停止、演出速度、他勢力の目的、挑戦権、共有対象、主人公の必須事件の扱いを決める。主人公と死霊が常用画面の中心に収まる"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/paper-world-cases.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/check-design.mjs",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/preserved-inputs.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/start-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/in-progress-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/verifying-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-06-2026-11-05/design-checks.json"
+      ]
     },
     {
       "id": "NB0-07",
@@ -899,7 +946,8 @@
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/hero-identity-clarification.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
-        "docs/design/necromance-reframe/transformation-soul-cost-design.md"
+        "docs/design/necromance-reframe/transformation-soul-cost-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "docs/specs/master_architecture_integration_spec.md",
@@ -958,7 +1006,8 @@
         "docs/design/necromance-reframe/growth-skill-design.md",
         "docs/design/necromance-reframe/hero-identity-clarification.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
-        "docs/design/necromance-reframe/transformation-soul-cost-design.md"
+        "docs/design/necromance-reframe/transformation-soul-cost-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/ecosystem/CardinalMonsterAndSoulGenerator.ts",
@@ -1017,7 +1066,8 @@
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/growth-skill-design.md",
-        "docs/design/necromance-reframe/transformation-soul-cost-design.md"
+        "docs/design/necromance-reframe/transformation-soul-cost-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "docs/specs/weapon_sword_skills_master.json",
@@ -1075,7 +1125,8 @@
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
-        "docs/design/necromance-reframe/transformation-soul-cost-design.md"
+        "docs/design/necromance-reframe/transformation-soul-cost-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "packages/core-runtime/src/store/LocalSaveCodec.ts",
@@ -1134,7 +1185,8 @@
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
-        "docs/design/necromance-reframe/transformation-soul-cost-design.md"
+        "docs/design/necromance-reframe/transformation-soul-cost-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "docs/specs/cardinal_mcp_and_codex_skills_manifest.json",
@@ -1197,7 +1249,8 @@
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/transformation-soul-cost-design.md"
+        "docs/design/necromance-reframe/transformation-soul-cost-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/floors/CardinalFloorPackage.ts",
@@ -1254,7 +1307,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "scripts/sync-masters.mjs",
@@ -1313,7 +1367,8 @@
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
-        "docs/design/necromance-reframe/transformation-soul-cost-design.md"
+        "docs/design/necromance-reframe/transformation-soul-cost-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "package.json",
@@ -1587,7 +1642,8 @@
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/hero-identity-clarification.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
-        "docs/design/necromance-reframe/transformation-soul-cost-design.md"
+        "docs/design/necromance-reframe/transformation-soul-cost-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/sources/36-part-one-plot.md",
@@ -1639,7 +1695,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/quests/CardinalFloorQuestGenerator.ts",
@@ -1693,7 +1750,8 @@
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/transformation-soul-cost-design.md"
+        "docs/design/necromance-reframe/transformation-soul-cost-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         ".agents/skills/cardinal-story-weaver/SKILL.md",
@@ -1746,7 +1804,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "docs/design/quality-audit-2026-11-04/README.md",
@@ -1801,7 +1860,8 @@
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/party-growth-balance-design.md"
+        "docs/design/necromance-reframe/party-growth-balance-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "packages/ui-client/src",
@@ -1855,7 +1915,8 @@
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/hero-identity-clarification.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
-        "docs/design/necromance-reframe/transformation-soul-cost-design.md"
+        "docs/design/necromance-reframe/transformation-soul-cost-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "packages/core-runtime/src/combat/CombatSession.ts",
@@ -1908,7 +1969,8 @@
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
-        "docs/design/necromance-reframe/transformation-soul-cost-design.md"
+        "docs/design/necromance-reframe/transformation-soul-cost-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/visual/CardinalCharacterPresentation.ts",
@@ -1962,7 +2024,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "packages/ui-client/tests/game.spec.ts",
@@ -2015,7 +2078,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/world/CardinalAdventurerGenerator.ts",
@@ -2068,7 +2132,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/world/CardinalWorldRules.ts",
@@ -2122,7 +2187,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "packages/ui-client/tests/world.spec.ts",
@@ -2180,7 +2246,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/ecosystem/CardinalMonsterAndSoulGenerator.ts",
@@ -2234,7 +2301,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/sources/36-part-one-plot.md",
@@ -2289,7 +2357,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/visual",
@@ -2344,7 +2413,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/world/CardinalCpuPlanner.ts",
@@ -2398,7 +2468,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "packages/ui-client/tests/device-delivery.spec.ts",
@@ -2450,7 +2521,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "packages/ui-client/tests/battle-device-metrics.spec.ts",
@@ -2504,7 +2576,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
         "packages/core-runtime/src/store/LocalSaveCodec.ts",

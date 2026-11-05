@@ -1,0 +1,34 @@
+{
+  "scope": "DEVELOPMENT_PLAN_ONLY",
+  "planRevision": "2026-11-05-nb0-world-time-events-1",
+  "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+  "inputSha256": {
+    "plan": "edb11b155fe491a0d5f0d8822187282e2c1bb5f8d3c3fb056bacb42d2e8c9631",
+    "roadmap": "2c60886faabf0fd25b33392327f63e2cebeca170e4e583242533083e13b11ea2",
+    "validator": "624c5a852d7b2df525492ae27cc111f007cec83527398dd010b469ef161930ba"
+  },
+  "passed": true,
+  "taskCount": 37,
+  "statusCounts": {
+    "NOT_STARTED": 30,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 0,
+    "DONE": 6
+  },
+  "readyTasks": [],
+  "openDecisions": [
+    "D-TIME",
+    "D-CHALLENGE",
+    "D-EVENTS"
+  ],
+  "checks": [
+    "plan-structure",
+    "task-ids-and-dependencies",
+    "decision-references",
+    "roadmap-consistency",
+    "existing-reference-and-evidence-paths",
+    "existing-command-registration",
+    "command-dependencies"
+  ],
+  "errors": []
+}
