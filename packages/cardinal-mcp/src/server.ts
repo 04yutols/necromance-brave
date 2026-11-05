@@ -6,6 +6,7 @@ import { createServer } from 'node:http';
 import { TOOL_DEFINITIONS } from './toolDefinitions.js';
 import { RESOURCE_URIS, readCardinalResource } from './resources.js';
 import { isNecromanceApiTool } from './necromance.js';
+import { isAuthoringTool } from './authoring.js';
 export type ToolCaller = (name: string, args: Record<string, unknown>) => Promise<unknown>;
 export function createCardinalServer(call: ToolCaller) {
   const server = new Server({ name: 'cardinal-mcp', version: '2.0.0' }, { capabilities: { tools: {}, resources: {} } });
@@ -14,12 +15,12 @@ export function createCardinalServer(call: ToolCaller) {
     try {
       const result = await call(request.params.name, request.params.arguments ?? {});
       return { content: [{ type: 'text' as const, text: JSON.stringify(result) }],
-        ...(isNecromanceApiTool(request.params.name) ? { structuredContent: result as Record<string, unknown> } : {}) };
+        ...(isNecromanceApiTool(request.params.name) || isAuthoringTool(request.params.name) ? { structuredContent: result as Record<string, unknown> } : {}) };
     }
     catch (error) { return { isError: true, content: [{ type: 'text' as const, text: error instanceof Error ? error.message : String(error) }] }; }
   });
   server.setRequestHandler(ListResourcesRequestSchema, async () => ({ resources: RESOURCE_URIS.map(uri => ({ uri, name: uri,
-    description: uri.startsWith('cardinal://necromance/') ? 'Necromance versioned authoring resource; not a player knowledge projection' : 'Legacy compatibility resource', mimeType: 'application/json' })) }));
+    description: uri.startsWith('cardinal://necromance/') || uri.startsWith('cardinal://necromance-authoring/') ? 'Necromance versioned authoring resource; not a player knowledge projection' : 'Legacy compatibility resource', mimeType: 'application/json' })) }));
   server.setRequestHandler(ListResourceTemplatesRequestSchema, async () => ({ resourceTemplates: [
     { uriTemplate: 'cardinal://legacy/v2/floor/{floor}/context-snapshot', name: 'Legacy floor context', mimeType: 'application/json' },
     { uriTemplate: 'cardinal://floor/{floor}/context-snapshot', name: 'Legacy floor context compatibility alias', mimeType: 'application/json' },

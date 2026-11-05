@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: semantic compile, validation and bake are pure, canonical and independent of source object order
+ok 1 - semantic compile, validation and bake are pure, canonical and independent of source object order
+  ---
+  duration_ms: 47.075084
+  type: 'test'
+  ...
+# Subtest: adopted chapter bands cover 1..100 once, EX stays at 100 without an assigned encounter scale
+ok 2 - adopted chapter bands cover 1..100 once, EX stays at 100 without an assigned encounter scale
+  ---
+  duration_ms: 80.691625
+  type: 'test'
+  ...
+# Subtest: personal fates, protected fact producers, external prerequisites and event DAG are enforced
+ok 3 - personal fates, protected fact producers, external prerequisites and event DAG are enforced
+  ---
+  duration_ms: 13.161917
+  type: 'test'
+  ...
+# Subtest: narrative knowledge gates, post-result phase and protected wording prevent early revelation
+ok 4 - narrative knowledge gates, post-result phase and protected wording prevent early revelation
+  ---
+  duration_ms: 2.682875
+  type: 'test'
+  ...
+# Subtest: sixteen variables have explicit policies; absent slots never become living allies or the hero soul
+ok 5 - sixteen variables have explicit policies; absent slots never become living allies or the hero soul
+  ---
+  duration_ms: 35.289833
+  type: 'test'
+  ...
+# Subtest: projection ignores unobserved global completions and never grants knowledge, rewards or story state
+ok 6 - projection ignores unobserved global completions and never grants knowledge, rewards or story state
+  ---
+  duration_ms: 34.869167
+  type: 'test'
+  ...
+# Subtest: artifact verification regenerates everything, refusing rehashed edits, stale provenance and fake validation
+ok 7 - artifact verification regenerates everything, refusing rehashed edits, stale provenance and fake validation
+  ---
+  duration_ms: 48.272458
+  type: 'test'
+  ...
+# Subtest: adopted eighteen ability labels preserve canonical IDs and sources without granting learning
+ok 8 - adopted eighteen ability labels preserve canonical IDs and sources without granting learning
+  ---
+  duration_ms: 8.701708
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 471.951

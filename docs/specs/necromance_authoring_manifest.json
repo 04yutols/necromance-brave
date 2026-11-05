@@ -1,0 +1,4811 @@
+{
+  "schemaVersion": "1.0.0",
+  "authoringVersion": "1.0.0",
+  "scope": "AUTHORING_PIPELINE_NOT_GAME_RUNTIME",
+  "requestBudgetBytes": 524288,
+  "rulesetVersion": null,
+  "capabilities": {
+    "semanticCompile": true,
+    "staticNarrativeValidation": true,
+    "authoringBake": true,
+    "previewProjection": true,
+    "abilityPresentation18": true,
+    "gameSaveImport": false,
+    "combatRuntime": false,
+    "worldRuntime": false,
+    "fullChapterStoryPack": false
+  },
+  "schemas": {
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authoringVersion",
+        "id",
+        "seed",
+        "location",
+        "foundation",
+        "abilityIds",
+        "externalFacts",
+        "events",
+        "factions",
+        "terms",
+        "narrative"
+      ],
+      "properties": {
+        "authoringVersion": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "chapterId",
+            "regionId",
+            "depth"
+          ],
+          "properties": {
+            "chapterId": {
+              "type": "string",
+              "enum": [
+                "CH01",
+                "CH02",
+                "CH03",
+                "CH04",
+                "CH05",
+                "CH06",
+                "CH07",
+                "CH08",
+                "CH09",
+                "CH10",
+                "CH11",
+                "CH12",
+                "EX"
+              ]
+            },
+            "regionId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+            },
+            "depth": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "foundation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "foundationVersion",
+            "seed",
+            "protagonistId",
+            "depth",
+            "highestSafeDepth",
+            "growth",
+            "core",
+            "undead",
+            "deployedIds"
+          ],
+          "properties": {
+            "foundationVersion": {
+              "const": "1.0.0"
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "protagonistId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+            },
+            "depth": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "highestSafeDepth": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "growth": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "hero",
+                "necromancy"
+              ],
+              "properties": {
+                "hero": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "level",
+                    "xp"
+                  ],
+                  "properties": {
+                    "level": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000
+                    },
+                    "xp": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  }
+                },
+                "necromancy": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "level",
+                    "xp"
+                  ],
+                  "properties": {
+                    "level": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000
+                    },
+                    "xp": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  }
+                }
+              }
+            },
+            "core": {
+              "type": "string",
+              "enum": [
+                "DOMINION",
+                "BINDING",
+                "WARD"
+              ]
+            },
+            "undead": {
+              "type": "array",
+              "maxItems": 12,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "individualId",
+                  "origin",
+                  "growth",
+                  "policy"
+                ],
+                "properties": {
+                  "individualId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                  },
+                  "origin": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "speciesId",
+                      "encounterId",
+                      "bodyId",
+                      "opportunityId",
+                      "victoryResultId"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "ECOLOGICAL_MONSTER"
+                      },
+                      "speciesId": {
+                        "type": "string",
+                        "enum": [
+                          "NRS_WOLF",
+                          "NRS_SHELL",
+                          "NRS_WISP"
+                        ]
+                      },
+                      "encounterId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "bodyId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "opportunityId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "victoryResultId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      }
+                    }
+                  },
+                  "growth": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "level",
+                      "xp"
+                    ],
+                    "properties": {
+                      "level": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 1000
+                      },
+                      "xp": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    }
+                  },
+                  "policy": {
+                    "type": "string",
+                    "enum": [
+                      "ASSAULT",
+                      "GUARD",
+                      "DISRUPT"
+                    ]
+                  }
+                }
+              }
+            },
+            "deployedIds": {
+              "type": "array",
+              "maxItems": 3,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+              }
+            }
+          }
+        },
+        "abilityIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+          },
+          "minItems": 1,
+          "maxItems": 18,
+          "uniqueItems": true
+        },
+        "externalFacts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "scope",
+              "owner",
+              "beatId",
+              "requiresEventIds",
+              "requiresFacts",
+              "grantsFacts",
+              "irreversible"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+              },
+              "scope": {
+                "type": "string",
+                "enum": [
+                  "PERSONAL_STORY",
+                  "SHARED_OPTIONAL",
+                  "FACTION_JOB",
+                  "REPEATABLE_EXPLORATION"
+                ]
+              },
+              "owner": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id"
+                ],
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "PROTAGONIST",
+                      "WORLD",
+                      "FACTION"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                  }
+                }
+              },
+              "beatId": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                  },
+                  {
+                    "const": null
+                  }
+                ]
+              },
+              "requiresEventIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "minItems": 0,
+                "maxItems": 64,
+                "uniqueItems": true
+              },
+              "requiresFacts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "minItems": 0,
+                "maxItems": 64,
+                "uniqueItems": true
+              },
+              "grantsFacts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "minItems": 0,
+                "maxItems": 64,
+                "uniqueItems": true
+              },
+              "irreversible": {
+                "type": "string",
+                "enum": [
+                  "NONE",
+                  "VILLAGE_ABANDONED",
+                  "KNIGHT_DEAD",
+                  "DEPUTY_EXECUTED",
+                  "PREDECESSOR_RELEASED",
+                  "MONARCH_DEAD"
+                ]
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "factions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "templateId",
+              "home",
+              "knownDepths",
+              "members",
+              "resources"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+              },
+              "templateId": {
+                "const": "B0_RECOVERY_SUPPLY"
+              },
+              "home": {
+                "const": "B0"
+              },
+              "knownDepths": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "minItems": 0,
+                "maxItems": 100,
+                "uniqueItems": true
+              },
+              "members": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "role"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "GUARD",
+                        "SCOUT",
+                        "CARRIER"
+                      ]
+                    }
+                  }
+                },
+                "minItems": 1,
+                "maxItems": 6
+              },
+              "resources": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "rations",
+                  "medicine",
+                  "cargo"
+                ],
+                "properties": {
+                  "rations": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  "medicine": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  "cargo": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  }
+                }
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 1
+        },
+        "terms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "label",
+              "requiresFacts"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "ENCOUNTER",
+                  "OBJECT",
+                  "LOCATION",
+                  "ITEM",
+                  "MATERIAL"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "requiresFacts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "minItems": 0,
+                "maxItems": 64,
+                "uniqueItems": true
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 32
+        },
+        "narrative": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "eventId",
+              "phase",
+              "channel",
+              "speaker",
+              "requiresFacts",
+              "usesFacts",
+              "text",
+              "bindings"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+              },
+              "eventId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+              },
+              "phase": {
+                "type": "string",
+                "enum": [
+                  "BEFORE",
+                  "AFTER"
+                ]
+              },
+              "channel": {
+                "type": "string",
+                "enum": [
+                  "SCENE",
+                  "RUMOR",
+                  "NOTICE"
+                ]
+              },
+              "speaker": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id"
+                ],
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "NARRATOR",
+                      "PROTAGONIST",
+                      "COMPANION_SOUL",
+                      "UNDEAD",
+                      "FACTION_MEMBER"
+                    ]
+                  },
+                  "id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      {
+                        "const": null
+                      }
+                    ]
+                  }
+                }
+              },
+              "requiresFacts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "minItems": 0,
+                "maxItems": 64,
+                "uniqueItems": true
+              },
+              "usesFacts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "minItems": 0,
+                "maxItems": 64,
+                "uniqueItems": true
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "bindings": {
+                "type": "object",
+                "maxProperties": 16,
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "ally_dps",
+                    "ally_tank",
+                    "ally_heal",
+                    "boss_name",
+                    "gimmick_name",
+                    "sub_dungeon_name",
+                    "unique_weapon",
+                    "tier_low_ore",
+                    "tier_high_ore"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "id"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "UNDEAD",
+                        "TERM"
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 128
+        }
+      }
+    },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "viewerId",
+        "knownFacts",
+        "completedEvents",
+        "observedResultIds",
+        "deployedIds",
+        "dispersedIds"
+      ],
+      "properties": {
+        "viewerId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+        },
+        "knownFacts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "completedEvents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "eventId",
+              "owner",
+              "resultId"
+            ],
+            "properties": {
+              "eventId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+              },
+              "owner": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id"
+                ],
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "PROTAGONIST",
+                      "WORLD",
+                      "FACTION"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                  }
+                }
+              },
+              "resultId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "observedResultIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "deployedIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "dispersedIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+          },
+          "minItems": 0,
+          "maxItems": 12,
+          "uniqueItems": true
+        }
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "cardinal_compile_necromance_authoring",
+      "description": "Compile deterministic demon-realm authoring definitions, story gates and faction plans. Does not grant progress or execute combat.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "authoringVersion",
+          "intent"
+        ],
+        "properties": {
+          "authoringVersion": {
+            "const": "1.0.0"
+          },
+          "intent": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "authoringVersion",
+              "id",
+              "seed",
+              "location",
+              "foundation",
+              "abilityIds",
+              "externalFacts",
+              "events",
+              "factions",
+              "terms",
+              "narrative"
+            ],
+            "properties": {
+              "authoringVersion": {
+                "const": "1.0.0"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "location": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "chapterId",
+                  "regionId",
+                  "depth"
+                ],
+                "properties": {
+                  "chapterId": {
+                    "type": "string",
+                    "enum": [
+                      "CH01",
+                      "CH02",
+                      "CH03",
+                      "CH04",
+                      "CH05",
+                      "CH06",
+                      "CH07",
+                      "CH08",
+                      "CH09",
+                      "CH10",
+                      "CH11",
+                      "CH12",
+                      "EX"
+                    ]
+                  },
+                  "regionId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                  },
+                  "depth": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              },
+              "foundation": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "foundationVersion",
+                  "seed",
+                  "protagonistId",
+                  "depth",
+                  "highestSafeDepth",
+                  "growth",
+                  "core",
+                  "undead",
+                  "deployedIds"
+                ],
+                "properties": {
+                  "foundationVersion": {
+                    "const": "1.0.0"
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "protagonistId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                  },
+                  "depth": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "highestSafeDepth": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "growth": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "hero",
+                      "necromancy"
+                    ],
+                    "properties": {
+                      "hero": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "level",
+                          "xp"
+                        ],
+                        "properties": {
+                          "level": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 1000
+                          },
+                          "xp": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        }
+                      },
+                      "necromancy": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "level",
+                          "xp"
+                        ],
+                        "properties": {
+                          "level": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 1000
+                          },
+                          "xp": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "core": {
+                    "type": "string",
+                    "enum": [
+                      "DOMINION",
+                      "BINDING",
+                      "WARD"
+                    ]
+                  },
+                  "undead": {
+                    "type": "array",
+                    "maxItems": 12,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "individualId",
+                        "origin",
+                        "growth",
+                        "policy"
+                      ],
+                      "properties": {
+                        "individualId": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        },
+                        "origin": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "kind",
+                            "speciesId",
+                            "encounterId",
+                            "bodyId",
+                            "opportunityId",
+                            "victoryResultId"
+                          ],
+                          "properties": {
+                            "kind": {
+                              "const": "ECOLOGICAL_MONSTER"
+                            },
+                            "speciesId": {
+                              "type": "string",
+                              "enum": [
+                                "NRS_WOLF",
+                                "NRS_SHELL",
+                                "NRS_WISP"
+                              ]
+                            },
+                            "encounterId": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            },
+                            "bodyId": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            },
+                            "opportunityId": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            },
+                            "victoryResultId": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            }
+                          }
+                        },
+                        "growth": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "level",
+                            "xp"
+                          ],
+                          "properties": {
+                            "level": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 1000
+                            },
+                            "xp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          }
+                        },
+                        "policy": {
+                          "type": "string",
+                          "enum": [
+                            "ASSAULT",
+                            "GUARD",
+                            "DISRUPT"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "deployedIds": {
+                    "type": "array",
+                    "maxItems": 3,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    }
+                  }
+                }
+              },
+              "abilityIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "minItems": 1,
+                "maxItems": 18,
+                "uniqueItems": true
+              },
+              "externalFacts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "minItems": 0,
+                "maxItems": 64,
+                "uniqueItems": true
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "scope",
+                    "owner",
+                    "beatId",
+                    "requiresEventIds",
+                    "requiresFacts",
+                    "grantsFacts",
+                    "irreversible"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "scope": {
+                      "type": "string",
+                      "enum": [
+                        "PERSONAL_STORY",
+                        "SHARED_OPTIONAL",
+                        "FACTION_JOB",
+                        "REPEATABLE_EXPLORATION"
+                      ]
+                    },
+                    "owner": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "id"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "PROTAGONIST",
+                            "WORLD",
+                            "FACTION"
+                          ]
+                        },
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        }
+                      }
+                    },
+                    "beatId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        },
+                        {
+                          "const": null
+                        }
+                      ]
+                    },
+                    "requiresEventIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "requiresFacts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "grantsFacts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "irreversible": {
+                      "type": "string",
+                      "enum": [
+                        "NONE",
+                        "VILLAGE_ABANDONED",
+                        "KNIGHT_DEAD",
+                        "DEPUTY_EXECUTED",
+                        "PREDECESSOR_RELEASED",
+                        "MONARCH_DEAD"
+                      ]
+                    }
+                  }
+                },
+                "minItems": 1,
+                "maxItems": 64
+              },
+              "factions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "templateId",
+                    "home",
+                    "knownDepths",
+                    "members",
+                    "resources"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "templateId": {
+                      "const": "B0_RECOVERY_SUPPLY"
+                    },
+                    "home": {
+                      "const": "B0"
+                    },
+                    "knownDepths": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      "minItems": 0,
+                      "maxItems": 100,
+                      "uniqueItems": true
+                    },
+                    "members": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "id",
+                          "role"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          },
+                          "role": {
+                            "type": "string",
+                            "enum": [
+                              "GUARD",
+                              "SCOUT",
+                              "CARRIER"
+                            ]
+                          }
+                        }
+                      },
+                      "minItems": 1,
+                      "maxItems": 6
+                    },
+                    "resources": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "rations",
+                        "medicine",
+                        "cargo"
+                      ],
+                      "properties": {
+                        "rations": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        },
+                        "medicine": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        },
+                        "cargo": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        }
+                      }
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 1
+              },
+              "terms": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "kind",
+                    "label",
+                    "requiresFacts"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "ENCOUNTER",
+                        "OBJECT",
+                        "LOCATION",
+                        "ITEM",
+                        "MATERIAL"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "requiresFacts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 32
+              },
+              "narrative": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "eventId",
+                    "phase",
+                    "channel",
+                    "speaker",
+                    "requiresFacts",
+                    "usesFacts",
+                    "text",
+                    "bindings"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "eventId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "phase": {
+                      "type": "string",
+                      "enum": [
+                        "BEFORE",
+                        "AFTER"
+                      ]
+                    },
+                    "channel": {
+                      "type": "string",
+                      "enum": [
+                        "SCENE",
+                        "RUMOR",
+                        "NOTICE"
+                      ]
+                    },
+                    "speaker": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "id"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "NARRATOR",
+                            "PROTAGONIST",
+                            "COMPANION_SOUL",
+                            "UNDEAD",
+                            "FACTION_MEMBER"
+                          ]
+                        },
+                        "id": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            },
+                            {
+                              "const": null
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "requiresFacts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "usesFacts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 8192
+                    },
+                    "bindings": {
+                      "type": "object",
+                      "maxProperties": 16,
+                      "propertyNames": {
+                        "type": "string",
+                        "enum": [
+                          "ally_dps",
+                          "ally_tank",
+                          "ally_heal",
+                          "boss_name",
+                          "gimmick_name",
+                          "sub_dungeon_name",
+                          "unique_weapon",
+                          "tier_low_ore",
+                          "tier_high_ore"
+                        ]
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "kind",
+                          "id"
+                        ],
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "UNDEAD",
+                              "TERM"
+                            ]
+                          },
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "minItems": 1,
+                "maxItems": 128
+              }
+            }
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "schemaVersion",
+          "authoringVersion",
+          "usage",
+          "rulesetVersion",
+          "gameRuntimeAvailable",
+          "intent",
+          "definition",
+          "provenance",
+          "validation",
+          "digest"
+        ],
+        "properties": {
+          "kind": {
+            "const": "NECROMANCE_AUTHORING_COMPILED"
+          },
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "authoringVersion": {
+            "const": "1.0.0"
+          },
+          "usage": {
+            "const": "AUTHORING_ONLY_NOT_SAVE"
+          },
+          "rulesetVersion": {
+            "const": null
+          },
+          "gameRuntimeAvailable": {
+            "const": false
+          },
+          "intent": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "authoringVersion",
+              "id",
+              "seed",
+              "location",
+              "foundation",
+              "abilityIds",
+              "externalFacts",
+              "events",
+              "factions",
+              "terms",
+              "narrative"
+            ],
+            "properties": {
+              "authoringVersion": {
+                "const": "1.0.0"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "location": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "chapterId",
+                  "regionId",
+                  "depth"
+                ],
+                "properties": {
+                  "chapterId": {
+                    "type": "string",
+                    "enum": [
+                      "CH01",
+                      "CH02",
+                      "CH03",
+                      "CH04",
+                      "CH05",
+                      "CH06",
+                      "CH07",
+                      "CH08",
+                      "CH09",
+                      "CH10",
+                      "CH11",
+                      "CH12",
+                      "EX"
+                    ]
+                  },
+                  "regionId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                  },
+                  "depth": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              },
+              "foundation": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "foundationVersion",
+                  "seed",
+                  "protagonistId",
+                  "depth",
+                  "highestSafeDepth",
+                  "growth",
+                  "core",
+                  "undead",
+                  "deployedIds"
+                ],
+                "properties": {
+                  "foundationVersion": {
+                    "const": "1.0.0"
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "protagonistId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                  },
+                  "depth": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "highestSafeDepth": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "growth": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "hero",
+                      "necromancy"
+                    ],
+                    "properties": {
+                      "hero": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "level",
+                          "xp"
+                        ],
+                        "properties": {
+                          "level": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 1000
+                          },
+                          "xp": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        }
+                      },
+                      "necromancy": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "level",
+                          "xp"
+                        ],
+                        "properties": {
+                          "level": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 1000
+                          },
+                          "xp": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "core": {
+                    "type": "string",
+                    "enum": [
+                      "DOMINION",
+                      "BINDING",
+                      "WARD"
+                    ]
+                  },
+                  "undead": {
+                    "type": "array",
+                    "maxItems": 12,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "individualId",
+                        "origin",
+                        "growth",
+                        "policy"
+                      ],
+                      "properties": {
+                        "individualId": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        },
+                        "origin": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "kind",
+                            "speciesId",
+                            "encounterId",
+                            "bodyId",
+                            "opportunityId",
+                            "victoryResultId"
+                          ],
+                          "properties": {
+                            "kind": {
+                              "const": "ECOLOGICAL_MONSTER"
+                            },
+                            "speciesId": {
+                              "type": "string",
+                              "enum": [
+                                "NRS_WOLF",
+                                "NRS_SHELL",
+                                "NRS_WISP"
+                              ]
+                            },
+                            "encounterId": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            },
+                            "bodyId": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            },
+                            "opportunityId": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            },
+                            "victoryResultId": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            }
+                          }
+                        },
+                        "growth": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "level",
+                            "xp"
+                          ],
+                          "properties": {
+                            "level": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 1000
+                            },
+                            "xp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          }
+                        },
+                        "policy": {
+                          "type": "string",
+                          "enum": [
+                            "ASSAULT",
+                            "GUARD",
+                            "DISRUPT"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "deployedIds": {
+                    "type": "array",
+                    "maxItems": 3,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    }
+                  }
+                }
+              },
+              "abilityIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "minItems": 1,
+                "maxItems": 18,
+                "uniqueItems": true
+              },
+              "externalFacts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "minItems": 0,
+                "maxItems": 64,
+                "uniqueItems": true
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "scope",
+                    "owner",
+                    "beatId",
+                    "requiresEventIds",
+                    "requiresFacts",
+                    "grantsFacts",
+                    "irreversible"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "scope": {
+                      "type": "string",
+                      "enum": [
+                        "PERSONAL_STORY",
+                        "SHARED_OPTIONAL",
+                        "FACTION_JOB",
+                        "REPEATABLE_EXPLORATION"
+                      ]
+                    },
+                    "owner": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "id"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "PROTAGONIST",
+                            "WORLD",
+                            "FACTION"
+                          ]
+                        },
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        }
+                      }
+                    },
+                    "beatId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        },
+                        {
+                          "const": null
+                        }
+                      ]
+                    },
+                    "requiresEventIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "requiresFacts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "grantsFacts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "irreversible": {
+                      "type": "string",
+                      "enum": [
+                        "NONE",
+                        "VILLAGE_ABANDONED",
+                        "KNIGHT_DEAD",
+                        "DEPUTY_EXECUTED",
+                        "PREDECESSOR_RELEASED",
+                        "MONARCH_DEAD"
+                      ]
+                    }
+                  }
+                },
+                "minItems": 1,
+                "maxItems": 64
+              },
+              "factions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "templateId",
+                    "home",
+                    "knownDepths",
+                    "members",
+                    "resources"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "templateId": {
+                      "const": "B0_RECOVERY_SUPPLY"
+                    },
+                    "home": {
+                      "const": "B0"
+                    },
+                    "knownDepths": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      "minItems": 0,
+                      "maxItems": 100,
+                      "uniqueItems": true
+                    },
+                    "members": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "id",
+                          "role"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          },
+                          "role": {
+                            "type": "string",
+                            "enum": [
+                              "GUARD",
+                              "SCOUT",
+                              "CARRIER"
+                            ]
+                          }
+                        }
+                      },
+                      "minItems": 1,
+                      "maxItems": 6
+                    },
+                    "resources": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "rations",
+                        "medicine",
+                        "cargo"
+                      ],
+                      "properties": {
+                        "rations": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        },
+                        "medicine": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        },
+                        "cargo": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        }
+                      }
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 1
+              },
+              "terms": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "kind",
+                    "label",
+                    "requiresFacts"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "ENCOUNTER",
+                        "OBJECT",
+                        "LOCATION",
+                        "ITEM",
+                        "MATERIAL"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "requiresFacts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 32
+              },
+              "narrative": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "eventId",
+                    "phase",
+                    "channel",
+                    "speaker",
+                    "requiresFacts",
+                    "usesFacts",
+                    "text",
+                    "bindings"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "eventId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "phase": {
+                      "type": "string",
+                      "enum": [
+                        "BEFORE",
+                        "AFTER"
+                      ]
+                    },
+                    "channel": {
+                      "type": "string",
+                      "enum": [
+                        "SCENE",
+                        "RUMOR",
+                        "NOTICE"
+                      ]
+                    },
+                    "speaker": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "id"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "NARRATOR",
+                            "PROTAGONIST",
+                            "COMPANION_SOUL",
+                            "UNDEAD",
+                            "FACTION_MEMBER"
+                          ]
+                        },
+                        "id": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            },
+                            {
+                              "const": null
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "requiresFacts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "usesFacts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 8192
+                    },
+                    "bindings": {
+                      "type": "object",
+                      "maxProperties": 16,
+                      "propertyNames": {
+                        "type": "string",
+                        "enum": [
+                          "ally_dps",
+                          "ally_tank",
+                          "ally_heal",
+                          "boss_name",
+                          "gimmick_name",
+                          "sub_dungeon_name",
+                          "unique_weapon",
+                          "tier_low_ore",
+                          "tier_high_ore"
+                        ]
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "kind",
+                          "id"
+                        ],
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "UNDEAD",
+                              "TERM"
+                            ]
+                          },
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "minItems": 1,
+                "maxItems": 128
+              }
+            }
+          },
+          "definition": {
+            "type": "object",
+            "required": [
+              "location",
+              "foundationPurpose",
+              "foundation",
+              "abilities",
+              "events",
+              "terms",
+              "narrative",
+              "factions"
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "required": [
+              "authoringVersion",
+              "files",
+              "digest"
+            ]
+          },
+          "validation": {
+            "type": "object",
+            "required": [
+              "scope",
+              "checks",
+              "freeProseSemanticReview"
+            ]
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "cardinal_validate_necromance_authoring",
+      "description": "Validate a compiled or baked authoring artifact by canonical regeneration, provenance and narrative constraints.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "authoringVersion",
+          "artifact"
+        ],
+        "properties": {
+          "authoringVersion": {
+            "const": "1.0.0"
+          },
+          "artifact": {
+            "type": "object"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "valid",
+          "authoringVersion",
+          "artifactDigest",
+          "diagnostics"
+        ],
+        "properties": {
+          "valid": {
+            "const": true
+          },
+          "authoringVersion": {
+            "const": "1.0.0"
+          },
+          "artifactDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "diagnostics": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "minItems": 0,
+            "maxItems": 0
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "cardinal_bake_necromance_authoring",
+      "description": "Validate and bake an unchanged compiled authoring definition. Returns a package; writes no save or public asset.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "authoringVersion",
+          "compiled"
+        ],
+        "properties": {
+          "authoringVersion": {
+            "const": "1.0.0"
+          },
+          "compiled": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "schemaVersion",
+              "authoringVersion",
+              "usage",
+              "rulesetVersion",
+              "gameRuntimeAvailable",
+              "intent",
+              "definition",
+              "provenance",
+              "validation",
+              "digest"
+            ],
+            "properties": {
+              "kind": {
+                "const": "NECROMANCE_AUTHORING_COMPILED"
+              },
+              "schemaVersion": {
+                "const": "1.0.0"
+              },
+              "authoringVersion": {
+                "const": "1.0.0"
+              },
+              "usage": {
+                "const": "AUTHORING_ONLY_NOT_SAVE"
+              },
+              "rulesetVersion": {
+                "const": null
+              },
+              "gameRuntimeAvailable": {
+                "const": false
+              },
+              "intent": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "authoringVersion",
+                  "id",
+                  "seed",
+                  "location",
+                  "foundation",
+                  "abilityIds",
+                  "externalFacts",
+                  "events",
+                  "factions",
+                  "terms",
+                  "narrative"
+                ],
+                "properties": {
+                  "authoringVersion": {
+                    "const": "1.0.0"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "location": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "chapterId",
+                      "regionId",
+                      "depth"
+                    ],
+                    "properties": {
+                      "chapterId": {
+                        "type": "string",
+                        "enum": [
+                          "CH01",
+                          "CH02",
+                          "CH03",
+                          "CH04",
+                          "CH05",
+                          "CH06",
+                          "CH07",
+                          "CH08",
+                          "CH09",
+                          "CH10",
+                          "CH11",
+                          "CH12",
+                          "EX"
+                        ]
+                      },
+                      "regionId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "depth": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "foundation": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "foundationVersion",
+                      "seed",
+                      "protagonistId",
+                      "depth",
+                      "highestSafeDepth",
+                      "growth",
+                      "core",
+                      "undead",
+                      "deployedIds"
+                    ],
+                    "properties": {
+                      "foundationVersion": {
+                        "const": "1.0.0"
+                      },
+                      "seed": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4294967295
+                      },
+                      "protagonistId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "depth": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      "highestSafeDepth": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "growth": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "hero",
+                          "necromancy"
+                        ],
+                        "properties": {
+                          "hero": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "level",
+                              "xp"
+                            ],
+                            "properties": {
+                              "level": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1000
+                              },
+                              "xp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            }
+                          },
+                          "necromancy": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "level",
+                              "xp"
+                            ],
+                            "properties": {
+                              "level": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1000
+                              },
+                              "xp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "core": {
+                        "type": "string",
+                        "enum": [
+                          "DOMINION",
+                          "BINDING",
+                          "WARD"
+                        ]
+                      },
+                      "undead": {
+                        "type": "array",
+                        "maxItems": 12,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "individualId",
+                            "origin",
+                            "growth",
+                            "policy"
+                          ],
+                          "properties": {
+                            "individualId": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            },
+                            "origin": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "speciesId",
+                                "encounterId",
+                                "bodyId",
+                                "opportunityId",
+                                "victoryResultId"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "ECOLOGICAL_MONSTER"
+                                },
+                                "speciesId": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NRS_WOLF",
+                                    "NRS_SHELL",
+                                    "NRS_WISP"
+                                  ]
+                                },
+                                "encounterId": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                                },
+                                "bodyId": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                                },
+                                "opportunityId": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                                },
+                                "victoryResultId": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                                }
+                              }
+                            },
+                            "growth": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "level",
+                                "xp"
+                              ],
+                              "properties": {
+                                "level": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 1000
+                                },
+                                "xp": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                }
+                              }
+                            },
+                            "policy": {
+                              "type": "string",
+                              "enum": [
+                                "ASSAULT",
+                                "GUARD",
+                                "DISRUPT"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "deployedIds": {
+                        "type": "array",
+                        "maxItems": 3,
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        }
+                      }
+                    }
+                  },
+                  "abilityIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "minItems": 1,
+                    "maxItems": 18,
+                    "uniqueItems": true
+                  },
+                  "externalFacts": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "minItems": 0,
+                    "maxItems": 64,
+                    "uniqueItems": true
+                  },
+                  "events": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "scope",
+                        "owner",
+                        "beatId",
+                        "requiresEventIds",
+                        "requiresFacts",
+                        "grantsFacts",
+                        "irreversible"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        },
+                        "scope": {
+                          "type": "string",
+                          "enum": [
+                            "PERSONAL_STORY",
+                            "SHARED_OPTIONAL",
+                            "FACTION_JOB",
+                            "REPEATABLE_EXPLORATION"
+                          ]
+                        },
+                        "owner": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "kind",
+                            "id"
+                          ],
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "PROTAGONIST",
+                                "WORLD",
+                                "FACTION"
+                              ]
+                            },
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            }
+                          }
+                        },
+                        "beatId": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            },
+                            {
+                              "const": null
+                            }
+                          ]
+                        },
+                        "requiresEventIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          },
+                          "minItems": 0,
+                          "maxItems": 64,
+                          "uniqueItems": true
+                        },
+                        "requiresFacts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          },
+                          "minItems": 0,
+                          "maxItems": 64,
+                          "uniqueItems": true
+                        },
+                        "grantsFacts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          },
+                          "minItems": 0,
+                          "maxItems": 64,
+                          "uniqueItems": true
+                        },
+                        "irreversible": {
+                          "type": "string",
+                          "enum": [
+                            "NONE",
+                            "VILLAGE_ABANDONED",
+                            "KNIGHT_DEAD",
+                            "DEPUTY_EXECUTED",
+                            "PREDECESSOR_RELEASED",
+                            "MONARCH_DEAD"
+                          ]
+                        }
+                      }
+                    },
+                    "minItems": 1,
+                    "maxItems": 64
+                  },
+                  "factions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "templateId",
+                        "home",
+                        "knownDepths",
+                        "members",
+                        "resources"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        },
+                        "templateId": {
+                          "const": "B0_RECOVERY_SUPPLY"
+                        },
+                        "home": {
+                          "const": "B0"
+                        },
+                        "knownDepths": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                          },
+                          "minItems": 0,
+                          "maxItems": 100,
+                          "uniqueItems": true
+                        },
+                        "members": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "id",
+                              "role"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                              },
+                              "role": {
+                                "type": "string",
+                                "enum": [
+                                  "GUARD",
+                                  "SCOUT",
+                                  "CARRIER"
+                                ]
+                              }
+                            }
+                          },
+                          "minItems": 1,
+                          "maxItems": 6
+                        },
+                        "resources": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "rations",
+                            "medicine",
+                            "cargo"
+                          ],
+                          "properties": {
+                            "rations": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000
+                            },
+                            "medicine": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000
+                            },
+                            "cargo": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "minItems": 0,
+                    "maxItems": 1
+                  },
+                  "terms": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "kind",
+                        "label",
+                        "requiresFacts"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "ENCOUNTER",
+                            "OBJECT",
+                            "LOCATION",
+                            "ITEM",
+                            "MATERIAL"
+                          ]
+                        },
+                        "label": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 160
+                        },
+                        "requiresFacts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          },
+                          "minItems": 0,
+                          "maxItems": 64,
+                          "uniqueItems": true
+                        }
+                      }
+                    },
+                    "minItems": 0,
+                    "maxItems": 32
+                  },
+                  "narrative": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "eventId",
+                        "phase",
+                        "channel",
+                        "speaker",
+                        "requiresFacts",
+                        "usesFacts",
+                        "text",
+                        "bindings"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        },
+                        "eventId": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        },
+                        "phase": {
+                          "type": "string",
+                          "enum": [
+                            "BEFORE",
+                            "AFTER"
+                          ]
+                        },
+                        "channel": {
+                          "type": "string",
+                          "enum": [
+                            "SCENE",
+                            "RUMOR",
+                            "NOTICE"
+                          ]
+                        },
+                        "speaker": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "kind",
+                            "id"
+                          ],
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "NARRATOR",
+                                "PROTAGONIST",
+                                "COMPANION_SOUL",
+                                "UNDEAD",
+                                "FACTION_MEMBER"
+                              ]
+                            },
+                            "id": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                                },
+                                {
+                                  "const": null
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "requiresFacts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          },
+                          "minItems": 0,
+                          "maxItems": 64,
+                          "uniqueItems": true
+                        },
+                        "usesFacts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          },
+                          "minItems": 0,
+                          "maxItems": 64,
+                          "uniqueItems": true
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 8192
+                        },
+                        "bindings": {
+                          "type": "object",
+                          "maxProperties": 16,
+                          "propertyNames": {
+                            "type": "string",
+                            "enum": [
+                              "ally_dps",
+                              "ally_tank",
+                              "ally_heal",
+                              "boss_name",
+                              "gimmick_name",
+                              "sub_dungeon_name",
+                              "unique_weapon",
+                              "tier_low_ore",
+                              "tier_high_ore"
+                            ]
+                          },
+                          "additionalProperties": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "kind",
+                              "id"
+                            ],
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "UNDEAD",
+                                  "TERM"
+                                ]
+                              },
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "minItems": 1,
+                    "maxItems": 128
+                  }
+                }
+              },
+              "definition": {
+                "type": "object",
+                "required": [
+                  "location",
+                  "foundationPurpose",
+                  "foundation",
+                  "abilities",
+                  "events",
+                  "terms",
+                  "narrative",
+                  "factions"
+                ]
+              },
+              "provenance": {
+                "type": "object",
+                "required": [
+                  "authoringVersion",
+                  "files",
+                  "digest"
+                ]
+              },
+              "validation": {
+                "type": "object",
+                "required": [
+                  "scope",
+                  "checks",
+                  "freeProseSemanticReview"
+                ]
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "schemaVersion",
+          "authoringVersion",
+          "usage",
+          "rulesetVersion",
+          "gameRuntimeAvailable",
+          "intent",
+          "definition",
+          "provenance",
+          "validation",
+          "digest"
+        ],
+        "properties": {
+          "kind": {
+            "const": "NECROMANCE_AUTHORING_PACKAGE"
+          },
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "authoringVersion": {
+            "const": "1.0.0"
+          },
+          "usage": {
+            "const": "AUTHORING_ONLY_NOT_SAVE"
+          },
+          "rulesetVersion": {
+            "const": null
+          },
+          "gameRuntimeAvailable": {
+            "const": false
+          },
+          "intent": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "authoringVersion",
+              "id",
+              "seed",
+              "location",
+              "foundation",
+              "abilityIds",
+              "externalFacts",
+              "events",
+              "factions",
+              "terms",
+              "narrative"
+            ],
+            "properties": {
+              "authoringVersion": {
+                "const": "1.0.0"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "location": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "chapterId",
+                  "regionId",
+                  "depth"
+                ],
+                "properties": {
+                  "chapterId": {
+                    "type": "string",
+                    "enum": [
+                      "CH01",
+                      "CH02",
+                      "CH03",
+                      "CH04",
+                      "CH05",
+                      "CH06",
+                      "CH07",
+                      "CH08",
+                      "CH09",
+                      "CH10",
+                      "CH11",
+                      "CH12",
+                      "EX"
+                    ]
+                  },
+                  "regionId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                  },
+                  "depth": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              },
+              "foundation": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "foundationVersion",
+                  "seed",
+                  "protagonistId",
+                  "depth",
+                  "highestSafeDepth",
+                  "growth",
+                  "core",
+                  "undead",
+                  "deployedIds"
+                ],
+                "properties": {
+                  "foundationVersion": {
+                    "const": "1.0.0"
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "protagonistId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                  },
+                  "depth": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "highestSafeDepth": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "growth": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "hero",
+                      "necromancy"
+                    ],
+                    "properties": {
+                      "hero": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "level",
+                          "xp"
+                        ],
+                        "properties": {
+                          "level": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 1000
+                          },
+                          "xp": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        }
+                      },
+                      "necromancy": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "level",
+                          "xp"
+                        ],
+                        "properties": {
+                          "level": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 1000
+                          },
+                          "xp": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "core": {
+                    "type": "string",
+                    "enum": [
+                      "DOMINION",
+                      "BINDING",
+                      "WARD"
+                    ]
+                  },
+                  "undead": {
+                    "type": "array",
+                    "maxItems": 12,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "individualId",
+                        "origin",
+                        "growth",
+                        "policy"
+                      ],
+                      "properties": {
+                        "individualId": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        },
+                        "origin": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "kind",
+                            "speciesId",
+                            "encounterId",
+                            "bodyId",
+                            "opportunityId",
+                            "victoryResultId"
+                          ],
+                          "properties": {
+                            "kind": {
+                              "const": "ECOLOGICAL_MONSTER"
+                            },
+                            "speciesId": {
+                              "type": "string",
+                              "enum": [
+                                "NRS_WOLF",
+                                "NRS_SHELL",
+                                "NRS_WISP"
+                              ]
+                            },
+                            "encounterId": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            },
+                            "bodyId": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            },
+                            "opportunityId": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            },
+                            "victoryResultId": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            }
+                          }
+                        },
+                        "growth": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "level",
+                            "xp"
+                          ],
+                          "properties": {
+                            "level": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 1000
+                            },
+                            "xp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          }
+                        },
+                        "policy": {
+                          "type": "string",
+                          "enum": [
+                            "ASSAULT",
+                            "GUARD",
+                            "DISRUPT"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "deployedIds": {
+                    "type": "array",
+                    "maxItems": 3,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    }
+                  }
+                }
+              },
+              "abilityIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "minItems": 1,
+                "maxItems": 18,
+                "uniqueItems": true
+              },
+              "externalFacts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "minItems": 0,
+                "maxItems": 64,
+                "uniqueItems": true
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "scope",
+                    "owner",
+                    "beatId",
+                    "requiresEventIds",
+                    "requiresFacts",
+                    "grantsFacts",
+                    "irreversible"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "scope": {
+                      "type": "string",
+                      "enum": [
+                        "PERSONAL_STORY",
+                        "SHARED_OPTIONAL",
+                        "FACTION_JOB",
+                        "REPEATABLE_EXPLORATION"
+                      ]
+                    },
+                    "owner": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "id"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "PROTAGONIST",
+                            "WORLD",
+                            "FACTION"
+                          ]
+                        },
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        }
+                      }
+                    },
+                    "beatId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        },
+                        {
+                          "const": null
+                        }
+                      ]
+                    },
+                    "requiresEventIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "requiresFacts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "grantsFacts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "irreversible": {
+                      "type": "string",
+                      "enum": [
+                        "NONE",
+                        "VILLAGE_ABANDONED",
+                        "KNIGHT_DEAD",
+                        "DEPUTY_EXECUTED",
+                        "PREDECESSOR_RELEASED",
+                        "MONARCH_DEAD"
+                      ]
+                    }
+                  }
+                },
+                "minItems": 1,
+                "maxItems": 64
+              },
+              "factions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "templateId",
+                    "home",
+                    "knownDepths",
+                    "members",
+                    "resources"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "templateId": {
+                      "const": "B0_RECOVERY_SUPPLY"
+                    },
+                    "home": {
+                      "const": "B0"
+                    },
+                    "knownDepths": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      "minItems": 0,
+                      "maxItems": 100,
+                      "uniqueItems": true
+                    },
+                    "members": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "id",
+                          "role"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          },
+                          "role": {
+                            "type": "string",
+                            "enum": [
+                              "GUARD",
+                              "SCOUT",
+                              "CARRIER"
+                            ]
+                          }
+                        }
+                      },
+                      "minItems": 1,
+                      "maxItems": 6
+                    },
+                    "resources": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "rations",
+                        "medicine",
+                        "cargo"
+                      ],
+                      "properties": {
+                        "rations": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        },
+                        "medicine": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        },
+                        "cargo": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        }
+                      }
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 1
+              },
+              "terms": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "kind",
+                    "label",
+                    "requiresFacts"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "ENCOUNTER",
+                        "OBJECT",
+                        "LOCATION",
+                        "ITEM",
+                        "MATERIAL"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "requiresFacts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 32
+              },
+              "narrative": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "eventId",
+                    "phase",
+                    "channel",
+                    "speaker",
+                    "requiresFacts",
+                    "usesFacts",
+                    "text",
+                    "bindings"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "eventId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "phase": {
+                      "type": "string",
+                      "enum": [
+                        "BEFORE",
+                        "AFTER"
+                      ]
+                    },
+                    "channel": {
+                      "type": "string",
+                      "enum": [
+                        "SCENE",
+                        "RUMOR",
+                        "NOTICE"
+                      ]
+                    },
+                    "speaker": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "id"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "NARRATOR",
+                            "PROTAGONIST",
+                            "COMPANION_SOUL",
+                            "UNDEAD",
+                            "FACTION_MEMBER"
+                          ]
+                        },
+                        "id": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            },
+                            {
+                              "const": null
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "requiresFacts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "usesFacts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 8192
+                    },
+                    "bindings": {
+                      "type": "object",
+                      "maxProperties": 16,
+                      "propertyNames": {
+                        "type": "string",
+                        "enum": [
+                          "ally_dps",
+                          "ally_tank",
+                          "ally_heal",
+                          "boss_name",
+                          "gimmick_name",
+                          "sub_dungeon_name",
+                          "unique_weapon",
+                          "tier_low_ore",
+                          "tier_high_ore"
+                        ]
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "kind",
+                          "id"
+                        ],
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "UNDEAD",
+                              "TERM"
+                            ]
+                          },
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "minItems": 1,
+                "maxItems": 128
+              }
+            }
+          },
+          "definition": {
+            "type": "object",
+            "required": [
+              "location",
+              "foundationPurpose",
+              "foundation",
+              "abilities",
+              "events",
+              "terms",
+              "narrative",
+              "factions"
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "required": [
+              "authoringVersion",
+              "files",
+              "digest"
+            ]
+          },
+          "validation": {
+            "type": "object",
+            "required": [
+              "scope",
+              "checks",
+              "freeProseSemanticReview",
+              "compiledDigest",
+              "canonicalRegeneration"
+            ],
+            "properties": {
+              "compiledDigest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "canonicalRegeneration": {
+                "const": true
+              }
+            }
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "cardinal_project_necromance_narrative",
+      "description": "Project visible narrative from a baked authoring package and caller-supplied preview knowledge. Hidden entries and absent actors are omitted.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "authoringVersion",
+          "package",
+          "view"
+        ],
+        "properties": {
+          "authoringVersion": {
+            "const": "1.0.0"
+          },
+          "package": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "schemaVersion",
+              "authoringVersion",
+              "usage",
+              "rulesetVersion",
+              "gameRuntimeAvailable",
+              "intent",
+              "definition",
+              "provenance",
+              "validation",
+              "digest"
+            ],
+            "properties": {
+              "kind": {
+                "const": "NECROMANCE_AUTHORING_PACKAGE"
+              },
+              "schemaVersion": {
+                "const": "1.0.0"
+              },
+              "authoringVersion": {
+                "const": "1.0.0"
+              },
+              "usage": {
+                "const": "AUTHORING_ONLY_NOT_SAVE"
+              },
+              "rulesetVersion": {
+                "const": null
+              },
+              "gameRuntimeAvailable": {
+                "const": false
+              },
+              "intent": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "authoringVersion",
+                  "id",
+                  "seed",
+                  "location",
+                  "foundation",
+                  "abilityIds",
+                  "externalFacts",
+                  "events",
+                  "factions",
+                  "terms",
+                  "narrative"
+                ],
+                "properties": {
+                  "authoringVersion": {
+                    "const": "1.0.0"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "location": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "chapterId",
+                      "regionId",
+                      "depth"
+                    ],
+                    "properties": {
+                      "chapterId": {
+                        "type": "string",
+                        "enum": [
+                          "CH01",
+                          "CH02",
+                          "CH03",
+                          "CH04",
+                          "CH05",
+                          "CH06",
+                          "CH07",
+                          "CH08",
+                          "CH09",
+                          "CH10",
+                          "CH11",
+                          "CH12",
+                          "EX"
+                        ]
+                      },
+                      "regionId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "depth": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "foundation": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "foundationVersion",
+                      "seed",
+                      "protagonistId",
+                      "depth",
+                      "highestSafeDepth",
+                      "growth",
+                      "core",
+                      "undead",
+                      "deployedIds"
+                    ],
+                    "properties": {
+                      "foundationVersion": {
+                        "const": "1.0.0"
+                      },
+                      "seed": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4294967295
+                      },
+                      "protagonistId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                      },
+                      "depth": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      "highestSafeDepth": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "growth": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "hero",
+                          "necromancy"
+                        ],
+                        "properties": {
+                          "hero": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "level",
+                              "xp"
+                            ],
+                            "properties": {
+                              "level": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1000
+                              },
+                              "xp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            }
+                          },
+                          "necromancy": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "level",
+                              "xp"
+                            ],
+                            "properties": {
+                              "level": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1000
+                              },
+                              "xp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "core": {
+                        "type": "string",
+                        "enum": [
+                          "DOMINION",
+                          "BINDING",
+                          "WARD"
+                        ]
+                      },
+                      "undead": {
+                        "type": "array",
+                        "maxItems": 12,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "individualId",
+                            "origin",
+                            "growth",
+                            "policy"
+                          ],
+                          "properties": {
+                            "individualId": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            },
+                            "origin": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "speciesId",
+                                "encounterId",
+                                "bodyId",
+                                "opportunityId",
+                                "victoryResultId"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "ECOLOGICAL_MONSTER"
+                                },
+                                "speciesId": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NRS_WOLF",
+                                    "NRS_SHELL",
+                                    "NRS_WISP"
+                                  ]
+                                },
+                                "encounterId": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                                },
+                                "bodyId": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                                },
+                                "opportunityId": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                                },
+                                "victoryResultId": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                                }
+                              }
+                            },
+                            "growth": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "level",
+                                "xp"
+                              ],
+                              "properties": {
+                                "level": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 1000
+                                },
+                                "xp": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                }
+                              }
+                            },
+                            "policy": {
+                              "type": "string",
+                              "enum": [
+                                "ASSAULT",
+                                "GUARD",
+                                "DISRUPT"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "deployedIds": {
+                        "type": "array",
+                        "maxItems": 3,
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        }
+                      }
+                    }
+                  },
+                  "abilityIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "minItems": 1,
+                    "maxItems": 18,
+                    "uniqueItems": true
+                  },
+                  "externalFacts": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "minItems": 0,
+                    "maxItems": 64,
+                    "uniqueItems": true
+                  },
+                  "events": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "scope",
+                        "owner",
+                        "beatId",
+                        "requiresEventIds",
+                        "requiresFacts",
+                        "grantsFacts",
+                        "irreversible"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        },
+                        "scope": {
+                          "type": "string",
+                          "enum": [
+                            "PERSONAL_STORY",
+                            "SHARED_OPTIONAL",
+                            "FACTION_JOB",
+                            "REPEATABLE_EXPLORATION"
+                          ]
+                        },
+                        "owner": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "kind",
+                            "id"
+                          ],
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "PROTAGONIST",
+                                "WORLD",
+                                "FACTION"
+                              ]
+                            },
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            }
+                          }
+                        },
+                        "beatId": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                            },
+                            {
+                              "const": null
+                            }
+                          ]
+                        },
+                        "requiresEventIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          },
+                          "minItems": 0,
+                          "maxItems": 64,
+                          "uniqueItems": true
+                        },
+                        "requiresFacts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          },
+                          "minItems": 0,
+                          "maxItems": 64,
+                          "uniqueItems": true
+                        },
+                        "grantsFacts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          },
+                          "minItems": 0,
+                          "maxItems": 64,
+                          "uniqueItems": true
+                        },
+                        "irreversible": {
+                          "type": "string",
+                          "enum": [
+                            "NONE",
+                            "VILLAGE_ABANDONED",
+                            "KNIGHT_DEAD",
+                            "DEPUTY_EXECUTED",
+                            "PREDECESSOR_RELEASED",
+                            "MONARCH_DEAD"
+                          ]
+                        }
+                      }
+                    },
+                    "minItems": 1,
+                    "maxItems": 64
+                  },
+                  "factions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "templateId",
+                        "home",
+                        "knownDepths",
+                        "members",
+                        "resources"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        },
+                        "templateId": {
+                          "const": "B0_RECOVERY_SUPPLY"
+                        },
+                        "home": {
+                          "const": "B0"
+                        },
+                        "knownDepths": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                          },
+                          "minItems": 0,
+                          "maxItems": 100,
+                          "uniqueItems": true
+                        },
+                        "members": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "id",
+                              "role"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                              },
+                              "role": {
+                                "type": "string",
+                                "enum": [
+                                  "GUARD",
+                                  "SCOUT",
+                                  "CARRIER"
+                                ]
+                              }
+                            }
+                          },
+                          "minItems": 1,
+                          "maxItems": 6
+                        },
+                        "resources": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "rations",
+                            "medicine",
+                            "cargo"
+                          ],
+                          "properties": {
+                            "rations": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000
+                            },
+                            "medicine": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000
+                            },
+                            "cargo": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "minItems": 0,
+                    "maxItems": 1
+                  },
+                  "terms": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "kind",
+                        "label",
+                        "requiresFacts"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "ENCOUNTER",
+                            "OBJECT",
+                            "LOCATION",
+                            "ITEM",
+                            "MATERIAL"
+                          ]
+                        },
+                        "label": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 160
+                        },
+                        "requiresFacts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          },
+                          "minItems": 0,
+                          "maxItems": 64,
+                          "uniqueItems": true
+                        }
+                      }
+                    },
+                    "minItems": 0,
+                    "maxItems": 32
+                  },
+                  "narrative": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "eventId",
+                        "phase",
+                        "channel",
+                        "speaker",
+                        "requiresFacts",
+                        "usesFacts",
+                        "text",
+                        "bindings"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        },
+                        "eventId": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        },
+                        "phase": {
+                          "type": "string",
+                          "enum": [
+                            "BEFORE",
+                            "AFTER"
+                          ]
+                        },
+                        "channel": {
+                          "type": "string",
+                          "enum": [
+                            "SCENE",
+                            "RUMOR",
+                            "NOTICE"
+                          ]
+                        },
+                        "speaker": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "kind",
+                            "id"
+                          ],
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "NARRATOR",
+                                "PROTAGONIST",
+                                "COMPANION_SOUL",
+                                "UNDEAD",
+                                "FACTION_MEMBER"
+                              ]
+                            },
+                            "id": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                                },
+                                {
+                                  "const": null
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "requiresFacts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          },
+                          "minItems": 0,
+                          "maxItems": 64,
+                          "uniqueItems": true
+                        },
+                        "usesFacts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                          },
+                          "minItems": 0,
+                          "maxItems": 64,
+                          "uniqueItems": true
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 8192
+                        },
+                        "bindings": {
+                          "type": "object",
+                          "maxProperties": 16,
+                          "propertyNames": {
+                            "type": "string",
+                            "enum": [
+                              "ally_dps",
+                              "ally_tank",
+                              "ally_heal",
+                              "boss_name",
+                              "gimmick_name",
+                              "sub_dungeon_name",
+                              "unique_weapon",
+                              "tier_low_ore",
+                              "tier_high_ore"
+                            ]
+                          },
+                          "additionalProperties": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "kind",
+                              "id"
+                            ],
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "UNDEAD",
+                                  "TERM"
+                                ]
+                              },
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "minItems": 1,
+                    "maxItems": 128
+                  }
+                }
+              },
+              "definition": {
+                "type": "object",
+                "required": [
+                  "location",
+                  "foundationPurpose",
+                  "foundation",
+                  "abilities",
+                  "events",
+                  "terms",
+                  "narrative",
+                  "factions"
+                ]
+              },
+              "provenance": {
+                "type": "object",
+                "required": [
+                  "authoringVersion",
+                  "files",
+                  "digest"
+                ]
+              },
+              "validation": {
+                "type": "object",
+                "required": [
+                  "scope",
+                  "checks",
+                  "freeProseSemanticReview",
+                  "compiledDigest",
+                  "canonicalRegeneration"
+                ],
+                "properties": {
+                  "compiledDigest": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "canonicalRegeneration": {
+                    "const": true
+                  }
+                }
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "view": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "viewerId",
+              "knownFacts",
+              "completedEvents",
+              "observedResultIds",
+              "deployedIds",
+              "dispersedIds"
+            ],
+            "properties": {
+              "viewerId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+              },
+              "knownFacts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "minItems": 0,
+                "maxItems": 64,
+                "uniqueItems": true
+              },
+              "completedEvents": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "eventId",
+                    "owner",
+                    "resultId"
+                  ],
+                  "properties": {
+                    "eventId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    },
+                    "owner": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "id"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "PROTAGONIST",
+                            "WORLD",
+                            "FACTION"
+                          ]
+                        },
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                        }
+                      }
+                    },
+                    "resultId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 64
+              },
+              "observedResultIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "minItems": 0,
+                "maxItems": 64,
+                "uniqueItems": true
+              },
+              "deployedIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "minItems": 0,
+                "maxItems": 3,
+                "uniqueItems": true
+              },
+              "dispersedIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "minItems": 0,
+                "maxItems": 12,
+                "uniqueItems": true
+              }
+            }
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "authoringVersion",
+          "scope",
+          "stateChanged",
+          "entries",
+          "absencePolicy"
+        ],
+        "properties": {
+          "kind": {
+            "const": "NECROMANCE_NARRATIVE_PROJECTION"
+          },
+          "authoringVersion": {
+            "const": "1.0.0"
+          },
+          "scope": {
+            "const": "CALLER_SUPPLIED_PREVIEW_NOT_RUNTIME_KNOWLEDGE"
+          },
+          "stateChanged": {
+            "const": false
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "channel",
+                "text",
+                "speakerName"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                },
+                "channel": {
+                  "type": "string",
+                  "enum": [
+                    "SCENE",
+                    "RUMOR",
+                    "NOTICE"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                },
+                "speakerName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "minItems": 0,
+            "maxItems": 128
+          },
+          "absencePolicy": {
+            "const": "OMIT_ENTIRE_ENTRY"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "cardinal://necromance-authoring/v1/contract",
+      "type": "MANIFEST"
+    },
+    {
+      "uri": "cardinal://necromance-authoring/v1/geography",
+      "type": "CATALOG"
+    },
+    {
+      "uri": "cardinal://necromance-authoring/v1/ability-presentation",
+      "type": "ABILITIES"
+    },
+    {
+      "uri": "cardinal://necromance-authoring/v1/narrative-bindings",
+      "type": "BINDINGS"
+    }
+  ]
+}

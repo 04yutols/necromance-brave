@@ -14,7 +14,7 @@
   "scripts": {
     "build": "node ../../scripts/sync-necromance-mcp.mjs && tsc -p tsconfig.json && node ../../scripts/sync-necromance-mcp.mjs --check",
     "test": "node --test dist/__tests__/*.test.js",
-    "test:contracts": "node --test dist/__tests__/mcp.test.js dist/__tests__/world-foundation.test.js dist/__tests__/necromance-foundation.test.js dist/__tests__/necromance-api.test.js"
+    "test:contracts": "node --test dist/__tests__/mcp.test.js dist/__tests__/world-foundation.test.js dist/__tests__/necromance-foundation.test.js dist/__tests__/necromance-api.test.js dist/__tests__/necromance-authoring.test.js"
   },
   "type": "module",
   "license": "UNLICENSED"

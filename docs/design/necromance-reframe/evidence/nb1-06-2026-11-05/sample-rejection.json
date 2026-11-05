@@ -1,0 +1,16 @@
+{
+  "valid": false,
+  "authoringVersion": "1.0.0",
+  "artifactDigest": null,
+  "diagnostics": [
+    {
+      "code": "AUTHORING_ARTIFACT_DRIFT",
+      "severity": "ERROR",
+      "path": "$",
+      "ruleId": "GOV-04",
+      "relatedIds": [],
+      "message": "Artifact, input, validation, provenance or digest differs from canonical regeneration",
+      "repairHint": "Use the foundation contract and canonical catalog; do not coerce legacy data."
+    }
+  ]
+}

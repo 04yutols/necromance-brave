@@ -1,0 +1,256 @@
+{
+  "scope": "NB1_06_AUTHORING_AND_LEGACY_PRESERVATION_ONLY",
+  "taskId": "NB1-06",
+  "baseHead": "5981a3fa0f5712d9c3c0873b51bbe2ba6006432f",
+  "currentHead": "5981a3fa0f5712d9c3c0873b51bbe2ba6006432f",
+  "node": "v22.22.0",
+  "rulesetVersion": null,
+  "passed": true,
+  "checks": [
+    {
+      "id": "protected-inputs-preserved",
+      "passed": true,
+      "detail": {
+        "files": 4431,
+        "damaged": []
+      }
+    },
+    {
+      "id": "plan-graph-decisions-and-other-statuses-preserved",
+      "passed": true,
+      "detail": "Only NB1-06 status advances; task graph and adopted decisions unchanged"
+    },
+    {
+      "id": "implementation-status-with-no-game-version",
+      "passed": true,
+      "detail": {
+        "status": "VERIFYING",
+        "rulesetVersion": null
+      }
+    },
+    {
+      "id": "audit:authoring-audit.json",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "audit:base-api-audit.json",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "audit:previous-ledger-audit.json",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "audit:previous-save-contract-audit.json",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "final-selected-commands-passed",
+      "passed": true,
+      "detail": [
+        {
+          "command": "npm run build -w @necromance/cardinal-engine",
+          "exitCode": 0,
+          "elapsedMs": 3038,
+          "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/build-engine.txt"
+        },
+        {
+          "command": "npm run build -w @necromance/core-runtime",
+          "exitCode": 0,
+          "elapsedMs": 1851,
+          "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/build-runtime.txt"
+        },
+        {
+          "command": "npm run build -w @necromance/cardinal-mcp",
+          "exitCode": 0,
+          "elapsedMs": 1717,
+          "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/build-mcp.txt"
+        },
+        {
+          "command": "node --test packages/cardinal-engine/dist/__tests__/necromance-authoring.test.js",
+          "exitCode": 0,
+          "elapsedMs": 500,
+          "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/authoring-tests.txt"
+        },
+        {
+          "command": "node scripts/audit-necromance-legacy-ledger.mjs",
+          "exitCode": 0,
+          "elapsedMs": 42,
+          "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/previous-ledger-audit.json"
+        },
+        {
+          "command": "node scripts/audit-necromance-save-contract.mjs",
+          "exitCode": 0,
+          "elapsedMs": 195,
+          "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/previous-save-contract-audit.json"
+        },
+        {
+          "command": "npm run test -w @necromance/cardinal-engine",
+          "exitCode": 0,
+          "elapsedMs": 90240,
+          "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/engine-tests.txt"
+        },
+        {
+          "command": "node scripts/audit-necromance-authoring.mjs",
+          "exitCode": 0,
+          "elapsedMs": 3563,
+          "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/authoring-audit.json"
+        },
+        {
+          "command": "node scripts/audit-necromance-mcp.mjs",
+          "exitCode": 0,
+          "elapsedMs": 580,
+          "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/base-api-audit.json"
+        },
+        {
+          "command": "npm run check:manifests",
+          "exitCode": 0,
+          "elapsedMs": 736,
+          "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/check-manifests.txt"
+        },
+        {
+          "command": "node scripts/bake-necromance-authoring.mjs --input docs/specs/examples/necromance_authoring_ch01.json --output dist/necromance-authoring/ffba5afc8ebc3cadefbea24ccfc047891d1d0b2b17af93a65f9a0205f555b14d.json",
+          "exitCode": 0,
+          "elapsedMs": 199,
+          "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/export-create.json"
+        },
+        {
+          "command": "node scripts/bake-necromance-authoring.mjs --input docs/specs/examples/necromance_authoring_ch01.json --output dist/necromance-authoring/ffba5afc8ebc3cadefbea24ccfc047891d1d0b2b17af93a65f9a0205f555b14d.json --check",
+          "exitCode": 0,
+          "elapsedMs": 196,
+          "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/export-check.json"
+        },
+        {
+          "command": "npm run test:contracts -w @necromance/cardinal-mcp",
+          "exitCode": 0,
+          "elapsedMs": 5343,
+          "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/mcp-contract-tests.txt"
+        }
+      ]
+    },
+    {
+      "id": "contract-tests-29-with-no-failure-or-skip",
+      "passed": true,
+      "detail": {
+        "tests": 29,
+        "passed": 29,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "engine-tests-203",
+      "passed": true,
+      "detail": {
+        "tests": 203,
+        "passed": 203,
+        "failed": 0
+      }
+    },
+    {
+      "id": "base-api-schema-and-capabilities-preserved",
+      "passed": true,
+      "detail": "Only authoring discovery and the remaining game-package task changed in the base manifest"
+    },
+    {
+      "id": "declared-change-scope",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "local-markdown-links",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "new-source-docs-data-and-logs-governance",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "diff-whitespace",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "inputSha256": {
+    "AGENTS.md": "10b76117640909cac925cbf5a199156404aae8c934b628c5c6e68ee78074bcdc",
+    "docs/design/necromance-reframe/agent-tasks.json": "2e5e998f2abc6f2e18ccfa96efd9b2495fa68f15d670a79482b34e75e86adb8b",
+    "docs/design/necromance-reframe/cardinal-agent-execution-design.md": "2fb42a10a1f821a934d31e44e8bcaa538c7ff46afcb031123ebf0745ed898b9a",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/authoring-audit-initial.json": "15a426bc0b06ba429ec671d2a69c4974c8c2c3d1d9bee60e02212217b19c636e",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/authoring-audit.json": "c5e6ab4ddc4b774500430cb3067127e469d9da3bffea0593194797208468143c",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/authoring-tests-initial.txt": "d2094335ed11f775129e274ce80287f279792a3f2613eb8ce6c6def1f7574c41",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/authoring-tests.txt": "0e3e917908cd39025ce26203d1a262e2d78e4ee32ae89b4207f447073b5df5e2",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/b0-mcp-parity.json": "c798578ca6ff2250482a566aa99a1b519db8863e13dec7fdf3dee7ab8b7b6b03",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/base-api-audit.json": "ecacedfc1a8b65e93b3e17291387ab8948e2e4436426c4e5de43a81a693a230b",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/build-engine-initial.txt": "6c45775add5060908f0568e5ec55fb4986fa60a3c46f5eb9deac4d0325f06cb2",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/build-engine.txt": "c63889b3cc2b319d4d3f7dfe895498fd60b61ea894777e60690e884b909e7df1",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/build-mcp-initial.txt": "2689e30ef69adaefd0c1efd109355be7155b2bc821d810a51566112cca4797b5",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/build-mcp.txt": "2ac09bb9ec1fcdd1470ced3386c01706587a15bcb78aa29cc041b3e3a9531ec7",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/build-runtime.txt": "2231a459f684578560305105fdb59349774851a65df78578d83e47b880ee437f",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/check-manifests.txt": "cfa61dc90ba04583f8092e2de476d9c63a38c82ddf63983dd40d8916fd156c3e",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/check-verification.mjs": "70b691fc3f74e66de8dec56479b47d676cc27470a77b7d2b05402ba55c58d24b",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/commands.json": "bd184271dec419d85d57ae7d612edfe5f5dcccb67089621b36847fb3596426cd",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/engine-tests-before-hub.txt": "12ac0367bb794e813681f3df003e577d5d32bac3df05bb9a7a74f36f1fe16f96",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/engine-tests-before-optional-gate.txt": "fb069990ac3501ea2205a0bc7132b7e0f9ab7ad1c92bcd644c3e7b32e06b35be",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/engine-tests.txt": "a5aaf13add2dbff0cbd6c2571adc3b03a8b38d987d96d4332f44b7b458a2fb80",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/export-check.json": "9d539b2bee51ea3341a070cbd1295d7963cfb164d348af7ae3a51f5f6763ad66",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/export-commands.json": "a6a14e6ad70e59fafed5b6f6a11dd17372197c1f0946d8eb94e5114ed8b045b4",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/export-create.json": "9baa0ddf0af6839fe8124acd84b8721c75db54f5d8b42bc8b1b56af4bb799c9b",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/extra-commands.json": "4aa518836e03f201486ae23c7968e792e12694879cd27fe787eebaf5b518eef9",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/mcp-authoring-tests-initial.txt": "edd2bcdad7e9a78e1332407cabfe78f1be57350f96450648a8b9e52ee995b757",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/mcp-contract-tests.txt": "7a815d2dd2e2ece75df17ed18f3e6af60ee3d00720941c5bcdb05ad3cb1dc121",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/preserved-inputs.json": "63b0f61ad44d2b27eb4cd9d2d92c861a31891b02e85e3fc81963d1f871fb9fc8",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/previous-ledger-audit.json": "3f7c459107667db91ff555db4fd1120e383ff0481ea7b4b7345f38087df167f9",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/previous-save-contract-audit.json": "104b66467e7c0fe487c60b785b498debd61e0e81c3aecf78716332b0476e6e4a",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/review.md": "168b32104b542eeca01a961dcea001fdcaa501dc678bec950629dd5032b1e58c",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/sample-compiled.json": "932f675e918e32a9bf3b0d8ba9c6243c7aa670a30c27d65ded7b6101a02c10a1",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/sample-package.json": "26eab4adacb9789e5dbec4913ff796e845afd18000ada0295ce341df6e9b81a2",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/sample-projection.json": "c45c906cf0a69b2b596fe0807d173710abe42dfd67d3777f210497bf7132f6ed",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/sample-rejection.json": "d49779d356d8947e142f26c0a6ae4fd67d7e718bfe72bbc03fcf54d077a6a10f",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/sample-unobserved-projection.json": "c45c906cf0a69b2b596fe0807d173710abe42dfd67d3777f210497bf7132f6ed",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/sample-validation.json": "0abfa66be6a131caa1804cf17af252b4249108080b9bbfec6b877171f61b9e8c",
+    "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/sample-view.json": "3715c52514aafbe9892d6259503a4f138b08ec6098cec78abb0b54874fceb007",
+    "docs/design/quality-improvement-roadmap.md": "ac8234712e098c18a9c4436e9466b6b1be27fab8602c66bf35368f7f2694b70d",
+    "docs/specs/examples/necromance_authoring_ch01.json": "c910020a6739808e289e6e3c79fd5219fb087d26ea50a94cd8a2215f0ae5563b",
+    "docs/specs/necromance_ability_presentation.json": "ad434ccc6240a603280cbe75381b17c9fd98439830ad4a69b587d4e51142dde2",
+    "docs/specs/necromance_authoring_bindings.json": "4937ec998c4436dffab0ff278d8fb607eed9837f3038d555a4752f9ab7f00fbf",
+    "docs/specs/necromance_authoring_catalog.json": "a924782e52d2401479953da672fd815bb290491958a6d0db0835ec765def0a4d",
+    "docs/specs/necromance_authoring_manifest.json": "06278dcbf262917bc79fd952b14c36bd12366d07e5c78c9bc980d0dc0eee71ad",
+    "docs/specs/necromance_authoring_pipeline_spec.md": "ebc3e42e027068fd3d0a3db1ee81beb087e4358244af89ddd1f912834ca65f7e",
+    "docs/specs/necromance_mcp_manifest.json": "1ac4134ecc200f46b88b0c5de9e547a1051124a70dd9587a2e4a4ca3ad635412",
+    "docs/specs/necromance_rules_authority_spec.md": "d31646368a15a11b99b589a16a31e103248f8d23e6551731b548a580f34b78c7",
+    "package.json": "2ef649c57dcf66a10731dddce435341f8040003f7e891504427298c796e530b2",
+    "packages/cardinal-engine/package.json": "750c31575f9ba544c08ed8319c675b8724e37b19db811e7fb57e8c3b0dfb4557",
+    "packages/cardinal-engine/src/__tests__/necromance-authoring.test.ts": "6f0bf5568ea7ccd6102292f3f203cba730984cd0d4bf986fd16d57d8ac440fd0",
+    "packages/cardinal-engine/src/authoring/necromance/AuthoringCatalog.ts": "c547389f5cdbafcd7cc93f44f7b6b9b4e9b4e382f7d508af02b57a8206a78dd4",
+    "packages/cardinal-engine/src/authoring/necromance/AuthoringGovernance.ts": "90bbdf52522fc5a55eadd1921ce166a252e3c05bdb6e53df6bd8a4ac2c62d39c",
+    "packages/cardinal-engine/src/authoring/necromance/AuthoringInput.ts": "99499873d45089ef5b0cd3ae2bdbd014d7fa2d20b975147a1701138a2607732a",
+    "packages/cardinal-engine/src/authoring/necromance/AuthoringProjection.ts": "6919044dab0b4d1a53182cef1905eca9087967a32d4ef432c37378a010684645",
+    "packages/cardinal-engine/src/authoring/necromance/AuthoringTypes.ts": "fde32a2df44810f6acbdc2d345e05aa36ecd7a0626565038e3c976ad95a32cd3",
+    "packages/cardinal-engine/src/authoring/necromance/NecromanceAuthoring.ts": "fa91a6f9f3e724fbadf51fd92743bce518a528f38012fa48c9b5be1a92c8f4ad",
+    "packages/cardinal-engine/src/index.ts": "093729e631ea802a4b27957d0c9e666f7b940b2595da15b279397aaaa739d1ff",
+    "packages/cardinal-mcp/package.json": "2edcb1453934438b000e4678a8e979951f73454b9461f7700087979703a7b2b3",
+    "packages/cardinal-mcp/src/__tests__/necromance-api.test.ts": "3e7ab17f460c7d627caf01f3a94dc091ce72fa9fe5c1d18892e4398b7f0b5a48",
+    "packages/cardinal-mcp/src/__tests__/necromance-authoring.test.ts": "90d31dff703e1f8b1b043b466b60ecda72ddc27729ca0d10168d0f92c466bdbc",
+    "packages/cardinal-mcp/src/authoring.ts": "a9e55bbd62108e87e868270248ef6ef6d24e122c2bc92257f2f32b901e9eaeff",
+    "packages/cardinal-mcp/src/index.ts": "1c6999b2cf629c09ab8faea64e669086f58c89096553c6d9c228f05da8faa2a3",
+    "packages/cardinal-mcp/src/resources.ts": "f52b28992cdab7b234e566f7123fe1250cdf7e26afad8e47aaeed839722b9b8c",
+    "packages/cardinal-mcp/src/server.ts": "145e1ade40d65e6a1d51729cb95fa0c387804ba612f8fedaa1f5e0052a0c2fee",
+    "packages/cardinal-mcp/src/toolDefinitions.ts": "daba8b92886252874f7aff601e907650b0e05ba73ea89c7372a63eb129e4dfea",
+    "packages/cardinal-mcp/src/validation.ts": "c23e79518946c57a9121fbd6429abcdc4b659e11141b708cc071d8ab04f07427",
+    "scripts/audit-necromance-authoring.mjs": "690ac79c305263d39bd0b04637d44648a829583f4091a703c57b2594ddcb37d5",
+    "scripts/audit-necromance-mcp.mjs": "3e9d56434b7846dbc3d76573733cd1937d590de958230f04704e4171356b64db",
+    "scripts/bake-necromance-authoring.mjs": "65d8f39a168b1b9b079cd0333e70376711d54fe4243a8e447b0163aa72d8f330",
+    "scripts/sync-necromance-authoring.mjs": "e5b8cea48321ec48f9c1ca6c1167b2beee4f10c8c8f928b8666972b836e73727"
+  },
+  "notExecuted": [
+    "New combat/form/acquisition/save/world runtime",
+    "Playable full-chapter story packs and old 84-skill presentation",
+    "UI/natural progression/devices/publication"
+  ]
+}

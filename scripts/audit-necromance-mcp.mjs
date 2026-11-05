@@ -14,8 +14,8 @@ const checks = [], check = (id, run) => {
 };
 check('manifest-and-registered-tools', () => {
   for (const tool of manifest.tools) assert.deepEqual(TOOL_DEFINITIONS.find(t => t.name === tool.name), tool);
-  assert.equal(TOOL_DEFINITIONS.length, 15); assert.equal(new Set(TOOL_DEFINITIONS.map(t => t.name)).size, 15);
-  assert.deepEqual(manifest.legacy.toolNames, legacy.mcpServerManifest.tools.map(t => t.name)); return { newApi: 3, foundation: 2, legacy: 10 };
+  assert.equal(TOOL_DEFINITIONS.length, 19); assert.equal(new Set(TOOL_DEFINITIONS.map(t => t.name)).size, 19);
+  assert.deepEqual(manifest.legacy.toolNames, legacy.mcpServerManifest.tools.map(t => t.name)); return { newApi: 3, foundation: 2, authoring: 4, legacy: 10 };
 });
 check('old-four-person-contract-kept-in-compatibility', () => {
   const old = TOOL_DEFINITIONS.find(t => t.name === 'cardinal_audit_combat_simulation');
@@ -32,7 +32,7 @@ check('capability-truth-and-source-digests', () => {
   assert.equal(contract.provenance.legacyMasterDataDigest, MASTER_PROVENANCE.masterDataDigest); return { files: Object.keys(files).length, digest: contract.provenance.digest };
 });
 check('resource-identity-and-design-stage', () => {
-  assert.equal(RESOURCE_URIS.length, 17);
+  assert.equal(RESOURCE_URIS.length, 21);
   for (const entry of manifest.resources) { const r = resource(entry.uri); assert.equal(r.stage, entry.stage); assert.equal(r.resourceType, entry.type); assert.equal(r.rulesetVersion, null); }
   assert.deepEqual(resource('cardinal://necromance/v1/foundation-rules').data, R.snapshot());
   for (const [suffix, path] of [['skill-adoption-ledger', 'necromance_legacy_skill_ledger.json'], ['save-event-contract', 'necromance_save_event_contract.json'], ['narrative-policy', 'necromance_narrative_policy.json']]) assert.deepEqual(resource('cardinal://necromance/v1/' + suffix).data, json('docs/specs/' + path));

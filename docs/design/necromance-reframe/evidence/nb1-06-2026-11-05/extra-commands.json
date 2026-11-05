@@ -1,0 +1,22 @@
+{
+  "results": [
+    {
+      "command": "node scripts/audit-necromance-authoring.mjs",
+      "exitCode": 0,
+      "elapsedMs": 3563,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/authoring-audit.json"
+    },
+    {
+      "command": "node scripts/audit-necromance-mcp.mjs",
+      "exitCode": 0,
+      "elapsedMs": 580,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/base-api-audit.json"
+    },
+    {
+      "command": "npm run check:manifests",
+      "exitCode": 0,
+      "elapsedMs": 736,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/check-manifests.txt"
+    }
+  ]
+}

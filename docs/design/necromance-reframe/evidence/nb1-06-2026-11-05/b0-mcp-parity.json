@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "location": {
+    "chapterId": "CH01",
+    "regionId": "NR_B0",
+    "depth": null,
+    "regionLabel": "魔界縁辺の拠点",
+    "chapterOrder": 1,
+    "encounterScaling": "UNASSIGNED_B0",
+    "encounterComparison": null
+  },
+  "digest": "811342629709e3cefca5d4c116f7234bd1b9c0e428e1b5dbfb6db08ff3fed82b"
+}

@@ -1,0 +1,116 @@
+{
+  "version": "1.0.0",
+  "scope": "AUTHORING_PRESENTATION_NOT_LEARNING_OR_RUNTIME_EFFECTS",
+  "status": "ADOPTED_LABELS_FOR_FOUNDATION_18",
+  "grantsLearning": false,
+  "entries": [
+    {
+      "abilityId": "NRA_WEAPON_APPLICATION",
+      "source": "WEAPON",
+      "name": "踏込撃",
+      "description": "武器の間合いへ踏み込み、敵一体を攻める。"
+    },
+    {
+      "abilityId": "NRA_HERO_ATTACK",
+      "source": "HERO",
+      "name": "武器攻撃",
+      "description": "主人公が手にした武器で敵一体を攻撃する。"
+    },
+    {
+      "abilityId": "NRA_HERO_DEFEND",
+      "source": "HERO",
+      "name": "身構え",
+      "description": "主人公が自分への攻撃に備える。"
+    },
+    {
+      "abilityId": "NRA_HERO_BREAK",
+      "source": "HERO",
+      "name": "誓いの突破",
+      "description": "勇者の力を武器へ乗せ、敵一体を攻める。"
+    },
+    {
+      "abilityId": "NRA_HERO_GUARD",
+      "source": "HERO",
+      "name": "誓いの護り",
+      "description": "勇者の意志を防護へ変え、味方一体を護る。"
+    },
+    {
+      "abilityId": "NRA_UNDEAD_ATTACK",
+      "source": "UNDEAD",
+      "name": "死霊の一撃",
+      "description": "死霊が元の身体の特性を用いて敵一体を攻撃する。"
+    },
+    {
+      "abilityId": "NRA_UNDEAD_GUARD",
+      "source": "UNDEAD",
+      "name": "霊骸の構え",
+      "description": "死霊が霊骸を構え、自分への攻撃に備える。"
+    },
+    {
+      "abilityId": "NRA_PURSUIT",
+      "source": "UNDEAD",
+      "name": "骨牙の追撃",
+      "description": "狼型の死霊が間合いを詰め、敵一体を攻撃する。"
+    },
+    {
+      "abilityId": "NRA_CARAPACE",
+      "source": "UNDEAD",
+      "name": "甲殻の庇護",
+      "description": "甲殻型の死霊が味方一体を護る。"
+    },
+    {
+      "abilityId": "NRA_DISRUPT",
+      "source": "UNDEAD",
+      "name": "亡響の乱れ",
+      "description": "浮遊霊型の死霊が敵一体の行動を妨げる。"
+    },
+    {
+      "abilityId": "NRA_BIND",
+      "source": "NECROMANCY",
+      "name": "縛魂の楔",
+      "description": "主人公が術式の楔で敵一体の動きを拘束する。"
+    },
+    {
+      "abilityId": "NRA_DOMINION",
+      "source": "NECROMANCY",
+      "name": "弔いの号令",
+      "description": "使役の術式で出撃死霊一体の働きを支える。"
+    },
+    {
+      "abilityId": "NRA_BINDING",
+      "source": "NECROMANCY",
+      "name": "縛魂の重楔",
+      "description": "呪縛の術式で敵一体の動きを拘束する。"
+    },
+    {
+      "abilityId": "NRA_WARD",
+      "source": "NECROMANCY",
+      "name": "葬護の帳",
+      "description": "葬護の術式で味方一体へ防護を置く。"
+    },
+    {
+      "abilityId": "NRA_RESONANCE",
+      "source": "RESONANCE",
+      "name": "残響の誓撃",
+      "description": "勇者の力と死霊術の共鳴を主人公自身の一撃へつなぐ。"
+    },
+    {
+      "abilityId": "NRA_DEMON_STRIKE",
+      "source": "DEMON_FORM",
+      "name": "冥光断",
+      "description": "魔神化した主人公が敵一体を攻撃する。"
+    },
+    {
+      "abilityId": "NRA_DEMON_GUARD",
+      "source": "DEMON_FORM",
+      "name": "魂環守護",
+      "description": "魔神化した主人公が味方一体へ有限の防護を置く。"
+    },
+    {
+      "abilityId": "NRA_DEMON_SUPPORT",
+      "source": "DEMON_FORM",
+      "name": "残響指揮",
+      "description": "魔神化した主人公が出撃死霊一体へ有限の支援を置く。"
+    }
+  ]
+}

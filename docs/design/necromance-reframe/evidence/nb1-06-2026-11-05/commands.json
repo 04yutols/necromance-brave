@@ -1,0 +1,83 @@
+{
+  "scope": "NB1_06_AUTHORING_AND_LEGACY_PRESERVATION",
+  "results": [
+    {
+      "command": "npm run build -w @necromance/cardinal-engine",
+      "exitCode": 0,
+      "elapsedMs": 3038,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/build-engine.txt"
+    },
+    {
+      "command": "npm run build -w @necromance/core-runtime",
+      "exitCode": 0,
+      "elapsedMs": 1851,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/build-runtime.txt"
+    },
+    {
+      "command": "npm run build -w @necromance/cardinal-mcp",
+      "exitCode": 0,
+      "elapsedMs": 1717,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/build-mcp.txt"
+    },
+    {
+      "command": "node scripts/audit-necromance-legacy-ledger.mjs",
+      "exitCode": 0,
+      "elapsedMs": 42,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/previous-ledger-audit.json"
+    },
+    {
+      "command": "node scripts/audit-necromance-save-contract.mjs",
+      "exitCode": 0,
+      "elapsedMs": 195,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/previous-save-contract-audit.json"
+    },
+    {
+      "command": "npm run test -w @necromance/cardinal-engine",
+      "exitCode": 0,
+      "elapsedMs": 90240,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/engine-tests.txt"
+    },
+    {
+      "command": "node scripts/audit-necromance-authoring.mjs",
+      "exitCode": 0,
+      "elapsedMs": 3563,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/authoring-audit.json"
+    },
+    {
+      "command": "node scripts/audit-necromance-mcp.mjs",
+      "exitCode": 0,
+      "elapsedMs": 580,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/base-api-audit.json"
+    },
+    {
+      "command": "npm run check:manifests",
+      "exitCode": 0,
+      "elapsedMs": 736,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/check-manifests.txt"
+    },
+    {
+      "command": "node scripts/bake-necromance-authoring.mjs --input docs/specs/examples/necromance_authoring_ch01.json --output dist/necromance-authoring/ffba5afc8ebc3cadefbea24ccfc047891d1d0b2b17af93a65f9a0205f555b14d.json",
+      "exitCode": 0,
+      "elapsedMs": 199,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/export-create.json"
+    },
+    {
+      "command": "node scripts/bake-necromance-authoring.mjs --input docs/specs/examples/necromance_authoring_ch01.json --output dist/necromance-authoring/ffba5afc8ebc3cadefbea24ccfc047891d1d0b2b17af93a65f9a0205f555b14d.json --check",
+      "exitCode": 0,
+      "elapsedMs": 196,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/export-check.json"
+    },
+    {
+      "command": "npm run test:contracts -w @necromance/cardinal-mcp",
+      "exitCode": 0,
+      "elapsedMs": 5343,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/mcp-contract-tests.txt"
+    },
+    {
+      "command": "node --test packages/cardinal-engine/dist/__tests__/necromance-authoring.test.js",
+      "exitCode": 0,
+      "elapsedMs": 557,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/authoring-tests.txt"
+    }
+  ]
+}

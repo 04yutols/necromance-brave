@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "scope": "DEFINITION_AND_PURE_PROJECTION_NOT_STATE_TRANSITION",
+  "automatic": {
+    "player_name": "PROTAGONIST_GENERATED_NAME",
+    "floor": "LOCATION_DEPTH",
+    "tier_theme": "LOCATION_REGION_LABEL"
+  },
+  "undeadNameVariables": [
+    "ally_dps",
+    "ally_tank",
+    "ally_heal"
+  ],
+  "explicitIndividualIdsRequired": true,
+  "absencePolicy": "OMIT_ENTIRE_ENTRY",
+  "termVariables": {
+    "boss_name": "ENCOUNTER",
+    "gimmick_name": "OBJECT",
+    "sub_dungeon_name": "LOCATION",
+    "unique_weapon": "ITEM",
+    "tier_low_ore": "MATERIAL",
+    "tier_high_ore": "MATERIAL"
+  },
+  "unavailableVariables": [
+    "player_weapon",
+    "player_weapon_type",
+    "ally_dps_weapon",
+    "ally_tank_weapon"
+  ],
+  "unavailableReason": "NO_CANONICAL_EQUIPMENT_BINDING_IN_FOUNDATION",
+  "unknownVariables": "REJECT",
+  "requiredLegacyAnchors": false,
+  "legacyRoleAssignment": false,
+  "hiddenEntryCountExposed": false,
+  "resultRecordsAreCallerSuppliedPreviewInputs": true,
+  "outsideDepthPolicy": "REJECT_FLOOR_BINDING"
+}

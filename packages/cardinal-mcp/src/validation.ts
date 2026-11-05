@@ -1,5 +1,6 @@
 import { COMBAT_RULES, parseNecromanceFoundationIntent, necromanceFail } from '@necromance/cardinal-engine';
 import { z } from 'zod';
+import { isAuthoringTool, validateAuthoringArguments } from './authoring.js';
 import { assertNecromanceJson, isNecromanceApiTool, validateNecromanceApiArguments, rejectUnavailableNecromanceTool, hasNecromanceEnvelope } from './necromance.js';
 const floor = z.number().int().min(1).max(100), seed = z.number().int().min(0).max(0xffffffff).optional();
 const skeletons = z.object({ fieldMobs: z.array(z.string()).length(2), subDungeonMob: z.string(), labyrinthMob: z.string(), eliteA: z.string(), eliteB: z.string(), subBoss: z.string(), floorBoss: z.string() });
@@ -17,6 +18,7 @@ const schemas: Record<string, z.ZodType> = {
   cardinal_bake_floor_package: z.object({ floor, masterSeed: seed, narrativeBundle: z.record(z.string(), z.unknown()).optional(), validatedNarrative: z.record(z.string(), z.unknown()).optional(), compiledManifest: z.record(z.string(), z.unknown()).optional(), intent: intent.optional() })
 };
 export function validateToolArguments(name: string, args: unknown): Record<string, unknown> {
+  if (isAuthoringTool(name)) return validateAuthoringArguments(name, args);
   if (isNecromanceApiTool(name)) return validateNecromanceApiArguments(name, args);
   if (name === 'cardinal_compile_necromance_foundation' || name === 'cardinal_validate_necromance_foundation') {
     assertNecromanceJson(args);
@@ -26,6 +28,7 @@ export function validateToolArguments(name: string, args: unknown): Record<strin
   }
   rejectUnavailableNecromanceTool(name);
   if (!schemas[name]) throw new Error(`Unknown tool: ${name}`);
+  if (args && typeof args === 'object' && Object.hasOwn(args, 'authoringVersion')) necromanceFail('AUTHORING_CONTRACT_ONLY', '$.authoringVersion', 'AUTH-02', 'Use the versioned authoring tool; legacy execution cannot compile this input');
   // Legacy schemas may strip unknown fields. Refuse new-mode envelopes first.
   if (hasNecromanceEnvelope(args)) {
     necromanceFail('LEGACY_CONTRACT_ONLY', '$', 'AUTH-02', 'Use the versioned necromance API; this tool only executes the legacy contract');

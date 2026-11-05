@@ -1,0 +1,16 @@
+{
+  "results": [
+    {
+      "command": "node scripts/bake-necromance-authoring.mjs --input docs/specs/examples/necromance_authoring_ch01.json --output dist/necromance-authoring/ffba5afc8ebc3cadefbea24ccfc047891d1d0b2b17af93a65f9a0205f555b14d.json",
+      "exitCode": 0,
+      "elapsedMs": 199,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/export-create.json"
+    },
+    {
+      "command": "node scripts/bake-necromance-authoring.mjs --input docs/specs/examples/necromance_authoring_ch01.json --output dist/necromance-authoring/ffba5afc8ebc3cadefbea24ccfc047891d1d0b2b17af93a65f9a0205f555b14d.json --check",
+      "exitCode": 0,
+      "elapsedMs": 196,
+      "output": "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/export-check.json"
+    }
+  ]
+}

@@ -610,7 +610,7 @@
   ],
   "unsupportedOperations": {
     "cardinal_audit_necromance_combat": "NB2-04",
-    "cardinal_bake_necromance_package": "NB1-06",
+    "cardinal_bake_necromance_package": "NB3-03",
     "cardinal_read_necromance_save": "NB2-01",
     "cardinal_audit_necromance_world": "NB5-02"
   },
@@ -631,5 +631,11 @@
     "resourcePrefix": "cardinal://legacy/v2/",
     "originalResourceAliasesPreserved": true,
     "newModeFallback": false
+  },
+  "authoringPipeline": {
+    "authoringVersion": "1.0.0",
+    "resource": "cardinal://necromance-authoring/v1/contract",
+    "bakeTool": "cardinal_bake_necromance_authoring",
+    "scope": "STATIC_AUTHORING_ONLY_NOT_GAME_RUNTIME"
   }
 }

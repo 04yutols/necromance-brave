@@ -1,0 +1,15 @@
+{
+  "kind": "NECROMANCE_NARRATIVE_PROJECTION",
+  "authoringVersion": "1.0.0",
+  "scope": "CALLER_SUPPLIED_PREVIEW_NOT_RUNTIME_KNOWLEDGE",
+  "stateChanged": false,
+  "entries": [
+    {
+      "id": "TEXT_ROUTE",
+      "channel": "SCENE",
+      "text": "ロディクは陥没した王都の縁に立った。第1深度の崩落した街道を確かめる。",
+      "speakerName": null
+    }
+  ],
+  "absencePolicy": "OMIT_ENTIRE_ENTRY"
+}

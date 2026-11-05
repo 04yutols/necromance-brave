@@ -87,7 +87,9 @@
     "audit:combat-presentation": "node scripts/audit-combat-presentation.mjs",
     "export:combat-presentation": "node scripts/export-combat-presentation.mjs",
     "package:combat-presentation": "node scripts/package-combat-presentation.mjs",
-    "audit:necromance-mcp": "node scripts/audit-necromance-mcp.mjs"
+    "audit:necromance-mcp": "node scripts/audit-necromance-mcp.mjs",
+    "bake:necromance-authoring": "node scripts/bake-necromance-authoring.mjs",
+    "audit:necromance-authoring": "node scripts/audit-necromance-authoring.mjs"
   },
   "engines": {
     "node": ">=22.22.0 <23",

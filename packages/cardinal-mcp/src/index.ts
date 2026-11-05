@@ -13,11 +13,13 @@ import { CardinalMcpToolkit, SemanticFloorIntent } from './tools.js';
 import { readCardinalResource, RESOURCE_URIS } from './resources.js';
 import { TOOL_DEFINITIONS } from './toolDefinitions.js';
 import { callNecromanceApiTool, isNecromanceApiTool } from './necromance.js';
+import { callAuthoringTool, isAuthoringTool } from './authoring.js';
 export { CardinalMcpToolkit } from './tools.js';
 export { readCardinalResource } from './resources.js';
 
 export async function callCardinalTool(name: string, args: Record<string, unknown>) {
   args = validateToolArguments(name, args);
+  if (isAuthoringTool(name)) return callAuthoringTool(name, args);
   if (isNecromanceApiTool(name)) return callNecromanceApiTool(name, args);
   const floor = args.floor as number;
   switch (name) {

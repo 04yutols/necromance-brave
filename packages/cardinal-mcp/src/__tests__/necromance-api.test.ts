@@ -20,8 +20,8 @@ const reject = (name: string, value: unknown, code: string) => assert.rejects(ca
 });
 
 test('public manifest, output contracts and legacy tool identities agree', async () => {
-  assert.equal(TOOL_DEFINITIONS.length, 15);
-  assert.equal(new Set(TOOL_DEFINITIONS.map(t => t.name)).size, 15);
+  assert.equal(TOOL_DEFINITIONS.length, 19);
+  assert.equal(new Set(TOOL_DEFINITIONS.map(t => t.name)).size, 19);
   for (const t of M.tools) assert.deepEqual(TOOL_DEFINITIONS.find(d => d.name === t.name), t);
   assert.deepEqual(M.legacy.toolNames, legacyManifest.mcpServerManifest.tools.map(t => t.name));
   for (const name of M.legacy.toolNames) assert.match(TOOL_DEFINITIONS.find(t => t.name === name)!.description, /^\[LEGACY compatibility\]/);
@@ -93,7 +93,7 @@ test('new envelopes never enter a legacy four-person, narrative or bake path', a
 });
 
 test('versioned resources preserve all legacy contents and expose actual foundation, design adoption and narrative boundaries', () => {
-  assert.equal(RESOURCE_URIS.length, 17);
+  assert.equal(RESOURCE_URIS.length, 21);
   for (const uri of [...LEGACY_RESOURCE_URIS, 'cardinal://floor/1/context-snapshot', 'cardinal://floor/100/context-snapshot']) {
     assert.deepEqual(readCardinalResource(uri.replace('cardinal://', 'cardinal://legacy/v2/')), readCardinalResource(uri));
   }

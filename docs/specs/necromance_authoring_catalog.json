@@ -1,0 +1,646 @@
+{
+  "version": "1.0.0",
+  "source": "docs/design/necromance-reframe/abyss-chapter-design.md",
+  "chapters": [
+    {
+      "id": "CH01",
+      "order": 1,
+      "minDepth": 1,
+      "maxDepth": 8,
+      "regionId": "NR_FALLEN_CAPITAL",
+      "regionLabel": "陥没した王都",
+      "encounterScaling": "DEPTH_EQUALS_FLOOR_1_TO_100"
+    },
+    {
+      "id": "CH02",
+      "order": 2,
+      "minDepth": 9,
+      "maxDepth": 16,
+      "regionId": "NR_GHOST_CITY",
+      "regionLabel": "幽霊都市",
+      "encounterScaling": "DEPTH_EQUALS_FLOOR_1_TO_100"
+    },
+    {
+      "id": "CH03",
+      "order": 3,
+      "minDepth": 17,
+      "maxDepth": 24,
+      "regionId": "NR_FORGOTTEN_RIDGE",
+      "regionLabel": "忘却の山稜",
+      "encounterScaling": "DEPTH_EQUALS_FLOOR_1_TO_100"
+    },
+    {
+      "id": "CH04",
+      "order": 4,
+      "minDepth": 25,
+      "maxDepth": 33,
+      "regionId": "NR_WAR_FORT",
+      "regionLabel": "魔将の砦",
+      "encounterScaling": "DEPTH_EQUALS_FLOOR_1_TO_100"
+    },
+    {
+      "id": "CH05",
+      "order": 5,
+      "minDepth": 34,
+      "maxDepth": 42,
+      "regionId": "NR_OLD_TEMPLE",
+      "regionLabel": "旧神の神殿",
+      "encounterScaling": "DEPTH_EQUALS_FLOOR_1_TO_100"
+    },
+    {
+      "id": "CH06",
+      "order": 6,
+      "minDepth": 43,
+      "maxDepth": 50,
+      "regionId": "NR_WAILING_BASIN",
+      "regionLabel": "慟哭の堆積盆地",
+      "encounterScaling": "DEPTH_EQUALS_FLOOR_1_TO_100"
+    },
+    {
+      "id": "CH07",
+      "order": 7,
+      "minDepth": 51,
+      "maxDepth": 60,
+      "regionId": "NR_DEEP_GATEWAY",
+      "regionLabel": "直轄深域の関門",
+      "encounterScaling": "DEPTH_EQUALS_FLOOR_1_TO_100"
+    },
+    {
+      "id": "CH08",
+      "order": 8,
+      "minDepth": 61,
+      "maxDepth": 72,
+      "regionId": "NR_CORRUPT_FOREST",
+      "regionLabel": "腐海の森",
+      "encounterScaling": "DEPTH_EQUALS_FLOOR_1_TO_100"
+    },
+    {
+      "id": "CH09",
+      "order": 9,
+      "minDepth": 73,
+      "maxDepth": 82,
+      "regionId": "NR_CASTLE_GATE",
+      "regionLabel": "絶望の城門",
+      "encounterScaling": "DEPTH_EQUALS_FLOOR_1_TO_100"
+    },
+    {
+      "id": "CH10",
+      "order": 10,
+      "minDepth": 83,
+      "maxDepth": 92,
+      "regionId": "NR_CASTLE_LABS",
+      "regionLabel": "魔王城の研究区画",
+      "encounterScaling": "DEPTH_EQUALS_FLOOR_1_TO_100"
+    },
+    {
+      "id": "CH11",
+      "order": 11,
+      "minDepth": 93,
+      "maxDepth": 99,
+      "regionId": "NR_THRONE_APPROACH",
+      "regionLabel": "玉座への接近路",
+      "encounterScaling": "DEPTH_EQUALS_FLOOR_1_TO_100"
+    },
+    {
+      "id": "CH12",
+      "order": 12,
+      "minDepth": 100,
+      "maxDepth": 100,
+      "regionId": "NR_THRONE",
+      "regionLabel": "玉座",
+      "encounterScaling": "DEPTH_EQUALS_FLOOR_1_TO_100"
+    },
+    {
+      "id": "EX",
+      "order": 13,
+      "minDepth": 100,
+      "maxDepth": 100,
+      "regionId": "NR_THRONE",
+      "regionLabel": "玉座",
+      "encounterScaling": "UNASSIGNED_EX"
+    }
+  ],
+  "facts": [
+    {
+      "id": "NB_FACT_BOUND_FRIEND",
+      "chapterId": "CH01",
+      "producerBeatId": null,
+      "requires": [],
+      "publicAtStart": true,
+      "protectedPhrases": []
+    },
+    {
+      "id": "NB_FACT_REMNANT",
+      "chapterId": "CH01",
+      "producerBeatId": "NB_BEAT_REMNANT",
+      "requires": [],
+      "publicAtStart": false,
+      "protectedPhrases": []
+    },
+    {
+      "id": "NB_FACT_BANDIT_MET",
+      "chapterId": "CH01",
+      "producerBeatId": "NB_BEAT_BANDIT_FIRST",
+      "requires": [],
+      "publicAtStart": false,
+      "protectedPhrases": []
+    },
+    {
+      "id": "NB_FACT_GUILD_MET",
+      "chapterId": "CH02",
+      "producerBeatId": "NB_BEAT_GUILD_CONTACT",
+      "requires": [],
+      "publicAtStart": false,
+      "protectedPhrases": [
+        "ギルド総長"
+      ]
+    },
+    {
+      "id": "NB_FACT_KNIGHT_MET",
+      "chapterId": "CH02",
+      "producerBeatId": "NB_BEAT_GUILD_CONTACT",
+      "requires": [],
+      "publicAtStart": false,
+      "protectedPhrases": [
+        "若い騎士"
+      ]
+    },
+    {
+      "id": "NB_FACT_DEPUTY_MET",
+      "chapterId": "CH02",
+      "producerBeatId": "NB_BEAT_GUILD_CONTACT",
+      "requires": [],
+      "publicAtStart": false,
+      "protectedPhrases": [
+        "副団長"
+      ]
+    },
+    {
+      "id": "NB_FACT_VILLAGE_ABANDONED",
+      "chapterId": "CH03",
+      "producerBeatId": "NB_BEAT_VILLAGE_ABANDONED",
+      "requires": [
+        "NB_FACT_KNIGHT_MET"
+      ],
+      "publicAtStart": false,
+      "protectedPhrases": []
+    },
+    {
+      "id": "NB_FACT_SOUL_TRADITION",
+      "chapterId": "CH04",
+      "producerBeatId": "NB_BEAT_TRADITION",
+      "requires": [
+        "NB_FACT_REMNANT"
+      ],
+      "publicAtStart": false,
+      "protectedPhrases": []
+    },
+    {
+      "id": "NB_FACT_COMMANDER_MET",
+      "chapterId": "CH04",
+      "producerBeatId": "NB_BEAT_TRADITION",
+      "requires": [
+        "NB_FACT_REMNANT"
+      ],
+      "publicAtStart": false,
+      "protectedPhrases": []
+    },
+    {
+      "id": "NB_FACT_KNIGHT_DEAD",
+      "chapterId": "CH05",
+      "producerBeatId": "NB_BEAT_KNIGHT_KILLED",
+      "requires": [
+        "NB_FACT_KNIGHT_MET",
+        "NB_FACT_VILLAGE_ABANDONED"
+      ],
+      "publicAtStart": false,
+      "protectedPhrases": [
+        "若い騎士の死",
+        "騎士の魔物化"
+      ]
+    },
+    {
+      "id": "NB_FACT_WEAPON_RESEARCH",
+      "chapterId": "CH05",
+      "producerBeatId": "NB_BEAT_KNIGHT_KILLED",
+      "requires": [
+        "NB_FACT_KNIGHT_MET",
+        "NB_FACT_VILLAGE_ABANDONED"
+      ],
+      "publicAtStart": false,
+      "protectedPhrases": []
+    },
+    {
+      "id": "NB_FACT_DEPUTY_EXECUTED",
+      "chapterId": "CH06",
+      "producerBeatId": "NB_BEAT_DEPUTY_EXECUTED",
+      "requires": [
+        "NB_FACT_DEPUTY_MET"
+      ],
+      "publicAtStart": false,
+      "protectedPhrases": [
+        "副団長の裏切り",
+        "副団長の処刑"
+      ]
+    },
+    {
+      "id": "NB_FACT_BANDIT_REUNITED",
+      "chapterId": "CH07",
+      "producerBeatId": "NB_BEAT_BANDIT_REUNION",
+      "requires": [
+        "NB_FACT_BANDIT_MET"
+      ],
+      "publicAtStart": false,
+      "protectedPhrases": []
+    },
+    {
+      "id": "NB_FACT_SURVEILLANCE",
+      "chapterId": "CH07",
+      "producerBeatId": "NB_BEAT_SURVEILLANCE",
+      "requires": [],
+      "publicAtStart": false,
+      "protectedPhrases": []
+    },
+    {
+      "id": "NB_FACT_PREDECESSOR_TRACE",
+      "chapterId": "CH08",
+      "producerBeatId": "NB_BEAT_PREDECESSOR_TRACE",
+      "requires": [
+        "NB_FACT_SOUL_TRADITION"
+      ],
+      "publicAtStart": false,
+      "protectedPhrases": []
+    },
+    {
+      "id": "NB_FACT_PREDECESSOR_RELEASED",
+      "chapterId": "CH08",
+      "producerBeatId": "NB_BEAT_PREDECESSOR_RELEASED",
+      "requires": [
+        "NB_FACT_PREDECESSOR_TRACE",
+        "NB_FACT_COMMANDER_MET"
+      ],
+      "publicAtStart": false,
+      "protectedPhrases": [
+        "先代の魂を解放"
+      ]
+    },
+    {
+      "id": "NB_FACT_HERO_RESOLVE",
+      "chapterId": "CH09",
+      "producerBeatId": "NB_BEAT_HERO_RESOLVE",
+      "requires": [
+        "NB_FACT_PREDECESSOR_RELEASED"
+      ],
+      "publicAtStart": false,
+      "protectedPhrases": []
+    },
+    {
+      "id": "NB_FACT_RESEARCH_TRACE",
+      "chapterId": "CH10",
+      "producerBeatId": "NB_BEAT_RESEARCH_TRACE",
+      "requires": [
+        "NB_FACT_WEAPON_RESEARCH"
+      ],
+      "publicAtStart": false,
+      "protectedPhrases": []
+    },
+    {
+      "id": "NB_FACT_THRONE_APPROACHED",
+      "chapterId": "CH11",
+      "producerBeatId": "NB_BEAT_THRONE_APPROACH",
+      "requires": [
+        "NB_FACT_RESEARCH_TRACE",
+        "NB_FACT_HERO_RESOLVE"
+      ],
+      "publicAtStart": false,
+      "protectedPhrases": []
+    },
+    {
+      "id": "NB_FACT_MONARCH_DEAD",
+      "chapterId": "CH12",
+      "producerBeatId": "NB_BEAT_MONARCH_DEFEATED",
+      "requires": [
+        "NB_FACT_THRONE_APPROACHED"
+      ],
+      "publicAtStart": false,
+      "protectedPhrases": [
+        "魔王を討ち果た",
+        "魔王の死"
+      ]
+    },
+    {
+      "id": "NB_FACT_FALSE_PEACE",
+      "chapterId": "CH12",
+      "producerBeatId": "NB_BEAT_FALSE_PEACE",
+      "requires": [
+        "NB_FACT_MONARCH_DEAD"
+      ],
+      "publicAtStart": false,
+      "protectedPhrases": []
+    },
+    {
+      "id": "NB_FACT_RECOVERY_RESISTED",
+      "chapterId": "CH12",
+      "producerBeatId": "NB_BEAT_RECOVERY_RESISTED",
+      "requires": [
+        "NB_FACT_FALSE_PEACE"
+      ],
+      "publicAtStart": false,
+      "protectedPhrases": [
+        "魂の回収に抵抗"
+      ]
+    },
+    {
+      "id": "NB_FACT_WATCHER_IDENTITY",
+      "chapterId": "EX",
+      "producerBeatId": "NB_BEAT_WATCHER_REVEALED",
+      "requires": [
+        "NB_FACT_RECOVERY_RESISTED"
+      ],
+      "publicAtStart": false,
+      "protectedPhrases": [
+        "聖女の正体",
+        "監視者が降臨",
+        "天界の端末"
+      ]
+    },
+    {
+      "id": "NB_FACT_MONARCH_REBELLION",
+      "chapterId": "EX",
+      "producerBeatId": "NB_BEAT_WATCHER_REVEALED",
+      "requires": [
+        "NB_FACT_RECOVERY_RESISTED"
+      ],
+      "publicAtStart": false,
+      "protectedPhrases": [
+        "魔王の真意",
+        "天界への侵入",
+        "天界への反逆"
+      ]
+    },
+    {
+      "id": "NB_FACT_SUPPLY_CONTACT",
+      "chapterId": "CH01",
+      "producerBeatId": null,
+      "requires": [],
+      "publicAtStart": false,
+      "protectedPhrases": []
+    }
+  ],
+  "beats": [
+    {
+      "id": "NB_BEAT_REMNANT",
+      "chapterId": "CH01",
+      "requiresFacts": [],
+      "grantsFacts": [
+        "NB_FACT_REMNANT"
+      ],
+      "irreversible": "NONE",
+      "meaning": "NON_PERSONAL_REMNANT_OBSERVED",
+      "requiredOwner": "PROTAGONIST"
+    },
+    {
+      "id": "NB_BEAT_BANDIT_FIRST",
+      "chapterId": "CH01",
+      "requiresFacts": [],
+      "grantsFacts": [
+        "NB_FACT_BANDIT_MET"
+      ],
+      "irreversible": "NONE",
+      "meaning": "FIRST_CONTACT",
+      "requiredOwner": "PROTAGONIST"
+    },
+    {
+      "id": "NB_BEAT_GUILD_CONTACT",
+      "chapterId": "CH02",
+      "requiresFacts": [],
+      "grantsFacts": [
+        "NB_FACT_GUILD_MET",
+        "NB_FACT_KNIGHT_MET",
+        "NB_FACT_DEPUTY_MET"
+      ],
+      "irreversible": "NONE",
+      "meaning": "FIRST_CONTACT",
+      "requiredOwner": "PROTAGONIST"
+    },
+    {
+      "id": "NB_BEAT_VILLAGE_ABANDONED",
+      "chapterId": "CH03",
+      "requiresFacts": [
+        "NB_FACT_KNIGHT_MET"
+      ],
+      "grantsFacts": [
+        "NB_FACT_VILLAGE_ABANDONED"
+      ],
+      "irreversible": "VILLAGE_ABANDONED",
+      "meaning": "FIXED_ABANDONMENT",
+      "requiredOwner": "PROTAGONIST"
+    },
+    {
+      "id": "NB_BEAT_TRADITION",
+      "chapterId": "CH04",
+      "requiresFacts": [
+        "NB_FACT_REMNANT"
+      ],
+      "grantsFacts": [
+        "NB_FACT_SOUL_TRADITION",
+        "NB_FACT_COMMANDER_MET"
+      ],
+      "irreversible": "NONE",
+      "meaning": "TRADITION_LEARNED",
+      "requiredOwner": "PROTAGONIST"
+    },
+    {
+      "id": "NB_BEAT_KNIGHT_KILLED",
+      "chapterId": "CH05",
+      "requiresFacts": [
+        "NB_FACT_KNIGHT_MET",
+        "NB_FACT_VILLAGE_ABANDONED"
+      ],
+      "grantsFacts": [
+        "NB_FACT_KNIGHT_DEAD",
+        "NB_FACT_WEAPON_RESEARCH"
+      ],
+      "irreversible": "KNIGHT_DEAD",
+      "meaning": "PROTAGONIST_KILLS_TRANSFORMED_KNIGHT",
+      "requiredOwner": "PROTAGONIST"
+    },
+    {
+      "id": "NB_BEAT_DEPUTY_EXECUTED",
+      "chapterId": "CH06",
+      "requiresFacts": [
+        "NB_FACT_DEPUTY_MET"
+      ],
+      "grantsFacts": [
+        "NB_FACT_DEPUTY_EXECUTED"
+      ],
+      "irreversible": "DEPUTY_EXECUTED",
+      "meaning": "GUILD_LEADER_EXECUTES_DEPUTY",
+      "requiredOwner": "PROTAGONIST"
+    },
+    {
+      "id": "NB_BEAT_BANDIT_REUNION",
+      "chapterId": "CH07",
+      "requiresFacts": [
+        "NB_FACT_BANDIT_MET"
+      ],
+      "grantsFacts": [
+        "NB_FACT_BANDIT_REUNITED"
+      ],
+      "irreversible": "NONE",
+      "meaning": "TEMPORARY_COOPERATION",
+      "requiredOwner": "PROTAGONIST"
+    },
+    {
+      "id": "NB_BEAT_SURVEILLANCE",
+      "chapterId": "CH07",
+      "requiresFacts": [],
+      "grantsFacts": [
+        "NB_FACT_SURVEILLANCE"
+      ],
+      "irreversible": "NONE",
+      "meaning": "UNEASY_OBSERVATION_ONLY",
+      "requiredOwner": "PROTAGONIST"
+    },
+    {
+      "id": "NB_BEAT_PREDECESSOR_TRACE",
+      "chapterId": "CH08",
+      "requiresFacts": [
+        "NB_FACT_SOUL_TRADITION"
+      ],
+      "grantsFacts": [
+        "NB_FACT_PREDECESSOR_TRACE"
+      ],
+      "irreversible": "NONE",
+      "meaning": "TRACE_BEFORE_ENCOUNTER",
+      "requiredOwner": "PROTAGONIST"
+    },
+    {
+      "id": "NB_BEAT_PREDECESSOR_RELEASED",
+      "chapterId": "CH08",
+      "requiresFacts": [
+        "NB_FACT_PREDECESSOR_TRACE",
+        "NB_FACT_COMMANDER_MET"
+      ],
+      "grantsFacts": [
+        "NB_FACT_PREDECESSOR_RELEASED"
+      ],
+      "irreversible": "PREDECESSOR_RELEASED",
+      "meaning": "PERSONAL_SOUL_RELEASE_NOT_ACQUISITION",
+      "requiredOwner": "PROTAGONIST"
+    },
+    {
+      "id": "NB_BEAT_HERO_RESOLVE",
+      "chapterId": "CH09",
+      "requiresFacts": [
+        "NB_FACT_PREDECESSOR_RELEASED"
+      ],
+      "grantsFacts": [
+        "NB_FACT_HERO_RESOLVE"
+      ],
+      "irreversible": "NONE",
+      "meaning": "COMPANION_SOUL_RESOLVE_NOT_NEW_ACTOR",
+      "requiredOwner": "PROTAGONIST"
+    },
+    {
+      "id": "NB_BEAT_RESEARCH_TRACE",
+      "chapterId": "CH10",
+      "requiresFacts": [
+        "NB_FACT_WEAPON_RESEARCH"
+      ],
+      "grantsFacts": [
+        "NB_FACT_RESEARCH_TRACE"
+      ],
+      "irreversible": "NONE",
+      "meaning": "RESEARCH_TRACE_NOT_CELESTIAL_REVELATION",
+      "requiredOwner": "PROTAGONIST"
+    },
+    {
+      "id": "NB_BEAT_THRONE_APPROACH",
+      "chapterId": "CH11",
+      "requiresFacts": [
+        "NB_FACT_RESEARCH_TRACE",
+        "NB_FACT_HERO_RESOLVE"
+      ],
+      "grantsFacts": [
+        "NB_FACT_THRONE_APPROACHED"
+      ],
+      "irreversible": "NONE",
+      "meaning": "APPROACH_NOT_MONARCH_DEATH",
+      "requiredOwner": "PROTAGONIST"
+    },
+    {
+      "id": "NB_BEAT_MONARCH_DEFEATED",
+      "chapterId": "CH12",
+      "requiresFacts": [
+        "NB_FACT_THRONE_APPROACHED"
+      ],
+      "grantsFacts": [
+        "NB_FACT_MONARCH_DEAD"
+      ],
+      "irreversible": "MONARCH_DEAD",
+      "meaning": "PROTAGONIST_DEFEATS_MONARCH",
+      "requiredOwner": "PROTAGONIST"
+    },
+    {
+      "id": "NB_BEAT_FALSE_PEACE",
+      "chapterId": "CH12",
+      "requiresFacts": [
+        "NB_FACT_MONARCH_DEAD"
+      ],
+      "grantsFacts": [
+        "NB_FACT_FALSE_PEACE"
+      ],
+      "irreversible": "NONE",
+      "meaning": "APPARENT_ENDING",
+      "requiredOwner": "PROTAGONIST"
+    },
+    {
+      "id": "NB_BEAT_RECOVERY_RESISTED",
+      "chapterId": "CH12",
+      "requiresFacts": [
+        "NB_FACT_FALSE_PEACE"
+      ],
+      "grantsFacts": [
+        "NB_FACT_RECOVERY_RESISTED"
+      ],
+      "irreversible": "NONE",
+      "meaning": "BOUND_SOUL_RESISTS_RECOVERY",
+      "requiredOwner": "PROTAGONIST"
+    },
+    {
+      "id": "NB_BEAT_WATCHER_REVEALED",
+      "chapterId": "EX",
+      "requiresFacts": [
+        "NB_FACT_RECOVERY_RESISTED"
+      ],
+      "grantsFacts": [
+        "NB_FACT_WATCHER_IDENTITY",
+        "NB_FACT_MONARCH_REBELLION"
+      ],
+      "irreversible": "NONE",
+      "meaning": "REVELATION_AFTER_CH12_NOT_FLOOR_101",
+      "requiredOwner": "PROTAGONIST"
+    }
+  ],
+  "factionTemplate": {
+    "id": "B0_RECOVERY_SUPPLY",
+    "home": "B0",
+    "capabilityIds": [
+      "MOVE_KNOWN_ROUTE",
+      "RECOVER_OPTIONAL_SUPPLIES",
+      "RETURN_TO_B0",
+      "TRADE_DELIVERED_SUPPLIES"
+    ],
+    "personalStoryAccess": false,
+    "copiesProtagonistIdentity": false
+  },
+  "hub": {
+    "id": "B0",
+    "regionId": "NR_B0",
+    "regionLabel": "魔界縁辺の拠点",
+    "depth": null,
+    "encounterScaling": "UNASSIGNED_B0",
+    "canonicalBeatsAllowed": false
+  }
+}

@@ -1,0 +1,1556 @@
+{
+  "kind": "NECROMANCE_AUTHORING_PACKAGE",
+  "schemaVersion": "1.0.0",
+  "authoringVersion": "1.0.0",
+  "usage": "AUTHORING_ONLY_NOT_SAVE",
+  "rulesetVersion": null,
+  "gameRuntimeAvailable": false,
+  "intent": {
+    "authoringVersion": "1.0.0",
+    "id": "NBP_CH01_PREVIEW",
+    "seed": 42,
+    "location": {
+      "chapterId": "CH01",
+      "regionId": "NR_FALLEN_CAPITAL",
+      "depth": 1
+    },
+    "foundation": {
+      "foundationVersion": "1.0.0",
+      "seed": 42,
+      "protagonistId": "P",
+      "depth": 1,
+      "highestSafeDepth": 0,
+      "growth": {
+        "hero": {
+          "level": 1,
+          "xp": 0
+        },
+        "necromancy": {
+          "level": 1,
+          "xp": 0
+        }
+      },
+      "core": "DOMINION",
+      "undead": [
+        {
+          "individualId": "U0",
+          "growth": {
+            "level": 1,
+            "xp": 0
+          },
+          "policy": "ASSAULT",
+          "origin": {
+            "kind": "ECOLOGICAL_MONSTER",
+            "speciesId": "NRS_WOLF",
+            "encounterId": "ENC_0",
+            "bodyId": "BODY_0",
+            "opportunityId": "OPP_0",
+            "victoryResultId": "VICTORY_0"
+          }
+        },
+        {
+          "individualId": "U1",
+          "growth": {
+            "level": 1,
+            "xp": 0
+          },
+          "policy": "ASSAULT",
+          "origin": {
+            "kind": "ECOLOGICAL_MONSTER",
+            "speciesId": "NRS_SHELL",
+            "encounterId": "ENC_1",
+            "bodyId": "BODY_1",
+            "opportunityId": "OPP_1",
+            "victoryResultId": "VICTORY_1"
+          }
+        },
+        {
+          "individualId": "U2",
+          "growth": {
+            "level": 1,
+            "xp": 0
+          },
+          "policy": "ASSAULT",
+          "origin": {
+            "kind": "ECOLOGICAL_MONSTER",
+            "speciesId": "NRS_WISP",
+            "encounterId": "ENC_2",
+            "bodyId": "BODY_2",
+            "opportunityId": "OPP_2",
+            "victoryResultId": "VICTORY_2"
+          }
+        },
+        {
+          "individualId": "U3",
+          "growth": {
+            "level": 1,
+            "xp": 0
+          },
+          "policy": "ASSAULT",
+          "origin": {
+            "kind": "ECOLOGICAL_MONSTER",
+            "speciesId": "NRS_WOLF",
+            "encounterId": "ENC_3",
+            "bodyId": "BODY_3",
+            "opportunityId": "OPP_3",
+            "victoryResultId": "VICTORY_3"
+          }
+        }
+      ],
+      "deployedIds": [
+        "U0",
+        "U1",
+        "U2"
+      ]
+    },
+    "abilityIds": [
+      "NRA_BIND",
+      "NRA_CARAPACE",
+      "NRA_DISRUPT",
+      "NRA_HERO_ATTACK",
+      "NRA_HERO_DEFEND",
+      "NRA_PURSUIT"
+    ],
+    "externalFacts": [],
+    "events": [
+      {
+        "id": "EV_REMNANT",
+        "scope": "PERSONAL_STORY",
+        "owner": {
+          "kind": "PROTAGONIST",
+          "id": "P"
+        },
+        "beatId": "NB_BEAT_REMNANT",
+        "requiresEventIds": [
+          "EV_ROUTE"
+        ],
+        "requiresFacts": [],
+        "grantsFacts": [
+          "NB_FACT_REMNANT"
+        ],
+        "irreversible": "NONE"
+      },
+      {
+        "id": "EV_ROUTE",
+        "scope": "REPEATABLE_EXPLORATION",
+        "owner": {
+          "kind": "PROTAGONIST",
+          "id": "P"
+        },
+        "beatId": null,
+        "requiresEventIds": [],
+        "requiresFacts": [],
+        "grantsFacts": [],
+        "irreversible": "NONE"
+      },
+      {
+        "id": "EV_SUPPLY",
+        "scope": "FACTION_JOB",
+        "owner": {
+          "kind": "FACTION",
+          "id": "SUPPLY_TEAM"
+        },
+        "beatId": null,
+        "requiresEventIds": [],
+        "requiresFacts": [],
+        "grantsFacts": [
+          "NB_FACT_SUPPLY_CONTACT"
+        ],
+        "irreversible": "NONE"
+      }
+    ],
+    "factions": [
+      {
+        "id": "SUPPLY_TEAM",
+        "templateId": "B0_RECOVERY_SUPPLY",
+        "home": "B0",
+        "knownDepths": [
+          1
+        ],
+        "members": [
+          {
+            "id": "SUPPLY_CARRIER",
+            "role": "CARRIER"
+          },
+          {
+            "id": "SUPPLY_GUARD",
+            "role": "GUARD"
+          }
+        ],
+        "resources": {
+          "rations": 4,
+          "medicine": 2,
+          "cargo": 0
+        }
+      }
+    ],
+    "terms": [
+      {
+        "id": "TERM_PASSAGE",
+        "kind": "LOCATION",
+        "label": "崩落した街道",
+        "requiresFacts": []
+      }
+    ],
+    "narrative": [
+      {
+        "id": "TEXT_ROUTE",
+        "eventId": "EV_ROUTE",
+        "phase": "BEFORE",
+        "channel": "SCENE",
+        "speaker": {
+          "kind": "NARRATOR",
+          "id": null
+        },
+        "requiresFacts": [],
+        "usesFacts": [],
+        "text": "{player_name}は{tier_theme}の縁に立った。第{floor}深度の{sub_dungeon_name}を確かめる。",
+        "bindings": {
+          "sub_dungeon_name": {
+            "kind": "TERM",
+            "id": "TERM_PASSAGE"
+          }
+        }
+      },
+      {
+        "id": "TEXT_UNDEAD",
+        "eventId": "EV_ROUTE",
+        "phase": "BEFORE",
+        "channel": "SCENE",
+        "speaker": {
+          "kind": "NARRATOR",
+          "id": null
+        },
+        "requiresFacts": [],
+        "usesFacts": [],
+        "text": "{ally_tank}の霊骸が{player_name}の傍らに留まる。",
+        "bindings": {
+          "ally_tank": {
+            "kind": "UNDEAD",
+            "id": "U1"
+          }
+        }
+      },
+      {
+        "id": "TEXT_REMNANT",
+        "eventId": "EV_REMNANT",
+        "phase": "AFTER",
+        "channel": "NOTICE",
+        "speaker": {
+          "kind": "NARRATOR",
+          "id": null
+        },
+        "requiresFacts": [],
+        "usesFacts": [
+          "NB_FACT_REMNANT"
+        ],
+        "text": "{player_name}は亡骸に残る魂の写しを観測した。通常の死霊とは異なる残り方を記録する。",
+        "bindings": {}
+      },
+      {
+        "id": "TEXT_SUPPLY",
+        "eventId": "EV_SUPPLY",
+        "phase": "AFTER",
+        "channel": "RUMOR",
+        "speaker": {
+          "kind": "FACTION_MEMBER",
+          "id": "SUPPLY_CARRIER"
+        },
+        "requiresFacts": [
+          "NB_FACT_SUPPLY_CONTACT"
+        ],
+        "usesFacts": [
+          "NB_FACT_SUPPLY_CONTACT"
+        ],
+        "text": "回収品を持ち帰る道を確かめている。B0の補給を途切れさせたくない。",
+        "bindings": {}
+      }
+    ]
+  },
+  "definition": {
+    "location": {
+      "chapterId": "CH01",
+      "regionId": "NR_FALLEN_CAPITAL",
+      "depth": 1,
+      "regionLabel": "陥没した王都",
+      "chapterOrder": 1,
+      "encounterScaling": "DEPTH_EQUALS_FLOOR_1_TO_100",
+      "encounterComparison": {
+        "scalingRulesetVersion": "2.2.0",
+        "floor": 1,
+        "tier": 1,
+        "levelCapInitial": 8,
+        "levelCapMax": 10,
+        "proficiencyCap": 200,
+        "baseCol": 140,
+        "baseMapReward": 250,
+        "totalMapRewardCol": 1375,
+        "enemyBaseHp": 485,
+        "enemyBaseAtk": 135,
+        "enemyBaseDef": 14,
+        "enemyBaseAgi": 8,
+        "subBossHp": 1237,
+        "floorBossHp": 2750,
+        "weaponBaseAtk": 90,
+        "commonMaxPlus5Atk": 117,
+        "lateBloomerMaxPlus15Atk": 180,
+        "floorUniqueMaxPlus10Atk": 208
+      }
+    },
+    "foundationPurpose": "ACTOR_CALCULATION_COMPARISON_NOT_ACQUISITION_OR_EX_ENCOUNTER",
+    "foundation": {
+      "kind": "NECROMANCE_FOUNDATION",
+      "schemaVersion": "1.0.0",
+      "foundationVersion": "1.0.0",
+      "capabilities": [
+        "TYPE_VALIDATION",
+        "STAT_CALCULATION",
+        "ACTOR_GENERATION"
+      ],
+      "input": {
+        "foundationVersion": "1.0.0",
+        "seed": 42,
+        "protagonistId": "P",
+        "depth": 1,
+        "highestSafeDepth": 0,
+        "growth": {
+          "hero": {
+            "level": 1,
+            "xp": 0
+          },
+          "necromancy": {
+            "level": 1,
+            "xp": 0
+          }
+        },
+        "core": "DOMINION",
+        "undead": [
+          {
+            "individualId": "U0",
+            "growth": {
+              "level": 1,
+              "xp": 0
+            },
+            "policy": "ASSAULT",
+            "origin": {
+              "kind": "ECOLOGICAL_MONSTER",
+              "speciesId": "NRS_WOLF",
+              "encounterId": "ENC_0",
+              "bodyId": "BODY_0",
+              "opportunityId": "OPP_0",
+              "victoryResultId": "VICTORY_0"
+            }
+          },
+          {
+            "individualId": "U1",
+            "growth": {
+              "level": 1,
+              "xp": 0
+            },
+            "policy": "ASSAULT",
+            "origin": {
+              "kind": "ECOLOGICAL_MONSTER",
+              "speciesId": "NRS_SHELL",
+              "encounterId": "ENC_1",
+              "bodyId": "BODY_1",
+              "opportunityId": "OPP_1",
+              "victoryResultId": "VICTORY_1"
+            }
+          },
+          {
+            "individualId": "U2",
+            "growth": {
+              "level": 1,
+              "xp": 0
+            },
+            "policy": "ASSAULT",
+            "origin": {
+              "kind": "ECOLOGICAL_MONSTER",
+              "speciesId": "NRS_WISP",
+              "encounterId": "ENC_2",
+              "bodyId": "BODY_2",
+              "opportunityId": "OPP_2",
+              "victoryResultId": "VICTORY_2"
+            }
+          },
+          {
+            "individualId": "U3",
+            "growth": {
+              "level": 1,
+              "xp": 0
+            },
+            "policy": "ASSAULT",
+            "origin": {
+              "kind": "ECOLOGICAL_MONSTER",
+              "speciesId": "NRS_WOLF",
+              "encounterId": "ENC_3",
+              "bodyId": "BODY_3",
+              "opportunityId": "OPP_3",
+              "victoryResultId": "VICTORY_3"
+            }
+          }
+        ],
+        "deployedIds": [
+          "U0",
+          "U1",
+          "U2"
+        ]
+      },
+      "provenance": {
+        "foundationVersion": "1.0.0",
+        "source": "SOURCE_RULES_AND_EXPLICIT_MANIFEST",
+        "files": {
+          "docs/specs/cardinal_procedural_generators_config.json": "a1ae317713bd95af5daa95fe45f35dcf787570cf1a500e2a602c16ab832485c9",
+          "docs/specs/necromance_foundation_manifest.json": "526a59bb823ca3ef24123f3fca4651f0f45f55b85439f10a304bb5fdb418785c",
+          "packages/cardinal-engine/src/floors/CanonicalDigest.ts": "0841cfb6953cbea8ee04cf68ca878259417c113f93b10d2e54e3c1334ff946b4",
+          "packages/cardinal-engine/src/naming/SyllableNameGenerator.ts": "fe932bc596e2b3330de6bdcbcd7ad3ce11cc5ed9e6b031a176c04f7759c5653d",
+          "packages/cardinal-engine/src/necromance/NecromanceFoundation.ts": "e8d58cdc3df0bd58aa827b54280920d855e56b8cf0a34470c7f486d19567567e",
+          "packages/cardinal-engine/src/necromance/NecromanceRules.ts": "a33e1b3f90732cf70a9764ef403a2e07c6a0844bdb47fe1d95892479009c8034",
+          "packages/cardinal-engine/src/necromance/NecromanceTypes.ts": "76212260d68614124c7c4ad86fb36050da4a2b91d74134b05646a04a4e8c704b",
+          "packages/cardinal-engine/src/prng/SeededPRNG.ts": "f9411cf085010c3f4d0d169f61f68de4d1d73c56dd80705bf7cfeff77145b100",
+          "packages/cardinal-engine/src/scaling/CardinalFloorScaler.ts": "44ee16f358d0a008e5fd4d16162fbb5185229fd6b0efe6d6f73a1172c76da563",
+          "packages/cardinal-engine/src/scaling/CardinalProgressionRules.ts": "b4b475f74fb17edf3f1afc1c3d728732e8e377116297ecb33312c182b0c56687",
+          "packages/cardinal-engine/src/text/NarrativeGovernance.ts": "be7211ddf2b4b7fb50c79003827a9dbaf483d07a316b92b65d09c2b3c7c7260a",
+          "scripts/sync-necromance-foundation.mjs": "9fb3f5c471adf224b57bde981544179b269916fd6befe5e6877d6eb64f1a3e06"
+        },
+        "digest": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+        "legacyMasterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+      },
+      "scaling": {
+        "depth": 1,
+        "floor": 1,
+        "policy": "DEPTH_EQUALS_FLOOR_1_TO_100",
+        "snapshot": {
+          "scalingRulesetVersion": "2.2.0",
+          "floor": 1,
+          "tier": 1,
+          "levelCapInitial": 8,
+          "levelCapMax": 10,
+          "proficiencyCap": 200,
+          "baseCol": 140,
+          "baseMapReward": 250,
+          "totalMapRewardCol": 1375,
+          "enemyBaseHp": 485,
+          "enemyBaseAtk": 135,
+          "enemyBaseDef": 14,
+          "enemyBaseAgi": 8,
+          "subBossHp": 1237,
+          "floorBossHp": 2750,
+          "weaponBaseAtk": 90,
+          "commonMaxPlus5Atk": 117,
+          "lateBloomerMaxPlus15Atk": 180,
+          "floorUniqueMaxPlus10Atk": 208
+        }
+      },
+      "growthCap": 10,
+      "rules": {
+        "foundationVersion": "1.0.0",
+        "tuning": {
+          "party": {
+            "owned": 12,
+            "deployed": 3,
+            "pendingDirectives": 1
+          },
+          "heroGains": {
+            "STR": 2,
+            "VIT": 2,
+            "AGI": 2,
+            "DEX": 1
+          },
+          "maxSp": 100,
+          "hpFlat": 250,
+          "hpPerLevel": 35,
+          "hpPerVit": 18,
+          "attackNumerator": 5,
+          "attackDenominator": 2,
+          "defenseNumerator": 9,
+          "defenseDenominator": 5,
+          "linkPerLevelBps": {
+            "maxHp": 3,
+            "maxSp": 0,
+            "atk": 3,
+            "def": 3,
+            "agi": 0,
+            "dex": 0
+          },
+          "linkCapBps": {
+            "maxHp": 3000,
+            "maxSp": 0,
+            "atk": 3000,
+            "def": 3000,
+            "agi": 0,
+            "dex": 0
+          },
+          "form": {
+            "opportunities": 3,
+            "recoveryNormalActions": 2,
+            "activationSp": 20
+          }
+        },
+        "species": [
+          {
+            "id": "NRS_WOLF",
+            "skeleton": "SKEL_WOLF",
+            "gains": {
+              "STR": 3,
+              "VIT": 1,
+              "AGI": 2,
+              "DEX": 1
+            },
+            "abilityId": "NRA_PURSUIT"
+          },
+          {
+            "id": "NRS_SHELL",
+            "skeleton": "SKEL_INSECT",
+            "gains": {
+              "STR": 2,
+              "VIT": 3,
+              "AGI": 1,
+              "DEX": 1
+            },
+            "abilityId": "NRA_CARAPACE"
+          },
+          {
+            "id": "NRS_WISP",
+            "skeleton": "SKEL_WRAITH",
+            "gains": {
+              "STR": 1,
+              "VIT": 2,
+              "AGI": 1,
+              "DEX": 3
+            },
+            "abilityId": "NRA_DISRUPT"
+          }
+        ],
+        "abilities": [
+          {
+            "id": "NRA_WEAPON_APPLICATION",
+            "source": "WEAPON",
+            "user": "PROTAGONIST",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "spCost": 10,
+            "nextWait": 16,
+            "potencyBps": 12000,
+            "duration": {
+              "unit": "ACTION_RESOLUTION"
+            },
+            "requiredCore": null,
+            "requiredForm": "ANY",
+            "preparationSource": null
+          },
+          {
+            "id": "NRA_HERO_ATTACK",
+            "source": "HERO",
+            "user": "PROTAGONIST",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "spCost": 0,
+            "nextWait": 12,
+            "potencyBps": 10000,
+            "duration": {
+              "unit": "ACTION_RESOLUTION"
+            },
+            "requiredCore": null,
+            "requiredForm": "ANY",
+            "preparationSource": "HERO"
+          },
+          {
+            "id": "NRA_HERO_DEFEND",
+            "source": "HERO",
+            "user": "PROTAGONIST",
+            "target": "SELF",
+            "effect": "GUARD",
+            "spCost": 0,
+            "nextWait": 12,
+            "potencyBps": 5000,
+            "duration": {
+              "unit": "ACTOR_OPPORTUNITY",
+              "owner": "USER",
+              "opportunities": 1,
+              "expiresAt": "FUTURE_OPPORTUNITY_START"
+            },
+            "requiredCore": null,
+            "requiredForm": "ANY",
+            "preparationSource": "HERO"
+          },
+          {
+            "id": "NRA_HERO_BREAK",
+            "source": "HERO",
+            "user": "PROTAGONIST",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "spCost": 15,
+            "nextWait": 18,
+            "potencyBps": 15000,
+            "duration": {
+              "unit": "ACTION_RESOLUTION"
+            },
+            "requiredCore": null,
+            "requiredForm": "ANY",
+            "preparationSource": "HERO"
+          },
+          {
+            "id": "NRA_HERO_GUARD",
+            "source": "HERO",
+            "user": "PROTAGONIST",
+            "target": "ALLY",
+            "effect": "GUARD",
+            "spCost": 10,
+            "nextWait": 14,
+            "potencyBps": 5000,
+            "duration": {
+              "unit": "ACTOR_OPPORTUNITY",
+              "owner": "USER",
+              "opportunities": 1,
+              "expiresAt": "FUTURE_OPPORTUNITY_START"
+            },
+            "requiredCore": null,
+            "requiredForm": "ANY",
+            "preparationSource": "HERO"
+          },
+          {
+            "id": "NRA_UNDEAD_ATTACK",
+            "source": "UNDEAD",
+            "user": "UNDEAD",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "spCost": 0,
+            "nextWait": 14,
+            "potencyBps": 10000,
+            "duration": {
+              "unit": "ACTION_RESOLUTION"
+            },
+            "requiredCore": null,
+            "requiredForm": "ANY",
+            "preparationSource": "NECROMANCY"
+          },
+          {
+            "id": "NRA_UNDEAD_GUARD",
+            "source": "UNDEAD",
+            "user": "UNDEAD",
+            "target": "SELF",
+            "effect": "GUARD",
+            "spCost": 0,
+            "nextWait": 14,
+            "potencyBps": 5000,
+            "duration": {
+              "unit": "ACTOR_OPPORTUNITY",
+              "owner": "USER",
+              "opportunities": 1,
+              "expiresAt": "FUTURE_OPPORTUNITY_START"
+            },
+            "requiredCore": null,
+            "requiredForm": "ANY",
+            "preparationSource": "NECROMANCY"
+          },
+          {
+            "id": "NRA_PURSUIT",
+            "source": "UNDEAD",
+            "user": "UNDEAD",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "spCost": 12,
+            "nextWait": 16,
+            "potencyBps": 12500,
+            "duration": {
+              "unit": "ACTION_RESOLUTION"
+            },
+            "requiredCore": null,
+            "requiredForm": "ANY",
+            "preparationSource": "NECROMANCY"
+          },
+          {
+            "id": "NRA_CARAPACE",
+            "source": "UNDEAD",
+            "user": "UNDEAD",
+            "target": "ALLY",
+            "effect": "GUARD",
+            "spCost": 12,
+            "nextWait": 18,
+            "potencyBps": 6500,
+            "duration": {
+              "unit": "ACTOR_OPPORTUNITY",
+              "owner": "USER",
+              "opportunities": 1,
+              "expiresAt": "FUTURE_OPPORTUNITY_START"
+            },
+            "requiredCore": null,
+            "requiredForm": "ANY",
+            "preparationSource": "NECROMANCY"
+          },
+          {
+            "id": "NRA_DISRUPT",
+            "source": "UNDEAD",
+            "user": "UNDEAD",
+            "target": "ENEMY",
+            "effect": "INTERRUPT",
+            "spCost": 12,
+            "nextWait": 18,
+            "potencyBps": 10000,
+            "duration": {
+              "unit": "ACTION_RESOLUTION"
+            },
+            "requiredCore": null,
+            "requiredForm": "ANY",
+            "preparationSource": "NECROMANCY"
+          },
+          {
+            "id": "NRA_BIND",
+            "source": "NECROMANCY",
+            "user": "PROTAGONIST",
+            "target": "ENEMY",
+            "effect": "BIND",
+            "spCost": 12,
+            "nextWait": 16,
+            "potencyBps": 10000,
+            "duration": {
+              "unit": "ACTOR_OPPORTUNITY",
+              "owner": "USER",
+              "opportunities": 1,
+              "expiresAt": "FUTURE_OPPORTUNITY_START"
+            },
+            "requiredCore": null,
+            "requiredForm": "ANY",
+            "preparationSource": "NECROMANCY"
+          },
+          {
+            "id": "NRA_DOMINION",
+            "source": "NECROMANCY",
+            "user": "PROTAGONIST",
+            "target": "DEPLOYED_UNDEAD",
+            "effect": "SUPPORT",
+            "spCost": 12,
+            "nextWait": 16,
+            "potencyBps": 12000,
+            "duration": {
+              "unit": "ACTOR_OPPORTUNITY",
+              "owner": "USER",
+              "opportunities": 1,
+              "expiresAt": "FUTURE_OPPORTUNITY_START"
+            },
+            "requiredCore": "DOMINION",
+            "requiredForm": "ANY",
+            "preparationSource": "NECROMANCY"
+          },
+          {
+            "id": "NRA_BINDING",
+            "source": "NECROMANCY",
+            "user": "PROTAGONIST",
+            "target": "ENEMY",
+            "effect": "BIND",
+            "spCost": 15,
+            "nextWait": 18,
+            "potencyBps": 12500,
+            "duration": {
+              "unit": "ACTOR_OPPORTUNITY",
+              "owner": "USER",
+              "opportunities": 1,
+              "expiresAt": "FUTURE_OPPORTUNITY_START"
+            },
+            "requiredCore": "BINDING",
+            "requiredForm": "ANY",
+            "preparationSource": "NECROMANCY"
+          },
+          {
+            "id": "NRA_WARD",
+            "source": "NECROMANCY",
+            "user": "PROTAGONIST",
+            "target": "ALLY",
+            "effect": "GUARD",
+            "spCost": 12,
+            "nextWait": 16,
+            "potencyBps": 6500,
+            "duration": {
+              "unit": "ACTOR_OPPORTUNITY",
+              "owner": "USER",
+              "opportunities": 1,
+              "expiresAt": "FUTURE_OPPORTUNITY_START"
+            },
+            "requiredCore": "WARD",
+            "requiredForm": "ANY",
+            "preparationSource": "NECROMANCY"
+          },
+          {
+            "id": "NRA_RESONANCE",
+            "source": "RESONANCE",
+            "user": "PROTAGONIST",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "spCost": 20,
+            "nextWait": 20,
+            "potencyBps": 17500,
+            "duration": {
+              "unit": "ACTION_RESOLUTION"
+            },
+            "requiredCore": null,
+            "requiredForm": "ANY",
+            "preparationSource": null
+          },
+          {
+            "id": "NRA_DEMON_STRIKE",
+            "source": "DEMON_FORM",
+            "user": "PROTAGONIST",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 18000,
+            "duration": {
+              "unit": "ACTION_RESOLUTION"
+            },
+            "requiredCore": null,
+            "requiredForm": "ACTIVE",
+            "preparationSource": null
+          },
+          {
+            "id": "NRA_DEMON_GUARD",
+            "source": "DEMON_FORM",
+            "user": "PROTAGONIST",
+            "target": "ALLY",
+            "effect": "GUARD",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 8000,
+            "duration": {
+              "unit": "ACTOR_OPPORTUNITY",
+              "owner": "USER",
+              "opportunities": 1,
+              "expiresAt": "FUTURE_OPPORTUNITY_START"
+            },
+            "requiredCore": null,
+            "requiredForm": "ACTIVE",
+            "preparationSource": null
+          },
+          {
+            "id": "NRA_DEMON_SUPPORT",
+            "source": "DEMON_FORM",
+            "user": "PROTAGONIST",
+            "target": "DEPLOYED_UNDEAD",
+            "effect": "SUPPORT",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 14000,
+            "duration": {
+              "unit": "ACTOR_OPPORTUNITY",
+              "owner": "USER",
+              "opportunities": 1,
+              "expiresAt": "FUTURE_OPPORTUNITY_START"
+            },
+            "requiredCore": null,
+            "requiredForm": "ACTIVE",
+            "preparationSource": null
+          }
+        ]
+      },
+      "sourceSpecies": [
+        {
+          "speciesId": "NRS_WOLF",
+          "skeleton": "SKEL_WOLF",
+          "originKind": "ECOLOGICAL_MONSTER",
+          "physicalWeakness": "SLASH",
+          "physicalResistance": "NONE",
+          "abilityIds": [
+            "NRA_UNDEAD_ATTACK",
+            "NRA_UNDEAD_GUARD",
+            "NRA_PURSUIT"
+          ]
+        },
+        {
+          "speciesId": "NRS_SHELL",
+          "skeleton": "SKEL_INSECT",
+          "originKind": "ECOLOGICAL_MONSTER",
+          "physicalWeakness": "STRIKE",
+          "physicalResistance": "SLASH",
+          "abilityIds": [
+            "NRA_UNDEAD_ATTACK",
+            "NRA_UNDEAD_GUARD",
+            "NRA_CARAPACE"
+          ]
+        },
+        {
+          "speciesId": "NRS_WISP",
+          "skeleton": "SKEL_WRAITH",
+          "originKind": "ECOLOGICAL_MONSTER",
+          "physicalWeakness": "SLASH",
+          "physicalResistance": "STRIKE",
+          "abilityIds": [
+            "NRA_UNDEAD_ATTACK",
+            "NRA_UNDEAD_GUARD",
+            "NRA_DISRUPT"
+          ]
+        }
+      ],
+      "protagonist": {
+        "kind": "PROTAGONIST",
+        "id": "P",
+        "name": "ロディク",
+        "identity": "DARK_DEMON_HERO_NECROMANCER",
+        "growth": {
+          "hero": {
+            "level": 1,
+            "xp": 0
+          },
+          "necromancy": {
+            "level": 1,
+            "xp": 0
+          }
+        },
+        "stats": {
+          "maxHp": 429,
+          "maxSp": 100,
+          "atk": 110,
+          "def": 14,
+          "agi": 8,
+          "dex": 8
+        },
+        "core": "DOMINION",
+        "weaponReference": {
+          "kind": "SCALER_COMPARISON_BASE",
+          "depth": 1,
+          "atk": 90
+        },
+        "basicAbilityIds": [
+          "NRA_HERO_ATTACK",
+          "NRA_HERO_DEFEND"
+        ],
+        "skillSlotSources": [
+          "HERO",
+          "HERO",
+          "NECROMANCY",
+          "FREE"
+        ],
+        "abilityCatalogIds": [
+          "NRA_WEAPON_APPLICATION",
+          "NRA_HERO_ATTACK",
+          "NRA_HERO_DEFEND",
+          "NRA_HERO_BREAK",
+          "NRA_HERO_GUARD",
+          "NRA_BIND",
+          "NRA_DOMINION",
+          "NRA_RESONANCE",
+          "NRA_DEMON_STRIKE",
+          "NRA_DEMON_GUARD",
+          "NRA_DEMON_SUPPORT"
+        ],
+        "learnedAbilityIds": [
+          "NRA_HERO_ATTACK",
+          "NRA_HERO_DEFEND",
+          "NRA_BIND"
+        ],
+        "form": {
+          "kind": "UNLEARNED"
+        },
+        "companionSoul": {
+          "kind": "PERSONAL_COMPANION_SOUL",
+          "independentActor": false,
+          "commandable": false
+        }
+      },
+      "individuals": [
+        {
+          "kind": "UNDEAD",
+          "individualId": "U0",
+          "growth": {
+            "level": 1,
+            "xp": 0
+          },
+          "policy": "ASSAULT",
+          "origin": {
+            "kind": "ECOLOGICAL_MONSTER",
+            "speciesId": "NRS_WOLF",
+            "encounterId": "ENC_0",
+            "bodyId": "BODY_0",
+            "opportunityId": "OPP_0",
+            "victoryResultId": "VICTORY_0"
+          },
+          "name": "シレアン",
+          "skeleton": "SKEL_WOLF",
+          "physicalWeakness": "SLASH",
+          "physicalResistance": "NONE",
+          "abilityIds": [
+            "NRA_UNDEAD_ATTACK",
+            "NRA_UNDEAD_GUARD",
+            "NRA_PURSUIT"
+          ],
+          "stats": {
+            "base": {
+              "maxHp": 321,
+              "maxSp": 100,
+              "atk": 23,
+              "def": 9,
+              "agi": 10,
+              "dex": 8
+            },
+            "linkBps": {
+              "maxHp": 0,
+              "maxSp": 0,
+              "atk": 0,
+              "def": 0,
+              "agi": 0,
+              "dex": 0
+            },
+            "effective": {
+              "maxHp": 321,
+              "maxSp": 100,
+              "atk": 23,
+              "def": 9,
+              "agi": 10,
+              "dex": 8
+            }
+          }
+        },
+        {
+          "kind": "UNDEAD",
+          "individualId": "U1",
+          "growth": {
+            "level": 1,
+            "xp": 0
+          },
+          "policy": "ASSAULT",
+          "origin": {
+            "kind": "ECOLOGICAL_MONSTER",
+            "speciesId": "NRS_SHELL",
+            "encounterId": "ENC_1",
+            "bodyId": "BODY_1",
+            "opportunityId": "OPP_1",
+            "victoryResultId": "VICTORY_1"
+          },
+          "name": "セシフィ",
+          "skeleton": "SKEL_INSECT",
+          "physicalWeakness": "STRIKE",
+          "physicalResistance": "SLASH",
+          "abilityIds": [
+            "NRA_UNDEAD_ATTACK",
+            "NRA_UNDEAD_GUARD",
+            "NRA_CARAPACE"
+          ],
+          "stats": {
+            "base": {
+              "maxHp": 407,
+              "maxSp": 100,
+              "atk": 20,
+              "def": 17,
+              "agi": 8,
+              "dex": 8
+            },
+            "linkBps": {
+              "maxHp": 0,
+              "maxSp": 0,
+              "atk": 0,
+              "def": 0,
+              "agi": 0,
+              "dex": 0
+            },
+            "effective": {
+              "maxHp": 407,
+              "maxSp": 100,
+              "atk": 20,
+              "def": 17,
+              "agi": 8,
+              "dex": 8
+            }
+          }
+        },
+        {
+          "kind": "UNDEAD",
+          "individualId": "U2",
+          "growth": {
+            "level": 1,
+            "xp": 0
+          },
+          "policy": "ASSAULT",
+          "origin": {
+            "kind": "ECOLOGICAL_MONSTER",
+            "speciesId": "NRS_WISP",
+            "encounterId": "ENC_2",
+            "bodyId": "BODY_2",
+            "opportunityId": "OPP_2",
+            "victoryResultId": "VICTORY_2"
+          },
+          "name": "エライン",
+          "skeleton": "SKEL_WRAITH",
+          "physicalWeakness": "SLASH",
+          "physicalResistance": "STRIKE",
+          "abilityIds": [
+            "NRA_UNDEAD_ATTACK",
+            "NRA_UNDEAD_GUARD",
+            "NRA_DISRUPT"
+          ],
+          "stats": {
+            "base": {
+              "maxHp": 343,
+              "maxSp": 100,
+              "atk": 24,
+              "def": 11,
+              "agi": 9,
+              "dex": 8
+            },
+            "linkBps": {
+              "maxHp": 0,
+              "maxSp": 0,
+              "atk": 0,
+              "def": 0,
+              "agi": 0,
+              "dex": 0
+            },
+            "effective": {
+              "maxHp": 343,
+              "maxSp": 100,
+              "atk": 24,
+              "def": 11,
+              "agi": 9,
+              "dex": 8
+            }
+          }
+        },
+        {
+          "kind": "UNDEAD",
+          "individualId": "U3",
+          "growth": {
+            "level": 1,
+            "xp": 0
+          },
+          "policy": "ASSAULT",
+          "origin": {
+            "kind": "ECOLOGICAL_MONSTER",
+            "speciesId": "NRS_WOLF",
+            "encounterId": "ENC_3",
+            "bodyId": "BODY_3",
+            "opportunityId": "OPP_3",
+            "victoryResultId": "VICTORY_3"
+          },
+          "name": "エドアン",
+          "skeleton": "SKEL_WOLF",
+          "physicalWeakness": "SLASH",
+          "physicalResistance": "NONE",
+          "abilityIds": [
+            "NRA_UNDEAD_ATTACK",
+            "NRA_UNDEAD_GUARD",
+            "NRA_PURSUIT"
+          ],
+          "stats": {
+            "base": {
+              "maxHp": 321,
+              "maxSp": 100,
+              "atk": 23,
+              "def": 9,
+              "agi": 10,
+              "dex": 8
+            },
+            "linkBps": {
+              "maxHp": 0,
+              "maxSp": 0,
+              "atk": 0,
+              "def": 0,
+              "agi": 0,
+              "dex": 0
+            },
+            "effective": {
+              "maxHp": 321,
+              "maxSp": 100,
+              "atk": 23,
+              "def": 9,
+              "agi": 10,
+              "dex": 8
+            }
+          }
+        }
+      ],
+      "actors": [
+        "P",
+        "U0",
+        "U1",
+        "U2"
+      ],
+      "unimplemented": [
+        "ACQUISITION_TRANSACTION",
+        "COMBAT_RUNTIME",
+        "FORM_TRANSITIONS",
+        "SAVE_CODEC",
+        "WORLD_RUNTIME",
+        "NARRATIVE_BAKE",
+        "UI"
+      ],
+      "digest": "59da1bfefacf60af761002eea5a06125d019d02c7fb43faf3759367527e076de"
+    },
+    "abilities": [
+      {
+        "definition": {
+          "id": "NRA_BIND",
+          "source": "NECROMANCY",
+          "user": "PROTAGONIST",
+          "target": "ENEMY",
+          "effect": "BIND",
+          "spCost": 12,
+          "nextWait": 16,
+          "potencyBps": 10000,
+          "duration": {
+            "unit": "ACTOR_OPPORTUNITY",
+            "owner": "USER",
+            "opportunities": 1,
+            "expiresAt": "FUTURE_OPPORTUNITY_START"
+          },
+          "requiredCore": null,
+          "requiredForm": "ANY",
+          "preparationSource": "NECROMANCY"
+        },
+        "presentation": {
+          "abilityId": "NRA_BIND",
+          "source": "NECROMANCY",
+          "name": "縛魂の楔",
+          "description": "主人公が術式の楔で敵一体の動きを拘束する。"
+        }
+      },
+      {
+        "definition": {
+          "id": "NRA_CARAPACE",
+          "source": "UNDEAD",
+          "user": "UNDEAD",
+          "target": "ALLY",
+          "effect": "GUARD",
+          "spCost": 12,
+          "nextWait": 18,
+          "potencyBps": 6500,
+          "duration": {
+            "unit": "ACTOR_OPPORTUNITY",
+            "owner": "USER",
+            "opportunities": 1,
+            "expiresAt": "FUTURE_OPPORTUNITY_START"
+          },
+          "requiredCore": null,
+          "requiredForm": "ANY",
+          "preparationSource": "NECROMANCY"
+        },
+        "presentation": {
+          "abilityId": "NRA_CARAPACE",
+          "source": "UNDEAD",
+          "name": "甲殻の庇護",
+          "description": "甲殻型の死霊が味方一体を護る。"
+        }
+      },
+      {
+        "definition": {
+          "id": "NRA_DISRUPT",
+          "source": "UNDEAD",
+          "user": "UNDEAD",
+          "target": "ENEMY",
+          "effect": "INTERRUPT",
+          "spCost": 12,
+          "nextWait": 18,
+          "potencyBps": 10000,
+          "duration": {
+            "unit": "ACTION_RESOLUTION"
+          },
+          "requiredCore": null,
+          "requiredForm": "ANY",
+          "preparationSource": "NECROMANCY"
+        },
+        "presentation": {
+          "abilityId": "NRA_DISRUPT",
+          "source": "UNDEAD",
+          "name": "亡響の乱れ",
+          "description": "浮遊霊型の死霊が敵一体の行動を妨げる。"
+        }
+      },
+      {
+        "definition": {
+          "id": "NRA_HERO_ATTACK",
+          "source": "HERO",
+          "user": "PROTAGONIST",
+          "target": "ENEMY",
+          "effect": "DAMAGE",
+          "spCost": 0,
+          "nextWait": 12,
+          "potencyBps": 10000,
+          "duration": {
+            "unit": "ACTION_RESOLUTION"
+          },
+          "requiredCore": null,
+          "requiredForm": "ANY",
+          "preparationSource": "HERO"
+        },
+        "presentation": {
+          "abilityId": "NRA_HERO_ATTACK",
+          "source": "HERO",
+          "name": "武器攻撃",
+          "description": "主人公が手にした武器で敵一体を攻撃する。"
+        }
+      },
+      {
+        "definition": {
+          "id": "NRA_HERO_DEFEND",
+          "source": "HERO",
+          "user": "PROTAGONIST",
+          "target": "SELF",
+          "effect": "GUARD",
+          "spCost": 0,
+          "nextWait": 12,
+          "potencyBps": 5000,
+          "duration": {
+            "unit": "ACTOR_OPPORTUNITY",
+            "owner": "USER",
+            "opportunities": 1,
+            "expiresAt": "FUTURE_OPPORTUNITY_START"
+          },
+          "requiredCore": null,
+          "requiredForm": "ANY",
+          "preparationSource": "HERO"
+        },
+        "presentation": {
+          "abilityId": "NRA_HERO_DEFEND",
+          "source": "HERO",
+          "name": "身構え",
+          "description": "主人公が自分への攻撃に備える。"
+        }
+      },
+      {
+        "definition": {
+          "id": "NRA_PURSUIT",
+          "source": "UNDEAD",
+          "user": "UNDEAD",
+          "target": "ENEMY",
+          "effect": "DAMAGE",
+          "spCost": 12,
+          "nextWait": 16,
+          "potencyBps": 12500,
+          "duration": {
+            "unit": "ACTION_RESOLUTION"
+          },
+          "requiredCore": null,
+          "requiredForm": "ANY",
+          "preparationSource": "NECROMANCY"
+        },
+        "presentation": {
+          "abilityId": "NRA_PURSUIT",
+          "source": "UNDEAD",
+          "name": "骨牙の追撃",
+          "description": "狼型の死霊が間合いを詰め、敵一体を攻撃する。"
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "EV_REMNANT",
+        "scope": "PERSONAL_STORY",
+        "owner": {
+          "kind": "PROTAGONIST",
+          "id": "P"
+        },
+        "beatId": "NB_BEAT_REMNANT",
+        "requiresEventIds": [
+          "EV_ROUTE"
+        ],
+        "requiresFacts": [],
+        "grantsFacts": [
+          "NB_FACT_REMNANT"
+        ],
+        "irreversible": "NONE"
+      },
+      {
+        "id": "EV_ROUTE",
+        "scope": "REPEATABLE_EXPLORATION",
+        "owner": {
+          "kind": "PROTAGONIST",
+          "id": "P"
+        },
+        "beatId": null,
+        "requiresEventIds": [],
+        "requiresFacts": [],
+        "grantsFacts": [],
+        "irreversible": "NONE"
+      },
+      {
+        "id": "EV_SUPPLY",
+        "scope": "FACTION_JOB",
+        "owner": {
+          "kind": "FACTION",
+          "id": "SUPPLY_TEAM"
+        },
+        "beatId": null,
+        "requiresEventIds": [],
+        "requiresFacts": [],
+        "grantsFacts": [
+          "NB_FACT_SUPPLY_CONTACT"
+        ],
+        "irreversible": "NONE"
+      }
+    ],
+    "terms": [
+      {
+        "id": "TERM_PASSAGE",
+        "kind": "LOCATION",
+        "label": "崩落した街道",
+        "requiresFacts": []
+      }
+    ],
+    "narrative": [
+      {
+        "id": "TEXT_ROUTE",
+        "eventId": "EV_ROUTE",
+        "phase": "BEFORE",
+        "channel": "SCENE",
+        "speaker": {
+          "kind": "NARRATOR",
+          "id": null
+        },
+        "requiresFacts": [],
+        "usesFacts": [],
+        "text": "{player_name}は{tier_theme}の縁に立った。第{floor}深度の{sub_dungeon_name}を確かめる。",
+        "bindings": {
+          "sub_dungeon_name": {
+            "kind": "TERM",
+            "id": "TERM_PASSAGE"
+          }
+        }
+      },
+      {
+        "id": "TEXT_UNDEAD",
+        "eventId": "EV_ROUTE",
+        "phase": "BEFORE",
+        "channel": "SCENE",
+        "speaker": {
+          "kind": "NARRATOR",
+          "id": null
+        },
+        "requiresFacts": [],
+        "usesFacts": [],
+        "text": "{ally_tank}の霊骸が{player_name}の傍らに留まる。",
+        "bindings": {
+          "ally_tank": {
+            "kind": "UNDEAD",
+            "id": "U1"
+          }
+        }
+      },
+      {
+        "id": "TEXT_REMNANT",
+        "eventId": "EV_REMNANT",
+        "phase": "AFTER",
+        "channel": "NOTICE",
+        "speaker": {
+          "kind": "NARRATOR",
+          "id": null
+        },
+        "requiresFacts": [],
+        "usesFacts": [
+          "NB_FACT_REMNANT"
+        ],
+        "text": "{player_name}は亡骸に残る魂の写しを観測した。通常の死霊とは異なる残り方を記録する。",
+        "bindings": {}
+      },
+      {
+        "id": "TEXT_SUPPLY",
+        "eventId": "EV_SUPPLY",
+        "phase": "AFTER",
+        "channel": "RUMOR",
+        "speaker": {
+          "kind": "FACTION_MEMBER",
+          "id": "SUPPLY_CARRIER"
+        },
+        "requiresFacts": [
+          "NB_FACT_SUPPLY_CONTACT"
+        ],
+        "usesFacts": [
+          "NB_FACT_SUPPLY_CONTACT"
+        ],
+        "text": "回収品を持ち帰る道を確かめている。B0の補給を途切れさせたくない。",
+        "bindings": {}
+      }
+    ],
+    "factions": [
+      {
+        "id": "SUPPLY_TEAM",
+        "templateId": "B0_RECOVERY_SUPPLY",
+        "home": "B0",
+        "knownDepths": [
+          1
+        ],
+        "members": [
+          {
+            "id": "SUPPLY_CARRIER",
+            "role": "CARRIER",
+            "name": "クシフィ"
+          },
+          {
+            "id": "SUPPLY_GUARD",
+            "role": "GUARD",
+            "name": "シンアン"
+          }
+        ],
+        "resources": {
+          "rations": 4,
+          "medicine": 2,
+          "cargo": 0
+        },
+        "capabilityIds": [
+          "MOVE_KNOWN_ROUTE",
+          "RECOVER_OPTIONAL_SUPPLIES",
+          "RETURN_TO_B0",
+          "TRADE_DELIVERED_SUPPLIES"
+        ],
+        "copiesProtagonistIdentity": false,
+        "personalStoryAccess": false,
+        "resourceStatus": "AUTHORING_INITIAL_CONDITIONS_NOT_RUNTIME_DELIVERY"
+      }
+    ]
+  },
+  "provenance": {
+    "authoringVersion": "1.0.0",
+    "scope": "AUTHORING_SOURCES_AND_PINNED_FOUNDATION_NOT_GAME_RULESET",
+    "files": {
+      "docs/design/necromance-reframe/abyss-chapter-design.md": "ea2cc3619c71a05c7fb15399c5c4ae3fe4f5f6559f630270ff48adbd3683819c",
+      "docs/design/necromance-reframe/growth-skill-design.md": "36f17f96878cc7726d37ac93c976fecbc4ae086e74f81d395a14715d82989b25",
+      "docs/design/necromance-reframe/party-growth-balance-design.md": "5405a9174b53883637526646be415dc89628cb0855f06cc4a174e3864bda9a16",
+      "docs/design/necromance-reframe/sources/00-character-overview.md": "cea59c767fdb1f7da40a7c2d60e6ba5ea684c14174554288243a29e28fd68dc3",
+      "docs/design/necromance-reframe/sources/33-world-and-overall-plot.md": "ec094ce584b9c02ca2b7454031c3061d4bd65590b0b73c43e9c5efa414b38a93",
+      "docs/design/necromance-reframe/sources/35-part-one-lore.md": "0eef19bda29c1915e60e3d3e2a5168172cbc9056491c89d4baffe609b0da6a19",
+      "docs/design/necromance-reframe/sources/36-part-one-plot.md": "8e392798376c35a1614bab1d3fd0de46956410d8aa1506fe275693adc67eb86e",
+      "docs/design/necromance-reframe/sources/manifest.json": "3146ff83fd7bb947a94459731c8f551869270437622b228ae5ec5688582f8386",
+      "docs/design/necromance-reframe/transformation-soul-cost-design.md": "9c432a023005434e4e09702a9dc1ea9e67b63e60e1bf9fa85e5d7060a47942b3",
+      "docs/design/necromance-reframe/world-time-events-design.md": "c84c32ca6766ae0880643221d0dc0d57f6a94e205208acec5861914eaa90a2aa",
+      "docs/specs/necromance_ability_presentation.json": "ad434ccc6240a603280cbe75381b17c9fd98439830ad4a69b587d4e51142dde2",
+      "docs/specs/necromance_authoring_bindings.json": "4937ec998c4436dffab0ff278d8fb607eed9837f3038d555a4752f9ab7f00fbf",
+      "docs/specs/necromance_authoring_catalog.json": "a924782e52d2401479953da672fd815bb290491958a6d0db0835ec765def0a4d",
+      "docs/specs/necromance_authoring_manifest.json": "06278dcbf262917bc79fd952b14c36bd12366d07e5c78c9bc980d0dc0eee71ad",
+      "docs/specs/necromance_legacy_skill_ledger.json": "e9569fb66dbabe298d0e3cb7a01c3ea2d715e220d7f60cb0532eb7882db4a391",
+      "docs/specs/necromance_mcp_manifest.json": "1ac4134ecc200f46b88b0c5de9e547a1051124a70dd9587a2e4a4ca3ad635412",
+      "docs/specs/necromance_save_event_contract.json": "cc58596ff62e01dab240e3b0b7980dbb5751128ca1569ebd4713da60964bf925",
+      "packages/cardinal-engine/src/authoring/necromance/AuthoringCatalog.ts": "c547389f5cdbafcd7cc93f44f7b6b9b4e9b4e382f7d508af02b57a8206a78dd4",
+      "packages/cardinal-engine/src/authoring/necromance/AuthoringGovernance.ts": "90bbdf52522fc5a55eadd1921ce166a252e3c05bdb6e53df6bd8a4ac2c62d39c",
+      "packages/cardinal-engine/src/authoring/necromance/AuthoringInput.ts": "99499873d45089ef5b0cd3ae2bdbd014d7fa2d20b975147a1701138a2607732a",
+      "packages/cardinal-engine/src/authoring/necromance/AuthoringProjection.ts": "6919044dab0b4d1a53182cef1905eca9087967a32d4ef432c37378a010684645",
+      "packages/cardinal-engine/src/authoring/necromance/AuthoringTypes.ts": "fde32a2df44810f6acbdc2d345e05aa36ecd7a0626565038e3c976ad95a32cd3",
+      "packages/cardinal-engine/src/authoring/necromance/NecromanceAuthoring.ts": "fa91a6f9f3e724fbadf51fd92743bce518a528f38012fa48c9b5be1a92c8f4ad",
+      "packages/cardinal-engine/src/generated/masters/provenance.json": "c82eb71d6dcc68125ea96fc8ab798838f3bad24935d762ae180581c309d1c3f4",
+      "packages/cardinal-engine/src/generated/necromance/provenance.json": "f1b123bc1d6a391773457b7e079064dc2207238f48fa3ecd8bd071c459879d5a",
+      "packages/cardinal-mcp/src/authoring.ts": "a9e55bbd62108e87e868270248ef6ef6d24e122c2bc92257f2f32b901e9eaeff",
+      "packages/cardinal-mcp/src/index.ts": "1c6999b2cf629c09ab8faea64e669086f58c89096553c6d9c228f05da8faa2a3",
+      "packages/cardinal-mcp/src/resources.ts": "f52b28992cdab7b234e566f7123fe1250cdf7e26afad8e47aaeed839722b9b8c",
+      "packages/cardinal-mcp/src/server.ts": "145e1ade40d65e6a1d51729cb95fa0c387804ba612f8fedaa1f5e0052a0c2fee",
+      "packages/cardinal-mcp/src/toolDefinitions.ts": "daba8b92886252874f7aff601e907650b0e05ba73ea89c7372a63eb129e4dfea",
+      "packages/cardinal-mcp/src/validation.ts": "c23e79518946c57a9121fbd6429abcdc4b659e11141b708cc071d8ab04f07427",
+      "scripts/bake-necromance-authoring.mjs": "65d8f39a168b1b9b079cd0333e70376711d54fe4243a8e447b0163aa72d8f330",
+      "scripts/sync-necromance-authoring.mjs": "e5b8cea48321ec48f9c1ca6c1167b2beee4f10c8c8f928b8666972b836e73727"
+    },
+    "digest": "a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8"
+  },
+  "validation": {
+    "scope": "STATIC_STRUCTURE_REFERENCES_AND_GOVERNANCE",
+    "checks": [
+      "STRICT_VERSION_AND_JSON",
+      "CHAPTER_REGION_DEPTH",
+      "CANONICAL_FOUNDATION_AND_ABILITIES",
+      "EVENT_OWNER_AND_FIXED_CAUSALITY",
+      "ACYCLIC_EVENT_AND_FACT_REFERENCES",
+      "NARRATIVE_KNOWLEDGE_AND_PHASE",
+      "EXPLICIT_VARIABLE_AND_ABSENT_ACTOR_BINDINGS",
+      "SHARED_TEXT_GOVERNANCE",
+      "ISOLATED_FACTION_DEFINITIONS"
+    ],
+    "freeProseSemanticReview": "AGENT_OR_HUMAN_SOURCE_REVIEW_REQUIRED",
+    "compiledDigest": "593bdbc6d391630fdd91078cd3bedf7ff5dcdb0721733c4b4136cd9561e98b8c",
+    "canonicalRegeneration": true
+  },
+  "digest": "ffba5afc8ebc3cadefbea24ccfc047891d1d0b2b17af93a65f9a0205f555b14d"
+}

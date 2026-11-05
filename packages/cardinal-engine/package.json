@@ -4,8 +4,8 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "scripts": {
-    "compile": "node ../../scripts/sync-masters.mjs && node ../../scripts/sync-necromance-foundation.mjs && tsc -p tsconfig.json",
-    "build": "npm run compile && node ../../scripts/check-masters.mjs && node ../../scripts/sync-necromance-foundation.mjs --check",
+    "compile": "node ../../scripts/sync-masters.mjs && node ../../scripts/sync-necromance-foundation.mjs && node ../../scripts/sync-necromance-authoring.mjs && tsc -p tsconfig.json",
+    "build": "npm run compile && node ../../scripts/check-masters.mjs && node ../../scripts/sync-necromance-foundation.mjs --check && node ../../scripts/sync-necromance-authoring.mjs --check",
     "test": "node --test dist/__tests__/*.test.js"
   },
   "type": "module",

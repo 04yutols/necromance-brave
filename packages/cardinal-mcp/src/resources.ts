@@ -1,8 +1,10 @@
 import { config, skills, TEXT_VARIABLES, FORBIDDEN_TERMS, getFloorContext, NODE_TYPES, COMBAT_RULES, CardinalFloorScaler, MASTER_PROVENANCE, CardinalTrapRules, CardinalWorldRules } from '@necromance/cardinal-engine';
 import { NECROMANCE_RESOURCE_URIS, readNecromanceResource } from './necromance.js';
+import { AUTHORING_RESOURCE_URIS, readAuthoringResource } from './authoring.js';
 export const LEGACY_RESOURCE_URIS = ['cardinal://constants/scaling-formulas', 'cardinal://catalog/skeletons-and-rules', 'cardinal://governance/narrative-rules', 'cardinal://skills/weapon-tree-master', 'cardinal://world/rules', 'cardinal://experience/rules'];
-export const RESOURCE_URIS = [...NECROMANCE_RESOURCE_URIS, ...LEGACY_RESOURCE_URIS.map(uri => uri.replace('cardinal://', 'cardinal://legacy/v2/')), ...LEGACY_RESOURCE_URIS];
+export const RESOURCE_URIS = [...AUTHORING_RESOURCE_URIS, ...NECROMANCE_RESOURCE_URIS, ...LEGACY_RESOURCE_URIS.map(uri => uri.replace('cardinal://', 'cardinal://legacy/v2/')), ...LEGACY_RESOURCE_URIS];
 export function readCardinalResource(uri: string): unknown {
+  if (uri.startsWith('cardinal://necromance-authoring/')) return readAuthoringResource(uri);
   if (uri.startsWith('cardinal://necromance/')) return readNecromanceResource(uri);
   if (uri.startsWith('cardinal://legacy/v2/')) return readLegacyCardinalResource(uri.replace('cardinal://legacy/v2/', 'cardinal://'));
   return readLegacyCardinalResource(uri);

@@ -1,0 +1,262 @@
+{
+  "authoringVersion": "1.0.0",
+  "id": "NBP_CH01_PREVIEW",
+  "seed": 42,
+  "location": {
+    "chapterId": "CH01",
+    "regionId": "NR_FALLEN_CAPITAL",
+    "depth": 1
+  },
+  "foundation": {
+    "foundationVersion": "1.0.0",
+    "seed": 42,
+    "protagonistId": "P",
+    "depth": 1,
+    "highestSafeDepth": 0,
+    "growth": {
+      "hero": {
+        "level": 1,
+        "xp": 0
+      },
+      "necromancy": {
+        "level": 1,
+        "xp": 0
+      }
+    },
+    "core": "DOMINION",
+    "undead": [
+      {
+        "individualId": "U0",
+        "origin": {
+          "kind": "ECOLOGICAL_MONSTER",
+          "speciesId": "NRS_WOLF",
+          "encounterId": "ENC_0",
+          "bodyId": "BODY_0",
+          "opportunityId": "OPP_0",
+          "victoryResultId": "VICTORY_0"
+        },
+        "growth": {
+          "level": 1,
+          "xp": 0
+        },
+        "policy": "ASSAULT"
+      },
+      {
+        "individualId": "U1",
+        "origin": {
+          "kind": "ECOLOGICAL_MONSTER",
+          "speciesId": "NRS_SHELL",
+          "encounterId": "ENC_1",
+          "bodyId": "BODY_1",
+          "opportunityId": "OPP_1",
+          "victoryResultId": "VICTORY_1"
+        },
+        "growth": {
+          "level": 1,
+          "xp": 0
+        },
+        "policy": "ASSAULT"
+      },
+      {
+        "individualId": "U2",
+        "origin": {
+          "kind": "ECOLOGICAL_MONSTER",
+          "speciesId": "NRS_WISP",
+          "encounterId": "ENC_2",
+          "bodyId": "BODY_2",
+          "opportunityId": "OPP_2",
+          "victoryResultId": "VICTORY_2"
+        },
+        "growth": {
+          "level": 1,
+          "xp": 0
+        },
+        "policy": "ASSAULT"
+      },
+      {
+        "individualId": "U3",
+        "origin": {
+          "kind": "ECOLOGICAL_MONSTER",
+          "speciesId": "NRS_WOLF",
+          "encounterId": "ENC_3",
+          "bodyId": "BODY_3",
+          "opportunityId": "OPP_3",
+          "victoryResultId": "VICTORY_3"
+        },
+        "growth": {
+          "level": 1,
+          "xp": 0
+        },
+        "policy": "ASSAULT"
+      }
+    ],
+    "deployedIds": [
+      "U0",
+      "U1",
+      "U2"
+    ]
+  },
+  "abilityIds": [
+    "NRA_HERO_ATTACK",
+    "NRA_HERO_DEFEND",
+    "NRA_BIND",
+    "NRA_PURSUIT",
+    "NRA_CARAPACE",
+    "NRA_DISRUPT"
+  ],
+  "externalFacts": [],
+  "events": [
+    {
+      "id": "EV_ROUTE",
+      "scope": "REPEATABLE_EXPLORATION",
+      "owner": {
+        "kind": "PROTAGONIST",
+        "id": "P"
+      },
+      "beatId": null,
+      "requiresEventIds": [],
+      "requiresFacts": [],
+      "grantsFacts": [],
+      "irreversible": "NONE"
+    },
+    {
+      "id": "EV_REMNANT",
+      "scope": "PERSONAL_STORY",
+      "owner": {
+        "kind": "PROTAGONIST",
+        "id": "P"
+      },
+      "beatId": "NB_BEAT_REMNANT",
+      "requiresEventIds": [
+        "EV_ROUTE"
+      ],
+      "requiresFacts": [],
+      "grantsFacts": [
+        "NB_FACT_REMNANT"
+      ],
+      "irreversible": "NONE"
+    },
+    {
+      "id": "EV_SUPPLY",
+      "scope": "FACTION_JOB",
+      "owner": {
+        "kind": "FACTION",
+        "id": "SUPPLY_TEAM"
+      },
+      "beatId": null,
+      "requiresEventIds": [],
+      "requiresFacts": [],
+      "grantsFacts": [
+        "NB_FACT_SUPPLY_CONTACT"
+      ],
+      "irreversible": "NONE"
+    }
+  ],
+  "factions": [
+    {
+      "id": "SUPPLY_TEAM",
+      "templateId": "B0_RECOVERY_SUPPLY",
+      "home": "B0",
+      "knownDepths": [
+        1
+      ],
+      "members": [
+        {
+          "id": "SUPPLY_GUARD",
+          "role": "GUARD"
+        },
+        {
+          "id": "SUPPLY_CARRIER",
+          "role": "CARRIER"
+        }
+      ],
+      "resources": {
+        "rations": 4,
+        "medicine": 2,
+        "cargo": 0
+      }
+    }
+  ],
+  "terms": [
+    {
+      "id": "TERM_PASSAGE",
+      "kind": "LOCATION",
+      "label": "崩落した街道",
+      "requiresFacts": []
+    }
+  ],
+  "narrative": [
+    {
+      "id": "TEXT_ROUTE",
+      "eventId": "EV_ROUTE",
+      "phase": "BEFORE",
+      "channel": "SCENE",
+      "speaker": {
+        "kind": "NARRATOR",
+        "id": null
+      },
+      "requiresFacts": [],
+      "usesFacts": [],
+      "text": "{player_name}は{tier_theme}の縁に立った。第{floor}深度の{sub_dungeon_name}を確かめる。",
+      "bindings": {
+        "sub_dungeon_name": {
+          "kind": "TERM",
+          "id": "TERM_PASSAGE"
+        }
+      }
+    },
+    {
+      "id": "TEXT_UNDEAD",
+      "eventId": "EV_ROUTE",
+      "phase": "BEFORE",
+      "channel": "SCENE",
+      "speaker": {
+        "kind": "NARRATOR",
+        "id": null
+      },
+      "requiresFacts": [],
+      "usesFacts": [],
+      "text": "{ally_tank}の霊骸が{player_name}の傍らに留まる。",
+      "bindings": {
+        "ally_tank": {
+          "kind": "UNDEAD",
+          "id": "U1"
+        }
+      }
+    },
+    {
+      "id": "TEXT_REMNANT",
+      "eventId": "EV_REMNANT",
+      "phase": "AFTER",
+      "channel": "NOTICE",
+      "speaker": {
+        "kind": "NARRATOR",
+        "id": null
+      },
+      "requiresFacts": [],
+      "usesFacts": [
+        "NB_FACT_REMNANT"
+      ],
+      "text": "{player_name}は亡骸に残る魂の写しを観測した。通常の死霊とは異なる残り方を記録する。",
+      "bindings": {}
+    },
+    {
+      "id": "TEXT_SUPPLY",
+      "eventId": "EV_SUPPLY",
+      "phase": "AFTER",
+      "channel": "RUMOR",
+      "speaker": {
+        "kind": "FACTION_MEMBER",
+        "id": "SUPPLY_CARRIER"
+      },
+      "requiresFacts": [
+        "NB_FACT_SUPPLY_CONTACT"
+      ],
+      "usesFacts": [
+        "NB_FACT_SUPPLY_CONTACT"
+      ],
+      "text": "回収品を持ち帰る道を確かめている。B0の補給を途切れさせたくない。",
+      "bindings": {}
+    }
+  ]
+}

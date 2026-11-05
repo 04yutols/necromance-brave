@@ -98,3 +98,7 @@ export * from './visual/StudioEnemyReadability.js';
 export * from './necromance/NecromanceTypes.js';
 export * from './necromance/NecromanceRules.js';
 export * from './necromance/NecromanceFoundation.js';
+export * from './authoring/necromance/AuthoringTypes.js';
+export * from './authoring/necromance/AuthoringInput.js';
+export * from './authoring/necromance/AuthoringCatalog.js';
+export * from './authoring/necromance/NecromanceAuthoring.js';

@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-05-nb1-mcp-contract-1",
+  "planRevision": "2026-11-05-nb1-authoring-pipeline-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -351,6 +351,15 @@
       ],
       "availability": "EXISTING",
       "note": "新旧のMCP/CLI/stdio/SSE限定契約テスト。旧40万戦監査は対象外。localhost待受が必要。"
+    },
+    "audit-necromance-authoring": {
+      "kind": "NPM_SCRIPT",
+      "command": "npm run audit:necromance-authoring",
+      "availability": "EXISTING",
+      "prerequisites": [
+        "build-mcp"
+      ],
+      "note": "Authoring compile, static narrative gates, bake and projection only; not game runtime."
     }
   },
   "verificationProfiles": {
@@ -537,6 +546,17 @@
       "plannedChecks": [
         "版付き宣言・入力/出力検証・ディスパッチ・CLI/stdio/SSEの一致",
         "旧四人契約・旧84技/ロアの互換と新方式要求の拒否"
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-authoring": {
+      "commands": [
+        "audit-necromance-authoring",
+        "mcp-contract-tests"
+      ],
+      "plannedChecks": [
+        "Regenerate semantic artifacts and refuse rehashed edits or old provenance.",
+        "Verify story ownership/knowledge/variables, MCP/CLI and isolated export; preserve legacy saves and public assets."
       ],
       "requiresHumanOrDevice": false
     }
@@ -1401,7 +1421,7 @@
       "id": "NB1-06",
       "stage": "NB1",
       "title": "魔界の生成・検閲・ベイクの共通パイプライン",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB1-02",
@@ -1451,19 +1471,31 @@
         "package.json",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/"
       ],
       "deliverables": [
-        "魔界の生成・検閲・ベイクの共通パイプライン"
+        "魔界の生成・検閲・ベイクの共通パイプライン",
+        "docs/specs/necromance_authoring_pipeline_spec.md",
+        "docs/specs/necromance_authoring_manifest.json",
+        "docs/specs/necromance_authoring_catalog.json",
+        "docs/specs/necromance_authoring_bindings.json",
+        "docs/specs/necromance_ability_presentation.json",
+        "scripts/bake-necromance-authoring.mjs",
+        "scripts/audit-necromance-authoring.mjs"
       ],
       "verificationProfiles": [
         "bake",
-        "contract"
+        "contract",
+        "necromance-authoring"
       ],
       "acceptanceCriteria": [
         "章/地域/深度、死霊、技、事件、勢力を意味入力からコンパイルし、検証後に版付きパッケージへベイクする。MCPとCLIが同じ実装を呼び、未検証の生成結果を通常保存へ直接混入させない"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb1-06-2026-11-05/verification.json"
+      ]
     },
     {
       "id": "NB1-07",
@@ -1496,7 +1528,12 @@
         "docs/specs/necromance_save_event_contract_spec.md",
         "docs/specs/necromance_mcp_api_spec.md",
         "docs/specs/necromance_mcp_manifest.json",
-        "docs/specs/necromance_narrative_policy.json"
+        "docs/specs/necromance_narrative_policy.json",
+        "docs/specs/necromance_authoring_pipeline_spec.md",
+        "docs/specs/necromance_authoring_manifest.json",
+        "docs/specs/necromance_authoring_catalog.json",
+        "docs/specs/necromance_authoring_bindings.json",
+        "docs/specs/necromance_ability_presentation.json"
       ],
       "entryPoints": [
         "scripts/sync-masters.mjs",
@@ -1562,7 +1599,12 @@
         "docs/specs/necromance_save_event_contract_spec.md",
         "docs/specs/necromance_mcp_api_spec.md",
         "docs/specs/necromance_mcp_manifest.json",
-        "docs/specs/necromance_narrative_policy.json"
+        "docs/specs/necromance_narrative_policy.json",
+        "docs/specs/necromance_authoring_pipeline_spec.md",
+        "docs/specs/necromance_authoring_manifest.json",
+        "docs/specs/necromance_authoring_catalog.json",
+        "docs/specs/necromance_authoring_bindings.json",
+        "docs/specs/necromance_ability_presentation.json"
       ],
       "entryPoints": [
         "package.json",
