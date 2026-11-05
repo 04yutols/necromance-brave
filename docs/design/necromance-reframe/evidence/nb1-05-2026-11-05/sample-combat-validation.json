@@ -1,0 +1,27 @@
+{
+  "apiVersion": "1.0.0",
+  "rulesetVersion": null,
+  "gameRuntimeAvailable": false,
+  "scope": "COMBAT_DEFINITION_ONLY",
+  "valid": true,
+  "foundationDigest": "d4876b6be12ddd1f4a0879a27e5e5671a418214700adbeec930e365ce02274f5",
+  "party": {
+    "protagonistId": "PROTAGONIST",
+    "undeadIds": [
+      "U0",
+      "U1",
+      "U2"
+    ],
+    "actorIds": [
+      "PROTAGONIST",
+      "U0",
+      "U1",
+      "U2"
+    ]
+  },
+  "simulation": {
+    "available": false,
+    "reason": "COMBAT_RUNTIME_NOT_IMPLEMENTED"
+  },
+  "diagnostics": []
+}

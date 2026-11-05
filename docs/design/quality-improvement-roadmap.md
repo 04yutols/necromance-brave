@@ -4,7 +4,7 @@
 
 本書は実行順序と成果物・完了条件の説明を管理する。個々のタスク状態、依存関係、着手ファイル、変更範囲、検証プロファイルの正本は[エージェント用タスクJSON](necromance-reframe/agent-tasks.json)。[カーディナル改修・エージェント実行設計](necromance-reframe/cardinal-agent-execution-design.md)を実装時の入口にする。[旧N0・R系列](quality-improvement-roadmap-legacy.md)は履歴として保持し、末尾に移管先を示す。[既存Q系列](quality-roadmap.md)と[120項目の監査](quality-audit-2026-11-04/README.md)は過去の成果と品質課題の根拠として参照する。
 
-最新の追加方針: **ゲームとカーディナルを対応する単位で改修し、コーディングエージェントが使う前提で契約と作業手順を設計する。** 8工程・37タスクのうち、実行契約に続きNB0-01〜06の設計を具体化した。採用判断は[魔界・章](necromance-reframe/abyss-chapter-design.md)、[死霊の運用](necromance-reframe/undead-operation-design.md)、[指揮・行動順](necromance-reframe/combat-command-order-design.md)を参照する。NB0-03では主人公手番停止CTB＋方針/自律＋各主人公手番に任意の個別指示1件を選び、3場面×4案の紙上比較を記録した。NB0-04の[成長・技能](necromance-reframe/growth-skill-design.md)では固有職＋術式、同じ報酬からの二重成長、武器の段階習得、技別使用回数熟練の統合を採用した。NB0-05の[魔神化と代償](necromance-reframe/transformation-soul-cost-design.md)で、本人の二つの寄与による準備・本人の3行動機会・通常行動2回の回復を初期比較値とし、通常の戦闘負荷と著作した魂の損耗を分離した。NB0-06の[世界時間・CPU・事件](necromance-reframe/world-time-events-design.md)で行動時間による時計、一勢力の補給活動、資格試験と事件所有/通知・画面案を採用した。エンジン・ランタイムの改修は未着手。後続工程でも生成・数理・検証・MCPを同じ変更に含める。
+最新の追加方針: **ゲームとカーディナルを対応する単位で改修し、コーディングエージェントが使う前提で契約と作業手順を設計する。** 8工程・37タスクのうち、実行契約に続きNB0-01〜06の設計を具体化した。採用判断は[魔界・章](necromance-reframe/abyss-chapter-design.md)、[死霊の運用](necromance-reframe/undead-operation-design.md)、[指揮・行動順](necromance-reframe/combat-command-order-design.md)を参照する。NB0-03では主人公手番停止CTB＋方針/自律＋各主人公手番に任意の個別指示1件を選び、3場面×4案の紙上比較を記録した。NB0-04の[成長・技能](necromance-reframe/growth-skill-design.md)では固有職＋術式、同じ報酬からの二重成長、武器の段階習得、技別使用回数熟練の統合を採用した。NB0-05の[魔神化と代償](necromance-reframe/transformation-soul-cost-design.md)で、本人の二つの寄与による準備・本人の3行動機会・通常行動2回の回復を初期比較値とし、通常の戦闘負荷と著作した魂の損耗を分離した。NB0-06の[世界時間・CPU・事件](necromance-reframe/world-time-events-design.md)で行動時間による時計、一勢力の補給活動、資格試験と事件所有/通知・画面案を採用した。NB1-02でエンジンの基礎計算、NB1-05で制作APIを実装した。新ゲームの戦闘/世界ランタイムは未着手。後続工程でも生成・数理・検証・MCPを同じ変更に含める。
 
 ## 1. 今回の開発で守る前提
 
@@ -30,7 +30,7 @@
 | 工程 | 到達点 | 依存 | 現在の状態 |
 | --- | --- | --- | --- |
 | NB0 | 魔界で何を目指し、死霊とどう戦い育つかを説明できる | 最新のユーザー方針と4資料 | NB0-01〜07の設計入力を整備。方式の採用は完了、数値・実装・到達/操作の実証は後続 |
-| NB1 | 新方式のデータと計算を正規経路で生成・監査できる | NB0の試作範囲の決定 | 未着手 |
+| NB1 | 新方式のデータと計算を正規経路で生成・監査できる | NB0の試作範囲の決定 | 正本/基礎計算/台帳/保存設計/制作APIを整備。生成ベイク・互換総合監査は継続 |
 | NB2 | 表示なしで死霊の獲得・編成・戦闘・魔神化・再開が成立する | NB1 | 未着手 |
 | NB3 | 魔界の導入と第1章序盤の事件が遊びにつながる | NB0〜NB2の契約 | 未着手 |
 | NB4 | 自然な序盤進行をスマホの一画面で一巡できる | NB2、NB3 | 未着手 |
@@ -213,3 +213,5 @@ NB1-02では[基礎計算版](../specs/necromance_foundation_spec.md)を実装�
 NB1-03では[旧84技・ソウル等の採否台帳](../specs/necromance_legacy_skill_ledger_spec.md)を整備した。武器動作7件、効果の抽出52件、新出所への再構築16件、旧版限定9件に整理し、実装・習得・移行とは別の設計採用として扱う。
 
 NB1-04では[保存・イベント・移行の設計契約](../specs/necromance_save_event_contract_spec.md)を整備し、旧個人/旧競争世界と新方式の領域・版・状態所有・再開/復旧を区別した。新codec/DBの実装や新方式の途中再開成功は後続工程である。
+
+NB1-05では[制作API・リソース契約](../specs/necromance_mcp_api_spec.md)を実装し、主人公＋死霊0〜3体の定義検査・能力基礎計算・対応機能と旧互換経路を公開した。[新証跡](necromance-reframe/evidence/nb1-05-2026-11-05/review.md)で公開schema/CLI/stdio/SSEと拒否・旧回帰を検証する。戦闘/保存/世界の新実行版や正式技名・物語ベイクの発行は含まない。

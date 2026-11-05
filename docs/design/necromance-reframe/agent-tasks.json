@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-05-nb1-ledger-save-contract-1",
+  "planRevision": "2026-11-05-nb1-mcp-contract-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -333,6 +333,24 @@
       ],
       "availability": "EXISTING",
       "note": "保存/イベントの設計整合と既存readerによる新形式拒否だけを検査。新codecの実行成功ではない。"
+    },
+    "audit-necromance-mcp": {
+      "kind": "NPM_SCRIPT",
+      "command": "npm run audit:necromance-mcp",
+      "prerequisites": [
+        "build-mcp"
+      ],
+      "availability": "EXISTING",
+      "note": "新方式MCP・リソースと旧互換の契約監査。新戦闘/保存/物語ベイクの実行監査ではない。"
+    },
+    "mcp-contract-tests": {
+      "kind": "NPM_SCRIPT",
+      "command": "npm run test:contracts -w @necromance/cardinal-mcp",
+      "prerequisites": [
+        "build-mcp"
+      ],
+      "availability": "EXISTING",
+      "note": "新旧のMCP/CLI/stdio/SSE限定契約テスト。旧40万戦監査は対象外。localhost待受が必要。"
     }
   },
   "verificationProfiles": {
@@ -508,6 +526,17 @@
       "plannedChecks": [
         "個体/学習/形態/事件/時計と保存再開の状態所有をレビューする",
         "旧領域保全、原本書出し/復旧、表示名以外の非移行を確認する"
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-api": {
+      "commands": [
+        "mcp-contract-tests",
+        "audit-necromance-mcp"
+      ],
+      "plannedChecks": [
+        "版付き宣言・入力/出力検証・ディスパッチ・CLI/stdio/SSEの一致",
+        "旧四人契約・旧84技/ロアの互換と新方式要求の拒否"
       ],
       "requiresHumanOrDevice": false
     }
@@ -1296,7 +1325,7 @@
       "id": "NB1-05",
       "stage": "NB1",
       "title": "MCP・CLI・リソースの新方式対応",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB1-02",
@@ -1345,18 +1374,28 @@
         "package.json",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        ".gitignore",
+        "docs/design/necromance-reframe/evidence/nb1-05-2026-11-05/"
       ],
       "deliverables": [
-        "MCP・CLI・リソースの新方式対応"
+        "MCP・CLI・リソースの新方式対応",
+        "docs/specs/necromance_mcp_api_spec.md",
+        "docs/specs/necromance_mcp_manifest.json",
+        "docs/specs/necromance_narrative_policy.json",
+        "scripts/audit-necromance-mcp.mjs"
       ],
       "verificationProfiles": [
-        "contract"
+        "contract",
+        "necromance-api"
       ],
       "acceptanceCriteria": [
         "四人固定の戦闘入力、旧武器技・巨塔ロアのリソースを版付きで更新。公開マニフェスト、入力検証、ディスパッチ、出力型が一致し、未知の版や不正な個体・能力を診断できる。旧契約は互換経路へ分ける"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb1-05-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb1-05-2026-11-05/verification.json"
+      ]
     },
     {
       "id": "NB1-06",
@@ -1390,7 +1429,10 @@
         "docs/design/necromance-reframe/transformation-soul-cost-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md",
         "docs/specs/necromance_legacy_skill_ledger_spec.md",
-        "docs/specs/necromance_save_event_contract_spec.md"
+        "docs/specs/necromance_save_event_contract_spec.md",
+        "docs/specs/necromance_mcp_api_spec.md",
+        "docs/specs/necromance_mcp_manifest.json",
+        "docs/specs/necromance_narrative_policy.json"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/floors/CardinalFloorPackage.ts",
@@ -1451,7 +1493,10 @@
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md",
         "docs/specs/necromance_legacy_skill_ledger_spec.md",
-        "docs/specs/necromance_save_event_contract_spec.md"
+        "docs/specs/necromance_save_event_contract_spec.md",
+        "docs/specs/necromance_mcp_api_spec.md",
+        "docs/specs/necromance_mcp_manifest.json",
+        "docs/specs/necromance_narrative_policy.json"
       ],
       "entryPoints": [
         "scripts/sync-masters.mjs",
@@ -1514,7 +1559,10 @@
         "docs/design/necromance-reframe/transformation-soul-cost-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md",
         "docs/specs/necromance_legacy_skill_ledger_spec.md",
-        "docs/specs/necromance_save_event_contract_spec.md"
+        "docs/specs/necromance_save_event_contract_spec.md",
+        "docs/specs/necromance_mcp_api_spec.md",
+        "docs/specs/necromance_mcp_manifest.json",
+        "docs/specs/necromance_narrative_policy.json"
       ],
       "entryPoints": [
         "package.json",

@@ -1,0 +1,58 @@
+{
+  "apiVersion": "1.0.0",
+  "rulesetVersion": null,
+  "gameRuntimeAvailable": false,
+  "scope": "AUTHORING_CONTRACT_NOT_GAME_RUNTIME",
+  "foundationVersion": "1.0.0",
+  "capabilities": {
+    "foundationCompile": true,
+    "foundationValidate": true,
+    "combatInputValidation": true,
+    "abilityCalculationPreview": true,
+    "combatSimulation": false,
+    "formTransitions": false,
+    "acquisition": false,
+    "saveReadWrite": false,
+    "worldSimulation": false,
+    "narrativeBake": false,
+    "formalAbilityNames": false
+  },
+  "resources": [
+    "cardinal://necromance/v1/capabilities",
+    "cardinal://necromance/v1/foundation-rules",
+    "cardinal://necromance/v1/skill-adoption-ledger",
+    "cardinal://necromance/v1/save-event-contract",
+    "cardinal://necromance/v1/narrative-policy"
+  ],
+  "legacyToolNames": [
+    "cardinal_compute_floor_scaling",
+    "cardinal_compile_semantic_intent",
+    "cardinal_generate_unique_weapon",
+    "cardinal_validate_narrative_and_script",
+    "cardinal_audit_combat_simulation",
+    "cardinal_bake_floor_package",
+    "cardinal_generate_world_roster",
+    "cardinal_generate_party_quests",
+    "cardinal_audit_quest_experience",
+    "cardinal_audit_world_simulation"
+  ],
+  "provenance": {
+    "apiVersion": "1.0.0",
+    "scope": "MCP_CONTRACT_SOURCES_ONLY",
+    "files": {
+      "docs/specs/necromance_legacy_skill_ledger.json": "e9569fb66dbabe298d0e3cb7a01c3ea2d715e220d7f60cb0532eb7882db4a391",
+      "docs/specs/necromance_mcp_manifest.json": "f8bc19ae5a1ad38651efab84ee9f9a3be4d3d69cff3491e8abe9d75035b545fb",
+      "docs/specs/necromance_narrative_policy.json": "b4e5f858d7d8da9d53d2705d6127bf9a69c3a71fe11d0a956a2dc226f44c43aa",
+      "docs/specs/necromance_save_event_contract.json": "cc58596ff62e01dab240e3b0b7980dbb5751128ca1569ebd4713da60964bf925",
+      "packages/cardinal-mcp/src/index.ts": "58f163fd82e86f6903cdf6a277a64935aef68453269066074d729d8ae274ab83",
+      "packages/cardinal-mcp/src/necromance.ts": "cc4bc3b354f66db63e6c31f42df55884960467152dff63639970a681d6b7eb6b",
+      "packages/cardinal-mcp/src/resources.ts": "1babe4339eb4a0bfbbcda2e4699e55b60fa2d759f1a2faf788c23bdbd89da190",
+      "packages/cardinal-mcp/src/server.ts": "a559d2cf4d27b938b12cbe410482355ffb1e1f691bf161a0c9ca8da14f971312",
+      "packages/cardinal-mcp/src/toolDefinitions.ts": "9df2bc664a7d4009dfe1234b949aa6a97d0dd03f572bc91602ebc8261a6ffa16",
+      "packages/cardinal-mcp/src/validation.ts": "5d059adc11c3ea630d9fc895b03131ce9bf6dec60f05ceabe659a7110a0c4909",
+      "scripts/sync-necromance-mcp.mjs": "19c72457b58bb1f0bce6389d97f1e1a9f52ce1f13f239b91a5158afc61677346"
+    },
+    "digest": "c78a2616c604970940edb39c630b75dcc415a92f70065539971b18e0a615b2a0",
+    "legacyMasterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+  }
+}

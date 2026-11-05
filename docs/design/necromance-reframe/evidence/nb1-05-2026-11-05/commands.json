@@ -1,0 +1,49 @@
+{
+  "scope": "NB1_05_API_AND_COMPATIBILITY_VERIFICATION",
+  "results": [
+    {
+      "command": "npm run build -w @necromance/cardinal-engine",
+      "exitCode": 0,
+      "elapsedMs": 3151,
+      "output": "docs/design/necromance-reframe/evidence/nb1-05-2026-11-05/build-engine.txt"
+    },
+    {
+      "command": "npm run build -w @necromance/core-runtime",
+      "exitCode": 0,
+      "elapsedMs": 1874,
+      "output": "docs/design/necromance-reframe/evidence/nb1-05-2026-11-05/build-runtime.txt"
+    },
+    {
+      "command": "npm run build -w @necromance/cardinal-mcp",
+      "exitCode": 0,
+      "elapsedMs": 1504,
+      "output": "docs/design/necromance-reframe/evidence/nb1-05-2026-11-05/build-mcp.txt"
+    },
+    {
+      "command": "node scripts/audit-necromance-mcp.mjs",
+      "exitCode": 0,
+      "elapsedMs": 414,
+      "output": "docs/design/necromance-reframe/evidence/nb1-05-2026-11-05/api-audit.json"
+    },
+    {
+      "command": "npm run test:contracts -w @necromance/cardinal-mcp",
+      "exitCode": 0,
+      "elapsedMs": 4185,
+      "output": "docs/design/necromance-reframe/evidence/nb1-05-2026-11-05/mcp-contract-tests.txt"
+    },
+    {
+      "command": "node scripts/audit-necromance-legacy-ledger.mjs",
+      "exitCode": 0,
+      "elapsedMs": null,
+      "output": "docs/design/necromance-reframe/evidence/nb1-05-2026-11-05/previous-ledger-audit.json",
+      "timingNote": "Exit code captured; elapsed time not measured."
+    },
+    {
+      "command": "node scripts/audit-necromance-save-contract.mjs",
+      "exitCode": 0,
+      "elapsedMs": null,
+      "output": "docs/design/necromance-reframe/evidence/nb1-05-2026-11-05/previous-save-contract-audit.json",
+      "timingNote": "Exit code captured; elapsed time not measured."
+    }
+  ]
+}

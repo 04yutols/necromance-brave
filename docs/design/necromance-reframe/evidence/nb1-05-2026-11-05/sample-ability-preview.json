@@ -1,0 +1,37 @@
+{
+  "apiVersion": "1.0.0",
+  "rulesetVersion": null,
+  "gameRuntimeAvailable": false,
+  "scope": "ABILITY_CALCULATION_ONLY",
+  "foundationDigest": "d4876b6be12ddd1f4a0879a27e5e5671a418214700adbeec930e365ce02274f5",
+  "userId": "PROTAGONIST",
+  "abilityId": "NRA_BIND",
+  "learningState": "INITIAL_LEARNED",
+  "deploymentState": "PROTAGONIST",
+  "requiredForm": "ANY",
+  "formState": "UNLEARNED",
+  "executionAuthorized": false,
+  "calculation": {
+    "id": "NRA_BIND",
+    "source": "NECROMANCY",
+    "user": "PROTAGONIST",
+    "target": "ENEMY",
+    "effect": "BIND",
+    "spCost": 12,
+    "nextWait": 16,
+    "potencyBps": 10000,
+    "duration": {
+      "unit": "ACTOR_OPPORTUNITY",
+      "owner": "USER",
+      "opportunities": 1,
+      "expiresAt": "FUTURE_OPPORTUNITY_START"
+    },
+    "requiredCore": null,
+    "requiredForm": "ANY",
+    "preparationSource": "NECROMANCY",
+    "resourceOwner": "PROTAGONIST",
+    "sourceLevel": 1,
+    "basisStat": "dex",
+    "rawPower": 8
+  }
+}

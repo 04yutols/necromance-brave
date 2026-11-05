@@ -1,0 +1,14 @@
+
+> @necromance/cardinal-mcp@2.0.0 build
+> node ../../scripts/sync-necromance-mcp.mjs && tsc -p tsconfig.json && node ../../scripts/sync-necromance-mcp.mjs --check
+
+{"scope":"MCP_CONTRACT_SOURCES_ONLY","passed":true,"check":false,"files":11,"digest":"c78a2616c604970940edb39c630b75dcc415a92f70065539971b18e0a615b2a0"}
+src/__tests__/mcp.test.ts(66,46): error TS2339: Property 'gameRuntimeAvailable' does not exist on type '{}'.
+src/__tests__/mcp.test.ts(67,46): error TS2339: Property 'rulesetVersion' does not exist on type '{}'.
+npm error Lifecycle script `build` failed with error:
+npm error code 2
+npm error path /Users/yuto/workspace/necromance-brave/packages/cardinal-mcp
+npm error workspace @necromance/cardinal-mcp@2.0.0
+npm error location /Users/yuto/workspace/necromance-brave/packages/cardinal-mcp
+npm error command failed
+npm error command sh -c node ../../scripts/sync-necromance-mcp.mjs && tsc -p tsconfig.json && node ../../scripts/sync-necromance-mcp.mjs --check

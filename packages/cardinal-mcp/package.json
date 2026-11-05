@@ -12,8 +12,9 @@
     "zod": "^4.6.7"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "test": "node --test dist/__tests__/*.test.js"
+    "build": "node ../../scripts/sync-necromance-mcp.mjs && tsc -p tsconfig.json && node ../../scripts/sync-necromance-mcp.mjs --check",
+    "test": "node --test dist/__tests__/*.test.js",
+    "test:contracts": "node --test dist/__tests__/mcp.test.js dist/__tests__/world-foundation.test.js dist/__tests__/necromance-foundation.test.js dist/__tests__/necromance-api.test.js"
   },
   "type": "module",
   "license": "UNLICENSED"

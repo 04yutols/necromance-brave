@@ -11,11 +11,14 @@ export {auditWorldSimulation} from './simulator/WorldSimulationAuditor.js';
 export { MonteCarloCTBSimulator } from './simulator/MonteCarloCTBSimulator.js';
 import { CardinalMcpToolkit, SemanticFloorIntent } from './tools.js';
 import { readCardinalResource, RESOURCE_URIS } from './resources.js';
+import { TOOL_DEFINITIONS } from './toolDefinitions.js';
+import { callNecromanceApiTool, isNecromanceApiTool } from './necromance.js';
 export { CardinalMcpToolkit } from './tools.js';
 export { readCardinalResource } from './resources.js';
 
 export async function callCardinalTool(name: string, args: Record<string, unknown>) {
   args = validateToolArguments(name, args);
+  if (isNecromanceApiTool(name)) return callNecromanceApiTool(name, args);
   const floor = args.floor as number;
   switch (name) {
     case 'cardinal_compile_necromance_foundation': return NecromanceFoundation.generate(args);
@@ -44,9 +47,16 @@ export async function callCardinalTool(name: string, args: Record<string, unknow
 }
 
 async function main() {
-  if (process.argv.includes('--self-test')) { const crossover = CardinalFloorScaler.verifyCrossoverInequalities(100); console.log(JSON.stringify({ crossover, floors: CardinalMcpToolkit.computeFloorScaling(1, 100).length })); if (!crossover.passed) process.exitCode = 1; }
+  if (process.argv.includes('--list-tools')) console.log(JSON.stringify(TOOL_DEFINITIONS, null, 2));
+  else if (process.argv.includes('--list-resources')) console.log(JSON.stringify(RESOURCE_URIS, null, 2));
+  else if (process.argv.includes('--resource')) console.log(JSON.stringify(readCardinalResource(process.argv[process.argv.indexOf('--resource') + 1] ?? ''), null, 2));
+  else if (process.argv.includes('--self-test')) { const crossover = CardinalFloorScaler.verifyCrossoverInequalities(100); console.log(JSON.stringify({ crossover, floors: CardinalMcpToolkit.computeFloorScaling(1, 100).length })); if (!crossover.passed) process.exitCode = 1; }
   else if (process.argv.includes('--call')) {
-    const idx = process.argv.indexOf('--call'); console.log(JSON.stringify(await callCardinalTool(process.argv[idx + 1], JSON.parse(process.argv[idx + 2] ?? '{}')), null, 2));
+    const idx = process.argv.indexOf('--call');
+    let args: Record<string, unknown>;
+    try { args = JSON.parse(process.argv[idx + 2] ?? '{}'); }
+    catch { throw new NecromanceContractError({ code: 'INVALID_JSON_INPUT', severity: 'ERROR', path: '$', ruleId: 'AUTH-02', relatedIds: [], message: 'CLI arguments must be JSON.', repairHint: 'Pass one valid JSON object after the tool name.' }); }
+    console.log(JSON.stringify(await callCardinalTool(process.argv[idx + 1], args), null, 2));
   } else if (process.argv.includes('--sse')) { const http = await startSseServer(callCardinalTool, Number(process.env.PORT ?? 3100)); console.error(`Cardinal SSE listening on 127.0.0.1:${(http.address() as { port: number }).port}`); }
   else await startStdioServer(callCardinalTool);
 }

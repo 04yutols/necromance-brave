@@ -1,0 +1,14 @@
+
+> @necromance/cardinal-mcp@2.0.0 build
+> node ../../scripts/sync-necromance-mcp.mjs && tsc -p tsconfig.json && node ../../scripts/sync-necromance-mcp.mjs --check
+
+{"scope":"MCP_CONTRACT_SOURCES_ONLY","passed":true,"check":false,"files":11,"digest":"0aafe21f70d804d3f52d2880132199d89ad8017ae8b92fb8019a323cee0d3205"}
+src/necromance.ts(87,49): error TS2339: Property 'speciesId' does not exist on type 'NecromanceOrigin'.
+  Property 'speciesId' does not exist on type '{ kind: "PERSON" | "TRANSFORMED_PERSON" | "PERSONALITY_BOUND" | "COPIED_SOUL" | "HERO_SOUL" | "MONARCH_REMNANT" | "UNKNOWN"; sourceId: string; }'.
+npm error Lifecycle script `build` failed with error:
+npm error code 2
+npm error path /Users/yuto/workspace/necromance-brave/packages/cardinal-mcp
+npm error workspace @necromance/cardinal-mcp@2.0.0
+npm error location /Users/yuto/workspace/necromance-brave/packages/cardinal-mcp
+npm error command failed
+npm error command sh -c node ../../scripts/sync-necromance-mcp.mjs && tsc -p tsconfig.json && node ../../scripts/sync-necromance-mcp.mjs --check

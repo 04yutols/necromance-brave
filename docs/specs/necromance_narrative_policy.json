@@ -1,0 +1,60 @@
+{
+  "policyVersion": "1.0.0",
+  "scope": "AUTHORING_POLICY_NOT_VALIDATED_NARRATIVE_PACK",
+  "bindingRuntimeAvailable": false,
+  "zeroEmoji": true,
+  "forbiddenTermsRegistry": "NarrativeGovernance.FORBIDDEN_TERMS",
+  "characterNames": "SyllableNameGenerator_OR_ROLE_OR_STANDARD_PLACEHOLDER",
+  "world": "DEMON_REALM_ABYSS_1_TO_100",
+  "protagonist": "DARK_DEMON_HERO_NECROMANCER",
+  "companionSoul": {
+    "independentActor": false,
+    "commandable": false,
+    "consumable": false
+  },
+  "legacyVariables": [
+    "player_name",
+    "player_weapon",
+    "player_weapon_type",
+    "ally_dps",
+    "ally_dps_weapon",
+    "ally_tank",
+    "ally_tank_weapon",
+    "ally_heal",
+    "floor",
+    "tier_theme",
+    "boss_name",
+    "gimmick_name",
+    "sub_dungeon_name",
+    "unique_weapon",
+    "tier_low_ore",
+    "tier_high_ore"
+  ],
+  "legacyAllyVariables": [
+    "ally_dps",
+    "ally_dps_weapon",
+    "ally_tank",
+    "ally_tank_weapon",
+    "ally_heal"
+  ],
+  "legacyVariablePolicy": "Names preserved for compatibility; new bindings and absent slots require NB1-06. Never substitute undead positions for legacy living roles.",
+  "requiredLegacyAnchors": false,
+  "legacySpireLoreRequired": false,
+  "knowledgePolicy": "No undisclosed identities, events or counts. Authoring resources are developer data, not player knowledge projections.",
+  "abilityNaming": {
+    "formalNamesAvailable": false,
+    "status": "PROVISIONAL_DESIGN_ONLY",
+    "sources": {
+      "WEAPON": "動作・扱い",
+      "UNDEAD": "骨格・生態",
+      "NECROMANCY": "楔・残響・弔い",
+      "HERO": "誓い・護り・意志",
+      "RESONANCE": "二つの力のつながり",
+      "DEMON_FORM": "変容後の作用"
+    },
+    "stableIdsIndependentOfNames": true,
+    "legacyNamesAutomaticallyAdopted": false,
+    "earlyPlotSecretsInNames": false
+  },
+  "nextTask": "NB1-06"
+}

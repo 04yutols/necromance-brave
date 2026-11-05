@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: toolkit and five resource contracts
+ok 1 - toolkit and five resource contracts
+  ---
+  duration_ms: 1.896916
+  type: 'test'
+  ...
+# Subtest: soul coefficient resources and baked packages reject stale or mismatched souls
+ok 2 - soul coefficient resources and baked packages reject stale or mismatched souls
+  ---
+  duration_ms: 13.56575
+  type: 'test'
+  ...
+# Subtest: progression resources and baking reject stale XP, DEF and AGI definitions
+ok 3 - progression resources and baking reject stale XP, DEF and AGI definitions
+  ---
+  duration_ms: 5.273833
+  type: 'test'
+  ...
+# Subtest: trap resources and baked chest context include the canonical mimic and current rules
+ok 4 - trap resources and baked chest context include the canonical mimic and current rules
+  ---
+  duration_ms: 2.605875
+  type: 'test'
+  ...
+# Subtest: MCP stdio initialize, tools, resource and errors are valid JSON-RPC without log noise
+ok 5 - MCP stdio initialize, tools, resource and errors are valid JSON-RPC without log noise
+  ---
+  duration_ms: 439.061416
+  type: 'test'
+  ...
+# Subtest: narrative validators reject malformed bundles and baking never accepts invalid HP or narrative
+ok 6 - narrative validators reject malformed bundles and baking never accepts invalid HP or narrative
+  ---
+  duration_ms: 7.040459
+  type: 'test'
+  ...
+# Subtest: special encounter audits are exposed through the existing tool without applying floor-boss target bands
+ok 7 - special encounter audits are exposed through the existing tool without applying floor-boss target bands
+  ---
+  duration_ms: 70.541834
+  type: 'test'
+  ...
+# Subtest: modern party snapshots audit current skills and reject future floor growth or ambiguous special modes
+ok 8 - modern party snapshots audit current skills and reject future floor growth or ambiguous special modes
+  ---
+  duration_ms: 24.857916
+  type: 'test'
+  ...
+# Subtest: modern audits enforce the separate pre-seal XP cap and keep one-shot diagnostics separate from acceptance
+ok 9 - modern audits enforce the separate pre-seal XP cap and keep one-shot diagnostics separate from acceptance
+  ---
+  duration_ms: 5.270334
+  type: 'test'
+  ...
+# Subtest: campaign audits expose standard and milestone definitions and require party snapshots
+ok 10 - campaign audits expose standard and milestone definitions and require party snapshots
+  ---
+  duration_ms: 4.575833
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1295.145375

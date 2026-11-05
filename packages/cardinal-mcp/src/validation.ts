@@ -1,5 +1,6 @@
 import { COMBAT_RULES, parseNecromanceFoundationIntent, necromanceFail } from '@necromance/cardinal-engine';
 import { z } from 'zod';
+import { assertNecromanceJson, isNecromanceApiTool, validateNecromanceApiArguments, rejectUnavailableNecromanceTool, hasNecromanceEnvelope } from './necromance.js';
 const floor = z.number().int().min(1).max(100), seed = z.number().int().min(0).max(0xffffffff).optional();
 const skeletons = z.object({ fieldMobs: z.array(z.string()).length(2), subDungeonMob: z.string(), labyrinthMob: z.string(), eliteA: z.string(), eliteB: z.string(), subBoss: z.string(), floorBoss: z.string() });
 const intent = z.object({ floor, masterSeed: seed, storyThemeTitle: z.string().min(1), spotNames: z.array(z.string().min(1)).length(6), selectedSkeletons: skeletons, subDungeonCombatRule: z.enum(['RULE_A_SEAL_CORE', 'RULE_B_PART_BREAK', 'RULE_C_VIP_RESCUE', 'RULE_D_TREASURE_HUNT', 'RULE_E_MIRROR_DUEL']), bossPhase2Concept: z.string().min(1) });
@@ -16,15 +17,19 @@ const schemas: Record<string, z.ZodType> = {
   cardinal_bake_floor_package: z.object({ floor, masterSeed: seed, narrativeBundle: z.record(z.string(), z.unknown()).optional(), validatedNarrative: z.record(z.string(), z.unknown()).optional(), compiledManifest: z.record(z.string(), z.unknown()).optional(), intent: intent.optional() })
 };
 export function validateToolArguments(name: string, args: unknown): Record<string, unknown> {
+  if (isNecromanceApiTool(name)) return validateNecromanceApiArguments(name, args);
   if (name === 'cardinal_compile_necromance_foundation' || name === 'cardinal_validate_necromance_foundation') {
-    let serialized: string | undefined;
-    try { serialized = JSON.stringify(args); } catch { necromanceFail('NON_JSON_DATA', '$', 'AUTH-01', 'Expected finite acyclic JSON'); }
-    if (Buffer.byteLength(serialized ?? '', 'utf8') > 64 * 1024) necromanceFail('REQUEST_BUDGET', '$', 'AUTH-02', 'Foundation input exceeds request budget');
+    assertNecromanceJson(args);
     if (name === 'cardinal_compile_necromance_foundation') return parseNecromanceFoundationIntent(args) as unknown as Record<string, unknown>;
     if (!args || typeof args !== 'object' || Array.isArray(args) || Object.keys(args).join(',') !== 'package') necromanceFail('INVALID_OBJECT', '$', 'AUTH-02', 'Expected exactly one package field');
     return args as Record<string, unknown>;
   }
+  rejectUnavailableNecromanceTool(name);
   if (!schemas[name]) throw new Error(`Unknown tool: ${name}`);
+  // Legacy schemas may strip unknown fields. Refuse new-mode envelopes first.
+  if (hasNecromanceEnvelope(args)) {
+    necromanceFail('LEGACY_CONTRACT_ONLY', '$', 'AUTH-02', 'Use the versioned necromance API; this tool only executes the legacy contract');
+  }
   const parsed = schemas[name].parse(args) as Record<string, unknown>;
   if (['cardinal_generate_world_roster', 'cardinal_generate_party_quests', 'cardinal_audit_quest_experience'].includes(name) && Buffer.byteLength(JSON.stringify(parsed), 'utf8') > 1024 * 1024) throw new Error('World authoring input exceeds the request budget');
   return parsed;

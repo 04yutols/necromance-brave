@@ -1,0 +1,635 @@
+{
+  "schemaVersion": "1.0.0",
+  "apiVersion": "1.0.0",
+  "scope": "AUTHORING_CONTRACT_NOT_GAME_RUNTIME",
+  "foundationVersion": "1.0.0",
+  "rulesetVersion": null,
+  "requestBudgetBytes": 65536,
+  "capabilities": {
+    "foundationCompile": true,
+    "foundationValidate": true,
+    "combatInputValidation": true,
+    "abilityCalculationPreview": true,
+    "combatSimulation": false,
+    "formTransitions": false,
+    "acquisition": false,
+    "saveReadWrite": false,
+    "worldSimulation": false,
+    "narrativeBake": false,
+    "formalAbilityNames": false
+  },
+  "tools": [
+    {
+      "name": "cardinal_get_necromance_contract",
+      "description": "Get versioned authoring capabilities and resource routes. No game ruleset is published.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "apiVersion"
+        ],
+        "properties": {
+          "apiVersion": {
+            "const": "1.0.0"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "apiVersion",
+          "scope",
+          "rulesetVersion",
+          "gameRuntimeAvailable",
+          "foundationVersion",
+          "capabilities",
+          "resources",
+          "legacyToolNames",
+          "provenance"
+        ],
+        "properties": {
+          "apiVersion": {
+            "const": "1.0.0"
+          },
+          "scope": {
+            "const": "AUTHORING_CONTRACT_NOT_GAME_RUNTIME"
+          },
+          "rulesetVersion": {
+            "const": null
+          },
+          "gameRuntimeAvailable": {
+            "const": false
+          },
+          "foundationVersion": {
+            "const": "1.0.0"
+          },
+          "capabilities": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "foundationCompile",
+              "foundationValidate",
+              "combatInputValidation",
+              "abilityCalculationPreview",
+              "combatSimulation",
+              "formTransitions",
+              "acquisition",
+              "saveReadWrite",
+              "worldSimulation",
+              "narrativeBake",
+              "formalAbilityNames"
+            ],
+            "properties": {
+              "foundationCompile": {
+                "const": true
+              },
+              "foundationValidate": {
+                "const": true
+              },
+              "combatInputValidation": {
+                "const": true
+              },
+              "abilityCalculationPreview": {
+                "const": true
+              },
+              "combatSimulation": {
+                "const": false
+              },
+              "formTransitions": {
+                "const": false
+              },
+              "acquisition": {
+                "const": false
+              },
+              "saveReadWrite": {
+                "const": false
+              },
+              "worldSimulation": {
+                "const": false
+              },
+              "narrativeBake": {
+                "const": false
+              },
+              "formalAbilityNames": {
+                "const": false
+              }
+            }
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "legacyToolNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "provenance": {
+            "type": "object"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "cardinal_validate_necromance_combat_input",
+      "description": "Validate protagonist plus zero to three undead from a canonical foundation package. Does not simulate combat.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "apiVersion",
+          "foundation"
+        ],
+        "properties": {
+          "apiVersion": {
+            "const": "1.0.0"
+          },
+          "foundation": {
+            "type": "object",
+            "required": [
+              "kind",
+              "input",
+              "digest"
+            ],
+            "properties": {
+              "kind": {
+                "const": "NECROMANCE_FOUNDATION"
+              },
+              "input": {
+                "type": "object"
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "apiVersion",
+          "scope",
+          "rulesetVersion",
+          "gameRuntimeAvailable",
+          "valid",
+          "foundationDigest",
+          "party",
+          "simulation",
+          "diagnostics"
+        ],
+        "properties": {
+          "apiVersion": {
+            "const": "1.0.0"
+          },
+          "scope": {
+            "const": "COMBAT_DEFINITION_ONLY"
+          },
+          "rulesetVersion": {
+            "const": null
+          },
+          "gameRuntimeAvailable": {
+            "const": false
+          },
+          "valid": {
+            "const": true
+          },
+          "foundationDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "party": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "protagonistId",
+              "undeadIds",
+              "actorIds"
+            ],
+            "properties": {
+              "protagonistId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+              },
+              "undeadIds": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 3,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                }
+              },
+              "actorIds": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 4,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$"
+                }
+              }
+            }
+          },
+          "simulation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "available",
+              "reason"
+            ],
+            "properties": {
+              "available": {
+                "const": false
+              },
+              "reason": {
+                "const": "COMBAT_RUNTIME_NOT_IMPLEMENTED"
+              }
+            }
+          },
+          "diagnostics": {
+            "type": "array",
+            "maxItems": 0
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "cardinal_preview_necromance_ability",
+      "description": "Calculate canonical ability basis for a known individual. Catalog previews do not grant learning or authorize actions.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "apiVersion",
+          "foundation",
+          "userId",
+          "abilityId"
+        ],
+        "properties": {
+          "apiVersion": {
+            "const": "1.0.0"
+          },
+          "foundation": {
+            "type": "object",
+            "required": [
+              "kind",
+              "input",
+              "digest"
+            ],
+            "properties": {
+              "kind": {
+                "const": "NECROMANCE_FOUNDATION"
+              },
+              "input": {
+                "type": "object"
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "userId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+          },
+          "abilityId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "apiVersion",
+          "scope",
+          "rulesetVersion",
+          "gameRuntimeAvailable",
+          "foundationDigest",
+          "userId",
+          "abilityId",
+          "learningState",
+          "deploymentState",
+          "requiredForm",
+          "formState",
+          "executionAuthorized",
+          "calculation"
+        ],
+        "properties": {
+          "apiVersion": {
+            "const": "1.0.0"
+          },
+          "scope": {
+            "const": "ABILITY_CALCULATION_ONLY"
+          },
+          "rulesetVersion": {
+            "const": null
+          },
+          "gameRuntimeAvailable": {
+            "const": false
+          },
+          "foundationDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "userId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+          },
+          "abilityId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+          },
+          "learningState": {
+            "enum": [
+              "INITIAL_LEARNED",
+              "NOT_LEARNED",
+              "SPECIES_DEFINITION"
+            ]
+          },
+          "deploymentState": {
+            "enum": [
+              "PROTAGONIST",
+              "DEPLOYED",
+              "STANDBY"
+            ]
+          },
+          "requiredForm": {
+            "type": "string"
+          },
+          "formState": {
+            "const": "UNLEARNED"
+          },
+          "executionAuthorized": {
+            "const": false
+          },
+          "calculation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "source",
+              "user",
+              "target",
+              "effect",
+              "spCost",
+              "nextWait",
+              "potencyBps",
+              "duration",
+              "requiredCore",
+              "requiredForm",
+              "preparationSource",
+              "resourceOwner",
+              "sourceLevel",
+              "basisStat",
+              "rawPower"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^NRA_[A-Z_]+$"
+              },
+              "source": {
+                "enum": [
+                  "WEAPON",
+                  "UNDEAD",
+                  "NECROMANCY",
+                  "HERO",
+                  "RESONANCE",
+                  "DEMON_FORM"
+                ]
+              },
+              "user": {
+                "enum": [
+                  "PROTAGONIST",
+                  "UNDEAD"
+                ]
+              },
+              "target": {
+                "enum": [
+                  "ENEMY",
+                  "SELF",
+                  "ALLY",
+                  "DEPLOYED_UNDEAD"
+                ]
+              },
+              "effect": {
+                "enum": [
+                  "DAMAGE",
+                  "GUARD",
+                  "INTERRUPT",
+                  "BIND",
+                  "SUPPORT"
+                ]
+              },
+              "spCost": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "nextWait": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "potencyBps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "duration": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "unit"
+                    ],
+                    "properties": {
+                      "unit": {
+                        "const": "ACTION_RESOLUTION"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "unit",
+                      "owner",
+                      "opportunities",
+                      "expiresAt"
+                    ],
+                    "properties": {
+                      "unit": {
+                        "const": "ACTOR_OPPORTUNITY"
+                      },
+                      "owner": {
+                        "const": "USER"
+                      },
+                      "opportunities": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "expiresAt": {
+                        "const": "FUTURE_OPPORTUNITY_START"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "unit",
+                      "counts"
+                    ],
+                    "properties": {
+                      "unit": {
+                        "const": "CTB_COUNT"
+                      },
+                      "counts": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      }
+                    }
+                  }
+                ]
+              },
+              "requiredCore": {
+                "enum": [
+                  "DOMINION",
+                  "BINDING",
+                  "WARD",
+                  null
+                ]
+              },
+              "requiredForm": {
+                "enum": [
+                  "NORMAL",
+                  "ACTIVE",
+                  "ANY"
+                ]
+              },
+              "preparationSource": {
+                "enum": [
+                  "HERO",
+                  "NECROMANCY",
+                  null
+                ]
+              },
+              "resourceOwner": {
+                "enum": [
+                  "PROTAGONIST",
+                  "UNDEAD"
+                ]
+              },
+              "sourceLevel": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "basisStat": {
+                "enum": [
+                  "atk",
+                  "def",
+                  "dex"
+                ]
+              },
+              "rawPower": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "foundationTools": [
+    "cardinal_compile_necromance_foundation",
+    "cardinal_validate_necromance_foundation"
+  ],
+  "resources": [
+    {
+      "uri": "cardinal://necromance/v1/capabilities",
+      "type": "CAPABILITIES",
+      "stage": "IMPLEMENTED"
+    },
+    {
+      "uri": "cardinal://necromance/v1/foundation-rules",
+      "type": "FOUNDATION_RULES",
+      "stage": "IMPLEMENTED"
+    },
+    {
+      "uri": "cardinal://necromance/v1/skill-adoption-ledger",
+      "type": "LEGACY_SKILL_ADOPTION",
+      "stage": "DESIGN_ONLY"
+    },
+    {
+      "uri": "cardinal://necromance/v1/save-event-contract",
+      "type": "SAVE_EVENT_CONTRACT",
+      "stage": "DESIGN_ONLY"
+    },
+    {
+      "uri": "cardinal://necromance/v1/narrative-policy",
+      "type": "NARRATIVE_POLICY",
+      "stage": "DESIGN_ONLY"
+    }
+  ],
+  "unsupportedOperations": {
+    "cardinal_audit_necromance_combat": "NB2-04",
+    "cardinal_bake_necromance_package": "NB1-06",
+    "cardinal_read_necromance_save": "NB2-01",
+    "cardinal_audit_necromance_world": "NB5-02"
+  },
+  "legacy": {
+    "contractId": "CARDINAL_LEGACY_API-2.0.0",
+    "toolNames": [
+      "cardinal_compute_floor_scaling",
+      "cardinal_compile_semantic_intent",
+      "cardinal_generate_unique_weapon",
+      "cardinal_validate_narrative_and_script",
+      "cardinal_audit_combat_simulation",
+      "cardinal_bake_floor_package",
+      "cardinal_generate_world_roster",
+      "cardinal_generate_party_quests",
+      "cardinal_audit_quest_experience",
+      "cardinal_audit_world_simulation"
+    ],
+    "resourcePrefix": "cardinal://legacy/v2/",
+    "originalResourceAliasesPreserved": true,
+    "newModeFallback": false
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "scope": "LEGACY_ADOPTION_LEDGER_DESIGN_ONLY",
+  "passed": true,
+  "checks": [
+    {
+      "id": "source-version-and-identity",
+      "passed": true,
+      "detail": {
+        "path": "docs/specs/weapon_sword_skills_master.json",
+        "sha256": "c8714702c6dc21bea83419a4113f011954bbafe7d34bdaeb86ac0beb015a85a4",
+        "skillCount": 84
+      }
+    },
+    {
+      "id": "all-84-source-ids-exactly-once",
+      "passed": true,
+      "detail": 84
+    },
+    {
+      "id": "legacy-definition-fields-and-digests",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "seven-weapons-twelve-each",
+      "passed": true,
+      "detail": [
+        {
+          "weapon": "SWORD_1H",
+          "count": 12
+        },
+        {
+          "weapon": "RAPIER",
+          "count": 12
+        },
+        {
+          "weapon": "AXE_2H",
+          "count": 12
+        },
+        {
+          "weapon": "SCYTHE",
+          "count": 12
+        },
+        {
+          "weapon": "KATANA",
+          "count": 12
+        },
+        {
+          "weapon": "DAGGER",
+          "count": 12
+        },
+        {
+          "weapon": "MACE_2H",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "id": "design-targets-are-not-runtime-ids",
+      "passed": true,
+      "detail": 28
+    },
+    {
+      "id": "individual-decisions-and-target-references",
+      "passed": true,
+      "detail": {
+        "KEEP_AS_WEAPON": 7,
+        "REUSE_EFFECT": 52,
+        "REBUILD_NEW_SKILL": 16,
+        "LEGACY_ONLY": 9
+      }
+    },
+    {
+      "id": "live-reference-path-symbol-line-and-hash",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "all-fourteen-equipment-souls-and-no-conversion",
+      "passed": true,
+      "detail": 14
+    },
+    {
+      "id": "soul-taxonomy-and-related-assets",
+      "passed": true,
+      "detail": [
+        "旧剣技派生変異",
+        "旧戦績/秘匿権能",
+        "旧ソウル係数/バースト",
+        "新基礎18能力"
+      ]
+    },
+    {
+      "id": "human-table-covers-each-id-once",
+      "passed": true,
+      "detail": "84 decisions share the same reasons"
+    }
+  ],
+  "inputSha256": {
+    "docs/specs/necromance_legacy_skill_ledger.json": "e9569fb66dbabe298d0e3cb7a01c3ea2d715e220d7f60cb0532eb7882db4a391",
+    "docs/specs/weapon_sword_skills_master.json": "c8714702c6dc21bea83419a4113f011954bbafe7d34bdaeb86ac0beb015a85a4",
+    "docs/specs/necromance_legacy_skill_ledger_spec.md": "6671f88b282f3aebc46c87b5bacad9bda4d32b21eea17c1195e67a97639adfb6",
+    "packages/cardinal-engine/src/skills/CardinalSwordSkillRules.ts": "21e13c0d078ab81f5e2ab3c982e9053b718fb6155f3e5056fae1b8722c8732eb",
+    "packages/core-runtime/src/combat/WeaponProficiencyManager.ts": "4a996f0c2b443a2a5885c964e60ac38d970cc4e36b118db993ee77f7c8780f66",
+    "packages/cardinal-engine/src/skills/CardinalSkillMasteryRules.ts": "c363ed835b450a67411b4edc0f38ac8cecc59246e987850429a3bc59d17f62df",
+    "packages/core-runtime/src/combat/SkillMasteryManager.ts": "47669582a14bbe1f84f70e7a99429bdf7142a9786727ebe864e52b26158f9941",
+    "packages/core-runtime/src/ai/AllyCombatAIEngine.ts": "10377400b2dd5a9d56e53a797071a05f432085a65780e9800eef1b35448f0b0b",
+    "packages/core-runtime/src/combat/SwordSkillPlanner.ts": "8add44f9595a7fc0d39dd7c6b58e068fe12e1efdabed2421c24509649fe59b24",
+    "packages/core-runtime/src/combat/CombatSession.ts": "5ba2953daa85394a1d51cc704c01bd368c546f5364c6aa367c80502511f3d51d",
+    "packages/ui-client/src/renderer/BattleVisualPolicy.ts": "b4d78bc99138226f844202a1fbaedb07814f2aae08f65bc728707e008ba74554",
+    "packages/cardinal-engine/src/visual/CardinalSkillDirector.ts": "746620af0f8eadcd0af8fc0f5d109fc6c6adf1605b40a179b7b18519ed9f0d46",
+    "packages/ui-client/src/SupportScreens.ts": "385850ab4b6641ea0cc553e6272734da2424cb4c16ab7d1a4aa067fc3833255e",
+    "packages/ui-client/src/BattleQuickSkills.ts": "5610e47dea546eaa302586fdcf13a7558690ed50464c906fedef13950030f017",
+    "packages/core-runtime/src/store/LocalSaveCodec.ts": "e697049f8f67821d44522791d1f6d6eb3a5b61df3e181a0da2e5cef31e8fdda1"
+  },
+  "notExecuted": [
+    "New skill implementation and acquisition",
+    "New combat balance",
+    "New asset conversion or save migration",
+    "UI/device validation"
+  ]
+}

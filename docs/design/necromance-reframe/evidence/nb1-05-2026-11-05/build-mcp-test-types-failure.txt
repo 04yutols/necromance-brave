@@ -1,0 +1,14 @@
+
+> @necromance/cardinal-mcp@2.0.0 build
+> node ../../scripts/sync-necromance-mcp.mjs && tsc -p tsconfig.json && node ../../scripts/sync-necromance-mcp.mjs --check
+
+{"scope":"MCP_CONTRACT_SOURCES_ONLY","passed":true,"check":false,"files":11,"digest":"214d2d4faefab8c590fad8aa4eb71f8d1c239371087ac33c8a374fda8c1f791f"}
+src/__tests__/necromance-api.test.ts(139,105): error TS2339: Property 'text' does not exist on type '{ uri: string; text: string; mimeType?: string | undefined; _meta?: Record<string, unknown> | undefined; } | { uri: string; blob: string; mimeType?: string | undefined; _meta?: Record<string, unknown> | undefined; }'.
+  Property 'text' does not exist on type '{ uri: string; blob: string; mimeType?: string | undefined; _meta?: Record<string, unknown> | undefined; }'.
+npm error Lifecycle script `build` failed with error:
+npm error code 2
+npm error path /Users/yuto/workspace/necromance-brave/packages/cardinal-mcp
+npm error workspace @necromance/cardinal-mcp@2.0.0
+npm error location /Users/yuto/workspace/necromance-brave/packages/cardinal-mcp
+npm error command failed
+npm error command sh -c node ../../scripts/sync-necromance-mcp.mjs && tsc -p tsconfig.json && node ../../scripts/sync-necromance-mcp.mjs --check

@@ -1,0 +1,9 @@
+{
+  "code": "UNKNOWN_INDIVIDUAL",
+  "severity": "ERROR",
+  "path": "$.userId",
+  "ruleId": "HERO-02",
+  "relatedIds": [],
+  "message": "User must be the protagonist or an owned undead, never the companion soul",
+  "repairHint": "Use the foundation contract and canonical catalog; do not coerce legacy data."
+}

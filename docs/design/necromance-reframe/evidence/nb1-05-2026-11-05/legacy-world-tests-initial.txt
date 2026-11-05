@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: world generation and experience tools use canonical engine functions and reject excess arguments
+ok 1 - world generation and experience tools use canonical engine functions and reject excess arguments
+  ---
+  duration_ms: 44.72925
+  type: 'test'
+  ...
+# Subtest: authored Cardinal quests are identical in MCP, game acceptance and restored contracts
+ok 2 - authored Cardinal quests are identical in MCP, game acceptance and restored contracts
+  ---
+  duration_ms: 39.204084
+  type: 'test'
+  ...
+# Subtest: actual stdio protocol exposes canonical generators and the live world simulator
+ok 3 - actual stdio protocol exposes canonical generators and the live world simulator
+  ---
+  duration_ms: 403.936041
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 859.672959

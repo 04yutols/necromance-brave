@@ -1,0 +1,6 @@
+
+> @necromance/cardinal-mcp@2.0.0 build
+> node ../../scripts/sync-necromance-mcp.mjs && tsc -p tsconfig.json && node ../../scripts/sync-necromance-mcp.mjs --check
+
+{"scope":"MCP_CONTRACT_SOURCES_ONLY","passed":true,"check":false,"files":11,"digest":"c78a2616c604970940edb39c630b75dcc415a92f70065539971b18e0a615b2a0"}
+{"scope":"MCP_CONTRACT_SOURCES_ONLY","passed":true,"check":true,"files":11,"digest":"c78a2616c604970940edb39c630b75dcc415a92f70065539971b18e0a615b2a0"}

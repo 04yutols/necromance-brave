@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: public manifest, output contracts and legacy tool identities agree
+ok 1 - public manifest, output contracts and legacy tool identities agree
+  ---
+  duration_ms: 1.861333
+  type: 'test'
+  ...
+# Subtest: combat definitions support zero through three deployed, twelve owned and repeated species without simulation
+ok 2 - combat definitions support zero through three deployed, twelve owned and repeated species without simulation
+  ---
+  duration_ms: 25.539291
+  type: 'test'
+  ...
+# Subtest: ability previews use canonical Rules for six sources and retain learning, core, species and standby boundaries
+ok 3 - ability previews use canonical Rules for six sources and retain learning, core, species and standby boundaries
+  ---
+  duration_ms: 27.313792
+  type: 'test'
+  ...
+# Subtest: version, finite JSON, shape, origin, ownership and canonical package drift fail without coercion
+ok 4 - version, finite JSON, shape, origin, ownership and canonical package drift fail without coercion
+  ---
+  duration_ms: 8.806125
+  type: 'test'
+  ...
+# Subtest: new envelopes never enter a legacy four-person, narrative or bake path
+ok 5 - new envelopes never enter a legacy four-person, narrative or bake path
+  ---
+  duration_ms: 4.931917
+  type: 'test'
+  ...
+# Subtest: versioned resources preserve all legacy contents and expose actual foundation, design adoption and narrative boundaries
+ok 6 - versioned resources preserve all legacy contents and expose actual foundation, design adoption and narrative boundaries
+  ---
+  duration_ms: 1.863292
+  type: 'test'
+  ...
+# Subtest: CLI tools, resources, structured failures and successful results match library execution
+ok 7 - CLI tools, resources, structured failures and successful results match library execution
+  ---
+  duration_ms: 2937.714416
+  type: 'test'
+  ...
+# Subtest: actual SDK stdio validates advertised output schemas, resources, templates and structured diagnostic failures
+ok 8 - actual SDK stdio validates advertised output schemas, resources, templates and structured diagnostic failures
+  ---
+  duration_ms: 328.977416
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3713.289125

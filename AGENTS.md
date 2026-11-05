@@ -5,7 +5,7 @@ Codex・Claude Code・Cursor等のコーディングエージェントは、実�
 
 ## 0. 新方式の正本と着手入口（2026-11-05）
 
-新方式は[魔界・死霊方式の規則正本](docs/specs/necromance_rules_authority_spec.md)（文書契約版 `NB-RULES-DESIGN-1.3.0`）を読む。[旧契約の棚卸し](docs/specs/necromance_legacy_contract_inventory.md)で旧仕様・技能・マスタの適用先を確認する。文書契約版を実行用`rulesetVersion`へ代入しない。NB1-02の基礎計算版で型・Rules・生成とMCP検証を実装した。新戦闘/世界Runtime・保存・UIは未実装で、計画JSONのゲーム実行規則版は`null`である。
+新方式は[魔界・死霊方式の規則正本](docs/specs/necromance_rules_authority_spec.md)（文書契約版 `NB-RULES-DESIGN-1.4.0`）を読む。[旧契約の棚卸し](docs/specs/necromance_legacy_contract_inventory.md)で旧仕様・技能・マスタの適用先を確認する。文書契約版を実行用`rulesetVersion`へ代入しない。NB1-02の基礎計算版で型・Rules・生成とMCP検証、[NB1-05制作API](docs/specs/necromance_mcp_api_spec.md)で対応機能・編成定義/能力計算・版付きリソースと旧互換の分岐を実装した。新戦闘/世界Runtime・保存・UIは未実装で、計画JSONのゲーム実行規則版は`null`である。
 
 [開発・品質改善ロードマップ](docs/design/quality-improvement-roadmap.md)、[実行設計](docs/design/necromance-reframe/cardinal-agent-execution-design.md)、[タスクJSON](docs/design/necromance-reframe/agent-tasks.json)を読む。JSONを状態・依存・着手ファイル・検証プロファイルの正本とし、`node docs/design/necromance-reframe/validate-agent-plan.mjs`で検査する。NB0の設計は採用済みであり、旧文書の未決定から再比較しない。
 
