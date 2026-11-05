@@ -65,3 +65,9 @@ NB2-03のform profileは旧二実行版の再生・獲得/指揮に加え、14�
 nb2 profileは共通前提、新獲得/指揮/形態テスト、独立実行APIのCLI/stdio/localhost SSE、正規Runtimeの1,000試行と追加250比較、ゲート回帰を実行する。SMOKE、空/重複/部分試行、弱めた既定基準、未完の比較、改変/欠落artifactを合格にしない。combat-1000の成功は実行版・件数・基準・完全記録と圧縮artifactのバイト/展開SHA-256を要求する。
 
 `npm run verify:necromance:nb2 -- --output dist/necromance-verification/nb2-UNIQUE`を使う。完全な再現記録はcombat-1000/combat-artifacts/trials.json.gz、stdoutは要約JSON。直接監査は`node scripts/audit-necromance-combat.mjs --output dist/necromance-verification/combat-UNIQUE`で新規出力する。NB2ゲートはヘッドレスの限定実装/監査だけを判定する。正式な物語習得・到達、世界、UI/自然進行/実機/IndexedDB実ブラウザーは別の未実施として保持し、gameはNOT_READY/終了3を維持する。
+
+## NB3-01の設計検査
+
+engineをビルド後、`node scripts/audit-necromance-opening-design.mjs`で[序盤の著作](necromance_opening_story_design_spec.md)を点検する。タスクJSONの`necromance-opening-design`は設計用のコマンド集合であり、統合CLIの新しい実行profileではない。`--input FILE`は読取専用の設計検査で、変異入力の診断にも使う。stdoutへJSONを返し、違反は非ゼロ。実行結果を毎回新しい証跡へ保存する。
+
+共通のNarrativeGovernanceから語彙/変数を検査し、構造化した事実のproducer・依存・話者・分岐、設計上の可視条件を点検する。紙上ケースの所持数/結果は仮定で、正規獲得・到達・保存を実行した結果ではない。自由文の意味は原本との内容レビューを併用する。NB3-01の成功だけでは`playable-narrative`をnotExecutedから外さず、gameゲートも変更しない。

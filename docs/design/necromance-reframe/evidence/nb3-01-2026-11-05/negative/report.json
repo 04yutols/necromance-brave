@@ -1,0 +1,308 @@
+{
+  "scope": "DESIGN_CHECKER_NEGATIVE_EXPERIMENTS_NOT_GAMEPLAY",
+  "passed": true,
+  "observations": [
+    {
+      "id": "early-contact",
+      "sourceSha256": "90325acae100f54ca70c3da3398ec88c6e1f8f1670469d8b4244af0a0b998630",
+      "patches": [
+        {
+          "op": "replace",
+          "path": "/events/10/requiresFacts",
+          "value": [
+            "NBO_PURPOSE"
+          ]
+        }
+      ],
+      "mutatedInputSha256": "f240557ced4319e23f654235c42bbec33db6fb1418ffb8d5e2da35da1815d93b",
+      "expectedCheck": "canonical-first-observation-and-contact",
+      "expectedExitCode": 1,
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 44,
+      "rejected": true,
+      "logs": {
+        "stdout": {
+          "path": "early-contact/stdout.txt",
+          "sha256": "cda8e1aaf6b3ec03c863e243e42609dbb9226c9e41a8063c676de7b988de5b30"
+        },
+        "stderr": {
+          "path": "early-contact/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "cycle",
+      "sourceSha256": "90325acae100f54ca70c3da3398ec88c6e1f8f1670469d8b4244af0a0b998630",
+      "patches": [
+        {
+          "op": "add",
+          "path": "/events/0/requiresFacts/-",
+          "value": "NBO_FIRST_LOOP_RETURNED"
+        }
+      ],
+      "mutatedInputSha256": "b89165fae82c8dcf62fa974ac07afdd0d8995ab719e30d74e505d1f8515e10df",
+      "expectedCheck": "acyclic-knowledge-graph",
+      "expectedExitCode": 1,
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 37,
+      "rejected": true,
+      "logs": {
+        "stdout": {
+          "path": "cycle/stdout.txt",
+          "sha256": "91d025fda3eb838bc4b1c04d2f1f6ff43a34b5f666f7aa3d7975c29d5e9fc725"
+        },
+        "stderr": {
+          "path": "cycle/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "future-knowledge",
+      "sourceSha256": "90325acae100f54ca70c3da3398ec88c6e1f8f1670469d8b4244af0a0b998630",
+      "patches": [
+        {
+          "op": "add",
+          "path": "/scenes/0/usesFacts/-",
+          "value": "NB_FACT_REMNANT"
+        }
+      ],
+      "mutatedInputSha256": "134781fbfba3aa053900837a1d2f94733fb3a0ef30e63da8c3176bd899a74831",
+      "expectedCheck": "scene-knowledge-and-speaker-gates",
+      "expectedExitCode": 1,
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 39,
+      "rejected": true,
+      "logs": {
+        "stdout": {
+          "path": "future-knowledge/stdout.txt",
+          "sha256": "4f6d6b732135ee110c361fd40a287a8d25f4f8f4893fd44ff84a8b6e3da06d5a"
+        },
+        "stderr": {
+          "path": "future-knowledge/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "cpu-owner",
+      "sourceSha256": "90325acae100f54ca70c3da3398ec88c6e1f8f1670469d8b4244af0a0b998630",
+      "patches": [
+        {
+          "op": "replace",
+          "path": "/events/9/owner",
+          "value": "CPU"
+        }
+      ],
+      "mutatedInputSha256": "cddbe2b61fc53d132497aedecaf1a5ed9cec06ca2db90966215e1fa0ab904922",
+      "expectedCheck": "personal-results-and-no-invented-tragedy",
+      "expectedExitCode": 1,
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 38,
+      "rejected": true,
+      "logs": {
+        "stdout": {
+          "path": "cpu-owner/stdout.txt",
+          "sha256": "fdd0533e9e7e2fb367400061a8cb3446200f2bf8c39e020dab3e80e1668cdc73"
+        },
+        "stderr": {
+          "path": "cpu-owner/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "unknown-body-acquisition",
+      "sourceSha256": "90325acae100f54ca70c3da3398ec88c6e1f8f1670469d8b4244af0a0b998630",
+      "patches": [
+        {
+          "op": "replace",
+          "path": "/encounters/3/acquisition",
+          "value": "ELIGIBLE_BODY_ONCE"
+        }
+      ],
+      "mutatedInputSha256": "9fdde66aa09db253127a67814b98d8e61e90b3acdcc67b77c4850a70a956153e",
+      "expectedCheck": "three-eligible-species-and-unqualified-guardian",
+      "expectedExitCode": 1,
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 37,
+      "rejected": true,
+      "logs": {
+        "stdout": {
+          "path": "unknown-body-acquisition/stdout.txt",
+          "sha256": "76890c853b4b116481c15659de86e6cbe6dc44f09d461fb28ac30864e23affac"
+        },
+        "stderr": {
+          "path": "unknown-body-acquisition/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "future-headline",
+      "sourceSha256": "90325acae100f54ca70c3da3398ec88c6e1f8f1670469d8b4244af0a0b998630",
+      "patches": [
+        {
+          "op": "replace",
+          "path": "/scenes/16/title",
+          "value": "魔王の真意"
+        }
+      ],
+      "mutatedInputSha256": "f3e7595cb8ba2b33d7c57c124533bb58d7f6ace5c03c213ec84ea9c27316ea9e",
+      "expectedCheck": "no-later-revelations-in-player-surfaces",
+      "expectedExitCode": 1,
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 37,
+      "rejected": true,
+      "logs": {
+        "stdout": {
+          "path": "future-headline/stdout.txt",
+          "sha256": "1d2553f163a44966a660cd9eae01ecaeb998f67f880fe93f1a214bc54d55e04a"
+        },
+        "stderr": {
+          "path": "future-headline/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "unknown-variable",
+      "sourceSha256": "90325acae100f54ca70c3da3398ec88c6e1f8f1670469d8b4244af0a0b998630",
+      "patches": [
+        {
+          "op": "replace",
+          "path": "/scenes/0/lines/0/text",
+          "value": "{unregistered_variable}"
+        }
+      ],
+      "mutatedInputSha256": "fc0263f7ab0194edf28f80da11ee54919a92fe41dfd019b1d97a4eeb8d5c12b0",
+      "expectedCheck": "shared-vocabulary-and-available-variables",
+      "expectedExitCode": 1,
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 37,
+      "rejected": true,
+      "logs": {
+        "stdout": {
+          "path": "unknown-variable/stdout.txt",
+          "sha256": "ba122d2e8f17eab666740949f18f332fe0be0c3139cac04293c3bd1541e57a33"
+        },
+        "stderr": {
+          "path": "unknown-variable/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "mandatory-side-route",
+      "sourceSha256": "90325acae100f54ca70c3da3398ec88c6e1f8f1670469d8b4244af0a0b998630",
+      "patches": [
+        {
+          "op": "add",
+          "path": "/events/8/requiresFacts/-",
+          "value": "NBO_SHELL_VICTORY"
+        }
+      ],
+      "mutatedInputSha256": "0c7d83f5adf30cb7af41d32a1d7a5300a8498e789c9fd5c9fd0ddd65eacfe863",
+      "expectedCheck": "optional-collection-never-gates-main-route",
+      "expectedExitCode": 1,
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 37,
+      "rejected": true,
+      "logs": {
+        "stdout": {
+          "path": "mandatory-side-route/stdout.txt",
+          "sha256": "4468985e258d6fd55355018dc8287573bf8edc3629d1f0fdefdc877abccc8e24"
+        },
+        "stderr": {
+          "path": "mandatory-side-route/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "independent-friend",
+      "sourceSha256": "90325acae100f54ca70c3da3398ec88c6e1f8f1670469d8b4244af0a0b998630",
+      "patches": [
+        {
+          "op": "replace",
+          "path": "/roles/2/actingBody",
+          "value": "NEW_ACTOR"
+        }
+      ],
+      "mutatedInputSha256": "f5e6580c623c3a91d5a90a3c9b7d2b0d9c26b2bbaa1d6d312478e0d3f844c8a3",
+      "expectedCheck": "one-body-and-unlearned-opening",
+      "expectedExitCode": 1,
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 37,
+      "rejected": true,
+      "logs": {
+        "stdout": {
+          "path": "independent-friend/stdout.txt",
+          "sha256": "5935bc124342c47b7735bdcb72fed7b9a028bff534a59d023f58d0aff773fecc"
+        },
+        "stderr": {
+          "path": "independent-friend/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "duplicate-fact",
+      "sourceSha256": "90325acae100f54ca70c3da3398ec88c6e1f8f1670469d8b4244af0a0b998630",
+      "patches": [
+        {
+          "op": "add",
+          "path": "/events/8/grantsFacts/-",
+          "value": "NB_FACT_REMNANT"
+        }
+      ],
+      "mutatedInputSha256": "aacab0fd3a6f1c79d5b09a7aa016e4bfc2e349c6c6e2aa2eeb4710e84dac3d85",
+      "expectedCheck": "facts-have-one-explicit-producer",
+      "expectedExitCode": 1,
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 37,
+      "rejected": true,
+      "logs": {
+        "stdout": {
+          "path": "duplicate-fact/stdout.txt",
+          "sha256": "36a60b44d4b262e74912502b050725ca6031aba411d262d8cfb8327934671982"
+        },
+        "stderr": {
+          "path": "duplicate-fact/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ]
+}

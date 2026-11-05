@@ -157,3 +157,9 @@ NB1-07の[出所契約](../../specs/necromance_provenance_spec.md)で正本/本�
 [限定ヘッドレス実行契約](../../specs/necromance_execution_spec.md)と[独立実行API](../../specs/necromance_execution_api_spec.md)を追加した。最新実行版NB-AUDIT-1.0.0、旧NB-ACQUISITION/NB-CTB/NB-FORM各1.0.0の再生を明示レジストリで管理する。通常保存/正規獲得と監査purposeの比較条件を分け、後者は通常SaveStoreへ拒否する。core-runtime/src/necromance/が正規実装、MCPのexecution/index.jsが新しいCLI/stdio/SSE入口であり、旧制作APIは以前の範囲を保持する。
 
 nb2 profileで新Runtimeの獲得/指揮/形態/再生、独立MCP契約、1,000試行と追加250比較を共通ビルドの後に検証する。完全な初期条件/操作列は圧縮artifactへ保存する。正式な物語の習得/到達、世界/勢力/時計、UI/自然進行/実機/IndexedDB実ブラウザー、全100深度の難易度と配布はこの成功から推測しない。gameゲートはNOT_READYを保持する。
+
+## NB3-01の著作入口
+
+[序盤の著作仕様](../../specs/necromance_opening_story_design_spec.md)と対応JSONに、B0〜深度1の事件・本文・知識・三つの身体選択・任意探索・帰還を保存する。設計用のNBO事実や首領の話者を、凍結されたauthoring 1.0.0へ暗黙追加しない。既存NarrativeRuntimeは旧四人/階層アンカーの経路であり、新本文の接続先として流用しない。
+
+NB3-02は正規の事件結果/観測・通路・獲得資格をRuntime/保存へ、NB3-03は正式な検閲/ベイクと到達監査へ接続する。現行TACTICAL_ENCOUNTERは番獣のような由来未確定対象にも適格身体を作るため、そのまま利用して成功にしない。新しい対応範囲と版・旧再生を伴う変更が必要。NB3-01の設計検査では正規進行・難易度・保存・実機を実行しない。

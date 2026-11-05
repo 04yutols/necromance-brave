@@ -1,0 +1,1054 @@
+{
+  "designVersion": "NB-OPENING-STORY-DESIGN-1.0.0",
+  "scope": "AUTHORED_DESIGN_NOT_RUNTIME_PACKAGE",
+  "rulesetVersion": null,
+  "executionBaseline": "NB-AUDIT-1.0.0",
+  "executionStatus": "NOT_IMPLEMENTED",
+  "authoredLocation": {
+    "chapterId": "CH01",
+    "depths": [
+      1
+    ],
+    "hub": {
+      "id": "B0",
+      "depth": null
+    }
+  },
+  "initialFacts": [
+    "NB_FACT_BOUND_FRIEND"
+  ],
+  "initialUndead": 0,
+  "formLearningIncluded": false,
+  "voicePolicy": "原本概要で確認できる目的と関係だけを短い応答にする。未添付の人物詳細・固定口調・新しい来歴を確定しない。",
+  "roles": [
+    {
+      "id": "NARRATOR",
+      "actingBody": null,
+      "undeadCommandTarget": false
+    },
+    {
+      "id": "PROTAGONIST",
+      "actingBody": "PROTAGONIST",
+      "undeadCommandTarget": false
+    },
+    {
+      "id": "COMPANION_SOUL",
+      "actingBody": null,
+      "undeadCommandTarget": false
+    },
+    {
+      "id": "BANDIT_LEADER",
+      "actingBody": "NPC",
+      "undeadCommandTarget": false
+    }
+  ],
+  "locations": [
+    {
+      "id": "B0",
+      "regionId": "NR_B0",
+      "depth": null
+    },
+    {
+      "id": "D1",
+      "regionId": "NR_FALLEN_CAPITAL",
+      "depth": 1
+    },
+    {
+      "id": "D1_SAFE",
+      "regionId": "NR_FALLEN_CAPITAL",
+      "depth": 1
+    },
+    {
+      "id": "D1_SIDE_SHELL",
+      "regionId": "NR_FALLEN_CAPITAL",
+      "depth": 1
+    },
+    {
+      "id": "D1_SIDE_WISP",
+      "regionId": "NR_FALLEN_CAPITAL",
+      "depth": 1
+    },
+    {
+      "id": "D1_GATE",
+      "regionId": "NR_FALLEN_CAPITAL",
+      "depth": 1
+    }
+  ],
+  "facts": [
+    {
+      "id": "NBO_PURPOSE",
+      "label": "魔王への下り道を調べる目的を持った",
+      "producerEventId": "NBO_BEGIN",
+      "publicAtStart": false,
+      "catalogFactId": null
+    },
+    {
+      "id": "NBO_EDGE_REACHED",
+      "label": "本人が王都の入口へ到達した",
+      "producerEventId": "NBO_EDGE",
+      "publicAtStart": false,
+      "catalogFactId": null
+    },
+    {
+      "id": "NBO_FIRST_VICTORY",
+      "label": "最初の適格な魔物との正規戦闘に勝った",
+      "producerEventId": "NBO_FIRST",
+      "publicAtStart": false,
+      "catalogFactId": null
+    },
+    {
+      "id": "NBO_BODY_DECIDED",
+      "label": "最初の身体について一つの決着を選んだ",
+      "producerEventId": "NBO_DECIDE",
+      "publicAtStart": false,
+      "catalogFactId": null
+    },
+    {
+      "id": "NBO_SAFE_REGISTERED",
+      "label": "本人が入口近くの安全な準備点と帰路を確保した",
+      "producerEventId": "NBO_PREPARE",
+      "publicAtStart": false,
+      "catalogFactId": null
+    },
+    {
+      "id": "NBO_STREET_SURVEYED",
+      "label": "本人が崩落街道と二つの側道を調べた",
+      "producerEventId": "NBO_SURVEY",
+      "publicAtStart": false,
+      "catalogFactId": null
+    },
+    {
+      "id": "NBO_SHELL_VICTORY",
+      "label": "甲殻種の任意遭遇に勝った",
+      "producerEventId": "NBO_SHELL",
+      "publicAtStart": false,
+      "catalogFactId": null
+    },
+    {
+      "id": "NBO_WISP_VICTORY",
+      "label": "浮遊種の任意遭遇に勝った",
+      "producerEventId": "NBO_WISP",
+      "publicAtStart": false,
+      "catalogFactId": null
+    },
+    {
+      "id": "NBO_GUARDIAN_DEFEATED",
+      "label": "本人が街道の番獣を退けた",
+      "producerEventId": "NBO_GUARDIAN",
+      "publicAtStart": false,
+      "catalogFactId": null
+    },
+    {
+      "id": "NB_FACT_REMNANT",
+      "label": "亡骸にある通常と異なる残り方を本人が観測した",
+      "producerEventId": "NBO_REMNANT",
+      "publicAtStart": false,
+      "catalogFactId": "NB_FACT_REMNANT"
+    },
+    {
+      "id": "NB_FACT_BANDIT_MET",
+      "label": "飛空艇の盗賊団と首領に初めて出会った",
+      "producerEventId": "NBO_BANDIT",
+      "publicAtStart": false,
+      "catalogFactId": "NB_FACT_BANDIT_MET"
+    },
+    {
+      "id": "NBO_PASSAGE_CONFIRMED",
+      "label": "本人が街道の接続と先の未踏路の入口を確認した",
+      "producerEventId": "NBO_PASSAGE",
+      "publicAtStart": false,
+      "catalogFactId": null
+    },
+    {
+      "id": "NBO_FIRST_LOOP_RETURNED",
+      "label": "成果を保持して本人がB0へ帰還した",
+      "producerEventId": "NBO_RETURN",
+      "publicAtStart": false,
+      "catalogFactId": null
+    }
+  ],
+  "events": [
+    {
+      "id": "NBO_BEGIN",
+      "location": "B0",
+      "scope": "PERSONAL_STORY",
+      "owner": "PROTAGONIST",
+      "beatId": null,
+      "requiresFacts": [
+        "NB_FACT_BOUND_FRIEND"
+      ],
+      "grantsFacts": [
+        "NBO_PURPOSE"
+      ],
+      "trigger": "CONFIRM_DESCENT_OBJECTIVE",
+      "commitEvidence": "本人が下り道を調べる目的を確定した結果ID。会話の既読ではない。",
+      "irreversible": "NONE",
+      "optional": false,
+      "purpose": "魔界に来た理由・復讐・一つの身体にある二つの力を示す"
+    },
+    {
+      "id": "NBO_EDGE",
+      "location": "D1",
+      "scope": "PERSONAL_STORY",
+      "owner": "PROTAGONIST",
+      "beatId": null,
+      "requiresFacts": [
+        "NBO_PURPOSE"
+      ],
+      "grantsFacts": [
+        "NBO_EDGE_REACHED"
+      ],
+      "trigger": "PROTAGONIST_REACHES_D1",
+      "commitEvidence": "本人の移動結果ID。CPUの到達や地図閲覧ではない。",
+      "irreversible": "NONE",
+      "optional": false,
+      "purpose": "位置と最初の危険を示す"
+    },
+    {
+      "id": "NBO_FIRST",
+      "location": "D1",
+      "scope": "PERSONAL_STORY",
+      "owner": "PROTAGONIST",
+      "beatId": null,
+      "requiresFacts": [
+        "NBO_EDGE_REACHED"
+      ],
+      "grantsFacts": [
+        "NBO_FIRST_VICTORY"
+      ],
+      "trigger": "WIN_FIRST_ELIGIBLE_ENCOUNTER",
+      "commitEvidence": "正規Runtimeの本人勝利結果IDと、適格身体・獲得機会のID。",
+      "irreversible": "NONE",
+      "optional": false,
+      "purpose": "主人公が単独で戦い、最初の通常獲得へ進む"
+    },
+    {
+      "id": "NBO_DECIDE",
+      "location": "D1",
+      "scope": "PERSONAL_STORY",
+      "owner": "PROTAGONIST",
+      "beatId": null,
+      "requiresFacts": [
+        "NBO_FIRST_VICTORY"
+      ],
+      "grantsFacts": [
+        "NBO_BODY_DECIDED"
+      ],
+      "trigger": "RESOLVE_FIRST_BODY_OPPORTUNITY",
+      "commitEvidence": "同じopportunityIdに対するACQUIRE/MATERIAL/PASSの排他的な正規結果ID。",
+      "irreversible": "NONE",
+      "optional": false,
+      "purpose": "獲得の自由を残し、未獲得でも主筋を止めない"
+    },
+    {
+      "id": "NBO_PREPARE",
+      "location": "D1_SAFE",
+      "scope": "PERSONAL_STORY",
+      "owner": "PROTAGONIST",
+      "beatId": null,
+      "requiresFacts": [
+        "NBO_BODY_DECIDED"
+      ],
+      "grantsFacts": [
+        "NBO_SAFE_REGISTERED"
+      ],
+      "trigger": "REGISTER_CONNECTED_SAFE_POINT",
+      "commitEvidence": "本人の接続済み通路・深度1安全点の登録結果ID。編成確定は別の正規結果。",
+      "irreversible": "NONE",
+      "optional": false,
+      "purpose": "最初の核の具現・比較・任意帰還を安全点へ接続する"
+    },
+    {
+      "id": "NBO_SURVEY",
+      "location": "D1",
+      "scope": "PERSONAL_STORY",
+      "owner": "PROTAGONIST",
+      "beatId": null,
+      "requiresFacts": [
+        "NBO_SAFE_REGISTERED"
+      ],
+      "grantsFacts": [
+        "NBO_STREET_SURVEYED"
+      ],
+      "trigger": "SURVEY_KNOWN_STREET",
+      "commitEvidence": "本人の現地調査結果ID。地図の閲覧では確定しない。",
+      "irreversible": "NONE",
+      "optional": false,
+      "purpose": "強敵への主道、甲殻種と浮遊種の任意探索、帰還の選択を提示する"
+    },
+    {
+      "id": "NBO_SHELL",
+      "location": "D1_SIDE_SHELL",
+      "scope": "PERSONAL_STORY",
+      "owner": "PROTAGONIST",
+      "beatId": null,
+      "requiresFacts": [
+        "NBO_STREET_SURVEYED"
+      ],
+      "grantsFacts": [
+        "NBO_SHELL_VICTORY"
+      ],
+      "trigger": "WIN_OPTIONAL_SHELL_ENCOUNTER",
+      "commitEvidence": "正規の任意戦闘勝利結果と、適格身体の機会ID。核の選択は別結果。",
+      "irreversible": "NONE",
+      "optional": true,
+      "purpose": "守備型の個体を獲得・比較する機会を作る"
+    },
+    {
+      "id": "NBO_WISP",
+      "location": "D1_SIDE_WISP",
+      "scope": "PERSONAL_STORY",
+      "owner": "PROTAGONIST",
+      "beatId": null,
+      "requiresFacts": [
+        "NBO_STREET_SURVEYED"
+      ],
+      "grantsFacts": [
+        "NBO_WISP_VICTORY"
+      ],
+      "trigger": "WIN_OPTIONAL_WISP_ENCOUNTER",
+      "commitEvidence": "正規の任意戦闘勝利結果と、適格身体の機会ID。核の選択は別結果。",
+      "irreversible": "NONE",
+      "optional": true,
+      "purpose": "第三の特性として、準備を妨げる個体の獲得機会を作る"
+    },
+    {
+      "id": "NBO_GUARDIAN",
+      "location": "D1_GATE",
+      "scope": "PERSONAL_STORY",
+      "owner": "PROTAGONIST",
+      "beatId": null,
+      "requiresFacts": [
+        "NBO_STREET_SURVEYED"
+      ],
+      "grantsFacts": [
+        "NBO_GUARDIAN_DEFEATED"
+      ],
+      "trigger": "WIN_PERSONAL_GUARDIAN_ENCOUNTER",
+      "commitEvidence": "本人が参加した固有遭遇の正規勝利結果ID。通常勝利報酬は戦闘側で一度だけ確定。",
+      "irreversible": "NONE",
+      "optional": false,
+      "purpose": "最初の強敵と亡骸の観測を接続する"
+    },
+    {
+      "id": "NBO_REMNANT",
+      "location": "D1_GATE",
+      "scope": "PERSONAL_STORY",
+      "owner": "PROTAGONIST",
+      "beatId": "NB_BEAT_REMNANT",
+      "requiresFacts": [
+        "NBO_GUARDIAN_DEFEATED"
+      ],
+      "grantsFacts": [
+        "NB_FACT_REMNANT"
+      ],
+      "trigger": "OBSERVE_GUARDIAN_REMAINS",
+      "commitEvidence": "本人の観測結果IDと出所となる固有勝利結果ID。観測が知識を一度記録する。",
+      "irreversible": "NONE",
+      "optional": false,
+      "purpose": "魂の異常の手掛かりに留め、人格や由来を確定しない"
+    },
+    {
+      "id": "NBO_BANDIT",
+      "location": "D1_GATE",
+      "scope": "PERSONAL_STORY",
+      "owner": "PROTAGONIST",
+      "beatId": "NB_BEAT_BANDIT_FIRST",
+      "requiresFacts": [
+        "NB_FACT_REMNANT"
+      ],
+      "grantsFacts": [
+        "NB_FACT_BANDIT_MET"
+      ],
+      "trigger": "PERSONAL_BANDIT_FIRST_CONTACT",
+      "commitEvidence": "本人の現地接触結果ID。CPUの接触や新聞からの既知化ではない。",
+      "irreversible": "NONE",
+      "optional": false,
+      "purpose": "戦利品を巡る挑発を置き、第7章の再会の入口にする"
+    },
+    {
+      "id": "NBO_PASSAGE",
+      "location": "D1_GATE",
+      "scope": "PERSONAL_STORY",
+      "owner": "PROTAGONIST",
+      "beatId": null,
+      "requiresFacts": [
+        "NB_FACT_REMNANT",
+        "NB_FACT_BANDIT_MET"
+      ],
+      "grantsFacts": [
+        "NBO_PASSAGE_CONFIRMED"
+      ],
+      "trigger": "CONFIRM_STREET_CONNECTION",
+      "commitEvidence": "本人の通路調査結果ID。深度2到達・第1章完了は付与しない。",
+      "irreversible": "NONE",
+      "optional": false,
+      "purpose": "小区間の達成と章全体を分け、帰還後の目的を示す"
+    },
+    {
+      "id": "NBO_RETURN",
+      "location": "B0",
+      "scope": "PERSONAL_STORY",
+      "owner": "PROTAGONIST",
+      "beatId": null,
+      "requiresFacts": [
+        "NBO_PASSAGE_CONFIRMED"
+      ],
+      "grantsFacts": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "trigger": "RETURN_TO_B0_WITH_RESULTS",
+      "commitEvidence": "正規帰還結果IDと保持した既存個体・勝利・知識のID。回復・再構成は別操作。",
+      "irreversible": "NONE",
+      "optional": false,
+      "purpose": "比較・再編成・次の出撃へ渡す。再報酬や自動回復を作らない"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "NBO_TEXT_BEGIN",
+      "eventId": "NBO_BEGIN",
+      "phase": "BEFORE",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "下り道の入口",
+      "objective": "魔界の下り道を調べる",
+      "usesFacts": [],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "魔王は、親友だった勇者を殺した。そして、その魂を{player_name}の魂へ縛り付けた。仇である魔王への道を求め、今は魔界縁辺の拠点にいる。ここから先は、陥没した王都へ下る道だ。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "魔王を追う。奪われた命の報いは、あいつに受けさせる。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "声は届いているね。歩く身体は一つでも、ここにいる。"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "{player_name}は闇の力を持つ魔族のネクロマンサーであり、勇者でもある。武器を振るうのも術を結ぶのも、同じ一つの身体だ。親友の声は、その内側から届く。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_BEGIN_AFTER",
+      "eventId": "NBO_BEGIN",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "王都へ",
+      "objective": "王都へ下り、通れる街道を調べる",
+      "usesFacts": [
+        "NBO_PURPOSE"
+      ],
+      "lines": [
+        {
+          "speaker": "PROTAGONIST",
+          "text": "まずは王都へ。通れる道を確かめる。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "戻る道も見ておこう。進めなくなってからでは遅い。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_EDGE",
+      "eventId": "NBO_EDGE",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "陥没した王都",
+      "objective": "街道の入口を確保する",
+      "usesFacts": [
+        "NBO_EDGE_REACHED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "崩れた街並みの向こうで、街道がさらに下へ続いている。入口を塞いでいた獣が、こちらを向いた。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "来るぞ。"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "{player_name}は自分の武器を構えた。闇を宿すその身体で、勇者の力を振るう。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_FIRST",
+      "eventId": "NBO_FIRST",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "残された身体",
+      "objective": "身体に残るものを確かめる",
+      "usesFacts": [
+        "NBO_FIRST_VICTORY"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "獣は動かなくなった。身体には、かつての動きをなぞるような残滓が留まっている。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "この身体なら、残滓を核に死霊を結べる。死んだ獣そのものを、生き返らせるわけじゃない。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "こうして内側にいるのとは、違うんだな。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "ああ。親友のままだ。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_ACQUIRED",
+      "eventId": "NBO_DECIDE",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "FIRST_CHOICE_ACQUIRE",
+      "title": "ひとつの核",
+      "objective": "近くの準備点で編成を確かめる",
+      "usesFacts": [
+        "NBO_BODY_DECIDED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "ひとつの核が結ばれた。生まれた死霊は、これから同じ個体として戦いを重ねていく。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "連れていくなら、先に形を整える。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_MATERIAL",
+      "eventId": "NBO_DECIDE",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "FIRST_CHOICE_MATERIAL",
+      "title": "残滓を収める",
+      "objective": "近くの準備点へ進む",
+      "usesFacts": [
+        "NBO_BODY_DECIDED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "{player_name}は身体から一般の残滓を収めた。死霊の核は作らなかった。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_PASS",
+      "eventId": "NBO_DECIDE",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "FIRST_CHOICE_PASS",
+      "title": "身体を残す",
+      "objective": "近くの準備点へ進む",
+      "usesFacts": [
+        "NBO_BODY_DECIDED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "{player_name}は身体をその場に残した。先で出会う魔物からも、死霊を得る機会はある。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_PREPARE",
+      "eventId": "NBO_PREPARE",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "引き返せる場所",
+      "objective": "編成を確かめて街道へ進む",
+      "usesFacts": [
+        "NBO_SAFE_REGISTERED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "入口近くの退避場所から、拠点への帰路を確かめた。ここなら準備を整えられる。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "進むか、いったん戻るか。ここなら選べる。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_PREPARE_OWNED",
+      "eventId": "NBO_PREPARE",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "OWNED_POSITIVE",
+      "title": "連れていく死霊",
+      "objective": "出撃する個体と方針を選ぶ",
+      "usesFacts": [
+        "NBO_SAFE_REGISTERED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "所持する核から、連れていく死霊を選べる。編成できるのは三体まで。今いる個体を連れるか、一人で進むかを決める。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_PREPARE_SOLO",
+      "eventId": "NBO_PREPARE",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "OWNED_ZERO",
+      "title": "一人で進む",
+      "objective": "武器と状態を確かめる",
+      "usesFacts": [
+        "NBO_SAFE_REGISTERED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "今は連れていける死霊がいない。{player_name}自身の武器と力で進める。道中では、魔物から新たな核を結べるか確かめることもできる。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_SURVEY",
+      "eventId": "NBO_SURVEY",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "崩落した街道",
+      "objective": "街道の奥で下り道を確かめる",
+      "usesFacts": [
+        "NBO_STREET_SURVEYED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "崩落した街道の奥に、大きな影がうずくまっている。足元の横道には硬い殻を引きずる跡、崩れた回廊には浮遊する灯が見えた。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "奥を通る前に、脇を調べてもいい。戻るなら今だ。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_SHELL",
+      "eventId": "NBO_SHELL",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "殻を持つ魔物",
+      "objective": "獲得するか決め、準備点で比較する",
+      "usesFacts": [
+        "NBO_SHELL_VICTORY"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "硬い殻を持つ魔物が倒れた。その身体には、身をかばう動きの残滓がある。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "核を結べば、護りを担う個体になる。連れていくかは、戻ってから決める。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_WISP",
+      "eventId": "NBO_WISP",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "回廊の灯",
+      "objective": "獲得するか決め、準備点で比較する",
+      "usesFacts": [
+        "NBO_WISP_VICTORY"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "灯をまとった魔物は、攻撃を放つ前にこちらの動きを乱してきた。倒れたあとにも、その動きに似た残滓が留まっている。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "あの動きで、敵の大きな一撃を止められるだろうか。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "相手次第だ。試すなら、まず核を結ぶ。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_GUARDIAN_BEFORE",
+      "eventId": "NBO_GUARDIAN",
+      "phase": "BEFORE",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "街道の番獣",
+      "objective": "番獣の構えを見て対処する",
+      "usesFacts": [],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "街道を塞ぐ番獣が身を起こした。肩を沈め、重い一撃の構えを取る。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "構えている。踏み込むなら、次の動きを見てからだ。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_GUARDIAN_AFTER",
+      "eventId": "NBO_GUARDIAN",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "静まった街道",
+      "objective": "亡骸と通路を調べる",
+      "usesFacts": [
+        "NBO_GUARDIAN_DEFEATED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "番獣は倒れた。通路を調べようとした{player_name}が、その亡骸の前で足を止める。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_REMNANT",
+      "eventId": "NBO_REMNANT",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "同じ動きの残るもの",
+      "objective": "見た異常を記録する",
+      "usesFacts": [
+        "NB_FACT_REMNANT"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "亡骸に残る影が、途切れたはずの動きをもう一度なぞった。身体の動きとは、わずかにずれている。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "さっきの残滓とは違う。同じ形を写して、繰り返している。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "誰かが、そこにいるのか。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "分からない。今は結ばない。見たことだけ覚えておく。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_NOTICE_REMNANT",
+      "eventId": "NBO_REMNANT",
+      "phase": "AFTER",
+      "channel": "NOTICE",
+      "condition": "ALWAYS",
+      "title": "亡骸の観測",
+      "objective": "街道の先を調べる",
+      "usesFacts": [
+        "NB_FACT_REMNANT"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "亡骸で通常と異なる残り方を観測した。由来はまだ分からない。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_BANDIT",
+      "eventId": "NBO_BANDIT",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "頭上の飛空艇",
+      "objective": "手元の成果と帰路を確かめる",
+      "usesFacts": [
+        "NB_FACT_BANDIT_MET"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "大空洞の上方から、飛空艇の影が街道を横切った。盗賊団の首領が、倒れた番獣のそばにある戦利品へ目を向ける。"
+        },
+        {
+          "speaker": "BANDIT_LEADER",
+          "text": "その獲物、もう自分のものにしたつもりか。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "欲しいなら、自分で探せ。"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "首領は返事を残さず、艇へ身を戻した。艇影は王都の天井沿いを進み、同じ大空洞の柱の陰へ消えた。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_PASSAGE",
+      "eventId": "NBO_PASSAGE",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "街道の先",
+      "objective": "いったん拠点へ戻り、次の探索を整える",
+      "usesFacts": [
+        "NBO_PASSAGE_CONFIRMED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "瓦礫の間から、さらに下へ続く道が見つかった。先はまだ歩いていない。ここまでの道と退避場所を確かめ、帰路へ向き直る。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "先には進める。だが、今は戻る。見たものを整理する。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_RETURN",
+      "eventId": "NBO_RETURN",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "ALWAYS",
+      "title": "帰路の向こう",
+      "objective": "状態を整え、街道の先へ再出撃する",
+      "usesFacts": [
+        "NBO_FIRST_LOOP_RETURNED",
+        "NB_FACT_REMNANT"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "魔界縁辺の拠点へ戻った。王都へ続く帰路も、亡骸で見た異常も、消えてはいない。"
+        },
+        {
+          "speaker": "COMPANION_SOUL",
+          "text": "あの影のこと、まだ分からないままだ。"
+        },
+        {
+          "speaker": "PROTAGONIST",
+          "text": "だから調べる。魔王への道も、その先にある。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_RETURN_OWNED",
+      "eventId": "NBO_RETURN",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "OWNED_POSITIVE",
+      "title": "残った核",
+      "objective": "個体の状態と編成を比較する",
+      "usesFacts": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "持ち帰った核は、それぞれ獲得した同じ個体のものだ。離散した死霊がいれば、ここで同じ核から再構成できる。次に連れる個体と方針を選び直す。"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_RETURN_SOLO",
+      "eventId": "NBO_RETURN",
+      "phase": "AFTER",
+      "channel": "SCENE",
+      "condition": "OWNED_ZERO",
+      "title": "次の備え",
+      "objective": "状態を整え、獲得の機会を選ぶ",
+      "usesFacts": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "lines": [
+        {
+          "speaker": "NARRATOR",
+          "text": "今は連れていける死霊がいない。状態を整えて、また出発できる。道中で新たな核を結ぶかどうかも、選び直せる。"
+        }
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "NBO_ENCOUNTER_FIRST",
+      "eventId": "NBO_FIRST",
+      "templateSpecies": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "acquisition": "ELIGIBLE_BODY_ONCE",
+      "requiredOwnedCount": 0
+    },
+    {
+      "id": "NBO_ENCOUNTER_SHELL",
+      "eventId": "NBO_SHELL",
+      "templateSpecies": "NRS_SHELL",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "acquisition": "ELIGIBLE_BODY_ONCE",
+      "requiredOwnedCount": 0
+    },
+    {
+      "id": "NBO_ENCOUNTER_WISP",
+      "eventId": "NBO_WISP",
+      "templateSpecies": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "acquisition": "ELIGIBLE_BODY_ONCE",
+      "requiredOwnedCount": 0
+    },
+    {
+      "id": "NBO_ENCOUNTER_GUARDIAN",
+      "eventId": "NBO_GUARDIAN",
+      "templateSpecies": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "acquisition": "FORBIDDEN_NO_MATERIAL",
+      "requiredOwnedCount": 0
+    }
+  ],
+  "encounterQualificationNote": "番獣のtemplateSpeciesは戦闘基礎計算の参照だけで、由来の証明ではない。異常な残り方をする亡骸・写しに通常獲得や素材化の機会を発行しない。敵の数値・到達可能な育成条件はNB3-02で正規Rulesに接続して実証する。",
+  "choices": [
+    {
+      "id": "NBO_CHOICE_BODY",
+      "eventId": "NBO_DECIDE",
+      "options": [
+        {
+          "id": "ACQUIRE",
+          "label": "核を結ぶ"
+        },
+        {
+          "id": "MATERIAL",
+          "label": "残滓を収める"
+        },
+        {
+          "id": "PASS",
+          "label": "見送る"
+        }
+      ],
+      "resultPolicy": "EXCLUSIVE_ONCE_PER_OPPORTUNITY"
+    },
+    {
+      "id": "NBO_CHOICE_ROUTE",
+      "eventId": "NBO_SURVEY",
+      "options": [
+        {
+          "id": "MAIN",
+          "label": "街道の奥へ"
+        },
+        {
+          "id": "SHELL",
+          "label": "殻の跡を調べる"
+        },
+        {
+          "id": "WISP",
+          "label": "回廊の灯を調べる"
+        },
+        {
+          "id": "RETURN",
+          "label": "拠点へ戻る"
+        }
+      ],
+      "resultPolicy": "OPTIONAL_ROUTES_NEVER_GATE_PERSONAL_STORY"
+    }
+  ],
+  "presentationPolicy": {
+    "protagonistName": "CANONICAL_GENERATED_NAME",
+    "npcName": "ROLE_LABEL",
+    "allowedConditions": [
+      "ALWAYS",
+      "FIRST_CHOICE_ACQUIRE",
+      "FIRST_CHOICE_MATERIAL",
+      "FIRST_CHOICE_PASS",
+      "OWNED_ZERO",
+      "OWNED_POSITIVE"
+    ],
+    "before": "当該事件の前提知識と本人到達を満たし、結果を未観測の場合だけ。",
+    "after": "本人所有の結果と観測済みの知識を持つ場合だけ。",
+    "reading": "表示・省略・履歴・既読では事件結果、報酬、時間、習得を更新しない。",
+    "hidden": "未観測の本文、見出し、話者、件数、内部IDを通常表示へ渡さない。",
+    "noticeDeduplication": "SOURCE_RESULT_ID_AND_NOTICE_KIND"
+  },
+  "retryPolicy": {
+    "earlyReturn": "戦闘外で既知の接続済み帰路からB0へ戻れる。主筋の知識を巻き戻さない。",
+    "defeat": "通常Runtimeの敗北/退避。固有勝利・亡骸観測・接触結果は未達のまま。再挑戦できる。",
+    "dispersed": "同じ遠征に再投入しない。安全点で同じ核/個体IDから明示的に無料再構成する。",
+    "noAcquisition": "MATERIAL/PASS・未出撃・離散中でも主筋の条件を満たせるようNB3-02で監査する。",
+    "reload": "途中の正規チェックポイントを再開。同じ結果IDを表示や再送で再確定しない。",
+    "repeatedGuardian": "固有初回結果を再発行しない。周辺の再訪遭遇は別インスタンスで、番獣の観測/初接触を再生産しない。"
+  },
+  "rewardPolicy": {
+    "battle": "正規Runtimeの勝利が経験・通貨・適格身体を一度精算する。",
+    "body": "ACQUIRE/MATERIAL/PASSは一つの機会について排他。初期の3出撃枠と所持12体を維持する。",
+    "story": "本稿の観測/接触/通路/帰還会話には追加の経験・通貨・技能・魔神化・装備報酬を設定しない。",
+    "bandit": "挑発は正規精算済みの財産や、必須の証拠・核・無料退避路を奪わない。物品の追加生成も行わない。"
+  },
+  "deferred": [
+    {
+      "task": "NB3-02",
+      "work": "本人到達/事件所有/観測知識/初回結果のRuntime実装と独立した保存・再生。適格身体を発行しない番獣の由来資格。正規育成だけで単独/1/2/3体の導入と帰還を実証する。"
+    },
+    {
+      "task": "NB3-03",
+      "work": "新しい本文/話者/発火条件を扱う版付き物語入力と正式な検閲・ベイク・到達監査。authoring 1.0.0の再生を保持する。"
+    },
+    {
+      "task": "NB4-02",
+      "work": "地図・目的・準備・本文・履歴の表示。未観測の見出し/話者/件数を出さない。"
+    },
+    {
+      "task": "NB5-01",
+      "work": "行動時間の正規RulesとCPU活動。本文を読む時間から時計を進めない。"
+    },
+    {
+      "task": "NB6-02",
+      "work": "第1章後半から全章の本文・因果。正式な魔神化初回発現は別の主筋事件で配置し、序盤の往復へ早めない。"
+    }
+  ],
+  "sourcePaths": [
+    "docs/specs/necromance_rules_authority_spec.md",
+    "docs/specs/necromance_authoring_catalog.json",
+    "docs/specs/necromance_authoring_pipeline_spec.md",
+    "docs/specs/necromance_execution_spec.md",
+    "docs/specs/necromance_save_event_contract_spec.md",
+    "docs/design/necromance-reframe/abyss-chapter-design.md",
+    "docs/design/necromance-reframe/hero-identity-clarification.md",
+    "docs/design/necromance-reframe/party-growth-balance-design.md",
+    "docs/design/necromance-reframe/transformation-soul-cost-design.md",
+    "docs/design/necromance-reframe/world-time-events-design.md",
+    "docs/design/necromance-reframe/sources/33-world-and-overall-plot.md",
+    "docs/design/necromance-reframe/sources/00-character-overview.md",
+    "docs/design/necromance-reframe/sources/35-part-one-lore.md",
+    "docs/design/necromance-reframe/sources/36-part-one-plot.md"
+  ]
+}

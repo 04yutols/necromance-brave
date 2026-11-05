@@ -1,0 +1,671 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "AUTHORED_OPENING_DESIGN_INSPECTION_ONLY",
+  "passed": false,
+  "counts": {
+    "events": 13,
+    "facts": 13,
+    "scenes": 22,
+    "encounters": 4
+  },
+  "checks": [
+    {
+      "id": "design-only-version-and-scope",
+      "passed": true,
+      "detail": {
+        "designVersion": "NB-OPENING-STORY-DESIGN-1.0.0",
+        "scope": "AUTHORED_DESIGN_NOT_RUNTIME_PACKAGE",
+        "rulesetVersion": null
+      }
+    },
+    {
+      "id": "unique-identities",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "one-body-and-unlearned-opening",
+      "passed": true,
+      "detail": [
+        {
+          "id": "NARRATOR",
+          "actingBody": null,
+          "undeadCommandTarget": false
+        },
+        {
+          "id": "PROTAGONIST",
+          "actingBody": "PROTAGONIST",
+          "undeadCommandTarget": false
+        },
+        {
+          "id": "COMPANION_SOUL",
+          "actingBody": null,
+          "undeadCommandTarget": false
+        },
+        {
+          "id": "BANDIT_LEADER",
+          "actingBody": "NPC",
+          "undeadCommandTarget": false
+        }
+      ]
+    },
+    {
+      "id": "b0-and-first-chapter-depth-separated",
+      "passed": true,
+      "detail": [
+        {
+          "id": "B0",
+          "regionId": "NR_B0",
+          "depth": null
+        },
+        {
+          "id": "D1",
+          "regionId": "NR_FALLEN_CAPITAL",
+          "depth": 1
+        },
+        {
+          "id": "D1_SAFE",
+          "regionId": "NR_FALLEN_CAPITAL",
+          "depth": 1
+        },
+        {
+          "id": "D1_SIDE_SHELL",
+          "regionId": "NR_FALLEN_CAPITAL",
+          "depth": 1
+        },
+        {
+          "id": "D1_SIDE_WISP",
+          "regionId": "NR_FALLEN_CAPITAL",
+          "depth": 1
+        },
+        {
+          "id": "D1_GATE",
+          "regionId": "NR_FALLEN_CAPITAL",
+          "depth": 1
+        }
+      ]
+    },
+    {
+      "id": "personal-results-and-no-invented-tragedy",
+      "passed": true,
+      "detail": [
+        {
+          "id": "NBO_BEGIN",
+          "trigger": "CONFIRM_DESCENT_OBJECTIVE"
+        },
+        {
+          "id": "NBO_EDGE",
+          "trigger": "PROTAGONIST_REACHES_D1"
+        },
+        {
+          "id": "NBO_FIRST",
+          "trigger": "WIN_FIRST_ELIGIBLE_ENCOUNTER"
+        },
+        {
+          "id": "NBO_DECIDE",
+          "trigger": "RESOLVE_FIRST_BODY_OPPORTUNITY"
+        },
+        {
+          "id": "NBO_PREPARE",
+          "trigger": "REGISTER_CONNECTED_SAFE_POINT"
+        },
+        {
+          "id": "NBO_SURVEY",
+          "trigger": "SURVEY_KNOWN_STREET"
+        },
+        {
+          "id": "NBO_SHELL",
+          "trigger": "WIN_OPTIONAL_SHELL_ENCOUNTER"
+        },
+        {
+          "id": "NBO_WISP",
+          "trigger": "WIN_OPTIONAL_WISP_ENCOUNTER"
+        },
+        {
+          "id": "NBO_GUARDIAN",
+          "trigger": "WIN_PERSONAL_GUARDIAN_ENCOUNTER"
+        },
+        {
+          "id": "NBO_REMNANT",
+          "trigger": "OBSERVE_GUARDIAN_REMAINS"
+        },
+        {
+          "id": "NBO_BANDIT",
+          "trigger": "PERSONAL_BANDIT_FIRST_CONTACT"
+        },
+        {
+          "id": "NBO_PASSAGE",
+          "trigger": "CONFIRM_STREET_CONNECTION"
+        },
+        {
+          "id": "NBO_RETURN",
+          "trigger": "RETURN_TO_B0_WITH_RESULTS"
+        }
+      ]
+    },
+    {
+      "id": "facts-have-one-explicit-producer",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "acyclic-knowledge-graph",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "all-authored-events-graph-reachable",
+      "passed": true,
+      "detail": {
+        "order": [
+          "NBO_BEGIN",
+          "NBO_EDGE",
+          "NBO_FIRST",
+          "NBO_DECIDE",
+          "NBO_PREPARE",
+          "NBO_SURVEY",
+          "NBO_GUARDIAN",
+          "NBO_SHELL",
+          "NBO_WISP",
+          "NBO_REMNANT",
+          "NBO_BANDIT",
+          "NBO_PASSAGE",
+          "NBO_RETURN"
+        ],
+        "blocked": []
+      }
+    },
+    {
+      "id": "canonical-first-observation-and-contact",
+      "passed": true,
+      "detail": [
+        {
+          "id": "NBO_REMNANT",
+          "location": "D1_GATE",
+          "scope": "PERSONAL_STORY",
+          "owner": "PROTAGONIST",
+          "beatId": "NB_BEAT_REMNANT",
+          "requiresFacts": [
+            "NBO_GUARDIAN_DEFEATED"
+          ],
+          "grantsFacts": [
+            "NB_FACT_REMNANT"
+          ],
+          "trigger": "OBSERVE_GUARDIAN_REMAINS",
+          "commitEvidence": "本人の観測結果IDと出所となる固有勝利結果ID。観測が知識を一度記録する。",
+          "irreversible": "NONE",
+          "optional": false,
+          "purpose": "魂の異常の手掛かりに留め、人格や由来を確定しない"
+        },
+        {
+          "id": "NBO_BANDIT",
+          "location": "D1_GATE",
+          "scope": "PERSONAL_STORY",
+          "owner": "PROTAGONIST",
+          "beatId": "NB_BEAT_BANDIT_FIRST",
+          "requiresFacts": [
+            "NB_FACT_REMNANT"
+          ],
+          "grantsFacts": [
+            "NB_FACT_BANDIT_MET"
+          ],
+          "trigger": "PERSONAL_BANDIT_FIRST_CONTACT",
+          "commitEvidence": "本人の現地接触結果ID。CPUの接触や新聞からの既知化ではない。",
+          "irreversible": "NONE",
+          "optional": false,
+          "purpose": "戦利品を巡る挑発を置き、第7章の再会の入口にする"
+        }
+      ]
+    },
+    {
+      "id": "local-facts-do-not-rewrite-frozen-catalog",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "shared-vocabulary-and-available-variables",
+      "passed": true,
+      "detail": {
+        "errors": [],
+        "usedVariables": [
+          "player_name"
+        ]
+      }
+    },
+    {
+      "id": "scene-knowledge-and-speaker-gates",
+      "passed": false,
+      "detail": [
+        "NBO_TEXT_BEGIN: future fact"
+      ]
+    },
+    {
+      "id": "no-later-revelations-in-player-surfaces",
+      "passed": true,
+      "detail": {
+        "scannedSurfaces": 91,
+        "semanticReviewStillRequired": true
+      }
+    },
+    {
+      "id": "three-eligible-species-and-unqualified-guardian",
+      "passed": true,
+      "detail": [
+        {
+          "id": "NBO_ENCOUNTER_FIRST",
+          "eventId": "NBO_FIRST",
+          "templateSpecies": "NRS_WOLF",
+          "rank": "NORMAL",
+          "origin": "ECOLOGICAL_MONSTER",
+          "acquisition": "ELIGIBLE_BODY_ONCE",
+          "requiredOwnedCount": 0
+        },
+        {
+          "id": "NBO_ENCOUNTER_SHELL",
+          "eventId": "NBO_SHELL",
+          "templateSpecies": "NRS_SHELL",
+          "rank": "NORMAL",
+          "origin": "ECOLOGICAL_MONSTER",
+          "acquisition": "ELIGIBLE_BODY_ONCE",
+          "requiredOwnedCount": 0
+        },
+        {
+          "id": "NBO_ENCOUNTER_WISP",
+          "eventId": "NBO_WISP",
+          "templateSpecies": "NRS_WISP",
+          "rank": "NORMAL",
+          "origin": "ECOLOGICAL_MONSTER",
+          "acquisition": "ELIGIBLE_BODY_ONCE",
+          "requiredOwnedCount": 0
+        },
+        {
+          "id": "NBO_ENCOUNTER_GUARDIAN",
+          "eventId": "NBO_GUARDIAN",
+          "templateSpecies": "NRS_SHELL",
+          "rank": "ELITE",
+          "origin": "UNKNOWN",
+          "acquisition": "FORBIDDEN_NO_MATERIAL",
+          "requiredOwnedCount": 0
+        }
+      ]
+    },
+    {
+      "id": "exclusive-body-outcomes-and-route-choice",
+      "passed": true,
+      "detail": [
+        "NBO_CHOICE_BODY",
+        "NBO_CHOICE_ROUTE"
+      ]
+    },
+    {
+      "id": "optional-collection-never-gates-main-route",
+      "passed": true,
+      "detail": [
+        "NBO_SHELL_VICTORY",
+        "NBO_WISP_VICTORY"
+      ]
+    },
+    {
+      "id": "design-reader-boundary-cases",
+      "passed": false,
+      "detail": {
+        "count": 10,
+        "note": "Eligibility for current scene/history only; no cursor, deployed actor, acquisition result or runtime progression is simulated. ownedCount is a case assumption."
+      }
+    },
+    {
+      "id": "followup-implementation-not-implied",
+      "passed": true,
+      "detail": [
+        "NB3-02",
+        "NB3-03",
+        "NB4-02",
+        "NB5-01",
+        "NB6-02"
+      ]
+    },
+    {
+      "id": "registered-source-and-preserved-originals",
+      "passed": true,
+      "detail": {
+        "preservedOriginals": 4
+      }
+    }
+  ],
+  "paperCases": [
+    {
+      "id": "START_NO_LATE_NAMES",
+      "observationKind": "DESIGN_GRAPH_WALK_NOT_RUNTIME",
+      "completedEvents": [],
+      "firstChoice": "PASS",
+      "ownedCount": 0,
+      "eligibleSceneIds": [],
+      "passed": false
+    },
+    {
+      "id": "CHOICE_ACQUIRE",
+      "observationKind": "DESIGN_GRAPH_WALK_NOT_RUNTIME",
+      "completedEvents": [
+        "NBO_BEGIN",
+        "NBO_EDGE",
+        "NBO_FIRST",
+        "NBO_DECIDE",
+        "NBO_PREPARE",
+        "NBO_SURVEY"
+      ],
+      "firstChoice": "ACQUIRE",
+      "ownedCount": 1,
+      "eligibleSceneIds": [
+        "NBO_TEXT_BEGIN_AFTER",
+        "NBO_TEXT_EDGE",
+        "NBO_TEXT_FIRST",
+        "NBO_TEXT_ACQUIRED",
+        "NBO_TEXT_PREPARE",
+        "NBO_TEXT_PREPARE_OWNED",
+        "NBO_TEXT_SURVEY",
+        "NBO_TEXT_GUARDIAN_BEFORE"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CHOICE_MATERIAL",
+      "observationKind": "DESIGN_GRAPH_WALK_NOT_RUNTIME",
+      "completedEvents": [
+        "NBO_BEGIN",
+        "NBO_EDGE",
+        "NBO_FIRST",
+        "NBO_DECIDE",
+        "NBO_PREPARE",
+        "NBO_SURVEY"
+      ],
+      "firstChoice": "MATERIAL",
+      "ownedCount": 0,
+      "eligibleSceneIds": [
+        "NBO_TEXT_BEGIN_AFTER",
+        "NBO_TEXT_EDGE",
+        "NBO_TEXT_FIRST",
+        "NBO_TEXT_MATERIAL",
+        "NBO_TEXT_PREPARE",
+        "NBO_TEXT_PREPARE_SOLO",
+        "NBO_TEXT_SURVEY",
+        "NBO_TEXT_GUARDIAN_BEFORE"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CHOICE_PASS",
+      "observationKind": "DESIGN_GRAPH_WALK_NOT_RUNTIME",
+      "completedEvents": [
+        "NBO_BEGIN",
+        "NBO_EDGE",
+        "NBO_FIRST",
+        "NBO_DECIDE",
+        "NBO_PREPARE",
+        "NBO_SURVEY"
+      ],
+      "firstChoice": "PASS",
+      "ownedCount": 0,
+      "eligibleSceneIds": [
+        "NBO_TEXT_BEGIN_AFTER",
+        "NBO_TEXT_EDGE",
+        "NBO_TEXT_FIRST",
+        "NBO_TEXT_PASS",
+        "NBO_TEXT_PREPARE",
+        "NBO_TEXT_PREPARE_SOLO",
+        "NBO_TEXT_SURVEY",
+        "NBO_TEXT_GUARDIAN_BEFORE"
+      ],
+      "passed": true
+    },
+    {
+      "id": "VICTORY_BEFORE_OBSERVATION",
+      "observationKind": "DESIGN_GRAPH_WALK_NOT_RUNTIME",
+      "completedEvents": [
+        "NBO_BEGIN",
+        "NBO_EDGE",
+        "NBO_FIRST",
+        "NBO_DECIDE",
+        "NBO_PREPARE",
+        "NBO_SURVEY",
+        "NBO_GUARDIAN"
+      ],
+      "firstChoice": "PASS",
+      "ownedCount": 0,
+      "eligibleSceneIds": [
+        "NBO_TEXT_BEGIN_AFTER",
+        "NBO_TEXT_EDGE",
+        "NBO_TEXT_FIRST",
+        "NBO_TEXT_PASS",
+        "NBO_TEXT_PREPARE",
+        "NBO_TEXT_PREPARE_SOLO",
+        "NBO_TEXT_SURVEY",
+        "NBO_TEXT_GUARDIAN_AFTER"
+      ],
+      "passed": true
+    },
+    {
+      "id": "OBSERVATION_BEFORE_CONTACT",
+      "observationKind": "DESIGN_GRAPH_WALK_NOT_RUNTIME",
+      "completedEvents": [
+        "NBO_BEGIN",
+        "NBO_EDGE",
+        "NBO_FIRST",
+        "NBO_DECIDE",
+        "NBO_PREPARE",
+        "NBO_SURVEY",
+        "NBO_GUARDIAN",
+        "NBO_REMNANT"
+      ],
+      "firstChoice": "PASS",
+      "ownedCount": 0,
+      "eligibleSceneIds": [
+        "NBO_TEXT_BEGIN_AFTER",
+        "NBO_TEXT_EDGE",
+        "NBO_TEXT_FIRST",
+        "NBO_TEXT_PASS",
+        "NBO_TEXT_PREPARE",
+        "NBO_TEXT_PREPARE_SOLO",
+        "NBO_TEXT_SURVEY",
+        "NBO_TEXT_GUARDIAN_AFTER",
+        "NBO_TEXT_REMNANT",
+        "NBO_NOTICE_REMNANT"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CONTACT_BEFORE_RETURN",
+      "observationKind": "DESIGN_GRAPH_WALK_NOT_RUNTIME",
+      "completedEvents": [
+        "NBO_BEGIN",
+        "NBO_EDGE",
+        "NBO_FIRST",
+        "NBO_DECIDE",
+        "NBO_PREPARE",
+        "NBO_SURVEY",
+        "NBO_GUARDIAN",
+        "NBO_REMNANT",
+        "NBO_BANDIT"
+      ],
+      "firstChoice": "PASS",
+      "ownedCount": 0,
+      "eligibleSceneIds": [
+        "NBO_TEXT_BEGIN_AFTER",
+        "NBO_TEXT_EDGE",
+        "NBO_TEXT_FIRST",
+        "NBO_TEXT_PASS",
+        "NBO_TEXT_PREPARE",
+        "NBO_TEXT_PREPARE_SOLO",
+        "NBO_TEXT_SURVEY",
+        "NBO_TEXT_GUARDIAN_AFTER",
+        "NBO_TEXT_REMNANT",
+        "NBO_NOTICE_REMNANT",
+        "NBO_TEXT_BANDIT"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RETURN_WITHOUT_COLLECTION",
+      "observationKind": "DESIGN_GRAPH_WALK_NOT_RUNTIME",
+      "completedEvents": [
+        "NBO_BEGIN",
+        "NBO_EDGE",
+        "NBO_FIRST",
+        "NBO_DECIDE",
+        "NBO_PREPARE",
+        "NBO_SURVEY",
+        "NBO_GUARDIAN",
+        "NBO_REMNANT",
+        "NBO_BANDIT",
+        "NBO_PASSAGE",
+        "NBO_RETURN"
+      ],
+      "firstChoice": "PASS",
+      "ownedCount": 0,
+      "eligibleSceneIds": [
+        "NBO_TEXT_BEGIN_AFTER",
+        "NBO_TEXT_EDGE",
+        "NBO_TEXT_FIRST",
+        "NBO_TEXT_PASS",
+        "NBO_TEXT_PREPARE",
+        "NBO_TEXT_PREPARE_SOLO",
+        "NBO_TEXT_SURVEY",
+        "NBO_TEXT_GUARDIAN_AFTER",
+        "NBO_TEXT_REMNANT",
+        "NBO_NOTICE_REMNANT",
+        "NBO_TEXT_BANDIT",
+        "NBO_TEXT_PASSAGE",
+        "NBO_TEXT_RETURN",
+        "NBO_TEXT_RETURN_SOLO"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RETURN_WITH_THREE_OWNED",
+      "observationKind": "DESIGN_GRAPH_WALK_NOT_RUNTIME",
+      "completedEvents": [
+        "NBO_BEGIN",
+        "NBO_EDGE",
+        "NBO_FIRST",
+        "NBO_DECIDE",
+        "NBO_PREPARE",
+        "NBO_SURVEY",
+        "NBO_GUARDIAN",
+        "NBO_SHELL",
+        "NBO_WISP",
+        "NBO_REMNANT",
+        "NBO_BANDIT",
+        "NBO_PASSAGE",
+        "NBO_RETURN"
+      ],
+      "firstChoice": "ACQUIRE",
+      "ownedCount": 3,
+      "eligibleSceneIds": [
+        "NBO_TEXT_BEGIN_AFTER",
+        "NBO_TEXT_EDGE",
+        "NBO_TEXT_FIRST",
+        "NBO_TEXT_ACQUIRED",
+        "NBO_TEXT_PREPARE",
+        "NBO_TEXT_PREPARE_OWNED",
+        "NBO_TEXT_SURVEY",
+        "NBO_TEXT_SHELL",
+        "NBO_TEXT_WISP",
+        "NBO_TEXT_GUARDIAN_AFTER",
+        "NBO_TEXT_REMNANT",
+        "NBO_NOTICE_REMNANT",
+        "NBO_TEXT_BANDIT",
+        "NBO_TEXT_PASSAGE",
+        "NBO_TEXT_RETURN",
+        "NBO_TEXT_RETURN_OWNED"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RETURN_WITH_RETAINED_CORE",
+      "observationKind": "DESIGN_GRAPH_WALK_NOT_RUNTIME",
+      "completedEvents": [
+        "NBO_BEGIN",
+        "NBO_EDGE",
+        "NBO_FIRST",
+        "NBO_DECIDE",
+        "NBO_PREPARE",
+        "NBO_SURVEY",
+        "NBO_GUARDIAN",
+        "NBO_SHELL",
+        "NBO_WISP",
+        "NBO_REMNANT",
+        "NBO_BANDIT",
+        "NBO_PASSAGE",
+        "NBO_RETURN"
+      ],
+      "firstChoice": "ACQUIRE",
+      "ownedCount": 1,
+      "eligibleSceneIds": [
+        "NBO_TEXT_BEGIN_AFTER",
+        "NBO_TEXT_EDGE",
+        "NBO_TEXT_FIRST",
+        "NBO_TEXT_ACQUIRED",
+        "NBO_TEXT_PREPARE",
+        "NBO_TEXT_PREPARE_OWNED",
+        "NBO_TEXT_SURVEY",
+        "NBO_TEXT_SHELL",
+        "NBO_TEXT_WISP",
+        "NBO_TEXT_GUARDIAN_AFTER",
+        "NBO_TEXT_REMNANT",
+        "NBO_NOTICE_REMNANT",
+        "NBO_TEXT_BANDIT",
+        "NBO_TEXT_PASSAGE",
+        "NBO_TEXT_RETURN",
+        "NBO_TEXT_RETURN_OWNED"
+      ],
+      "passed": true
+    }
+  ],
+  "inputSha256": {
+    "../../../../var/folders/5t/n3__4nmd51b4th7gr58p56s80000gn/T/nb3-01-inputs-frNYDM/future-knowledge.json": "96a6984bc884ce475dace54d2b26ec138de784f434de41c05b84343a44281e6d",
+    "docs/specs/necromance_authoring_catalog.json": "a924782e52d2401479953da672fd815bb290491958a6d0db0835ec765def0a4d",
+    "docs/specs/necromance_opening_story_design_spec.md": "e8ca633df906229395ce32a2f11c48e3e2f1dcd4cce911ae09056b4b87c0e2ca",
+    "docs/specs/necromance_provenance_registry.json": "1269f05f54eb3b508254fa29e76fec2306ec8db1fff46118e7dbf634627d0821",
+    "scripts/audit-necromance-opening-design.mjs": "e382a1c83cc9ca18304346d5c7f222bef8f808f06230d8f6ddb8801d4f3cd289",
+    "packages/cardinal-engine/src/text/NarrativeGovernance.ts": "be7211ddf2b4b7fb50c79003827a9dbaf483d07a316b92b65d09c2b3c7c7260a",
+    "docs/specs/necromance_rules_authority_spec.md": "5d40f8867fa735a09032dde307d8d9131143a2fd9d0a03ccc3d59d7b7fb81d97",
+    "docs/specs/necromance_authoring_pipeline_spec.md": "ebc3e42e027068fd3d0a3db1ee81beb087e4358244af89ddd1f912834ca65f7e",
+    "docs/specs/necromance_execution_spec.md": "2b3609c7ceb2f94a06ba11eab0729cd1373266204143376ebd61f5db0ad4f169",
+    "docs/specs/necromance_save_event_contract_spec.md": "170d019bfe4ccf681f8691e6229906cd942e4e190360697a6639cf8a79585667",
+    "docs/design/necromance-reframe/abyss-chapter-design.md": "ea2cc3619c71a05c7fb15399c5c4ae3fe4f5f6559f630270ff48adbd3683819c",
+    "docs/design/necromance-reframe/hero-identity-clarification.md": "5aded7364fbf1e1c51e6a9e88872fffa8953dc72f8d378ccb01d57f50222e28b",
+    "docs/design/necromance-reframe/party-growth-balance-design.md": "5405a9174b53883637526646be415dc89628cb0855f06cc4a174e3864bda9a16",
+    "docs/design/necromance-reframe/transformation-soul-cost-design.md": "9c432a023005434e4e09702a9dc1ea9e67b63e60e1bf9fa85e5d7060a47942b3",
+    "docs/design/necromance-reframe/world-time-events-design.md": "c84c32ca6766ae0880643221d0dc0d57f6a94e205208acec5861914eaa90a2aa",
+    "docs/design/necromance-reframe/sources/33-world-and-overall-plot.md": "ec094ce584b9c02ca2b7454031c3061d4bd65590b0b73c43e9c5efa414b38a93",
+    "docs/design/necromance-reframe/sources/00-character-overview.md": "cea59c767fdb1f7da40a7c2d60e6ba5ea684c14174554288243a29e28fd68dc3",
+    "docs/design/necromance-reframe/sources/35-part-one-lore.md": "0eef19bda29c1915e60e3d3e2a5168172cbc9056491c89d4baffe609b0da6a19",
+    "docs/design/necromance-reframe/sources/36-part-one-plot.md": "8e392798376c35a1614bab1d3fd0de46956410d8aa1506fe275693adc67eb86e"
+  },
+  "diagnostics": [
+    {
+      "code": "OPENING_DESIGN_MISMATCH",
+      "severity": "ERROR",
+      "path": "$.scene-knowledge-and-speaker-gates",
+      "ruleId": "EVENT-03",
+      "relatedIds": [],
+      "message": "Authored opening design failed scene-knowledge-and-speaker-gates",
+      "repairHint": "Inspect the source and adopted constraints. This check cannot certify runtime reachability."
+    },
+    {
+      "code": "OPENING_DESIGN_MISMATCH",
+      "severity": "ERROR",
+      "path": "$.design-reader-boundary-cases",
+      "ruleId": "EVENT-03",
+      "relatedIds": [],
+      "message": "Authored opening design failed design-reader-boundary-cases",
+      "repairHint": "Inspect the source and adopted constraints. This check cannot certify runtime reachability."
+    }
+  ],
+  "notExecuted": [
+    "Formal narrative censorship/bake and runtime package emission",
+    "Runtime story/knowledge/save integration and normal reachability",
+    "Normal-growth encounter balance or acquisition playthrough",
+    "UI/natural progression/device and browser persistence",
+    "World clock/CPU and formal transformation learning"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-05-nb2-headless-complete-1",
+  "planRevision": "2026-11-05-nb3-01-complete-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -457,6 +457,15 @@
       "availability": "EXISTING",
       "prerequisites": [],
       "note": "Builds matching sources and executes headless tests, localhost SSE contracts and a fresh 1000-trial audit; game gate stays NOT_READY."
+    },
+    "audit-necromance-opening-design": {
+      "command": "node scripts/audit-necromance-opening-design.mjs",
+      "kind": "NODE_SCRIPT",
+      "prerequisites": [
+        "build-engine"
+      ],
+      "note": "著作原稿の設計整合・共通語彙/変数・知識/因果の点検。正式検閲/ベイク/Runtime到達ではない。",
+      "availability": "EXISTING"
     }
   },
   "verificationProfiles": {
@@ -713,6 +722,18 @@
       ],
       "plannedChecks": [
         "1000試行/追加250比較・決定論再実行・基準/操作列/圧縮証跡・正規RuntimeとMCP/CLIの一致を検査"
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-opening-design": {
+      "commands": [
+        "plan-check",
+        "build-engine",
+        "audit-necromance-opening-design"
+      ],
+      "plannedChecks": [
+        "原本と採用資料から導入・初回獲得・亡骸観測・盗賊団初接触・帰還の本文と条件を照合する",
+        "通常進行の到達・正式検閲/ベイク・保存接続はNB3-02/03へ残す"
       ],
       "requiresHumanOrDevice": false
     }
@@ -2088,7 +2109,7 @@
       "id": "NB3-01",
       "stage": "NB3",
       "title": "導入と序盤の事件・会話・発見",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "DESIGN",
       "dependsOn": [
         "NB1-06"
@@ -2127,18 +2148,30 @@
         "scripts/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/evidence/nb3-01-2026-11-05/"
       ],
       "deliverables": [
-        "導入と序盤の事件・会話・発見"
+        "導入と序盤の事件・会話・発見",
+        "docs/specs/necromance_opening_story_design.json",
+        "docs/specs/necromance_opening_story_design_spec.md",
+        "scripts/audit-necromance-opening-design.mjs"
       ],
       "verificationProfiles": [
-        "design"
+        "design",
+        "necromance-opening-design"
       ],
       "acceptanceCriteria": [
         "主人公がなぜ魔界にいて、何を目指し、なぜ下るかが分かる。勇者を別身体の仲間にせず、魂の異常は序盤で知り得る手掛かりとして示す。未到達の真相を説明やアイテム名で明かさない"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb3-01-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb3-01-2026-11-05/verification.json",
+        "docs/design/necromance-reframe/evidence/nb3-01-2026-11-05/manuscript.md",
+        "docs/design/necromance-reframe/evidence/nb3-01-2026-11-05/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb3-01-2026-11-05/negative/report.json",
+        "docs/design/necromance-reframe/evidence/nb3-01-2026-11-05/game-not-ready/report.json"
+      ]
     },
     {
       "id": "NB3-02",
@@ -2167,12 +2200,15 @@
         "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/specs/necromance_opening_story_design_spec.md",
+        "docs/specs/necromance_opening_story_design.json"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/quests/CardinalFloorQuestGenerator.ts",
         "packages/cardinal-engine/src/quests/CardinalPartyQuestGenerator.ts",
-        "packages/cardinal-engine/src/experience/QuestExperienceAnalyzer.ts"
+        "packages/cardinal-engine/src/experience/QuestExperienceAnalyzer.ts",
+        "docs/specs/necromance_opening_story_design.json"
       ],
       "changeScope": [
         "docs/specs/",
@@ -2223,13 +2259,16 @@
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/transformation-soul-cost-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/specs/necromance_opening_story_design_spec.md",
+        "docs/specs/necromance_opening_story_design.json"
       ],
       "entryPoints": [
         ".agents/skills/cardinal-story-weaver/SKILL.md",
         "packages/cardinal-engine/src/text/NarrativeGovernance.ts",
         "packages/cardinal-engine/src/floors/CardinalFloorPackage.ts",
-        "scripts/bake-tier1.mjs"
+        "scripts/bake-tier1.mjs",
+        "docs/specs/necromance_opening_story_design.json"
       ],
       "changeScope": [
         "docs/specs/",

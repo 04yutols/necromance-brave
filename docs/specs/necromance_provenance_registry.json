@@ -296,6 +296,8 @@
     "docs/specs/necromance_mcp_api_spec.md",
     "docs/specs/necromance_mcp_manifest.json",
     "docs/specs/necromance_narrative_policy.json",
+    "docs/specs/necromance_opening_story_design.json",
+    "docs/specs/necromance_opening_story_design_spec.md",
     "docs/specs/necromance_provenance_spec.md",
     "docs/specs/necromance_rules_authority_spec.md",
     "docs/specs/necromance_save_event_contract.json",
@@ -408,7 +410,8 @@
     "scripts/audit-necromance-provenance.mjs",
     "scripts/audit-necromance-legacy-ledger.mjs",
     "scripts/audit-necromance-save-contract.mjs",
-    "scripts/audit-necromance-combat.mjs"
+    "scripts/audit-necromance-combat.mjs",
+    "scripts/audit-necromance-opening-design.mjs"
   ],
   "originals": [
     {
@@ -511,6 +514,8 @@
       "docs/specs/necromance_mcp_api_spec.md",
       "docs/specs/necromance_mcp_manifest.json",
       "docs/specs/necromance_narrative_policy.json",
+      "docs/specs/necromance_opening_story_design.json",
+      "docs/specs/necromance_opening_story_design_spec.md",
       "docs/specs/necromance_provenance_registry.json",
       "docs/specs/necromance_provenance_spec.md",
       "docs/specs/necromance_rules_authority_spec.md",
