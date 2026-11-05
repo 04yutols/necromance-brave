@@ -1,0 +1,230 @@
+{
+  "scope": "DESIGN_DOCUMENTS_ONLY",
+  "baseHead": "8f2f47a8acfdf246c3d8881f8651dc0b609aac99",
+  "branch": "main",
+  "node": "v22.22.0",
+  "designId": "NB0-GROWTH-SKILLS-3",
+  "inputSha256": {
+    ".agents/skills/cardinal-story-weaver/references/forbidden_terms.md": "25298a80f7f931e3838be369fb7d7f7a08e541f2db63d7f2646a9f7071066921",
+    "AGENTS.md": "b21c3170a0c052eee36c065c3efd7461c51dafe4d9e0efdcc9cb083af87d5a4a",
+    "docs/design/necromance-reframe/HANDOFF-2026-11-05.md": "b4c83117681c49cd8fa2ba1f5e6b956923b505ecb74e92682555c26630344056",
+    "docs/design/necromance-reframe/HANDOFF.md": "a69d52589b2cbc058065a496158ad2930cab95404bda8407edbb15ab737a0f37",
+    "docs/design/necromance-reframe/README.md": "d0169b31d06c8428da63d9bb61e600810aa42461e15f5ad0bc6abde5f0f414f5",
+    "docs/design/necromance-reframe/abyss-chapter-design.md": "ea2cc3619c71a05c7fb15399c5c4ae3fe4f5f6559f630270ff48adbd3683819c",
+    "docs/design/necromance-reframe/agent-plan-validation.json": "52efba3042120d65b7dcd60c0d7f4e812694f1fb51cafa11bf6134ee42e39a66",
+    "docs/design/necromance-reframe/agent-tasks.json": "d28826d2605955c994a5a0cc0ad7f6041b95ab3569b77f247f799f9556a586d9",
+    "docs/design/necromance-reframe/cardinal-agent-execution-design.md": "e1f0e3430fce377ebec1ef832c9fde9d234cdc2c295db0c4d119f2148ffb015c",
+    "docs/design/necromance-reframe/combat-command-order-design.md": "ec39c43f0efa7043383ae021b159ff10a63f97d34a79d69d0949db36f7d021b5",
+    "docs/design/necromance-reframe/core-systems-redesign.md": "61e4c2b4dac4c70dfb16ae89379a82f4ae75e687fab8c74bb55e0c04cbb994f1",
+    "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/check-design.mjs": "e260ff69cf0a726b1d6d6501380d5bb2ab17ab88fc5cfb7286f97594a334ecf8",
+    "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/design-checks.json": "6846be9612fc952c248ff1d56ead857187dec8275d6ee9e46b11d6e63024a7fa",
+    "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/design-contract.json": "83260794d432a3ba273e6843f16885ef1cffb4d416cf75a4e476b2df0f807001",
+    "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/in-progress-plan-validation.json": "9e221011ee94b06c95aaefea3a31c469b9874d9d24d820703ff69b68bb1ce9d1",
+    "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/plan-validation.json": "3e09c3d8e318c5a3ba597d48cf153d586915c394c73679b23264adc2dbd0b430",
+    "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/review.md": "d74a0174ad597ac0df1569b57111c04d18288bca4427a7bd4e62dc707f0d4d8d",
+    "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/start-plan-validation.json": "91ec9958f143bbfed8dbc122db6036cc861a349c7988f654232cd97536d947aa",
+    "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/verifying-plan-validation.json": "9912b9f169917361a05a803784d13d7ccb323f3a000a9f32d18ae0fda9e7efb3",
+    "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/check-design.mjs": "8b6ee81879c55ab3e97716ff96459dde3d15b1feed82c4d4907ee7a965305b11",
+    "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/design-checks.json": "afeb34f5555ac582b16386abd8acce7070ebc12221420b2cec354d19d2eec693",
+    "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/design-contract.json": "4c827cab531c96dae612b3f704dea53e07fe1cc18723e568e9f7e547864de92e",
+    "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/plan-validation.json": "acb3a307f27a5bcac89dcc4691f0a247ec4c639b797941788cfc7c71800546b1",
+    "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/preserved-inputs.json": "82e86602a568b255309cdcd32989afba8c8b758f91dc04594554de6035d8548e",
+    "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/review.md": "4dee804c6458a1f4b408fe31f85afd9ae4537b1606f49b3dd2f289b1ca650c05",
+    "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/verifying-plan-validation.json": "12035b6ace70a80e58d5665178fe6d4247803a015e961da6d5d2ff0ad8d6e65e",
+    "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/check-design.mjs": "faec5d917eb09e727c28e85380a8379b8b68008590ea7d561f2dca6461f20c57",
+    "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/design-contract.json": "967f604ae51ecbf3d8a62d2b400e0b4980830b5cddde21d37d70f22ef197c0e2",
+    "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/preserved-inputs.json": "eedb647d37a551c324710f042ed2b9d03d33ebb57910020dacfbfab26341aa5e",
+    "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/review.md": "78e1a83a125d1c34646f5ecf45838bc35848f14381b3e5b5b305729a3f382a68",
+    "docs/design/necromance-reframe/growth-skill-design.md": "36f17f96878cc7726d37ac93c976fecbc4ae086e74f81d395a14715d82989b25",
+    "docs/design/necromance-reframe/hero-identity-clarification.md": "5aded7364fbf1e1c51e6a9e88872fffa8953dc72f8d378ccb01d57f50222e28b",
+    "docs/design/necromance-reframe/party-abyss-and-cpu.md": "c941ce33441b17810a41f3a202a27133f060c8b1cc9fcf87ea831482049f0a4e",
+    "docs/design/necromance-reframe/party-growth-balance-design.md": "5405a9174b53883637526646be415dc89628cb0855f06cc4a174e3864bda9a16",
+    "docs/design/necromance-reframe/sources/00-character-overview.md": "cea59c767fdb1f7da40a7c2d60e6ba5ea684c14174554288243a29e28fd68dc3",
+    "docs/design/necromance-reframe/sources/33-world-and-overall-plot.md": "ec094ce584b9c02ca2b7454031c3061d4bd65590b0b73c43e9c5efa414b38a93",
+    "docs/design/necromance-reframe/sources/35-part-one-lore.md": "0eef19bda29c1915e60e3d3e2a5168172cbc9056491c89d4baffe609b0da6a19",
+    "docs/design/necromance-reframe/sources/36-part-one-plot.md": "8e392798376c35a1614bab1d3fd0de46956410d8aa1506fe275693adc67eb86e",
+    "docs/design/necromance-reframe/sources/manifest.json": "3146ff83fd7bb947a94459731c8f551869270437622b228ae5ec5688582f8386",
+    "docs/design/necromance-reframe/undead-operation-design.md": "a0489dc12c03a1aa2362ac706711a4fe5885fe9f6aed9f56a1d52b29d2d5f066",
+    "docs/design/necromance-reframe/validate-agent-plan.mjs": "624c5a852d7b2df525492ae27cc111f007cec83527398dd010b469ef161930ba",
+    "docs/design/quality-improvement-roadmap.md": "4d353038ba5d522a79dfbfb121f01f628b5df1049d79bfb59828d19442750602",
+    "packages/cardinal-engine/src/scaling/CardinalProgressionRules.ts": "b4b475f74fb17edf3f1afc1c3d728732e8e377116297ecb33312c182b0c56687",
+    "packages/cardinal-engine/src/skills/CardinalSkillMasteryRules.ts": "c363ed835b450a67411b4edc0f38ac8cecc59246e987850429a3bc59d17f62df",
+    "packages/cardinal-engine/src/skills/CardinalSwordSkillRules.ts": "21e13c0d078ab81f5e2ab3c982e9053b718fb6155f3e5056fae1b8722c8732eb",
+    "packages/core-runtime/src/combat/SkillMasteryManager.ts": "47669582a14bbe1f84f70e7a99429bdf7142a9786727ebe864e52b26158f9941",
+    "packages/core-runtime/src/combat/WeaponProficiencyManager.ts": "4a996f0c2b443a2a5885c964e60ac38d970cc4e36b118db993ee77f7c8780f66"
+  },
+  "passed": true,
+  "checks": [
+    {
+      "check": "source:36-part-one-plot.md",
+      "passed": true,
+      "detail": "8e392798376c35a1614bab1d3fd0de46956410d8aa1506fe275693adc67eb86e"
+    },
+    {
+      "check": "source:00-character-overview.md",
+      "passed": true,
+      "detail": "cea59c767fdb1f7da40a7c2d60e6ba5ea684c14174554288243a29e28fd68dc3"
+    },
+    {
+      "check": "source:35-part-one-lore.md",
+      "passed": true,
+      "detail": "0eef19bda29c1915e60e3d3e2a5168172cbc9056491c89d4baffe609b0da6a19"
+    },
+    {
+      "check": "source:33-world-and-overall-plot.md",
+      "passed": true,
+      "detail": "ec094ce584b9c02ca2b7454031c3061d4bd65590b0b73c43e9c5efa414b38a93"
+    },
+    {
+      "check": "prior-design-evidence-and-game-preserved",
+      "passed": true,
+      "detail": "unchanged against base HEAD"
+    },
+    {
+      "check": "historical-evidence-hashes",
+      "passed": true,
+      "detail": "37 preserved files"
+    },
+    {
+      "check": "hero-identity-and-growth-correction",
+      "passed": true,
+      "detail": {
+        "protagonist": "DEMON_NECROMANCER_AND_HERO_SAME_ACTOR",
+        "binding": "HERO_SOUL_BOUND_TO_PROTAGONIST_SOUL",
+        "heroWill": "INDEPENDENT_NOT_UNDEAD_COMMAND_TARGET",
+        "presentOutsideTransformation": true
+      }
+    },
+    {
+      "check": "normalized-party-action-counts",
+      "passed": true,
+      "detail": {
+        "scope": "NORMALIZED_OPPORTUNITY_COUNTS_NOT_DAMAGE_OR_WINRATE",
+        "playerOpportunities": 2,
+        "opportunitiesPerUndead": 2,
+        "oldUndeadCount": 2,
+        "currentUndeadCount": 3,
+        "oldUndeadOpportunities": 4,
+        "currentUndeadOpportunities": 6,
+        "oldPartyOpportunities": 6,
+        "currentPartyOpportunities": 8,
+        "playerInputStops": 2
+      }
+    },
+    {
+      "check": "hero-primary-and-necromancy-link",
+      "passed": true,
+      "detail": "SPECIES_AND_INDIVIDUAL_BASE_PLUS_ONCE_APPLIED_BOUNDED_MASTER_NECROMANCY_LINK"
+    },
+    {
+      "check": "design-only",
+      "passed": true,
+      "detail": "No executable new rules or measured gameplay results"
+    },
+    {
+      "check": "six-skill-categories",
+      "passed": true,
+      "detail": [
+        "WEAPON",
+        "UNDEAD_NATIVE",
+        "NECROMANCY",
+        "HERO",
+        "RESONANCE",
+        "TRANSFORMED"
+      ]
+    },
+    {
+      "check": "prerequisite-references-and-dag",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "soul-skills-do-not-require-weapon-grind",
+      "passed": true,
+      "detail": "Weapon lesson is outside soul-skill prerequisites"
+    },
+    {
+      "check": "capacity-and-growth-boundaries",
+      "passed": true,
+      "detail": {
+        "activeUndead": 3,
+        "ownedUndead": 12,
+        "pendingDirectives": 1,
+        "protagonistNormalSkills": {
+          "necromancy": 1,
+          "hero": 2,
+          "flexible": 1
+        },
+        "undeadSelectedActions": 2,
+        "undeadSelectedTraits": 1
+      }
+    },
+    {
+      "check": "decisions-and-state",
+      "passed": true,
+      "detail": {
+        "task": "DONE",
+        "decisions": [
+          "D-GROWTH",
+          "D-SKILLS"
+        ]
+      }
+    },
+    {
+      "check": "deferred-decisions-open",
+      "passed": true,
+      "detail": "NB0-05/06 remain unresolved"
+    },
+    {
+      "check": "change-scope",
+      "passed": true,
+      "detail": [
+        "docs/design/necromance-reframe/README.md",
+        "docs/design/necromance-reframe/agent-tasks.json",
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/core-systems-redesign.md",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/check-design.mjs",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/design-checks.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/in-progress-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/start-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/verifying-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/check-design.mjs",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/design-checks.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/preserved-inputs.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/verifying-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/check-design.mjs",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/design-checks.json",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/preserved-inputs.json",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/review.md",
+        "docs/design/necromance-reframe/growth-skill-design.md",
+        "docs/design/necromance-reframe/hero-identity-clarification.md",
+        "docs/design/necromance-reframe/party-abyss-and-cpu.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md",
+        "docs/design/quality-improvement-roadmap.md"
+      ]
+    },
+    {
+      "check": "local-markdown-links",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "document-governance",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "git-diff-check",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

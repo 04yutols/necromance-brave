@@ -1,0 +1,234 @@
+{
+  "scope": "DESIGN_CONTRACT_NOT_EXECUTABLE_MASTER",
+  "designId": "NB0-GROWTH-SKILLS-3",
+  "rulesetVersion": null,
+  "decisions": [
+    "D-GROWTH",
+    "D-SKILLS"
+  ],
+  "growth": {
+    "class": "FIXED_NECROMANCER",
+    "reward": "ONE_RECEIPT_FULL_BASE_TO_BOTH_AXES_AND_PRE_ACQUISITION_ROSTER",
+    "baseStats": "BOTH_AXES_ONE_ACTOR_RULES_DEFINED_NB1",
+    "heroGrowth": "PROTAGONIST_BODY_NORMAL_WEAPON_ACTIONS_AND_HERO_ABILITIES",
+    "statAllocation": "AUTOMATIC_FIXED_GROWTH",
+    "overflow": "DISCARD_AND_RECORD",
+    "weapon": "BASIC_APPLIED_SHARED_LESSON",
+    "perSkillUseMastery": false,
+    "respec": "FREE_AT_REGISTERED_SAFE_POINT",
+    "undeadLink": "SPECIES_AND_INDIVIDUAL_BASE_PLUS_ONCE_APPLIED_BOUNDED_MASTER_NECROMANCY_LINK",
+    "protagonistCombat": "HERO_POWER_PRIMARY"
+  },
+  "capacities": {
+    "activeUndead": 3,
+    "ownedUndead": 12,
+    "pendingDirectives": 1,
+    "protagonistNormalSkills": {
+      "necromancy": 1,
+      "hero": 2,
+      "flexible": 1
+    },
+    "undeadSelectedActions": 2,
+    "undeadSelectedTraits": 1
+  },
+  "prerequisites": [
+    {
+      "id": "NECROMANCER_IDENTITY",
+      "requires": [],
+      "meaning": "主人公固有の使用資格"
+    },
+    {
+      "id": "REGULAR_REWARD",
+      "requires": [],
+      "meaning": "決着/探索/依頼から一度確定する報酬"
+    },
+    {
+      "id": "NECROMANCER_STAGE",
+      "requires": [
+        "REGULAR_REWARD"
+      ],
+      "meaning": "死霊術側の成長Rulesで計算"
+    },
+    {
+      "id": "HERO_STAGE",
+      "requires": [
+        "REGULAR_REWARD"
+      ],
+      "meaning": "勇者側の成長Rulesで計算"
+    },
+    {
+      "id": "BASIC_NECROMANCY",
+      "requires": [
+        "NECROMANCER_IDENTITY"
+      ],
+      "meaning": "出発時の基礎死霊術"
+    },
+    {
+      "id": "HERO_INTRODUCTION",
+      "requires": [
+        "NECROMANCER_IDENTITY"
+      ],
+      "meaning": "同居する力を使う正規導入"
+    },
+    {
+      "id": "RESONANCE_TRAINING",
+      "requires": [
+        "BASIC_NECROMANCY",
+        "HERO_INTRODUCTION"
+      ],
+      "meaning": "両者の協力を学ぶ正規修練"
+    },
+    {
+      "id": "OWN_ELIGIBLE_WEAPON",
+      "requires": [],
+      "meaning": "利用資格を満たす武器の所有/装備"
+    },
+    {
+      "id": "SHARED_WEAPON_LESSON",
+      "requires": [
+        "OWN_ELIGIBLE_WEAPON"
+      ],
+      "meaning": "任意武器で一度の共通実地講習"
+    },
+    {
+      "id": "ELIGIBLE_UNDEAD_ACQUISITION",
+      "requires": [
+        "NECROMANCER_IDENTITY"
+      ],
+      "meaning": "NB0-02の正規獲得"
+    },
+    {
+      "id": "UNDEAD_STAGE",
+      "requires": [
+        "ELIGIBLE_UNDEAD_ACQUISITION",
+        "REGULAR_REWARD"
+      ],
+      "meaning": "個体育成または安全点の無償追いつき"
+    },
+    {
+      "id": "LORE_DISCOVERY",
+      "requires": [],
+      "meaning": "適格な由来を調査し一度習得フラグを得る"
+    },
+    {
+      "id": "TRANSFORMATION_QUALIFICATION",
+      "requires": [
+        "NECROMANCER_IDENTITY"
+      ],
+      "meaning": "NB0-05へ委譲する未決定の習得/形態条件",
+      "deferredTo": "NB0-05"
+    }
+  ],
+  "skills": [
+    {
+      "category": "WEAPON",
+      "exampleName": "踏込突き",
+      "user": "PROTAGONIST",
+      "purpose": "牽制/届かせ方",
+      "requires": [
+        "OWN_ELIGIBLE_WEAPON",
+        "SHARED_WEAPON_LESSON"
+      ],
+      "resource": "PROTAGONIST_SP",
+      "slot": "FLEXIBLE"
+    },
+    {
+      "category": "UNDEAD_NATIVE",
+      "exampleName": "甲殻の庇護",
+      "user": "ELIGIBLE_UNDEAD",
+      "purpose": "生態由来の護衛",
+      "requires": [
+        "ELIGIBLE_UNDEAD_ACQUISITION",
+        "UNDEAD_STAGE"
+      ],
+      "resource": "ACTOR_SP",
+      "slot": "UNDEAD_ACTION"
+    },
+    {
+      "category": "NECROMANCY",
+      "exampleName": "縛魂の楔",
+      "user": "PROTAGONIST",
+      "purpose": "拘束/維持/放出",
+      "requires": [
+        "BASIC_NECROMANCY"
+      ],
+      "resource": "PROTAGONIST_SP",
+      "slot": "NECROMANCY_OR_FLEXIBLE"
+    },
+    {
+      "category": "HERO",
+      "exampleName": "勇者の誓い",
+      "user": "PROTAGONIST",
+      "purpose": "同居する力による防護",
+      "requires": [
+        "HERO_INTRODUCTION",
+        "HERO_STAGE"
+      ],
+      "resource": "PROTAGONIST_SP",
+      "slot": "HERO_OR_FLEXIBLE"
+    },
+    {
+      "category": "RESONANCE",
+      "exampleName": "残響の誓い",
+      "user": "PROTAGONIST",
+      "purpose": "二つの力をつなぐ通常の一行動",
+      "requires": [
+        "RESONANCE_TRAINING"
+      ],
+      "resource": "PROTAGONIST_SP",
+      "slot": "FLEXIBLE"
+    },
+    {
+      "category": "TRANSFORMED",
+      "exampleName": "冥光断",
+      "user": "PROTAGONIST",
+      "purpose": "変容中の専用行動",
+      "requires": [
+        "TRANSFORMATION_QUALIFICATION"
+      ],
+      "resource": "DEFERRED_NB0_05",
+      "slot": "DEFERRED_NB0_05"
+    }
+  ],
+  "deferred": [
+    "numeric_curves_and_caps_NB1",
+    "legacy_84_skill_mapping_NB1_03",
+    "transformation_NB0_05",
+    "world_time_and_events_NB0_06",
+    "runtime_and_natural_progression_measurements"
+  ],
+  "measuredRuntimeResults": null,
+  "identity": {
+    "protagonist": "DEMON_NECROMANCER_AND_HERO_SAME_ACTOR",
+    "binding": "HERO_SOUL_BOUND_TO_PROTAGONIST_SOUL",
+    "heroWill": "INDEPENDENT_NOT_UNDEAD_COMMAND_TARGET",
+    "presentOutsideTransformation": true
+  },
+  "supersedes": "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/design-contract.json",
+  "userClarification": "docs/design/necromance-reframe/hero-identity-clarification.md",
+  "activePartyAuthority": "docs/design/necromance-reframe/party-growth-balance-design.md",
+  "paperActionComparison": {
+    "scope": "NORMALIZED_OPPORTUNITY_COUNTS_NOT_DAMAGE_OR_WINRATE",
+    "playerOpportunities": 2,
+    "opportunitiesPerUndead": 2,
+    "oldUndeadCount": 2,
+    "currentUndeadCount": 3,
+    "oldUndeadOpportunities": 4,
+    "currentUndeadOpportunities": 6,
+    "oldPartyOpportunities": 6,
+    "currentPartyOpportunities": 8,
+    "playerInputStops": 2
+  },
+  "balanceConditions": [
+    "NORMAL_CHAIN",
+    "SOLO_ELITE",
+    "RESCUE",
+    "PARTY_0_1_2_3",
+    "DUPLICATE_SPECIES",
+    "MASTER_FIXED_INDIVIDUAL_VARIED",
+    "INDIVIDUAL_FIXED_MASTER_VARIED",
+    "FAST_CHAIN",
+    "SLOW_CHAIN",
+    "SAVE_RESTORE_NO_STACKING"
+  ]
+}

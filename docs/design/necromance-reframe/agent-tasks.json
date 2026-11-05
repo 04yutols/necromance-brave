@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-05-nb0-combat-1",
+  "planRevision": "2026-11-05-nb0-party3-growth-3",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -30,10 +30,12 @@
     {
       "id": "D-HERO",
       "status": "CONFIRMED",
-      "statement": "勇者の魂を魔王に結び付けられた存在は主人公だけ",
-      "source": "docs/design/quality-improvement-roadmap.md",
+      "statement": "勇者本人の魂が魔王の死霊術で主人公の魂へ結ばれ、闇の力を持つ魔族の主人公自身がネクロマンサーかつ勇者である特異な状態。勇者本人の意志を死霊として操る関係ではなく、同じ由来を持つ者は主人公だけ",
+      "source": "docs/design/necromance-reframe/hero-identity-clarification.md",
       "resolvedBy": [],
-      "resolutionEvidence": []
+      "resolutionEvidence": [
+        "docs/design/necromance-reframe/hero-identity-clarification.md"
+      ]
     },
     {
       "id": "D-PARTY",
@@ -67,14 +69,16 @@
     {
       "id": "D-UNDEAD",
       "status": "ADOPTED",
-      "statement": "身体の適格残滓を核とする継続個体。主人公＋最大2体出撃、所持12体。離散後は安全点で無料再構成し、解放は不可逆。人物・変成体・勇者・複製魂は通常獲得不可",
-      "source": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+      "statement": "身体の適格残滓を核とする継続個体。主人公＋最大3体出撃、所持12体。離散後は安全点で無料再構成し、解放は不可逆。人物・変成体・勇者・複製魂は通常獲得不可",
+      "source": "docs/design/necromance-reframe/party-growth-balance-design.md",
       "resolvedBy": [
         "NB0-02"
       ],
       "resolutionEvidence": [
         "docs/design/necromance-reframe/undead-operation-design.md",
-        "docs/design/necromance-reframe/evidence/nb0-01-02-2026-11-04/review.md"
+        "docs/design/necromance-reframe/evidence/nb0-01-02-2026-11-04/review.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/design-contract.json"
       ]
     },
     {
@@ -88,28 +92,47 @@
       "resolutionEvidence": [
         "docs/design/necromance-reframe/combat-command-order-design.md",
         "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/paper-comparison.json",
-        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/review.md"
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/review.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/design-contract.json"
       ]
     },
     {
       "id": "D-GROWTH",
-      "status": "OPEN",
-      "statement": "職業・術式・武器習熟・技別熟練・二重成長の配分",
-      "source": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+      "status": "ADOPTED",
+      "statement": "死霊術師の固有職＋安全点で無償選択する術式。同じ報酬を光/闇と獲得前の所持死霊へ全量の基礎育成として付与。主人公自身が魔族の死霊術師かつ勇者として成長し、両系が一体の身体能力・通常行動・技能へ接続。勇者側を専用技能だけに限定しない。武器は基礎/応用、使用回数型の技別熟練は新方式へ設けない 主人公の主戦力は勇者の力。死霊の種/個体育成の基礎へ、主人公の死霊術到達から共通の連結補正を一度だけ適用する。",
+      "source": "docs/design/necromance-reframe/growth-skill-design.md",
       "resolvedBy": [
         "NB0-04"
       ],
-      "resolutionEvidence": []
+      "resolutionEvidence": [
+        "docs/design/necromance-reframe/growth-skill-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/review.md",
+        "docs/design/necromance-reframe/hero-identity-clarification.md",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/review.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/design-contract.json"
+      ]
     },
     {
       "id": "D-SKILLS",
-      "status": "OPEN",
-      "statement": "技の分類・命名・習得と旧技の処遇方針",
-      "source": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+      "status": "ADOPTED",
+      "statement": "武器/死霊固有/死霊術/勇者/共鳴/魔神技を出所・資格・習得・用途で分類。主人公の通常技能は勇者2/死霊術1/自由1、死霊は固有行動2/選択特性1。安全点で無償変更し、名称と実行IDを分離。魔神化の詳細はNB0-05",
+      "source": "docs/design/necromance-reframe/growth-skill-design.md",
       "resolvedBy": [
         "NB0-04"
       ],
-      "resolutionEvidence": []
+      "resolutionEvidence": [
+        "docs/design/necromance-reframe/growth-skill-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/party-growth-balance-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/design-contract.json"
+      ]
     },
     {
       "id": "D-TRANSFORM",
@@ -279,7 +302,8 @@
         "engine-tests"
       ],
       "plannedChecks": [
-        "新しい型・Rules・生成結果の参照整合、境界、不正入力を検証する"
+        "新しい型・Rules・生成結果の参照整合、境界、不正入力を検証する",
+        "死霊の種/個体育成と主人成長の連結補正を分解し、能力ごとの上限・一回適用・正規Scalerの到達難易度を検査する"
       ],
       "requiresHumanOrDevice": false
     },
@@ -324,7 +348,8 @@
         "runtime-tests"
       ],
       "plannedChecks": [
-        "新しい死霊・魔神化・報酬・状態遷移・途中再開を正規Runtimeで検証する"
+        "新しい死霊・魔神化・報酬・状態遷移・途中再開を正規Runtimeで検証する",
+        "主人公＋死霊0〜3体、勇者中心の本人行動、個体育成と死霊術の連結補正の単回適用、同種/速度/離散/保存再開を新方式で比較する"
       ],
       "requiresHumanOrDevice": false
     },
@@ -476,7 +501,8 @@
         "docs/design/necromance-reframe/sources/33-world-and-overall-plot.md",
         "docs/design/necromance-reframe/sources/35-part-one-lore.md",
         "docs/design/necromance-reframe/sources/36-part-one-plot.md",
-        "docs/design/necromance-reframe/sources/00-character-overview.md"
+        "docs/design/necromance-reframe/sources/00-character-overview.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/README.md",
@@ -490,7 +516,8 @@
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
       ],
       "deliverables": [
-        "死霊の獲得から再編成までの規則表"
+        "死霊の獲得から再編成までの規則表",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "verificationProfiles": [
         "design"
@@ -502,7 +529,14 @@
         "docs/design/necromance-reframe/undead-operation-design.md",
         "docs/design/necromance-reframe/evidence/nb0-01-02-2026-11-04/review.md",
         "docs/design/necromance-reframe/evidence/nb0-01-02-2026-11-04/plan-validation.json",
-        "docs/design/necromance-reframe/evidence/nb0-01-02-2026-11-04/design-checks.json"
+        "docs/design/necromance-reframe/evidence/nb0-01-02-2026-11-04/design-checks.json",
+        "docs/design/necromance-reframe/party-growth-balance-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/preserved-inputs.json",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/check-design.mjs",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/design-checks.json"
       ]
     },
     {
@@ -529,7 +563,8 @@
         "docs/design/necromance-reframe/party-abyss-and-cpu.md",
         "docs/design/necromance-reframe/undead-operation-design.md",
         "docs/design/necromance-reframe/abyss-chapter-design.md",
-        "docs/design/necromance-reframe/HANDOFF-2026-11-05.md"
+        "docs/design/necromance-reframe/HANDOFF-2026-11-05.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/README.md",
@@ -548,7 +583,8 @@
         "指揮と行動順の比較手順・採用理由",
         "docs/design/necromance-reframe/combat-command-order-design.md",
         "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/paper-comparison.json",
-        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/review.md"
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/review.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "verificationProfiles": [
         "design"
@@ -566,20 +602,28 @@
         "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/verifying-plan-validation.json",
         "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/verifying-design-checks.json",
         "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/plan-validation.json",
-        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/design-checks.json"
+        "docs/design/necromance-reframe/evidence/nb0-03-2026-11-05/design-checks.json",
+        "docs/design/necromance-reframe/party-growth-balance-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/preserved-inputs.json",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/check-design.mjs",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/design-checks.json"
       ]
     },
     {
       "id": "NB0-04",
       "stage": "NB0",
       "title": "成長図、習得経路、スキル分類と命名規則",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "DESIGN",
       "dependsOn": [
         "NB0-02"
       ],
       "decisionInputs": [
-        "D-UNDEAD"
+        "D-UNDEAD",
+        "D-COMBAT"
       ],
       "decisionsToResolve": [
         "D-GROWTH",
@@ -589,13 +633,21 @@
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/combat-command-order-design.md"
+        "docs/design/necromance-reframe/combat-command-order-design.md",
+        "docs/design/necromance-reframe/README.md",
+        "docs/design/necromance-reframe/core-systems-redesign.md",
+        "docs/design/necromance-reframe/undead-operation-design.md",
+        "docs/design/necromance-reframe/sources/manifest.json",
+        "docs/design/necromance-reframe/sources/33-world-and-overall-plot.md",
+        "docs/design/necromance-reframe/hero-identity-clarification.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/core-systems-redesign.md",
         "packages/cardinal-engine/src/skills/CardinalSwordSkillRules.ts",
         "packages/cardinal-engine/src/scaling/CardinalProgressionRules.ts",
-        "docs/design/necromance-reframe/undead-operation-design.md"
+        "docs/design/necromance-reframe/undead-operation-design.md",
+        "docs/design/necromance-reframe/growth-skill-design.md"
       ],
       "changeScope": [
         "docs/design/necromance-reframe/",
@@ -604,7 +656,13 @@
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
       ],
       "deliverables": [
-        "成長図、習得経路、スキル分類と命名規則"
+        "成長図、習得経路、スキル分類と命名規則",
+        "docs/design/necromance-reframe/growth-skill-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/review.md",
+        "docs/design/necromance-reframe/hero-identity-clarification.md",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "verificationProfiles": [
         "design"
@@ -612,7 +670,32 @@
       "acceptanceCriteria": [
         "固有職＋術式＋死霊の成長を出発点に、武器習熟・技別熟練・二重成長の責務を選ぶ。武器/死霊固有/死霊術/勇者/共鳴/魔神技の出所・用途・習得・名前が揃う"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/growth-skill-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/check-design.mjs",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/start-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/in-progress-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/verifying-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-2026-11-05/design-checks.json",
+        "docs/design/necromance-reframe/hero-identity-clarification.md",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/preserved-inputs.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/check-design.mjs",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/verifying-plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-04-hero-identity-2026-11-05/design-checks.json",
+        "docs/design/necromance-reframe/party-growth-balance-design.md",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/design-contract.json",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/preserved-inputs.json",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/check-design.mjs",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb0-party3-2026-11-05/design-checks.json"
+      ]
     },
     {
       "id": "NB0-05",
@@ -626,7 +709,8 @@
       ],
       "decisionInputs": [
         "D-COMBAT",
-        "D-GROWTH"
+        "D-GROWTH",
+        "D-SKILLS"
       ],
       "decisionsToResolve": [
         "D-TRANSFORM"
@@ -635,7 +719,10 @@
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/combat-command-order-design.md"
+        "docs/design/necromance-reframe/combat-command-order-design.md",
+        "docs/design/necromance-reframe/growth-skill-design.md",
+        "docs/design/necromance-reframe/hero-identity-clarification.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/core-systems-redesign.md",
@@ -682,7 +769,9 @@
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/combat-command-order-design.md"
+        "docs/design/necromance-reframe/combat-command-order-design.md",
+        "docs/design/necromance-reframe/growth-skill-design.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/party-abyss-and-cpu.md",
@@ -779,7 +868,9 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/hero-identity-clarification.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "entryPoints": [
         "docs/specs/master_architecture_integration_spec.md",
@@ -834,7 +925,10 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/growth-skill-design.md",
+        "docs/design/necromance-reframe/hero-identity-clarification.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/ecosystem/CardinalMonsterAndSoulGenerator.ts",
@@ -891,7 +985,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/growth-skill-design.md"
       ],
       "entryPoints": [
         "docs/specs/weapon_sword_skills_master.json",
@@ -947,7 +1042,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "entryPoints": [
         "packages/core-runtime/src/store/LocalSaveCodec.ts",
@@ -1004,7 +1100,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "entryPoints": [
         "docs/specs/cardinal_mcp_and_codex_skills_manifest.json",
@@ -1180,7 +1277,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "entryPoints": [
         "package.json",
@@ -1237,7 +1335,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/ecosystem/CardinalMonsterAndSoulGenerator.ts",
@@ -1289,7 +1388,9 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/hero-identity-clarification.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "entryPoints": [
         "packages/core-runtime/src/combat/CombatSession.ts",
@@ -1393,7 +1494,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "entryPoints": [
         "packages/cardinal-mcp/src/simulator/MonteCarloCTBSimulator.ts",
@@ -1445,7 +1547,9 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/hero-identity-clarification.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/sources/36-part-one-plot.md",
@@ -1657,7 +1761,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "entryPoints": [
         "packages/ui-client/src",
@@ -1708,7 +1813,9 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/hero-identity-clarification.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "entryPoints": [
         "packages/core-runtime/src/combat/CombatSession.ts",
@@ -1759,7 +1866,8 @@
       "readFirst": [
         "AGENTS.md",
         "docs/design/quality-improvement-roadmap.md",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/party-growth-balance-design.md"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/visual/CardinalCharacterPresentation.ts",
