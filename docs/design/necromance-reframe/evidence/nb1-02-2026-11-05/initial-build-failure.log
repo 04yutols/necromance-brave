@@ -1,0 +1,41 @@
+
+> @necromance/cardinal-engine@2.0.0 build
+> npm run compile && node ../../scripts/check-masters.mjs && node ../../scripts/sync-necromance-foundation.mjs --check
+
+
+> @necromance/cardinal-engine@2.0.0 compile
+> node ../../scripts/sync-masters.mjs && node ../../scripts/sync-necromance-foundation.mjs && tsc -p tsconfig.json
+
+{"scope":"NECROMANCE_FOUNDATION_PROVENANCE_ONLY","passed":true,"check":false,"files":11,"digest":"73d7e36413d53b92c8949c5c346ce171af67aae76eca3cd05abc19c5dfb95045"}
+{
+  "passed": true,
+  "economyRulesetVersion": "1.0.0",
+  "scalingRulesetVersion": "2.2.0",
+  "trapRulesetVersion": "1.0.0",
+  "soulRulesetVersion": "1.0.0",
+  "progressionRulesetVersion": "1.0.0",
+  "soulRules": {
+    "passed": true,
+    "errors": [],
+    "skeletons": 14,
+    "fixedBosses": 10
+  },
+  "checkedFloors": 10,
+  "checkedFields": 188,
+  "drift": []
+}
+file:///Users/yuto/workspace/necromance-brave/scripts/sync-necromance-foundation.mjs:20
+    if (await readFile(built, 'utf8') !== content) throw new Error(`Built necromance foundation is stale: ${name}`);
+                                                         ^
+
+Error: Built necromance foundation is stale: manifest.json
+    at file:///Users/yuto/workspace/necromance-brave/scripts/sync-necromance-foundation.mjs:20:58
+
+Node.js v22.22.0
+npm error Lifecycle script `build` failed with error:
+npm error code 1
+npm error path /Users/yuto/workspace/necromance-brave/packages/cardinal-engine
+npm error workspace @necromance/cardinal-engine@2.0.0
+npm error location /Users/yuto/workspace/necromance-brave/packages/cardinal-engine
+npm error command failed
+npm error command sh -c npm run compile && node ../../scripts/check-masters.mjs && node ../../scripts/sync-necromance-foundation.mjs --check

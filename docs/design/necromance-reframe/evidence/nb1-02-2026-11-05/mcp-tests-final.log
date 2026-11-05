@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: toolkit and five resource contracts
+ok 1 - toolkit and five resource contracts
+  ---
+  duration_ms: 1.832
+  type: 'test'
+  ...
+# Subtest: soul coefficient resources and baked packages reject stale or mismatched souls
+ok 2 - soul coefficient resources and baked packages reject stale or mismatched souls
+  ---
+  duration_ms: 9.532584
+  type: 'test'
+  ...
+# Subtest: progression resources and baking reject stale XP, DEF and AGI definitions
+ok 3 - progression resources and baking reject stale XP, DEF and AGI definitions
+  ---
+  duration_ms: 4.843542
+  type: 'test'
+  ...
+# Subtest: trap resources and baked chest context include the canonical mimic and current rules
+ok 4 - trap resources and baked chest context include the canonical mimic and current rules
+  ---
+  duration_ms: 2.628
+  type: 'test'
+  ...
+# Subtest: MCP stdio initialize, tools, resource and errors are valid JSON-RPC without log noise
+ok 5 - MCP stdio initialize, tools, resource and errors are valid JSON-RPC without log noise
+  ---
+  duration_ms: 316.430208
+  type: 'test'
+  ...
+# Subtest: SDK SSE transport accepts initialize and serves all registered tools
+ok 6 - SDK SSE transport accepts initialize and serves all registered tools
+  ---
+  duration_ms: 67.134667
+  type: 'test'
+  ...
+# Subtest: narrative validators reject malformed bundles and baking never accepts invalid HP or narrative
+ok 7 - narrative validators reject malformed bundles and baking never accepts invalid HP or narrative
+  ---
+  duration_ms: 5.343875
+  type: 'test'
+  ...
+# Subtest: special encounter audits are exposed through the existing tool without applying floor-boss target bands
+ok 8 - special encounter audits are exposed through the existing tool without applying floor-boss target bands
+  ---
+  duration_ms: 37.653708
+  type: 'test'
+  ...
+# Subtest: modern party snapshots audit current skills and reject future floor growth or ambiguous special modes
+ok 9 - modern party snapshots audit current skills and reject future floor growth or ambiguous special modes
+  ---
+  duration_ms: 17.048042
+  type: 'test'
+  ...
+# Subtest: modern audits enforce the separate pre-seal XP cap and keep one-shot diagnostics separate from acceptance
+ok 10 - modern audits enforce the separate pre-seal XP cap and keep one-shot diagnostics separate from acceptance
+  ---
+  duration_ms: 2.926334
+  type: 'test'
+  ...
+# Subtest: campaign audits expose standard and milestone definitions and require party snapshots
+ok 11 - campaign audits expose standard and milestone definitions and require party snapshots
+  ---
+  duration_ms: 4.822833
+  type: 'test'
+  ...
+# Subtest: new MCP tools share canonical generation/validation and preserve separate legacy schemas
+ok 12 - new MCP tools share canonical generation/validation and preserve separate legacy schemas
+  ---
+  duration_ms: 16.081375
+  type: 'test'
+  ...
+# Subtest: CLI and actual stdio protocol compile/validate, with explicit failures and no game side effects
+ok 13 - CLI and actual stdio protocol compile/validate, with explicit failures and no game side effects
+  ---
+  duration_ms: 874.025333
+  type: 'test'
+  ...
+# Subtest: world generation and experience tools use canonical engine functions and reject excess arguments
+ok 14 - world generation and experience tools use canonical engine functions and reject excess arguments
+  ---
+  duration_ms: 41.608166
+  type: 'test'
+  ...
+# Subtest: authored Cardinal quests are identical in MCP, game acceptance and restored contracts
+ok 15 - authored Cardinal quests are identical in MCP, game acceptance and restored contracts
+  ---
+  duration_ms: 39.953625
+  type: 'test'
+  ...
+# Subtest: actual stdio protocol exposes canonical generators and the live world simulator
+ok 16 - actual stdio protocol exposes canonical generators and the live world simulator
+  ---
+  duration_ms: 381.617125
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1198.868875

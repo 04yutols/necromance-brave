@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: all 100 behavior profiles preserve stat baselines, telegraphs and seal removal
+ok 1 - all 100 behavior profiles preserve stat baselines, telegraphs and seal removal
+  ---
+  duration_ms: 7.489042
+  type: 'test'
+  ...
+# Subtest: audit rejects unknown or invalid additional ailments before simulation
+ok 2 - audit rejects unknown or invalid additional ailments before simulation
+  ---
+  duration_ms: 0.397166
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 298.009458

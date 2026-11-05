@@ -58,7 +58,7 @@ for (const path of changed.filter(p => /\.(md|ts|mjs|json)$/.test(p))) {
   if (/\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3|\ufe0f/u.test(content) || terms.some(t => content.normalize('NFKC').toLowerCase().includes(t))) violations.push(path);
 }
 check('new-content-governance', violations.length === 0, violations);
-const diff = spawnSync('git', ['diff', '--check'], { cwd: root, encoding: 'utf8' });
+const diff = spawnSync('git', ['diff', '--check', preserved.baseHead], { cwd: root, encoding: 'utf8' });
 check('diff-whitespace', diff.status === 0, diff.stdout + diff.stderr);
 const inputs = [...new Set([...changed.filter(p => !p.startsWith(dir)), ...['check-verification.mjs', 'review.md', 'preserved-inputs.json', 'legacy-baseline.json', 'example-input.json', 'example-foundation.json', 'final-command-results.json', 'engine-tests-final.log', 'mcp-tests-final.log', 'mcp-sse-final.log', 'legacy-behavior-final.log', 'calculation-audit.json'].map(p => dir + p)])].sort();
 const result = { scope: 'NB1_02_FOUNDATION_IMPLEMENTATION_AND_LEGACY_REGRESSION_ONLY', baseHead: preserved.baseHead, currentHead: git(['rev-parse', 'HEAD']).trim(), node: process.version,

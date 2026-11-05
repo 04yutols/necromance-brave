@@ -19,6 +19,7 @@ packages/cardinal-engine/src/generated/necromance/
 
 # Temporary output and tool caches
 *.log
+!docs/design/necromance-reframe/evidence/nb1-02-2026-11-05/*.log
 coverage/
 .cache/
 .vite/

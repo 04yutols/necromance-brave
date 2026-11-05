@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: SDK SSE transport accepts initialize and serves all registered tools
+ok 1 - SDK SSE transport accepts initialize and serves all registered tools
+  ---
+  duration_ms: 63.804708
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 417.652667
