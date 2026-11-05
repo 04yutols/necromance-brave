@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-05-nb2-runtime-1",
+  "planRevision": "2026-11-05-nb2-headless-complete-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -17,7 +17,7 @@
     "ADOPTED"
   ],
   "taskOrder": "DEPENDENCY_GRAPH_NOT_ARRAY_ORDER",
-  "rulesetVersion": "NB-FORM-1.0.0",
+  "rulesetVersion": "NB-AUDIT-1.0.0",
   "decisions": [
     {
       "id": "D-WORLD",
@@ -450,6 +450,13 @@
       "availability": "EXISTING",
       "prerequisites": [],
       "note": "Fresh output path required; audit learning is not story acquisition."
+    },
+    "verify-necromance-nb2": {
+      "kind": "NPM_SCRIPT",
+      "command": "npm run verify:necromance:nb2",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Builds matching sources and executes headless tests, localhost SSE contracts and a fresh 1000-trial audit; game gate stays NOT_READY."
     }
   },
   "verificationProfiles": {
@@ -697,6 +704,15 @@
       ],
       "plannedChecks": [
         "一形態/二印/起動費用/本人機会/有限支援/解除回復/再送再開/終了理由を検査。監査習得は通常保存へ拒否する"
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-combat-audit": {
+      "commands": [
+        "verify-necromance-nb2"
+      ],
+      "plannedChecks": [
+        "1000試行/追加250比較・決定論再実行・基準/操作列/圧縮証跡・正規RuntimeとMCP/CLIの一致を検査"
       ],
       "requiresHumanOrDevice": false
     }
@@ -1846,7 +1862,8 @@
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/evidence/nb2-01-2026-11-05/"
+        "docs/design/necromance-reframe/evidence/nb2-01-2026-11-05/",
+        "package.json"
       ],
       "deliverables": [
         "獲得・編成・個体成長の一連の処理",
@@ -1910,7 +1927,8 @@
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/evidence/nb2-02-2026-11-05/"
+        "docs/design/necromance-reframe/evidence/nb2-02-2026-11-05/",
+        "package.json"
       ],
       "deliverables": [
         "指揮・自律・術式・勇者の介入",
@@ -1972,7 +1990,8 @@
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/"
+        "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/",
+        "package.json"
       ],
       "deliverables": [
         "魔神化の一形態と途中再開",
@@ -1994,7 +2013,7 @@
       "id": "NB2-04",
       "stage": "NB2",
       "title": "決定論と新方式のバランス監査",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB2-03"
@@ -2017,12 +2036,16 @@
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
-        "docs/design/necromance-reframe/transformation-soul-cost-design.md"
+        "docs/design/necromance-reframe/transformation-soul-cost-design.md",
+        "docs/specs/necromance_execution_spec.md",
+        "docs/specs/necromance_execution_api_spec.md"
       ],
       "entryPoints": [
         "packages/cardinal-mcp/src/simulator/MonteCarloCTBSimulator.ts",
         "packages/cardinal-mcp/src/__tests__/balance.test.ts",
-        "packages/core-runtime/src/__tests__"
+        "packages/core-runtime/src/__tests__",
+        "packages/cardinal-mcp/src/simulator/NecromanceCombatAuditor.ts",
+        "packages/cardinal-mcp/src/execution/index.ts"
       ],
       "changeScope": [
         "packages/cardinal-engine/",
@@ -2033,18 +2056,33 @@
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/evidence/nb2-04-2026-11-05/"
+        "docs/design/necromance-reframe/evidence/nb2-04-2026-11-05/",
+        "AGENTS.md",
+        "package.json"
       ],
       "deliverables": [
-        "決定論と新方式のバランス監査"
+        "決定論と新方式のバランス監査",
+        "packages/cardinal-mcp/src/simulator/NecromanceCombatAuditor.ts",
+        "packages/cardinal-mcp/src/execution/",
+        "scripts/audit-necromance-combat.mjs",
+        "docs/specs/necromance_execution_api_spec.md"
       ],
       "verificationProfiles": [
-        "combat-audit"
+        "necromance-combat-audit"
       ],
       "acceptanceCriteria": [
         "通常戦・強敵・救援・状態異常・連戦・変身前後を固定条件と複数シードで検証。採用方式のヘッドレス模擬戦1,000試行をエラーゼロで完走し、勝率・消耗・所要行動と採用基準を記録する"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb2-04-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb2-04-2026-11-05/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb2-04-2026-11-05/combat-summary.json",
+        "docs/design/necromance-reframe/evidence/nb2-04-2026-11-05/run/combat-1000/combat-artifacts/trials.json.gz",
+        "docs/design/necromance-reframe/evidence/nb2-04-2026-11-05/nb1-compat/report.json",
+        "docs/design/necromance-reframe/evidence/nb2-04-2026-11-05/game-not-ready/report.json",
+        "docs/design/necromance-reframe/evidence/nb2-04-2026-11-05/version-replay.json",
+        "docs/design/necromance-reframe/evidence/nb2-04-2026-11-05/verification.json"
+      ]
     },
     {
       "id": "NB3-01",

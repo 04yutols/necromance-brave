@@ -1,0 +1,55 @@
+TAP version 13
+# Subtest: explicit execution declarations and resources preserve older checkpoints and reject producer/shape/version drift
+ok 1 - explicit execution declarations and resources preserve older checkpoints and reject producer/shape/version drift
+  ---
+  duration_ms: 33.194708
+  type: 'test'
+  ...
+# Subtest: 10-trial smoke is deterministic, replayable from recorded natural setup, and cannot claim 1000-trial completion
+ok 2 - 10-trial smoke is deterministic, replayable from recorded natural setup, and cannot claim 1000-trial completion
+  ---
+  duration_ms: 1110.367959
+  type: 'test'
+  ...
+# Subtest: audit growth fixtures are explicit, do not create individuals and cannot be issued by normal progress
+ok 3 - audit growth fixtures are explicit, do not create individuals and cannot be issued by normal progress
+  ---
+  duration_ms: 1.669
+  type: 'test'
+  ...
+# Subtest: CLI output/structured failures match the execution library with no stdout noise
+ok 4 - CLI output/structured failures match the execution library with no stdout noise
+  ---
+  duration_ms: 1113.912583
+  type: 'test'
+  ...
+# Subtest: SDK stdio validates all four tools, outputs, resources and failures against the published execution contract
+ok 5 - SDK stdio validates all four tools, outputs, resources and failures against the published execution contract
+  ---
+  duration_ms: 887.004334
+  type: 'test'
+  ...
+# Subtest: localhost SSE executes the same runtime audit and prediction contracts
+not ok 6 - localhost SSE executes the same runtime audit and prediction contracts
+  ---
+  duration_ms: 5.930541
+  type: 'test'
+  location: '/Users/yuto/workspace/necromance-brave/packages/cardinal-mcp/dist/__tests__/necromance-execution.test.js:111:1'
+  failureType: 'testCodeFailure'
+  error: 'listen EPERM: operation not permitted 127.0.0.1'
+  code: 'EPERM'
+  stack: |-
+    Server.setupListenHandle [as _listen2] (node:net:1918:21)
+    listenInCluster (node:net:1997:12)
+    node:net:2206:7
+    process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3531.168208

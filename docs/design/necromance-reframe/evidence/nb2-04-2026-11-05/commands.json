@@ -1,0 +1,89 @@
+[
+  {
+    "argv": [
+      "git",
+      "status",
+      "--short",
+      "--branch"
+    ],
+    "exitCode": 0,
+    "capturedOutput": "## main\n",
+    "phase": "INITIAL"
+  },
+  {
+    "argv": [
+      "git",
+      "log",
+      "-3",
+      "--oneline"
+    ],
+    "exitCode": 0,
+    "capturedOutput": "e060935 feat: add NB1-08 verification profiles and completion gates\n3ca0a77 feat: audit NB1-07 provenance determinism and compatibility\n3616203 feat: implement NB1-06 necromance authoring pipeline\n",
+    "phase": "INITIAL"
+  },
+  {
+    "argv": [
+      "git",
+      "remote",
+      "-v"
+    ],
+    "exitCode": 0,
+    "capturedOutput": "",
+    "phase": "INITIAL"
+  },
+  {
+    "argv": [
+      "node",
+      "docs/design/necromance-reframe/validate-agent-plan.mjs"
+    ],
+    "exitCode": 0,
+    "phase": "INITIAL",
+    "passed": true,
+    "readyTasks": [
+      "NB2-01",
+      "NB3-01"
+    ]
+  },
+  {
+    "argv": [
+      "node",
+      "scripts/verify-necromance.mjs",
+      "--profile",
+      "nb2",
+      "--output",
+      "dist/necromance-verification/nb2-04-003"
+    ],
+    "exitCode": 0,
+    "report": "run/report.json",
+    "passed": true,
+    "expectedRefusal": false
+  },
+  {
+    "argv": [
+      "node",
+      "scripts/verify-necromance.mjs",
+      "--profile",
+      "nb1",
+      "--output",
+      "dist/necromance-verification/nb2-04-nb1-compat-001"
+    ],
+    "exitCode": 0,
+    "report": "nb1-compat/report.json",
+    "passed": true,
+    "expectedRefusal": false
+  },
+  {
+    "argv": [
+      "node",
+      "scripts/verify-necromance.mjs",
+      "--profile",
+      "game",
+      "--output",
+      "dist/necromance-verification/nb2-04-game-not-ready-001"
+    ],
+    "exitCode": 3,
+    "report": "game-not-ready/report.json",
+    "passed": false,
+    "expectedRefusal": true
+  }
+]

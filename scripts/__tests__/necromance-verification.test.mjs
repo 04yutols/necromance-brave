@@ -75,7 +75,7 @@ test('a successful subset or legacy result never satisfies the NB1 or game gate'
 test('runner persists ordered results, log hashes and scope on success', async () => isolated(async base => {
   const r = await runVerification({ root, profile: 'nb1', output: join(base, 'run'), executor: successful, snapshot });
   assert.equal(r.exitCode, 0); assert.equal(r.report.gates.nb1.status, 'PASSED'); assert.equal(r.report.gates.game.status, 'NOT_READY');
-  assert.ok(r.report.notExecuted.some(c => c.id === 'combat-1000' && c.status === 'NOT_IMPLEMENTED'));
+  assert.ok(r.report.notExecuted.some(c => c.id === 'combat-1000' && c.status === 'NOT_EXECUTED'));
   assert.deepEqual(JSON.parse(await readFile(join(r.directory, 'report.json'), 'utf8')), r.report);
   for (const step of r.report.steps) for (const log of Object.values(step.logs)) assert.equal(sha(await readFile(join(r.directory, log.path))), log.sha256);
 }));
@@ -111,4 +111,21 @@ test('real CLI list/request failures are machine-readable and do not run work', 
 test('run inputs include gate code, selected tests, docs, plan and lock', async () => {
   const s = await inputSnapshot(root);
   for (const path of ['scripts/verify-necromance.mjs', 'scripts/lib/necromance-verification.mjs', 'scripts/__tests__/necromance-verification.test.mjs', 'packages/cardinal-mcp/src/__tests__/necromance-api.test.ts', 'package-lock.json', 'docs/design/necromance-reframe/agent-tasks.json']) assert.equal(s.files[path], sha(await readFile(resolve(root, path))));
+});
+
+test('NB2 completion requires its runtime tests, execution contracts, full audit and remains distinct from game completion', () => {
+  const steps = PROFILES.nb2.map(id => ({ id, status: 'PASSED' }));
+  assert.equal(completion('nb2', steps).gates.nb2.status, 'PASSED'); assert.equal(completion('nb2', steps).gates.game.status, 'NOT_READY');
+  assert.equal(completion('nb2', steps.filter(s => s.id !== 'combat-1000')).passed, false);
+  assert.ok(PROFILES.nb2.includes('execution-contract-tests')); assert.ok(PROFILES.nb2.includes('form-tests'));
+});
+test('combat evidence rejects a successful smoke run, missing trials, weakened criteria, duplicated records or incomplete comparisons', async () => {
+  const { validCombatEvidence } = await import('../lib/necromance-verification.mjs');
+  const minima = { INTRO_SOLO: .95, NORMAL_ONE: .70, NORMAL_TWO: .90, NORMAL_THREE: .95, ELITE: .60, RESCUE: .60, STATUS: .60, CHAIN: .60, FORM_HELD: .60, FORM_USED: .60 };
+  const value = { scope: 'NECROMANCE_RUNTIME_COMBAT_AUDIT', contract: { version: 'NB2-COMBAT-AUDIT-1.0.0' }, passed: true, mode: 'FULL', trials: 1000, completedTrials: 1000, errors: 0, deterministicRepetitions: 2, comparisonTrials: 250,
+    checks: Array.from({ length: 15 }, (_, i) => ({ id: 'C' + i, passed: true })), summaries: Object.entries(minima).map(([caseId, minWinRate]) => ({ caseId, trials: 100, wins: 100, winRate: 1, minWinRate })),
+    recordSummaries: Object.keys(minima).flatMap(caseId => Array.from({ length: 100 }, (_, seed) => ({ caseId, seed }))), artifacts: { trials: { path: 'combat-artifacts/trials.json.gz', sha256: 'a'.repeat(64) } } };
+  assert.equal(validCombatEvidence(value), true);
+  for (const patch of [{ mode: 'SMOKE', trials: 10 }, { completedTrials: 999 }, { comparisonTrials: 0 }, { checks: [] }, { recordSummaries: Array.from({ length: 1000 }, () => value.recordSummaries[0]) }, { summaries: value.summaries.map(s => ({ ...s, minWinRate: 0 })) }]) assert.equal(validCombatEvidence({ ...value, ...patch }), false);
+  assert.equal(inspectResult({ format: 'json', evidence: 'combat1000' }, ok, '{"passed":true}', '', 'combat-1000')[0].code, 'INCOMPLETE_COMBAT_EVIDENCE');
 });

@@ -44,6 +44,7 @@
         "packages/cardinal-engine/src/ecosystem/CardinalMonsterAndSoulGenerator.ts",
         "packages/cardinal-engine/src/ecosystem/CardinalReachableCombatRules.ts",
         "packages/cardinal-engine/src/ecosystem/CardinalSoulRules.ts",
+        "packages/cardinal-engine/src/execution/NecromanceAuditRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceCombatRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceExecutionRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceFormRules.ts",
@@ -214,11 +215,15 @@
       ],
       "files": [
         "packages/cardinal-mcp/src/authoring.ts",
+        "packages/cardinal-mcp/src/execution/api.ts",
+        "packages/cardinal-mcp/src/execution/index.ts",
+        "packages/cardinal-mcp/src/execution/server.ts",
         "packages/cardinal-mcp/src/index.ts",
         "packages/cardinal-mcp/src/necromance.ts",
         "packages/cardinal-mcp/src/resources.ts",
         "packages/cardinal-mcp/src/server.ts",
         "packages/cardinal-mcp/src/simulator/MonteCarloCTBSimulator.ts",
+        "packages/cardinal-mcp/src/simulator/NecromanceCombatAuditor.ts",
         "packages/cardinal-mcp/src/simulator/WorldSimulationAuditor.ts",
         "packages/cardinal-mcp/src/toolDefinitions.ts",
         "packages/cardinal-mcp/src/tools.ts",
@@ -281,6 +286,7 @@
     "docs/specs/necromance_authoring_catalog.json",
     "docs/specs/necromance_authoring_manifest.json",
     "docs/specs/necromance_authoring_pipeline_spec.md",
+    "docs/specs/necromance_execution_api_spec.md",
     "docs/specs/necromance_execution_spec.md",
     "docs/specs/necromance_foundation_manifest.json",
     "docs/specs/necromance_foundation_spec.md",
@@ -401,7 +407,8 @@
     "scripts/audit-necromance-authoring.mjs",
     "scripts/audit-necromance-provenance.mjs",
     "scripts/audit-necromance-legacy-ledger.mjs",
-    "scripts/audit-necromance-save-contract.mjs"
+    "scripts/audit-necromance-save-contract.mjs",
+    "scripts/audit-necromance-combat.mjs"
   ],
   "originals": [
     {
@@ -494,6 +501,7 @@
       "docs/specs/necromance_authoring_catalog.json",
       "docs/specs/necromance_authoring_manifest.json",
       "docs/specs/necromance_authoring_pipeline_spec.md",
+      "docs/specs/necromance_execution_api_spec.md",
       "docs/specs/necromance_execution_spec.md",
       "docs/specs/necromance_foundation_manifest.json",
       "docs/specs/necromance_foundation_spec.md",

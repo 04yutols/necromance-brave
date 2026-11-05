@@ -1,0 +1,32 @@
+{
+  "scope": "DEVELOPMENT_PLAN_ONLY",
+  "planRevision": "2026-11-05-nb2-headless-audit-1",
+  "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+  "inputSha256": {
+    "plan": "c0424625e203943cb7694086ac65756f9b6ba95434269d603a4c7ac6f0c55411",
+    "roadmap": "5ee585714d0389cf26084dae4117d9ee6bceccaeb98f0a008fcb7e009aff1250",
+    "validator": "624c5a852d7b2df525492ae27cc111f007cec83527398dd010b469ef161930ba"
+  },
+  "passed": true,
+  "taskCount": 37,
+  "statusCounts": {
+    "NOT_STARTED": 18,
+    "IN_PROGRESS": 0,
+    "VERIFYING": 1,
+    "DONE": 18
+  },
+  "readyTasks": [
+    "NB3-01"
+  ],
+  "openDecisions": [],
+  "checks": [
+    "plan-structure",
+    "task-ids-and-dependencies",
+    "decision-references",
+    "roadmap-consistency",
+    "existing-reference-and-evidence-paths",
+    "existing-command-registration",
+    "command-dependencies"
+  ],
+  "errors": []
+}

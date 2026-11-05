@@ -1,0 +1,541 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "NECROMANCE_RUNTIME_COMBAT_AUDIT",
+  "auditVersion": "NB2-COMBAT-AUDIT-1.0.0",
+  "mode": "FULL",
+  "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+  "binding": {
+    "family": "NECROMANCE",
+    "rulesetVersion": "NB-AUDIT-1.0.0",
+    "foundationVersion": "1.0.0",
+    "foundationDigest": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+    "scalingVersion": "2.2.0",
+    "abilityVersion": "NRA-FOUNDATION-1.0.0",
+    "eventVersion": "NB-HEADLESS-EVENT-1.0.0",
+    "rulesDigest": "d957f918d706aeaecf42c109f1d44f994e2b059c08ea44d958e7af850ae109f9"
+  },
+  "seed": 42,
+  "trials": 1000,
+  "errors": 0,
+  "failures": [],
+  "completedTrials": 1000,
+  "deterministicRepetitions": 2,
+  "sourceSha256": {
+    "packages/cardinal-mcp/src/simulator/NecromanceCombatAuditor.ts": "01abcbef154c0a15cfb1685d0f0a7a32c297e522e91f1e589c1d669f79d23e6d",
+    "packages/core-runtime/src/necromance/NecromanceRuntime.ts": "3ce422222d5c3c6a1a67d56ea6122990c8031b89bed9a175085a30be6e3a6ac1",
+    "packages/core-runtime/src/necromance/NecromanceCombat.ts": "afbbf0b7d3aafcc08d93314570e0b5699bb0a4011268c964efb2a952d14ba810",
+    "packages/core-runtime/src/necromance/NecromanceForm.ts": "7bee0f3e3497ed2aae619fa011b10793178f48b413a2bd7b19e6f7a33f885bd6",
+    "packages/core-runtime/src/necromance/NecromanceState.ts": "4bbff67d694c8952a1a3d755ea35c2670759ded28bf611c5f6711800a0115f65",
+    "packages/core-runtime/src/necromance/NecromanceSaveCodec.ts": "0972b75c3cf5c21b1e7bbfdb61728804fbf1f76d7b07c013b6fd865b35a3065f",
+    "packages/core-runtime/src/necromance/NecromanceValidation.ts": "7a02991eba3d088a3cad23be7ea251bbd9b7c4ca23d544e6487072adeb1bbd24",
+    "packages/core-runtime/src/necromance/NecromanceSaveStore.ts": "42715002a38a156f83c64459276cfba6c1142a47e9a6ed4970804b88ec916657",
+    "packages/cardinal-engine/src/necromance/NecromanceRules.ts": "a33e1b3f90732cf70a9764ef403a2e07c6a0844bdb47fe1d95892479009c8034",
+    "packages/cardinal-engine/src/necromance/NecromanceTypes.ts": "76212260d68614124c7c4ad86fb36050da4a2b91d74134b05646a04a4e8c704b",
+    "packages/cardinal-engine/src/necromance/NecromanceFoundation.ts": "e8d58cdc3df0bd58aa827b54280920d855e56b8cf0a34470c7f486d19567567e",
+    "packages/cardinal-engine/src/scaling/CardinalFloorScaler.ts": "44ee16f358d0a008e5fd4d16162fbb5185229fd6b0efe6d6f73a1172c76da563",
+    "packages/cardinal-engine/src/scaling/CardinalProgressionRules.ts": "b4b475f74fb17edf3f1afc1c3d728732e8e377116297ecb33312c182b0c56687",
+    "packages/cardinal-engine/src/execution/NecromanceExecutionRules.ts": "f009512a2e01a43cad33fe13994819ec1efc34fcdb6b446a071ec906d6925a29",
+    "packages/cardinal-engine/src/execution/NecromanceCombatRules.ts": "08a74acd7485a0f68a497bbebfe5f60cd5cec08b4323005ca69ca161c0df1f97",
+    "packages/cardinal-engine/src/execution/NecromanceFormRules.ts": "106ac5642153417ff56c757700cadaef6df6cc56b37e7986acba37b1fcb5bd26",
+    "packages/cardinal-engine/src/execution/NecromanceAuditRules.ts": "80384133a05fc8692f5adfde088f005952dc74fce83c491bd71bc16b84b491e8"
+  },
+  "contract": {
+    "version": "NB2-COMBAT-AUDIT-1.0.0",
+    "scope": "NECROMANCE_RUNTIME_COMBAT_AUDIT",
+    "fullTrials": 1000,
+    "perEncounterCommandLimit": 300,
+    "deterministicRepetitions": 2,
+    "cases": [
+      {
+        "id": "INTRO_SOLO",
+        "count": 0,
+        "rank": "NORMAL",
+        "objective": "DEFEAT",
+        "hazard": "NONE",
+        "chain": 1,
+        "form": false,
+        "minWinRate": 0.95
+      },
+      {
+        "id": "NORMAL_ONE",
+        "count": 1,
+        "rank": "NORMAL",
+        "objective": "DEFEAT",
+        "hazard": "NONE",
+        "chain": 1,
+        "form": false,
+        "minWinRate": 0.7
+      },
+      {
+        "id": "NORMAL_TWO",
+        "count": 2,
+        "rank": "NORMAL",
+        "objective": "DEFEAT",
+        "hazard": "NONE",
+        "chain": 1,
+        "form": false,
+        "minWinRate": 0.9
+      },
+      {
+        "id": "NORMAL_THREE",
+        "count": 3,
+        "rank": "NORMAL",
+        "objective": "DEFEAT",
+        "hazard": "NONE",
+        "chain": 1,
+        "form": false,
+        "minWinRate": 0.95
+      },
+      {
+        "id": "ELITE",
+        "count": 3,
+        "rank": "ELITE",
+        "objective": "DEFEAT",
+        "hazard": "NONE",
+        "chain": 1,
+        "form": false,
+        "minWinRate": 0.6
+      },
+      {
+        "id": "RESCUE",
+        "count": 3,
+        "rank": "ELITE",
+        "objective": "RESCUE",
+        "hazard": "NONE",
+        "chain": 1,
+        "form": false,
+        "minWinRate": 0.6
+      },
+      {
+        "id": "STATUS",
+        "count": 3,
+        "rank": "ELITE",
+        "objective": "DEFEAT",
+        "hazard": "ALTERNATING",
+        "chain": 1,
+        "form": false,
+        "minWinRate": 0.6
+      },
+      {
+        "id": "CHAIN",
+        "count": 3,
+        "rank": "NORMAL",
+        "objective": "DEFEAT",
+        "hazard": "NONE",
+        "chain": 3,
+        "form": false,
+        "minWinRate": 0.6
+      },
+      {
+        "id": "FORM_HELD",
+        "count": 3,
+        "rank": "ELITE",
+        "objective": "DEFEAT",
+        "hazard": "NONE",
+        "chain": 1,
+        "form": false,
+        "minWinRate": 0.6
+      },
+      {
+        "id": "FORM_USED",
+        "count": 3,
+        "rank": "ELITE",
+        "objective": "DEFEAT",
+        "hazard": "NONE",
+        "chain": 1,
+        "form": true,
+        "minWinRate": 0.6
+      }
+    ],
+    "rationale": "Intro must remain reliable alone. Normal encounters with an established formation should be dependable; elites, rescue and attrition must remain feasible with the same cultivation. These are initial NB2 headless thresholds, not legacy win-rate bands or natural-play approval."
+  },
+  "summaries": [
+    {
+      "caseId": "INTRO_SOLO",
+      "trials": 100,
+      "wins": 100,
+      "winRate": 1,
+      "minWinRate": 0.95,
+      "averageActions": 9,
+      "averageHpConsumed": 255.55,
+      "averageSpSpent": 12,
+      "averageHeroDamage": 460,
+      "averageUndeadDamage": 0,
+      "formActivations": 0
+    },
+    {
+      "caseId": "NORMAL_ONE",
+      "trials": 100,
+      "wins": 83,
+      "winRate": 0.83,
+      "minWinRate": 0.7,
+      "averageActions": 18.94,
+      "averageHpConsumed": 354.27,
+      "averageSpSpent": 78.86,
+      "averageHeroDamage": 421.5,
+      "averageUndeadDamage": 72.55,
+      "formActivations": 0
+    },
+    {
+      "caseId": "NORMAL_TWO",
+      "trials": 100,
+      "wins": 94,
+      "winRate": 0.94,
+      "minWinRate": 0.9,
+      "averageActions": 20.78,
+      "averageHpConsumed": 196.8,
+      "averageSpSpent": 89.82,
+      "averageHeroDamage": 378.76,
+      "averageUndeadDamage": 132.47,
+      "formActivations": 0
+    },
+    {
+      "caseId": "NORMAL_THREE",
+      "trials": 100,
+      "wins": 100,
+      "winRate": 1,
+      "minWinRate": 0.95,
+      "averageActions": 18.83,
+      "averageHpConsumed": 117.44,
+      "averageSpSpent": 111.48,
+      "averageHeroDamage": 239.28,
+      "averageUndeadDamage": 274.72,
+      "formActivations": 0
+    },
+    {
+      "caseId": "ELITE",
+      "trials": 100,
+      "wins": 100,
+      "winRate": 1,
+      "minWinRate": 0.6,
+      "averageActions": 57.83,
+      "averageHpConsumed": 67.02,
+      "averageSpSpent": 237,
+      "averageHeroDamage": 390.28,
+      "averageUndeadDamage": 843.72,
+      "formActivations": 0
+    },
+    {
+      "caseId": "RESCUE",
+      "trials": 100,
+      "wins": 100,
+      "winRate": 1,
+      "minWinRate": 0.6,
+      "averageActions": 57.77,
+      "averageHpConsumed": 0,
+      "averageSpSpent": 237,
+      "averageHeroDamage": 390.44,
+      "averageUndeadDamage": 843.56,
+      "formActivations": 0
+    },
+    {
+      "caseId": "STATUS",
+      "trials": 100,
+      "wins": 100,
+      "winRate": 1,
+      "minWinRate": 0.6,
+      "averageActions": 56.06,
+      "averageHpConsumed": 12.55,
+      "averageSpSpent": 242.26,
+      "averageHeroDamage": 450.03,
+      "averageUndeadDamage": 783.97,
+      "formActivations": 0
+    },
+    {
+      "caseId": "CHAIN",
+      "trials": 100,
+      "wins": 91,
+      "winRate": 0.91,
+      "minWinRate": 0.6,
+      "averageActions": 39.31,
+      "averageHpConsumed": 233.62,
+      "averageSpSpent": 226.35,
+      "averageHeroDamage": 860.33,
+      "averageUndeadDamage": 624.1,
+      "formActivations": 0
+    },
+    {
+      "caseId": "FORM_HELD",
+      "trials": 100,
+      "wins": 100,
+      "winRate": 1,
+      "minWinRate": 0.6,
+      "averageActions": 57.83,
+      "averageHpConsumed": 67.02,
+      "averageSpSpent": 237,
+      "averageHeroDamage": 390.28,
+      "averageUndeadDamage": 843.72,
+      "formActivations": 0
+    },
+    {
+      "caseId": "FORM_USED",
+      "trials": 100,
+      "wins": 100,
+      "winRate": 1,
+      "minWinRate": 0.6,
+      "averageActions": 42,
+      "averageHpConsumed": 66.96,
+      "averageSpSpent": 248,
+      "averageHeroDamage": 653.76,
+      "averageUndeadDamage": 580.24,
+      "formActivations": 100
+    }
+  ],
+  "checks": [
+    {
+      "id": "feasibility-INTRO_SOLO",
+      "passed": true,
+      "detail": {
+        "caseId": "INTRO_SOLO",
+        "trials": 100,
+        "wins": 100,
+        "winRate": 1,
+        "minWinRate": 0.95,
+        "averageActions": 9,
+        "averageHpConsumed": 255.55,
+        "averageSpSpent": 12,
+        "averageHeroDamage": 460,
+        "averageUndeadDamage": 0,
+        "formActivations": 0
+      }
+    },
+    {
+      "id": "feasibility-NORMAL_ONE",
+      "passed": true,
+      "detail": {
+        "caseId": "NORMAL_ONE",
+        "trials": 100,
+        "wins": 83,
+        "winRate": 0.83,
+        "minWinRate": 0.7,
+        "averageActions": 18.94,
+        "averageHpConsumed": 354.27,
+        "averageSpSpent": 78.86,
+        "averageHeroDamage": 421.5,
+        "averageUndeadDamage": 72.55,
+        "formActivations": 0
+      }
+    },
+    {
+      "id": "feasibility-NORMAL_TWO",
+      "passed": true,
+      "detail": {
+        "caseId": "NORMAL_TWO",
+        "trials": 100,
+        "wins": 94,
+        "winRate": 0.94,
+        "minWinRate": 0.9,
+        "averageActions": 20.78,
+        "averageHpConsumed": 196.8,
+        "averageSpSpent": 89.82,
+        "averageHeroDamage": 378.76,
+        "averageUndeadDamage": 132.47,
+        "formActivations": 0
+      }
+    },
+    {
+      "id": "feasibility-NORMAL_THREE",
+      "passed": true,
+      "detail": {
+        "caseId": "NORMAL_THREE",
+        "trials": 100,
+        "wins": 100,
+        "winRate": 1,
+        "minWinRate": 0.95,
+        "averageActions": 18.83,
+        "averageHpConsumed": 117.44,
+        "averageSpSpent": 111.48,
+        "averageHeroDamage": 239.28,
+        "averageUndeadDamage": 274.72,
+        "formActivations": 0
+      }
+    },
+    {
+      "id": "feasibility-ELITE",
+      "passed": true,
+      "detail": {
+        "caseId": "ELITE",
+        "trials": 100,
+        "wins": 100,
+        "winRate": 1,
+        "minWinRate": 0.6,
+        "averageActions": 57.83,
+        "averageHpConsumed": 67.02,
+        "averageSpSpent": 237,
+        "averageHeroDamage": 390.28,
+        "averageUndeadDamage": 843.72,
+        "formActivations": 0
+      }
+    },
+    {
+      "id": "feasibility-RESCUE",
+      "passed": true,
+      "detail": {
+        "caseId": "RESCUE",
+        "trials": 100,
+        "wins": 100,
+        "winRate": 1,
+        "minWinRate": 0.6,
+        "averageActions": 57.77,
+        "averageHpConsumed": 0,
+        "averageSpSpent": 237,
+        "averageHeroDamage": 390.44,
+        "averageUndeadDamage": 843.56,
+        "formActivations": 0
+      }
+    },
+    {
+      "id": "feasibility-STATUS",
+      "passed": true,
+      "detail": {
+        "caseId": "STATUS",
+        "trials": 100,
+        "wins": 100,
+        "winRate": 1,
+        "minWinRate": 0.6,
+        "averageActions": 56.06,
+        "averageHpConsumed": 12.55,
+        "averageSpSpent": 242.26,
+        "averageHeroDamage": 450.03,
+        "averageUndeadDamage": 783.97,
+        "formActivations": 0
+      }
+    },
+    {
+      "id": "feasibility-CHAIN",
+      "passed": true,
+      "detail": {
+        "caseId": "CHAIN",
+        "trials": 100,
+        "wins": 91,
+        "winRate": 0.91,
+        "minWinRate": 0.6,
+        "averageActions": 39.31,
+        "averageHpConsumed": 233.62,
+        "averageSpSpent": 226.35,
+        "averageHeroDamage": 860.33,
+        "averageUndeadDamage": 624.1,
+        "formActivations": 0
+      }
+    },
+    {
+      "id": "feasibility-FORM_HELD",
+      "passed": true,
+      "detail": {
+        "caseId": "FORM_HELD",
+        "trials": 100,
+        "wins": 100,
+        "winRate": 1,
+        "minWinRate": 0.6,
+        "averageActions": 57.83,
+        "averageHpConsumed": 67.02,
+        "averageSpSpent": 237,
+        "averageHeroDamage": 390.28,
+        "averageUndeadDamage": 843.72,
+        "formActivations": 0
+      }
+    },
+    {
+      "id": "feasibility-FORM_USED",
+      "passed": true,
+      "detail": {
+        "caseId": "FORM_USED",
+        "trials": 100,
+        "wins": 100,
+        "winRate": 1,
+        "minWinRate": 0.6,
+        "averageActions": 42,
+        "averageHpConsumed": 66.96,
+        "averageSpSpent": 248,
+        "averageHeroDamage": 653.76,
+        "averageUndeadDamage": 580.24,
+        "formActivations": 100
+      }
+    },
+    {
+      "id": "form-cost-and-option",
+      "passed": true,
+      "detail": {
+        "held": {
+          "caseId": "FORM_HELD",
+          "trials": 100,
+          "wins": 100,
+          "winRate": 1,
+          "minWinRate": 0.6,
+          "averageActions": 57.83,
+          "averageHpConsumed": 67.02,
+          "averageSpSpent": 237,
+          "averageHeroDamage": 390.28,
+          "averageUndeadDamage": 843.72,
+          "formActivations": 0
+        },
+        "used": {
+          "caseId": "FORM_USED",
+          "trials": 100,
+          "wins": 100,
+          "winRate": 1,
+          "minWinRate": 0.6,
+          "averageActions": 42,
+          "averageHpConsumed": 66.96,
+          "averageSpSpent": 248,
+          "averageHeroDamage": 653.76,
+          "averageUndeadDamage": 580.24,
+          "formActivations": 100
+        }
+      }
+    },
+    {
+      "id": "complete-deterministic-trials",
+      "passed": true,
+      "detail": {
+        "completed": 1000,
+        "repetitions": 2,
+        "errors": []
+      }
+    },
+    {
+      "id": "complete-comparison-matrix",
+      "passed": true,
+      "detail": {
+        "expected": 250,
+        "completed": 250
+      }
+    },
+    {
+      "id": "hero-active-contribution",
+      "passed": true,
+      "detail": {
+        "activeActions": 57.8,
+        "passiveActions": 111.2
+      }
+    },
+    {
+      "id": "role-and-counter-difference",
+      "passed": true,
+      "detail": {
+        "mixedProtectionAndInterrupts": 862.6,
+        "wolvesProtectionAndInterrupts": 304
+      }
+    }
+  ],
+  "comparisonTrials": 250,
+  "passed": true,
+  "notExecuted": [
+    "normal-play-reachability",
+    "authored-form-learning",
+    "world-runtime",
+    "ui-natural-device",
+    "indexeddb-browser",
+    "all-100-depths"
+  ],
+  "traceDigest": "c6c9b1dbf2470dc6086e882a1da7d66353f70d30f9cbe9183855d0ae880f620e",
+  "traceAccess": "Full natural setup and command traces are emitted by scripts/audit-necromance-combat.mjs into its explicitly chosen fresh artifact directory.",
+  "artifacts": {
+    "trials": {
+      "path": "combat-artifacts/trials.json.gz",
+      "sha256": "0f0392a8399145a1f19e713f4e3f47291f0997cac6676ecac223dc62534056ed",
+      "rawSha256": "95c4808be2dd642123e3b5ec9b5e4532c2ee319448a950c044c381b8ab4c35bf",
+      "bytes": 1649201
+    }
+  }
+}

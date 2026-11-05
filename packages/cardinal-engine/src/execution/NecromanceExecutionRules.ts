@@ -1,14 +1,15 @@
 import { CardinalFloorScaler as Scaler } from '../scaling/CardinalFloorScaler.js';
 import { CardinalProgressionRules as Progression } from '../scaling/CardinalProgressionRules.js';
-import { NecromanceRules as Foundation } from '../necromance/NecromanceRules.js';
+import { NecromanceRules as Foundation, necromanceFail } from '../necromance/NecromanceRules.js';
+import { necromanceAuditProfiles, necromanceAuditedCombatTuning } from './NecromanceAuditRules.js';
 import { necromanceFormTuning } from './NecromanceFormRules.js';
 import { necromanceCombatTuning } from './NecromanceCombatRules.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import foundationProvenance from '../generated/necromance/provenance.json' with { type: 'json' };
 
 /** Published subset: lifecycle and basic headless encounters. World/story/UI are separate capabilities. */
-export const NECROMANCE_EXECUTION_VERSION = 'NB-FORM-1.0.0';
-export const NECROMANCE_EXECUTION_REGISTRY = { 'NB-ACQUISITION-1.0.0': ['LIFECYCLE', 'BASIC_ENCOUNTER'], 'NB-CTB-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB'], 'NB-FORM-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'FORM_RUNTIME_AUDIT_LEARNING_ONLY'] } as const;
+export const NECROMANCE_EXECUTION_VERSION = 'NB-AUDIT-1.0.0';
+export const NECROMANCE_EXECUTION_REGISTRY = { 'NB-ACQUISITION-1.0.0': ['LIFECYCLE', 'BASIC_ENCOUNTER'], 'NB-CTB-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB'], 'NB-FORM-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'FORM_RUNTIME_AUDIT_LEARNING_ONLY'], 'NB-AUDIT-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'FORM_RUNTIME_AUDIT_LEARNING_ONLY', 'CONTROLLED_AUDIT_PROFILES'] } as const;
 export const executionTuning = {
   waitNumerator: 20, minimumWait: 1, enemyWait: 24, defenseDivisor: 2,
   damageMinBps: 9500, damageMaxBps: 10500, basicSpRecovery: 6,
@@ -16,11 +17,11 @@ export const executionTuning = {
 } as const;
 export class NecromanceExecutionRules {
   static binding(version = NECROMANCE_EXECUTION_VERSION) {
-    if (!Object.hasOwn(NECROMANCE_EXECUTION_REGISTRY, version)) throw new Error('UNSUPPORTED_EXECUTION_RULESET');
+    if (!Object.hasOwn(NECROMANCE_EXECUTION_REGISTRY, version)) necromanceFail('UNSUPPORTED_EXECUTION_RULESET', 'rulesetVersion', 'AUTH-02', 'Unknown execution version');
     return { family: 'NECROMANCE', rulesetVersion: version, foundationVersion: Foundation.version,
       foundationDigest: foundationProvenance.digest, scalingVersion: Scaler.version,
       abilityVersion: 'NRA-FOUNDATION-1.0.0', eventVersion: 'NB-HEADLESS-EVENT-1.0.0',
-      rulesDigest: sha256(canonicalJson({ version, executionTuning, foundation: Foundation.snapshot(), ...(version === 'NB-ACQUISITION-1.0.0' ? {} : { combatTuning: necromanceCombatTuning }), ...(version === 'NB-FORM-1.0.0' ? { formTuning: necromanceFormTuning } : {}) })) };
+      rulesDigest: sha256(canonicalJson({ version, executionTuning, foundation: Foundation.snapshot(), ...(version === 'NB-ACQUISITION-1.0.0' ? {} : { combatTuning: necromanceCombatTuning }), ...(['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0'].includes(version) ? { formTuning: necromanceFormTuning } : {}), ...(version === 'NB-AUDIT-1.0.0' ? { auditProfiles: necromanceAuditProfiles, auditedCombat: necromanceAuditedCombatTuning } : {}) })) };
   }
   static encounter(depth: number, speciesId: string, rank: 'NORMAL' | 'ELITE' = 'NORMAL') {
     Scaler.assertFloor(depth);

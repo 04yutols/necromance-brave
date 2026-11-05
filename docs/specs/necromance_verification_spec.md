@@ -59,3 +59,9 @@ lifecycle profileは共通前提の後に新Runtimeの獲得/保存9テストと
 NB2-02のcommand profileはlifecycleに指揮CTBの11テストを追加する。成功したstepに対応する獲得/戦闘実証だけをnotExecutedから除き、魔神化と1,000試行は別に残す。旧保存の明示アップグレードと固定チェックポイントの再生を含む。
 
 NB2-03のform profileは旧二実行版の再生・獲得/指揮に加え、14件の形態/再開テストを実行する。監査専用習得と通常進行を分け、成功したform-testsに対応するform-runtimeだけを未実施から除く。物語での習得到達や1,000戦はこの成功から推測しない。
+
+## NB2の統合ゲート
+
+nb2 profileは共通前提、新獲得/指揮/形態テスト、独立実行APIのCLI/stdio/localhost SSE、正規Runtimeの1,000試行と追加250比較、ゲート回帰を実行する。SMOKE、空/重複/部分試行、弱めた既定基準、未完の比較、改変/欠落artifactを合格にしない。combat-1000の成功は実行版・件数・基準・完全記録と圧縮artifactのバイト/展開SHA-256を要求する。
+
+`npm run verify:necromance:nb2 -- --output dist/necromance-verification/nb2-UNIQUE`を使う。完全な再現記録はcombat-1000/combat-artifacts/trials.json.gz、stdoutは要約JSON。直接監査は`node scripts/audit-necromance-combat.mjs --output dist/necromance-verification/combat-UNIQUE`で新規出力する。NB2ゲートはヘッドレスの限定実装/監査だけを判定する。正式な物語習得・到達、世界、UI/自然進行/実機/IndexedDB実ブラウザーは別の未実施として保持し、gameはNOT_READY/終了3を維持する。

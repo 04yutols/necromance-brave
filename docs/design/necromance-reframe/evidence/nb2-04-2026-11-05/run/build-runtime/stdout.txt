@@ -1,0 +1,4 @@
+
+> @necromance/core-runtime@2.0.0 build
+> tsc -p tsconfig.json
+

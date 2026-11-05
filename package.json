@@ -102,7 +102,10 @@
     "verify:necromance:audit": "node scripts/verify-necromance.mjs --profile audit",
     "verify:necromance:lifecycle": "node scripts/verify-necromance.mjs --profile lifecycle",
     "verify:necromance:command": "node scripts/verify-necromance.mjs --profile command",
-    "verify:necromance:form": "node scripts/verify-necromance.mjs --profile form"
+    "verify:necromance:form": "node scripts/verify-necromance.mjs --profile form",
+    "verify:necromance:nb2": "node scripts/verify-necromance.mjs --profile nb2",
+    "mcp:necromance-execution": "node packages/cardinal-mcp/dist/execution/index.js",
+    "audit:necromance-combat": "node scripts/audit-necromance-combat.mjs"
   },
   "engines": {
     "node": ">=22.22.0 <23",

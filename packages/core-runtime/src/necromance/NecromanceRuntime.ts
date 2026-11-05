@@ -1,20 +1,21 @@
 import { hasFormRuntime, beginFormBattle, learnFormForAudit, resetFormBattle } from './NecromanceForm.js';
 import { hasTacticalCombat, initialTraining, trainNecromance, prepareTactics, beginTacticalEncounter, resolveTacticalInput, advanceTactical, selectTacticalNext } from './NecromanceCombat.js';
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
-  SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
+  necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
 import type { NecromanceSave, NewNecromanceGame, Command, CommandResult, Operation, Participant, GrowthReceipt } from './NecromanceState.js';
 import { fail, exact, integer, identifier, member, strictJson, digest } from './NecromanceValidation.js';
 export const stableId = (domain: string, ...parts: (string | number)[]) => 'N_' + domain + '_' + sha256(canonicalJson(parts)).slice(0, 32);
 export function createNecromanceGame(input: NewNecromanceGame): NecromanceSave {
-  strictJson(input); exact(input, ['worldId', 'seed', 'rulesetVersion', ...(Object.hasOwn(input, 'purpose') ? ['purpose'] : [])]);
-  if (Object.hasOwn(input, 'purpose') && (input.purpose !== 'AUDIT' || input.rulesetVersion !== 'NB-FORM-1.0.0')) fail('INVALID_PURPOSE'); identifier(input.worldId); integer(input.seed, 0, 0xffffffff);
+  strictJson(input); if (!input || typeof input !== 'object' || Array.isArray(input)) fail('INVALID_SHAPE');
+  exact(input, ['worldId', 'seed', 'rulesetVersion', ...(Object.hasOwn(input, 'purpose') ? ['purpose'] : [])]);
+  if (Object.hasOwn(input, 'purpose') && (input.purpose !== 'AUDIT' || !['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0'].includes(input.rulesetVersion))) fail('INVALID_PURPOSE'); identifier(input.worldId); integer(input.seed, 0, 0xffffffff);
   const rules = Rules.binding(input.rulesetVersion), protagonistId = stableId('hero', input.worldId);
   const stats = Foundation.heroStats(1, 1);
   return { kind: 'NECROMANCE', schemaVersion: '1.0.0', rules, worldId: input.worldId, revision: 0,
     identity: { protagonistId, cohabitingSoulId: stableId('soul', input.worldId), name: SyllableNameGenerator.generateCharacterName(new SeededPRNG(input.seed)), seed: input.seed, prngStates: { combat: input.seed } },
     actors: { undeadById: {}, releasedIds: [] }, ownership: { ownedIds: [], deployedIds: [], opportunities: [] },
     inventory: { resourcesByOwner: { [protagonistId]: { hp: stats.maxHp, sp: stats.maxSp } }, wallet: { col: 0, researchRemnants: 0 }, weapon: { id: stableId('weapon', input.worldId), depth: 1 } },
-    progression: { ...(input.rulesetVersion === 'NB-FORM-1.0.0' ? { formLearning: null } : {}), ...(input.rulesetVersion === 'NB-ACQUISITION-1.0.0' ? {} : { training: initialTraining() }), hero: { level: 1, xp: 0 }, necromancy: { level: 1, xp: 0 }, core: 'DOMINION', highestSafeDepth: 0, rewards: {} },
+    progression: { ...(['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0'].includes(input.rulesetVersion) ? { formLearning: null } : {}), ...(input.rulesetVersion === 'NB-ACQUISITION-1.0.0' ? {} : { training: initialTraining() }), hero: { level: 1, xp: 0 }, necromancy: { level: 1, xp: 0 }, core: 'DOMINION', highestSafeDepth: 0, rewards: {} },
     expedition: { id: null, serial: 0, location: 'SAFE', depth: 1, registeredSafeDepths: [0], encounterSerial: 0 }, combat: null,
     events: { nextSeq: 1, outbox: [] }, receipts: { initial: structuredClone(input), commands: [], byProducer: {} } };
 }
@@ -32,7 +33,7 @@ function validateCommand(c: Command) {
   const shapes: Record<Operation['kind'], string[]> = {
     PREPARE: ['deployedIds', 'core'], UPGRADE_EXECUTION: ['rulesetVersion'], DEPART: [], ENCOUNTER: ['speciesId', 'rank'], ACT: ['abilityId', 'targetId'], ADVANCE: [],
     ACQUIRE: ['opportunityId', 'choice'], RETURN: [], RECONSTRUCT: ['individualId'], RECOVER: [], CATCH_UP: ['individualId'],
-    ACT_FORM: ['abilityId', 'targetId', 'mode', 'strikeBinding', 'directive', 'policyChanges'], AUDIT_FORM_LEARNING: ['scenarioId'], RETREAT: [],
+    AUDIT_BATTLE_PROFILE: ['profileId'], ACT_FORM: ['abilityId', 'targetId', 'mode', 'strikeBinding', 'directive', 'policyChanges'], AUDIT_FORM_LEARNING: ['scenarioId'], RETREAT: [],
     TACTICAL_ENCOUNTER: ['speciesId', 'rank', 'objective', 'hazard', 'enemyInitiative'], ACT_TACTICAL: ['abilityId', 'targetId', 'directive', 'policyChanges'], TRAIN: ['lessonId'], PREPARE_TACTICS: ['loadout', 'policies'],
     FAVORITE: ['individualId', 'value'], RELEASE: ['individualId', 'confirmedId'],
   };
@@ -85,9 +86,21 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     case 'UPGRADE_EXECUTION': {
       safe(s); noPending(s);
       const from = s.rules.rulesetVersion;
-      if (!(from === 'NB-ACQUISITION-1.0.0' && op.rulesetVersion === 'NB-CTB-1.0.0' || from === 'NB-CTB-1.0.0' && op.rulesetVersion === 'NB-FORM-1.0.0')) fail('UNSUPPORTED_UPGRADE');
+      if (!(from === 'NB-ACQUISITION-1.0.0' && op.rulesetVersion === 'NB-CTB-1.0.0' || from === 'NB-CTB-1.0.0' && op.rulesetVersion === 'NB-FORM-1.0.0' || from === 'NB-FORM-1.0.0' && op.rulesetVersion === 'NB-AUDIT-1.0.0')) fail('UNSUPPORTED_UPGRADE');
       s.rules = Rules.binding(op.rulesetVersion); if (!s.progression.training) s.progression.training = initialTraining();
       if (op.rulesetVersion === 'NB-FORM-1.0.0') s.progression.formLearning = null; break;
+    }
+    case 'AUDIT_BATTLE_PROFILE': {
+      safe(s); noPending(s);
+      if (s.rules.rulesetVersion !== 'NB-AUDIT-1.0.0' || s.receipts.initial.purpose !== 'AUDIT') fail('AUDIT_SCOPE_REQUIRED');
+      if (!Object.hasOwn(necromanceAuditProfiles, op.profileId)) fail('UNKNOWN_AUDIT_PROFILE');
+      const p = necromanceAuditProfiles[op.profileId as keyof typeof necromanceAuditProfiles];
+      s.progression.hero = { level: p.hero, xp: 0 }; s.progression.necromancy = { level: p.necromancy, xp: 0 };
+      for (const u of Object.values(s.actors.undeadById)) u.growth = { level: p.individual, xp: 0 };
+      s.progression.highestSafeDepth = p.highestSafeDepth; s.expedition.depth = p.depth;
+      s.inventory.weapon = { id: stableId('audit_weapon', s.worldId, op.profileId), depth: p.weaponDepth };
+      s.identity.prngStates.combat = s.identity.seed; s.progression.auditProfile = { id: op.profileId, scope: 'AUDIT_NOT_NORMAL_PROGRESS' };
+      emitNecromanceEvent(s, c, 'AUDIT_PROFILE_APPLIED', { profileId: op.profileId, scope: 'AUDIT_NOT_NORMAL_PROGRESS' }); break;
     }
     case 'AUDIT_FORM_LEARNING': { safe(s); learnFormForAudit(s, c, op.scenarioId); break; }
     case 'RETREAT': {

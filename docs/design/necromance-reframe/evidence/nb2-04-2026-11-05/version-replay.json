@@ -1,0 +1,30 @@
+{
+  "scope": "THREE_PRIOR_EXECUTION_CHECKPOINTS_NOT_GAME_COMPLETION",
+  "passed": true,
+  "checks": [
+    {
+      "file": "nb2-01-2026-11-05/save-v1.json",
+      "sha256": "33946f4684a90d2400e25761b8bdda7298efe0d24671c0b5aad6b59a74c02ab6",
+      "rulesetVersion": "NB-ACQUISITION-1.0.0",
+      "phase": "SETTLED",
+      "purpose": "NORMAL",
+      "passed": true
+    },
+    {
+      "file": "nb2-02-2026-11-05/save-v2.json",
+      "sha256": "20094afa0fe5572511bde2337dfa0c76923881a06f8d82bc2ab2906736b96d76",
+      "rulesetVersion": "NB-CTB-1.0.0",
+      "phase": "AUTO_PENDING",
+      "purpose": "NORMAL",
+      "passed": true
+    },
+    {
+      "file": "nb2-03-2026-11-05/save-v3-audit.json",
+      "sha256": "5221478e6dade00d56ce584bb31c00867bb39cb261ce33cbef7d9a54b3f76670",
+      "rulesetVersion": "NB-FORM-1.0.0",
+      "phase": "AUTO_PENDING",
+      "purpose": "AUDIT",
+      "passed": true
+    }
+  ]
+}

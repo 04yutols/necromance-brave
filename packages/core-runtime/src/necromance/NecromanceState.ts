@@ -12,6 +12,7 @@ export type Operation =
   | { kind: 'TACTICAL_ENCOUNTER'; speciesId: string; rank: 'NORMAL' | 'ELITE'; objective: 'DEFEAT' | 'RESCUE'; hazard: 'NONE' | 'POISON' | 'STUN'; enemyInitiative: boolean }
   | { kind: 'ACT_TACTICAL'; abilityId: string; targetId: string; directive: Directive | 'CANCEL' | null; policyChanges: Record<string, NecromancePolicy> }
   | { kind: 'ACT_FORM'; abilityId: string; targetId: string; mode: 'NONE' | 'ACTIVATE' | 'DISMISS'; strikeBinding: 'KEEP' | 'RELEASE'; directive: Directive | 'CANCEL' | null; policyChanges: Record<string, NecromancePolicy> }
+  | { kind: 'AUDIT_BATTLE_PROFILE'; profileId: string }
   | { kind: 'AUDIT_FORM_LEARNING'; scenarioId: 'COOPERATION_LEARNED' }
   | { kind: 'RETREAT' }
   | { kind: 'TRAIN'; lessonId: 'CORE' | 'HERO' | 'RESONANCE' | 'WEAPON' }
@@ -44,7 +45,7 @@ export interface NecromanceSave {
   actors: { undeadById: Record<string, Individual>; releasedIds: string[] };
   ownership: { ownedIds: string[]; deployedIds: string[]; opportunities: Opportunity[] };
   inventory: { resourcesByOwner: Record<string, Resource>; wallet: { col: number; researchRemnants: number }; weapon: { id: string; depth: number } };
-  progression: { hero: NecromanceGrowth; necromancy: NecromanceGrowth; core: NecromanceCore; highestSafeDepth: number; rewards: Record<string, { preAcquisitionOwnedIds: string[]; grants: GrowthReceipt[] }>; formLearning?: { sourceResultId: string; scope: 'AUDIT_NOT_STORY_PROGRESS' } | null; training?: { learned: string[]; lessonResults: string[]; loadout: Loadout } };
+  progression: { hero: NecromanceGrowth; necromancy: NecromanceGrowth; core: NecromanceCore; highestSafeDepth: number; rewards: Record<string, { preAcquisitionOwnedIds: string[]; grants: GrowthReceipt[] }>; auditProfile?: { id: string; scope: 'AUDIT_NOT_NORMAL_PROGRESS' }; formLearning?: { sourceResultId: string; scope: 'AUDIT_NOT_STORY_PROGRESS' } | null; training?: { learned: string[]; lessonResults: string[]; loadout: Loadout } };
   expedition: { id: string | null; serial: number; location: 'SAFE' | 'FIELD'; depth: number; registeredSafeDepths: number[]; encounterSerial: number };
   combat: Battle | null;
   events: { nextSeq: number; outbox: DomainEvent[] };

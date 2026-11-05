@@ -1,6 +1,6 @@
 import { hasFormRuntime, formAllowsDemon, applyFormModifier, registerFormSource, acceptFormContribution, finishFormOpportunity, resetFormBattle } from './NecromanceForm.js';
 import { NecromanceRules as F, NecromanceExecutionRules as R, executionTuning as T, necromanceCombatTuning as C,
-  chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT } from '@necromance/cardinal-engine';
+  chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Participant, Directive, CombatControl, Loadout, Operation } from './NecromanceState.js';
 import { fail, exact, identifier, member } from './NecromanceValidation.js';
 import { stableId, actorStats, emitNecromanceEvent as emit, settleNecromanceVictory } from './NecromanceRuntime.js';
@@ -38,7 +38,7 @@ export function beginTacticalEncounter(s: NecromanceSave, options?: Extract<Oper
     enemyIntent: null, interruptImmuneUntil: 0, effects: [], statuses: [], skipActorId: null,
     metrics: { heroDamage: 0, undeadDamage: 0, enemyDamage: 0, prevented: 0, interrupts: 0, expiredDirectives: 0, heroOpportunities: 0, undeadOpportunities: 0, enemyOpportunities: 0, spSpent: 0, dispersed: 0 } };
   if (objective === 'RESCUE') {
-    const stats = F.heroStats(1, s.inventory.weapon.depth), id = stableId('rescue', b.encounterId);
+    const stats = F.heroStats(s.rules.rulesetVersion === 'NB-AUDIT-1.0.0' ? s.progression.hero.level : 1, s.inventory.weapon.depth), id = stableId('rescue', b.encounterId);
     b.participants.push({ id, role: 'RESCUE', tieKey: b.participants.length, nextAt: 0, opportunitySeq: 0, stats, guardPower: 0, guardUntilSeq: 0 });
     s.inventory.resourcesByOwner[id] = { hp: stats.maxHp, sp: 0 };
   }
@@ -136,7 +136,7 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
     if (released) ctrl.binding = null;
     damage = hit(s, c, actor, target, Math.floor((a.rawPower + support + supportBonus) * (released ? FT.releasedStrikePowerBps : 10000) / 10000), released); effective = damage > 0;
   } else if (a.effect === 'GUARD' || a.effect === 'SUPPORT') {
-    const kind = a.effect, power = a.rawPower * (kind === 'GUARD' ? C.guardPowerScale : C.supportPowerScale) + supportBonus;
+    const kind = a.effect, power = a.rawPower * (kind === 'GUARD' ? s.rules.rulesetVersion === 'NB-AUDIT-1.0.0' ? AC.guardPowerScale : C.guardPowerScale : C.supportPowerScale) + supportBonus;
     if (abilityId === 'NRA_DEMON_SUPPORT') ctrl.effects = ctrl.effects.filter(e => e.sourceAbilityId !== abilityId);
     const existing = ctrl.effects.find(e => e.kind === kind && e.targetId === targetId);
     if (!existing || existing.power < power) {
@@ -146,9 +146,13 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
         power, expiresAtOpportunity: actor.opportunitySeq + duration, scope: 'SKILL_DEADLINE', ...(abilityId === 'NRA_DEMON_SUPPORT' ? { consumable: true } : {}), ...(abilityId === 'NRA_DEMON_GUARD' ? { remainingPool: power } : {}) }); effective = true;
     }
   } else if ((a.effect === 'INTERRUPT' || a.effect === 'BIND') && b.count >= ctrl.interruptImmuneUntil && (a.effect === 'BIND' || ctrl.enemyIntent)) {
-    target.nextAt = Math.max(target.nextAt, b.count + C.bindDelay + supportBonus); ctrl.enemyIntent = null; ctrl.interruptImmuneUntil = b.count + C.interruptImmunityCounts;
-    if (hasFormRuntime(s) && a.effect === 'BIND') ctrl.binding = { effectId: stableId('binding', c.commandId), targetId, ownerId: actor.id, expiresAtCount: b.count + FT.bindingCounts };
-    ctrl.metrics.interrupts++; effective = true;
+    const nextAt = Math.max(target.nextAt, b.count + C.bindDelay + supportBonus);
+    const changesResult = ctrl.enemyIntent !== null || nextAt > target.nextAt;
+    if (s.rules.rulesetVersion !== 'NB-AUDIT-1.0.0' || changesResult) {
+      target.nextAt = nextAt; ctrl.enemyIntent = null; ctrl.interruptImmuneUntil = b.count + C.interruptImmunityCounts;
+      if (hasFormRuntime(s) && a.effect === 'BIND') ctrl.binding = { effectId: stableId('binding', c.commandId), targetId, ownerId: actor.id, expiresAtCount: b.count + FT.bindingCounts };
+      ctrl.metrics.interrupts++; effective = true;
+    }
   }
   if (effective && ['DAMAGE', 'BIND', 'INTERRUPT'].includes(a.effect)) acceptFormContribution(s, c, c.commandId);
   if (supportBonus > 0 && effective && oneUseSupport) acceptFormContribution(s, c, oneUseSupport.sourceActionId);
@@ -226,7 +230,7 @@ export function selectTacticalNext(s: NecromanceSave, c: Command) {
   b.count = next.nextAt; if (ctrl.binding && ctrl.binding.expiresAtCount <= b.count) ctrl.binding = null; next.opportunitySeq++; ctrl.skipActorId = null;
   ctrl.effects = ctrl.effects.filter(e => e.ownerId !== next.id || e.expiresAtOpportunity > next.opportunitySeq);
   for (const e of ctrl.statuses.filter(e => e.ownerId === next.id).sort((a, z) => a.id.localeCompare(z.id))) {
-    if (e.kind === 'STUN' && e.targetId === next.id) ctrl.skipActorId = next.id;
+    if (e.kind === 'STUN' && (e.targetId === next.id || s.rules.rulesetVersion === 'NB-AUDIT-1.0.0')) { if (e.targetId === next.id) ctrl.skipActorId = next.id; }
     else { const target = b.participants.find(p => p.id === e.targetId)!; const r = s.inventory.resourcesByOwner[target.id]; r.hp = Math.max(0, r.hp - e.power); if (r.hp === 0 && target.role === 'UNDEAD') { s.actors.undeadById[target.id].dispersedExpeditionId = s.expedition.id; ctrl.metrics.dispersed++; if (hasFormRuntime(s)) ctrl.effects = ctrl.effects.filter(e => e.targetId !== target.id && e.ownerId !== target.id); if (ctrl.pendingDirective?.actorId === target.id) expireDirective(s, c, 'DISPERSED'); } }
     e.remainingOpportunities--; emit(s, c, 'STATUS_RESOLVED', { actorId: next.id, statusId: e.id, kind: e.kind });
     if (checkEnd(s, c)) return;

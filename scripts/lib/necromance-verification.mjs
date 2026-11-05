@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir, lstat, realpath, open } from 'node:fs/promises';
 import { resolve, dirname, relative, isAbsolute, parse } from 'node:path';
 import { tmpdir } from 'node:os';
+import { gunzipSync } from 'node:zlib';
 import { spawn } from 'node:child_process';
 import { sha, stable } from './necromance-provenance.mjs';
 
@@ -25,6 +26,8 @@ export const STEPS = {
   'bake-export': audit('check-necromance-bake-export'),
   audit: audit('audit-necromance-provenance'),
   'audit-tests': tests('scripts/__tests__/necromance-provenance.test.mjs'),
+  'execution-contract-tests': tests('packages/cardinal-mcp/dist/__tests__/necromance-execution.test.js'),
+  'combat-1000': { ...audit('audit-necromance-combat'), evidence: 'combat1000' },
   'form-tests': tests('packages/core-runtime/dist/__tests__/necromance-form.test.js'),
   'command-tests': tests('packages/core-runtime/dist/__tests__/necromance-combat.test.js'),
   'lifecycle-tests': tests('packages/core-runtime/dist/__tests__/necromance-lifecycle.test.js'),
@@ -42,12 +45,13 @@ PROFILES.nb1 = [...common, ...Object.values(groups).flat(), 'gate-tests'];
 PROFILES.lifecycle = [...common, 'lifecycle-tests', 'gate-tests'];
 PROFILES.command = [...common, 'lifecycle-tests', 'command-tests', 'gate-tests'];
 PROFILES.form = [...common, 'lifecycle-tests', 'command-tests', 'form-tests', 'gate-tests'];
+PROFILES.nb2 = [...common, 'lifecycle-tests', 'command-tests', 'form-tests', 'execution-contract-tests', 'combat-1000', 'gate-tests'];
 PROFILES.game = [];
 export const NOT_EXECUTED = [
-  { id: 'acquisition-save-runtime', tasks: ['NB2-01'], status: 'NOT_IMPLEMENTED', reason: 'No new acquisition, reward transactions or save codec runtime.' },
-  { id: 'combat-runtime', tasks: ['NB2-02'], status: 'NOT_IMPLEMENTED', reason: 'Command combat is only verified by its explicit runtime profile.' },
-  { id: 'form-runtime', tasks: ['NB2-03'], status: 'NOT_IMPLEMENTED', reason: 'Transformation runtime has not been verified.' },
-  { id: 'combat-1000', tasks: ['NB2-04'], status: 'NOT_IMPLEMENTED', reason: 'No new-rules headless 1000-trial audit; legacy trials cannot satisfy it.' },
+  { id: 'acquisition-save-runtime', tasks: ['NB2-01'], status: 'NOT_EXECUTED', reason: 'Implemented lifecycle requires its explicit runtime tests in this run.' },
+  { id: 'combat-runtime', tasks: ['NB2-02'], status: 'NOT_EXECUTED', reason: 'Command combat is only verified by its explicit runtime profile.' },
+  { id: 'form-runtime', tasks: ['NB2-03'], status: 'NOT_EXECUTED', reason: 'Implemented transformation requires its explicit runtime tests in this run.' },
+  { id: 'combat-1000', tasks: ['NB2-04'], status: 'NOT_EXECUTED', reason: 'Implemented 1000-trial audit requires its complete runtime evidence in this run; legacy trials cannot satisfy it.' },
   { id: 'playable-narrative', tasks: ['NB3-02', 'NB3-03'], status: 'NOT_IMPLEMENTED', reason: 'Static authoring bake is not playable story reachability.' },
   { id: 'world-runtime', tasks: ['NB5-01', 'NB5-02', 'NB5-03'], status: 'NOT_IMPLEMENTED', reason: 'No new clock, CPU expeditions or event runtime audit.' },
   { id: 'ui-natural-device-release', tasks: ['NB4-05', 'NB7-01', 'NB7-02', 'NB7-03'], status: 'NOT_EXECUTED', reason: 'New UI, natural progression, devices and publication are outside NB1.' },
@@ -111,7 +115,7 @@ export async function executeStep(root, step, directory) {
     return await new Promise(resolveResult => {
       const child = spawn(step.executable === 'node' ? process.execPath : 'npm', step.args, {
         cwd: root, stdio: ['ignore', out.fd, err.fd], shell: false,
-        env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' },
+        env: { ...process.env, NECROMANCE_VERIFICATION_STEP_OUTPUT: directory, NO_COLOR: '1', FORCE_COLOR: '0' },
       });
       let timedOut = false, launchError = null;
       const timeout = setTimeout(() => { timedOut = true; child.kill('SIGTERM'); }, 300_000);
@@ -135,6 +139,7 @@ export function inspectResult(step, execution, stdout, stderr, id) {
   if (step.format === 'json') {
     try {
       const result = JSON.parse(stdout);
+      if (step.evidence === 'combat1000' && !validCombatEvidence(result)) return [diagnostic('INCOMPLETE_COMBAT_EVIDENCE', path, 'Require the complete new-rules 1000-trial audit and explicit acceptance checks', [id])];
       if (result.passed !== true) return [diagnostic('VERIFICATION_NEGATIVE_RESULT', path, 'Child JSON did not report passed:true', [id])];
     } catch { return [diagnostic('VERIFICATION_INVALID_RESULT', path, 'Child did not emit exactly one JSON report', [id])]; }
   }
@@ -143,6 +148,22 @@ export function inspectResult(step, execution, stdout, stderr, id) {
     if (!(count('tests') > 0) || count('pass') !== count('tests') || ['fail', 'cancelled', 'skipped', 'todo'].some(k => count(k) !== 0)) return [diagnostic('VERIFICATION_INCOMPLETE_TESTS', path, 'Selected tests must all execute and pass; empty/skipped runs do not qualify', [id])];
   }
   return [];
+}
+export function validCombatEvidence(r) {
+  const minima = { INTRO_SOLO: .95, NORMAL_ONE: .70, NORMAL_TWO: .90, NORMAL_THREE: .95, ELITE: .60, RESCUE: .60, STATUS: .60, CHAIN: .60, FORM_HELD: .60, FORM_USED: .60 };
+  return r?.passed === true && r?.contract?.version === 'NB2-COMBAT-AUDIT-1.0.0' && r?.scope === 'NECROMANCE_RUNTIME_COMBAT_AUDIT' && r.mode === 'FULL' && r.trials === 1000 && r.completedTrials === 1000 && r.errors === 0
+    && r.deterministicRepetitions === 2 && r.comparisonTrials === 250 && r.checks?.length >= 15 && r.checks.every(c => c.passed === true)
+    && r.summaries?.length === 10 && r.summaries.every(s => s.trials === 100 && s.minWinRate === minima[s.caseId] && s.winRate >= s.minWinRate && s.winRate === s.wins / 100) && new Set(r.summaries.map(s => s.caseId)).size === 10
+    && r.recordSummaries?.length === 1000 && new Set(r.recordSummaries.map(r => r.caseId + ':' + r.seed)).size === 1000 && Object.keys(minima).every(id => r.recordSummaries.filter(r => r.caseId === id).length === 100)
+    && r.artifacts?.trials?.path === 'combat-artifacts/trials.json.gz' && /^[a-f0-9]{64}$/.test(r.artifacts.trials.sha256);
+}
+export async function verifyCombatArtifact(logs, result) {
+  const bytes = await readFile(resolve(logs, 'combat-artifacts/trials.json.gz'));
+  if (sha(bytes) !== result.artifacts.trials.sha256) throw new Error('Combat artifact digest mismatch');
+  const raw = gunzipSync(bytes);
+  if (sha(raw) !== result.artifacts.trials.rawSha256) throw new Error('Combat artifact raw digest mismatch');
+  const artifact = JSON.parse(raw);
+  if (artifact.records?.length !== 1000 || artifact.comparisons?.length !== 250 || artifact.errors !== 0 || !artifact.passed) throw new Error('Incomplete combat artifact');
 }
 export async function inputSnapshot(root) {
   const registryPath = 'docs/specs/necromance_provenance_registry.json';
@@ -162,6 +183,7 @@ export function completion(profile, steps) {
   const expected = PROFILES[profile];
   const passed = profile !== 'game' && expected.length === steps.length && expected.every((id, i) => steps[i].id === id && steps[i].status === 'PASSED');
   return { passed, gates: {
+    nb2: { status: profile === 'nb2' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'HEADLESS_LIFECYCLE_COMMAND_FORM_AND_CONTROLLED_COMBAT_ONLY' },
     nb1: { status: profile === 'nb1' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'FOUNDATION_CONTRACT_STATIC_AUTHORING_AND_PROVENANCE_ONLY' },
     game: { status: 'NOT_READY', reason: 'Later runtime, reachability, natural-play and device evidence is unavailable. Task DONE labels and legacy tests cannot satisfy this gate.' },
   } };
@@ -182,17 +204,21 @@ export async function runVerification({ root, profile, output, executor = execut
       const execution = await executor(root, step, logs);
       const stdout = await readFile(resolve(logs, 'stdout.txt'), 'utf8'), stderr = await readFile(resolve(logs, 'stderr.txt'), 'utf8');
       const diagnostics = inspectResult(step, execution, stdout, stderr, id);
+      if (!diagnostics.length && step.evidence === 'combat1000') {
+        try { await verifyCombatArtifact(logs, JSON.parse(stdout)); } catch (e) { diagnostics.push(diagnostic('INVALID_COMBAT_ARTIFACT', '$.steps.' + id, e.message)); }
+      }
       report.steps.push({ id, status: diagnostics.length ? 'FAILED' : 'PASSED', command: [step.executable, ...step.args], ...execution,
         logs: Object.fromEntries([['stdout', stdout], ['stderr', stderr]].map(([name, bytes]) => [name, { path: id + '/' + name + '.txt', sha256: sha(bytes) }])) });
       report.diagnostics.push(...diagnostics);
     }
-    if (['lifecycle', 'command', 'form'].includes(profile) && report.steps.some(s => s.id === 'lifecycle-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'acquisition-save-runtime');
-    if (['command', 'form'].includes(profile) && report.steps.some(s => s.id === 'command-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'combat-runtime');
-    if (profile === 'form' && report.steps.some(s => s.id === 'form-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'form-runtime');
+    if (['lifecycle', 'command', 'form', 'nb2'].includes(profile) && report.steps.some(s => s.id === 'lifecycle-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'acquisition-save-runtime');
+    if (['command', 'form', 'nb2'].includes(profile) && report.steps.some(s => s.id === 'command-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'combat-runtime');
+    if (['form', 'nb2'].includes(profile) && report.steps.some(s => s.id === 'form-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'form-runtime');
+    if (profile === 'nb2' && report.steps.some(s => s.id === 'combat-1000' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'combat-1000');
     const after = await snapshot(root);
     if (report.inputs.digest !== after.digest) report.diagnostics.push(diagnostic('VERIFICATION_INPUT_DRIFT', '$.inputs', 'Source, plan or test inputs changed during the run'));
     Object.assign(report, completion(profile, report.steps));
-    if (report.diagnostics.length) { report.passed = false; if (profile === 'nb1') report.gates.nb1.status = 'FAILED'; }
+    if (report.diagnostics.length) { report.passed = false; if (profile === 'nb1') report.gates.nb1.status = 'FAILED'; if (profile === 'nb2') report.gates.nb2.status = 'FAILED'; }
     if (report.passed) exitCode = 0;
   } catch (e) {
     exitCode = 1;

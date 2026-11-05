@@ -151,3 +151,9 @@ NB1-07の[出所契約](../../specs/necromance_provenance_spec.md)で正本/本�
 ## NB1-08の実装済み検証入口
 
 [用途別の検証契約](../../specs/necromance_verification_spec.md)に従い、node scripts/verify-necromance.mjs --listで登録を確認する。--profile generation/contract/bake/audit/nb1と新規--outputで前提ビルド・検査・ログ・JSON診断を実行できる。nb1ゲートは基礎計算/契約/静的制作/出所の範囲で、gameはNOT_READYと終了3を返す。旧全件テストやタスクDONEから新方式の実戦合格を推測しない。将来の監査は対応Runtimeと基準・証跡を実装してからこの入口へ追加する。
+
+## NB2の実装入口
+
+[限定ヘッドレス実行契約](../../specs/necromance_execution_spec.md)と[独立実行API](../../specs/necromance_execution_api_spec.md)を追加した。最新実行版NB-AUDIT-1.0.0、旧NB-ACQUISITION/NB-CTB/NB-FORM各1.0.0の再生を明示レジストリで管理する。通常保存/正規獲得と監査purposeの比較条件を分け、後者は通常SaveStoreへ拒否する。core-runtime/src/necromance/が正規実装、MCPのexecution/index.jsが新しいCLI/stdio/SSE入口であり、旧制作APIは以前の範囲を保持する。
+
+nb2 profileで新Runtimeの獲得/指揮/形態/再生、独立MCP契約、1,000試行と追加250比較を共通ビルドの後に検証する。完全な初期条件/操作列は圧縮artifactへ保存する。正式な物語の習得/到達、世界/勢力/時計、UI/自然進行/実機/IndexedDB実ブラウザー、全100深度の難易度と配布はこの成功から推測しない。gameゲートはNOT_READYを保持する。

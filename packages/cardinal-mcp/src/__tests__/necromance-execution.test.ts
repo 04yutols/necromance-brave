@@ -1,0 +1,89 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { SSEClientTransport } from '@modelcontextprotocol/sdk/client/sse.js';
+import { NecromanceRules as F, NECROMANCE_EXECUTION_VERSION, canonicalJson, sha256 } from '@necromance/cardinal-engine';
+import type { Operation } from '@necromance/core-runtime';
+import { createNecromanceGame, applyNecromanceCommand, decodeNecromanceSave } from '@necromance/core-runtime';
+import { callExecutionTool, EXECUTION_TOOLS, EXECUTION_RESOURCE_URIS, executionCapabilities, readExecutionResource, startExecutionSse } from '../execution/index.js';
+import { auditNecromanceCombat, replayNecromanceAuditRecord, summarizeNecromanceCombatAudit } from '../simulator/NecromanceCombatAuditor.js';
+const entry = new URL('../execution/index.js', import.meta.url).pathname;
+const checkpoint = JSON.parse(readFileSync(new URL('../../../../docs/design/necromance-reframe/evidence/nb2-02-2026-11-05/save-v2.json', import.meta.url), 'utf8'));
+const auditArgs = { apiVersion: '1.0.0', rulesetVersion: NECROMANCE_EXECUTION_VERSION, seed: 42, mode: 'SMOKE' };
+test('explicit execution declarations and resources preserve older checkpoints and reject producer/shape/version drift', () => {
+  assert.equal(EXECUTION_TOOLS.length, 4); const capabilities = executionCapabilities(); assert.equal(capabilities.capabilities.gameGate, 'NOT_READY');
+  assert.equal(capabilities.published.length, 4); capabilities.published[0].capabilities.length = 0; assert.ok(executionCapabilities().published[0].capabilities.length > 0); for (const uri of EXECUTION_RESOURCE_URIS) assert.ok(readExecutionResource(uri));
+  const result = callExecutionTool('cardinal_replay_necromance_checkpoint', { apiVersion: '1.0.0', checkpoint }); assert.equal(result.valid, true);
+  for (const value of [{ ...auditArgs, apiVersion: '99' }, { ...auditArgs, trials: 1000 }, { ...auditArgs, rulesetVersion: '1.7.0' }, { ...auditArgs, seed: '42' }, { ...auditArgs, mode: 'LEGACY' }]) assert.throws(() => callExecutionTool('cardinal_audit_necromance_combat', value));
+  const drift = structuredClone(checkpoint); drift.inventory.wallet.col++; assert.throws(() => callExecutionTool('cardinal_replay_necromance_checkpoint', { apiVersion: '1.0.0', checkpoint: drift }), /SAVE_REPLAY_MISMATCH/);
+  assert.throws(() => callExecutionTool('cardinal_get_necromance_execution_capabilities', { apiVersion: '1.0.0', bad: undefined }));
+});
+test('10-trial smoke is deterministic, replayable from recorded natural setup, and cannot claim 1000-trial completion', () => {
+  const report = auditNecromanceCombat(42, 'SMOKE'); assert.equal(report.errors, 0); assert.equal(report.trials, 10); assert.equal(report.passed, true);
+  (report.contract.cases[0] as any).minWinRate = 0; assert.equal((readExecutionResource(EXECUTION_RESOURCE_URIS[1]) as any).cases[0].minWinRate, .95); (report.contract.cases[0] as any).minWinRate = .95;
+  assert.equal(report.deterministicRepetitions, 2); assert.equal(report.records.length, 10);
+  for (const record of report.records) {
+    const final = replayNecromanceAuditRecord(report, record); assert.equal(sha256(canonicalJson(final)), record.terminalDigest);
+    for (const link of record.linkBreakdown) {
+      const base = report.bases[record.baseId]; let state = createNecromanceGame(base.input);
+      for (const c of [...base.commands, ...record.setupCommands]) state = applyNecromanceCommand(state, c).save;
+      const u = state.actors.undeadById[link.id]; assert.deepEqual(F.undeadStats(u.origin.speciesId, u.growth.level, state.progression.necromancy.level), { base: link.base, linkBps: link.linkBps, effective: link.effective });
+    }
+  }
+  const bad = structuredClone(report.records[1]); bad.commands[0].operation.speciesId = 'NRS_SHELL'; assert.throws(() => replayNecromanceAuditRecord(report, bad));
+  const summary = summarizeNecromanceCombatAudit(report); assert.equal(summary.recordSummaries.length, 10); assert.equal('records' in summary, false); assert.match(summary.traceDigest, /^[a-f0-9]{64}$/);
+});
+test('audit growth fixtures are explicit, do not create individuals and cannot be issued by normal progress', () => {
+  const s = createNecromanceGame({ worldId: 'NO_AUDIT', seed: 42, rulesetVersion: NECROMANCE_EXECUTION_VERSION });
+  const c = { producerId: 'PLAYER', actionSeq: 1, commandId: 'A', expectedRevision: 0, operation: { kind: 'AUDIT_BATTLE_PROFILE' as const, profileId: 'STANDARD' } };
+  assert.throws(() => applyNecromanceCommand(s, c), /AUDIT_SCOPE_REQUIRED/);
+  const audit = createNecromanceGame({ ...s.receipts.initial, purpose: 'AUDIT' }); const result = applyNecromanceCommand(audit, c).save;
+  assert.deepEqual(result.ownership.ownedIds, []); assert.equal(result.progression.auditProfile!.scope, 'AUDIT_NOT_NORMAL_PROGRESS'); assert.deepEqual(decodeNecromanceSave(result), result);
+});
+test('CLI output/structured failures match the execution library with no stdout noise', () => {
+  const cli = (...args: string[]) => spawnSync(process.execPath, [entry, ...args], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+  assert.deepEqual(JSON.parse(cli('--list-tools').stdout), EXECUTION_TOOLS);
+  const capabilities = cli('--call', 'cardinal_get_necromance_execution_capabilities', '{"apiVersion":"1.0.0"}'); assert.equal(capabilities.status, 0); assert.deepEqual(JSON.parse(capabilities.stdout), executionCapabilities());
+  const bad = cli('--call', 'cardinal_audit_necromance_combat', JSON.stringify({ ...auditArgs, rulesetVersion: 'unknown' })); assert.notEqual(bad.status, 0); assert.equal(bad.stdout, ''); assert.equal(JSON.parse(bad.stderr).code, 'UNSUPPORTED_EXECUTION_RULESET');
+  const invalid = cli('--call', 'cardinal_get_necromance_execution_capabilities', '{'); assert.equal(JSON.parse(invalid.stderr).code, 'INVALID_JSON_INPUT');
+});
+async function exercise(client: Client) {
+  assert.deepEqual((await client.listTools()).tools, EXECUTION_TOOLS);
+  assert.deepEqual((await client.listResources()).resources.map(r => r.uri), EXECUTION_RESOURCE_URIS);
+  const capabilities = await client.callTool({ name: 'cardinal_get_necromance_execution_capabilities', arguments: { apiVersion: '1.0.0' } }); assert.deepEqual(capabilities.structuredContent, executionCapabilities());
+  const predicted = await client.callTool({ name: 'cardinal_predict_necromance_autonomy', arguments: { apiVersion: '1.0.0', checkpoint, actorId: checkpoint.ownership.deployedIds[0] } });
+  assert.equal(predicted.isError, undefined); assert.deepEqual(predicted.structuredContent, callExecutionTool('cardinal_predict_necromance_autonomy', { apiVersion: '1.0.0', checkpoint, actorId: checkpoint.ownership.deployedIds[0] }));
+  const audit = await client.callTool({ name: 'cardinal_audit_necromance_combat', arguments: auditArgs }); assert.equal(audit.isError, undefined); assert.equal((audit.structuredContent as Record<string, unknown>).trials, 10); assert.equal((audit.structuredContent as Record<string, unknown>).passed, true);
+  const refused = await client.callTool({ name: 'cardinal_replay_necromance_checkpoint', arguments: { apiVersion: '1.0.0', checkpoint: { kind: 'AUTHORING_ONLY_NOT_SAVE' } } }); assert.equal(refused.isError, true);
+  for (const uri of EXECUTION_RESOURCE_URIS) { const r = await client.readResource({ uri }); assert.ok('text' in r.contents[0]); assert.deepEqual(JSON.parse(r.contents[0].text), readExecutionResource(uri)); }
+}
+test('SDK stdio validates all four tools, outputs, resources and failures against the published execution contract', async () => {
+  const client = new Client({ name: 'execution-stdio', version: '1' });
+  try { await client.connect(new StdioClientTransport({ command: process.execPath, args: [entry], stderr: 'pipe' })); await exercise(client); } finally { await client.close(); }
+});
+test('localhost SSE executes the same runtime audit and prediction contracts', async () => {
+  const server = await startExecutionSse(0), client = new Client({ name: 'execution-sse', version: '1' });
+  try { await client.connect(new SSEClientTransport(new URL('http://127.0.0.1:' + (server.address() as { port: number }).port + '/sse'))); await exercise(client); }
+  finally { await client.close(); await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve())); }
+});
+test('v4 isolated ineffective-binding and passive-rescue stun boundaries cannot manufacture a contribution or poison damage', () => {
+  let s = createNecromanceGame({ worldId: 'V4_BOUNDARY', seed: 42, rulesetVersion: NECROMANCE_EXECUTION_VERSION, purpose: 'AUDIT' }), seq = 0;
+  const send = (operation: Operation) => { s = applyNecromanceCommand(s, { producerId: 'BOUNDARY', actionSeq: ++seq, commandId: 'B_' + seq, expectedRevision: s.revision, operation }).save; };
+  send({ kind: 'AUDIT_FORM_LEARNING', scenarioId: 'COOPERATION_LEARNED' }); send({ kind: 'DEPART' }); send({ kind: 'TACTICAL_ENCOUNTER', speciesId: 'NRS_SHELL', rank: 'ELITE', objective: 'RESCUE', hazard: 'STUN', enemyInitiative: false });
+  const enemy = s.combat!.participants.find(p => p.role === 'ENEMY')!, rescue = s.combat!.participants.find(p => p.role === 'RESCUE')!;
+  enemy.nextAt = 100; const hp = s.inventory.resourcesByOwner[rescue.id].hp;
+  s.combat!.control!.statuses.push({ id: 'PASSIVE_STUN', kind: 'STUN', targetId: rescue.id, ownerId: enemy.id, remainingOpportunities: 1, power: 999 });
+  send({ kind: 'ACT', abilityId: 'NRA_BIND', targetId: enemy.id });
+  const form = s.combat!.control!.form!.state; assert.equal(form.kind, 'PREPARING'); if (form.kind === 'PREPARING') assert.equal(form.necromancyActionId, null);
+  assert.equal(s.combat!.control!.metrics.interrupts, 0);
+  while (s.combat!.activeId !== enemy.id) send({ kind: 'ACT', abilityId: 'NRA_HERO_DEFEND', targetId: s.identity.protagonistId });
+  assert.equal(s.inventory.resourcesByOwner[rescue.id].hp, hp); assert.equal(s.combat!.control!.skipActorId, null);
+});
+test('malformed initial checkpoint and invalid SSE port return structured diagnostics', async () => {
+  const bad = structuredClone(checkpoint); bad.receipts.initial = null;
+  assert.throws(() => callExecutionTool('cardinal_replay_necromance_checkpoint', { apiVersion: '1.0.0', checkpoint: bad }), (e: any) => e.diagnostic?.code === 'INVALID_SHAPE');
+  await assert.rejects(startExecutionSse(-1), (e: any) => e.diagnostic?.code === 'INVALID_PORT');
+});

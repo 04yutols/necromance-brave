@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: explicit execution declarations and resources preserve older checkpoints and reject producer/shape/version drift
+ok 1 - explicit execution declarations and resources preserve older checkpoints and reject producer/shape/version drift
+  ---
+  duration_ms: 35.75625
+  type: 'test'
+  ...
+# Subtest: 10-trial smoke is deterministic, replayable from recorded natural setup, and cannot claim 1000-trial completion
+ok 2 - 10-trial smoke is deterministic, replayable from recorded natural setup, and cannot claim 1000-trial completion
+  ---
+  duration_ms: 1156.744417
+  type: 'test'
+  ...
+# Subtest: audit growth fixtures are explicit, do not create individuals and cannot be issued by normal progress
+ok 3 - audit growth fixtures are explicit, do not create individuals and cannot be issued by normal progress
+  ---
+  duration_ms: 2.005417
+  type: 'test'
+  ...
+# Subtest: CLI output/structured failures match the execution library with no stdout noise
+ok 4 - CLI output/structured failures match the execution library with no stdout noise
+  ---
+  duration_ms: 1159.507791
+  type: 'test'
+  ...
+# Subtest: SDK stdio validates all four tools, outputs, resources and failures against the published execution contract
+ok 5 - SDK stdio validates all four tools, outputs, resources and failures against the published execution contract
+  ---
+  duration_ms: 914.906084
+  type: 'test'
+  ...
+# Subtest: localhost SSE executes the same runtime audit and prediction contracts
+ok 6 - localhost SSE executes the same runtime audit and prediction contracts
+  ---
+  duration_ms: 671.435584
+  type: 'test'
+  ...
+# Subtest: v4 isolated ineffective-binding and passive-rescue stun boundaries cannot manufacture a contribution or poison damage
+ok 7 - v4 isolated ineffective-binding and passive-rescue stun boundaries cannot manufacture a contribution or poison damage
+  ---
+  duration_ms: 1.623
+  type: 'test'
+  ...
+# Subtest: malformed initial checkpoint and invalid SSE port return structured diagnostics
+ok 8 - malformed initial checkpoint and invalid SSE port return structured diagnostics
+  ---
+  duration_ms: 1.675541
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4299.238167
