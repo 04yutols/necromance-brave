@@ -1,6 +1,7 @@
-import { NecromanceExecutionRules, NECROMANCE_EXECUTION_REGISTRY, NECROMANCE_EXECUTION_VERSION, NecromanceContractError, sha256, canonicalJson } from '@necromance/cardinal-engine';
-import { decodeNecromanceSave, predictNecromanceAutonomy, validateNecromanceJson } from '@necromance/core-runtime';
+import { NecromanceExecutionRules, NECROMANCE_EXECUTION_REGISTRY, NECROMANCE_EXECUTION_VERSION, NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_VERSION, NecromanceOpeningRules, NecromanceContractError, sha256, canonicalJson } from '@necromance/cardinal-engine';
+import { decodeNecromanceSave, predictNecromanceAutonomy, validateNecromanceJson, getNecromanceOpeningProgress } from '@necromance/core-runtime';
 import { auditNecromanceCombat, summarizeNecromanceCombatAudit, NECROMANCE_AUDIT_CONTRACT } from '../simulator/NecromanceCombatAuditor.js';
+import { auditNecromanceOpening, summarizeNecromanceOpeningAudit } from '../simulator/NecromanceOpeningAuditor.js';
 const api = { type: 'string', const: '1.0.0' };
 const schema = (properties: Record<string, unknown>) => ({ type: 'object' as const, properties: { apiVersion: api, ...properties }, required: ['apiVersion', ...Object.keys(properties)], additionalProperties: false });
 export const EXECUTION_TOOLS = [
@@ -8,18 +9,23 @@ export const EXECUTION_TOOLS = [
   { name: 'cardinal_replay_necromance_checkpoint', description: 'Replay and verify an isolated new-rules checkpoint without writing a save.', inputSchema: schema({ checkpoint: { type: 'object' } }), outputSchema: { type: 'object' as const, required: ['valid', 'purpose', 'binding', 'digest'], additionalProperties: false, properties: { valid: { type: 'boolean' }, purpose: { type: 'string' }, binding: { type: 'object' }, digest: { type: 'string' } } } },
   { name: 'cardinal_predict_necromance_autonomy', description: 'Use the same pure public-state choice as the new runtime; no RNG or save changes.', inputSchema: schema({ checkpoint: { type: 'object' }, actorId: { type: 'string', pattern: '^[A-Za-z0-9_-]{1,96}$' } }), outputSchema: { type: 'object' as const, required: ['abilityId', 'targetId', 'reason', 'fallbackReason'], additionalProperties: true } },
   { name: 'cardinal_audit_necromance_combat', description: 'Run the canonical headless runtime. FULL is exactly 1000 trials plus separate comparisons; SMOKE cannot satisfy completion.', inputSchema: schema({ rulesetVersion: { type: 'string', const: NECROMANCE_EXECUTION_VERSION }, seed: { type: 'integer', minimum: 0, maximum: 4294967295 }, mode: { type: 'string', enum: ['FULL', 'SMOKE'] } }), outputSchema: { type: 'object' as const, required: ['scope', 'trials', 'completedTrials', 'errors', 'checks', 'passed'], additionalProperties: true } },
+  { name: 'cardinal_get_necromance_opening_progress', description: 'Replay a normal opening checkpoint and return only current legal actions and known result facts. No narrative package or writes.', inputSchema: schema({ checkpoint: { type: 'object' } }), outputSchema: { type: 'object' as const, required: ['scope', 'rulesetVersion', 'location', 'complete', 'stateChanged'], additionalProperties: true } },
+  { name: 'cardinal_audit_necromance_opening', description: 'Execute normal starting commands, acquisition choices and 0-3 formations through the opening. FULL is 48 deterministic paths; no audit growth or story bake.', inputSchema: schema({ rulesetVersion: { type: 'string', const: NECROMANCE_OPENING_VERSION }, mode: { type: 'string', enum: ['FULL', 'SMOKE'] } }), outputSchema: { type: 'object' as const, required: ['scope', 'trials', 'completedTrials', 'errors', 'checks', 'passed'], additionalProperties: true } },
 ];
-export const EXECUTION_RESOURCE_URIS = ['cardinal://necromance-execution/v1/capabilities', 'cardinal://necromance-execution/v1/audit-contract'];
+export const EXECUTION_RESOURCE_URIS = ['cardinal://necromance-execution/v1/capabilities', 'cardinal://necromance-execution/v1/audit-contract', 'cardinal://necromance-execution/v1/opening-contract'];
 export function executionFailure(code: string, message: string): never { throw new NecromanceContractError({ code, severity: 'ERROR', path: '$', ruleId: 'AUTH-02', relatedIds: [], message, repairHint: 'Use the explicit execution endpoint, matching API/runtime versions and an unmodified new-rules checkpoint.' }); }
 export function executionCapabilities() {
   return { apiVersion: '1.0.0', scope: 'HEADLESS_SUBSET_NOT_GAME_COMPLETION', rulesetVersion: NECROMANCE_EXECUTION_VERSION,
+    latestRulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION,
     published: Object.entries(NECROMANCE_EXECUTION_REGISTRY).map(([version, capabilities]) => ({ binding: NecromanceExecutionRules.binding(version), capabilities: [...capabilities] })),
     capabilities: { acquisitionGrowthFormation: true, headlessCommandCombat: true, transformation: true, transformationStoryAcquisition: false, combatAudit1000: true,
+      openingRouteResultsKnowledge: true, openingNarrativePackage: false,
       saveCodec: true, atomicStorageAdapter: true, indexedDbBrowserVerified: false, authoringPackIsSave: false, worldRuntime: false, storyReachability: false, ui: false, cloud: false, gameGate: 'NOT_READY' } };
 }
 export function readExecutionResource(uri: string) {
   if (uri === EXECUTION_RESOURCE_URIS[0]) return executionCapabilities();
   if (uri === EXECUTION_RESOURCE_URIS[1]) return structuredClone(NECROMANCE_AUDIT_CONTRACT);
+  if (uri === EXECUTION_RESOURCE_URIS[2]) return NecromanceOpeningRules.snapshot();
   return executionFailure('UNKNOWN_EXECUTION_RESOURCE', 'Unknown versioned execution resource');
 }
 export function callExecutionTool(name: string, raw: unknown): Record<string, unknown> {
@@ -30,12 +36,18 @@ export function callExecutionTool(name: string, raw: unknown): Record<string, un
   if (Object.keys(args).sort().join(',') !== [...declaration.inputSchema.required].sort().join(',')) executionFailure('INVALID_ARGUMENTS', 'Unknown or missing input fields');
   if (args.apiVersion !== '1.0.0') executionFailure('UNSUPPORTED_API_VERSION', 'Execution API version is not supported');
   if (name === 'cardinal_get_necromance_execution_capabilities') return executionCapabilities();
+  if (name === 'cardinal_audit_necromance_opening') {
+    if (args.rulesetVersion !== NECROMANCE_OPENING_VERSION) executionFailure('UNSUPPORTED_EXECUTION_RULESET', 'Opening audit requires the published opening ruleset');
+    if (!['FULL', 'SMOKE'].includes(args.mode as string)) executionFailure('INVALID_ARGUMENTS', 'Invalid opening audit mode');
+    return summarizeNecromanceOpeningAudit(auditNecromanceOpening(args.mode as 'FULL' | 'SMOKE'));
+  }
   if (name === 'cardinal_audit_necromance_combat') {
     if (args.rulesetVersion !== NECROMANCE_EXECUTION_VERSION) executionFailure('UNSUPPORTED_EXECUTION_RULESET', 'Audit requires the published audit ruleset');
     if (!Number.isSafeInteger(args.seed) || (args.seed as number) < 0 || (args.seed as number) > 0xffffffff || !['FULL', 'SMOKE'].includes(args.mode as string)) executionFailure('INVALID_ARGUMENTS', 'Invalid seed or audit mode');
     return summarizeNecromanceCombatAudit(auditNecromanceCombat(args.seed as number, args.mode as 'FULL' | 'SMOKE'));
   }
   const state = decodeNecromanceSave(args.checkpoint);
+  if (name === 'cardinal_get_necromance_opening_progress') return getNecromanceOpeningProgress(state);
   if (name === 'cardinal_replay_necromance_checkpoint') return { valid: true, purpose: state.receipts.initial.purpose === 'AUDIT' ? 'AUDIT_NOT_NORMAL_PROGRESS' : 'NORMAL_HEADLESS_SUBSET', binding: state.rules, digest: sha256(canonicalJson(state)) };
   if (typeof args.actorId !== 'string' || !/^[A-Za-z0-9_-]{1,96}$/.test(args.actorId)) executionFailure('INVALID_ACTOR_ID', 'Expected a stable actor ID');
   return predictNecromanceAutonomy(state, args.actorId);

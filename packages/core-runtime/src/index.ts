@@ -62,3 +62,4 @@ export * from './necromance/NecromanceSaveStore.js';
 export * from './necromance/NecromanceCombat.js';
 export * from './necromance/NecromanceForm.js';
 export { strictJson as validateNecromanceJson } from './necromance/NecromanceValidation.js';
+export * from './narrative/NecromanceOpeningRuntime.js';

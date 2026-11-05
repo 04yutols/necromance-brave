@@ -11,8 +11,10 @@ export function decodeNecromanceSave(raw: unknown): NecromanceSave {
     try { value = JSON.parse(raw); } catch { fail('CORRUPT_SAVE'); }
   }
   const json = strictJson(value);
-  exact(value, ['kind', 'schemaVersion', 'rules', 'worldId', 'revision', 'identity', 'actors', 'ownership', 'inventory', 'progression', 'expedition', 'combat', 'events', 'receipts']);
-  if (value.kind !== 'NECROMANCE' || value.schemaVersion !== '1.0.0') fail('UNSUPPORTED_SAVE');
+  if (!value || typeof value !== 'object' || Array.isArray(value)) fail('INVALID_SHAPE');
+  const schema = (value as Record<string, unknown>).schemaVersion;
+  exact(value, ['kind', 'schemaVersion', 'rules', 'worldId', 'revision', 'identity', 'actors', 'ownership', 'inventory', 'progression', 'expedition', 'combat', 'events', 'receipts', ...(schema === '1.1.0' ? ['story', 'knowledge', 'presentation'] : [])]);
+  if (value.kind !== 'NECROMANCE' || !['1.0.0', '1.1.0'].includes(value.schemaVersion as string)) fail('UNSUPPORTED_SAVE');
   const candidate = value as unknown as NecromanceSave;
   exact(candidate.receipts, ['initial', 'commands', 'byProducer']);
   if (!Array.isArray(candidate.receipts.commands)) fail('INVALID_HISTORY');

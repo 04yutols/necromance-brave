@@ -105,7 +105,9 @@
     "verify:necromance:form": "node scripts/verify-necromance.mjs --profile form",
     "verify:necromance:nb2": "node scripts/verify-necromance.mjs --profile nb2",
     "mcp:necromance-execution": "node packages/cardinal-mcp/dist/execution/index.js",
-    "audit:necromance-combat": "node scripts/audit-necromance-combat.mjs"
+    "audit:necromance-combat": "node scripts/audit-necromance-combat.mjs",
+    "verify:necromance:opening": "node scripts/verify-necromance.mjs --profile opening",
+    "audit:necromance:opening": "node scripts/audit-necromance-opening.mjs"
   },
   "engines": {
     "node": ">=22.22.0 <23",

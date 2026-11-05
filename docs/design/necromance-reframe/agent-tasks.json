@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-05-nb3-01-complete-1",
+  "planRevision": "2026-11-05-nb3-02-complete-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -17,7 +17,7 @@
     "ADOPTED"
   ],
   "taskOrder": "DEPENDENCY_GRAPH_NOT_ARRAY_ORDER",
-  "rulesetVersion": "NB-AUDIT-1.0.0",
+  "rulesetVersion": "NB-OPENING-1.0.0",
   "decisions": [
     {
       "id": "D-WORLD",
@@ -466,6 +466,13 @@
       ],
       "note": "著作原稿の設計整合・共通語彙/変数・知識/因果の点検。正式検閲/ベイク/Runtime到達ではない。",
       "availability": "EXISTING"
+    },
+    "verify-necromance-opening": {
+      "command": "npm run verify:necromance:opening",
+      "kind": "NPM_SCRIPT",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Requires a fresh --output. Runs 48 normal-command paths, runtime tests, CLI/stdio/localhost SSE, legacy replay and the NB2 1000-trial audit. Game remains NOT_READY."
     }
   },
   "verificationProfiles": {
@@ -734,6 +741,16 @@
       "plannedChecks": [
         "原本と採用資料から導入・初回獲得・亡骸観測・盗賊団初接触・帰還の本文と条件を照合する",
         "通常進行の到達・正式検閲/ベイク・保存接続はNB3-02/03へ残す"
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-opening": {
+      "commands": [
+        "verify-necromance-opening"
+      ],
+      "plannedChecks": [
+        "Execute normal starting state, body choices, 0-3 formations, route/survey/acquisition/return and checkpoint replay; keep formal narrative bake separate.",
+        "Reject unknown body qualification, forged personal results/knowledge, replay/receipt/storage conflicts and preserve all four older execution versions."
       ],
       "requiresHumanOrDevice": false
     }
@@ -2177,7 +2194,7 @@
       "id": "NB3-02",
       "stage": "NB3",
       "title": "探索目的・死霊獲得・報酬・帰還の接続",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB3-01",
@@ -2217,19 +2234,36 @@
         "scripts/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "packages/core-runtime/",
+        "packages/cardinal-mcp/",
+        "package.json",
+        "AGENTS.md",
+        "docs/design/necromance-reframe/evidence/nb3-02-2026-11-05/"
       ],
       "deliverables": [
-        "探索目的・死霊獲得・報酬・帰還の接続"
+        "探索目的・死霊獲得・報酬・帰還の接続",
+        "docs/specs/necromance_opening_runtime_spec.md",
+        "packages/cardinal-engine/src/execution/NecromanceOpeningRules.ts",
+        "packages/core-runtime/src/narrative/NecromanceOpeningRuntime.ts",
+        "packages/cardinal-mcp/src/simulator/NecromanceOpeningAuditor.ts",
+        "scripts/audit-necromance-opening.mjs"
       ],
       "verificationProfiles": [
-        "engine",
-        "bake"
+        "necromance-opening"
       ],
       "acceptanceCriteria": [
         "討伐のほか調査、救援、補給、拘束解除等を事件に必要な範囲で組み合わせる。目標が変われば行き先・対処・得られる情報も変わる。新しい死霊や品が次の編成・強化の選択へつながる"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb3-02-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb3-02-2026-11-05/verification.json",
+        "docs/design/necromance-reframe/evidence/nb3-02-2026-11-05/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb3-02-2026-11-05/opening-summary.json",
+        "docs/design/necromance-reframe/evidence/nb3-02-2026-11-05/save-opening-guardian.json",
+        "docs/design/necromance-reframe/evidence/nb3-02-2026-11-05/nb1-compat/report.json",
+        "docs/design/necromance-reframe/evidence/nb3-02-2026-11-05/game-not-ready/report.json"
+      ]
     },
     {
       "id": "NB3-03",
@@ -2261,14 +2295,17 @@
         "docs/design/necromance-reframe/transformation-soul-cost-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md",
         "docs/specs/necromance_opening_story_design_spec.md",
-        "docs/specs/necromance_opening_story_design.json"
+        "docs/specs/necromance_opening_story_design.json",
+        "docs/specs/necromance_opening_runtime_spec.md"
       ],
       "entryPoints": [
         ".agents/skills/cardinal-story-weaver/SKILL.md",
         "packages/cardinal-engine/src/text/NarrativeGovernance.ts",
         "packages/cardinal-engine/src/floors/CardinalFloorPackage.ts",
         "scripts/bake-tier1.mjs",
-        "docs/specs/necromance_opening_story_design.json"
+        "docs/specs/necromance_opening_story_design.json",
+        "packages/cardinal-engine/src/execution/NecromanceOpeningRules.ts",
+        "packages/core-runtime/src/narrative/NecromanceOpeningRuntime.ts"
       ],
       "changeScope": [
         "docs/specs/",

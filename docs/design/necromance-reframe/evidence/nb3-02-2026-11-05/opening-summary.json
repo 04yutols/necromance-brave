@@ -1,0 +1,143 @@
+{
+  "scope": "NORMAL_COMMAND_OPENING_PROGRESS_NOT_HUMAN_PLAY_REVIEW",
+  "binding": {
+    "family": "NECROMANCE",
+    "rulesetVersion": "NB-OPENING-1.0.0",
+    "foundationVersion": "1.0.0",
+    "foundationDigest": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+    "scalingVersion": "2.2.0",
+    "abilityVersion": "NRA-FOUNDATION-1.0.0",
+    "eventVersion": "NB-OPENING-EVENT-1.0.0",
+    "rulesDigest": "4776a2076757c0b86628345c01707956d27385ee7272797549361244a8c2aaee"
+  },
+  "contract": {
+    "version": "NB3-OPENING-PROGRESS-AUDIT-1.0.0",
+    "scope": "NORMAL_COMMAND_OPENING_PROGRESS_NOT_HUMAN_PLAY_REVIEW",
+    "fullTrials": 48,
+    "seeds": [
+      0,
+      1,
+      2,
+      42,
+      101,
+      255,
+      65535,
+      4294967295
+    ],
+    "repetitions": 2,
+    "perBattleCommandLimit": 300,
+    "pathCommandLimit": 500,
+    "cases": [
+      {
+        "id": "SOLO_PASS",
+        "count": 0,
+        "firstChoice": "PASS"
+      },
+      {
+        "id": "SOLO_MATERIAL",
+        "count": 0,
+        "firstChoice": "MATERIAL"
+      },
+      {
+        "id": "RESERVE_FIRST",
+        "count": 0,
+        "firstChoice": "ACQUIRE"
+      },
+      {
+        "id": "ONE",
+        "count": 1,
+        "firstChoice": "ACQUIRE"
+      },
+      {
+        "id": "TWO",
+        "count": 2,
+        "firstChoice": "ACQUIRE"
+      },
+      {
+        "id": "THREE",
+        "count": 3,
+        "firstChoice": "ACQUIRE"
+      }
+    ],
+    "acceptance": "Every declared path must return with the authored result, preserve normal individual IDs, create no guardian body, replay byte-identically, use no audit operations and settle within the declared limits. This is a deterministic scripted feasible path, not a player success-rate or natural-play approval."
+  },
+  "completedTrials": 48,
+  "errors": 0,
+  "summaries": [
+    {
+      "caseId": "SOLO_PASS",
+      "trials": 8,
+      "completed": 8,
+      "averageActions": 33.5,
+      "averageSpSpent": 128.5,
+      "averageHpConsumed": 557.25
+    },
+    {
+      "caseId": "SOLO_MATERIAL",
+      "trials": 8,
+      "completed": 8,
+      "averageActions": 33.5,
+      "averageSpSpent": 128.5,
+      "averageHpConsumed": 557.25
+    },
+    {
+      "caseId": "RESERVE_FIRST",
+      "trials": 8,
+      "completed": 8,
+      "averageActions": 33.5,
+      "averageSpSpent": 128.5,
+      "averageHpConsumed": 557.25
+    },
+    {
+      "caseId": "ONE",
+      "trials": 8,
+      "completed": 8,
+      "averageActions": 42.5,
+      "averageSpSpent": 231,
+      "averageHpConsumed": 436.875
+    },
+    {
+      "caseId": "TWO",
+      "trials": 8,
+      "completed": 8,
+      "averageActions": 52,
+      "averageSpSpent": 340,
+      "averageHpConsumed": 506.625
+    },
+    {
+      "caseId": "THREE",
+      "trials": 8,
+      "completed": 8,
+      "averageActions": 58,
+      "averageSpSpent": 356,
+      "averageHpConsumed": 560.375
+    }
+  ],
+  "checks": [
+    {
+      "id": "complete-declared-paths",
+      "passed": true
+    },
+    {
+      "id": "no-audit-or-progression-injection",
+      "passed": true
+    },
+    {
+      "id": "all-guardians-unqualified",
+      "passed": true
+    },
+    {
+      "id": "distinct-observation-and-contact",
+      "passed": true
+    },
+    {
+      "id": "two-checkpoints-per-path",
+      "passed": true
+    }
+  ],
+  "notExecuted": [
+    "Formal narrative censorship/bake and all-chapter reachability",
+    "UI/natural progression/human/device evaluation",
+    "World clock/CPU, actual browser IndexedDB and formal transformation learning"
+  ]
+}

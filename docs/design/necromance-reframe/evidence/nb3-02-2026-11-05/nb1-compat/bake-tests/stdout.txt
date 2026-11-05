@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: semantic compile, validation and bake are pure, canonical and independent of source object order
+ok 1 - semantic compile, validation and bake are pure, canonical and independent of source object order
+  ---
+  duration_ms: 62.476958
+  type: 'test'
+  ...
+# Subtest: adopted chapter bands cover 1..100 once, EX stays at 100 without an assigned encounter scale
+ok 2 - adopted chapter bands cover 1..100 once, EX stays at 100 without an assigned encounter scale
+  ---
+  duration_ms: 85.197125
+  type: 'test'
+  ...
+# Subtest: personal fates, protected fact producers, external prerequisites and event DAG are enforced
+ok 3 - personal fates, protected fact producers, external prerequisites and event DAG are enforced
+  ---
+  duration_ms: 14.225541
+  type: 'test'
+  ...
+# Subtest: B0 is an outside-depth context without floor zero, encounter scaling or relocated protected beats
+ok 4 - B0 is an outside-depth context without floor zero, encounter scaling or relocated protected beats
+  ---
+  duration_ms: 12.654708
+  type: 'test'
+  ...
+# Subtest: narrative knowledge gates, post-result phase and protected wording prevent early revelation
+ok 5 - narrative knowledge gates, post-result phase and protected wording prevent early revelation
+  ---
+  duration_ms: 2.736417
+  type: 'test'
+  ...
+# Subtest: sixteen variables have explicit policies; absent slots never become living allies or the hero soul
+ok 6 - sixteen variables have explicit policies; absent slots never become living allies or the hero soul
+  ---
+  duration_ms: 36.860792
+  type: 'test'
+  ...
+# Subtest: projection ignores unobserved global completions and never grants knowledge, rewards or story state
+ok 7 - projection ignores unobserved global completions and never grants knowledge, rewards or story state
+  ---
+  duration_ms: 35.483959
+  type: 'test'
+  ...
+# Subtest: artifact verification regenerates everything, refusing rehashed edits, stale provenance and fake validation
+ok 8 - artifact verification regenerates everything, refusing rehashed edits, stale provenance and fake validation
+  ---
+  duration_ms: 50.635416
+  type: 'test'
+  ...
+# Subtest: adopted eighteen ability labels preserve canonical IDs and sources without granting learning
+ok 9 - adopted eighteen ability labels preserve canonical IDs and sources without granting learning
+  ---
+  duration_ms: 9.255666
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 513.38875

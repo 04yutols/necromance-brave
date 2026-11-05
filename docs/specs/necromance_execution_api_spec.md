@@ -4,8 +4,21 @@
 
 入口は`node packages/cardinal-mcp/dist/execution/index.js`（stdio）、`--sse 0`（localhostの空きport）、`--list-tools`、`--list-resources`、`--resource URI`、`--call NAME JSON`。旧index.jsは旧契約/静的制作に限定した以前の能力宣言を保持する。新Runtimeを旧四人模擬戦へ転送しない。
 
-4ツールは対応範囲の取得、保存チェックポイントの正規再生、同じ自律関数による純粋な予測、新RuntimeのSMOKE/FULL監査。全入力はapiVersion 1.0.0と宣言された全必須項目だけを受理する。監査は対応済み実行版を明示し、SMOKEは10試行、FULLは1,000試行と別枠の戦術比較を行う。SMOKEを完了ゲートへ使わない。予測/再生は保存やPRNGを変更しない。制作パック、旧保存、未知版、不正IDや改変された状態を推測受理しない。
+既存4ツールは対応範囲の取得、保存チェックポイントの正規再生、同じ自律関数による純粋な予測、NB2 RuntimeのSMOKE/FULL監査。全入力はapiVersion 1.0.0と宣言された全必須項目だけを受理する。NB2監査はNB-AUDIT-1.0.0を明示し、SMOKEは10試行、FULLは1,000試行と別枠の戦術比較を行う。SMOKEを完了ゲートへ使わない。予測/再生は保存やPRNGを変更しない。制作パック、旧保存、未知版、不正IDや改変された状態を推測受理しない。
 
 構造化出力とtext JSONを一致させ、エラーはcode/severity/path/ruleId/relatedIds/message/repairHintで返す。CLIは非ゼロ、MCPはisError。対応範囲と監査契約はcardinal://necromance-execution/v1/capabilitiesおよびaudit-contractで公開する。世界/正式物語/UI/実機/クラウドは未対応。
 
 FULLは同一条件の再実行と比較を含み、既定の60秒を超える場合がある。SDK呼出しはRequestOptionsのtimeoutを300000ms以上に明示する。応答は要約/各試行指標/traceDigestであり、完全操作列は専用監査スクリプトの新規artifactに保存する。公開した結果の編集で正規能力宣言や監査基準を変更できないよう、返却時にコピーする。
+
+## NB3-02の追加
+
+apiVersion 1.0.0へ二つの独立したツールと一リソースを追加した。既存4操作の入力/出力とNB2監査版を保持する。capabilitiesのrulesetVersionはNB2監査の既定、latestRulesetVersionは最新のNB-OPENING-1.0.0、publishedは旧4版と新序盤版の対応範囲を返す。openingRouteResultsKnowledgeと、まだ未対応のopeningNarrativePackage/正式storyReachabilityを分ける。
+
+| 操作 | 必須入力 | 出力 |
+| --- | --- | --- |
+| cardinal_get_necromance_opening_progress | apiVersion、checkpoint | 正規再生した現在地・選べる経路/行動と本人の既知結果。未開示の文章/人物/件数や通常保存への書込みを返さない |
+| cardinal_audit_necromance_opening | apiVersion、rulesetVersion=NB-OPENING-1.0.0、mode | SMOKEは6ルート、FULLは6条件×8seedの48ルート。通常新規開始から正規操作だけで実行。各ルート2回と途中保存/記録再生を照合 |
+
+`cardinal://necromance-execution/v1/opening-contract`は開発者向けの序盤規則全体であり、プレイヤー向けの知識射影ではない。通常表示にはcheckpointからのprogressと、NB3-03で用意する正式パックの射影を使う。初接触前の行動名は「周囲を見渡す」とし、首領の名前や内部の将来事件IDを事前に表示しない。
+
+完全な通常操作列は`node scripts/audit-necromance-opening.mjs --output dist/necromance-verification/opening-UNIQUE`またはopening検証profileのopening-progress/opening-artifacts/paths.json.gzへ保存する。本文の正式検閲/ベイク、世界時間/CPU、自然進行/実機、全章の到達をこの成功から推測しない。

@@ -129,3 +129,35 @@ test('combat evidence rejects a successful smoke run, missing trials, weakened c
   for (const patch of [{ mode: 'SMOKE', trials: 10 }, { completedTrials: 999 }, { comparisonTrials: 0 }, { checks: [] }, { recordSummaries: Array.from({ length: 1000 }, () => value.recordSummaries[0]) }, { summaries: value.summaries.map(s => ({ ...s, minWinRate: 0 })) }]) assert.equal(validCombatEvidence({ ...value, ...patch }), false);
   assert.equal(inspectResult({ format: 'json', evidence: 'combat1000' }, ok, '{"passed":true}', '', 'combat-1000')[0].code, 'INCOMPLETE_COMBAT_EVIDENCE');
 });
+
+test('opening gate requires real runtime tests and normal-command paths, while formal narrative and game remain separate', () => {
+  const steps = PROFILES.opening.map(id => ({ id, status: 'PASSED' }));
+  const result = completion('opening', steps);
+  assert.equal(result.gates.opening.status, 'PASSED'); assert.equal(result.gates.game.status, 'NOT_READY');
+  for (const id of ['opening-tests', 'opening-progress', 'execution-contract-tests']) assert.equal(completion('opening', steps.filter(s => s.id !== id)).passed, false);
+  assert.equal(completion('nb2', PROFILES.nb2.map(id => ({ id, status: 'PASSED' }))).gates.opening.status, 'NOT_EVALUATED');
+});
+test('opening evidence refuses smoke, incomplete/duplicate paths, wrong versions, missing checkpoints and weakened limits', async () => {
+  const { validOpeningEvidence } = await import('../lib/necromance-verification.mjs');
+  const ids = ['SOLO_PASS', 'SOLO_MATERIAL', 'RESERVE_FIRST', 'ONE', 'TWO', 'THREE'], seeds = [0, 1, 2, 42, 101, 255, 65535, 4294967295];
+  const value = { passed: true, scope: 'NORMAL_COMMAND_OPENING_PROGRESS_NOT_HUMAN_PLAY_REVIEW', mode: 'FULL', contract: { version: 'NB3-OPENING-PROGRESS-AUDIT-1.0.0', fullTrials: 48, repetitions: 2, perBattleCommandLimit: 300, pathCommandLimit: 500, seeds }, binding: { rulesetVersion: 'NB-OPENING-1.0.0' }, trials: 48, completedTrials: 48, errors: 0, deterministicRepetitions: 2,
+    summaries: ids.map(caseId => ({ caseId, trials: 8, completed: 8 })),
+    checks: ['complete-declared-paths', 'no-audit-or-progression-injection', 'all-guardians-unqualified', 'distinct-observation-and-contact', 'two-checkpoints-per-path'].map(id => ({ id, passed: true })),
+    recordSummaries: ids.flatMap(caseId => seeds.map(seed => ({ caseId, seed, complete: true, terminalDigest: 'a'.repeat(64) }))), artifacts: { paths: { path: 'opening-artifacts/paths.json.gz', sha256: 'b'.repeat(64) } } };
+  assert.equal(validOpeningEvidence(value), true);
+  for (const patch of [{ mode: 'SMOKE', trials: 6 }, { completedTrials: 47 }, { binding: { rulesetVersion: 'NB-AUDIT-1.0.0' } }, { checks: [] }, { recordSummaries: Array.from({ length: 48 }, () => value.recordSummaries[0]) }, { contract: { ...value.contract, perBattleCommandLimit: 10000 } }]) assert.equal(validOpeningEvidence({ ...value, ...patch }), false);
+  assert.equal(inspectResult({ format: 'json', evidence: 'openingProgress' }, ok, '{"passed":true}', '', 'opening-progress')[0].code, 'INCOMPLETE_OPENING_EVIDENCE');
+});
+test('opening artifact refuses corrupted bytes, summary drift and rehashed audit injection', async () => isolated(async base => {
+  const { gzipSync } = await import('node:zlib'), { stable } = await import('../lib/necromance-provenance.mjs');
+  const { verifyOpeningArtifact } = await import('../lib/necromance-verification.mjs');
+  await mkdir(join(base, 'opening-artifacts'));
+  const records = Array.from({ length: 48 }, () => ({ input: { rulesetVersion: 'NB-OPENING-1.0.0' }, complete: true, commands: [{ operation: { kind: 'OPENING_BEGIN' } }] }));
+  const artifact = { passed: true, errors: 0, records };
+  async function write(value) { const raw = JSON.stringify(value), bytes = gzipSync(raw); await writeFile(join(base, 'opening-artifacts/paths.json.gz'), bytes); return { ...value, traceDigest: sha(stable(value.records)), artifacts: { paths: { sha256: sha(bytes), rawSha256: sha(raw) } } }; }
+  let summary = await write(artifact); await verifyOpeningArtifact(base, summary);
+  await assert.rejects(verifyOpeningArtifact(base, { ...summary, passed: false }), /summary\/artifact/);
+  await writeFile(join(base, 'opening-artifacts/paths.json.gz'), 'corrupt'); await assert.rejects(verifyOpeningArtifact(base, summary), /digest mismatch/);
+  const changed = structuredClone(artifact); changed.records[0].commands.push({ operation: { kind: 'AUDIT_BATTLE_PROFILE' } }); summary = await write(changed);
+  await assert.rejects(verifyOpeningArtifact(base, summary), /Incomplete or inconsistent/);
+}));

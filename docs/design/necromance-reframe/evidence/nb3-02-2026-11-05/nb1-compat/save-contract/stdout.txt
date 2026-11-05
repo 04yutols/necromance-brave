@@ -1,0 +1,380 @@
+{
+  "scope": "SAVE_EVENT_DESIGN_AND_EXISTING_READER_REJECTION_ONLY",
+  "passed": true,
+  "checks": [
+    {
+      "id": "design-only-no-runtime-claim",
+      "passed": true,
+      "detail": {
+        "reader": false,
+        "writer": false,
+        "newRuntime": false,
+        "publishedRulesetVersion": null
+      }
+    },
+    {
+      "id": "legacy-and-new-namespaces-distinct",
+      "passed": true,
+      "detail": [
+        {
+          "id": "LEGACY_LOCAL_V1",
+          "database": "necromance-brave",
+          "reader": "decodeLocalSave",
+          "saveDiscriminator": "version=1",
+          "retained": true
+        },
+        {
+          "id": "LEGACY_LOCAL_V2",
+          "database": "necromance-brave",
+          "reader": "decodeLocalSave",
+          "saveDiscriminator": "version=2",
+          "retained": true
+        },
+        {
+          "id": "LEGACY_WORLD_V3",
+          "database": "necromance-brave-world",
+          "reader": "decodeWorldSave",
+          "saveDiscriminator": "version=3;kind=COMPETITIVE",
+          "retained": true
+        },
+        {
+          "id": "NECROMANCE_DESIGN",
+          "database": "necromance-brave-necromance-v1",
+          "reader": null,
+          "saveDiscriminator": "kind=NECROMANCE;schemaVersion=1.0.0;published ruleset required",
+          "retained": true
+        }
+      ]
+    },
+    {
+      "id": "new-schema-and-execution-version-separated",
+      "passed": true,
+      "detail": {
+        "documentRules": "NB-RULES-DESIGN-1.3.0",
+        "foundation": "1.0.0",
+        "plannedSaveKind": "NECROMANCE",
+        "plannedSaveSchemaVersion": "1.0.0",
+        "plannedEventContractVersion": "1.0.0",
+        "runtimeRulesetPolicy": "REQUIRE_EXPLICIT_PUBLISHED_RULESET_REGISTRY"
+      }
+    },
+    {
+      "id": "fourteen-state-sections-and-closed-field-lists",
+      "passed": true,
+      "detail": [
+        {
+          "section": "identity",
+          "fields": 5
+        },
+        {
+          "section": "actors",
+          "fields": 4
+        },
+        {
+          "section": "ownership",
+          "fields": 4
+        },
+        {
+          "section": "inventory",
+          "fields": 3
+        },
+        {
+          "section": "progression",
+          "fields": 5
+        },
+        {
+          "section": "expedition",
+          "fields": 5
+        },
+        {
+          "section": "combat",
+          "fields": 9
+        },
+        {
+          "section": "clock",
+          "fields": 5
+        },
+        {
+          "section": "world",
+          "fields": 4
+        },
+        {
+          "section": "story",
+          "fields": 3
+        },
+        {
+          "section": "knowledge",
+          "fields": 2
+        },
+        {
+          "section": "events",
+          "fields": 3
+        },
+        {
+          "section": "receipts",
+          "fields": 3
+        },
+        {
+          "section": "presentation",
+          "fields": 3
+        }
+      ]
+    },
+    {
+      "id": "single-canonical-owner-for-live-state",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "identity-and-actor-boundaries",
+      "passed": true,
+      "detail": {
+        "idSyntax": "[A-Za-z0-9_-]{1,96}",
+        "sources": [
+          "worldId",
+          "definitionId",
+          "stableOwnerId",
+          "occurrenceOrActionSeq",
+          "purposeDomain"
+        ],
+        "displayNameIsId": false,
+        "heroSoulIsActor": false,
+        "reconstructionKeepsIndividualId": true,
+        "releasedIdsReused": false,
+        "oneBodyOneOpportunityOneIndividual": true
+      }
+    },
+    {
+      "id": "required-state-invariant-registry",
+      "passed": true,
+      "detail": 16
+    },
+    {
+      "id": "event-envelope-kind-payload-and-observer-boundaries",
+      "passed": true,
+      "detail": 12
+    },
+    {
+      "id": "receipts-survive-cache-compaction",
+      "passed": true,
+      "detail": {
+        "identity": [
+          "worldId",
+          "producerId",
+          "actionSeq",
+          "commandId",
+          "inputDigest"
+        ],
+        "sameIdSameContent": "RETURN_STORED_RESULT",
+        "sameIdDifferentContent": "ID_CONFLICT",
+        "evictedResult": "RESULT_EVICTED_NO_REEXECUTION",
+        "highWaterNeverPruned": true,
+        "irreversibleResultTombstonesNeverPruned": true,
+        "cacheRetention": "EXPLICIT_PUBLISHED_RULES_VALUE_REQUIRED",
+        "fullCheckpointIncludesOutbox": true,
+        "pendingCommandPolicy": "AT_MOST_ONE_ACCEPTED_PENDING_COMMAND_PER_PRODUCER; TERMINAL_SEQ_ADVANCES_HIGH_WATER"
+      }
+    },
+    {
+      "id": "migration-whitelist-and-no-progress-conversion",
+      "passed": true,
+      "detail": [
+        {
+          "id": "LEGACY_LOCAL_1_TO_2",
+          "source": "LEGACY_LOCAL_V1",
+          "target": "LEGACY_LOCAL_V2",
+          "policy": "EXISTING_CODEC_ONLY",
+          "copyFields": [
+            "既存decodeLocalSaveが保持する旧契約"
+          ],
+          "original": "ARCHIVE_BEFORE_COMMIT",
+          "newMode": false
+        },
+        {
+          "id": "LOCAL_2_NAME_ONLY",
+          "source": "LEGACY_LOCAL_V2",
+          "target": "NECROMANCE_DESIGN",
+          "policy": "EXPLICIT_NEW_GAME_PREFERENCE_ONLY",
+          "copyFields": [
+            "profile.playerName -> identity.displayName"
+          ],
+          "preconditions": [
+            "明示的な新規開始で引継ぎを選ぶ",
+            "SyllableNameGenerator.isNameAllowedで現在の検閲を通す",
+            "元のraw保存/メタ/バックアップを無変更で保全"
+          ],
+          "newMode": true
+        },
+        {
+          "id": "WORLD_3_NAME_ONLY",
+          "source": "LEGACY_WORLD_V3",
+          "target": "NECROMANCE_DESIGN",
+          "policy": "EXPLICIT_NEW_GAME_PREFERENCE_ONLY",
+          "copyFields": [
+            "parties[humanPartyId].profile.playerName -> identity.displayName"
+          ],
+          "preconditions": [
+            "人のpartyだけから選ぶ",
+            "明示的な新規開始で引継ぎを選ぶ",
+            "現在の命名検閲を通す",
+            "旧世界を読み取りだけで保全"
+          ],
+          "newMode": true
+        },
+        {
+          "id": "FOUNDATION_NOT_SAVE",
+          "source": "NECROMANCE_FOUNDATION_1",
+          "target": "NECROMANCE_DESIGN",
+          "policy": "REJECT_AS_SAVE",
+          "copyFields": [],
+          "newMode": true
+        },
+        {
+          "id": "UNKNOWN_VERSION",
+          "source": "UNKNOWN_OR_FUTURE",
+          "target": "ANY",
+          "policy": "PRESERVE_AND_REFUSE",
+          "copyFields": [],
+          "newMode": false
+        }
+      ]
+    },
+    {
+      "id": "atomic-storage-and-recovery-procedures",
+      "passed": true,
+      "detail": {
+        "databaseName": "necromance-brave-necromance-v1",
+        "databaseSchemaVersion": 1,
+        "status": "RESERVED_NOT_OPENED",
+        "objectStore": "save",
+        "keys": [
+          "current",
+          "local-meta",
+          "local-backups",
+          "archive:<id>"
+        ],
+        "currentSlotCount": 1,
+        "automaticLegacyWrites": false,
+        "atomicUnit": [
+          "current",
+          "local-meta",
+          "local-backups",
+          "archive when replacing"
+        ],
+        "casKeys": [
+          "worldId",
+          "revision",
+          "storageGeneration",
+          "canonicalCurrentDigest"
+        ],
+        "backupGenerations": 3,
+        "archivePolicy": "NO_AUTOMATIC_DELETION_OR_LEGACY_REPLACEMENT",
+        "initialImportMaxBytes": 33554432,
+        "canonicalState": "STRICT_FINITE_JSON_NO_UNDEFINED",
+        "rawArchive": "PRESERVE_ORIGINAL_BYTES_AND_SHA256",
+        "cloud": "UNSUPPORTED_UNTIL_EXPLICIT_NEW_PROTOCOL",
+        "maxSerializedStateBytes": 33554432,
+        "jsonBudget": {
+          "maxNodes": 400000,
+          "maxDepth": 40,
+          "maxStringBytes": 8388608
+        }
+      }
+    },
+    {
+      "id": "paper-cases-are-not-claimed-as-runtime-results",
+      "passed": true,
+      "detail": [
+        "ACTIVE_LAST_GUARD",
+        "DISPERSED_RESUME",
+        "REWARD_ACQUISITION",
+        "INPUT_ID_CONFLICT",
+        "PRUNED_RECEIPT",
+        "TIME_CARRY",
+        "SAME_TICK_CAS",
+        "HIDDEN_NOTIFICATION",
+        "PERSONAL_STORY_CPU",
+        "OLD_PROGRESS_IMPORT",
+        "CORRUPT_UNKNOWN",
+        "DRAFT_VS_COMMIT"
+      ]
+    },
+    {
+      "id": "actual-source-reference-symbols-lines-and-hashes",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "existing-followup-gates",
+      "passed": true,
+      "detail": [
+        "NB1-05",
+        "NB1-06",
+        "NB1-07",
+        "NB1-08",
+        "NB2-01",
+        "NB2-02",
+        "NB2-03",
+        "NB5-02",
+        "NB6-04",
+        "NB7-03"
+      ]
+    },
+    {
+      "id": "existing-readers-refuse-new-design-and-foundation-kinds",
+      "passed": true,
+      "detail": [
+        {
+          "reader": "decodeLocalSave",
+          "inputKind": "NECROMANCE",
+          "rejected": true,
+          "unchanged": true,
+          "code": "UNSUPPORTED"
+        },
+        {
+          "reader": "decodeLocalSave",
+          "inputKind": "NECROMANCE_FOUNDATION",
+          "rejected": true,
+          "unchanged": true,
+          "code": "UNSUPPORTED"
+        },
+        {
+          "reader": "decodeWorldSave",
+          "inputKind": "NECROMANCE",
+          "rejected": true,
+          "unchanged": true,
+          "code": "UNKNOWN_RULESET"
+        },
+        {
+          "reader": "decodeWorldSave",
+          "inputKind": "NECROMANCE_FOUNDATION",
+          "rejected": true,
+          "unchanged": true,
+          "code": "UNKNOWN_RULESET"
+        }
+      ]
+    }
+  ],
+  "inputSha256": {
+    "docs/specs/necromance_save_event_contract.json": "cc58596ff62e01dab240e3b0b7980dbb5751128ca1569ebd4713da60964bf925",
+    "docs/specs/necromance_save_event_contract_spec.md": "170d019bfe4ccf681f8691e6229906cd942e4e190360697a6639cf8a79585667",
+    "packages/core-runtime/src/store/LocalSaveCodec.ts": "e697049f8f67821d44522791d1f6d6eb3a5b61df3e181a0da2e5cef31e8fdda1",
+    "packages/core-runtime/src/store/GameSaveStore.ts": "01b669b0cf90a190a139add93ee1987f52e3d469e6c327e1ddc0bbc2b56c4ae0",
+    "packages/core-runtime/src/store/LocalSaveStorage.ts": "b3a5d5094e1ef916e237f9518ab810a2b63f24a32eea95287f118103aedd07e6",
+    "packages/core-runtime/src/world/WorldSaveCodec.ts": "daa1cda81da98b59a3416c851a453a4245bb4e42b2d066c83ae7161392dd11fc",
+    "packages/core-runtime/src/world/WorldSaveStore.ts": "3d97f8bbe37a429cacc046f47ffdb8abe1c79b488009b64e3e9afd923bad834b",
+    "packages/core-runtime/src/world/WorldTypes.ts": "db9c80d6d5efa93dbd2e4ef8043050ebcae9760a05895b0f97735b69f539468f",
+    "packages/core-runtime/src/events/GlobalEventBus.ts": "4d7588c0303342db251e7fa89c2180d8fd12a27a0c17738522bdd6e1b1a8e936",
+    "packages/core-runtime/src/cloud/CloudCheckpoint.ts": "8d1405bced1af8bec1283777ab3d3050dc5f5ae8c06288f6a37b8ba4beba721f",
+    "packages/ui-client/src/main.ts": "1329cf8a2801f965a1e55dfa5cd46cbfa7a69ce4111ca56e53813d7cbdaeee3b",
+    "packages/cardinal-engine/src/necromance/NecromanceTypes.ts": "76212260d68614124c7c4ad86fb36050da4a2b91d74134b05646a04a4e8c704b",
+    "docs/specs/necromance_legacy_skill_ledger.json": "e9569fb66dbabe298d0e3cb7a01c3ea2d715e220d7f60cb0532eb7882db4a391"
+  },
+  "notExecuted": [
+    "New save codec/DB writer and restoration",
+    "New event bus emission and receipt transactions",
+    "New combat/form/world checkpoints",
+    "Cross-mode progress migration",
+    "Device/large-save/updated-client/cloud validation"
+  ]
+}

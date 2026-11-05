@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: options require explicit known profile and output, reject duplicates and shell text
+ok 1 - options require explicit known profile and output, reject duplicates and shell text
+  ---
+  duration_ms: 1.36425
+  type: 'test'
+  ...
+# Subtest: profile closure builds in order and excludes old full battle suites
+ok 2 - profile closure builds in order and excludes old full battle suites
+  ---
+  duration_ms: 0.497541
+  type: 'test'
+  ...
+# Subtest: new output directories refuse reuse, protected repo paths and symlinks
+ok 3 - new output directories refuse reuse, protected repo paths and symlinks
+  ---
+  duration_ms: 7.8615
+  type: 'test'
+  ...
+# Subtest: even a repository in tmp cannot write into its evidence namespace
+ok 4 - even a repository in tmp cannot write into its evidence namespace
+  ---
+  duration_ms: 2.11975
+  type: 'test'
+  ...
+# Subtest: JSON result must affirm success even with zero exit
+ok 5 - JSON result must affirm success even with zero exit
+  ---
+  duration_ms: 0.351417
+  type: 'test'
+  ...
+# Subtest: nonzero, signal, timeout and launch failures retain child diagnostics
+ok 6 - nonzero, signal, timeout and launch failures retain child diagnostics
+  ---
+  duration_ms: 0.16725
+  type: 'test'
+  ...
+# Subtest: empty, partial, skipped or cancelled test suites cannot satisfy a step
+ok 7 - empty, partial, skipped or cancelled test suites cannot satisfy a step
+  ---
+  duration_ms: 0.343417
+  type: 'test'
+  ...
+# Subtest: a successful subset or legacy result never satisfies the NB1 or game gate
+ok 8 - a successful subset or legacy result never satisfies the NB1 or game gate
+  ---
+  duration_ms: 0.197167
+  type: 'test'
+  ...
+# Subtest: runner persists ordered results, log hashes and scope on success
+ok 9 - runner persists ordered results, log hashes and scope on success
+  ---
+  duration_ms: 21.242417
+  type: 'test'
+  ...
+# Subtest: runner stops after failure and marks every dependent selection unexecuted
+ok 10 - runner stops after failure and marks every dependent selection unexecuted
+  ---
+  duration_ms: 4.3
+  type: 'test'
+  ...
+# Subtest: input drift and runtime exceptions persist failed reports rather than success
+ok 11 - input drift and runtime exceptions persist failed reports rather than success
+  ---
+  duration_ms: 8.01825
+  type: 'test'
+  ...
+# Subtest: unavailable game profile never invokes builds and exits distinctly
+ok 12 - unavailable game profile never invokes builds and exits distinctly
+  ---
+  duration_ms: 1.951834
+  type: 'test'
+  ...
+# Subtest: real child process captures logs and nonzero exit without shell evaluation
+ok 13 - real child process captures logs and nonzero exit without shell evaluation
+  ---
+  duration_ms: 26.542333
+  type: 'test'
+  ...
+# Subtest: real CLI list/request failures are machine-readable and do not run work
+ok 14 - real CLI list/request failures are machine-readable and do not run work
+  ---
+  duration_ms: 65.436458
+  type: 'test'
+  ...
+# Subtest: run inputs include gate code, selected tests, docs, plan and lock
+ok 15 - run inputs include gate code, selected tests, docs, plan and lock
+  ---
+  duration_ms: 15.675291
+  type: 'test'
+  ...
+# Subtest: NB2 completion requires its runtime tests, execution contracts, full audit and remains distinct from game completion
+ok 16 - NB2 completion requires its runtime tests, execution contracts, full audit and remains distinct from game completion
+  ---
+  duration_ms: 0.166875
+  type: 'test'
+  ...
+# Subtest: combat evidence rejects a successful smoke run, missing trials, weakened criteria, duplicated records or incomplete comparisons
+ok 17 - combat evidence rejects a successful smoke run, missing trials, weakened criteria, duplicated records or incomplete comparisons
+  ---
+  duration_ms: 1.081959
+  type: 'test'
+  ...
+# Subtest: opening gate requires real runtime tests and normal-command paths, while formal narrative and game remain separate
+ok 18 - opening gate requires real runtime tests and normal-command paths, while formal narrative and game remain separate
+  ---
+  duration_ms: 0.123291
+  type: 'test'
+  ...
+# Subtest: opening evidence refuses smoke, incomplete/duplicate paths, wrong versions, missing checkpoints and weakened limits
+ok 19 - opening evidence refuses smoke, incomplete/duplicate paths, wrong versions, missing checkpoints and weakened limits
+  ---
+  duration_ms: 0.532084
+  type: 'test'
+  ...
+# Subtest: opening artifact refuses corrupted bytes, summary drift and rehashed audit injection
+ok 20 - opening artifact refuses corrupted bytes, summary drift and rehashed audit injection
+  ---
+  duration_ms: 5.552667
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 215.163667

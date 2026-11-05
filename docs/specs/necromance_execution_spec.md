@@ -1,5 +1,7 @@
 # NB2 ヘッドレス実行契約
 
+> NB3-02で[序盤Runtime契約](necromance_opening_runtime_spec.md)を追加した。最新はNB-OPENING-1.0.0/schema 1.1.0で、旧4実行版の再生とNB2監査の既定版を保持する。以下は各版を追加した時点の対応範囲。
+
 2026-11-05。保存設計NB1-04を段階実装する追加契約。固定済みfoundation/authoring 1.0.0の生成器・入力資料・成果物を保持するため、実行規則をengineのexecution/、Runtimeをcore-runtimeのnecromance/へ分離した。旧CombatSession/旧codecへ新型をcastしない。
 
 ## 発行した実行規則

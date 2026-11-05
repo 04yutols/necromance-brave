@@ -71,3 +71,11 @@ nb2 profileは共通前提、新獲得/指揮/形態テスト、独立実行API�
 engineをビルド後、`node scripts/audit-necromance-opening-design.mjs`で[序盤の著作](necromance_opening_story_design_spec.md)を点検する。タスクJSONの`necromance-opening-design`は設計用のコマンド集合であり、統合CLIの新しい実行profileではない。`--input FILE`は読取専用の設計検査で、変異入力の診断にも使う。stdoutへJSONを返し、違反は非ゼロ。実行結果を毎回新しい証跡へ保存する。
 
 共通のNarrativeGovernanceから語彙/変数を検査し、構造化した事実のproducer・依存・話者・分岐、設計上の可視条件を点検する。紙上ケースの所持数/結果は仮定で、正規獲得・到達・保存を実行した結果ではない。自由文の意味は原本との内容レビューを併用する。NB3-01の成功だけでは`playable-narrative`をnotExecutedから外さず、gameゲートも変更しない。
+
+## NB3-02の通常進行profile
+
+`npm run verify:necromance:opening -- --output dist/necromance-verification/opening-UNIQUE`は共通前提、既存獲得/指揮/形態、序盤Runtime、独立MCPのCLI/stdio/localhost SSE、48ルートの通常進行、固定成果物/旧保存の出所監査、NB2の1,000試行と追加250比較、ゲート回帰を順に実行する。
+
+opening-progressはNB3-OPENING-PROGRESS-AUDIT-1.0.0の6条件（見送り単独、素材化単独、核を待機、1/2/3体）×既定8seed、2回実行、勝利後観測前/観測後接触前の二つの保存境界を要求する。監査による成長/個体/深度の付与は使用しない。全ルートの帰還、本人結果の順序、番獣の獲得不可、既存個体IDの保持、300コマンド以内の各戦闘/500コマンド以内の経路を検査する。各試行の完全操作列、成長/資源/行動と終端digestをgzip artifactへ保存する。
+
+圧縮/展開SHA-256とtraceDigest、件数/条件/出力要約の一致を照合し、SMOKE・欠落/重複・弱めた制限・監査操作の混入・改変artifactを拒否する。opening-testsとopening-progressの両方が成功した場合だけopening-runtimeをnotExecutedから外す。本文の正式検閲/ベイクを含むplayable-narrativeはNB3-03へ残す。新openingゲートは小区間の経路/本人結果/知識/保存の実証だけで、gameはNOT_READY/終了3を維持する。

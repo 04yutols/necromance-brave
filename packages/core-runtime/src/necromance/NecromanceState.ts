@@ -1,8 +1,14 @@
 import type { NecromanceCore, NecromanceGrowth, NecromancePolicy, NecromanceOrigin, NecromanceStats, NecromanceFormState } from '@necromance/cardinal-engine';
 import { NecromanceExecutionRules } from '@necromance/cardinal-engine';
+import type { OpeningSiteId } from '@necromance/cardinal-engine';
 export interface NewNecromanceGame { worldId: string; seed: number; rulesetVersion: string; purpose?: 'AUDIT' }
 export interface Command { producerId: string; actionSeq: number; commandId: string; expectedRevision: number; operation: Operation }
 export type Operation =
+  | { kind: 'OPENING_BEGIN' }
+  | { kind: 'OPENING_MOVE'; destinationId: string }
+  | { kind: 'OPENING_ENCOUNTER'; definitionId: string }
+  | { kind: 'OPENING_INVESTIGATE'; investigationId: string }
+  | { kind: 'OPENING_ACKNOWLEDGE'; resultId: string }
   | { kind: 'PREPARE'; deployedIds: string[]; core: NecromanceCore }
   | { kind: 'DEPART' }
   | { kind: 'UPGRADE_EXECUTION'; rulesetVersion: string }
@@ -39,14 +45,29 @@ export interface Battle {
 export interface Opportunity { opportunityId: string; bodyId: string; encounterId: string; victoryResultId: string; speciesId: string; choice: 'ACQUIRE' | 'MATERIAL' | 'PASS' | null; individualId: string | null }
 export interface GrowthReceipt { recipientId: string; track: string; before: NecromanceGrowth; after: NecromanceGrowth; cap: number; discardedXp: number }
 export interface DomainEvent { eventId: string; seq: number; causeCommandId: string; kind: string; payload: Record<string, unknown>; encounterCount: number | null }
+export interface OpeningResult {
+  resultId: string; definitionId: string; instanceId: string; scope: 'PERSONAL_STORY'; ownerId: string;
+  occurrence: 1; participants: string[]; causeCommandId: string; causalResultIds: string[];
+}
+export interface OpeningStory {
+  version: 'NB-OPENING-1.0.0'; results: Record<string, OpeningResult>; facts: Record<string, { ownerId: string; resultId: string }>;
+  firstOpportunityId: string | null; activeEncounterId: string | null;
+  encounters: Record<string, { definitionId: string; instanceId: string; scope: 'PERSONAL_STORY' | 'REPEATABLE_EXPLORATION'; ownerId: string; occurrence: number;
+    siteId: OpeningSiteId; outcome: 'VICTORY' | 'DEFEAT' | 'RETREAT' | null; resultId: string | null; opportunityId: string | null }>;
+}
+export interface OpeningKnowledge {
+  factsByViewer: Record<string, Record<string, { sourceResultId: string; observationId: string; observedByCommandId: string | null; observedAtRevision: number }>>;
+}
 export interface NecromanceSave {
-  kind: 'NECROMANCE'; schemaVersion: '1.0.0'; rules: ReturnType<typeof NecromanceExecutionRules.binding>; worldId: string; revision: number;
+  kind: 'NECROMANCE'; schemaVersion: '1.0.0' | '1.1.0'; rules: ReturnType<typeof NecromanceExecutionRules.binding>; worldId: string; revision: number;
   identity: { protagonistId: string; cohabitingSoulId: string; name: string; seed: number; prngStates: { combat: number } };
   actors: { undeadById: Record<string, Individual>; releasedIds: string[] };
   ownership: { ownedIds: string[]; deployedIds: string[]; opportunities: Opportunity[] };
   inventory: { resourcesByOwner: Record<string, Resource>; wallet: { col: number; researchRemnants: number }; weapon: { id: string; depth: number } };
   progression: { hero: NecromanceGrowth; necromancy: NecromanceGrowth; core: NecromanceCore; highestSafeDepth: number; rewards: Record<string, { preAcquisitionOwnedIds: string[]; grants: GrowthReceipt[] }>; auditProfile?: { id: string; scope: 'AUDIT_NOT_NORMAL_PROGRESS' }; formLearning?: { sourceResultId: string; scope: 'AUDIT_NOT_STORY_PROGRESS' } | null; training?: { learned: string[]; lessonResults: string[]; loadout: Loadout } };
-  expedition: { id: string | null; serial: number; location: 'SAFE' | 'FIELD'; depth: number; registeredSafeDepths: number[]; encounterSerial: number };
+  expedition: { id: string | null; serial: number; location: 'SAFE' | 'FIELD'; depth: number; registeredSafeDepths: number[]; encounterSerial: number;
+    siteId?: OpeningSiteId; visitedSiteIds?: OpeningSiteId[]; registeredSafeSiteIds?: OpeningSiteId[] };
+  story?: OpeningStory; knowledge?: OpeningKnowledge; presentation?: { acknowledgedResultIds: string[] };
   combat: Battle | null;
   events: { nextSeq: number; outbox: DomainEvent[] };
   receipts: { initial: NewNecromanceGame; commands: Command[]; byProducer: Record<string, { highWater: number; entries: Record<string, { digest: string; commandId: string; result: CommandResult }> }> };

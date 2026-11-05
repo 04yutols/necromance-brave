@@ -163,3 +163,9 @@ nb2 profileで新Runtimeの獲得/指揮/形態/再生、独立MCP契約、1,000
 [序盤の著作仕様](../../specs/necromance_opening_story_design_spec.md)と対応JSONに、B0〜深度1の事件・本文・知識・三つの身体選択・任意探索・帰還を保存する。設計用のNBO事実や首領の話者を、凍結されたauthoring 1.0.0へ暗黙追加しない。既存NarrativeRuntimeは旧四人/階層アンカーの経路であり、新本文の接続先として流用しない。
 
 NB3-02は正規の事件結果/観測・通路・獲得資格をRuntime/保存へ、NB3-03は正式な検閲/ベイクと到達監査へ接続する。現行TACTICAL_ENCOUNTERは番獣のような由来未確定対象にも適格身体を作るため、そのまま利用して成功にしない。新しい対応範囲と版・旧再生を伴う変更が必要。NB3-01の設計検査では正規進行・難易度・保存・実機を実行しない。
+
+## NB3-02の実行入口
+
+[序盤Runtime契約](../../specs/necromance_opening_runtime_spec.md)のNB-OPENING-1.0.0/schema 1.1.0を通常新規開始で指定する。NecromanceOpeningRulesが経路/事件/身体資格、core-runtime/src/narrative/NecromanceOpeningRuntimeが本人の到達/結果/観測/既読を扱い、戦闘・獲得・育成・保存は同じnecromance Runtimeを共用する。旧4実行版の再生とNB2監査の既定版を保持する。
+
+独立実行APIへprogressと通常進行監査を追加し、opening profileへテスト・48ルートの完全記録・旧互換/1,000試行を接続する。NB3-03はこの確定状態から本文を射影する新しい正式パックを用意し、外部preview viewを本人の実績にしない。世界tick/CPU、正式な魔神化習得、UI/初見レビュー/実機の未実施は残す。

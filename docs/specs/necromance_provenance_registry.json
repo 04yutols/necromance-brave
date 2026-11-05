@@ -48,6 +48,7 @@
         "packages/cardinal-engine/src/execution/NecromanceCombatRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceExecutionRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceFormRules.ts",
+        "packages/cardinal-engine/src/execution/NecromanceOpeningRules.ts",
         "packages/cardinal-engine/src/experience/QuestExperienceAnalyzer.ts",
         "packages/cardinal-engine/src/floors/AuthoredFloorResolver.ts",
         "packages/cardinal-engine/src/floors/CanonicalDigest.ts",
@@ -172,6 +173,7 @@
         "packages/core-runtime/src/index.ts",
         "packages/core-runtime/src/loot/CardinalLootResolver.ts",
         "packages/core-runtime/src/narrative/NarrativeRuntime.ts",
+        "packages/core-runtime/src/narrative/NecromanceOpeningRuntime.ts",
         "packages/core-runtime/src/necromance/NecromanceCombat.ts",
         "packages/core-runtime/src/necromance/NecromanceForm.ts",
         "packages/core-runtime/src/necromance/NecromanceRuntime.ts",
@@ -224,6 +226,7 @@
         "packages/cardinal-mcp/src/server.ts",
         "packages/cardinal-mcp/src/simulator/MonteCarloCTBSimulator.ts",
         "packages/cardinal-mcp/src/simulator/NecromanceCombatAuditor.ts",
+        "packages/cardinal-mcp/src/simulator/NecromanceOpeningAuditor.ts",
         "packages/cardinal-mcp/src/simulator/WorldSimulationAuditor.ts",
         "packages/cardinal-mcp/src/toolDefinitions.ts",
         "packages/cardinal-mcp/src/tools.ts",
@@ -296,6 +299,7 @@
     "docs/specs/necromance_mcp_api_spec.md",
     "docs/specs/necromance_mcp_manifest.json",
     "docs/specs/necromance_narrative_policy.json",
+    "docs/specs/necromance_opening_runtime_spec.md",
     "docs/specs/necromance_opening_story_design.json",
     "docs/specs/necromance_opening_story_design_spec.md",
     "docs/specs/necromance_provenance_spec.md",
@@ -411,7 +415,8 @@
     "scripts/audit-necromance-legacy-ledger.mjs",
     "scripts/audit-necromance-save-contract.mjs",
     "scripts/audit-necromance-combat.mjs",
-    "scripts/audit-necromance-opening-design.mjs"
+    "scripts/audit-necromance-opening-design.mjs",
+    "scripts/audit-necromance-opening.mjs"
   ],
   "originals": [
     {
@@ -514,6 +519,7 @@
       "docs/specs/necromance_mcp_api_spec.md",
       "docs/specs/necromance_mcp_manifest.json",
       "docs/specs/necromance_narrative_policy.json",
+      "docs/specs/necromance_opening_runtime_spec.md",
       "docs/specs/necromance_opening_story_design.json",
       "docs/specs/necromance_opening_story_design_spec.md",
       "docs/specs/necromance_provenance_registry.json",
