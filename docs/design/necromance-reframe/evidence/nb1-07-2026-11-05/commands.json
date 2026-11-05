@@ -1,0 +1,48 @@
+{
+  "scope": "NB1_07_PROVENANCE_AND_LEGACY_REPLAY",
+  "results": [
+    {
+      "command": "npm run test:necromance-provenance",
+      "exitCode": 0,
+      "elapsedMs": 2101,
+      "output": "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/provenance-tests.txt"
+    },
+    {
+      "command": "node scripts/sync-necromance-provenance.mjs --check",
+      "exitCode": 0,
+      "elapsedMs": 411,
+      "output": "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/provenance-check.json"
+    },
+    {
+      "command": "node scripts/audit-necromance-provenance.mjs",
+      "exitCode": 0,
+      "elapsedMs": 4635,
+      "output": "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/provenance-audit.json"
+    },
+    {
+      "command": "node --test packages/cardinal-engine/dist/__tests__/necromance-foundation.test.js packages/cardinal-engine/dist/__tests__/necromance-authoring.test.js",
+      "exitCode": 0,
+      "elapsedMs": 535,
+      "output": "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/engine-selected-tests.txt"
+    },
+    {
+      "command": "node --test packages/core-runtime/dist/__tests__/local-save-recovery.test.js packages/core-runtime/dist/__tests__/world-runtime.test.js",
+      "exitCode": 0,
+      "elapsedMs": 2142,
+      "output": "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/runtime-selected-tests.txt"
+    },
+    {
+      "command": "npm run test:contracts -w @necromance/cardinal-mcp",
+      "exitCode": 0,
+      "elapsedMs": 5395,
+      "output": "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/mcp-contract-tests.txt"
+    },
+    {
+      "command": "npm run check:reproducible -- --output docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/reproducible-artifacts.json",
+      "exitCode": 0,
+      "elapsedMs": null,
+      "timingNote": "Exit code captured after yielded session; full wall time was not measured.",
+      "output": "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/reproducible-builds.txt"
+    }
+  ]
+}

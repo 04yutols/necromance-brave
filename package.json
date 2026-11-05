@@ -89,7 +89,10 @@
     "package:combat-presentation": "node scripts/package-combat-presentation.mjs",
     "audit:necromance-mcp": "node scripts/audit-necromance-mcp.mjs",
     "bake:necromance-authoring": "node scripts/bake-necromance-authoring.mjs",
-    "audit:necromance-authoring": "node scripts/audit-necromance-authoring.mjs"
+    "audit:necromance-authoring": "node scripts/audit-necromance-authoring.mjs",
+    "check:necromance-provenance": "node scripts/sync-necromance-provenance.mjs --check",
+    "audit:necromance-provenance": "node scripts/audit-necromance-provenance.mjs",
+    "test:necromance-provenance": "node --test scripts/__tests__/necromance-provenance.test.mjs"
   },
   "engines": {
     "node": ">=22.22.0 <23",

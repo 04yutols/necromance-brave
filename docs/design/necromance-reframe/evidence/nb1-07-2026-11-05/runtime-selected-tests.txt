@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: legacy saves migrate once, retain body resources, and archive the exact original
+ok 1 - legacy saves migrate once, retain body resources, and archive the exact original
+  ---
+  duration_ms: 18.04225
+  type: 'test'
+  ...
+# Subtest: a town save retains its unused safe-loot marker while the next departure initializes it
+ok 2 - a town save retains its unused safe-loot marker while the next departure initializes it
+  ---
+  duration_ms: 3.441375
+  type: 'test'
+  ...
+# Subtest: legacy active trial scaffolds return to preparation without granting or spending anything
+ok 3 - legacy active trial scaffolds return to preparation without granting or spending anything
+  ---
+  duration_ms: 6.586959
+  type: 'test'
+  ...
+# Subtest: old active skill snapshots retain skill rules and RNG without replaying past telemetry
+ok 4 - old active skill snapshots retain skill rules and RNG without replaying past telemetry
+  ---
+  duration_ms: 9.831917
+  type: 'test'
+  ...
+# Subtest: corrupt and future saves cannot be silently overwritten and original exports remain available
+ok 5 - corrupt and future saves cannot be silently overwritten and original exports remain available
+  ---
+  duration_ms: 13.559667
+  type: 'test'
+  ...
+# Subtest: backup recovery archives corruption and adopts one exact save without healing or merging wallets
+ok 6 - backup recovery archives corruption and adopts one exact save without healing or merging wallets
+  ---
+  duration_ms: 12.442083
+  type: 'test'
+  ...
+# Subtest: independent writers reject stale world saves and preserve current data through cloud metadata updates
+ok 7 - independent writers reject stale world saves and preserve current data through cloud metadata updates
+  ---
+  duration_ms: 25.128208
+  type: 'test'
+  ...
+# Subtest: unversioned old-client writes are detected by exact content comparison
+ok 8 - unversioned old-client writes are detected by exact content comparison
+  ---
+  duration_ms: 13.022625
+  type: 'test'
+  ...
+# Subtest: recovery uses the inspected revision rather than silently adopting a newer tab revision
+ok 9 - recovery uses the inspected revision rather than silently adopting a newer tab revision
+  ---
+  duration_ms: 20.096375
+  type: 'test'
+  ...
+# Subtest: non-JSON corruption remains archived even when only a backup can be exported
+ok 10 - non-JSON corruption remains archived even when only a backup can be exported
+  ---
+  duration_ms: 10.399292
+  type: 'test'
+  ...
+# Subtest: a new storage generation rejects stale writers even if metadata was lost and JSON is identical
+ok 11 - a new storage generation rejects stale writers even if metadata was lost and JSON is identical
+  ---
+  duration_ms: 12.118375
+  type: 'test'
+  ...
+# Subtest: backup rotation, explicit import and new-game archives never merge or erase old data
+ok 12 - backup rotation, explicit import and new-game archives never merge or erase old data
+  ---
+  duration_ms: 37.313125
+  type: 'test'
+  ...
+# Subtest: failed writes keep the last durable save and expose a persistent error for export
+ok 13 - failed writes keep the last durable save and expose a persistent error for export
+  ---
+  duration_ms: 6.807167
+  type: 'test'
+  ...
+# Subtest: corrupt combat actors, formations, moves and future skill versions are rejected without settlement
+ok 14 - corrupt combat actors, formations, moves and future skill versions are rejected without settlement
+  ---
+  duration_ms: 14.255583
+  type: 'test'
+  ...
+# Subtest: validation cannot be skipped by routing a validated store adapter through an unvalidated cloud adapter
+ok 15 - validation cannot be skipped by routing a validated store adapter through an unvalidated cloud adapter
+  ---
+  duration_ms: 2.688708
+  type: 'test'
+  ...
+# Subtest: foreground time, suspension and frame partition preserve the same world without offline catch-up
+ok 16 - foreground time, suspension and frame partition preserve the same world without offline catch-up
+  ---
+  duration_ms: 98.547708
+  type: 'test'
+  ...
+# Subtest: CPU expedition earns real XP, leaves the human untouched and resumes the same queued battles
+ok 17 - CPU expedition earns real XP, leaves the human untouched and resumes the same queued battles
+  ---
+  duration_ms: 952.0845
+  type: 'test'
+  ...
+# Subtest: same-tick contention collects all candidates before drawing, independent of queue order
+ok 18 - same-tick contention collects all candidates before drawing, independent of queue order
+  ---
+  duration_ms: 68.76675
+  type: 'test'
+  ...
+# Subtest: one shared boss victory grants only its owner rewards and opens a passage without personal credit
+ok 19 - one shared boss victory grants only its owner rewards and opens a passage without personal credit
+  ---
+  duration_ms: 87.752917
+  type: 'test'
+  ...
+# Subtest: more than 32 same-tick events remain private until all slices commit atomically
+ok 20 - more than 32 same-tick events remain private until all slices commit atomically
+  ---
+  duration_ms: 438.199958
+  type: 'test'
+  ...
+# Subtest: CAS, failed writes and duplicate commands preserve the last committed world
+ok 21 - CAS, failed writes and duplicate commands preserve the last committed world
+  ---
+  duration_ms: 60.466625
+  type: 'test'
+  ...
+# Subtest: world decoder rejects ownership, clock, pending command and combat binding corruption
+ok 22 - world decoder rejects ownership, clock, pending command and combat binding corruption
+  ---
+  duration_ms: 14.904292
+  type: 'test'
+  ...
+# Subtest: two parties own separate instances of the same quest in one shared world
+ok 23 - two parties own separate instances of the same quest in one shared world
+  ---
+  duration_ms: 102.573792
+  type: 'test'
+  ...
+# Subtest: a shared seal affects the next boss compiler without granting a personal milestone or altering a running boss
+ok 24 - a shared seal affects the next boss compiler without granting a personal milestone or altering a running boss
+  ---
+  duration_ms: 61.842583
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2114.509917

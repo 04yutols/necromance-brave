@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: semantic compile, validation and bake are pure, canonical and independent of source object order
+ok 1 - semantic compile, validation and bake are pure, canonical and independent of source object order
+  ---
+  duration_ms: 62.725792
+  type: 'test'
+  ...
+# Subtest: adopted chapter bands cover 1..100 once, EX stays at 100 without an assigned encounter scale
+ok 2 - adopted chapter bands cover 1..100 once, EX stays at 100 without an assigned encounter scale
+  ---
+  duration_ms: 84.604542
+  type: 'test'
+  ...
+# Subtest: personal fates, protected fact producers, external prerequisites and event DAG are enforced
+ok 3 - personal fates, protected fact producers, external prerequisites and event DAG are enforced
+  ---
+  duration_ms: 13.64925
+  type: 'test'
+  ...
+# Subtest: B0 is an outside-depth context without floor zero, encounter scaling or relocated protected beats
+ok 4 - B0 is an outside-depth context without floor zero, encounter scaling or relocated protected beats
+  ---
+  duration_ms: 11.458875
+  type: 'test'
+  ...
+# Subtest: narrative knowledge gates, post-result phase and protected wording prevent early revelation
+ok 5 - narrative knowledge gates, post-result phase and protected wording prevent early revelation
+  ---
+  duration_ms: 2.6705
+  type: 'test'
+  ...
+# Subtest: sixteen variables have explicit policies; absent slots never become living allies or the hero soul
+ok 6 - sixteen variables have explicit policies; absent slots never become living allies or the hero soul
+  ---
+  duration_ms: 35.026084
+  type: 'test'
+  ...
+# Subtest: projection ignores unobserved global completions and never grants knowledge, rewards or story state
+ok 7 - projection ignores unobserved global completions and never grants knowledge, rewards or story state
+  ---
+  duration_ms: 34.30775
+  type: 'test'
+  ...
+# Subtest: artifact verification regenerates everything, refusing rehashed edits, stale provenance and fake validation
+ok 8 - artifact verification regenerates everything, refusing rehashed edits, stale provenance and fake validation
+  ---
+  duration_ms: 47.858542
+  type: 'test'
+  ...
+# Subtest: adopted eighteen ability labels preserve canonical IDs and sources without granting learning
+ok 9 - adopted eighteen ability labels preserve canonical IDs and sources without granting learning
+  ---
+  duration_ms: 9.241167
+  type: 'test'
+  ...
+# Subtest: new actors preserve ecological source actions and resistances without creating an actor for the companion soul
+ok 10 - new actors preserve ecological source actions and resistances without creating an actor for the companion soul
+  ---
+  duration_ms: 9.545042
+  type: 'test'
+  ...
+# Subtest: generation, naming domains and canonical output are deterministic and independent of input object/owned order
+ok 11 - generation, naming domains and canonical output are deterministic and independent of input object/owned order
+  ---
+  duration_ms: 5.663041
+  type: 'test'
+  ...
+# Subtest: link contribution applies once, is bounded per stat, and never copies individual levels or grants speed
+ok 12 - link contribution applies once, is bounded per stat, and never copies individual levels or grants speed
+  ---
+  duration_ms: 11.471042
+  type: 'test'
+  ...
+# Subtest: one reward preview gives full simultaneous growth to both tracks and all pre-acquisition individuals
+ok 13 - one reward preview gives full simultaneous growth to both tracks and all pre-acquisition individuals
+  ---
+  duration_ms: 0.683083
+  type: 'test'
+  ...
+# Subtest: depth scaling delegates all one hundred depths to Scaler and preserves legacy generation
+ok 14 - depth scaling delegates all one hundred depths to Scaler and preserves legacy generation
+  ---
+  duration_ms: 59.159334
+  type: 'test'
+  ...
+# Subtest: prohibited origins, mixed old inputs, duplicate bodies/individuals and unknown fields are rejected
+ok 15 - prohibited origins, mixed old inputs, duplicate bodies/individuals and unknown fields are rejected
+  ---
+  duration_ms: 0.770417
+  type: 'test'
+  ...
+# Subtest: regeneration rejects tampered stats, abilities, origin lineage, provenance and recomputed attacker digests
+ok 16 - regeneration rejects tampered stats, abilities, origin lineage, provenance and recomputed attacker digests
+  ---
+  duration_ms: 11.66225
+  type: 'test'
+  ...
+# Subtest: typed form states reject reused contributions, wrong phase fields and invalid opportunity counts
+ok 17 - typed form states reject reused contributions, wrong phase fields and invalid opportunity counts
+  ---
+  duration_ms: 0.438
+  type: 'test'
+  ...
+# Subtest: ability calculations use the correct growth and resource owner; species cannot borrow other actions
+ok 18 - ability calculations use the correct growth and resource owner; species cannot borrow other actions
+  ---
+  duration_ms: 1.493333
+  type: 'test'
+  ...
+# Subtest: returned provenance is detached from the internal source registry
+ok 19 - returned provenance is detached from the internal source registry
+  ---
+  duration_ms: 3.602375
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 502.861

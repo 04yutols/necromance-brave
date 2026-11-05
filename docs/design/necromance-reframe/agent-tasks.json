@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-05-nb1-authoring-pipeline-1",
+  "planRevision": "2026-11-05-nb1-provenance-audit-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -264,7 +264,7 @@
         "build-mcp",
         "build-ui"
       ],
-      "note": "既存の再現性検査。新方式の入力と出所もNB1で対象へ加える。",
+      "note": "Checks two builds of all five packages with stable inputs and orphan-output checks. Pass --output with a fresh evidence path to preserve earlier reports; same-environment scope only.",
       "availability": "EXISTING"
     },
     "engine-tests": {
@@ -360,6 +360,33 @@
         "build-mcp"
       ],
       "note": "Authoring compile, static narrative gates, bake and projection only; not game runtime."
+    },
+    "check-necromance-provenance": {
+      "kind": "NPM_SCRIPT",
+      "command": "npm run check:necromance-provenance",
+      "availability": "EXISTING",
+      "prerequisites": [
+        "build-mcp"
+      ],
+      "note": "Explicit source registry, owned source/dist mirrors and orphan-code checks; no new game runtime."
+    },
+    "audit-necromance-provenance": {
+      "kind": "NPM_SCRIPT",
+      "command": "npm run audit:necromance-provenance",
+      "availability": "EXISTING",
+      "prerequisites": [
+        "build-mcp"
+      ],
+      "note": "Pinned legacy replay, canonical regeneration, invalid input and bake tamper checks."
+    },
+    "test-necromance-provenance": {
+      "kind": "NPM_SCRIPT",
+      "command": "npm run test:necromance-provenance",
+      "availability": "EXISTING",
+      "prerequisites": [
+        "build-mcp"
+      ],
+      "note": "Mutation tests use isolated temporary copies, not repository sources or historical evidence."
     }
   },
   "verificationProfiles": {
@@ -557,6 +584,18 @@
       "plannedChecks": [
         "Regenerate semantic artifacts and refuse rehashed edits or old provenance.",
         "Verify story ownership/knowledge/variables, MCP/CLI and isolated export; preserve legacy saves and public assets."
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-provenance": {
+      "commands": [
+        "check-necromance-provenance",
+        "audit-necromance-provenance",
+        "test-necromance-provenance"
+      ],
+      "plannedChecks": [
+        "Verify explicit inventories, graph/copy ownership and source-bound identities.",
+        "Replay pinned old versions by regeneration, reject mutation and preserve old saves."
       ],
       "requiresHumanOrDevice": false
     }
@@ -1501,7 +1540,7 @@
       "id": "NB1-07",
       "stage": "NB1",
       "title": "正本同期・出所・決定論・互換性の監査",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB1-06"
@@ -1552,19 +1591,28 @@
         "package.json",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/"
       ],
       "deliverables": [
-        "正本同期・出所・決定論・互換性の監査"
+        "正本同期・出所・決定論・互換性の監査",
+        "docs/specs/necromance_provenance_spec.md",
+        "docs/specs/necromance_provenance_registry.json",
+        "scripts/sync-necromance-provenance.mjs",
+        "scripts/audit-necromance-provenance.mjs"
       ],
       "verificationProfiles": [
         "provenance",
-        "engine"
+        "engine",
+        "necromance-provenance"
       ],
       "acceptanceCriteria": [
         "新正本を同期の許可リスト・検査・ダイジェストへ含める。同じ入力の再生成、IDと参照整合、旧版の再生、不正入力、改変されたベイクの拒否を確認。古いダイジェストの無条件許可で検査を通さない"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/verification.json"
+      ]
     },
     {
       "id": "NB1-08",
@@ -1604,7 +1652,9 @@
         "docs/specs/necromance_authoring_manifest.json",
         "docs/specs/necromance_authoring_catalog.json",
         "docs/specs/necromance_authoring_bindings.json",
-        "docs/specs/necromance_ability_presentation.json"
+        "docs/specs/necromance_ability_presentation.json",
+        "docs/specs/necromance_provenance_spec.md",
+        "docs/specs/necromance_provenance_registry.json"
       ],
       "entryPoints": [
         "package.json",

@@ -1,0 +1,200 @@
+{
+  "scope": "NB1_07_PROVENANCE_REPRODUCIBILITY_AND_BOUNDED_LEGACY_REPLAY",
+  "taskId": "NB1-07",
+  "baseHead": "3616203eb108d39bb8bd789eb9f3c3c5d1c3705f",
+  "currentHead": "3616203eb108d39bb8bd789eb9f3c3c5d1c3705f",
+  "node": "v22.22.0",
+  "passed": true,
+  "checks": [
+    {
+      "id": "protected-inputs-preserved",
+      "passed": true,
+      "detail": {
+        "files": 4495,
+        "damaged": []
+      }
+    },
+    {
+      "id": "plan-graph-decisions-and-other-statuses",
+      "passed": true,
+      "detail": "Only NB1-07 advances; dependencies and decisions preserved"
+    },
+    {
+      "id": "implementation-status-and-no-game-version",
+      "passed": true,
+      "detail": {
+        "status": "VERIFYING",
+        "rulesetVersion": null
+      }
+    },
+    {
+      "id": "provenance-and-compatibility-audit",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "current-source-and-owned-copies",
+      "passed": true,
+      "detail": {
+        "passed": true,
+        "scope": "SOURCE_PROVENANCE_AND_OWNED_COPIES_ONLY",
+        "expectedCopies": 118,
+        "graphDigest": "36eada3cc9e85f740c71eea9653973a82d6d70fda0e42fdca1ecb8b0c415ed7a",
+        "sourceFiles": 229,
+        "compiledOutputs": 948
+      }
+    },
+    {
+      "id": "tests:provenance-tests.txt",
+      "passed": true,
+      "detail": {
+        "tests": 13,
+        "passed": 13,
+        "failed": 0
+      }
+    },
+    {
+      "id": "tests:engine-selected-tests.txt",
+      "passed": true,
+      "detail": {
+        "tests": 19,
+        "passed": 19,
+        "failed": 0
+      }
+    },
+    {
+      "id": "tests:runtime-selected-tests.txt",
+      "passed": true,
+      "detail": {
+        "tests": 24,
+        "passed": 24,
+        "failed": 0
+      }
+    },
+    {
+      "id": "tests:mcp-contract-tests.txt",
+      "passed": true,
+      "detail": {
+        "tests": 29,
+        "passed": 29,
+        "failed": 0
+      }
+    },
+    {
+      "id": "two-builds-and-current-1060-artifacts",
+      "passed": true,
+      "detail": {
+        "count": 1060,
+        "stale": [],
+        "inputDigest": "9233ff3a3c4485eff347a35b2de1b390327db02128b166d5261d19c9d1672944"
+      }
+    },
+    {
+      "id": "selected-commands-passed",
+      "passed": true,
+      "detail": [
+        {
+          "command": "npm run test:necromance-provenance",
+          "exitCode": 0,
+          "elapsedMs": 2101,
+          "output": "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/provenance-tests.txt"
+        },
+        {
+          "command": "node scripts/sync-necromance-provenance.mjs --check",
+          "exitCode": 0,
+          "elapsedMs": 411,
+          "output": "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/provenance-check.json"
+        },
+        {
+          "command": "node scripts/audit-necromance-provenance.mjs",
+          "exitCode": 0,
+          "elapsedMs": 4635,
+          "output": "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/provenance-audit.json"
+        },
+        {
+          "command": "node --test packages/cardinal-engine/dist/__tests__/necromance-foundation.test.js packages/cardinal-engine/dist/__tests__/necromance-authoring.test.js",
+          "exitCode": 0,
+          "elapsedMs": 535,
+          "output": "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/engine-selected-tests.txt"
+        },
+        {
+          "command": "node --test packages/core-runtime/dist/__tests__/local-save-recovery.test.js packages/core-runtime/dist/__tests__/world-runtime.test.js",
+          "exitCode": 0,
+          "elapsedMs": 2142,
+          "output": "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/runtime-selected-tests.txt"
+        },
+        {
+          "command": "npm run test:contracts -w @necromance/cardinal-mcp",
+          "exitCode": 0,
+          "elapsedMs": 5395,
+          "output": "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/mcp-contract-tests.txt"
+        },
+        {
+          "command": "npm run check:reproducible -- --output docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/reproducible-artifacts.json",
+          "exitCode": 0,
+          "elapsedMs": null,
+          "timingNote": "Exit code captured after yielded session; full wall time was not measured.",
+          "output": "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/reproducible-builds.txt"
+        }
+      ]
+    },
+    {
+      "id": "declared-change-scope",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "local-markdown-links",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "new-source-docs-and-logs-governance",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "diff-whitespace",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "inputSha256": {
+    "AGENTS.md": "042f71d4fc8c3e620a7524058f583a7745001d7abbec082d95b7b5675d9c60f4",
+    "docs/design/necromance-reframe/agent-tasks.json": "c6935749348e0029e3acced017d1ad47bc3935fd7124d97c7473eb50d8b4f476",
+    "docs/design/necromance-reframe/cardinal-agent-execution-design.md": "d3a8b18f1888336d8b24a94b794cef89a51411a042d64d7a7c3c169421657a14",
+    "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/build-engine-initial.txt": "95b6ad4b32a20b3d1a9121cee10c39207d179a080ccdbec2fd8e557c0e8c90f6",
+    "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/build-engine.txt": "01ebcc3420e1d4f7ccd9bc277e3bbffbc82b08d9d8b4b53d1c64ea663927a4be",
+    "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/build-mcp.txt": "4ad26254c421c9d19d22ff6f5c39ce2cf2f286b7251364631d868284669c9432",
+    "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/check-verification.mjs": "a7175f1694e23729ab4112cd0edfff0e9a2d9487b5f9b952d2f092f9d43b7049",
+    "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/commands.json": "40106d2c30a09cc95bc9acf19b0e02328548546d12e160fab30940358213df93",
+    "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/engine-selected-tests.txt": "addadff2653423e3f54d5928ba557cbb2f898d85e95facf88d0bddc6fcc6b81a",
+    "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/mcp-contract-tests.txt": "a8e8d4a8f54045ca2f92c3918dd27566786ec10b390b0429a3a07a1f6bc34803",
+    "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/preserved-inputs.json": "5584339038ed6c2e0c720932ccd00ee6b029502fe0c1402a06846d5280eb4108",
+    "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/provenance-audit.json": "cf99852f851b082ba242034b88534f8df9ced3702a0a81da434560e5e47505b5",
+    "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/provenance-check.json": "1b11102f42436c8994635fc38c559d9aba461c640645822c34801efb3a1704a8",
+    "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/provenance-tests-initial.txt": "31f2ce3e50ed83cb075b54c14ca6bb3d83141e8af1333d058646c872c0dbaeae",
+    "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/provenance-tests.txt": "cc04f34dec5c03aa187df34c3c03b221026971bc350ced52f8c1bf9b10a56576",
+    "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/reproducible-artifacts.json": "532f8448014b17adcaeac0ddcbf44db4385c667f5542144142c1dc24ce95a8b6",
+    "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/reproducible-builds.txt": "6d6714568356fa4fde73225a341f55bd74eb70a8e451334270d17f58893a55bb",
+    "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/review.md": "729676704a77848ae20bf63208aa0ec260707745f3f59542d139812cc17a96a9",
+    "docs/design/necromance-reframe/evidence/nb1-07-2026-11-05/runtime-selected-tests.txt": "bae40800e0dba70ad13bd007d9e5aa5187efb0b460eb0afbfa17543f9253ec36",
+    "docs/design/quality-improvement-roadmap.md": "34d6e0b332bbf5a501d61fbe8e7f313f4134230f65b94fd8d2b69f7a2069bfc0",
+    "docs/specs/necromance_provenance_registry.json": "4e769b5bd3bbc6404f4abd91f3c34824eb03efc167be4226bef72ab93a6420d7",
+    "docs/specs/necromance_provenance_spec.md": "d00c1857bcb99e1584fe41415bd4b73a0d7f500a14ff6b918909687038e4e250",
+    "docs/specs/necromance_rules_authority_spec.md": "fecce239caa16e9fa5a5ff4768e90a5686dc94f09f795f9c62d6dcee86275ab9",
+    "package.json": "4c9b511fddd1577f53f03538b52aa42a1e74cd28547ec77a8ba355e97ee76644",
+    "packages/cardinal-engine/package.json": "ab016c38c389ad919706102bbddc48a06af704ca03c002640e15e82d24cc431a",
+    "packages/cardinal-mcp/package.json": "6a081ee10a4cd052b2d9b43f392e285e893234ccbd8ae2c61c82a8d9821fb78b",
+    "scripts/__tests__/necromance-provenance.test.mjs": "1d60d10c5e0e5440278e1a528818eb4034df9973c298791a6dd1c685466e3ede",
+    "scripts/audit-necromance-provenance.mjs": "aad930be6cd9b4021aac40eee8ce94cb6893eeb4e5447820a0c0e1b3f4be8d20",
+    "scripts/check-reproducible-build.mjs": "0081e9a3fe5d5bab84f3c68a74dd6c10092905d7658f971cc3441364a32b060d",
+    "scripts/lib/necromance-provenance.mjs": "3b9ce452135d1534a12b8deda54e75054aa8c0358147a89ae3602f132addd699",
+    "scripts/sync-necromance-provenance.mjs": "41d9bab86d39f0a19e04cffafe4fbbfb233ac52d1267b43660edd2fde405e3cb"
+  },
+  "rulesetVersion": null,
+  "notExecuted": [
+    "New game runtime, 1000 new-mode battles, full playable chapter packs",
+    "Cross-OS/device identity, unknown historical variants, natural play and publication"
+  ]
+}
