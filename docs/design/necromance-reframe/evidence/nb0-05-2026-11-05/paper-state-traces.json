@@ -1,0 +1,242 @@
+{
+  "scope": "PAPER_STATE_BOOKKEEPING_ONLY_NOT_COMBAT_EXECUTION",
+  "designId": "NB0-TRANSFORM-1",
+  "durationExamples": [
+    {
+      "id": "FULL_DURATION",
+      "ownerEvents": [
+        "ACTIVATE_ACTION",
+        "OWNER_ACTION",
+        "OWNER_ACTION"
+      ],
+      "expectedRemaining": [
+        2,
+        1,
+        0
+      ],
+      "terminalState": "RECOVERING"
+    },
+    {
+      "id": "SKIPPED_OPPORTUNITY",
+      "ownerEvents": [
+        "ACTIVATE_ACTION",
+        "OWNER_SKIP",
+        "OWNER_ACTION"
+      ],
+      "expectedRemaining": [
+        2,
+        1,
+        0
+      ],
+      "terminalState": "RECOVERING"
+    }
+  ],
+  "unchangedExamples": [
+    {
+      "event": "OTHER_ACTOR",
+      "activeRemainingBefore": 2,
+      "activeRemainingAfter": 2
+    },
+    {
+      "event": "DISPLAY_TIME",
+      "activeRemainingBefore": 2,
+      "activeRemainingAfter": 2
+    },
+    {
+      "event": "WORLD_TICK",
+      "activeRemainingBefore": 2,
+      "activeRemainingAfter": 2
+    },
+    {
+      "event": "PREVIEW",
+      "activeRemainingBefore": 2,
+      "activeRemainingAfter": 2
+    },
+    {
+      "event": "REPLAY",
+      "activeRemainingBefore": 2,
+      "activeRemainingAfter": 2
+    },
+    {
+      "event": "INVALID_INPUT",
+      "activeRemainingBefore": 2,
+      "activeRemainingAfter": 2
+    },
+    {
+      "event": "CANCEL",
+      "activeRemainingBefore": 2,
+      "activeRemainingAfter": 2
+    }
+  ],
+  "recoveryExamples": [
+    {
+      "event": "EXIT_NORMAL_ACTION",
+      "before": 2,
+      "after": 2,
+      "to": "RECOVERING"
+    },
+    {
+      "event": "OWNER_SKIP",
+      "before": 2,
+      "after": 2,
+      "to": "RECOVERING"
+    },
+    {
+      "event": "NORMAL_ACTION",
+      "before": 2,
+      "after": 1,
+      "to": "RECOVERING"
+    },
+    {
+      "event": "NORMAL_ACTION",
+      "before": 1,
+      "after": 0,
+      "to": "PREPARING"
+    }
+  ],
+  "preparationExamples": [
+    {
+      "id": "HERO_THEN_UNDEAD",
+      "sources": [
+        {
+          "token": "HERO",
+          "action": "P1",
+          "epoch": "E1",
+          "effective": true
+        },
+        {
+          "token": "NECROMANCY",
+          "action": "U1",
+          "epoch": "E1",
+          "effective": true
+        }
+      ],
+      "epoch": "E1",
+      "expectedState": "READY"
+    },
+    {
+      "id": "ZERO_UNDEAD_SELF_NECROMANCY",
+      "sources": [
+        {
+          "token": "NECROMANCY",
+          "action": "P1",
+          "epoch": "E1",
+          "effective": true
+        },
+        {
+          "token": "HERO",
+          "action": "P2",
+          "epoch": "E1",
+          "effective": true
+        }
+      ],
+      "epoch": "E1",
+      "expectedState": "READY"
+    },
+    {
+      "id": "ONE_ACTION_CANNOT_CHARGE_BOTH",
+      "sources": [
+        {
+          "token": "HERO",
+          "action": "P1",
+          "epoch": "E1",
+          "effective": true
+        },
+        {
+          "token": "NECROMANCY",
+          "action": "P1",
+          "epoch": "E1",
+          "effective": true
+        }
+      ],
+      "epoch": "E1",
+      "expectedState": "PREPARING"
+    },
+    {
+      "id": "REPLAY_IS_NOT_NEW_TOKEN",
+      "sources": [
+        {
+          "token": "HERO",
+          "action": "P1",
+          "epoch": "E1",
+          "effective": true
+        },
+        {
+          "token": "HERO",
+          "action": "P1",
+          "epoch": "E1",
+          "effective": true
+        }
+      ],
+      "epoch": "E1",
+      "expectedState": "PREPARING"
+    },
+    {
+      "id": "OLD_EFFECT_CANNOT_CHARGE_NEW_EPOCH",
+      "sources": [
+        {
+          "token": "HERO",
+          "action": "P1",
+          "epoch": "E0",
+          "effective": true
+        },
+        {
+          "token": "NECROMANCY",
+          "action": "U1",
+          "epoch": "E1",
+          "effective": true
+        }
+      ],
+      "epoch": "E1",
+      "expectedState": "PREPARING"
+    },
+    {
+      "id": "INEFFECTIVE_ACTION",
+      "sources": [
+        {
+          "token": "HERO",
+          "action": "P1",
+          "epoch": "E1",
+          "effective": false
+        },
+        {
+          "token": "NECROMANCY",
+          "action": "U1",
+          "epoch": "E1",
+          "effective": true
+        }
+      ],
+      "epoch": "E1",
+      "expectedState": "PREPARING"
+    }
+  ],
+  "runtimeWinRate": null,
+  "actualUiOperations": null,
+  "lastOpportunityEffectExamples": [
+    {
+      "effectScope": "FORM_BOUND",
+      "event": "FORM_END",
+      "expectedActive": false
+    },
+    {
+      "effectScope": "RESOLVED_PROTECTION",
+      "event": "FORM_END",
+      "expectedActive": true
+    },
+    {
+      "effectScope": "RESOLVED_LINK_SUPPORT",
+      "event": "FORM_END",
+      "expectedActive": true
+    },
+    {
+      "effectScope": "RESOLVED_PROTECTION",
+      "event": "OWNER_NEXT_OPPORTUNITY",
+      "expectedActive": false
+    },
+    {
+      "effectScope": "RESOLVED_LINK_SUPPORT",
+      "event": "TARGET_OPPORTUNITY",
+      "expectedActive": false
+    }
+  ]
+}

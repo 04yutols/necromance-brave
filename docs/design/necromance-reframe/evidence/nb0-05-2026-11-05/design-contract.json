@@ -1,0 +1,227 @@
+{
+  "scope": "DESIGN_CONTRACT_NOT_EXECUTABLE_RULES",
+  "designId": "NB0-TRANSFORM-1",
+  "rulesetVersion": null,
+  "measuredRuntimeResults": null,
+  "authority": "docs/design/necromance-reframe/transformation-soul-cost-design.md",
+  "identity": {
+    "subject": "PROTAGONIST_DEMON_HERO_AND_NECROMANCER",
+    "heroWill": "INDEPENDENT_NOT_COMMANDED",
+    "forms": 1,
+    "activeUndeadCap": 3,
+    "directiveLimit": 1,
+    "pendingDirectiveLimit": 1,
+    "consumeNuclei": false,
+    "separateHeroActor": false
+  },
+  "learning": {
+    "source": "AUTHORED_PROTAGONIST_COOPERATION_EVENT_RECEIPT",
+    "required": [
+      "BASIC_HERO_ACTION",
+      "BASIC_NECROMANCY",
+      "PERSONAL_COOPERATION_EVENT"
+    ],
+    "notRequired": [
+      "EARLY_SLICE_COMPLETION",
+      "THREE_UNDEAD",
+      "EQUAL_LIGHT_DARK_LEVELS",
+      "WEAPON_LESSON",
+      "REPEATED_SKILL_USE"
+    ],
+    "chapter": null
+  },
+  "preparation": {
+    "tokens": [
+      "HERO",
+      "NECROMANCY"
+    ],
+    "order": "EITHER",
+    "validDuring": [
+      "PREPARING"
+    ],
+    "maxTokensPerSourceAction": 1,
+    "differentSourceActionIds": true,
+    "sourceEpochMustMatch": true,
+    "carryToNextEncounter": false,
+    "zeroUndeadAlternative": "PROTAGONIST_NECROMANCY",
+    "heroSource": "PROTAGONIST_EFFECTIVE_HERO_ACTION",
+    "necromancySource": "OWNED_ACTIVE_UNDEAD_OR_PROTAGONIST_NECROMANCY_EFFECT",
+    "timerGain": false,
+    "damageTakenGain": false
+  },
+  "activation": {
+    "window": "PROTAGONIST_ACTION_WINDOW",
+    "mode": "MODIFIER_OF_ONE_SELECTED_ACTION",
+    "costs": "POSITIVE_PROTAGONIST_SP_ENTRY_PLUS_SELECTED_ACTION_COST",
+    "atomicWithDirective": true,
+    "resetsHpSpWait": false,
+    "includesFirstOpportunity": true
+  },
+  "duration": {
+    "unit": "PROTAGONIST_OPPORTUNITY",
+    "initial": 3,
+    "decrement": [
+      "OWNER_ACTION",
+      "OWNER_SKIP"
+    ],
+    "ignore": [
+      "OTHER_ACTOR",
+      "DISPLAY_TIME",
+      "WORLD_TICK",
+      "PREVIEW",
+      "REPLAY",
+      "INVALID_INPUT",
+      "CANCEL"
+    ],
+    "exitAtZero": true
+  },
+  "recovery": {
+    "unit": "RESOLVED_PROTAGONIST_NORMAL_ACTION",
+    "required": 2,
+    "skipCounts": false,
+    "exitOpportunityCounts": false,
+    "completionActionChargesPreparation": false,
+    "ordinaryActionsAndDirectivesAvailable": true
+  },
+  "states": [
+    "UNLEARNED",
+    "PREPARING",
+    "READY",
+    "ACTIVE",
+    "RECOVERING"
+  ],
+  "transitions": [
+    {
+      "from": "UNLEARNED",
+      "event": "STORY_LEARN_RECEIPT",
+      "guard": "authored-qualified",
+      "to": "PREPARING"
+    },
+    {
+      "from": "PREPARING",
+      "event": "QUALIFY_SOURCE",
+      "guard": "one-token-only",
+      "to": "PREPARING"
+    },
+    {
+      "from": "PREPARING",
+      "event": "QUALIFY_SOURCE",
+      "guard": "two-distinct-tokens",
+      "to": "READY"
+    },
+    {
+      "from": "READY",
+      "event": "ACTIVATE_ACTION",
+      "guard": "valid-and-affordable",
+      "to": "ACTIVE"
+    },
+    {
+      "from": "ACTIVE",
+      "event": "OWNER_OPPORTUNITY",
+      "guard": "remaining>1",
+      "to": "ACTIVE"
+    },
+    {
+      "from": "ACTIVE",
+      "event": "OWNER_OPPORTUNITY",
+      "guard": "remaining=1",
+      "to": "RECOVERING"
+    },
+    {
+      "from": "ACTIVE",
+      "event": "EXIT_NORMAL_ACTION",
+      "guard": "valid-normal-action",
+      "to": "RECOVERING"
+    },
+    {
+      "from": "RECOVERING",
+      "event": "NORMAL_ACTION",
+      "guard": "recoveryRemaining>1",
+      "to": "RECOVERING"
+    },
+    {
+      "from": "RECOVERING",
+      "event": "NORMAL_ACTION",
+      "guard": "recoveryRemaining=1",
+      "to": "PREPARING"
+    },
+    {
+      "from": "PREPARING",
+      "event": "BATTLE_END",
+      "guard": "terminal",
+      "to": "PREPARING"
+    },
+    {
+      "from": "READY",
+      "event": "BATTLE_END",
+      "guard": "terminal",
+      "to": "PREPARING"
+    },
+    {
+      "from": "ACTIVE",
+      "event": "BATTLE_END",
+      "guard": "terminal",
+      "to": "PREPARING"
+    },
+    {
+      "from": "RECOVERING",
+      "event": "BATTLE_END",
+      "guard": "terminal",
+      "to": "PREPARING"
+    }
+  ],
+  "specialActions": [
+    {
+      "id": "EXAMPLE_BREAKTHROUGH",
+      "name": "冥光断",
+      "subject": "PROTAGONIST",
+      "purpose": "OWNER_STRIKE_WITH_OPTIONAL_RELEASE_OF_OWN_BINDING",
+      "resource": "PROTAGONIST_SP"
+    },
+    {
+      "id": "EXAMPLE_PROTECTION",
+      "name": "魂環守護",
+      "subject": "PROTAGONIST",
+      "purpose": "PROTECT_ELIGIBLE_ALLIES_OR_RESCUE_TARGET",
+      "resource": "PROTAGONIST_SP"
+    },
+    {
+      "id": "EXAMPLE_LINK_SUPPORT",
+      "name": "残響指揮",
+      "subject": "PROTAGONIST",
+      "purpose": "SUPPORT_ONE_UNDEAD_NEXT_NATURAL_NATIVE_ACTION",
+      "resource": "PROTAGONIST_SP",
+      "supportRecipientCap": 1,
+      "expires": [
+        "TARGET_OPPORTUNITY",
+        "OWNER_NEXT_OPPORTUNITY",
+        "TARGET_DISPERSAL",
+        "BATTLE_END"
+      ],
+      "addsTurn": false,
+      "reappliesMasterGrowth": false
+    }
+  ],
+  "soulCost": {
+    "temporaryLoad": "RECOVERING",
+    "permanentSource": "AUTHORED_STORY_EVENT_RECEIPT_ONLY",
+    "narrativeCausality": "POWER_USE_ERODES_FRIEND_SOUL",
+    "runtimeCastCountToPermanentWear": false,
+    "normalExperimentCanKillFriend": false,
+    "replayCanAdvanceStoryWear": false,
+    "earlyTruthDisclosure": false
+  },
+  "deferred": [
+    "NUMERIC_SP_DAMAGE_DELAYS_AND_CAPS_NB1",
+    "AUTHORED_CHAPTER_PLACEMENT_AND_CENSORED_BAKE_NB3_NB6",
+    "SHARED_RUNTIME_BALANCE_NB2",
+    "UI_HUMAN_DEVICE_EVALUATION_NB4",
+    "WORLD_TIME_AND_CPU_EVENT_CONTRACT_NB0_06"
+  ],
+  "effectScopes": {
+    "formBound": "EXPIRE_AT_FORM_END",
+    "resolvedProtection": "UNTIL_ABSORBED_OR_OWNER_NEXT_OPPORTUNITY_OR_BATTLE_END",
+    "resolvedLinkSupport": "UNTIL_TARGET_OPPORTUNITY_OR_OWNER_NEXT_OPPORTUNITY_OR_TARGET_DISPERSAL_OR_BATTLE_END",
+    "recomputeOnExit": false
+  }
+}
