@@ -1,5 +1,7 @@
 # CTB硬直・4バケットバフ・状態異常シナジー定数リファレンス
 
+> 適用区分: 旧方式専用の参照。新方式への採用は[新規則正本](../../../../docs/specs/necromance_rules_authority_spec.md)と対象タスクの監査に従い、旧数値・巨塔・交代条件を自動適用しない。数式はCardinalFloorScaler/正規Rulesから取得する。
+
 ## 1. 4バケット分離乗算モデル
 `EffectiveStat = floor((BaseStat + FlatBonus) * M_Gear * clamp(0.50, 1.80, M_Active) * M_Unique * M_Situational)`
 

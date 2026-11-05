@@ -1,0 +1,291 @@
+{
+  "scope": "DOCUMENT_AUTHORITY_GOVERNANCE_AND_PRESERVATION_ONLY",
+  "baseHead": "0f97fc7e6978c03d09f981db6f0df60269a65af7",
+  "currentHead": "0f97fc7e6978c03d09f981db6f0df60269a65af7",
+  "node": "v22.22.0",
+  "documentContractVersion": "NB-RULES-DESIGN-1.0.0",
+  "rulesetVersion": null,
+  "passed": true,
+  "checks": [
+    {
+      "id": "four-source-sha256",
+      "passed": true,
+      "detail": [
+        "36-part-one-plot.md",
+        "00-character-overview.md",
+        "35-part-one-lore.md",
+        "33-world-and-overall-plot.md"
+      ]
+    },
+    {
+      "id": "baseline-files-preserved",
+      "passed": true,
+      "detail": {
+        "fileCount": 4299,
+        "changed": []
+      }
+    },
+    {
+      "id": "only-document-edits-exempted",
+      "passed": true,
+      "detail": [
+        ".agents/skills/cardinal-combat-balancer/SKILL.md",
+        ".agents/skills/cardinal-combat-balancer/references/ctb_and_opcodes.md",
+        ".agents/skills/cardinal-floor-architect/SKILL.md",
+        ".agents/skills/cardinal-floor-architect/references/biome_tiers.md",
+        ".agents/skills/cardinal-floor-architect/references/crossover_math.md",
+        ".agents/skills/cardinal-story-weaver/SKILL.md",
+        ".agents/skills/cardinal-story-weaver/references/spire_lore_guide.md",
+        "AGENTS.md",
+        "docs/design/necromance-reframe/agent-tasks.json",
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/specs/cardinal_mcp_server_and_agent_skills_spec.md",
+        "docs/specs/cardinal_runtime_integration_and_ui_spec.md",
+        "docs/specs/combat_ctb_switch_and_soul_lab_spec.md",
+        "docs/specs/gap6_dynamic_text_and_spire_lore_spec.md",
+        "docs/specs/master_architecture_integration_spec.md",
+        "docs/specs/party_formation_and_ally_autonomous_combat_ai_spec.md",
+        "docs/specs/skill_expansion_and_mastery_spec.md",
+        "docs/specs/spec01_master_data_authority_spec.md",
+        "docs/specs/weapon_sword_skill_tree_and_proficiency_spec.md",
+        "docs/specs/world_runtime_implementation_spec.md"
+      ]
+    },
+    {
+      "id": "baseline-coverage",
+      "passed": true,
+      "detail": 4320
+    },
+    {
+      "id": "plan-graph-and-decisions-preserved",
+      "passed": true,
+      "detail": "Task IDs, dependencies, acceptance criteria and NB0 decisions unchanged"
+    },
+    {
+      "id": "design-only-version-and-state",
+      "passed": true,
+      "detail": {
+        "rulesetVersion": null,
+        "taskStatus": "DONE"
+      }
+    },
+    {
+      "id": "complete-legacy-inventory",
+      "passed": true,
+      "detail": 71
+    },
+    {
+      "id": "legacy-bodies-preserved-under-notices",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "task-change-scope",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "local-markdown-links",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "changed-document-governance",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "story-skill-variable-registry",
+      "passed": true,
+      "detail": [
+        "player_name",
+        "player_weapon",
+        "player_weapon_type",
+        "ally_dps",
+        "ally_dps_weapon",
+        "ally_tank",
+        "ally_tank_weapon",
+        "ally_heal",
+        "floor",
+        "tier_theme",
+        "boss_name",
+        "gimmick_name",
+        "sub_dungeon_name",
+        "unique_weapon",
+        "tier_low_ore",
+        "tier_high_ore"
+      ]
+    },
+    {
+      "id": "authority-identifiers-unique",
+      "passed": true,
+      "detail": [
+        "AUTH-01",
+        "AUTH-02",
+        "AUTH-03",
+        "HERO-01",
+        "HERO-02",
+        "HERO-03",
+        "HERO-04",
+        "HERO-05",
+        "WORLD-01",
+        "WORLD-02",
+        "WORLD-03",
+        "WORLD-04",
+        "UNDEAD-01",
+        "UNDEAD-02",
+        "UNDEAD-03",
+        "UNDEAD-04",
+        "UNDEAD-05",
+        "COMBAT-01",
+        "COMBAT-02",
+        "COMBAT-03",
+        "COMBAT-04",
+        "COMBAT-05",
+        "GROWTH-01",
+        "GROWTH-02",
+        "GROWTH-03",
+        "SKILL-01",
+        "SKILL-02",
+        "SKILL-03",
+        "FORM-01",
+        "FORM-02",
+        "FORM-03",
+        "FORM-04",
+        "FORM-05",
+        "TIME-01",
+        "TIME-02",
+        "TIME-03",
+        "TIME-04",
+        "EVENT-01",
+        "EVENT-02",
+        "EVENT-03",
+        "UI-01",
+        "GOV-01",
+        "GOV-02",
+        "GOV-03",
+        "GOV-04"
+      ]
+    },
+    {
+      "id": "skill-frontmatter-validation",
+      "passed": true,
+      "detail": [
+        {
+          "name": "cardinal-floor-architect",
+          "passed": true,
+          "output": "Skill is valid!\n"
+        },
+        {
+          "name": "cardinal-combat-balancer",
+          "passed": true,
+          "output": "Skill is valid!\n"
+        },
+        {
+          "name": "cardinal-story-weaver",
+          "passed": true,
+          "output": "Skill is valid!\n"
+        }
+      ]
+    },
+    {
+      "id": "git-diff-check",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "inputSha256": {
+    ".agents/skills/cardinal-combat-balancer/SKILL.md": "98f12fdf3b5677a7bf681c0182dc77d206381bda0782c1d7b8d5f046a039e59e",
+    ".agents/skills/cardinal-combat-balancer/references/ctb_and_opcodes.md": "2e1c645bf89021ecf0e4795f3efbb4df41f00be50c47cb606085a69867b1c48e",
+    ".agents/skills/cardinal-floor-architect/SKILL.md": "a9548f0b7aa9ddb294c944b9c50a66b08decb62e5283ce3e6651aae3267dcd3a",
+    ".agents/skills/cardinal-floor-architect/references/biome_tiers.md": "7fe2be92d4ebc9ea17b5b5fb8f385b2ec85d6c300c0cb56924310fc7b185746b",
+    ".agents/skills/cardinal-floor-architect/references/crossover_math.md": "7c065c9f9d25357101fcee67a789df03836612c91e21f3d09ac3c3bb9d7b8aa7",
+    ".agents/skills/cardinal-story-weaver/SKILL.md": "1eb207a0306e991dc0902350980454d642a04f50de0fe9e32b64a874cf9ccd5f",
+    ".agents/skills/cardinal-story-weaver/references/forbidden_terms.md": "25298a80f7f931e3838be369fb7d7f7a08e541f2db63d7f2646a9f7071066921",
+    ".agents/skills/cardinal-story-weaver/references/spire_lore_guide.md": "89ed33f0162341b28dbc64bb1da6b62c0d07c556adfc5ee068570d0452ddacff",
+    "AGENTS.md": "f763f646bfe9f1d80db2c7a5a9c1278313e88788270ccc497d8b15cb0551c23d",
+    "docs/design/necromance-reframe/agent-tasks.json": "7d40d47e0fbaebca89e415c4882be327e6ac5cbd7cc6ae3b6977204742d4fe63",
+    "docs/design/necromance-reframe/cardinal-agent-execution-design.md": "16099f9271926c9afa9fc0e99d615f53cdd5c1a0014aec259ef214163b4be1fa",
+    "docs/design/necromance-reframe/evidence/nb1-01-2026-11-05/check-authority.mjs": "6c207f6bd4f7b9ee9fcc780549df85982c74fa6374946215964a0419132e3f46",
+    "docs/design/necromance-reframe/evidence/nb1-01-2026-11-05/legacy-inventory.json": "caf7ec80af666b2b1c3d2f7f70b15e4e22b4feaadecfcce431a321e0f2cbb304",
+    "docs/design/necromance-reframe/evidence/nb1-01-2026-11-05/preserved-inputs.json": "4e8bef393ad73dc97ca33a85765c5e9bbbdace6716ea698bcb730df09ab147ce",
+    "docs/design/necromance-reframe/evidence/nb1-01-2026-11-05/review.md": "fbbf31c4ee57fa4c2500ef084415df9cf093e804ba2d7319bd065dd548cf1eaa",
+    "docs/design/necromance-reframe/sources/manifest.json": "3146ff83fd7bb947a94459731c8f551869270437622b228ae5ec5688582f8386",
+    "docs/design/necromance-reframe/validate-agent-plan.mjs": "624c5a852d7b2df525492ae27cc111f007cec83527398dd010b469ef161930ba",
+    "docs/design/quality-improvement-roadmap.md": "9cd64bb8a4669e083c29f322b2ff9f6a75758b1408a23396126331e066a459ec",
+    "docs/specs/autonomous_adventurer_world_spec.md": "0e96471eb887af3337fcc611dab1f421d606ef487a0a328356fa01e9e0926b51",
+    "docs/specs/break_recovery_balance_addendum.md": "73d04cd7eb4a8102f88669b2cf74d15bba55550bac09289218399134d214c8df",
+    "docs/specs/cardinal_mcp_and_codex_skills_manifest.json": "c7ed4c7ae6cf4bcb9291ed7a93fa145e68d0785479efc305ec4750223c384005",
+    "docs/specs/cardinal_mcp_server_and_agent_skills_spec.md": "f97f4c63c2459d06defa87fa217ec63d3ec54872342b410a9e78607249ac6bc7",
+    "docs/specs/cardinal_procedural_ecosystem_town_and_skill_mutation_spec.md": "2c6a0fff9c3970882f3316bb04edec8e4ab2ac03c13af46e696c14e27dd5fcaf",
+    "docs/specs/cardinal_procedural_generators_config.json": "a1ae317713bd95af5daa95fe45f35dcf787570cf1a500e2a602c16ab832485c9",
+    "docs/specs/cardinal_procedural_unique_skill_spec.md": "508ae35b644acc9723283860fa8f7ed9f009c1c8eb17756614859fffccfc8dbb",
+    "docs/specs/cardinal_runtime_integration_and_ui_spec.md": "661e04ed5c44d47caee650ab0c5683caf1bf4094d460b1d17e15af269af4e0d6",
+    "docs/specs/combat_ctb_switch_and_soul_lab_spec.md": "3ec3699eb76f16d5355e88abe6a618c6feaa7378b303d86a2d8d18f2f31d68ae",
+    "docs/specs/dungeon_exploration_and_gimmick_spec.md": "5cec1cfcceba28720b203cd6747f81165b14cbd6a3ac79aef8941db91c652e0a",
+    "docs/specs/gap1_quest_drop_hook_spec.md": "6194d9c6e30c62ef304185fa60e99b85ad8bcc0edbe0859159ba433e1e09c70c",
+    "docs/specs/gap2_boss_gimmick_seal_and_state_spec.md": "7a6d20f99be68e5fc9977d33234bea5b174a1b8da8a7574b1e31633ffac430da",
+    "docs/specs/gap3_ally_autonomous_town_batch_spec.md": "14c084f302f56744fabd62e3d260b2a232063f51a977fefbd4f0117b046c18f6",
+    "docs/specs/gap4_floor_unique_weapon_pipeline_spec.md": "b8410b73d0053e0761b2d2212f99d0dd817209341573f7da2677a0e867b684d4",
+    "docs/specs/gap5_blacksmith_ore_drop_economy_spec.md": "4ed82e44774f9700c64a2adaf460abdb08108ffe6a4ddf00505735aff6b833a1",
+    "docs/specs/gap6_dynamic_text_and_spire_lore_spec.md": "0b472826b8b86a508039eb938c8a3da9775a415d79af56d400282f58e01332fa",
+    "docs/specs/impl01_equipment_effects_spec.md": "37ea4ef511409c299e1818845c84c8bef77e5a10fd83bacc8eb6a8c757b05a9a",
+    "docs/specs/impl02_sword_skill_execution_spec.md": "7ae9f6398c6d483e49d5e5d6cc0b692625dcf9bc831d8e2f5a8d0d0d1a01c604",
+    "docs/specs/impl03_tier1_effect_execution_spec.md": "866e45462bf2e1d52cf80c444b3fee9db521963b0909b56b96ac40e0042f3259",
+    "docs/specs/impl04_authority_trial_and_equipment_spec.md": "8ce61505239ef9c08b4ac8342ed9b58adfd9101848a4ed842883b32e82680b2e",
+    "docs/specs/impl05_milestone_conditions_and_rewards_spec.md": "1696a08e1765e91fc27c07e1768910bcb0850a69306334fa497070c2d8046221",
+    "docs/specs/impl06_special_encounters_spec.md": "5404016221ae27a04e45366683f464776208e07fdc9d3b8427b8194a17523ebd",
+    "docs/specs/impl07_paper_doll_rasterization_spec.md": "abf5b5848588fe9f7ecded0f7e4d43ef14708ead930cf6e17399fd6a89cf747f",
+    "docs/specs/impl08_authenticated_http_sync_spec.md": "5743f6036c7f3f99b09e4e27d219bf49539f4576e79cd7b9dcca002cf5bd6cdc",
+    "docs/specs/int01_formation_state_compatibility_spec.md": "0c20542e55c588d68c589ed37e6e65810c056846587a449d7a71f8f0bd342ab7",
+    "docs/specs/int02_authored_floor_package_spec.md": "d32ee205531ccb0f4d4ac91fac59077a9ef4dedc9b59a0cab94f9e7fed37732f",
+    "docs/specs/int03_narrative_delivery_spec.md": "1d8f1db43046644bfa132cdea2596795ccc38340d661db17a54bdc53cefacfd4",
+    "docs/specs/long_campaign_quest_and_boss_spec.md": "3c3a034b2c67416c653ccc5c05a6e4c57cf6a4ea0f66b2fbef082d75c239c1cd",
+    "docs/specs/master_architecture_integration_spec.md": "8a206060ad8960e21f6aabb5af4efcd7576c09bf8138139366cd20fdd6b8dd41",
+    "docs/specs/necromance_legacy_contract_inventory.md": "b3f7ae60537563ed47d12651fcfce76dc01ed48db0aa7187f5d52e6348d52279",
+    "docs/specs/necromance_rules_authority_spec.md": "b1a518ab1564f868c69cdf268e311b91cf2db34878455c3f45e2f90bd9169920",
+    "docs/specs/party_formation_and_ally_autonomous_combat_ai_spec.md": "e0dd91d0e45439500f0f49416b146660523685bbda7b87203bae4a35cf7c8c82",
+    "docs/specs/procedural_name_generation_spec.md": "53a3128cf31dfe9b37444ecbb4b201e1d75a6a245c0e21222b09c27ee708e79a",
+    "docs/specs/quest_experience_evaluation_spec.md": "7c2274c479af789dcc53a51b830d8ae0a690935e3300cabb33bf1046d6974f5c",
+    "docs/specs/reachable_combat_balance_spec.md": "f7214171de3d98d7ef48f58914bfee07ed21b257d9ffd5babe4198e310a5743c",
+    "docs/specs/reachable_growth_baseline_spec.md": "e407a81114876712d879a66bb33d5363cbd59fec7e4639ed0ed18a25117c6236",
+    "docs/specs/skill_expansion_and_mastery_spec.md": "c0755107449a31789aa9071e89c03a877cf99ecad56aae13f3a362daf3c858ce",
+    "docs/specs/spec01_master_data_authority_spec.md": "8c297d170666d382c742a94537fb3563d80c0aa6d953c0cb567201aeecd8ecb7",
+    "docs/specs/spec02_soul_effects_spec.md": "ef0f68c515eb080853ed2c72b83d9ea57b4e1727d029e32f097b109081a7789b",
+    "docs/specs/spec03_progression_and_enemy_stats_spec.md": "1b2665b1b25ff3de28c41596692815996c69911aff4c61f4b4f43d31b177675f",
+    "docs/specs/spec04_traps_and_chests_spec.md": "b3697b2166e4ce46116ce1a16ab80d9292318c7aa5d86409a469fcb1ae0a50d2",
+    "docs/specs/spec05_facilities_and_growth_economy_spec.md": "d6da64bb5e6da715b5ac307139388954566611cffe2a998f89b9f36ec5144817",
+    "docs/specs/spec06_boss_effects_and_resolution_spec.md": "29db56e905df3ab37b5e070c380a8e576c984e47dd7eb316b66cb73d1ace5bab",
+    "docs/specs/spec07_authority_coefficients_spec.md": "cf917ab94594ab821f965bb53cb05b43dd706bb7e2cf1d2dc02ce6d4a72f3e02",
+    "docs/specs/spec08_telemetry_and_trial_boundaries_spec.md": "5c41df5420655cd302b14e41e197027a8bb6a05282f2a558a65ad4dfa403e0ac",
+    "docs/specs/status_effects_buff_stacking_and_enemy_ai_spec.md": "fc9687c88527ecba23ec300e0b74175e1c992c21c009bdd7404e5da9623b371d",
+    "docs/specs/tier1_floor1_to_10_master_data.json": "e042178260440e93a4193dddef9162712ca2549592ac21ef2f7bf1016e573323",
+    "docs/specs/tier1_floor1_to_10_master_data_spec.md": "db447746ee7e5e87bb83b53dbcbd9630b7df98ec8fd19bc82f4c89bb2090a48a",
+    "docs/specs/val01_current_build_audit_spec.md": "80162ac4ff3dbfde847641b02b59f1a8a4ee95bafae9309bf193326e60698922",
+    "docs/specs/val01_expanded_growth_matrix_spec.md": "ef9907e5f94c6f57e0580c03bafe8b19bb63c801feed1134f8d60a6a0fb77d00",
+    "docs/specs/val02_natural_authority_reachability_spec.md": "7a3089fc99d7559a71551a49612cff347f005704a75954dbf2926cf051ac90d0",
+    "docs/specs/val03_local_save_recovery_spec.md": "fd03046324ff8c0705b9f60b6b5f04c2e40412989759eaa36fbcea4d36bd7b5c",
+    "docs/specs/val04_event_contract_spec.md": "f27a0fd7d4f1d946f30059351a1db9cc47affdeb3128a6a62bd933f379e56771",
+    "docs/specs/vis01_black_iron_visual_spec.md": "efd75816e15e7cedf2a3e1ac4ad21c1144d1ef239998416ddadbdf77b2a3458e",
+    "docs/specs/weapon_sword_skill_tree_and_proficiency_spec.md": "ad969adad8e08ae6dc3129e7b5d0536ee3c890a3637561c5fbf10b1cad37b250",
+    "docs/specs/weapon_sword_skills_master.json": "c8714702c6dc21bea83419a4113f011954bbafe7d34bdaeb86ac0beb015a85a4",
+    "docs/specs/world_runtime_implementation_spec.md": "f21b40892857783646fea5eed1a11cecba3abf45c674886a62ee8676df887cf1",
+    "docs/specs/world_simulation_detail/01_world_runtime.md": "7e3a6d217821c4bd27113ba11a4fc90275b75551ed8c551357aaab9a9f108b5d",
+    "docs/specs/world_simulation_detail/02_quests_and_cpu.md": "c30d0fc8625738411f80b77d0ad4317284c7003c1ff1fafdf8921ee373706944",
+    "docs/specs/world_simulation_detail/03_experience_and_delivery.md": "8bac57aaba0e2320cea88bcf14e455b644ced9b49acc6e8c123c56c4a1d6527a",
+    "docs/specs/world_simulation_detail/04_population_and_validation_plan.md": "76f1e874e7f398e317031dc264fcce214a86307fb423f16bb6d95546a9dbd8fb",
+    "docs/specs/world_simulation_detail/README.md": "417ea42962303c4a24f1225354fecdc5942b40554342ee4f44df54bad068a05c",
+    "docs/specs/world_simulation_detail/contracts.ts": "86f1823f8902b749f4eef54bf72b07a78523149c77030ed03e043b437fa19573",
+    "docs/specs/world_simulation_detail/design_review.json": "ff99730005290e433096047dff8f4ba4a6b105f934f87884e17d6d994a9430c1",
+    "docs/specs/world_simulation_detail/initial_rules.json": "df9f2191b46b1f63ea0be4044ba7c6da11e8440464b8b1f594429ee702bab417"
+  },
+  "outputExcludedFromInputHashes": "All JSON check outputs in this evidence directory",
+  "notExecuted": [
+    "New Rules/MCP/build/save implementation",
+    "Headless 1000 trials",
+    "New narrative validation and bake",
+    "CPU expedition and natural progression",
+    "UI/device/human evaluation"
+  ]
+}

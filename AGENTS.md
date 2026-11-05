@@ -1,17 +1,19 @@
-# AGENTS.md - Necromance Brave Coding Agent Instructions (v2.0)
+# AGENTS.md - Necromance Brave Coding Agent Instructions (v2.1)
 
 本リポジトリは、2DハクスラコマンドRPG『ネクロマンスブレイブ（Necromance Brave）』および決定論的自律生成エンジン『カーディナル・システム（Cardinal System）』のTypeScriptモノレポである。
 Codex・Claude Code・Cursor等のコーディングエージェントは、実装・修正・データ生成を開始する前に必ず本ドキュメントの規約とフェーズ手順を遵守すること。
 
-## 0. 魔界・死霊編成への再設計で使う入口（2026-11-04）
+## 0. 新方式の正本と着手入口（2026-11-05）
 
-新方式の作業は、[開発・品質改善ロードマップ](docs/design/quality-improvement-roadmap.md)、[カーディナル改修・エージェント実行設計](docs/design/necromance-reframe/cardinal-agent-execution-design.md)、[タスクJSON](docs/design/necromance-reframe/agent-tasks.json)を先に読む。JSONを状態・依存・着手ファイル・検証プロファイルの正本とし、`node docs/design/necromance-reframe/validate-agent-plan.mjs`で計画を検査する。
+新方式は[魔界・死霊方式の規則正本](docs/specs/necromance_rules_authority_spec.md)（文書契約版 `NB-RULES-DESIGN-1.0.0`）を読む。[旧契約の棚卸し](docs/specs/necromance_legacy_contract_inventory.md)で旧仕様・技能・マスタの適用先を確認する。文書契約版を実行用`rulesetVersion`へ代入しない。新Rules・新保存・新MCP・UIは未実装で、計画JSONの実行規則版は`null`である。
 
-舞台は魔界。勇者の魂を魔王に結び付けられた存在は主人公だけで、通常編成は主人公とネクロマンスした魔物の死霊。魔界の深淵100層を下り魔王へ至る構成を計画の基準にする。職業、熟練度の配分、編成人数、指揮方式、魔神化の具体的規則、挑戦権の制度は設計タスクで決める。旧仕様や技能定義から未決定を自動補完しない。
+[開発・品質改善ロードマップ](docs/design/quality-improvement-roadmap.md)、[実行設計](docs/design/necromance-reframe/cardinal-agent-execution-design.md)、[タスクJSON](docs/design/necromance-reframe/agent-tasks.json)を読む。JSONを状態・依存・着手ファイル・検証プロファイルの正本とし、`node docs/design/necromance-reframe/validate-agent-plan.mjs`で検査する。NB0の設計は採用済みであり、旧文書の未決定から再比較しない。
 
-ゲームとカーディナルの正本・生成・MCP/CLI・監査を対応するタスクで改修する。新方式でも、エンジン/MCPの契約と検証→ヘッドレス実行→物語の検閲・ベイク→UI接続の順を守る。本書の旧四人・生者スカウト・必須の三段交代等は旧方式の契約として扱い、新方式にそのまま適用しない。関連する仕様・専門スキルの詳細改訂はNB1-01で行う。絵文字・禁止名・数式正本の規約と旧保存の保全は引き継ぐ。
+主人公自身が闇の力を持つ魔族の勇者かつネクロマンサー。勇者本人の魂は魔王の施術で主人公の魂へ結ばれ、意志を持つ親友として同居するが、指揮・服従・通常召喚・素材の対象ではない。通常編成は主人公＋魔物の死霊0〜3体、所持12体。旧最大2体より3枠改訂を優先する。勇者成長は本人の身体/通常行動へ、死霊術成長は死霊の種/個体育成の基礎へ連結補正として一度だけ作用する。
 
-計画の採用はゲーム規則の実装済みを意味しない。旧保存や公開版を維持し、新しい規則と成果物を版で区別して検証する。
+主人公手番停止CTB、方針＋自律、本人の行動に任意指示1件、未実行予約は全体1件。新方式へ旧生者三人・固定前後衛・必須三段交代・使用回数型武器/技熟練・巨塔ロア・前景実時間を適用しない。魔神化は本人の一形態、世界時間は確定行動とCTB経過から進む。具体則は新正本とそこから参照する採用資料に従う。
+
+ゲームとカーディナルの正本・生成・MCP/CLI・Runtime・保存・表示・監査を同じ契約で追う。タスク依存に沿ってエンジン/MCPの契約と検証→ヘッドレス実行→物語の検閲・ベイク→UI接続の順を守る。旧保存・公開版・原本・既存証跡を保全し、新方式の設計採用と実装実証を区別する。
 
 ## 1. 絶対遵守のガバナンス規約（Strict Governance Rules）
 
@@ -26,14 +28,16 @@ Codex・Claude Code・Cursor等のコーディングエージェントは、実�
 
 ## 2. モノレポ構成とパッケージ責務
 
-- `docs/specs/`: 全18仕様書（Markdown）および4大マスタJSONの原本。最初期の設計判断や詳細数式は常に `docs/specs/master_architecture_integration_spec.md` を参照すること。
+- `docs/specs/`: 仕様書・追補（Markdown）および4大マスタJSONの原本。新方式は上記の規則正本、旧方式の設計判断は `docs/specs/master_architecture_integration_spec.md`、実行数式と同期はSPEC-01を参照すること。
 - `.agents/skills/`: エージェント用専門スキル定義（`cardinal-floor-architect`, `cardinal-story-weaver`, `cardinal-combat-balancer`）。
 - `packages/cardinal-engine`: [Layer 3] DOM非依存の純粋数理・プロシージャル生成エンジン（PRNG、音節命名、階層スケーリング、生態系＆ソウル合成、クエスト生成、街経済、剣技変異、戦績/秘匿ユニーク合成）。
-- `packages/core-runtime`: [Layer 2 & 4] ヘッドレスで完全動作するCTBタイムライン、4バケットバフ・状態異常計算、前後衛4人ローテーション、仲間自律戦闘AI、街帰還5フェーズバッチ、IndexedDBストア、基本15種と拡張6種の型付きイベントバス。
+- `packages/core-runtime`: [Layer 2 & 4] ヘッドレスで完全動作するCTBタイムライン、4バケットバフ・状態異常計算、旧前後衛4人ローテーション、旧仲間自律戦闘AI、街帰還5フェーズバッチ、IndexedDBストア、基本15種と拡張6種の型付きイベントバス。
 - `packages/cardinal-mcp`: [Layer 0] コーディングエージェントがカーディナルの数理計算・バリデーション・モンテカルロCTB模擬戦を呼び出すためのMCPサーバー＆CLI。
 - `packages/ui-client`: [Layer 1] スマホ縦画面（9:16 / `100dvh` 固定 / 3ゾーン比率 6% : 80% : 14%）のWebクライアントおよびプロシージャル刀身SVG・Paper Doll 4層合成レンダラー。
 
-## 3. 段階的実装プロトコル（4-Phase Implementation Workflow）
+## 3. 旧方式の実装プロトコル（互換性保守用）
+
+以下は旧個人攻略/旧競争世界の契約であり、新方式の完了条件ではない。新方式はタスクJSONの依存・検証プロファイルと新正本を使用する。旧勝率や旧四人の成功を主人公＋死霊3体の検証へ流用しない。
 
 ### Phase 1: `@necromance/cardinal-engine` ＆ `@necromance/cardinal-mcp` の完成と検証
 1. `packages/cardinal-engine` の残りのジェネレータ（生態系、クエスト、街経済、DAGノード、ハイブリッドテキスト）を `docs/specs/` に従って実装する。

@@ -1,28 +1,28 @@
 ---
 name: cardinal-story-weaver
-description: 『ネクロマンスブレイブ』の階層ストーリー、5大ナラティブ・アンカー、情報屋の噂、黒鉄新聞記事、仲間会話、武具フレーバーロアを執筆・編集する際に使用する自然言語統制スキル。
+description: 魔界の章・事件・人物の知識に沿う会話、噂、新聞、武具ロアと、旧階層ナラティブを執筆・検閲する際に使用する。
 ---
 
 # Cardinal Story Weaver Instructions
 
-自然言語によるシナリオ、会話、フレーバーテキストを作成する際は、以下の世界観統制ルールと5大ナラティブ・アンカー規約を厳守すること。
+## 共通の検閲と命名
 
-## 1. 絶対遵守のフォーマット・世界観ルール
-1. **絵文字の完全禁止**: すべての生成テキスト、JSON文字列、Markdown内において絵文字は1文字たりとも使用してはならない。
-2. **アニメ固有名詞の完全排除**: 特定のアニメキャラクター名や固有スキル名は一切使用せず、ロール呼称または動的変数を使用すること（`references/forbidden_terms.md` 参照）。
-3. **16個の標準プレースホルダー変数の使用**:
-   - 主人公名: `{player_name}` / 主武器: `{player_weapon}` (`{player_weapon_type}`)
-   - 仲間名: `{ally_dps}` (前衛/遊撃アタッカー), `{ally_tank}` (前衛盾役), `{ally_heal}` (後衛支援・回復役)
-   - 階層要素: `{floor}`, `{tier_theme}`, `{boss_name}`, `{gimmick_name}`, `{sub_dungeon_name}`, `{unique_weapon}`, `{tier_low_ore}`, `{tier_high_ore}`
-4. **一人称リーダー＆仲間自律性の尊重**:
-   - 仲間3名は「主人公の従者」ではなく「対等な別プレイヤーの相棒」として描写する。
+[AGENTS](../../../AGENTS.md)、[新規則正本](../../../docs/specs/necromance_rules_authority_spec.md)と対象タスクの採用資料を読む。絵文字ゼロ・禁止固有名ゼロを守る。[禁止語規約](references/forbidden_terms.md)を参照し、人物名はSyllableNameGenerator、ロール呼称、契約済みプレースホルダーを使う。原本の固定人物は役割で参照し、未添付の口調や来歴を創作で埋めない。
 
-## 2. 5大ナラティブ・アンカー（Narrative Anchors）の執筆構成
-- `ANC_01_ARRIVAL`: 第F層・主街への初到着時の風景と環境ギミックの脅威描写。
-- `ANC_02_OUTPOST_CRISIS`: 前線野営地（`M01_KEY_OUTPOST`）での危機とサブダンジョンへの誘導。
-- `ANC_03_GIMMICK_SEAL`: サブダンジョン最奥中ボス撃破（`M02_SUB_BOSS`）によるボスギミック封印のカタルシス描写。
-- `ANC_04_BOSS_ENCOUNTER`: 階層主部屋突入時（ギミック封印有無による2分岐）およびHP 50%以下のPhase 2武装変形カットイン。
-- `ANC_05_AFTERMATH_LORE`: 階層主撃破後の仲間との労い合い、黒鉄新聞号外、および『天空の巨塔』への伏線（`references/spire_lore_guide.md` 参照）。
+現行16変数の名前は次のとおり。新方式の束縛はNB1-05/06で整える。未実装の変数を独自追加せず、未出撃枠を生者や勇者本人で埋めない。
 
-## 3. 必須バリデーション手順
-執筆したテキスト群（`FloorNarrativeBundle`）は、保存前に必ず `cardinal_validate_narrative_and_script` に渡して検閲を実行し、エラー数が `0` であることを確認すること。
+`player_name`, `player_weapon`, `player_weapon_type`, `ally_dps`, `ally_dps_weapon`, `ally_tank`, `ally_tank_weapon`, `ally_heal`, `floor`, `tier_theme`, `boss_name`, `gimmick_name`, `sub_dungeon_name`, `unique_weapon`, `tier_low_ore`, `tier_high_ore`（本文では`{...}`で使用）。
+
+## 新方式の執筆
+
+主人公自身が闇の魔族の勇者かつネクロマンサーであり、勇者本人の魂は意志を持つ親友として同居する。別身体・死霊の指示/服従・通常召喚枠へ入れない。魔物の死霊は最大3体の継続個体であり、生者三人の対等なプレイヤー会話を流用しない。通常時の勇者性と、本人の魔神化を区別する。
+
+採用済み12章＋EXの因果表、事件所有、本人の知識/開示段階から、発火条件・話者・既知情報・不可逆結果・表示/既読を分ける。固定の悲劇や解放を通常の獲得/再構成で覆さず、CPU先行で本人の事件を消化しない。魂の損耗を反復回数への永久課金にせず、著作した事件結果へ接続する。未開示の真相は記事/技名/通知件数にも漏らさない。旧巨塔伏線と5アンカーを新方式の必須展開にしない。
+
+生成物の規則版・変数束縛・検閲器・ベイク入口が新方式に対応したことを確認してから検閲/ベイクする。現行`FloorNarrativeBundle`の必須仲間変数や巨塔条件を満たすために旧設定を注入しない。未対応なら著作文書として保存し、未検閲/未ベイクと明記してNB1-05/06・NB3-03へ渡す。テキストの語彙検査だけで知識/到達の合格にはしない。
+
+## 旧方式のナラティブ
+
+旧バンドルだけは生者三名を対等な別プレイヤーとして描き、5アンカー（到着/野営地危機/M02封印/ボス遭遇/撃破後）と[旧巨塔ガイド](references/spire_lore_guide.md)を用いる。
+
+旧`FloorNarrativeBundle`や旧対応`textPayload`は保存/ベイク前に`cardinal_validate_narrative_and_script`でエラー0を確認する。検閲成功・旧規則版・元入力digestを記録し、新方式の検証証跡へ流用しない。

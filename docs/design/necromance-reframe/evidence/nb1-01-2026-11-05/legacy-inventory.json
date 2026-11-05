@@ -1,0 +1,1628 @@
+{
+  "scope": "DOCUMENT_APPLICABILITY_INVENTORY_NOT_RULE_IMPLEMENTATION",
+  "baseHead": "0f97fc7e6978c03d09f981db6f0df60269a65af7",
+  "lineNumbers": "BASE_HEAD_BEFORE_APPLICABILITY_NOTICES",
+  "patterns": {
+    "party": "生者|仲間3|仲間３|3名|4人|四人|DPS|TANK|HEAL",
+    "switch": "三段|3段|トリプル|パリィ|スイッチ",
+    "spire": "天空|巨塔|スパイア",
+    "mastery": "熟練|proficiency|mastery",
+    "clock": "前景|1,000\\s*ms|1000\\s*ms|heartbeat",
+    "oldTargets": "15.*30|75.*90"
+  },
+  "files": [
+    {
+      "path": ".agents/skills/cardinal-combat-balancer/SKILL.md",
+      "baselineSha256": "3aa10c18e65c58680c4aac3d7fabdad9f2633b88893d1dfb3596f85a5ccab2b9",
+      "disposition": "SKILL_ROUTING_REVISED",
+      "followup": "NB1-01; execution NB1-05/06, NB2-04, NB3-03",
+      "baselineOccurrences": {
+        "party": [
+          10
+        ],
+        "switch": [
+          12,
+          20
+        ],
+        "oldTargets": [
+          22
+        ]
+      }
+    },
+    {
+      "path": ".agents/skills/cardinal-combat-balancer/references/ctb_and_opcodes.md",
+      "baselineSha256": "da31a9c98b9f08eeda8670760a060f7036aae8b6501487bf41673b76c366923b",
+      "disposition": "LEGACY_REFERENCE_NOTICE",
+      "followup": "NB1-01; execution NB1-05/06, NB2-04, NB3-03",
+      "baselineOccurrences": {
+        "switch": [
+          12
+        ],
+        "spire": [
+          3
+        ]
+      }
+    },
+    {
+      "path": ".agents/skills/cardinal-floor-architect/SKILL.md",
+      "baselineSha256": "f841c7e3d18f8d7780cdea29344a91d730bd657dfd3c6fa6733e3a8391eb53f2",
+      "disposition": "SKILL_ROUTING_REVISED",
+      "followup": "NB1-01; execution NB1-05/06, NB2-04, NB3-03",
+      "baselineOccurrences": {}
+    },
+    {
+      "path": ".agents/skills/cardinal-floor-architect/references/biome_tiers.md",
+      "baselineSha256": "6bfa62685b81f1473db84db999bf1e482be75e024d3b7e4b626c1ff21b1d45ea",
+      "disposition": "LEGACY_REFERENCE_NOTICE",
+      "followup": "NB1-01; execution NB1-05/06, NB2-04, NB3-03",
+      "baselineOccurrences": {
+        "switch": [
+          9,
+          11
+        ],
+        "spire": [
+          3
+        ]
+      }
+    },
+    {
+      "path": ".agents/skills/cardinal-floor-architect/references/crossover_math.md",
+      "baselineSha256": "33a24367fd3d1609c9c4415cacd884bee29209d649e5dd5a6a3c765876a4be84",
+      "disposition": "LEGACY_REFERENCE_NOTICE",
+      "followup": "NB1-01; execution NB1-05/06, NB2-04, NB3-03",
+      "baselineOccurrences": {
+        "spire": [
+          3
+        ],
+        "mastery": [
+          11
+        ]
+      }
+    },
+    {
+      "path": ".agents/skills/cardinal-story-weaver/SKILL.md",
+      "baselineSha256": "746576e400415a7fb92014082634efb12fb84bef10de707151917231067e89a9",
+      "disposition": "SKILL_ROUTING_REVISED",
+      "followup": "NB1-01; execution NB1-05/06, NB2-04, NB3-03",
+      "baselineOccurrences": {
+        "party": [
+          12,
+          18,
+          26
+        ],
+        "spire": [
+          20,
+          22,
+          26
+        ]
+      }
+    },
+    {
+      "path": ".agents/skills/cardinal-story-weaver/references/forbidden_terms.md",
+      "baselineSha256": "25298a80f7f931e3838be369fb7d7f7a08e541f2db63d7f2646a9f7071066921",
+      "disposition": "COMMON_GOVERNANCE",
+      "followup": "NB1-01; execution NB1-05/06, NB2-04, NB3-03",
+      "baselineOccurrences": {}
+    },
+    {
+      "path": ".agents/skills/cardinal-story-weaver/references/spire_lore_guide.md",
+      "baselineSha256": "78474bd2e507983c273ad4b6ff7a97e94dcf2a758c8c0ed38fb2efcbd47a4384",
+      "disposition": "LEGACY_REFERENCE_NOTICE",
+      "followup": "NB1-01; execution NB1-05/06, NB2-04, NB3-03",
+      "baselineOccurrences": {
+        "spire": [
+          1,
+          3,
+          8,
+          10,
+          12
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/autonomous_adventurer_world_spec.md",
+      "baselineSha256": "0e96471eb887af3337fcc611dab1f421d606ef487a0a328356fa01e9e0926b51",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          94
+        ],
+        "switch": [
+          19,
+          80
+        ],
+        "mastery": [
+          51
+        ],
+        "clock": [
+          78,
+          187
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/break_recovery_balance_addendum.md",
+      "baselineSha256": "73d04cd7eb4a8102f88669b2cf74d15bba55550bac09289218399134d214c8df",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          22
+        ],
+        "switch": [
+          9,
+          12
+        ],
+        "mastery": [
+          16,
+          26
+        ],
+        "oldTargets": [
+          28
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/cardinal_mcp_and_codex_skills_manifest.json",
+      "baselineSha256": "c7ed4c7ae6cf4bcb9291ed7a93fa145e68d0785479efc305ec4750223c384005",
+      "disposition": "LEGACY_INPUT_UNMODIFIED",
+      "followup": "NB1-02/03/04/05/06/07",
+      "baselineOccurrences": {
+        "mastery": [
+          252
+        ],
+        "oldTargets": [
+          508
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/cardinal_mcp_server_and_agent_skills_spec.md",
+      "baselineSha256": "01e56a83ba8b8b8e9d8da7e4bd2df3914b63bb753d5aecae2a14c7c7010ca730",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          107,
+          134,
+          230,
+          291
+        ],
+        "switch": [
+          148,
+          231,
+          254,
+          258
+        ],
+        "spire": [
+          41,
+          65,
+          108,
+          134,
+          174,
+          233,
+          234,
+          236,
+          237,
+          238
+        ],
+        "mastery": [
+          38,
+          62,
+          66,
+          78,
+          170
+        ],
+        "oldTargets": [
+          113,
+          114,
+          263,
+          264
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/cardinal_procedural_ecosystem_town_and_skill_mutation_spec.md",
+      "baselineSha256": "2c6a0fff9c3970882f3316bb04edec8e4ab2ac03c13af46e696c14e27dd5fcaf",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "switch": [
+          67,
+          72,
+          114,
+          149
+        ],
+        "mastery": [
+          10,
+          21,
+          134,
+          159,
+          161,
+          163,
+          177,
+          193
+        ],
+        "oldTargets": [
+          149,
+          174
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/cardinal_procedural_generators_config.json",
+      "baselineSha256": "a1ae317713bd95af5daa95fe45f35dcf787570cf1a500e2a602c16ab832485c9",
+      "disposition": "LEGACY_INPUT_UNMODIFIED",
+      "followup": "NB1-02/03/04/05/06/07",
+      "baselineOccurrences": {
+        "party": [
+          778,
+          784,
+          790,
+          1185,
+          1280,
+          1325,
+          3605,
+          3755,
+          3785,
+          3814,
+          3845,
+          3875,
+          3905,
+          3935,
+          3994,
+          4025,
+          4055,
+          4085,
+          4091,
+          4109,
+          4114,
+          4115
+        ],
+        "switch": [
+          1259
+        ],
+        "mastery": [
+          1289,
+          6571,
+          6579,
+          6587,
+          6595
+        ],
+        "oldTargets": [
+          502,
+          3422
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/cardinal_procedural_unique_skill_spec.md",
+      "baselineSha256": "508ae35b644acc9723283860fa8f7ed9f009c1c8eb17756614859fffccfc8dbb",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          66,
+          77,
+          180
+        ],
+        "switch": [
+          16,
+          25,
+          36,
+          51,
+          61,
+          62,
+          65,
+          78,
+          79,
+          83,
+          84,
+          97,
+          113,
+          114,
+          123,
+          178
+        ],
+        "mastery": [
+          6,
+          27,
+          95,
+          104,
+          107,
+          109,
+          111,
+          112,
+          113,
+          114,
+          192
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/cardinal_runtime_integration_and_ui_spec.md",
+      "baselineSha256": "a6d2ba0d4a386ec85700175851b4902127330ebb4099be506ced23f176597628",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          45,
+          46,
+          54,
+          60,
+          66,
+          73,
+          78,
+          79,
+          80,
+          83,
+          131,
+          151,
+          154,
+          155,
+          204,
+          239,
+          240,
+          264
+        ],
+        "switch": [
+          58,
+          178,
+          179,
+          187,
+          229
+        ],
+        "spire": [
+          104,
+          197,
+          199,
+          206
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/combat_ctb_switch_and_soul_lab_spec.md",
+      "baselineSha256": "3a982c26c5d93e57c74f992afe645ecfd7781989553ea7c25a3117a8486cf767",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          25,
+          34,
+          35,
+          36,
+          37,
+          106,
+          116
+        ],
+        "switch": [
+          1,
+          5,
+          8,
+          16,
+          17,
+          50,
+          60,
+          70,
+          94,
+          98,
+          102,
+          113,
+          114,
+          117,
+          119,
+          120,
+          124,
+          125,
+          126,
+          165,
+          166,
+          168,
+          169,
+          170,
+          178
+        ],
+        "mastery": [
+          163,
+          176
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/dungeon_exploration_and_gimmick_spec.md",
+      "baselineSha256": "5cec1cfcceba28720b203cd6747f81165b14cbd6a3ac79aef8941db91c652e0a",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          127,
+          186
+        ],
+        "switch": [
+          81,
+          114,
+          184,
+          187,
+          188,
+          189,
+          190
+        ],
+        "spire": [
+          115
+        ],
+        "mastery": [
+          44,
+          108
+        ],
+        "oldTargets": [
+          130,
+          159
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/gap1_quest_drop_hook_spec.md",
+      "baselineSha256": "6194d9c6e30c62ef304185fa60e99b85ad8bcc0edbe0859159ba433e1e09c70c",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          13,
+          124,
+          135
+        ],
+        "switch": [
+          29
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/gap2_boss_gimmick_seal_and_state_spec.md",
+      "baselineSha256": "7a6d20f99be68e5fc9977d33234bea5b174a1b8da8a7574b1e31633ffac430da",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "switch": [
+          3,
+          4,
+          15,
+          31,
+          33,
+          88,
+          97
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/gap3_ally_autonomous_town_batch_spec.md",
+      "baselineSha256": "14c084f302f56744fabd62e3d260b2a232063f51a977fefbd4f0117b046c18f6",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          4,
+          11,
+          24,
+          28,
+          30,
+          43,
+          44,
+          45,
+          68,
+          91
+        ],
+        "switch": [
+          75
+        ],
+        "oldTargets": [
+          74
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/gap4_floor_unique_weapon_pipeline_spec.md",
+      "baselineSha256": "b8410b73d0053e0761b2d2212f99d0dd817209341573f7da2677a0e867b684d4",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "switch": [
+          18,
+          32,
+          33,
+          36,
+          87,
+          88
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/gap5_blacksmith_ore_drop_economy_spec.md",
+      "baselineSha256": "4ed82e44774f9700c64a2adaf460abdb08108ffe6a4ddf00505735aff6b833a1",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          14,
+          132,
+          147
+        ],
+        "switch": [
+          2,
+          9,
+          20
+        ],
+        "oldTargets": [
+          45,
+          46
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/gap6_dynamic_text_and_spire_lore_spec.md",
+      "baselineSha256": "880f5462c443bc9f7fcf134975b8ac21ce3cd946533dc7c28a34c8a45e57d9af",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          13,
+          130,
+          136,
+          137,
+          138,
+          147
+        ],
+        "switch": [
+          32,
+          119,
+          136
+        ],
+        "spire": [
+          1,
+          14,
+          49,
+          51,
+          55,
+          60,
+          61,
+          62,
+          80,
+          83,
+          111,
+          112,
+          121,
+          127,
+          128,
+          138,
+          149
+        ],
+        "mastery": [
+          32
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/impl01_equipment_effects_spec.md",
+      "baselineSha256": "37ea4ef511409c299e1818845c84c8bef77e5a10fd83bacc8eb6a8c757b05a9a",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "switch": [
+          9
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/impl02_sword_skill_execution_spec.md",
+      "baselineSha256": "7ae9f6398c6d483e49d5e5d6cc0b692625dcf9bc831d8e2f5a8d0d0d1a01c604",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "mastery": [
+          3,
+          9,
+          15
+        ],
+        "oldTargets": [
+          19
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/impl03_tier1_effect_execution_spec.md",
+      "baselineSha256": "866e45462bf2e1d52cf80c444b3fee9db521963b0909b56b96ac40e0042f3259",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "switch": [
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/impl04_authority_trial_and_equipment_spec.md",
+      "baselineSha256": "8ce61505239ef9c08b4ac8342ed9b58adfd9101848a4ed842883b32e82680b2e",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "switch": [
+          17,
+          21,
+          29
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/impl05_milestone_conditions_and_rewards_spec.md",
+      "baselineSha256": "1696a08e1765e91fc27c07e1768910bcb0850a69306334fa497070c2d8046221",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "switch": [
+          11
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/impl06_special_encounters_spec.md",
+      "baselineSha256": "5404016221ae27a04e45366683f464776208e07fdc9d3b8427b8194a17523ebd",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          13,
+          15
+        ],
+        "switch": [
+          15
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/impl07_paper_doll_rasterization_spec.md",
+      "baselineSha256": "abf5b5848588fe9f7ecded0f7e4d43ef14708ead930cf6e17399fd6a89cf747f",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          15
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/impl08_authenticated_http_sync_spec.md",
+      "baselineSha256": "5743f6036c7f3f99b09e4e27d219bf49539f4576e79cd7b9dcca002cf5bd6cdc",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {}
+    },
+    {
+      "path": "docs/specs/int01_formation_state_compatibility_spec.md",
+      "baselineSha256": "0c20542e55c588d68c589ed37e6e65810c056846587a449d7a71f8f0bd342ab7",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "switch": [
+          5
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/int02_authored_floor_package_spec.md",
+      "baselineSha256": "d32ee205531ccb0f4d4ac91fac59077a9ef4dedc9b59a0cab94f9e7fed37732f",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {}
+    },
+    {
+      "path": "docs/specs/int03_narrative_delivery_spec.md",
+      "baselineSha256": "1d8f1db43046644bfa132cdea2596795ccc38340d661db17a54bdc53cefacfd4",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          20,
+          45,
+          55
+        ],
+        "spire": [
+          45
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/long_campaign_quest_and_boss_spec.md",
+      "baselineSha256": "3c3a034b2c67416c653ccc5c05a6e4c57cf6a4ea0f66b2fbef082d75c239c1cd",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          45
+        ],
+        "switch": [
+          15,
+          57
+        ],
+        "spire": [
+          63
+        ],
+        "mastery": [
+          19,
+          31
+        ],
+        "oldTargets": [
+          43
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/master_architecture_integration_spec.md",
+      "baselineSha256": "e8ab8c6708665bcfc9d06f5cc0bfb47bd1a757a97e5e18b2d2bc5226c8f812eb",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          57,
+          81,
+          163,
+          172,
+          186,
+          223,
+          228,
+          229,
+          270,
+          309
+        ],
+        "switch": [
+          21,
+          56,
+          169,
+          177,
+          232,
+          233,
+          234,
+          257,
+          260,
+          272,
+          277,
+          281,
+          300,
+          309
+        ],
+        "spire": [
+          161,
+          263,
+          276
+        ],
+        "mastery": [
+          15,
+          68,
+          80,
+          151,
+          164,
+          165,
+          230,
+          231,
+          232,
+          248,
+          257,
+          259,
+          261,
+          283
+        ],
+        "oldTargets": [
+          305
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/party_formation_and_ally_autonomous_combat_ai_spec.md",
+      "baselineSha256": "a233106a2d63c1025270eb0e2be51b17ba09b80c24b748d85868fa8e1cd70ec8",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          1,
+          8,
+          13,
+          17,
+          19,
+          26,
+          27,
+          28,
+          35,
+          36,
+          41,
+          42,
+          43,
+          46,
+          54,
+          55,
+          56,
+          68,
+          69,
+          72,
+          86,
+          93,
+          95,
+          97,
+          119,
+          120,
+          121,
+          133,
+          136,
+          146,
+          152,
+          153,
+          166,
+          167,
+          168,
+          179,
+          180,
+          181,
+          184,
+          195
+        ],
+        "switch": [
+          1,
+          4,
+          8,
+          14,
+          27,
+          30,
+          41,
+          45,
+          46,
+          65,
+          68,
+          70,
+          74,
+          104,
+          117,
+          119,
+          123,
+          125,
+          134,
+          138,
+          140,
+          141,
+          145,
+          148,
+          151,
+          154,
+          189
+        ],
+        "mastery": [
+          145
+        ],
+        "oldTargets": [
+          120
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/procedural_name_generation_spec.md",
+      "baselineSha256": "53a3128cf31dfe9b37444ecbb4b201e1d75a6a245c0e21222b09c27ee708e79a",
+      "disposition": "GOVERNANCE_CONTINUES_NUMERIC_ADOPTION_SEPARATE",
+      "followup": "NB1-01/02/07",
+      "baselineOccurrences": {
+        "party": [
+          34,
+          72,
+          80,
+          83,
+          86,
+          91,
+          97,
+          103,
+          150,
+          153,
+          154,
+          155,
+          163,
+          180
+        ],
+        "switch": [
+          181
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/quest_experience_evaluation_spec.md",
+      "baselineSha256": "7c2274c479af789dcc53a51b830d8ae0a690935e3300cabb33bf1046d6974f5c",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "switch": [
+          55,
+          315
+        ],
+        "mastery": [
+          68,
+          142,
+          153,
+          155
+        ],
+        "clock": [
+          238,
+          290
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/reachable_combat_balance_spec.md",
+      "baselineSha256": "f7214171de3d98d7ef48f58914bfee07ed21b257d9ffd5babe4198e310a5743c",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          11,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "switch": [
+          11,
+          53,
+          55,
+          79
+        ],
+        "mastery": [
+          7,
+          13,
+          19,
+          25,
+          26,
+          29,
+          41,
+          59,
+          75
+        ],
+        "oldTargets": [
+          13
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/reachable_growth_baseline_spec.md",
+      "baselineSha256": "e407a81114876712d879a66bb33d5363cbd59fec7e4639ed0ed18a25117c6236",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "switch": [
+          9,
+          28
+        ],
+        "mastery": [
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/skill_expansion_and_mastery_spec.md",
+      "baselineSha256": "ec6aff0bf25b6cf8c9784794d6e52df42fb62bed8c52a1a92b35da2758214617",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "switch": [
+          17
+        ],
+        "mastery": [
+          1,
+          5,
+          9,
+          13,
+          15,
+          17,
+          19,
+          23,
+          25,
+          29,
+          31,
+          35,
+          37,
+          41
+        ],
+        "oldTargets": [
+          41
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/spec01_master_data_authority_spec.md",
+      "baselineSha256": "e613910b22e9a2e7c519887a41e11130997c2cc89a2a56b8e3fa0046935fadbc",
+      "disposition": "GOVERNANCE_CONTINUES_NUMERIC_ADOPTION_SEPARATE",
+      "followup": "NB1-01/02/07",
+      "baselineOccurrences": {}
+    },
+    {
+      "path": "docs/specs/spec02_soul_effects_spec.md",
+      "baselineSha256": "ef0f68c515eb080853ed2c72b83d9ea57b4e1727d029e32f097b109081a7789b",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "switch": [
+          70,
+          97,
+          98,
+          99
+        ],
+        "oldTargets": [
+          148
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/spec03_progression_and_enemy_stats_spec.md",
+      "baselineSha256": "1b2665b1b25ff3de28c41596692815996c69911aff4c61f4b4f43d31b177675f",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          34,
+          49,
+          50,
+          51,
+          94
+        ],
+        "mastery": [
+          11,
+          71,
+          82,
+          84,
+          86,
+          88
+        ],
+        "oldTargets": [
+          78
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/spec04_traps_and_chests_spec.md",
+      "baselineSha256": "b3697b2166e4ce46116ce1a16ab80d9292318c7aa5d86409a469fcb1ae0a50d2",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          50,
+          73,
+          108
+        ],
+        "switch": [
+          87,
+          88,
+          89
+        ],
+        "oldTargets": [
+          102
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/spec05_facilities_and_growth_economy_spec.md",
+      "baselineSha256": "d6da64bb5e6da715b5ac307139388954566611cffe2a998f89b9f36ec5144817",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          61,
+          79,
+          94
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/spec06_boss_effects_and_resolution_spec.md",
+      "baselineSha256": "29db56e905df3ab37b5e070c380a8e576c984e47dd7eb316b66cb73d1ace5bab",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          26
+        ],
+        "switch": [
+          26,
+          28,
+          30,
+          36,
+          42
+        ],
+        "mastery": [
+          3
+        ],
+        "oldTargets": [
+          42
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/spec07_authority_coefficients_spec.md",
+      "baselineSha256": "cf917ab94594ab821f965bb53cb05b43dd706bb7e2cf1d2dc02ce6d4a72f3e02",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          17,
+          51
+        ],
+        "switch": [
+          40
+        ],
+        "mastery": [
+          17
+        ],
+        "oldTargets": [
+          17
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/spec08_telemetry_and_trial_boundaries_spec.md",
+      "baselineSha256": "5c41df5420655cd302b14e41e197027a8bb6a05282f2a558a65ad4dfa403e0ac",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          18,
+          32
+        ],
+        "switch": [
+          7,
+          14,
+          27,
+          29,
+          31,
+          32,
+          37,
+          57
+        ],
+        "mastery": [
+          19,
+          59
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/status_effects_buff_stacking_and_enemy_ai_spec.md",
+      "baselineSha256": "fc9687c88527ecba23ec300e0b74175e1c992c21c009bdd7404e5da9623b371d",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          101,
+          102,
+          115,
+          118
+        ],
+        "switch": [
+          11,
+          13,
+          42,
+          60,
+          61,
+          68,
+          146,
+          147,
+          148,
+          152,
+          168,
+          178,
+          191
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/tier1_floor1_to_10_master_data.json",
+      "baselineSha256": "e042178260440e93a4193dddef9162712ca2549592ac21ef2f7bf1016e573323",
+      "disposition": "LEGACY_INPUT_UNMODIFIED",
+      "followup": "NB1-02/03/04/05/06/07",
+      "baselineOccurrences": {
+        "switch": [
+          81,
+          82,
+          122,
+          244,
+          608,
+          688,
+          689,
+          730,
+          975,
+          1098,
+          1172,
+          1173,
+          1213
+        ],
+        "mastery": [
+          15,
+          136,
+          258,
+          386,
+          500,
+          622,
+          744,
+          867,
+          989,
+          1112
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/tier1_floor1_to_10_master_data_spec.md",
+      "baselineSha256": "db447746ee7e5e87bb83b53dbcbd9630b7df98ec8fd19bc82f4c89bb2090a48a",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "switch": [
+          3,
+          77,
+          82,
+          86,
+          102,
+          103,
+          106,
+          107,
+          109,
+          110,
+          111
+        ],
+        "mastery": [
+          11,
+          23,
+          33
+        ],
+        "oldTargets": [
+          35,
+          36,
+          77,
+          79,
+          80,
+          82,
+          84,
+          104,
+          111
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/val01_current_build_audit_spec.md",
+      "baselineSha256": "80162ac4ff3dbfde847641b02b59f1a8a4ee95bafae9309bf193326e60698922",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "switch": [
+          11
+        ],
+        "mastery": [
+          5,
+          19
+        ],
+        "oldTargets": [
+          7,
+          13
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/val01_expanded_growth_matrix_spec.md",
+      "baselineSha256": "ef9907e5f94c6f57e0580c03bafe8b19bb63c801feed1134f8d60a6a0fb77d00",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          5
+        ],
+        "switch": [
+          7
+        ],
+        "mastery": [
+          5
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/val02_natural_authority_reachability_spec.md",
+      "baselineSha256": "7a3089fc99d7559a71551a49612cff347f005704a75954dbf2926cf051ac90d0",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "switch": [
+          11,
+          13,
+          21,
+          27
+        ],
+        "mastery": [
+          3,
+          9
+        ],
+        "oldTargets": [
+          9
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/val03_local_save_recovery_spec.md",
+      "baselineSha256": "fd03046324ff8c0705b9f60b6b5f04c2e40412989759eaa36fbcea4d36bd7b5c",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "mastery": [
+          17
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/val04_event_contract_spec.md",
+      "baselineSha256": "f27a0fd7d4f1d946f30059351a1db9cc47affdeb3128a6a62bd933f379e56771",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "switch": [
+          28,
+          41,
+          47
+        ],
+        "mastery": [
+          26
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/vis01_black_iron_visual_spec.md",
+      "baselineSha256": "efd75816e15e7cedf2a3e1ac4ad21c1144d1ef239998416ddadbdf77b2a3458e",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          11
+        ],
+        "switch": [
+          29
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/weapon_sword_skill_tree_and_proficiency_spec.md",
+      "baselineSha256": "2fbf07bf38c75ce6c640ac92dbc8520395d78a1fcd1379fb78f9b0c9420e3aed",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          8,
+          74,
+          99,
+          135,
+          147
+        ],
+        "switch": [
+          32,
+          41,
+          87,
+          94,
+          99,
+          142,
+          144
+        ],
+        "mastery": [
+          1,
+          4,
+          8,
+          11,
+          12,
+          16,
+          18,
+          20,
+          21,
+          31,
+          32,
+          42,
+          48,
+          49,
+          55,
+          57,
+          59,
+          74,
+          89,
+          101,
+          113,
+          125,
+          137,
+          149,
+          161,
+          173,
+          175
+        ],
+        "oldTargets": [
+          117,
+          156,
+          166
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/weapon_sword_skills_master.json",
+      "baselineSha256": "c8714702c6dc21bea83419a4113f011954bbafe7d34bdaeb86ac0beb015a85a4",
+      "disposition": "LEGACY_INPUT_UNMODIFIED",
+      "followup": "NB1-02/03/04/05/06/07",
+      "baselineOccurrences": {
+        "party": [
+          92,
+          93,
+          404,
+          742,
+          743,
+          1083,
+          1457,
+          1458,
+          1509,
+          1813,
+          1814,
+          2177,
+          2178,
+          2222
+        ],
+        "switch": [
+          1744
+        ],
+        "mastery": [
+          3,
+          6
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/world_runtime_implementation_spec.md",
+      "baselineSha256": "0f4409e47adf0c0c328c5beff71dad0afb1d81e4738ed1f4e44fa09a42078fa5",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          9
+        ],
+        "switch": [
+          41
+        ],
+        "mastery": [
+          35
+        ],
+        "clock": [
+          23
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/world_simulation_detail/01_world_runtime.md",
+      "baselineSha256": "7e3a6d217821c4bd27113ba11a4fc90275b75551ed8c551357aaab9a9f108b5d",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          14,
+          28
+        ],
+        "switch": [
+          70,
+          72,
+          78
+        ],
+        "mastery": [
+          28
+        ],
+        "clock": [
+          12,
+          54,
+          58
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/world_simulation_detail/02_quests_and_cpu.md",
+      "baselineSha256": "c30d0fc8625738411f80b77d0ad4317284c7003c1ff1fafdf8921ee373706944",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          49,
+          85,
+          107,
+          143,
+          149
+        ],
+        "switch": [
+          149
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/world_simulation_detail/03_experience_and_delivery.md",
+      "baselineSha256": "8bac57aaba0e2320cea88bcf14e455b644ced9b49acc6e8c123c56c4a1d6527a",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "switch": [
+          34,
+          122
+        ],
+        "mastery": [
+          21,
+          31,
+          36,
+          122
+        ],
+        "clock": [
+          179,
+          199
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/world_simulation_detail/04_population_and_validation_plan.md",
+      "baselineSha256": "76f1e874e7f398e317031dc264fcce214a86307fb423f16bb6d95546a9dbd8fb",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          19
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/world_simulation_detail/README.md",
+      "baselineSha256": "417ea42962303c4a24f1225354fecdc5942b40554342ee4f44df54bad068a05c",
+      "disposition": "LEGACY_CONTRACT_OR_DESIGN_REFERENCE",
+      "followup": "NB1-02/03/04/05/06/07/08 and corresponding NB2-NB7",
+      "baselineOccurrences": {
+        "party": [
+          50
+        ],
+        "mastery": [
+          21
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/world_simulation_detail/contracts.ts",
+      "baselineSha256": "86f1823f8902b749f4eef54bf72b07a78523149c77030ed03e043b437fa19573",
+      "disposition": "LEGACY_INPUT_UNMODIFIED",
+      "followup": "NB1-02/03/04/05/06/07",
+      "baselineOccurrences": {
+        "mastery": [
+          12
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/world_simulation_detail/design_review.json",
+      "baselineSha256": "ff99730005290e433096047dff8f4ba4a6b105f934f87884e17d6d994a9430c1",
+      "disposition": "LEGACY_INPUT_UNMODIFIED",
+      "followup": "NB1-02/03/04/05/06/07",
+      "baselineOccurrences": {
+        "mastery": [
+          18
+        ]
+      }
+    },
+    {
+      "path": "docs/specs/world_simulation_detail/initial_rules.json",
+      "baselineSha256": "df9f2191b46b1f63ea0be4044ba7c6da11e8440464b8b1f594429ee702bab417",
+      "disposition": "LEGACY_INPUT_UNMODIFIED",
+      "followup": "NB1-02/03/04/05/06/07",
+      "baselineOccurrences": {
+        "mastery": [
+          71,
+          72,
+          73,
+          74
+        ],
+        "oldTargets": [
+          72
+        ]
+      }
+    }
+  ]
+}

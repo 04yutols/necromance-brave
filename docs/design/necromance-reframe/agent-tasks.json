@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-05-nb0-world-time-events-1",
+  "planRevision": "2026-11-05-nb1-authority-governance-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -302,6 +302,12 @@
       ],
       "note": "既存specの限定実行。サーバー設定と新規則のテスト内容を確認し、証跡の出力先を分離する。",
       "availability": "EXISTING"
+    },
+    "nb1-authority-check": {
+      "kind": "NODE_SCRIPT",
+      "command": "node docs/design/necromance-reframe/evidence/nb1-01-2026-11-05/check-authority.mjs",
+      "availability": "EXISTING",
+      "prerequisites": []
     }
   },
   "verificationProfiles": {
@@ -438,6 +444,17 @@
         "新旧保存・オフライン・更新・復旧と対応範囲を実機で照合する"
       ],
       "requiresHumanOrDevice": true
+    },
+    "authority-design": {
+      "commands": [
+        "plan-check",
+        "nb1-authority-check"
+      ],
+      "plannedChecks": [
+        "規則IDとNB0採用資料・後続工程の対応をレビューする",
+        "技能の新旧分岐と旧仕様注記をレビューし、原本/旧実装/過去証跡を保全する"
+      ],
+      "requiresHumanOrDevice": false
     }
   },
   "tasks": [
@@ -918,7 +935,7 @@
       "id": "NB1-01",
       "stage": "NB1",
       "title": "新規則の正本とガバナンスの整合",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "DESIGN",
       "dependsOn": [
         "NB0-01",
@@ -947,7 +964,11 @@
         "docs/design/necromance-reframe/hero-identity-clarification.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
         "docs/design/necromance-reframe/transformation-soul-cost-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/design/necromance-reframe/abyss-chapter-design.md",
+        "docs/design/necromance-reframe/undead-operation-design.md",
+        "docs/design/necromance-reframe/combat-command-order-design.md",
+        "docs/design/necromance-reframe/growth-skill-design.md"
       ],
       "entryPoints": [
         "docs/specs/master_architecture_integration_spec.md",
@@ -965,18 +986,31 @@
         "package.json",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/evidence/nb1-01-2026-11-05/"
       ],
       "deliverables": [
-        "新規則の正本とガバナンスの整合"
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/specs/necromance_legacy_contract_inventory.md",
+        "AGENTS・専門スキル3件と旧参照の適用区分",
+        "採用理由と旧契約の全ファイル棚卸し・保全検査証跡"
       ],
       "verificationProfiles": [
-        "design"
+        "design",
+        "authority-design"
       ],
       "acceptanceCriteria": [
         "主人公固有設定、死霊、魔界下降、技能の契約を版付きで定義。AGENTSと専門スキルの旧「生者三人」「天空の巨塔」「三段交代が必須」等の適用箇所を棚卸しし、ユーザー方針に沿って改訂する。命名・検閲・数式の規約は継承する"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/specs/necromance_legacy_contract_inventory.md",
+        "docs/design/necromance-reframe/evidence/nb1-01-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb1-01-2026-11-05/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb1-01-2026-11-05/authority-checks.json",
+        "docs/design/necromance-reframe/evidence/nb1-01-2026-11-05/preserved-inputs.json",
+        "docs/design/necromance-reframe/evidence/nb1-01-2026-11-05/legacy-inventory.json"
+      ]
     },
     {
       "id": "NB1-02",
@@ -1001,6 +1035,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/growth-skill-design.md",
@@ -1063,6 +1098,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/growth-skill-design.md",
@@ -1122,6 +1158,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
@@ -1182,6 +1219,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
@@ -1247,6 +1285,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/transformation-soul-cost-design.md",
@@ -1306,6 +1345,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md"
@@ -1364,6 +1404,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
@@ -1424,6 +1465,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md"
@@ -1477,6 +1519,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/hero-identity-clarification.md",
@@ -1531,6 +1574,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/transformation-soul-cost-design.md"
@@ -1584,6 +1628,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
@@ -1638,6 +1683,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/hero-identity-clarification.md",
@@ -1694,6 +1740,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md"
@@ -1748,6 +1795,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/transformation-soul-cost-design.md",
@@ -1803,6 +1851,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md"
@@ -1858,6 +1907,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
@@ -1911,6 +1961,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/hero-identity-clarification.md",
@@ -1966,6 +2017,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
@@ -2023,6 +2075,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md"
@@ -2077,6 +2130,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md"
@@ -2131,6 +2185,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md"
@@ -2186,6 +2241,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md"
@@ -2245,6 +2301,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md"
@@ -2300,6 +2357,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md"
@@ -2356,6 +2414,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md"
@@ -2412,6 +2471,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md"
@@ -2467,6 +2527,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md"
@@ -2520,6 +2581,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md"
@@ -2575,6 +2637,7 @@
       "decisionsToResolve": [],
       "readFirst": [
         "AGENTS.md",
+        "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md"

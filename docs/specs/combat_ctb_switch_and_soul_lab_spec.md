@@ -1,5 +1,7 @@
 # 『ネクロマンスブレイブ』戦闘CTB・スイッチ・ステータス演算・ソウル・ラボ ＆ 戦績・秘匿ユニークスキル詳細仕様書（v1.2）
 
+> NB1-01適用区分: 本文は旧個人攻略/旧競争世界の契約・履歴。新方式は[魔界・死霊方式の規則正本](necromance_rules_authority_spec.md)を優先し、[棚卸し](necromance_legacy_contract_inventory.md)に従う。数式の正本・命名・検閲・旧保存保全は継承するが、旧規則の数値や生成/API対応を新方式の実装済みと扱わない。
+
 ボス効果の数値オペコード・同時発生の順序・予兆とパリィSP収支は [SPEC-06追補](spec06_boss_effects_and_resolution_spec.md) に従う。
 
 一般・精鋭魂の同種同ランク融合、ボス魂の粉塵限界突破、Col・刻印素材保護・分解/拡張の価格は [SPEC-05追補](spec05_facilities_and_growth_economy_spec.md) に従う。

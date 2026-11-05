@@ -11,7 +11,7 @@
 3. [agent-tasks.json](agent-tasks.json)で状態、依存、決定、参照先、変更範囲、検証プロファイルを読む。
 4. 選んだタスクの`readFirst`と`entryPoints`を読み、実コードと検証の現状を確認して着手する。
 
-ロードマップは人とエージェントが共有する成果物・完了条件の説明、タスクJSONは状態と依存の正本。本書はカーディナルを含む横断契約を管理する。数式・ゲーム規則の正本は今後のNB1で`docs/specs/`と実行可能なRulesへ置き、この設計資料に数値の別コピーを作らない。添付原本は出典として保持する。
+ロードマップは人とエージェントが共有する成果物・完了条件の説明、タスクJSONは状態と依存の正本。本書はカーディナルを含む横断契約を管理する。ゲーム規則はNB1-01の[新正本](../../specs/necromance_rules_authority_spec.md)へ整理した。文書契約版は実行用規則版ではなく、実行可能な数理Rulesは後続NB1で整える。[旧契約棚卸し](../../specs/necromance_legacy_contract_inventory.md)を適用し、この設計資料に数値の別コピーを作らない。添付原本は出典として保持する。
 
 タスクJSONの`acceptanceCriteria`はロードマップの該当行と一致させる。タスクや依存を変えたら両方を更新し、計画検査を通す。状態を各Markdownへ独立した一覧として増殖させない。
 
@@ -132,4 +132,6 @@ node docs/design/necromance-reframe/validate-agent-plan.mjs
 
 NB0-07として本書、タスクJSON、計画検査を整備し、AGENTSに参照入口を追加した。これはエージェントが作業するための設計と運用の完了であり、新ゲーム仕様やカーディナル本体の完成ではない。
 
-NB0-01/02の具体的な採用判断は[魔界・章](abyss-chapter-design.md)と[死霊の運用](undead-operation-design.md)に記録した。NB0-03は[指揮・行動順](combat-command-order-design.md)で主人公手番停止CTB、方針＋自律、任意の個別指示1件を採用した。[新しい証跡](evidence/nb0-03-2026-11-05/review.md)は紙上比較・文書/計画検査の範囲。NB0-04は[成長・技能](growth-skill-design.md)で二重成長・固有職/術式・習得・技能分類を採用し、[新しい証跡](evidence/nb0-04-2026-11-05/review.md)を記録した。NB0-05は[魔神化と魂の代償](transformation-soul-cost-design.md)で本人の準備/変容/回復と不可逆の物語状態を分離し、[証跡](evidence/nb0-05-2026-11-05/review.md)を記録した。NB0-06は[世界時間・CPU・事件と通知](world-time-events-design.md)で行動時間と5つの時間/到達の分離、初期の一勢力、資格試験、4事件区分と画面案を採用し、[証跡](evidence/nb0-06-2026-11-05/review.md)を記録した。次はNB1-01で採用規則の正本とガバナンスを揃える。戦闘方式や成長の設計後、NB1-01〜08で旧カーディナルの前提と新しい契約を揃える。新方式のMCP公開、マスタ拡張、生成物の再ベイク、通常保存の移行、公開版の更新は、まだ行っていない。
+NB0-01/02の具体的な採用判断は[魔界・章](abyss-chapter-design.md)と[死霊の運用](undead-operation-design.md)に記録した。NB0-03は[指揮・行動順](combat-command-order-design.md)で主人公手番停止CTB、方針＋自律、任意の個別指示1件を採用した。[新しい証跡](evidence/nb0-03-2026-11-05/review.md)は紙上比較・文書/計画検査の範囲。NB0-04は[成長・技能](growth-skill-design.md)で二重成長・固有職/術式・習得・技能分類を採用し、[新しい証跡](evidence/nb0-04-2026-11-05/review.md)を記録した。NB0-05は[魔神化と魂の代償](transformation-soul-cost-design.md)で本人の準備/変容/回復と不可逆の物語状態を分離し、[証跡](evidence/nb0-05-2026-11-05/review.md)を記録した。NB0-06は[世界時間・CPU・事件と通知](world-time-events-design.md)で行動時間と5つの時間/到達の分離、初期の一勢力、資格試験、4事件区分と画面案を採用し、[証跡](evidence/nb0-06-2026-11-05/review.md)を記録した。採用規則の正本とガバナンスはNB1-01で整合した。後続NB1-02〜08で旧カーディナルの前提と新しい実行契約を揃える。新方式のMCP公開、マスタ拡張、生成物の再ベイク、通常保存の移行、公開版の更新は、まだ行っていない。
+
+NB1-01では採用済み規則を文書契約版 `NB-RULES-DESIGN-1.0.0`へ正本化し、AGENTS/技能と旧仕様の適用範囲を整合した。[今回の証跡](evidence/nb1-01-2026-11-05/review.md)は文書と保全の検査。実行用rulesetVersionはnullのままで、旧MCP/旧四人の検証を新方式の実証にしない。後続の着手入力に新正本を追加し、既存のタスクID・依存・完了条件は維持する。

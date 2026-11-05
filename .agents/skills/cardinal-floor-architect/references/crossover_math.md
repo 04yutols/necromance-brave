@@ -1,5 +1,7 @@
 # 武器論理寿命（3層交代・5層交代）＆ 階層スケーリング数式リファレンス
 
+> 適用区分: 旧方式専用の参照。新方式への採用は[新規則正本](../../../../docs/specs/necromance_rules_authority_spec.md)と対象タスクの監査に従い、旧数値・巨塔・交代条件を自動適用しない。数式はCardinalFloorScaler/正規Rulesから取得する。
+
 ## 1. 基礎スケーリング数式
 - **フロアボスHP**: `BossHP(F) = floor(2400 * 1.085^(F-1) + 350 * F)`
 - **サブダンジョン中ボスHP**: `SubBossHP(F) = floor(BossHP(F) * 0.45)`
