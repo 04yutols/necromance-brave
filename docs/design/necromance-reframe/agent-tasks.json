@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-05-nb1-provenance-audit-1",
+  "planRevision": "2026-11-05-nb1-verification-gates-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -387,6 +387,48 @@
         "build-mcp"
       ],
       "note": "Mutation tests use isolated temporary copies, not repository sources or historical evidence."
+    },
+    "verify-necromance-nb1": {
+      "kind": "NPM_SCRIPT",
+      "command": "npm run verify:necromance:nb1",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Self-builds engine/runtime/MCP and executes new generation/contract/static bake/provenance checks. Requires explicit fresh --output; game gate stays NOT_READY."
+    },
+    "test-necromance-verification": {
+      "kind": "NPM_SCRIPT",
+      "command": "npm run test:necromance-verification",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Isolated gate, subprocess, failure-report and output protection regression tests."
+    },
+    "verify-necromance-generation": {
+      "kind": "NPM_SCRIPT",
+      "command": "npm run verify:necromance:generation",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Self-builds prerequisites; requires explicit fresh --output. Selected generation scope only, not full NB1 or game completion."
+    },
+    "verify-necromance-contract": {
+      "kind": "NPM_SCRIPT",
+      "command": "npm run verify:necromance:contract",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Self-builds prerequisites; requires explicit fresh --output. Selected contract scope only, not full NB1 or game completion."
+    },
+    "verify-necromance-bake": {
+      "kind": "NPM_SCRIPT",
+      "command": "npm run verify:necromance:bake",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Self-builds prerequisites; requires explicit fresh --output. Selected bake scope only, not full NB1 or game completion."
+    },
+    "verify-necromance-audit": {
+      "kind": "NPM_SCRIPT",
+      "command": "npm run verify:necromance:audit",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Self-builds prerequisites; requires explicit fresh --output. Selected audit scope only, not full NB1 or game completion."
     }
   },
   "verificationProfiles": {
@@ -596,6 +638,17 @@
       "plannedChecks": [
         "Verify explicit inventories, graph/copy ownership and source-bound identities.",
         "Replay pinned old versions by regeneration, reject mutation and preserve old saves."
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-verification": {
+      "commands": [
+        "verify-necromance-nb1",
+        "test-necromance-verification"
+      ],
+      "plannedChecks": [
+        "Require actual step execution, matching source inputs and structured nonzero failures.",
+        "Keep later game runtime, 1000 trials, reachability, natural progression and devices explicitly unexecuted."
       ],
       "requiresHumanOrDevice": false
     }
@@ -1618,7 +1671,7 @@
       "id": "NB1-08",
       "stage": "NB1",
       "title": "エージェント用の検証コマンドと完了ゲート",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB1-07"
@@ -1660,7 +1713,9 @@
         "package.json",
         "packages/cardinal-mcp/src/__tests__/mcp.test.ts",
         "packages/cardinal-mcp/src/__tests__/balance.test.ts",
-        "scripts/check-reproducible-build.mjs"
+        "scripts/check-reproducible-build.mjs",
+        "scripts/verify-necromance.mjs",
+        "scripts/lib/necromance-verification.mjs"
       ],
       "changeScope": [
         "docs/specs/",
@@ -1673,19 +1728,31 @@
         "package.json",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/"
       ],
       "deliverables": [
-        "エージェント用の検証コマンドと完了ゲート"
+        "エージェント用の検証コマンドと完了ゲート",
+        "docs/specs/necromance_verification_spec.md",
+        "scripts/verify-necromance.mjs",
+        "scripts/lib/necromance-verification.mjs",
+        "scripts/check-necromance-bake-export.mjs",
+        "scripts/__tests__/necromance-verification.test.mjs"
       ],
       "verificationProfiles": [
-        "contract",
-        "provenance"
+        "necromance-verification"
       ],
       "acceptanceCriteria": [
         "新方式の生成・契約・ベイク・監査を用途別に実行でき、失敗を機械可読な診断と終了コードへ出す。既存テストだけの成功を新方式の完了とせず、後続の実戦監査が未実行なら明示する"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/negative-commands.json",
+        "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/commands.json",
+        "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/verification.json",
+        "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/plan-validation.json"
+      ]
     },
     {
       "id": "NB2-01",

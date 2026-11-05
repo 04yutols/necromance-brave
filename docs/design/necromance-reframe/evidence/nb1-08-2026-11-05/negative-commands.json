@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "scope": "EXPECTED_REFUSALS_NOT_GAME_SUCCESS",
+  "commands": [
+    {
+      "command": [
+        "node",
+        "scripts/verify-necromance.mjs",
+        "--profile",
+        "game",
+        "--output",
+        "dist/necromance-verification/nb1-08-game"
+      ],
+      "exitCode": 3,
+      "expectedExitCode": 3,
+      "stdout": "game-unavailable-stdout.json",
+      "stderr": "game-unavailable-stderr.txt"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/verify-necromance.mjs",
+        "--profile",
+        "legacy",
+        "--output",
+        "dist/necromance-verification/nb1-08-invalid"
+      ],
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "stdout": "invalid-request-stdout.json",
+      "stderr": "invalid-request-stderr.txt"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/verify-necromance.mjs",
+        "--profile",
+        "game",
+        "--output",
+        "dist/necromance-verification/nb1-08-game"
+      ],
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "stdout": "output-reuse-stdout.json",
+      "stderr": "output-reuse-stderr.txt"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/verify-necromance.mjs",
+        "--profile",
+        "bake",
+        "--output",
+        "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/rejected"
+      ],
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "stdout": "protected-output-stdout.json",
+      "stderr": "protected-output-stderr.txt"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/verify-necromance.mjs",
+        "--list"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": "profile-list-stdout.json",
+      "stderr": "profile-list-stderr.txt"
+    }
+  ]
+}

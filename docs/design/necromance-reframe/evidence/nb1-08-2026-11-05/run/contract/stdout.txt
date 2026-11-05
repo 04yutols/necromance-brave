@@ -1,0 +1,315 @@
+{
+  "scope": "MCP_CLI_RESOURCE_CONTRACT_NOT_GAME_RUNTIME",
+  "passed": true,
+  "checks": [
+    {
+      "id": "manifest-and-registered-tools",
+      "passed": true,
+      "detail": {
+        "newApi": 3,
+        "foundation": 2,
+        "authoring": 4,
+        "legacy": 10
+      }
+    },
+    {
+      "id": "old-four-person-contract-kept-in-compatibility",
+      "passed": true,
+      "detail": "CARDINAL_LEGACY_API-2.0.0"
+    },
+    {
+      "id": "capability-truth-and-source-digests",
+      "passed": true,
+      "detail": {
+        "files": 11,
+        "digest": "3d0c296f592001f0b3d5b09fd2a88bae93c8a2c026071560491e4e723e22e430"
+      }
+    },
+    {
+      "id": "resource-identity-and-design-stage",
+      "passed": true,
+      "detail": [
+        {
+          "uri": "cardinal://necromance/v1/capabilities",
+          "type": "CAPABILITIES",
+          "stage": "IMPLEMENTED"
+        },
+        {
+          "uri": "cardinal://necromance/v1/foundation-rules",
+          "type": "FOUNDATION_RULES",
+          "stage": "IMPLEMENTED"
+        },
+        {
+          "uri": "cardinal://necromance/v1/skill-adoption-ledger",
+          "type": "LEGACY_SKILL_ADOPTION",
+          "stage": "DESIGN_ONLY"
+        },
+        {
+          "uri": "cardinal://necromance/v1/save-event-contract",
+          "type": "SAVE_EVENT_CONTRACT",
+          "stage": "DESIGN_ONLY"
+        },
+        {
+          "uri": "cardinal://necromance/v1/narrative-policy",
+          "type": "NARRATIVE_POLICY",
+          "stage": "DESIGN_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "old-resource-alias-content",
+      "passed": true,
+      "detail": {
+        "cardinal://constants/scaling-formulas": "37eb8ec8bf57e2ac3ae4a4cb651213f382719b2e2db1025d7f14b81646cd2221",
+        "cardinal://catalog/skeletons-and-rules": "217bd6b5f19b3fd799f16772c427725dc31038c3be6b4fa05ca6d0d916318e3c",
+        "cardinal://governance/narrative-rules": "055c0a2fe426e5fa80bd2d0bfbda014376d9a18f03527423bf9c910a0441bd62",
+        "cardinal://skills/weapon-tree-master": "76d3eb9944b561b34fc6fe2daa64dc2c948ca2deccad8a2030910928dce2f354",
+        "cardinal://world/rules": "6ab81471ed60904ef493ecc6b94bc47f06fa1238e5df1f227967dbabc861c594",
+        "cardinal://experience/rules": "f911a0b6d5ec562fd16dabe19a6a1eefa97ef6951f4ecd8784fa022407652785",
+        "cardinal://floor/1/context-snapshot": "b222af2f6116e19b665591844aca2f0619f631381176417420cf7f5185c65898",
+        "cardinal://floor/100/context-snapshot": "2dcca2c92dfb0f815cfbeeae28cf402b062ad30654b4358ec36647c779423bc7"
+      }
+    },
+    {
+      "id": "previous-foundation-evidence-replays-without-new-digest",
+      "passed": true,
+      "detail": "d4876b6be12ddd1f4a0879a27e5e5671a418214700adbeec930e365ce02274f5"
+    },
+    {
+      "id": "canonical-party-and-ability-calculation-cases",
+      "passed": true,
+      "detail": [
+        {
+          "seed": 42,
+          "depth": 1,
+          "deployed": 0,
+          "foundationDigest": "54ae92424fd496efd97cf83aeb9acae035e39b302e98c1148df195024134eb59",
+          "reportDigest": "38ec6d03ce203a4cfb135b6e3731e6f8f1c35f7f266c3a3f7bf49714e581813b",
+          "previewDigest": "d5729200ce7ac7827db603210d3f563380aea5a2c073f08d702393ab9414aedf"
+        },
+        {
+          "seed": 42,
+          "depth": 1,
+          "deployed": 1,
+          "foundationDigest": "e000e16ff50bee1712d65a3c534e86326ccaad7137d61a0395e1d8613103aaee",
+          "reportDigest": "f00f450ddb5a8e94884731b235158a0cafb4ded84aef57c18f44a470ca3480f4",
+          "previewDigest": "f67fa53c356d91334067a8c3e9ec76576ed7161a4a90d495e7786ea27c374001"
+        },
+        {
+          "seed": 42,
+          "depth": 1,
+          "deployed": 2,
+          "foundationDigest": "e0666b072604bf03f734bd36542af4b3bad65b5df53d4ca3514120cf678a12e9",
+          "reportDigest": "815eee8b741e4ff1019c1cc8af475775bacda32102219dbad6a849e20f4c14ae",
+          "previewDigest": "51f36d099007faef26a8329ba1aa400431eb994360178fb4d4409a31d4e5232e"
+        },
+        {
+          "seed": 42,
+          "depth": 1,
+          "deployed": 3,
+          "foundationDigest": "d0ce0d31c483669111af8dae382d9db968c4b81447f39a8cda7e6b22783b0725",
+          "reportDigest": "40e5e8d83c29e0935f13f2d50747b009ef1d867e4bd7d690e31f27bfe005a30c",
+          "previewDigest": "fcaba6249f74c8e9eca1beb72edf628b96af97bd3aec6278a961be1b4c0d4d36"
+        },
+        {
+          "seed": 42,
+          "depth": 50,
+          "deployed": 0,
+          "foundationDigest": "2f1a22dc7af852b9885f56db13d39471ff15a9b95db99e5f10e579c052d2f0f4",
+          "reportDigest": "b6c2bcfc3225d65e5a96f5ddb7121aeb0e685c678c006b5bfb2689891b3c715e",
+          "previewDigest": "d0c33c16831e18585c3b58c41cc4b2850b27375b7d0b458adee15f936961704a"
+        },
+        {
+          "seed": 42,
+          "depth": 50,
+          "deployed": 1,
+          "foundationDigest": "357a148c1cf8b8caa108dec7fa4f64fe8112296a5dbb5dfabf73caf1126be434",
+          "reportDigest": "929fbd2dabf59aa61c6d2c2ad78f01a15119fbe86b2606930e552159f6556bb0",
+          "previewDigest": "c684e0c8037a47f9135d8fad102ae40a14c7133d6e3a69be5b2bcc014951cc47"
+        },
+        {
+          "seed": 42,
+          "depth": 50,
+          "deployed": 2,
+          "foundationDigest": "b44307fb0c44fd6e2db177c241a072e0729cab2e4b87f2de07e23cd8bda8bd1c",
+          "reportDigest": "a63aa31858d920b8d5e4be2613efb9b77b6e0762cd8c3f0db9c4a40f12bbe535",
+          "previewDigest": "3b45f3c980175e37aa80af7a08c67b2fef8e17f5776c775599bbb26105ed53c6"
+        },
+        {
+          "seed": 42,
+          "depth": 50,
+          "deployed": 3,
+          "foundationDigest": "087a64e1edc3a422e1dd69971e49ef9ad7797ce73ae484c1e7c751be1d6f6e6d",
+          "reportDigest": "413fca07cca626ad7dc1ac4729c4de2be1029257c9bbf31ba2b243db71a242bb",
+          "previewDigest": "68d778261dbc4790c22b499c420f27122bc34fdefc32ac92d8977e9d4d4e7378"
+        },
+        {
+          "seed": 42,
+          "depth": 100,
+          "deployed": 0,
+          "foundationDigest": "cebc655ece41038d697d897fb6ee7316ce07410c00fdf1ec8b4e57d030d180d9",
+          "reportDigest": "19ed58964fdf1a550a655e8050157d66fb9fa0b669ac6608ee08012acfb2995f",
+          "previewDigest": "5148f8f42ed94525ef999d3cb3393f253934dc26398d78d91a6ea6fa236512eb"
+        },
+        {
+          "seed": 42,
+          "depth": 100,
+          "deployed": 1,
+          "foundationDigest": "a0b08fcd464e1614dfbd3cdd98bbd0766bb2a1411ea59f4206f7aed14d64a98f",
+          "reportDigest": "ffb8f8292855bdc5dcb42580c09295fb5e3baceb835516992b366e4667c7d407",
+          "previewDigest": "3372aa8f04fed5356b98b3ed18027147dbda07a47ca7a3d9ae38fe2e2cdd6450"
+        },
+        {
+          "seed": 42,
+          "depth": 100,
+          "deployed": 2,
+          "foundationDigest": "8268fb46ed293933cc4f8cf2e90085240bd0c7bf7bab7fa36e3b5836822c5603",
+          "reportDigest": "f6d3bfb4ae2aecbcd39761848897c3753fed8ed63fe4103cdb5c7814b1eb0ace",
+          "previewDigest": "9b34c5d445f7d462aac7e785856d792b762e39aaa2d24b5ae4b0a6183e12c2c8"
+        },
+        {
+          "seed": 42,
+          "depth": 100,
+          "deployed": 3,
+          "foundationDigest": "238bec2608c3d570333602beefaaf41dcfb234939e60ffcaed0356b5c2007229",
+          "reportDigest": "373d1b4028ec4b0efe6d0a77f87a22c4b2e5ba8b6842054fc745488a81ecdd7e",
+          "previewDigest": "2eb3ebed737ef3d1359f65f595cfdf0b12687e99db083c17179c3e3f9ac64fb8"
+        },
+        {
+          "seed": 1729,
+          "depth": 1,
+          "deployed": 0,
+          "foundationDigest": "49fe65cab28ed76f88029b14a658ff23e5fb7b80c9468e4093a762910781eb09",
+          "reportDigest": "8a375d36b495c0aabe6c9ce47f6ec867ff5b50096479c536ce7d162fb9be3939",
+          "previewDigest": "8c5b6354b5283f3127f283199482195425ebad1d5914ccafabc7e4e81b4a414f"
+        },
+        {
+          "seed": 1729,
+          "depth": 1,
+          "deployed": 1,
+          "foundationDigest": "d784f6972147288af27dc8e8f0ff2f669d21b7ff1f947f42d92e0510ed72a7ff",
+          "reportDigest": "900a0eeed25f839f3bcc2910da83b06c7ae7e847e8f057c26ac0ca722f8096ba",
+          "previewDigest": "4310f5a6cd9a5bcec27e9a1617f02fe5955a719397234aa79ce0a16b6adecf32"
+        },
+        {
+          "seed": 1729,
+          "depth": 1,
+          "deployed": 2,
+          "foundationDigest": "ca8914eb648a66a90325c4cc445d9e83fb7c89a6737d5b04e2eece4d56568382",
+          "reportDigest": "9441816f2e9b0d496538108682f2deffce0c4adf4510de000307fd829e66251e",
+          "previewDigest": "6955fd0c5120754fa38879f1d04a9c523288b1f9ebf6691ef9c97d2702b727ee"
+        },
+        {
+          "seed": 1729,
+          "depth": 1,
+          "deployed": 3,
+          "foundationDigest": "aec52ae03b088c8f3aef2c029bbfce7ff25c1e45d56cc0a998dfe3ccccb67b8f",
+          "reportDigest": "538146fdd3147d0ff69ab2af0cb2ed4fd4307e99b79e0ed0b1d29048c67a4cb2",
+          "previewDigest": "fce2cfae442a7f9c66de7b45c5e9a5655f13e70e69cd974e9231ea54f8eb9c27"
+        },
+        {
+          "seed": 1729,
+          "depth": 50,
+          "deployed": 0,
+          "foundationDigest": "33c47003c392a70fc31f5c221995a3a0d807f2e31752c83e8982a986542a62ed",
+          "reportDigest": "cb406cd9788075c98904462bde706ce69c80b4d82155c2ae6320110b4d8ac8d3",
+          "previewDigest": "71e98dd019c78ccd3336e0023a6a2b44b47fcb35443a48d21362b9e1631c9158"
+        },
+        {
+          "seed": 1729,
+          "depth": 50,
+          "deployed": 1,
+          "foundationDigest": "b240e8368f84087d90ae7828e855796fb1af0b85a8d7926aced499e22aa95bf6",
+          "reportDigest": "707aadd0d195743145679ee3dbd2f8d010f3526acfc23b20dbfe0a52b6325272",
+          "previewDigest": "386a226b220bbbf313595225e183909f4a528e26583941a0f5c88dce506a58b9"
+        },
+        {
+          "seed": 1729,
+          "depth": 50,
+          "deployed": 2,
+          "foundationDigest": "bbb3906b691a44ffe19e0d1e2f9028974b13548f54d37a1a6d27e06b8a2dc305",
+          "reportDigest": "4068afb1671f79136b72927d4f1e74b3a2b3410b7794c5f99f8b136a2fb228e2",
+          "previewDigest": "7bb37f531650805106337e60bdcd0faecbad8b1ccd34f7dbc9dbc6b304da9dea"
+        },
+        {
+          "seed": 1729,
+          "depth": 50,
+          "deployed": 3,
+          "foundationDigest": "1aee4a09871cd4c54c6f92fa250f0d4f1b715d4fdd29930b7dfcdda265d00dd1",
+          "reportDigest": "23f71cecd285e16a6c018c851a6dd68f155bec2b31b0731ea9f3f5144da9aaf2",
+          "previewDigest": "9a1f6035d1e11c51432f8348df191ccc9c377c8dbe8277ce74ec7ad564bf079f"
+        },
+        {
+          "seed": 1729,
+          "depth": 100,
+          "deployed": 0,
+          "foundationDigest": "b3b4f3eec10dc24e7098acd1ebacd72d9a99e300fba47666dc99190e006c75dc",
+          "reportDigest": "dfde9d61ea472aef61b22d0bf7768186f70e89e70c2fdc6fd048238e95139210",
+          "previewDigest": "c6f45865ace5c4231e01ff59c7635e99c33b4bae836a654923e2a4be1fcc5b8f"
+        },
+        {
+          "seed": 1729,
+          "depth": 100,
+          "deployed": 1,
+          "foundationDigest": "c59f9bd8513d13963fdeb461415b0e595e19da271cc14eda96fd1fcc177ae423",
+          "reportDigest": "6a90ed09ef0145f90788883f76ea2522050bd12fe3aaefce4125fa752c0ad397",
+          "previewDigest": "81225d91fac493a0de043fedafd52d42372242c8a7d20c16a9726fd8df72d52f"
+        },
+        {
+          "seed": 1729,
+          "depth": 100,
+          "deployed": 2,
+          "foundationDigest": "7616eb030c1f25e33af39807d3f708675ce8b662f69f1925ce76ac5bee1a1257",
+          "reportDigest": "96115a8c8ec85993e045e432424f433d061b45795c9723a7d920c067a01c3ca5",
+          "previewDigest": "21dbeff7b0554795075bd480af389c6d1126734eaad9d12b41c6bb21bf3a1064"
+        },
+        {
+          "seed": 1729,
+          "depth": 100,
+          "deployed": 3,
+          "foundationDigest": "98167ae7eab8b09ded98326a4299b497b8cce6a3c3e0411e9e6a1911634dbdc9",
+          "reportDigest": "79eecf301ccb245dfd2f7cc073229de98cfad712eb4c2bd3e27617463fe7f239",
+          "previewDigest": "969f545c535d598cfb57254a7e5b7f240f99ba16901842aee1993473fdb7428a"
+        }
+      ]
+    },
+    {
+      "id": "rejection-and-no-legacy-fallback",
+      "passed": true,
+      "detail": [
+        {
+          "name": "cardinal_get_necromance_contract",
+          "expected": "UNSUPPORTED_API_VERSION",
+          "actual": "UNSUPPORTED_API_VERSION"
+        },
+        {
+          "name": "cardinal_get_necromance_contract",
+          "expected": "INVALID_ARGUMENTS",
+          "actual": "INVALID_ARGUMENTS"
+        },
+        {
+          "name": "cardinal_audit_necromance_combat",
+          "expected": "CAPABILITY_UNAVAILABLE",
+          "actual": "CAPABILITY_UNAVAILABLE"
+        },
+        {
+          "name": "cardinal_bake_floor_package",
+          "expected": "LEGACY_CONTRACT_ONLY",
+          "actual": "LEGACY_CONTRACT_ONLY"
+        }
+      ]
+    }
+  ],
+  "inputSha256": {
+    "docs/specs/necromance_mcp_manifest.json": "1ac4134ecc200f46b88b0c5de9e547a1051124a70dd9587a2e4a4ca3ad635412",
+    "docs/specs/necromance_narrative_policy.json": "b4e5f858d7d8da9d53d2705d6127bf9a69c3a71fe11d0a956a2dc226f44c43aa",
+    "scripts/audit-necromance-mcp.mjs": "3e9d56434b7846dbc3d76573733cd1937d590de958230f04704e4171356b64db"
+  },
+  "notExecuted": [
+    "New combat/form/acquisition runtime and 1000 trials",
+    "New save codec and transactions",
+    "New world runtime",
+    "New narrative binding/validation/bake",
+    "Formal ability names, UI, natural progression and devices"
+  ]
+}

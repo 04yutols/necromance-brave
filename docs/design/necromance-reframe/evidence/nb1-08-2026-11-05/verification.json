@@ -1,0 +1,297 @@
+{
+  "scope": "NB1_08_DEVELOPMENT_GATE_ONLY_NOT_GAME_RUNTIME",
+  "taskId": "NB1-08",
+  "baseHead": "3ca0a77a81813a438df5e9f704bd5fb3786d0a49",
+  "currentHead": "3ca0a77a81813a438df5e9f704bd5fb3786d0a49",
+  "passed": true,
+  "checks": [
+    {
+      "id": "protected-originals-code-public-packs-and-past-evidence",
+      "passed": true,
+      "detail": {
+        "files": 4523,
+        "damaged": []
+      }
+    },
+    {
+      "id": "unchanged-decisions-dependencies-criteria-and-other-tasks",
+      "passed": true,
+      "detail": "Only NB1-08 advances; no replanning"
+    },
+    {
+      "id": "implementation-state-without-game-ruleset",
+      "passed": true,
+      "detail": {
+        "status": "DONE",
+        "rulesetVersion": null
+      }
+    },
+    {
+      "id": "17-real-step-results-nb1-gate-only",
+      "passed": true,
+      "detail": {
+        "steps": 17,
+        "gates": {
+          "nb1": {
+            "status": "PASSED",
+            "scope": "FOUNDATION_CONTRACT_STATIC_AUTHORING_AND_PROVENANCE_ONLY"
+          },
+          "game": {
+            "status": "NOT_READY",
+            "reason": "Later runtime, reachability, natural-play and device evidence is unavailable. Task DONE labels and legacy tests cannot satisfy this gate."
+          }
+        }
+      }
+    },
+    {
+      "id": "every-step-log-preserved-byte-for-byte",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "current-inputs-match-run-except-completion-plan",
+      "passed": true,
+      "detail": {
+        "stale": [],
+        "planStatusAtRun": "VERIFYING"
+      }
+    },
+    {
+      "id": "executed-tests:generation-tests",
+      "passed": true,
+      "detail": {
+        "tests": 10,
+        "pass": 10
+      }
+    },
+    {
+      "id": "executed-tests:contract-tests",
+      "passed": true,
+      "detail": {
+        "tests": 29,
+        "pass": 29
+      }
+    },
+    {
+      "id": "executed-tests:bake-tests",
+      "passed": true,
+      "detail": {
+        "tests": 9,
+        "pass": 9
+      }
+    },
+    {
+      "id": "executed-tests:audit-tests",
+      "passed": true,
+      "detail": {
+        "tests": 13,
+        "pass": 13
+      }
+    },
+    {
+      "id": "executed-tests:gate-tests",
+      "passed": true,
+      "detail": {
+        "tests": 15,
+        "pass": 15
+      }
+    },
+    {
+      "id": "current-provenance-graph-and-owned-copies",
+      "passed": true,
+      "detail": {
+        "passed": true,
+        "scope": "SOURCE_PROVENANCE_AND_OWNED_COPIES_ONLY",
+        "expectedCopies": 120,
+        "graphDigest": "4def08535ddead69d99e2087e89b5235652406992dfff5ad1d840cd4c3f361b4",
+        "sourceFiles": 239,
+        "compiledOutputs": 948
+      }
+    },
+    {
+      "id": "real-cli-refusals-with-distinct-exits",
+      "passed": true,
+      "detail": [
+        {
+          "exitCode": 3,
+          "expected": 3
+        },
+        {
+          "exitCode": 2,
+          "expected": 2
+        },
+        {
+          "exitCode": 2,
+          "expected": 2
+        },
+        {
+          "exitCode": 2,
+          "expected": 2
+        },
+        {
+          "exitCode": 0,
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "id": "game-cannot-fall-back-to-legacy-or-task-status",
+      "passed": true,
+      "detail": {
+        "nb1": {
+          "status": "NOT_EVALUATED",
+          "scope": "FOUNDATION_CONTRACT_STATIC_AUTHORING_AND_PROVENANCE_ONLY"
+        },
+        "game": {
+          "status": "NOT_READY",
+          "reason": "Later runtime, reachability, natural-play and device evidence is unavailable. Task DONE labels and legacy tests cannot satisfy this gate."
+        }
+      }
+    },
+    {
+      "id": "declared-change-scope",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "local-markdown-links",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "new-source-doc-and-log-governance",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "whitespace-except-recorded-raw-log-eof",
+      "passed": true,
+      "detail": {
+        "whitespace": [],
+        "diff": ""
+      }
+    }
+  ],
+  "rulesetVersion": null,
+  "inputSha256": {
+    "AGENTS.md": "824ac9b5b96078f0f26d79190b61f1b1bb203b0c2ad80e2c985aa51245607024",
+    "docs/design/necromance-reframe/agent-tasks.json": "79e874a6222c7f7e8383eec5506a6fce1af7baf5c1afff7201a6ada1d6c47644",
+    "docs/design/necromance-reframe/cardinal-agent-execution-design.md": "e3aebd84a4c32caba9e4d5bb8706c896a5896f9d72c68d0e4e2c709983be474b",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/check-verification.mjs": "c910df68ca72f1cae3a0ccee2184656de0f5050be4a25d190eed4255414aa711",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/commands.json": "a2111b6f45babb85c51cbfcacdf243e2e637e350ebd21ca0569bb948f13c78f3",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/game-unavailable-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/game-unavailable-stdout.json": "c152f4d4f989f8a05e1bada10b6f7a920b2d3032dcfa326c42841395d2ec8270",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/invalid-request-stderr.txt": "49f5d63cbff8e091fb9c9ce979ebf9b7eb4dcb386e9f003f8c6d28efca0a015b",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/invalid-request-stdout.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/negative-commands.json": "8b672beee62eb13ce106ddc81b7a6da4309a2b46156127b81e49b1f137f92b28",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/output-reuse-stderr.txt": "e4353d68dc908ab049dd8e09b9da53385c7f2bf44bb2a3ce7293d4226515a9ab",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/output-reuse-stdout.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/preserved-inputs.json": "ed8c24760c34a5616eb2ab7a773b6498632df0fe2415d0bd0c2f96a566ac55f1",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/profile-list-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/profile-list-stdout.json": "e00b7c878e16127039e0694c6d15ef01a1a90f35de1c1a7e2f46f8b122a8587a",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/protected-output-stderr.txt": "96f1bde34d6caa9e4563eeb96bd518a742c447f95a70bc3cf654e6e5cefd4b4b",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/protected-output-stdout.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/review.md": "e4b81b3823a6281da5e9d7e576a0fa0a0a087d5bdb6047066a100c40a7cf3c7c",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/audit-tests/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/audit-tests/stdout.txt": "aed8f489f6752950f93bdc79891a8bbe143865f51fbbb7d9014c7d591f962dd2",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/audit/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/audit/stdout.txt": "080286a0eaa62659b734b13b47b34351fff5ed54ace06ecacf1519059426e902",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/bake-export/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/bake-export/stdout.txt": "cdcae37b6d0c082f1468b0161acc54427c41e8981dc76f3fcfb1fae649c31011",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/bake-tests/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/bake-tests/stdout.txt": "3fa4f1c20fc8a25ddebbf88a2dc4d51588f5e4ff5824d2c1bd158a63e04cf15b",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/bake/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/bake/stdout.txt": "c5e6ab4ddc4b774500430cb3067127e469d9da3bffea0593194797208468143c",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/build-engine/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/build-engine/stdout.txt": "fe8ba914d3b5c01673c34407ff0adca7ad652d800819730268c884c9cc3a21d8",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/build-mcp/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/build-mcp/stdout.txt": "2fb4a231af7596e3f5f32b8fbff849c1a297db29d78ccaf0d2d8747e59edbcfa",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/build-runtime/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/build-runtime/stdout.txt": "27998b6aabcefb272fcd2b858ef6209a90a6542b46813f1b3c83b92a7f5187a7",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/contract-tests/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/contract-tests/stdout.txt": "8b260a7a2bc0f59201ab89f7eb6cbfafb799a0983f86d9d3985ee3a1ba5881e0",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/contract/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/contract/stdout.txt": "ecacedfc1a8b65e93b3e17291387ab8948e2e4436426c4e5de43a81a693a230b",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/gate-tests/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/gate-tests/stdout.txt": "1bb051939befa2b400dcbde17d0e1a75f98b53c9270014bcc7c68f7316538f9e",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/generation-tests/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/generation-tests/stdout.txt": "797d08446876dfb7f0415d13d9e030d30c2986adaf7ebceffc254b464111a6d3",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/generation/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/generation/stdout.txt": "df1be2ce6919245fe98b744c0a24149af1898be9bca94e0214eb84d8ad7b50b7",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/ledger/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/ledger/stdout.txt": "3f7c459107667db91ff555db4fd1120e383ff0481ea7b4b7345f38087df167f9",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/plan/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/plan/stdout.txt": "1a071d6212eb26f90093cadf310cc2e0b0322b8e847db5625ad7563ff81a8096",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/provenance/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/provenance/stdout.txt": "c2be25445a3c85cc551a7e9851c3fbaf4f13080018b94e0af65883ead6dea4ab",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/report.json": "c0ab9dc70bfe06985e57355d715652ef29910631a7122bc85c098b2064602592",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/save-contract/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb1-08-2026-11-05/run/save-contract/stdout.txt": "104b66467e7c0fe487c60b785b498debd61e0e81c3aecf78716332b0476e6e4a",
+    "docs/design/quality-improvement-roadmap.md": "1817229e3f95535aef119cc2b0fa96ab1f17e1005731577756dd23dee8d98bd6",
+    "docs/specs/necromance_provenance_registry.json": "93c81cb9bbc6d2afa818c2e012c1046d1410fd37f56f8e627ef2b47b3c1466cc",
+    "docs/specs/necromance_rules_authority_spec.md": "f6982cf1ece2505974041536e703526cfc60c9ef6e128aebeb7afd9ec3620eff",
+    "docs/specs/necromance_verification_spec.md": "d8fdd49dca2023f02867b308c8aa2c81610428b1ab60f9e60f8283909cc9e9ed",
+    "package.json": "01d2b7913d438859becc47fc166e8498f9b7b05e1a4c647d5c50fa6530968647",
+    "scripts/__tests__/necromance-verification.test.mjs": "753d13ef46211560575af4a87f12777282583f190f6b26ac513c9d82dda437d7",
+    "scripts/check-necromance-bake-export.mjs": "9ba8df222d02f4b031be4fcdd1feaeb1fca5654dd29427e48ca61ee871dd3eab",
+    "scripts/lib/necromance-verification.mjs": "6ed195e2891b57215c5ad5c0d5c32daf7cef6347990988b85276f51cc9d821f5",
+    "scripts/verify-necromance.mjs": "8721a0e536a9805a6cfe08105b0f975732a67217a06b8dd219586f3eab0f65e1"
+  },
+  "notExecuted": [
+    {
+      "id": "acquisition-save-runtime",
+      "tasks": [
+        "NB2-01"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "No new acquisition, reward transactions or save codec runtime."
+    },
+    {
+      "id": "combat-form-runtime",
+      "tasks": [
+        "NB2-02",
+        "NB2-03"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "No new command, autonomous combat or transformation runtime."
+    },
+    {
+      "id": "combat-1000",
+      "tasks": [
+        "NB2-04"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "No new-rules headless 1000-trial audit; legacy trials cannot satisfy it."
+    },
+    {
+      "id": "playable-narrative",
+      "tasks": [
+        "NB3-02",
+        "NB3-03"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Static authoring bake is not playable story reachability."
+    },
+    {
+      "id": "world-runtime",
+      "tasks": [
+        "NB5-01",
+        "NB5-02",
+        "NB5-03"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "No new clock, CPU expeditions or event runtime audit."
+    },
+    {
+      "id": "ui-natural-device-release",
+      "tasks": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02",
+        "NB7-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "New UI, natural progression, devices and publication are outside NB1."
+    }
+  ]
+}

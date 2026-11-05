@@ -92,7 +92,14 @@
     "audit:necromance-authoring": "node scripts/audit-necromance-authoring.mjs",
     "check:necromance-provenance": "node scripts/sync-necromance-provenance.mjs --check",
     "audit:necromance-provenance": "node scripts/audit-necromance-provenance.mjs",
-    "test:necromance-provenance": "node --test scripts/__tests__/necromance-provenance.test.mjs"
+    "test:necromance-provenance": "node --test scripts/__tests__/necromance-provenance.test.mjs",
+    "verify:necromance": "node scripts/verify-necromance.mjs",
+    "verify:necromance:nb1": "node scripts/verify-necromance.mjs --profile nb1",
+    "test:necromance-verification": "node --test scripts/__tests__/necromance-verification.test.mjs",
+    "verify:necromance:generation": "node scripts/verify-necromance.mjs --profile generation",
+    "verify:necromance:contract": "node scripts/verify-necromance.mjs --profile contract",
+    "verify:necromance:bake": "node scripts/verify-necromance.mjs --profile bake",
+    "verify:necromance:audit": "node scripts/verify-necromance.mjs --profile audit"
   },
   "engines": {
     "node": ">=22.22.0 <23",

@@ -1,0 +1,196 @@
+import { readFile, writeFile, mkdir, lstat, realpath, open } from 'node:fs/promises';
+import { resolve, dirname, relative, isAbsolute, parse } from 'node:path';
+import { tmpdir } from 'node:os';
+import { spawn } from 'node:child_process';
+import { sha, stable } from './necromance-provenance.mjs';
+
+const node = (...args) => ({ executable: 'node', args });
+const build = name => ({ executable: 'npm', args: ['run', 'build', '-w', '@necromance/' + name] });
+const audit = script => ({ ...node('scripts/' + script + '.mjs'), format: 'json' });
+const tests = (...paths) => ({ ...node('--test', ...paths), format: 'tap' });
+export const STEPS = {
+  plan: { ...node('docs/design/necromance-reframe/validate-agent-plan.mjs'), format: 'json' },
+  'build-engine': build('cardinal-engine'),
+  'build-runtime': build('core-runtime'),
+  'build-mcp': build('cardinal-mcp'),
+  provenance: { ...node('scripts/sync-necromance-provenance.mjs', '--check'), format: 'json' },
+  generation: audit('audit-necromance-foundation'),
+  'generation-tests': tests('packages/cardinal-engine/dist/__tests__/necromance-foundation.test.js'),
+  contract: audit('audit-necromance-mcp'),
+  ledger: audit('audit-necromance-legacy-ledger'),
+  'save-contract': audit('audit-necromance-save-contract'),
+  'contract-tests': tests(...['mcp', 'world-foundation', 'necromance-foundation', 'necromance-api', 'necromance-authoring'].map(s => 'packages/cardinal-mcp/dist/__tests__/' + s + '.test.js')),
+  bake: audit('audit-necromance-authoring'),
+  'bake-tests': tests('packages/cardinal-engine/dist/__tests__/necromance-authoring.test.js'),
+  'bake-export': audit('check-necromance-bake-export'),
+  audit: audit('audit-necromance-provenance'),
+  'audit-tests': tests('scripts/__tests__/necromance-provenance.test.mjs'),
+  'gate-tests': tests('scripts/__tests__/necromance-verification.test.mjs'),
+};
+const common = ['plan', 'build-engine', 'build-runtime', 'build-mcp', 'provenance'];
+const groups = {
+  generation: ['generation', 'generation-tests'],
+  contract: ['ledger', 'save-contract', 'contract', 'contract-tests'],
+  bake: ['bake', 'bake-tests', 'bake-export'],
+  audit: ['audit', 'audit-tests'],
+};
+export const PROFILES = Object.fromEntries(Object.entries(groups).map(([name, steps]) => [name, [...common, ...steps]]));
+PROFILES.nb1 = [...common, ...Object.values(groups).flat(), 'gate-tests'];
+PROFILES.game = [];
+export const NOT_EXECUTED = [
+  { id: 'acquisition-save-runtime', tasks: ['NB2-01'], status: 'NOT_IMPLEMENTED', reason: 'No new acquisition, reward transactions or save codec runtime.' },
+  { id: 'combat-form-runtime', tasks: ['NB2-02', 'NB2-03'], status: 'NOT_IMPLEMENTED', reason: 'No new command, autonomous combat or transformation runtime.' },
+  { id: 'combat-1000', tasks: ['NB2-04'], status: 'NOT_IMPLEMENTED', reason: 'No new-rules headless 1000-trial audit; legacy trials cannot satisfy it.' },
+  { id: 'playable-narrative', tasks: ['NB3-02', 'NB3-03'], status: 'NOT_IMPLEMENTED', reason: 'Static authoring bake is not playable story reachability.' },
+  { id: 'world-runtime', tasks: ['NB5-01', 'NB5-02', 'NB5-03'], status: 'NOT_IMPLEMENTED', reason: 'No new clock, CPU expeditions or event runtime audit.' },
+  { id: 'ui-natural-device-release', tasks: ['NB4-05', 'NB7-01', 'NB7-02', 'NB7-03'], status: 'NOT_EXECUTED', reason: 'New UI, natural progression, devices and publication are outside NB1.' },
+];
+export function diagnostic(code, path, message, relatedIds = []) {
+  return { code, severity: 'ERROR', path, ruleId: 'AUTH-02', relatedIds, message,
+    repairHint: 'Inspect the recorded step logs, build matching prerequisites and rerun into a fresh directory. Later runtime/device gates require their own implementation and evidence.' };
+}
+export function parseOptions(args) {
+  const options = {};
+  for (let i = 0; i < args.length; i++) {
+    const key = args[i];
+    if (!['--profile', '--output', '--list'].includes(key) || Object.hasOwn(options, key)) throw new Error('Use --list or --profile generation|contract|bake|audit|nb1|game --output DIRECTORY');
+    options[key] = key === '--list' ? true : args[++i];
+    if (!options[key] || options[key] !== true && options[key].startsWith('--')) throw new Error('Missing option value');
+  }
+  if (options['--list']) { if (Object.keys(options).length !== 1) throw new Error('--list cannot be combined with other options'); return { list: true }; }
+  if (!Object.hasOwn(PROFILES, options['--profile']) || typeof options['--output'] !== 'string') throw new Error('Explicit known profile and fresh output directory are required');
+  return { profile: options['--profile'], output: options['--output'] };
+}
+const within = (path, base) => { const p = relative(base, path); return p !== '' && p !== '..' && !p.startsWith('../') && !isAbsolute(p); };
+export async function claimOutput(root, output) {
+  root = await realpath(root);
+  const target = resolve(root, output);
+  const allowed = [resolve(root, 'dist/necromance-verification'), await realpath(tmpdir()), await realpath('/tmp')];
+  // Resolve existing ancestors before creating anything. System /tmp aliases are allowed;
+  // task-selected symlinks below an allowed root are never followed.
+  let ancestor = target;
+  while (true) {
+    try { await lstat(ancestor); break; } catch (e) { if (e.code !== 'ENOENT') throw e; ancestor = dirname(ancestor); }
+  }
+  const canonical = resolve(await realpath(ancestor), relative(ancestor, target));
+  if (!allowed.some(base => within(canonical, base))) throw new Error('Output must be below dist/necromance-verification or a temporary directory');
+  // The repository can itself live below a temporary root: protect all existing
+  // repository data even then, allowing only the designated generated subtree.
+  if ((canonical === root || within(canonical, root)) && !within(canonical, allowed[0])) throw new Error('Repository output is restricted to dist/necromance-verification');
+  const base = allowed.filter(b => within(canonical, b)).sort((a, b) => b.length - a.length)[0];
+  let prefix = base;
+  for (const segment of relative(base, canonical).split('/')) {
+    prefix = resolve(prefix, segment);
+    try { if ((await lstat(prefix)).isSymbolicLink()) throw new Error('Output must not traverse symlinks'); }
+    catch (e) { if (e.code !== 'ENOENT') throw e; }
+  }
+  // Check the lexical path as well: realpath alone would erase an internal symlink.
+  let lexical = parse(target).root;
+  for (const segment of target.slice(lexical.length).split('/')) {
+    lexical = resolve(lexical, segment);
+    try {
+      if ((await lstat(lexical)).isSymbolicLink() && !['/tmp', '/var'].includes(lexical)) throw new Error('Output must not traverse task-selected symlinks');
+    } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  }
+  await mkdir(dirname(canonical), { recursive: true });
+  await mkdir(canonical); // EEXIST deliberately refuses prior runs, including empty ones.
+  return canonical;
+}
+export async function executeStep(root, step, directory) {
+  const out = await open(resolve(directory, 'stdout.txt'), 'wx');
+  const err = await open(resolve(directory, 'stderr.txt'), 'wx');
+  const start = Date.now();
+  try {
+    return await new Promise(resolveResult => {
+      const child = spawn(step.executable === 'node' ? process.execPath : 'npm', step.args, {
+        cwd: root, stdio: ['ignore', out.fd, err.fd], shell: false,
+        env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' },
+      });
+      let timedOut = false, launchError = null;
+      const timeout = setTimeout(() => { timedOut = true; child.kill('SIGTERM'); }, 300_000);
+      const hardTimeout = setTimeout(() => child.kill('SIGKILL'), 305_000);
+      child.on('error', e => { launchError = e.message; });
+      child.on('close', (exitCode, signal) => {
+        clearTimeout(timeout); clearTimeout(hardTimeout);
+        resolveResult({ exitCode, signal, timedOut, launchError, elapsedMs: Date.now() - start });
+      });
+    });
+  } finally { await out.close(); await err.close(); }
+}
+export function inspectResult(step, execution, stdout, stderr, id) {
+  const path = '$.steps.' + id;
+  if (execution.launchError || execution.timedOut || execution.signal || execution.exitCode !== 0) {
+    let detail = null;
+    for (const bytes of [stderr, stdout]) { try { const value = JSON.parse(bytes); if (value.code || value.diagnostics) detail = value; } catch {} }
+    return [diagnostic(execution.timedOut ? 'VERIFICATION_STEP_TIMEOUT' : 'VERIFICATION_STEP_FAILED', path,
+      execution.launchError ?? `Step failed with exit ${execution.exitCode}, signal ${execution.signal ?? 'none'}`, [id]), ...(detail ? [{ ...diagnostic('CHILD_DIAGNOSTIC', path, 'Child reported structured failure', [id]), detail }] : [])];
+  }
+  if (step.format === 'json') {
+    try {
+      const result = JSON.parse(stdout);
+      if (result.passed !== true) return [diagnostic('VERIFICATION_NEGATIVE_RESULT', path, 'Child JSON did not report passed:true', [id])];
+    } catch { return [diagnostic('VERIFICATION_INVALID_RESULT', path, 'Child did not emit exactly one JSON report', [id])]; }
+  }
+  if (step.format === 'tap') {
+    const count = key => Number(new RegExp('^# ' + key + ' (\\d+)$', 'm').exec(stdout)?.[1] ?? NaN);
+    if (!(count('tests') > 0) || count('pass') !== count('tests') || ['fail', 'cancelled', 'skipped', 'todo'].some(k => count(k) !== 0)) return [diagnostic('VERIFICATION_INCOMPLETE_TESTS', path, 'Selected tests must all execute and pass; empty/skipped runs do not qualify', [id])];
+  }
+  return [];
+}
+export async function inputSnapshot(root) {
+  const registryPath = 'docs/specs/necromance_provenance_registry.json';
+  const registry = JSON.parse(await readFile(resolve(root, registryPath), 'utf8'));
+  // Include test sources and plan as well as the production source graph. Generated
+  // parents are mutable build products and are checked by the provenance step.
+  const testPaths = Object.values(STEPS).flatMap(s => s.args).filter(p => p.endsWith('.test.mjs') || p.endsWith('.test.js'))
+    .map(p => p.replace('/dist/', '/src/').replace(/\.test\.js$/, '.test.ts'));
+  const paths = [...new Set([registryPath, 'docs/design/necromance-reframe/agent-tasks.json', 'docs/design/quality-improvement-roadmap.md',
+    'docs/design/necromance-reframe/validate-agent-plan.mjs', 'scripts/check-necromance-bake-export.mjs', ...testPaths,
+    ...registry.documents, ...registry.buildInputs, ...registry.inventories.flatMap(i => i.files),
+    ...registry.components.flatMap(c => c.sourceFiles), ...registry.copyGroups.flatMap(g => Object.values(g.copies))])].filter(p => !p.includes('/generated/')).sort();
+  const files = Object.fromEntries(await Promise.all(paths.map(async path => [path, sha(await readFile(resolve(root, path)))])));
+  return { files, digest: sha(stable(files)) };
+}
+export function completion(profile, steps) {
+  const expected = PROFILES[profile];
+  const passed = profile !== 'game' && expected.length === steps.length && expected.every((id, i) => steps[i].id === id && steps[i].status === 'PASSED');
+  return { passed, gates: {
+    nb1: { status: profile === 'nb1' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'FOUNDATION_CONTRACT_STATIC_AUTHORING_AND_PROVENANCE_ONLY' },
+    game: { status: 'NOT_READY', reason: 'Later runtime, reachability, natural-play and device evidence is unavailable. Task DONE labels and legacy tests cannot satisfy this gate.' },
+  } };
+}
+export async function runVerification({ root, profile, output, executor = executeStep, snapshot = inputSnapshot }) {
+  const directory = await claimOutput(root, output);
+  const report = { schemaVersion: '1.0.0', scope: 'NECROMANCE_DEVELOPMENT_VERIFICATION_NOT_GAME_COMPLETION',
+    profile, rulesetVersion: null, startedAt: new Date().toISOString(), nodeVersion: process.version,
+    selectedSteps: PROFILES[profile], steps: [], diagnostics: [], notExecuted: structuredClone(NOT_EXECUTED) };
+  let exitCode = profile === 'game' ? 3 : 1;
+  try {
+    report.inputs = await snapshot(root);
+    if (profile === 'game') report.diagnostics.push(diagnostic('CAPABILITY_UNAVAILABLE', '$.gates.game', 'New-rules game completion cannot be evaluated by NB1 commands', NOT_EXECUTED.flatMap(c => c.tasks)));
+    for (const id of PROFILES[profile]) {
+      if (report.diagnostics.length) { report.steps.push({ id, status: 'NOT_EXECUTED', reason: 'A prerequisite step failed; no success is inferred.' }); continue; }
+      const step = STEPS[id], logs = resolve(directory, id);
+      await mkdir(logs);
+      const execution = await executor(root, step, logs);
+      const stdout = await readFile(resolve(logs, 'stdout.txt'), 'utf8'), stderr = await readFile(resolve(logs, 'stderr.txt'), 'utf8');
+      const diagnostics = inspectResult(step, execution, stdout, stderr, id);
+      report.steps.push({ id, status: diagnostics.length ? 'FAILED' : 'PASSED', command: [step.executable, ...step.args], ...execution,
+        logs: Object.fromEntries([['stdout', stdout], ['stderr', stderr]].map(([name, bytes]) => [name, { path: id + '/' + name + '.txt', sha256: sha(bytes) }])) });
+      report.diagnostics.push(...diagnostics);
+    }
+    const after = await snapshot(root);
+    if (report.inputs.digest !== after.digest) report.diagnostics.push(diagnostic('VERIFICATION_INPUT_DRIFT', '$.inputs', 'Source, plan or test inputs changed during the run'));
+    Object.assign(report, completion(profile, report.steps));
+    if (report.diagnostics.length) { report.passed = false; if (profile === 'nb1') report.gates.nb1.status = 'FAILED'; }
+    if (report.passed) exitCode = 0;
+  } catch (e) {
+    exitCode = 1;
+    report.diagnostics.push(diagnostic('VERIFICATION_RUN_FAILED', '$', e.message));
+    for (const id of PROFILES[profile]) if (!report.steps.some(s => s.id === id)) report.steps.push({ id, status: 'NOT_EXECUTED', reason: 'Run interrupted before a verifiable result.' });
+    Object.assign(report, completion(profile, []));
+  }
+  report.finishedAt = new Date().toISOString(); report.exitCode = exitCode;
+  await writeFile(resolve(directory, 'report.json'), JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+  return { report, directory, exitCode };
+}

@@ -147,3 +147,7 @@ NB1-05の[制作API契約](../../specs/necromance_mcp_api_spec.md)で公開マ�
 NB1-06の[制作パイプライン](../../specs/necromance_authoring_pipeline_spec.md)で章/地域/深度、正規個体/能力、事件と知識/所有、独立勢力をコンパイルし、静的検閲と全体再生成後に専用パックへベイクする。[新証跡](evidence/nb1-06-2026-11-05/review.md)に4ツール/4リソースのMCP/CLI/stdio/SSE、入力/改変拒否、条件付き表示と旧保存への拒否を残す。基礎18能力の表示名を採用したが、全章の物語著作、旧84技の命名/移植、戦闘/保存/世界の実行は後続である。
 
 NB1-07の[出所契約](../../specs/necromance_provenance_spec.md)で正本/本番ソースの明示登録と生成コピーの所有、source/dist、固定された旧成果物の再生成を検査する。局所的な基礎/制作/旧4大マスタのdigestを保ち、追加のガバナンスは別グラフへ束ねる。[新証跡](evidence/nb1-07-2026-11-05/review.md)で改変実験・旧保存/公開パック・連続ビルドを確認する。新しいゲーム本体や保存を実装したという意味ではない。
+
+## NB1-08の実装済み検証入口
+
+[用途別の検証契約](../../specs/necromance_verification_spec.md)に従い、node scripts/verify-necromance.mjs --listで登録を確認する。--profile generation/contract/bake/audit/nb1と新規--outputで前提ビルド・検査・ログ・JSON診断を実行できる。nb1ゲートは基礎計算/契約/静的制作/出所の範囲で、gameはNOT_READYと終了3を返す。旧全件テストやタスクDONEから新方式の実戦合格を推測しない。将来の監査は対応Runtimeと基準・証跡を実装してからこの入口へ追加する。

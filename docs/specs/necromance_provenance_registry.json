@@ -283,6 +283,7 @@
     "docs/specs/necromance_rules_authority_spec.md",
     "docs/specs/necromance_save_event_contract.json",
     "docs/specs/necromance_save_event_contract_spec.md",
+    "docs/specs/necromance_verification_spec.md",
     "docs/specs/spec01_master_data_authority_spec.md"
   ],
   "components": [
@@ -380,7 +381,16 @@
     "scripts/sync-necromance-mcp.mjs",
     "scripts/sync-necromance-provenance.mjs",
     "scripts/lib/necromance-provenance.mjs",
-    "scripts/check-reproducible-build.mjs"
+    "scripts/check-reproducible-build.mjs",
+    "scripts/verify-necromance.mjs",
+    "scripts/lib/necromance-verification.mjs",
+    "scripts/check-necromance-bake-export.mjs",
+    "scripts/audit-necromance-foundation.mjs",
+    "scripts/audit-necromance-mcp.mjs",
+    "scripts/audit-necromance-authoring.mjs",
+    "scripts/audit-necromance-provenance.mjs",
+    "scripts/audit-necromance-legacy-ledger.mjs",
+    "scripts/audit-necromance-save-contract.mjs"
   ],
   "originals": [
     {
@@ -485,7 +495,8 @@
       "docs/specs/necromance_provenance_spec.md",
       "docs/specs/necromance_rules_authority_spec.md",
       "docs/specs/necromance_save_event_contract.json",
-      "docs/specs/necromance_save_event_contract_spec.md"
+      "docs/specs/necromance_save_event_contract_spec.md",
+      "docs/specs/necromance_verification_spec.md"
     ]
   }
 }

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "AVAILABLE_DEVELOPMENT_CHECKS_NOT_EXECUTION_RESULTS",
+  "profiles": {
+    "generation": [
+      "plan",
+      "build-engine",
+      "build-runtime",
+      "build-mcp",
+      "provenance",
+      "generation",
+      "generation-tests"
+    ],
+    "contract": [
+      "plan",
+      "build-engine",
+      "build-runtime",
+      "build-mcp",
+      "provenance",
+      "ledger",
+      "save-contract",
+      "contract",
+      "contract-tests"
+    ],
+    "bake": [
+      "plan",
+      "build-engine",
+      "build-runtime",
+      "build-mcp",
+      "provenance",
+      "bake",
+      "bake-tests",
+      "bake-export"
+    ],
+    "audit": [
+      "plan",
+      "build-engine",
+      "build-runtime",
+      "build-mcp",
+      "provenance",
+      "audit",
+      "audit-tests"
+    ],
+    "nb1": [
+      "plan",
+      "build-engine",
+      "build-runtime",
+      "build-mcp",
+      "provenance",
+      "generation",
+      "generation-tests",
+      "ledger",
+      "save-contract",
+      "contract",
+      "contract-tests",
+      "bake",
+      "bake-tests",
+      "bake-export",
+      "audit",
+      "audit-tests",
+      "gate-tests"
+    ],
+    "game": []
+  },
+  "notExecuted": [
+    {
+      "id": "acquisition-save-runtime",
+      "tasks": [
+        "NB2-01"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "No new acquisition, reward transactions or save codec runtime."
+    },
+    {
+      "id": "combat-form-runtime",
+      "tasks": [
+        "NB2-02",
+        "NB2-03"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "No new command, autonomous combat or transformation runtime."
+    },
+    {
+      "id": "combat-1000",
+      "tasks": [
+        "NB2-04"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "No new-rules headless 1000-trial audit; legacy trials cannot satisfy it."
+    },
+    {
+      "id": "playable-narrative",
+      "tasks": [
+        "NB3-02",
+        "NB3-03"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Static authoring bake is not playable story reachability."
+    },
+    {
+      "id": "world-runtime",
+      "tasks": [
+        "NB5-01",
+        "NB5-02",
+        "NB5-03"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "No new clock, CPU expeditions or event runtime audit."
+    },
+    {
+      "id": "ui-natural-device-release",
+      "tasks": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02",
+        "NB7-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "New UI, natural progression, devices and publication are outside NB1."
+    }
+  ]
+}

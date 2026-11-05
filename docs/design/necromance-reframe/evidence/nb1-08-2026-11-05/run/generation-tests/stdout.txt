@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: new actors preserve ecological source actions and resistances without creating an actor for the companion soul
+ok 1 - new actors preserve ecological source actions and resistances without creating an actor for the companion soul
+  ---
+  duration_ms: 9.729667
+  type: 'test'
+  ...
+# Subtest: generation, naming domains and canonical output are deterministic and independent of input object/owned order
+ok 2 - generation, naming domains and canonical output are deterministic and independent of input object/owned order
+  ---
+  duration_ms: 5.721834
+  type: 'test'
+  ...
+# Subtest: link contribution applies once, is bounded per stat, and never copies individual levels or grants speed
+ok 3 - link contribution applies once, is bounded per stat, and never copies individual levels or grants speed
+  ---
+  duration_ms: 11.510167
+  type: 'test'
+  ...
+# Subtest: one reward preview gives full simultaneous growth to both tracks and all pre-acquisition individuals
+ok 4 - one reward preview gives full simultaneous growth to both tracks and all pre-acquisition individuals
+  ---
+  duration_ms: 0.641333
+  type: 'test'
+  ...
+# Subtest: depth scaling delegates all one hundred depths to Scaler and preserves legacy generation
+ok 5 - depth scaling delegates all one hundred depths to Scaler and preserves legacy generation
+  ---
+  duration_ms: 57.679667
+  type: 'test'
+  ...
+# Subtest: prohibited origins, mixed old inputs, duplicate bodies/individuals and unknown fields are rejected
+ok 6 - prohibited origins, mixed old inputs, duplicate bodies/individuals and unknown fields are rejected
+  ---
+  duration_ms: 0.769458
+  type: 'test'
+  ...
+# Subtest: regeneration rejects tampered stats, abilities, origin lineage, provenance and recomputed attacker digests
+ok 7 - regeneration rejects tampered stats, abilities, origin lineage, provenance and recomputed attacker digests
+  ---
+  duration_ms: 10.975334
+  type: 'test'
+  ...
+# Subtest: typed form states reject reused contributions, wrong phase fields and invalid opportunity counts
+ok 8 - typed form states reject reused contributions, wrong phase fields and invalid opportunity counts
+  ---
+  duration_ms: 0.368625
+  type: 'test'
+  ...
+# Subtest: ability calculations use the correct growth and resource owner; species cannot borrow other actions
+ok 9 - ability calculations use the correct growth and resource owner; species cannot borrow other actions
+  ---
+  duration_ms: 1.397166
+  type: 'test'
+  ...
+# Subtest: returned provenance is detached from the internal source registry
+ok 10 - returned provenance is detached from the internal source registry
+  ---
+  duration_ms: 3.877625
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 302.74625

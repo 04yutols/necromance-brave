@@ -1,0 +1,53 @@
+# NB1-08 エージェント用の検証入口と完了ゲート
+
+制定日: 2026-11-05。検証レポートschema 1.0.0。実行rulesetVersionは未発行/null。[規則正本](necromance_rules_authority_spec.md)、[出所契約](necromance_provenance_spec.md)、[タスクJSON](../design/necromance-reframe/agent-tasks.json)を入力にする。ゲームの式・技名・既存APIや生成器の版を変更する工程ではない。
+
+## 実行する範囲
+
+正本は`scripts/lib/necromance-verification.mjs`のSTEPS/PROFILES。同じ定義からCLI一覧と実行と完了判定を作り、タスクJSONはその入口を登録する。任意のshell文字列や別コマンドを入力から実行しない。毎回plan→engine→runtime→MCPビルド→全出所検査を行い、古いdistだけで成功させない。
+
+| profile | 共通前提の後に行う検査 | 成功の意味 |
+| --- | --- | --- |
+| generation | 正規基礎計算の100深度監査、基礎生成の限定テスト | 基礎計算と生成の検証。獲得/成長取引や戦闘実行ではない |
+| contract | 84技台帳/保存設計の整合、制作API/リソース監査、新旧限定MCP契約テスト | 設計とCLI/stdio/SSE・入力/出力・拒否の契約。旧40万戦は実行しない |
+| bake | 静的制作監査、制作限定テスト、ファイル書出し/再検査/改変拒否 | AUTHORING_ONLY_NOT_SAVE。遊べる章の到達監査ではない |
+| audit | 1,600生成定義と旧互換の出所監査、隔離コピーによる変異テスト | 正規再生成と不正入力/改変拒否。新方式1,000戦とは別 |
+| nb1 | 上の全用途とゲートの回帰テスト。共通前提は一度だけ | NB1の実装済み基礎契約の完了ゲート |
+| game | 実行系の未対応を診断。ビルドや旧模擬戦へ代行しない | 常にNOT_READY/非ゼロ。後続実装と対応監査の追加が必要 |
+
+`--list`は登録一覧だけを返し、実行済みや合格の証拠にしない。単一用途の成功でもNB1全体ゲートはNOT_EVALUATED。nb1成功でもgameゲートはNOT_READYで、獲得/保存、指揮/魔神化、1,000戦、正式物語到達、時計/勢力、自然進行/実機/公開をnotExecutedへ明示する。タスクのDONEラベルや旧四人CTBの成功を、このゲートへ代入しない。
+
+```sh
+node scripts/verify-necromance.mjs --list
+node scripts/verify-necromance.mjs --profile generation --output dist/necromance-verification/generation-001
+node scripts/verify-necromance.mjs --profile contract --output dist/necromance-verification/contract-001
+node scripts/verify-necromance.mjs --profile bake --output dist/necromance-verification/bake-001
+node scripts/verify-necromance.mjs --profile audit --output dist/necromance-verification/audit-001
+npm run verify:necromance:nb1 -- --output dist/necromance-verification/nb1-001
+node scripts/verify-necromance.mjs --profile game --output dist/necromance-verification/game-001
+```
+
+純粋なJSONを読む場合はnode入口を使う。npm入口はnpm自身の起動メッセージを先に表示する。MCP契約はlocalhostの一時SSE待受が必要で、環境が拒否した場合はその失敗を記録し、成功へ置換しない。各子プロセスは5分で停止要求、さらに5秒後に強制終了要求する。異常終了、起動失敗、タイムアウトは失敗になる。
+
+## 診断・証跡と終了コード
+
+正常に開始した実行はstdoutへJSONレポートを一つ返し、指定先のreport.jsonにも保存する。各stepは固定argv、実終了コード/シグナル/時間、PASSED/FAILED/NOT_EXECUTED、stdout/stderrの相対パスとSHA-256を持つ。JSON監査のpassed:trueと終了0の両方を要求し、テストは全件実行/成功、空・skip・cancel・todoゼロを要求する。最初の失敗で後続はNOT_EXECUTEDとなる。
+
+失敗診断はcode/severity/path/ruleId/relatedIds/message/repairHint。子の構造化診断があればdetailへ保持し、それ以外のスタック等も別stderrに残す。ビルド失敗を原因不明の「新方式未対応」で隠さない。実行前後に正本/本番ソース/ビルド入力/選択テスト/検証コード/計画のSHA-256を照合し、途中変更も非ゼロにする。
+
+| 終了コード | 意味 |
+| --- | --- |
+| 0 | 選択した用途の全検査が成功。ゲーム全体の完成を意味しない |
+| 1 | ビルド・監査・テスト・入力集合の一致・実行処理の失敗 |
+| 2 | 不正引数、未知profile、出力先の拒否等。stderrへ診断JSON |
+| 3 | gameゲートが未対応。report.jsonとstdoutへ理由と未実施一覧 |
+
+出力はdist/necromance-verification配下または一時ディレクトリの**まだ存在しない子ディレクトリ**を明示する。空でも既存ディレクトリを再利用しない。保存/公開/過去証跡へ直接出力せず、symlink経由も拒否する。検証後に必要なログを新しい工程のevidenceへ保存する。ベイクのファイル実験は専用一時領域を作って片付け、異なる既存出力を上書きしない。通常保存/クラウドは読み書きしない。
+
+選択した実行の範囲・コード/入力ハッシュ・実結果が証拠であり、登録コマンドが存在することや古い証跡パスだけを合格条件にしない。nb1は二連続ビルドや全パッケージの全テストを毎回強制するものではない。再現ビルドはNB1-07の独立コマンドに明示出力先を渡して必要な変更時に行う。既存の子監査にあるnotExecutedはその監査単体の範囲で、今回の上位レポートの全体範囲とは区別する。
+
+## 採用理由と後続
+
+用途ごとに新しい検査を選び、前提を自動実行し、入力と実ログを同じ報告へ結び付けることで、エージェントが旧全件テストの合格だけを新方式完了と扱うのを防ぐ。既存の検査実装を共用し、MCP/Runtimeに別の計算式や疑似戦闘を追加しない。新正本と検証コードは明示出所レジストリへ登録する。
+
+後続NB2-04は新Rules/Runtimeの実戦入力と1,000試行の再現条件・採用基準をこの入口へ追加する。NB3/5/4/7の各担当は正式な到達/世界/表示/実機の監査を実装してnotExecutedとゲートを版付きで更新する。task.statusだけを見て自動合格へ昇格させない。未対応gameの拒否はNB1-08の検証対象としては期待結果だが、ゲーム完成の成功結果にはしない。

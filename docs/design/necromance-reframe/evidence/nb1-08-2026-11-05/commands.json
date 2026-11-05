@@ -1,0 +1,22 @@
+{
+  "scope": "NB1_FOUNDATION_VERIFICATION_NOT_GAME_COMPLETION",
+  "baseHead": "3ca0a77",
+  "command": [
+    "node",
+    "scripts/verify-necromance.mjs",
+    "--profile",
+    "nb1",
+    "--output",
+    "dist/necromance-verification/nb1-08-final"
+  ],
+  "exitCode": 0,
+  "report": "run/report.json",
+  "stepCommandsAndExitCodes": "run/report.json#/steps",
+  "negativeCommands": "negative-commands.json",
+  "notRun": [
+    "Full engine/runtime tests",
+    "Legacy 400000 battle suite",
+    "Two-build reproducibility (NB1-07 evidence retained)",
+    "New game runtime, 1000 battles, world/story reachability, UI, devices"
+  ]
+}
