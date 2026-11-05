@@ -1,0 +1,232 @@
+TAP version 13
+# Subtest: cloud projection strips exploration and combat effects and preserves settlement high-water and owned assets
+ok 1 - cloud projection strips exploration and combat effects and preserves settlement high-water and owned assets
+  ---
+  duration_ms: 11.249791
+  type: 'test'
+  ...
+# Subtest: invalid and unsafe cloud data cannot become a local save
+ok 2 - invalid and unsafe cloud data cannot become a local save
+  ---
+  duration_ms: 9.681334
+  type: 'test'
+  ...
+# Subtest: milestone unique thresholds use canonical PPHM integers rather than probability fractions
+ok 3 - milestone unique thresholds use canonical PPHM integers rather than probability fractions
+  ---
+  duration_ms: 3.281375
+  type: 'test'
+  ...
+# Subtest: offline sync and legacy callback failures preserve successful local writes and durable outboxes
+ok 4 - offline sync and legacy callback failures preserve successful local writes and durable outboxes
+  ---
+  duration_ms: 22.1905
+  type: 'test'
+  ...
+# Subtest: town transactions create cloud checkpoints but exploration saves stay local
+ok 5 - town transactions create cloud checkpoints but exploration saves stay local
+  ---
+  duration_ms: 17.972792
+  type: 'test'
+  ...
+# Subtest: invalid local assets preserve the last valid save and cannot replace its durable outbox
+ok 6 - invalid local assets preserve the last valid save and cannot replace its durable outbox
+  ---
+  duration_ms: 16.522542
+  type: 'test'
+  ...
+# Subtest: a transport timeout does not prevent local persistence and leaves a retryable checkpoint
+ok 7 - a transport timeout does not prevent local persistence and leaves a retryable checkpoint
+  ---
+  duration_ms: 21.244042
+  type: 'test'
+  ...
+# Subtest: all four authority equipment layouts restore from actual owned gear without losing sub-hand stats
+ok 8 - all four authority equipment layouts restore from actual owned gear without losing sub-hand stats
+  ---
+  duration_ms: 9.752
+  type: 'test'
+  ...
+# Subtest: delivery snapshots listeners and payloads, isolates exceptions and records bounded diagnostics
+ok 9 - delivery snapshots listeners and payloads, isolates exceptions and records bounded diagnostics
+  ---
+  duration_ms: 2.085
+  type: 'test'
+  ...
+# Subtest: direct killing action notifies damage, defeat, end once; restore never replays history
+ok 10 - direct killing action notifies damage, defeat, end once; restore never replays history
+  ---
+  duration_ms: 4.321041
+  type: 'test'
+  ...
+# Subtest: poison and elapsed burn end without a turn; simultaneous death is a loss with no defeat notification
+ok 11 - poison and elapsed burn end without a turn; simultaneous death is a loss with no defeat notification
+  ---
+  duration_ms: 1.624542
+  type: 'test'
+  ...
+# Subtest: a phase interrupt precedes terminal observation; switch kills also finish once
+ok 12 - a phase interrupt precedes terminal observation; switch kills also finish once
+  ---
+  duration_ms: 0.957458
+  type: 'test'
+  ...
+# Subtest: runtime listeners cannot abort rewards; restoring settled combat cannot grant twice; orders notify only on command
+ok 13 - runtime listeners cannot abort rewards; restoring settled combat cannot grant twice; orders notify only on command
+  ---
+  duration_ms: 7.907042
+  type: 'test'
+  ...
+# Subtest: legacy saves migrate once, retain body resources, and archive the exact original
+ok 14 - legacy saves migrate once, retain body resources, and archive the exact original
+  ---
+  duration_ms: 18.856291
+  type: 'test'
+  ...
+# Subtest: a town save retains its unused safe-loot marker while the next departure initializes it
+ok 15 - a town save retains its unused safe-loot marker while the next departure initializes it
+  ---
+  duration_ms: 3.71325
+  type: 'test'
+  ...
+# Subtest: legacy active trial scaffolds return to preparation without granting or spending anything
+ok 16 - legacy active trial scaffolds return to preparation without granting or spending anything
+  ---
+  duration_ms: 6.495625
+  type: 'test'
+  ...
+# Subtest: old active skill snapshots retain skill rules and RNG without replaying past telemetry
+ok 17 - old active skill snapshots retain skill rules and RNG without replaying past telemetry
+  ---
+  duration_ms: 12.617416
+  type: 'test'
+  ...
+# Subtest: corrupt and future saves cannot be silently overwritten and original exports remain available
+ok 18 - corrupt and future saves cannot be silently overwritten and original exports remain available
+  ---
+  duration_ms: 13.931708
+  type: 'test'
+  ...
+# Subtest: backup recovery archives corruption and adopts one exact save without healing or merging wallets
+ok 19 - backup recovery archives corruption and adopts one exact save without healing or merging wallets
+  ---
+  duration_ms: 13.176709
+  type: 'test'
+  ...
+# Subtest: independent writers reject stale world saves and preserve current data through cloud metadata updates
+ok 20 - independent writers reject stale world saves and preserve current data through cloud metadata updates
+  ---
+  duration_ms: 23.088833
+  type: 'test'
+  ...
+# Subtest: unversioned old-client writes are detected by exact content comparison
+ok 21 - unversioned old-client writes are detected by exact content comparison
+  ---
+  duration_ms: 12.93975
+  type: 'test'
+  ...
+# Subtest: recovery uses the inspected revision rather than silently adopting a newer tab revision
+ok 22 - recovery uses the inspected revision rather than silently adopting a newer tab revision
+  ---
+  duration_ms: 19.516875
+  type: 'test'
+  ...
+# Subtest: non-JSON corruption remains archived even when only a backup can be exported
+ok 23 - non-JSON corruption remains archived even when only a backup can be exported
+  ---
+  duration_ms: 12.134
+  type: 'test'
+  ...
+# Subtest: a new storage generation rejects stale writers even if metadata was lost and JSON is identical
+ok 24 - a new storage generation rejects stale writers even if metadata was lost and JSON is identical
+  ---
+  duration_ms: 11.970083
+  type: 'test'
+  ...
+# Subtest: backup rotation, explicit import and new-game archives never merge or erase old data
+ok 25 - backup rotation, explicit import and new-game archives never merge or erase old data
+  ---
+  duration_ms: 38.058166
+  type: 'test'
+  ...
+# Subtest: failed writes keep the last durable save and expose a persistent error for export
+ok 26 - failed writes keep the last durable save and expose a persistent error for export
+  ---
+  duration_ms: 7.545208
+  type: 'test'
+  ...
+# Subtest: corrupt combat actors, formations, moves and future skill versions are rejected without settlement
+ok 27 - corrupt combat actors, formations, moves and future skill versions are rejected without settlement
+  ---
+  duration_ms: 14.814834
+  type: 'test'
+  ...
+# Subtest: validation cannot be skipped by routing a validated store adapter through an unvalidated cloud adapter
+ok 28 - validation cannot be skipped by routing a validated store adapter through an unvalidated cloud adapter
+  ---
+  duration_ms: 2.700833
+  type: 'test'
+  ...
+# Subtest: foreground time, suspension and frame partition preserve the same world without offline catch-up
+ok 29 - foreground time, suspension and frame partition preserve the same world without offline catch-up
+  ---
+  duration_ms: 95.786667
+  type: 'test'
+  ...
+# Subtest: CPU expedition earns real XP, leaves the human untouched and resumes the same queued battles
+ok 30 - CPU expedition earns real XP, leaves the human untouched and resumes the same queued battles
+  ---
+  duration_ms: 930.931
+  type: 'test'
+  ...
+# Subtest: same-tick contention collects all candidates before drawing, independent of queue order
+ok 31 - same-tick contention collects all candidates before drawing, independent of queue order
+  ---
+  duration_ms: 67.590083
+  type: 'test'
+  ...
+# Subtest: one shared boss victory grants only its owner rewards and opens a passage without personal credit
+ok 32 - one shared boss victory grants only its owner rewards and opens a passage without personal credit
+  ---
+  duration_ms: 87.642667
+  type: 'test'
+  ...
+# Subtest: more than 32 same-tick events remain private until all slices commit atomically
+ok 33 - more than 32 same-tick events remain private until all slices commit atomically
+  ---
+  duration_ms: 427.178917
+  type: 'test'
+  ...
+# Subtest: CAS, failed writes and duplicate commands preserve the last committed world
+ok 34 - CAS, failed writes and duplicate commands preserve the last committed world
+  ---
+  duration_ms: 59.051542
+  type: 'test'
+  ...
+# Subtest: world decoder rejects ownership, clock, pending command and combat binding corruption
+ok 35 - world decoder rejects ownership, clock, pending command and combat binding corruption
+  ---
+  duration_ms: 15.427833
+  type: 'test'
+  ...
+# Subtest: two parties own separate instances of the same quest in one shared world
+ok 36 - two parties own separate instances of the same quest in one shared world
+  ---
+  duration_ms: 100.243958
+  type: 'test'
+  ...
+# Subtest: a shared seal affects the next boss compiler without granting a personal milestone or altering a running boss
+ok 37 - a shared seal affects the next boss compiler without granting a personal milestone or altering a running boss
+  ---
+  duration_ms: 61.387125
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2108.575

@@ -1,0 +1,1098 @@
+{
+  "designSchemaVersion": "1.0.0",
+  "designContractVersion": "NB-SAVE-EVENT-CONTRACT-1.0.0",
+  "scope": "DESIGN_CONTRACT_NOT_EXECUTABLE_CODEC",
+  "availability": {
+    "reader": false,
+    "writer": false,
+    "newRuntime": false,
+    "publishedRulesetVersion": null
+  },
+  "versions": {
+    "documentRules": "NB-RULES-DESIGN-1.3.0",
+    "foundation": "1.0.0",
+    "plannedSaveKind": "NECROMANCE",
+    "plannedSaveSchemaVersion": "1.0.0",
+    "plannedEventContractVersion": "1.0.0",
+    "runtimeRulesetPolicy": "REQUIRE_EXPLICIT_PUBLISHED_RULESET_REGISTRY"
+  },
+  "modes": [
+    {
+      "id": "LEGACY_LOCAL_V1",
+      "database": "necromance-brave",
+      "reader": "decodeLocalSave",
+      "saveDiscriminator": "version=1",
+      "retained": true
+    },
+    {
+      "id": "LEGACY_LOCAL_V2",
+      "database": "necromance-brave",
+      "reader": "decodeLocalSave",
+      "saveDiscriminator": "version=2",
+      "retained": true
+    },
+    {
+      "id": "LEGACY_WORLD_V3",
+      "database": "necromance-brave-world",
+      "reader": "decodeWorldSave",
+      "saveDiscriminator": "version=3;kind=COMPETITIVE",
+      "retained": true
+    },
+    {
+      "id": "NECROMANCE_DESIGN",
+      "database": "necromance-brave-necromance-v1",
+      "reader": null,
+      "saveDiscriminator": "kind=NECROMANCE;schemaVersion=1.0.0;published ruleset required",
+      "retained": true
+    }
+  ],
+  "storage": {
+    "databaseName": "necromance-brave-necromance-v1",
+    "databaseSchemaVersion": 1,
+    "status": "RESERVED_NOT_OPENED",
+    "objectStore": "save",
+    "keys": [
+      "current",
+      "local-meta",
+      "local-backups",
+      "archive:<id>"
+    ],
+    "currentSlotCount": 1,
+    "automaticLegacyWrites": false,
+    "atomicUnit": [
+      "current",
+      "local-meta",
+      "local-backups",
+      "archive when replacing"
+    ],
+    "casKeys": [
+      "worldId",
+      "revision",
+      "storageGeneration",
+      "canonicalCurrentDigest"
+    ],
+    "backupGenerations": 3,
+    "archivePolicy": "NO_AUTOMATIC_DELETION_OR_LEGACY_REPLACEMENT",
+    "initialImportMaxBytes": 33554432,
+    "canonicalState": "STRICT_FINITE_JSON_NO_UNDEFINED",
+    "rawArchive": "PRESERVE_ORIGINAL_BYTES_AND_SHA256",
+    "cloud": "UNSUPPORTED_UNTIL_EXPLICIT_NEW_PROTOCOL",
+    "maxSerializedStateBytes": 33554432,
+    "jsonBudget": {
+      "maxNodes": 400000,
+      "maxDepth": 40,
+      "maxStringBytes": 8388608
+    }
+  },
+  "rootFields": [
+    {
+      "name": "kind",
+      "type": "Literal<NECROMANCE>",
+      "meaning": "旧version2/3と識別する。"
+    },
+    {
+      "name": "schemaVersion",
+      "type": "Literal<1.0.0>",
+      "meaning": "新しい保存のschema。ゲーム規則版ではない。"
+    },
+    {
+      "name": "rules",
+      "type": "PublishedRulesBinding",
+      "meaning": "family/実行rulesetVersion、基礎/技能/イベント/マスタ/パッケージ/生成器の版とdigest。"
+    },
+    {
+      "name": "worldId",
+      "type": "WorldId",
+      "meaning": "同一世界のlineage。再開で再発行しない。"
+    },
+    {
+      "name": "revision",
+      "type": "NonnegativeSafeInteger",
+      "meaning": "CASと一致する確定世代。"
+    }
+  ],
+  "sections": [
+    {
+      "name": "identity",
+      "owner": "WORLD_OWNER",
+      "fields": [
+        {
+          "name": "protagonistId",
+          "type": "ActorId",
+          "meaning": "一世界の主人公。actors.protagonistを参照。"
+        },
+        {
+          "name": "companionSoulId",
+          "type": "NonActorSoulId",
+          "meaning": "同居する親友本人。actors/owned/deployedへ入れない。"
+        },
+        {
+          "name": "displayName",
+          "type": "ValidatedName",
+          "meaning": "音節命名または既存の命名検閲済み表示名。IDを名前から作らない。"
+        },
+        {
+          "name": "masterSeed",
+          "type": "Uint32",
+          "meaning": "新しい規則の正規初期化で決めたseed。実日時を乱数代わりにしない。"
+        },
+        {
+          "name": "prngStates",
+          "type": "Map<RandomDomain,Uint32>",
+          "meaning": "戦闘/生成/競合等の領域ごとに状態とアルゴリズム版を固定。"
+        }
+      ]
+    },
+    {
+      "name": "actors",
+      "owner": "WORLD_OWNER",
+      "fields": [
+        {
+          "name": "protagonist",
+          "type": "ProtagonistPersistentState",
+          "meaning": "本人の身体/資格とidentityへの参照。二重成長の正本はprogression、現在資源はinventory.resourcesByOwner。"
+        },
+        {
+          "name": "undeadById",
+          "type": "Map<UndeadId,UndeadPersistentState>",
+          "meaning": "最大12の所持核、由来/身体/機会/勝利結果、種/個体育成、学習、特性、お気に入り、具現/離散状態。"
+        },
+        {
+          "name": "releasedIds",
+          "type": "Set<UndeadId>",
+          "meaning": "解放済みIDの墓標。所持には数えず、同じIDを再生成しない。"
+        },
+        {
+          "name": "otherActors",
+          "type": "Map<ActorId,ParticipantDefinition>",
+          "meaning": "NPC/救援/敵/勢力員。主人公固有の魂・二重成長条件を複製しない。"
+        }
+      ]
+    },
+    {
+      "name": "ownership",
+      "owner": "PROTAGONIST",
+      "fields": [
+        {
+          "name": "ownedUndeadIds",
+          "type": "UniqueList<UndeadId,0..12>",
+          "meaning": "actorsの核との一対一参照。"
+        },
+        {
+          "name": "deployedIds",
+          "type": "OrderedUniqueList<UndeadId,0..3>",
+          "meaning": "所持から選ぶ。待機は所持との差集合で、戦闘中の追加投入ではない。"
+        },
+        {
+          "name": "acquisitionOpportunities",
+          "type": "Map<OpportunityId,AcquisitionOpportunity>",
+          "meaning": "適格な身体、決着、AVAILABLE/ACQUIRED/RESEARCHED/SKIPPED、消費結果IDを記録する。"
+        },
+        {
+          "name": "lineageRegistry",
+          "type": "Map<StableId,OriginBinding>",
+          "meaning": "人物由来/人格拘束/複製魂等を変成や名前変更で失わない。"
+        }
+      ]
+    },
+    {
+      "name": "inventory",
+      "owner": "OWNER_SCOPED",
+      "fields": [
+        {
+          "name": "assetsById",
+          "type": "Map<ItemId,OwnedAsset>",
+          "meaning": "武具/一般素材/財布。核/同居魂/装備ソウルの種別を混ぜない。"
+        },
+        {
+          "name": "resourcesByOwner",
+          "type": "Map<ActorId,Resources>",
+          "meaning": "HP/SP/通常消耗品/費用結果。主人公と各死霊のSP所有を分離。"
+        },
+        {
+          "name": "pendingLoot",
+          "type": "List<PendingLoot>",
+          "meaning": "未精算と確定済みの戦利品、遭遇/結果IDの対応。"
+        }
+      ]
+    },
+    {
+      "name": "progression",
+      "owner": "OWNER_SCOPED",
+      "fields": [
+        {
+          "name": "heroGrowth",
+          "type": "NecromanceGrowth",
+          "meaning": "本人の勇者系level/xp。"
+        },
+        {
+          "name": "necromancyGrowth",
+          "type": "NecromanceGrowth",
+          "meaning": "本人の死霊術系level/xp。"
+        },
+        {
+          "name": "learning",
+          "type": "Map<ActorId,LearningState>",
+          "meaning": "未発見/未習得/習得、由来、発見/指導/初回事件の結果ID。"
+        },
+        {
+          "name": "loadouts",
+          "type": "Map<ActorId,Loadout>",
+          "meaning": "中核、本人の勇者2/死霊術1/自由1、死霊固有最大2/選択特性1、武器基礎/応用と共通講習。"
+        },
+        {
+          "name": "rewardLedger",
+          "type": "Map<RewardId,GrowthReceipt>",
+          "meaning": "獲得前所持集合、各系/個体の付与前後/上限/破棄分。支払いと資産の増減も同一結果へ帰属。"
+        }
+      ]
+    },
+    {
+      "name": "expedition",
+      "owner": "PROTAGONIST",
+      "fields": [
+        {
+          "name": "expeditionId",
+          "type": "ExpeditionId",
+          "meaning": "安全点の準備確定から帰還まで。"
+        },
+        {
+          "name": "location",
+          "type": "Location",
+          "meaning": "chapter/region/depth/storyStageを分離。B0は深度外、EXは100の物語状態。"
+        },
+        {
+          "name": "registeredSafePoints",
+          "type": "Set<SafePointId>",
+          "meaning": "接続済み経路と本人登録。世界通路開放だけで登録しない。"
+        },
+        {
+          "name": "dispersedIds",
+          "type": "Set<UndeadId>",
+          "meaning": "同じ戦闘/遠征への再投入を禁止。読込を無料再構成にしない。"
+        },
+        {
+          "name": "pendingContinuation",
+          "type": "ActionContinuationOrNull",
+          "meaning": "入力障壁で止まった受理済み行動と残予算。元行動IDを保つ。"
+        }
+      ]
+    },
+    {
+      "name": "combat",
+      "owner": "ENCOUNTER_OR_NULL",
+      "fields": [
+        {
+          "name": "encounterId",
+          "type": "EncounterIdOrNull",
+          "meaning": "戦闘がなければcombat全体をnull。"
+        },
+        {
+          "name": "phase",
+          "type": "CombatCheckpointPhase",
+          "meaning": "WAITING_INPUT/AUTO_PENDING/SETTLEDのみを確定チェックポイントにする。途中解決候補は確定保存に混ぜない。"
+        },
+        {
+          "name": "participants",
+          "type": "Map<ActorId,CombatParticipant>",
+          "meaning": "能力/装備/状態/所有資格とactor/resourceへの参照。HP/SPはinventory.resourcesByOwnerだけが正本。救援は出撃枠外、同居魂は参加者外。"
+        },
+        {
+          "name": "timeline",
+          "type": "CtbTimeline",
+          "meaning": "ctbNow、正の次回待ち、保存したtieKey/機会seq、準備中行動、期限と終了判定のカーソル。"
+        },
+        {
+          "name": "policies",
+          "type": "Map<UndeadId,NecromancePolicy>",
+          "meaning": "安全点の既定と戦闘中の方針を区別。"
+        },
+        {
+          "name": "directive",
+          "type": "DirectiveOrNull",
+          "meaning": "未実行は全体1件。対象個体/固有行動/対象/次の自然機会/入力IDを記録。"
+        },
+        {
+          "name": "form",
+          "type": "NecromanceFormStateWithSources",
+          "meaning": "未習得/準備/発動可能/ACTIVE/RECOVERING、準備期間、寄与元行動と効果/結果、残り機会/通常行動、起動結果。"
+        },
+        {
+          "name": "effects",
+          "type": "Map<EffectId,TypedEffect>",
+          "meaning": "出所/作成時の値、FORM_BOUNDかSKILL_DEADLINE、期限単位とowner、持続/使用済みを別に記録。"
+        },
+        {
+          "name": "resolution",
+          "type": "ResolutionCursor",
+          "meaning": "同点/終了/精算結果ID/正規入力とPRNG領域への参照、確定前/確定後の境界。PRNGを複製保存しない。"
+        }
+      ]
+    },
+    {
+      "name": "clock",
+      "owner": "WORLD",
+      "fields": [
+        {
+          "name": "tick",
+          "type": "NonnegativeSafeInteger",
+          "meaning": "確定世界時刻。前景msや実日時差を加算しない。"
+        },
+        {
+          "name": "acceptedTarget",
+          "type": "NonnegativeSafeInteger",
+          "meaning": "本人の確定行動が受理させた処理到達点。CPUが自分で伸ばさない。"
+        },
+        {
+          "name": "conversion",
+          "type": "ExactTimeConversion",
+          "meaning": "規則に固定した正の整数p/q、パーティー領域のcarry（0以上q未満）。値の発行は後続Rules。"
+        },
+        {
+          "name": "pendingActions",
+          "type": "List<ScheduledAction>",
+          "meaning": "dueTick/causalLayer/phase/stableOwnerKey/actionSeq、残時間と入力障壁。"
+        },
+        {
+          "name": "pauseIntent",
+          "type": "Set<PersistentPauseReason>",
+          "meaning": "MANUALと保存可能な故障診断。保存不能時のlive故障は最後の確定状態の外側で保持し、再読込の検査で再構成。HIDDEN/READING/INPUT_WAITは実際の状態から合成。"
+        }
+      ]
+    },
+    {
+      "name": "world",
+      "owner": "WORLD",
+      "fields": [
+        {
+          "name": "factions",
+          "type": "Map<FactionId,FactionState>",
+          "meaning": "各勢力の能力/目的/物資/既知経路/運搬/損耗/在庫/予定。"
+        },
+        {
+          "name": "claims",
+          "type": "Map<ResourceInstanceId,Claim>",
+          "meaning": "AVAILABLE/RESERVED/ENGAGED/SETTLED、所有者、期限、候補集合と領域分離抽選入力/結果。"
+        },
+        {
+          "name": "qualifications",
+          "type": "Map<OwnerId,QualificationState>",
+          "meaning": "本人別の課題/非殺傷試験/将位認定。魔王死亡とは別。"
+        },
+        {
+          "name": "routes",
+          "type": "Map<RouteId,RouteState>",
+          "meaning": "共通の通路状態。本人の到達/安全点登録とは別。"
+        }
+      ]
+    },
+    {
+      "name": "story",
+      "owner": "OWNER_SCOPED",
+      "fields": [
+        {
+          "name": "instances",
+          "type": "Map<EventInstanceId,StoryEventState>",
+          "meaning": "PERSONAL_STORY/SHARED_OPTIONAL/FACTION_JOB/REPEATABLE_EXPLORATIONと定義ID/所有/発生/参加/因果結果。"
+        },
+        {
+          "name": "facts",
+          "type": "Map<FactId,AuthoredFact>",
+          "meaning": "到達、勝敗/目的、死亡/解放、報告/報酬を別の事実にする。"
+        },
+        {
+          "name": "soulStory",
+          "type": "AuthoredSoulStoryState",
+          "meaning": "本人の著作事件結果で一度進む損耗/関係/習得。発動回数やCPU討伐で更新しない。"
+        }
+      ]
+    },
+    {
+      "name": "knowledge",
+      "owner": "VIEWER_SCOPED",
+      "fields": [
+        {
+          "name": "factsByViewer",
+          "type": "Map<ViewerId,KnownFacts>",
+          "meaning": "観測/伝聞/報告の出所、観測tick、開示条件。世界の全事実と区別。"
+        },
+        {
+          "name": "noticesByViewer",
+          "type": "Map<ViewerId,Notices>",
+          "meaning": "既知情報から射影、因果結果で重複排除/集約、既読を記録。隠れた件数も公開しない。"
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "owner": "WORLD",
+      "fields": [
+        {
+          "name": "eventSeq",
+          "type": "NonnegativeSafeInteger",
+          "meaning": "確定観測イベントの単調seq。"
+        },
+        {
+          "name": "outbox",
+          "type": "List<CommittedEventEnvelope>",
+          "meaning": "同じ確定トランザクションで記録し、保存成功後にだけ配送する。"
+        },
+        {
+          "name": "deliveryCursor",
+          "type": "Map<ObserverId,EventCursor>",
+          "meaning": "再配送でドメイン処理を再実行せず、UIの失敗を勝敗/支払い失敗へ変えない。"
+        }
+      ]
+    },
+    {
+      "name": "receipts",
+      "owner": "PRODUCER_SCOPED",
+      "fields": [
+        {
+          "name": "producerHighWater",
+          "type": "Map<ProducerId,ActionSeq>",
+          "meaning": "圧縮後も処理済みseqを失わない。"
+        },
+        {
+          "name": "recentResults",
+          "type": "Map<CommandId,CommandReceipt>",
+          "meaning": "入力digestと結果ID。保持内の同ID同内容は記録済み結果を返し、内容不一致は拒否。"
+        },
+        {
+          "name": "effectAndRewardTombstones",
+          "type": "Map<ResultId,SettlementBinding>",
+          "meaning": "報酬/習得/獲得/解放/不可逆事件の二重処理を防ぐ恒久の最小記録。"
+        }
+      ]
+    },
+    {
+      "name": "presentation",
+      "owner": "VIEWER_SCOPED",
+      "fields": [
+        {
+          "name": "storyDisplay",
+          "type": "DisplayCursor",
+          "meaning": "開いていた会話/記事/ページ/既読。表示の復帰で結果を再確定しない。"
+        },
+        {
+          "name": "draft",
+          "type": "UncommittedDraftOrNull",
+          "meaning": "保存する場合も未確定と明記。資源/形態/予約/時間をまだ変えていない。"
+        },
+        {
+          "name": "preferences",
+          "type": "DisplayPreferences",
+          "meaning": "音量/速度等の表示設定。PRNG・費用・世界時間へ作用させない。"
+        }
+      ]
+    }
+  ],
+  "invariants": [
+    {
+      "id": "SAVE-VERSION",
+      "section": "rules",
+      "rule": "kind/schemaと対応済みの実行規則/出所を同時検査。設計版/基礎版を代入しない。"
+    },
+    {
+      "id": "SAVE-IDENTITY",
+      "section": "identity",
+      "rule": "同居魂は非アクター。IDは名前から独立し、world/由来/発生seqの領域分離で安定化。"
+    },
+    {
+      "id": "SAVE-OWNERSHIP",
+      "section": "ownership",
+      "rule": "核/所持/出撃の参照整合、12/3上限、同一核/身体/機会の重複と人物由来の迂回を拒否。"
+    },
+    {
+      "id": "SAVE-GROWTH",
+      "section": "progression",
+      "rule": "個体育成/両系/連結補正を分離。報酬と獲得前所持集合を一度だけ計上。"
+    },
+    {
+      "id": "SAVE-EXPEDITION",
+      "section": "expedition",
+      "rule": "離散個体は同じ遠征に戻らない。読込や方針変更で再構成しない。"
+    },
+    {
+      "id": "SAVE-COMBAT",
+      "section": "combat",
+      "rule": "保存された同点順・機会・待ち・予約を復元し、一入力/一費用/一行動を保つ。"
+    },
+    {
+      "id": "SAVE-FORM",
+      "section": "combat",
+      "rule": "印の出所/期間/異なる機会、ACTIVE残り/スキップ、解除/回復回数を整合。"
+    },
+    {
+      "id": "SAVE-EFFECT",
+      "section": "combat",
+      "rule": "FORM_BOUNDとSKILL_DEADLINEを分離。最終の有限防護/支援を形態解除だけで消さない。"
+    },
+    {
+      "id": "SAVE-CLOCK",
+      "section": "clock",
+      "rule": "tick<=acceptedTarget、p/qは正の固定整数、carryは0<=carry<q。実日時補完なし。"
+    },
+    {
+      "id": "SAVE-WORLD",
+      "section": "world",
+      "rule": "CPUは既存時間内の実行のみ。入力障壁/同tick因果層を越えて未確定を公開しない。"
+    },
+    {
+      "id": "SAVE-STORY",
+      "section": "story",
+      "rule": "事件の所有と固定の不可逆結果を保持。CPU先行/試験勝利を主人公終幕や人物死亡にしない。"
+    },
+    {
+      "id": "SAVE-KNOWLEDGE",
+      "section": "knowledge",
+      "rule": "未開示情報を本文/名前/件数/イベント配送先からも漏らさない。"
+    },
+    {
+      "id": "SAVE-RECEIPT",
+      "section": "receipts",
+      "rule": "同じID/内容は記録済み結果、異内容はID_CONFLICT。古いseqは結果が圧縮済みでも再実行しない。"
+    },
+    {
+      "id": "SAVE-ATOMIC",
+      "section": "storage",
+      "rule": "確定状態・資源・ID/receipt・イベントoutbox・meta/backupを単一のCAS書込みで更新。"
+    },
+    {
+      "id": "SAVE-RECOVERY",
+      "section": "storage",
+      "rule": "未知版/破損/競合/容量/計算故障で元を保持し停止。原本退避に失敗した置換は中止。"
+    },
+    {
+      "id": "SAVE-PRESENTATION",
+      "section": "presentation",
+      "rule": "下書き/演出/既読/速度変更はドメインの命令・資源・時間・PRNGを変更しない。"
+    }
+  ],
+  "identityPolicy": {
+    "idSyntax": "[A-Za-z0-9_-]{1,96}",
+    "sources": [
+      "worldId",
+      "definitionId",
+      "stableOwnerId",
+      "occurrenceOrActionSeq",
+      "purposeDomain"
+    ],
+    "displayNameIsId": false,
+    "heroSoulIsActor": false,
+    "reconstructionKeepsIndividualId": true,
+    "releasedIdsReused": false,
+    "oneBodyOneOpportunityOneIndividual": true
+  },
+  "events": {
+    "status": "DESIGN_ONLY",
+    "envelopeFields": [
+      "eventContractVersion",
+      "worldId",
+      "eventId",
+      "seq",
+      "ownerId",
+      "causalResultId",
+      "causeCommandId",
+      "worldTick",
+      "causalLayer",
+      "timeDomain",
+      "kind",
+      "payload"
+    ],
+    "timeDomains": [
+      "WORLD_TICK",
+      "ENCOUNTER_CTB",
+      "ACTOR_OPPORTUNITY"
+    ],
+    "kinds": [
+      {
+        "kind": "ACQUISITION_RESOLVED",
+        "channel": "DOMAIN",
+        "payloadFields": [
+          "opportunityId",
+          "bodyId",
+          "victoryResultId",
+          "choice",
+          "individualIdOrNull",
+          "materialResultIdOrNull"
+        ],
+        "settlement": "資格と空き所持、機会消費、個体/素材のどちらか一つを同時確定。",
+        "available": false
+      },
+      {
+        "kind": "PARTY_PREPARED",
+        "channel": "DOMAIN",
+        "payloadFields": [
+          "safePointId",
+          "expeditionId",
+          "deployedIds",
+          "core",
+          "loadoutDigest"
+        ],
+        "settlement": "登録安全点でのみ編成と装着を確定。準備からの回復/再構成は別の明示行動。",
+        "available": false
+      },
+      {
+        "kind": "GROWTH_GRANTED",
+        "channel": "DOMAIN",
+        "payloadFields": [
+          "rewardId",
+          "preAcquisitionOwnedIds",
+          "growthReceipts"
+        ],
+        "settlement": "両系と獲得前の全所持へ一度。所持数で分割しない。",
+        "available": false
+      },
+      {
+        "kind": "ABILITY_LEARNED",
+        "channel": "DOMAIN",
+        "payloadFields": [
+          "actorId",
+          "abilityId",
+          "sourceResultId"
+        ],
+        "settlement": "習得を一度記録。装着やカタログ閲覧と区別。",
+        "available": false
+      },
+      {
+        "kind": "FORM_CHANGED",
+        "channel": "DOMAIN",
+        "payloadFields": [
+          "protagonistId",
+          "periodId",
+          "before",
+          "after",
+          "sourceResultIds"
+        ],
+        "settlement": "主人公の形態/準備/回復だけを更新。解決済み防護/支援の期限を別管理。",
+        "available": false
+      },
+      {
+        "kind": "ACTION_RESOLVED",
+        "channel": "DOMAIN",
+        "payloadFields": [
+          "encounterId",
+          "actorId",
+          "opportunitySeq",
+          "actionId",
+          "resourceChanges",
+          "effectResultIds"
+        ],
+        "settlement": "費用・一機会一行動・持続・次回待ちを原子的に確定。",
+        "available": false
+      },
+      {
+        "kind": "COMBAT_SETTLED",
+        "channel": "DOMAIN",
+        "payloadFields": [
+          "encounterId",
+          "objectiveResult",
+          "rewardResultIds",
+          "returnState"
+        ],
+        "settlement": "勝利/敗北/救援/撤退と報酬を一度精算。固定人物の死亡は固有事件の資格からだけ更新。",
+        "available": false
+      },
+      {
+        "kind": "CLOCK_ADVANCED",
+        "channel": "DOMAIN",
+        "payloadFields": [
+          "fromTick",
+          "toTick",
+          "acceptedActionId",
+          "conversionCarry"
+        ],
+        "settlement": "CTB経過/正規所要時間だけから更新。CPU自体は受理到達点を伸ばさない。",
+        "available": false
+      },
+      {
+        "kind": "WORLD_ACTION_SETTLED",
+        "channel": "DOMAIN",
+        "payloadFields": [
+          "ownerId",
+          "scheduledActionId",
+          "resultId",
+          "claimChanges",
+          "resourceChanges"
+        ],
+        "settlement": "期限→精算→権利→判断の因果順で実結果を残す。",
+        "available": false
+      },
+      {
+        "kind": "STORY_RESULT_COMMITTED",
+        "channel": "DOMAIN",
+        "payloadFields": [
+          "instanceId",
+          "scope",
+          "ownerId",
+          "factIds",
+          "authoredDefinitionId"
+        ],
+        "settlement": "到達・知識・勝敗・死亡/解放・報告を別事実にする。CPUが主人公固有結果を確定しない。",
+        "available": false
+      },
+      {
+        "kind": "KNOWLEDGE_RECORDED",
+        "channel": "DOMAIN",
+        "payloadFields": [
+          "viewerId",
+          "factIds",
+          "source",
+          "observedAtTick",
+          "disclosureRuleId"
+        ],
+        "settlement": "正規の観測/報告だけを知識へ射影。表示側のポーリングで更新しない。",
+        "available": false
+      },
+      {
+        "kind": "NOTICE_ACKNOWLEDGED",
+        "channel": "PRESENTATION",
+        "payloadFields": [
+          "viewerId",
+          "noticeIds"
+        ],
+        "settlement": "既読だけを更新。世界時刻/報酬/事件結果に作用しない。",
+        "available": false
+      }
+    ],
+    "publication": "AFTER_DURABLE_ATOMIC_COMMIT",
+    "observers": "READ_ONLY_IMMUTABLE_VIEWER_PROJECTION",
+    "listenerFailureChangesSettlement": false,
+    "historyDeliveryCreatesCommands": false
+  },
+  "receipts": {
+    "identity": [
+      "worldId",
+      "producerId",
+      "actionSeq",
+      "commandId",
+      "inputDigest"
+    ],
+    "sameIdSameContent": "RETURN_STORED_RESULT",
+    "sameIdDifferentContent": "ID_CONFLICT",
+    "evictedResult": "RESULT_EVICTED_NO_REEXECUTION",
+    "highWaterNeverPruned": true,
+    "irreversibleResultTombstonesNeverPruned": true,
+    "cacheRetention": "EXPLICIT_PUBLISHED_RULES_VALUE_REQUIRED",
+    "fullCheckpointIncludesOutbox": true,
+    "pendingCommandPolicy": "AT_MOST_ONE_ACCEPTED_PENDING_COMMAND_PER_PRODUCER; TERMINAL_SEQ_ADVANCES_HIGH_WATER"
+  },
+  "migrations": [
+    {
+      "id": "LEGACY_LOCAL_1_TO_2",
+      "source": "LEGACY_LOCAL_V1",
+      "target": "LEGACY_LOCAL_V2",
+      "policy": "EXISTING_CODEC_ONLY",
+      "copyFields": [
+        "既存decodeLocalSaveが保持する旧契約"
+      ],
+      "original": "ARCHIVE_BEFORE_COMMIT",
+      "newMode": false
+    },
+    {
+      "id": "LOCAL_2_NAME_ONLY",
+      "source": "LEGACY_LOCAL_V2",
+      "target": "NECROMANCE_DESIGN",
+      "policy": "EXPLICIT_NEW_GAME_PREFERENCE_ONLY",
+      "copyFields": [
+        "profile.playerName -> identity.displayName"
+      ],
+      "preconditions": [
+        "明示的な新規開始で引継ぎを選ぶ",
+        "SyllableNameGenerator.isNameAllowedで現在の検閲を通す",
+        "元のraw保存/メタ/バックアップを無変更で保全"
+      ],
+      "newMode": true
+    },
+    {
+      "id": "WORLD_3_NAME_ONLY",
+      "source": "LEGACY_WORLD_V3",
+      "target": "NECROMANCE_DESIGN",
+      "policy": "EXPLICIT_NEW_GAME_PREFERENCE_ONLY",
+      "copyFields": [
+        "parties[humanPartyId].profile.playerName -> identity.displayName"
+      ],
+      "preconditions": [
+        "人のpartyだけから選ぶ",
+        "明示的な新規開始で引継ぎを選ぶ",
+        "現在の命名検閲を通す",
+        "旧世界を読み取りだけで保全"
+      ],
+      "newMode": true
+    },
+    {
+      "id": "FOUNDATION_NOT_SAVE",
+      "source": "NECROMANCE_FOUNDATION_1",
+      "target": "NECROMANCE_DESIGN",
+      "policy": "REJECT_AS_SAVE",
+      "copyFields": [],
+      "newMode": true
+    },
+    {
+      "id": "UNKNOWN_VERSION",
+      "source": "UNKNOWN_OR_FUTURE",
+      "target": "ANY",
+      "policy": "PRESERVE_AND_REFUSE",
+      "copyFields": [],
+      "newMode": false
+    }
+  ],
+  "neverCopyToNewMode": [
+    "旧進行/最深到達/章/安全点",
+    "単一XP/能力/財布/武具/装備ソウル",
+    "生者の仲間/四ロール/前後衛",
+    "旧84技/武器・技熟練/戦績/権能/試練",
+    "旧競争世界seed/PRNG/時計/CPU/キュー",
+    "旧討伐/封印/先着/資格/報酬",
+    "旧会話/新聞/人物の知識/魂の物語状態",
+    "旧戦闘途中/HP・SP/状態/変身の推測値"
+  ],
+  "recoveryProcedures": [
+    {
+      "id": "EXPORT_ORIGINAL",
+      "steps": [
+        "原本を解釈/正規化する前にraw bytes（既存のstructured-clone破損は可能な形式の原本）を保持する",
+        "元のbytesのSHA-256と出所kind/schemaを添えて別に書き出す",
+        "失敗しても現在保存/旧DBを置き換えない"
+      ]
+    },
+    {
+      "id": "RESTORE_BACKUP",
+      "steps": [
+        "候補をその版の対応済みcodecで検査する",
+        "現在のraw/meta/backupを先にarchiveする",
+        "比較したrevision/generationをCASで検査し一件の候補を丸ごと採用する",
+        "財布合算/全快/世界時刻補完/戦闘終了への投影をしない"
+      ]
+    },
+    {
+      "id": "START_NEW_MODE",
+      "steps": [
+        "旧DBを保持し、新DBに別の初期状態を作る意思を確認する",
+        "新Runtime/実行規則未対応なら開始せずUNIMPLEMENTED_RULESETで止める",
+        "表示名の明示引継ぎ以外は新しい正規初期化を通す",
+        "新DBの既存スロットがあればarchive成功後だけ置換する"
+      ]
+    },
+    {
+      "id": "RECOVER_CONFLICT_OR_FAILURE",
+      "steps": [
+        "最後の確定状態と未保存候補を分けて停止する",
+        "競合は最新の完全読込か候補の退避を明示選択する",
+        "同じ元コマンドIDで再保存する。予備のIDを作って費用/報酬を再実行しない",
+        "保存成功後にだけイベントを再配送し、同tickの部分状態を出さない"
+      ]
+    }
+  ],
+  "paperCases": [
+    {
+      "id": "ACTIVE_LAST_GUARD",
+      "input": "最終本人機会で魔神防護を確定後に再開",
+      "expected": "形態は解除済みでもSKILL_DEADLINEの防護と作成時の値が次の本人機会開始まで残る。",
+      "observationKind": "DESIGN_CASE_NOT_EXECUTED",
+      "runtimeResult": null
+    },
+    {
+      "id": "DISPERSED_RESUME",
+      "input": "死霊離散後に戦闘途中を再開",
+      "expected": "個体ID/核/成長は同じで、同戦闘/遠征へ戻らない。",
+      "observationKind": "DESIGN_CASE_NOT_EXECUTED",
+      "runtimeResult": null
+    },
+    {
+      "id": "REWARD_ACQUISITION",
+      "input": "同じ勝利から育成と新個体獲得を再送",
+      "expected": "獲得前の全所持集合に一回育成、機会を一回消費、新個体は同決着の経験を重複取得しない。",
+      "observationKind": "DESIGN_CASE_NOT_EXECUTED",
+      "runtimeResult": null
+    },
+    {
+      "id": "INPUT_ID_CONFLICT",
+      "input": "同じコマンドIDで別の指示を送信",
+      "expected": "ID_CONFLICTで拒否し、元の予約/資源/結果を保持する。",
+      "observationKind": "DESIGN_CASE_NOT_EXECUTED",
+      "runtimeResult": null
+    },
+    {
+      "id": "PRUNED_RECEIPT",
+      "input": "保持期間外の処理済みseqを再送",
+      "expected": "RESULT_EVICTEDで拒否し、high-water/tombstoneから再実行を防ぐ。",
+      "observationKind": "DESIGN_CASE_NOT_EXECUTED",
+      "runtimeResult": null
+    },
+    {
+      "id": "TIME_CARRY",
+      "input": "短い戦闘を分けて保存/再開",
+      "expected": "p/qとcarryをパーティー領域で保持し、時間を捨てたり二重計上しない。",
+      "observationKind": "DESIGN_CASE_NOT_EXECUTED",
+      "runtimeResult": null
+    },
+    {
+      "id": "SAME_TICK_CAS",
+      "input": "同tick複数因果層の処理中に保存失敗",
+      "expected": "最後の完了tickを保持、部分公開なし。候補は同じ入力から再処理する。",
+      "observationKind": "DESIGN_CASE_NOT_EXECUTED",
+      "runtimeResult": null
+    },
+    {
+      "id": "HIDDEN_NOTIFICATION",
+      "input": "未開示の死亡をCPUが観測",
+      "expected": "主人公の知識/開示を満たすまで本文/見出し/件数を出さない。",
+      "observationKind": "DESIGN_CASE_NOT_EXECUTED",
+      "runtimeResult": null
+    },
+    {
+      "id": "PERSONAL_STORY_CPU",
+      "input": "CPUが共有任意の目標や非殺傷試験で勝利",
+      "expected": "本人の固有事件/魔王死亡/終幕/魂損耗を完了にしない。",
+      "observationKind": "DESIGN_CASE_NOT_EXECUTED",
+      "runtimeResult": null
+    },
+    {
+      "id": "OLD_PROGRESS_IMPORT",
+      "input": "旧版の高レベル/全技能/資産を新方式へ取込",
+      "expected": "原本は旧版のまま保持し、明示選択した検閲済み名以外はコピーしない。",
+      "observationKind": "DESIGN_CASE_NOT_EXECUTED",
+      "runtimeResult": null
+    },
+    {
+      "id": "CORRUPT_UNKNOWN",
+      "input": "未知のruleset/schemaや破損を読込",
+      "expected": "PRESERVE_AND_REFUSE。推測で欠落を初期値/習得済みへ補完しない。",
+      "observationKind": "DESIGN_CASE_NOT_EXECUTED",
+      "runtimeResult": null
+    },
+    {
+      "id": "DRAFT_VS_COMMIT",
+      "input": "未確定の起動/指示下書きと確定入力をそれぞれ再開",
+      "expected": "下書きは未支払い、確定入力は同じ結果へ復元。どちらも二重支払/無料発動を作らない。",
+      "observationKind": "DESIGN_CASE_NOT_EXECUTED",
+      "runtimeResult": null
+    }
+  ],
+  "sourceReferences": {
+    "localReader": {
+      "path": "packages/core-runtime/src/store/LocalSaveCodec.ts",
+      "symbol": "export function decodeLocalSave",
+      "line": 26,
+      "sha256": "e697049f8f67821d44522791d1f6d6eb3a5b61df3e181a0da2e5cef31e8fdda1"
+    },
+    "localStore": {
+      "path": "packages/core-runtime/src/store/GameSaveStore.ts",
+      "symbol": "export class GameSaveStore",
+      "line": 61,
+      "sha256": "01b669b0cf90a190a139add93ee1987f52e3d469e6c327e1ddc0bbc2b56c4ae0"
+    },
+    "atomicStorage": {
+      "path": "packages/core-runtime/src/store/LocalSaveStorage.ts",
+      "symbol": "export class IndexedDbSaveAdapter",
+      "line": 62,
+      "sha256": "b3a5d5094e1ef916e237f9518ab810a2b63f24a32eea95287f118103aedd07e6"
+    },
+    "worldReader": {
+      "path": "packages/core-runtime/src/world/WorldSaveCodec.ts",
+      "symbol": "export function decodeWorldSave",
+      "line": 89,
+      "sha256": "daa1cda81da98b59a3416c851a453a4245bb4e42b2d066c83ae7161392dd11fc"
+    },
+    "worldStore": {
+      "path": "packages/core-runtime/src/world/WorldSaveStore.ts",
+      "symbol": "export class WorldSaveStore",
+      "line": 7,
+      "sha256": "3d97f8bbe37a429cacc046f47ffdb8abe1c79b488009b64e3e9afd923bad834b"
+    },
+    "worldTypes": {
+      "path": "packages/core-runtime/src/world/WorldTypes.ts",
+      "symbol": "export interface WorldSaveV3",
+      "line": 42,
+      "sha256": "db9c80d6d5efa93dbd2e4ef8043050ebcae9760a05895b0f97735b69f539468f"
+    },
+    "eventBus": {
+      "path": "packages/core-runtime/src/events/GlobalEventBus.ts",
+      "symbol": "export class GlobalEventBus",
+      "line": 41,
+      "sha256": "4d7588c0303342db251e7fa89c2180d8fd12a27a0c17738522bdd6e1b1a8e936"
+    },
+    "cloud": {
+      "path": "packages/core-runtime/src/cloud/CloudCheckpoint.ts",
+      "symbol": "export function createCloudCheckpoint",
+      "line": 111,
+      "sha256": "8d1405bced1af8bec1283777ab3d3050dc5f5ae8c06288f6a37b8ba4beba721f"
+    },
+    "uiNamespaces": {
+      "path": "packages/ui-client/src/main.ts",
+      "symbol": "const worldAdapter=",
+      "line": 78,
+      "sha256": "1329cf8a2801f965a1e55dfa5cd46cbfa7a69ce4111ca56e53813d7cbdaeee3b"
+    },
+    "foundation": {
+      "path": "packages/cardinal-engine/src/necromance/NecromanceTypes.ts",
+      "symbol": "export type NecromanceFormState",
+      "line": 29,
+      "sha256": "76212260d68614124c7c4ad86fb36050da4a2b91d74134b05646a04a4e8c704b"
+    },
+    "assetLedger": {
+      "path": "docs/specs/necromance_legacy_skill_ledger.json",
+      "symbol": "NB-LEGACY-ASSET-LEDGER-1.0.0",
+      "line": 3,
+      "sha256": "e9569fb66dbabe298d0e3cb7a01c3ea2d715e220d7f60cb0532eb7882db4a391"
+    }
+  },
+  "implementationGates": [
+    {
+      "task": "NB1-05",
+      "requires": "新MCP/CLIの保存/イベント型を宣言/診断へ接続。未実装codecを成功として返さない。"
+    },
+    {
+      "task": "NB1-06",
+      "requires": "意味入力/事件/知識/物語の定義と版/出所をベイクへ束縛。"
+    },
+    {
+      "task": "NB1-07",
+      "requires": "同期/出所/旧再生/未知版/不正入力/改変の互換監査。"
+    },
+    {
+      "task": "NB1-08",
+      "requires": "型/保存/再開の検証コマンドと実装済み能力の完了ゲート。未実装の実戦監査を成功扱いにしない。"
+    },
+    {
+      "task": "NB2-01",
+      "requires": "個体獲得/編成/報酬の実トランザクションと保存codec/復旧の最初の接続。"
+    },
+    {
+      "task": "NB2-02",
+      "requires": "指揮/自律/CTB/予約/効果とイベント配送を接続。"
+    },
+    {
+      "task": "NB2-03",
+      "requires": "形態/印/期限/一時負荷と不可逆物語状態の分離・途中再開。"
+    },
+    {
+      "task": "NB5-02",
+      "requires": "世界時計/予定/因果層/入力障壁/事件所有の実保存。"
+    },
+    {
+      "task": "NB6-04",
+      "requires": "長期の容量/保持/複数勢力と旧版再生・移行対象の監査。"
+    },
+    {
+      "task": "NB7-03",
+      "requires": "実機I/O、更新/オフライン/容量/複数タブ/クラウドと復旧の公開判定。"
+    }
+  ],
+  "canonicalOwners": {
+    "displayName": "identity.displayName",
+    "prng": "identity.prngStates",
+    "heroGrowth": "progression.heroGrowth",
+    "necromancyGrowth": "progression.necromancyGrowth",
+    "individualGrowth": "actors.undeadById",
+    "currentResources": "inventory.resourcesByOwner",
+    "worldSchedule": "clock.pendingActions",
+    "activeForm": "combat.form",
+    "effectLifetimes": "combat.effects",
+    "rewardOnce": "progression.rewardLedger",
+    "inputOnce": "receipts",
+    "eventPublication": "events.outbox"
+  }
+}

@@ -211,3 +211,5 @@ NB0-01/02に続き、NB0-03/04/05/06でも設計成果物・関連資料・採�
 NB1-02では[基礎計算版](../specs/necromance_foundation_spec.md)を実装し、[新しい検証証跡](necromance-reframe/evidence/nb1-02-2026-11-05/review.md)へ型・生成・成長・出所・MCP/CLIと旧契約の回帰結果を残す。ゲーム実行用rulesetVersionは未発行で、戦闘/世界/保存/UIの導通は後続工程である。
 
 NB1-03では[旧84技・ソウル等の採否台帳](../specs/necromance_legacy_skill_ledger_spec.md)を整備した。武器動作7件、効果の抽出52件、新出所への再構築16件、旧版限定9件に整理し、実装・習得・移行とは別の設計採用として扱う。
+
+NB1-04では[保存・イベント・移行の設計契約](../specs/necromance_save_event_contract_spec.md)を整備し、旧個人/旧競争世界と新方式の領域・版・状態所有・再開/復旧を区別した。新codec/DBの実装や新方式の途中再開成功は後続工程である。

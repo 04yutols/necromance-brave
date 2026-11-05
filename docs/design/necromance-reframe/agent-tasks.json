@@ -324,6 +324,15 @@
       "prerequisites": [],
       "availability": "EXISTING",
       "note": "設計台帳の全件対応と現行参照の検査。新技能の実装/戦闘/移行の検査ではない。"
+    },
+    "audit-necromance-save-contract": {
+      "kind": "NODE_SCRIPT",
+      "command": "node scripts/audit-necromance-save-contract.mjs",
+      "prerequisites": [
+        "build-runtime"
+      ],
+      "availability": "EXISTING",
+      "note": "保存/イベントの設計整合と既存readerによる新形式拒否だけを検査。新codecの実行成功ではない。"
     }
   },
   "verificationProfiles": {
@@ -489,6 +498,16 @@
       "plannedChecks": [
         "84件の個別採否・理由と現行の全参照経路をレビューする",
         "旧ソウルと核/同居魂の非変換を確認する"
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "save-contract-design": {
+      "commands": [
+        "audit-necromance-save-contract"
+      ],
+      "plannedChecks": [
+        "個体/学習/形態/事件/時計と保存再開の状態所有をレビューする",
+        "旧領域保全、原本書出し/復旧、表示名以外の非移行を確認する"
       ],
       "requiresHumanOrDevice": false
     }
@@ -1203,7 +1222,7 @@
       "id": "NB1-04",
       "stage": "NB1",
       "title": "保存・イベント・移行の契約",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "DESIGN",
       "dependsOn": [
         "NB1-01"
@@ -1227,7 +1246,9 @@
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
         "docs/design/necromance-reframe/transformation-soul-cost-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/specs/necromance_foundation_spec.md",
+        "docs/specs/necromance_legacy_skill_ledger_spec.md"
       ],
       "entryPoints": [
         "packages/core-runtime/src/store/LocalSaveCodec.ts",
@@ -1245,19 +1266,31 @@
         "package.json",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/evidence/nb1-04-2026-11-05/"
       ],
       "deliverables": [
-        "保存・イベント・移行の契約"
+        "docs/specs/necromance_save_event_contract.json",
+        "docs/specs/necromance_save_event_contract_spec.md",
+        "保存領域/版・状態所有・12イベント・移行/復旧と12境界ケースの設計"
       ],
       "verificationProfiles": [
         "design",
-        "runtime"
+        "runtime",
+        "save-contract-design"
       ],
       "acceptanceCriteria": [
         "新規則を識別する版と保存領域、個体ID、編成、習得、変身、事件到達、世界状態を定義。旧個人保存・旧競争世界・新方式を区別し、原本の保持と復旧手順を用意する。移行する項目と移行しない項目を明記する"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/specs/necromance_save_event_contract.json",
+        "docs/specs/necromance_save_event_contract_spec.md",
+        "docs/design/necromance-reframe/evidence/nb1-04-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb1-04-2026-11-05/verification.json",
+        "docs/design/necromance-reframe/evidence/nb1-04-2026-11-05/plan-validation.json",
+        "docs/design/necromance-reframe/evidence/nb1-04-2026-11-05/contract-audit.json",
+        "docs/design/necromance-reframe/evidence/nb1-04-2026-11-05/commands.json"
+      ]
     },
     {
       "id": "NB1-05",
@@ -1288,7 +1321,9 @@
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
         "docs/design/necromance-reframe/transformation-soul-cost-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/specs/necromance_legacy_skill_ledger_spec.md",
+        "docs/specs/necromance_save_event_contract_spec.md"
       ],
       "entryPoints": [
         "docs/specs/cardinal_mcp_and_codex_skills_manifest.json",
@@ -1353,7 +1388,9 @@
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/transformation-soul-cost-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/specs/necromance_legacy_skill_ledger_spec.md",
+        "docs/specs/necromance_save_event_contract_spec.md"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/floors/CardinalFloorPackage.ts",
@@ -1412,7 +1449,9 @@
         "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/specs/necromance_legacy_skill_ledger_spec.md",
+        "docs/specs/necromance_save_event_contract_spec.md"
       ],
       "entryPoints": [
         "scripts/sync-masters.mjs",
@@ -1473,7 +1512,9 @@
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
         "docs/design/necromance-reframe/transformation-soul-cost-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/specs/necromance_legacy_skill_ledger_spec.md",
+        "docs/specs/necromance_save_event_contract_spec.md"
       ],
       "entryPoints": [
         "package.json",

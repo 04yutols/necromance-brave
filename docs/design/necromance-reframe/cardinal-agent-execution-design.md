@@ -139,3 +139,5 @@ NB1-01では採用済み規則を文書契約版 `NB-RULES-DESIGN-1.0.0`へ正�
 NB1-02の[基礎計算契約](../../specs/necromance_foundation_spec.md)と[公開マニフェスト](../../specs/necromance_foundation_manifest.json)は型・能力/費用・二重成長/連結補正・深度スケール・個体生成の実装入口である。基礎計算版1.0.0とゲーム実行用rulesetVersionを分離し、旧4大マスタの出所は保持する。新規則のMCP/CLIの全体対応はNB1-05、物語を含むコンパイル/ベイクはNB1-06、保存/Runtimeは対応する後続へ渡す。
 
 NB1-03の[採否台帳](../../specs/necromance_legacy_skill_ledger_spec.md)は旧84技と14骨格の装備ソウル、熟練/AI/鏡像/表示/手帳の現行参照を追う設計契約。新しい候補IDは実行用カタログや移行先へ解決しない。
+
+NB1-04の[保存/イベント契約](../../specs/necromance_save_event_contract_spec.md)は新方式のkind/schema・別DB・状態所有・12イベント・再送/復旧・表示名以外の非移行を定義する。読み書きは未実装で、新ゲームrulesetVersionも未発行。NB1-05以降とNB2/NB5/NB7の対応実装へ接続し、旧codecをcastで流用しない。

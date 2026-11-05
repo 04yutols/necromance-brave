@@ -1,0 +1,30 @@
+{
+  "scope": "NB1_04_DESIGN_AND_EXISTING_RUNTIME_REGRESSION",
+  "engineBuildPrerequisite": "docs/design/necromance-reframe/evidence/nb1-03-2026-11-05/commands.json",
+  "results": [
+    {
+      "command": "npm run build -w @necromance/core-runtime",
+      "exitCode": 0,
+      "elapsedMs": 1925,
+      "output": "docs/design/necromance-reframe/evidence/nb1-04-2026-11-05/build-runtime.txt"
+    },
+    {
+      "command": "node --test packages/core-runtime/dist/__tests__/local-save-recovery.test.js packages/core-runtime/dist/__tests__/cloud-checkpoints.test.js packages/core-runtime/dist/__tests__/event-contracts.test.js packages/core-runtime/dist/__tests__/world-runtime.test.js",
+      "exitCode": 0,
+      "elapsedMs": 2137,
+      "output": "docs/design/necromance-reframe/evidence/nb1-04-2026-11-05/runtime-regression.txt"
+    },
+    {
+      "command": "node scripts/audit-necromance-save-contract.mjs",
+      "exitCode": 0,
+      "elapsedMs": 197,
+      "output": "docs/design/necromance-reframe/evidence/nb1-04-2026-11-05/contract-audit.json"
+    },
+    {
+      "command": "node scripts/audit-necromance-legacy-ledger.mjs",
+      "exitCode": 0,
+      "elapsedMs": 39,
+      "output": "docs/design/necromance-reframe/evidence/nb1-04-2026-11-05/previous-ledger-audit.json"
+    }
+  ]
+}
