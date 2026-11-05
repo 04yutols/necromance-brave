@@ -25,6 +25,7 @@ export const STEPS = {
   'bake-export': audit('check-necromance-bake-export'),
   audit: audit('audit-necromance-provenance'),
   'audit-tests': tests('scripts/__tests__/necromance-provenance.test.mjs'),
+  'form-tests': tests('packages/core-runtime/dist/__tests__/necromance-form.test.js'),
   'command-tests': tests('packages/core-runtime/dist/__tests__/necromance-combat.test.js'),
   'lifecycle-tests': tests('packages/core-runtime/dist/__tests__/necromance-lifecycle.test.js'),
   'gate-tests': tests('scripts/__tests__/necromance-verification.test.mjs'),
@@ -40,6 +41,7 @@ export const PROFILES = Object.fromEntries(Object.entries(groups).map(([name, st
 PROFILES.nb1 = [...common, ...Object.values(groups).flat(), 'gate-tests'];
 PROFILES.lifecycle = [...common, 'lifecycle-tests', 'gate-tests'];
 PROFILES.command = [...common, 'lifecycle-tests', 'command-tests', 'gate-tests'];
+PROFILES.form = [...common, 'lifecycle-tests', 'command-tests', 'form-tests', 'gate-tests'];
 PROFILES.game = [];
 export const NOT_EXECUTED = [
   { id: 'acquisition-save-runtime', tasks: ['NB2-01'], status: 'NOT_IMPLEMENTED', reason: 'No new acquisition, reward transactions or save codec runtime.' },
@@ -184,8 +186,9 @@ export async function runVerification({ root, profile, output, executor = execut
         logs: Object.fromEntries([['stdout', stdout], ['stderr', stderr]].map(([name, bytes]) => [name, { path: id + '/' + name + '.txt', sha256: sha(bytes) }])) });
       report.diagnostics.push(...diagnostics);
     }
-    if (['lifecycle', 'command'].includes(profile) && report.steps.some(s => s.id === 'lifecycle-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'acquisition-save-runtime');
-    if (profile === 'command' && report.steps.some(s => s.id === 'command-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'combat-runtime');
+    if (['lifecycle', 'command', 'form'].includes(profile) && report.steps.some(s => s.id === 'lifecycle-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'acquisition-save-runtime');
+    if (['command', 'form'].includes(profile) && report.steps.some(s => s.id === 'command-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'combat-runtime');
+    if (profile === 'form' && report.steps.some(s => s.id === 'form-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'form-runtime');
     const after = await snapshot(root);
     if (report.inputs.digest !== after.digest) report.diagnostics.push(diagnostic('VERIFICATION_INPUT_DRIFT', '$.inputs', 'Source, plan or test inputs changed during the run'));
     Object.assign(report, completion(profile, report.steps));

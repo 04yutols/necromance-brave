@@ -1,0 +1,38 @@
+{
+  "task": "NB2-03",
+  "status": "DONE",
+  "rulesetVersion": "NB-FORM-1.0.0",
+  "learningScope": "AUDIT_NOT_STORY_PROGRESS",
+  "sha256": {
+    "docs/design/necromance-reframe/agent-tasks.json": "8c5728eb02a069648d51df09da418ea29e586f0f8522bca52d27d7610ad94d36",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/save-v3-audit.json": "5221478e6dade00d56ce584bb31c00867bb39cb261ce33cbef7d9a54b3f76670",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/review.md": "50b7e1a562c625727acc625da6ea8b5aceeb4147d106e104f3b66dc2400507b1",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/report.json": "12d07f98ac28b9156832f94eb0cbb08dd753398aa325e0b733fe785260fd384d",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/build-runtime/stdout.txt": "27998b6aabcefb272fcd2b858ef6209a90a6542b46813f1b3c83b92a7f5187a7",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/build-runtime/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/plan/stdout.txt": "a6d0c2993a87f117d16a9961772c3ebcddf10f792af27fcc21cd449aabce9978",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/plan/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/command-tests/stdout.txt": "a3a2eedc2a72abb9688b029a4c9567f7cdc66c4c7986534739726cc6304d43fd",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/command-tests/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/build-engine/stdout.txt": "eb7b82a36237085ea7a0cfe8e7f3c12d4e3e63f5fb4dbec642e39462362adb51",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/build-engine/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/provenance/stdout.txt": "01abfff96e7a4f098b0c4bb72acb3b6542063a1a96af5788d9e4b888cc00f049",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/provenance/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/lifecycle-tests/stdout.txt": "a55ac95479b89d93ea1b8732342f83542312a552da4024ee89630f8e2c09cb7c",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/lifecycle-tests/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/form-tests/stdout.txt": "376548473ac91b0d10cac19667ef3b2133dc4fc6c0d0797ee586dc448e0e977b",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/form-tests/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/gate-tests/stdout.txt": "3bd546caf9a8879b04e6f89e679f6e1d98ad1b2058741db24f13c98601bb4606",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/gate-tests/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/build-mcp/stdout.txt": "f20b4bbf26f23721e6c4ae631d2676081fd0bce3f586c8ed9df0b6d3d58290fa",
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/build-mcp/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "notExecuted": [
+    "authored-form-learning-reachability",
+    "1000-trials",
+    "world",
+    "story-reachability",
+    "ui-natural-device",
+    "indexeddb-browser"
+  ]
+}

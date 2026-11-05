@@ -101,7 +101,8 @@
     "verify:necromance:bake": "node scripts/verify-necromance.mjs --profile bake",
     "verify:necromance:audit": "node scripts/verify-necromance.mjs --profile audit",
     "verify:necromance:lifecycle": "node scripts/verify-necromance.mjs --profile lifecycle",
-    "verify:necromance:command": "node scripts/verify-necromance.mjs --profile command"
+    "verify:necromance:command": "node scripts/verify-necromance.mjs --profile command",
+    "verify:necromance:form": "node scripts/verify-necromance.mjs --profile form"
   },
   "engines": {
     "node": ">=22.22.0 <23",

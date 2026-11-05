@@ -17,7 +17,7 @@
     "ADOPTED"
   ],
   "taskOrder": "DEPENDENCY_GRAPH_NOT_ARRAY_ORDER",
-  "rulesetVersion": "NB-CTB-1.0.0",
+  "rulesetVersion": "NB-FORM-1.0.0",
   "decisions": [
     {
       "id": "D-WORLD",
@@ -443,6 +443,13 @@
       "availability": "EXISTING",
       "prerequisites": [],
       "note": "Requires a fresh output path."
+    },
+    "verify-necromance-form": {
+      "kind": "NPM_SCRIPT",
+      "command": "npm run verify:necromance:form",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Fresh output path required; audit learning is not story acquisition."
     }
   },
   "verificationProfiles": {
@@ -681,6 +688,15 @@
       ],
       "plannedChecks": [
         "新CTB・自律/予測・予約/失効・術式/本人行動・効果期限・再開・旧実行版の再生を検査"
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-form": {
+      "commands": [
+        "verify-necromance-form"
+      ],
+      "plannedChecks": [
+        "一形態/二印/起動費用/本人機会/有限支援/解除回復/再送再開/終了理由を検査。監査習得は通常保存へ拒否する"
       ],
       "requiresHumanOrDevice": false
     }
@@ -1917,7 +1933,7 @@
       "id": "NB2-03",
       "stage": "NB2",
       "title": "魔神化の一形態と途中再開",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB2-02"
@@ -1944,7 +1960,8 @@
       "entryPoints": [
         "packages/core-runtime/src/combat/CombatSession.ts",
         "packages/core-runtime/src/store/LocalSaveCodec.ts",
-        "packages/cardinal-engine/src/visual/CardinalCombatPresentation.ts"
+        "packages/cardinal-engine/src/visual/CardinalCombatPresentation.ts",
+        "packages/core-runtime/src/necromance/NecromanceForm.ts"
       ],
       "changeScope": [
         "packages/cardinal-engine/",
@@ -1958,15 +1975,20 @@
         "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/"
       ],
       "deliverables": [
-        "魔神化の一形態と途中再開"
+        "魔神化の一形態と途中再開",
+        "packages/core-runtime/src/necromance/NecromanceForm.ts"
       ],
       "verificationProfiles": [
-        "runtime"
+        "necromance-form"
       ],
       "acceptanceCriteria": [
         "発動を使う/残す、変身中の固有行動、解除後の立て直しを実装。戦闘終了・敗北・再開・省略・再送で費用、持続、効果、報酬が二重にならない"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/review.md",
+        "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/save-v3-audit.json"
+      ]
     },
     {
       "id": "NB2-04",

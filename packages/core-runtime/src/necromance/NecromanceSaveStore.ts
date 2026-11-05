@@ -55,13 +55,16 @@ export class NecromanceSaveStore {
   private state?: NecromanceSave;
   private busy = false;
   private stopped = false;
-  constructor(private readonly adapter: NecromanceSaveAdapter, private readonly observe?: (save: Readonly<NecromanceSave>) => void) {}
+  constructor(private readonly adapter: NecromanceSaveAdapter, private readonly observe?: (save: Readonly<NecromanceSave>) => void, private readonly purpose: 'NORMAL' | 'AUDIT' = 'NORMAL') {
+    if (purpose === 'AUDIT' && !(adapter instanceof MemoryNecromanceAdapter)) fail('AUDIT_MEMORY_ONLY');
+  }
   snapshot() { if (!this.state) fail('NO_SAVE'); return structuredClone(this.state); }
   async load() {
     if (this.busy) fail('STORE_BUSY');
     const record = await this.adapter.read();
     this.record = record; this.state = undefined; this.stopped = true;
     const state = record.current === null ? undefined : decodeNecromanceSave(record.current);
+    if (state?.receipts.initial.purpose === 'AUDIT' && this.purpose !== 'AUDIT') fail('AUDIT_NOT_NORMAL_SAVE');
     this.state = state; this.stopped = false;
     return state ? structuredClone(state) : undefined;
   }
@@ -85,6 +88,7 @@ export class NecromanceSaveStore {
   exportOriginal() { if (!this.record?.current) fail('NO_ORIGINAL'); return this.record.current; }
   private async commit(candidate: NecromanceSave, reason?: string) {
     if (this.busy || this.stopped || !this.record) fail('STORE_STOPPED');
+    if (candidate.receipts.initial.purpose === 'AUDIT' && this.purpose !== 'AUDIT') fail('AUDIT_NOT_NORMAL_SAVE');
     const raw = encodeNecromanceSave(candidate), previous = this.record;
     const next: StoredNecromance = { current: raw, generation: previous.generation + 1,
       backups: previous.current === null ? previous.backups : [previous.current, ...previous.backups].slice(0, 3),
