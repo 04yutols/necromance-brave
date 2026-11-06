@@ -93,3 +93,7 @@ storyの専用engine/runtime/export/APIテストと完全到達監査が成功�
 ## NB4-02の序盤UI profile
 
 `npm run verify:necromance:opening-ui -- --output dist/necromance-verification/opening-ui-UNIQUE` は共通ビルドと出所検査後、従来の表示基準24件、通常の序盤UIと実IndexedDBのChrome試験3件、ゲート回帰を実行する。固定seedで通常入口から始め、戦闘、獲得、編成・比較、準備、帰還、再出撃、保存の再読込を操作する。ブラウザーで競合とオフライン起動も検査し、5画面×4寸法の画像と寸法計測、再出撃保存を出す。成功した序盤UI試験に限って `opening-ui` を `notExecuted` から外す。自然進行の人手レビューと実機は別の工程で記録し、gameは `NOT_READY` を維持する。[序盤UI契約](necromance_opening_ui_spec.md)
+
+## NB4-03の戦闘判断 profile
+
+`npm run verify:necromance:tactical-ui -- --output dist/necromance-verification/tactical-ui-UNIQUE` は共通ビルド後、通常の序盤Chrome操作、任意指示と味方対象の実行、4寸法の戦闘判断、隔離した魔神化の発動・解除・回復・codec再開を実行する。正規指揮/形態テスト、実行APIのCLI/stdio/localhost SSE、正規Runtimeの1,000戦と追加250比較で挙動を照合する。ブラウザーの対象範囲に対応する `tactical-ui` だけを証拠から判定する。正式な物語習得と実機・人手評価は別工程で、gameは `NOT_READY` を維持する。[戦闘判断UI契約](necromance_tactical_ui_spec.md)

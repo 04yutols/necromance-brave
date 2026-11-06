@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-06-nb4-02-done-1",
+  "planRevision": "2026-11-06-nb4-03-done-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -494,6 +494,13 @@
       "availability": "EXISTING",
       "prerequisites": [],
       "note": "Requires fresh --output and localhost Chrome. Normal UI uses the registered runtime and real IndexedDB."
+    },
+    "verify-necromance-tactical-ui": {
+      "command": "npm run verify:necromance:tactical-ui",
+      "kind": "NPM_SCRIPT",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Fresh output, localhost Chrome and localhost MCP SSE. Normal opening and isolated form study remain separate."
     }
   },
   "verificationProfiles": {
@@ -803,6 +810,17 @@
         "Start from the ordinary game entry and complete the opening through return and redeployment via browser controls.",
         "Keep live IndexedDB battle, roster and story cursor across reload, block a competing tab and verify offline navigation.",
         "Capture the five shared screens in four viewport sizes and rerun the 24 registered display tests."
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-tactical-ui": {
+      "commands": [
+        "verify-necromance-tactical-ui"
+      ],
+      "plannedChecks": [
+        "Complete the ordinary Chrome journey with a targeted command and one reservation, then reload and resolve it.",
+        "Verify portrait geometry, exact Rules/Scaler comparisons and isolated form activation, dismissal, recovery and codec resume.",
+        "Re-run command/form contracts and 1,000 primary runtime trials with 250 comparisons."
       ],
       "requiresHumanOrDevice": false
     }
@@ -2549,7 +2567,7 @@
       "id": "NB4-03",
       "stage": "NB4",
       "title": "戦闘・育成・魔神化の判断表示",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB4-02"
@@ -2574,12 +2592,16 @@
         "docs/design/necromance-reframe/hero-identity-clarification.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
         "docs/design/necromance-reframe/transformation-soul-cost-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/specs/necromance_tactical_ui_spec.md"
       ],
       "entryPoints": [
         "packages/core-runtime/src/combat/CombatSession.ts",
         "packages/ui-client/src",
-        "packages/ui-client/tests/battle-language.spec.ts"
+        "packages/ui-client/tests/battle-language.spec.ts",
+        "packages/core-runtime/src/necromance/NecromanceCombat.ts",
+        "packages/ui-client/src/necromance/TacticalBattle.ts",
+        "packages/ui-client/tests/necromance-tactics.spec.ts"
       ],
       "changeScope": [
         "packages/ui-client/",
@@ -2588,18 +2610,29 @@
         "docs/specs/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "scripts/",
+        "package.json",
+        "docs/design/necromance-reframe/evidence/nb4-03-2026-11-06/"
       ],
       "deliverables": [
-        "戦闘・育成・魔神化の判断表示"
+        "戦闘・育成・魔神化の判断表示",
+        "通常の序盤戦闘への判断UI、4枠の技能比較、魔神化の隔離検証画面"
       ],
       "verificationProfiles": [
-        "ui"
+        "necromance-tactical-ui"
       ],
       "acceptanceCriteria": [
         "敵の意図、対象、順序、状態、命令、自律方針、勇者の関与、変身状態を採用方式に沿って表示。技・装備・能力・死霊を正式計算で比較し、使えない理由と次の手段が読める。予測で本番乱数や保存を変えない"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb4-03-2026-11-06/review.md",
+        "docs/design/necromance-reframe/evidence/nb4-03-2026-11-06/verification.json",
+        "docs/design/necromance-reframe/evidence/nb4-03-2026-11-06/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb4-03-2026-11-06/run/tactical-ui-tests/stdout.txt",
+        "docs/design/necromance-reframe/evidence/nb4-03-2026-11-06/run/combat-1000/stdout.txt",
+        "docs/design/necromance-reframe/evidence/nb4-03-2026-11-06/preview.json"
+      ]
     },
     {
       "id": "NB4-04",

@@ -28,18 +28,27 @@ export function formAllowsDemon(s: NecromanceSave, mode: string) {
   const state = s.combat?.control?.form?.state;
   return state?.kind === 'ACTIVE' && mode !== 'DISMISS' || state?.kind === 'READY' && mode === 'ACTIVATE';
 }
+export function formActionUnavailable(s: NecromanceSave, mode: 'NONE' | 'ACTIVATE' | 'DISMISS', abilityId: string) {
+  if (mode === 'NONE') return null;
+  const form = s.combat?.control?.form;
+  if (!form) return 'FORM_RUNTIME_REQUIRED';
+  if (mode === 'DISMISS') return form.state.kind !== 'ACTIVE' || F.ability(abilityId).source === 'DEMON_FORM' ? 'INVALID_DISMISSAL' : null;
+  if (form.state.kind !== 'READY') return 'FORM_NOT_READY';
+  const cost = F.snapshot().tuning.form.activationSp + F.ability(abilityId).spCost;
+  return s.inventory.resourcesByOwner[s.identity.protagonistId].sp < cost ? 'INSUFFICIENT_COMBINED_SP' : null;
+}
 export function applyFormModifier(s: NecromanceSave, c: Command, mode: string, abilityId: string) {
   member(mode, ['NONE', 'ACTIVATE', 'DISMISS']);
-  const form = s.combat?.control?.form; if (!form) { if (mode !== 'NONE') fail('FORM_RUNTIME_REQUIRED'); return; }
+  const reason = formActionUnavailable(s, mode as 'NONE' | 'ACTIVATE' | 'DISMISS', abilityId);
+  if (reason) fail(reason);
+  const form = s.combat?.control?.form;
+  if (!form) return;
   const before = structuredClone(form.state), tuning = F.snapshot().tuning.form;
   if (mode === 'ACTIVATE') {
-    if (form.state.kind !== 'READY') fail('FORM_NOT_READY');
-    const cost = tuning.activationSp + F.ability(abilityId).spCost;
-    const resource = s.inventory.resourcesByOwner[s.identity.protagonistId]; if (resource.sp < cost) fail('INSUFFICIENT_COMBINED_SP');
+    const resource = s.inventory.resourcesByOwner[s.identity.protagonistId];
     resource.sp -= tuning.activationSp; s.combat!.control!.metrics.spSpent += tuning.activationSp;
     form.state = { kind: 'ACTIVE', activationResultId: stableId('activation', c.commandId), remainingOpportunities: tuning.opportunities };
   } else if (mode === 'DISMISS') {
-    if (form.state.kind !== 'ACTIVE' || F.ability(abilityId).source === 'DEMON_FORM') fail('INVALID_DISMISSAL');
     form.state = { kind: 'RECOVERING', remainingNormalActions: tuning.recoveryNormalActions }; form.lastDismissedCommandId = c.commandId;
     s.combat!.control!.effects = s.combat!.control!.effects.filter(e => e.scope !== 'FORM_BOUND');
   }

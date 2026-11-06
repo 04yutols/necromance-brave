@@ -13,5 +13,6 @@ export default defineConfig(({mode})=>({define:{__BUILD_COMMIT__:JSON.stringify(
   battleDeviceLab: fileURLToPath(new URL('./battle-device-lab.html', import.meta.url)),
   combatLab: fileURLToPath(new URL('./combat-lab.html', import.meta.url)),
   loadoutQualityLab: fileURLToPath(new URL('./loadout-quality-lab.html', import.meta.url)),
-  ...(mode === 'display-study' ? { necromanceDisplay: fileURLToPath(new URL('./necromance-display.html', import.meta.url)) } : {})
+  ...(mode === 'display-study' ? { necromanceDisplay: fileURLToPath(new URL('./necromance-display.html', import.meta.url)),
+    necromanceTactics: fileURLToPath(new URL('./necromance-tactics.html', import.meta.url)) } : {})
 } } } }));

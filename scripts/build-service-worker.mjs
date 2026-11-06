@@ -1,7 +1,8 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 const base = new URL('../packages/ui-client/dist/', import.meta.url);
-const displayStudy = (await readdir(base)).includes('necromance-display.html') ? ['/necromance-display.html'] : [];
+const pages = await readdir(base);
+const displayStudy = ['necromance-display.html', 'necromance-tactics.html'].filter(page => pages.includes(page)).map(page => '/' + page);
 const entries = ['/','/index.html','/necromance-opening.html','/pixel-lab.html','/skill-lab.html','/combat-lab.html','/battle-flow-lab.html','/battle-device-lab.html','/progression-device.html', ...displayStudy, '/pixel-pilot/catalog.json', ... (await readdir(new URL('assets/', base))).map(f => `/assets/${f}`), ...(await readdir(new URL('floors/',base))).filter(f=>f.endsWith('.json')).sort().map(f=>`/floors/${f}`)];
 const optional = ['/pixel-studio/catalog.json','/pixel-studio/sword/rig.json','/pixel-studio/sword/combat-rig.json','/pixel-studio/sword/polish-rig.json'];
 const hash = createHash('sha256').update(JSON.stringify(entries)).update(await readFile(new URL('index.html', base))).update(await Promise.all([...entries.filter(p=>p.startsWith('/floors/') || p.startsWith('/pixel-') || p === '/skill-lab.html' || p === '/combat-lab.html' || p === '/battle-flow-lab.html' || p === '/battle-device-lab.html' || p === '/progression-device.html'), '/necromance-opening.html', ...displayStudy, ...optional].map(async p=>createHash('sha256').update(await readFile(new URL('.'+p,base))).digest('hex'))).then(parts=>parts.join(''))).digest('hex').slice(0, 12);

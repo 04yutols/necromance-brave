@@ -314,6 +314,7 @@
     "docs/specs/necromance_save_event_contract_spec.md",
     "docs/specs/necromance_story_intent.json",
     "docs/specs/necromance_story_runtime_spec.md",
+    "docs/specs/necromance_tactical_ui_spec.md",
     "docs/specs/necromance_verification_spec.md",
     "docs/specs/spec01_master_data_authority_spec.md"
   ],
@@ -417,6 +418,7 @@
     }
   ],
   "buildInputs": [
+    "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/save-v3-audit.json",
     "docs/design/necromance-reframe/evidence/nb3-03-2026-11-05/save-story-return.json",
     "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-normal-at-390x844/normal-390x844.png",
     "package-lock.json",
@@ -430,6 +432,7 @@
     "packages/ui-client/index.html",
     "packages/ui-client/necromance-display.html",
     "packages/ui-client/necromance-opening.html",
+    "packages/ui-client/necromance-tactics.html",
     "packages/ui-client/package.json",
     "packages/ui-client/playwright.config.ts",
     "packages/ui-client/src/BattleScreen.ts",
@@ -446,6 +449,8 @@
     "packages/ui-client/src/necromance/OpeningApp.ts",
     "packages/ui-client/src/necromance/OpeningChoices.ts",
     "packages/ui-client/src/necromance/OpeningView.ts",
+    "packages/ui-client/src/necromance/TacticalBattle.ts",
+    "packages/ui-client/src/necromance/TacticalStudy.ts",
     "packages/ui-client/src/necromance/display.css",
     "packages/ui-client/src/necromance/opening.css",
     "packages/ui-client/tsconfig.json",
@@ -599,6 +604,7 @@
       "docs/specs/necromance_save_event_contract_spec.md",
       "docs/specs/necromance_story_intent.json",
       "docs/specs/necromance_story_runtime_spec.md",
+      "docs/specs/necromance_tactical_ui_spec.md",
       "docs/specs/necromance_verification_spec.md"
     ]
   }

@@ -7,13 +7,13 @@ import { stableId, actorStats, emitNecromanceEvent as emit, settleNecromanceVict
 const hasAuditedCombat = (s: NecromanceSave) => ['NB-AUDIT-1.0.0', 'NB-OPENING-1.0.0', 'NB-NARRATIVE-1.0.0'].includes(s.rules.rulesetVersion);
 export const hasTacticalCombat = (s: NecromanceSave) => s.rules.rulesetVersion !== 'NB-ACQUISITION-1.0.0';
 export const initialTraining = () => ({ learned: ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', 'NRA_BIND'], lessonResults: [] as string[], loadout: { hero: [], necromancy: 'NRA_BIND', free: null } as Loadout });
+export const necromanceLessons = { CORE: ['NRA_DOMINION', 'NRA_BINDING', 'NRA_WARD'], HERO: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], RESONANCE: ['NRA_RESONANCE'], WEAPON: ['NRA_WEAPON_APPLICATION'] } as const;
 export function trainNecromance(s: NecromanceSave, c: Command, lessonId: string) {
   member(lessonId, ['CORE', 'HERO', 'RESONANCE', 'WEAPON']);
   if (Math.min(s.progression.hero.level, s.progression.necromancy.level) < C.learnedMinimumLevel) fail('GROWTH_REQUIRED');
   const training = s.progression.training!, resultId = stableId('lesson', s.worldId, lessonId);
   if (training.lessonResults.includes(resultId)) fail('LESSON_ALREADY_LEARNED');
-  const lessons = { CORE: ['NRA_DOMINION', 'NRA_BINDING', 'NRA_WARD'], HERO: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], RESONANCE: ['NRA_RESONANCE'], WEAPON: ['NRA_WEAPON_APPLICATION'] };
-  for (const id of lessons[lessonId]) { if (!training.learned.includes(id)) { training.learned.push(id); emit(s, c, 'ABILITY_LEARNED', { actorId: s.identity.protagonistId, abilityId: id, sourceResultId: resultId }); } }
+  for (const id of necromanceLessons[lessonId]) { if (!training.learned.includes(id)) { training.learned.push(id); emit(s, c, 'ABILITY_LEARNED', { actorId: s.identity.protagonistId, abilityId: id, sourceResultId: resultId }); } }
   training.lessonResults.push(resultId);
 }
 export function prepareTactics(s: NecromanceSave, loadout: Loadout, policies: Record<string, string>) {
@@ -75,11 +75,25 @@ export function predictNecromanceAutonomy(s: NecromanceSave, actorId: string) {
     interruptible: b.control.enemyIntent !== null && b.count >= b.control.interruptImmuneUntil,
     targetAlreadyGuarded: b.control.effects.some(e => e.kind === 'GUARD' && e.targetId === b.control!.enemyIntent?.targetId) });
 }
+export function predictNecromanceUndeadAction(s: NecromanceSave, actorId: string) {
+  const reserved = s.combat!.control!.pendingDirective;
+  if (reserved?.actorId === actorId) {
+    const reason = abilityUnavailable(s, actorId, reserved.abilityId, reserved.targetId);
+    if (!reason) return { abilityId: reserved.abilityId, targetId: reserved.targetId, reason: 'RESERVATION', fallbackReason: null };
+    return { ...predictNecromanceAutonomy(s, actorId), fallbackReason: reason };
+  }
+  return predictNecromanceAutonomy(s, actorId);
+}
+export function canReleaseNecromanceBinding(s: NecromanceSave, abilityId: string, targetId: string) {
+  const b = s.combat, binding = b?.control?.binding;
+  return Boolean(abilityId === 'NRA_DEMON_STRIKE' && b && binding && binding.targetId === targetId &&
+    binding.ownerId === s.identity.protagonistId && binding.expiresAtCount > b.count);
+}
 export function resolveTacticalInput(s: NecromanceSave, c: Command, abilityId: string, targetId: string, directive: Directive | 'CANCEL' | null, policyChanges: Record<string, string>, formMode = 'NONE', strikeBinding = 'KEEP') {
   const b = s.combat!, ctrl = b.control!, hero = s.identity.protagonistId;
   if (b.phase !== 'WAITING_INPUT' || b.activeId !== hero || ctrl.skipActorId === hero) fail('NOT_HERO_TURN');
   member(strikeBinding, ['KEEP', 'RELEASE']);
-  if (strikeBinding === 'RELEASE' && (abilityId !== 'NRA_DEMON_STRIKE' || !b.control?.binding || b.control.binding.targetId !== targetId || b.control.binding.ownerId !== hero || b.control.binding.expiresAtCount <= b.count)) fail('BINDING_REQUIRED');
+  if (strikeBinding === 'RELEASE' && !canReleaseNecromanceBinding(s, abilityId, targetId)) fail('BINDING_REQUIRED');
   const reason = abilityUnavailable(s, hero, abilityId, targetId, true, formAllowsDemon(s, formMode)); if (reason) fail(reason);
   exactPolicyMap(s, policyChanges, true);
   if (directive !== null && directive !== 'CANCEL') {
@@ -107,14 +121,11 @@ export function advanceTactical(s: NecromanceSave, c: Command) {
     endOpportunity(s, c, actor, T.enemyWait, true); return;
   }
   if (actor.role === 'ENEMY') { executeEnemy(s, c, actor); return; }
-  let decision: { abilityId: string; targetId: string; reason: string; fallbackReason: string | null };
-  const reserved = ctrl.pendingDirective;
-  if (reserved?.actorId === actor.id) {
-    const reason = abilityUnavailable(s, actor.id, reserved.abilityId, reserved.targetId);
+  const decision = predictNecromanceUndeadAction(s, actor.id);
+  if (ctrl.pendingDirective?.actorId === actor.id) {
     ctrl.pendingDirective = null;
-    if (!reason) decision = { abilityId: reserved.abilityId, targetId: reserved.targetId, reason: 'RESERVATION', fallbackReason: null };
-    else { ctrl.metrics.expiredDirectives++; decision = { ...predictNecromanceAutonomy(s, actor.id), fallbackReason: reason }; }
-  } else decision = predictNecromanceAutonomy(s, actor.id);
+    if (decision.fallbackReason) ctrl.metrics.expiredDirectives++;
+  }
   executeFriendly(s, c, actor, decision.abilityId, decision.targetId, decision.reason, decision.fallbackReason);
 }
 function expireDirective(s: NecromanceSave, c: Command, reason: string) {

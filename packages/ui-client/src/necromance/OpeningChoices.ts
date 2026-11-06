@@ -16,6 +16,7 @@ const errors: Record<string, string> = {
   ACQUISITION_CHOICE_REQUIRED: '先に残された身体の扱いを選んでください。',
   INVALID_FORMATION: '出撃できる死霊は3体までです。',
   RETURN_ROUTE_UNKNOWN: '拠点へ続く帰還経路を確かめてください。',
+  DUPLICATE_LOADOUT: '別の枠に装着されています。元の枠を先に空けてください。',
   STORAGE_CONFLICT: '別のタブで進行が更新されました。',
   STORE_STOPPED: '保存を読み直してください。',
 };

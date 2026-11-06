@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "pages": [
+    {
+      "url": "http://127.0.0.1:4174/necromance-opening.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4174/necromance-tactics.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4174/necromance-display.html",
+      "status": 200
+    }
+  ],
+  "pageErrors": []
+}

@@ -12,6 +12,7 @@ const playwright = createRequire(resolve(ui, 'package.json')).resolve('@playwrig
 const suites = {
   legacy: { files: ['game.spec.ts', 'battle-language.spec.ts', 'world.spec.ts', '--grep-invert', 'authenticated HTTP sync'], tests: 49, scope: 'LEGACY_UI_COMPATIBILITY' },
   opening: { files: ['necromance-opening.spec.ts'], tests: 3, scope: 'NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB' },
+  tactics: { files: ['necromance-tactics.spec.ts'], tests: 3, scope: 'REGISTERED_TACTICAL_UI_AND_ISOLATED_FORM' },
   baselines: { files: ['necromance-display.spec.ts'], tests: 24, scope: 'REGISTERED_RUNTIME_DISPLAY_BASELINES' },
 };
 const openingScreens = ['home', 'roster', 'preparation', 'quests', 'exploration'];
@@ -22,7 +23,7 @@ try {
   const args = process.argv.slice(2), step = process.env.NECROMANCE_VERIFICATION_STEP_OUTPUT;
   const [flag, suite, outputFlag, output] = args;
   if (flag !== '--suite' || !Object.hasOwn(suites, suite) || !(step ? args.length === 2 : args.length === 4 && outputFlag === '--output' && output)) {
-    throw new Error('Use --suite legacy|baselines|opening --output FRESH_DIRECTORY');
+    throw new Error('Use --suite legacy|baselines|opening|tactics --output FRESH_DIRECTORY');
   }
   const settings = suites[suite];
   const directory = await claimOutput(root, step ? resolve(step, 'browser-artifacts') : output);
@@ -67,6 +68,21 @@ try {
     console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length, statistics: report.stats,
       frames, checkpoint, artifacts, output: step ? 'browser-artifacts' : directory,
       notExecuted: ['Human natural-play review', 'Physical device and non-Chrome browsers'] }));
+    if (!complete) process.exitCode = 1;
+  } else if (suite === 'tactics') {
+    const byName = name => artifacts.find(artifact => artifact.path.endsWith('/' + name));
+    const geometry = byName('tactical-frames.json'), form = byName('audit-form-resume.json');
+    const frames = geometry ? JSON.parse(await readFile(resolve(directory, geometry.path), 'utf8')) : [];
+    const resume = form ? JSON.parse(await readFile(resolve(directory, form.path), 'utf8')) : null;
+    const completeFrames = frames.length === 16 && ['actions', 'directive', 'status', 'form'].every(panel => sizes.every(size =>
+      frames.filter(frame => frame.panel === panel && `${frame.width}x${frame.height}` === size && frame.noHorizontalOverflow &&
+        frame.minWidth >= 44 && frame.minHeight >= 44 && frame.contentHeight <= frame.stageHeight + 1).length === 1 &&
+      byName(`${panel}-${size}.png`)?.bytes > 0));
+    const complete = passed && completeFrames && resume?.rulesetVersion === 'NB-FORM-1.0.0' &&
+      resume.identicalCodecResume === true && resume.recoveryObserved === true && resume.databases.length === 0 && resume.pageErrors.length === 0;
+    console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length, statistics: report.stats,
+      frames, form, artifacts, output: step ? 'browser-artifacts' : directory,
+      notExecuted: ['Story acquisition of form', 'Human natural-play review', 'Physical devices'] }));
     if (!complete) process.exitCode = 1;
   } else {
     const frames = [], checkpoints = [];

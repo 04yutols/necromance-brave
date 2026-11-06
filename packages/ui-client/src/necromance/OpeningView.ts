@@ -1,8 +1,9 @@
-import { NecromanceAuthoring, NecromanceRules } from '@necromance/cardinal-engine';
+import { CardinalFloorScaler, NecromanceRules, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { NecromanceCore, NecromancePolicy } from '@necromance/cardinal-engine';
-import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory } from '@necromance/core-runtime';
-import type { NecromanceSave, Operation } from '@necromance/core-runtime';
+import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory, necromanceLessons } from '@necromance/core-runtime';
+import type { Loadout, NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
+import { abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
 import { completedObjectives, explorationChoices, objective, unavailable } from './OpeningChoices.js';
 
 export const tabs = { home: '拠点', roster: '死霊', prep: '準備', quests: '依頼', explore: '探索' };
@@ -11,29 +12,18 @@ export type Selections = Record<string, string>;
 type Button = (id: string, label: string, operation: Operation, reason?: string) => string;
 type Option = readonly [string, string];
 
-function choice(field: string, label: string, options: readonly Option[], selected: string) {
-  return `<select data-select="${esc(field)}" aria-label="${esc(label)}">${options.map(([id, title]) =>
-    `<option value="${esc(id)}" ${id === selected ? 'selected' : ''}>${esc(title)}</option>`).join('')}</select>`;
-}
-function selected(options: readonly Option[], id: string | undefined) {
-  return options.find(([key]) => key === id)?.[0] ?? options[0]?.[0] ?? '';
-}
 export const nav = (id: Tab, label: string, current = false) =>
   `<button type="button" data-tab="${id}" ${current ? 'aria-current="page"' : ''}>${esc(label)}</button>`;
 const panel = (content: string) => '<section class="no-panel">' + content + '</section>';
 const controls = (...content: string[]) => '<div class="no-controls">' + content.join('') + '</div>';
 const detail = (label: string, value: string) => `<p><small>${esc(label)}</small> ${esc(value)}</p>`;
 const goal = (save: NecromanceSave) => '<div class="no-objective">' + detail('現在の目的', objective(save)) + '</div>';
-const coreNames = { DOMINION: '統御', BINDING: '束縛', WARD: '護り' };
-const policyNames = { ASSAULT: '攻勢', GUARD: '防護', DISRUPT: '妨害' };
-const abilities = new Map(NecromanceAuthoring.resources().abilities.entries.map(entry => [entry.abilityId, entry.name]));
-const abilityName = (id: string) => abilities.get(id) ?? id;
 const noFee = '費用なし。安全点で確定できます。';
 
-const statLabels = ['HP', 'SP', '攻撃', '防御', '速度'];
+const statLabels = ['HP', 'SP', '攻撃', '防御', '速度', '技量'];
 function statValues(save: NecromanceSave, id: string) {
   const base = actorStats(save, id), current = save.inventory.resourcesByOwner[id];
-  return [current.hp + '/' + base.maxHp, current.sp + '/' + base.maxSp, base.atk, base.def, base.agi];
+  return [current.hp + '/' + base.maxHp, current.sp + '/' + base.maxSp, base.atk, base.def, base.agi, base.dex];
 }
 function stats(save: NecromanceSave, id: string) {
   const values = statValues(save, id);
@@ -41,9 +31,9 @@ function stats(save: NecromanceSave, id: string) {
 }
 function comparison(save: NecromanceSave, ids: [string, string]) {
   const rows = ids.map(id => `<tr><th scope="row">${esc(save.actors.undeadById[id].name)}</th>
-    ${statValues(save, id).map(value => `<td>${value}</td>`).join('')}</tr>`).join('');
+    ${statValues(save, id).slice(0, 5).map(value => `<td>${value}</td>`).join('')}</tr>`).join('');
   return `<table class="no-comparison" aria-label="能力の比較"><thead><tr><th scope="col">個体</th>
-    ${statLabels.map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+    ${statLabels.slice(0, 5).map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 function roster(save: NecromanceSave, values: Selections, button: Button) {
@@ -76,18 +66,29 @@ function roster(save: NecromanceSave, values: Selections, button: Button) {
   const reconstruct = isDispersed ? button('reconstruct', '再構成する', { kind: 'RECONSTRUCT', individualId: id }) : '';
   const changePolicy = button('policy', '方針を確定', { kind: 'PREPARE_TACTICS', loadout: save.progression.training!.loadout, policies: { [id]: policy } },
     policy === actor.policy ? '方針を選ぶと確定できます。' : undefined);
+  const catchUp = NecromanceExecutionRules.catchUpLevel(save.progression.highestSafeDepth);
+  const links = NecromanceRules.undeadStats(actor.origin.speciesId, actor.growth.level, save.progression.necromancy.level);
+  const growthField = 'growth-' + id;
+  const growthOptions = [['tactics', '方針'], ['growth', '育成内訳']] as const;
+  const growthPage = selected(growthOptions, values[growthField]) === 'growth';
+  const growth = panel(detail('攻撃', links.base.atk + ' → ' + links.effective.atk) +
+    detail('連結補正', '死霊術 Lv.' + save.progression.necromancy.level + ' / 攻撃 +' + links.linkBps.atk / 100 + '%') +
+    detail('育成', 'Lv.' + actor.growth.level + ' / 経験 ' + actor.growth.xp + ' / 安全点の追いつき Lv.' + catchUp) +
+    controls(button('catch-up', '追いつき育成を確定', { kind: 'CATCH_UP', individualId: id },
+      actor.growth.level >= catchUp ? '追いつき水準に到達済みです。' : undefined)));
   const status = isDispersed ? '離散中' : isDeployed ? '出撃中' : '待機中';
   const name = (otherId: string) => `<h2>${esc(save.actors.undeadById[otherId].name)}</h2>`;
   const individual = name(id) + details(id) + detail('状態', status);
   const content = compareId ? '<div class="no-compare-head"><div>' + individual + '</div><div>' +
     name(compareId) + details(compareId) + '</div></div>' + comparison(save, [id, compareId]) : individual + stats(save, id);
   return top + controls(choice(compareField, '比較対象', comparisons, compareId)) + panel(content) +
-    (compareId ? '' : controls(choice(policyField, '個体の方針', Object.entries(policyNames), policy), changePolicy)) +
+    (compareId ? '' : controls(choice(growthField, '個体の詳細', growthOptions, growthPage ? 'growth' : 'tactics'),
+      growthPage ? '' : choice(policyField, '個体の方針', Object.entries(policyNames), policy), growthPage ? '' : changePolicy) + (growthPage ? growth : '')) +
     '<div class="no-footer">' + detail('編成・方針・再構成', noFee) + controls(nav('prep', '準備へ戻る'), formation, reconstruct) + '</div>';
 }
 
 function preparation(save: NecromanceSave, values: Selections, button: Button) {
-  const categories = [['formation', '編成'], ['training', '技と訓練'], ['recovery', '回復']] as const;
+  const categories = [['formation', '編成'], ['training', '技と訓練'], ['loadout', '技の装着'], ['weapon', '武器と能力'], ['recovery', '回復']] as const;
   const category = selected(categories, values.prepCategory), training = save.progression.training!;
   const top = controls(choice('prepCategory', '準備のカテゴリ', categories, category));
   if (category === 'recovery') {
@@ -95,24 +96,75 @@ function preparation(save: NecromanceSave, values: Selections, button: Button) {
       '<p>主人公と離散していない死霊のHPとSPを回復します。</p>' + detail('条件', noFee)) +
       '<div class="no-footer">' + controls(nav('home', '拠点へ戻る'), button('recover', '回復する', { kind: 'RECOVER' })) + '</div>';
   }
+  if (category === 'weapon') {
+    const depth = save.inventory.weapon.depth;
+    const depths = [...new Set([depth, Math.min(depth + 1, 100), Math.min(depth + 2, 100)])].map(value => [String(value), '深度 ' + value + ' の基準'] as const);
+    const compared = Number(selected(depths, values.weaponDepth));
+    const heroLevel = save.progression.hero.level;
+    return top + controls(choice('weaponDepth', '比較する武器深度', depths, String(compared))) +
+      panel('<h2>武器の基準と勇者の攻撃</h2>' +
+        detail('現在　深度 ' + depth, '武器基準 ' + CardinalFloorScaler.getWeaponBaseAtk(depth) + ' / 本人攻撃 ' + NecromanceRules.heroStats(heroLevel, depth).atk) +
+        detail('比較　深度 ' + compared, '武器基準 ' + CardinalFloorScaler.getWeaponBaseAtk(compared) + ' / 本人攻撃 ' + NecromanceRules.heroStats(heroLevel, compared).atk) +
+        '<p>深度別の計算値です。序盤の装備変更は技能の装着から行えます。</p>') +
+      '<div class="no-footer">' + controls(nav('home', '拠点へ戻る')) + '</div>';
+  }
+  if (category === 'loadout') {
+    const slots = [['hero1', '勇者枠 1'], ['hero2', '勇者枠 2'], ['necromancy', '死霊術枠'], ['free', '自由枠']] as const;
+    const slot = selected(slots, values.slot);
+    const currentSlots = { hero1: training.loadout.hero[0], hero2: training.loadout.hero[1],
+      necromancy: training.loadout.necromancy, free: training.loadout.free };
+    const current = currentSlots[slot as keyof typeof currentSlots];
+    const catalog = [...new Set(['NRA_BIND', ...Object.values(necromanceLessons).flat()])];
+    const options: Option[] = [['', '空にする'], ...catalog.filter(id => {
+      const a = NecromanceRules.ability(id);
+      return slot === 'free' || a.source === (slot === 'necromancy' ? 'NECROMANCY' : 'HERO');
+    }).map(id => [id, abilityName(id)] as const)];
+    const key = 'loadout-' + slot;
+    const candidate = selected(options, values[key] ?? current ?? '');
+    const next = { ...currentSlots, [slot]: candidate || null };
+    const loadout: Loadout = { hero: [next.hero1, next.hero2].filter((id): id is string => Boolean(id)),
+      necromancy: next.necromancy, free: next.free };
+    const change = candidate === (current ?? '') ? '比較する技を選ぶと確定できます。' :
+      slot === 'hero2' && !currentSlots.hero1 ? '先に勇者枠 1 に装着してください。' :
+      candidate && !training.learned.includes(candidate) ? '未習得。技と訓練で学べます。' :
+      candidate && NecromanceRules.ability(candidate).requiredCore && NecromanceRules.ability(candidate).requiredCore !== save.progression.core ?
+        '中核が異なります。編成で中核を変更してください。' : undefined;
+    const describe = (id?: string | null) => {
+      if (!id) return '空き';
+      const a = NecromanceRules.calculateAbility(id, save.progression, save.inventory.weapon.depth);
+      return abilityName(id) + ' / ' + sourceNames[a.source] + ' / ' + effectNames[a.effect] + '基礎 ' + a.rawPower + ' / ' + a.spCost + ' SP';
+    };
+    return top + controls(choice('slot', '技の装着枠', slots, slot), choice(key, '比較する技', options, candidate)) +
+      panel('<h2>装着中と候補を比較</h2>' + detail('装着中', describe(current)) + detail('候補', describe(candidate)) +
+        '<p>基礎値は実際の対象・効果で変動する前の値です。</p>') +
+      '<div class="no-footer">' + detail('条件', noFee) + controls(nav('home', '拠点へ戻る'),
+        button('equip-slot', '装着を確定', { kind: 'PREPARE_TACTICS', loadout, policies: {} }, change)) + '</div>';
+  }
   if (category === 'training') {
-    const heroLesson = ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'];
-    const learned = heroLesson.every(id => training.learned.includes(id));
-    const isEquipped = heroLesson.every(id => training.loadout.hero.includes(id));
-    const learning = button('train-hero', '勇者の技を学ぶ', { kind: 'TRAIN', lessonId: 'HERO' },
+    const lessonOptions = [['HERO', '勇者'], ['CORE', '死霊術の中核'], ['RESONANCE', '共鳴'], ['WEAPON', '武器']] as const;
+    const lessonId = selected(lessonOptions, values.lesson) as keyof typeof necromanceLessons;
+    const lessonAbilities = [...necromanceLessons[lessonId]];
+    const lessonLabel = lessonOptions.find(([id]) => id === lessonId)![1];
+    const learned = lessonAbilities.every(id => training.learned.includes(id));
+    const isEquipped = lessonAbilities.every(id => training.loadout.hero.includes(id));
+    const learning = button('train-hero', lessonLabel + 'の技を学ぶ', { kind: 'TRAIN', lessonId },
       learned ? '習得済みです。' : undefined);
-    const equipping = button('equip-hero', '習得した技を装着', { kind: 'PREPARE_TACTICS', policies: {}, loadout: { ...training.loadout, hero: heroLesson } },
-      isEquipped ? '装着済みです。' : !learned ? '先に勇者の技を習得してください。' : undefined);
-    return top + panel('<h2>勇者の技</h2>' + detail('成長', '勇者 Lv.' + save.progression.hero.level + ' / 死霊術 Lv.' + save.progression.necromancy.level) +
-      detail('習得対象', heroLesson.map(abilityName).join(' / ')) + detail('装着中', training.loadout.hero.map(abilityName).join(' / ') || '追加の勇者技なし') +
-      detail('条件', noFee)) + '<div class="no-footer">' + controls(learning, equipping) + controls(nav('home', '拠点へ戻る')) + '</div>';
+    const equipping = lessonId === 'HERO' ? button('equip-hero', '習得した技を装着', { kind: 'PREPARE_TACTICS', policies: {}, loadout: { ...training.loadout, hero: lessonAbilities } },
+      isEquipped ? '装着済みです。' : !learned ? '先に勇者の技を習得してください。' : undefined) : '';
+    return top + controls(choice('lesson', '訓練の種類', lessonOptions, lessonId)) + panel('<h2>' + lessonLabel + 'の技</h2>' + detail('成長', '勇者 Lv.' + save.progression.hero.level + ' / 死霊術 Lv.' + save.progression.necromancy.level) +
+      detail('習得対象', lessonAbilities.map(abilityName).join(' / ')) + detail('装着中', training.loadout.hero.map(abilityName).join(' / ') || '追加の勇者技なし') +
+      detail('条件', noFee)) + '<div class="no-footer">' + controls(learning, lessonId === 'HERO' ? equipping : '') + controls(nav('home', '拠点へ戻る')) + '</div>';
   }
   const current = save.progression.core, core = (values.core || current) as NecromanceCore;
+  const incompatible = [training.loadout.necromancy, training.loadout.free].some(id => {
+    const required = id && NecromanceRules.ability(id).requiredCore;
+    return required && required !== core;
+  });
   return top + panel('<h2>出撃する死霊</h2>' + detail('編成', save.ownership.deployedIds.length + ' / ' + 3) +
     `<p>${esc(save.ownership.deployedIds.map(id => save.actors.undeadById[id].name).join(' / ') || '主人公のみ')}</p>`) +
     panel('<h2>死霊術の中核</h2>' + detail('現在', coreNames[current]) + detail('条件', noFee) +
       controls(choice('core', '変更する中核', Object.entries(coreNames), core),
-        button('core', '中核を確定', { kind: 'PREPARE', deployedIds: save.ownership.deployedIds, core }, core === current ? '変更する中核を選んでください。' : undefined))) +
+        button('core', '中核を確定', { kind: 'PREPARE', deployedIds: save.ownership.deployedIds, core }, core === current ? '変更する中核を選んでください。' : incompatible ? '別の中核を要する技を装着枠から外してください。' : undefined))) +
     '<div class="no-footer">' + controls(nav('home', '拠点へ戻る'), nav('roster', '死霊を選ぶ')) + '</div>';
 }
 

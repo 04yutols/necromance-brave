@@ -2,7 +2,8 @@ import { NECROMANCE_NARRATIVE_VERSION } from '@necromance/cardinal-engine';
 import { IndexedDbNecromanceAdapter, NecromanceSaveStore } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
-import { projectDisplayBattle, renderDisplayBattle, displayOperation } from './DisplayBattle.js';
+import { tacticalBattle } from './TacticalBattle.js';
+import type { BattleChoices } from './TacticalBattle.js';
 import { diagnostic, openingCommand, openingError } from './OpeningChoices.js';
 import { nav, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections } from './OpeningView.js';
@@ -12,6 +13,7 @@ import './opening.css';
 const root = document.querySelector<HTMLDivElement>('#nb-opening')!;
 const store = new NecromanceSaveStore(new IndexedDbNecromanceAdapter(indexedDB));
 const values: Selections = {};
+let battleChoices: BattleChoices = {};
 let save: NecromanceSave | undefined;
 let tab: Tab = 'home';
 let notice = '';
@@ -29,7 +31,7 @@ function frame(stage: string, footer = '') {
 function render(preserveFocus = false) {
   const focused = document.activeElement;
   const focusKey = preserveFocus && focused instanceof HTMLElement && root.contains(focused) ?
-    ['select', 'run', 'command', 'tab'].find(key => focused.dataset[key]) : undefined;
+    ['select', 'run', 'command', 'tab', 'battlePanel'].find(key => focused.dataset[key]) : undefined;
   const focusId = focusKey && focused instanceof HTMLElement ? focused.dataset[focusKey] : undefined;
   commands = new Map();
   if (needsReload || !save) {
@@ -38,9 +40,10 @@ function render(preserveFocus = false) {
       </div><div class="no-footer no-controls">${needsReload ? '<button data-reload>保存を読み直す</button>' : '<button data-start>冒険を始める</button>'}</div></main>`,
       '<a class="no-link" href="./">タイトルへ戻る</a>');
   } else if (battleActive()) {
-    const view = projectDisplayBattle(save);
-    root.innerHTML = frame(renderDisplayBattle(view, resumed) + (notice ? `<p role="status" class="no-notice">${esc(notice)}</p>` : ''),
-      '<span>行動ごとに保存</span>' + (view.ready ? '<button type="button" data-retreat>戦闘から退く</button>' : ''));
+    const view = tacticalBattle(save, battleChoices, resumed);
+    commands = view.commands;
+    root.innerHTML = frame(view.html + (notice ? `<p role="status" class="no-notice">${esc(notice)}</p>` : ''),
+      '<span>行動ごとに保存</span>' + (view.ready ? '<button type="button" data-command="retreat">戦闘から退く</button>' : ''));
   } else {
     const view = openingView(save, tab, values, notice);
     commands = view.commands;
@@ -48,7 +51,7 @@ function render(preserveFocus = false) {
       `<nav class="no-nav" aria-label="序盤の画面">${Object.entries(tabs).map(([id, title]) => nav(id as Tab, title, tab === id)).join('')}</nav>`);
   }
   const replacement = focusKey && focusId ?
-    root.querySelector<HTMLElement>(`[data-${focusKey}="${CSS.escape(focusId)}"]:not(:disabled)`) : null;
+    root.querySelector<HTMLElement>(`[data-${focusKey === 'battlePanel' ? 'battle-panel' : focusKey}="${CSS.escape(focusId)}"]:not(:disabled)`) : null;
   if (preserveFocus) (replacement ?? root.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
 }
 
@@ -90,6 +93,7 @@ async function commit(operation?: Operation) {
       const wasFighting = battleActive();
       await store.dispatch(openingCommand(save, operation));
       save = store.snapshot();
+      if (operation.kind === 'OPENING_ENCOUNTER' || operation.kind.startsWith('ACT')) battleChoices = {};
       if (operation.kind === 'RETURN' || wasFighting && !battleActive()) tab = 'explore';
       if (operation.kind === 'RETURN') notice = '拠点へ帰還しました。';
       else if (wasFighting && !battleActive()) {
@@ -123,14 +127,18 @@ root.addEventListener('click', event => {
     render(true);
     return;
   }
-  const operation = battleActive() ? 'retreat' in target.dataset ? { kind: 'RETREAT' } as const :
-    displayOperation(projectDisplayBattle(save), target.dataset.command ?? '') : commands.get(target.dataset.run ?? '');
+  if (target.dataset.battlePanel && battleActive()) {
+    battleChoices.battlePanel = target.dataset.battlePanel;
+    render(true);
+    return;
+  }
+  const operation = commands.get((battleActive() ? target.dataset.command : target.dataset.run) ?? '');
   if (operation) void commit(operation);
 });
 
 root.addEventListener('change', event => {
   if (busy || needsReload || !(event.target instanceof HTMLSelectElement) || !event.target.dataset.select) return;
-  values[event.target.dataset.select] = event.target.value;
+  (battleActive() ? battleChoices : values)[event.target.dataset.select] = event.target.value;
   render(true);
 });
 
