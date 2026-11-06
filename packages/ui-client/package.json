@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit -p tsconfig.json && vite build && node ../../scripts/build-service-worker.mjs",
+    "build:display": "tsc --noEmit -p tsconfig.json && vite build --mode display-study && node ../../scripts/build-service-worker.mjs",
     "test": "playwright test",
     "preview": "vite preview --host 127.0.0.1"
   },

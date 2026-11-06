@@ -226,6 +226,8 @@
 }
 .battle-eyeline{position:absolute;right:36px;top:1px}
 .battle-eyeline>span:first-child{display:none}
+.battle-screen .battle-eyeline[data-opening-initiative="true"]{display:flex;position:static;margin-bottom:6px;font-size:12px;line-height:1.5;letter-spacing:0;color:#f3c6a5}
+.battle-eyeline[data-opening-initiative="true"]>span:first-child{display:flex}
 .battle-enemy .enemy-intent{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 8px;margin-top:3px;padding-top:2px}
 .battle-enemy .enemy-intent>span{display:block;align-self:center;white-space:nowrap;letter-spacing:0;font-size:9px}
 .battle-enemy .enemy-intent>strong{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;line-height:1.3}

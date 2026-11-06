@@ -6,7 +6,7 @@ import {uiIcon,type UIIconName} from './UIPrimitives.js';
 import {battleSkillName,battleQuickName} from './BattleTypography.js';
 import type {BattleQuickSkills} from './BattleQuickSkills.js';
 import {battleTarget,skillCommand,skillAim} from './BattleCommands.js';
-import {BATTLE_TABS,BATTLE_TITLES,BATTLE_STANCES,LEGACY_SKILLS,skillTarget,skillAffinity,skillEffects,battleSituation,battleLog} from './BattleText.js';
+import {BATTLE_TABS,BATTLE_TITLES,BATTLE_STANCES,LEGACY_SKILLS,skillTarget,skillAffinity,skillEffects,battleOpeningInitiative,battleSituation,battleLog} from './BattleText.js';
 import {CardinalSwordSkillRules as SwordRules,CardinalBossPresentation,CardinalEnemyCastPresentation} from '@necromance/cardinal-engine';
 import {EnvironmentalAuraResolver,STANCES,type GameRuntime} from '@necromance/core-runtime';
 
@@ -21,6 +21,7 @@ function action(label:string,kind:string,value:string,disabled:boolean,cls='',hi
 
 export function battleScreen(g:GameRuntime,options:BattleOptions){
  const c=g.combat!,e=c.enemy,p=c.party.find(a=>a.role==='PLAYER')!,ready=c.nextActor()?.role==='PLAYER',canParry=c.canPlayerParry;
+ const initiative=battleOpeningInitiative(c);
  const turn=canParry?'counter':ready?'ready':'waiting',intent=e.charging?'charge':e.breakRemaining>0?'break':e.activePostDelay>0?'opening':'normal';
  const bossTell=bossTelegraph(c),tell=battleThreat({hp:e.hp,intent:e.charging?{node:e.charging,remainingCounts:e.waitCount}:undefined,breakRemaining:e.breakRemaining,activePostDelay:e.activePostDelay,parryRemaining:e.parryRemaining,parryReady:canParry});
  const {heading:decision,detail:threat}=battleSituation(c),target=battleTarget(c),hasTargets=!!c.rules?.state.targets.some(t=>t.hp>0);
@@ -38,7 +39,7 @@ export function battleScreen(g:GameRuntime,options:BattleOptions){
   <div class="battle-arena"><div class="combat-scene" data-battle-scene><div class="battle-player">${options.playerArt}</div><div class="enemy-stage">${options.enemyArt}</div></div><button class="battle-skip" type="button" hidden>演出を省略</button></div>
   <div class="battle-turns"><button type="button" class="turns-label" data-battle-inspect="order">行動順</button><ol tabindex="0" aria-label="行動順。詳細は行動順ボタンで確認できます">${battleTurnItems(order)}</ol><span class="turns-more" aria-hidden="true">${battleIcon('chevron')}</span></div>
   <header class="battle-enemy"><button type="button" class="enemy-info" data-battle-inspect="enemy" aria-label="敵の情報">${battleIcon('log')}</button>
-   <div class="battle-eyeline"><span>${battleIcon('sword')} ${e.turns===0&&(e.definition.reachableCombat?.openingPartyWaitCounts??0)>0?'敵が先制':g.isAuthorityTrial?'権能の試練':e.definition.rank==='FLOOR_BOSS'?'階層主':'交戦中'}</span>${g.save.run.isAntiCrystalLocked?`<span data-battle-return-lock>帰還封鎖 / 残り${g.save.run.antiCrystalWaves}戦</span>`:''}${e.phase2?'<span>第2段階</span>':''}</div>
+   <div class="battle-eyeline" data-opening-initiative="${initiative}"><span>${battleIcon('sword')} ${initiative?'敵が先制':g.isAuthorityTrial?'権能の試練':e.definition.rank==='FLOOR_BOSS'?'階層主':'交戦中'}</span>${g.save.run.isAntiCrystalLocked?`<span data-battle-return-lock>帰還封鎖 / 残り${g.save.run.antiCrystalWaves}戦</span>`:''}${e.phase2?'<span>第2段階</span>':''}</div>
    <div class="battle-enemy-name"><h1 title="${esc(e.name)}">${e.name.split('・').slice(-2).map((part,i)=>`<span>${i?'・':''}${esc(part)}</span>`).join('')}</h1><span class="battle-rank">${({NORMAL:'通常',ELITE:'精鋭',SUB_BOSS:'中ボス',FLOOR_BOSS:'階層主'} as const)[e.definition.rank]}</span></div>
    <div class="enemy-vitals"><span class="gauge-label">HP</span><div data-enemy-hpbar>${bar(e.hp,e.maxHp,'hp')}</div><span data-enemy-hp>${e.hp} / ${e.maxHp}</span></div>
    <div class="enemy-vitals break-vitals"><span class="gauge-label">体幹</span><div data-enemy-breakbar>${bar(e.breakGauge,e.maxBreak,'break')}</div><span data-enemy-break>${esc(breakStatus)}</span></div>

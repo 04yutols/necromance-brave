@@ -1,0 +1,1 @@
+{"passed":true,"scope":"SOURCE_PROVENANCE_AND_OWNED_COPIES_ONLY","expectedCopies":142,"graphDigest":"d61f7074bbd7e07c2f3013a1310428c88a292b459aa212451692be23d0d9571e","sourceFiles":295,"compiledOutputs":1064}

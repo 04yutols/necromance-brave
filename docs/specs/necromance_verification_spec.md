@@ -85,3 +85,7 @@ opening-progressはNB3-OPENING-PROGRESS-AUDIT-1.0.0の6条件（見送り単独�
 `npm run verify:necromance:story -- --output dist/necromance-verification/story-UNIQUE`は既存opening profileへ物語engine/Runtime/exportテストと正式到達監査を追加する。独立MCPのCLI/stdio/localhost SSEで5個の新操作と版付きリソースも実行する。`story-reachability`は48通常経路をNORMAL/FAST/SKIPの144組で各2回実行し、22場面、途中のページ再開と再送、通常ゲーム状態の一致を要求する。パック/圧縮記録/展開/操作列のdigestと要約の対応を照合する。
 
 storyの専用engine/runtime/export/APIテストと完全到達監査が成功した場合だけplayable-narrativeをnotExecutedから除く。full-chapter-narrative、world-runtime、ui-natural-device-releaseは残す。storyゲートは登録済み序盤の本文/表示/到達だけを判定し、gameはNOT_READY/終了3を維持する。
+
+## NB4-01の表示profile
+
+`npm run verify:necromance:display -- --output dist/necromance-verification/display-UNIQUE` は共通ビルドと出所検査後、旧UIの対象49件と新方式の画面基準21件をChromeで実行する。旧HTTP同期試験は過去の画像へ書くため除外する。新方式では5状態×4寸法のPNG/計測、5保存、ボタンの正規Runtime操作を検査する。両方が成立した実行だけ `display-baseline` を `notExecuted` から外す。`ui-natural-device-release` はNB4-05以降で実証し、gameは `NOT_READY` を維持する。

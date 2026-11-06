@@ -5,7 +5,7 @@ async function put(page:Page,name:string,save:unknown){await page.evaluate(async
 async function read(page:Page,name='necromance-brave-world'):Promise<any>{return page.evaluate(async name=>new Promise((resolve,reject)=>{const r=indexedDB.open(name,1);r.onsuccess=()=>{const db=r.result,tx=db.transaction('save','readonly'),get=tx.objectStore('save').get('current');get.onsuccess=()=>{resolve(get.result);db.close();};get.onerror=()=>reject(get.error);};r.onerror=()=>reject(r.error);}),name);}
 
 test('competitive world starts separately, accepts personal quests and pauses while reading or manually stopped',async({page})=>{
-  await page.goto('/');await expect(page.locator('[data-action="world-open"]')).toBeVisible();
+  await page.goto('/');await page.getByText('競争世界について',{exact:true}).click();await expect(page.locator('[data-action="world-open"]')).toBeVisible();
   await put(page,'necromance-brave',createGameSave(44001,undefined,{campaign:true}));await page.reload();
   await expect(page.locator('[data-action="world-open"]')).toBeVisible();const legacy=await read(page,'necromance-brave');
   await page.locator('[data-action="world-open"]').click();await expect(page.locator('[data-world-screen]')).toBeVisible();
@@ -14,7 +14,7 @@ test('competitive world starts separately, accepts personal quests and pauses wh
   const clock=await page.locator('[data-world-clock]').textContent();await page.waitForTimeout(1200);await expect(page.locator('[data-world-clock]')).toHaveText(clock!);
   await page.locator('[data-action="world-reading"]').click();await page.locator('[data-action="world-pause"]').click();
   const saved=await read(page);await page.waitForTimeout(1200);expect((await read(page)).world.tick).toBe(saved.world.tick);
-  await page.locator('#zone-stage').evaluate(el=>{el.scrollTop=0;});await page.screenshot({path:'test-results/autonomous-world.png'});
+  await page.locator('#zone-stage').evaluate(el=>{el.scrollTop=0;});await page.screenshot({path:test.info().outputPath('autonomous-world.png')});
   await page.reload();await expect(page.locator('[data-world-screen]')).toBeVisible();await page.locator('[data-action="world-pause"]').click();
   const restored=await read(page);expect(restored.parties.P0000.quests).toEqual(saved.parties.P0000.quests);expect(restored.parties.P0000.inventory).toEqual(saved.parties.P0000.inventory);expect(await read(page,'necromance-brave')).toEqual(legacy);
   await page.locator('[data-action="world-exit"]').click();await expect(page.locator('[data-action="world-open"]')).toHaveText('競争世界を再開する');
@@ -32,7 +32,7 @@ test('a world combat resumes offline without healing and a manual action runs th
     await runtime.advanceTicks(4);
   }
   const initial=runtime.snapshot();expect(initial.parties.P0000.run.combatSnapshot).toBeTruthy();
-  await page.goto('/');await expect(page.locator('[data-action="world-open"]')).toBeVisible();await put(page,'necromance-brave-world',initial);
+  await page.goto('/');await page.getByText('競争世界について',{exact:true}).click();await expect(page.locator('[data-action="world-open"]')).toBeVisible();await put(page,'necromance-brave-world',initial);
   await page.evaluate(()=>sessionStorage.setItem('necromance-world-active','1'));await page.reload();await expect(page.locator('[data-world-screen]')).toBeVisible();
   const before=await read(page);expect(before.parties.P0000.run.combatSnapshot).toEqual(initial.parties.P0000.run.combatSnapshot);
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise<void>(resolve=>navigator.serviceWorker.addEventListener('controllerchange',()=>resolve(),{once:true}));});

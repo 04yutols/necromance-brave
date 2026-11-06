@@ -1,0 +1,14 @@
+
+> necromance-brave-monorepo@2.0.0 check:manifests
+> node scripts/bake-tier1.mjs --check
+
+Floor 1: validated and checked
+Floor 2: validated and checked
+Floor 3: validated and checked
+Floor 4: validated and checked
+Floor 5: validated and checked
+Floor 6: validated and checked
+Floor 7: validated and checked
+Floor 8: validated and checked
+Floor 9: validated and checked
+Floor 10: validated and checked

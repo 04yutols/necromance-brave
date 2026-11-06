@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-05-nb3-03-complete-1",
+  "planRevision": "2026-11-06-nb4-01-complete-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -480,6 +480,13 @@
       "availability": "EXISTING",
       "prerequisites": [],
       "note": "Fresh --output required. Registered opening story compile/bake, presentation/save, 48 paths in three modes, CLI/stdio/localhost SSE and old replay. Later chapters and game remain unverified."
+    },
+    "verify-necromance-display": {
+      "command": "npm run verify:necromance:display",
+      "kind": "NPM_SCRIPT",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Requires a fresh --output and localhost Chrome. Legacy compatibility and registered Runtime display frames are recorded separately."
     }
   },
   "verificationProfiles": {
@@ -768,6 +775,16 @@
       "plannedChecks": [
         "Regenerate the reviewed source, reject modified/foreign packages and unsupported variable bindings.",
         "Audit all 22 opening scenes in normal paths, display modes, cursor reload and retry without changing gameplay; keep later chapter reachability unimplemented."
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-display": {
+      "commands": [
+        "verify-necromance-display"
+      ],
+      "plannedChecks": [
+        "Rerun the 49 legacy compatibility tests, including the seven historical failures.",
+        "Capture five registered runtime states in four viewports and compare resources, decisions, controls, resume and layout."
       ],
       "requiresHumanOrDevice": false
     }
@@ -2370,7 +2387,7 @@
       "id": "NB4-01",
       "stage": "NB4",
       "title": "表示回帰の修正と画面の基準",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB2-04"
@@ -2392,13 +2409,18 @@
         "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/specs/necromance_story_runtime_spec.md",
+        "docs/specs/necromance_display_baseline_spec.md"
       ],
       "entryPoints": [
         "docs/design/quality-audit-2026-11-04/README.md",
         "packages/ui-client/tests/battle-language.spec.ts",
         "packages/ui-client/tests/game.spec.ts",
-        "packages/ui-client/tests/world.spec.ts"
+        "packages/ui-client/tests/world.spec.ts",
+        "packages/ui-client/src/necromance/DisplayBattle.ts",
+        "packages/ui-client/tests/necromance-display.spec.ts",
+        "scripts/audit-necromance-display.mjs"
       ],
       "changeScope": [
         "packages/ui-client/",
@@ -2407,18 +2429,30 @@
         "docs/specs/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "scripts/",
+        "package.json",
+        "AGENTS.md",
+        "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/"
       ],
       "deliverables": [
-        "表示回帰の修正と画面の基準"
+        "旧先制表示の修正と旧7件の原因・保存までの追試",
+        "新Runtimeの5状態×4寸法の画面、計測、再生保存、検証入口"
       ],
       "verificationProfiles": [
-        "ui"
+        "necromance-display"
       ],
       "acceptanceCriteria": [
         "先制表示の実不具合を修正し、既存UI不合格7件は原因と後続の検証結果を整理。旧テストの期待値更新だけで新方式の合格にしない。新しい通常・不足・待機・戦闘不能・再開の基準画像を用意する"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/review.md",
+        "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/verification.json",
+        "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/before/report.json",
+        "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/run/display-baselines/stdout.txt",
+        "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/production/check.json"
+      ]
     },
     {
       "id": "NB4-02",

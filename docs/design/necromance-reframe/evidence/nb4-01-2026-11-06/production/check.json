@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": "STANDARD_UI_BUILD",
+  "initiativeCss": true,
+  "displayStudyIncluded": false,
+  "logs": {
+    "stdout": "7e837a10f50c5f71d6773282e17e7b89bbeca9455150a8b808e80aaac97d9397",
+    "stderr": "351b524197fb492920789369e7f1a271420c757633fbb553b280a181ac4c31a4"
+  }
+}

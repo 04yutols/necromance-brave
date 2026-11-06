@@ -1,0 +1,41 @@
+
+> @necromance/ui-client@2.0.0 build:display
+> tsc --noEmit -p tsconfig.json && vite build --mode display-study && node ../../scripts/build-service-worker.mjs
+
+vite v8.3.5 building client environment for display-study...
+transforming...
+✓ 295 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/pixel-lab.html                               0.53 kB │ gzip:   0.31 kB
+dist/skill-lab.html                               0.55 kB │ gzip:   0.34 kB
+dist/loadout-quality-lab.html                     0.58 kB │ gzip:   0.36 kB
+dist/combat-lab.html                              0.63 kB │ gzip:   0.37 kB
+dist/necromance-display.html                      0.74 kB │ gzip:   0.43 kB
+dist/index.html                                   1.29 kB │ gzip:   0.59 kB
+dist/progression-device.html                      1.33 kB │ gzip:   0.67 kB
+dist/boss-rehearsal.html                          1.40 kB │ gzip:   0.69 kB
+dist/battle-flow-lab.html                         1.74 kB │ gzip:   0.86 kB
+dist/battle-device-lab.html                       4.26 kB │ gzip:   2.15 kB
+dist/assets/combatLab-CbeMw73m.css                2.30 kB │ gzip:   0.83 kB
+dist/assets/battleDeviceLab-BzkR8ojX.css          2.57 kB │ gzip:   1.14 kB
+dist/assets/battleFlowLab--35yeapV.css            3.63 kB │ gzip:   1.13 kB
+dist/assets/necromanceDisplay-BRYTjiC_.css        4.16 kB │ gzip:   1.55 kB
+dist/assets/skill-lab-D7G8VdQL.css                4.38 kB │ gzip:   1.51 kB
+dist/assets/battle-CR_5eJg2.css                  64.93 kB │ gzip:  13.26 kB
+dist/assets/main-Da0qZlmf.css                    89.11 kB │ gzip:  14.62 kB
+dist/assets/modulepreload-polyfill-P2Xu9kJm.js    0.67 kB │ gzip:   0.38 kB
+dist/assets/loadoutQualityLab-CKnQHVAn.js         7.53 kB │ gzip:   3.77 kB
+dist/assets/skillLab-CkdQsdsD.js                  7.98 kB │ gzip:   3.79 kB
+dist/assets/battleFlowLab-BxQk-QmY.js             8.77 kB │ gzip:   3.86 kB
+dist/assets/battleDeviceLab-8VMo7Btq.js          13.54 kB │ gzip:   5.69 kB
+dist/assets/BattleStage-o1zbekfp.js              14.00 kB │ gzip:   5.89 kB
+dist/assets/pixelLab-BBOpgzg8.js                 16.67 kB │ gzip:   6.74 kB
+dist/assets/combatLab-B1_ZuJvQ.js                31.76 kB │ gzip:  10.20 kB
+dist/assets/necromanceDisplay-CjDY0mzT.js       104.50 kB │ gzip:  23.83 kB
+dist/assets/battle-kyJzX_xa.js                  112.86 kB │ gzip:  40.54 kB
+dist/assets/main-CzfwZD3Q.js                    225.22 kB │ gzip:  71.96 kB
+dist/assets/UIPrimitives-yGZrhK7B.js            313.07 kB │ gzip:  89.40 kB
+dist/assets/dist-BOMqmvpm.js                    682.18 kB │ gzip: 195.91 kB
+
+✓ built in 169ms

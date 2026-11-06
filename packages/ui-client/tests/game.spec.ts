@@ -67,7 +67,7 @@ test('mobile fixed zones fit short and tall viewports and preserve 6/80/14 ratio
     expect(dims.console / dims.appHeight).toBeCloseTo(0.14, 2);
   }
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: 'test-results/registration-mobile.png', fullPage: true });
+  await page.screenshot({ path: test.info().outputPath('registration-mobile.png'), fullPage: true });
 });
 test('primary battle commands stay reachable while scrolling a short mobile stage',async({page})=>{
  const g=new GameRuntime(createGameSave(76544));g.save.run.activeSpotId='SPOT_02_FIELD';
@@ -374,8 +374,13 @@ test('authenticated HTTP sync reconnects offline changes and lets a second devic
 
 test('the skill book lists twelve branches per weapon with unlock and per-skill mastery progress after reload',async({page})=>{
  const save=createGameSave(84084);save.inventory.player.skillMastery={SK_SW1_07:150};save.profile.proficiencyMap.SWORD_1H=100;await installEconomySave(page,save);await page.getByRole('button',{name:'剣技手帳',exact:true}).click();
- await expect(page.locator('[data-skill-book]')).toHaveCount(12);await expect(page.locator('[data-skill-book="SK_SW1_07"]')).toContainText('技熟練 150.0 / 200.0');await expect(page.locator('[data-skill-book="SK_SW1_12"]')).toContainText('未習得 / 武器熟練850');
- await page.locator('#skillbook-weapon').selectOption('DAGGER');await expect(page.locator('[data-skill-book]')).toHaveCount(12);await page.reload();await page.getByRole('button',{name:'剣技手帳',exact:true}).click();await expect(page.locator('[data-skill-book="SK_SW1_07"]')).toContainText('技熟練 150.0');
+ const trained=page.locator('[data-skill-book="SK_SW1_07"]'),locked=page.locator('[data-skill-book="SK_SW1_12"]');
+ await expect(page.locator('[data-skill-book]')).toHaveCount(12);await trained.getByText('技熟練と成長',{exact:true}).click();
+ await expect(trained.locator('dl').getByText('150 / 200',{exact:true})).toBeVisible();await expect(trained).toHaveAttribute('data-learned','true');
+ await expect(locked).toHaveAttribute('data-learned','false');await expect(locked.locator('.support-state')).toHaveText('武器熟練 850で習得 / あと750');
+ await page.locator('#skillbook-weapon').selectOption('DAGGER');await expect(page.locator('[data-skill-book]')).toHaveCount(12);expect(await page.locator('[data-skill-book]').evaluateAll(els=>els.every(el=>el.getAttribute('data-skill-book')!.startsWith('SK_DAG_')))).toBe(true);
+ await page.reload();await page.getByRole('button',{name:'剣技手帳',exact:true}).click();await trained.getByText('技熟練と成長',{exact:true}).click();await expect(trained.locator('dl').getByText('150 / 200',{exact:true})).toBeVisible();
+ expect((await readEconomySave(page)).inventory.player.skillMastery.SK_SW1_07).toBe(150);
 });
 
 test('modern opening resistance and its chain counter remain visible after restoring a battle',async({page})=>{
@@ -392,8 +397,8 @@ test('authored enemy initiative is announced and player input stays disabled acr
  const game=new GameRuntime(createGameSave(99009));
  const definition=CardinalReachableCombatRules.apply(CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1,42).monsters[7],true,{damageBps:10000,waitBps:10000,openingPartyWaitCounts:1});
  game.combat=new CombatSession(game.party,definition,2,new SeededPRNG(42));game.save.run.activeSpotId='SPOT_06_LABYRINTH';await game.persist();
- await installEconomySave(page,game.save);await expect(page.getByText('敵が先制',{exact:true})).toBeVisible();await expect(page.locator('[data-value="NORMAL"]')).toBeDisabled();
- await page.reload();await expect(page.getByText('敵が先制',{exact:true})).toBeVisible();await expect(page.locator('[data-value="NORMAL"]')).toBeDisabled();
+ await installEconomySave(page,game.save);await expect(page.getByText('敵が先制',{exact:true})).toBeVisible();await expect(page.locator('[data-value="NORMAL"]')).toBeDisabled();await expect(page.getByText('敵が先に動きます',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'次の行動へ',exact:true})).toBeEnabled();const before=await readEconomySave(page);
+ await page.reload();await expect(page.getByText('敵が先制',{exact:true})).toBeVisible();await expect(page.locator('[data-value="NORMAL"]')).toBeDisabled();expect((await readEconomySave(page)).run.combatSnapshot).toEqual(before.run.combatSnapshot);await page.getByRole('button',{name:'次の行動へ',exact:true}).click();await expect(page.getByText('敵が先制',{exact:true})).toHaveCount(0);
 });
 
 test('new registrations use long campaign quests and the quest book retains reports after reload',async({page})=>{
@@ -414,10 +419,16 @@ test('party quest acceptance is required and persists independently from reporti
   await expect(quest).toContainText('未受注');
   await quest.getByRole('button', { name: '受注する', exact: true }).click();
   await expect(page.getByRole('main')).toHaveAttribute('aria-busy', 'false');
-  await expect(quest).toContainText('進行中');
+  await expect(quest).toContainText('目標達成');
+  await expect(quest.getByRole('button',{name:'街で報告する',exact:true})).toBeEnabled();
+  expect((await readEconomySave(page)).profile.partyQuests!.instances.Q_F001_SUPPLY_1.status).toBe('ACCEPTED');
+  expect((await readEconomySave(page)).floors[0].questClaims ?? []).not.toContain('Q_F001_SUPPLY_1');
   await page.reload();
   await page.getByRole('button', { name: '依頼手帳', exact: true }).click();
-  await expect(quest).toContainText('進行中');
+  await expect(quest).toContainText('目標達成');
+  await expect(quest.getByRole('button',{name:'街で報告する',exact:true})).toBeEnabled();
+  expect((await readEconomySave(page)).profile.partyQuests!.instances.Q_F001_SUPPLY_1.status).toBe('ACCEPTED');
+  expect((await readEconomySave(page)).floors[0].questClaims ?? []).not.toContain('Q_F001_SUPPLY_1');
   await quest.getByRole('button', { name: '街で報告する', exact: true }).click();
   await expect(quest).toContainText('報告済み');
   const restored = await readEconomySave(page);
@@ -428,7 +439,7 @@ test('legacy campaigns opt in explicitly and unexplored campaign preparations ke
 });
 test('cleared campaigns revisit earlier quest books and keep bosses defeated through reload',async({page})=>{
  const save=createGameSave(99103,undefined,{campaign:true});save.profile.highestFloorReached=100;save.profile.currentActiveFloor=100;for(const f of save.floors){f.bossRoomState=2;f.milestoneFlags=256;}await installEconomySave(page,save);
- await expect(page.getByRole('heading',{name:'第100層攻略記録',exact:true})).toBeVisible();await page.getByRole('combobox',{name:'到達済み階層',exact:true}).selectOption('5');await page.getByRole('button',{name:'この階層の街へ',exact:true}).click();await page.getByRole('button',{name:'依頼手帳',exact:true}).click();await expect(page.locator('[data-floor-quest]')).toHaveCount(16);await expect(page.getByRole('heading',{name:'第5層の依頼手帳',exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'第100層攻略記録',exact:true})).toBeVisible();await page.getByRole('combobox',{name:'到達済み階層',exact:true}).selectOption('5');await page.getByRole('button',{name:'この階層の街へ',exact:true}).click();await page.getByRole('button',{name:'依頼手帳',exact:true}).click();await expect(page.locator('[data-floor-quest]')).toHaveCount(16);await expect(page.getByRole('heading',{name:'依頼手帳',exact:true})).toBeVisible();await expect(page.locator('.support-heading')).toContainText('第5層');expect((await readEconomySave(page)).profile.currentActiveFloor).toBe(5);
  await page.reload();await page.getByRole('button',{name:'地図',exact:true}).click();await expect(page.getByRole('button',{name:'守護者討伐済',exact:true})).toBeDisabled();expect((await readEconomySave(page)).floors[4].bossRoomState).toBe(2);
 });
 test('counter support and the manual recovery window allow a saved three-stage player chain',async({page})=>{
@@ -468,7 +479,7 @@ test('keyboard focus, expanded text and reduced motion keep mobile controls usab
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await page.locator('#zone-stage').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
  await page.getByRole('button',{name:'主街',exact:true}).click();await page.getByRole('button',{name:'剣技手帳',exact:true}).click();await expect(page.locator('#skillbook-weapon')).toBeVisible();
  await page.locator('#skillbook-weapon').focus();await page.locator('#skillbook-weapon').selectOption('KATANA');await expect(page.locator('#skillbook-weapon')).toBeFocused();
- expect(await page.locator('#zone-stage').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);await page.screenshot({path:'test-results/mobile-expanded.png'});
+ expect(await page.locator('#zone-stage').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);await page.screenshot({path:test.info().outputPath('mobile-expanded.png')});
  await page.evaluate(()=>{const el=document.createElement('button');el.className='pulse';el.id='motion-probe';document.body.append(el);});expect(await page.locator('#motion-probe').evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
 });
 
@@ -476,7 +487,7 @@ test('authored floor package reaches town, quests, market, live sub boss rule an
  const {CardinalFloorPackage:Pack,TIER1_STORIES,SPOTS}=await import('@necromance/cardinal-engine');
  const m=CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1,42).monsters,intent={floor:1,masterSeed:42,storyThemeTitle:'接続の確認',spotNames:['検証の街','検証の外縁','検証の前線','検証の封印機構','検証の祠','検証の迷宮'],selectedSkeletons:{fieldMobs:[m[0].skeleton,m[1].skeleton],subDungeonMob:m[2].skeleton,labyrinthMob:m[3].skeleton,eliteA:'SKEL_WOLF',eliteB:m[5].skeleton,subBoss:m[6].skeleton,floorBoss:m[7].skeleton},subDungeonCombatRule:'RULE_C_VIP_RESCUE' as const,bossPhase2Concept:'守護者は次の構えへ移る'},pack=Pack.bakeFloorPackage(1,TIER1_STORIES[0],42,intent);
  await installEconomySave(page,createGameSave(123,undefined,{campaign:true}));await page.getByRole('button',{name:'保存同期',exact:true}).click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');await page.getByText('保存ファイル・階層パックの読み込み',{exact:true}).click();await page.locator('#floor-package-file').focus();await page.locator('#floor-package-file').setInputFiles({name:'floor.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(pack))});await expect(page.locator('#status-message')).not.toHaveText('');await expect(page.locator('#hdr-floor')).toContainText('検証の街');
- await page.getByRole('button',{name:'依頼手帳',exact:true}).click();await expect(page.getByRole('main')).toContainText('検証の封印機構');await page.getByRole('button',{name:'武具店',exact:true}).click();await expect(page.getByRole('main')).toContainText(pack.economy.recipes[0].name);
+ await page.getByRole('button',{name:'主街へ戻る',exact:true}).click();await page.getByRole('button',{name:'依頼手帳',exact:true}).click();await expect(page.getByRole('main')).toContainText('検証の封印機構');await page.getByRole('button',{name:'主街へ戻る',exact:true}).click();await page.getByRole('button',{name:'武具店',exact:true}).click();await expect(page.getByRole('main')).toContainText(pack.economy.recipes[0].name);
  const saved=await readEconomySave(page),g=new GameRuntime(saved);g.state.milestoneFlags=1;g.startSpot(SPOTS[3]);g.save.run.currentDepth=10;await g.persist();await installEconomySave(page,g.save);await page.locator('[data-action="node"]').first().click();await expect(page.getByRole('main')).toContainText('護衛対象のHP');const before=await readEconomySave(page);expect(before.run.combatSnapshot.ruleState.rule).toBe('RULE_C_VIP_RESCUE');
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise<void>(resolve=>navigator.serviceWorker.addEventListener('controllerchange',()=>resolve(),{once:true}));});await context.setOffline(true);await page.reload();await expect(page.getByRole('main')).toContainText('護衛対象のHP');expect(await readEconomySave(page)).toEqual(before);
 });
@@ -492,7 +503,7 @@ test('authored inscriptions, companion dialogue and selected item lore are reada
  await page.locator('[data-action="node"][data-value="'+node.lane+'"]').click();await expect(page.locator('#status-message')).toContainText('検証用の碑文');await page.getByRole('button',{name:'手帳',exact:true}).click();await expect(page.locator('[data-story-kind="MONOLITH"]')).toHaveCount(1);await expect(page.locator('[data-story-kind="MONOLITH"]')).toContainText(g.save.profile.playerName);
  await page.getByRole('button',{name:'探索',exact:true}).click();await page.getByRole('button',{name:'街へ帰還する',exact:true}).click();await page.getByRole('button',{name:'主街',exact:true}).click();await page.locator('[data-action="talk"][data-value="DPS"]').click();await expect(page.locator('#status-message')).toContainText('検証用の会話');await page.locator('[data-action="talk"][data-value="DPS"]').click();
  const before=await readEconomySave(page);await page.getByRole('button',{name:'鍛冶',exact:true}).click();await page.getByRole('button',{name:'武具の記録を読む',exact:true}).click();await expect(page.getByRole('region',{name:'武具の記録',exact:true})).toContainText(before.inventory.playerEquippedWeapon.name);const after=await readEconomySave(page);expect(after.run.randomState).toBe(before.run.randomState);expect(after.inventory).toEqual(before.inventory);expect(after.profile.narrative.entries.filter((e:any)=>e.kind==='DIALOGUE')).toHaveLength(3);
- await page.getByRole('button',{name:'手帳',exact:true}).click();await expect(page.getByRole('region',{name:'武具の記録',exact:true})).toContainText(before.inventory.playerEquippedWeapon.name);await expect(page.getByRole('heading',{name:'四人の足跡',exact:true})).toBeVisible();await expect(page.locator('[data-story-kind="MONOLITH"]')).toHaveCount(1);await page.screenshot({path:'test-results/narrative-handbook.png'});
+ await page.getByRole('button',{name:'手帳',exact:true}).click();await expect(page.getByRole('region',{name:'武具の記録',exact:true})).toContainText(before.inventory.playerEquippedWeapon.name);await expect(page.getByRole('heading',{name:'四人の足跡',exact:true})).toBeVisible();await expect(page.locator('[data-story-kind="MONOLITH"]')).toHaveCount(1);await page.screenshot({path:test.info().outputPath('narrative-handbook.png')});
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise<void>(resolve=>navigator.serviceWorker.addEventListener('controllerchange',()=>resolve(),{once:true}));});await context.setOffline(true);await page.reload();await page.getByRole('button',{name:'手帳',exact:true}).click();await expect(page.locator('[data-story-kind="MONOLITH"]')).toHaveCount(1);await expect(page.getByRole('region',{name:'武具の記録',exact:true})).toContainText(before.inventory.playerEquippedWeapon.name);expect((await readEconomySave(page)).profile.narrative).toEqual(after.profile.narrative);
 });
 

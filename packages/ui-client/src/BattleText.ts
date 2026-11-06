@@ -51,8 +51,13 @@ export function skillEffects(skill:Skill):string[]{
  return [...new Set(lines.length?lines:[`${skillTarget(skill)}に攻撃する。`])];
 }
 
+export function battleOpeningInitiative(c:CombatSession){
+ return c.enemy.turns===0&&(c.enemy.definition.reachableCombat?.openingPartyWaitCounts??0)>0&&c.nextActor()?.role==='ENEMY';
+}
+
 export function battleSituation(c:CombatSession){
  const e=c.enemy,p=c.party.find(a=>a.role==='PLAYER')!,ready=c.nextActor()?.role==='PLAYER',counter=c.canPlayerParry;
+ if(battleOpeningInitiative(c))return{heading:'敵が先に動きます',detail:'「次の行動へ」で先制行動を進めてください。'};
  const heading=counter?'受け流しが狙える':e.breakRemaining>0?'敵の体勢を崩した！':e.activePostDelay>0?'攻撃のチャンス':ready?'あなたの番です':'次の行動を待っている';
  const detail=c.rules?.state.rule==='RULE_D_TREASURE_HUNT'?`逃走まであと${c.rules.state.escapeRemaining}カウント${e.breakRemaining>0?'（体勢崩し中は停止）':''}`:e.charging?`あと${e.waitCount}カウントで「${e.charging.name}」`:e.parryRemaining>0?`敵が受け流しの構え（あと${e.parryRemaining}カウント）`:e.breakRemaining>0?'今なら与えるダメージが2倍になる':e.activePostDelay>0?`敵の硬直は、あと${e.activePostDelay}カウント`:ready?'攻撃かスキルを選んでください':'次の行動へ進んでください';
  return{heading,detail};

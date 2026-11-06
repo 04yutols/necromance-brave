@@ -1,0 +1,100 @@
+import { NecromanceAuthoring, NecromanceRules, canonicalJson, sha256 } from '@necromance/cardinal-engine';
+import { abilityUnavailable, getNecromanceOpeningProgress } from '@necromance/core-runtime';
+import type { NecromanceSave, Operation, Participant } from '@necromance/core-runtime';
+import { uiEscape as escape, uiIcon } from '../UIPrimitives.js';
+
+const names = new Map(NecromanceAuthoring.resources().abilities.entries.map(entry => [entry.abilityId, entry.name]));
+const sourceLabels = { HERO: '勇者', NECROMANCY: '死霊術', WEAPON: '武器', RESONANCE: '共鳴', DEMON_FORM: '魔神化', UNDEAD: '死霊' };
+
+export function projectDisplayBattle(save: NecromanceSave) {
+  const battle = save.combat!;
+  const hero = battle.participants.find(actor => actor.role === 'PROTAGONIST')!;
+  const enemy = battle.participants.find(actor => actor.role === 'ENEMY')!;
+  const heroResource = save.inventory.resourcesByOwner[hero.id];
+  const ready = battle.phase === 'WAITING_INPUT' && battle.activeId === hero.id && heroResource.hp > 0;
+  const canAdvance = battle.phase === 'AUTO_PENDING';
+  const actorName = (actor: Participant) => {
+    if (actor.role === 'PROTAGONIST') return save.identity.name;
+    if (actor.role === 'ENEMY') return NecromanceRules.species(battle.definition.speciesId).skeletonDefinition.nameJa;
+    return save.actors.undeadById[actor.id]?.name ?? '護衛対象';
+  };
+  const actorView = (actor: Participant) => ({ id: actor.id, role: actor.role, name: actorName(actor), nextAt: actor.nextAt, active: actor.id === battle.activeId,
+    ...save.inventory.resourcesByOwner[actor.id], maxHp: actor.stats.maxHp, maxSp: actor.stats.maxSp });
+  const training = save.progression.training!;
+  const skillIds = ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', ...training.loadout.hero, training.loadout.necromancy, training.loadout.free].filter((id): id is string => id !== null);
+  const skills = skillIds.map(id => {
+    const ability = NecromanceRules.ability(id);
+    const targetId = ability.target === 'ENEMY' ? enemy.id : hero.id;
+    const reason = heroResource.hp <= 0 ? 'DOWNED' : battle.phase === 'SETTLED' ? 'SETTLED' : !ready ? 'WAITING' : abilityUnavailable(save, hero.id, id, targetId);
+    return { id, name: names.get(id) ?? id, source: sourceLabels[ability.source], cost: ability.spCost, targetId, reason };
+  });
+  const active = battle.participants.find(actor => actor.id === battle.activeId);
+  let decision = 'あなたの手番';
+  let guide = '敵の構えを確かめ、行動を選びます。';
+  if (heroResource.hp <= 0) {
+    decision = '主人公が戦闘不能';
+    guide = '安全点に退避しました。回復してから再出撃できます。';
+  } else if (battle.phase === 'SETTLED') {
+    decision = battle.outcome === 'VICTORY' ? '戦闘に勝利' : '戦闘を終了';
+    guide = '画面の基準へ戻って、別の状態を確認できます。';
+  } else if (canAdvance) {
+    decision = active?.role === 'UNDEAD' ? '死霊の行動待ち' : '敵の行動待ち';
+    guide = '次の手番を進めます。';
+  }
+  const intent = battle.phase === 'SETTLED' ? null : battle.control?.enemyIntent;
+  const target = intent && battle.participants.find(actor => actor.id === intent.targetId);
+  return {
+    digest: sha256(canonicalJson(save)), revision: save.revision, encounterId: battle.encounterId,
+    phase: battle.phase, count: battle.count, actionCount: battle.actionCount, outcome: battle.outcome,
+    location: getNecromanceOpeningProgress(save).location, depth: battle.depth,
+    hero: actorView(hero), enemy: actorView(enemy), undead: battle.participants.filter(actor => actor.role === 'UNDEAD').map(actorView),
+    owned: save.ownership.ownedIds.length, ready, canAdvance, decision, guide, skills,
+    canRecover: heroResource.hp === 0 && battle.phase === 'SETTLED' && save.expedition.location === 'SAFE',
+    order: battle.phase === 'SETTLED' ? [] : battle.participants.filter(actor => save.inventory.resourcesByOwner[actor.id].hp > 0 && actor.role !== 'RESCUE')
+      .sort((a, b) => a.nextAt - b.nextAt || a.tieKey - b.tieKey).map(actorView),
+    intent: intent && target ? { kind: intent.kind, target: actorName(target), at: intent.resolveAt } : null,
+  };
+}
+
+export type DisplayBattle = ReturnType<typeof projectDisplayBattle>;
+const reasons: Record<string, string> = { INSUFFICIENT_OWN_SP: 'SP不足', WAITING: '待機中', DOWNED: '戦闘不能', SETTLED: '戦闘終了', TARGET_UNAVAILABLE: '対象なし', INVALID_TARGET: '対象外', NOT_LEARNED: '未習得', NOT_EQUIPPED: '未装着', WRONG_CORE: '中核が異なる', FORM_REQUIRED: '魔神化が必要' };
+
+export function displayOperation(view: DisplayBattle, command: string): Operation | null {
+  if (command === 'advance') return view.canAdvance ? { kind: 'ADVANCE' } : null;
+  if (command === 'recover') return view.canRecover ? { kind: 'RECOVER' } : null;
+  const skill = view.skills.find(item => item.id === command);
+  return skill && !skill.reason ? { kind: 'ACT', abilityId: skill.id, targetId: skill.targetId } : null;
+}
+
+function combatant(actor: DisplayBattle['hero']) {
+  const hero = actor.role === 'PROTAGONIST';
+  const label = hero ? '主人公' : actor.role === 'UNDEAD' ? '死霊' : '敵';
+  return `<article class="nb-actor" data-role="${actor.role}" data-actor-id="${escape(actor.id)}" data-down="${actor.hp === 0}">
+    <div class="nb-actor-title">${uiIcon(hero ? 'sword' : actor.role === 'UNDEAD' ? 'dark' : 'claw')}<span>${label}</span>${actor.hp === 0 ? '<span class="nb-down">戦闘不能</span>' : ''}</div>
+    <strong class="nb-actor-name">${escape(actor.name)}</strong>
+    <div class="nb-vital"><span>HP</span><b data-hp>${actor.hp} / ${actor.maxHp}</b></div>
+    <progress class="nb-health" max="${actor.maxHp}" value="${actor.hp}" aria-label="${label}のHP"></progress>
+    ${actor.role === 'ENEMY' ? '' : `<div class="nb-vital"><span>SP</span><b data-sp>${actor.sp} / ${actor.maxSp}</b></div>`}
+  </article>`;
+}
+
+export function renderDisplayBattle(view: DisplayBattle, resumed: boolean) {
+  const intent = view.intent ? `${view.intent.kind === 'HEAVY' ? '強撃' : '呪詛'}の構え。対象 ${view.intent.target}。発動 ${view.intent.at} CTB。` : '公開された構えはありません。';
+  const order = view.order.map(actor => `<li data-active="${actor.active}" data-next-at="${actor.nextAt}"><span>${actor.active ? '次' : actor.nextAt}</span><b>${escape(actor.role === 'ENEMY' ? '敵' : actor.role === 'UNDEAD' ? '死霊' : '主人公')}</b></li>`).join('');
+  const commands = view.skills.map(skill => {
+    const reason = skill.reason ? reasons[skill.reason] ?? '使用不可' : '';
+    const repeatsDecision = ['WAITING', 'DOWNED', 'SETTLED'].includes(skill.reason ?? '');
+    return `<button type="button" data-command="${escape(skill.id)}" ${reason ? `disabled aria-description="${escape(reason)}"` : ''}>
+      <strong>${escape(skill.name)}</strong><small>${escape(skill.source)} / ${skill.cost} SP${reason && !repeatsDecision ? ` / ${escape(reason)}` : ''}</small>
+    </button>`;
+  }).join('');
+  return `<main class="nb-stage" data-phase="${view.phase}" data-digest="${view.digest}" data-revision="${view.revision}">
+    <header class="nb-location"><div><p>${view.location.depth === null ? '縁辺拠点' : `深度 ${view.location.depth}`}</p><h1>${escape(view.location.label)}</h1></div><span data-count>${view.count} CTB</span></header>
+    <section class="nb-decision" aria-labelledby="nb-decision-title"><div><h2 id="nb-decision-title">${view.decision}</h2><p>${view.guide}</p>${resumed ? '<p class="nb-resume">保存した行動順で再開。</p>' : ''}</div>
+    ${view.canAdvance ? '<button type="button" data-command="advance" class="nb-primary">次の行動へ</button>' : ''}${view.canRecover ? '<button type="button" data-command="recover" class="nb-primary">回復する</button>' : ''}</section>
+    <section class="nb-order" aria-label="行動順"><span>行動順</span>${order ? `<ol>${order}</ol>` : '<p>戦闘終了</p>'}</section>
+    <div class="nb-actors">${combatant(view.hero)}${combatant(view.enemy)}${view.undead.map(combatant).join('')}</div>
+    <p class="nb-intent" data-intent>${escape(intent)}</p>
+    <section class="nb-commands" aria-label="主人公の行動">${commands}</section>
+  </main>`;
+}

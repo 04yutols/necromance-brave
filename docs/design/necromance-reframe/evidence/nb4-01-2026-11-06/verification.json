@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "NB4-01",
+  "taskStatus": "DONE",
+  "scope": "LEGACY_UI_COMPATIBILITY_AND_REGISTERED_RUNTIME_DISPLAY_BASELINES",
+  "passed": true,
+  "sourceBaseCommit": "7cc3ccae57fa3e9d12c25baf1eabd763b7c1b383",
+  "rulesetVersion": "NB-NARRATIVE-1.0.0",
+  "saveSchemaVersion": "1.2.0",
+  "profile": {
+    "steps": 9,
+    "legacyTests": 49,
+    "baselineTests": 21,
+    "gateTests": 23,
+    "sourceDigest": "1e0f9fe18a8e972e8a028293d3ae23a337a92c844f83268b6c394fa66faf2227",
+    "logAndArtifactHashesVerified": true
+  },
+  "regression": [
+    {
+      "title": "the skill book lists twelve branches per weapon with unlock and per-skill mastery progress after reload",
+      "before": "unexpected",
+      "after": "expected"
+    },
+    {
+      "title": "authored enemy initiative is announced and player input stays disabled across reload",
+      "before": "unexpected",
+      "after": "expected"
+    },
+    {
+      "title": "party quest acceptance is required and persists independently from reporting",
+      "before": "unexpected",
+      "after": "expected"
+    },
+    {
+      "title": "cleared campaigns revisit earlier quest books and keep bosses defeated through reload",
+      "before": "unexpected",
+      "after": "expected"
+    },
+    {
+      "title": "authored floor package reaches town, quests, market, live sub boss rule and offline resume",
+      "before": "unexpected",
+      "after": "expected"
+    },
+    {
+      "title": "competitive world starts separately, accepts personal quests and pauses while reading or manually stopped",
+      "before": "unexpected",
+      "after": "expected"
+    },
+    {
+      "title": "a world combat resumes offline without healing and a manual action runs through the world queue",
+      "before": "unexpected",
+      "after": "expected"
+    }
+  ],
+  "baseline": {
+    "frames": 20,
+    "checkpoints": 5,
+    "viewportSizes": [
+      "320x568",
+      "390x645",
+      "390x844",
+      "430x932"
+    ],
+    "minTextPx": 12,
+    "minControlPx": 44,
+    "pageErrors": [],
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "images": [
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-normal-at-320x568/normal-320x568.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-normal-at-390x645/normal-390x645.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-normal-at-390x844/normal-390x844.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-normal-at-430x932/normal-430x932.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registe-a1fdb-lay-insufficient-at-320x568/insufficient-320x568.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registe-67f5e-lay-insufficient-at-390x645/insufficient-390x645.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registe-9de0d-lay-insufficient-at-390x844/insufficient-390x844.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registe-a55b6-lay-insufficient-at-430x932/insufficient-430x932.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-waiting-at-320x568/waiting-320x568.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-waiting-at-390x645/waiting-390x645.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-waiting-at-390x844/waiting-390x844.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-waiting-at-430x932/waiting-430x932.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-downed-at-320x568/downed-320x568.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-downed-at-390x645/downed-390x645.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-downed-at-390x844/downed-390x844.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-downed-at-430x932/downed-430x932.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-resumed-at-320x568/resumed-320x568.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-resumed-at-390x645/resumed-390x645.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-resumed-at-390x844/resumed-390x844.png",
+      "run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-resumed-at-430x932/resumed-430x932.png"
+    ]
+  },
+  "production": {
+    "passed": true,
+    "scope": "STANDARD_UI_BUILD",
+    "initiativeCss": true,
+    "displayStudyIncluded": false,
+    "logs": {
+      "stdout": "7e837a10f50c5f71d6773282e17e7b89bbeca9455150a8b808e80aaac97d9397",
+      "stderr": "351b524197fb492920789369e7f1a271420c757633fbb553b280a181ac4c31a4"
+    }
+  },
+  "publicPackages": {
+    "checked": 10,
+    "outputSha256": "cfa61dc90ba04583f8092e2de476d9c63a38c82ddf63983dd40d8916fd156c3e"
+  },
+  "finalSourceDigest": "ea20461ca9546b9b7cd7c1a90a86dc75a3555e2ff2645286cb534858be379f82",
+  "changedInputsSinceExecution": [
+    "docs/design/necromance-reframe/agent-tasks.json"
+  ],
+  "gameGate": "NOT_READY",
+  "notExecuted": [
+    {
+      "id": "acquisition-save-runtime",
+      "tasks": [
+        "NB2-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented lifecycle requires its explicit runtime tests in this run."
+    },
+    {
+      "id": "combat-runtime",
+      "tasks": [
+        "NB2-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Command combat is only verified by its explicit runtime profile."
+    },
+    {
+      "id": "form-runtime",
+      "tasks": [
+        "NB2-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented transformation requires its explicit runtime tests in this run."
+    },
+    {
+      "id": "combat-1000",
+      "tasks": [
+        "NB2-04"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented 1000-trial audit requires its complete runtime evidence in this run; legacy trials cannot satisfy it."
+    },
+    {
+      "id": "opening-runtime",
+      "tasks": [
+        "NB3-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented opening routes/results/knowledge require their runtime tests and full normal-command paths in this run."
+    },
+    {
+      "id": "playable-narrative",
+      "tasks": [
+        "NB3-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Registered opening narrative requires its engine/runtime/export tests and full normal-command reachability evidence in this run."
+    },
+    {
+      "id": "full-chapter-narrative",
+      "tasks": [
+        "NB6-01",
+        "NB6-02"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Twelve chapters and EX have static causal definitions only; opening reachability does not establish later chapter runtime or prose."
+    },
+    {
+      "id": "world-runtime",
+      "tasks": [
+        "NB5-01",
+        "NB5-02",
+        "NB5-03"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "No new clock, CPU expeditions or event runtime audit."
+    },
+    {
+      "id": "ui-natural-device-release",
+      "tasks": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02",
+        "NB7-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "New UI, natural progression, devices and publication are outside NB1."
+    }
+  ]
+}
