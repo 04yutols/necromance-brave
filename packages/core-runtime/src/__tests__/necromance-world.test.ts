@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_NARRATIVE_VERSION, NECROMANCE_WORLD_VERSION, NecromanceSupplyRules, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
+import { NECROMANCE_NARRATIVE_VERSION, NECROMANCE_WORLD_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, NecromanceSupplyRules, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
 import { advanceNecromanceSupply, applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave,
   MemoryNecromanceAdapter, NecromanceSaveStore, projectNecromanceStory, projectNecromanceWorld } from '../index.js';
 import type { Command, NecromanceSave, Operation, StoredNecromance } from '../index.js';
@@ -17,9 +17,9 @@ const wait = (s: NecromanceSave, ticks: number) => send(s, { kind: 'WORLD_WAIT',
 
 const detourPath = '../../../../docs/design/necromance-reframe/evidence/nb4-05-2026-11-06/run/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-detour/checkpoint.json';
 const fixture = () => decodeNecromanceSave(readFileSync(new URL(detourPath, import.meta.url), 'utf8'));
-function trace(until: (s: NecromanceSave) => boolean = () => false, delay = 0) {
+function trace(until: (s: NecromanceSave) => boolean = () => false, delay = 0, rulesetVersion = NECROMANCE_WORLD_VERSION) {
   const old = fixture();
-  let s = createNecromanceGame({ ...old.receipts.initial, rulesetVersion: NECROMANCE_WORLD_VERSION });
+  let s = createNecromanceGame({ ...old.receipts.initial, rulesetVersion });
   for (let i = 0; i < delay; i++) s = wait(s, 24);
   for (const c of old.receipts.commands) {
     s = applyNecromanceCommand(s, { ...c, expectedRevision: s.revision }).save;
@@ -179,4 +179,68 @@ test('the store archives explicit upgrades and stops hidden or failed writes wit
   assert.deepEqual(store.worldSessionStops(), []);
   await store.dispatch(attempted);
   assert.equal(store.snapshot().world!.tick, 3);
+});
+
+test('a natural return yields one report, then a conserved purchase, and the medicine works only in the field', () => {
+  const state = trace(s => Boolean(s.story?.results.NBO_RETURN), 0, NECROMANCE_SUPPLY_CONTACT_VERSION);
+  const observation = { kind: 'WORLD_OBSERVE_SUPPLY' } as const;
+  const purchase = { kind: 'WORLD_BUY_MEDICINE' } as const;
+  const use = { kind: 'WORLD_USE_MEDICINE' } as const;
+  const before = projectNecromanceWorld(state);
+  assert.equal(before.reportAvailable, true);
+  assert.equal(before.contact?.shop, null);
+  assert.throws(() => send(state, purchase), /SUPPLY_TRADE_UNAVAILABLE/);
+  assert.throws(() => send(state, { kind: 'WORLD_CONTACT_SUPPLY' }), /SUPPLY_CONTACT_UNAVAILABLE/);
+  let s = send(state, observation);
+  assert.equal(s.world!.tick, state.world!.tick);
+  assert.equal(projectNecromanceWorld(s).reportAvailable, false);
+  assert.throws(() => send(s, observation), /NO_NEW_SUPPLY_REPORT/);
+  assert.deepEqual(s.story, state.story);
+  assert.deepEqual(s.knowledge, state.knowledge);
+  const shop = projectNecromanceWorld(s).contact!.shop!;
+  const buy = command(s, purchase), bought = applyNecromanceCommand(s, buy).save;
+  assert.equal(bought.world!.tick, s.world!.tick + 1);
+  assert.equal(s.inventory.wallet.col - bought.inventory.wallet.col, shop.price);
+  assert.equal(projectNecromanceWorld(bought).contact!.shop!.stock, shop.stock - 1);
+  assert.equal(projectNecromanceWorld(bought).contact!.medicine, 1);
+  assert.equal(applyNecromanceCommand(bought, buy).save, bought);
+  assert.deepEqual(bought.world!.supply, s.world!.supply);
+  assert.throws(() => send(bought, use), /SUPPLY_TREATMENT_UNAVAILABLE/);
+  s = send(decodeNecromanceSave(encodeNecromanceSave(bought)), { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  const field = projectNecromanceWorld(s).contact!;
+  assert.equal(field.shop, null);
+  assert.equal(field.report?.resultId, bought.world!.observation?.resultId);
+  assert.ok(field.treatment > 0);
+  const treated = send(s, use), hero = s.identity.protagonistId;
+  assert.equal(treated.world!.tick, s.world!.tick + 2);
+  assert.equal(treated.inventory.resourcesByOwner[hero].hp - s.inventory.resourcesByOwner[hero].hp, field.treatment);
+  assert.equal(treated.inventory.resourcesByOwner[hero].sp, s.inventory.resourcesByOwner[hero].sp);
+  assert.equal(projectNecromanceWorld(treated).contact!.medicine, 0);
+  assert.throws(() => send(treated, use), /SUPPLY_MEDICINE_REQUIRED/);
+  const forged = structuredClone(treated);
+  forged.world!.contact!.purchased++;
+  assert.throws(() => decodeNecromanceSave(forged), /SAVE_REPLAY_MISMATCH/);
+});
+
+test('the contact upgrade archives schema 1.3 without resetting time, notices or supply; buying respects wallet and stock', async () => {
+  const adapter = new MemoryNecromanceAdapter(), store = new NecromanceSaveStore(adapter);
+  let old = trace(s => Boolean(s.story?.results.NBO_RETURN));
+  old = send(old, { kind: 'WORLD_OBSERVE_SUPPLY' });
+  const raw = encodeNecromanceSave(old);
+  assert.equal(encodeNecromanceSave(decodeNecromanceSave(raw)), raw);
+  await store.import(raw);
+  await store.dispatch(command(store.snapshot(), { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_SUPPLY_CONTACT_VERSION }));
+  let latest = store.snapshot();
+  assert.equal(latest.schemaVersion, '1.4.0');
+  const { contact, ...priorWorld } = latest.world!;
+  assert.deepEqual(priorWorld, old.world);
+  assert.equal(contact?.purchased, 0);
+  assert.equal((await adapter.read()).archives.at(-1)?.raw, raw);
+  const buy = { kind: 'WORLD_BUY_MEDICINE' } as const;
+  const stock = projectNecromanceWorld(latest).contact!.shop!.stock;
+  for (let i = 0; i < stock; i++) latest = send(latest, buy);
+  assert.throws(() => send(latest, buy), /SUPPLY_MEDICINE_SOLD_OUT/);
+  let emptyWallet = wait(start(2, NECROMANCE_SUPPLY_CONTACT_VERSION, 'NB5_SUPPLY'), 24);
+  emptyWallet = send(emptyWallet, { kind: 'WORLD_OBSERVE_SUPPLY' });
+  assert.throws(() => send(emptyWallet, buy), /SUPPLY_INSUFFICIENT_COL/);
 });

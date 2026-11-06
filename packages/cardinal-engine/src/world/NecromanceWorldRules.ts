@@ -2,6 +2,11 @@ import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 
 export const NECROMANCE_WORLD_VERSION = 'NB-WORLD-1.0.0';
+export const NECROMANCE_SUPPLY_CONTACT_VERSION = 'NB-SUPPLY-CONTACT-1.0.0';
+export const isNecromanceWorldVersion = (version: string) =>
+  version === NECROMANCE_WORLD_VERSION || version === NECROMANCE_SUPPLY_CONTACT_VERSION;
+
+export const necromanceSupplyContactRules = { purchaseTicks: 1, treatmentTicks: 2 } as const;
 
 const contract = {
   movementTicks: 3, investigationTicks: 2, handlingTicks: 1, preparationTicks: 2,

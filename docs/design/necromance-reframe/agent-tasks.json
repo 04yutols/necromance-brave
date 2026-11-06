@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-06-nb4-05-battle-autoflow-1",
+  "planRevision": "2026-11-07-nb5-03-done-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -17,7 +17,7 @@
     "ADOPTED"
   ],
   "taskOrder": "DEPENDENCY_GRAPH_NOT_ARRAY_ORDER",
-  "rulesetVersion": "NB-WORLD-1.0.0",
+  "rulesetVersion": "NB-SUPPLY-CONTACT-1.0.0",
   "decisions": [
     {
       "id": "D-WORLD",
@@ -529,6 +529,13 @@
       "availability": "EXISTING",
       "prerequisites": [],
       "note": "Requires a fresh --output, local Chrome and localhost MCP SSE. Game remains NOT_READY."
+    },
+    "verify-necromance-supply-contact": {
+      "command": "npm run verify:necromance:supply-contact",
+      "kind": "NPM_SCRIPT",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Requires fresh --output, Chrome and localhost MCP SSE. Game remains NOT_READY."
     }
   },
   "verificationProfiles": {
@@ -889,6 +896,16 @@
       "plannedChecks": [
         "Replay two normal opening paths with equal personal outcomes, preserve CTB carry, stop safely, and reproduce both winners at an actual same-tick salvage settlement.",
         "Verify supply conservation, old save replay, browser stop and IndexedDB reload, and read-only MCP projection over stdio and localhost SSE."
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-supply-contact": {
+      "commands": [
+        "verify-necromance-supply-contact"
+      ],
+      "plannedChecks": [
+        "Verify one contextual notice, observed-only information, shared salvage choice, stock and wallet, field healing and replay.",
+        "Retain prior opening save/replay, automatic turns and separate human/device review."
       ],
       "requiresHumanOrDevice": false
     }
@@ -2987,7 +3004,7 @@
       "id": "NB5-03",
       "stage": "NB5",
       "title": "再会・通知・情報の密度を評価",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB5-02"
@@ -3009,12 +3026,16 @@
         "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/specs/necromance_opening_world_spec.md",
+        "docs/specs/necromance_supply_runtime_spec.md"
       ],
       "entryPoints": [
-        "packages/ui-client/tests/world.spec.ts",
-        "packages/cardinal-engine/src/text/HybridCardinalTextProvider.ts",
-        "packages/core-runtime/src/world/WorldRuntime.ts"
+        "packages/cardinal-engine/src/world/NecromanceWorldRules.ts",
+        "packages/core-runtime/src/world/NecromanceWorldRuntime.ts",
+        "packages/ui-client/src/necromance/OpeningView.ts",
+        "packages/ui-client/tests/necromance-world.spec.ts",
+        "packages/cardinal-mcp/src/execution/api.ts"
       ],
       "changeScope": [
         "packages/cardinal-engine/",
@@ -3025,19 +3046,30 @@
         "scripts/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "package.json",
+        "docs/design/necromance-reframe/evidence/nb5-03-2026-11-07/"
       ],
       "deliverables": [
-        "再会・通知・情報の密度を評価"
+        "再会・通知・情報の密度を評価",
+        "補給隊の観測・報告と一件の状況通知",
+        "携行薬の取引と遠征中の手当て、通常保存と明示切替",
+        "通常Chromeの選択差、旧保存再生と読取APIの証跡"
       ],
       "verificationProfiles": [
-        "world",
-        "ui"
+        "necromance-supply-contact"
       ],
       "acceptanceCriteria": [
         "現在の目的に関係する動きを優先し、全CPUの順位やログを常時出さない。遭遇で準備・経路・情報・取引の選択が変わるかを確認する。裏切りや正体を通知で先に明かさず、意味のない活動は削るか後回しにする"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb5-03-2026-11-07/review.md",
+        "docs/design/necromance-reframe/evidence/nb5-03-2026-11-07/verification.json",
+        "docs/design/necromance-reframe/evidence/nb5-03-2026-11-07/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb5-03-2026-11-07/run/opening-world-ui/stdout.txt",
+        "docs/design/necromance-reframe/evidence/nb5-03-2026-11-07/run/natural-play-browser/stdout.txt",
+        "docs/design/necromance-reframe/evidence/nb5-03-2026-11-07/preview.json"
+      ]
     },
     {
       "id": "NB6-01",

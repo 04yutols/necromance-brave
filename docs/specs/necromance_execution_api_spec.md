@@ -28,3 +28,7 @@ apiVersion 1.0.0へ二つの独立したツールと一リソースを追加し�
 ## NB5-02の追加
 
 capabilitiesの最新実行版は `NB-WORLD-1.0.0` となり、`openingWorldRuntime` で序盤の対応を公開する。NB2戦闘監査の既定版は `NB-AUDIT-1.0.0` を維持する。`cardinal_get_necromance_opening_progress` は世界対応保存を正規再生した場合だけ `world` を追加し、現在tick・端数、停止理由、B0で見える在庫、観測済みの報告、本人の任意回収結果を返す。保存への書込みは発生しない。[序盤の共有世界時計契約](necromance_opening_world_spec.md)
+
+## NB5-03の補給隊との接触
+
+capabilities の最新実行版を `NB-SUPPLY-CONTACT-1.0.0` とし、`openingSupplyContact` を公開する。既存の序盤progressは対応する保存でだけ `world.contact` を追加し、直接の接触可否、観測した報告、拠点にいる場合の取引、本人の携行薬と手当て可否を返す。旧保存の射影とNB2監査の既定版を保つ。 [序盤共有世界の契約](necromance_opening_world_spec.md)

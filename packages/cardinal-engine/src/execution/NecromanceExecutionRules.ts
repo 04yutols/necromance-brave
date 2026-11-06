@@ -10,13 +10,13 @@ import { NecromanceStoryPackage } from '../story/NecromanceStoryPackage.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import foundationProvenance from '../generated/necromance/provenance.json' with { type: 'json' };
 
-import { NECROMANCE_WORLD_VERSION, NecromanceWorldRules } from '../world/NecromanceWorldRules.js';
+import { NECROMANCE_WORLD_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion, necromanceSupplyContactRules, NecromanceWorldRules } from '../world/NecromanceWorldRules.js';
 import { NecromanceSupplyRules } from '../world/NecromanceSupplyRules.js';
 
 export const NECROMANCE_EXECUTION_VERSION = 'NB-AUDIT-1.0.0';
-export const NECROMANCE_LATEST_EXECUTION_VERSION = NECROMANCE_WORLD_VERSION;
+export const NECROMANCE_LATEST_EXECUTION_VERSION = NECROMANCE_SUPPLY_CONTACT_VERSION;
 // The existing default remains the version of the published NB2 combat audit.
-export const NECROMANCE_EXECUTION_REGISTRY = { 'NB-ACQUISITION-1.0.0': ['LIFECYCLE', 'BASIC_ENCOUNTER'], 'NB-CTB-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB'], 'NB-FORM-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'FORM_RUNTIME_AUDIT_LEARNING_ONLY'], 'NB-AUDIT-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'FORM_RUNTIME_AUDIT_LEARNING_ONLY', 'CONTROLLED_AUDIT_PROFILES'], 'NB-OPENING-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE'], 'NB-NARRATIVE-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE', 'REGISTERED_STORY_PACKAGE_AND_PRESENTATION'], [NECROMANCE_WORLD_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE', 'REGISTERED_STORY_PACKAGE_AND_PRESENTATION', 'SHARED_OPENING_WORLD'] } as const;
+export const NECROMANCE_EXECUTION_REGISTRY = { 'NB-ACQUISITION-1.0.0': ['LIFECYCLE', 'BASIC_ENCOUNTER'], 'NB-CTB-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB'], 'NB-FORM-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'FORM_RUNTIME_AUDIT_LEARNING_ONLY'], 'NB-AUDIT-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'FORM_RUNTIME_AUDIT_LEARNING_ONLY', 'CONTROLLED_AUDIT_PROFILES'], 'NB-OPENING-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE'], 'NB-NARRATIVE-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE', 'REGISTERED_STORY_PACKAGE_AND_PRESENTATION'], [NECROMANCE_WORLD_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE', 'REGISTERED_STORY_PACKAGE_AND_PRESENTATION', 'SHARED_OPENING_WORLD'], [NECROMANCE_SUPPLY_CONTACT_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE', 'REGISTERED_STORY_PACKAGE_AND_PRESENTATION', 'SHARED_OPENING_WORLD', 'OPENING_SUPPLY_CONTACT'] } as const;
 export const executionTuning = {
   waitNumerator: 20, minimumWait: 1, enemyWait: 24, defenseDivisor: 2,
   damageMinBps: 9500, damageMaxBps: 10500, basicSpRecovery: 6,
@@ -30,14 +30,15 @@ export class NecromanceExecutionRules {
     if (!Object.hasOwn(NECROMANCE_EXECUTION_REGISTRY, version)) necromanceFail('UNSUPPORTED_EXECUTION_RULESET', 'rulesetVersion', 'AUTH-02', 'Unknown execution version');
     return { family: 'NECROMANCE', rulesetVersion: version, foundationVersion: Foundation.version,
       foundationDigest: foundationProvenance.digest, scalingVersion: Scaler.version,
-      abilityVersion: 'NRA-FOUNDATION-1.0.0', eventVersion: version === NECROMANCE_WORLD_VERSION ? 'NB-WORLD-EVENT-1.0.0' : version === NECROMANCE_NARRATIVE_VERSION ? 'NB-NARRATIVE-EVENT-1.0.0' : version === NECROMANCE_OPENING_VERSION ? 'NB-OPENING-EVENT-1.0.0' : 'NB-HEADLESS-EVENT-1.0.0',
+      abilityVersion: 'NRA-FOUNDATION-1.0.0', eventVersion: version === NECROMANCE_SUPPLY_CONTACT_VERSION ? 'NB-SUPPLY-CONTACT-EVENT-1.0.0' : version === NECROMANCE_WORLD_VERSION ? 'NB-WORLD-EVENT-1.0.0' : version === NECROMANCE_NARRATIVE_VERSION ? 'NB-NARRATIVE-EVENT-1.0.0' : version === NECROMANCE_OPENING_VERSION ? 'NB-OPENING-EVENT-1.0.0' : 'NB-HEADLESS-EVENT-1.0.0',
       rulesDigest: sha256(canonicalJson({ version, executionTuning, foundation: Foundation.snapshot(),
         ...(version === 'NB-ACQUISITION-1.0.0' ? {} : { combatTuning: necromanceCombatTuning }),
-        ...(['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0', NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_WORLD_VERSION].includes(version) ? { formTuning: necromanceFormTuning } : {}),
+        ...(['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0', NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION].includes(version) || isNecromanceWorldVersion(version) ? { formTuning: necromanceFormTuning } : {}),
         ...(version === 'NB-AUDIT-1.0.0' ? { auditProfiles: necromanceAuditProfiles, auditedCombat: necromanceAuditedCombatTuning } : {}),
-        ...([NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_WORLD_VERSION].includes(version) ? { opening: NecromanceOpeningRules.snapshot(), auditedCombat: necromanceAuditedCombatTuning } : {}),
-        ...([NECROMANCE_NARRATIVE_VERSION, NECROMANCE_WORLD_VERSION].includes(version) ? { storyPackageDigest: NecromanceStoryPackage.registered().digest } : {}),
-        ...(version === NECROMANCE_WORLD_VERSION ? { world: NecromanceWorldRules.snapshot(), supply: NecromanceSupplyRules.binding() } : {}),
+        ...([NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION].includes(version) || isNecromanceWorldVersion(version) ? { opening: NecromanceOpeningRules.snapshot(), auditedCombat: necromanceAuditedCombatTuning } : {}),
+        ...(version === NECROMANCE_NARRATIVE_VERSION || isNecromanceWorldVersion(version) ? { storyPackageDigest: NecromanceStoryPackage.registered().digest } : {}),
+        ...(isNecromanceWorldVersion(version) ? { world: NecromanceWorldRules.snapshot(), supply: NecromanceSupplyRules.binding() } : {}),
+        ...(version === NECROMANCE_SUPPLY_CONTACT_VERSION ? { supplyContact: necromanceSupplyContactRules } : {}),
       })) };
   }
   static encounter(depth: number, speciesId: string, rank: 'NORMAL' | 'ELITE' = 'NORMAL') {

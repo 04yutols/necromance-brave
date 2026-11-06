@@ -1,9 +1,9 @@
-import { NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_VERSION, NecromanceStoryPackage, NecromanceOpeningRules, NECROMANCE_WORLD_VERSION } from '@necromance/cardinal-engine';
+import { NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_VERSION, NecromanceStoryPackage, NecromanceOpeningRules, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import type { NecromanceSave, NarrativePresentation, Command } from '../necromance/NecromanceState.js';
 import { stableId, createNecromanceGame, applyNecromanceCommand } from '../necromance/NecromanceRuntime.js';
 import { fail, integer, member } from '../necromance/NecromanceValidation.js';
 
-export const hasNarrativeRuntime = (s: NecromanceSave) => [NECROMANCE_NARRATIVE_VERSION, NECROMANCE_WORLD_VERSION].includes(s.rules.rulesetVersion);
+export const hasNarrativeRuntime = (s: NecromanceSave) => s.rules.rulesetVersion === NECROMANCE_NARRATIVE_VERSION || isNecromanceWorldVersion(s.rules.rulesetVersion);
 function empty(): NarrativePresentation {
   return { packageDigest: NecromanceStoryPackage.registered().digest, entries: [], seenPages: {}, skippedEntryIds: [], resumePages: {}, cursor: null, mode: 'NORMAL' };
 }
@@ -91,7 +91,7 @@ export function resolveNecromanceStoryOperation(s: NecromanceSave, c: Command) {
 /** Pure projection: callers cannot supply knowledge, a viewer or a replacement package. */
 export function projectNecromanceStory(s: NecromanceSave, view: 'CURRENT' | 'HISTORY' = 'CURRENT') {
   member(view, ['CURRENT', 'HISTORY']);
-  if (![NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_WORLD_VERSION].includes(s.rules.rulesetVersion)) return fail('NARRATIVE_RUNTIME_REQUIRED');
+  if (!hasNarrativeRuntime(s) && s.rules.rulesetVersion !== NECROMANCE_OPENING_VERSION) return fail('NARRATIVE_RUNTIME_REQUIRED');
   const n = hasNarrativeRuntime(s) ? s.presentation!.narrative! : reconstruct(s), pkg = NecromanceStoryPackage.registered();
   if (n.packageDigest !== pkg.digest) return fail('STORY_PACKAGE_BINDING_MISMATCH');
   const observed = n.entries.map(e => {

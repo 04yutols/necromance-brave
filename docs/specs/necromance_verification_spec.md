@@ -113,3 +113,7 @@ storyの専用engine/runtime/export/APIテストと完全到達監査が成功�
 ## NB5-02の共有世界時計 profile
 
 `npm run verify:necromance:opening-world -- --output dist/necromance-verification/opening-world-UNIQUE` は補給隊の256 seed監査、通常経路の本人結果と保存再生、実際の同tick到着で両方が勝つ事例、Chromeの停止・再読込、CLI・stdio・localhost SSEの射影を検証する。各試行は新しい出力先に保存する。専用コア試験、実行監査、Chrome試験が成功した場合に `opening-world-runtime` を `notExecuted` から外す。出会い・取引を含む世界Runtime、初見の人手レビュー、実機は後続範囲として記録し、gameは `NOT_READY` を維持する。[序盤の共有世界時計契約](necromance_opening_world_spec.md)
+
+## NB5-03の補給隊との接触
+
+`npm run verify:necromance:supply-contact -- --output dist/necromance-verification/supply-contact-UNIQUE` は序盤共有時計の既存検証、通常Chromeでの同じ場所での接触と通知・取引・再読込・手当て、本筋と寄り道の通常プレイ、CLI・stdio・localhost SSEの公開射影を実行する。成功時に `opening-supply-contact` を `notExecuted` から外す。複数勢力、初見の人手評価、実機は残し、gameは `NOT_READY`。 [序盤共有世界の契約](necromance_opening_world_spec.md)

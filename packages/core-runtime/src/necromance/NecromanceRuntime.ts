@@ -1,10 +1,10 @@
-import { hasNecromanceWorld, initializeNecromanceWorld, resolveNecromanceWorldOperation, settleNecromanceWorld } from '../world/NecromanceWorldRuntime.js';
+import { hasNecromanceWorld, initializeNecromanceWorld, initializeNecromanceSupplyContact, resolveNecromanceWorldOperation, settleNecromanceWorld } from '../world/NecromanceWorldRuntime.js';
 import { hasFormRuntime, beginFormBattle, learnFormForAudit, resetFormBattle } from './NecromanceForm.js';
 import { hasNarrativeRuntime, initializeNecromanceStory, captureNecromanceStory, resolveNecromanceStoryOperation, upgradeNecromanceStory } from '../narrative/NecromanceStoryRuntime.js';
 import { hasOpeningRuntime, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible } from '../narrative/NecromanceOpeningRuntime.js';
 import { hasTacticalCombat, initialTraining, trainNecromance, prepareTactics, beginTacticalEncounter, resolveTacticalInput, advanceTactical, selectTacticalNext } from './NecromanceCombat.js';
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
-  NECROMANCE_WORLD_VERSION, NECROMANCE_NARRATIVE_VERSION, necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
+  NECROMANCE_WORLD_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion, necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
 import type { NecromanceSave, NewNecromanceGame, Command, CommandResult, Operation, Participant, GrowthReceipt } from './NecromanceState.js';
 import { fail, exact, integer, identifier, member, strictJson, digest } from './NecromanceValidation.js';
 export const stableId = (domain: string, ...parts: (string | number)[]) => 'N_' + domain + '_' + sha256(canonicalJson(parts)).slice(0, 32);
@@ -18,7 +18,7 @@ export function createNecromanceGame(input: NewNecromanceGame): NecromanceSave {
     identity: { protagonistId, cohabitingSoulId: stableId('soul', input.worldId), name: SyllableNameGenerator.generateCharacterName(new SeededPRNG(input.seed)), seed: input.seed, prngStates: { combat: input.seed } },
     actors: { undeadById: {}, releasedIds: [] }, ownership: { ownedIds: [], deployedIds: [], opportunities: [] },
     inventory: { resourcesByOwner: { [protagonistId]: { hp: stats.maxHp, sp: stats.maxSp } }, wallet: { col: 0, researchRemnants: 0 }, weapon: { id: stableId('weapon', input.worldId), depth: 1 } },
-    progression: { ...(['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0', 'NB-OPENING-1.0.0', NECROMANCE_NARRATIVE_VERSION, NECROMANCE_WORLD_VERSION].includes(input.rulesetVersion) ? { formLearning: null } : {}), ...(input.rulesetVersion === 'NB-ACQUISITION-1.0.0' ? {} : { training: initialTraining() }), hero: { level: 1, xp: 0 }, necromancy: { level: 1, xp: 0 }, core: 'DOMINION', highestSafeDepth: 0, rewards: {} },
+    progression: { ...(['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0', 'NB-OPENING-1.0.0', NECROMANCE_NARRATIVE_VERSION].includes(input.rulesetVersion) || isNecromanceWorldVersion(input.rulesetVersion) ? { formLearning: null } : {}), ...(input.rulesetVersion === 'NB-ACQUISITION-1.0.0' ? {} : { training: initialTraining() }), hero: { level: 1, xp: 0 }, necromancy: { level: 1, xp: 0 }, core: 'DOMINION', highestSafeDepth: 0, rewards: {} },
     expedition: { id: null, serial: 0, location: 'SAFE', depth: 1, registeredSafeDepths: [0], encounterSerial: 0 }, combat: null,
     events: { nextSeq: 1, outbox: [] }, receipts: { initial: structuredClone(input), commands: [], byProducer: {} } };
   if (hasOpeningRuntime(save)) initializeOpening(save);
@@ -39,6 +39,7 @@ function validateCommand(c: Command) {
   identifier(c.producerId); identifier(c.commandId); integer(c.actionSeq, 1); integer(c.expectedRevision);
   const shapes: Record<Operation['kind'], string[]> = {
     WORLD_WAIT: ['ticks'], WORLD_SET_PAUSE: ['paused'], WORLD_CLAIM_SALVAGE: [], WORLD_OBSERVE_SUPPLY: [],
+    WORLD_CONTACT_SUPPLY: [], WORLD_BUY_MEDICINE: [], WORLD_USE_MEDICINE: [],
     STORY_OPEN: ['entryId', 'pageIndex'], STORY_NEXT: [], STORY_CLOSE: [], STORY_SKIP: ['entryId'], STORY_SET_MODE: ['mode'],
     OPENING_BEGIN: [], OPENING_MOVE: ['destinationId'], OPENING_ENCOUNTER: ['definitionId'], OPENING_INVESTIGATE: ['investigationId'], OPENING_ACKNOWLEDGE: ['resultId'],
     PREPARE: ['deployedIds', 'core'], UPGRADE_EXECUTION: ['rulesetVersion'], DEPART: [], ENCOUNTER: ['speciesId', 'rank'], ACT: ['abilityId', 'targetId'], ADVANCE: [],
@@ -102,12 +103,13 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     case 'UPGRADE_EXECUTION': {
       safe(s); noPending(s);
       const from = s.rules.rulesetVersion;
-      if (op.rulesetVersion === NECROMANCE_WORLD_VERSION) {
-        if (from !== NECROMANCE_NARRATIVE_VERSION) fail('UNSUPPORTED_UPGRADE');
+      if (isNecromanceWorldVersion(op.rulesetVersion)) {
+        if (!(from === NECROMANCE_NARRATIVE_VERSION || from === NECROMANCE_WORLD_VERSION && op.rulesetVersion === NECROMANCE_SUPPLY_CONTACT_VERSION)) fail('UNSUPPORTED_UPGRADE');
         if (s.expedition.siteId !== 'B0') fail('WORLD_UPGRADE_REQUIRES_B0');
         if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
         s.rules = Rules.binding(op.rulesetVersion);
-        initializeNecromanceWorld(s);
+        if (s.world) initializeNecromanceSupplyContact(s);
+        else initializeNecromanceWorld(s);
         break;
       }
       if (!(from === 'NB-ACQUISITION-1.0.0' && op.rulesetVersion === 'NB-CTB-1.0.0' || from === 'NB-CTB-1.0.0' && op.rulesetVersion === 'NB-FORM-1.0.0' || from === 'NB-FORM-1.0.0' && op.rulesetVersion === 'NB-AUDIT-1.0.0' || from === 'NB-OPENING-1.0.0' && op.rulesetVersion === 'NB-NARRATIVE-1.0.0')) fail('UNSUPPORTED_UPGRADE');

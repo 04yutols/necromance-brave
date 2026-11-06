@@ -1,9 +1,10 @@
-import { NECROMANCE_SUPPLY_VERSION, NECROMANCE_WORLD_VERSION, NecromanceOpeningRules, NecromanceSupplyRules,
+import { NECROMANCE_SUPPLY_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion, necromanceSupplyContactRules,
+  NecromanceOpeningRules, NecromanceSupplyRules,
   NecromanceWorldRules as Rules } from '@necromance/cardinal-engine';
 import { advanceNecromanceSupply, createNecromanceSupply, projectNecromanceSupplyAtB0 } from './NecromanceSupplyRuntime.js';
 import type { NecromanceSupplyState } from './NecromanceSupplyRuntime.js';
 import type { Command, NecromanceSave, Operation } from '../necromance/NecromanceState.js';
-import { emitNecromanceEvent as emit, stableId } from '../necromance/NecromanceRuntime.js';
+import { actorStats, emitNecromanceEvent as emit, stableId } from '../necromance/NecromanceRuntime.js';
 import { fail, integer } from '../necromance/NecromanceValidation.js';
 
 const T = Rules.snapshot();
@@ -15,21 +16,56 @@ export interface NecromanceWorldState {
   supply: NecromanceSupplyState;
   observation: { resultId: string; observedAtTick: number; ownerId: string } | null;
   optional: { status: 'WON' | 'LOST' | 'ALREADY_CLAIMED' | 'EXPIRED'; resultId: string; quantity: number } | null;
+  contact?: {
+    fieldReport: { resultId: string; observedAtTick: number; passage: 'PASSABLE' | 'BLOCKED'; recovered: boolean } | null;
+    purchased: number;
+    used: number;
+  };
 }
-export const hasNecromanceWorld = (s: NecromanceSave) => s.rules.rulesetVersion === NECROMANCE_WORLD_VERSION;
+export const hasNecromanceWorld = (s: NecromanceSave) => isNecromanceWorldVersion(s.rules.rulesetVersion);
+export function initializeNecromanceSupplyContact(s: NecromanceSave) {
+  s.schemaVersion = '1.4.0';
+  s.world!.contact = { fieldReport: null, purchased: 0, used: 0 };
+}
 export function initializeNecromanceWorld(s: NecromanceSave) {
   s.schemaVersion = '1.3.0';
   s.world = { tick: 0, ctbCarry: 0, manualPause: false, observation: null, optional: null,
     supply: createNecromanceSupply({ worldId: s.worldId, seed: s.identity.seed, rulesVersion: NECROMANCE_SUPPLY_VERSION }) };
+  if (s.rules.rulesetVersion === NECROMANCE_SUPPLY_CONTACT_VERSION) initializeNecromanceSupplyContact(s);
 }
 
 export function canClaimOpeningSalvage(s: NecromanceSave) {
   return Boolean(s.world && !s.world.optional && s.expedition.siteId === 'D1_ENTRY' && s.story?.results.NBO_FIRST && s.story.results.NBO_DECIDE &&
-    !s.ownership.opportunities.some(item => item.choice === null) && (!s.combat || s.combat.phase === 'SETTLED'));
+    !s.world.contact?.fieldReport?.recovered && freeToInteract(s));
 }
 
 function b0Report(s: NecromanceSave) {
   return s.expedition.siteId === 'B0' && s.world ? projectNecromanceSupplyAtB0(s.world.supply).report : null;
+}
+function freeToInteract(s: NecromanceSave) {
+  return (!s.combat || s.combat.phase === 'SETTLED') && !s.ownership.opportunities.some(item => item.choice === null);
+}
+function localSupplyReport(s: NecromanceSave) {
+  const world = s.world;
+  if (!world?.contact || s.expedition.siteId !== 'D1_ENTRY' || world.supply.site !== 'D1_ENTRY' || !freeToInteract(s)) return null;
+  const passage = world.supply.optional.route;
+  if (passage === 'UNSURVEYED') return null;
+  const cargo = world.supply.events.find(event => event.kind === 'CARGO_RECOVERED');
+  const source = cargo ?? world.supply.events.find(event => event.kind === 'PASSAGE_SURVEYED');
+  if (!source || source.resultId === world.contact.fieldReport?.resultId) return null;
+  return { resultId: source.resultId, observedAtTick: world.tick, passage, recovered: Boolean(cargo) };
+}
+function medicineCounter(s: NecromanceSave) {
+  const world = s.world!;
+  const price = NecromanceSupplyRules.provisionPrice();
+  return { price, stock: world.supply.market.medicines - world.contact!.purchased,
+    available: Boolean(b0Report(s) && world.observation && freeToInteract(s)) };
+}
+function treatmentAmount(s: NecromanceSave) {
+  const hero = s.identity.protagonistId;
+  const hp = s.inventory.resourcesByOwner[hero].hp, maxHp = actorStats(s, hero).maxHp;
+  return s.expedition.location === 'FIELD' && freeToInteract(s) && hp > 0 ?
+    Math.min(maxHp - hp, Math.floor(maxHp / NecromanceSupplyRules.snapshot().medicineHealDivisor)) : 0;
 }
 export function resolveNecromanceWorldOperation(s: NecromanceSave, c: Command) {
   const op = c.operation;
@@ -49,10 +85,39 @@ export function resolveNecromanceWorldOperation(s: NecromanceSave, c: Command) {
       return true;
     case 'WORLD_OBSERVE_SUPPLY': {
       const report = b0Report(s);
+      if (s.world.contact && !freeToInteract(s)) fail('SUPPLY_CONTACT_UNAVAILABLE');
       if (!report || s.world.observation?.resultId === report.resultId) fail('NO_NEW_SUPPLY_REPORT');
       const ownerId = s.identity.protagonistId;
       s.world.observation = { resultId: report.resultId, observedAtTick: s.world.tick, ownerId };
       emit(s, c, 'WORLD_SUPPLY_OBSERVED', { resultId: report.resultId, observedAtTick: s.world.tick, ownerId });
+      return true;
+    }
+    case 'WORLD_CONTACT_SUPPLY': {
+      const report = localSupplyReport(s);
+      if (!report) fail('SUPPLY_CONTACT_UNAVAILABLE');
+      s.world.contact!.fieldReport = report;
+      emit(s, c, 'WORLD_SUPPLY_CONTACT', { ...report, ownerId: s.identity.protagonistId });
+      return true;
+    }
+    case 'WORLD_BUY_MEDICINE': {
+      if (!s.world.contact) fail('SUPPLY_CONTACT_UNAVAILABLE');
+      const { available, stock, price } = medicineCounter(s);
+      if (!available) fail('SUPPLY_TRADE_UNAVAILABLE');
+      if (stock <= 0) fail('SUPPLY_MEDICINE_SOLD_OUT');
+      if (s.inventory.wallet.col < price) fail('SUPPLY_INSUFFICIENT_COL');
+      s.inventory.wallet.col -= price;
+      s.world.contact.purchased++;
+      emit(s, c, 'WORLD_MEDICINE_BOUGHT', { ownerId: s.identity.protagonistId, price, quantity: 1, tick: s.world.tick });
+      return true;
+    }
+    case 'WORLD_USE_MEDICINE': {
+      const contact = s.world.contact;
+      if (!contact || contact.purchased <= contact.used) fail('SUPPLY_MEDICINE_REQUIRED');
+      const restored = treatmentAmount(s);
+      if (!restored) fail('SUPPLY_TREATMENT_UNAVAILABLE');
+      s.inventory.resourcesByOwner[s.identity.protagonistId].hp += restored;
+      contact.used++;
+      emit(s, c, 'WORLD_MEDICINE_USED', { ownerId: s.identity.protagonistId, restored, tick: s.world.tick });
       return true;
     }
     default: return fail('UNKNOWN_OPERATION');
@@ -83,6 +148,8 @@ function actionTicks(before: NecromanceSave, op: Operation) {
     case 'TRAIN': case 'RECOVER': case 'RECONSTRUCT': case 'CATCH_UP': return T.preparationTicks;
     case 'WORLD_WAIT': return op.ticks;
     case 'WORLD_CLAIM_SALVAGE': return T.optionalTravelTicks;
+    case 'WORLD_BUY_MEDICINE': return necromanceSupplyContactRules.purchaseTicks;
+    case 'WORLD_USE_MEDICINE': return necromanceSupplyContactRules.treatmentTicks;
     default: return 0;
   }
 }
@@ -132,6 +199,8 @@ export function projectNecromanceWorld(s: NecromanceSave) {
   if (!world) fail('WORLD_RUNTIME_REQUIRED');
   const atB0 = s.expedition.siteId === 'B0';
   const current = atB0 ? projectNecromanceSupplyAtB0(world.supply) : null;
+  const logged = world.observation && projectNecromanceSupplyAtB0(world.supply).report;
+  const medicines = world.contact ? world.contact.purchased - world.contact.used : 0;
   return {
     scope: 'OPENING_WORLD_PLAYER_VIEW', tick: world.tick, ctbCarry: world.ctbCarry,
     pauseReasons: [...(world.manualPause ? ['MANUAL'] : []), ...(s.presentation?.narrative?.cursor ? ['READING'] : []),
@@ -139,5 +208,13 @@ export function projectNecromanceWorld(s: NecromanceSave) {
     b0Stock: current?.stock ?? null, reportAvailable: !!current?.report && current.report.resultId !== world.observation?.resultId,
     report: current?.report && current.report.resultId === world.observation?.resultId ? { ...current.report, ...world.observation } : null,
     optional: structuredClone(world.optional), stateChanged: false,
+    ...(world.contact ? { contact: {
+      canTalk: Boolean(localSupplyReport(s)),
+      fieldReport: structuredClone(world.contact.fieldReport),
+      report: logged && logged.resultId === world.observation?.resultId ? { ...logged, ...world.observation } : null,
+      medicine: medicines,
+      shop: atB0 && world.observation && b0Report(s) ? medicineCounter(s) : null,
+      treatment: medicines > 0 ? treatmentAmount(s) : 0,
+    } } : {}),
   };
 }

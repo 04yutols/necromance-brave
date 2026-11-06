@@ -1,0 +1,702 @@
+[
+  {
+    "index": 1,
+    "elapsedMs": 167,
+    "section": "introduction",
+    "kind": "open",
+    "control": "タイトル"
+  },
+  {
+    "index": 2,
+    "elapsedMs": 3889,
+    "section": "introduction",
+    "kind": "click",
+    "control": "魔界の序盤を始める・再開する"
+  },
+  {
+    "index": 3,
+    "elapsedMs": 4111,
+    "section": "introduction",
+    "kind": "click",
+    "control": "冒険を始める"
+  },
+  {
+    "index": 4,
+    "elapsedMs": 4336,
+    "section": "introduction",
+    "kind": "click",
+    "control": "探索"
+  },
+  {
+    "index": 5,
+    "elapsedMs": 4522,
+    "section": "introduction",
+    "kind": "click",
+    "control": "旅の目的を確かめる"
+  },
+  {
+    "index": 6,
+    "elapsedMs": 4702,
+    "section": "introduction",
+    "kind": "click",
+    "control": "依頼"
+  },
+  {
+    "index": 7,
+    "elapsedMs": 4882,
+    "section": "introduction",
+    "kind": "select",
+    "control": "依頼のカテゴリ",
+    "value": "見聞きした物語"
+  },
+  {
+    "index": 8,
+    "elapsedMs": 5073,
+    "section": "introduction",
+    "kind": "click",
+    "control": "記録を読む"
+  },
+  {
+    "index": 9,
+    "elapsedMs": 5252,
+    "section": "introduction",
+    "kind": "click",
+    "control": "次のページ"
+  },
+  {
+    "index": 10,
+    "elapsedMs": 5437,
+    "section": "introduction",
+    "kind": "click",
+    "control": "読み終える"
+  },
+  {
+    "index": 11,
+    "elapsedMs": 5617,
+    "section": "introduction",
+    "kind": "click",
+    "control": "探索"
+  },
+  {
+    "index": 12,
+    "elapsedMs": 5794,
+    "section": "first-encounter",
+    "kind": "select",
+    "control": "探索の行き先と行動",
+    "value": "王都の入口"
+  },
+  {
+    "index": 13,
+    "elapsedMs": 5987,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "選んだ場所へ移動"
+  },
+  {
+    "index": 14,
+    "elapsedMs": 6159,
+    "section": "first-encounter",
+    "kind": "select",
+    "control": "探索の行き先と行動",
+    "value": "魔狼・疾風獣"
+  },
+  {
+    "index": 15,
+    "elapsedMs": 6362,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "戦闘を始める"
+  },
+  {
+    "index": 16,
+    "elapsedMs": 6559,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "武器攻撃 勇者 / 0 SP"
+  },
+  {
+    "index": 17,
+    "elapsedMs": 7118,
+    "section": "first-encounter",
+    "kind": "reload",
+    "control": "戦闘途中"
+  },
+  {
+    "index": 18,
+    "elapsedMs": 7207,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "武器攻撃 勇者 / 0 SP"
+  },
+  {
+    "index": 19,
+    "elapsedMs": 7784,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "状態"
+  },
+  {
+    "index": 20,
+    "elapsedMs": 7986,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "行動"
+  },
+  {
+    "index": 21,
+    "elapsedMs": 8175,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "縛魂の楔 死霊術 / 12 SP"
+  },
+  {
+    "index": 22,
+    "elapsedMs": 8742,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "武器攻撃 勇者 / 0 SP"
+  },
+  {
+    "index": 23,
+    "elapsedMs": 8959,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "武器攻撃 勇者 / 0 SP"
+  },
+  {
+    "index": 24,
+    "elapsedMs": 9142,
+    "section": "first-encounter",
+    "kind": "select",
+    "control": "身体の扱い",
+    "value": "死霊にする"
+  },
+  {
+    "index": 25,
+    "elapsedMs": 9361,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "死霊にする"
+  },
+  {
+    "index": 26,
+    "elapsedMs": 9529,
+    "section": "first-encounter",
+    "kind": "select",
+    "control": "探索の行き先と行動",
+    "value": "街道の退避場所"
+  },
+  {
+    "index": 27,
+    "elapsedMs": 9723,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "選んだ場所へ移動"
+  },
+  {
+    "index": 28,
+    "elapsedMs": 9902,
+    "section": "preparation",
+    "kind": "click",
+    "control": "死霊"
+  },
+  {
+    "index": 29,
+    "elapsedMs": 10104,
+    "section": "preparation",
+    "kind": "click",
+    "control": "出撃に加える"
+  },
+  {
+    "index": 30,
+    "elapsedMs": 10282,
+    "section": "preparation",
+    "kind": "click",
+    "control": "準備"
+  },
+  {
+    "index": 31,
+    "elapsedMs": 10459,
+    "section": "preparation",
+    "kind": "select",
+    "control": "準備のカテゴリ",
+    "value": "技と訓練"
+  },
+  {
+    "index": 32,
+    "elapsedMs": 10680,
+    "section": "preparation",
+    "kind": "click",
+    "control": "勇者の技を学ぶ"
+  },
+  {
+    "index": 33,
+    "elapsedMs": 10896,
+    "section": "preparation",
+    "kind": "click",
+    "control": "習得した技を装着"
+  },
+  {
+    "index": 34,
+    "elapsedMs": 11084,
+    "section": "preparation",
+    "kind": "click",
+    "control": "準備"
+  },
+  {
+    "index": 35,
+    "elapsedMs": 11261,
+    "section": "preparation",
+    "kind": "select",
+    "control": "準備のカテゴリ",
+    "value": "回復"
+  },
+  {
+    "index": 36,
+    "elapsedMs": 11483,
+    "section": "preparation",
+    "kind": "click",
+    "control": "回復する"
+  },
+  {
+    "index": 37,
+    "elapsedMs": 11671,
+    "section": "preparation",
+    "kind": "click",
+    "control": "探索"
+  },
+  {
+    "index": 38,
+    "elapsedMs": 11846,
+    "section": "preparation",
+    "kind": "select",
+    "control": "探索の行き先と行動",
+    "value": "崩落した街道"
+  },
+  {
+    "index": 39,
+    "elapsedMs": 12063,
+    "section": "preparation",
+    "kind": "click",
+    "control": "選んだ場所へ移動"
+  },
+  {
+    "index": 40,
+    "elapsedMs": 12236,
+    "section": "preparation",
+    "kind": "select",
+    "control": "探索の行き先と行動",
+    "value": "街道を調べる"
+  },
+  {
+    "index": 41,
+    "elapsedMs": 12447,
+    "section": "preparation",
+    "kind": "click",
+    "control": "街道を調べる"
+  },
+  {
+    "index": 42,
+    "elapsedMs": 12619,
+    "section": "guardian",
+    "kind": "select",
+    "control": "探索の行き先と行動",
+    "value": "街道の奥"
+  },
+  {
+    "index": 43,
+    "elapsedMs": 12836,
+    "section": "guardian",
+    "kind": "click",
+    "control": "選んだ場所へ移動"
+  },
+  {
+    "index": 44,
+    "elapsedMs": 13012,
+    "section": "guardian",
+    "kind": "select",
+    "control": "探索の行き先と行動",
+    "value": "番獣"
+  },
+  {
+    "index": 45,
+    "elapsedMs": 13236,
+    "section": "guardian",
+    "kind": "click",
+    "control": "戦闘を始める"
+  },
+  {
+    "index": 46,
+    "elapsedMs": 13439,
+    "section": "guardian",
+    "kind": "click",
+    "control": "誓いの突破 勇者 / 15 SP"
+  },
+  {
+    "index": 47,
+    "elapsedMs": 15502,
+    "section": "guardian",
+    "kind": "click",
+    "control": "状態"
+  },
+  {
+    "index": 48,
+    "elapsedMs": 15683,
+    "section": "guardian",
+    "kind": "click",
+    "control": "行動"
+  },
+  {
+    "index": 49,
+    "elapsedMs": 15899,
+    "section": "guardian",
+    "kind": "click",
+    "control": "縛魂の楔 死霊術 / 12 SP"
+  },
+  {
+    "index": 50,
+    "elapsedMs": 16949,
+    "section": "guardian",
+    "kind": "click",
+    "control": "状態"
+  },
+  {
+    "index": 51,
+    "elapsedMs": 17155,
+    "section": "guardian",
+    "kind": "click",
+    "control": "行動"
+  },
+  {
+    "index": 52,
+    "elapsedMs": 17328,
+    "section": "guardian",
+    "kind": "select",
+    "control": "味方を対象にする技の対象",
+    "value": "主人公"
+  },
+  {
+    "index": 53,
+    "elapsedMs": 17550,
+    "section": "guardian",
+    "kind": "click",
+    "control": "誓いの護り 勇者 / 10 SP → 主人公"
+  },
+  {
+    "index": 54,
+    "elapsedMs": 18145,
+    "section": "guardian",
+    "kind": "click",
+    "control": "誓いの突破 勇者 / 15 SP"
+  },
+  {
+    "index": 55,
+    "elapsedMs": 19252,
+    "section": "guardian",
+    "kind": "click",
+    "control": "誓いの突破 勇者 / 15 SP"
+  },
+  {
+    "index": 56,
+    "elapsedMs": 20299,
+    "section": "guardian",
+    "kind": "click",
+    "control": "状態"
+  },
+  {
+    "index": 57,
+    "elapsedMs": 20501,
+    "section": "guardian",
+    "kind": "click",
+    "control": "行動"
+  },
+  {
+    "index": 58,
+    "elapsedMs": 20719,
+    "section": "guardian",
+    "kind": "click",
+    "control": "縛魂の楔 死霊術 / 12 SP"
+  },
+  {
+    "index": 59,
+    "elapsedMs": 21782,
+    "section": "guardian",
+    "kind": "click",
+    "control": "状態"
+  },
+  {
+    "index": 60,
+    "elapsedMs": 21966,
+    "section": "guardian",
+    "kind": "click",
+    "control": "行動"
+  },
+  {
+    "index": 61,
+    "elapsedMs": 22135,
+    "section": "guardian",
+    "kind": "select",
+    "control": "味方を対象にする技の対象",
+    "value": "主人公"
+  },
+  {
+    "index": 62,
+    "elapsedMs": 22352,
+    "section": "guardian",
+    "kind": "click",
+    "control": "誓いの護り 勇者 / 10 SP → 主人公"
+  },
+  {
+    "index": 63,
+    "elapsedMs": 23440,
+    "section": "guardian",
+    "kind": "click",
+    "control": "武器攻撃 勇者 / 0 SP"
+  },
+  {
+    "index": 64,
+    "elapsedMs": 23670,
+    "section": "guardian",
+    "kind": "click",
+    "control": "武器攻撃 勇者 / 0 SP"
+  },
+  {
+    "index": 65,
+    "elapsedMs": 24274,
+    "section": "guardian",
+    "kind": "click",
+    "control": "武器攻撃 勇者 / 0 SP"
+  },
+  {
+    "index": 66,
+    "elapsedMs": 25331,
+    "section": "guardian",
+    "kind": "click",
+    "control": "状態"
+  },
+  {
+    "index": 67,
+    "elapsedMs": 25515,
+    "section": "guardian",
+    "kind": "click",
+    "control": "行動"
+  },
+  {
+    "index": 68,
+    "elapsedMs": 25748,
+    "section": "guardian",
+    "kind": "click",
+    "control": "縛魂の楔 死霊術 / 12 SP"
+  },
+  {
+    "index": 69,
+    "elapsedMs": 26798,
+    "section": "guardian",
+    "kind": "click",
+    "control": "状態"
+  },
+  {
+    "index": 70,
+    "elapsedMs": 26978,
+    "section": "guardian",
+    "kind": "select",
+    "control": "状態を確認する対象",
+    "value": "オレエル"
+  },
+  {
+    "index": 71,
+    "elapsedMs": 27167,
+    "section": "guardian",
+    "kind": "click",
+    "control": "行動"
+  },
+  {
+    "index": 72,
+    "elapsedMs": 27341,
+    "section": "guardian",
+    "kind": "select",
+    "control": "味方を対象にする技の対象",
+    "value": "オレエル"
+  },
+  {
+    "index": 73,
+    "elapsedMs": 27566,
+    "section": "guardian",
+    "kind": "click",
+    "control": "誓いの護り 勇者 / 10 SP → オレエル"
+  },
+  {
+    "index": 74,
+    "elapsedMs": 28682,
+    "section": "guardian",
+    "kind": "click",
+    "control": "武器攻撃 勇者 / 0 SP"
+  },
+  {
+    "index": 75,
+    "elapsedMs": 28859,
+    "section": "guardian",
+    "kind": "select",
+    "control": "探索の行き先と行動",
+    "value": "亡骸を調べる"
+  },
+  {
+    "index": 76,
+    "elapsedMs": 29105,
+    "section": "guardian",
+    "kind": "click",
+    "control": "亡骸を調べる"
+  },
+  {
+    "index": 77,
+    "elapsedMs": 29278,
+    "section": "guardian",
+    "kind": "select",
+    "control": "探索の行き先と行動",
+    "value": "周囲を見渡す"
+  },
+  {
+    "index": 78,
+    "elapsedMs": 29521,
+    "section": "guardian",
+    "kind": "click",
+    "control": "周囲を見渡す"
+  },
+  {
+    "index": 79,
+    "elapsedMs": 29693,
+    "section": "guardian",
+    "kind": "select",
+    "control": "探索の行き先と行動",
+    "value": "街道の先を確かめる"
+  },
+  {
+    "index": 80,
+    "elapsedMs": 29935,
+    "section": "guardian",
+    "kind": "click",
+    "control": "街道の先を確かめる"
+  },
+  {
+    "index": 81,
+    "elapsedMs": 30174,
+    "section": "return",
+    "kind": "click",
+    "control": "拠点へ帰還"
+  },
+  {
+    "index": 82,
+    "elapsedMs": 30367,
+    "section": "return",
+    "kind": "click",
+    "control": "依頼"
+  },
+  {
+    "index": 83,
+    "elapsedMs": 30543,
+    "section": "return",
+    "kind": "select",
+    "control": "依頼のカテゴリ",
+    "value": "見聞きした物語"
+  },
+  {
+    "index": 84,
+    "elapsedMs": 30799,
+    "section": "return",
+    "kind": "click",
+    "control": "記録を読む"
+  },
+  {
+    "index": 85,
+    "elapsedMs": 31101,
+    "section": "return",
+    "kind": "reload",
+    "control": "物語の途中"
+  },
+  {
+    "index": 86,
+    "elapsedMs": 31287,
+    "section": "return",
+    "kind": "click",
+    "control": "一覧へ戻る"
+  },
+  {
+    "index": 87,
+    "elapsedMs": 31466,
+    "section": "return",
+    "kind": "click",
+    "control": "準備"
+  },
+  {
+    "index": 88,
+    "elapsedMs": 31642,
+    "section": "return",
+    "kind": "select",
+    "control": "準備のカテゴリ",
+    "value": "回復"
+  },
+  {
+    "index": 89,
+    "elapsedMs": 31906,
+    "section": "return",
+    "kind": "click",
+    "control": "回復する"
+  },
+  {
+    "index": 90,
+    "elapsedMs": 32085,
+    "section": "return",
+    "kind": "click",
+    "control": "探索"
+  },
+  {
+    "index": 91,
+    "elapsedMs": 32269,
+    "section": "return",
+    "kind": "click",
+    "control": "死霊"
+  },
+  {
+    "index": 92,
+    "elapsedMs": 32518,
+    "section": "return",
+    "kind": "click",
+    "control": "出撃から外す"
+  },
+  {
+    "index": 93,
+    "elapsedMs": 32760,
+    "section": "return",
+    "kind": "click",
+    "control": "出撃に加える"
+  },
+  {
+    "index": 94,
+    "elapsedMs": 32949,
+    "section": "redeploy",
+    "kind": "click",
+    "control": "探索"
+  },
+  {
+    "index": 95,
+    "elapsedMs": 33119,
+    "section": "redeploy",
+    "kind": "select",
+    "control": "探索の行き先と行動",
+    "value": "王都の入口"
+  },
+  {
+    "index": 96,
+    "elapsedMs": 33364,
+    "section": "redeploy",
+    "kind": "click",
+    "control": "選んだ場所へ移動"
+  },
+  {
+    "index": 97,
+    "elapsedMs": 33649,
+    "section": "redeploy",
+    "kind": "reload",
+    "control": "再出撃後"
+  }
+]

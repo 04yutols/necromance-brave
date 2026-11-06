@@ -1,4 +1,4 @@
-import { NECROMANCE_NARRATIVE_VERSION, NECROMANCE_WORLD_VERSION } from '@necromance/cardinal-engine';
+import { NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import { IndexedDbNecromanceAdapter, NecromanceSaveStore } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
@@ -78,7 +78,7 @@ async function load() {
   try {
     save = await store.load();
     playback.cues = [];
-    if (save && ![NECROMANCE_NARRATIVE_VERSION, NECROMANCE_WORLD_VERSION].includes(save.rules.rulesetVersion)) {
+    if (save && save.rules.rulesetVersion !== NECROMANCE_NARRATIVE_VERSION && !isNecromanceWorldVersion(save.rules.rulesetVersion)) {
       needsReload = true;
       notice = 'この保存の実行版に対応する画面で開いてください。';
     } else {
@@ -111,7 +111,7 @@ async function commit(operation?: Operation) {
   try {
     if (!operation && !save) {
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-      save = await store.start({ worldId: crypto.randomUUID(), seed, rulesetVersion: NECROMANCE_WORLD_VERSION });
+      save = await store.start({ worldId: crypto.randomUUID(), seed, rulesetVersion: NECROMANCE_SUPPLY_CONTACT_VERSION });
     } else if (operation && save) {
       const wasFighting = battleActive();
       const before = save;
@@ -121,7 +121,13 @@ async function commit(operation?: Operation) {
       play = playback.cues.length > 0;
       if (operation.kind === 'OPENING_ENCOUNTER' || operation.kind.startsWith('ACT')) battleChoices = {};
       if (operation.kind === 'RETURN' || wasFighting && !battleActive()) tab = 'explore';
-      if (operation.kind === 'RETURN') notice = '拠点へ帰還しました。';
+      if (operation.kind === 'WORLD_OBSERVE_SUPPLY' && save.world?.contact) {
+        tab = 'prep';
+        values.prepCategory = 'supply';
+      }
+      if (operation.kind === 'WORLD_BUY_MEDICINE') notice = '携行薬を1個買いました。';
+      else if (operation.kind === 'WORLD_USE_MEDICINE') notice = '主人公の傷を手当てしました。';
+      else if (operation.kind === 'RETURN') notice = '拠点へ帰還しました。';
       else if (wasFighting && !battleActive()) {
         notice = save.combat?.outcome === 'VICTORY' ? '戦闘に勝利しました。' :
           save.combat?.outcome === 'DEFEAT' ? '安全点に退避しました。準備で回復できます。' : '戦闘から退きました。';

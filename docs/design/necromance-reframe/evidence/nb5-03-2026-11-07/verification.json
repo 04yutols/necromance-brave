@@ -1,0 +1,293 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "NB5-03",
+  "taskStatus": "DONE",
+  "scope": "ONE_OPENING_FACTION_CONTACT_NOTICES_AND_TRADE",
+  "sourceBaseCommit": "3c20321b77ae52648d9f7aa83fc1b1621e85994a",
+  "passed": true,
+  "rulesetVersion": "NB-SUPPLY-CONTACT-1.0.0",
+  "saveSchema": "1.4.0",
+  "profile": {
+    "name": "supply-contact",
+    "steps": 16,
+    "counts": {
+      "supply-tests": 6,
+      "opening-world-tests": 8,
+      "story-runtime-tests": 9,
+      "execution-contract-tests": 11,
+      "gate-tests": 23,
+      "opening-ui-tests": 3,
+      "opening-world-ui": 2,
+      "natural-play-browser": 2
+    },
+    "sourceDigest": "b376528b11fe7b4402183166616308716db3b36452dc4dec488102dd02c5b354",
+    "planRevisionAtRun": "2026-11-07-nb5-03-verifying-1",
+    "report": "run/report.json",
+    "reportSha256": "6aa360fd952d13f6111264db92ac98b6c6a6da33be4aa5d1149114ee97222477",
+    "logAndArtifactHashesVerified": true,
+    "verifiedArtifacts": 60
+  },
+  "browser": {
+    "rulesetVersion": "NB-SUPPLY-CONTACT-1.0.0",
+    "seed": 101,
+    "viewport": [
+      320,
+      568
+    ],
+    "fieldObservation": {
+      "resultId": "N_supply_result_0f9f79b49cf5865ebd0250e749df9ff6",
+      "observedAtTick": 20,
+      "passage": "PASSABLE",
+      "recovered": true
+    },
+    "returnObservation": {
+      "resultId": "N_supply_result_5478a3929055eca9d0ca5394eb539921",
+      "observedAtTick": 23,
+      "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+    },
+    "avoidedClaimAfterContact": true,
+    "duplicateNoticeAfterReload": false,
+    "maxNoticesPerScreen": 1,
+    "paid": 14,
+    "hpRecovered": 166,
+    "medicineUsed": 1,
+    "errors": [],
+    "checkpoint": "run/opening-world-ui/browser-artifacts/tests/necromance-world-a-field-e-274bf-s-a-real-preparation-choice/supply-contact-browser.json",
+    "preview": "preview.json"
+  },
+  "supply": {
+    "trials": 256,
+    "errors": 0,
+    "resourceConservation": true
+  },
+  "natural": {
+    "journeys": [
+      {
+        "route": "detour",
+        "worldId": "b225ee06-6535-4b2f-8544-ceab2bc72701",
+        "seed": 2165240743,
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "battles": [
+          {
+            "id": "NBO_ENCOUNTER_FIRST",
+            "outcome": "VICTORY"
+          },
+          {
+            "id": "NBO_ENCOUNTER_SHELL",
+            "outcome": "VICTORY"
+          },
+          {
+            "id": "NBO_ENCOUNTER_GUARDIAN",
+            "outcome": "VICTORY"
+          }
+        ],
+        "automaticAdvances": 32,
+        "combatInputs": 18,
+        "independentlyReplayed": true,
+        "artifactDirectory": "tests/necromance-natural-play-normal-opening-journey-detour"
+      },
+      {
+        "route": "main",
+        "worldId": "82b90080-8f78-474c-ab3d-ab8498cc13bd",
+        "seed": 676922018,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "battles": [
+          {
+            "id": "NBO_ENCOUNTER_FIRST",
+            "outcome": "VICTORY"
+          },
+          {
+            "id": "NBO_ENCOUNTER_GUARDIAN",
+            "outcome": "VICTORY"
+          }
+        ],
+        "automaticAdvances": 24,
+        "combatInputs": 18,
+        "independentlyReplayed": true,
+        "artifactDirectory": "tests/necromance-natural-play-normal-opening-journey-main"
+      }
+    ],
+    "videos": [
+      {
+        "path": "dist/necromance-verification/nb5-03-20261107-001119/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-detour/journey.webm",
+        "sha256": "18ce72027c7dabe1c766322c96960e483ceb8d03adcdf5e5acf0c99017e6c5fd",
+        "bytes": 4401405
+      },
+      {
+        "path": "dist/necromance-verification/nb5-03-20261107-001119/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-main/journey.webm",
+        "sha256": "9bc6f979902d5dfe779cdccfd43692a91133d32e66071ebca3b4792771c1ee7a",
+        "bytes": 3549506
+      }
+    ]
+  },
+  "gates": {
+    "supplyContact": {
+      "status": "PASSED",
+      "scope": "ONE_OPENING_FACTION_CONTACT_NOTICES_AND_TRADE"
+    },
+    "openingWorld": {
+      "status": "PASSED",
+      "scope": "SHARED_OPENING_WORLD_NOT_FULL_WORLD"
+    },
+    "supply": {
+      "status": "NOT_EVALUATED",
+      "scope": "INDEPENDENT_B0_SUPPLY_RUNTIME"
+    },
+    "naturalPlayBrowser": {
+      "status": "NOT_EVALUATED",
+      "scope": "NORMAL_BROWSER_JOURNEY_NOT_HUMAN_REVIEW"
+    },
+    "presentationUi": {
+      "status": "NOT_EVALUATED",
+      "scope": "COMMITTED_COMBAT_PRESENTATION_AND_MEDIA_CONTROLS"
+    },
+    "tacticalUi": {
+      "status": "NOT_EVALUATED",
+      "scope": "REGISTERED_TACTICAL_UI_AND_ISOLATED_FORM"
+    },
+    "openingUi": {
+      "status": "NOT_EVALUATED",
+      "scope": "NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB"
+    },
+    "display": {
+      "status": "NOT_EVALUATED",
+      "scope": "CHROME_DISPLAY_BASELINES_AND_LEGACY_UI_COMPATIBILITY"
+    },
+    "story": {
+      "status": "NOT_EVALUATED",
+      "scope": "REGISTERED_OPENING_NARRATIVE_ONLY_NOT_FULL_CHAPTER_GAME"
+    },
+    "opening": {
+      "status": "NOT_EVALUATED",
+      "scope": "HEADLESS_OPENING_ROUTES_RESULTS_KNOWLEDGE_NOT_FORMAL_NARRATIVE_BAKE"
+    },
+    "nb2": {
+      "status": "NOT_EVALUATED",
+      "scope": "HEADLESS_LIFECYCLE_COMMAND_FORM_AND_CONTROLLED_COMBAT_ONLY"
+    },
+    "nb1": {
+      "status": "NOT_EVALUATED",
+      "scope": "FOUNDATION_CONTRACT_STATIC_AUTHORING_AND_PROVENANCE_ONLY"
+    },
+    "game": {
+      "status": "NOT_READY",
+      "reason": "Later runtime, reachability, natural-play and device evidence is unavailable. Task DONE labels and legacy tests cannot satisfy this gate."
+    }
+  },
+  "notExecuted": [
+    {
+      "id": "acquisition-save-runtime",
+      "tasks": [
+        "NB2-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented lifecycle requires its explicit runtime tests in this run."
+    },
+    {
+      "id": "combat-runtime",
+      "tasks": [
+        "NB2-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Command combat is only verified by its explicit runtime profile."
+    },
+    {
+      "id": "form-runtime",
+      "tasks": [
+        "NB2-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented transformation requires its explicit runtime tests in this run."
+    },
+    {
+      "id": "combat-1000",
+      "tasks": [
+        "NB2-04"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented 1000-trial audit requires its complete runtime evidence in this run; legacy trials cannot satisfy it."
+    },
+    {
+      "id": "opening-runtime",
+      "tasks": [
+        "NB3-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented opening routes/results/knowledge require their runtime tests and full normal-command paths in this run."
+    },
+    {
+      "id": "playable-narrative",
+      "tasks": [
+        "NB3-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Registered opening narrative requires its engine/runtime/export tests and full normal-command reachability evidence in this run."
+    },
+    {
+      "id": "full-chapter-narrative",
+      "tasks": [
+        "NB6-01",
+        "NB6-02"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Twelve chapters and EX have static causal definitions only; opening reachability does not establish later chapter runtime or prose."
+    },
+    {
+      "id": "display-baseline",
+      "tasks": [
+        "NB4-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Display baselines require the matching Chrome captures and legacy UI regression in this run."
+    },
+    {
+      "id": "opening-ui",
+      "tasks": [
+        "NB4-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires the normal opening journey, Chrome IndexedDB and five screens in four viewports."
+    },
+    {
+      "id": "tactical-ui",
+      "tasks": [
+        "NB4-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires the normal UI commands, portrait matrix and isolated form study."
+    },
+    {
+      "id": "presentation-ui",
+      "tasks": [
+        "NB4-04"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires Chrome with committed visual and media cues and isolated form/rescue layouts."
+    },
+    {
+      "id": "world-runtime",
+      "tasks": [
+        "NB6-04"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Multiple factions and later chapter world expansion are outside the opening supply case."
+    },
+    {
+      "id": "ui-natural-device-release",
+      "tasks": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02",
+        "NB7-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Human natural-play review, devices and publication require separate evidence."
+    }
+  ]
+}

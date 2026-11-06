@@ -85,6 +85,7 @@ PROFILES['natural-play-browser'] = [...common, 'build-ui-display', 'natural-play
 PROFILES.supply = [...common, 'supply-tests', 'supply-audit', 'gate-tests'];
 PROFILES['opening-world'] = [...common, 'supply-tests', 'supply-audit', 'opening-world-tests', 'story-runtime-tests',
   'opening-world-audit', 'execution-contract-tests', 'build-ui-display', 'opening-ui-tests', 'opening-world-ui', 'gate-tests'];
+PROFILES['supply-contact'] = [...PROFILES['opening-world'].slice(0, -1), 'natural-play-browser', 'gate-tests'];
 PROFILES.game = [];
 export const NOT_EXECUTED = [
   { id: 'acquisition-save-runtime', tasks: ['NB2-01'], status: 'NOT_EXECUTED', reason: 'Implemented lifecycle requires its explicit runtime tests in this run.' },
@@ -101,7 +102,8 @@ export const NOT_EXECUTED = [
   { id: 'natural-play-browser', tasks: ['NB4-05'], status: 'NOT_EXECUTED', reason: 'Requires recorded normal browser journeys with input, replay and reload evidence.' },
   { id: 'supply-runtime', tasks: ['NB5-01'], status: 'NOT_EXECUTED', reason: 'Requires real crew actions, conservation, outcomes and replay in this run.' },
   { id: 'opening-world-runtime', tasks: ['NB5-02'], status: 'NOT_EXECUTED', reason: 'Requires the shared opening clock, actual claim arbitration, and durable pause/resume in this run.' },
-  { id: 'world-runtime', tasks: ['NB5-03'], status: 'NOT_IMPLEMENTED', reason: 'Encounter, notice and trade evaluation in the ordinary player-facing world are separate.' },
+  { id: 'opening-supply-contact', tasks: ['NB5-03'], status: 'NOT_EXECUTED', reason: 'Requires normal UI contact, contextual notice, trade, treatment and durable observation evidence.' },
+  { id: 'world-runtime', tasks: ['NB6-04'], status: 'NOT_IMPLEMENTED', reason: 'Multiple factions and later chapter world expansion are outside the opening supply case.' },
   { id: 'ui-natural-device-release', tasks: ['NB4-05', 'NB7-01', 'NB7-02', 'NB7-03'], status: 'NOT_EXECUTED', reason: 'Human natural-play review, devices and publication require separate evidence.' },
 ];
 export function diagnostic(code, path, message, relatedIds = []) {
@@ -279,7 +281,8 @@ export function completion(profile, steps) {
   const expected = PROFILES[profile];
   const passed = profile !== 'game' && expected.length === steps.length && expected.every((id, i) => steps[i].id === id && steps[i].status === 'PASSED');
   return { passed, gates: {
-    openingWorld: { status: profile === 'opening-world' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'SHARED_OPENING_WORLD_NOT_FULL_WORLD' },
+    supplyContact: { status: profile === 'supply-contact' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'ONE_OPENING_FACTION_CONTACT_NOTICES_AND_TRADE' },
+    openingWorld: { status: ['opening-world', 'supply-contact'].includes(profile) ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'SHARED_OPENING_WORLD_NOT_FULL_WORLD' },
     supply: { status: profile === 'supply' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'INDEPENDENT_B0_SUPPLY_RUNTIME' },
     naturalPlayBrowser: { status: profile === 'natural-play-browser' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'NORMAL_BROWSER_JOURNEY_NOT_HUMAN_REVIEW' },
     presentationUi: { status: profile === 'presentation-ui' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'COMMITTED_COMBAT_PRESENTATION_AND_MEDIA_CONTROLS' },
@@ -331,14 +334,15 @@ export async function runVerification({ root, profile, output, executor = execut
     if (['opening-ui', 'tactical-ui', 'presentation-ui'].includes(profile) && report.steps.some(s => s.id === 'opening-ui-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'opening-ui');
     if (profile === 'tactical-ui' && ['opening-ui-tests', 'tactical-ui-tests'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'tactical-ui');
     if (profile === 'presentation-ui' && report.steps.some(s => s.id === 'presentation-ui-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'presentation-ui');
-    if (profile === 'natural-play-browser' && report.steps.some(s => s.id === 'natural-play-browser' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'natural-play-browser');
-    if (['supply', 'opening-world'].includes(profile) && ['supply-tests', 'supply-audit'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'supply-runtime');
-    if (profile === 'opening-world' && ['opening-world-tests', 'opening-world-audit', 'opening-world-ui'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'opening-world-runtime');
+    if (['natural-play-browser', 'supply-contact'].includes(profile) && report.steps.some(s => s.id === 'natural-play-browser' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'natural-play-browser');
+    if (['supply', 'opening-world', 'supply-contact'].includes(profile) && ['supply-tests', 'supply-audit'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'supply-runtime');
+    if (['opening-world', 'supply-contact'].includes(profile) && ['opening-world-tests', 'opening-world-audit', 'opening-world-ui'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'opening-world-runtime');
+    if (profile === 'supply-contact' && ['opening-world-tests', 'opening-world-ui', 'natural-play-browser', 'execution-contract-tests'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'opening-supply-contact');
     if (profile === 'display' && ['legacy-ui-tests', 'display-baselines'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'display-baseline');
     const after = await snapshot(root);
     if (report.inputs.digest !== after.digest) report.diagnostics.push(diagnostic('VERIFICATION_INPUT_DRIFT', '$.inputs', 'Source, plan or test inputs changed during the run'));
     Object.assign(report, completion(profile, report.steps));
-    if (report.diagnostics.length) { report.passed = false; if (profile === 'nb1') report.gates.nb1.status = 'FAILED'; if (profile === 'nb2') report.gates.nb2.status = 'FAILED'; if (profile === 'opening') report.gates.opening.status = 'FAILED'; if (profile === 'story') report.gates.story.status = 'FAILED'; if (profile === 'display') report.gates.display.status = 'FAILED'; if (profile === 'opening-ui') report.gates.openingUi.status = 'FAILED'; if (profile === 'tactical-ui') report.gates.tacticalUi.status = 'FAILED'; if (profile === 'presentation-ui') report.gates.presentationUi.status = 'FAILED'; if (profile === 'natural-play-browser') report.gates.naturalPlayBrowser.status = 'FAILED'; if (profile === 'supply') report.gates.supply.status = 'FAILED'; if (profile === 'opening-world') report.gates.openingWorld.status = 'FAILED'; }
+    if (report.diagnostics.length) { report.passed = false; if (profile === 'nb1') report.gates.nb1.status = 'FAILED'; if (profile === 'nb2') report.gates.nb2.status = 'FAILED'; if (profile === 'opening') report.gates.opening.status = 'FAILED'; if (profile === 'story') report.gates.story.status = 'FAILED'; if (profile === 'display') report.gates.display.status = 'FAILED'; if (profile === 'opening-ui') report.gates.openingUi.status = 'FAILED'; if (profile === 'tactical-ui') report.gates.tacticalUi.status = 'FAILED'; if (profile === 'presentation-ui') report.gates.presentationUi.status = 'FAILED'; if (profile === 'natural-play-browser') report.gates.naturalPlayBrowser.status = 'FAILED'; if (profile === 'supply') report.gates.supply.status = 'FAILED'; if (['opening-world', 'supply-contact'].includes(profile)) report.gates.openingWorld.status = 'FAILED'; if (profile === 'supply-contact') report.gates.supplyContact.status = 'FAILED'; }
     if (report.passed) exitCode = 0;
   } catch (e) {
     exitCode = 1;

@@ -1,0 +1,13 @@
+{
+  "url": "http://127.0.0.1:4174/necromance-opening.html",
+  "viewport": [
+    390,
+    844
+  ],
+  "beforeVersion": "NB-WORLD-1.0.0",
+  "afterVersion": "NB-SUPPLY-CONTACT-1.0.0",
+  "tick": 3,
+  "originalArchived": true,
+  "supplyPreserved": true,
+  "pageErrors": []
+}

@@ -1,0 +1,9 @@
+{
+  "rulesetVersion": "NB-SUPPLY-CONTACT-1.0.0",
+  "tick": 6,
+  "preservedAfterReload": true,
+  "hiddenRejected": true,
+  "readingRejected": true,
+  "manualPausePersisted": true,
+  "errors": []
+}

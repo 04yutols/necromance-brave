@@ -1,0 +1,3842 @@
+[
+  {
+    "seed": 0,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "5d094dc81ed6e4d20233d415b9e256840a2c09474f28a420dcc48add3cf84f88"
+  },
+  {
+    "seed": 1,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "8e9a405b1c85cb0f679b9947fe4e3cc683add9e093356875bdbe8f2c0197065b"
+  },
+  {
+    "seed": 2,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 72,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      347
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "e0ec0afc6c907b7fb492070c38df027489bdad4abf13345c084831e9d6f51fb7"
+  },
+  {
+    "seed": 3,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "dd56815a81c484105e7e5053304f63dab868d666bc866cf1ebf05bb96a86b55a"
+  },
+  {
+    "seed": 4,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "ad6381f379375ac34826e103b0e11841e5320aa964c1179100c43284d0aa407f"
+  },
+  {
+    "seed": 5,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      360,
+      278
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "156b28e7a324617d405e044df3236fa116e0159f0fe30c3c9924cfc189f281f6"
+  },
+  {
+    "seed": 6,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "812c2e996133a427b6112b1eb48e7097cc7e84975ff445577af6e9772d670e42"
+  },
+  {
+    "seed": 7,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 9,
+    "ctb": 120,
+    "medicineUsed": 0,
+    "remainingHp": [
+      237,
+      429
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "ffa887f81e9e7e5f394eb1a5aa70e4edc3d7a6b49e5e7c096044bf519f2ac74e"
+  },
+  {
+    "seed": 8,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "b2c79449cf3170cc6064c144d91fa720eea2cff0c48799c2dba55dfbe1ae55d6"
+  },
+  {
+    "seed": 9,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "26ce536a5f67dddc383b9b8acbf50e0094ecd2a9f96b4443be4b1e6c02e91e43"
+  },
+  {
+    "seed": 10,
+    "outcome": "VICTORY",
+    "terminalTick": 36,
+    "actions": 19,
+    "ctb": 230,
+    "medicineUsed": 1,
+    "remainingHp": [
+      571,
+      63
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "c424dde57ac802d404cb3780c10ba5e783e2dfc94757f38d8fe6eec448f65514"
+  },
+  {
+    "seed": 11,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "41f02a724688042db370e6451220ee82af951d617b15c32a51873102dea323f9"
+  },
+  {
+    "seed": 12,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      132
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "5223ccb5bae9afa9e3d915d69e17dcc8613cb344a48c7977eec6092b41b3ddea"
+  },
+  {
+    "seed": 13,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 10,
+    "ctb": 120,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      242
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "d384e80675e6b3b1bb6d83ef2a0e10ede946c0da8db4873ad033461c46b4f892"
+  },
+  {
+    "seed": 14,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 72,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      350
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "3aaea298c4c5f77c47a92ee99452f17c099d774980dae5ce4adfcfc1b1ef00a2"
+  },
+  {
+    "seed": 15,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "c98f226ea217b9d94e01dd163833e9a16399d37ba442161bb42a7c24bce664c8"
+  },
+  {
+    "seed": 16,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 80,
+    "medicineUsed": 0,
+    "remainingHp": [
+      451,
+      429
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "a84826fadc34c89ca26b9f028b50fab4c0e112c3374d638221ed919eb05ed52a"
+  },
+  {
+    "seed": 17,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "48582e1d84ba9262ee4b2891b7fec30d913356bea73112afc27d6adf1e39bb50"
+  },
+  {
+    "seed": 18,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "58fa8389c22058dd1da6b377ab150baee3d22f83f07ed610607215dba328c623"
+  },
+  {
+    "seed": 19,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "cb9025dd7b3fa9a6787eec2ee3864615b4258459f3dececc58e4700cbb765453"
+  },
+  {
+    "seed": 20,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "cbf7fdd18499221a645a6e9ccd0d706ed180e5901d99205a8f0493bf85eb91bf"
+  },
+  {
+    "seed": 21,
+    "outcome": "VICTORY",
+    "terminalTick": 40,
+    "actions": 21,
+    "ctb": 276,
+    "medicineUsed": 1,
+    "remainingHp": [
+      146,
+      251
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "96d0f7237d743f9d908ddaea24710820e730b577cdab2fd6e1a4ca696e8520e9"
+  },
+  {
+    "seed": 22,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      207,
+      500
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "d5f43740c5b8237182b6e9c60b73a3945ad558c572f8b0fe7b018f60c003a353"
+  },
+  {
+    "seed": 23,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      201,
+      429
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "dd341472d6766f9e1d75588cc497f3aae951f352d3a7aab4791d479b164a6443"
+  },
+  {
+    "seed": 24,
+    "outcome": "STRANDED",
+    "terminalTick": 39,
+    "actions": 26,
+    "ctb": 360,
+    "medicineUsed": 0,
+    "remainingHp": [
+      0,
+      0
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "20887bbf56b96df16ce82b02c7bcf81f09961c7939d575f127212c91d0f8ddc3"
+  },
+  {
+    "seed": 25,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "69ad0b96d034f191c62e4a69b3b18ae9db0a97096c6fe50bd222008f6b67ba04"
+  },
+  {
+    "seed": 26,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 8,
+    "ctb": 120,
+    "medicineUsed": 0,
+    "remainingHp": [
+      283,
+      277
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "d898596276bb752eb80c97ecd2e1e3e52c5da626c0fb91ae1bec14b274a2cb20"
+  },
+  {
+    "seed": 27,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "ecc3db3e787fc44dd9b96aa363b482164f0c99382fe1a1202c42a2a1bd138ff2"
+  },
+  {
+    "seed": 28,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 100,
+    "medicineUsed": 0,
+    "remainingHp": [
+      442,
+      429
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "ff3828ecb8243131f4976144052fcd6a153450763ff9afa3aff532bff7e0e7b8"
+  },
+  {
+    "seed": 29,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "6fd30d286e3fa50bb3fd70e0593b97bb8ebf5f879564ee143b0094c2b8500757"
+  },
+  {
+    "seed": 30,
+    "outcome": "VICTORY",
+    "terminalTick": 29,
+    "actions": 10,
+    "ctb": 150,
+    "medicineUsed": 0,
+    "remainingHp": [
+      172,
+      429
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "52b7fb65de400a3a3104724e78ab9280dbe143719df1d2085820d3de0a8b86a0"
+  },
+  {
+    "seed": 31,
+    "outcome": "VICTORY",
+    "terminalTick": 33,
+    "actions": 19,
+    "ctb": 200,
+    "medicineUsed": 0,
+    "remainingHp": [
+      403,
+      155
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "91d6e571a3d2793ec2c65721cba926f0f2de905b7852af3c4bf7a4874b174b4b"
+  },
+  {
+    "seed": 32,
+    "outcome": "VICTORY",
+    "terminalTick": 29,
+    "actions": 10,
+    "ctb": 150,
+    "medicineUsed": 0,
+    "remainingHp": [
+      182,
+      429
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "818045a625a6a2aa28352edb153ddb3db7ccf470c9dac6805dd4dbdbd8a416d8"
+  },
+  {
+    "seed": 33,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 80,
+    "medicineUsed": 0,
+    "remainingHp": [
+      430,
+      429
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "12993ad388d6e9da5a9c105415e65a443daf72042d370d03146d34c93bff7847"
+  },
+  {
+    "seed": 34,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "4312bb4a03b16f03bc7a6b59cd42c45d3815fcf491302a9974820d767fccc4b7"
+  },
+  {
+    "seed": 35,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "774d52714a65b40d14ceb43e3de3b9945899763e919478ef241aa39c2ab4be00"
+  },
+  {
+    "seed": 36,
+    "outcome": "VICTORY",
+    "terminalTick": 33,
+    "actions": 19,
+    "ctb": 200,
+    "medicineUsed": 0,
+    "remainingHp": [
+      403,
+      144
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "2be0eea564dce93cc6fe512365d6c9d49e9a0cc9cf682fdf748c51a41a9068ed"
+  },
+  {
+    "seed": 37,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 9,
+    "ctb": 120,
+    "medicineUsed": 1,
+    "remainingHp": [
+      276,
+      429
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "47146b87be78ad868ae1b6f52e9d77c9cfb84ce3eaee06b0f496c71c0b2dc5ce"
+  },
+  {
+    "seed": 38,
+    "outcome": "VICTORY",
+    "terminalTick": 33,
+    "actions": 19,
+    "ctb": 200,
+    "medicineUsed": 0,
+    "remainingHp": [
+      50,
+      500
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "50f6295658cc06ce4f48223ea1dff86a150e07536639734ebc6341df46df3429"
+  },
+  {
+    "seed": 39,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "b2250b79ebd5ff548b3c36efeb1f5a0ce92c6b2afcf3a1e8e8e9aa53eb23ac6e"
+  },
+  {
+    "seed": 40,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "1a3ce711fac84ae92b4e29b855a4c60559f95479386f2469b5b5a34f1cf5af8b"
+  },
+  {
+    "seed": 41,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 9,
+    "ctb": 120,
+    "medicineUsed": 0,
+    "remainingHp": [
+      245,
+      429
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "6744af9391866500bc96e719d7cbd7b8c9f88fcff07e093e6ea6ec96e5981e5c"
+  },
+  {
+    "seed": 42,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "db1c8b82c02f30281d742cde99fb84c35b30c0fa548a14fa5a10d27668796c54"
+  },
+  {
+    "seed": 43,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "a5e06ea277568ebfd742d08440acd62615f2bf2324e29ebb6ad3c139c286e6b2"
+  },
+  {
+    "seed": 44,
+    "outcome": "VICTORY",
+    "terminalTick": 45,
+    "actions": 26,
+    "ctb": 345,
+    "medicineUsed": 1,
+    "remainingHp": [
+      64,
+      145
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "de3ee13e978ddbcf299b3d90f451f4e6ed5c405f5e5ec1c9a83aa4bd807d7b6a"
+  },
+  {
+    "seed": 45,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 80,
+    "medicineUsed": 0,
+    "remainingHp": [
+      423,
+      429
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "fd79fb0b2468f845ec5e60888a54edfcdda00f5a6bd291a0202657204a3712d8"
+  },
+  {
+    "seed": 46,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 80,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      276
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "bea5e59e4acfe5a70fac8ded12b0f7179b8c7b6228ae9d5e86cb1f48e92ef5df"
+  },
+  {
+    "seed": 47,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "87a9920130a288ac4dc71cc9a62e7d93b37e5ae7ea005771b1cfcfdc9c4c858c"
+  },
+  {
+    "seed": 48,
+    "outcome": "VICTORY",
+    "terminalTick": 40,
+    "actions": 21,
+    "ctb": 276,
+    "medicineUsed": 1,
+    "remainingHp": [
+      159,
+      263
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "e0a2d06d3fbdb51d748016c608d95ad30635098e2ee8f284b6760fedadb76e13"
+  },
+  {
+    "seed": 49,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "0dd61df4ace2d75b8503500330a7baf3cf2adb79589a25f028fb212564c1fd5a"
+  },
+  {
+    "seed": 50,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 9,
+    "ctb": 120,
+    "medicineUsed": 1,
+    "remainingHp": [
+      500,
+      280
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "31ea0df0d2447a84a3c9f0cf32d39238cd2d9125c3ed44839847da0a53731cc2"
+  },
+  {
+    "seed": 51,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "91d9812eecdd022152212c081a9f46bbe42bd00b9d6330c1b4a97253363d8511"
+  },
+  {
+    "seed": 52,
+    "outcome": "VICTORY",
+    "terminalTick": 33,
+    "actions": 17,
+    "ctb": 200,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      0
+    ],
+    "stock": 2,
+    "remainingOptional": 1,
+    "gameplayDigest": "cf588c7d57a3d8deb0ba0f328c2c911d20016d3b7f0dd41b6d5cc25fae3313e4"
+  },
+  {
+    "seed": 53,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 8,
+    "ctb": 120,
+    "medicineUsed": 0,
+    "remainingHp": [
+      286,
+      285
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "29b459d9e4eaca7321b795483b9b7502bc5d4b12f9ac3c9105481af887153308"
+  },
+  {
+    "seed": 54,
+    "outcome": "VICTORY",
+    "terminalTick": 22,
+    "actions": 6,
+    "ctb": 64,
+    "medicineUsed": 0,
+    "remainingHp": [
+      422,
+      500
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "de0d3645aebd807681f4813789e08955cafc8c2702481ee6ab5527c622c3b7d0"
+  },
+  {
+    "seed": 55,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "f1ae2594c54b477ee856b167e2b55a61b89f59adf143fa7abce65f1cbcb10f2f"
+  },
+  {
+    "seed": 56,
+    "outcome": "VICTORY",
+    "terminalTick": 22,
+    "actions": 5,
+    "ctb": 60,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      354
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "9b4ddf818fdad8f2faa8d272e7ec30ae3ecb3662409d11e94a3983269b55d8c0"
+  },
+  {
+    "seed": 57,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "8773e4f313773362be7a2d7e8958213720e5448bc8f66571f95f3d7d129cf424"
+  },
+  {
+    "seed": 58,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "628940d7951b7bcb737edd94127d9733e26f4f464e2f14ee141e0f3f6167b186"
+  },
+  {
+    "seed": 59,
+    "outcome": "VICTORY",
+    "terminalTick": 22,
+    "actions": 6,
+    "ctb": 64,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      360
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "86169b23512de2ece8e2a81e511200eeba3f63dd8cf9ea4b73b0d7324dd84fd9"
+  },
+  {
+    "seed": 60,
+    "outcome": "VICTORY",
+    "terminalTick": 22,
+    "actions": 6,
+    "ctb": 64,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "7977d3ca86c4d79214262fe8bbada8cdef911a7dbe1b772698f54348c5d8209d"
+  },
+  {
+    "seed": 61,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      211,
+      429
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "5d4d770155140ffd48fdeb6a19632ba4c6b24fa1bb2683418341175644e77f0e"
+  },
+  {
+    "seed": 62,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "3113112c3927bbe17ceacd7f057bb3a3aa690e24e1327a971fd8f79286f66359"
+  },
+  {
+    "seed": 63,
+    "outcome": "VICTORY",
+    "terminalTick": 37,
+    "actions": 19,
+    "ctb": 240,
+    "medicineUsed": 0,
+    "remainingHp": [
+      148,
+      85
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "da5a856d704efc02d2af521fb9a81e7a22d0e2abf060cd2d3dbdff2bac60d7bf"
+  },
+  {
+    "seed": 64,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 100,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      303
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "8db752134e8ff078a6a09522ae5b8ae4a08107a7497a3e45275c4e1e08deb910"
+  },
+  {
+    "seed": 65,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 80,
+    "medicineUsed": 0,
+    "remainingHp": [
+      428,
+      429
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "6393a3916e0b174956d76eca53c2232390f12c2e303680a2ab18a45f33df1d69"
+  },
+  {
+    "seed": 66,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "a7070d24e6e087e5721fc7033bd3d8d6abc5d124b213a3859b6d07bcf189b3c9"
+  },
+  {
+    "seed": 67,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "eaa4c78947942a4507f5ab23cc6f1318cf204a3b06e427347380debb91246b04"
+  },
+  {
+    "seed": 68,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "e18e5fbb787e051b4daa7b445026b166424b43ff34d24aeaa2aba29513831000"
+  },
+  {
+    "seed": 69,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 80,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      282
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "1d41a0a65bf6948fb00b18a9f4314f29e5ef1905a5010dc25b2c3eb8fc4a904c"
+  },
+  {
+    "seed": 70,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 9,
+    "ctb": 120,
+    "medicineUsed": 0,
+    "remainingHp": [
+      247,
+      429
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "e77c756ef910f7d1905412ea8f2891a5524ae580cdf1347701e58987dea94561"
+  },
+  {
+    "seed": 71,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "9f840e45e199bcd2ca48af3e22b47c3da4ea68a3b56f040d32abe2de87a6fa24"
+  },
+  {
+    "seed": 72,
+    "outcome": "RETREAT",
+    "terminalTick": 40,
+    "actions": 20,
+    "ctb": 300,
+    "medicineUsed": 0,
+    "remainingHp": [
+      84,
+      0
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "aef0fdd810b087fc4d6704660e06f073ff07e080b13442c2b6aa747763112c3b"
+  },
+  {
+    "seed": 73,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "a9bfa6744270dd50ae29fae4e4757edc711d29cfc27dbcfee43b1a53d644a84b"
+  },
+  {
+    "seed": 74,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "5d38ceee6f948b7d6958944abc8f0c3da94a12bb73990f19317ecf31bf328d8f"
+  },
+  {
+    "seed": 75,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "9d025492b5db0449ccc75395fbd02526f0ec2452889c15220179d835181da287"
+  },
+  {
+    "seed": 76,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      222,
+      429
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "47a2898c3196fa747732cad135a33b6ed1a1e10f713ad114cc88ac18cf0c6d38"
+  },
+  {
+    "seed": 77,
+    "outcome": "VICTORY",
+    "terminalTick": 33,
+    "actions": 19,
+    "ctb": 200,
+    "medicineUsed": 0,
+    "remainingHp": [
+      62,
+      500
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "663808e220b4939a2a9ce7bdbcf98015b97d362b6368051dd12a737815c769ce"
+  },
+  {
+    "seed": 78,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "bdb2c4e2ea1ff7b223a440cf6e0e237a8b6cda05f4833ae8bfccd0ede7e087af"
+  },
+  {
+    "seed": 79,
+    "outcome": "VICTORY",
+    "terminalTick": 36,
+    "actions": 19,
+    "ctb": 230,
+    "medicineUsed": 1,
+    "remainingHp": [
+      236,
+      429
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "ee6afb833d6934f6b2b6724ca7032f6c646e741da0263bd396e1e24260512b75"
+  },
+  {
+    "seed": 80,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "dc094decf950f28f3b118efcf768952c9a3660ad5c7dfa11fc56b6771cfbdc58"
+  },
+  {
+    "seed": 81,
+    "outcome": "VICTORY",
+    "terminalTick": 40,
+    "actions": 21,
+    "ctb": 276,
+    "medicineUsed": 1,
+    "remainingHp": [
+      320,
+      49
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "90c0237fd9d606411e0939f836c4c70aa2364f890bc90c86b45dcda3fd496f07"
+  },
+  {
+    "seed": 82,
+    "outcome": "VICTORY",
+    "terminalTick": 35,
+    "actions": 20,
+    "ctb": 224,
+    "medicineUsed": 1,
+    "remainingHp": [
+      249,
+      500
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "678229f1b2a793a519a016492a5620921661a083c19553e9806a82f5afdfcd09"
+  },
+  {
+    "seed": 83,
+    "outcome": "VICTORY",
+    "terminalTick": 29,
+    "actions": 10,
+    "ctb": 150,
+    "medicineUsed": 0,
+    "remainingHp": [
+      301,
+      297
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "4b1ced769b75525aaeff957f88550b2f1e78407da704005e2d782fd7eb1bcdae"
+  },
+  {
+    "seed": 84,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "76f17ec102ae2eb236864c40d9997e3ab0805450971cb840c2b68c5337b96353"
+  },
+  {
+    "seed": 85,
+    "outcome": "VICTORY",
+    "terminalTick": 37,
+    "actions": 19,
+    "ctb": 240,
+    "medicineUsed": 0,
+    "remainingHp": [
+      330,
+      0
+    ],
+    "stock": 2,
+    "remainingOptional": 1,
+    "gameplayDigest": "23c080d073051a078ed06659218ed6eb83e1c28d15dc1846987a4c9141cc959c"
+  },
+  {
+    "seed": 86,
+    "outcome": "VICTORY",
+    "terminalTick": 37,
+    "actions": 21,
+    "ctb": 240,
+    "medicineUsed": 0,
+    "remainingHp": [
+      332,
+      0
+    ],
+    "stock": 2,
+    "remainingOptional": 1,
+    "gameplayDigest": "8d41116537e1c2794b198734c3ae3f47cad9a60ff058cd25d4dc86d0627ef913"
+  },
+  {
+    "seed": 87,
+    "outcome": "VICTORY",
+    "terminalTick": 29,
+    "actions": 10,
+    "ctb": 150,
+    "medicineUsed": 0,
+    "remainingHp": [
+      298,
+      308
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "1984367af5d7084e0b7c4a719930cb8ea3af5005f39a0c8444f56eb5f3fc9b84"
+  },
+  {
+    "seed": 88,
+    "outcome": "VICTORY",
+    "terminalTick": 22,
+    "actions": 5,
+    "ctb": 60,
+    "medicineUsed": 0,
+    "remainingHp": [
+      424,
+      500
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "73bc3832177a1d1e9525e4114734f316dc175acd3689ca7c990752ea14602883"
+  },
+  {
+    "seed": 89,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 9,
+    "ctb": 120,
+    "medicineUsed": 0,
+    "remainingHp": [
+      249,
+      429
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "8cca8c89404064f27ff5a8a89a4a04bf7a13f066ade784d06870b4ef9e8b1d9b"
+  },
+  {
+    "seed": 90,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "c20d2970057ea0cdb187dd77d4a6691c4d90b64b2b464ac02fefc21d725e9b14"
+  },
+  {
+    "seed": 91,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "eb3e694244d6169473f2fa822d737d37b59d273e093b785f0833c98ec46420a4"
+  },
+  {
+    "seed": 92,
+    "outcome": "VICTORY",
+    "terminalTick": 33,
+    "actions": 17,
+    "ctb": 200,
+    "medicineUsed": 0,
+    "remainingHp": [
+      240,
+      257
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "11eb1cc0e824ec70a210ce02cbee68de3c1f0e4bfb7f5aa43e0bc7957c595c10"
+  },
+  {
+    "seed": 93,
+    "outcome": "VICTORY",
+    "terminalTick": 40,
+    "actions": 21,
+    "ctb": 276,
+    "medicineUsed": 1,
+    "remainingHp": [
+      323,
+      77
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "c4bc0d510d4620a2be00fc2f5c88d5ec845e82c2b0ba8aa30194427c4b68506a"
+  },
+  {
+    "seed": 94,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "5cb608d05364be83ffdbbe12427d715d1e2b0399f84ef47d7a941c525624e9b8"
+  },
+  {
+    "seed": 95,
+    "outcome": "VICTORY",
+    "terminalTick": 45,
+    "actions": 26,
+    "ctb": 345,
+    "medicineUsed": 1,
+    "remainingHp": [
+      57,
+      148
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "5cc75fe2fb5248ff3796bb66f9214dae0eea8fc17a029e4f4184d0cf2e1336b9"
+  },
+  {
+    "seed": 96,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 7,
+    "ctb": 80,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      307
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "0a80960e69c1ebcff13a7ae89edbfbcbe7d1a50679f4258f80ec30075377f7e0"
+  },
+  {
+    "seed": 97,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      380
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "db5230e12c4682bfbc050c201a27f2eec12cee1b003e35ad9a6f90a50d8c2b0a"
+  },
+  {
+    "seed": 98,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "6c4738c927d542df6a26b87f8c3b8a1346380a32fc3544b00af8b7478a981187"
+  },
+  {
+    "seed": 99,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "a961dfc1e76e9b3754bd0b7f6c08471a036f90ca41b5720e50697128d80c0ed5"
+  },
+  {
+    "seed": 100,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "8a524620dad7e3c22084f707d5241b9e7306b01aebeb1971a88a8a2492807c12"
+  },
+  {
+    "seed": 101,
+    "outcome": "VICTORY",
+    "terminalTick": 45,
+    "actions": 26,
+    "ctb": 345,
+    "medicineUsed": 1,
+    "remainingHp": [
+      74,
+      152
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "93c0d98387619215a91598331bfeb57489da25284d5007a2fe0d87e06a9c61a5"
+  },
+  {
+    "seed": 102,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      378
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "51e301180340909557cef3b7dc1da62c2dac0c960c586a90f11cbbdbe0d050a8"
+  },
+  {
+    "seed": 103,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "81f651706e68e62fcbb6671b26997cd3ca98bf58354fdd036b34a62c188a6bfe"
+  },
+  {
+    "seed": 104,
+    "outcome": "VICTORY",
+    "terminalTick": 29,
+    "actions": 10,
+    "ctb": 150,
+    "medicineUsed": 0,
+    "remainingHp": [
+      308,
+      295
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "538d8c55f1f3ff49b22388e58d8572fb66746bd150fbad02eb4d6f92d80bb822"
+  },
+  {
+    "seed": 105,
+    "outcome": "VICTORY",
+    "terminalTick": 22,
+    "actions": 6,
+    "ctb": 64,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      361
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "a0dcb6a982b67741cbf36f37bbdb2ce04e7d585476860fa26eb662363574ac66"
+  },
+  {
+    "seed": 106,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "a01cbfce285e29fa0db920dee89e1565dd072f31297b560d0f1a6b4157df83ea"
+  },
+  {
+    "seed": 107,
+    "outcome": "VICTORY",
+    "terminalTick": 33,
+    "actions": 17,
+    "ctb": 200,
+    "medicineUsed": 0,
+    "remainingHp": [
+      225,
+      261
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "609101c95f05d6c6d0c05c8baa055a149efec2d4b1a64e25e2c99967b2163df1"
+  },
+  {
+    "seed": 108,
+    "outcome": "VICTORY",
+    "terminalTick": 33,
+    "actions": 17,
+    "ctb": 200,
+    "medicineUsed": 0,
+    "remainingHp": [
+      230,
+      249
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "397299bd213544da9344a8404a1f3fff13bd09cfc5c0aa9e416d16275cd41245"
+  },
+  {
+    "seed": 109,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "84095249ac64809dcf8a61d85ff51f2ce0c048ac788bb054b4f7fe49dd45cb91"
+  },
+  {
+    "seed": 110,
+    "outcome": "VICTORY",
+    "terminalTick": 36,
+    "actions": 21,
+    "ctb": 230,
+    "medicineUsed": 1,
+    "remainingHp": [
+      571,
+      146
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "0fc3c154ee6b0757f010f498859e9843fd08cc795bb4b65ce5e0275e92000a66"
+  },
+  {
+    "seed": 111,
+    "outcome": "VICTORY",
+    "terminalTick": 40,
+    "actions": 21,
+    "ctb": 276,
+    "medicineUsed": 1,
+    "remainingHp": [
+      154,
+      221
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "f8c1ac07f33517802fa2f21e96f7221ec4e0ffc8fed9a91eb20d63eb4139ec48"
+  },
+  {
+    "seed": 112,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "60c58a72afe6a6d30523f9bcc7c2c583bc65ea87631131b18f6dcc92f9f18a40"
+  },
+  {
+    "seed": 113,
+    "outcome": "VICTORY",
+    "terminalTick": 33,
+    "actions": 19,
+    "ctb": 200,
+    "medicineUsed": 0,
+    "remainingHp": [
+      237,
+      332
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "833e79b41625f60880902541d778bc70be45d8ee4342eb23f1ebbd4f2d306663"
+  },
+  {
+    "seed": 114,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      371
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "5f3c68b1beb29d324fd25079e1afc561dfb607f8e780ff94b0a6b931f249738e"
+  },
+  {
+    "seed": 115,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "88d34ed38b2f9629d9eab362c143c0f78e892e1d58b4d0cec80f91df180b4df6"
+  },
+  {
+    "seed": 116,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "ac184a61321d5933376aa602d935ad9092b4e6184712c4b3bcc67d1f92993b0a"
+  },
+  {
+    "seed": 117,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "7c8c9c8ea953fc22c4807738f4ba7ecfd078864ed3fa6ca6706c2eac02332e1a"
+  },
+  {
+    "seed": 118,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "d0e43495bb46157cd76ecd38832100a5a008b6f267bb397eedae91df3d55d944"
+  },
+  {
+    "seed": 119,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      378
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "63c3a83218627522191cbfc80fd6aaf5633c97953a14bee319c65c735cf2a1b2"
+  },
+  {
+    "seed": 120,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "8f1621f46d88da77242fccde9cd2a6285683efaf9216f3bf1ad6c2dc4579b8da"
+  },
+  {
+    "seed": 121,
+    "outcome": "VICTORY",
+    "terminalTick": 33,
+    "actions": 17,
+    "ctb": 200,
+    "medicineUsed": 0,
+    "remainingHp": [
+      47,
+      429
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "25c1749b5323b287d0481272d5fdc9bbb635f371f8fb290eaae12d511fb4f282"
+  },
+  {
+    "seed": 122,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 7,
+    "ctb": 80,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      299
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "42f8d1746a0d9fd4a7d5192f84fb5195febfadbebf1174a44fc64114a4bdb957"
+  },
+  {
+    "seed": 123,
+    "outcome": "VICTORY",
+    "terminalTick": 29,
+    "actions": 10,
+    "ctb": 150,
+    "medicineUsed": 0,
+    "remainingHp": [
+      301,
+      303
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "99f953c95504e8010da46dbe93ff4093c0d88c275c3c315db2ecf07efd69b0ad"
+  },
+  {
+    "seed": 124,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 72,
+    "medicineUsed": 0,
+    "remainingHp": [
+      349,
+      500
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "643dcf382a8715ccc7f838de1ac0e6151732058a551333df4e3a54b595e6d6ec"
+  },
+  {
+    "seed": 125,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 8,
+    "ctb": 120,
+    "medicineUsed": 0,
+    "remainingHp": [
+      136,
+      429
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "05a9382b2b75e77185a13ef76b91298e58624571f36079e2836dc4c8483031eb"
+  },
+  {
+    "seed": 126,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "68ea5f609a06ef0331932e7a1979694ca6787565d76bd8941370438bab626a86"
+  },
+  {
+    "seed": 127,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "52d0e07c45e362614a0f9c6e783fa9d976d117d13a496790d5ee6e23befa82b6"
+  },
+  {
+    "seed": 128,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "ab8129f05094a993180fd4f082dea3aa508098d8bb56e0d7db15b6c1c4d387f8"
+  },
+  {
+    "seed": 129,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 10,
+    "ctb": 128,
+    "medicineUsed": 0,
+    "remainingHp": [
+      176,
+      500
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "578dfd385f89a94d2915f090098335a3a8eab9fb16568e8236f411642a639d81"
+  },
+  {
+    "seed": 130,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "4d3606c7012433b625c7a6fc915309ffd2f61a6ff6616fd6f84bb066258c2441"
+  },
+  {
+    "seed": 131,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "832c9acf1dbf10b287f042251ce551e03233269bcc51f388ae0141109907a65e"
+  },
+  {
+    "seed": 132,
+    "outcome": "VICTORY",
+    "terminalTick": 33,
+    "actions": 17,
+    "ctb": 200,
+    "medicineUsed": 0,
+    "remainingHp": [
+      213,
+      247
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "8f87150832770da704fa389ba015b6165cccab36f3542fc0451b59ef9b519730"
+  },
+  {
+    "seed": 133,
+    "outcome": "VICTORY",
+    "terminalTick": 33,
+    "actions": 17,
+    "ctb": 200,
+    "medicineUsed": 0,
+    "remainingHp": [
+      230,
+      250
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "7cea71324086e9ab982a14cdf748a6138c067bb4010fd2536e25d88c8cde4dfa"
+  },
+  {
+    "seed": 134,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "ed9402dbabbf359ca6645faf260d1b0c1f7cd9d89f8b8caa137bedd73a7787ce"
+  },
+  {
+    "seed": 135,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 9,
+    "ctb": 120,
+    "medicineUsed": 0,
+    "remainingHp": [
+      372,
+      300
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "f50c89f1cfe2b6047d2d7acb777e635c2377cdcf5f5234188b0da18ba37db37d"
+  },
+  {
+    "seed": 136,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 7,
+    "ctb": 80,
+    "medicineUsed": 0,
+    "remainingHp": [
+      448,
+      500
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "25529ba6bc79dda317b24e74343a880dc04b3f43afe140ac41231d7c66d2078a"
+  },
+  {
+    "seed": 137,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      378,
+      500
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "e7ee9b2aceddc9096db407081ebdd50f4d5b5350d6cb07ba3d9710d9410e56fd"
+  },
+  {
+    "seed": 138,
+    "outcome": "VICTORY",
+    "terminalTick": 22,
+    "actions": 5,
+    "ctb": 60,
+    "medicineUsed": 0,
+    "remainingHp": [
+      420,
+      500
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "3551c81f81117a4c4d2b033ae2e8e17bbe2152a29ff43ba903be2293f1ad9839"
+  },
+  {
+    "seed": 139,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 72,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      350
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "ecfbd022c77194d59f1e1d16128bb3a9f6228d7450d0b15c0bad770e79a702c2"
+  },
+  {
+    "seed": 140,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      354,
+      278
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "72a6fb69be6a336d191dcd8045c47846285f8b0d79259a31089fbd7c30bcd6ed"
+  },
+  {
+    "seed": 141,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 9,
+    "ctb": 120,
+    "medicineUsed": 0,
+    "remainingHp": [
+      371,
+      298
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "b10b44280f93e462acf32ddaeb9b8e32de0f2b829ccd191dff5ea57912e6d99c"
+  },
+  {
+    "seed": 142,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "5f9f8e1adfdd6646e5588cab291fa22452c7ec40e45f6b476d25e6f66628b1f5"
+  },
+  {
+    "seed": 143,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "9220d3c94f270d6a04fbcd486ed66888325e28bf81938fb373c85512d69c0e78"
+  },
+  {
+    "seed": 144,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "c5f09f5324ebeb6d04dffa9831e3e01f20598e8e767b0a861c6605d842ccd2db"
+  },
+  {
+    "seed": 145,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 9,
+    "ctb": 120,
+    "medicineUsed": 0,
+    "remainingHp": [
+      371,
+      296
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "d52a76a9905b8ba6e61cf58ed0fb94d2e0c233763b55255102423edbfaf6ada6"
+  },
+  {
+    "seed": 146,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 10,
+    "ctb": 128,
+    "medicineUsed": 0,
+    "remainingHp": [
+      170,
+      500
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "bd13e1f22647682b149050cd0e55d14ba936156425e83e7bcba5b54e8563c5ec"
+  },
+  {
+    "seed": 147,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "3ebc3a42468227ffa01066156ca7b6042c7603cf77ff8be26a77175145ec2699"
+  },
+  {
+    "seed": 148,
+    "outcome": "RETREAT",
+    "terminalTick": 45,
+    "actions": 24,
+    "ctb": 360,
+    "medicineUsed": 1,
+    "remainingHp": [
+      0,
+      35
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "d0e048913eb0f8b6db23e7460aeab4e72b62a0f0012b535f22f7ab8806a11e4c"
+  },
+  {
+    "seed": 149,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "8e1c3fa90652af8e704a986f5e068aeb525b784c47d75980d385bb99978c28f3"
+  },
+  {
+    "seed": 150,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "d48f6cec1791dce85409033a44683be9e698c7dd10f936dc0d65641db1a2c8ec"
+  },
+  {
+    "seed": 151,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "a49cdf63e78b8f97316684263b568f6101333e1e93ffae0980442c54d7159dac"
+  },
+  {
+    "seed": 152,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "497acfff54f6dc456eda3b78a98608b618447bdd13584959663b12822acd2e28"
+  },
+  {
+    "seed": 153,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 72,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      351
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "072dcc8e20cac408d9503540bd0cc570711dff279d61f10dc93c669b3cb66e5a"
+  },
+  {
+    "seed": 154,
+    "outcome": "VICTORY",
+    "terminalTick": 29,
+    "actions": 11,
+    "ctb": 150,
+    "medicineUsed": 0,
+    "remainingHp": [
+      177,
+      500
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "487e2bb1f091e19d613c528219b0443770d00efa754979503d0a937c46560f71"
+  },
+  {
+    "seed": 155,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 8,
+    "ctb": 120,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      134
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "81b8e5d7b5403d19f62176b435d17fc85e139345ec2486ca7d9ce4fd529eae84"
+  },
+  {
+    "seed": 156,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 10,
+    "ctb": 120,
+    "medicineUsed": 0,
+    "remainingHp": [
+      246,
+      500
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "f317f587e966ee749ff20050cc27a20adfd6a09ec144f3974a17e1aea56a1c6a"
+  },
+  {
+    "seed": 157,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "9d36f0b32fafa6fc848d21e9c69cbaf04a3c46fd379e9e16521e4d0417a9fa21"
+  },
+  {
+    "seed": 158,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "c988d98c12c8682a3aa3a927bdff68aa6af461a2b1d421c2f0832d69b591c6be"
+  },
+  {
+    "seed": 159,
+    "outcome": "VICTORY",
+    "terminalTick": 29,
+    "actions": 10,
+    "ctb": 150,
+    "medicineUsed": 0,
+    "remainingHp": [
+      297,
+      297
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "5f4d47e3bd586eed7e08086ced8e15355c9efa629b87f4c197de177a1b0b8e7a"
+  },
+  {
+    "seed": 160,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "0212297ef3eab2b5b366ebc59b956ed8e22b7073bbbd5fc2cef9783c1901335b"
+  },
+  {
+    "seed": 161,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 7,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      373,
+      500
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "3a95cc85411f09e6cf477b9dc23d673934b8152f89cbcf57a42cfd4b02eeba7b"
+  },
+  {
+    "seed": 162,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "7e4fd5b65acc0d281279c6868795e74e002c44e0148e12f7abcf17af3b4c634a"
+  },
+  {
+    "seed": 163,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "1bd177c41508a34e28cd5e612bfdc84a60d08a07ce1ee9e034bb39194e850168"
+  },
+  {
+    "seed": 164,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "6334ecdf7173e0ee70717d95be1c35b39b7fb738d9e1b01726211fd80d16fe98"
+  },
+  {
+    "seed": 165,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 7,
+    "ctb": 80,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      303
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "a855eecdeee9408a375b70a808ddb104ae12e951e154464032a8cb0f815299fb"
+  },
+  {
+    "seed": 166,
+    "outcome": "VICTORY",
+    "terminalTick": 40,
+    "actions": 21,
+    "ctb": 276,
+    "medicineUsed": 1,
+    "remainingHp": [
+      163,
+      255
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "9ca7afd22b4a049b8650f582346b3aa6aded2e72b1776d828b9995e740cf3a82"
+  },
+  {
+    "seed": 167,
+    "outcome": "VICTORY",
+    "terminalTick": 22,
+    "actions": 5,
+    "ctb": 60,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      360
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "a9938150517f2498eeb02e636676cab4801d90a8b31b056f48d708f7ccf8d7b1"
+  },
+  {
+    "seed": 168,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 72,
+    "medicineUsed": 0,
+    "remainingHp": [
+      359,
+      500
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "358290e3a2ddaa28645164962e487ab5eae5c88ca9928b6a047821b8c9a57c3c"
+  },
+  {
+    "seed": 169,
+    "outcome": "VICTORY",
+    "terminalTick": 29,
+    "actions": 10,
+    "ctb": 150,
+    "medicineUsed": 0,
+    "remainingHp": [
+      171,
+      429
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "585f2811fc7c1164a7a6eb3b620109ad96983019c3f098c523de30b067137cac"
+  },
+  {
+    "seed": 170,
+    "outcome": "VICTORY",
+    "terminalTick": 40,
+    "actions": 21,
+    "ctb": 276,
+    "medicineUsed": 1,
+    "remainingHp": [
+      143,
+      245
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "598bcc356120e358103eeb23be4a9eab5c8c96b6a9e96df31867eb9d1acc4686"
+  },
+  {
+    "seed": 171,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "4c5f7fb199d03f9057d9aa2f782946863f7c595e21d6520c43e669f047e1c56f"
+  },
+  {
+    "seed": 172,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "f01b41eda2f6147f5f0f6a393c7f29641daddd4c903ace4e7803feab269cef7b"
+  },
+  {
+    "seed": 173,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 80,
+    "medicineUsed": 0,
+    "remainingHp": [
+      433,
+      429
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "06cf62ddbcd7dd67405e77faacd9d87a15ead7f9c09e8ec6070ea2112db6d15f"
+  },
+  {
+    "seed": 174,
+    "outcome": "STRANDED",
+    "terminalTick": 44,
+    "actions": 29,
+    "ctb": 420,
+    "medicineUsed": 1,
+    "remainingHp": [
+      0,
+      0
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "54905776caa596d3f4ab92ffbc91c70f4d0a43667a1021d621fb717f38d393cf"
+  },
+  {
+    "seed": 175,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "92e07e4c5224bf71e1b6f32002a24e07ebb91f37653678955321f8984bb6b7ab"
+  },
+  {
+    "seed": 176,
+    "outcome": "VICTORY",
+    "terminalTick": 36,
+    "actions": 19,
+    "ctb": 230,
+    "medicineUsed": 1,
+    "remainingHp": [
+      571,
+      48
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "1198a326c8295e9f430064ad3820906419b46d3a5413ecf5e64ac96b56043eae"
+  },
+  {
+    "seed": 177,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "51994955c00d35baaf1eb254026de74f6aa6719175700f612e125fdadf531795"
+  },
+  {
+    "seed": 178,
+    "outcome": "VICTORY",
+    "terminalTick": 22,
+    "actions": 5,
+    "ctb": 60,
+    "medicineUsed": 0,
+    "remainingHp": [
+      422,
+      500
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "16a0645033e58897a5eb910ca038e503eddb9741a32e21e7a998dfadb8016fd3"
+  },
+  {
+    "seed": 179,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "e6b813359411a695457ba57d6230f0a62eecb5e808f8c855f9971b1566f2930a"
+  },
+  {
+    "seed": 180,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "3167b5e7891d76389d0688e21334336605802686f9dc2b44363c1d9ba6d54157"
+  },
+  {
+    "seed": 181,
+    "outcome": "VICTORY",
+    "terminalTick": 29,
+    "actions": 10,
+    "ctb": 150,
+    "medicineUsed": 0,
+    "remainingHp": [
+      172,
+      429
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "55aa99b561edc1eae38445582fb8b3cc2b4c51f8ea2d7355a646b68f1d69ea2c"
+  },
+  {
+    "seed": 182,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "3ced1b5358737a0745ae56c13a7ec623f976266ff388624a589c58699c5d3f12"
+  },
+  {
+    "seed": 183,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 72,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      347
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "c94813a585d449dfdc83e6434b0648ea471ec02172e664ed1082f72f1f50e602"
+  },
+  {
+    "seed": 184,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "0e2955a14da8b9d927fa86f8a80248e23b3bfba513c678f90db80bde8857f306"
+  },
+  {
+    "seed": 185,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "275872457f429683f64ef9226642726c1d1a8c2482d1ba15dc013956c923bceb"
+  },
+  {
+    "seed": 186,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "2e8d5efc3d130312658c80e59a9f1ea76edffd3245d2be3b929bde0364714b17"
+  },
+  {
+    "seed": 187,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      359,
+      286
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "7d3c6986b58b9c06a0452155fd0d0690999429bf9a00a1b14f923c01f2c780d0"
+  },
+  {
+    "seed": 188,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "8903d0fe24adef058f46e9b52e746077bf4e1a6ab9f55cbe46817809779eebf1"
+  },
+  {
+    "seed": 189,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "3f80bd5a2255496d5d5d094c07f583689aff475802e9f2b5a8ecc6d37a9455f2"
+  },
+  {
+    "seed": 190,
+    "outcome": "VICTORY",
+    "terminalTick": 29,
+    "actions": 11,
+    "ctb": 150,
+    "medicineUsed": 0,
+    "remainingHp": [
+      172,
+      500
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "7cc0a9efd56275da0977b7442e8841be3c877cb0804ed2de892eff900afbb610"
+  },
+  {
+    "seed": 191,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "592f595b97f31e03a0e27af9ac46a449f3894c8c01937191464b27529a2ba58c"
+  },
+  {
+    "seed": 192,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      207,
+      500
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "19c50fb8d783ad0d8f3ec636228535fd271c7c17ae92a525d0e5100b041f0482"
+  },
+  {
+    "seed": 193,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "355cef49fca3dbcb7d739e4b456126bd87a139e5a939f9a0b92c21611b2fe951"
+  },
+  {
+    "seed": 194,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "6da258218b650d18ba4fafb90996357a8cfa8846bf611578200206154ed2e61e"
+  },
+  {
+    "seed": 195,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "92f0b3b7b3515d251d991ea6fc2efe08bd98b60dd19029a6d22250997a7011c8"
+  },
+  {
+    "seed": 196,
+    "outcome": "VICTORY",
+    "terminalTick": 37,
+    "actions": 21,
+    "ctb": 240,
+    "medicineUsed": 0,
+    "remainingHp": [
+      156,
+      168
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "716228d137691ee172eebcc7a986065feeb400ecbc6f739c593d810b9f876a8d"
+  },
+  {
+    "seed": 197,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 72,
+    "medicineUsed": 0,
+    "remainingHp": [
+      357,
+      500
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "eedee590f17a3624753ef79dd6873898b87f59678022cc66721138289beb41ef"
+  },
+  {
+    "seed": 198,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "cb85d3c6db6cfd3dbb8be79d13e5f02d3b8f0ba3d2998141c78902ec292d3a31"
+  },
+  {
+    "seed": 199,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "18db93a7c50c4c6839f30aa22726e0b089b52e87c3f3808af34bfce708f499b0"
+  },
+  {
+    "seed": 200,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "abf8483c3d6e029626b4102775339abbd3e5c05acd544e3940551759d2926e86"
+  },
+  {
+    "seed": 201,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 8,
+    "ctb": 120,
+    "medicineUsed": 0,
+    "remainingHp": [
+      275,
+      275
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "a5a16cf1466c2099e1d0f09a1619236cc298daf45d5650cf0573a931c9987bfe"
+  },
+  {
+    "seed": 202,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "1294ba9e776324fac83107a00a1a3f22e2db1be7588f77d6b53c540624850141"
+  },
+  {
+    "seed": 203,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      377,
+      500
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "d9214b676e254608d34fa45f7515f56f33ec2466cb26de25b0e7fcb975d8efc4"
+  },
+  {
+    "seed": 204,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 10,
+    "ctb": 128,
+    "medicineUsed": 0,
+    "remainingHp": [
+      178,
+      500
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "34d84e738571efd39e1ee55f68ee0ea5444d34ffb89a1c0516eead2f37c10aa8"
+  },
+  {
+    "seed": 205,
+    "outcome": "RETREAT",
+    "terminalTick": 41,
+    "actions": 18,
+    "ctb": 320,
+    "medicineUsed": 0,
+    "remainingHp": [
+      0,
+      87
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "43518eb4da55569b9ef9c6921e0f5e6d7c16b7e8dee93bbfb524f4287ebc2595"
+  },
+  {
+    "seed": 206,
+    "outcome": "VICTORY",
+    "terminalTick": 22,
+    "actions": 6,
+    "ctb": 64,
+    "medicineUsed": 0,
+    "remainingHp": [
+      425,
+      500
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "d382b8f7efc8082a6cc9d53f9f5111aabe24af90a4f42249f51b3f26109d6532"
+  },
+  {
+    "seed": 207,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 10,
+    "ctb": 128,
+    "medicineUsed": 0,
+    "remainingHp": [
+      305,
+      368
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "678fc6b044707e6c81946bfb037aa4870f9ea9d5793c9746bb9a86ba21e1b7f4"
+  },
+  {
+    "seed": 208,
+    "outcome": "VICTORY",
+    "terminalTick": 40,
+    "actions": 23,
+    "ctb": 276,
+    "medicineUsed": 1,
+    "remainingHp": [
+      156,
+      311
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "8d478c221642fc9230f658beac48fa553d0167eeb7a52719e20a63a12721ede8"
+  },
+  {
+    "seed": 209,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "bdfc5491c9b4c7a33314ae56a9fce251b725c857b5fc915c80c90102f03e7db3"
+  },
+  {
+    "seed": 210,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "2d05d831f7ad53e06b852ea274c71a74c5aef0d902156ca8def4d1f02631711c"
+  },
+  {
+    "seed": 211,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "db165b69deff578f207e9dc1e103743263c21bc734f25e2dcb8c86d7bdfd4406"
+  },
+  {
+    "seed": 212,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "d193fb59a5e5fe2b06d1be8a63640c6fcc647e856d479438db58624820a849da"
+  },
+  {
+    "seed": 213,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "94e1071a422cc6ca259858d1fe0f953acfa6fd21c6868f80adb37a506ae1f9fa"
+  },
+  {
+    "seed": 214,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "333a0a1b340a51bbb9d73e2e9da15bd660d124442d0b3b6520b4e932ba52910c"
+  },
+  {
+    "seed": 215,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "d8076f81993d422548f111bac3c39d49cdcf2e29ed15c413ad33669e4d3702f6"
+  },
+  {
+    "seed": 216,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "d21f18f6efc28741416ea6274ec1ecdc754453b21c99ce269726449dbfd32e01"
+  },
+  {
+    "seed": 217,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "c19e9751c31ba4503918f7be0fd6605a4cd98fe1bf772ceac86a628dc9f423c6"
+  },
+  {
+    "seed": 218,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "2c535c11628eb5e95926067ad7707fd6e190549634d56b17add9ad23740bd184"
+  },
+  {
+    "seed": 219,
+    "outcome": "RETREAT",
+    "terminalTick": 45,
+    "actions": 24,
+    "ctb": 360,
+    "medicineUsed": 1,
+    "remainingHp": [
+      0,
+      87
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "27ee2116f76bd8dda8dd7d37135fb3e1a98eb6462f5d4c46dcf69cac2270700c"
+  },
+  {
+    "seed": 220,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 72,
+    "medicineUsed": 0,
+    "remainingHp": [
+      359,
+      500
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "b1d90004e48ac1d10f231055a4059b844b563e11d01be177192938ba30179150"
+  },
+  {
+    "seed": 221,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "1b786dfe136de0725caa815b799f93067696679efdc11bdd54ffcc5c05f47744"
+  },
+  {
+    "seed": 222,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 72,
+    "medicineUsed": 0,
+    "remainingHp": [
+      355,
+      500
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "afe967527fc017c28c3a07123742141e00afb99348503ca3bee0f934eef43342"
+  },
+  {
+    "seed": 223,
+    "outcome": "VICTORY",
+    "terminalTick": 40,
+    "actions": 23,
+    "ctb": 276,
+    "medicineUsed": 1,
+    "remainingHp": [
+      330,
+      140
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "83510e6c4f9ddf5a7964e66f1a27a467fb5369d76f26b92d29202fd6765dc2e3"
+  },
+  {
+    "seed": 224,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "8f55a2325dd2eab08dfed1133a8887ca151f7f3f43a5ffb37fdee78b238ead00"
+  },
+  {
+    "seed": 225,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "205f1c39c6cfd6f80eca49a0be86e59f6894d06951f6b6dbce5d1d8b2f5ad3ed"
+  },
+  {
+    "seed": 226,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "33e91eba6dca58f526e2b35090b51df8bca171b2575eb182591f11ba3ed37ee1"
+  },
+  {
+    "seed": 227,
+    "outcome": "VICTORY",
+    "terminalTick": 22,
+    "actions": 6,
+    "ctb": 64,
+    "medicineUsed": 0,
+    "remainingHp": [
+      424,
+      500
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "6bc10a82773a7c56d97f10849c054bfd615bbc960d7a98b562d743d25b789eb6"
+  },
+  {
+    "seed": 228,
+    "outcome": "VICTORY",
+    "terminalTick": 37,
+    "actions": 20,
+    "ctb": 240,
+    "medicineUsed": 0,
+    "remainingHp": [
+      155,
+      66
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "1ae57b38e3e2c56d9f124b5bb0ae1ed074dff4e442470a1f9a722366e6ab1bda"
+  },
+  {
+    "seed": 229,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "f0888f555477ae35c72db86dc8a46fb72196d6fedfec0f1d464ea6069b5ff965"
+  },
+  {
+    "seed": 230,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      211,
+      429
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "6b09aed5769d9b51639b3635912597e4db65ba8db64564b02ba96eb772425d5d"
+  },
+  {
+    "seed": 231,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "60cb758ef48769d7269dbee0fc218ec5d29a32a61b3b078c107983373f88aa92"
+  },
+  {
+    "seed": 232,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "a09fe046ff930014eeec2eeac956f93cb95e102889cc3e154754a94180d7f555"
+  },
+  {
+    "seed": 233,
+    "outcome": "VICTORY",
+    "terminalTick": 40,
+    "actions": 21,
+    "ctb": 276,
+    "medicineUsed": 1,
+    "remainingHp": [
+      155,
+      260
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "e17c8344a7334d978218a154e5ba57f53e760f30f04bd3f507d117c9bd1ecdb1"
+  },
+  {
+    "seed": 234,
+    "outcome": "VICTORY",
+    "terminalTick": 40,
+    "actions": 23,
+    "ctb": 276,
+    "medicineUsed": 1,
+    "remainingHp": [
+      331,
+      147
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "4615903a87c0a0831aac8120b5a01f9941dde25da06c8589ce4aa181dbaa7c64"
+  },
+  {
+    "seed": 235,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "d0e57655889dfc31c525f52689e23dca39885eba938bb4878fe4afacc8104838"
+  },
+  {
+    "seed": 236,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "6bfedc8adac3a5f3072a28763580a57edfbd4a5d3cb0f67c5edf0c0a85efd995"
+  },
+  {
+    "seed": 237,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 7,
+    "ctb": 80,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      371
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "af3119791b639df26c3c58450a3304a9be79deaa8482fa1d718a546703f88c79"
+  },
+  {
+    "seed": 238,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "d3ce87152a8da1fe765e06bd22732ecb2d273a493f661e48c1bb694725e062ef"
+  },
+  {
+    "seed": 239,
+    "outcome": "VICTORY",
+    "terminalTick": 40,
+    "actions": 21,
+    "ctb": 276,
+    "medicineUsed": 1,
+    "remainingHp": [
+      329,
+      39
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "a08bf660132f1367ef36b471c480d43f229fcffc9d99611a8a6d01933fee5b1b"
+  },
+  {
+    "seed": 240,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "dfcaeefd29ae074d50d6644b6aaf63808cd980675c0d269affc38369d79a1b0f"
+  },
+  {
+    "seed": 241,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      212,
+      429
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "e90ef73011f38229535c663eb45fc14fb7ec85fa0342b40e52b70c02d02451c7"
+  },
+  {
+    "seed": 242,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "f2d19fbd38c39053c75786a714ba8e935bd5c12df5e54d77d03fde09d95ec3e4"
+  },
+  {
+    "seed": 243,
+    "outcome": "VICTORY",
+    "terminalTick": 33,
+    "actions": 17,
+    "ctb": 200,
+    "medicineUsed": 0,
+    "remainingHp": [
+      242,
+      251
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "a6bf2b643e9128e3532c0863c442f5d2d7c63efc020c6b97251eb2705aa10ae2"
+  },
+  {
+    "seed": 244,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "daee90ac9365eab42554689e8802a8650b72abe7334c7aee98cc253edce89722"
+  },
+  {
+    "seed": 245,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "bc35cbc2c8785e4260e9b6db148a3f597cbf1058589c7ea12db1687d229eeb27"
+  },
+  {
+    "seed": 246,
+    "outcome": "VICTORY",
+    "terminalTick": 23,
+    "actions": 6,
+    "ctb": 80,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      280
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "0a729ca8a159780e5227d9dcef4a6fd2244c869dce46e55c027e316ab5e5166f"
+  },
+  {
+    "seed": 247,
+    "outcome": "VICTORY",
+    "terminalTick": 36,
+    "actions": 19,
+    "ctb": 230,
+    "medicineUsed": 1,
+    "remainingHp": [
+      571,
+      70
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "0b49f3e259f3eaa2a429caa15394780c4f4a45e18bcfbd081ec6a17c2c35e3f3"
+  },
+  {
+    "seed": 248,
+    "outcome": "VICTORY",
+    "terminalTick": 27,
+    "actions": 9,
+    "ctb": 120,
+    "medicineUsed": 1,
+    "remainingHp": [
+      286,
+      500
+    ],
+    "stock": 2,
+    "remainingOptional": 0,
+    "gameplayDigest": "dc881d04886728323b7db8356ba06ac16b5e376b2fff5d2ce0506cca6ba36278"
+  },
+  {
+    "seed": 249,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "134bc958413cc7ebedd24ac28200228746f8cd772ba61f453987eb356fd95dea"
+  },
+  {
+    "seed": 250,
+    "outcome": "PASSAGE_BLOCKED",
+    "terminalTick": 10,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 2,
+    "gameplayDigest": "f14103c1cbbf9d8eac64696d19822626895a552678c56a0c2e99c444e2adad3f"
+  },
+  {
+    "seed": 251,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      278,
+      362
+    ],
+    "stock": 3,
+    "remainingOptional": 1,
+    "gameplayDigest": "7f6c5e91dd42cf4618974f735a14cdec838ffcf57b2fb280ebd7c4fb5e1d7c26"
+  },
+  {
+    "seed": 252,
+    "outcome": "STRANDED",
+    "terminalTick": 39,
+    "actions": 22,
+    "ctb": 360,
+    "medicineUsed": 0,
+    "remainingHp": [
+      0,
+      0
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "2ba32340c3112f48ea58fb11c029176075ea08ecdd0a14c9f597f5efc2c5d77a"
+  },
+  {
+    "seed": 253,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      571,
+      429
+    ],
+    "stock": 0,
+    "remainingOptional": 4,
+    "gameplayDigest": "d737568715672828a305437cfa8c36a908a653fcea101a1ec599034d9b465a3c"
+  },
+  {
+    "seed": 254,
+    "outcome": "PROVISIONS_UNAVAILABLE",
+    "terminalTick": 1,
+    "actions": 0,
+    "ctb": 0,
+    "medicineUsed": 0,
+    "remainingHp": [
+      500,
+      500
+    ],
+    "stock": 0,
+    "remainingOptional": 3,
+    "gameplayDigest": "f0bc72477e398a20ca2f4a716872288c00c58da46410fcd9f4265eb48452b71f"
+  },
+  {
+    "seed": 255,
+    "outcome": "VICTORY",
+    "terminalTick": 25,
+    "actions": 8,
+    "ctb": 96,
+    "medicineUsed": 0,
+    "remainingHp": [
+      429,
+      211
+    ],
+    "stock": 3,
+    "remainingOptional": 0,
+    "gameplayDigest": "61e84ad775ae301a47439d2ed69534ac08283915046556fb302eade8c6743778"
+  }
+]

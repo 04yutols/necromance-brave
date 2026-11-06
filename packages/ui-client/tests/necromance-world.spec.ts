@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { NECROMANCE_WORLD_VERSION } from '@necromance/cardinal-engine';
+import { NECROMANCE_SUPPLY_CONTACT_VERSION } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
+import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 
 const clock = (page: Page) => page.locator('[data-world-tick]');
 const action = (page: Page, id: string) => page.locator(`[data-run="${id}"]`);
@@ -29,7 +30,7 @@ test('normal opening saves the world clock and stops it while reading, hidden or
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
   await expect(clock(page)).toHaveText('0');
-  expect((await stored(page)).rules.rulesetVersion).toBe(NECROMANCE_WORLD_VERSION);
+  expect((await stored(page)).rules.rulesetVersion).toBe(NECROMANCE_SUPPLY_CONTACT_VERSION);
   await worldPanel(page);
   await action(page, 'world-wait').click();
   await expect(clock(page)).toHaveText('3');
@@ -81,5 +82,111 @@ test('normal opening saves the world clock and stops it while reading, hidden or
   await writeFile(info.outputPath('world-browser.json'), JSON.stringify({
     rulesetVersion: checkpoint.rules.rulesetVersion, tick: checkpoint.world!.tick, preservedAfterReload: true,
     hiddenRejected: true, readingRejected: true, manualPausePersisted: true, errors
+  }, null, 2) + '\n');
+});
+
+test('a field encounter changes the route and the return report unlocks a real preparation choice', async ({ page }, info) => {
+  test.setTimeout(60000);
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.addInitScript(() => {
+    const random = crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues = function (array) {
+      if (array instanceof Uint32Array && array.length === 1) { array[0] = 101; return array; }
+      return random(array);
+    };
+    crypto.randomUUID = () => '524c60e5-bd7c-489b-83cf-4c51ac2d6af0';
+  });
+  const go = action(page, 'explore');
+  const route = page.getByRole('combobox', { name: '探索の行き先と行動', exact: true });
+  const notice = page.locator('[data-supply-notice]');
+  const move = async (site: string) => {
+    await route.selectOption(site);
+    await go.click();
+    await expect.poll(async () => (await stored(page)).expedition.siteId).toBe(site);
+  };
+  await page.goto('/necromance-opening.html');
+  await page.getByRole('button', { name: '冒険を始める' }).click();
+  await expect(notice).toHaveCount(0);
+  await screen(page, '探索').click();
+  await go.click();
+  // This fixed seed and two short waits align the field crossing with the crew's return.
+  await worldPanel(page);
+  await action(page, 'world-wait').click();
+  await expect(clock(page)).toHaveText('3');
+  await action(page, 'world-wait').click();
+  await expect(clock(page)).toHaveText('6');
+  await screen(page, '探索').click();
+  await move('D1_ENTRY');
+  await expect(notice).toHaveCount(0);
+  await route.selectOption('NBO_ENCOUNTER_FIRST');
+  await go.click();
+  const phase = page.locator('[data-phase]');
+  for (let i = 0; i < 20; i++) {
+    await expect.poll(async () => (await stored(page)).combat?.phase).toMatch(/WAITING_INPUT|SETTLED/);
+    const battleSave = await stored(page);
+    if (battleSave.combat?.phase === 'SETTLED') break;
+    await expect(notice).toHaveCount(0);
+    const input = chooseOpeningAuditInput(battleSave);
+    if (input.kind !== 'ACT_TACTICAL') throw new Error('主人公の手番が必要です。');
+    await page.locator(`[data-command="${input.abilityId}"]`).click();
+    await expect.poll(async () => (await stored(page)).revision).toBeGreaterThan(battleSave.revision);
+  }
+  await expect(phase).toHaveCount(0);
+  const body = page.getByRole('combobox', { name: '身体の扱い', exact: true });
+  await body.selectOption({ label: '死霊にする' });
+  await go.click();
+  const claim = route.locator('option[value="shared-salvage"]');
+  await expect(claim).toHaveCount(1);
+  await expect(notice).toHaveCount(1);
+  await expect(notice).toContainText('補給隊と行き会いました。');
+  await expect(page.getByText('共有回収は補給隊が済ませました。', { exact: false })).toHaveCount(0);
+  const beforeTalk = await stored(page);
+  await action(page, 'world-talk').click();
+  await expect(claim).toHaveCount(0);
+  await expect(notice).toHaveCount(0);
+  const talked = await stored(page);
+  expect(talked.world!.tick).toBe(beforeTalk.world!.tick);
+  expect(talked.story).toEqual(beforeTalk.story);
+  expect(talked.world!.contact!.fieldReport?.recovered).toBe(true);
+  expect(talked.world!.optional).toBeNull();
+  await page.reload();
+  await expect(page.getByText('共有回収は補給隊が済ませました。', { exact: false })).toBeVisible();
+  await expect(notice).toHaveCount(0);
+  await action(page, 'return').click();
+  await expect(notice).toHaveCount(1);
+  await expect(notice).toContainText('補給隊の報告が届きました。');
+  const returned = await stored(page);
+  await expect(action(page, 'world-buy')).toHaveCount(0);
+  await action(page, 'world-observe').click();
+  await expect(page.getByText('縁辺拠点の補給')).toBeVisible();
+  await expect(notice).toHaveCount(0);
+  const observed = await stored(page);
+  expect(observed.world!.tick).toBe(returned.world!.tick);
+  expect(observed.story).toEqual(returned.story);
+  await action(page, 'world-buy').click();
+  await expect(page.getByText('携行薬を1個買いました。')).toBeVisible();
+  const bought = await stored(page);
+  expect(bought.world!.contact!.purchased).toBe(1);
+  await page.reload();
+  expect(await stored(page)).toEqual(bought);
+  await screen(page, '探索').click();
+  await move('D1_ENTRY');
+  const beforeUse = await stored(page);
+  await action(page, 'world-treat').click();
+  await expect(page.getByText('主人公の傷を手当てしました。')).toBeVisible();
+  const used = await stored(page);
+  const hero = used.identity.protagonistId;
+  const hpRecovered = used.inventory.resourcesByOwner[hero].hp - beforeUse.inventory.resourcesByOwner[hero].hp;
+  expect(hpRecovered).toBeGreaterThan(0);
+  expect(used.world!.contact!.used).toBe(1);
+  expect(errors).toEqual([]);
+  await writeFile(info.outputPath('supply-contact-browser.json'), JSON.stringify({
+    rulesetVersion: used.rules.rulesetVersion, seed: used.identity.seed, viewport: [320, 568],
+    fieldObservation: talked.world!.contact!.fieldReport, returnObservation: observed.world!.observation,
+    avoidedClaimAfterContact: true, duplicateNoticeAfterReload: false, maxNoticesPerScreen: 1,
+    paid: observed.inventory.wallet.col - bought.inventory.wallet.col, hpRecovered, medicineUsed: 1,
+    errors
   }, null, 2) + '\n');
 });

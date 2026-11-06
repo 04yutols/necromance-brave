@@ -1,4 +1,4 @@
-import { NECROMANCE_WORLD_VERSION, sha256 } from '@necromance/cardinal-engine';
+import { isNecromanceWorldVersion, sha256 } from '@necromance/cardinal-engine';
 import type { Command, CommandResult, NecromanceSave, NewNecromanceGame } from './NecromanceState.js';
 import { createNecromanceGame, applyNecromanceCommand } from './NecromanceRuntime.js';
 import { decodeNecromanceSave, encodeNecromanceSave } from './NecromanceSaveCodec.js';
@@ -97,7 +97,7 @@ export class NecromanceSaveStore {
       throw error;
     }
     if (candidate.save !== this.state) await this.commit(candidate.save,
-      command.operation.kind === 'UPGRADE_EXECUTION' && command.operation.rulesetVersion === NECROMANCE_WORLD_VERSION ? 'UPGRADE_WORLD_EXECUTION' : undefined);
+      command.operation.kind === 'UPGRADE_EXECUTION' && isNecromanceWorldVersion(command.operation.rulesetVersion) ? 'UPGRADE_WORLD_EXECUTION' : undefined);
     return candidate.result;
   }
   async restoreBackup(index: number) {

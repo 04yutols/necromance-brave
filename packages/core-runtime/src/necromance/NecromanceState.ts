@@ -9,6 +9,9 @@ export type Operation =
   | { kind: 'WORLD_SET_PAUSE'; paused: boolean }
   | { kind: 'WORLD_CLAIM_SALVAGE' }
   | { kind: 'WORLD_OBSERVE_SUPPLY' }
+  | { kind: 'WORLD_CONTACT_SUPPLY' }
+  | { kind: 'WORLD_BUY_MEDICINE' }
+  | { kind: 'WORLD_USE_MEDICINE' }
   | { kind: 'STORY_OPEN'; entryId: string; pageIndex: number | null }
   | { kind: 'STORY_NEXT' }
   | { kind: 'STORY_CLOSE' }
@@ -69,7 +72,7 @@ export interface OpeningKnowledge {
   factsByViewer: Record<string, Record<string, { sourceResultId: string; observationId: string; observedByCommandId: string | null; observedAtRevision: number }>>;
 }
 export interface NecromanceSave {
-  kind: 'NECROMANCE'; schemaVersion: '1.0.0' | '1.1.0' | '1.2.0' | '1.3.0'; rules: ReturnType<typeof NecromanceExecutionRules.binding>; worldId: string; revision: number;
+  kind: 'NECROMANCE'; schemaVersion: '1.0.0' | '1.1.0' | '1.2.0' | '1.3.0' | '1.4.0'; rules: ReturnType<typeof NecromanceExecutionRules.binding>; worldId: string; revision: number;
   identity: { protagonistId: string; cohabitingSoulId: string; name: string; seed: number; prngStates: { combat: number } };
   actors: { undeadById: Record<string, Individual>; releasedIds: string[] };
   ownership: { ownedIds: string[]; deployedIds: string[]; opportunities: Opportunity[] };
