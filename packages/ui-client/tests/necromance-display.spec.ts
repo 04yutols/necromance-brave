@@ -109,3 +109,28 @@ test('display actions use the runtime once and reset to the same isolated checkp
   const databases = await page.evaluate(async () => (await indexedDB.databases()).map(database => database.name));
   expect(databases).toEqual([]);
 });
+
+test('opening the source HTML directly shows the registered screenshot', async ({ page }) => {
+  await page.goto(new URL('../necromance-display.html', import.meta.url).href);
+  await expect(page.getByRole('heading', { name: '戦闘画面の基準' })).toBeVisible();
+  const image = page.getByRole('img', { name: /通常の戦闘画面/ });
+  await expect(image).toBeVisible();
+  expect(await image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBe(390);
+});
+
+test('the built page keeps its screenshot when the script cannot load', async ({ page }) => {
+  await page.route('**/*', route => route.request().resourceType() === 'script' ? route.abort() : route.continue());
+  await page.goto('/necromance-display.html');
+  const image = page.getByRole('img', { name: /通常の戦闘画面/ });
+  await expect(image).toBeVisible();
+  expect(await image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBe(390);
+});
+
+test('the display build opens its own page under the game service worker while offline', async ({ page, context }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await context.setOffline(true);
+  await page.goto('/necromance-display.html?case=resumed');
+  await expect(page.getByText('保存した行動順で再開。')).toBeVisible();
+  await expect(page.getByRole('button', { name: '次の行動へ' })).toBeEnabled();
+});

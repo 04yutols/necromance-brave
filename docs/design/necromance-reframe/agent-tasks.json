@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-06-nb4-01-complete-1",
+  "planRevision": "2026-11-06-nb4-01-display-open-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -2433,7 +2433,8 @@
         "scripts/",
         "package.json",
         "AGENTS.md",
-        "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/"
+        "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/",
+        "docs/design/necromance-reframe/evidence/nb4-01-display-open-2026-11-06/"
       ],
       "deliverables": [
         "旧先制表示の修正と旧7件の原因・保存までの追試",
@@ -2451,7 +2452,9 @@
         "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/before/report.json",
         "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/run/report.json",
         "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/run/display-baselines/stdout.txt",
-        "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/production/check.json"
+        "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/production/check.json",
+        "docs/design/necromance-reframe/evidence/nb4-01-display-open-2026-11-06/review.md",
+        "docs/design/necromance-reframe/evidence/nb4-01-display-open-2026-11-06/run/baselines.json"
       ]
     },
     {

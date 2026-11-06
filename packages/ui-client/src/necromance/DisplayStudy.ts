@@ -8,9 +8,10 @@ const requested = new URLSearchParams(location.search).get('case');
 let selected: DisplayCase = requested && Object.hasOwn(displayCases, requested) ? requested as DisplayCase : 'normal';
 let save = createDisplayFixture(selected);
 let resumed = selected === 'resumed';
+const initialBattle = renderDisplayBattle(projectDisplayBattle(save), resumed);
 
 root.innerHTML = `<header class="nb-frame-header"><b>ネクロマンスブレイブ</b><span>画面基準</span></header>
-  <div data-display-stage></div><footer class="nb-frame-footer"><label for="nb-case">表示状態</label><select id="nb-case">${Object.entries(displayCases).map(([key, title]) => `<option value="${key}">${title}</option>`).join('')}</select><button type="button" data-display-reset>基準に戻す</button></footer>
+  <div data-display-stage>${initialBattle}</div><footer class="nb-frame-footer"><label for="nb-case">表示状態</label><select id="nb-case">${Object.entries(displayCases).map(([key, title]) => `<option value="${key}">${title}</option>`).join('')}</select><button type="button" data-display-reset>基準に戻す</button></footer>
   <p role="status" class="nb-sr-only" data-display-status></p>`;
 
 const stage = root.querySelector<HTMLDivElement>('[data-display-stage]')!;
@@ -48,4 +49,4 @@ root.addEventListener('click', event => {
   (preferred ?? stage.querySelector<HTMLButtonElement>('button:not(:disabled)') ?? selector).focus();
 });
 
-render();
+selector.value = selected;

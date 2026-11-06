@@ -10,4 +10,6 @@
 
 旧方式の先制案内は保存された敵の初回手番条件から表示し、先制行動後に外す。旧7件の再現と互換テストの結果は別に記録する。`game` ゲートは `NOT_READY`。新方式の操作導線、造形と演出、実機はそれぞれ後続タスクで検証する。
 
-`npm run verify:necromance:display -- --output dist/necromance-verification/display-UNIQUE` が検証入口。旧互換49件と新方式21件のChrome実行を別々に保存する。新方式は20枚のPNG、寸法と操作の計測、5状態の再生可能な保存を出力する。保存確認ページの入力は通常操作に由来し、旧保存と制作パックを試験状態に混ぜない。
+`npm run verify:necromance:display -- --output dist/necromance-verification/display-UNIQUE` が検証入口。旧互換49件と新方式24件のChrome実行を別々に保存する。新方式は20枚のPNG、寸法と操作の計測、5状態の再生可能な保存を出力する。保存確認ページの入力は通常操作に由来し、旧保存と制作パックを試験状態に混ぜない。
+
+基準HTMLを直接開くと、登録済みの通常戦闘画像が表示される。操作する場合は `npm run build:display -w @necromance/ui-client` でビルドし、`npm run preview -w @necromance/ui-client -- --port 4174 --strictPort` で起動して [戦闘画面の基準](http://127.0.0.1:4174/necromance-display.html) を開く。スクリプトを取得できない場合も画像を表示する。確認用ビルドではゲーム側のService Workerが基準ページをキャッシュする。

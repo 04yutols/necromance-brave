@@ -4,9 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ネクロマンスブレイブ | 戦闘画面の基準</title>
+  <style>
+    body:has(.nb-display-fallback) { margin: 0; background: #0d1014; color: #f1eadb; font: 16px system-ui, sans-serif; }
+    .nb-display-fallback { box-sizing: border-box; max-width: 38rem; margin: auto; padding: 1rem; }
+    .nb-display-fallback h1 { font-size: 1.25rem; }
+    .nb-display-fallback img { display: block; max-width: 100%; height: auto; margin: 1rem auto 0; }
+  </style>
 </head>
 <body>
-  <div id="nb-display" aria-label="戦闘画面の基準"></div>
-  <script type="module" src="/src/necromance/DisplayStudy.ts"></script>
+  <div id="nb-display" aria-label="戦闘画面の基準">
+    <section class="nb-display-fallback">
+      <h1>戦闘画面の基準</h1>
+      <p>通常の戦闘画面です。操作を試す場合はローカルプレビューで開いてください。</p>
+      <img width="390" height="844" alt="通常の戦闘画面。主人公と死霊一体のHP・SP、行動順、使用できる技を表示。" src="../../docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-normal-at-390x844/normal-390x844.png">
+    </section>
+  </div>
+  <script type="module">
+    if (location.protocol !== 'file:') {
+      import('./src/necromance/DisplayStudy.ts').catch(error => console.error('Display study could not start', error));
+    }
+  </script>
 </body>
 </html>

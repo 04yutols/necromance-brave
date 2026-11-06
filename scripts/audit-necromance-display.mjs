@@ -11,7 +11,7 @@ const ui = resolve(root, 'packages/ui-client');
 const playwright = createRequire(resolve(ui, 'package.json')).resolve('@playwright/test/cli');
 const suites = {
   legacy: { files: ['game.spec.ts', 'battle-language.spec.ts', 'world.spec.ts', '--grep-invert', 'authenticated HTTP sync'], tests: 49, scope: 'LEGACY_UI_COMPATIBILITY' },
-  baselines: { files: ['necromance-display.spec.ts'], tests: 21, scope: 'REGISTERED_RUNTIME_DISPLAY_BASELINES' },
+  baselines: { files: ['necromance-display.spec.ts'], tests: 24, scope: 'REGISTERED_RUNTIME_DISPLAY_BASELINES' },
 };
 const cases = ['normal', 'insufficient', 'waiting', 'downed', 'resumed'];
 const sizes = ['320x568', '390x645', '390x844', '430x932'];

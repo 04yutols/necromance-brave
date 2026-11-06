@@ -417,6 +417,7 @@
   ],
   "buildInputs": [
     "docs/design/necromance-reframe/evidence/nb3-03-2026-11-05/save-story-return.json",
+    "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-normal-at-390x844/normal-390x844.png",
     "package-lock.json",
     "package.json",
     "packages/cardinal-engine/package.json",
