@@ -80,14 +80,13 @@ class VisiblePlayer {
   async fight() {
     const page = this.page;
     for (let action = 0; action < 100; action++) {
+      await expect.poll(() => phase(page).evaluateAll(stages => stages[0]?.getAttribute('data-phase'))).not.toBe('AUTO_PENDING');
       if (!await phase(page).count()) {
         await expect(stage(page)).toContainText('戦闘に勝利しました。');
         return;
       }
       const revision = await phase(page).getAttribute('data-revision');
-      const advance = command(page, 'advance');
-      if (await advance.isVisible()) await this.click(advance);
-      else await this.heroDecision();
+      await this.heroDecision();
       await expect.poll(async () => await phase(page).count() ? await phase(page).getAttribute('data-revision') : 'settled').not.toBe(revision);
     }
     throw new Error('The visible-input battle did not settle within 100 opportunities.');
@@ -164,8 +163,8 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await player.explore('NBO_ENCOUNTER_FIRST');
     await expect(phase(page)).toBeVisible();
     // Reload with at least one resolved action, not at the unopened encounter boundary.
-    const advance = command(page, 'advance');
-    await player.click(await advance.isVisible() ? advance : command(page, 'NRA_HERO_ATTACK'));
+    await player.click(command(page, 'NRA_HERO_ATTACK'));
+    await expect(phase(page)).toHaveAttribute('data-phase', 'WAITING_INPUT');
     await reload('戦闘途中', page.getByText('保存した行動順で再開。'));
     await player.fight();
     await player.select('身体の扱い', { label: '死霊にする' });
@@ -256,7 +255,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
       elapsedMs: Math.round(performance.now() - player.started), commandCount: actions.length,
       automaticAdvances: actions.filter(action => action === 'ADVANCE').length,
       repeatedCommands: repeats, battles: battles.map(battle => ({ id: battle.definitionId, outcome: battle.outcome })),
-      combatInputs: actions.filter(action => action.startsWith('ACT') || action === 'ADVANCE').length,
+      combatInputs: actions.filter(action => action.startsWith('ACT')).length,
       owned: final.ownership.ownedIds.length, deployed: final.ownership.deployedIds.length,
       returned: true, redeployedSite: final.expedition.siteId, checkpointDigest: sha256(raw), errors,
       notExecuted: ['First-time human play', 'Physical device', 'Story acquisition of form']

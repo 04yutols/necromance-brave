@@ -35,6 +35,7 @@ async function inspect(page: Page, id: string, result: string) {
 }
 async function finishBattle(page: Page) {
   for (let i = 0; i < 75; i++) {
+    await expect.poll(async () => (await stored(page)).combat?.phase).not.toBe('AUTO_PENDING');
     const save = await stored(page);
     if (save.combat?.phase === 'SETTLED') {
       expect(save.combat.outcome).toBe('VICTORY');
@@ -42,9 +43,9 @@ async function finishBattle(page: Page) {
       return;
     }
     const operation = chooseOpeningAuditInput(save);
-    const key = operation.kind === 'ACT_TACTICAL' ? operation.abilityId : 'advance';
-    await page.locator(`[data-command="${key}"]`).click();
-    await expect.poll(async () => (await stored(page)).revision).toBe(save.revision + 1);
+    if (operation.kind !== 'ACT_TACTICAL') throw new Error('主人公の行動が必要です。');
+    await page.locator(`[data-command="${operation.abilityId}"]`).click();
+    await expect.poll(async () => (await stored(page)).revision).toBeGreaterThan(save.revision);
   }
   throw new Error('戦闘が75行動以内に終了しませんでした。');
 }
@@ -109,10 +110,37 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await move(page, 'D1_ENTRY');
   await chooseRoute(page, 'NBO_ENCOUNTER_FIRST');
   await expect(page.locator('[data-phase]')).toBeVisible();
+  await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase', 'WAITING_INPUT');
+  await expect(page.getByRole('button', { name: '次の行動へ', exact: true })).toHaveCount(0);
   const battleCheckpoint = await stored(page);
   await page.reload();
   await expect(page.getByText('保存した行動順で再開。')).toBeVisible();
   expect(await stored(page)).toEqual(battleCheckpoint);
+  await page.evaluate(() => {
+    const root = document.querySelector('#nb-opening')!;
+    const observer = new MutationObserver(() => {
+      if (!root.querySelector('[data-phase="AUTO_PENDING"]')) return;
+      observer.disconnect();
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    observer.observe(root, { childList: true });
+  });
+  await page.locator('[data-command="NRA_HERO_ATTACK"]').click();
+  await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase', 'AUTO_PENDING');
+  const automaticPending = await stored(page);
+  await page.waitForTimeout(400);
+  expect(await stored(page)).toEqual(automaticPending);
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect.poll(async () => (await stored(page)).receipts.commands.slice(battleCheckpoint.revision)
+    .map(command => command.operation.kind)).toEqual(['ACT_FORM', 'ADVANCE']);
+  await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase', 'WAITING_INPUT');
+  const afterAutomaticTurn = await stored(page);
+  await page.waitForTimeout(400);
+  expect(await stored(page)).toEqual(afterAutomaticTurn);
   await finishBattle(page);
   await expect(run(page, 'return')).toBeDisabled();
   const firstBody = (await stored(page)).ownership.opportunities[0];
@@ -165,11 +193,12 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await select(page, '味方を対象にする技の対象').selectOption(first);
   expect(await stored(page)).toEqual(beforeDecision);
   await page.locator('[data-command="NRA_HERO_GUARD"]').click();
-  await expect.poll(async () => (await stored(page)).revision).toBe(beforeDecision.revision + 1);
+  await expect.poll(async () => (await stored(page)).revision).toBeGreaterThan(beforeDecision.revision);
+  await expect.poll(async () => (await stored(page)).combat?.phase).not.toBe('AUTO_PENDING');
   const afterDecision = await stored(page);
-  expect(afterDecision.combat!.control!.pendingDirective).toMatchObject({ actorId: first, abilityId: 'NRA_UNDEAD_GUARD', targetId: first });
-  expect(afterDecision.combat!.control!.effects.some(effect => effect.sourceAbilityId === 'NRA_HERO_GUARD' && effect.targetId === first)).toBe(true);
-  expect(afterDecision.inventory.resourcesByOwner[first].sp).toBe(beforeDecision.inventory.resourcesByOwner[first].sp);
+  expect(afterDecision.receipts.commands[beforeDecision.receipts.commands.length].operation).toMatchObject({
+    abilityId: 'NRA_HERO_GUARD', targetId: first, directive: { actorId: first, abilityId: 'NRA_UNDEAD_GUARD', targetId: first }
+  });
   await page.reload();
   await expect(page.getByText('保存した行動順で再開。')).toBeVisible();
   expect(await stored(page)).toEqual(afterDecision);

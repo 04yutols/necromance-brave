@@ -44,7 +44,7 @@ function formSummary(save: NecromanceSave) {
   }
 }
 
-export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resumed: boolean, playback: BattlePlayback) {
+export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resumed: boolean, playback: BattlePlayback, automatic = false) {
   const battle = save.combat!, ctrl = battle.control!, hero = save.identity.protagonistId;
   const protagonist = battle.participants.find(actor => actor.role === 'PROTAGONIST')!;
   const enemy = battle.participants.find(actor => actor.role === 'ENEMY')!;
@@ -72,7 +72,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       <strong>${esc(label)}</strong><small>${esc(subtitle)}${reason ? ' / ' + esc(reason) : ''}</small></button>`;
   };
   const commands = new Map<string, Operation>();
-  if (battle.phase === 'AUTO_PENDING' && !paused) commands.set('advance', { kind: 'ADVANCE' });
+  if (battle.phase === 'AUTO_PENDING' && !paused && !automatic) commands.set('advance', { kind: 'ADVANCE' });
   if (save.world) commands.set('world-pause', { kind: 'WORLD_SET_PAUSE', paused: !paused });
   if (ready) commands.set('retreat', { kind: 'RETREAT' });
 
@@ -168,7 +168,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       ${ready && canChooseAllies ? '<div class="no-controls">' + selectField('battleAlly', '味方を対象にする技の対象', allyOptions, ally) + '</div>' : ''}
       ${directive || policyActor && policy !== currentPolicy || mode !== 'NONE' ? `<p class="nt-note">同時確定 ${directive === 'CANCEL' ? '予約取消' : directive ? '指示1件' : ''} ${policyActor && policy !== currentPolicy ? '方針変更' : ''} ${mode === 'ACTIVATE' ? '魔神化起動' : mode === 'DISMISS' ? '魔神化解除' : ''}</p>` : ''}
       ${ready ? '<section class="nb-commands" aria-label="主人公の行動">' + actionHtml + '</section>' :
-        '<p>次の行動へ進むと、表示した手番を一つ解決します。</p>'}`,
+        paused ? '' : automatic ? '<p>敵と死霊の行動が終わると、あなたの手番で止まります。</p>' :
+          '<p>次の行動へ進むと、表示した手番を一つ解決します。</p>'}`,
     directive: `<p>実行待ち　${esc(pendingLabel)}</p>
       ${ready && undead.length ? '<div class="no-controls">' + selectField('battleOrders', '指示画面の項目', [['directive','任意指示'],['policy','自律方針']], showPolicies ? 'policy' : 'directive') +
         (showPolicies ? selectField('battlePolicyActor', '方針を変える死霊', policyActors, policyActor) : selectField('battleDirective', '任意指示', orderOptions, reservation)) + '</div>' +
@@ -196,9 +197,10 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   return { ready, commands, cueText,
     html: `<main class="no-stage nt-stage" data-phase="${battle.phase}" data-revision="${save.revision}" data-form="${form?.kind ?? ''}">
       <header class="nb-location"><h1 tabindex="-1">${esc(where)}</h1><span data-count>${battle.count} CTB</span></header>
-      <section class="nb-decision"><div><h2>${paused ? '世界時間は停止中' : ready ? 'あなたの手番' : esc(name(battle.activeId ?? '')) + 'の行動待ち'}</h2>
+      <section class="nb-decision"><div><h2>${paused ? '世界時間は停止中' : ready ? 'あなたの手番' : esc(name(battle.activeId ?? '')) + (automatic ? 'の行動' : 'の行動待ち')}</h2>
       ${resumed ? '<p class="nb-resume">保存した行動順で再開。</p>' : ''}${statusText ? '<p>' + esc(statusText) + '</p>' : ''}</div>
-      ${battle.phase === 'AUTO_PENDING' && !paused ? '<button type="button" data-command="advance" class="nb-primary">次の行動へ</button>' : ''}</section>
+      ${automatic && paused && field !== 'media' ? '<button type="button" data-command="world-pause" class="nb-primary">世界時間を再開</button>' : ''}
+      ${commands.has('advance') ? '<button type="button" data-command="advance" class="nb-primary">次の行動へ</button>' : ''}</section>
       <section class="nb-order" aria-label="行動順"><span>行動順</span><ol>${orderHtml}</ol></section>
       <p class="nb-intent" data-intent>${esc(intentText)}</p>
       <div class="nt-tabs" role="group" aria-label="戦闘の表示">${tabs.map(([id, title]) =>

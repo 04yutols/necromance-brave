@@ -1,0 +1,161 @@
+{
+  "task": "NB4-05",
+  "taskStatus": "VERIFYING",
+  "scope": "BATTLE_AUTOMATIC_TURNS_REGRESSION",
+  "passed": true,
+  "sourceBaseCommit": "c41668852459a56fd626dc3595cb96fbad7a93c6",
+  "presentation": {
+    "steps": [
+      "plan",
+      "build-engine",
+      "build-runtime",
+      "build-mcp",
+      "provenance",
+      "build-ui-display",
+      "opening-ui-tests",
+      "tactical-ui-tests",
+      "presentation-ui-tests",
+      "gate-tests"
+    ],
+    "inputDigest": "067556525dbd441444fd1c8d3b9f0a405ffae5e02257676035d2e6ccc3fe0c26",
+    "report": {
+      "path": "dist/necromance-verification/battle-autoflow-presentation-20261106-225156/report.json",
+      "sha256": "2730b7b027401017dc9b2339377736952041fb1521a241d7bccd743b676beca0"
+    },
+    "browserTests": 9,
+    "logHashesVerified": true
+  },
+  "natural": {
+    "tests": 2,
+    "report": {
+      "path": "dist/necromance-verification/battle-autoflow-20261106-224906/natural.json",
+      "sha256": "ba393526be6aee8e8e1690ec6b52dc7d7f0d3ad29b55440ea2b1f55a66ab8171"
+    },
+    "journeys": [
+      {
+        "route": "detour",
+        "worldId": "76f5cc20-88de-4bc7-9a8c-c52424137a4d",
+        "seed": 2298506275,
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "battles": [
+          {
+            "id": "NBO_ENCOUNTER_FIRST",
+            "outcome": "VICTORY"
+          },
+          {
+            "id": "NBO_ENCOUNTER_SHELL",
+            "outcome": "VICTORY"
+          },
+          {
+            "id": "NBO_ENCOUNTER_GUARDIAN",
+            "outcome": "VICTORY"
+          }
+        ],
+        "combatInputs": 18,
+        "automaticAdvances": 32,
+        "manualAdvanceInputs": 0,
+        "reloads": [
+          {
+            "label": "戦闘途中",
+            "revision": 8,
+            "digest": "e3c5ec259417687b5d15af91209290c14c81bc51be9f01fa51e70b81cb665db5"
+          },
+          {
+            "label": "物語の途中",
+            "revision": 79,
+            "digest": "dc8ab9c317d4243649a330f8e7718d83f5a153534b784fc7cce9caab811d7ecd"
+          },
+          {
+            "label": "再出撃後",
+            "revision": 84,
+            "digest": "ca42d2cafd1579e61eb0cfa56f8ce27c73099f3f5f749aa2a0f5ecef30bbfb37"
+          }
+        ],
+        "independentlyReplayed": true,
+        "files": {
+          "input-log": {
+            "path": "detour-inputs.json",
+            "sha256": "bbad967d43413cc2c275f9b54bbcc8f403b4d2f6d5bdddcb4f3f2b5750f02342"
+          },
+          "commands": {
+            "path": "detour-commands.json",
+            "sha256": "50efe7be0e89db69287f35e5a47cdb0e85a2d807ce0a0c3e85ef7dcbe3489959"
+          },
+          "checkpoint": {
+            "path": "detour-checkpoint.json",
+            "sha256": "f089e200752f7ef9a10179ee29de70f273a995fbdd9306839f093fed4b6594d0"
+          }
+        }
+      },
+      {
+        "route": "main",
+        "worldId": "8f9e09f1-7d1c-4902-bc37-4eada5cd71e4",
+        "seed": 1548089681,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "battles": [
+          {
+            "id": "NBO_ENCOUNTER_FIRST",
+            "outcome": "VICTORY"
+          },
+          {
+            "id": "NBO_ENCOUNTER_GUARDIAN",
+            "outcome": "VICTORY"
+          }
+        ],
+        "combatInputs": 18,
+        "automaticAdvances": 24,
+        "manualAdvanceInputs": 0,
+        "reloads": [
+          {
+            "label": "戦闘途中",
+            "revision": 8,
+            "digest": "4fc7ce94e5e7592ef8d8720ebb572eee9b39051282c197605c67fa7bfc5a047a"
+          },
+          {
+            "label": "物語の途中",
+            "revision": 63,
+            "digest": "4ee012bfad044cbc4196fb12a9380c8a4318b8099f601207ab1b903428f2b09c"
+          },
+          {
+            "label": "再出撃後",
+            "revision": 68,
+            "digest": "d967bcbef43a715192be8fb2103a3372d517f14ad4909a0806ebfddd2ba879ef"
+          }
+        ],
+        "independentlyReplayed": true,
+        "files": {
+          "input-log": {
+            "path": "main-inputs.json",
+            "sha256": "e15cc381b1a968633706bc4a162713176b29c587d99709c64f078eef759fd25e"
+          },
+          "commands": {
+            "path": "main-commands.json",
+            "sha256": "5964a01380f424fed49b13fe42afbbb9b8d0a1aa4143132ad26d636c55bd4ec5"
+          },
+          "checkpoint": {
+            "path": "main-checkpoint.json",
+            "sha256": "d2b88da2247f1405b79575593d3387872288f8781078f7e910ce928c9e7b1e67"
+          }
+        }
+      }
+    ]
+  },
+  "preview": "preview.json",
+  "legacyAnimationPreview": {
+    "page": "battle-flow-lab.html",
+    "hitPhaseObserved": true,
+    "playbackCompleted": true
+  },
+  "game": "NOT_READY",
+  "notExecuted": [
+    "First-time human play",
+    "Physical device",
+    "Legacy animation integration into normal opening"
+  ]
+}

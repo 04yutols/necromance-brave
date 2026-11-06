@@ -1,0 +1,12 @@
+{
+  "origin": "http://127.0.0.1:4174",
+  "viewport": [
+    390,
+    844
+  ],
+  "heroInputs": 1,
+  "automaticAdvances": 1,
+  "manualAdvancePresent": false,
+  "stopAtHero": true,
+  "pageErrors": []
+}

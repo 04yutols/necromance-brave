@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-06-nb5-02-done-1",
+  "planRevision": "2026-11-06-nb4-05-battle-autoflow-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -2837,7 +2837,9 @@
         "docs/design/necromance-reframe/evidence/nb4-05-2026-11-06/run/report.json",
         "docs/design/necromance-reframe/evidence/nb4-05-2026-11-06/run/natural-play-browser/stdout.txt",
         "docs/design/necromance-reframe/evidence/nb4-05-2026-11-06/human-review.md",
-        "docs/design/necromance-reframe/evidence/nb4-05-2026-11-06/preview.json"
+        "docs/design/necromance-reframe/evidence/nb4-05-2026-11-06/preview.json",
+        "docs/design/necromance-reframe/evidence/nb4-05-2026-11-06/battle-autoflow/review.md",
+        "docs/design/necromance-reframe/evidence/nb4-05-2026-11-06/battle-autoflow/verification.json"
       ]
     },
     {

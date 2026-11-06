@@ -129,6 +129,8 @@ try {
       });
       const video = await read('journey.webm');
       const sections = inputLog.map(input => input.section);
+      const automaticAdvances = commands.filter(command => command.operation.kind === 'ADVANCE').length;
+      const heroActions = commands.filter(command => command.operation.kind.startsWith('ACT')).length;
       const normal = summary.scope === 'SCRIPTED_VISIBLE_INPUTS_NORMAL_START_NOT_HUMAN_REVIEW' &&
         ['NB-NARRATIVE-1.0.0', 'NB-WORLD-1.0.0'].includes(summary.rulesetVersion) && summary.rulesetVersion === initial.rulesetVersion && initial.purpose === undefined && summary.seed === initial.seed &&
         summary.worldId === initial.worldId && save.progression.formLearning === null &&
@@ -138,6 +140,8 @@ try {
         summary.returned === true && summary.redeployedSite === 'D1_ENTRY' && summary.errors.length === 0 &&
         reloadsMatch && inputLog.filter(input => input.kind === 'reload').map(input => input.control).join('/') === reloadLabels.join('/') &&
         summary.commandCount === commands.length && summary.browserInputs === inputLog.filter(input => input.kind === 'click' || input.kind === 'select').length &&
+        automaticAdvances > 0 && summary.automaticAdvances === automaticAdvances && summary.combatInputs === heroActions &&
+        !inputLog.some(input => input.kind === 'click' && input.control === '次の行動へ') &&
         inputLog.every((input, i) => input.index === i + 1 && input.elapsedMs >= (inputLog[i - 1]?.elapsedMs ?? 0)) &&
         sections.includes('guardian') && sections.includes('redeploy') && video.length > 10000 && video.readUInt32BE() === 0x1a45dfa3;
       const expectedBattles = summary.route === 'detour' ? 3 : 2;

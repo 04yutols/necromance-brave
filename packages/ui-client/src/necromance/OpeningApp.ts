@@ -13,9 +13,6 @@ import './opening.css';
 
 const root = document.querySelector<HTMLDivElement>('#nb-opening')!;
 const store = new NecromanceSaveStore(new IndexedDbNecromanceAdapter(indexedDB));
-const syncVisibility = () => store.setWorldHidden(document.hidden);
-syncVisibility();
-document.addEventListener('visibilitychange', syncVisibility);
 const values: Selections = {};
 const playback = new BattlePlayback();
 let battleChoices: BattleChoices = {};
@@ -25,8 +22,24 @@ let notice = '';
 let busy = false;
 let needsReload = false;
 let resumed = false;
+let automaticTurn: number | undefined;
 let commands = new Map<string, Operation>();
 const battleActive = () => save?.combat && save.combat.phase !== 'SETTLED';
+
+function scheduleAutomaticTurn() {
+  window.clearTimeout(automaticTurn);
+  if (busy || needsReload || document.hidden || save?.world?.manualPause || save?.combat?.phase !== 'AUTO_PENDING') return;
+  const revision = save.revision;
+  automaticTurn = window.setTimeout(() => {
+    if (!busy && !needsReload && !document.hidden && save?.revision === revision && !save.world?.manualPause &&
+      save.combat?.phase === 'AUTO_PENDING') void commit({ kind: 'ADVANCE' });
+  }, 320);
+}
+
+document.addEventListener('visibilitychange', () => {
+  store.setWorldHidden(document.hidden);
+  scheduleAutomaticTurn();
+});
 
 function frame(stage: string, footer = '') {
   return `<header class="nb-frame-header"><strong>ネクロマンスブレイブ</strong><span>${save?.world ? '<b data-world-tick>' + save.world.tick + '</b> tick' : '魔界の序盤'}</span></header>
@@ -45,7 +58,7 @@ function render(preserveFocus = false) {
       </div><div class="no-footer no-controls">${needsReload ? '<button data-reload>保存を読み直す</button>' : '<button data-start>冒険を始める</button>'}</div></main>`,
       '<a class="no-link" href="./">タイトルへ戻る</a>');
   } else if (battleActive()) {
-    const view = tacticalBattle(save, battleChoices, resumed, playback);
+    const view = tacticalBattle(save, battleChoices, resumed, playback, true);
     commands = view.commands;
     root.innerHTML = frame(view.html + (notice ? `<p role="status" class="no-notice">${esc(notice)}</p>` : ''),
       `<span class="nt-durable-cue">${esc(view.cueText.at(-1) ?? '行動ごとに保存')}</span>` + (view.ready ? '<button type="button" data-command="retreat">戦闘から退く</button>' : ''));
@@ -83,6 +96,7 @@ async function load() {
   } finally {
     busy = false;
     render();
+    scheduleAutomaticTurn();
   }
 }
 
@@ -91,7 +105,8 @@ async function commit(operation?: Operation) {
   root.setAttribute('aria-busy', 'true');
   root.setAttribute('aria-disabled', 'true');
   notice = '';
-  syncVisibility();
+  window.clearTimeout(automaticTurn);
+  store.setWorldHidden(document.hidden);
   let play = false;
   try {
     if (!operation && !save) {
@@ -120,7 +135,8 @@ async function commit(operation?: Operation) {
     }
   } catch (error) {
     const code = diagnostic(error);
-    needsReload = !code || ['STORAGE_CONFLICT', 'STORE_STOPPED', 'SUPPLY_SIMULATION_FAULT'].includes(code);
+    needsReload = !code || ['STORAGE_CONFLICT', 'STORE_STOPPED', 'SUPPLY_SIMULATION_FAULT'].includes(code) ||
+      operation?.kind === 'ADVANCE' && code !== 'WORLD_HIDDEN_PAUSED';
     notice = code ? openingError(error) : '保存を確定できませんでした。保存を読み直してください。';
   } finally {
     busy = false;
@@ -128,6 +144,7 @@ async function commit(operation?: Operation) {
     root.removeAttribute('aria-disabled');
     render(true);
     if (play) playback.play(root);
+    scheduleAutomaticTurn();
   }
 }
 
