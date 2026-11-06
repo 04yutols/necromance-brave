@@ -101,3 +101,7 @@ storyの専用engine/runtime/export/APIテストと完全到達監査が成功�
 ## NB4-04の戦闘演出 profile
 
 `npm run verify:necromance:presentation-ui -- --output dist/necromance-verification/presentation-ui-UNIQUE` は共通ビルド後、序盤と戦闘判断の既存Chrome試験、造形と演出のChrome試験、検証ゲートの回帰を実行する。保存結果と被害表示を照合し、効果音と振動の呼び出し、動きを減らす設定、再読込の重複防止を確認する。形態と救援の隔離条件を4寸法で撮影する。物理端末での振動・音質と人手レビューは別に扱い、gameは `NOT_READY` を維持する。[戦闘演出契約](necromance_battle_presentation_spec.md)
+
+## NB4-05の通常ブラウザー記録 profile
+
+`npm run verify:necromance:natural-play-browser -- --output dist/necromance-verification/natural-play-UNIQUE` は通常UIの本筋と寄り道をChromeで記録する。通常初期化から帰還・再出撃し、動画・入力ログ・保存コマンド列と途中再読込を照合する。全コマンドを初期入力から再生し、終端保存の一致を確かめる。隔離した魔神化は別の戦闘判断テストで確認する。成功した試行は `natural-play-browser` を `notExecuted` から外す。初見の人手レビュー・実機と `game` の判定は別に残す。[序盤レビュー契約](necromance_natural_play_review_spec.md)

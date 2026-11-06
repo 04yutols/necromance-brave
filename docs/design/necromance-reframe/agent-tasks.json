@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-06-nb4-04-done-1",
+  "planRevision": "2026-11-06-nb4-05-browser-verified-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -508,6 +508,13 @@
       "availability": "EXISTING",
       "prerequisites": [],
       "note": "Fresh output and localhost Chrome. Physical vibration and listening are evaluated separately."
+    },
+    "verify-necromance-natural-play-browser": {
+      "command": "npm run verify:necromance:natural-play-browser",
+      "kind": "NPM_SCRIPT",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Fresh output, localhost Chrome, Playwright video support. Scripted visible input evidence; human review remains a separate profile."
     }
   },
   "verificationProfiles": {
@@ -838,6 +845,16 @@
       "plannedChecks": [
         "Verify committed cues, opt-in audio and vibration calls, reduced motion and no replay on reload.",
         "Capture form and rescue silhouettes at four portrait sizes, rerun opening and tactical checks."
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-natural-play-browser": {
+      "commands": [
+        "verify-necromance-natural-play-browser"
+      ],
+      "plannedChecks": [
+        "Record two clean normal journeys, visible inputs, gameplay commands, repeated actions, videos and reload equality.",
+        "Replay both completed saves from the recorded commands, and exercise the isolated form checkpoint separately."
       ],
       "requiresHumanOrDevice": false
     }
@@ -2724,7 +2741,7 @@
       "id": "NB4-05",
       "stage": "NB4",
       "title": "自然進行と初見レビューの記録",
-      "status": "NOT_STARTED",
+      "status": "VERIFYING",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB4-03",
@@ -2747,12 +2764,15 @@
         "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/specs/necromance_natural_play_review_spec.md"
       ],
       "entryPoints": [
         "packages/ui-client/tests/game.spec.ts",
         "packages/core-runtime/src/store/LocalSaveCodec.ts",
-        "docs/design/quality-audit-2026-11-04/README.md"
+        "docs/design/quality-audit-2026-11-04/README.md",
+        "packages/ui-client/tests/necromance-natural-play.spec.ts",
+        "scripts/audit-necromance-display.mjs"
       ],
       "changeScope": [
         "packages/ui-client/",
@@ -2761,19 +2781,30 @@
         "docs/specs/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "scripts/",
+        "package.json",
+        "docs/design/necromance-reframe/evidence/nb4-05-2026-11-06/"
       ],
       "deliverables": [
-        "自然進行と初見レビューの記録"
+        "自然進行と初見レビューの記録",
+        "通常ブラウザーの動画・入力列・保存再生と初見レビューの記録票"
       ],
       "verificationProfiles": [
-        "ui",
+        "necromance-natural-play-browser",
         "natural-play"
       ],
       "acceptanceCriteria": [
         "能力や死霊を監査側から付与せず序盤を完走し、帰還・再出撃・保存再開を確認。動画、入力、操作数、戦闘数、反復、残件を保存。魔神化習得後の試作は別条件として評価する"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb4-05-2026-11-06/review.md",
+        "docs/design/necromance-reframe/evidence/nb4-05-2026-11-06/verification.json",
+        "docs/design/necromance-reframe/evidence/nb4-05-2026-11-06/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb4-05-2026-11-06/run/natural-play-browser/stdout.txt",
+        "docs/design/necromance-reframe/evidence/nb4-05-2026-11-06/human-review.md",
+        "docs/design/necromance-reframe/evidence/nb4-05-2026-11-06/preview.json"
+      ]
     },
     {
       "id": "NB5-01",

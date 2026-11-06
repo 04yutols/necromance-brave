@@ -1,0 +1,443 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "NB4-05",
+  "taskStatus": "VERIFYING",
+  "scope": "NORMAL_BROWSER_JOURNEY_NOT_HUMAN_REVIEW",
+  "sourceBaseCommit": "2b02bbe6bf84476b6c53cc02f47c93074bfbfdb0",
+  "browserEvidencePassed": true,
+  "rulesetVersion": "NB-NARRATIVE-1.0.0",
+  "profile": {
+    "steps": 9,
+    "normalJourneyTests": 2,
+    "isolatedTacticalTests": 3,
+    "gateTests": 23,
+    "sourceDigest": "65f21074d0fe42d740908a276fa5a350896c7a5ebe8445c36503d084e696f8fd",
+    "logAndArtifactHashesVerified": true,
+    "report": "run/report.json"
+  },
+  "journeys": [
+    {
+      "scope": "SCRIPTED_VISIBLE_INPUTS_NORMAL_START_NOT_HUMAN_REVIEW",
+      "route": "main",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "seed": 4011680487,
+      "worldId": "5a57d7be-337e-434b-a16f-4e5d632750c4",
+      "rulesetVersion": "NB-NARRATIVE-1.0.0",
+      "browserInputs": 118,
+      "clickInputs": 96,
+      "selectInputs": 22,
+      "reloads": [
+        {
+          "label": "戦闘途中",
+          "revision": 7,
+          "digest": "853dbaced7b9cca84ddf5800d05b7c89e6667fa044049feab002acabb07eea27"
+        },
+        {
+          "label": "物語の途中",
+          "revision": 63,
+          "digest": "61134b76353548ceb1f90904be0486833b313a5d8f574ed647e25644f1567c90"
+        },
+        {
+          "label": "再出撃後",
+          "revision": 68,
+          "digest": "d69a80248a6d94b00e1d59a1b4593f0806d14173ee35496acb5fcc2550592a06"
+        }
+      ],
+      "elapsedMs": 29091,
+      "commandCount": 68,
+      "automaticAdvances": 24,
+      "repeatedCommands": [
+        {
+          "kind": "OPENING_BEGIN",
+          "count": 1
+        },
+        {
+          "kind": "STORY_OPEN",
+          "count": 2
+        },
+        {
+          "kind": "STORY_NEXT",
+          "count": 2
+        },
+        {
+          "kind": "OPENING_MOVE",
+          "count": 5
+        },
+        {
+          "kind": "OPENING_ENCOUNTER",
+          "count": 2
+        },
+        {
+          "kind": "ACT_FORM",
+          "count": 18
+        },
+        {
+          "kind": "ADVANCE",
+          "count": 24
+        },
+        {
+          "kind": "ACQUIRE",
+          "count": 1
+        },
+        {
+          "kind": "PREPARE",
+          "count": 3
+        },
+        {
+          "kind": "TRAIN",
+          "count": 1
+        },
+        {
+          "kind": "PREPARE_TACTICS",
+          "count": 1
+        },
+        {
+          "kind": "RECOVER",
+          "count": 2
+        },
+        {
+          "kind": "OPENING_INVESTIGATE",
+          "count": 4
+        },
+        {
+          "kind": "RETURN",
+          "count": 1
+        },
+        {
+          "kind": "STORY_CLOSE",
+          "count": 1
+        }
+      ],
+      "battles": [
+        {
+          "id": "NBO_ENCOUNTER_FIRST",
+          "outcome": "VICTORY"
+        },
+        {
+          "id": "NBO_ENCOUNTER_GUARDIAN",
+          "outcome": "VICTORY"
+        }
+      ],
+      "combatInputs": 42,
+      "owned": 1,
+      "deployed": 1,
+      "returned": true,
+      "redeployedSite": "D1_ENTRY",
+      "checkpointDigest": "d69a80248a6d94b00e1d59a1b4593f0806d14173ee35496acb5fcc2550592a06",
+      "errors": [],
+      "notExecuted": [
+        "First-time human play",
+        "Physical device",
+        "Story acquisition of form"
+      ],
+      "artifactDirectory": "tests/necromance-natural-play-normal-opening-journey-main",
+      "independentlyReplayed": true,
+      "statusPanelVisits": 7,
+      "video": {
+        "path": "run/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-main/journey.webm",
+        "sha256": "cc2b3e3b80076aa69d8844b541f13f43d737d1a0a7a673bccd031e7965efdde8"
+      },
+      "inputLog": "run/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-main/input-log.json",
+      "commandLog": "run/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-main/commands.json",
+      "checkpoint": "run/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-main/checkpoint.json"
+    },
+    {
+      "scope": "SCRIPTED_VISIBLE_INPUTS_NORMAL_START_NOT_HUMAN_REVIEW",
+      "route": "detour",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "seed": 4044080406,
+      "worldId": "f2e46cc2-18a3-4153-a757-73265ca4f898",
+      "rulesetVersion": "NB-NARRATIVE-1.0.0",
+      "browserInputs": 144,
+      "clickInputs": 110,
+      "selectInputs": 34,
+      "reloads": [
+        {
+          "label": "戦闘途中",
+          "revision": 7,
+          "digest": "9a87836b0f728555e90ae22bb8d957591e3329de63bf1508ffe1051a3f7de314"
+        },
+        {
+          "label": "物語の途中",
+          "revision": 76,
+          "digest": "b913865541a3c4e38179cda909a5ce1c911ce91c6f506a94e52ab0fa43cce370"
+        },
+        {
+          "label": "再出撃後",
+          "revision": 81,
+          "digest": "3af9634e67b6082bcb3ed53cb70ce3f3ecf588e10efd42681461e7b4848d43ac"
+        }
+      ],
+      "elapsedMs": 34688,
+      "commandCount": 81,
+      "automaticAdvances": 29,
+      "repeatedCommands": [
+        {
+          "kind": "OPENING_BEGIN",
+          "count": 1
+        },
+        {
+          "kind": "STORY_OPEN",
+          "count": 2
+        },
+        {
+          "kind": "STORY_NEXT",
+          "count": 2
+        },
+        {
+          "kind": "OPENING_MOVE",
+          "count": 9
+        },
+        {
+          "kind": "OPENING_ENCOUNTER",
+          "count": 3
+        },
+        {
+          "kind": "ACT_FORM",
+          "count": 18
+        },
+        {
+          "kind": "ADVANCE",
+          "count": 29
+        },
+        {
+          "kind": "ACQUIRE",
+          "count": 2
+        },
+        {
+          "kind": "PREPARE",
+          "count": 4
+        },
+        {
+          "kind": "TRAIN",
+          "count": 1
+        },
+        {
+          "kind": "PREPARE_TACTICS",
+          "count": 1
+        },
+        {
+          "kind": "RECOVER",
+          "count": 3
+        },
+        {
+          "kind": "OPENING_INVESTIGATE",
+          "count": 4
+        },
+        {
+          "kind": "RETURN",
+          "count": 1
+        },
+        {
+          "kind": "STORY_CLOSE",
+          "count": 1
+        }
+      ],
+      "battles": [
+        {
+          "id": "NBO_ENCOUNTER_FIRST",
+          "outcome": "VICTORY"
+        },
+        {
+          "id": "NBO_ENCOUNTER_SHELL",
+          "outcome": "VICTORY"
+        },
+        {
+          "id": "NBO_ENCOUNTER_GUARDIAN",
+          "outcome": "VICTORY"
+        }
+      ],
+      "combatInputs": 47,
+      "owned": 2,
+      "deployed": 2,
+      "returned": true,
+      "redeployedSite": "D1_ENTRY",
+      "checkpointDigest": "3af9634e67b6082bcb3ed53cb70ce3f3ecf588e10efd42681461e7b4848d43ac",
+      "errors": [],
+      "notExecuted": [
+        "First-time human play",
+        "Physical device",
+        "Story acquisition of form"
+      ],
+      "artifactDirectory": "tests/necromance-natural-play-normal-opening-journey-detour",
+      "independentlyReplayed": true,
+      "statusPanelVisits": 5,
+      "video": {
+        "path": "run/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-detour/journey.webm",
+        "sha256": "cb5610ace90af4b6a982e0c968e296aa512dfe8a690ea8857ea066d911cf808c"
+      },
+      "inputLog": "run/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-detour/input-log.json",
+      "commandLog": "run/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-detour/commands.json",
+      "checkpoint": "run/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-detour/checkpoint.json"
+    }
+  ],
+  "isolatedForm": {
+    "path": "run/tactical-ui-tests/browser-artifacts/tests/necromance-tactics-the-for-e6c72-esume-without-a-normal-save/audit-form-resume.json",
+    "sha256": "13513189e297d180ffedc479af3c5e82c798c93a7c672b99c9ad9f255ca6dfcb"
+  },
+  "firstTimeHumanReview": {
+    "status": "NOT_EXECUTED",
+    "participants": 0,
+    "worksheet": "human-review.md"
+  },
+  "gates": {
+    "naturalPlayBrowser": {
+      "status": "PASSED",
+      "scope": "NORMAL_BROWSER_JOURNEY_NOT_HUMAN_REVIEW"
+    },
+    "presentationUi": {
+      "status": "NOT_EVALUATED",
+      "scope": "COMMITTED_COMBAT_PRESENTATION_AND_MEDIA_CONTROLS"
+    },
+    "tacticalUi": {
+      "status": "NOT_EVALUATED",
+      "scope": "REGISTERED_TACTICAL_UI_AND_ISOLATED_FORM"
+    },
+    "openingUi": {
+      "status": "NOT_EVALUATED",
+      "scope": "NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB"
+    },
+    "display": {
+      "status": "NOT_EVALUATED",
+      "scope": "CHROME_DISPLAY_BASELINES_AND_LEGACY_UI_COMPATIBILITY"
+    },
+    "story": {
+      "status": "NOT_EVALUATED",
+      "scope": "REGISTERED_OPENING_NARRATIVE_ONLY_NOT_FULL_CHAPTER_GAME"
+    },
+    "opening": {
+      "status": "NOT_EVALUATED",
+      "scope": "HEADLESS_OPENING_ROUTES_RESULTS_KNOWLEDGE_NOT_FORMAL_NARRATIVE_BAKE"
+    },
+    "nb2": {
+      "status": "NOT_EVALUATED",
+      "scope": "HEADLESS_LIFECYCLE_COMMAND_FORM_AND_CONTROLLED_COMBAT_ONLY"
+    },
+    "nb1": {
+      "status": "NOT_EVALUATED",
+      "scope": "FOUNDATION_CONTRACT_STATIC_AUTHORING_AND_PROVENANCE_ONLY"
+    },
+    "game": {
+      "status": "NOT_READY",
+      "reason": "Later runtime, reachability, natural-play and device evidence is unavailable. Task DONE labels and legacy tests cannot satisfy this gate."
+    }
+  },
+  "notExecuted": [
+    {
+      "id": "acquisition-save-runtime",
+      "tasks": [
+        "NB2-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented lifecycle requires its explicit runtime tests in this run."
+    },
+    {
+      "id": "combat-runtime",
+      "tasks": [
+        "NB2-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Command combat is only verified by its explicit runtime profile."
+    },
+    {
+      "id": "form-runtime",
+      "tasks": [
+        "NB2-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented transformation requires its explicit runtime tests in this run."
+    },
+    {
+      "id": "combat-1000",
+      "tasks": [
+        "NB2-04"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented 1000-trial audit requires its complete runtime evidence in this run; legacy trials cannot satisfy it."
+    },
+    {
+      "id": "opening-runtime",
+      "tasks": [
+        "NB3-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented opening routes/results/knowledge require their runtime tests and full normal-command paths in this run."
+    },
+    {
+      "id": "playable-narrative",
+      "tasks": [
+        "NB3-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Registered opening narrative requires its engine/runtime/export tests and full normal-command reachability evidence in this run."
+    },
+    {
+      "id": "full-chapter-narrative",
+      "tasks": [
+        "NB6-01",
+        "NB6-02"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Twelve chapters and EX have static causal definitions only; opening reachability does not establish later chapter runtime or prose."
+    },
+    {
+      "id": "display-baseline",
+      "tasks": [
+        "NB4-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Display baselines require the matching Chrome captures and legacy UI regression in this run."
+    },
+    {
+      "id": "opening-ui",
+      "tasks": [
+        "NB4-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires the normal opening journey, Chrome IndexedDB and five screens in four viewports."
+    },
+    {
+      "id": "tactical-ui",
+      "tasks": [
+        "NB4-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires the normal UI commands, portrait matrix and isolated form study."
+    },
+    {
+      "id": "presentation-ui",
+      "tasks": [
+        "NB4-04"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires Chrome with committed visual and media cues and isolated form/rescue layouts."
+    },
+    {
+      "id": "world-runtime",
+      "tasks": [
+        "NB5-01",
+        "NB5-02",
+        "NB5-03"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "No new clock, CPU expeditions or event runtime audit."
+    },
+    {
+      "id": "ui-natural-device-release",
+      "tasks": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02",
+        "NB7-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Human natural-play review, devices and publication require separate evidence."
+    }
+  ]
+}

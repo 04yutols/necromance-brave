@@ -1,0 +1,275 @@
+import { expect, test } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
+import { writeFile } from 'node:fs/promises';
+import { sha256 } from '@necromance/cardinal-engine';
+import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
+
+type Input = { index: number; elapsedMs: number; section: string; kind: 'open' | 'click' | 'select' | 'reload'; control: string; value?: string };
+const stage = (page: Page) => page.locator('[data-opening-stage]');
+const phase = (page: Page) => page.locator('[data-phase]');
+const tab = (page: Page, name: string) => page.getByRole('navigation', { name: '序盤の画面' }).getByRole('button', { name, exact: true });
+const battleTab = (page: Page, name: string) => page.getByRole('group', { name: '戦闘の表示' }).getByRole('button', { name, exact: true });
+const command = (page: Page, id: string) => page.locator(`[data-command="${id}"]`);
+const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' });
+const run = (page: Page, id: string) => page.locator(`[data-run="${id}"]`);
+const choice = (page: Page, label: string) => page.getByRole('combobox', { name: label, exact: true });
+
+async function durable(page: Page) {
+  return page.evaluate(name => new Promise<string>((resolve, reject) => {
+    const open = indexedDB.open(name, 1);
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result, tx = db.transaction('save', 'readonly'), read = tx.objectStore('save').get('current');
+      tx.oncomplete = () => { db.close(); resolve(read.result.current); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
+    };
+  }), NECROMANCE_DATABASE);
+}
+
+class VisiblePlayer {
+  readonly inputs: Input[] = [];
+  readonly started = performance.now();
+  section = 'introduction';
+  constructor(readonly page: Page) {}
+  private record(kind: Input['kind'], control: string, value?: string) {
+    this.inputs.push({ index: this.inputs.length + 1, elapsedMs: Math.round(performance.now() - this.started),
+      section: this.section, kind, control, ...(value === undefined ? {} : { value }) });
+  }
+  async open() {
+    await this.page.goto('/');
+    this.record('open', 'タイトル');
+  }
+  async click(locator: Locator) {
+    const label = (await locator.innerText()).trim().replace(/\s+/g, ' ');
+    await locator.click();
+    this.record('click', label);
+    // Preserve a readable cadence in the recording without changing the game's clock.
+    await this.page.waitForTimeout(160);
+  }
+  async select(label: string, option: { value: string } | { label: string } | { index: number }) {
+    const field = choice(this.page, label);
+    const values = await field.selectOption(option);
+    const actual = await field.locator('option:checked').innerText();
+    this.record('select', label, actual || values[0]);
+    await this.page.waitForTimeout(160);
+  }
+  async reload(label: string) {
+    await this.page.reload();
+    this.record('reload', label);
+  }
+  async explore(value: string) {
+    await this.select('探索の行き先と行動', { value });
+    await this.click(run(this.page, 'explore'));
+  }
+  async readStory() {
+    const page = this.page;
+    await this.click(tab(page, '依頼'));
+    await this.select('依頼のカテゴリ', { label: '見聞きした物語' });
+    await this.click(button(page, '記録を読む'));
+    for (let i = 0; i < 12 && await run(page, 'next-story').isVisible(); i++) await this.click(run(page, 'next-story'));
+    await expect(run(page, 'next-story')).toHaveCount(0);
+    await this.click(tab(page, '探索'));
+  }
+  async recover() {
+    const page = this.page;
+    await this.click(tab(page, '準備'));
+    await this.select('準備のカテゴリ', { label: '回復' });
+    await this.click(button(page, '回復する'));
+    await this.click(tab(page, '探索'));
+  }
+  async fight() {
+    const page = this.page;
+    for (let action = 0; action < 100; action++) {
+      if (!await phase(page).count()) {
+        await expect(stage(page)).toContainText('戦闘に勝利しました。');
+        return;
+      }
+      const revision = await phase(page).getAttribute('data-revision');
+      const advance = command(page, 'advance');
+      if (await advance.isVisible()) await this.click(advance);
+      else await this.heroDecision();
+      await expect.poll(async () => await phase(page).count() ? await phase(page).getAttribute('data-revision') : 'settled').not.toBe(revision);
+    }
+    throw new Error('The visible-input battle did not settle within 100 opportunities.');
+  }
+  private async heroDecision() {
+    const page = this.page, intent = await page.locator('[data-intent]').innerText();
+    const targetName = intent.match(/^(?:強撃|呪詛)\s*→\s*(.*?)\s*\/\s*発動/)?.[1];
+    if (targetName) {
+      await this.click(battleTab(page, '状態'));
+      const canInterrupt = !/敵の中断耐性/.test(await page.locator('[data-battle-detail="status"]').innerText());
+      const status = choice(page, '状態を確認する対象');
+      const options = await status.locator('option').allTextContents();
+      if (targetName !== '主人公' && options.includes(targetName)) await this.select('状態を確認する対象', { label: targetName });
+      const guarded = /防護/.test(await page.locator('[data-battle-detail="status"] p').first().innerText());
+      await this.click(battleTab(page, '行動'));
+      const bind = command(page, 'NRA_BIND'), guard = command(page, 'NRA_HERO_GUARD');
+      if (canInterrupt && await bind.isEnabled()) { await this.click(bind); return; }
+      if (!guarded && await guard.isVisible() && await guard.isEnabled()) {
+        await this.select('味方を対象にする技の対象', { label: targetName });
+        await this.click(guard);
+        return;
+      }
+    }
+    const heroSp = Number((await page.locator('.nt-resources').innerText()).match(/SP\s+(\d+)/)?.[1] ?? '0');
+    const heavy = command(page, 'NRA_HERO_BREAK');
+    if (heroSp >= 35 && await heavy.isVisible() && await heavy.isEnabled()) { await this.click(heavy); return; }
+    const count = Number((await page.locator('[data-count]').innerText()).match(/^\d+/)?.[0]);
+    const due = Number(intent.match(/発動 (\d+)/)?.[1]);
+    const defend = targetName === '主人公' && due <= count + 18;
+    await this.click(command(page, defend ? 'NRA_HERO_DEFEND' : 'NRA_HERO_ATTACK'));
+  }
+}
+
+const runs = [
+  { id: 'main', width: 390, height: 844, branch: false },
+  { id: 'detour', width: 320, height: 568, branch: true },
+] as const;
+
+for (const route of runs) test(`normal opening journey ${route.id}`, async ({ browser, baseURL }, info) => {
+  test.setTimeout(180000);
+  const size = { width: route.width, height: route.height };
+  const context = await browser.newContext({ baseURL, viewport: size, recordVideo: { dir: info.outputPath('recording'), size } });
+  const page = await context.newPage();
+  const video = page.video()!;
+  const player = new VisiblePlayer(page);
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const checkpoints: { label: string; revision: number; digest: string }[] = [];
+  const reload = async (label: string, visible: Locator) => {
+    const before = await durable(page);
+    await player.reload(label);
+    await expect(visible).toBeVisible();
+    expect(await durable(page)).toBe(before);
+    checkpoints.push({ label, revision: decodeNecromanceSave(before).revision, digest: sha256(before) });
+  };
+  let summary: Record<string, unknown> | undefined;
+  try {
+    await player.open();
+    await player.click(page.getByRole('link', { name: '魔界の序盤を始める・再開する' }));
+    await player.click(button(page, '冒険を始める'));
+    await expect(stage(page)).toContainText('現在の目的');
+    const initial = decodeNecromanceSave(await durable(page));
+    expect(initial.ownership.ownedIds).toEqual([]);
+    expect(initial.receipts.commands).toEqual([]);
+    expect(initial.progression.hero.level).toBe(1);
+    expect(initial.progression.necromancy.level).toBe(1);
+    expect(initial.progression.formLearning).toBeNull();
+    await player.click(tab(page, '探索'));
+    await player.click(button(page, '旅の目的を確かめる'));
+    await player.readStory();
+
+    player.section = 'first-encounter';
+    await player.explore('D1_ENTRY');
+    await player.explore('NBO_ENCOUNTER_FIRST');
+    await expect(phase(page)).toBeVisible();
+    // Reload with at least one resolved action, not at the unopened encounter boundary.
+    const advance = command(page, 'advance');
+    await player.click(await advance.isVisible() ? advance : command(page, 'NRA_HERO_ATTACK'));
+    await reload('戦闘途中', page.getByText('保存した行動順で再開。'));
+    await player.fight();
+    await player.select('身体の扱い', { label: '死霊にする' });
+    await player.click(button(page, '死霊にする'));
+    await player.explore('D1_SAFE');
+
+    player.section = 'preparation';
+    await player.click(tab(page, '死霊'));
+    await player.click(button(page, '出撃に加える'));
+    await player.click(tab(page, '準備'));
+    await player.select('準備のカテゴリ', { label: '技と訓練' });
+    await player.click(button(page, '勇者の技を学ぶ'));
+    await player.click(button(page, '習得した技を装着'));
+    await player.recover();
+    await player.explore('D1_STREET');
+    await player.explore('SURVEY_STREET');
+
+    if (route.branch) {
+      player.section = 'detour';
+      await player.explore('D1_SIDE_SHELL');
+      await player.explore('NBO_ENCOUNTER_SHELL');
+      await player.click(battleTab(page, '指示'));
+      await player.select('任意指示', { index: 1 });
+      await player.select('指示する技', { value: 'NRA_UNDEAD_GUARD' });
+      await player.click(battleTab(page, '行動'));
+      await expect(stage(page)).toContainText('同時確定 指示1件');
+      await player.click(command(page, 'NRA_HERO_ATTACK'));
+      await player.fight();
+      await player.select('身体の扱い', { label: '死霊にする' });
+      await player.click(button(page, '死霊にする'));
+      await player.explore('D1_STREET');
+      await player.explore('D1_SAFE');
+      await player.click(tab(page, '死霊'));
+      await player.select('一覧のカテゴリ', { label: '待機中' });
+      await player.select('比較対象', { index: 1 });
+      await expect(page.getByRole('table', { name: '能力の比較' })).toBeVisible();
+      await player.click(button(page, '出撃に加える'));
+      await player.recover();
+      await player.explore('D1_STREET');
+    }
+
+    player.section = 'guardian';
+    await player.explore('D1_GATE');
+    await player.explore('NBO_ENCOUNTER_GUARDIAN');
+    await player.fight();
+    await player.explore('OBSERVE_REMAINS');
+    await player.explore('LOOK_AROUND');
+    await player.explore('CONFIRM_PASSAGE');
+
+    player.section = 'return';
+    await player.click(button(page, '拠点へ帰還'));
+    await expect(stage(page)).toContainText('序盤の調査を終えた');
+    await player.click(tab(page, '依頼'));
+    await player.select('依頼のカテゴリ', { label: '見聞きした物語' });
+    await player.click(button(page, '記録を読む'));
+    await reload('物語の途中', button(page, '一覧へ戻る'));
+    await player.click(button(page, '一覧へ戻る'));
+    await player.recover();
+    await player.click(tab(page, '死霊'));
+    await player.click(button(page, '出撃から外す'));
+    await player.click(button(page, '出撃に加える'));
+
+    player.section = 'redeploy';
+    await player.click(tab(page, '探索'));
+    await player.explore('D1_ENTRY');
+    await reload('再出撃後', page.locator('[data-screen="explore"]'));
+    const raw = await durable(page), final = decodeNecromanceSave(raw);
+    const battles = Object.values(final.story!.encounters);
+    expect(final.story!.results.NBO_RETURN).toBeTruthy();
+    expect(final.expedition.siteId).toBe('D1_ENTRY');
+    expect(final.expedition.id).not.toBeNull();
+    expect(final.progression.formLearning).toBeNull();
+    expect(final.ownership.ownedIds).toHaveLength(route.branch ? 2 : 1);
+    expect(new Set(final.ownership.deployedIds)).toEqual(new Set(final.ownership.ownedIds));
+    expect(battles).toHaveLength(route.branch ? 3 : 2);
+    expect(battles.every(battle => battle.outcome === 'VICTORY')).toBe(true);
+    expect(final.receipts.initial.purpose).toBeUndefined();
+    expect(final.receipts.commands.every(command => command.producerId === 'OPENING_UI' && !command.operation.kind.startsWith('AUDIT_'))).toBe(true);
+    expect(errors).toEqual([]);
+    const actions = final.receipts.commands.map(command => command.operation.kind);
+    const repeats = [...new Set(actions)].map(kind => ({ kind, count: actions.filter(action => action === kind).length }));
+    const browserInputs = player.inputs.filter(input => input.kind === 'click' || input.kind === 'select').length;
+    summary = {
+      scope: 'SCRIPTED_VISIBLE_INPUTS_NORMAL_START_NOT_HUMAN_REVIEW', route: route.id, viewport: size,
+      seed: final.receipts.initial.seed, worldId: final.worldId, rulesetVersion: final.rules.rulesetVersion,
+      browserInputs, clickInputs: player.inputs.filter(input => input.kind === 'click').length,
+      selectInputs: player.inputs.filter(input => input.kind === 'select').length, reloads: checkpoints,
+      elapsedMs: Math.round(performance.now() - player.started), commandCount: actions.length,
+      automaticAdvances: actions.filter(action => action === 'ADVANCE').length,
+      repeatedCommands: repeats, battles: battles.map(battle => ({ id: battle.definitionId, outcome: battle.outcome })),
+      combatInputs: actions.filter(action => action.startsWith('ACT') || action === 'ADVANCE').length,
+      owned: final.ownership.ownedIds.length, deployed: final.ownership.deployedIds.length,
+      returned: true, redeployedSite: final.expedition.siteId, checkpointDigest: sha256(raw), errors,
+      notExecuted: ['First-time human play', 'Physical device', 'Story acquisition of form']
+    };
+    await writeFile(info.outputPath('checkpoint.json'), raw + '\n');
+    await writeFile(info.outputPath('commands.json'), JSON.stringify({ initial: final.receipts.initial, commands: final.receipts.commands }, null, 2) + '\n');
+    await page.screenshot({ path: info.outputPath('redeployed.png') });
+    await page.waitForTimeout(700);
+  } finally {
+    await writeFile(info.outputPath('input-log.json'), JSON.stringify(player.inputs, null, 2) + '\n');
+    await context.close();
+    await video.saveAs(info.outputPath('journey.webm'));
+    await video.delete();
+  }
+  await writeFile(info.outputPath('journey.json'), JSON.stringify(summary, null, 2) + '\n');
+});

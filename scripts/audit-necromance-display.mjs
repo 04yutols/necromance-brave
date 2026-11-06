@@ -14,6 +14,7 @@ const suites = {
   opening: { files: ['necromance-opening.spec.ts'], tests: 3, scope: 'NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB' },
   tactics: { files: ['necromance-tactics.spec.ts'], tests: 3, scope: 'REGISTERED_TACTICAL_UI_AND_ISOLATED_FORM' },
   presentation: { files: ['necromance-presentation.spec.ts'], tests: 3, scope: 'COMMITTED_COMBAT_PRESENTATION_AND_MEDIA_CONTROLS' },
+  natural: { files: ['necromance-natural-play.spec.ts'], tests: 2, scope: 'NORMAL_BROWSER_JOURNEY_NOT_HUMAN_REVIEW' },
   baselines: { files: ['necromance-display.spec.ts'], tests: 24, scope: 'REGISTERED_RUNTIME_DISPLAY_BASELINES' },
 };
 const openingScreens = ['home', 'roster', 'preparation', 'quests', 'exploration'];
@@ -24,7 +25,7 @@ try {
   const args = process.argv.slice(2), step = process.env.NECROMANCE_VERIFICATION_STEP_OUTPUT;
   const [flag, suite, outputFlag, output] = args;
   if (flag !== '--suite' || !Object.hasOwn(suites, suite) || !(step ? args.length === 2 : args.length === 4 && outputFlag === '--output' && output)) {
-    throw new Error('Use --suite legacy|baselines|opening|tactics|presentation --output FRESH_DIRECTORY');
+    throw new Error('Use --suite legacy|baselines|opening|tactics|presentation|natural --output FRESH_DIRECTORY');
   }
   const settings = suites[suite];
   const directory = await claimOutput(root, step ? resolve(step, 'browser-artifacts') : output);
@@ -34,7 +35,7 @@ try {
   try {
     child = spawnSync(process.execPath, [playwright, 'test', ...settings.files,
       '--output', resolve(directory, 'tests'), '--reporter=json'], {
-      cwd: ui, stdio: ['ignore', log.fd, log.fd], timeout: suite === 'legacy' ? 420000 : 240000, killSignal: 'SIGINT',
+      cwd: ui, stdio: ['ignore', log.fd, log.fd], timeout: ['legacy', 'natural'].includes(suite) ? 420000 : 240000, killSignal: 'SIGINT',
       env: { ...process.env, CI: '1', PLAYWRIGHT_JSON_OUTPUT_NAME: reportFile },
     });
   } finally { await log.close(); }
@@ -47,7 +48,7 @@ try {
     tests.every(test => test.status === 'expected' && test.results.length === 1 && test.results[0].status === 'passed');
   const files = (await readdir(directory, { recursive: true })).sort();
   const artifacts = [];
-  for (const path of files.filter(file => /(?:\.png|\.json|\.txt|error-context\.md)$/.test(file))) {
+  for (const path of files.filter(file => /(?:\.png|\.webm|\.json|\.txt|error-context\.md)$/.test(file))) {
     const raw = await readFile(resolve(directory, path));
     artifacts.push({ path, sha256: sha(raw), bytes: raw.length });
   }
@@ -100,6 +101,56 @@ try {
     console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length, statistics: report.stats,
       frames: visual.frames, receipt, artifacts, output: step ? 'browser-artifacts' : directory,
       notExecuted: ['Physical audio and vibration', 'Human play and presentation review', 'Normal story access to form and rescue'] }));
+    if (!complete) process.exitCode = 1;
+  } else if (suite === 'natural') {
+    const { decodeNecromanceSave, createNecromanceGame, applyNecromanceCommand, encodeNecromanceSave } =
+      await import('../packages/core-runtime/dist/index.js');
+    const summaries = [];
+    for (const artifact of artifacts.filter(file => file.path.endsWith('/journey.json'))) {
+      const from = dirname(artifact.path);
+      const read = name => readFile(resolve(directory, from, name));
+      const summary = JSON.parse(await read('journey.json'));
+      const inputLog = JSON.parse(await read('input-log.json'));
+      const { initial, commands } = JSON.parse(await read('commands.json'));
+      const raw = (await read('checkpoint.json')).toString().trimEnd(), save = decodeNecromanceSave(raw);
+      const reloadStates = new Map();
+      let replay = createNecromanceGame(initial);
+      for (const command of commands) {
+        replay = applyNecromanceCommand(replay, command).save;
+        if (summary.reloads.some(checkpoint => checkpoint.revision === replay.revision)) reloadStates.set(replay.revision, replay);
+      }
+      const reloadLabels = ['戦闘途中', '物語の途中', '再出撃後'];
+      const reloadsMatch = summary.reloads.length === 3 && summary.reloads.every((checkpoint, i) => {
+        const state = reloadStates.get(checkpoint.revision);
+        return checkpoint.label === reloadLabels[i] && state && sha(encodeNecromanceSave(state)) === checkpoint.digest &&
+          (i === 0 ? state.combat && state.combat.phase !== 'SETTLED' && state.combat.actionCount > 0 :
+            i === 1 ? state.presentation?.narrative?.cursor : state.expedition.siteId === 'D1_ENTRY' && state.revision === save.revision);
+      });
+      const video = await read('journey.webm');
+      const sections = inputLog.map(input => input.section);
+      const normal = summary.scope === 'SCRIPTED_VISIBLE_INPUTS_NORMAL_START_NOT_HUMAN_REVIEW' &&
+        summary.rulesetVersion === 'NB-NARRATIVE-1.0.0' && initial.purpose === undefined && summary.seed === initial.seed &&
+        summary.worldId === initial.worldId && save.progression.formLearning === null &&
+        commands.every(command => command.producerId === 'OPENING_UI' && !command.operation.kind.startsWith('AUDIT_')) &&
+        raw === encodeNecromanceSave(replay) && sha(raw) === summary.checkpointDigest &&
+        save.story?.results.NBO_RETURN && save.expedition.siteId === 'D1_ENTRY' && save.expedition.id &&
+        summary.returned === true && summary.redeployedSite === 'D1_ENTRY' && summary.errors.length === 0 &&
+        reloadsMatch && inputLog.filter(input => input.kind === 'reload').map(input => input.control).join('/') === reloadLabels.join('/') &&
+        summary.commandCount === commands.length && summary.browserInputs === inputLog.filter(input => input.kind === 'click' || input.kind === 'select').length &&
+        inputLog.every((input, i) => input.index === i + 1 && input.elapsedMs >= (inputLog[i - 1]?.elapsedMs ?? 0)) &&
+        sections.includes('guardian') && sections.includes('redeploy') && video.length > 10000 && video.readUInt32BE() === 0x1a45dfa3;
+      const expectedBattles = summary.route === 'detour' ? 3 : 2;
+      if (!normal || summary.battles.length !== expectedBattles || !summary.battles.every(battle => battle.outcome === 'VICTORY') ||
+        save.ownership.ownedIds.length !== expectedBattles - 1 || save.ownership.deployedIds.length !== save.ownership.ownedIds.length ||
+        Object.keys(save.story.encounters).length !== expectedBattles) throw new Error('Incomplete natural browser evidence: ' + summary.route);
+      summaries.push({ ...summary, artifactDirectory: from, independentlyReplayed: true });
+    }
+    const complete = passed && summaries.length === 2 && summaries.some(item => item.route === 'main' && item.viewport.width === 390 && item.viewport.height === 844) &&
+      summaries.some(item => item.route === 'detour' && item.viewport.width === 320 && item.viewport.height === 568) &&
+      new Set(summaries.map(item => item.worldId)).size === 2;
+    console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length, statistics: report.stats,
+      journeys: summaries, artifacts, output: step ? 'browser-artifacts' : directory,
+      notExecuted: ['First-time human play and interviews', 'Physical devices', 'Story acquisition of form'] }));
     if (!complete) process.exitCode = 1;
   } else {
     const frames = [], checkpoints = [];
