@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: the crew spends, surveys, fights, recovers finite cargo, and deposits only after its real return
+ok 1 - the crew spends, surveys, fights, recovers finite cargo, and deposits only after its real return
+  ---
+  duration_ms: 11.889875
+  type: 'test'
+  ...
+# Subtest: canonical combat applies actual damage, equipment, treatment, and injury-based retreat
+ok 2 - canonical combat applies actual damage, equipment, treatment, and injury-based retreat
+  ---
+  duration_ms: 2.217583
+  type: 'test'
+  ...
+# Subtest: insufficient funds, blocked terrain and incapacitation do not create delivery or a false return
+ok 3 - insufficient funds, blocked terrain and incapacitation do not create delivery or a false return
+  ---
+  duration_ms: 3.335334
+  type: 'test'
+  ...
+# Subtest: replayed slices preserve CTB remainder, events and resources without moving past the authorized tick
+ok 4 - replayed slices preserve CTB remainder, events and resources without moving past the authorized tick
+  ---
+  duration_ms: 20.711167
+  type: 'test'
+  ...
+# Subtest: the sidecar binds to a real normal opening without writing its story, identity, inventory or save
+ok 5 - the sidecar binds to a real normal opening without writing its story, identity, inventory or save
+  ---
+  duration_ms: 211.034459
+  type: 'test'
+  ...
+# Subtest: retries return their own receipts, conflicts are atomic, and the codec rejects forged state
+ok 6 - retries return their own receipts, conflicts are atomic, and the codec rejects forged state
+  ---
+  duration_ms: 2.618958
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 462.52525

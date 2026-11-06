@@ -119,7 +119,8 @@
         "packages/cardinal-engine/src/weapons/CardinalUniqueGenerator.ts",
         "packages/cardinal-engine/src/world/CardinalAdventurerGenerator.ts",
         "packages/cardinal-engine/src/world/CardinalCpuPlanner.ts",
-        "packages/cardinal-engine/src/world/CardinalWorldRules.ts"
+        "packages/cardinal-engine/src/world/CardinalWorldRules.ts",
+        "packages/cardinal-engine/src/world/NecromanceSupplyRules.ts"
       ],
       "extensions": [
         ".ts",
@@ -195,6 +196,7 @@
         "packages/core-runtime/src/town/BlacksmithAndSoulLabEngine.ts",
         "packages/core-runtime/src/world/CpuExpeditionPlanner.ts",
         "packages/core-runtime/src/world/CreateWorld.ts",
+        "packages/core-runtime/src/world/NecromanceSupplyRuntime.ts",
         "packages/core-runtime/src/world/PartyDomainContext.ts",
         "packages/core-runtime/src/world/WorldCommandValidation.ts",
         "packages/core-runtime/src/world/WorldRuntime.ts",
@@ -317,6 +319,7 @@
     "docs/specs/necromance_save_event_contract_spec.md",
     "docs/specs/necromance_story_intent.json",
     "docs/specs/necromance_story_runtime_spec.md",
+    "docs/specs/necromance_supply_runtime_spec.md",
     "docs/specs/necromance_tactical_ui_spec.md",
     "docs/specs/necromance_verification_spec.md",
     "docs/specs/spec01_master_data_authority_spec.md"
@@ -431,6 +434,7 @@
     "packages/cardinal-mcp/package.json",
     "packages/cardinal-mcp/tsconfig.json",
     "packages/core-runtime/package.json",
+    "packages/core-runtime/src/__tests__/necromance-supply.test.ts",
     "packages/core-runtime/tsconfig.json",
     "packages/ui-client/index.html",
     "packages/ui-client/necromance-display.html",
@@ -471,6 +475,7 @@
     "scripts/audit-necromance-provenance.mjs",
     "scripts/audit-necromance-save-contract.mjs",
     "scripts/audit-necromance-story.mjs",
+    "scripts/audit-necromance-supply.mjs",
     "scripts/bake-necromance-story.mjs",
     "scripts/build-service-worker.mjs",
     "scripts/check-necromance-bake-export.mjs",
@@ -611,6 +616,7 @@
       "docs/specs/necromance_save_event_contract_spec.md",
       "docs/specs/necromance_story_intent.json",
       "docs/specs/necromance_story_runtime_spec.md",
+      "docs/specs/necromance_supply_runtime_spec.md",
       "docs/specs/necromance_tactical_ui_spec.md",
       "docs/specs/necromance_verification_spec.md"
     ]

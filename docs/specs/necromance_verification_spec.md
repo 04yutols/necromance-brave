@@ -105,3 +105,7 @@ storyの専用engine/runtime/export/APIテストと完全到達監査が成功�
 ## NB4-05の通常ブラウザー記録 profile
 
 `npm run verify:necromance:natural-play-browser -- --output dist/necromance-verification/natural-play-UNIQUE` は通常UIの本筋と寄り道をChromeで記録する。通常初期化から帰還・再出撃し、動画・入力ログ・保存コマンド列と途中再読込を照合する。全コマンドを初期入力から再生し、終端保存の一致を確かめる。隔離した魔神化は別の戦闘判断テストで確認する。成功した試行は `natural-play-browser` を `notExecuted` から外す。初見の人手レビュー・実機と `game` の判定は別に残す。[序盤レビュー契約](necromance_natural_play_review_spec.md)
+
+## NB5-01の回収・補給隊 profile
+
+`npm run verify:necromance:supply -- --output dist/necromance-verification/supply-UNIQUE` は共通ビルド後に一勢力の実行テスト、256 seedの補給監査、ゲート回帰を実行する。一括処理と分割・途中再開で同じ結果になること、貨幣と物資の保存則、実帰還後にだけ入庫すること、既存の通常序盤保存との同一世界束縛を照合する。結果ごとの再現可能なチェックポイントを出力する。成功した専用試験と監査に限って `supply-runtime` を `notExecuted` から外す。共有時計・通常保存への合成・UIの実証を残し、gameは `NOT_READY` を維持する。[回収・補給隊契約](necromance_supply_runtime_spec.md)

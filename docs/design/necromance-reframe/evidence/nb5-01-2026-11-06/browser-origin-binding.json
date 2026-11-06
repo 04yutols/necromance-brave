@@ -1,0 +1,48 @@
+[
+  {
+    "route": "main",
+    "source": "docs/design/necromance-reframe/evidence/nb4-05-2026-11-06/run/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-main/checkpoint.json",
+    "sourceSha256": "a4d3f88226c9859ab52e95ae551bd4c3b6363607cbbd72cda842b813a9715767",
+    "worldId": "5a57d7be-337e-434b-a16f-4e5d632750c4",
+    "seed": 4011680487,
+    "command": {
+      "expectedRevision": 0,
+      "commandId": "NB5_BROWSER_PROOF",
+      "throughTick": 128
+    },
+    "projection": {
+      "stock": 0,
+      "report": {
+        "resultId": "N_supply_result_65cf4fa1f54edeb6d3936893c3b4ff65",
+        "tick": 1,
+        "outcome": "PROVISIONS_UNAVAILABLE",
+        "passage": "UNSURVEYED",
+        "remainingOptionalCargo": null
+      }
+    },
+    "openingUnchanged": true
+  },
+  {
+    "route": "detour",
+    "source": "docs/design/necromance-reframe/evidence/nb4-05-2026-11-06/run/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-detour/checkpoint.json",
+    "sourceSha256": "0aa575c3e8e29211817a9315d91512125a239d0732039671252fdaf1882ac844",
+    "worldId": "f2e46cc2-18a3-4153-a757-73265ca4f898",
+    "seed": 4044080406,
+    "command": {
+      "expectedRevision": 0,
+      "commandId": "NB5_BROWSER_PROOF",
+      "throughTick": 128
+    },
+    "projection": {
+      "stock": 0,
+      "report": {
+        "resultId": "N_supply_result_603f1b90d4633b8443efdefb4cf58e82",
+        "tick": 40,
+        "outcome": "RETREAT",
+        "passage": "PASSABLE",
+        "remainingOptionalCargo": 4
+      }
+    },
+    "openingUnchanged": true
+  }
+]

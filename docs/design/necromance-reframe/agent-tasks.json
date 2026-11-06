@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-06-nb4-05-browser-verified-1",
+  "planRevision": "2026-11-06-nb5-01-done-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -515,6 +515,13 @@
       "availability": "EXISTING",
       "prerequisites": [],
       "note": "Fresh output, localhost Chrome, Playwright video support. Scripted visible input evidence; human review remains a separate profile."
+    },
+    "verify-necromance-supply": {
+      "command": "npm run verify:necromance:supply",
+      "kind": "NPM_SCRIPT",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Fresh output. Runs the registered one-faction component, not the shared world clock or ordinary save integration."
     }
   },
   "verificationProfiles": {
@@ -855,6 +862,16 @@
       "plannedChecks": [
         "Record two clean normal journeys, visible inputs, gameplay commands, repeated actions, videos and reload equality.",
         "Replay both completed saves from the recorded commands, and exercise the isolated form checkpoint separately."
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-supply": {
+      "commands": [
+        "verify-necromance-supply"
+      ],
+      "plannedChecks": [
+        "Verify the crew economy, real combat, conditional transport and outcome ownership.",
+        "Run 256 seeds with identical sliced/reloaded outcomes and bind an unchanged normal opening save."
       ],
       "requiresHumanOrDevice": false
     }
@@ -2810,7 +2827,7 @@
       "id": "NB5-01",
       "stage": "NB5",
       "title": "一勢力の目的・行動・実結果",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB4-03",
@@ -2833,12 +2850,16 @@
         "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/specs/necromance_supply_runtime_spec.md"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/world/CardinalAdventurerGenerator.ts",
         "packages/cardinal-engine/src/world/CardinalCpuPlanner.ts",
-        "packages/core-runtime/src/world/CpuExpeditionPlanner.ts"
+        "packages/core-runtime/src/world/CpuExpeditionPlanner.ts",
+        "packages/cardinal-engine/src/world/NecromanceSupplyRules.ts",
+        "packages/core-runtime/src/world/NecromanceSupplyRuntime.ts",
+        "scripts/audit-necromance-supply.mjs"
       ],
       "changeScope": [
         "packages/cardinal-engine/",
@@ -2849,18 +2870,27 @@
         "scripts/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "package.json",
+        "docs/design/necromance-reframe/evidence/nb5-01-2026-11-06/"
       ],
       "deliverables": [
-        "一勢力の目的・行動・実結果"
+        "一勢力の目的・行動・実結果",
+        "B0回収・補給隊の独立Runtime、チェックポイント、通常序盤からの同一世界束縛と監査"
       ],
       "verificationProfiles": [
-        "world"
+        "necromance-supply"
       ],
       "acceptanceCriteria": [
         "挑戦者、調査隊、商人、研究者等から序盤に合う一勢力を選ぶ。移動、消費、戦闘、調査、帰還、取引を能力と資源に沿って処理し、通路・補給・情報・任意目標の具体的な状態へ反映する"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb5-01-2026-11-06/review.md",
+        "docs/design/necromance-reframe/evidence/nb5-01-2026-11-06/verification.json",
+        "docs/design/necromance-reframe/evidence/nb5-01-2026-11-06/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb5-01-2026-11-06/run/supply-audit/stdout.txt",
+        "docs/design/necromance-reframe/evidence/nb5-01-2026-11-06/browser-origin-binding.json"
+      ]
     },
     {
       "id": "NB5-02",
