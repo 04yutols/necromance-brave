@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { CardinalFloorScaler, NECROMANCE_NARRATIVE_VERSION, NecromanceRules } from '@necromance/cardinal-engine';
+import { CardinalFloorScaler, NECROMANCE_WORLD_VERSION, NecromanceRules } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
 
 const panels = ['actions', 'directive', 'status', 'form'] as const;
@@ -121,7 +121,7 @@ test('ordinary entry compares learned requirements and weapon values without wri
   await page.getByRole('button', { name: '冒険を始める' }).click();
   await page.locator('nav [data-tab="prep"]').click();
   const before = await stored(page);
-  expect(before.rules.rulesetVersion).toBe(NECROMANCE_NARRATIVE_VERSION);
+  expect(before.rules.rulesetVersion).toBe(NECROMANCE_WORLD_VERSION);
   await choice(page, '準備のカテゴリ').selectOption('loadout');
   await choice(page, '技の装着枠').selectOption('hero1');
   await choice(page, '比較する技').selectOption('NRA_HERO_BREAK');

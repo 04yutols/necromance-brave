@@ -15,6 +15,7 @@ const suites = {
   tactics: { files: ['necromance-tactics.spec.ts'], tests: 3, scope: 'REGISTERED_TACTICAL_UI_AND_ISOLATED_FORM' },
   presentation: { files: ['necromance-presentation.spec.ts'], tests: 3, scope: 'COMMITTED_COMBAT_PRESENTATION_AND_MEDIA_CONTROLS' },
   natural: { files: ['necromance-natural-play.spec.ts'], tests: 2, scope: 'NORMAL_BROWSER_JOURNEY_NOT_HUMAN_REVIEW' },
+  world: { files: ['necromance-world.spec.ts'], tests: 1, scope: 'OPENING_WORLD_INDEXEDDB_AND_PAUSE' },
   baselines: { files: ['necromance-display.spec.ts'], tests: 24, scope: 'REGISTERED_RUNTIME_DISPLAY_BASELINES' },
 };
 const openingScreens = ['home', 'roster', 'preparation', 'quests', 'exploration'];
@@ -25,7 +26,7 @@ try {
   const args = process.argv.slice(2), step = process.env.NECROMANCE_VERIFICATION_STEP_OUTPUT;
   const [flag, suite, outputFlag, output] = args;
   if (flag !== '--suite' || !Object.hasOwn(suites, suite) || !(step ? args.length === 2 : args.length === 4 && outputFlag === '--output' && output)) {
-    throw new Error('Use --suite legacy|baselines|opening|tactics|presentation|natural --output FRESH_DIRECTORY');
+    throw new Error('Use --suite legacy|baselines|opening|tactics|presentation|natural|world --output FRESH_DIRECTORY');
   }
   const settings = suites[suite];
   const directory = await claimOutput(root, step ? resolve(step, 'browser-artifacts') : output);
@@ -129,7 +130,7 @@ try {
       const video = await read('journey.webm');
       const sections = inputLog.map(input => input.section);
       const normal = summary.scope === 'SCRIPTED_VISIBLE_INPUTS_NORMAL_START_NOT_HUMAN_REVIEW' &&
-        summary.rulesetVersion === 'NB-NARRATIVE-1.0.0' && initial.purpose === undefined && summary.seed === initial.seed &&
+        ['NB-NARRATIVE-1.0.0', 'NB-WORLD-1.0.0'].includes(summary.rulesetVersion) && summary.rulesetVersion === initial.rulesetVersion && initial.purpose === undefined && summary.seed === initial.seed &&
         summary.worldId === initial.worldId && save.progression.formLearning === null &&
         commands.every(command => command.producerId === 'OPENING_UI' && !command.operation.kind.startsWith('AUDIT_')) &&
         raw === encodeNecromanceSave(replay) && sha(raw) === summary.checkpointDigest &&
@@ -151,6 +152,14 @@ try {
     console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length, statistics: report.stats,
       journeys: summaries, artifacts, output: step ? 'browser-artifacts' : directory,
       notExecuted: ['First-time human play and interviews', 'Physical devices', 'Story acquisition of form'] }));
+    if (!complete) process.exitCode = 1;
+  } else if (suite === 'world') {
+    const checkpoint = artifacts.find(artifact => artifact.path.endsWith('/world-browser.json'));
+    const result = checkpoint ? JSON.parse(await readFile(resolve(directory, checkpoint.path), 'utf8')) : null;
+    const complete = passed && result?.rulesetVersion === 'NB-WORLD-1.0.0' && result.tick === 6 &&
+      result.preservedAfterReload && result.hiddenRejected && result.readingRejected && result.manualPausePersisted && result.errors.length === 0;
+    console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length, result,
+      checkpoint, artifacts, output: step ? 'browser-artifacts' : directory }));
     if (!complete) process.exitCode = 1;
   } else {
     const frames = [], checkpoints = [];

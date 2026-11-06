@@ -109,3 +109,7 @@ storyの専用engine/runtime/export/APIテストと完全到達監査が成功�
 ## NB5-01の回収・補給隊 profile
 
 `npm run verify:necromance:supply -- --output dist/necromance-verification/supply-UNIQUE` は共通ビルド後に一勢力の実行テスト、256 seedの補給監査、ゲート回帰を実行する。一括処理と分割・途中再開で同じ結果になること、貨幣と物資の保存則、実帰還後にだけ入庫すること、既存の通常序盤保存との同一世界束縛を照合する。結果ごとの再現可能なチェックポイントを出力する。成功した専用試験と監査に限って `supply-runtime` を `notExecuted` から外す。共有時計・通常保存への合成・UIの実証を残し、gameは `NOT_READY` を維持する。[回収・補給隊契約](necromance_supply_runtime_spec.md)
+
+## NB5-02の共有世界時計 profile
+
+`npm run verify:necromance:opening-world -- --output dist/necromance-verification/opening-world-UNIQUE` は補給隊の256 seed監査、通常経路の本人結果と保存再生、実際の同tick到着で両方が勝つ事例、Chromeの停止・再読込、CLI・stdio・localhost SSEの射影を検証する。各試行は新しい出力先に保存する。専用コア試験、実行監査、Chrome試験が成功した場合に `opening-world-runtime` を `notExecuted` から外す。出会い・取引を含む世界Runtime、初見の人手レビュー、実機は後続範囲として記録し、gameは `NOT_READY` を維持する。[序盤の共有世界時計契約](necromance_opening_world_spec.md)

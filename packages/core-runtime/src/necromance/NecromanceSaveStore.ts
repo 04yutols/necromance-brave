@@ -1,4 +1,4 @@
-import { sha256 } from '@necromance/cardinal-engine';
+import { NECROMANCE_WORLD_VERSION, sha256 } from '@necromance/cardinal-engine';
 import type { Command, CommandResult, NecromanceSave, NewNecromanceGame } from './NecromanceState.js';
 import { createNecromanceGame, applyNecromanceCommand } from './NecromanceRuntime.js';
 import { decodeNecromanceSave, encodeNecromanceSave } from './NecromanceSaveCodec.js';
@@ -55,18 +55,28 @@ export class NecromanceSaveStore {
   private state?: NecromanceSave;
   private busy = false;
   private stopped = false;
+  private hidden = false;
+  private stopReason: 'SAVE_FAILED' | 'SAVE_CONFLICT' | 'SIMULATION_FAULT' | null = null;
+  setWorldHidden(hidden: boolean) { this.hidden = hidden; }
+  worldSessionStops() { return [...(this.hidden ? ['HIDDEN'] : []), ...(this.stopReason ? [this.stopReason] : [])]; }
   constructor(private readonly adapter: NecromanceSaveAdapter, private readonly observe?: (save: Readonly<NecromanceSave>) => void, private readonly purpose: 'NORMAL' | 'AUDIT' = 'NORMAL') {
     if (purpose === 'AUDIT' && !(adapter instanceof MemoryNecromanceAdapter)) fail('AUDIT_MEMORY_ONLY');
   }
   snapshot() { if (!this.state) fail('NO_SAVE'); return structuredClone(this.state); }
   async load() {
     if (this.busy) fail('STORE_BUSY');
-    const record = await this.adapter.read();
-    this.record = record; this.state = undefined; this.stopped = true;
-    const state = record.current === null ? undefined : decodeNecromanceSave(record.current);
-    if (state?.receipts.initial.purpose === 'AUDIT' && this.purpose !== 'AUDIT') fail('AUDIT_NOT_NORMAL_SAVE');
-    this.state = state; this.stopped = false;
-    return state ? structuredClone(state) : undefined;
+    this.stopped = true;
+    try {
+      const record = await this.adapter.read();
+      this.record = record; this.state = undefined;
+      const state = record.current === null ? undefined : decodeNecromanceSave(record.current);
+      if (state?.receipts.initial.purpose === 'AUDIT' && this.purpose !== 'AUDIT') fail('AUDIT_NOT_NORMAL_SAVE');
+      this.state = state; this.stopped = false; this.stopReason = null;
+      return state ? structuredClone(state) : undefined;
+    } catch (error) {
+      this.stopReason = 'SAVE_FAILED';
+      throw error;
+    }
   }
   async start(input: NewNecromanceGame) {
     if (!this.record) await this.load();
@@ -76,8 +86,18 @@ export class NecromanceSaveStore {
   async dispatch(command: Command): Promise<CommandResult> {
     if (this.busy || this.stopped) fail(this.busy ? 'STORE_BUSY' : 'STORE_STOPPED');
     if (!this.state) fail('NO_SAVE');
-    const candidate = applyNecromanceCommand(this.state, command);
-    if (candidate.save !== this.state) await this.commit(candidate.save);
+    if (this.state.world && this.hidden) fail('WORLD_HIDDEN_PAUSED');
+    let candidate: ReturnType<typeof applyNecromanceCommand>;
+    try { candidate = applyNecromanceCommand(this.state, command); }
+    catch (error) {
+      if (this.state.world && (error as { diagnostic?: { code?: string } })?.diagnostic?.code === 'SUPPLY_SIMULATION_FAULT') {
+        this.stopped = true;
+        this.stopReason = 'SIMULATION_FAULT';
+      }
+      throw error;
+    }
+    if (candidate.save !== this.state) await this.commit(candidate.save,
+      command.operation.kind === 'UPGRADE_EXECUTION' && command.operation.rulesetVersion === NECROMANCE_WORLD_VERSION ? 'UPGRADE_WORLD_EXECUTION' : undefined);
     return candidate.result;
   }
   async restoreBackup(index: number) {
@@ -94,8 +114,12 @@ export class NecromanceSaveStore {
       backups: previous.current === null ? previous.backups : [previous.current, ...previous.backups].slice(0, 3),
       archives: reason && previous.current !== null ? [...previous.archives, { reason, raw: previous.current, sha256: sha256(previous.current), generation: previous.generation, backups: [...previous.backups] }] : previous.archives };
     this.busy = true;
-    try { await this.adapter.compareAndSwap(previous, next); this.record = next; this.state = candidate; }
-    catch (e) { this.stopped = true; throw e; }
+    try { await this.adapter.compareAndSwap(previous, next); this.record = next; this.state = candidate; this.stopReason = null; }
+    catch (e) {
+      this.stopped = true;
+      this.stopReason = (e as { diagnostic?: { code?: string } })?.diagnostic?.code === 'STORAGE_CONFLICT' ? 'SAVE_CONFLICT' : 'SAVE_FAILED';
+      throw e;
+    }
     finally { this.busy = false; }
     try { this.observe?.(Object.freeze(structuredClone(candidate))); } catch { /* Observers cannot roll back a committed transaction. */ }
   }

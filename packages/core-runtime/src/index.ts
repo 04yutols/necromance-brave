@@ -66,3 +66,4 @@ export * from './narrative/NecromanceOpeningRuntime.js';
 export * from './narrative/NecromanceStoryRuntime.js';
 
 export * from './world/NecromanceSupplyRuntime.js';
+export * from './world/NecromanceWorldRuntime.js';

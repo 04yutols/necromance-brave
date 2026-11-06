@@ -116,7 +116,8 @@
     "verify:necromance:tactical-ui": "node scripts/verify-necromance.mjs --profile tactical-ui",
     "verify:necromance:presentation-ui": "node scripts/verify-necromance.mjs --profile presentation-ui",
     "verify:necromance:natural-play-browser": "node scripts/verify-necromance.mjs --profile natural-play-browser",
-    "verify:necromance:supply": "node scripts/verify-necromance.mjs --profile supply"
+    "verify:necromance:supply": "node scripts/verify-necromance.mjs --profile supply",
+    "verify:necromance:opening-world": "node scripts/verify-necromance.mjs --profile opening-world"
   },
   "engines": {
     "node": ">=22.22.0 <23",

@@ -1,5 +1,5 @@
 import { NecromanceExecutionRules, NECROMANCE_EXECUTION_REGISTRY, NECROMANCE_EXECUTION_VERSION, NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_VERSION, NecromanceOpeningRules, NecromanceContractError, sha256, canonicalJson } from '@necromance/cardinal-engine';
-import { decodeNecromanceSave, predictNecromanceAutonomy, validateNecromanceJson, getNecromanceOpeningProgress } from '@necromance/core-runtime';
+import { decodeNecromanceSave, predictNecromanceAutonomy, validateNecromanceJson, getNecromanceOpeningProgress, projectNecromanceWorld } from '@necromance/core-runtime';
 import { auditNecromanceCombat, summarizeNecromanceCombatAudit, NECROMANCE_AUDIT_CONTRACT } from '../simulator/NecromanceCombatAuditor.js';
 import { auditNecromanceOpening, summarizeNecromanceOpeningAudit } from '../simulator/NecromanceOpeningAuditor.js';
 import { NecromanceStoryPackage, necromanceStoryContract, NECROMANCE_NARRATIVE_VERSION } from '@necromance/cardinal-engine';
@@ -27,7 +27,7 @@ export function executionCapabilities() {
     latestRulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION,
     published: Object.entries(NECROMANCE_EXECUTION_REGISTRY).map(([version, capabilities]) => ({ binding: NecromanceExecutionRules.binding(version), capabilities: [...capabilities] })),
     capabilities: { acquisitionGrowthFormation: true, headlessCommandCombat: true, transformation: true, transformationStoryAcquisition: false, combatAudit1000: true,
-      openingRouteResultsKnowledge: true, openingNarrativePackage: true, openingNarrativeReachability: true, fullChapterReachability: false,
+      openingRouteResultsKnowledge: true, openingNarrativePackage: true, openingNarrativeReachability: true, openingWorldRuntime: true, fullChapterReachability: false,
       saveCodec: true, atomicStorageAdapter: true, indexedDbBrowserVerified: false, authoringPackIsSave: false, worldRuntime: false, storyReachability: false, ui: false, cloud: false, gameGate: 'NOT_READY' } };
 }
 export function readExecutionResource(uri: string) {
@@ -69,7 +69,7 @@ export function callExecutionTool(name: string, raw: unknown): Record<string, un
     if (!['CURRENT', 'HISTORY'].includes(args.view as string)) executionFailure('INVALID_ARGUMENTS', 'Invalid story projection view');
     return projectNecromanceStory(state, args.view as 'CURRENT' | 'HISTORY');
   }
-  if (name === 'cardinal_get_necromance_opening_progress') return getNecromanceOpeningProgress(state);
+  if (name === 'cardinal_get_necromance_opening_progress') return { ...getNecromanceOpeningProgress(state), ...(state.world ? { world: projectNecromanceWorld(state) } : {}) };
   if (name === 'cardinal_replay_necromance_checkpoint') return { valid: true, purpose: state.receipts.initial.purpose === 'AUDIT' ? 'AUDIT_NOT_NORMAL_PROGRESS' : 'NORMAL_HEADLESS_SUBSET', binding: state.rules, digest: sha256(canonicalJson(state)) };
   if (typeof args.actorId !== 'string' || !/^[A-Za-z0-9_-]{1,96}$/.test(args.actorId)) executionFailure('INVALID_ACTOR_ID', 'Expected a stable actor ID');
   return predictNecromanceAutonomy(state, args.actorId);

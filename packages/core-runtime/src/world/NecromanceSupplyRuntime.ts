@@ -1,5 +1,5 @@
 import { NECROMANCE_SUPPLY_VERSION, NecromanceSupplyRules as Rules, NecromanceExecutionRules as Combat,
-  SeededPRNG, canonicalJson, executionTuning } from '@necromance/cardinal-engine';
+  SeededPRNG, canonicalJson, executionTuning, NecromanceWorldRules } from '@necromance/cardinal-engine';
 import { digest, exact, fail, identifier, integer, strictJson } from '../necromance/NecromanceValidation.js';
 import type { NecromanceSave } from '../necromance/NecromanceState.js';
 import { stableId } from '../necromance/NecromanceRuntime.js';
@@ -15,14 +15,14 @@ type Fight = {
   actions: number; rng: number; outcome: 'VICTORY' | 'RETREAT' | 'INCAPACITATED' | null;
 };
 type SupplyEventKind = 'PROVISIONS_BOUGHT' | 'ROUTE_REACHED' | 'PASSAGE_SURVEYED' | 'ENCOUNTER_STARTED' |
-  'STRIKE' | 'MEDICINE_USED' | 'ENCOUNTER_SETTLED' | 'CARGO_RECOVERED' | 'DELIVERED' | 'JOB_ENDED';
+  'STRIKE' | 'MEDICINE_USED' | 'ENCOUNTER_SETTLED' | 'CARGO_RECOVERED' | 'DELIVERED' | 'JOB_ENDED' | 'OPTIONAL_CLAIM_RESOLVED';
 
 export interface NecromanceSupplyInput { worldId: string; seed: number; rulesVersion: string }
-export interface NecromanceSupplyCommand { commandId: string; expectedRevision: number; throughTick: number }
+export interface NecromanceSupplyCommand { commandId: string; expectedRevision: number; throughTick: number; rivalId?: string }
 interface SupplyEvent {
   resultId: string; definitionId: string; instanceId: string; scope: 'FACTION_JOB' | 'SHARED_OPTIONAL'; ownerId: string;
   occurrence: 1; participants: string[]; causalResultIds: string[]; tick: number; kind: SupplyEventKind;
-  payload: Record<string, string | number | null>;
+  payload: Record<string, string | number | string[] | null>;
 }
 export interface NecromanceSupplyState {
   kind: 'NECROMANCE_SUPPLY'; schemaVersion: '1.0.0'; rules: ReturnType<typeof Rules.binding>; initial: NecromanceSupplyInput;
@@ -56,12 +56,12 @@ export function createNecromanceSupplyForOpening(opening: NecromanceSave) {
   return createNecromanceSupply({ worldId: opening.worldId, seed: opening.identity.seed, rulesVersion: binding.version });
 }
 
-function record(state: NecromanceSupplyState, tick: number, kind: SupplyEventKind, payload: SupplyEvent['payload'] = {}, participants?: string[]) {
-  const faction = state.faction, optional = kind === 'CARGO_RECOVERED';
+function record(state: NecromanceSupplyState, tick: number, kind: SupplyEventKind, payload: SupplyEvent['payload'] = {}, participants?: string[], ownerId = state.faction.id) {
+  const faction = state.faction, optional = kind === 'CARGO_RECOVERED' || kind === 'OPTIONAL_CLAIM_RESOLVED';
   const previous = state.events.at(-1);
   state.events.push({ resultId: stableId('supply_result', faction.jobId, state.events.length + 1),
     definitionId: optional ? T.objectiveId : T.jobId, instanceId: optional ? state.optional.id : faction.jobId,
-    scope: optional ? 'SHARED_OPTIONAL' : 'FACTION_JOB', ownerId: faction.id, occurrence: 1,
+    scope: optional ? 'SHARED_OPTIONAL' : 'FACTION_JOB', ownerId, occurrence: 1,
     participants: participants ?? faction.crew.filter(member => member.hp > 0).map(member => member.id),
     causalResultIds: previous ? [previous.resultId] : [], tick, kind, payload });
 }
@@ -177,7 +177,7 @@ function step(state: NecromanceSupplyState, tick: number) {
       const capacity = f.crew.filter(member => member.hp > 0).reduce((sum, member) => sum + member.carrying, 0);
       const quantity = Math.min(capacity, state.optional.remaining);
       state.optional.remaining -= quantity; f.cargo += quantity;
-      record(state, tick, 'CARGO_RECOVERED', { quantity, remaining: state.optional.remaining, capacity });
+      if (quantity) record(state, tick, 'CARGO_RECOVERED', { quantity, remaining: state.optional.remaining, capacity });
       schedule(state, 'LEAVE', tick, T.durations.yard); break;
     }
     case 'LEAVE': move(state, 'D1_ENTRY', tick); schedule(state, 'RETURN', tick, T.durations.route); break;
@@ -194,9 +194,28 @@ function step(state: NecromanceSupplyState, tick: number) {
   }
 }
 
+function rivalClaim(state: NecromanceSupplyState, rivalId: string, tick: number) {
+  const prior = state.events.find(event => event.kind === 'CARGO_RECOVERED' || event.kind === 'OPTIONAL_CLAIM_RESOLVED' && event.payload.winnerId);
+  const expiresAt = NecromanceWorldRules.snapshot().optionalExpiresAt;
+  const contenders = tick >= expiresAt || prior ? [] : [rivalId];
+  if (contenders.length && state.due === tick && state.stage === 'COLLECT') contenders.push(state.faction.id);
+  const claim = contenders.length ? NecromanceWorldRules.chooseClaim(state.initial.seed, state.optional.id, tick, contenders) :
+    { candidates: [], winnerId: null };
+  const quantity = claim.winnerId === rivalId ? state.optional.remaining : 0;
+  state.optional.remaining -= quantity;
+  record(state, tick, 'OPTIONAL_CLAIM_RESOLVED', { candidates: claim.candidates, winnerId: claim.winnerId, quantity,
+    status: tick >= expiresAt ? 'EXPIRED' : prior ? 'ALREADY_CLAIMED' : claim.winnerId === rivalId ? 'WON' : 'LOST',
+    expiresAt, causalLayer: 0, attempt: 1, priorResultId: prior?.resultId ?? null }, [rivalId], rivalId);
+}
+
 /** A caller supplies the already accepted horizon. The crew never extends it. */
 export function advanceNecromanceSupply(state: NecromanceSupplyState, command: NecromanceSupplyCommand) {
-  exact(command, ['commandId', 'expectedRevision', 'throughTick']);
+  const hasRival = Object.hasOwn(command, 'rivalId');
+  exact(command, ['commandId', 'expectedRevision', 'throughTick', ...(hasRival ? ['rivalId'] : [])]);
+  if (hasRival) {
+    identifier(command.rivalId);
+    if (command.rivalId === state.faction.id) fail('INVALID_SUPPLY_RIVAL');
+  }
   identifier(command.commandId); integer(command.expectedRevision); integer(command.throughTick, 1, T.maxHorizon);
   const hash = digest(command), existing = state.receipts.find(receipt => receipt.command.commandId === command.commandId);
   if (existing) {
@@ -207,7 +226,14 @@ export function advanceNecromanceSupply(state: NecromanceSupplyState, command: N
   if (command.throughTick <= state.acceptedThrough) fail('SUPPLY_HORIZON_NOT_ADVANCED');
   if (state.revision >= T.maxCommands) fail('SUPPLY_HISTORY_LIMIT');
   const next = structuredClone(state), start = next.events.length;
-  while (next.due !== null && next.due <= command.throughTick) step(next, next.due);
+  const until = command.throughTick;
+  if (command.rivalId) {
+    // Settlement at the arrival tick precedes the exclusive claim, then the
+    // winning crew can collect. A completed previous tick is never reopened.
+    while (next.due !== null && (next.due < until || next.due === until && next.stage !== 'COLLECT')) step(next, next.due);
+    rivalClaim(next, command.rivalId, until);
+  }
+  while (next.due !== null && next.due <= until) step(next, next.due);
   next.acceptedThrough = command.throughTick; next.revision++;
   const resultIds = next.events.slice(start).map(event => event.resultId);
   next.receipts.push({ command: structuredClone(command), digest: hash, resultIds });

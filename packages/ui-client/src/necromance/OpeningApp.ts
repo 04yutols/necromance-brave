@@ -1,4 +1,4 @@
-import { NECROMANCE_NARRATIVE_VERSION } from '@necromance/cardinal-engine';
+import { NECROMANCE_NARRATIVE_VERSION, NECROMANCE_WORLD_VERSION } from '@necromance/cardinal-engine';
 import { IndexedDbNecromanceAdapter, NecromanceSaveStore } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
@@ -13,6 +13,9 @@ import './opening.css';
 
 const root = document.querySelector<HTMLDivElement>('#nb-opening')!;
 const store = new NecromanceSaveStore(new IndexedDbNecromanceAdapter(indexedDB));
+const syncVisibility = () => store.setWorldHidden(document.hidden);
+syncVisibility();
+document.addEventListener('visibilitychange', syncVisibility);
 const values: Selections = {};
 const playback = new BattlePlayback();
 let battleChoices: BattleChoices = {};
@@ -26,7 +29,7 @@ let commands = new Map<string, Operation>();
 const battleActive = () => save?.combat && save.combat.phase !== 'SETTLED';
 
 function frame(stage: string, footer = '') {
-  return `<header class="nb-frame-header"><strong>ネクロマンスブレイブ</strong><span>魔界の序盤</span></header>
+  return `<header class="nb-frame-header"><strong>ネクロマンスブレイブ</strong><span>${save?.world ? '<b data-world-tick>' + save.world.tick + '</b> tick' : '魔界の序盤'}</span></header>
     <div data-opening-stage>${stage}</div><footer class="nb-frame-footer">${footer}</footer>`;
 }
 
@@ -62,7 +65,7 @@ async function load() {
   try {
     save = await store.load();
     playback.cues = [];
-    if (save && save.rules.rulesetVersion !== NECROMANCE_NARRATIVE_VERSION) {
+    if (save && ![NECROMANCE_NARRATIVE_VERSION, NECROMANCE_WORLD_VERSION].includes(save.rules.rulesetVersion)) {
       needsReload = true;
       notice = 'この保存の実行版に対応する画面で開いてください。';
     } else {
@@ -88,11 +91,12 @@ async function commit(operation?: Operation) {
   root.setAttribute('aria-busy', 'true');
   root.setAttribute('aria-disabled', 'true');
   notice = '';
+  syncVisibility();
   let play = false;
   try {
     if (!operation && !save) {
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-      save = await store.start({ worldId: crypto.randomUUID(), seed, rulesetVersion: NECROMANCE_NARRATIVE_VERSION });
+      save = await store.start({ worldId: crypto.randomUUID(), seed, rulesetVersion: NECROMANCE_WORLD_VERSION });
     } else if (operation && save) {
       const wasFighting = battleActive();
       const before = save;
@@ -116,7 +120,7 @@ async function commit(operation?: Operation) {
     }
   } catch (error) {
     const code = diagnostic(error);
-    needsReload = !code || ['STORAGE_CONFLICT', 'STORE_STOPPED'].includes(code);
+    needsReload = !code || ['STORAGE_CONFLICT', 'STORE_STOPPED', 'SUPPLY_SIMULATION_FAULT'].includes(code);
     notice = code ? openingError(error) : '保存を確定できませんでした。保存を読み直してください。';
   } finally {
     busy = false;

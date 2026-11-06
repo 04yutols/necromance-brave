@@ -24,3 +24,7 @@ apiVersion 1.0.0へ二つの独立したツールと一リソースを追加し�
 `cardinal://necromance-execution/v1/opening-contract`は開発者向けの序盤規則全体であり、プレイヤー向けの知識射影ではない。通常表示にはcheckpointからのprogressと、NB3-03で用意する正式パックの射影を使う。初接触前の行動名は「周囲を見渡す」とし、首領の名前や内部の将来事件IDを事前に表示しない。
 
 完全な通常操作列は`node scripts/audit-necromance-opening.mjs --output dist/necromance-verification/opening-UNIQUE`またはopening検証profileのopening-progress/opening-artifacts/paths.json.gzへ保存する。本文の正式検閲/ベイク、世界時間/CPU、自然進行/実機、全章の到達をこの成功から推測しない。
+
+## NB5-02の追加
+
+capabilitiesの最新実行版は `NB-WORLD-1.0.0` となり、`openingWorldRuntime` で序盤の対応を公開する。NB2戦闘監査の既定版は `NB-AUDIT-1.0.0` を維持する。`cardinal_get_necromance_opening_progress` は世界対応保存を正規再生した場合だけ `world` を追加し、現在tick・端数、停止理由、B0で見える在庫、観測済みの報告、本人の任意回収結果を返す。保存への書込みは発生しない。[序盤の共有世界時計契約](necromance_opening_world_spec.md)

@@ -49,7 +49,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const protagonist = battle.participants.find(actor => actor.role === 'PROTAGONIST')!;
   const enemy = battle.participants.find(actor => actor.role === 'ENEMY')!;
   const active = battle.participants.find(actor => actor.id === battle.activeId);
-  const ready = battle.phase === 'WAITING_INPUT';
+  const paused = Boolean(save.world?.manualPause);
+  const ready = battle.phase === 'WAITING_INPUT' && !paused;
   const field = choice.battlePanel ?? 'actions';
   const alive = battle.participants.filter(actor => save.inventory.resourcesByOwner[actor.id].hp > 0);
   const undead = alive.filter(actor => actor.role === 'UNDEAD');
@@ -71,7 +72,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       <strong>${esc(label)}</strong><small>${esc(subtitle)}${reason ? ' / ' + esc(reason) : ''}</small></button>`;
   };
   const commands = new Map<string, Operation>();
-  if (battle.phase === 'AUTO_PENDING') commands.set('advance', { kind: 'ADVANCE' });
+  if (battle.phase === 'AUTO_PENDING' && !paused) commands.set('advance', { kind: 'ADVANCE' });
+  if (save.world) commands.set('world-pause', { kind: 'WORLD_SET_PAUSE', paused: !paused });
   if (ready) commands.set('retreat', { kind: 'RETREAT' });
 
   const intent = ctrl.enemyIntent;
@@ -179,6 +181,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       <p>${esc([...statuses, ...effects].join('。') || '持続中の効果・状態異常はありません。')}</p>
       <p>${ctrl.interruptImmuneUntil > battle.count ? '敵の中断耐性は ' + ctrl.interruptImmuneUntil + ' CTBまで。' : '構えには拘束や防護で対処できます。'}</p>`,
     media: `${preference('motion', '動き')}${preference('sound', '効果音')}${preference('haptics', '振動')}
+      ${save.world ? '<div class="no-controls"><button type="button" data-command="world-pause">' +
+        (paused ? '世界時間を再開' : '世界時間を停止') + '</button></div>' : ''}
       <p>消音時も結果は文字で確認できます。端末の動きを減らす設定を優先します。</p>`,
     form: `<p><strong>主人公の魔神化</strong>　${esc(formSummary(save))}</p>
       <p>勇者の技は主人公の行動。同居する親友と協力して、主人公自身が変容します。</p>
@@ -192,9 +196,9 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   return { ready, commands, cueText,
     html: `<main class="no-stage nt-stage" data-phase="${battle.phase}" data-revision="${save.revision}" data-form="${form?.kind ?? ''}">
       <header class="nb-location"><h1 tabindex="-1">${esc(where)}</h1><span data-count>${battle.count} CTB</span></header>
-      <section class="nb-decision"><div><h2>${ready ? 'あなたの手番' : esc(name(battle.activeId ?? '')) + 'の行動待ち'}</h2>
+      <section class="nb-decision"><div><h2>${paused ? '世界時間は停止中' : ready ? 'あなたの手番' : esc(name(battle.activeId ?? '')) + 'の行動待ち'}</h2>
       ${resumed ? '<p class="nb-resume">保存した行動順で再開。</p>' : ''}${statusText ? '<p>' + esc(statusText) + '</p>' : ''}</div>
-      ${battle.phase === 'AUTO_PENDING' ? '<button type="button" data-command="advance" class="nb-primary">次の行動へ</button>' : ''}</section>
+      ${battle.phase === 'AUTO_PENDING' && !paused ? '<button type="button" data-command="advance" class="nb-primary">次の行動へ</button>' : ''}</section>
       <section class="nb-order" aria-label="行動順"><span>行動順</span><ol>${orderHtml}</ol></section>
       <p class="nb-intent" data-intent>${esc(intentText)}</p>
       <div class="nt-tabs" role="group" aria-label="戦闘の表示">${tabs.map(([id, title]) =>

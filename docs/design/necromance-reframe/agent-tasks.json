@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-06-nb5-01-done-1",
+  "planRevision": "2026-11-06-nb5-02-done-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -17,7 +17,7 @@
     "ADOPTED"
   ],
   "taskOrder": "DEPENDENCY_GRAPH_NOT_ARRAY_ORDER",
-  "rulesetVersion": "NB-NARRATIVE-1.0.0",
+  "rulesetVersion": "NB-WORLD-1.0.0",
   "decisions": [
     {
       "id": "D-WORLD",
@@ -522,6 +522,13 @@
       "availability": "EXISTING",
       "prerequisites": [],
       "note": "Fresh output. Runs the registered one-faction component, not the shared world clock or ordinary save integration."
+    },
+    "verify-necromance-opening-world": {
+      "command": "npm run verify:necromance:opening-world",
+      "kind": "NPM_SCRIPT",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Requires a fresh --output, local Chrome and localhost MCP SSE. Game remains NOT_READY."
     }
   },
   "verificationProfiles": {
@@ -872,6 +879,16 @@
       "plannedChecks": [
         "Verify the crew economy, real combat, conditional transport and outcome ownership.",
         "Run 256 seeds with identical sliced/reloaded outcomes and bind an unchanged normal opening save."
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-opening-world": {
+      "commands": [
+        "verify-necromance-opening-world"
+      ],
+      "plannedChecks": [
+        "Replay two normal opening paths with equal personal outcomes, preserve CTB carry, stop safely, and reproduce both winners at an actual same-tick salvage settlement.",
+        "Verify supply conservation, old save replay, browser stop and IndexedDB reload, and read-only MCP projection over stdio and localhost SSE."
       ],
       "requiresHumanOrDevice": false
     }
@@ -2896,7 +2913,7 @@
       "id": "NB5-02",
       "stage": "NB5",
       "title": "時計・事件所有・先行達成の統合",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB5-01"
@@ -2918,13 +2935,17 @@
         "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/specs/necromance_opening_world_spec.md",
+        "docs/specs/necromance_supply_runtime_spec.md"
       ],
       "entryPoints": [
-        "packages/cardinal-engine/src/world/CardinalWorldRules.ts",
-        "packages/core-runtime/src/world/WorldRuntime.ts",
-        "packages/core-runtime/src/world/WorldTypes.ts",
-        "packages/cardinal-mcp/src/simulator/WorldSimulationAuditor.ts"
+        "packages/cardinal-engine/src/world/NecromanceWorldRules.ts",
+        "packages/core-runtime/src/world/NecromanceWorldRuntime.ts",
+        "packages/core-runtime/src/necromance/NecromanceSaveStore.ts",
+        "packages/cardinal-mcp/src/execution/api.ts",
+        "packages/ui-client/src/necromance/OpeningApp.ts",
+        "scripts/audit-necromance-world.mjs"
       ],
       "changeScope": [
         "packages/cardinal-engine/",
@@ -2935,18 +2956,30 @@
         "scripts/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "package.json",
+        "docs/design/necromance-reframe/evidence/nb5-02-2026-11-06/"
       ],
       "deliverables": [
-        "時計・事件所有・先行達成の統合"
+        "時計・事件所有・先行達成の統合",
+        "序盤共有時計の実行版と保存schema、明示切替と原本退避",
+        "任意回収の決着と観測済み報告の射影",
+        "通常経路の再生比較、同tickの両結果、Chromeと実行APIの証跡"
       ],
       "verificationProfiles": [
-        "world"
+        "necromance-opening-world"
       ],
       "acceptanceCriteria": [
         "読書/非表示/保存異常の停止と復帰、同tickの処理順を確認。主人公固有の事件、共有目標、勢力の仕事、再訪可能な探索を分ける。他者の勝利・発見と、主人公の到達・討伐・報告・人物の死亡を混同しない"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb5-02-2026-11-06/review.md",
+        "docs/design/necromance-reframe/evidence/nb5-02-2026-11-06/verification.json",
+        "docs/design/necromance-reframe/evidence/nb5-02-2026-11-06/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb5-02-2026-11-06/run/opening-world-audit/stdout.txt",
+        "docs/design/necromance-reframe/evidence/nb5-02-2026-11-06/run/opening-world-ui/stdout.txt",
+        "docs/design/necromance-reframe/evidence/nb5-02-2026-11-06/preview.json"
+      ]
     },
     {
       "id": "NB5-03",

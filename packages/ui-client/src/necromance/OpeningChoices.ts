@@ -1,5 +1,5 @@
 import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning } from '@necromance/cardinal-engine';
-import { applyNecromanceCommand, getNecromanceOpeningProgress } from '@necromance/core-runtime';
+import { applyNecromanceCommand, canClaimOpeningSalvage, getNecromanceOpeningProgress } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 
 const producerId = 'OPENING_UI';
@@ -17,6 +17,10 @@ const errors: Record<string, string> = {
   INVALID_FORMATION: '出撃できる死霊は3体までです。',
   RETURN_ROUTE_UNKNOWN: '拠点へ続く帰還経路を確かめてください。',
   DUPLICATE_LOADOUT: '別の枠に装着されています。元の枠を先に空けてください。',
+  WORLD_MANUALLY_PAUSED: '準備または戦闘の演出画面から世界時間を再開してください。',
+  WORLD_READING_PAUSED: '読んでいる物語を閉じてください。',
+  WORLD_HIDDEN_PAUSED: '画面を表示してから操作してください。',
+  WORLD_UPGRADE_REQUIRES_B0: '縁辺の拠点へ帰還してから世界時計へ切り替えてください。',
   STORAGE_CONFLICT: '別のタブで進行が更新されました。',
   STORE_STOPPED: '保存を読み直してください。',
 };
@@ -94,5 +98,8 @@ export function explorationChoices(save: NecromanceSave): Choice[] {
   const moves = view.moves.map(site => ({ id: site.id, title: site.label, description: routes[site.id],
     label: '選んだ場所へ移動', operation: { kind: 'OPENING_MOVE', destinationId: site.id } } as const));
   if (view.location.id !== 'B0') moves.sort((a, b) => Number(b.id !== 'B0' && !save.expedition.visitedSiteIds!.includes(b.id)) - Number(a.id !== 'B0' && !save.expedition.visitedSiteIds!.includes(a.id)));
-  return [...investigations, ...encounters, ...moves];
+  const optional: Choice[] = canClaimOpeningSalvage(save) ? [{ id: 'shared-salvage', title: '共有の回収場',
+    description: '任意の回収。補給隊と到着が重なると、一組だけが物資を回収できます。',
+    label: '共有の回収場へ向かう', operation: { kind: 'WORLD_CLAIM_SALVAGE' } }] : [];
+  return [...investigations, ...encounters, ...moves, ...optional];
 }

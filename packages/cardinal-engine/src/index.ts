@@ -112,3 +112,4 @@ export * from './story/NecromanceStoryContract.js';
 export * from './story/NecromanceStoryPackage.js';
 
 export * from './world/NecromanceSupplyRules.js';
+export * from './world/NecromanceWorldRules.js';

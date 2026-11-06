@@ -1,9 +1,14 @@
+import type { NecromanceWorldState } from '../world/NecromanceWorldRuntime.js';
 import type { NecromanceCore, NecromanceGrowth, NecromancePolicy, NecromanceOrigin, NecromanceStats, NecromanceFormState } from '@necromance/cardinal-engine';
 import { NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { OpeningSiteId } from '@necromance/cardinal-engine';
 export interface NewNecromanceGame { worldId: string; seed: number; rulesetVersion: string; purpose?: 'AUDIT' }
 export interface Command { producerId: string; actionSeq: number; commandId: string; expectedRevision: number; operation: Operation }
 export type Operation =
+  | { kind: 'WORLD_WAIT'; ticks: number }
+  | { kind: 'WORLD_SET_PAUSE'; paused: boolean }
+  | { kind: 'WORLD_CLAIM_SALVAGE' }
+  | { kind: 'WORLD_OBSERVE_SUPPLY' }
   | { kind: 'STORY_OPEN'; entryId: string; pageIndex: number | null }
   | { kind: 'STORY_NEXT' }
   | { kind: 'STORY_CLOSE' }
@@ -64,7 +69,7 @@ export interface OpeningKnowledge {
   factsByViewer: Record<string, Record<string, { sourceResultId: string; observationId: string; observedByCommandId: string | null; observedAtRevision: number }>>;
 }
 export interface NecromanceSave {
-  kind: 'NECROMANCE'; schemaVersion: '1.0.0' | '1.1.0' | '1.2.0'; rules: ReturnType<typeof NecromanceExecutionRules.binding>; worldId: string; revision: number;
+  kind: 'NECROMANCE'; schemaVersion: '1.0.0' | '1.1.0' | '1.2.0' | '1.3.0'; rules: ReturnType<typeof NecromanceExecutionRules.binding>; worldId: string; revision: number;
   identity: { protagonistId: string; cohabitingSoulId: string; name: string; seed: number; prngStates: { combat: number } };
   actors: { undeadById: Record<string, Individual>; releasedIds: string[] };
   ownership: { ownedIds: string[]; deployedIds: string[]; opportunities: Opportunity[] };
@@ -74,6 +79,7 @@ export interface NecromanceSave {
     siteId?: OpeningSiteId; visitedSiteIds?: OpeningSiteId[]; registeredSafeSiteIds?: OpeningSiteId[] };
   story?: OpeningStory; knowledge?: OpeningKnowledge; presentation?: { acknowledgedResultIds: string[]; narrative?: NarrativePresentation };
   combat: Battle | null;
+  world?: NecromanceWorldState;
   events: { nextSeq: number; outbox: DomainEvent[] };
   receipts: { initial: NewNecromanceGame; commands: Command[]; byProducer: Record<string, { highWater: number; entries: Record<string, { digest: string; commandId: string; result: CommandResult }> }> };
 }

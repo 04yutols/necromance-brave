@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: reading, manual pause, and zero-time decisions stop the clock and retain the same durable boundary
+ok 1 - reading, manual pause, and zero-time decisions stop the clock and retain the same durable boundary
+  ---
+  duration_ms: 27.075167
+  type: 'test'
+  ...
+# Subtest: the normal opening completes with only actual CTB and committed work charged to its world
+ok 2 - the normal opening completes with only actual CTB and committed work charged to its world
+  ---
+  duration_ms: 214.875166
+  type: 'test'
+  ...
+# Subtest: shared pickup uses its own owner, validates arrival and expires without a personal reward
+ok 3 - shared pickup uses its own owner, validates arrival and expires without a personal reward
+  ---
+  duration_ms: 127.633708
+  type: 'test'
+  ...
+# Subtest: same-tick arrival has one canonical winner independent of candidate order, and expiry precedes claims
+ok 4 - same-tick arrival has one canonical winner independent of candidate order, and expiry precedes claims
+  ---
+  duration_ms: 179.574042
+  type: 'test'
+  ...
+# Subtest: faction results publish in B0 after observation and cannot grant a personal result
+ok 5 - faction results publish in B0 after observation and cannot grant a personal result
+  ---
+  duration_ms: 3.424417
+  type: 'test'
+  ...
+# Subtest: the store archives explicit upgrades and stops hidden or failed writes without advancing the world
+ok 6 - the store archives explicit upgrades and stops hidden or failed writes without advancing the world
+  ---
+  duration_ms: 23.006167
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 788.125125
