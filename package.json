@@ -113,7 +113,8 @@
     "audit:necromance-story": "node scripts/audit-necromance-story.mjs",
     "verify:necromance:display": "node scripts/verify-necromance.mjs --profile display",
     "verify:necromance:opening-ui": "node scripts/verify-necromance.mjs --profile opening-ui",
-    "verify:necromance:tactical-ui": "node scripts/verify-necromance.mjs --profile tactical-ui"
+    "verify:necromance:tactical-ui": "node scripts/verify-necromance.mjs --profile tactical-ui",
+    "verify:necromance:presentation-ui": "node scripts/verify-necromance.mjs --profile presentation-ui"
   },
   "engines": {
     "node": ">=22.22.0 <23",

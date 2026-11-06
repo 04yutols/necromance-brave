@@ -2,7 +2,8 @@ import { NECROMANCE_NARRATIVE_VERSION } from '@necromance/cardinal-engine';
 import { IndexedDbNecromanceAdapter, NecromanceSaveStore } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
-import { tacticalBattle } from './TacticalBattle.js';
+import { BattlePlayback, committedBattleCues, describeBattleCue } from './BattlePlayback.js';
+import { abilityName, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
 import { diagnostic, openingCommand, openingError } from './OpeningChoices.js';
 import { nav, openingView, tabs } from './OpeningView.js';
@@ -13,6 +14,7 @@ import './opening.css';
 const root = document.querySelector<HTMLDivElement>('#nb-opening')!;
 const store = new NecromanceSaveStore(new IndexedDbNecromanceAdapter(indexedDB));
 const values: Selections = {};
+const playback = new BattlePlayback();
 let battleChoices: BattleChoices = {};
 let save: NecromanceSave | undefined;
 let tab: Tab = 'home';
@@ -40,10 +42,10 @@ function render(preserveFocus = false) {
       </div><div class="no-footer no-controls">${needsReload ? '<button data-reload>保存を読み直す</button>' : '<button data-start>冒険を始める</button>'}</div></main>`,
       '<a class="no-link" href="./">タイトルへ戻る</a>');
   } else if (battleActive()) {
-    const view = tacticalBattle(save, battleChoices, resumed);
+    const view = tacticalBattle(save, battleChoices, resumed, playback);
     commands = view.commands;
     root.innerHTML = frame(view.html + (notice ? `<p role="status" class="no-notice">${esc(notice)}</p>` : ''),
-      '<span>行動ごとに保存</span>' + (view.ready ? '<button type="button" data-command="retreat">戦闘から退く</button>' : ''));
+      `<span class="nt-durable-cue">${esc(view.cueText.at(-1) ?? '行動ごとに保存')}</span>` + (view.ready ? '<button type="button" data-command="retreat">戦闘から退く</button>' : ''));
   } else {
     const view = openingView(save, tab, values, notice);
     commands = view.commands;
@@ -59,6 +61,7 @@ async function load() {
   busy = true;
   try {
     save = await store.load();
+    playback.cues = [];
     if (save && save.rules.rulesetVersion !== NECROMANCE_NARRATIVE_VERSION) {
       needsReload = true;
       notice = 'この保存の実行版に対応する画面で開いてください。';
@@ -85,20 +88,29 @@ async function commit(operation?: Operation) {
   root.setAttribute('aria-busy', 'true');
   root.setAttribute('aria-disabled', 'true');
   notice = '';
+  let play = false;
   try {
     if (!operation && !save) {
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
       save = await store.start({ worldId: crypto.randomUUID(), seed, rulesetVersion: NECROMANCE_NARRATIVE_VERSION });
     } else if (operation && save) {
       const wasFighting = battleActive();
-      await store.dispatch(openingCommand(save, operation));
+      const before = save;
+      const result = await store.dispatch(openingCommand(save, operation));
       save = store.snapshot();
+      playback.cues = committedBattleCues(before, save, result);
+      play = playback.cues.length > 0;
       if (operation.kind === 'OPENING_ENCOUNTER' || operation.kind.startsWith('ACT')) battleChoices = {};
       if (operation.kind === 'RETURN' || wasFighting && !battleActive()) tab = 'explore';
       if (operation.kind === 'RETURN') notice = '拠点へ帰還しました。';
       else if (wasFighting && !battleActive()) {
         notice = save.combat?.outcome === 'VICTORY' ? '戦闘に勝利しました。' :
           save.combat?.outcome === 'DEFEAT' ? '安全点に退避しました。準備で回復できます。' : '戦闘から退きました。';
+        const finalCue = playback.cues.at(-1);
+        if (finalCue) notice += ' ' + describeBattleCue(finalCue, id => {
+          if (id === before.identity.protagonistId) return '主人公';
+          return before.actors.undeadById[id]?.name ?? (before.combat?.participants.find(actor => actor.id === id)?.role === 'RESCUE' ? '救援対象' : '敵');
+        }, abilityName);
       } else if (operation.kind === 'ACQUIRE') notice = '身体の扱いを確定しました。';
       resumed = false;
     }
@@ -111,6 +123,7 @@ async function commit(operation?: Operation) {
     root.removeAttribute('aria-busy');
     root.removeAttribute('aria-disabled');
     render(true);
+    if (play) playback.play(root);
   }
 }
 
@@ -138,7 +151,9 @@ root.addEventListener('click', event => {
 
 root.addEventListener('change', event => {
   if (busy || needsReload || !(event.target instanceof HTMLSelectElement) || !event.target.dataset.select) return;
-  (battleActive() ? battleChoices : values)[event.target.dataset.select] = event.target.value;
+  const key = event.target.dataset.select;
+  if (key.startsWith('media-') && battleActive()) playback.set(key.slice(6), event.target.value === 'on');
+  else (battleActive() ? battleChoices : values)[key] = event.target.value;
   render(true);
 });
 

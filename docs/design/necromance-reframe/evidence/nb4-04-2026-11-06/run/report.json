@@ -1,0 +1,752 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "NECROMANCE_DEVELOPMENT_VERIFICATION_NOT_GAME_COMPLETION",
+  "profile": "presentation-ui",
+  "rulesetVersion": "NB-NARRATIVE-1.0.0",
+  "startedAt": "2026-11-06T08:03:17.785Z",
+  "nodeVersion": "v22.22.0",
+  "selectedSteps": [
+    "plan",
+    "build-engine",
+    "build-runtime",
+    "build-mcp",
+    "provenance",
+    "build-ui-display",
+    "opening-ui-tests",
+    "tactical-ui-tests",
+    "presentation-ui-tests",
+    "gate-tests"
+  ],
+  "steps": [
+    {
+      "id": "plan",
+      "status": "PASSED",
+      "command": [
+        "node",
+        "docs/design/necromance-reframe/validate-agent-plan.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 49,
+      "logs": {
+        "stdout": {
+          "path": "plan/stdout.txt",
+          "sha256": "a69dbdfb23fd201fe7b62967a8d4ae85509c71b409a03ac5757aab3d7bdc3392"
+        },
+        "stderr": {
+          "path": "plan/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "build-engine",
+      "status": "PASSED",
+      "command": [
+        "npm",
+        "run",
+        "build",
+        "-w",
+        "@necromance/cardinal-engine"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 3580,
+      "logs": {
+        "stdout": {
+          "path": "build-engine/stdout.txt",
+          "sha256": "85e15e55e9742c9218bdfe46768426c0aedc753682eb79166d092072af201874"
+        },
+        "stderr": {
+          "path": "build-engine/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "build-runtime",
+      "status": "PASSED",
+      "command": [
+        "npm",
+        "run",
+        "build",
+        "-w",
+        "@necromance/core-runtime"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 2030,
+      "logs": {
+        "stdout": {
+          "path": "build-runtime/stdout.txt",
+          "sha256": "27998b6aabcefb272fcd2b858ef6209a90a6542b46813f1b3c83b92a7f5187a7"
+        },
+        "stderr": {
+          "path": "build-runtime/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "build-mcp",
+      "status": "PASSED",
+      "command": [
+        "npm",
+        "run",
+        "build",
+        "-w",
+        "@necromance/cardinal-mcp"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 2291,
+      "logs": {
+        "stdout": {
+          "path": "build-mcp/stdout.txt",
+          "sha256": "877eaa68f8e6b897f78aaedc89fed2b7d42aece5b09786628a077084622b4021"
+        },
+        "stderr": {
+          "path": "build-mcp/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "provenance",
+      "status": "PASSED",
+      "command": [
+        "node",
+        "scripts/sync-necromance-provenance.mjs",
+        "--check"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 463,
+      "logs": {
+        "stdout": {
+          "path": "provenance/stdout.txt",
+          "sha256": "781dcc102d90dbd88c9aef9d36cca30ea7f2dfbeb02ead6a01d98380cfe98e71"
+        },
+        "stderr": {
+          "path": "provenance/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "build-ui-display",
+      "status": "PASSED",
+      "command": [
+        "npm",
+        "run",
+        "build:display",
+        "-w",
+        "@necromance/ui-client"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 2089,
+      "logs": {
+        "stdout": {
+          "path": "build-ui-display/stdout.txt",
+          "sha256": "5763a13910d64e3f84695a6d28163cfd160d91f127bd640e024f1e54c80ec3aa"
+        },
+        "stderr": {
+          "path": "build-ui-display/stderr.txt",
+          "sha256": "351b524197fb492920789369e7f1a271420c757633fbb553b280a181ac4c31a4"
+        }
+      }
+    },
+    {
+      "id": "opening-ui-tests",
+      "status": "PASSED",
+      "command": [
+        "node",
+        "scripts/audit-necromance-display.mjs",
+        "--suite",
+        "opening"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 19914,
+      "logs": {
+        "stdout": {
+          "path": "opening-ui-tests/stdout.txt",
+          "sha256": "ed60b3b7f69a400a5438491190c18efb930a2c106aabd86b2375f1b972975162"
+        },
+        "stderr": {
+          "path": "opening-ui-tests/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "tactical-ui-tests",
+      "status": "PASSED",
+      "command": [
+        "node",
+        "scripts/audit-necromance-display.mjs",
+        "--suite",
+        "tactics"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 6221,
+      "logs": {
+        "stdout": {
+          "path": "tactical-ui-tests/stdout.txt",
+          "sha256": "a97bbd959a6157f42dea99718600fb28bb7fc73070a2c4f0383c01c925a44cb5"
+        },
+        "stderr": {
+          "path": "tactical-ui-tests/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "presentation-ui-tests",
+      "status": "PASSED",
+      "command": [
+        "node",
+        "scripts/audit-necromance-display.mjs",
+        "--suite",
+        "presentation"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 4846,
+      "logs": {
+        "stdout": {
+          "path": "presentation-ui-tests/stdout.txt",
+          "sha256": "385317b16268f3aa21804480e1c72c754b51b82c71d71c49fb2874bf75dab2df"
+        },
+        "stderr": {
+          "path": "presentation-ui-tests/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "gate-tests",
+      "status": "PASSED",
+      "command": [
+        "node",
+        "--test",
+        "scripts/__tests__/necromance-verification.test.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "elapsedMs": 255,
+      "logs": {
+        "stdout": {
+          "path": "gate-tests/stdout.txt",
+          "sha256": "1c6a78b7e3532920145e395069446427bfaa9f544daa8a493612c5a4ecbe6486"
+        },
+        "stderr": {
+          "path": "gate-tests/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "diagnostics": [],
+  "notExecuted": [
+    {
+      "id": "acquisition-save-runtime",
+      "tasks": [
+        "NB2-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented lifecycle requires its explicit runtime tests in this run."
+    },
+    {
+      "id": "combat-runtime",
+      "tasks": [
+        "NB2-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Command combat is only verified by its explicit runtime profile."
+    },
+    {
+      "id": "form-runtime",
+      "tasks": [
+        "NB2-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented transformation requires its explicit runtime tests in this run."
+    },
+    {
+      "id": "combat-1000",
+      "tasks": [
+        "NB2-04"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented 1000-trial audit requires its complete runtime evidence in this run; legacy trials cannot satisfy it."
+    },
+    {
+      "id": "opening-runtime",
+      "tasks": [
+        "NB3-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented opening routes/results/knowledge require their runtime tests and full normal-command paths in this run."
+    },
+    {
+      "id": "playable-narrative",
+      "tasks": [
+        "NB3-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Registered opening narrative requires its engine/runtime/export tests and full normal-command reachability evidence in this run."
+    },
+    {
+      "id": "full-chapter-narrative",
+      "tasks": [
+        "NB6-01",
+        "NB6-02"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Twelve chapters and EX have static causal definitions only; opening reachability does not establish later chapter runtime or prose."
+    },
+    {
+      "id": "display-baseline",
+      "tasks": [
+        "NB4-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Display baselines require the matching Chrome captures and legacy UI regression in this run."
+    },
+    {
+      "id": "tactical-ui",
+      "tasks": [
+        "NB4-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires the normal UI commands, portrait matrix and isolated form study."
+    },
+    {
+      "id": "world-runtime",
+      "tasks": [
+        "NB5-01",
+        "NB5-02",
+        "NB5-03"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "No new clock, CPU expeditions or event runtime audit."
+    },
+    {
+      "id": "ui-natural-device-release",
+      "tasks": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02",
+        "NB7-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Human natural-play review, devices and publication require separate evidence."
+    }
+  ],
+  "inputs": {
+    "files": {
+      ".agents/skills/cardinal-combat-balancer/SKILL.md": "98f12fdf3b5677a7bf681c0182dc77d206381bda0782c1d7b8d5f046a039e59e",
+      ".agents/skills/cardinal-combat-balancer/references/ctb_and_opcodes.md": "2e1c645bf89021ecf0e4795f3efbb4df41f00be50c47cb606085a69867b1c48e",
+      ".agents/skills/cardinal-floor-architect/SKILL.md": "a9548f0b7aa9ddb294c944b9c50a66b08decb62e5283ce3e6651aae3267dcd3a",
+      ".agents/skills/cardinal-floor-architect/references/biome_tiers.md": "7fe2be92d4ebc9ea17b5b5fb8f385b2ec85d6c300c0cb56924310fc7b185746b",
+      ".agents/skills/cardinal-floor-architect/references/crossover_math.md": "7c065c9f9d25357101fcee67a789df03836612c91e21f3d09ac3c3bb9d7b8aa7",
+      ".agents/skills/cardinal-story-weaver/SKILL.md": "1eb207a0306e991dc0902350980454d642a04f50de0fe9e32b64a874cf9ccd5f",
+      ".agents/skills/cardinal-story-weaver/references/forbidden_terms.md": "25298a80f7f931e3838be369fb7d7f7a08e541f2db63d7f2646a9f7071066921",
+      ".agents/skills/cardinal-story-weaver/references/spire_lore_guide.md": "89ed33f0162341b28dbc64bb1da6b62c0d07c556adfc5ee068570d0452ddacff",
+      "AGENTS.md": "3a2ea270bd533086fd1a57ed14cb0344966660ce35e08c92409a85ef6b05477b",
+      "docs/design/necromance-reframe/abyss-chapter-design.md": "ea2cc3619c71a05c7fb15399c5c4ae3fe4f5f6559f630270ff48adbd3683819c",
+      "docs/design/necromance-reframe/agent-tasks.json": "cc2d288203e3ffff17ead5d43ff4a84e1f0223a613f7a7e4258d8ad3ab322c52",
+      "docs/design/necromance-reframe/combat-command-order-design.md": "ec39c43f0efa7043383ae021b159ff10a63f97d34a79d69d0949db36f7d021b5",
+      "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/save-v3-audit.json": "5221478e6dade00d56ce584bb31c00867bb39cb261ce33cbef7d9a54b3f76670",
+      "docs/design/necromance-reframe/evidence/nb3-03-2026-11-05/save-story-return.json": "ec2a2b8b8a3f824ca75ad14797e20bd5a5ab8472fe13a4fa17b0558aa54d89b9",
+      "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-normal-at-390x844/normal-390x844.png": "182543ab7dfdbb565944b5bedd15ea6643a8bfb971ca276b3dd64b9761694033",
+      "docs/design/necromance-reframe/growth-skill-design.md": "36f17f96878cc7726d37ac93c976fecbc4ae086e74f81d395a14715d82989b25",
+      "docs/design/necromance-reframe/hero-identity-clarification.md": "5aded7364fbf1e1c51e6a9e88872fffa8953dc72f8d378ccb01d57f50222e28b",
+      "docs/design/necromance-reframe/party-growth-balance-design.md": "5405a9174b53883637526646be415dc89628cb0855f06cc4a174e3864bda9a16",
+      "docs/design/necromance-reframe/sources/00-character-overview.md": "cea59c767fdb1f7da40a7c2d60e6ba5ea684c14174554288243a29e28fd68dc3",
+      "docs/design/necromance-reframe/sources/33-world-and-overall-plot.md": "ec094ce584b9c02ca2b7454031c3061d4bd65590b0b73c43e9c5efa414b38a93",
+      "docs/design/necromance-reframe/sources/35-part-one-lore.md": "0eef19bda29c1915e60e3d3e2a5168172cbc9056491c89d4baffe609b0da6a19",
+      "docs/design/necromance-reframe/sources/36-part-one-plot.md": "8e392798376c35a1614bab1d3fd0de46956410d8aa1506fe275693adc67eb86e",
+      "docs/design/necromance-reframe/sources/manifest.json": "3146ff83fd7bb947a94459731c8f551869270437622b228ae5ec5688582f8386",
+      "docs/design/necromance-reframe/transformation-soul-cost-design.md": "9c432a023005434e4e09702a9dc1ea9e67b63e60e1bf9fa85e5d7060a47942b3",
+      "docs/design/necromance-reframe/undead-operation-design.md": "a0489dc12c03a1aa2362ac706711a4fe5885fe9f6aed9f56a1d52b29d2d5f066",
+      "docs/design/necromance-reframe/validate-agent-plan.mjs": "624c5a852d7b2df525492ae27cc111f007cec83527398dd010b469ef161930ba",
+      "docs/design/necromance-reframe/world-time-events-design.md": "c84c32ca6766ae0880643221d0dc0d57f6a94e205208acec5861914eaa90a2aa",
+      "docs/design/quality-improvement-roadmap.md": "4edba88de60c4b4e563975e1ac1783a64cc742547740da59edee5639237ffb97",
+      "docs/specs/cardinal_mcp_and_codex_skills_manifest.json": "c7ed4c7ae6cf4bcb9291ed7a93fa145e68d0785479efc305ec4750223c384005",
+      "docs/specs/cardinal_procedural_generators_config.json": "a1ae317713bd95af5daa95fe45f35dcf787570cf1a500e2a602c16ab832485c9",
+      "docs/specs/necromance_ability_presentation.json": "ad434ccc6240a603280cbe75381b17c9fd98439830ad4a69b587d4e51142dde2",
+      "docs/specs/necromance_authoring_bindings.json": "4937ec998c4436dffab0ff278d8fb607eed9837f3038d555a4752f9ab7f00fbf",
+      "docs/specs/necromance_authoring_catalog.json": "a924782e52d2401479953da672fd815bb290491958a6d0db0835ec765def0a4d",
+      "docs/specs/necromance_authoring_manifest.json": "06278dcbf262917bc79fd952b14c36bd12366d07e5c78c9bc980d0dc0eee71ad",
+      "docs/specs/necromance_authoring_pipeline_spec.md": "ebc3e42e027068fd3d0a3db1ee81beb087e4358244af89ddd1f912834ca65f7e",
+      "docs/specs/necromance_battle_presentation_spec.md": "d9827f36df7e40c0ff935e64c2f85245f9066c97478db9970cf49a810a9b276e",
+      "docs/specs/necromance_display_baseline_spec.md": "f1b5cece0e708eda0f0adc277b64711852e94043126a5f820fb0d2726768df79",
+      "docs/specs/necromance_execution_api_spec.md": "5a88cb089741c09916db9092b14ac2176fdd58a7f134847b31a77afc5e2cec31",
+      "docs/specs/necromance_execution_spec.md": "d3f9bfa59870b1ebf70e2294522e3ffb2cf83ba5ffeb9ef0fb1d6153f5cae499",
+      "docs/specs/necromance_foundation_manifest.json": "526a59bb823ca3ef24123f3fca4651f0f45f55b85439f10a304bb5fdb418785c",
+      "docs/specs/necromance_foundation_spec.md": "f38f94317bf8258af45f8329c29db50ddc3db86206261f9feee00e3fe6c8badd",
+      "docs/specs/necromance_legacy_contract_inventory.md": "b3f7ae60537563ed47d12651fcfce76dc01ed48db0aa7187f5d52e6348d52279",
+      "docs/specs/necromance_legacy_skill_ledger.json": "e9569fb66dbabe298d0e3cb7a01c3ea2d715e220d7f60cb0532eb7882db4a391",
+      "docs/specs/necromance_legacy_skill_ledger_spec.md": "6671f88b282f3aebc46c87b5bacad9bda4d32b21eea17c1195e67a97639adfb6",
+      "docs/specs/necromance_mcp_api_spec.md": "2dd3011c3378fd85d6757e278b5880ed45a53d61446e446b2dd1cadc15ace9c3",
+      "docs/specs/necromance_mcp_manifest.json": "1ac4134ecc200f46b88b0c5de9e547a1051124a70dd9587a2e4a4ca3ad635412",
+      "docs/specs/necromance_narrative_policy.json": "b4e5f858d7d8da9d53d2705d6127bf9a69c3a71fe11d0a956a2dc226f44c43aa",
+      "docs/specs/necromance_opening_runtime_spec.md": "bb7d72c84c7fd0d0b649884ba3752179bc108b2e0203c33fa1ddd59317055de9",
+      "docs/specs/necromance_opening_story_design.json": "90325acae100f54ca70c3da3398ec88c6e1f8f1670469d8b4244af0a0b998630",
+      "docs/specs/necromance_opening_story_design_spec.md": "e8ca633df906229395ce32a2f11c48e3e2f1dcd4cce911ae09056b4b87c0e2ca",
+      "docs/specs/necromance_opening_ui_spec.md": "13f2be1867dca0c71cec9bce946957018b95b7236051d4e6d88972f90fa3f107",
+      "docs/specs/necromance_provenance_registry.json": "62fa64647a527489d01768c4b4253fdcc85d16b12ff45e0bf79a97bfbe9e163a",
+      "docs/specs/necromance_provenance_spec.md": "8e6f594a622cf5f5609907607b85ad5452bdafd913057c6dbdf3f688aeb1419e",
+      "docs/specs/necromance_rules_authority_spec.md": "fdf86b9a61cd2f7b5982d5a0aac2db9c4fd6ca9b441bc31b49a02d3d38817c0f",
+      "docs/specs/necromance_save_event_contract.json": "cc58596ff62e01dab240e3b0b7980dbb5751128ca1569ebd4713da60964bf925",
+      "docs/specs/necromance_save_event_contract_spec.md": "e48d3fcb751f2cc966f8735b92c144e2e08c1ca12a682f84b770661d7385d2b4",
+      "docs/specs/necromance_story_intent.json": "91d0c51a09fa4cf87e4d1dca6cc986131a1f875df3ec825334f656d6a46cb508",
+      "docs/specs/necromance_story_runtime_spec.md": "fdff5a07ad65adee0a81ed986bdc10ae576bd3a0fc163abf28182795001f0476",
+      "docs/specs/necromance_tactical_ui_spec.md": "7e2456f57575a95cb8de3cf506d78a418d32a6a7b3632c832dfba37a064889fb",
+      "docs/specs/necromance_verification_spec.md": "56b316aa7a573b16322732dc6a3ffd4829aba958fb854cddad3a2e14973996fa",
+      "docs/specs/spec01_master_data_authority_spec.md": "8c297d170666d382c742a94537fb3563d80c0aa6d953c0cb567201aeecd8ecb7",
+      "docs/specs/tier1_floor1_to_10_master_data.json": "e042178260440e93a4193dddef9162712ca2549592ac21ef2f7bf1016e573323",
+      "docs/specs/weapon_sword_skills_master.json": "c8714702c6dc21bea83419a4113f011954bbafe7d34bdaeb86ac0beb015a85a4",
+      "package-lock.json": "c187c0ae33d8b7c59f3d55753c76e77bfe15fe36bec1a57c7c0e8fbe81ff10f2",
+      "package.json": "b56622541dddeacb1bc533c606436fd999eb141b80c61226a016abff151f9f45",
+      "packages/cardinal-engine/package.json": "900910ae19013e42e91ac061bdb6689ce36de06d477f7387924b78219734ae6b",
+      "packages/cardinal-engine/src/__tests__/necromance-authoring.test.ts": "6f0bf5568ea7ccd6102292f3f203cba730984cd0d4bf986fd16d57d8ac440fd0",
+      "packages/cardinal-engine/src/__tests__/necromance-foundation.test.ts": "b3f0b559b8a10bff08ae7790e5a142a9534fbfcbea05d0550143ab0a8cc7e8e3",
+      "packages/cardinal-engine/src/__tests__/necromance-story.test.ts": "4a87810d1d0a80ca8d629d8913c427225f91c248f12f4af182f1983df3822222",
+      "packages/cardinal-engine/src/authoring/necromance/AuthoringCatalog.ts": "c547389f5cdbafcd7cc93f44f7b6b9b4e9b4e382f7d508af02b57a8206a78dd4",
+      "packages/cardinal-engine/src/authoring/necromance/AuthoringGovernance.ts": "90bbdf52522fc5a55eadd1921ce166a252e3c05bdb6e53df6bd8a4ac2c62d39c",
+      "packages/cardinal-engine/src/authoring/necromance/AuthoringInput.ts": "99499873d45089ef5b0cd3ae2bdbd014d7fa2d20b975147a1701138a2607732a",
+      "packages/cardinal-engine/src/authoring/necromance/AuthoringProjection.ts": "6919044dab0b4d1a53182cef1905eca9087967a32d4ef432c37378a010684645",
+      "packages/cardinal-engine/src/authoring/necromance/AuthoringTypes.ts": "fde32a2df44810f6acbdc2d345e05aa36ecd7a0626565038e3c976ad95a32cd3",
+      "packages/cardinal-engine/src/authoring/necromance/NecromanceAuthoring.ts": "fa91a6f9f3e724fbadf51fd92743bce518a528f38012fa48c9b5be1a92c8f4ad",
+      "packages/cardinal-engine/src/data/CardinalMasterDataValidator.ts": "6f84bf8a4d7dd1f5b5dc786967fa8538b4a54376ea057a34ad32297d29ef0b24",
+      "packages/cardinal-engine/src/data/combat_balance_profiles.json": "c28dd3aad964f14410a98dd31323c6d8dad263a8e9842ac5be988a8de65c878a",
+      "packages/cardinal-engine/src/data/masters.ts": "a9e75acd947a3517fcf0814e5c258973c6b2967584da7b84744b2b664a3f67b2",
+      "packages/cardinal-engine/src/data/stories.ts": "64419cf1125998cdc88d5f85b7cb9333acbf3b198a2f44b4d74420e8b004e8a3",
+      "packages/cardinal-engine/src/data/stories/floor_001.json": "5b68700a03c93e631f4e03f198c293d17a43963570f84036794b7567de306e5a",
+      "packages/cardinal-engine/src/data/stories/floor_002.json": "9fc4be3f7cb73ca5f118d7dc89ebd087906dd01c07c6fd4c167e47a7335b029b",
+      "packages/cardinal-engine/src/data/stories/floor_003.json": "954515fa2e2fcbe42067d8a171554ae3bbdbae6f98764f36e6b6e140d7fcf6fb",
+      "packages/cardinal-engine/src/data/stories/floor_004.json": "e19a01d34f4988370a8c47f3541ac8cb23d046377e4da69eb3fddde480c742b7",
+      "packages/cardinal-engine/src/data/stories/floor_005.json": "609873e447ea0fba76bc231d28a88af6c739a7e5b107def6514e0388273ecd17",
+      "packages/cardinal-engine/src/data/stories/floor_006.json": "3c88342847ba257934f9b21ebdcca051b81816a7931145226a0cecfeec4b4bbe",
+      "packages/cardinal-engine/src/data/stories/floor_007.json": "480a1bccf9ada8489ed63fa38b4c07276944b2185ab396f6fd70861d12b6abe3",
+      "packages/cardinal-engine/src/data/stories/floor_008.json": "6fac3765e8bda8aae0c2e8394989a610fd772b6c2c07a64d12413decb040e012",
+      "packages/cardinal-engine/src/data/stories/floor_009.json": "7bdd33f56d3d02ff47f19fcd65cc5d5ad7f8c5d05cdb29be09f636c4b86a8c83",
+      "packages/cardinal-engine/src/data/stories/floor_010.json": "d9d46e441107626bc1ac72da0571325a9b2e954dde958b8b4cb96e6a0547d124",
+      "packages/cardinal-engine/src/dungeon/CardinalDungeonDAGGenerator.ts": "c9e4d176c1f3d69d97ba6982efa965f8d206eac7e486f5dc8700934466ac8b24",
+      "packages/cardinal-engine/src/dungeon/CardinalEncounterRules.ts": "adcebabeeadff063baa43d0d8c2b390381a0a952b89d3a8bc96c6996e0c8fb62",
+      "packages/cardinal-engine/src/dungeon/CardinalTrapRules.ts": "79c8f25d8940f012263ae70995b1dae9d54c5328d68d184747a57845260c7a8d",
+      "packages/cardinal-engine/src/economy/CardinalEconomyRules.ts": "ef328c208d110619e4885713186becab7df4ddd3a585fab584ad851ee7c5edcd",
+      "packages/cardinal-engine/src/economy/CardinalEquipmentRules.ts": "b78e78f66564114d87ffa138ba97047e90ca196bc3ffe5ca3f54228754b8da07",
+      "packages/cardinal-engine/src/economy/CardinalShieldGenerator.ts": "5edbfbcebb452d09cd6e7fa589b89b00c8ca789901d48fb83cedbdc16e21fb73",
+      "packages/cardinal-engine/src/economy/CardinalTownEconomyGenerator.ts": "1b7f110ed67ff0832643777ee86fe32ef587705dbf27890f01b43aa203de0b39",
+      "packages/cardinal-engine/src/ecosystem/BiomeCatalog.ts": "4ab0915c5fec299d03348ac213699789c1a6541a65013ecd4b23187f25ab6119",
+      "packages/cardinal-engine/src/ecosystem/CardinalBossRules.ts": "17b2b698d72d12e9c2ed5026e9bef01f5f6da2af6a5b36815a9a67199cc9e6ce",
+      "packages/cardinal-engine/src/ecosystem/CardinalCampaignBossRules.ts": "db142c0afc815df63d43646497bc656bccf91d9b1e0a8dc6b459a8ed0417beaf",
+      "packages/cardinal-engine/src/ecosystem/CardinalCombatBalance.ts": "b9a70595bf10b2e0f051d95d7248ab56e6034301be527651f71781425bb4b608",
+      "packages/cardinal-engine/src/ecosystem/CardinalMonsterAndSoulGenerator.ts": "af14336b651f4780498f16468db0bfb1799b24488d16263dfd1bf26cdd1a9e3c",
+      "packages/cardinal-engine/src/ecosystem/CardinalReachableCombatRules.ts": "7082ed99d4f8b48be862fa46b5694859b6c6092657ae7ce6442820df8142654a",
+      "packages/cardinal-engine/src/ecosystem/CardinalSoulRules.ts": "a02b1b7c1753179391c99dece05820f6410152ef53024b5381eb1a143124211b",
+      "packages/cardinal-engine/src/execution/NecromanceAuditRules.ts": "80384133a05fc8692f5adfde088f005952dc74fce83c491bd71bc16b84b491e8",
+      "packages/cardinal-engine/src/execution/NecromanceCombatRules.ts": "08a74acd7485a0f68a497bbebfe5f60cd5cec08b4323005ca69ca161c0df1f97",
+      "packages/cardinal-engine/src/execution/NecromanceExecutionRules.ts": "0de9eb06c5b8360b142a9a69265c3cb911d5b051b72de81c37b350ad060eac60",
+      "packages/cardinal-engine/src/execution/NecromanceFormRules.ts": "106ac5642153417ff56c757700cadaef6df6cc56b37e7986acba37b1fcb5bd26",
+      "packages/cardinal-engine/src/execution/NecromanceOpeningRules.ts": "ecaaabc8c1aa70f2716340bce5bb52c27dfbd882054b8e14044a02492fb8e0c9",
+      "packages/cardinal-engine/src/experience/QuestExperienceAnalyzer.ts": "28b58dc231865db1be936df1dacbf7c1b07eeaa8f95a6f14ab7cbb229e27cdf4",
+      "packages/cardinal-engine/src/floors/AuthoredFloorResolver.ts": "c798b7689df84acb3fe54bb3c1725ef6759e8d5e3c966b49965959f3273b80b8",
+      "packages/cardinal-engine/src/floors/CanonicalDigest.ts": "0841cfb6953cbea8ee04cf68ca878259417c113f93b10d2e54e3c1334ff946b4",
+      "packages/cardinal-engine/src/floors/CardinalFloorPackage.ts": "3c04ba0529c24512ca89b0ae3bcf486989f728232484613e1329c6fb713d16ce",
+      "packages/cardinal-engine/src/floors/FloorDefinition.ts": "67f5f3e05880fdd48525ce354348371901b653b5a3fe3c6bf5abfe3303fb5e6e",
+      "packages/cardinal-engine/src/index.ts": "57c8953fb124218a0d7dd8578eaa84f5bf6f56703f856aa1cb7d60e3bbfa5840",
+      "packages/cardinal-engine/src/naming/SyllableNameGenerator.ts": "fe932bc596e2b3330de6bdcbcd7ad3ce11cc5ed9e6b031a176c04f7759c5653d",
+      "packages/cardinal-engine/src/necromance/NecromanceFoundation.ts": "e8d58cdc3df0bd58aa827b54280920d855e56b8cf0a34470c7f486d19567567e",
+      "packages/cardinal-engine/src/necromance/NecromanceRules.ts": "a33e1b3f90732cf70a9764ef403a2e07c6a0844bdb47fe1d95892479009c8034",
+      "packages/cardinal-engine/src/necromance/NecromanceTypes.ts": "76212260d68614124c7c4ad86fb36050da4a2b91d74134b05646a04a4e8c704b",
+      "packages/cardinal-engine/src/prng/SeededPRNG.ts": "f9411cf085010c3f4d0d169f61f68de4d1d73c56dd80705bf7cfeff77145b100",
+      "packages/cardinal-engine/src/quests/CardinalFloorQuestGenerator.ts": "c8d16165113c589b24cdbd9b3cca27ec45df3a2bbc312a4faaec5bf82553062d",
+      "packages/cardinal-engine/src/quests/CardinalPartyQuestGenerator.ts": "18f82994a9479c885e9885b8455c1089773fdf1790d4eaa2b72844e20031d72a",
+      "packages/cardinal-engine/src/quests/CardinalQuestAndTrialGenerator.ts": "cd54056be009b47fafb88a2ae954e8cee7ce5515788a10ae5de40184897180a5",
+      "packages/cardinal-engine/src/scaling/CardinalFloorScaler.ts": "44ee16f358d0a008e5fd4d16162fbb5185229fd6b0efe6d6f73a1172c76da563",
+      "packages/cardinal-engine/src/scaling/CardinalProgressionRules.ts": "b4b475f74fb17edf3f1afc1c3d728732e8e377116297ecb33312c182b0c56687",
+      "packages/cardinal-engine/src/skills/CardinalAuthorityRules.ts": "320f31f1037acc277e5667e342ab6d5c099c4648cb1614824c08bf26da5b6075",
+      "packages/cardinal-engine/src/skills/CardinalSkillMasteryRules.ts": "c363ed835b450a67411b4edc0f38ac8cecc59246e987850429a3bc59d17f62df",
+      "packages/cardinal-engine/src/skills/CardinalSkillMutationEngine.ts": "7fd2e7cb6136bf4df23cb64553238cadb45bb4b630017e0a8c82781b5fd9405e",
+      "packages/cardinal-engine/src/skills/CardinalSwordSkillRules.ts": "21e13c0d078ab81f5e2ab3c982e9053b718fb6155f3e5056fae1b8722c8732eb",
+      "packages/cardinal-engine/src/skills/CardinalTelemetryRules.ts": "4ecca74c28887bcb810999010327e2ed1e6048166d18de52148828f6cf4b0fc2",
+      "packages/cardinal-engine/src/skills/CardinalTelemetrySynthesizer.ts": "7df8135d70a543a539c2fad448e37a5dbddc7b7f61d68b165f4a22ae079b7333",
+      "packages/cardinal-engine/src/skills/CardinalUniqueSkillSynthesizer.ts": "3599d1c6cc908521cb2ee00dc24d6e2b94b9a7ddeca78315b5104c31c8939935",
+      "packages/cardinal-engine/src/story/NecromanceStoryContract.ts": "2f11c3f4d732fb4ec263c4d0882cc72b2ff0b19ac62c98afff812cb30552f475",
+      "packages/cardinal-engine/src/story/NecromanceStoryPackage.ts": "73422e92e54449528575003527a3fe0a54a547d28d774c038e71e5433a17d7c7",
+      "packages/cardinal-engine/src/text/HybridCardinalTextProvider.ts": "0f254f605ad918c4c31db71fc943888f7750f27e46fc04b26ee64d1dfeb5430e",
+      "packages/cardinal-engine/src/text/NarrativeGovernance.ts": "be7211ddf2b4b7fb50c79003827a9dbaf483d07a316b92b65d09c2b3c7c7260a",
+      "packages/cardinal-engine/src/visual/BattleEnvironmentSite.ts": "bc56ea527dce50979adc4cfa50d8c90553d958d9a4b19097352a024921a50cce",
+      "packages/cardinal-engine/src/visual/BossEffectParts.ts": "00269c8067898356591d4d56bb644116298f1c69ec0779f478b851de963b78d3",
+      "packages/cardinal-engine/src/visual/BossPixelParts.ts": "2dcc52b3b34fb0a34b3542a94abf45e1c677001d9e9457c6397f95f369493328",
+      "packages/cardinal-engine/src/visual/CardinalBattleEnvironment.ts": "215792ceedd418ed56344959455eecd64a523d2a57445e9aa3f8b8547a9b7b0e",
+      "packages/cardinal-engine/src/visual/CardinalBattleLighting.ts": "25df0d7383097352f3da53a4fa161ce19be8b3859fa65db4882415c69d1cf101",
+      "packages/cardinal-engine/src/visual/CardinalBossPresentation.ts": "5e289b8af8719f66dbf7b78bc793865ca55933afe8f51c75e5b7a42cb6552652",
+      "packages/cardinal-engine/src/visual/CardinalCharacterPresentation.ts": "1c06a9f1f1a00acc7dee812c2469b076c6d7d605940a9706d9bc3e244e633a7c",
+      "packages/cardinal-engine/src/visual/CardinalCombatPresentation.ts": "0afafe77abd0e0d0ab52811f89673255bcd5bb3aa89986482c258649be728f2d",
+      "packages/cardinal-engine/src/visual/CardinalCombatRigFactory.ts": "da7431eed90de5790ca077816c2fd9f740d83566885c0a5d33470e8757271314",
+      "packages/cardinal-engine/src/visual/CardinalEnemyCastPresentation.ts": "9766509d5548360a43fea329e7930c75d1c4ae9f412959192f9e64c58fc8dbbd",
+      "packages/cardinal-engine/src/visual/CardinalEnemyCastTransitions.ts": "c7d06bb56f1826d79c09124f408be6f183a9fcb4cd8cb8f6df6ec3c9630f5a20",
+      "packages/cardinal-engine/src/visual/CardinalEnemyPresentation.ts": "b1323e7780b7a841fae28680640baefeed6856d055e9e8865b02fb945ba89db9",
+      "packages/cardinal-engine/src/visual/CardinalEnemySkillPresentation.ts": "8c63717c483c4397ecc7465db1f727531b39dbcdcfb90ac66b02e4e3cced1654",
+      "packages/cardinal-engine/src/visual/CardinalPixelPilot.ts": "ea49a97b5380b358113a796d7ba54f0f30e01265d9a9bc5b62f016c74c9c6b09",
+      "packages/cardinal-engine/src/visual/CardinalPixelStudio.ts": "3878af69c08fddd62eb937a52aa5ba7d535dc691888922488562f008b36788c9",
+      "packages/cardinal-engine/src/visual/CardinalSkillDirector.ts": "746620af0f8eadcd0af8fc0f5d109fc6c6adf1605b40a179b7b18519ed9f0d46",
+      "packages/cardinal-engine/src/visual/CardinalSkillVfx.ts": "39ab7f19b824549afd112ac3484957dc7c976bb9783083e519c3c35405c42360",
+      "packages/cardinal-engine/src/visual/CardinalSwordStudy.ts": "e3e4c67f5c095bcb5984fde06caa81282d977f1b95a0d80867de246e9a645350",
+      "packages/cardinal-engine/src/visual/CardinalVisualGenerator.ts": "221a547e5d8cb37b9f73014835a95b5f3dc195a9cfa809dbcd4cb967c72a5c51",
+      "packages/cardinal-engine/src/visual/CharacterEquipmentParts.ts": "45f3edece59e3558c32c64953f2eb78528bdb3b477a6fcfbdea811ec58425c3f",
+      "packages/cardinal-engine/src/visual/CombatEffectParts.ts": "09a284b9562e05c306d53a2698aa62c016d2275c0150f3deedab8966fc6bc8fe",
+      "packages/cardinal-engine/src/visual/CombatHeadParts.ts": "0fda56323ec3172374773b1e4c34712ce24112031a0eff5dd1370aec508436a3",
+      "packages/cardinal-engine/src/visual/CombatPixels.ts": "940ad02a4b4d13f9e88291c6cd53dddb1a3f04f2c01e33c83c4a48fddd732812",
+      "packages/cardinal-engine/src/visual/EnemyApexCastParts.ts": "6264dffdad5b8813a0d1c8c9c0474b9ec2f37f9c28f8eb6b5f9876bbe6a95000",
+      "packages/cardinal-engine/src/visual/EnemyApexParts.ts": "e9b613123c9f853cb0411c3b9ebe87c489fae16206ec7a3c7309925276e2b97d",
+      "packages/cardinal-engine/src/visual/EnemyCastStudy.ts": "15294d23e2519c9ee7078bb1965d5d8e9d4c6c8c3a22940bdb03f9ed113d5d64",
+      "packages/cardinal-engine/src/visual/EnemyCastTransitionStudy.ts": "536fc95dedef5530cbe8530fcbcb2c0a0e6bbaf5cfb651172f840d8b8c6111fb",
+      "packages/cardinal-engine/src/visual/EnemyCombatantParts.ts": "41bda9cf8063252b1eb3d81011ea1d3323fc38dc247d43a46a63924829d9eeb6",
+      "packages/cardinal-engine/src/visual/EnemyExtendedCastParts.ts": "893ee2afaed82cbbfc9d3b90830dd9ebe1e9021ddf1d7c5818c1ffee2a45c0ea",
+      "packages/cardinal-engine/src/visual/EnemyPixelParts.ts": "ce0f7aff3fc00b378a80fe6a1cfb8524329944f3d3c398dbf43a1473ccd2c267",
+      "packages/cardinal-engine/src/visual/EnemySkillGrammar.ts": "7f3f19d0c6cfd2f8976fd06f150204f54e3fbae6aa56de2b1cfe7fcbf0c72025",
+      "packages/cardinal-engine/src/visual/EnemySkillParts.ts": "4d3150398cc5a718d3c65f4617c124b85bb8b5cf22d16dc3900d325a0bd7564a",
+      "packages/cardinal-engine/src/visual/EnemySkillStudy.ts": "91710f716d4916f112bffa43ec5807409c4d20da03a9ba8b6cbe7f52e0637365",
+      "packages/cardinal-engine/src/visual/NecromanceBattlePresentation.ts": "d004358f588c3e12f74f7056c4f3ea33e660ab20810282cda7bbb08b27e282af",
+      "packages/cardinal-engine/src/visual/StudioEnemyReadability.ts": "6b94ca4fb966f8fb9b489bccbdfad49cc8facaa4b81de8215a8c880f29fa6293",
+      "packages/cardinal-engine/src/visual/SwordHorizontalMotion.ts": "5a6a9840a1c1720986a853803c419143ca459442314152d54e60772f3149c17a",
+      "packages/cardinal-engine/src/visual/SwordMath.ts": "6b156b63b2879da35163aca3969720d04a4f8dac98fa0156a3368c325d6e1667",
+      "packages/cardinal-engine/src/visual/SwordMotionTemplates.ts": "b51959252a7127d026600eb84495c5184fd944b52c6eabeb8efb55db3b5e7499",
+      "packages/cardinal-engine/src/visual/SwordPolishMotion.ts": "6f1f60ca7080a3676d5a7e90689f2bde506442865ce9309bda2fcd6538f1459a",
+      "packages/cardinal-engine/src/visual/SwordSkillAccent.ts": "22b7b9e5c674bdbcb59736746249bfd628c75a32cc80d3eac09b9213ada6afd7",
+      "packages/cardinal-engine/src/weapons/CardinalUniqueGenerator.ts": "9d71564e0719366b08a024bf9fdcda85c4bb6618f14b68e9c8538fde37d56e6c",
+      "packages/cardinal-engine/src/world/CardinalAdventurerGenerator.ts": "79a1c892f7cc1eafa720163636714fde386dfb10c3b25e3a6c55d462f22081f5",
+      "packages/cardinal-engine/src/world/CardinalCpuPlanner.ts": "a50fa779bb3f9d80535fe6e39cf7701ecd2a49e5d29e4c7d722de7422ab58302",
+      "packages/cardinal-engine/src/world/CardinalWorldRules.ts": "3c009d2a3db1629dc5f03972fc6a3967b66d00bd94ae1ce121186cc5cf6baeed",
+      "packages/cardinal-engine/tsconfig.json": "da2ff8a895c92033a1cb06dcdeedc3a077acf1ba12951eb9b95b059a7218bda2",
+      "packages/cardinal-mcp/package.json": "6a081ee10a4cd052b2d9b43f392e285e893234ccbd8ae2c61c82a8d9821fb78b",
+      "packages/cardinal-mcp/src/__tests__/mcp.test.ts": "a571256043e3e5064a5c6394ff7529f3cca5d9efc75f7a446f3f6c4cc361e544",
+      "packages/cardinal-mcp/src/__tests__/necromance-api.test.ts": "3e7ab17f460c7d627caf01f3a94dc091ce72fa9fe5c1d18892e4398b7f0b5a48",
+      "packages/cardinal-mcp/src/__tests__/necromance-authoring.test.ts": "90d31dff703e1f8b1b043b466b60ecda72ddc27729ca0d10168d0f92c466bdbc",
+      "packages/cardinal-mcp/src/__tests__/necromance-execution.test.ts": "b053bfb821a83289ae762ad3c7b33215d238eb50ebd5aba015c23a2872d0c688",
+      "packages/cardinal-mcp/src/__tests__/necromance-foundation.test.ts": "c63a7674a23740f1400f65b4fb54b9a4aebbf9d04427fed726c531bf2c43116e",
+      "packages/cardinal-mcp/src/__tests__/world-foundation.test.ts": "dde608fc8b7f0c67b9e427dc0fbf4ea5913a6b785ae3880d2110a7333ea1ea4c",
+      "packages/cardinal-mcp/src/authoring.ts": "a9e55bbd62108e87e868270248ef6ef6d24e122c2bc92257f2f32b901e9eaeff",
+      "packages/cardinal-mcp/src/execution/api.ts": "21c0c81f5eb4bfcd88e4b8ae49db8986758c74b421d8fd2d4f196ce40514c23f",
+      "packages/cardinal-mcp/src/execution/index.ts": "c01ad085bc2b20843a6cc3c8ac6e898d1c79f93c1655a753521003699c41d5e5",
+      "packages/cardinal-mcp/src/execution/server.ts": "366c80d8ffe6906984a2e170504f67a8c5f678711592b0f37f30c8c317ae618a",
+      "packages/cardinal-mcp/src/index.ts": "1c6999b2cf629c09ab8faea64e669086f58c89096553c6d9c228f05da8faa2a3",
+      "packages/cardinal-mcp/src/necromance.ts": "cc4bc3b354f66db63e6c31f42df55884960467152dff63639970a681d6b7eb6b",
+      "packages/cardinal-mcp/src/resources.ts": "f52b28992cdab7b234e566f7123fe1250cdf7e26afad8e47aaeed839722b9b8c",
+      "packages/cardinal-mcp/src/server.ts": "145e1ade40d65e6a1d51729cb95fa0c387804ba612f8fedaa1f5e0052a0c2fee",
+      "packages/cardinal-mcp/src/simulator/MonteCarloCTBSimulator.ts": "a8f06be4f84a920d7eddc7ba2cf224635045dfee246549ab06ec7c18ca9ff662",
+      "packages/cardinal-mcp/src/simulator/NecromanceCombatAuditor.ts": "01abcbef154c0a15cfb1685d0f0a7a32c297e522e91f1e589c1d669f79d23e6d",
+      "packages/cardinal-mcp/src/simulator/NecromanceOpeningAuditor.ts": "47262667d6ae50c610519539e5cbb7024d41869d157d48e6ea95704bdb20426d",
+      "packages/cardinal-mcp/src/simulator/NecromanceStoryAuditor.ts": "aefe891dbb58dc4a7b37a33d04b654c1d1f22889b7bcb6027507c94f7b133cee",
+      "packages/cardinal-mcp/src/simulator/WorldSimulationAuditor.ts": "cd7f4677343b5217f4abb7cd217d1d9153a25325311b13dc69c975a3d50102dd",
+      "packages/cardinal-mcp/src/toolDefinitions.ts": "daba8b92886252874f7aff601e907650b0e05ba73ea89c7372a63eb129e4dfea",
+      "packages/cardinal-mcp/src/tools.ts": "c326554b49b7ec13d178dce2613c68c02f3ee9f4c723ca55ef0a4a0b6372dd3a",
+      "packages/cardinal-mcp/src/validation.ts": "c23e79518946c57a9121fbd6429abcdc4b659e11141b708cc071d8ab04f07427",
+      "packages/cardinal-mcp/tsconfig.json": "da2ff8a895c92033a1cb06dcdeedc3a077acf1ba12951eb9b95b059a7218bda2",
+      "packages/core-runtime/package.json": "ac289b3b42fb4b478c0f818cbf8d306e7023960113d93dd09754580abdc48efc",
+      "packages/core-runtime/src/GameRuntime.ts": "40d955944ae6c642ceda48dfdb8fb6fbf87158dc761a126a5d71c1df46d1fcd9",
+      "packages/core-runtime/src/__tests__/necromance-combat.test.ts": "7a128fc68478a62d209ef804f877c508631c7f50f2f1caaecd406a185065edf6",
+      "packages/core-runtime/src/__tests__/necromance-form.test.ts": "dfd5a323450c9a760d2ad30e870de710a12e4633f21dbaddbfae9d27783598f7",
+      "packages/core-runtime/src/__tests__/necromance-lifecycle.test.ts": "4cdec77bdce88e4ffed48198af318c96d6d3efd379de4f0c3c578c3085231df1",
+      "packages/core-runtime/src/__tests__/necromance-opening.test.ts": "c06e96c1aa4c3edebb9c38a9aeb5458c81f56668354f4c044023b9e3aee3c0e1",
+      "packages/core-runtime/src/__tests__/necromance-story.test.ts": "85b803dc98dc2d488c18432478dc2e8f41dcb192c357ee0ff454a870cb321f01",
+      "packages/core-runtime/src/ai/AllyCombatAIEngine.ts": "10377400b2dd5a9d56e53a797071a05f432085a65780e9800eef1b35448f0b0b",
+      "packages/core-runtime/src/ai/CardinalEnemyAIEngine.ts": "8477b57f29985ceaecb87419b3392f3d3e2c66345bc93d03a38942f6632062b4",
+      "packages/core-runtime/src/cloud/CloudCheckpoint.ts": "8d1405bced1af8bec1283777ab3d3050dc5f5ae8c06288f6a37b8ba4beba721f",
+      "packages/core-runtime/src/cloud/CloudSyncController.ts": "052ad71d9692dc84174c7d1b27a5e2b3da3d1acc8b710923ecec069b842919d1",
+      "packages/core-runtime/src/combat/AuthorityEffectResolver.ts": "9e1e19414f95c4c025d8b8f19864eb24e5fd1aa10fe856cd1fe1470c78328442",
+      "packages/core-runtime/src/combat/AuthorityEquipmentResolver.ts": "ddded238bb99c18e3234964a80f29b715c2306e2ad5e4f771ae80a7f1cfe3def",
+      "packages/core-runtime/src/combat/AuthorityTrialBattle.ts": "a72b0661bdd57b1a6601db94fc9b52669525b45d5be2fa4eee773037663e8980",
+      "packages/core-runtime/src/combat/AuthorityTrialManager.ts": "1f4f3ff36d89c67a5f656c73f25b7553da4d4b77fad5db86535af87b02c81d3a",
+      "packages/core-runtime/src/combat/BossBattleCompiler.ts": "dc2fbfd332c4c443d6f712fdf339100dedce0ed5107694a78ad25222adf9fba6",
+      "packages/core-runtime/src/combat/BreakRecoveryManager.ts": "92d5f74215e5225eacd11b49b288c4b4cdd4548120dda8f461f2666c185df5d1",
+      "packages/core-runtime/src/combat/BuffStackingResolver.ts": "28b57b9248822f6877da8aea550b15d6c24c915fb6915a0d04574d6317d9fa1e",
+      "packages/core-runtime/src/combat/CTBTimelineEngine.ts": "9fe056094b20a10db0cc1f729cbed07e2e995ea996a82b29faf0b32eef0c651d",
+      "packages/core-runtime/src/combat/CombatDamageAndBuffResolver.ts": "9bdd6854e38177166a5f0c13c3b3712d607a4f3ce9e180627939218dc7328438",
+      "packages/core-runtime/src/combat/CombatPresentationJournal.ts": "274e7309c0d9b514ab0bebc150f0b8645e41b9634466df37b094d2e9cfce9197",
+      "packages/core-runtime/src/combat/CombatSession.ts": "5ba2953daa85394a1d51cc704c01bd368c546f5364c6aa367c80502511f3d51d",
+      "packages/core-runtime/src/combat/EnvironmentalAuraResolver.ts": "fcef58ce955f0aa8cdc288a86a743736acc063c6ac3f3c88d00c501c5250df93",
+      "packages/core-runtime/src/combat/EquipmentEffectResolver.ts": "dbd155139a9cb2772a49c35746115d452c0ad1d6d534d8401de8a9dcd0e8c3e9",
+      "packages/core-runtime/src/combat/ExperienceProgressionManager.ts": "11ba6b11051c29fb63a3e46dde13068370cd35dd2bd56f530cfb65208bfbab20",
+      "packages/core-runtime/src/combat/PartyFormationManager.ts": "f99ee261b7caa52b0c19fea4aa97b867189a58b4aa3a7942c9ef7bf641a1b68b",
+      "packages/core-runtime/src/combat/SkillMasteryManager.ts": "47669582a14bbe1f84f70e7a99429bdf7142a9786727ebe864e52b26158f9941",
+      "packages/core-runtime/src/combat/SoulEquipmentResolver.ts": "3e1d8b45583acb6b8fcb4bf0b0efbb49fa88845db2c0e04f142d857fe369ed47",
+      "packages/core-runtime/src/combat/SpecialCombatRuleManager.ts": "8e2648683a99d61a5c4a5c75b9eac7ecaa2bf99071ebc443aee8d3e3d411d81d",
+      "packages/core-runtime/src/combat/StatusAilmentManager.ts": "9edc1cb5586c9e0df6a5c7df982dd8433ec51842c14cec193456c041b20435c9",
+      "packages/core-runtime/src/combat/SwordSkillPlanner.ts": "8add44f9595a7fc0d39dd7c6b58e068fe12e1efdabed2421c24509649fe59b24",
+      "packages/core-runtime/src/combat/TelemetryEffectResolver.ts": "9c58df76e4bcad4846ede99964b2b3a484f4a299ddabacbe64d6749b5b101085",
+      "packages/core-runtime/src/combat/TelemetryRuntime.ts": "8524f8f45091f37fbdb67efc4f44050704cdcf4290e75bad21259cb9ef2707bc",
+      "packages/core-runtime/src/combat/TrapConditionManager.ts": "9ee4c59751fd2cf55f4bcec22b5dd611c98e4e24e41febc3a3d75c0eb55fc995",
+      "packages/core-runtime/src/combat/WeaponProficiencyManager.ts": "4a996f0c2b443a2a5885c964e60ac38d970cc4e36b118db993ee77f7c8780f66",
+      "packages/core-runtime/src/combat/types.ts": "795af103bb899ec0a2f92e2c9793073e2ac1ee5789879a733ce297335ed7c23b",
+      "packages/core-runtime/src/dungeon/CampaignQuestManager.ts": "49397eed40aac792a46128b03ec2a0b3e244c8fcd07685a0ba7f796af39b6258",
+      "packages/core-runtime/src/dungeon/FloorProgressionAndReconManager.ts": "c20cba7a6f58bfa8a7e8c3b13478bb1620e873b2e57a1191eb1e8277caf0cd61",
+      "packages/core-runtime/src/dungeon/PartyQuestManager.ts": "61f70bb628af2f371266d8029315085b5535ac86a070a792b4603f97d11a97a8",
+      "packages/core-runtime/src/events/GlobalEventBus.ts": "4d7588c0303342db251e7fa89c2180d8fd12a27a0c17738522bdd6e1b1a8e936",
+      "packages/core-runtime/src/index.ts": "bb19a4ef9ed07a1cb83fff9d936b65d6c019cff9cfea335edecc8ae415992c07",
+      "packages/core-runtime/src/loot/CardinalLootResolver.ts": "d46c640ca29891eb6a7ea8e20b7316af7b765894bfdd1f097f4f9ccdc2713ef9",
+      "packages/core-runtime/src/narrative/NarrativeRuntime.ts": "55a2aa8e88efa331c754dbc6ea76d3693dfc9b297ab44a91862fae32874e773a",
+      "packages/core-runtime/src/narrative/NecromanceOpeningRuntime.ts": "103b7b51b69e61cc8c4e160eab6c67536424225c55822d5199969545ac1ab773",
+      "packages/core-runtime/src/narrative/NecromanceStoryRuntime.ts": "5dedfea1d4fea72d320baaf3bcb6d44ff52e52e4c8a5892da9a4ba99bdbbdad2",
+      "packages/core-runtime/src/necromance/NecromanceCombat.ts": "ad6576657c2549c4d60373bedd5ae23c81efed3fd8e63ddd81fc0bb8e5b020e0",
+      "packages/core-runtime/src/necromance/NecromanceForm.ts": "42d088cbe782cac25a02f64524a3c2212980bde7ed31ddf68403894b89942c82",
+      "packages/core-runtime/src/necromance/NecromanceRuntime.ts": "fbaf177f4605efd1df1c0200d07ee8779853aaa195d8e4ffce87f3e9c51337df",
+      "packages/core-runtime/src/necromance/NecromanceSaveCodec.ts": "bed4e847dd23aead0eb24f065880dfeaca02e1964c9cd0b045a97d0388a95ea9",
+      "packages/core-runtime/src/necromance/NecromanceSaveStore.ts": "42715002a38a156f83c64459276cfba6c1142a47e9a6ed4970804b88ec916657",
+      "packages/core-runtime/src/necromance/NecromanceState.ts": "ff2c7e8841ace7d6817442a354bc8f15296eb05e2c92298716b05174364338ff",
+      "packages/core-runtime/src/necromance/NecromanceValidation.ts": "7a02991eba3d088a3cad23be7ea251bbd9b7c4ca23d544e6487072adeb1bbd24",
+      "packages/core-runtime/src/store/CardinalTextContextBuilder.ts": "8601b9acf690ba803fb5e9a26f1dc3539e404d5cb12b6489e016196b881b5272",
+      "packages/core-runtime/src/store/GameSaveStore.ts": "01b669b0cf90a190a139add93ee1987f52e3d469e6c327e1ddc0bbc2b56c4ae0",
+      "packages/core-runtime/src/store/LocalSaveCodec.ts": "e697049f8f67821d44522791d1f6d6eb3a5b61df3e181a0da2e5cef31e8fdda1",
+      "packages/core-runtime/src/store/LocalSaveStorage.ts": "b3a5d5094e1ef916e237f9518ab810a2b63f24a32eea95287f118103aedd07e6",
+      "packages/core-runtime/src/store/ResolvedFloor.ts": "ffa8e53c44728f2d5eeb6ae0d9fd1006873349d1661970bcaa45a5493dec8293",
+      "packages/core-runtime/src/town/AllyTownBatchProcessor.ts": "87b04f803f699544a9177e130cd6c74ad4c8a56c448631f3be67c3fd149d7a2f",
+      "packages/core-runtime/src/town/AssetTransaction.ts": "4c25ef926b4ae14dca8831278c47abe65a0c8e13b57cbf81ef9ac931f5d1085e",
+      "packages/core-runtime/src/town/BlacksmithAndSoulLabEngine.ts": "cff11b5958e56aee2ae8d8f37ab55db81f40cd520cdc032f229ad948d35255e5",
+      "packages/core-runtime/src/world/CpuExpeditionPlanner.ts": "acd352a251f89fc87fe2f4d110f06e2cfcf90b84ab00ac777ea41960dc1f90a8",
+      "packages/core-runtime/src/world/CreateWorld.ts": "d3bf08c17da3f01d8e67e31c66630e33a28b590d0d6b46c3cd63ecf08929aee4",
+      "packages/core-runtime/src/world/PartyDomainContext.ts": "600357206c7977be8e815ca9a7aff4ff204eb594d67ddbbc72db1e083507500b",
+      "packages/core-runtime/src/world/WorldCommandValidation.ts": "220dd1f058c03266c95c1c683fdb3cfc294b79fa56a93cd89f4a59381eb3b95d",
+      "packages/core-runtime/src/world/WorldRuntime.ts": "5bf21e5bf45dfd984bd95bbd21a71899f3f52a7a3776532f29c7397ec2403ce8",
+      "packages/core-runtime/src/world/WorldSaveCodec.ts": "daa1cda81da98b59a3416c851a453a4245bb4e42b2d066c83ae7161392dd11fc",
+      "packages/core-runtime/src/world/WorldSaveStore.ts": "3d97f8bbe37a429cacc046f47ffdb8abe1c79b488009b64e3e9afd923bad834b",
+      "packages/core-runtime/src/world/WorldTypes.ts": "db9c80d6d5efa93dbd2e4ef8043050ebcae9760a05895b0f97735b69f539468f",
+      "packages/core-runtime/tsconfig.json": "da2ff8a895c92033a1cb06dcdeedc3a077acf1ba12951eb9b95b059a7218bda2",
+      "packages/ui-client/index.html": "0b14d0a5064dd5ca6b3bdc51817270bc19bef347c3ad1eff120173f9946a2e3a",
+      "packages/ui-client/necromance-display.html": "c0848111bd5edfb60eef628718d822b8cf04ececf93989145762d9403b2a9a71",
+      "packages/ui-client/necromance-opening.html": "5229ed95d2884542898c89416a03ca47c5a772b97a48393ed8074d8f985e9556",
+      "packages/ui-client/necromance-tactics.html": "7fdec93eb2f42907c1d88aa3067dfcbcac039125ee333bb7bef1c5ed135e1944",
+      "packages/ui-client/package.json": "654c35452767ef63d067cefb29a739bd1feedb519baa18b79516e25103ae502d",
+      "packages/ui-client/playwright.config.ts": "8a5d669e60e003bf32b607ac9a77a959637c960557f236499eee37e9e9b75555",
+      "packages/ui-client/src/BattleScreen.ts": "6854be7fabab830662aba9f55634cf44865f457357e88ab4893c68decc5cc4d6",
+      "packages/ui-client/src/BattleText.ts": "9f744a9a6bf5a4ba086e50ad785764f4d8d65a1bcf2bb78d9b7b2ebc01583e23",
+      "packages/ui-client/src/SupportScreens.ts": "385850ab4b6641ea0cc553e6272734da2424cb4c16ab7d1a4aa067fc3833255e",
+      "packages/ui-client/src/UIPrimitives.ts": "b89c5696100c9ef5524bcb669ff019e08e0b8ae0b42c8230c32d2a93dab282be",
+      "packages/ui-client/src/WorldScreen.ts": "1c4eee0ad30c59ffda5c3883eaaa8caf56112d62902ceecf2fe22553b56a80b2",
+      "packages/ui-client/src/battle.css": "1a421b4235f2af8e5f3fcd6335431da39630b73bcd764b0c4ccfe4b6ca571bbb",
+      "packages/ui-client/src/entry.css": "df6ecacb78e8b8b5108570f7193296dd8df430fb7235d8b4fd1d55347e1f5a70",
+      "packages/ui-client/src/main.ts": "6399333d7bd9ba12cb5d02d3b9508edc3b1da3670ea4252d6ca0b253fcbb7380",
+      "packages/ui-client/src/necromance/BattleArtwork.ts": "deac7c65abfa86f4274a2fc1070596f602aab001573c616f4b7251b98f644d08",
+      "packages/ui-client/src/necromance/BattlePlayback.ts": "b0de36e7bc5fdae9324f547c7f9b6782cec5e77e58b5581636514e10df0a0eb7",
+      "packages/ui-client/src/necromance/DisplayBattle.ts": "273d2ddcc1438341af4e1cfffb1961343c68d958bce78a91f6ff4e56d5ac6318",
+      "packages/ui-client/src/necromance/DisplayFixtures.ts": "15b18c1fa080a71a094810591e6ad7a19a5950fea0fce414b339d99486c66343",
+      "packages/ui-client/src/necromance/DisplayStudy.ts": "92e255db1ff9214ecb079412de1ff4a47d9502a9ed79f5fc2bb03c5c84453d49",
+      "packages/ui-client/src/necromance/OpeningApp.ts": "fec94657aa49c14ddf9dd2317414c29b64226952f43f55fb8a07d3f9e5501dcd",
+      "packages/ui-client/src/necromance/OpeningChoices.ts": "7987d1cf89e5743cab4b3262a20ba0a54950a4799db1a20ab1ac585557971df0",
+      "packages/ui-client/src/necromance/OpeningView.ts": "aa1deb2cca1affc0fa755f4536ae237378d4cfb56c8c04ddcb93116d08203974",
+      "packages/ui-client/src/necromance/TacticalBattle.ts": "59b8b86106802b336949081e2eb04022d91b2dfa74e233a76735b7fbee980feb",
+      "packages/ui-client/src/necromance/TacticalStudy.ts": "270703509acb87afad0fa7ccd797d1fc14757a11593db671c54fdc072e2e72a8",
+      "packages/ui-client/src/necromance/display.css": "794c6f2d406469804066edaff6eafa65ff87f11f0f8c965b5ff1d1aeb0cbaab0",
+      "packages/ui-client/src/necromance/opening.css": "9b16c2f96b66b7fca47f0be76123e8721816666c428bf79d186d3dba5f888a82",
+      "packages/ui-client/tests/battle-language.spec.ts": "e2461f033a457726bdcbf52d304dda27135352266b75e44d0e826cd60d83af3a",
+      "packages/ui-client/tests/game.spec.ts": "1ebb38ea06c60c6d6123ef7b33eca9ccee74674a0c1a4f9c974e2bb738f304f6",
+      "packages/ui-client/tests/necromance-display.spec.ts": "1ab2c0809480e6e2edc85c2d8c7718766bb1406654dce40f4fe0a78ecb88e222",
+      "packages/ui-client/tests/necromance-opening.spec.ts": "e0bdd6fa611fc4dae2b53fdcb6055afbe36d61a6d4f277f4e5bded57e11dd166",
+      "packages/ui-client/tests/necromance-presentation.spec.ts": "9debd73f034d8bfb8ba7a720bbe6b098558213a6c702bb8df6a6964d62b7e7ea",
+      "packages/ui-client/tests/necromance-tactics.spec.ts": "fac192c568265d2c0f783d09798542c860ccd1dadb94e13a5fbe16495bd46c80",
+      "packages/ui-client/tests/world.spec.ts": "788ad4f182e786163f851e6e411ee20e46129c3ddcc02c8f7046d0477d463c75",
+      "packages/ui-client/tsconfig.json": "1d8b0bbd3ec01c9c134da56211f97eb7a56fc5560aaaa4ae7e679e154617f861",
+      "packages/ui-client/vite.config.ts": "bf16401cc273399ac72b29e79a3a483df09355a30a79bf825d1e6e9c541deac6",
+      "scripts/__tests__/necromance-provenance.test.mjs": "50c7c1e3c47d47dda17da866ee1085261cf17ed764060f6dd402602e00df1943",
+      "scripts/__tests__/necromance-story.test.mjs": "be125bf3f609bad9708d17a50bea43b7138b78cb478d7eddd8476bc568f65be4",
+      "scripts/__tests__/necromance-verification.test.mjs": "ab3952af42b2703ecf7bc478275bd382ea0bc6a0eab012adc9bf024d90673ec9",
+      "scripts/audit-necromance-authoring.mjs": "690ac79c305263d39bd0b04637d44648a829583f4091a703c57b2594ddcb37d5",
+      "scripts/audit-necromance-combat.mjs": "61305ae07a724596814c0ee6e5015bb27b43f105be84ea2ad7ab8240ba7fcb8a",
+      "scripts/audit-necromance-display.mjs": "37d848168eb6eb7ab7082f4952df98511f3379cf3decade41f0db8f128dac2fa",
+      "scripts/audit-necromance-foundation.mjs": "be147b1d3a9087157b5d04c3ea55883bca56498fe0b6e41682f838cf3e1eecd3",
+      "scripts/audit-necromance-legacy-ledger.mjs": "1586fa0aa9ae2a481744b32a5fd699d7232a12ae238e192436933d5de91f8914",
+      "scripts/audit-necromance-mcp.mjs": "3e9d56434b7846dbc3d76573733cd1937d590de958230f04704e4171356b64db",
+      "scripts/audit-necromance-opening-design.mjs": "e382a1c83cc9ca18304346d5c7f222bef8f808f06230d8f6ddb8801d4f3cd289",
+      "scripts/audit-necromance-opening.mjs": "9ced3d4d284d86a59ae617078044389cecf4ca19bb36229466206546f3215c11",
+      "scripts/audit-necromance-provenance.mjs": "aad930be6cd9b4021aac40eee8ce94cb6893eeb4e5447820a0c0e1b3f4be8d20",
+      "scripts/audit-necromance-save-contract.mjs": "91804868ae4190ff90110d12b1112989ffc353368e5cf5728695430f2413c29c",
+      "scripts/audit-necromance-story.mjs": "817ea6c0eee44500b8b6f5189d63d725db68dff10e8d22cd49450aba6008c720",
+      "scripts/bake-necromance-authoring.mjs": "65d8f39a168b1b9b079cd0333e70376711d54fe4243a8e447b0163aa72d8f330",
+      "scripts/bake-necromance-story.mjs": "da5baad52df768c15e112c93419247ac745825a8f43365df6ac57b563533b314",
+      "scripts/build-service-worker.mjs": "53d738b7544d21fbc50e8c43c1f7cde30ed2241526f925051b20281aef2b4e0a",
+      "scripts/check-necromance-bake-export.mjs": "9ba8df222d02f4b031be4fcdd1feaeb1fca5654dd29427e48ca61ee871dd3eab",
+      "scripts/check-reproducible-build.mjs": "0081e9a3fe5d5bab84f3c68a74dd6c10092905d7658f971cc3441364a32b060d",
+      "scripts/lib/necromance-provenance.mjs": "ad73aa399d9c88a8fa63c944f61654c65d6aeb6f93d2f238e852909718dc6f0e",
+      "scripts/lib/necromance-verification.mjs": "15ec7588212e08dc01bc5a1fb1b99b16c7ef21bd4408b7005a426c387bce654d",
+      "scripts/sync-masters.mjs": "5775b69804f38b7c26f6d05c0e3341461f6b954297567bfc662a34cae6e6ccb4",
+      "scripts/sync-necromance-authoring.mjs": "e5b8cea48321ec48f9c1ca6c1167b2beee4f10c8c8f928b8666972b836e73727",
+      "scripts/sync-necromance-foundation.mjs": "9fb3f5c471adf224b57bde981544179b269916fd6befe5e6877d6eb64f1a3e06",
+      "scripts/sync-necromance-mcp.mjs": "19c72457b58bb1f0bce6389d97f1e1a9f52ce1f13f239b91a5158afc61677346",
+      "scripts/sync-necromance-provenance.mjs": "6efc93db549a33d967a6c0fc27b60c3d5b298998ed56e466340208565b2c943a",
+      "scripts/sync-necromance-story.mjs": "c0cc4d7fc3e83f988b4496dcc2051a1d9e360ea627f47c34258b4b16063db5cd",
+      "scripts/verify-necromance.mjs": "8721a0e536a9805a6cfe08105b0f975732a67217a06b8dd219586f3eab0f65e1",
+      "tsconfig.base.json": "469a40b41594bc572e57021bfb53f7f857604f4acdcb7509a2b5eb0d202a08d3"
+    },
+    "digest": "0a0e986ca8427b97b2f7f7c7ec22b834aea8b0a1a2e8b84ac105e10f95deec43"
+  },
+  "passed": true,
+  "gates": {
+    "presentationUi": {
+      "status": "PASSED",
+      "scope": "COMMITTED_COMBAT_PRESENTATION_AND_MEDIA_CONTROLS"
+    },
+    "tacticalUi": {
+      "status": "NOT_EVALUATED",
+      "scope": "REGISTERED_TACTICAL_UI_AND_ISOLATED_FORM"
+    },
+    "openingUi": {
+      "status": "NOT_EVALUATED",
+      "scope": "NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB"
+    },
+    "display": {
+      "status": "NOT_EVALUATED",
+      "scope": "CHROME_DISPLAY_BASELINES_AND_LEGACY_UI_COMPATIBILITY"
+    },
+    "story": {
+      "status": "NOT_EVALUATED",
+      "scope": "REGISTERED_OPENING_NARRATIVE_ONLY_NOT_FULL_CHAPTER_GAME"
+    },
+    "opening": {
+      "status": "NOT_EVALUATED",
+      "scope": "HEADLESS_OPENING_ROUTES_RESULTS_KNOWLEDGE_NOT_FORMAL_NARRATIVE_BAKE"
+    },
+    "nb2": {
+      "status": "NOT_EVALUATED",
+      "scope": "HEADLESS_LIFECYCLE_COMMAND_FORM_AND_CONTROLLED_COMBAT_ONLY"
+    },
+    "nb1": {
+      "status": "NOT_EVALUATED",
+      "scope": "FOUNDATION_CONTRACT_STATIC_AUTHORING_AND_PROVENANCE_ONLY"
+    },
+    "game": {
+      "status": "NOT_READY",
+      "reason": "Later runtime, reachability, natural-play and device evidence is unavailable. Task DONE labels and legacy tests cannot satisfy this gate."
+    }
+  },
+  "finishedAt": "2026-11-06T08:03:59.558Z",
+  "exitCode": 0
+}

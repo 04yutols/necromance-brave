@@ -94,6 +94,7 @@ export * from './visual/CardinalBattleEnvironment.js';
 export * from './visual/BattleEnvironmentSite.js';
 export * from './visual/CardinalBattleLighting.js';
 export * from './visual/StudioEnemyReadability.js';
+export * from './visual/NecromanceBattlePresentation.js';
 
 export * from './necromance/NecromanceTypes.js';
 export * from './necromance/NecromanceRules.js';

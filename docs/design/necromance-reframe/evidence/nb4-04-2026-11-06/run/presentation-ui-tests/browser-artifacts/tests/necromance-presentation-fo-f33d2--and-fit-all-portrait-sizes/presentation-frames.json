@@ -1,0 +1,137 @@
+{
+  "frames": [
+    {
+      "scenario": "rescue",
+      "width": 320,
+      "height": 568,
+      "artHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "stageWidth": 320,
+      "contentWidth": 320,
+      "stageHeight": 454,
+      "contentHeight": 454
+    },
+    {
+      "scenario": "rescue",
+      "width": 390,
+      "height": 645,
+      "artHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "stageWidth": 363,
+      "contentWidth": 363,
+      "stageHeight": 516,
+      "contentHeight": 516
+    },
+    {
+      "scenario": "rescue",
+      "width": 390,
+      "height": 844,
+      "artHeights": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "stageWidth": 390,
+      "contentWidth": 390,
+      "stageHeight": 675,
+      "contentHeight": 675
+    },
+    {
+      "scenario": "rescue",
+      "width": 430,
+      "height": 932,
+      "artHeights": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "stageWidth": 430,
+      "contentWidth": 430,
+      "stageHeight": 746,
+      "contentHeight": 746
+    },
+    {
+      "scenario": "demon",
+      "width": 320,
+      "height": 568,
+      "artHeights": [
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "stageWidth": 320,
+      "contentWidth": 320,
+      "stageHeight": 454,
+      "contentHeight": 454
+    },
+    {
+      "scenario": "demon",
+      "width": 390,
+      "height": 645,
+      "artHeights": [
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "stageWidth": 363,
+      "contentWidth": 363,
+      "stageHeight": 516,
+      "contentHeight": 516
+    },
+    {
+      "scenario": "demon",
+      "width": 390,
+      "height": 844,
+      "artHeights": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "stageWidth": 390,
+      "contentWidth": 390,
+      "stageHeight": 675,
+      "contentHeight": 675
+    },
+    {
+      "scenario": "demon",
+      "width": 430,
+      "height": 932,
+      "artHeights": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "stageWidth": 430,
+      "contentWidth": 430,
+      "stageHeight": 746,
+      "contentHeight": 746
+    }
+  ],
+  "pageErrors": []
+}

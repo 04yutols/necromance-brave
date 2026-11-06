@@ -1,0 +1,64 @@
+import { NecromanceOpeningRules, necromanceSilhouette } from '@necromance/cardinal-engine';
+import type { NecromanceSilhouette } from '@necromance/cardinal-engine';
+import type { NecromanceSave } from '@necromance/core-runtime';
+import { uiEscape as esc } from '../UIPrimitives.js';
+
+const shapes: Record<NecromanceSilhouette, string> = {
+  hero: `<path class="art-cloth" d="M32 18l-9 10-7 31 19-6 13 5-4-31-7-9z"/>
+    <path class="art-metal" d="M27 24l6 4 6-4 3 17-9 6-8-6zM29 48l-4 14h8l3-12 4 12h8l-6-17z"/>
+    <path class="art-metal" d="M26 10l6-6 8 6 2 11-9 5-9-5z"/><path class="art-light" d="M28 15l5 2 5-2"/>
+    <path class="art-line" d="M25 29l-7 13 7 4m16-16 8 11 5-5"/><path class="art-blade" d="M44 47l5-4 14-28 1 9-13 22-3 5z"/>
+    <path class="art-blade" d="M44 41l10 6-2 3-10-6z"/><path class="art-thread" d="M32 31q-9 4-2 8l6-6-2-3z"/>`,
+  demon: `<path class="art-cloth" d="M32 17L15 24 9 49l13-5-6 15 16-4 10 4 1-13 13 5-5-27-14-7z"/>
+    <path class="art-metal" d="M25 12L17 4l4 16 6 5 4-1 6 2 8-10 2-13-11 11zM21 30l10 3 10-5 2 14-10 8-11-8zM26 46l-6 16h9l6-13 4 13h9l-8-17z"/>
+    <path class="art-line" d="M21 29l-7 13 7 1m22-15 8 9 5-5"/><path class="art-blade" d="M44 47l7-6 11-24 2 12-9 15-5 7z"/>
+    <path class="art-light" d="M25 18l6 2 6-2"/><path class="art-thread" d="M28 36l5-6 6 5-6 8z"/>`,
+  wolf: `<path class="art-cloth" d="M7 44l7-12 19-4 9 4 7-10 7 6 3 7 9 3-8 6-10-1-7 8-24-3z"/>
+    <path class="art-metal" d="M44 32l4-13 6 10 4-6 2 12 8 4-8 4-11-1z"/>
+    <path class="art-line" d="M13 36l-7-2-3-7m19 20-4 10-5 1m18-11-1 12h-6m15-10 9 7h7m-9-12 11 8 5-1"/>
+    <path class="art-rib" d="M19 36l11-4 11 4m-16-2-2 8m8-9-2 10m8-9-1 9"/><path class="art-light" d="M53 34l5 1"/>`,
+  shell: `<path class="art-cloth" d="M14 43l8-14 15-5 16 6 8 12-8 8H20z"/>
+    <path class="art-metal" d="M19 40l9-12 12-3 9 5 4 11-9 5H27zM49 37l10-2 6 7-7 6-8-2z"/>
+    <path class="art-line" d="M23 36l-11 4-7 10m15-8-12 7-4 8m20-10-7 5-5 8m17-10-6 8 1 4m26-26 9-8 8 3m-13 12 11 3 3 8m-18-9 9 7 4 7m-18-10 5 9-1 5"/>
+    <path class="art-rib" d="M28 31l5 5-3 7m9-15 4 6-4 9"/><path class="art-light" d="M55 41l6 1"/>`,
+  wisp: `<path class="art-cloth" d="M34 7L23 20l-2 9-10 18 11-2-2 11 12-9 2 13 8-15 7 8-3-17-1-16z"/>
+    <path class="art-metal" d="M26 20l8-7 7 9-2 14-7 3-7-7z"/><path class="art-light" d="M28 24l4 2 6-2"/>
+    <path class="art-line" d="M23 28L13 35m30-5 13 7"/><path class="art-rib" d="M14 58l8-4m18 10 7-5m5-3 6-6"/>`,
+  guardian: `<path class="art-cloth" d="M6 55l11-19 6-3 10-10 16 3 10 11 6 19-9-3-8-11-8 12H21l-6 5z"/>
+    <path class="art-metal" d="M15 39l10-13 11-6 11 6 9 15-14 5-7-7-10 7zM46 30l8-11 5 7-3 11z"/>
+    <path class="art-line" d="M23 43l-7 15h-6m20-12-5 14h-6m31-15 6 13h7"/>
+    <path class="art-light" d="M38 34l5 1 5-2"/>`,
+  living: `<path class="art-cloth" d="M27 20l-6 9-5 27 20 2 13-5-8-24-5-9z"/>
+    <path class="art-metal" d="M27 13l5-8 7 6 2 12-10 4-7-6zM26 54l-2 9h8l3-9 4 9h8l-5-11z"/>
+    <path class="art-line" d="M28 30l-9 10m21-12 12 12v6"/><path class="art-blade" d="M47 44h10l2 10-7 3-6-4z"/>
+    <path class="art-light" d="M29 17l7 1"/>`,
+  unknown: `<path class="art-cloth" d="M9 50l10-22 17-11 18 14 9 20-17 7-21-2z"/><path class="art-light" d="M27 37h16"/>`,
+};
+
+export function battleArtwork(save: NecromanceSave, name: (id: string) => string) {
+  const battle = save.combat!, control = battle.control;
+  const encounter = save.story?.encounters[battle.encounterId];
+  const concealed = encounter && NecromanceOpeningRules.encounter(encounter.definitionId).origin === 'UNKNOWN';
+  const enemyId = concealed ? undefined : battle.definition.speciesId;
+  const roleLabels = { PROTAGONIST: '主人公', UNDEAD: '死霊', ENEMY: '敵', RESCUE: '生者' };
+  const order = [...battle.participants.filter(actor => actor.role !== 'ENEMY'), ...battle.participants.filter(actor => actor.role === 'ENEMY')];
+  return `<div class="nb-tableau" aria-label="戦場の配置">
+    ${order.map(actor => {
+      const isHero = actor.role === 'PROTAGONIST';
+      const speciesId = actor.role === 'ENEMY' ? enemyId : save.actors.undeadById[actor.id]?.origin.speciesId;
+      const shape = necromanceSilhouette(actor.role, speciesId, isHero && control?.form?.state.kind === 'ACTIVE');
+      const resource = save.inventory.resourcesByOwner[actor.id];
+      const ratio = Math.max(0, Math.min(100, resource.hp / actor.stats.maxHp * 100));
+      return `<figure class="nb-unit" aria-label="${esc(roleLabels[actor.role] + '　' + name(actor.id))}"
+        data-art-actor="${esc(actor.id)}" data-art-role="${actor.role}" data-shape="${shape}"
+        data-down="${resource.hp === 0}" data-tell="${actor.role === 'ENEMY' && !!control?.enemyIntent}" data-target="${control?.enemyIntent?.targetId === actor.id}">
+        <svg class="nb-silhouette" viewBox="0 0 72 68" aria-hidden="true"><ellipse cx="35" cy="62" rx="26" ry="4" class="art-shadow"/>
+        <g>${shapes[shape]}</g><g class="art-sigil"><ellipse cx="35" cy="39" rx="25" ry="23"/>
+        <path d="M35 12l28 27-28 27L7 39zM17 39h36M35 21v36"/></g></svg>
+        <figcaption title="${esc(name(actor.id))}">${esc(actor.role === 'RESCUE' ? '生者' : name(actor.id))}</figcaption>
+        <div class="nb-art-hp" role="meter" aria-label="${esc(name(actor.id))}のHP" aria-valuemin="0" aria-valuemax="${actor.stats.maxHp}" aria-valuenow="${resource.hp}">
+          <span style="width:${ratio}%"></span></div>
+      </figure>`;
+    }).join('')}
+  </div>`;
+}

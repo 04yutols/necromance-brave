@@ -97,3 +97,7 @@ storyの専用engine/runtime/export/APIテストと完全到達監査が成功�
 ## NB4-03の戦闘判断 profile
 
 `npm run verify:necromance:tactical-ui -- --output dist/necromance-verification/tactical-ui-UNIQUE` は共通ビルド後、通常の序盤Chrome操作、任意指示と味方対象の実行、4寸法の戦闘判断、隔離した魔神化の発動・解除・回復・codec再開を実行する。正規指揮/形態テスト、実行APIのCLI/stdio/localhost SSE、正規Runtimeの1,000戦と追加250比較で挙動を照合する。ブラウザーの対象範囲に対応する `tactical-ui` だけを証拠から判定する。正式な物語習得と実機・人手評価は別工程で、gameは `NOT_READY` を維持する。[戦闘判断UI契約](necromance_tactical_ui_spec.md)
+
+## NB4-04の戦闘演出 profile
+
+`npm run verify:necromance:presentation-ui -- --output dist/necromance-verification/presentation-ui-UNIQUE` は共通ビルド後、序盤と戦闘判断の既存Chrome試験、造形と演出のChrome試験、検証ゲートの回帰を実行する。保存結果と被害表示を照合し、効果音と振動の呼び出し、動きを減らす設定、再読込の重複防止を確認する。形態と救援の隔離条件を4寸法で撮影する。物理端末での振動・音質と人手レビューは別に扱い、gameは `NOT_READY` を維持する。[戦闘演出契約](necromance_battle_presentation_spec.md)

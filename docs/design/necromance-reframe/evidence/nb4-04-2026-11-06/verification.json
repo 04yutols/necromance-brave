@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "NB4-04",
+  "taskStatus": "DONE",
+  "scope": "COMMITTED_COMBAT_PRESENTATION_AND_MEDIA_CONTROLS",
+  "sourceBaseCommit": "22cfd2018c883d7ca6bf672d4a35427b1de2efd1",
+  "passed": true,
+  "rulesetVersion": "NB-NARRATIVE-1.0.0",
+  "presentationVersion": "nb-opening-presentation-1.0.0",
+  "profile": {
+    "steps": 10,
+    "playwrightTests": 9,
+    "gateTests": 23,
+    "sourceDigest": "0a0e986ca8427b97b2f7f7c7ec22b834aea8b0a1a2e8b84ac105e10f95deec43",
+    "logAndArtifactHashesVerified": true,
+    "report": "run/report.json"
+  },
+  "viewportFrames": {
+    "opening": 20,
+    "tactical": 16,
+    "presentation": 8
+  },
+  "observedCue": {
+    "version": "nb-opening-presentation-1.0.0",
+    "cueEventId": "N_event_66c06f921ccd8944c774ee53afcd813d",
+    "hit": {
+      "actorId": "N_hero_a13b6bb169a1a4b71b2fee01dd9d37ef",
+      "targetId": "N_enemy_f6b85652c4691230096ef2c4b2734e73",
+      "abilityId": "NRA_HERO_ATTACK",
+      "opportunitySeq": 1,
+      "reason": "PLAYER",
+      "fallbackReason": null,
+      "spCost": 0,
+      "damage": 106,
+      "effective": true
+    },
+    "optInAudioCalls": 1,
+    "optInVibrationCalls": 1,
+    "reducedMotionCalls": 0,
+    "replayedCalls": 0,
+    "motionCalls": 2,
+    "receipt": {
+      "path": "run/presentation-ui-tests/browser-artifacts/tests/necromance-presentation-th-9ecf3-le-without-sound-and-motion/committed-cue.json",
+      "sha256": "627d1a11635e76c091c85210bde4814d56dcf771973011a5e7955f492effe3ef"
+    }
+  },
+  "gates": {
+    "presentationUi": {
+      "status": "PASSED",
+      "scope": "COMMITTED_COMBAT_PRESENTATION_AND_MEDIA_CONTROLS"
+    },
+    "tacticalUi": {
+      "status": "NOT_EVALUATED",
+      "scope": "REGISTERED_TACTICAL_UI_AND_ISOLATED_FORM"
+    },
+    "openingUi": {
+      "status": "NOT_EVALUATED",
+      "scope": "NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB"
+    },
+    "display": {
+      "status": "NOT_EVALUATED",
+      "scope": "CHROME_DISPLAY_BASELINES_AND_LEGACY_UI_COMPATIBILITY"
+    },
+    "story": {
+      "status": "NOT_EVALUATED",
+      "scope": "REGISTERED_OPENING_NARRATIVE_ONLY_NOT_FULL_CHAPTER_GAME"
+    },
+    "opening": {
+      "status": "NOT_EVALUATED",
+      "scope": "HEADLESS_OPENING_ROUTES_RESULTS_KNOWLEDGE_NOT_FORMAL_NARRATIVE_BAKE"
+    },
+    "nb2": {
+      "status": "NOT_EVALUATED",
+      "scope": "HEADLESS_LIFECYCLE_COMMAND_FORM_AND_CONTROLLED_COMBAT_ONLY"
+    },
+    "nb1": {
+      "status": "NOT_EVALUATED",
+      "scope": "FOUNDATION_CONTRACT_STATIC_AUTHORING_AND_PROVENANCE_ONLY"
+    },
+    "game": {
+      "status": "NOT_READY",
+      "reason": "Later runtime, reachability, natural-play and device evidence is unavailable. Task DONE labels and legacy tests cannot satisfy this gate."
+    }
+  },
+  "notExecuted": [
+    {
+      "id": "acquisition-save-runtime",
+      "tasks": [
+        "NB2-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented lifecycle requires its explicit runtime tests in this run."
+    },
+    {
+      "id": "combat-runtime",
+      "tasks": [
+        "NB2-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Command combat is only verified by its explicit runtime profile."
+    },
+    {
+      "id": "form-runtime",
+      "tasks": [
+        "NB2-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented transformation requires its explicit runtime tests in this run."
+    },
+    {
+      "id": "combat-1000",
+      "tasks": [
+        "NB2-04"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented 1000-trial audit requires its complete runtime evidence in this run; legacy trials cannot satisfy it."
+    },
+    {
+      "id": "opening-runtime",
+      "tasks": [
+        "NB3-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented opening routes/results/knowledge require their runtime tests and full normal-command paths in this run."
+    },
+    {
+      "id": "playable-narrative",
+      "tasks": [
+        "NB3-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Registered opening narrative requires its engine/runtime/export tests and full normal-command reachability evidence in this run."
+    },
+    {
+      "id": "full-chapter-narrative",
+      "tasks": [
+        "NB6-01",
+        "NB6-02"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Twelve chapters and EX have static causal definitions only; opening reachability does not establish later chapter runtime or prose."
+    },
+    {
+      "id": "display-baseline",
+      "tasks": [
+        "NB4-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Display baselines require the matching Chrome captures and legacy UI regression in this run."
+    },
+    {
+      "id": "tactical-ui",
+      "tasks": [
+        "NB4-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires the normal UI commands, portrait matrix and isolated form study."
+    },
+    {
+      "id": "world-runtime",
+      "tasks": [
+        "NB5-01",
+        "NB5-02",
+        "NB5-03"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "No new clock, CPU expeditions or event runtime audit."
+    },
+    {
+      "id": "ui-natural-device-release",
+      "tasks": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02",
+        "NB7-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Human natural-play review, devices and publication require separate evidence."
+    }
+  ]
+}

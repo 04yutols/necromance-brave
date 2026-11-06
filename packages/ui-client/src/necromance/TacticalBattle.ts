@@ -3,6 +3,9 @@ import type { NecromancePolicy } from '@necromance/cardinal-engine';
 import { abilityUnavailable, canReleaseNecromanceBinding, formActionUnavailable, formAllowsDemon,
   hasOpeningRuntime, getNecromanceOpeningProgress, predictNecromanceUndeadAction } from '@necromance/core-runtime';
 import type { Directive, NecromanceSave, Operation, Participant } from '@necromance/core-runtime';
+import { battleArtwork } from './BattleArtwork.js';
+import { describeBattleCue } from './BattlePlayback.js';
+import type { BattlePlayback } from './BattlePlayback.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 
 const formTuning = Rules.snapshot().tuning.form;
@@ -41,8 +44,10 @@ function formSummary(save: NecromanceSave) {
   }
 }
 
-export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resumed: boolean) {
+export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resumed: boolean, playback: BattlePlayback) {
   const battle = save.combat!, ctrl = battle.control!, hero = save.identity.protagonistId;
+  const protagonist = battle.participants.find(actor => actor.role === 'PROTAGONIST')!;
+  const enemy = battle.participants.find(actor => actor.role === 'ENEMY')!;
   const active = battle.participants.find(actor => actor.id === battle.activeId);
   const ready = battle.phase === 'WAITING_INPUT';
   const field = choice.battlePanel ?? 'actions';
@@ -148,9 +153,16 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       reason ? reasons[reason] ?? '現在は使用不可' : receiver && !directive ? '指示の対象なし' : null);
   }).join('') : '';
 
+  const cueText = playback.cues.map(cue => describeBattleCue(cue, name, abilityName));
+  const cueMarkup = playback.cues.length ? `<p class="nt-cue" role="status">${playback.cues.map((cue, index) =>
+    `<span data-cue-kind="${cue.kind}" data-cue-id="${esc(cue.eventId)}">${esc(cueText[index])}</span>`).join('')}</p>` : '';
+  const preference = (key: 'motion' | 'sound' | 'haptics', label: string) =>
+    '<div class="no-controls">' + selectField('media-' + key, label, [['off', label + 'なし'], ['on', label + 'あり']], playback[key] ? 'on' : 'off') + '</div>';
   const showPolicies = choice.battleOrders === 'policy';
   const panels: Record<string, string> = {
-    actions: `<div class="nt-vitals">${battle.participants.filter(actor => actor.role !== 'UNDEAD').map(vital).join('')}</div>
+    actions: `${battleArtwork(save, id => id === enemy.id ? enemyLabel : name(id))}
+      <p class="nt-resources">主人公 HP ${save.inventory.resourcesByOwner[hero].hp}/${protagonist.stats.maxHp}　
+      SP ${save.inventory.resourcesByOwner[hero].sp}/${protagonist.stats.maxSp}　敵 HP ${save.inventory.resourcesByOwner[enemy.id].hp}/${enemy.stats.maxHp}</p>${cueMarkup}
       ${ready && canChooseAllies ? '<div class="no-controls">' + selectField('battleAlly', '味方を対象にする技の対象', allyOptions, ally) + '</div>' : ''}
       ${directive || policyActor && policy !== currentPolicy || mode !== 'NONE' ? `<p class="nt-note">同時確定 ${directive === 'CANCEL' ? '予約取消' : directive ? '指示1件' : ''} ${policyActor && policy !== currentPolicy ? '方針変更' : ''} ${mode === 'ACTIVATE' ? '魔神化起動' : mode === 'DISMISS' ? '魔神化解除' : ''}</p>` : ''}
       ${ready ? '<section class="nb-commands" aria-label="主人公の行動">' + actionHtml + '</section>' :
@@ -166,15 +178,18 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     status: `<div class="no-controls">${selectField('battleStatus', '状態を確認する対象', statusOptions, statusId)}</div>${vital(statusActor)}
       <p>${esc([...statuses, ...effects].join('。') || '持続中の効果・状態異常はありません。')}</p>
       <p>${ctrl.interruptImmuneUntil > battle.count ? '敵の中断耐性は ' + ctrl.interruptImmuneUntil + ' CTBまで。' : '構えには拘束や防護で対処できます。'}</p>`,
+    media: `${preference('motion', '動き')}${preference('sound', '効果音')}${preference('haptics', '振動')}
+      <p>消音時も結果は文字で確認できます。端末の動きを減らす設定を優先します。</p>`,
     form: `<p><strong>主人公の魔神化</strong>　${esc(formSummary(save))}</p>
       <p>勇者の技は主人公の行動。同居する親友と協力して、主人公自身が変容します。</p>
       ${ready && modeOptions.length > 1 ? '<div class="no-controls">' + selectField('battleForm', '行動に添える形態操作', modeOptions, mode) + '</div>' : ''}
       ${ready && binding && demon ? '<div class="no-controls">' + selectField('battleBinding', '魔神技での拘束の扱い', [['KEEP','拘束を維持'],['RELEASE','魔神の打撃で拘束を放出']], isRelease ? 'RELEASE' : 'KEEP') + '</div>' : ''}
       ${mode !== 'NONE' ? '<p>行動画面で技を選ぶと確定します。</p>' : ''}`,
   };
-  const where = hasOpeningRuntime(save) ? getNecromanceOpeningProgress(save).location.label : '魔神化の検証戦';
-  const tabs = [['actions', '行動'], ['directive', '指示'], ['status', '状態'], ['form', '魔神化']] as const;
-  return { ready, commands,
+  const where = hasOpeningRuntime(save) ? getNecromanceOpeningProgress(save).location.label :
+    ctrl.objective === 'RESCUE' ? '救援の検証戦' : '魔神化の検証戦';
+  const tabs = [['actions', '行動'], ['directive', '指示'], ['status', '状態'], ['form', '魔神化'], ['media', '演出']] as const;
+  return { ready, commands, cueText,
     html: `<main class="no-stage nt-stage" data-phase="${battle.phase}" data-revision="${save.revision}" data-form="${form?.kind ?? ''}">
       <header class="nb-location"><h1 tabindex="-1">${esc(where)}</h1><span data-count>${battle.count} CTB</span></header>
       <section class="nb-decision"><div><h2>${ready ? 'あなたの手番' : esc(name(battle.activeId ?? '')) + 'の行動待ち'}</h2>

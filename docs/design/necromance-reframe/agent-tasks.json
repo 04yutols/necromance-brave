@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-06-nb4-03-done-1",
+  "planRevision": "2026-11-06-nb4-04-done-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -501,6 +501,13 @@
       "availability": "EXISTING",
       "prerequisites": [],
       "note": "Fresh output, localhost Chrome and localhost MCP SSE. Normal opening and isolated form study remain separate."
+    },
+    "verify-necromance-presentation-ui": {
+      "command": "npm run verify:necromance:presentation-ui",
+      "kind": "NPM_SCRIPT",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Fresh output and localhost Chrome. Physical vibration and listening are evaluated separately."
     }
   },
   "verificationProfiles": {
@@ -821,6 +828,16 @@
         "Complete the ordinary Chrome journey with a targeted command and one reservation, then reload and resolve it.",
         "Verify portrait geometry, exact Rules/Scaler comparisons and isolated form activation, dismissal, recovery and codec resume.",
         "Re-run command/form contracts and 1,000 primary runtime trials with 250 comparisons."
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-presentation-ui": {
+      "commands": [
+        "verify-necromance-presentation-ui"
+      ],
+      "plannedChecks": [
+        "Verify committed cues, opt-in audio and vibration calls, reduced motion and no replay on reload.",
+        "Capture form and rescue silhouettes at four portrait sizes, rerun opening and tactical checks."
       ],
       "requiresHumanOrDevice": false
     }
@@ -2638,7 +2655,7 @@
       "id": "NB4-04",
       "stage": "NB4",
       "title": "序盤の造形・動作・音を実戦へ接続",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB4-02"
@@ -2662,13 +2679,16 @@
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
         "docs/design/necromance-reframe/transformation-soul-cost-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/specs/necromance_battle_presentation_spec.md"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/visual/CardinalCharacterPresentation.ts",
         "packages/cardinal-engine/src/visual/CardinalCombatPresentation.ts",
         "packages/cardinal-engine/src/visual/CardinalSkillDirector.ts",
-        "packages/ui-client/src"
+        "packages/ui-client/src",
+        "packages/cardinal-engine/src/visual/NecromanceBattlePresentation.ts",
+        "packages/ui-client/tests/necromance-presentation.spec.ts"
       ],
       "changeScope": [
         "packages/ui-client/",
@@ -2677,19 +2697,28 @@
         "docs/specs/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "scripts/",
+        "package.json",
+        "docs/design/necromance-reframe/evidence/nb4-04-2026-11-06/"
       ],
       "deliverables": [
-        "序盤の造形・動作・音を実戦へ接続"
+        "序盤の造形・動作・音を実戦へ接続",
+        "正規イベントの表示・動作・効果音・振動、魔神化と救援の隔離画面"
       ],
       "verificationProfiles": [
-        "engine",
-        "ui"
+        "necromance-presentation-ui"
       ],
       "acceptanceCriteria": [
         "主人公、勇者の関与、魔物の死霊、生者を実寸で区別。元の魔物の骨格と役割、主人公の武器、術式、敵の予兆を読めるようにする。音や振動は実イベントに同期し、消音でも理解できる"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb4-04-2026-11-06/review.md",
+        "docs/design/necromance-reframe/evidence/nb4-04-2026-11-06/verification.json",
+        "docs/design/necromance-reframe/evidence/nb4-04-2026-11-06/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb4-04-2026-11-06/run/presentation-ui-tests/stdout.txt",
+        "docs/design/necromance-reframe/evidence/nb4-04-2026-11-06/preview.json"
+      ]
     },
     {
       "id": "NB4-05",

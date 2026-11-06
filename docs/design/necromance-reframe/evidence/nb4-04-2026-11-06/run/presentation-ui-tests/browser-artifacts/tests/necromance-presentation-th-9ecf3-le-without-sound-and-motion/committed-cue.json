@@ -1,0 +1,20 @@
+{
+  "version": "nb-opening-presentation-1.0.0",
+  "cueEventId": "N_event_66c06f921ccd8944c774ee53afcd813d",
+  "hit": {
+    "actorId": "N_hero_a13b6bb169a1a4b71b2fee01dd9d37ef",
+    "targetId": "N_enemy_f6b85652c4691230096ef2c4b2734e73",
+    "abilityId": "NRA_HERO_ATTACK",
+    "opportunitySeq": 1,
+    "reason": "PLAYER",
+    "fallbackReason": null,
+    "spCost": 0,
+    "damage": 106,
+    "effective": true
+  },
+  "optInAudioCalls": 1,
+  "optInVibrationCalls": 1,
+  "reducedMotionCalls": 0,
+  "replayedCalls": 0,
+  "motionCalls": 2
+}
