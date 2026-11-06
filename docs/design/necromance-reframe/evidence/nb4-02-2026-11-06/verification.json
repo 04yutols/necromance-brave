@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "NB4-02",
+  "taskStatus": "DONE",
+  "scope": "NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB",
+  "sourceBaseCommit": "58bab49047c83a03b5ce69f91a7025b2f838c925",
+  "passed": true,
+  "rulesetVersion": "NB-NARRATIVE-1.0.0",
+  "saveSchemaVersion": "1.2.0",
+  "profile": {
+    "steps": 9,
+    "openingUiTests": 3,
+    "displayBaselineTests": 24,
+    "gateTests": 23,
+    "sourceDigest": "0091112055fabcd9701925865fc4f9882ebb3e9a01a68148e3c1adc3df0022e1",
+    "logAndArtifactHashesVerified": true,
+    "report": "run/report.json"
+  },
+  "journey": {
+    "seed": 42,
+    "worldId": "524c60e5-bd7c-489b-83cf-4c51ac2d6af0",
+    "commands": 74,
+    "encounters": [
+      {
+        "id": "NBO_ENCOUNTER_FIRST",
+        "outcome": "VICTORY"
+      },
+      {
+        "id": "NBO_ENCOUNTER_SHELL",
+        "outcome": "VICTORY"
+      },
+      {
+        "id": "NBO_ENCOUNTER_GUARDIAN",
+        "outcome": "VICTORY"
+      }
+    ],
+    "ownedIds": [
+      "N_individual_71028da16105c3959e84aa8cd498c84b",
+      "N_individual_bba2824d841c4a57cacaa096d5a62b6b"
+    ],
+    "deployedIds": [
+      "N_individual_71028da16105c3959e84aa8cd498c84b"
+    ],
+    "returnRecorded": true,
+    "redeployedSiteId": "D1_ENTRY",
+    "checkpoint": {
+      "path": "run/opening-ui-tests/browser-artifacts/tests/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/redeployed-checkpoint.json",
+      "sha256": "ff1c04580ad8ba1735afe33c8f9777c850a65467dd4a9b53596ec06db86eba26"
+    }
+  },
+  "viewportFrames": 20,
+  "legacyOfflineTests": 2,
+  "gates": {
+    "openingUi": {
+      "status": "PASSED",
+      "scope": "NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB"
+    },
+    "display": {
+      "status": "NOT_EVALUATED",
+      "scope": "CHROME_DISPLAY_BASELINES_AND_LEGACY_UI_COMPATIBILITY"
+    },
+    "story": {
+      "status": "NOT_EVALUATED",
+      "scope": "REGISTERED_OPENING_NARRATIVE_ONLY_NOT_FULL_CHAPTER_GAME"
+    },
+    "opening": {
+      "status": "NOT_EVALUATED",
+      "scope": "HEADLESS_OPENING_ROUTES_RESULTS_KNOWLEDGE_NOT_FORMAL_NARRATIVE_BAKE"
+    },
+    "nb2": {
+      "status": "NOT_EVALUATED",
+      "scope": "HEADLESS_LIFECYCLE_COMMAND_FORM_AND_CONTROLLED_COMBAT_ONLY"
+    },
+    "nb1": {
+      "status": "NOT_EVALUATED",
+      "scope": "FOUNDATION_CONTRACT_STATIC_AUTHORING_AND_PROVENANCE_ONLY"
+    },
+    "game": {
+      "status": "NOT_READY",
+      "reason": "Later runtime, reachability, natural-play and device evidence is unavailable. Task DONE labels and legacy tests cannot satisfy this gate."
+    }
+  },
+  "notExecuted": [
+    {
+      "id": "acquisition-save-runtime",
+      "tasks": [
+        "NB2-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented lifecycle requires its explicit runtime tests in this run."
+    },
+    {
+      "id": "combat-runtime",
+      "tasks": [
+        "NB2-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Command combat is only verified by its explicit runtime profile."
+    },
+    {
+      "id": "form-runtime",
+      "tasks": [
+        "NB2-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented transformation requires its explicit runtime tests in this run."
+    },
+    {
+      "id": "combat-1000",
+      "tasks": [
+        "NB2-04"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented 1000-trial audit requires its complete runtime evidence in this run; legacy trials cannot satisfy it."
+    },
+    {
+      "id": "opening-runtime",
+      "tasks": [
+        "NB3-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented opening routes/results/knowledge require their runtime tests and full normal-command paths in this run."
+    },
+    {
+      "id": "playable-narrative",
+      "tasks": [
+        "NB3-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Registered opening narrative requires its engine/runtime/export tests and full normal-command reachability evidence in this run."
+    },
+    {
+      "id": "full-chapter-narrative",
+      "tasks": [
+        "NB6-01",
+        "NB6-02"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Twelve chapters and EX have static causal definitions only; opening reachability does not establish later chapter runtime or prose."
+    },
+    {
+      "id": "display-baseline",
+      "tasks": [
+        "NB4-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Display baselines require the matching Chrome captures and legacy UI regression in this run."
+    },
+    {
+      "id": "world-runtime",
+      "tasks": [
+        "NB5-01",
+        "NB5-02",
+        "NB5-03"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "No new clock, CPU expeditions or event runtime audit."
+    },
+    {
+      "id": "ui-natural-device-release",
+      "tasks": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02",
+        "NB7-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Human natural-play review, devices and publication require separate evidence."
+    }
+  ]
+}

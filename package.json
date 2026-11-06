@@ -111,7 +111,8 @@
     "verify:necromance:story": "node scripts/verify-necromance.mjs --profile story",
     "bake:necromance-story": "node scripts/bake-necromance-story.mjs",
     "audit:necromance-story": "node scripts/audit-necromance-story.mjs",
-    "verify:necromance:display": "node scripts/verify-necromance.mjs --profile display"
+    "verify:necromance:display": "node scripts/verify-necromance.mjs --profile display",
+    "verify:necromance:opening-ui": "node scripts/verify-necromance.mjs --profile opening-ui"
   },
   "engines": {
     "node": ">=22.22.0 <23",

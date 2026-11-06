@@ -197,7 +197,7 @@ function navigation() {
 function registration() {
  registrationSeed??=crypto.getRandomValues(new Uint32Array(1))[0];
  registrationSave??=createGameSave(registrationSeed,suggestedName,{campaign:true,floorDefinitions:floorCatalog,partyQuests:'STANDARD'});
- return registrationScreen(registrationSave,suggestedName,message||catalogError)+`<details class="entry-world"><summary>競争世界について</summary>${worldEntry()}</details>`;
+ return openingEntry()+registrationScreen(registrationSave,suggestedName,message||catalogError)+`<details class="entry-world"><summary>競争世界について</summary>${worldEntry()}</details>`;
 }
 function scout() {return scoutScreen(draft!);}
 function mapScreen(){const g=game!;const context=`${g.save.profile.masterSeed}/${g.floor}/${g.save.run.activeSpotId}`;if(mapContext!==context){mapContext=context;mapSelection=g.atTown?1:Math.max(0,SPOTS.indexOf(g.save.run.activeSpotId));}return floorMap(g,mapSelection,departureBack?.weaponId);}
@@ -315,7 +315,7 @@ function render() {
   if(!game?.combat&&game?.floorDefinition?.intent?.storyThemeTitle)stage.insertAdjacentHTML('afterbegin','<p class="panel">'+esc(game.floorDefinition.intent.storyThemeTitle)+'</p>');
   void mountPreparationPortraits(stage);
   void Art.mountPaperDolls(stage).catch(() => showToast('キャラクター画像を描画できませんでした'));
-  if(!returned&&!result&&screen==='town'&&townTab==='hub')stage.insertAdjacentHTML('beforeend',worldEntry());
+  if(!returned&&!result&&screen==='town'&&townTab==='hub')stage.insertAdjacentHTML('beforeend',(progressionProbe?'':openingEntry())+worldEntry());
   navigation();
   if(game?.atTown&&!game.combat&&!returned&&!result&&!['recovery','local-conflict','world'].includes(screen)){
    const route=preparationRoute(),report=currentTownReturn();
@@ -567,6 +567,7 @@ document.addEventListener('change',async event=>{
  try{if(!game)throw new Error('街で読み込んでください');if(target.files[0].size>32*1024*1024)throw new Error('階層パックが大きすぎます');const definition=game.installFloorPackage(JSON.parse(await target.files[0].text()));connectNarrative(game);await game.persist();notice('第'+definition.floor+'層のパックを読み込みました');}
  catch(error){notice(error instanceof Error?error.message:String(error));}finally{busy=false;render();}
 });
+function openingEntry(){return `<p class="entry-opening"><a href="./necromance-opening.html">魔界の序盤を始める・再開する</a></p>`;}
 function worldEntry(){if(progressionProbe)return '';return `<div class="panel"><h2>冒険者たちと歩く競争世界</h2><p>4組のCPUパーティーも探索・育成・攻略を進めます。依頼は各パーティーで受注し、階層主の初討伐を競います。個人攻略の保存はそのまま残ります。</p>${button(worldAvailable?'競争世界を再開する':'生成した四人で競争世界を始める','world-open','',!!worldError,'full primary')}${worldError?`<p class="error">${esc(worldError)}</p>${button('世界の保存原本を退避','world-export-original')}<label>世界の保存を復元<input id="world-save-file" type="file" accept="application/json,.json" /></label>`:''}</div>`;}
 function worldModeFlag(active:boolean){try{if(active)sessionStorage.setItem('necromance-world-active','1');else sessionStorage.removeItem('necromance-world-active');}catch{}}
 function activateWorld(save:WorldSaveV3){

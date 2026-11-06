@@ -89,3 +89,7 @@ storyの専用engine/runtime/export/APIテストと完全到達監査が成功�
 ## NB4-01の表示profile
 
 `npm run verify:necromance:display -- --output dist/necromance-verification/display-UNIQUE` は共通ビルドと出所検査後、旧UIの対象49件と新方式の画面基準24件をChromeで実行する。旧HTTP同期試験は過去の画像へ書くため除外する。新方式では5状態×4寸法のPNG/計測、5保存、ボタンの正規Runtime操作を検査する。HTMLの直接開封、スクリプトの取得失敗、ゲーム側のService Worker制御下でのオフライン起動も検査する。両方が成立した実行だけ `display-baseline` を `notExecuted` から外す。`ui-natural-device-release` はNB4-05以降で実証し、gameは `NOT_READY` を維持する。
+
+## NB4-02の序盤UI profile
+
+`npm run verify:necromance:opening-ui -- --output dist/necromance-verification/opening-ui-UNIQUE` は共通ビルドと出所検査後、従来の表示基準24件、通常の序盤UIと実IndexedDBのChrome試験3件、ゲート回帰を実行する。固定seedで通常入口から始め、戦闘、獲得、編成・比較、準備、帰還、再出撃、保存の再読込を操作する。ブラウザーで競合とオフライン起動も検査し、5画面×4寸法の画像と寸法計測、再出撃保存を出す。成功した序盤UI試験に限って `opening-ui` を `notExecuted` から外す。自然進行の人手レビューと実機は別の工程で記録し、gameは `NOT_READY` を維持する。[序盤UI契約](necromance_opening_ui_spec.md)

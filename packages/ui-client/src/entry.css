@@ -6,3 +6,6 @@
 @media(max-width:350px),(max-height:700px){.entry-heading{grid-template-columns:minmax(0,1fr) 86px;gap:8px;margin-bottom:18px}.entry-heading h1{font-size:22px}.entry-hero-art{height:140px}.entry-player{padding-bottom:14px}.entry-companion{padding-block:16px}.entry-companion-art{height:96px}.entry-companion h2{font-size:18px}}
 
 .entry-heading .ui-kicker>span{display:block}.entry-heading h1>span{display:inline-block}.entry-field-actions>.ui-button:first-child .ui-icon{transform:rotate(180deg)}
+
+.entry-opening { margin: .5rem .75rem; }
+.entry-opening a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }

@@ -1,0 +1,249 @@
+import { expect, test } from '@playwright/test';
+import type { Page, TestInfo } from '@playwright/test';
+import { writeFile } from 'node:fs/promises';
+import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
+import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
+
+const sizes = [[320, 568], [390, 645], [390, 844], [430, 932]] as const;
+const run = (page: Page, action: string) => page.locator(`[data-run="${action}"]`);
+const tab = (page: Page, screen: string) => page.locator(`nav [data-tab="${screen}"]`);
+const select = (page: Page, label: string) => page.getByRole('combobox', { name: label, exact: true });
+const screen = (page: Page, name: string) => page.locator(`[data-screen="${name}"]`);
+async function stored(page: Page) {
+  return decodeNecromanceSave(await page.evaluate(database => new Promise<string>((resolve, reject) => {
+    const connection = indexedDB.open(database, 1);
+    connection.onerror = () => reject(connection.error);
+    connection.onsuccess = () => {
+      const db = connection.result, tx = db.transaction('save', 'readonly');
+      const record = tx.objectStore('save').get('current');
+      tx.oncomplete = () => { db.close(); resolve(record.result.current); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
+    };
+  }), NECROMANCE_DATABASE));
+}
+async function chooseRoute(page: Page, id: string, label = '探索の行き先と行動') {
+  await select(page, label).selectOption(id);
+  await run(page, 'explore').click();
+}
+async function move(page: Page, destinationId: string) {
+  await chooseRoute(page, destinationId);
+  await expect.poll(async () => (await stored(page)).expedition.siteId).toBe(destinationId);
+}
+async function inspect(page: Page, id: string, result: string) {
+  await chooseRoute(page, id);
+  await expect.poll(async () => Boolean((await stored(page)).story!.results[result])).toBe(true);
+}
+async function finishBattle(page: Page) {
+  for (let i = 0; i < 75; i++) {
+    const save = await stored(page);
+    if (save.combat?.phase === 'SETTLED') {
+      expect(save.combat.outcome).toBe('VICTORY');
+      await expect(screen(page, 'explore')).toBeVisible();
+      return;
+    }
+    const operation = chooseOpeningAuditInput(save);
+    const key = operation.kind === 'ACT_TACTICAL' ? operation.abilityId : 'advance';
+    await page.locator(`[data-command="${key}"]`).click();
+    await expect.poll(async () => (await stored(page)).revision).toBe(save.revision + 1);
+  }
+  throw new Error('戦闘が75行動以内に終了しませんでした。');
+}
+async function capture(page: Page, info: TestInfo, name: string) {
+  const frames = [];
+  for (const [width, height] of sizes) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    });
+    const frame = await page.locator('#nb-opening').evaluate(root => {
+      const stage = root.querySelector<HTMLElement>('[data-opening-stage]')!;
+      const rect = root.getBoundingClientRect();
+      const buttons = [...root.querySelectorAll('button,select')].map(el => el.getBoundingClientRect());
+      const navButtons = [...root.querySelectorAll('nav button')];
+      const navTargets = navButtons.filter(button => {
+        const bounds = button.getBoundingClientRect();
+        return button.contains(document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2));
+      }).length;
+      return { navTargets, documentHeight: document.documentElement.scrollHeight, width: rect.width, height: rect.height, stageHeight: stage.clientHeight, contentHeight: stage.scrollHeight,
+        noHorizontalOverflow: root.scrollWidth <= root.clientWidth && stage.scrollWidth <= stage.clientWidth,
+        minimumControlHeight: Math.min(...buttons.map(box => box.height)),
+        minimumControlWidth: Math.min(...buttons.map(box => box.width)) };
+    });
+    expect(frame.height).toBe(height);
+    expect(frame.documentHeight).toBe(height);
+    expect(frame.navTargets).toBe(5);
+    expect(frame.width).toBeLessThanOrEqual(width);
+    expect(frame.noHorizontalOverflow).toBe(true);
+    expect(frame.contentHeight).toBeLessThanOrEqual(frame.stageHeight + 1);
+    expect(frame.minimumControlHeight).toBeGreaterThanOrEqual(44);
+    expect(frame.minimumControlWidth).toBeGreaterThanOrEqual(44);
+    frames.push({ ...frame, viewportWidth: width, viewportHeight: height });
+    await page.screenshot({ path: info.outputPath(`${name}-${width}x${height}.png`), animations: 'disabled', caret: 'hide' });
+  }
+  await writeFile(info.outputPath(`${name}-layout.json`), JSON.stringify(frames, null, 2) + '\n');
+}
+
+test('normal opening keeps a real roster, battle, story cursor and return in IndexedDB', async ({ page }, info) => {
+  test.setTimeout(150_000);
+  const pageErrors: string[] = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+  await page.addInitScript(() => {
+    const random = crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues = function (array) {
+      if (array instanceof Uint32Array && array.length === 1) { array[0] = 42; return array; }
+      return random(array);
+    };
+    crypto.randomUUID = () => '524c60e5-bd7c-489b-83cf-4c51ac2d6af0';
+  });
+  await page.goto('/');
+  const entrance = page.getByRole('link', { name: '魔界の序盤を始める・再開する' });
+  await expect(entrance).toBeVisible();
+  await entrance.click();
+  await page.getByRole('button', { name: '冒険を始める' }).click();
+  await expect(screen(page, 'home')).toBeVisible();
+  await capture(page, info, 'home');
+  await expect.poll(async () => (await stored(page)).ownership.ownedIds).toEqual([]);
+  await tab(page, 'explore').click();
+  await run(page, 'explore').click();
+  await move(page, 'D1_ENTRY');
+  await chooseRoute(page, 'NBO_ENCOUNTER_FIRST');
+  await expect(page.locator('[data-phase]')).toBeVisible();
+  const battleCheckpoint = await stored(page);
+  await page.reload();
+  await expect(page.getByText('保存した行動順で再開。')).toBeVisible();
+  expect(await stored(page)).toEqual(battleCheckpoint);
+  await finishBattle(page);
+  await expect(run(page, 'return')).toBeDisabled();
+  const firstBody = (await stored(page)).ownership.opportunities[0];
+  await chooseRoute(page, firstBody.opportunityId + '_ACQUIRE', '身体の扱い');
+  await move(page, 'D1_SAFE');
+  const first = (await stored(page)).ownership.ownedIds[0];
+
+  await tab(page, 'roster').click();
+  await run(page, 'formation').click();
+  await expect.poll(async () => (await stored(page)).ownership.deployedIds).toEqual([first]);
+  await select(page, '個体の方針').selectOption('GUARD');
+  await run(page, 'policy').click();
+  await expect.poll(async () => (await stored(page)).actors.undeadById[first].policy).toBe('GUARD');
+  await tab(page, 'prep').click();
+  await select(page, '変更する中核').selectOption('WARD');
+  await run(page, 'core').click();
+  await expect.poll(async () => (await stored(page)).progression.core).toBe('WARD');
+  await capture(page, info, 'preparation');
+  await select(page, '準備のカテゴリ').selectOption('training');
+  await run(page, 'train-hero').click();
+  await run(page, 'equip-hero').click();
+  await expect.poll(async () => (await stored(page)).progression.training!.loadout.hero)
+    .toEqual(['NRA_HERO_BREAK', 'NRA_HERO_GUARD']);
+  await select(page, '準備のカテゴリ').selectOption('recovery');
+  await run(page, 'recover').click();
+  await tab(page, 'explore').click();
+  await move(page, 'D1_STREET');
+  await inspect(page, 'SURVEY_STREET', 'NBO_SURVEY');
+  await select(page, '探索の行き先と行動').selectOption('D1_SIDE_SHELL');
+  await expect(screen(page, 'explore')).toContainText('寄り道');
+  await tab(page, 'quests').click();
+  await expect(screen(page, 'quests')).toContainText('街道の奥の番獣');
+  await capture(page, info, 'quests');
+  await tab(page, 'explore').click();
+  await expect(select(page, '探索の行き先と行動')).toHaveValue('D1_SIDE_SHELL');
+  await capture(page, info, 'exploration');
+  await move(page, 'D1_SIDE_SHELL');
+  await chooseRoute(page, 'NBO_ENCOUNTER_SHELL');
+  await expect(page.locator('[data-phase]')).toBeVisible();
+  await finishBattle(page);
+  const shellBody = (await stored(page)).ownership.opportunities.find(item => !item.choice)!;
+  await chooseRoute(page, shellBody.opportunityId + '_ACQUIRE', '身体の扱い');
+  await move(page, 'D1_STREET');
+  await move(page, 'D1_SAFE');
+  const [, second] = (await stored(page)).ownership.ownedIds;
+
+  await tab(page, 'roster').click();
+  await select(page, '一覧のカテゴリ').selectOption('deployed');
+  await expect(select(page, '選ぶ個体')).toHaveValue(first);
+  await select(page, '比較対象').selectOption(second);
+  await page.getByRole('button', { name: '準備へ戻る' }).click();
+  await tab(page, 'roster').click();
+  await expect(select(page, '一覧のカテゴリ')).toHaveValue('deployed');
+  await expect(select(page, '選ぶ個体')).toHaveValue(first);
+  await expect(select(page, '比較対象')).toHaveValue(second);
+  await capture(page, info, 'roster');
+  await run(page, 'formation').click();
+  await expect.poll(async () => (await stored(page)).ownership.deployedIds).toEqual([]);
+  await tab(page, 'prep').click();
+  await expect(select(page, '準備のカテゴリ')).toHaveValue('recovery');
+  await run(page, 'recover').click();
+  await tab(page, 'explore').click();
+  await move(page, 'D1_STREET');
+  await move(page, 'D1_GATE');
+  await chooseRoute(page, 'NBO_ENCOUNTER_GUARDIAN');
+  await expect(page.locator('[data-phase]')).toBeVisible();
+  await finishBattle(page);
+  await inspect(page, 'OBSERVE_REMAINS', 'NBO_REMNANT');
+  await inspect(page, 'LOOK_AROUND', 'NBO_BANDIT');
+  await inspect(page, 'CONFIRM_PASSAGE', 'NBO_PASSAGE');
+  await run(page, 'return').click();
+  await expect.poll(async () => (await stored(page)).expedition.siteId).toBe('B0');
+
+  await tab(page, 'quests').click();
+  await select(page, '依頼のカテゴリ').selectOption('completed');
+  await select(page, '達成した依頼').selectOption('NBO_RETURN');
+  await expect(screen(page, 'quests')).toContainText('達成済み');
+  await select(page, '依頼のカテゴリ').selectOption('story');
+  await run(page, 'open-story').click();
+  await expect(run(page, 'close-story')).toBeVisible();
+  const storyCheckpoint = await stored(page);
+  await page.reload();
+  await expect(run(page, 'close-story')).toBeVisible();
+  expect(await stored(page)).toEqual(storyCheckpoint);
+  await run(page, 'close-story').click();
+  await tab(page, 'roster').click();
+  await select(page, '選ぶ個体').selectOption(first);
+  await run(page, 'formation').click();
+  await expect.poll(async () => (await stored(page)).ownership.deployedIds).toEqual([first]);
+  await tab(page, 'explore').click();
+  await move(page, 'D1_ENTRY');
+  const save = await stored(page);
+  await page.reload();
+  await expect(screen(page, 'explore')).toBeVisible();
+  expect(await stored(page)).toEqual(save);
+  expect(save.ownership.ownedIds).toEqual([first, second]);
+  expect(save.ownership.opportunities.map(item => item.choice)).toEqual(['ACQUIRE', 'ACQUIRE']);
+  expect(Object.keys(save.progression.rewards)).toHaveLength(3);
+  expect(save.story!.results.NBO_RETURN).toBeTruthy();
+  expect(save.receipts.initial.purpose).toBeUndefined();
+  expect(save.receipts.commands.every(command => command.producerId === 'OPENING_UI')).toBe(true);
+  expect(pageErrors).toEqual([]);
+  await writeFile(info.outputPath('redeployed-checkpoint.json'), JSON.stringify(save, null, 2) + '\n');
+});
+
+test('a second tab reloads the durable save after a write conflict', async ({ context, page }) => {
+  await page.goto('/necromance-opening.html');
+  await page.getByRole('button', { name: '冒険を始める' }).click();
+  await expect(screen(page, 'home')).toBeVisible();
+  const other = await context.newPage();
+  await other.goto('/necromance-opening.html');
+  await tab(other, 'explore').click();
+  await tab(page, 'explore').click();
+  await run(page, 'explore').click();
+  await expect(select(page, '探索の行き先と行動')).toBeVisible();
+  await run(other, 'explore').click();
+  await expect(other.getByText('別のタブで進行が更新されました。')).toBeVisible();
+  await other.getByRole('button', { name: '保存を読み直す' }).click();
+  await expect(run(other, 'explore')).toHaveText('選んだ場所へ移動');
+  expect((await stored(other)).revision).toBe(1);
+});
+
+test('the cached opening entry starts and reloads offline under the game service worker', async ({ context, page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await context.setOffline(true);
+  await page.getByRole('link', { name: '魔界の序盤を始める・再開する' }).click();
+  await page.getByRole('button', { name: '冒険を始める' }).click();
+  await expect(screen(page, 'home')).toBeVisible();
+  const checkpoint = await stored(page);
+  await page.reload();
+  await expect(screen(page, 'home')).toBeVisible();
+  expect(await stored(page)).toEqual(checkpoint);
+});

@@ -11,8 +11,10 @@ const ui = resolve(root, 'packages/ui-client');
 const playwright = createRequire(resolve(ui, 'package.json')).resolve('@playwright/test/cli');
 const suites = {
   legacy: { files: ['game.spec.ts', 'battle-language.spec.ts', 'world.spec.ts', '--grep-invert', 'authenticated HTTP sync'], tests: 49, scope: 'LEGACY_UI_COMPATIBILITY' },
+  opening: { files: ['necromance-opening.spec.ts'], tests: 3, scope: 'NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB' },
   baselines: { files: ['necromance-display.spec.ts'], tests: 24, scope: 'REGISTERED_RUNTIME_DISPLAY_BASELINES' },
 };
+const openingScreens = ['home', 'roster', 'preparation', 'quests', 'exploration'];
 const cases = ['normal', 'insufficient', 'waiting', 'downed', 'resumed'];
 const sizes = ['320x568', '390x645', '390x844', '430x932'];
 
@@ -20,7 +22,7 @@ try {
   const args = process.argv.slice(2), step = process.env.NECROMANCE_VERIFICATION_STEP_OUTPUT;
   const [flag, suite, outputFlag, output] = args;
   if (flag !== '--suite' || !Object.hasOwn(suites, suite) || !(step ? args.length === 2 : args.length === 4 && outputFlag === '--output' && output)) {
-    throw new Error('Use --suite legacy|baselines --output FRESH_DIRECTORY');
+    throw new Error('Use --suite legacy|baselines|opening --output FRESH_DIRECTORY');
   }
   const settings = suites[suite];
   const directory = await claimOutput(root, step ? resolve(step, 'browser-artifacts') : output);
@@ -47,29 +49,50 @@ try {
     const raw = await readFile(resolve(directory, path));
     artifacts.push({ path, sha256: sha(raw), bytes: raw.length });
   }
-  const frames = [], checkpoints = [];
-  for (const path of files.filter(file => file.endsWith('/metrics.json'))) {
-    const frame = JSON.parse(await readFile(resolve(directory, path), 'utf8'));
-    frames.push(frame);
-    if (frame.width !== 320) continue;
-    const checkpoint = `${dirname(path)}/checkpoint.json`;
-    const encoded = await readFile(resolve(directory, checkpoint), 'utf8');
-    const save = JSON.parse(encoded);
-    if (sha(encoded.trimEnd()) !== frame.digest || save.receipts.initial.purpose || save.receipts.commands.some(command => command.operation.kind.startsWith('AUDIT_'))) {
-      throw new Error(`Display checkpoint differs from the observed frame: ${frame.name}`);
+  if (suite === 'opening') {
+    const layouts = files.filter(file => file.endsWith('-layout.json'));
+    const frames = (await Promise.all(layouts.map(async file => {
+      const screen = file.split('/').at(-1).replace('-layout.json', '');
+      const geometry = JSON.parse(await readFile(resolve(directory, file), 'utf8'));
+      return geometry.map(frame => ({ ...frame, screen }));
+    }))).flat();
+    const checkpoint = artifacts.find(artifact => artifact.path.endsWith('/redeployed-checkpoint.json'));
+    const completeFrames = frames.length === 20 && openingScreens.every(screen => sizes.every(size => {
+      const name = `${screen}-${size}`;
+      return frames.filter(frame => frame.screen === screen && `${frame.viewportWidth}x${frame.viewportHeight}` === size &&
+        frame.noHorizontalOverflow && frame.navTargets === 5 && frame.documentHeight === frame.viewportHeight && frame.minimumControlWidth >= 44 && frame.minimumControlHeight >= 44 && frame.contentHeight <= frame.stageHeight + 1).length === 1 &&
+        artifacts.filter(artifact => artifact.path.endsWith(`/${name}.png`) && artifact.bytes > 0).length === 1;
+    }));
+    const complete = passed && completeFrames && Boolean(checkpoint);
+    console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length, statistics: report.stats,
+      frames, checkpoint, artifacts, output: step ? 'browser-artifacts' : directory,
+      notExecuted: ['Human natural-play review', 'Physical device and non-Chrome browsers'] }));
+    if (!complete) process.exitCode = 1;
+  } else {
+    const frames = [], checkpoints = [];
+    for (const path of files.filter(file => file.endsWith('/metrics.json'))) {
+      const frame = JSON.parse(await readFile(resolve(directory, path), 'utf8'));
+      frames.push(frame);
+      if (frame.width !== 320) continue;
+      const checkpoint = `${dirname(path)}/checkpoint.json`;
+      const encoded = await readFile(resolve(directory, checkpoint), 'utf8');
+      const save = JSON.parse(encoded);
+      if (sha(encoded.trimEnd()) !== frame.digest || save.receipts.initial.purpose || save.receipts.commands.some(command => command.operation.kind.startsWith('AUDIT_'))) {
+        throw new Error(`Display checkpoint differs from the observed frame: ${frame.name}`);
+      }
+      checkpoints.push({ kind: frame.kind, path: checkpoint, digest: frame.digest });
     }
-    checkpoints.push({ kind: frame.kind, path: checkpoint, digest: frame.digest });
+    const completeFrames = suite === 'legacy' || frames.length === 20 && cases.every(kind => sizes.every(size => {
+      const name = `${kind}-${size}`;
+      return frames.filter(frame => frame.name === name && frame.rulesetVersion === 'NB-NARRATIVE-1.0.0' && frame.pageErrors.length === 0).length === 1 &&
+        artifacts.filter(artifact => artifact.path.endsWith(`/${name}.png`) && artifact.bytes > 0).length === 1;
+    }));
+    const complete = passed && completeFrames && (suite === 'legacy' || checkpoints.length === 5);
+    console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete,
+      tests: tests.length, statistics: report.stats, frames, checkpoints, artifacts, output: step ? 'browser-artifacts' : directory,
+      notExecuted: ['Physical device and human review', 'Normal new-mode UI journey and IndexedDB save'] }));
+    if (!complete) process.exitCode = 1;
   }
-  const completeFrames = suite === 'legacy' || frames.length === 20 && cases.every(kind => sizes.every(size => {
-    const name = `${kind}-${size}`;
-    return frames.filter(frame => frame.name === name && frame.rulesetVersion === 'NB-NARRATIVE-1.0.0' && frame.pageErrors.length === 0).length === 1 &&
-      artifacts.filter(artifact => artifact.path.endsWith(`/${name}.png`) && artifact.bytes > 0).length === 1;
-  }));
-  const complete = passed && completeFrames && (suite === 'legacy' || checkpoints.length === 5);
-  console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete,
-    tests: tests.length, statistics: report.stats, frames, checkpoints, artifacts, output: step ? 'browser-artifacts' : directory,
-    notExecuted: ['Physical device and human review', 'Normal new-mode UI journey and IndexedDB save'] }));
-  if (!complete) process.exitCode = 1;
 } catch (error) {
   console.error(JSON.stringify({ passed: false, code: 'DISPLAY_AUDIT_FAILED', message: error.message }));
   process.exitCode = 1;

@@ -1,0 +1,85 @@
+{
+  "name": "normal-430x932",
+  "kind": "normal",
+  "width": 430,
+  "height": 932,
+  "rulesetVersion": "NB-NARRATIVE-1.0.0",
+  "digest": "31dc359d4be559a04eae4b0d4e9bb856f48c8f8cb94c0117e6a31fd1c43896ee",
+  "revision": 120,
+  "phase": "WAITING_INPUT",
+  "pageErrors": [],
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "viewport": {
+    "width": 430,
+    "height": 932
+  },
+  "documentWidth": 430,
+  "documentHeight": 932,
+  "stage": {
+    "x": 0,
+    "y": 55.90625,
+    "width": 430,
+    "height": 745.625,
+    "scrollWidth": 430,
+    "scrollHeight": 746,
+    "clientWidth": 430,
+    "clientHeight": 746
+  },
+  "header": {
+    "x": 0,
+    "y": 0,
+    "width": 430,
+    "height": 55.90625
+  },
+  "footer": {
+    "x": 0,
+    "y": 801.53125,
+    "width": 430,
+    "height": 130.46875
+  },
+  "controls": [
+    {
+      "x": 10.390625,
+      "y": 699.9375,
+      "width": 133.203125,
+      "height": 44
+    },
+    {
+      "x": 148.390625,
+      "y": 699.9375,
+      "width": 133.203125,
+      "height": 44
+    },
+    {
+      "x": 286.390625,
+      "y": 699.9375,
+      "width": 133.203125,
+      "height": 44
+    },
+    {
+      "x": 10.390625,
+      "y": 748.734375,
+      "width": 133.203125,
+      "height": 44
+    },
+    {
+      "x": 148.390625,
+      "y": 748.734375,
+      "width": 133.203125,
+      "height": 44
+    },
+    {
+      "x": 67.1875,
+      "y": 845.265625,
+      "width": 264.03125,
+      "height": 44
+    },
+    {
+      "x": 339.21875,
+      "y": 845.265625,
+      "width": 79.59375,
+      "height": 44
+    }
+  ],
+  "smallestText": 12
+}

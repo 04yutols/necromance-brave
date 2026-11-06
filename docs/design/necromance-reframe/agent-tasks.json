@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-06-nb4-01-display-open-1",
+  "planRevision": "2026-11-06-nb4-02-done-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -487,6 +487,13 @@
       "availability": "EXISTING",
       "prerequisites": [],
       "note": "Requires a fresh --output and localhost Chrome. Legacy compatibility and registered Runtime display frames are recorded separately."
+    },
+    "verify-necromance-opening-ui": {
+      "command": "npm run verify:necromance:opening-ui",
+      "kind": "NPM_SCRIPT",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Requires fresh --output and localhost Chrome. Normal UI uses the registered runtime and real IndexedDB."
     }
   },
   "verificationProfiles": {
@@ -785,6 +792,17 @@
       "plannedChecks": [
         "Rerun the 49 legacy compatibility tests, including the seven historical failures.",
         "Capture five registered runtime states in four viewports and compare resources, decisions, controls, resume and layout."
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-opening-ui": {
+      "commands": [
+        "verify-necromance-opening-ui"
+      ],
+      "plannedChecks": [
+        "Start from the ordinary game entry and complete the opening through return and redeployment via browser controls.",
+        "Keep live IndexedDB battle, roster and story cursor across reload, block a competing tab and verify offline navigation.",
+        "Capture the five shared screens in four viewport sizes and rerun the 24 registered display tests."
       ],
       "requiresHumanOrDevice": false
     }
@@ -2461,7 +2479,7 @@
       "id": "NB4-02",
       "stage": "NB4",
       "title": "拠点・死霊一覧・準備・依頼・探索の共通UI",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB2-04",
@@ -2486,12 +2504,15 @@
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/party-growth-balance-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/specs/necromance_opening_ui_spec.md"
       ],
       "entryPoints": [
         "packages/ui-client/src",
         "packages/ui-client/tests/exploration.spec.ts",
-        "packages/ui-client/tests/preparation.spec.ts"
+        "packages/ui-client/tests/preparation.spec.ts",
+        "packages/ui-client/necromance-opening.html",
+        "packages/ui-client/tests/necromance-opening.spec.ts"
       ],
       "changeScope": [
         "packages/ui-client/",
@@ -2500,18 +2521,29 @@
         "docs/specs/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "scripts/",
+        "package.json",
+        "docs/design/necromance-reframe/evidence/nb4-02-2026-11-06/"
       ],
       "deliverables": [
-        "拠点・死霊一覧・準備・依頼・探索の共通UI"
+        "拠点・死霊一覧・準備・依頼・探索の共通UI",
+        "正規序盤Runtime・IndexedDBの通常入口とChrome検証"
       ],
       "verificationProfiles": [
-        "ui"
+        "necromance-opening-ui"
       ],
       "acceptanceCriteria": [
         "一覧をページ/カテゴリへ分け、選択個体、役割、条件、比較、費用、確定、戻るを保持。現在地と目的、ルートの違い、帰還が常用画面内で分かる。旧生者のスカウトを導入の必須操作として残さない"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb4-02-2026-11-06/review.md",
+        "docs/design/necromance-reframe/evidence/nb4-02-2026-11-06/verification.json",
+        "docs/design/necromance-reframe/evidence/nb4-02-2026-11-06/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb4-02-2026-11-06/run/opening-ui-tests/stdout.txt",
+        "docs/design/necromance-reframe/evidence/nb4-02-2026-11-06/legacy-offline.json",
+        "docs/design/necromance-reframe/evidence/nb4-02-2026-11-06/preview.json"
+      ]
     },
     {
       "id": "NB4-03",

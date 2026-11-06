@@ -37,6 +37,8 @@ export const STEPS = {
   'build-ui-display': { executable: 'npm', args: ['run', 'build:display', '-w', '@necromance/ui-client'] },
   'legacy-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'legacy'), format: 'json', timeoutMs: 450000,
     inputs: ['game', 'battle-language', 'world'].map(name => `packages/ui-client/tests/${name}.spec.ts`) },
+  'opening-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'opening'), format: 'json',
+    inputs: ['packages/ui-client/tests/necromance-opening.spec.ts'] },
   'display-baselines': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'baselines'), format: 'json',
     inputs: ['packages/ui-client/tests/necromance-display.spec.ts'] },
   'form-tests': tests('packages/core-runtime/dist/__tests__/necromance-form.test.js'),
@@ -60,6 +62,7 @@ PROFILES.nb2 = [...common, 'lifecycle-tests', 'command-tests', 'form-tests', 'ex
 PROFILES.opening = [...common, 'lifecycle-tests', 'command-tests', 'form-tests', 'opening-tests', 'execution-contract-tests', 'opening-progress', 'audit', 'combat-1000', 'gate-tests'];
 PROFILES.story = [...common, 'lifecycle-tests', 'command-tests', 'form-tests', 'opening-tests', 'story-engine-tests', 'story-runtime-tests', 'story-export-tests', 'execution-contract-tests', 'opening-progress', 'story-reachability', 'audit', 'audit-tests', 'combat-1000', 'gate-tests'];
 PROFILES.display = [...common, 'build-ui-display', 'legacy-ui-tests', 'display-baselines', 'gate-tests'];
+PROFILES['opening-ui'] = [...common, 'build-ui-display', 'display-baselines', 'opening-ui-tests', 'gate-tests'];
 PROFILES.game = [];
 export const NOT_EXECUTED = [
   { id: 'acquisition-save-runtime', tasks: ['NB2-01'], status: 'NOT_EXECUTED', reason: 'Implemented lifecycle requires its explicit runtime tests in this run.' },
@@ -70,8 +73,9 @@ export const NOT_EXECUTED = [
   { id: 'playable-narrative', tasks: ['NB3-03'], status: 'NOT_EXECUTED', reason: 'Registered opening narrative requires its engine/runtime/export tests and full normal-command reachability evidence in this run.' },
   { id: 'full-chapter-narrative', tasks: ['NB6-01', 'NB6-02'], status: 'NOT_IMPLEMENTED', reason: 'Twelve chapters and EX have static causal definitions only; opening reachability does not establish later chapter runtime or prose.' },
   { id: 'display-baseline', tasks: ['NB4-01'], status: 'NOT_EXECUTED', reason: 'Display baselines require the matching Chrome captures and legacy UI regression in this run.' },
+  { id: 'opening-ui', tasks: ['NB4-02'], status: 'NOT_EXECUTED', reason: 'Requires the normal opening journey, Chrome IndexedDB and five screens in four viewports.' },
   { id: 'world-runtime', tasks: ['NB5-01', 'NB5-02', 'NB5-03'], status: 'NOT_IMPLEMENTED', reason: 'No new clock, CPU expeditions or event runtime audit.' },
-  { id: 'ui-natural-device-release', tasks: ['NB4-05', 'NB7-01', 'NB7-02', 'NB7-03'], status: 'NOT_EXECUTED', reason: 'New UI, natural progression, devices and publication are outside NB1.' },
+  { id: 'ui-natural-device-release', tasks: ['NB4-05', 'NB7-01', 'NB7-02', 'NB7-03'], status: 'NOT_EXECUTED', reason: 'Human natural-play review, devices and publication require separate evidence.' },
 ];
 export function diagnostic(code, path, message, relatedIds = []) {
   return { code, severity: 'ERROR', path, ruleId: 'AUTH-02', relatedIds, message,
@@ -248,6 +252,7 @@ export function completion(profile, steps) {
   const expected = PROFILES[profile];
   const passed = profile !== 'game' && expected.length === steps.length && expected.every((id, i) => steps[i].id === id && steps[i].status === 'PASSED');
   return { passed, gates: {
+    openingUi: { status: profile === 'opening-ui' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB' },
     display: { status: profile === 'display' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'CHROME_DISPLAY_BASELINES_AND_LEGACY_UI_COMPATIBILITY' },
     story: { status: profile === 'story' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'REGISTERED_OPENING_NARRATIVE_ONLY_NOT_FULL_CHAPTER_GAME' },
     opening: { status: profile === 'opening' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'HEADLESS_OPENING_ROUTES_RESULTS_KNOWLEDGE_NOT_FORMAL_NARRATIVE_BAKE' },
@@ -291,6 +296,7 @@ export async function runVerification({ root, profile, output, executor = execut
     if (['nb2', 'opening', 'story'].includes(profile) && report.steps.some(s => s.id === 'combat-1000' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'combat-1000');
     if (['opening', 'story'].includes(profile) && ['opening-tests', 'opening-progress'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'opening-runtime');
     if (profile === 'story' && ['story-engine-tests', 'story-runtime-tests', 'story-export-tests', 'execution-contract-tests', 'story-reachability'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'playable-narrative');
+    if (profile === 'opening-ui' && report.steps.some(s => s.id === 'opening-ui-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'opening-ui');
     if (profile === 'display' && ['legacy-ui-tests', 'display-baselines'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'display-baseline');
     const after = await snapshot(root);
     if (report.inputs.digest !== after.digest) report.diagnostics.push(diagnostic('VERIFICATION_INPUT_DRIFT', '$.inputs', 'Source, plan or test inputs changed during the run'));
