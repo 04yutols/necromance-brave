@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-07-nb6-02-city-recorded-1",
+  "planRevision": "2026-11-07-nb6-02-fort-recorded-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -3232,7 +3232,8 @@
         "12章＋EXの事件と長編の進行配分",
         "段階1の全章本文ベイクと第2章入口までの正規保存・経路・途中再開",
         "深度9までの操作短縮と旧・新の同条件比較、途中からの明示切替",
-        "深度20までの都市救援・迂回と第3章の本人事件、Chrome再読込と版付き再生"
+        "深度20までの都市救援・迂回と第3章の本人事件、Chrome再読込と版付き再生",
+        "深度33までの境界安全点・封鎖の水路と巡回路・魂の伝承、費用と撤退の再生"
       ],
       "verificationProfiles": [
         "bake",
@@ -3254,7 +3255,10 @@
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/route/preview.json",
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/city/review.md",
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/city/verification.json",
-        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/city/run/report.json"
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/city/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/fort/review.md",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/fort/verification.json",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/fort/run/report.json"
       ]
     },
     {

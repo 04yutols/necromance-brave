@@ -39,3 +39,5 @@ capabilities の最新実行版を `NB-SUPPLY-CONTACT-1.0.0` とし、`openingSu
 ## NB6-02の都市から山稜への連絡路
 
 `cardinal_get_necromance_campaign_progress` は版付きチェックポイントを再生して現在地と選択肢を返す。`NB-CAMPAIGN-ENTRY-1.2.0` で深度20までの射影を追加し、救援戦の地点、山稜事件を観測済みか、安全点からの出発に回復や再構成が必要かを返す。旧版の射影と通常開始版を保持する。対応範囲は `campaignCityAndRidge` で公開する。 [長編の物語と通行](necromance_campaign_spec.md)
+
+`NB-CAMPAIGN-ENTRY-1.3.0` は同じキャンペーンprogressに第4章の現在地、封鎖の巡回路に必要な補給費、魂の伝承の観測状態を追加する。物語射影は本人が観測した本文だけを返す。対応範囲は `campaignFort` で公開する。

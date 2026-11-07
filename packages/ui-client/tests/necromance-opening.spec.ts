@@ -361,13 +361,51 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await page.reload();
   await expect(page.getByText(/村を背にした/)).toBeVisible();
   expect((await stored(page)).campaign).toEqual(ridge.campaign);
+  await run(page, 'close-story').click();
+  await tab(page, 'explore').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 24', exact: true })).toBeVisible();
+  await run(page, 'campaign-survey').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '境界の野営地', exact: true })).toBeVisible();
+  const camp = await stored(page);
+  expect(camp.expedition.location).toBe('SAFE');
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 27', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-survey')).toContainText('水路を通って封鎖を抜ける');
+  await expect(run(page, 'campaign-hunt')).toContainText('巡回路の魔物を退ける');
+  await expect(run(page, 'campaign-survey')).toBeInViewport();
+  await expect(run(page, 'campaign-hunt')).toBeInViewport();
+  await page.screenshot({ path: info.outputPath('campaign-fort-blockade-320x568.png') });
+  await run(page, 'campaign-survey').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 29', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-descend')).toHaveCount(0);
+  await run(page, 'campaign-contact').click();
+  const fort = await stored(page);
+  expect(fort.campaign!.traditionResultId).toBeTruthy();
+  await tab(page, 'quests').click();
+  await select(page, '依頼のカテゴリ').selectOption('story');
+  await select(page, '見聞きした物語').selectOption(fort.presentation!.narrative!.entries.at(-1)!.entryId);
+  await run(page, 'open-story').click();
+  await expect(page.getByText(/死後の魂が向かう先/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(/死後の魂が向かう先/)).toBeVisible();
+  expect((await stored(page)).campaign).toEqual(fort.campaign);
+  await run(page, 'close-story').click();
+  await tab(page, 'explore').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 33', exact: true })).toBeVisible();
+  const fortEnd = await stored(page);
+  expect(fortEnd.campaign!.traditionResultId).toEqual(fort.campaign!.traditionResultId);
   expect(pageErrors).toEqual([]);
   await writeFile(info.outputPath('campaign-browser.json'), JSON.stringify({
     depth: contact.campaign!.depth, contactResultId: contact.campaign!.contactResultId,
     migratedFrom: beforeCampaign.rules.rulesetVersion, rulesetVersion: contact.rules.rulesetVersion,
     huntVictories: contact.campaign!.huntVictories, travelStops: contact.campaign!.surveyed, reloadedScene: true,
     ridgeDepth: ridge.campaign!.depth, ridgeResultId: ridge.campaign!.ridgeResultId, ridgeReloaded: true,
-    cityTravelStops: ridge.campaign!.surveyed, pageErrors
+    cityTravelStops: ridge.campaign!.surveyed, pageErrors, fortDepth: fortEnd.campaign!.depth,
+    campDepth: camp.expedition.depth, traditionResultId: fort.campaign!.traditionResultId, traditionReloaded: true
   }, null, 2) + '\n');
 });
 

@@ -8,8 +8,10 @@ export const NECROMANCE_CAMPAIGN_VERSION = 'NB-CAMPAIGN-ENTRY-1.0.0';
 export const campaignEntryRules = { firstDepth: 1, reachableDepth: 9, openingRouteEdges: 4, huntDepths: [2, 5, 8] as readonly number[], surveyTicks: 2, moveTicks: 3 } as const;
 export const NECROMANCE_CAMPAIGN_ROUTE_VERSION = 'NB-CAMPAIGN-ENTRY-1.1.0';
 export const NECROMANCE_CAMPAIGN_CITY_VERSION = 'NB-CAMPAIGN-ENTRY-1.2.0';
+export const NECROMANCE_CAMPAIGN_FORT_VERSION = 'NB-CAMPAIGN-ENTRY-1.3.0';
 export const isNecromanceCampaignVersion = (version: string) =>
-  version === NECROMANCE_CAMPAIGN_VERSION || version === NECROMANCE_CAMPAIGN_ROUTE_VERSION || version === NECROMANCE_CAMPAIGN_CITY_VERSION;
+  version === NECROMANCE_CAMPAIGN_VERSION || version === NECROMANCE_CAMPAIGN_ROUTE_VERSION ||
+  version === NECROMANCE_CAMPAIGN_CITY_VERSION || version === NECROMANCE_CAMPAIGN_FORT_VERSION;
 export const campaignRouteRules = {
   stops: [
     { depth: 2, surveyLabel: '崩れた回廊の足場を確かめる' },
@@ -27,6 +29,18 @@ export const campaignCityRules = {
   stops: [
     { depth: 12, surveyLabel: '避難区画を迂回する道を調べる' },
     { depth: 16, surveyLabel: '山稜へ続く連絡路を確かめる' },
+  ],
+} as const;
+
+export const campaignFortRules = {
+  reachableDepth: 33,
+  campDepth: 25,
+  blockadeDepth: 27,
+  traditionDepth: 29,
+  traditionBeatId: 'NB_BEAT_TRADITION',
+  stops: [
+    { depth: 24, surveyLabel: '足跡をたどって稜線の下降路を調べる' },
+    { depth: 27, surveyLabel: '水路を通って封鎖を抜ける' },
   ],
 } as const;
 

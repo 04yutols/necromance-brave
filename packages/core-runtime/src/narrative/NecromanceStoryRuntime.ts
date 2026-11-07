@@ -1,4 +1,4 @@
-import { NECROMANCE_CAMPAIGN_CITY_VERSION, NecromanceCampaignPackage, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_VERSION, NecromanceStoryPackage, NecromanceOpeningRules, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
+import { NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_FORT_VERSION, NecromanceCampaignPackage, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_VERSION, NecromanceStoryPackage, NecromanceOpeningRules, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import type { NecromanceSave, NarrativePresentation, Command } from '../necromance/NecromanceState.js';
 import { stableId, createNecromanceGame, applyNecromanceCommand } from '../necromance/NecromanceRuntime.js';
 import { fail, integer, member } from '../necromance/NecromanceValidation.js';
@@ -56,7 +56,9 @@ export function upgradeNecromanceStory(s: NecromanceSave) { const n = reconstruc
 function sceneFor(entry: NarrativePresentation['entries'][number], opening: ReturnType<typeof NecromanceStoryPackage.registered>) {
   if (entry.siteId.startsWith('CAMPAIGN_D')) {
     const scene = NecromanceCampaignPackage.registered().scenes.find(scene => scene.beatId === entry.sceneId)!;
-    return { title: scene.title, objective: entry.siteId === 'CAMPAIGN_D9' ? '地下拠点での最初の会話' : '山稜での追跡の記録', channel: 'SCENE',
+    const objective = entry.sceneId === 'NB_BEAT_GUILD_CONTACT' ? '地下拠点での最初の会話' :
+      entry.sceneId === 'NB_BEAT_VILLAGE_ABANDONED' ? '山稜での追跡の記録' : '砦で聞いた魂の伝承';
+    return { title: scene.title, objective, channel: 'SCENE',
       lines: [{ speaker: 'NARRATOR', text: scene.text }] };
   }
   return opening.definition.find(scene => scene.id === entry.sceneId)!;
@@ -111,7 +113,8 @@ export function projectNecromanceStory(s: NecromanceSave, view: 'CURRENT' | 'HIS
       title: render(scene.title), objective: render(scene.objective), channel: scene.channel, pages,
       read: pages.every(p => p.seen), skipped: n.skippedEntryIds.includes(e.entryId), resumePage: n.resumePages[e.entryId] ?? 0 };
   });
-  const scope = s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_CITY_VERSION ? 'OBSERVED_OPENING_CITY_AND_RIDGE_NARRATIVE' :
+  const scope = s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_FORT_VERSION ? 'OBSERVED_NARRATIVE_THROUGH_CH04_FORT' :
+    s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_CITY_VERSION ? 'OBSERVED_OPENING_CITY_AND_RIDGE_NARRATIVE' :
     s.campaign ? 'OBSERVED_OPENING_AND_CITY_ENTRY_NARRATIVE' : 'OBSERVED_OPENING_NARRATIVE_NOT_FULL_CHAPTER_REACHABILITY';
   return { scope, rulesetVersion: s.rules.rulesetVersion, packageDigest: n.packageDigest,
     stateChanged: false, mode: n.mode, cursor: structuredClone(n.cursor), unreadCount: observed.filter(e => !e.read).length,

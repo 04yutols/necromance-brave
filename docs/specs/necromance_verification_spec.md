@@ -124,3 +124,5 @@ regional profileは生成392件、正規CTBと局地経路を使う336条件、�
 ## NB6-02の都市から山稜までの進行
 
 `npm run verify:necromance:campaign-entry -- --output dist/necromance-verification/campaign-entry-UNIQUE` は固定本文ベイク、旧2版の16経路、深度9保存からの8経路、Chromeの深度20到達と再読込、CLI・stdio・localhost SSEを検証する。救援・迂回の選択、深度ごとの通過、敗北時の復帰、物語の観測と表示を照合する。対象の成功で `campaign-city-entry` と `campaign-city-and-ridge` を実証する。深度21以降・EX・長編時間・実機・初見の人手レビューは別に扱い、gameは `NOT_READY` を維持する。 [長編の物語と通行](necromance_campaign_spec.md)
+
+砦への拡張では、深度20の旧版保存から8経路で深度33へ進み、水路、巡回路の勝利・撤退、補給費不足、安全点、本人観測を照合する。通常Chromeは水路から砦の本文を読み、再読込後に深度33まで進む。成功範囲の `campaign-fort` を実証し、深度34以降・EXと `game` は別に扱う。
