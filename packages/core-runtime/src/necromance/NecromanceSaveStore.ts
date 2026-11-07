@@ -1,8 +1,8 @@
 import { isNecromanceWorldVersion, sha256 } from '@necromance/cardinal-engine';
 import type { Command, CommandResult, NecromanceSave, NewNecromanceGame } from './NecromanceState.js';
 import { createNecromanceGame, applyNecromanceCommand } from './NecromanceRuntime.js';
-import { decodeNecromanceSave, encodeNecromanceSave } from './NecromanceSaveCodec.js';
-import { digest, fail } from './NecromanceValidation.js';
+import { decodeNecromanceSave } from './NecromanceSaveCodec.js';
+import { digest, fail, strictJson } from './NecromanceValidation.js';
 export const NECROMANCE_DATABASE = 'necromance-brave-necromance-v1';
 export interface StoredNecromance { current: string | null; generation: number; backups: string[]; archives: { reason: string; raw: string; sha256: string; generation: number; backups: string[] }[] }
 export interface NecromanceSaveAdapter {
@@ -109,7 +109,8 @@ export class NecromanceSaveStore {
   private async commit(candidate: NecromanceSave, reason?: string) {
     if (this.busy || this.stopped || !this.record) fail('STORE_STOPPED');
     if (candidate.receipts.initial.purpose === 'AUDIT' && this.purpose !== 'AUDIT') fail('AUDIT_NOT_NORMAL_SAVE');
-    const raw = encodeNecromanceSave(candidate), previous = this.record;
+    // Candidates come from the runtime or have already passed replay on import or restore.
+    const raw = strictJson(candidate), previous = this.record;
     const next: StoredNecromance = { current: raw, generation: previous.generation + 1,
       backups: previous.current === null ? previous.backups : [previous.current, ...previous.backups].slice(0, 3),
       archives: reason && previous.current !== null ? [...previous.archives, { reason, raw: previous.current, sha256: sha256(previous.current), generation: previous.generation, backups: [...previous.backups] }] : previous.archives };

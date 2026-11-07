@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: explicit execution declarations and resources preserve older checkpoints and reject producer/shape/version drift
+ok 1 - explicit execution declarations and resources preserve older checkpoints and reject producer/shape/version drift
+  ---
+  duration_ms: 119.448917
+  type: 'test'
+  ...
+# Subtest: 10-trial smoke is deterministic, replayable from recorded natural setup, and cannot claim 1000-trial completion
+ok 2 - 10-trial smoke is deterministic, replayable from recorded natural setup, and cannot claim 1000-trial completion
+  ---
+  duration_ms: 1144.092292
+  type: 'test'
+  ...
+# Subtest: audit growth fixtures are explicit, do not create individuals and cannot be issued by normal progress
+ok 3 - audit growth fixtures are explicit, do not create individuals and cannot be issued by normal progress
+  ---
+  duration_ms: 1.688792
+  type: 'test'
+  ...
+# Subtest: CLI output/structured failures match the execution library with no stdout noise
+ok 4 - CLI output/structured failures match the execution library with no stdout noise
+  ---
+  duration_ms: 1529.122709
+  type: 'test'
+  ...
+# Subtest: SDK stdio validates all declared tools, outputs, resources and failures against the published execution contract
+ok 5 - SDK stdio validates all declared tools, outputs, resources and failures against the published execution contract
+  ---
+  duration_ms: 16934.488042
+  type: 'test'
+  ...
+# Subtest: localhost SSE executes the same runtime audit and prediction contracts
+ok 6 - localhost SSE executes the same runtime audit and prediction contracts
+  ---
+  duration_ms: 17208.9025
+  type: 'test'
+  ...
+# Subtest: v4 isolated ineffective-binding and passive-rescue stun boundaries cannot manufacture a contribution or poison damage
+ok 7 - v4 isolated ineffective-binding and passive-rescue stun boundaries cannot manufacture a contribution or poison damage
+  ---
+  duration_ms: 1.539042
+  type: 'test'
+  ...
+# Subtest: malformed initial checkpoint and invalid SSE port return structured diagnostics
+ok 8 - malformed initial checkpoint and invalid SSE port return structured diagnostics
+  ---
+  duration_ms: 1.701542
+  type: 'test'
+  ...
+# Subtest: opening CLI/read API and strict failures preserve normal checkpoints and do not accept old rules or authoring data
+ok 9 - opening CLI/read API and strict failures preserve normal checkpoints and do not accept old rules or authoring data
+  ---
+  duration_ms: 303.695458
+  type: 'test'
+  ...
+# Subtest: the preserved NB2 audit artifact replays its published v4 state byte-for-byte
+ok 10 - the preserved NB2 audit artifact replays its published v4 state byte-for-byte
+  ---
+  duration_ms: 183.998667
+  type: 'test'
+  ...
+# Subtest: story CLI matches canonical bake and projection; reserved compatibility endpoint and forged inputs stay isolated
+ok 11 - story CLI matches canonical bake and projection; reserved compatibility endpoint and forged inputs stay isolated
+  ---
+  duration_ms: 1783.03925
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 39562.065375

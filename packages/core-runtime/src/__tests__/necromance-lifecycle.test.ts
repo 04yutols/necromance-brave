@@ -83,7 +83,13 @@ test('store commits before observation, preserves three backups/raw archives, an
   const store = new NecromanceSaveStore(adapter, () => { observed++; throw new Error('listener failure'); }); await store.start(initial);
   const r = new Run(); for (const op of [{ kind: 'DEPART' }, { kind: 'RETURN' }, { kind: 'RECOVER' }] as Operation[]) { const c = r.send(op); await store.dispatch(c); }
   assert.equal(observed, 4); assert.equal(adapter.backend.record.backups.length, 3);
-  const original = store.exportOriginal(); await store.restoreBackup(0); assert.equal(adapter.backend.record.archives[0].raw, original);
+  const original = store.exportOriginal();
+  assert.equal(original, encodeNecromanceSave(r.s));
+  const changed = JSON.parse(original) as NecromanceSave;
+  changed.inventory.wallet.col++;
+  await assert.rejects(store.import(JSON.stringify(changed)), /SAVE_REPLAY_MISMATCH/);
+  assert.equal(store.exportOriginal(), original);
+  await store.restoreBackup(0); assert.equal(adapter.backend.record.archives[0].raw, original);
   const loaded = new NecromanceSaveStore(adapter); await loaded.load(); assert.deepEqual(loaded.snapshot(), store.snapshot());
 });
 test('failed save and concurrent writer preserve last durable state and never publish candidate results', async () => {

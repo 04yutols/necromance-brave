@@ -14,6 +14,7 @@ export const NECROMANCE_CAMPAIGN_BASIN_VERSION = 'NB-CAMPAIGN-ENTRY-1.5.0';
 export const NECROMANCE_CAMPAIGN_GATEWAY_VERSION = 'NB-CAMPAIGN-ENTRY-1.6.0';
 export const NECROMANCE_CAMPAIGN_FOREST_VERSION = 'NB-CAMPAIGN-ENTRY-1.7.0';
 export const NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION = 'NB-CAMPAIGN-ENTRY-1.8.0';
+export const NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION = 'NB-CAMPAIGN-ENTRY-1.9.0';
 export const campaignRouteRules = {
   stops: [
     { depth: 2, surveyLabel: '崩れた回廊の足場を確かめる' },
@@ -100,6 +101,20 @@ export const campaignCastleGateRules = {
   stops: [{ depth: 75, surveyLabel: '城壁沿いの斜面から外門への道を調べる' }],
 } as const;
 
+export const campaignThroneApproachRules = {
+  firstDepth: 83,
+  reachableDepth: 99,
+  researchCampDepth: 84,
+  researchBlockadeDepth: 86,
+  researchDepth: 88,
+  researchBeatId: 'NB_BEAT_RESEARCH_TRACE',
+  approachStartsAt: 93,
+  defenseDepth: 96,
+  defenseRank: 'NORMAL',
+  approachBeatId: 'NB_BEAT_THRONE_APPROACH',
+  stops: [{ depth: 86, surveyLabel: '毒霧を避けて保守通路を調べる' }],
+} as const;
+
 const travelStages = [
   { version: NECROMANCE_CAMPAIGN_VERSION, end: campaignEntryRules.reachableDepth, stops: [], waypoints: [], safeDepths: [campaignEntryRules.reachableDepth] },
   { version: NECROMANCE_CAMPAIGN_ROUTE_VERSION, end: campaignEntryRules.reachableDepth, stops: campaignRouteRules.stops, waypoints: [], safeDepths: [] },
@@ -119,6 +134,10 @@ const travelStages = [
   { version: NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION, end: campaignCastleGateRules.reachableDepth, stops: campaignCastleGateRules.stops,
     waypoints: [campaignCastleGateRules.campDepth, campaignCastleGateRules.resolveDepth, campaignCastleGateRules.defenseDepth],
     safeDepths: [campaignCastleGateRules.campDepth] },
+  { version: NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION, end: campaignThroneApproachRules.reachableDepth, stops: campaignThroneApproachRules.stops,
+    waypoints: [campaignThroneApproachRules.researchCampDepth, campaignThroneApproachRules.researchDepth,
+      campaignThroneApproachRules.approachStartsAt, campaignThroneApproachRules.defenseDepth],
+    safeDepths: [campaignThroneApproachRules.researchCampDepth, campaignThroneApproachRules.approachStartsAt, campaignThroneApproachRules.reachableDepth] },
 ];
 const travelByVersion = new Map(travelStages.map((stage, level) => {
   const unlocked = travelStages.slice(0, level + 1);

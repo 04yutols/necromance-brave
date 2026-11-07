@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Page, TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
+import type { NecromanceSave } from '@necromance/core-runtime';
 import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 
 const sizes = [[320, 568], [390, 645], [390, 844], [430, 932]] as const;
@@ -9,8 +10,8 @@ const run = (page: Page, action: string) => page.locator(`[data-run="${action}"]
 const tab = (page: Page, screen: string) => page.locator(`nav [data-tab="${screen}"]`);
 const select = (page: Page, label: string) => page.getByRole('combobox', { name: label, exact: true });
 const screen = (page: Page, name: string) => page.locator(`[data-screen="${name}"]`);
-async function stored(page: Page) {
-  return decodeNecromanceSave(await page.evaluate(database => new Promise<string>((resolve, reject) => {
+async function readStoredSave(page: Page) {
+  return page.evaluate(database => new Promise<string>((resolve, reject) => {
     const connection = indexedDB.open(database, 1);
     connection.onerror = () => reject(connection.error);
     connection.onsuccess = () => {
@@ -19,7 +20,10 @@ async function stored(page: Page) {
       tx.oncomplete = () => { db.close(); resolve(record.result.current); };
       tx.onerror = () => { db.close(); reject(tx.error); };
     };
-  }), NECROMANCE_DATABASE));
+  }), NECROMANCE_DATABASE);
+}
+async function stored(page: Page) {
+  return decodeNecromanceSave(await readStoredSave(page));
 }
 async function chooseRoute(page: Page, id: string, label = '探索の行き先と行動') {
   await select(page, label).selectOption(id);
@@ -34,18 +38,19 @@ async function inspect(page: Page, id: string, result: string) {
   await expect.poll(async () => Boolean((await stored(page)).story!.results[result])).toBe(true);
 }
 async function finishBattle(page: Page) {
+  const currentBattle = async () => JSON.parse(await readStoredSave(page)) as NecromanceSave;
   for (let i = 0; i < 75; i++) {
-    await expect.poll(async () => (await stored(page)).combat?.phase).not.toBe('AUTO_PENDING');
-    const save = await stored(page);
+    await expect.poll(async () => (await currentBattle()).combat?.phase).not.toBe('AUTO_PENDING');
+    const save = await currentBattle();
     if (save.combat?.phase === 'SETTLED') {
-      expect(save.combat.outcome).toBe('VICTORY');
+      expect((await stored(page)).combat!.outcome).toBe('VICTORY');
       await expect(screen(page, 'explore')).toBeVisible();
       return;
     }
     const operation = chooseOpeningAuditInput(save);
     if (operation.kind !== 'ACT_TACTICAL') throw new Error('主人公の行動が必要です。');
     await page.locator(`[data-command="${operation.abilityId}"]`).click();
-    await expect.poll(async () => (await stored(page)).revision).toBeGreaterThan(save.revision);
+    await expect.poll(async () => (await currentBattle()).revision).toBeGreaterThan(save.revision);
   }
   throw new Error('戦闘が75行動以内に終了しませんでした。');
 }
@@ -86,7 +91,7 @@ async function capture(page: Page, info: TestInfo, name: string) {
 }
 
 test('normal opening keeps a real roster, battle, story cursor and return in IndexedDB', async ({ page }, info) => {
-  test.setTimeout(210_000);
+  test.setTimeout(220_000);
   const pageErrors: string[] = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.addInitScript(() => {
@@ -650,6 +655,59 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'campaign-descend').click();
   await expect(page.getByRole('heading', { name: '深度 82', exact: true })).toBeVisible();
   const castleEnd = await stored(page);
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '研究区画の退避点', exact: true })).toBeVisible();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 86', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-survey')).toBeInViewport();
+  await expect(run(page, 'campaign-hunt')).toBeInViewport();
+  await page.screenshot({ path: info.outputPath('campaign-research-choice-320x568.png') });
+  await run(page, 'campaign-survey').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 88', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-descend')).toHaveCount(0);
+  await expect(run(page, 'campaign-contact')).toContainText('武具と記録の印を照合する');
+  await run(page, 'campaign-contact').click();
+  const research = await stored(page);
+  expect(research.campaign!.researchTraceResultId).toBeTruthy();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '城内の退避点', exact: true })).toBeVisible();
+  await run(page, 'campaign-refit').click();
+  await expect.poll(async () => (await stored(page)).inventory.weapon.depth).toBe(93);
+  await tab(page, 'roster').click();
+  for (const id of [first, second]) {
+    await select(page, '選ぶ個体').selectOption(id);
+    if ((await stored(page)).actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
+    await select(page, '個体の詳細').selectOption('growth');
+    if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
+  }
+  await tab(page, 'prep').click();
+  await select(page, '準備のカテゴリ').selectOption('recovery');
+  await run(page, 'recover').click();
+  await tab(page, 'explore').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 96', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-descend')).toHaveCount(0);
+  await run(page, 'campaign-hunt').click();
+  await expect(page.locator('[data-phase="WAITING_INPUT"]')).toBeVisible();
+  await finishBattle(page);
+  await run(page, 'campaign-body-PASS').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '玉座前の退避点', exact: true })).toBeVisible();
+  const throneCamp = await stored(page);
+  expect(throneCamp.expedition.location).toBe('SAFE');
+  await run(page, 'campaign-contact').click();
+  const throne = await stored(page);
+  expect(throne.campaign!.throneApproachResultId).toBeTruthy();
+  await page.screenshot({ path: info.outputPath('campaign-throne-approach-320x568.png') });
+  await tab(page, 'quests').click();
+  await select(page, '依頼のカテゴリ').selectOption('story');
+  await select(page, '見聞きした物語').selectOption(throne.presentation!.narrative!.entries.at(-1)!.entryId);
+  await run(page, 'open-story').click();
+  await expect(page.getByText(/最後に連れていく死霊と携行品を選ぶ/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(/最後に連れていく死霊と携行品を選ぶ/)).toBeVisible();
+  expect((await stored(page)).campaign).toEqual(throne.campaign);
   expect(pageErrors).toEqual([]);
   await writeFile(info.outputPath('campaign-browser.json'), JSON.stringify({
     depth: contact.campaign!.depth, contactResultId: contact.campaign!.contactResultId,
@@ -670,7 +728,10 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
     forestReleaseResultId: forestEnd.campaign!.forestReleaseResultId, forestBattleReloaded: true, forestStoryReloaded: true,
     predecessorBodyOpportunities: predecessorStopped.ownership.opportunities.length - beforePredecessor.ownership.opportunities.length,
     castleGateDepth: castleEnd.campaign!.depth, heroResolveResultId: castleEnd.campaign!.heroResolveResultId,
-    castleGateCleared: castleEnd.campaign!.huntVictories.includes(80), castleBattleReloaded: true, castleStoryReloaded: true
+    castleGateCleared: castleEnd.campaign!.huntVictories.includes(80), castleBattleReloaded: true, castleStoryReloaded: true,
+    throneApproachDepth: throne.campaign!.depth, throneApproachResultId: throne.campaign!.throneApproachResultId,
+    researchTraceResultId: throne.campaign!.researchTraceResultId, throneDefenseCleared: throne.campaign!.huntVictories.includes(96),
+    throneCampIsSafe: throneCamp.expedition.location === 'SAFE', throneStoryReloaded: true
   }, null, 2) + '\n');
 });
 

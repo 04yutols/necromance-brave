@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-07-nb6-02-castle-gate-recorded-1",
+  "planRevision": "2026-11-07-nb6-02-throne-approach-recorded-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -3238,7 +3238,8 @@
         "深度50までの盆地、地域生成の救援、荷の記録と総長による固定事件、版ごとの通行表の共通化",
         "深度60までの関門、盗賊団の一時協力、生成巡回路と荷揚げ口、本人の観測と途中再開",
         "深度72までの腐海の森、先代団長の痕跡と戦闘、軍団長の介入、魂の解放と再挑戦",
-        "深度82までの絶望の城門、同居する親友との決意、生成された防備と再挑戦"
+        "深度82までの絶望の城門、同居する親友との決意、生成された防備と再挑戦",
+        "深度99までの研究記録と玉座前、生成警備・防備、痕跡の因果と決戦前の安全点"
       ],
       "verificationProfiles": [
         "bake",
@@ -3278,7 +3279,10 @@
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/forest/run/report.json",
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/castle-gate/review.md",
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/castle-gate/verification.json",
-        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/castle-gate/run/report.json"
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/castle-gate/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/throne-approach/review.md",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/throne-approach/verification.json",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/throne-approach/run/report.json"
       ]
     },
     {

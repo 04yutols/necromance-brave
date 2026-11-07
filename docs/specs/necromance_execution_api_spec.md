@@ -51,3 +51,5 @@ capabilities の最新実行版を `NB-SUPPLY-CONTACT-1.0.0` とし、`openingSu
 `NB-CAMPAIGN-ENTRY-1.7.0` は、深度72までの通行、痕跡の観測、先代団長を止めた状態、本人による魂の解放を射影する。対応範囲は `campaignForest` で公開する。
 
 `NB-CAMPAIGN-ENTRY-1.8.0` は、深度82までの現在地・通行選択、親友との決意、城門の防備と突破の状態を射影する。対応範囲は `campaignCastleGate` で公開する。
+
+`NB-CAMPAIGN-ENTRY-1.9.0` は、深度99までの現在地・通行選択、研究記録の観測、防備の突破、玉座前の準備を射影する。対応範囲は `campaignThroneApproach` で公開する。

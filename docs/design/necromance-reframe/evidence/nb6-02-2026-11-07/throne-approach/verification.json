@@ -1,0 +1,690 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "NB6-02",
+  "taskStatus": "IN_PROGRESS",
+  "scope": "CAMPAIGN_THROUGH_CH11_THRONE_APPROACH_DEPTH_99",
+  "passed": true,
+  "sourceBaseCommit": "a9d1e203053683dd6bc07226df446a89d4e562e7",
+  "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.9.0",
+  "saveSchema": "1.6.0",
+  "profile": {
+    "name": "campaign-entry",
+    "steps": 12,
+    "counts": {
+      "campaign-entry-tests": 4,
+      "story-runtime-tests": 9,
+      "execution-contract-tests": 11,
+      "gate-tests": 23,
+      "opening-ui-tests": 3
+    },
+    "inputDigest": "fb778bd5c6d7552bb539883163cac3104f24b552030c7832969dff312fed3489",
+    "report": "run/report.json",
+    "reportSha256": "92b27253964dae4f9683b7c94fd42f2400563d6a040ef608c3124535a0e1a302",
+    "inputLogAndArtifactHashesVerified": true
+  },
+  "package": {
+    "sha256": "f32019632f7156a77b0479ea5daf63583da7c9c1e9f86f6d4da6006444451e67",
+    "digest": "fe09a8367d02d3f0a785599f53ece2093f94ad581a1ac349ecd24ccdd44b35eb",
+    "previousBakeByteIdentical": true
+  },
+  "storage": {
+    "tests": 17,
+    "path": "run/storage-checks",
+    "logs": {
+      "stdout.txt": "add6045fa0d4441dd61c1eb7a7597e80b69630c62f30b076ff6b3b359883139c",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "previousPaths": {
+    "campaign-paths": {
+      "count": 16,
+      "digest": "8f9a69bc26941d03a24a28c61254ab89a28a5ab466e9320961a1114d6cdd3972",
+      "sha256": "e2d657c2cb9780b6dd2a38b19ffdf2d445870c90c8398863dc22b52d9aaf3274"
+    },
+    "campaign-city-paths": {
+      "count": 8,
+      "digest": "f9623544462765d63f2297e4ad65ab3d89204c55d1e54739397dccacd64f5581",
+      "sha256": "86ef71b1411db3de6fb3a0e9597a80d97d6bc1405970b39716144fa461376a27"
+    },
+    "campaign-fort-paths": {
+      "count": 8,
+      "digest": "c82cd95a8b60562d7f665b18ee594736e4c21d520da53049b5f96768258f218b",
+      "sha256": "084e47b16a851c96024886fda78e73aab68f2e612f0f5293d243f3bf6194dda8"
+    },
+    "campaign-temple-paths": {
+      "count": 8,
+      "digest": "d3cd7e31d9ea2b0f5b890f6fb0524c28c46610cfb7b6c4c195976cdd47ff16dc",
+      "sha256": "892bb3d330a7b32bf2d27af95d6558182e0dfcb459d1eecaa979b5a166538f37"
+    },
+    "campaign-basin-paths": {
+      "count": 8,
+      "digest": "df348717b5c716c0be5002b6f444945469aed05b5e3464c6230de5e9187daca2",
+      "sha256": "b27c5c9abca3c09760fba8cc307d6418e375083d22f8b5e5766698c58915287d"
+    },
+    "campaign-gateway-paths": {
+      "count": 8,
+      "digest": "6ca4bc1428a7dc774f8265dee68c3fd6edfe4ea2b30248ec9e64a5bc94716661",
+      "sha256": "d0db0ccd587718d9e182ebab5d817c5f61257b386dcdb943a3b084d5c9d76b86"
+    },
+    "campaign-forest-paths": {
+      "count": 8,
+      "digest": "3f82cf001fadbb4d58e35df59288027200aa7d0d69ef898da703d0298c7b96c2",
+      "sha256": "280385ee632c60b82c181f85c4c3fff509853e32f24b32bd5af8c450280f83c9"
+    },
+    "campaign-castle-gate-paths": {
+      "count": 8,
+      "digest": "5e1ac6cdbc8055f4471c76064c4414ee8a4bcb53a43b4780ae2a91874270e4b9",
+      "sha256": "9767f2859654f38e364a61369999cdf43a12c5157e778ef4a1cd736f82c1282b"
+    }
+  },
+  "throneApproachPaths": {
+    "count": 8,
+    "digest": "24c03c7eb2aee3e1e9a12db4f42174baa3b825133bfbeb3256f58111caa38527",
+    "sha256": "d5dea014acd9523aa4f6cb331514e1cf4368b79bec8d94d79125bbc594d4ee98",
+    "independentReplay": true,
+    "generatorSafePointAndTerminalApiProjectionVerified": true,
+    "summary": [
+      {
+        "seed": 0,
+        "optionalHunt": false,
+        "researchFight": null,
+        "defenseAttempts": [
+          {
+            "outcome": "VICTORY",
+            "cost": 0,
+            "actions": 87,
+            "metrics": {
+              "heroDamage": 646012,
+              "undeadDamage": 72051,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 2,
+              "expiredDirectives": 0,
+              "heroOpportunities": 15,
+              "undeadOpportunities": 70,
+              "enemyOpportunities": 2,
+              "spSpent": 460,
+              "dispersed": 0
+            }
+          }
+        ],
+        "throneDepths": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "movementTicks": 51,
+        "researchRegionDigest": "52778ec9c22a7c3086336c1706b373d1afe0910088dc072bf44b4ef5f5a4d81a",
+        "defenseRegionDigest": "983efeaaa0eb36371cfe296455faa84f18e59e3f2215ff3a98e2a3fd10d1c2e8",
+        "researchTraceResultId": "N_campaign_result_ec8c9ff4d8fea02b98957c29a32754ca",
+        "throneApproachResultId": "N_campaign_result_d0cd0b35402dc704075520d94c8a0bb1",
+        "ticks": 70,
+        "commands": 105
+      },
+      {
+        "seed": 0,
+        "optionalHunt": true,
+        "researchFight": {
+          "outcome": "VICTORY",
+          "cost": 54098,
+          "actions": 77,
+          "metrics": {
+            "heroDamage": 197685,
+            "undeadDamage": 79468,
+            "enemyDamage": 0,
+            "prevented": 0,
+            "interrupts": 1,
+            "expiredDirectives": 0,
+            "heroOpportunities": 10,
+            "undeadOpportunities": 66,
+            "enemyOpportunities": 1,
+            "spSpent": 471,
+            "dispersed": 0
+          }
+        },
+        "defenseAttempts": [
+          {
+            "outcome": "VICTORY",
+            "cost": 0,
+            "actions": 77,
+            "metrics": {
+              "heroDamage": 647041,
+              "undeadDamage": 71022,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 10,
+              "undeadOpportunities": 66,
+              "enemyOpportunities": 1,
+              "spSpent": 471,
+              "dispersed": 0
+            }
+          }
+        ],
+        "throneDepths": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "movementTicks": 51,
+        "researchRegionDigest": "52778ec9c22a7c3086336c1706b373d1afe0910088dc072bf44b4ef5f5a4d81a",
+        "defenseRegionDigest": "983efeaaa0eb36371cfe296455faa84f18e59e3f2215ff3a98e2a3fd10d1c2e8",
+        "researchTraceResultId": "N_campaign_result_ec8c9ff4d8fea02b98957c29a32754ca",
+        "throneApproachResultId": "N_campaign_result_d0cd0b35402dc704075520d94c8a0bb1",
+        "ticks": 76,
+        "commands": 178
+      },
+      {
+        "seed": 2,
+        "optionalHunt": false,
+        "researchFight": null,
+        "defenseAttempts": [
+          {
+            "outcome": "VICTORY",
+            "cost": 0,
+            "actions": 71,
+            "metrics": {
+              "heroDamage": 531347,
+              "undeadDamage": 73337,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 12,
+              "undeadOpportunities": 57,
+              "enemyOpportunities": 2,
+              "spSpent": 400,
+              "dispersed": 0
+            }
+          }
+        ],
+        "throneDepths": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "movementTicks": 51,
+        "researchRegionDigest": "c667598e00dd50908ce7dedfedf664f9e19b0d0c1dce1bba81f139acde9b4517",
+        "defenseRegionDigest": "301911907f37342a1309b21e99d313f0e5fd30d85a078ce40977b6a19b3c8ccd",
+        "researchTraceResultId": "N_campaign_result_5bf8b4d5a86475070ddd6fb1b2e00314",
+        "throneApproachResultId": "N_campaign_result_44a9e2cf28b4a7198ebd9187f65d66db",
+        "ticks": 69,
+        "commands": 89
+      },
+      {
+        "seed": 2,
+        "optionalHunt": true,
+        "researchFight": {
+          "outcome": "RETREAT",
+          "cost": 54098,
+          "actions": 1,
+          "metrics": {
+            "heroDamage": 0,
+            "undeadDamage": 0,
+            "enemyDamage": 0,
+            "prevented": 0,
+            "interrupts": 0,
+            "expiredDirectives": 0,
+            "heroOpportunities": 1,
+            "undeadOpportunities": 0,
+            "enemyOpportunities": 0,
+            "spSpent": 0,
+            "dispersed": 0
+          }
+        },
+        "defenseAttempts": [
+          {
+            "outcome": "RETREAT",
+            "cost": 0,
+            "actions": 1,
+            "metrics": {
+              "heroDamage": 0,
+              "undeadDamage": 0,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 0,
+              "expiredDirectives": 0,
+              "heroOpportunities": 1,
+              "undeadOpportunities": 0,
+              "enemyOpportunities": 0,
+              "spSpent": 0,
+              "dispersed": 0
+            }
+          },
+          {
+            "outcome": "VICTORY",
+            "cost": 0,
+            "actions": 94,
+            "metrics": {
+              "heroDamage": 524732,
+              "undeadDamage": 79952,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 12,
+              "undeadOpportunities": 80,
+              "enemyOpportunities": 2,
+              "spSpent": 388,
+              "dispersed": 0
+            }
+          }
+        ],
+        "throneDepths": [
+          83,
+          84,
+          85,
+          86,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "movementTicks": 66,
+        "researchRegionDigest": "c667598e00dd50908ce7dedfedf664f9e19b0d0c1dce1bba81f139acde9b4517",
+        "defenseRegionDigest": "301911907f37342a1309b21e99d313f0e5fd30d85a078ce40977b6a19b3c8ccd",
+        "researchTraceResultId": "N_campaign_result_5bf8b4d5a86475070ddd6fb1b2e00314",
+        "throneApproachResultId": "N_campaign_result_44a9e2cf28b4a7198ebd9187f65d66db",
+        "ticks": 103,
+        "commands": 131
+      },
+      {
+        "seed": 42,
+        "optionalHunt": false,
+        "researchFight": null,
+        "defenseAttempts": [
+          {
+            "outcome": "VICTORY",
+            "cost": 0,
+            "actions": 87,
+            "metrics": {
+              "heroDamage": 645004,
+              "undeadDamage": 73059,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 2,
+              "expiredDirectives": 0,
+              "heroOpportunities": 15,
+              "undeadOpportunities": 70,
+              "enemyOpportunities": 2,
+              "spSpent": 460,
+              "dispersed": 0
+            }
+          }
+        ],
+        "throneDepths": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "movementTicks": 51,
+        "researchRegionDigest": "0aca4fbc89f72c9fd0ac3f0ab2dce61decb7627475b532d06cf811ee22bc49a7",
+        "defenseRegionDigest": "e968794df051e257aded0df36bf77d74269388c0670768d424152c595bd69835",
+        "researchTraceResultId": "N_campaign_result_409aa643ffe931a29665adb87a75aa7d",
+        "throneApproachResultId": "N_campaign_result_3b4fecac5e0ac47f4b9d3c56d276aaa8",
+        "ticks": 70,
+        "commands": 105
+      },
+      {
+        "seed": 42,
+        "optionalHunt": true,
+        "researchFight": {
+          "outcome": "VICTORY",
+          "cost": 54098,
+          "actions": 223,
+          "metrics": {
+            "heroDamage": 444677,
+            "undeadDamage": 220491,
+            "enemyDamage": 0,
+            "prevented": 0,
+            "interrupts": 2,
+            "expiredDirectives": 0,
+            "heroOpportunities": 30,
+            "undeadOpportunities": 190,
+            "enemyOpportunities": 3,
+            "spSpent": 1072,
+            "dispersed": 0
+          }
+        },
+        "defenseAttempts": [
+          {
+            "outcome": "VICTORY",
+            "cost": 0,
+            "actions": 68,
+            "metrics": {
+              "heroDamage": 654542,
+              "undeadDamage": 63521,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 9,
+              "undeadOpportunities": 58,
+              "enemyOpportunities": 1,
+              "spSpent": 447,
+              "dispersed": 0
+            }
+          }
+        ],
+        "throneDepths": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "movementTicks": 51,
+        "researchRegionDigest": "0aca4fbc89f72c9fd0ac3f0ab2dce61decb7627475b532d06cf811ee22bc49a7",
+        "defenseRegionDigest": "e968794df051e257aded0df36bf77d74269388c0670768d424152c595bd69835",
+        "researchTraceResultId": "N_campaign_result_409aa643ffe931a29665adb87a75aa7d",
+        "throneApproachResultId": "N_campaign_result_3b4fecac5e0ac47f4b9d3c56d276aaa8",
+        "ticks": 81,
+        "commands": 315
+      },
+      {
+        "seed": 101,
+        "optionalHunt": false,
+        "researchFight": null,
+        "defenseAttempts": [
+          {
+            "outcome": "VICTORY",
+            "cost": 0,
+            "actions": 87,
+            "metrics": {
+              "heroDamage": 645554,
+              "undeadDamage": 72509,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 2,
+              "expiredDirectives": 0,
+              "heroOpportunities": 15,
+              "undeadOpportunities": 70,
+              "enemyOpportunities": 2,
+              "spSpent": 460,
+              "dispersed": 0
+            }
+          }
+        ],
+        "throneDepths": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "movementTicks": 51,
+        "researchRegionDigest": "ba055bd9292db59f1466d40fca91fdad53329877a13e07711c320c0993b287a0",
+        "defenseRegionDigest": "54cb52985572b432162cd1e5c517b4182e19b3f8d4afafac65cdd09ec24dbe87",
+        "researchTraceResultId": "N_campaign_result_f7eb35ff442e0ad26780a0ea5926b481",
+        "throneApproachResultId": "N_campaign_result_1872be8bb6cb04944c94b297c5805b9c",
+        "ticks": 70,
+        "commands": 105
+      },
+      {
+        "seed": 101,
+        "optionalHunt": true,
+        "researchFight": {
+          "outcome": "VICTORY",
+          "cost": 54098,
+          "actions": 126,
+          "metrics": {
+            "heroDamage": 255790,
+            "undeadDamage": 73329,
+            "enemyDamage": 0,
+            "prevented": 0,
+            "interrupts": 2,
+            "expiredDirectives": 0,
+            "heroOpportunities": 17,
+            "undeadOpportunities": 107,
+            "enemyOpportunities": 2,
+            "spSpent": 477,
+            "dispersed": 0
+          }
+        },
+        "defenseAttempts": [
+          {
+            "outcome": "VICTORY",
+            "cost": 0,
+            "actions": 90,
+            "metrics": {
+              "heroDamage": 660540,
+              "undeadDamage": 57523,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 13,
+              "undeadOpportunities": 75,
+              "enemyOpportunities": 2,
+              "spSpent": 381,
+              "dispersed": 0
+            }
+          }
+        ],
+        "throneDepths": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "movementTicks": 51,
+        "researchRegionDigest": "ba055bd9292db59f1466d40fca91fdad53329877a13e07711c320c0993b287a0",
+        "defenseRegionDigest": "54cb52985572b432162cd1e5c517b4182e19b3f8d4afafac65cdd09ec24dbe87",
+        "researchTraceResultId": "N_campaign_result_f7eb35ff442e0ad26780a0ea5926b481",
+        "throneApproachResultId": "N_campaign_result_1872be8bb6cb04944c94b297c5805b9c",
+        "ticks": 81,
+        "commands": 240
+      }
+    ]
+  },
+  "browser": {
+    "count": 3,
+    "frames": 20,
+    "checkpoint": {
+      "path": "tests/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/campaign-browser.json",
+      "sha256": "4cb79442cb21620b3e52704b3103ae903da97f3cf154d944ee12466e106d2796",
+      "bytes": 2118
+    },
+    "campaign": {
+      "depth": 9,
+      "contactResultId": "N_campaign_result_ba9e417a569536165bf08853840e1417",
+      "migratedFrom": "NB-SUPPLY-CONTACT-1.0.0",
+      "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.9.0",
+      "huntVictories": [
+        2
+      ],
+      "travelStops": [
+        1,
+        2,
+        5,
+        8
+      ],
+      "reloadedScene": true,
+      "ridgeDepth": 20,
+      "ridgeResultId": "N_campaign_result_1e3726d379b4d628e1e6b3b7a92b7cab",
+      "ridgeReloaded": true,
+      "cityTravelStops": [
+        1,
+        2,
+        5,
+        8,
+        12,
+        16
+      ],
+      "pageErrors": [],
+      "fortDepth": 33,
+      "campDepth": 25,
+      "traditionResultId": "N_campaign_result_8389eba16d396dabfa7d0fa437539c53",
+      "traditionReloaded": true,
+      "templeDepth": 42,
+      "templeCampDepth": 34,
+      "knightResultId": "N_campaign_result_ded27f7f146648145044d0b66185a8f3",
+      "knightBattleReloaded": true,
+      "knightStoryReloaded": true,
+      "knightBodyOpportunities": 0,
+      "basinDepth": 50,
+      "basinCampDepth": 43,
+      "tradeRecordId": "N_campaign_trade_record_7a8aaab1e3e39aab45f7069e83689692",
+      "deputyResultId": "N_campaign_result_87f007cbd7bdbc257e573c9ef5c88141",
+      "deputyPerformer": "GUILD_LEADER",
+      "basinStoryReloaded": true,
+      "gatewayDepth": 60,
+      "gatewayCampDepth": 51,
+      "banditResultId": "N_campaign_result_7f6138f64503414998cfd51bdf8f172c",
+      "surveillanceResultId": "N_campaign_result_65e23ed498353fa8f690b8dce3cdd134",
+      "gatewayStoryReloaded": true,
+      "forestDepth": 72,
+      "forestTraceResultId": "N_campaign_result_b32ed911cef9fd0a8022819b1dbc8356",
+      "forestReleaseResultId": "N_campaign_result_85d81f7babed33aab62f3b7790a397e6",
+      "forestBattleReloaded": true,
+      "forestStoryReloaded": true,
+      "predecessorBodyOpportunities": 0,
+      "castleGateDepth": 82,
+      "heroResolveResultId": "N_campaign_result_57dd7a8e58fa84343664c93113a5930e",
+      "castleGateCleared": true,
+      "castleBattleReloaded": true,
+      "castleStoryReloaded": true,
+      "throneApproachDepth": 99,
+      "throneApproachResultId": "N_campaign_result_e064f49431c88f3944926509d669567e",
+      "researchTraceResultId": "N_campaign_result_e3ab5e75e5ac262183ad1d3de27e802e",
+      "throneDefenseCleared": true,
+      "throneCampIsSafe": true,
+      "throneStoryReloaded": true
+    },
+    "screenshots": [
+      {
+        "path": "tests/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/campaign-research-choice-320x568.png",
+        "sha256": "69b2b645f3c615d44dfff660ee96012f20a6976c00a85d05a4cd9813a66e42dd",
+        "bytes": 61475
+      },
+      {
+        "path": "tests/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/campaign-throne-approach-320x568.png",
+        "sha256": "3771052a09ebd11e2d31384062d8cce696deb280baf04b5e43ebfff221ae58d0",
+        "bytes": 50816
+      }
+    ]
+  },
+  "gates": {
+    "campaignThroneApproach": {
+      "status": "PASSED",
+      "scope": "NORMAL_CAMPAIGN_THROUGH_CH11_THRONE_APPROACH_DEPTH_99"
+    },
+    "game": {
+      "status": "NOT_READY",
+      "reason": "Later runtime, reachability, natural-play and device evidence is unavailable. Task DONE labels and legacy tests cannot satisfy this gate."
+    }
+  },
+  "notExecuted": [
+    "Depth 100 and EX runtime reachability",
+    "Long campaign pacing and hours",
+    "Physical devices and first-time player review"
+  ]
+}
