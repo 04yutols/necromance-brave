@@ -38,6 +38,7 @@ export function necromanceBattleCues(events: readonly RecordedEvent[], heroId: s
     const p = event.payload;
     const cue = { eventId: event.eventId, actorId: string(p.actorId), targetId: string(p.targetId), abilityId: string(p.abilityId) };
     if (event.kind === 'ENEMY_PREPARED') return [{ ...cue, kind: 'tell', detail: p.kind === 'HEX' ? 'HEX' : 'HEAVY' }];
+    if (event.kind === 'CAMPAIGN_COMMANDER_INTERVENED') return [{ ...cue, kind: 'interrupt', detail: 'COMMANDER_INTERVENTION' }];
     if (event.kind === 'FORM_CHANGED') {
       const before = stateKind(p.before), after = stateKind(p.after);
       if (before === after || before !== 'ACTIVE' && after !== 'ACTIVE') return [];

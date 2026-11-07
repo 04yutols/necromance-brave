@@ -59,7 +59,7 @@ export interface Participant { id: string; role: 'PROTAGONIST' | 'UNDEAD' | 'ENE
 export interface Battle {
   encounterId: string; definition: ReturnType<typeof NecromanceExecutionRules.encounter>; depth: number; count: number;
   participants: Participant[]; phase: 'WAITING_INPUT' | 'AUTO_PENDING' | 'SETTLED'; activeId: string | null;
-  storyActor?: { origin: { kind: 'TRANSFORMED_PERSON'; sourceId: string }; label: string };
+  storyActor?: { origin: { kind: 'TRANSFORMED_PERSON' | 'PERSONALITY_BOUND'; sourceId: string }; label: string; commanderIntervened?: boolean };
   control?: CombatControl;
   outcome: 'VICTORY' | 'DEFEAT' | 'RETREAT' | null; actionCount: number;
 }

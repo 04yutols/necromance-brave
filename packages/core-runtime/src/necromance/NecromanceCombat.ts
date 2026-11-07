@@ -200,8 +200,15 @@ function executeEnemy(s: NecromanceSave, c: Command, actor: Participant) {
     const kind = ctrl.hazard !== 'NONE' && actor.opportunitySeq % 2 === 1 ? 'HEX' : 'HEAVY';
     s.identity.prngStates.combat = rng.getState();
     if (heavy || kind === 'HEX') {
-      ctrl.enemyIntent = { kind, targetId: target.id, resolveAt: b.count + C.windupCounts }; actor.nextAt = ctrl.enemyIntent.resolveAt;
-      emit(s, c, 'ENEMY_PREPARED', { actorId: actor.id, ...ctrl.enemyIntent }); b.actionCount++; selectTacticalNext(s, c); return;
+      const commanderIntervenes = b.storyActor?.commanderIntervened === false;
+      const resolveAt = b.count + C.windupCounts + (commanderIntervenes ? C.bindDelay : 0);
+      ctrl.enemyIntent = { kind, targetId: target.id, resolveAt }; actor.nextAt = resolveAt;
+      emit(s, c, 'ENEMY_PREPARED', { actorId: actor.id, ...ctrl.enemyIntent });
+      if (commanderIntervenes) {
+        b.storyActor!.commanderIntervened = true;
+        emit(s, c, 'CAMPAIGN_COMMANDER_INTERVENED', { encounterId: b.encounterId, targetId: actor.id, resolveAt });
+      }
+      b.actionCount++; selectTacticalNext(s, c); return;
     }
     const damage = hit(s, c, actor, target, actor.stats.atk);
     emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId: target.id, abilityId: 'ENEMY_ATTACK', damage, effective: damage > 0 });

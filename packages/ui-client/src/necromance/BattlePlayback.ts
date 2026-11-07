@@ -17,6 +17,7 @@ export function describeBattleCue(cue: NecromanceCue, actor: (id: string) => str
   const target = cue.targetId ? actor(cue.targetId) : '';
   if (cue.kind === 'hit') return `${source} → ${target}　被害 ${cue.damage}`;
   if (cue.kind === 'tell') return `${cue.detail === 'HEX' ? '呪詛' : '強撃'}の構え → ${target}`;
+  if (cue.detail === 'COMMANDER_INTERVENTION') return '軍団長が割って入り、先代団長の攻撃を遅らせました。';
   if (cue.kind === 'form') return cue.detail === 'ACTIVE' ? '主人公が魔神化' : '主人公が魔神化を終了';
   if (cue.kind === 'contribution') return (cue.detail === 'HERO' ? '勇者' : '死霊術') + 'の準備の印が成立';
   if (cue.kind === 'status') return cue.detail === 'STUN' ? '行動阻害が作用' : '毒が作用';

@@ -70,7 +70,7 @@ try {
     const campaignCheckpoint = artifacts.find(artifact => artifact.path.endsWith('/campaign-browser.json'));
     const campaign = campaignCheckpoint ? JSON.parse(await readFile(resolve(directory, campaignCheckpoint.path), 'utf8')) : null;
     const complete = passed && completeFrames && Boolean(checkpoint) && campaign?.depth === 9 &&
-      campaign.rulesetVersion === 'NB-CAMPAIGN-ENTRY-1.6.0' && campaign.travelStops?.join(',') === '1,2,5,8' &&
+      campaign.rulesetVersion === 'NB-CAMPAIGN-ENTRY-1.7.0' && campaign.travelStops?.join(',') === '1,2,5,8' &&
       campaign.reloadedScene && campaign.contactResultId && campaign.huntVictories.join(',') === '2' && !campaign.pageErrors.length &&
       campaign.ridgeDepth === 20 && campaign.ridgeResultId && campaign.ridgeReloaded && campaign.cityTravelStops?.join(',') === '1,2,5,8,12,16' &&
       campaign.fortDepth === 33 && campaign.campDepth === 25 && campaign.traditionResultId && campaign.traditionReloaded &&
@@ -79,7 +79,9 @@ try {
       campaign.basinDepth === 50 && campaign.basinCampDepth === 43 && campaign.tradeRecordId && campaign.deputyResultId &&
       campaign.deputyPerformer === 'GUILD_LEADER' && campaign.basinStoryReloaded &&
       campaign.gatewayDepth === 60 && campaign.gatewayCampDepth === 51 && campaign.banditResultId &&
-      campaign.surveillanceResultId && campaign.gatewayStoryReloaded;
+      campaign.surveillanceResultId && campaign.gatewayStoryReloaded &&
+      campaign.forestDepth === 72 && campaign.forestTraceResultId && campaign.forestReleaseResultId &&
+      campaign.forestBattleReloaded && campaign.forestStoryReloaded && campaign.predecessorBodyOpportunities === 0;
     console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length, statistics: report.stats,
       frames, checkpoint, campaign, campaignCheckpoint, artifacts, output: step ? 'browser-artifacts' : directory,
       notExecuted: ['Human natural-play review', 'Physical device and non-Chrome browsers'] }));

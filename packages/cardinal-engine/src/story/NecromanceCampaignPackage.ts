@@ -12,6 +12,7 @@ export const NECROMANCE_CAMPAIGN_FORT_VERSION = 'NB-CAMPAIGN-ENTRY-1.3.0';
 export const NECROMANCE_CAMPAIGN_TEMPLE_VERSION = 'NB-CAMPAIGN-ENTRY-1.4.0';
 export const NECROMANCE_CAMPAIGN_BASIN_VERSION = 'NB-CAMPAIGN-ENTRY-1.5.0';
 export const NECROMANCE_CAMPAIGN_GATEWAY_VERSION = 'NB-CAMPAIGN-ENTRY-1.6.0';
+export const NECROMANCE_CAMPAIGN_FOREST_VERSION = 'NB-CAMPAIGN-ENTRY-1.7.0';
 export const campaignRouteRules = {
   stops: [
     { depth: 2, surveyLabel: '崩れた回廊の足場を確かめる' },
@@ -74,6 +75,19 @@ export const campaignGatewayRules = {
   stops: [{ depth: 55, surveyLabel: '盗賊団が開けた荷揚げ口を調べる' }],
 } as const;
 
+export const campaignForestRules = {
+  reachableDepth: 72,
+  firstDepth: 61,
+  traceDepth: 62,
+  campDepth: 66,
+  predecessorDepth: 69,
+  traceBeatId: 'NB_BEAT_PREDECESSOR_TRACE',
+  releaseBeatId: 'NB_BEAT_PREDECESSOR_RELEASED',
+  encounter: { scalingSpeciesId: 'NRS_WISP', rank: 'NORMAL', hazard: 'POISON',
+    origin: { kind: 'PERSONALITY_BOUND', sourceId: 'NB_BEAT_PREDECESSOR_RELEASED' }, label: '魂を縛られた先代団長' },
+  stops: [{ depth: 65, surveyLabel: '濁りを避けて根の間の道を調べる' }],
+} as const;
+
 const travelStages = [
   { version: NECROMANCE_CAMPAIGN_VERSION, end: campaignEntryRules.reachableDepth, stops: [], waypoints: [], safeDepths: [campaignEntryRules.reachableDepth] },
   { version: NECROMANCE_CAMPAIGN_ROUTE_VERSION, end: campaignEntryRules.reachableDepth, stops: campaignRouteRules.stops, waypoints: [], safeDepths: [] },
@@ -87,6 +101,9 @@ const travelStages = [
   { version: NECROMANCE_CAMPAIGN_GATEWAY_VERSION, end: campaignGatewayRules.reachableDepth, stops: campaignGatewayRules.stops,
     waypoints: [campaignGatewayRules.campDepth, campaignGatewayRules.reunionDepth, campaignGatewayRules.surveillanceDepth],
     safeDepths: [campaignGatewayRules.campDepth] },
+  { version: NECROMANCE_CAMPAIGN_FOREST_VERSION, end: campaignForestRules.reachableDepth, stops: campaignForestRules.stops,
+    waypoints: [campaignForestRules.traceDepth, campaignForestRules.campDepth, campaignForestRules.predecessorDepth],
+    safeDepths: [campaignForestRules.campDepth] },
 ];
 const travelByVersion = new Map(travelStages.map((stage, level) => {
   const unlocked = travelStages.slice(0, level + 1);

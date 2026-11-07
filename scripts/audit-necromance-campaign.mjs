@@ -3,8 +3,10 @@ import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION, NECROMANCE_CAMPAIGN_CITY_VERSION,
-  NECROMANCE_CAMPAIGN_FORT_VERSION, NECROMANCE_CAMPAIGN_TEMPLE_VERSION, NECROMANCE_CAMPAIGN_BASIN_VERSION, NECROMANCE_CAMPAIGN_GATEWAY_VERSION,
-  campaignEntryRules, campaignCityRules, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules,
+  NECROMANCE_CAMPAIGN_FORT_VERSION, NECROMANCE_CAMPAIGN_TEMPLE_VERSION, NECROMANCE_CAMPAIGN_BASIN_VERSION,
+  NECROMANCE_CAMPAIGN_GATEWAY_VERSION, NECROMANCE_CAMPAIGN_FOREST_VERSION,
+  campaignEntryRules, campaignCityRules, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules,
+  NecromanceExecutionRules, necromanceCombatTuning,
   NECROMANCE_SUPPLY_CONTACT_VERSION, NECROMANCE_REGIONAL_GENERATOR, NecromanceRegionalRules,
   NecromanceCampaignPackage, canonicalJson, sha256 } from '../packages/cardinal-engine/dist/index.js';
 import { createNecromanceGame, applyNecromanceCommand, encodeNecromanceSave, decodeNecromanceSave,
@@ -21,7 +23,8 @@ try {
   assert.deepEqual(pack, NecromanceCampaignPackage.registered());
   await writeFile(resolve(directory, 'campaign-package.json'), JSON.stringify(pack, null, 2) + '\n', { flag: 'wx' });
 
-  const records = [], cityRecords = [], fortRecords = [], templeRecords = [], basinRecords = [], gatewayRecords = [], seeds = [0, 2, 42, 101];
+  const records = [], cityRecords = [], fortRecords = [], templeRecords = [], basinRecords = [], gatewayRecords = [], forestRecords = [];
+  const seeds = [0, 2, 42, 101];
   for (const rulesetVersion of [NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION]) for (const seed of seeds) for (const optionalHunt of [false, true]) {
     const recipe = NECROMANCE_OPENING_AUDIT_CONTRACT.cases.find(c => c.id === 'ONE');
     const opening = runNecromanceOpeningPath(seed, recipe);
@@ -518,10 +521,107 @@ try {
     const gatewayDepths = state.events.outbox.filter(e => e.seq >= firstGatewayEvent && e.kind === 'CAMPAIGN_REACHED').map(e => e.payload.depth);
     assert.deepEqual(gatewayDepths, [51, 52, 53, 54, 55, ...(retracedGateway ? [52, 53, 54, 55] : []), 56, 57, 58, 59, 60]);
     assert.equal(extensionMovementTicks, (retracedGateway ? 14 : 10) * campaignEntryRules.moveTicks);
+    const gatewayDigest = sha256(canonicalJson(state));
     gatewayRecords.push({ seed, optionalHunt, patrolOutcome, patrolActions, patrolSpent, patrolMetrics, retracedGateway, gatewayDepths, movementTicks: extensionMovementTicks,
       regionDigest: passage.digest, speciesId: patrol.encounter.speciesId, rank: patrol.encounter.rank,
       banditResultId: reunion.sourceResultId, surveillanceResultId: surveillance.sourceResultId, ticks: state.world.tick - beforeGateway.world.tick,
-      commands: commands.slice(gatewayStart), sourceDigest: basinDigest, finalDigest: sha256(canonicalJson(state)) });
+      commands: commands.slice(gatewayStart), sourceDigest: basinDigest, finalDigest: gatewayDigest });
+
+    const forestStart = commands.length, firstForestEvent = state.events.nextSeq, beforeForest = state;
+    send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_FOREST_VERSION });
+    assert.deepEqual(state.campaign, beforeForest.campaign);
+    assert.deepEqual(state.knowledge, beforeForest.knowledge);
+    assert.deepEqual(state.world, beforeForest.world);
+    extensionMovementTicks = 0;
+    const trace = checkContact(62, campaignForestRules.traceBeatId, 'NB_FACT_PREDECESSOR_TRACE');
+    descend(65);
+    blocked('CAMPAIGN_DESCEND');
+    send({ kind: 'CAMPAIGN_SURVEY' });
+    descend(66);
+    assert.equal(state.expedition.location, 'SAFE');
+    assert.equal(state.progression.highestSafeDepth, 66);
+    const forestOrigin = campaignForestRules.encounter.origin;
+    const weakFirst = seed === 0 && !optionalHunt, retreatForest = seed === 2 && optionalHunt;
+    const forestRefit = () => {
+      send({ kind: 'CAMPAIGN_REFIT' });
+      assert.equal(state.inventory.weapon.depth, 66);
+      rejects({ kind: 'CAMPAIGN_REFIT' }, /CAMPAIGN_REFIT_UNAVAILABLE/);
+    };
+    if (weakFirst) {
+      send({ kind: 'PREPARE', deployedIds: [], core: 'DOMINION' });
+      send({ kind: 'RECOVER' });
+    } else {
+      prepare();
+      forestRefit();
+    }
+    const outcomes = [], opportunities = state.ownership.opportunities.length, rewards = Object.keys(state.progression.rewards).length;
+    const confront = retreat => {
+      descend(69);
+      blocked('CAMPAIGN_DESCEND');
+      rejects({ kind: 'CAMPAIGN_CONTACT' }, /CAMPAIGN_PREDECESSOR_VICTORY_REQUIRED/);
+      send({ kind: 'CAMPAIGN_CONFRONT' });
+      const encounterId = state.combat.encounterId;
+      const { scalingSpeciesId, rank, hazard } = campaignForestRules.encounter;
+      assert.deepEqual(state.combat.definition, NecromanceExecutionRules.encounter(69, scalingSpeciesId, rank));
+      assert.deepEqual(state.combat.storyActor.origin, forestOrigin);
+      assert.equal(state.combat.control.hazard, hazard);
+      assert.equal(state.combat.participants.length, state.ownership.deployedIds.length + 2);
+      send({ kind: 'ADVANCE' });
+      const interventions = () => state.events.outbox.filter(e => e.kind === 'CAMPAIGN_COMMANDER_INTERVENED' && e.payload.encounterId === encounterId);
+      assert.equal(interventions().length, 1);
+      assert.equal(interventions()[0].payload.resolveAt, necromanceCombatTuning.windupCounts + necromanceCombatTuning.bindDelay);
+      state = decodeNecromanceSave(encodeNecromanceSave(state));
+      assert.equal(state.combat.storyActor.commanderIntervened, true);
+      let actions = 1;
+      while (state.combat.phase !== 'SETTLED') {
+        assert.ok(actions++ < 200);
+        send(retreat && state.combat.phase === 'WAITING_INPUT' ? { kind: 'RETREAT' } : chooseOpeningAuditInput(state));
+      }
+      assert.equal(interventions().length, 1);
+      assert.equal(state.ownership.opportunities.length, opportunities);
+      return { outcome: state.combat.outcome, actions, metrics: state.combat.control.metrics };
+    };
+    if (weakFirst || retreatForest) {
+      outcomes.push(confront(retreatForest));
+      assert.equal(outcomes[0].outcome, weakFirst ? 'DEFEAT' : 'RETREAT');
+      assert.equal(state.campaign.depth, 66);
+      assert.equal(state.expedition.location, 'SAFE');
+      assert.equal(state.campaign.forestTraceResultId, trace.sourceResultId);
+      assert.equal(state.campaign.predecessorVictoryResultId, undefined);
+      assert.equal(Object.keys(state.progression.rewards).length, rewards);
+      prepare();
+      if (weakFirst) forestRefit();
+    }
+    outcomes.push(confront(false));
+    assert.equal(outcomes.at(-1).outcome, 'VICTORY', JSON.stringify({ seed, optionalHunt, outcomes }));
+    assert.equal(Object.keys(state.progression.rewards).length, rewards + 1);
+    assert.equal(facts().NB_FACT_PREDECESSOR_RELEASED, undefined);
+    blocked('CAMPAIGN_DESCEND');
+    rejects({ kind: 'CAMPAIGN_CONFRONT' }, /CAMPAIGN_CONFRONT_UNAVAILABLE/);
+    const victoryId = state.campaign.predecessorVictoryResultId;
+    send({ kind: 'CAMPAIGN_CONTACT' });
+    const release = projectNecromanceStory(state, 'HISTORY').entries.find(e => e.sceneId === campaignForestRules.releaseBeatId);
+    assert.equal(release.sourceResultId, state.campaign.forestReleaseResultId);
+    assert.equal(facts().NB_FACT_PREDECESSOR_RELEASED.sourceResultId, release.sourceResultId);
+    const releaseEvent = state.events.outbox.find(e => e.kind === 'CAMPAIGN_CONTACT_RECORDED' && e.payload.resultId === release.sourceResultId);
+    assert.equal(releaseEvent.payload.causalVictoryResultId, victoryId);
+    assert.equal(releaseEvent.payload.causalTraceResultId, trace.sourceResultId);
+    rejects({ kind: 'CAMPAIGN_CONTACT' }, /CAMPAIGN_CONTACT_UNAVAILABLE/);
+    const forestTick = state.world.tick;
+    send({ kind: 'STORY_OPEN', entryId: release.entryId, pageIndex: null });
+    const forestSave = encodeNecromanceSave(state);
+    state = decodeNecromanceSave(forestSave);
+    assert.equal(encodeNecromanceSave(state), forestSave);
+    assert.equal(state.world.tick, forestTick);
+    send({ kind: 'STORY_CLOSE' });
+    descend(72);
+    blocked('CAMPAIGN_DESCEND');
+    const forestDepths = state.events.outbox.filter(e => e.seq >= firstForestEvent && e.kind === 'CAMPAIGN_REACHED').map(e => e.payload.depth);
+    assert.deepEqual(forestDepths, [61, 62, 63, 64, 65, 66, 67, 68, 69, ...(outcomes.length > 1 ? [67, 68, 69] : []), 70, 71, 72]);
+    assert.equal(extensionMovementTicks, (outcomes.length > 1 ? 15 : 12) * campaignEntryRules.moveTicks);
+    forestRecords.push({ seed, optionalHunt, outcomes, forestDepths, movementTicks: extensionMovementTicks,
+      forestTraceResultId: trace.sourceResultId, victoryId, forestReleaseResultId: release.sourceResultId,
+      ticks: state.world.tick - beforeForest.world.tick, commands: commands.slice(forestStart), sourceDigest: gatewayDigest, finalDigest: sha256(canonicalJson(state)) });
   }
   for (const current of records.filter(record => record.rulesetVersion === NECROMANCE_CAMPAIGN_ROUTE_VERSION)) {
     const old = records.find(record => record.rulesetVersion === NECROMANCE_CAMPAIGN_VERSION && record.seed === current.seed && record.optionalHunt === current.optionalHunt);
@@ -549,7 +649,9 @@ try {
   assert.ok(gatewayRecords.some(path => path.patrolOutcome === 'RETREAT' && path.retracedGateway));
   const gatewayTraceDigest = sha256(canonicalJson(gatewayRecords));
   await writeFile(resolve(directory, 'campaign-gateway-paths.json'), JSON.stringify({ digest: gatewayTraceDigest, records: gatewayRecords }, null, 2) + '\n', { flag: 'wx' });
-  console.log(JSON.stringify({ passed: true, scope: 'CAMPAIGN_THROUGH_CH07_GATEWAY_AND_STATIC_LATER_NARRATIVE', packDigest: pack.digest,
+  const forestTraceDigest = sha256(canonicalJson(forestRecords));
+  await writeFile(resolve(directory, 'campaign-forest-paths.json'), JSON.stringify({ digest: forestTraceDigest, records: forestRecords }, null, 2) + '\n', { flag: 'wx' });
+  console.log(JSON.stringify({ passed: true, scope: 'CAMPAIGN_THROUGH_CH08_FOREST_AND_STATIC_LATER_NARRATIVE', packDigest: pack.digest,
     scenesBaked: pack.scenes.length, chaptersBudgeted: pack.budget.length, paths: records.length, traceDigest: digest,
     pathsSummary: records.map(({ initial, openingCommands, campaignCommands, finalDigest, ...summary }) => summary),
     cityPaths: cityRecords.length, cityTraceDigest,
@@ -562,7 +664,9 @@ try {
     basinPathsSummary: basinRecords.map(({ commands, sourceDigest, finalDigest, ...summary }) => ({ ...summary, commands: commands.length })),
     gatewayPaths: gatewayRecords.length, gatewayTraceDigest,
     gatewayPathsSummary: gatewayRecords.map(({ commands, sourceDigest, finalDigest, ...summary }) => ({ ...summary, commands: commands.length })),
-    notExecuted: ['Depth 61 onward and EX runtime reachability', 'Long campaign pacing and hours', 'Physical devices and first-time player review'] }));
+    forestPaths: forestRecords.length, forestTraceDigest,
+    forestPathsSummary: forestRecords.map(({ commands, sourceDigest, finalDigest, ...summary }) => ({ ...summary, commands: commands.length })),
+    notExecuted: ['Depth 73 onward and EX runtime reachability', 'Long campaign pacing and hours', 'Physical devices and first-time player review'] }));
 } catch (error) {
   console.error(JSON.stringify({ passed: false, message: String(error), stack: error.stack }));
   process.exitCode = 1;

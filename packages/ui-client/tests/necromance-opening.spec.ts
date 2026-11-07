@@ -534,6 +534,68 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'campaign-descend').click();
   await expect(page.getByRole('heading', { name: '深度 60', exact: true })).toBeVisible();
   const gatewayEnd = await stored(page);
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 62', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-contact')).toContainText('根の痕跡を調べる');
+  await run(page, 'campaign-contact').click();
+  const forestTrace = await stored(page);
+  expect(forestTrace.campaign!.forestTraceResultId).toBeTruthy();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 65', exact: true })).toBeVisible();
+  await run(page, 'campaign-survey').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '根の退避点', exact: true })).toBeVisible();
+  await run(page, 'campaign-refit').click();
+  await expect.poll(async () => (await stored(page)).inventory.weapon.depth).toBe(66);
+  await tab(page, 'roster').click();
+  for (const id of [first, second]) {
+    await select(page, '選ぶ個体').selectOption(id);
+    if ((await stored(page)).actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
+    await select(page, '個体の詳細').selectOption('growth');
+    if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
+  }
+  await tab(page, 'prep').click();
+  await select(page, '準備のカテゴリ').selectOption('recovery');
+  await run(page, 'recover').click();
+  await tab(page, 'explore').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 69', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-contact')).toHaveCount(0);
+  const beforePredecessor = await stored(page);
+  await run(page, 'campaign-confront').click();
+  const predecessorArt = page.locator('[data-shape="bound-predecessor"]');
+  await expect(predecessorArt).toBeInViewport();
+  await expect.poll(async () => (await stored(page)).combat?.phase).toBe('WAITING_INPUT');
+  const predecessorBattle = await stored(page);
+  expect(predecessorBattle.combat!.storyActor!.origin.kind).toBe('PERSONALITY_BOUND');
+  expect(predecessorBattle.combat!.storyActor!.commanderIntervened).toBe(true);
+  await page.screenshot({ path: info.outputPath('campaign-forest-predecessor-320x568.png') });
+  await page.reload();
+  await expect(predecessorArt).toBeVisible();
+  expect((await stored(page)).combat).toEqual(predecessorBattle.combat);
+  await finishBattle(page);
+  const predecessorStopped = await stored(page);
+  expect(predecessorStopped.campaign!.predecessorVictoryResultId).toBeTruthy();
+  expect(predecessorStopped.campaign!.forestReleaseResultId).toBeUndefined();
+  expect(predecessorStopped.ownership.opportunities).toEqual(beforePredecessor.ownership.opportunities);
+  await expect(run(page, 'campaign-contact')).toContainText('先代団長の魂を解放する');
+  await expect(run(page, 'campaign-descend')).toHaveCount(0);
+  await run(page, 'campaign-contact').click();
+  const forest = await stored(page);
+  expect(forest.campaign!.forestReleaseResultId).toBeTruthy();
+  await tab(page, 'quests').click();
+  await select(page, '依頼のカテゴリ').selectOption('story');
+  await select(page, '見聞きした物語').selectOption(forest.presentation!.narrative!.entries.at(-1)!.entryId);
+  await run(page, 'open-story').click();
+  await expect(page.getByText(/先代の魂を解放した/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(/先代の魂を解放した/)).toBeVisible();
+  expect((await stored(page)).campaign).toEqual(forest.campaign);
+  await run(page, 'close-story').click();
+  await tab(page, 'explore').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 72', exact: true })).toBeVisible();
+  const forestEnd = await stored(page);
   expect(pageErrors).toEqual([]);
   await writeFile(info.outputPath('campaign-browser.json'), JSON.stringify({
     depth: contact.campaign!.depth, contactResultId: contact.campaign!.contactResultId,
@@ -550,7 +612,9 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
     deputyPerformer: contactEvent.payload.performerRole, basinStoryReloaded: true,
     gatewayDepth: gatewayEnd.campaign!.depth, gatewayCampDepth: gatewayCamp.expedition.depth,
     banditResultId: gatewayEnd.campaign!.banditResultId, surveillanceResultId: gatewayEnd.campaign!.surveillanceResultId,
-    gatewayStoryReloaded: true
+    gatewayStoryReloaded: true, forestDepth: forestEnd.campaign!.depth, forestTraceResultId: forestEnd.campaign!.forestTraceResultId,
+    forestReleaseResultId: forestEnd.campaign!.forestReleaseResultId, forestBattleReloaded: true, forestStoryReloaded: true,
+    predecessorBodyOpportunities: predecessorStopped.ownership.opportunities.length - beforePredecessor.ownership.opportunities.length
   }, null, 2) + '\n');
 });
 
