@@ -11,7 +11,7 @@ export type Operation =
   | { kind: 'REGIONAL_CONFIGURE'; depth: number; profile: NecromanceRegionalProfile }
   | { kind: 'REGIONAL_PROVISION' | 'REGIONAL_WORK' | 'REGIONAL_RETURN' }
   | { kind: 'REGIONAL_MOVE'; destination: 'APPROACH' | 'SURVEY' | 'HABITAT' | 'EXIT' }
-  | { kind: 'CAMPAIGN_ENTER' | 'CAMPAIGN_RETURN' | 'CAMPAIGN_DESCEND' | 'CAMPAIGN_SURVEY' | 'CAMPAIGN_HUNT' | 'CAMPAIGN_CONTACT' }
+  | { kind: 'CAMPAIGN_ENTER' | 'CAMPAIGN_RETURN' | 'CAMPAIGN_DESCEND' | 'CAMPAIGN_SURVEY' | 'CAMPAIGN_HUNT' | 'CAMPAIGN_CONTACT' | 'CAMPAIGN_CONFRONT' | 'CAMPAIGN_REFIT' }
   | { kind: 'WORLD_WAIT'; ticks: number }
   | { kind: 'WORLD_SET_PAUSE'; paused: boolean }
   | { kind: 'WORLD_CLAIM_SALVAGE' }
@@ -59,6 +59,7 @@ export interface Participant { id: string; role: 'PROTAGONIST' | 'UNDEAD' | 'ENE
 export interface Battle {
   encounterId: string; definition: ReturnType<typeof NecromanceExecutionRules.encounter>; depth: number; count: number;
   participants: Participant[]; phase: 'WAITING_INPUT' | 'AUTO_PENDING' | 'SETTLED'; activeId: string | null;
+  storyActor?: { origin: { kind: 'TRANSFORMED_PERSON'; sourceId: string }; label: string };
   control?: CombatControl;
   outcome: 'VICTORY' | 'DEFEAT' | 'RETREAT' | null; actionCount: number;
 }

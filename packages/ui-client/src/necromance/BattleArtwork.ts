@@ -3,7 +3,12 @@ import type { NecromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 
-const shapes: Record<NecromanceSilhouette, string> = {
+const shapes: Record<NecromanceSilhouette | 'cursed-knight', string> = {
+  'cursed-knight': `<path class="art-cloth" d="M29 19L17 28l-7 28 19-6 13 10 11-8-8-27z"/>
+    <path class="art-metal" d="M25 12l9-7 9 9-2 14-10 4-10-8zM23 29l10 5 11-4 3 14-14 7-14-10zM22 47l-7 15h11l8-13 5 13h11l-8-18z"/>
+    <path class="art-line" d="M21 29l-9 12 5 8m27-18 11 8-4 9"/>
+    <path class="art-blade" d="M48 46l8-6 10-24-1 15-10 17-6 5zM43 42l14 7-3 4-13-8z"/>
+    <path class="art-light" d="M28 18l5 2 5-2"/><path class="art-thread" d="M24 35l10 7 8-6-4 12M33 26l-2 8"/>`,
   hero: `<path class="art-cloth" d="M32 18l-9 10-7 31 19-6 13 5-4-31-7-9z"/>
     <path class="art-metal" d="M27 24l6 4 6-4 3 17-9 6-8-6zM29 48l-4 14h8l3-12 4 12h8l-6-17z"/>
     <path class="art-metal" d="M26 10l6-6 8 6 2 11-9 5-9-5z"/><path class="art-light" d="M28 15l5 2 5-2"/>
@@ -46,7 +51,8 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
     ${order.map(actor => {
       const isHero = actor.role === 'PROTAGONIST';
       const speciesId = actor.role === 'ENEMY' ? enemyId : save.actors.undeadById[actor.id]?.origin.speciesId;
-      const shape = necromanceSilhouette(actor.role, speciesId, isHero && control?.form?.state.kind === 'ACTIVE');
+      const shape = actor.role === 'ENEMY' && battle.storyActor ? 'cursed-knight' :
+        necromanceSilhouette(actor.role, speciesId, isHero && control?.form?.state.kind === 'ACTIVE');
       const resource = save.inventory.resourcesByOwner[actor.id];
       const ratio = Math.max(0, Math.min(100, resource.hp / actor.stats.maxHp * 100));
       return `<figure class="nb-unit" aria-label="${esc(roleLabels[actor.role] + '　' + name(actor.id))}"

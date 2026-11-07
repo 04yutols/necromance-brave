@@ -398,6 +398,66 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect(page.getByRole('heading', { name: '深度 33', exact: true })).toBeVisible();
   const fortEnd = await stored(page);
   expect(fortEnd.campaign!.traditionResultId).toEqual(fort.campaign!.traditionResultId);
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '神殿手前の退避点', exact: true })).toBeVisible();
+  const templeCamp = await stored(page);
+  expect(templeCamp.expedition.location).toBe('SAFE');
+  await expect(run(page, 'campaign-refit')).toBeInViewport();
+  await run(page, 'campaign-refit').click();
+  await expect.poll(async () => (await stored(page)).inventory.weapon.depth).toBe(34);
+  await tab(page, 'roster').click();
+  for (const id of [first, second]) {
+    await select(page, '選ぶ個体').selectOption(id);
+    const state = await stored(page);
+    if (state.actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
+    await select(page, '個体の詳細').selectOption('growth');
+    await run(page, 'catch-up').click();
+    if (!state.ownership.deployedIds.includes(id)) await run(page, 'formation').click();
+  }
+  await tab(page, 'prep').click();
+  await select(page, '準備のカテゴリ').selectOption('recovery');
+  await run(page, 'recover').click();
+  await tab(page, 'explore').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 36', exact: true })).toBeVisible();
+  await run(page, 'campaign-survey').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 38', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-contact')).toHaveCount(0);
+  await expect(run(page, 'campaign-confront')).toBeInViewport();
+  const beforeKnight = await stored(page);
+  await run(page, 'campaign-confront').click();
+  const knightArt = page.locator('[data-shape="cursed-knight"]');
+  await expect(knightArt).toBeInViewport();
+  const knightBattle = await stored(page);
+  expect(knightBattle.combat!.storyActor!.origin.kind).toBe('TRANSFORMED_PERSON');
+  await page.screenshot({ path: info.outputPath('campaign-temple-knight-320x568.png') });
+  await page.reload();
+  await expect(knightArt).toBeVisible();
+  expect((await stored(page)).combat).toEqual(knightBattle.combat);
+  await finishBattle(page);
+  const stopped = await stored(page);
+  expect(stopped.campaign!.knightVictoryResultId).toBeTruthy();
+  expect(stopped.campaign!.knightResultId).toBeUndefined();
+  expect(stopped.ownership.opportunities).toEqual(beforeKnight.ownership.opportunities);
+  await expect(run(page, 'campaign-contact')).toContainText('武具を調べる');
+  await expect(run(page, 'campaign-descend')).toHaveCount(0);
+  await run(page, 'campaign-contact').click();
+  const temple = await stored(page);
+  expect(temple.campaign!.knightResultId).toBeTruthy();
+  await tab(page, 'quests').click();
+  await select(page, '依頼のカテゴリ').selectOption('story');
+  await select(page, '見聞きした物語').selectOption(temple.presentation!.narrative!.entries.at(-1)!.entryId);
+  await run(page, 'open-story').click();
+  await expect(page.getByText(/研究者たちが実験のために流した/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(/研究者たちが実験のために流した/)).toBeVisible();
+  expect((await stored(page)).campaign).toEqual(temple.campaign);
+  await run(page, 'close-story').click();
+  await tab(page, 'explore').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 42', exact: true })).toBeVisible();
+  const templeEnd = await stored(page);
   expect(pageErrors).toEqual([]);
   await writeFile(info.outputPath('campaign-browser.json'), JSON.stringify({
     depth: contact.campaign!.depth, contactResultId: contact.campaign!.contactResultId,
@@ -405,7 +465,10 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
     huntVictories: contact.campaign!.huntVictories, travelStops: contact.campaign!.surveyed, reloadedScene: true,
     ridgeDepth: ridge.campaign!.depth, ridgeResultId: ridge.campaign!.ridgeResultId, ridgeReloaded: true,
     cityTravelStops: ridge.campaign!.surveyed, pageErrors, fortDepth: fortEnd.campaign!.depth,
-    campDepth: camp.expedition.depth, traditionResultId: fort.campaign!.traditionResultId, traditionReloaded: true
+    campDepth: camp.expedition.depth, traditionResultId: fort.campaign!.traditionResultId, traditionReloaded: true,
+    templeDepth: templeEnd.campaign!.depth, templeCampDepth: templeCamp.expedition.depth,
+    knightResultId: templeEnd.campaign!.knightResultId, knightBattleReloaded: true, knightStoryReloaded: true,
+    knightBodyOpportunities: stopped.ownership.opportunities.length - beforeKnight.ownership.opportunities.length
   }, null, 2) + '\n');
 });
 

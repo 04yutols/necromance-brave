@@ -1,4 +1,4 @@
-import { CardinalFloorScaler, NECROMANCE_CAMPAIGN_FORT_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignEntryRules, campaignFortRules, NecromanceRules, NecromanceExecutionRules } from '@necromance/cardinal-engine';
+import { CardinalFloorScaler, NECROMANCE_CAMPAIGN_TEMPLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignEntryRules, campaignFortRules, campaignTempleRules, NecromanceRules, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { NecromanceCore, NecromancePolicy } from '@necromance/cardinal-engine';
 import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons } from '@necromance/core-runtime';
 import type { Loadout, NecromanceSave, Operation } from '@necromance/core-runtime';
@@ -236,18 +236,24 @@ function campaignExploration(save: NecromanceSave, button: Button) {
   const pending = getNecromanceOpeningProgress(save).pendingAcquisitions[0];
   const destination = campaign.nextDepth ?? campaign.depth + 1;
   const moveTicks = (destination - campaign.depth) * campaignEntryRules.moveTicks;
-  const contactLabel = campaign.chapterId === 'CH04' ? '伝承の守り手に話を聞く' :
+  const contactLabel = campaign.chapterId === 'CH05' ? '騎士にとどめを刺し、武具を調べる' : campaign.chapterId === 'CH04' ? '伝承の守り手に話を聞く' :
     campaign.chapterId === 'CH03' ? '若い騎士と追跡を続ける' : '地下拠点で話を聞く';
   const travel = campaign.canSurvey ? button('campaign-survey', campaign.surveyLabel ?? '下り道を調べる', { kind: 'CAMPAIGN_SURVEY' }) :
     campaign.canDescend ? button('campaign-descend', '深度 ' + destination + ' へ進む（' + moveTicks + ' tick）', { kind: 'CAMPAIGN_DESCEND' }) :
+    campaign.canConfront ? button('campaign-confront', '変貌した騎士と戦う', { kind: 'CAMPAIGN_CONFRONT' }) :
     campaign.canContact ? button('campaign-contact', contactLabel, { kind: 'CAMPAIGN_CONTACT' }) : '';
-  const upgrade = save.rules.rulesetVersion !== NECROMANCE_CAMPAIGN_FORT_VERSION && !pending ?
-    controls(button('campaign-update', '魔将の砦まで進める版に切り替える', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_FORT_VERSION })) : '';
+  const upgrade = save.rules.rulesetVersion !== NECROMANCE_CAMPAIGN_TEMPLE_VERSION && !pending ?
+    controls(button('campaign-update', '神殿の続きに切り替える', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_TEMPLE_VERSION })) : '';
   const fortDescription = campaign.depth === campaignFortRules.campDepth ? '安全点です。回復や編成を済ませてから砦へ向かえます。' :
     campaign.depth === campaignFortRules.blockadeDepth ? '砦の正面は封鎖されています。外壁沿いに水路と巡回路が見えます。' :
     campaign.depth === campaignFortRules.traditionDepth ? (campaign.traditionObserved ? '砦で聞いた伝承を記録しました。' : '砦の奥で、伝承の守り手がこちらを見ています。') :
     '魂の行方を聞き、旧神の神殿へ続く道を見つけました。';
-  const description = campaign.chapterId === 'CH04' ? fortDescription : campaign.chapterId === 'CH01' ? '下り道を確認し、幽霊都市の地下拠点へ向かいます。' :
+  const templeDescription = campaign.depth === campaignTempleRules.campDepth ? '神殿手前の安全点です。回復や死霊の追いつき育成を済ませて奥へ進めます。' :
+    campaign.depth === campaignTempleRules.knightDepth ? (campaign.knightObserved ? '騎士との決着と、残された武具の調査を記録しました。' :
+      campaign.knightStopped ? '変貌した騎士は動けなくなっています。主人公が決着をつけ、残された武具を調べます。' :
+      campaign.knightWitnessed ? '武具の呪いで変わった騎士が、神殿の奥に残っています。' : '致命傷を負った若い騎士の身体が、古い武具の呪いで変わっていきます。') :
+    campaign.knightObserved ? '武具の記録を携え、帰路を確かめます。' : '崩れた祭廊の先へ、道を探します。';
+  const description = campaign.chapterId === 'CH05' ? templeDescription : campaign.chapterId === 'CH04' ? fortDescription : campaign.chapterId === 'CH01' ? '下り道を確認し、幽霊都市の地下拠点へ向かいます。' :
     campaign.chapterId === 'CH03' ? (campaign.ridgeObserved ? (campaign.canSurvey ? '追ってきた足跡が稜線の先へ続いています。' : '山稜での追跡を記録しました。') : '村の方に煙が見えます。追跡を続けると村から離れます。') :
       campaign.depth === 9 ? (campaign.contactObserved ? '地下拠点での最初の会話を記録しました。' : '地下拠点で道を聞きます。') :
         campaign.rescueEncounter ? (save.campaign!.huntVictories.includes(campaign.depth) ? '避難者は退避しました。先へ進めます。' : '避難区画の出口を魔物が塞いでいます。') :
@@ -258,15 +264,21 @@ function campaignExploration(save: NecromanceSave, button: Button) {
   const battleLabel = blockadeCost != null ? '巡回路の魔物を退ける（' + blockadeCost + ' Col）' : campaign.rescueEncounter ? '避難者を救援する' : campaign.surveyLabel && campaign.canSurvey ? '魔物を退けて道を確保する' : '生息地を探る';
   const recoveryHint = campaign.departureBlock === 'RECOVERY_REQUIRED' ? '準備画面で主人公を回復してから先へ進めます。' :
     campaign.departureBlock === 'RECONSTRUCTION_REQUIRED' ? '死霊画面で離散した死霊を再構成してから先へ進めます。' : '';
+  const refitDepth = campaign.refitWeaponDepth;
+  const refit = refitDepth ? button('campaign-refit', '予備武器に持ち替える', { kind: 'CAMPAIGN_REFIT' }) : '';
+  const heroLevel = save.progression.hero.level;
+  const refitHint = refitDepth ? detail('予備武器での本人攻撃',
+    NecromanceRules.heroStats(heroLevel, save.inventory.weapon.depth).atk + ' → ' + NecromanceRules.heroStats(heroLevel, refitDepth).atk) : '';
   return upgrade + panel('<h2>深度 ' + campaign.depth + '</h2>' +
     '<p>' + description + '</p>' +
+    refitHint +
     (recoveryHint ? '<p>' + recoveryHint + '</p>' : '') +
     (campaign.surveyLabel && campaign.canSurvey && (campaign.canHunt || blockadeCost != null) ?
       '<p>' + choiceHint + '</p>' : '')) +
     (pending ? panel('<p>残った身体の扱いを決めてください。</p>' + controls(...pending.choices.map(choice => {
       const label = choice === 'ACQUIRE' ? '死霊にする' : choice === 'MATERIAL' ? '素材を採る' : '見送る';
       return button('campaign-body-' + choice, label, { kind: 'ACQUIRE', opportunityId: pending.opportunityId, choice: choice as 'ACQUIRE' | 'MATERIAL' | 'PASS' });
-    }))) : controls(travel, campaign.canHunt || blockadeCost != null && campaign.canSurvey ? button('campaign-hunt', battleLabel, { kind: 'CAMPAIGN_HUNT' }, campaign.canHunt ? undefined : '所持金が足りません。') : '') + '<div class="no-footer">' +
+    }))) : controls(travel, refit, campaign.canHunt || blockadeCost != null && campaign.canSurvey ? button('campaign-hunt', battleLabel, { kind: 'CAMPAIGN_HUNT' }, campaign.canHunt ? undefined : '所持金が足りません。') : '') + '<div class="no-footer">' +
       controls(button('campaign-return', '縁辺の拠点へ帰還', { kind: 'CAMPAIGN_RETURN' })) + '</div>');
 }
 
@@ -288,10 +300,10 @@ function exploration(save: NecromanceSave, values: Selections, button: Button) {
   const sharedText = shared ? shared.status === 'WON' ? '共有の回収物を ' + shared.quantity + ' 個確保しました。' :
     shared.status === 'EXPIRED' ? '共有回収の期限が過ぎました。' : '補給隊が先に共有の回収物を確保しました。' : '';
   const campaign = progress.location.id === 'B0' && progress.complete && save.rules.rulesetVersion === NECROMANCE_SUPPLY_CONTACT_VERSION ?
-    controls(button('campaign-enable', '幽霊都市への連絡路を開く', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_FORT_VERSION })) :
+    controls(button('campaign-enable', '幽霊都市への連絡路を開く', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_TEMPLE_VERSION })) :
     save.campaign && projectNecromanceCampaign(save).canEnter ? controls(button('campaign-enter', '連絡路へ向かう', { kind: 'CAMPAIGN_ENTER' }),
-      save.rules.rulesetVersion !== NECROMANCE_CAMPAIGN_FORT_VERSION ? button('campaign-update', '魔将の砦まで進める版に切り替える',
-        { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_FORT_VERSION }) : '') : '';
+      save.rules.rulesetVersion !== NECROMANCE_CAMPAIGN_TEMPLE_VERSION ? button('campaign-update', '神殿の続きに切り替える',
+        { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_TEMPLE_VERSION }) : '') : '';
   return goal(save) + campaign + (fieldNotice || supplyNotice(save, button)) + (sharedText ? detail('共有回収', sharedText) : '') + (selection ? controls(choice(field, progress.pendingAcquisitions.length ? '身体の扱い' : '探索の行き先と行動', options, selection.id)) +
     panel(`<h2>${esc(selection.title)}</h2><p>${esc(selection.description ?? '')}</p>`) :
     panel('<p>現在地で選べる探索行動はありません。</p>')) + '<div class="no-footer">' +

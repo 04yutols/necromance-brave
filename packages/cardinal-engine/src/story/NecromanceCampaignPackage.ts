@@ -9,9 +9,10 @@ export const campaignEntryRules = { firstDepth: 1, reachableDepth: 9, openingRou
 export const NECROMANCE_CAMPAIGN_ROUTE_VERSION = 'NB-CAMPAIGN-ENTRY-1.1.0';
 export const NECROMANCE_CAMPAIGN_CITY_VERSION = 'NB-CAMPAIGN-ENTRY-1.2.0';
 export const NECROMANCE_CAMPAIGN_FORT_VERSION = 'NB-CAMPAIGN-ENTRY-1.3.0';
+export const NECROMANCE_CAMPAIGN_TEMPLE_VERSION = 'NB-CAMPAIGN-ENTRY-1.4.0';
 export const isNecromanceCampaignVersion = (version: string) =>
   version === NECROMANCE_CAMPAIGN_VERSION || version === NECROMANCE_CAMPAIGN_ROUTE_VERSION ||
-  version === NECROMANCE_CAMPAIGN_CITY_VERSION || version === NECROMANCE_CAMPAIGN_FORT_VERSION;
+  version === NECROMANCE_CAMPAIGN_CITY_VERSION || version === NECROMANCE_CAMPAIGN_FORT_VERSION || version === NECROMANCE_CAMPAIGN_TEMPLE_VERSION;
 export const campaignRouteRules = {
   stops: [
     { depth: 2, surveyLabel: '崩れた回廊の足場を確かめる' },
@@ -42,6 +43,16 @@ export const campaignFortRules = {
     { depth: 24, surveyLabel: '足跡をたどって稜線の下降路を調べる' },
     { depth: 27, surveyLabel: '水路を通って封鎖を抜ける' },
   ],
+} as const;
+
+export const campaignTempleRules = {
+  reachableDepth: 42,
+  campDepth: 34,
+  knightDepth: 38,
+  knightBeatId: 'NB_BEAT_KNIGHT_KILLED',
+  encounter: { scalingSpeciesId: 'NRS_SHELL', rank: 'NORMAL', hazard: 'STUN',
+    origin: { kind: 'TRANSFORMED_PERSON', sourceId: 'NB_BEAT_KNIGHT_KILLED' }, label: '変貌した騎士' },
+  stops: [{ depth: 36, surveyLabel: '崩れた祭廊から神殿の奥への道を調べる' }],
 } as const;
 
 function reject(code: string, message: string): never { return necromanceFail(code, '$.campaign', 'GOV-03', message); }

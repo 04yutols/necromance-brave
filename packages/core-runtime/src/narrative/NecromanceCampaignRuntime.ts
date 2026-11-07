@@ -1,4 +1,5 @@
-import { NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_FORT_VERSION, campaignCityRules as City, campaignFortRules as Fort,
+import { NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_FORT_VERSION, NECROMANCE_CAMPAIGN_TEMPLE_VERSION,
+  campaignCityRules as City, campaignFortRules as Fort, campaignTempleRules as Temple,
   NECROMANCE_CAMPAIGN_ROUTE_VERSION, campaignRouteRules, campaignEntryRules as Rules, NecromanceCampaignPackage,
   NECROMANCE_REGIONAL_GENERATOR, NecromanceRegionalRules } from '@necromance/cardinal-engine';
 import { emitNecromanceEvent as emit, stableId } from '../necromance/NecromanceRuntime.js';
@@ -15,21 +16,30 @@ export interface CampaignProgress {
   contactResultId: string | null;
   ridgeResultId?: string;
   traditionResultId?: string;
+  knightWitnessId?: string;
+  knightVictoryResultId?: string;
+  knightResultId?: string;
 }
-const hasFort = (s: NecromanceSave) => s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_FORT_VERSION;
+const hasTemple = (s: NecromanceSave) => s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_TEMPLE_VERSION;
+const hasFort = (s: NecromanceSave) => s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_FORT_VERSION || hasTemple(s);
 const hasCity = (s: NecromanceSave) => s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_CITY_VERSION || hasFort(s);
 const usesTravelStops = (s: NecromanceSave) => hasCity(s) || s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_ROUTE_VERSION;
-const reachableDepth = (s: NecromanceSave) => hasFort(s) ? Fort.reachableDepth : hasCity(s) ? City.reachableDepth : Rules.reachableDepth;
-const surveyStops = (s: NecromanceSave) => hasFort(s) ? [...campaignRouteRules.stops, ...City.stops, ...Fort.stops] :
+const reachableDepth = (s: NecromanceSave) => hasTemple(s) ? Temple.reachableDepth : hasFort(s) ? Fort.reachableDepth : hasCity(s) ? City.reachableDepth : Rules.reachableDepth;
+const surveyStops = (s: NecromanceSave) => hasTemple(s) ? [...campaignRouteRules.stops, ...City.stops, ...Fort.stops, ...Temple.stops] :
+  hasFort(s) ? [...campaignRouteRules.stops, ...City.stops, ...Fort.stops] :
   hasCity(s) ? [...campaignRouteRules.stops, ...City.stops] : campaignRouteRules.stops;
 const stopAt = (s: NecromanceSave) => surveyStops(s).find(stop => stop.depth === s.campaign!.depth);
 const isRescueDepth = (s: NecromanceSave) => hasCity(s) && s.campaign!.depth === City.rescueDepth;
 const isBlockade = (s: NecromanceSave) => hasFort(s) && s.campaign!.depth === Fort.blockadeDepth;
+const isKnightDepth = (s: NecromanceSave) => hasTemple(s) && s.campaign!.depth === Temple.knightDepth;
+const canRefit = (s: NecromanceSave) => hasTemple(s) && s.campaign!.active && s.campaign!.depth === Temple.campDepth &&
+  s.expedition.location === 'SAFE' && s.inventory.weapon.depth < Temple.campDepth;
 function contactAt(s: NecromanceSave) {
   const { depth } = s.campaign!;
   if (depth === Rules.reachableDepth) return { beatId: 'NB_BEAT_GUILD_CONTACT', resultKey: 'contactResultId' } as const;
   if (hasCity(s) && depth === City.reachableDepth) return { beatId: City.ridgeBeatId, resultKey: 'ridgeResultId' } as const;
   if (hasFort(s) && depth === Fort.traditionDepth) return { beatId: Fort.traditionBeatId, resultKey: 'traditionResultId' } as const;
+  if (isKnightDepth(s)) return { beatId: Temple.knightBeatId, resultKey: 'knightResultId' } as const;
   return null;
 }
 const canLeaveDepth = (s: NecromanceSave) => {
@@ -48,6 +58,7 @@ function nextDepth(s: NecromanceSave) {
   const stops: number[] = [...surveyStops(s).map(stop => stop.depth), Rules.reachableDepth, reachableDepth(s)];
   if (hasCity(s)) stops.push(City.reachableDepth);
   if (hasFort(s)) stops.push(Fort.campDepth, Fort.traditionDepth);
+  if (hasTemple(s)) stops.push(Fort.reachableDepth, Temple.campDepth, Temple.knightDepth);
   return Math.min(...stops.filter(stop => stop > depth));
 }
 function canHuntHere(s: NecromanceSave) {
@@ -88,7 +99,7 @@ function returnToBase(s: NecromanceSave) {
 function regionLocation(s: NecromanceSave, depth: number) {
   s.campaign!.depth = depth;
   s.expedition.depth = depth;
-  if (depth === Rules.reachableDepth || hasFort(s) && depth === Fort.campDepth) {
+  if (depth === Rules.reachableDepth || hasFort(s) && depth === Fort.campDepth || hasTemple(s) && depth === Temple.campDepth) {
     s.expedition.location = 'SAFE'; s.expedition.id = null;
     if (!s.expedition.registeredSafeDepths.includes(depth)) s.expedition.registeredSafeDepths.push(depth);
     s.progression.highestSafeDepth = Math.max(s.progression.highestSafeDepth, depth);
@@ -102,7 +113,8 @@ export function resolveCampaignOperation(s: NecromanceSave, c: Command,
   const op = c.operation;
   if (!op.kind.startsWith('CAMPAIGN_')) {
     if (s.campaign?.active && (op.kind.startsWith('OPENING_') || ['RETURN', 'WORLD_OBSERVE_SUPPLY', 'WORLD_BUY_MEDICINE'].includes(op.kind) ||
-      op.kind === 'UPGRADE_EXECUTION' && ![NECROMANCE_CAMPAIGN_ROUTE_VERSION, NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_FORT_VERSION].includes(op.rulesetVersion))) {
+      op.kind === 'UPGRADE_EXECUTION' && ![NECROMANCE_CAMPAIGN_ROUTE_VERSION, NECROMANCE_CAMPAIGN_CITY_VERSION,
+        NECROMANCE_CAMPAIGN_FORT_VERSION, NECROMANCE_CAMPAIGN_TEMPLE_VERSION].includes(op.rulesetVersion))) {
       fail('CAMPAIGN_ROUTE_REQUIRED');
     }
     return false;
@@ -127,6 +139,13 @@ export function resolveCampaignOperation(s: NecromanceSave, c: Command,
       state.surveyed.push(state.depth);
       emit(s, c, 'CAMPAIGN_SURVEYED', { depth: state.depth, ownerId: s.identity.protagonistId });
       return true;
+    case 'CAMPAIGN_REFIT': {
+      if (!canRefit(s)) fail('CAMPAIGN_REFIT_UNAVAILABLE');
+      const previousWeaponId = s.inventory.weapon.id;
+      s.inventory.weapon = { id: stableId('campaign_weapon', s.worldId, Temple.campDepth), depth: Temple.campDepth };
+      emit(s, c, 'CAMPAIGN_WEAPON_REFITTED', { ownerId: s.identity.protagonistId, previousWeaponId, weapon: { ...s.inventory.weapon } });
+      return true;
+    }
     case 'CAMPAIGN_DESCEND':
       if (!state.active || !canLeaveDepth(s)) fail('CAMPAIGN_PASSAGE_UNCONFIRMED');
       if (s.expedition.location === 'SAFE') requireTravelReady(s);
@@ -153,9 +172,26 @@ export function resolveCampaignOperation(s: NecromanceSave, c: Command,
       state.encounterId = s.combat!.encounterId;
       return true;
     }
+    case 'CAMPAIGN_CONFRONT': {
+      if (!state.active || !isKnightDepth(s) || state.knightVictoryResultId) fail('CAMPAIGN_CONFRONT_UNAVAILABLE');
+      const scene = NecromanceCampaignPackage.registered().scenes.find(scene => scene.beatId === Temple.knightBeatId)!;
+      const facts = s.knowledge!.factsByViewer[s.identity.protagonistId];
+      if (!state.traditionResultId || scene.requiresFacts.some(id => !facts[id])) fail('CAMPAIGN_PASSAGE_UNCONFIRMED');
+      const enemy = Temple.encounter;
+      begin(s, c, { kind: 'TACTICAL_ENCOUNTER', speciesId: enemy.scalingSpeciesId, rank: enemy.rank,
+        objective: 'DEFEAT', hazard: enemy.hazard, enemyInitiative: false });
+      s.combat!.storyActor = { origin: { ...enemy.origin }, label: enemy.label };
+      state.encounterId = s.combat!.encounterId;
+      if (!state.knightWitnessId) {
+        state.knightWitnessId = stableId('campaign_witness', s.worldId, Temple.knightBeatId);
+        emit(s, c, 'CAMPAIGN_KNIGHT_WITNESSED', { resultId: state.knightWitnessId, encounterId: state.encounterId, ownerId: s.identity.protagonistId });
+      }
+      return true;
+    }
     case 'CAMPAIGN_CONTACT': {
       const contact = contactAt(s);
       if (!state.active || !contact || state[contact.resultKey]) fail('CAMPAIGN_CONTACT_UNAVAILABLE');
+      if (isKnightDepth(s) && !state.knightVictoryResultId) fail('CAMPAIGN_KNIGHT_VICTORY_REQUIRED');
       const { beatId, resultKey } = contact;
       const scene = NecromanceCampaignPackage.registered().scenes.find(scene => scene.beatId === beatId)!;
       const hero = s.identity.protagonistId;
@@ -170,7 +206,8 @@ export function resolveCampaignOperation(s: NecromanceSave, c: Command,
       const groupKey = resultId + ':' + scene.beatId;
       s.presentation!.narrative!.entries.push({ entryId: stableId('story_entry', s.worldId, groupKey), sceneId: scene.beatId,
         groupKey, sourceResultId: resultId, observedAtRevision: s.revision + 1, siteId: 'CAMPAIGN_D' + state.depth, bindings: {} });
-      emit(s, c, 'CAMPAIGN_CONTACT_RECORDED', { resultId, beatId: scene.beatId, ownerId: hero, depth: state.depth });
+      emit(s, c, 'CAMPAIGN_CONTACT_RECORDED', { resultId, beatId: scene.beatId, ownerId: hero, depth: state.depth,
+        ...(isKnightDepth(s) ? { causalVictoryResultId: state.knightVictoryResultId, origin: Temple.encounter.origin } : {}) });
       return true;
     }
     default: return fail('UNKNOWN_OPERATION');
@@ -182,8 +219,14 @@ export const campaignBodyEligible = (s: NecromanceSave) => s.combat?.control?.ob
 export function observeCampaignOperation(s: NecromanceSave, c: Command) {
   if (!isCampaignHunt(s) || s.combat!.phase !== 'SETTLED') return;
   const state = s.campaign!;
+  const knightBattle = isKnightDepth(s);
   state.encounterId = null;
-  if (s.combat!.outcome === 'VICTORY') {
+  if (knightBattle) {
+    if (s.combat!.outcome === 'VICTORY') {
+      state.knightVictoryResultId = stableId('victory', s.combat!.encounterId);
+      emit(s, c, 'CAMPAIGN_KNIGHT_STOPPED', { resultId: state.knightVictoryResultId, encounterId: s.combat!.encounterId, ownerId: s.identity.protagonistId });
+    } else regionLocation(s, Temple.campDepth);
+  } else if (s.combat!.outcome === 'VICTORY') {
     state.huntVictories.push(state.depth);
     if (usesTravelStops(s) && campaignRouteRules.huntSecuresPassage && needsSurvey(s)) {
       state.surveyed.push(state.depth);
@@ -192,7 +235,7 @@ export function observeCampaignOperation(s: NecromanceSave, c: Command) {
   } else if (isRescueDepth(s)) regionLocation(s, Rules.reachableDepth);
   else if (isBlockade(s)) regionLocation(s, Fort.campDepth);
   else returnToBase(s);
-  emit(s, c, 'CAMPAIGN_HUNT_SETTLED', { encounterId: s.combat!.encounterId, outcome: s.combat!.outcome });
+  emit(s, c, knightBattle ? 'CAMPAIGN_CONFRONT_SETTLED' : 'CAMPAIGN_HUNT_SETTLED', { encounterId: s.combat!.encounterId, outcome: s.combat!.outcome });
 }
 
 export function projectNecromanceCampaign(s: NecromanceSave) {
@@ -200,6 +243,7 @@ export function projectNecromanceCampaign(s: NecromanceSave) {
   if (!state) fail('CAMPAIGN_VERSION_REQUIRED');
   const atCity = state.depth === Rules.reachableDepth;
   const contact = contactAt(s);
+  const inTemple = hasTemple(s) && state.depth >= Temple.campDepth;
   const inFort = hasFort(s) && state.depth >= Fort.campDepth;
   const inMountain = hasCity(s) && state.depth >= City.mountainStartsAt;
   const inCity = state.depth >= Rules.reachableDepth && !inMountain;
@@ -207,19 +251,22 @@ export function projectNecromanceCampaign(s: NecromanceSave) {
     !s.presentation?.narrative?.cursor && !s.world?.manualPause;
   const departureBlock = hasCity(s) && s.expedition.location === 'SAFE' ? travelBlock(s) : null;
   const blockadeCost = isBlockade(s) && canHuntHere(s) ? regional(s).work.habitat.supplyCost : null;
-  return { scope: hasFort(s) ? 'CAMPAIGN_THROUGH_CH04_FORT' : hasCity(s) ? 'CAMPAIGN_THROUGH_CH03_RIDGE' : 'CAMPAIGN_ENTRY_THROUGH_CH02_FIRST_CONTACT', active: state.active, depth: state.depth,
-    chapterId: inFort ? 'CH04' : inMountain ? 'CH03' : inCity ? 'CH02' : 'CH01',
-    label: inFort ? (state.depth === Fort.campDepth ? '境界の野営地' : '魔将の砦') :
+  return { scope: hasTemple(s) ? 'CAMPAIGN_THROUGH_CH05_TEMPLE' : hasFort(s) ? 'CAMPAIGN_THROUGH_CH04_FORT' : hasCity(s) ? 'CAMPAIGN_THROUGH_CH03_RIDGE' : 'CAMPAIGN_ENTRY_THROUGH_CH02_FIRST_CONTACT', active: state.active, depth: state.depth,
+    chapterId: inTemple ? 'CH05' : inFort ? 'CH04' : inMountain ? 'CH03' : inCity ? 'CH02' : 'CH01',
+    label: inTemple ? (state.depth === Temple.campDepth ? '神殿手前の退避点' : '旧神の神殿') : inFort ? (state.depth === Fort.campDepth ? '境界の野営地' : '魔将の砦') :
       atCity ? '幽霊都市の地下拠点' : inMountain ? '忘却の山稜' : inCity ? '幽霊都市の連絡路' : '陥没した王都の連絡路',
     canEnter: ready && !state.active && s.expedition.siteId === 'B0' && Boolean(s.story?.results.NBO_RETURN),
     canSurvey: ready && state.active && needsSurvey(s),
     canDescend: ready && state.active && canLeaveDepth(s) && !departureBlock,
     canHunt: ready && state.active && canHuntHere(s) && (blockadeCost === null || s.inventory.wallet.col >= blockadeCost),
-    canContact: ready && state.active && Boolean(contact && !state[contact.resultKey]),
+    canContact: ready && state.active && Boolean(contact && !state[contact.resultKey]) && (!isKnightDepth(s) || Boolean(state.knightVictoryResultId)),
     contactObserved: Boolean(state.contactResultId), stateChanged: false,
     ...(usesTravelStops(s) ? { nextDepth: state.depth < reachableDepth(s) ? nextDepth(s) : null, surveyLabel: stopAt(s)?.surveyLabel ?? null } : {}),
     ...(hasCity(s) ? { rescueEncounter: isRescueDepth(s), ridgeObserved: Boolean(state.ridgeResultId), departureBlock } : {}),
-    ...(hasFort(s) ? { traditionObserved: Boolean(state.traditionResultId), blockadeCost } : {}) };
+    ...(hasFort(s) ? { traditionObserved: Boolean(state.traditionResultId), blockadeCost } : {}),
+    ...(hasTemple(s) ? { canConfront: ready && state.active && isKnightDepth(s) && !state.knightVictoryResultId,
+      knightWitnessed: Boolean(state.knightWitnessId), knightStopped: Boolean(state.knightVictoryResultId), knightObserved: Boolean(state.knightResultId),
+      refitWeaponDepth: ready && canRefit(s) ? Temple.campDepth : null } : {}) };
 }
 
 export function campaignActionTicks(before: NecromanceSave, op: Operation) {
@@ -227,7 +274,7 @@ export function campaignActionTicks(before: NecromanceSave, op: Operation) {
     case 'CAMPAIGN_ENTER': return (Rules.openingRouteEdges + before.campaign!.connectedThrough - Rules.firstDepth) * Rules.moveTicks;
     case 'CAMPAIGN_RETURN': return (Rules.openingRouteEdges + before.campaign!.depth - Rules.firstDepth) * Rules.moveTicks;
     case 'CAMPAIGN_DESCEND': return (nextDepth(before) - before.campaign!.depth) * Rules.moveTicks;
-    case 'CAMPAIGN_SURVEY': case 'CAMPAIGN_CONTACT': return Rules.surveyTicks;
+    case 'CAMPAIGN_SURVEY': case 'CAMPAIGN_CONTACT': case 'CAMPAIGN_REFIT': return Rules.surveyTicks;
     default: return 0;
   }
 }

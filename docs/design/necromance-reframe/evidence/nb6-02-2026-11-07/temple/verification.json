@@ -1,0 +1,945 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "NB6-02",
+  "taskStatus": "IN_PROGRESS",
+  "scope": "CAMPAIGN_THROUGH_CH05_TEMPLE_DEPTH_42",
+  "passed": true,
+  "sourceBaseCommit": "65eee1b09f2eef527833da56fea3d4bcc83a5c88",
+  "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.4.0",
+  "saveSchema": "1.6.0",
+  "profile": {
+    "name": "campaign-entry",
+    "steps": 12,
+    "counts": {
+      "campaign-entry-tests": 4,
+      "story-runtime-tests": 9,
+      "execution-contract-tests": 11,
+      "gate-tests": 23,
+      "opening-ui-tests": 3
+    },
+    "inputDigest": "76cd8d644bc2d8ed94e66d4200e288b47240bacbac99d641f345bbde21700a10",
+    "report": "run/report.json",
+    "reportSha256": "2dd0fefca183fba6876937d56bef6e6a1a8c1df7870b3f42b5ea95bd3c74feca",
+    "inputLogAndArtifactHashesVerified": true
+  },
+  "package": {
+    "sha256": "f32019632f7156a77b0479ea5daf63583da7c9c1e9f86f6d4da6006444451e67",
+    "digest": "fe09a8367d02d3f0a785599f53ece2093f94ad581a1ac349ecd24ccdd44b35eb",
+    "previousBakeByteIdentical": true
+  },
+  "olderPaths": {
+    "count": 16,
+    "digest": "8f9a69bc26941d03a24a28c61254ab89a28a5ab466e9320961a1114d6cdd3972",
+    "sha256": "e2d657c2cb9780b6dd2a38b19ffdf2d445870c90c8398863dc22b52d9aaf3274",
+    "previousArtifactByteIdentical": true
+  },
+  "cityPaths": {
+    "count": 8,
+    "digest": "f9623544462765d63f2297e4ad65ab3d89204c55d1e54739397dccacd64f5581",
+    "sha256": "86ef71b1411db3de6fb3a0e9597a80d97d6bc1405970b39716144fa461376a27",
+    "independentReplay": true,
+    "terminalApiProjectionVerified": true,
+    "summary": [
+      {
+        "seed": 0,
+        "cityChoice": "BYPASS",
+        "rescueOutcome": null,
+        "rescueActions": 0,
+        "retracedCity": false,
+        "cityDepths": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "cityMovementTicks": 33,
+        "ridgeResultId": "N_campaign_result_1e67f363fe15d098e8767f01978986db",
+        "surveys": 2,
+        "ticks": 39,
+        "commands": 9
+      },
+      {
+        "seed": 0,
+        "cityChoice": "RESCUE",
+        "rescueOutcome": "VICTORY",
+        "rescueActions": 11,
+        "retracedCity": false,
+        "cityDepths": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "cityMovementTicks": 33,
+        "ridgeResultId": "N_campaign_result_1e67f363fe15d098e8767f01978986db",
+        "surveys": 1,
+        "ticks": 45,
+        "commands": 24
+      },
+      {
+        "seed": 2,
+        "cityChoice": "BYPASS",
+        "rescueOutcome": null,
+        "rescueActions": 0,
+        "retracedCity": false,
+        "cityDepths": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "cityMovementTicks": 33,
+        "ridgeResultId": "N_campaign_result_8138e24c17eaa13458d869a7a91e6a85",
+        "surveys": 2,
+        "ticks": 39,
+        "commands": 9
+      },
+      {
+        "seed": 2,
+        "cityChoice": "RESCUE",
+        "rescueOutcome": "VICTORY",
+        "rescueActions": 15,
+        "retracedCity": false,
+        "cityDepths": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "cityMovementTicks": 33,
+        "ridgeResultId": "N_campaign_result_8138e24c17eaa13458d869a7a91e6a85",
+        "surveys": 1,
+        "ticks": 46,
+        "commands": 28
+      },
+      {
+        "seed": 42,
+        "cityChoice": "BYPASS",
+        "rescueOutcome": null,
+        "rescueActions": 0,
+        "retracedCity": false,
+        "cityDepths": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "cityMovementTicks": 33,
+        "ridgeResultId": "N_campaign_result_d3d929824b2b16d07d451fa65fea2a1d",
+        "surveys": 2,
+        "ticks": 39,
+        "commands": 9
+      },
+      {
+        "seed": 42,
+        "cityChoice": "RESCUE",
+        "rescueOutcome": "VICTORY",
+        "rescueActions": 13,
+        "retracedCity": false,
+        "cityDepths": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "cityMovementTicks": 33,
+        "ridgeResultId": "N_campaign_result_d3d929824b2b16d07d451fa65fea2a1d",
+        "surveys": 1,
+        "ticks": 45,
+        "commands": 26
+      },
+      {
+        "seed": 101,
+        "cityChoice": "BYPASS",
+        "rescueOutcome": null,
+        "rescueActions": 0,
+        "retracedCity": false,
+        "cityDepths": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "cityMovementTicks": 33,
+        "ridgeResultId": "N_campaign_result_0c0946e3bf0314c7cff192f8fa6765ce",
+        "surveys": 2,
+        "ticks": 39,
+        "commands": 9
+      },
+      {
+        "seed": 101,
+        "cityChoice": "RESCUE",
+        "rescueOutcome": "DEFEAT",
+        "rescueActions": 16,
+        "retracedCity": true,
+        "cityDepths": [
+          10,
+          11,
+          12,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "cityMovementTicks": 42,
+        "ridgeResultId": "N_campaign_result_0c0946e3bf0314c7cff192f8fa6765ce",
+        "surveys": 2,
+        "ticks": 63,
+        "commands": 35
+      }
+    ]
+  },
+  "fortPaths": {
+    "count": 8,
+    "digest": "c82cd95a8b60562d7f665b18ee594736e4c21d520da53049b5f96768258f218b",
+    "sha256": "084e47b16a851c96024886fda78e73aab68f2e612f0f5293d243f3bf6194dda8",
+    "independentReplay": true,
+    "terminalApiProjectionVerified": true,
+    "summary": [
+      {
+        "seed": 0,
+        "fortChoice": "WATERWAY",
+        "blockadeOutcome": null,
+        "blockadeActions": 0,
+        "spent": 0,
+        "insufficientFunds": false,
+        "retraced": false,
+        "fortDepths": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "movementTicks": 39,
+        "traditionResultId": "N_campaign_result_e6252c2090659a2d57cda6e437e622af",
+        "ticks": 45,
+        "commands": 12
+      },
+      {
+        "seed": 0,
+        "fortChoice": "PATROL",
+        "blockadeOutcome": "VICTORY",
+        "blockadeActions": 11,
+        "spent": 452,
+        "insufficientFunds": false,
+        "retraced": false,
+        "fortDepths": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "movementTicks": 39,
+        "traditionResultId": "N_campaign_result_e6252c2090659a2d57cda6e437e622af",
+        "ticks": 51,
+        "commands": 28
+      },
+      {
+        "seed": 2,
+        "fortChoice": "WATERWAY",
+        "blockadeOutcome": null,
+        "blockadeActions": 0,
+        "spent": 0,
+        "insufficientFunds": false,
+        "retraced": false,
+        "fortDepths": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "movementTicks": 39,
+        "traditionResultId": "N_campaign_result_ce6be28ab9f51f2d495d127836efe40d",
+        "ticks": 45,
+        "commands": 12
+      },
+      {
+        "seed": 2,
+        "fortChoice": "PATROL",
+        "blockadeOutcome": "RETREAT",
+        "blockadeActions": 1,
+        "spent": 452,
+        "insufficientFunds": false,
+        "retraced": true,
+        "fortDepths": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "movementTicks": 45,
+        "traditionResultId": "N_campaign_result_ce6be28ab9f51f2d495d127836efe40d",
+        "ticks": 63,
+        "commands": 23
+      },
+      {
+        "seed": 42,
+        "fortChoice": "WATERWAY",
+        "blockadeOutcome": null,
+        "blockadeActions": 0,
+        "spent": 0,
+        "insufficientFunds": false,
+        "retraced": false,
+        "fortDepths": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "movementTicks": 39,
+        "traditionResultId": "N_campaign_result_e371b7ddb1053180d3b2e2206465e187",
+        "ticks": 45,
+        "commands": 12
+      },
+      {
+        "seed": 42,
+        "fortChoice": "PATROL",
+        "blockadeOutcome": "VICTORY",
+        "blockadeActions": 17,
+        "spent": 452,
+        "insufficientFunds": false,
+        "retraced": false,
+        "fortDepths": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "movementTicks": 39,
+        "traditionResultId": "N_campaign_result_e371b7ddb1053180d3b2e2206465e187",
+        "ticks": 52,
+        "commands": 34
+      },
+      {
+        "seed": 101,
+        "fortChoice": "WATERWAY",
+        "blockadeOutcome": null,
+        "blockadeActions": 0,
+        "spent": 0,
+        "insufficientFunds": false,
+        "retraced": false,
+        "fortDepths": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "movementTicks": 39,
+        "traditionResultId": "N_campaign_result_f1e576c1c3eeca37f3d840f2b0443d58",
+        "ticks": 45,
+        "commands": 12
+      },
+      {
+        "seed": 101,
+        "fortChoice": "WATERWAY",
+        "blockadeOutcome": null,
+        "blockadeActions": 0,
+        "spent": 0,
+        "insufficientFunds": true,
+        "retraced": false,
+        "fortDepths": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "movementTicks": 39,
+        "traditionResultId": "N_campaign_result_f1e576c1c3eeca37f3d840f2b0443d58",
+        "ticks": 51,
+        "commands": 16
+      }
+    ]
+  },
+  "templePaths": {
+    "count": 8,
+    "digest": "d3cd7e31d9ea2b0f5b890f6fb0524c28c46610cfb7b6c4c195976cdd47ff16dc",
+    "sha256": "892bb3d330a7b32bf2d27af95d6558182e0dfcb459d1eecaa979b5a166538f37",
+    "independentReplay": true,
+    "terminalApiProjectionVerified": true,
+    "summary": [
+      {
+        "seed": 0,
+        "optionalHunt": false,
+        "attempts": [
+          {
+            "outcome": "DEFEAT",
+            "actions": 7,
+            "formation": 0,
+            "heroLevel": 4,
+            "weaponDepth": 1,
+            "metrics": {
+              "heroDamage": 1,
+              "undeadDamage": 0,
+              "enemyDamage": 642,
+              "prevented": 360,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 4,
+              "undeadOpportunities": 0,
+              "enemyOpportunities": 3,
+              "spSpent": 47,
+              "dispersed": 0
+            }
+          },
+          {
+            "outcome": "VICTORY",
+            "actions": 26,
+            "formation": 1,
+            "heroLevel": 4,
+            "weaponDepth": 34,
+            "metrics": {
+              "heroDamage": 1554,
+              "undeadDamage": 8160,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 2,
+              "undeadOpportunities": 22,
+              "enemyOpportunities": 2,
+              "spSpent": 171,
+              "dispersed": 0
+            }
+          }
+        ],
+        "templeDepths": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ],
+        "movementTicks": 39,
+        "knightVictoryResultId": "N_victory_070e4dbf0a4c20a8486d30b4d3a28257",
+        "knightResultId": "N_campaign_result_748b637ffbf01d175bdee09c9e7f741b",
+        "ticks": 61,
+        "commands": 52
+      },
+      {
+        "seed": 0,
+        "optionalHunt": true,
+        "attempts": [
+          {
+            "outcome": "VICTORY",
+            "actions": 22,
+            "formation": 2,
+            "heroLevel": 15,
+            "weaponDepth": 34,
+            "metrics": {
+              "heroDamage": 1643,
+              "undeadDamage": 8071,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 2,
+              "undeadOpportunities": 19,
+              "enemyOpportunities": 1,
+              "spSpent": 219,
+              "dispersed": 0
+            }
+          }
+        ],
+        "templeDepths": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ],
+        "movementTicks": 27,
+        "knightVictoryResultId": "N_victory_4e998cf6abbfba449ec646e0e39680f8",
+        "knightResultId": "N_campaign_result_748b637ffbf01d175bdee09c9e7f741b",
+        "ticks": 40,
+        "commands": 37
+      },
+      {
+        "seed": 2,
+        "optionalHunt": false,
+        "attempts": [
+          {
+            "outcome": "VICTORY",
+            "actions": 31,
+            "formation": 1,
+            "heroLevel": 4,
+            "weaponDepth": 1,
+            "metrics": {
+              "heroDamage": 1,
+              "undeadDamage": 9713,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 3,
+              "undeadOpportunities": 26,
+              "enemyOpportunities": 2,
+              "spSpent": 205,
+              "dispersed": 0
+            }
+          }
+        ],
+        "templeDepths": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ],
+        "movementTicks": 27,
+        "knightVictoryResultId": "N_victory_0b05dafe02083f8bbc5b6e80035df909",
+        "knightResultId": "N_campaign_result_6c9e302046c1ba71cae22a780c70fa95",
+        "ticks": 40,
+        "commands": 44
+      },
+      {
+        "seed": 2,
+        "optionalHunt": true,
+        "attempts": [
+          {
+            "outcome": "RETREAT",
+            "actions": 1,
+            "formation": 2,
+            "heroLevel": 9,
+            "weaponDepth": 34,
+            "metrics": {
+              "heroDamage": 0,
+              "undeadDamage": 0,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 0,
+              "expiredDirectives": 0,
+              "heroOpportunities": 1,
+              "undeadOpportunities": 0,
+              "enemyOpportunities": 0,
+              "spSpent": 0,
+              "dispersed": 0
+            }
+          },
+          {
+            "outcome": "VICTORY",
+            "actions": 27,
+            "formation": 2,
+            "heroLevel": 9,
+            "weaponDepth": 34,
+            "metrics": {
+              "heroDamage": 3210,
+              "undeadDamage": 6504,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 3,
+              "undeadOpportunities": 23,
+              "enemyOpportunities": 1,
+              "spSpent": 162,
+              "dispersed": 0
+            }
+          }
+        ],
+        "templeDepths": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ],
+        "movementTicks": 39,
+        "knightVictoryResultId": "N_victory_38e11cc1542c1b9d49206a9b22eaed72",
+        "knightResultId": "N_campaign_result_6c9e302046c1ba71cae22a780c70fa95",
+        "ticks": 59,
+        "commands": 50
+      },
+      {
+        "seed": 42,
+        "optionalHunt": false,
+        "attempts": [
+          {
+            "outcome": "VICTORY",
+            "actions": 26,
+            "formation": 1,
+            "heroLevel": 4,
+            "weaponDepth": 34,
+            "metrics": {
+              "heroDamage": 1577,
+              "undeadDamage": 8137,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 2,
+              "undeadOpportunities": 22,
+              "enemyOpportunities": 2,
+              "spSpent": 171,
+              "dispersed": 0
+            }
+          }
+        ],
+        "templeDepths": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ],
+        "movementTicks": 27,
+        "knightVictoryResultId": "N_victory_def8850d521649de786795a49f36c607",
+        "knightResultId": "N_campaign_result_c5f58f2a7d46f9a28a648d4cbd451a44",
+        "ticks": 41,
+        "commands": 40
+      },
+      {
+        "seed": 42,
+        "optionalHunt": true,
+        "attempts": [
+          {
+            "outcome": "VICTORY",
+            "actions": 22,
+            "formation": 2,
+            "heroLevel": 15,
+            "weaponDepth": 34,
+            "metrics": {
+              "heroDamage": 1712,
+              "undeadDamage": 8002,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 2,
+              "undeadOpportunities": 19,
+              "enemyOpportunities": 1,
+              "spSpent": 219,
+              "dispersed": 0
+            }
+          }
+        ],
+        "templeDepths": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ],
+        "movementTicks": 27,
+        "knightVictoryResultId": "N_victory_47d4ebc232cf327979355321d527ee72",
+        "knightResultId": "N_campaign_result_c5f58f2a7d46f9a28a648d4cbd451a44",
+        "ticks": 40,
+        "commands": 37
+      },
+      {
+        "seed": 101,
+        "optionalHunt": false,
+        "attempts": [
+          {
+            "outcome": "VICTORY",
+            "actions": 26,
+            "formation": 1,
+            "heroLevel": 4,
+            "weaponDepth": 34,
+            "metrics": {
+              "heroDamage": 1496,
+              "undeadDamage": 8218,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 2,
+              "undeadOpportunities": 22,
+              "enemyOpportunities": 2,
+              "spSpent": 171,
+              "dispersed": 0
+            }
+          }
+        ],
+        "templeDepths": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ],
+        "movementTicks": 27,
+        "knightVictoryResultId": "N_victory_1fc66fbc499b0be6b2a735b465069fe2",
+        "knightResultId": "N_campaign_result_702afa42eb32bed1fcf760ab3ff1e255",
+        "ticks": 41,
+        "commands": 40
+      },
+      {
+        "seed": 101,
+        "optionalHunt": true,
+        "attempts": [
+          {
+            "outcome": "VICTORY",
+            "actions": 34,
+            "formation": 2,
+            "heroLevel": 5,
+            "weaponDepth": 34,
+            "metrics": {
+              "heroDamage": 1522,
+              "undeadDamage": 8192,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 2,
+              "undeadOpportunities": 30,
+              "enemyOpportunities": 2,
+              "spSpent": 171,
+              "dispersed": 0
+            }
+          }
+        ],
+        "templeDepths": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ],
+        "movementTicks": 27,
+        "knightVictoryResultId": "N_victory_9c588ccaf127b7ff4145630784c23c77",
+        "knightResultId": "N_campaign_result_702afa42eb32bed1fcf760ab3ff1e255",
+        "ticks": 42,
+        "commands": 49
+      }
+    ]
+  },
+  "browser": {
+    "count": 3,
+    "frames": 20,
+    "checkpoint": {
+      "path": "tests/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/campaign-browser.json",
+      "sha256": "3442710dfa5df382e13399146087f3147cb0eeba0dd76940f4cc7201f7b79921",
+      "bytes": 860
+    },
+    "campaign": {
+      "depth": 9,
+      "contactResultId": "N_campaign_result_ba9e417a569536165bf08853840e1417",
+      "migratedFrom": "NB-SUPPLY-CONTACT-1.0.0",
+      "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.4.0",
+      "huntVictories": [
+        2
+      ],
+      "travelStops": [
+        1,
+        2,
+        5,
+        8
+      ],
+      "reloadedScene": true,
+      "ridgeDepth": 20,
+      "ridgeResultId": "N_campaign_result_1e3726d379b4d628e1e6b3b7a92b7cab",
+      "ridgeReloaded": true,
+      "cityTravelStops": [
+        1,
+        2,
+        5,
+        8,
+        12,
+        16
+      ],
+      "pageErrors": [],
+      "fortDepth": 33,
+      "campDepth": 25,
+      "traditionResultId": "N_campaign_result_8389eba16d396dabfa7d0fa437539c53",
+      "traditionReloaded": true,
+      "templeDepth": 42,
+      "templeCampDepth": 34,
+      "knightResultId": "N_campaign_result_ded27f7f146648145044d0b66185a8f3",
+      "knightBattleReloaded": true,
+      "knightStoryReloaded": true,
+      "knightBodyOpportunities": 0
+    },
+    "screenshots": [
+      {
+        "path": "tests/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/campaign-temple-knight-320x568.png",
+        "sha256": "dbfc52be15f9af47db0bc75a56a7bd833c4c37979941f6a2181e698959d5ed0c",
+        "bytes": 83129
+      }
+    ]
+  },
+  "gates": {
+    "campaignTemple": {
+      "status": "PASSED",
+      "scope": "NORMAL_CAMPAIGN_THROUGH_CH05_TEMPLE_DEPTH_42"
+    },
+    "game": {
+      "status": "NOT_READY",
+      "reason": "Later runtime, reachability, natural-play and device evidence is unavailable. Task DONE labels and legacy tests cannot satisfy this gate."
+    }
+  },
+  "notExecuted": [
+    "Depth 43 onward and EX runtime reachability",
+    "Long campaign pacing and hours",
+    "Physical devices and first-time player review"
+  ]
+}

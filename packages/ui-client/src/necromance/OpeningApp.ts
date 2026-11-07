@@ -119,13 +119,14 @@ async function commit(operation?: Operation) {
       save = store.snapshot();
       playback.cues = committedBattleCues(before, save, result);
       play = playback.cues.length > 0;
-      if (operation.kind === 'OPENING_ENCOUNTER' || operation.kind === 'CAMPAIGN_HUNT' || operation.kind.startsWith('ACT')) battleChoices = {};
+      if (operation.kind === 'OPENING_ENCOUNTER' || operation.kind === 'CAMPAIGN_HUNT' || operation.kind === 'CAMPAIGN_CONFRONT' || operation.kind.startsWith('ACT')) battleChoices = {};
       if (operation.kind === 'RETURN' || wasFighting && !battleActive()) tab = 'explore';
       if (operation.kind === 'WORLD_OBSERVE_SUPPLY' && save.world?.contact) {
         tab = 'prep';
         values.prepCategory = 'supply';
       }
       if (operation.kind === 'WORLD_BUY_MEDICINE') notice = '携行薬を1個買いました。';
+      else if (operation.kind === 'CAMPAIGN_REFIT') notice = '予備武器に持ち替えました。';
       else if (operation.kind === 'WORLD_USE_MEDICINE') notice = '主人公の傷を手当てしました。';
       else if (operation.kind === 'RETURN') notice = '拠点へ帰還しました。';
       else if (wasFighting && !battleActive()) {

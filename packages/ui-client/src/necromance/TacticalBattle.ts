@@ -55,9 +55,9 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const alive = battle.participants.filter(actor => save.inventory.resourcesByOwner[actor.id].hp > 0);
   const undead = alive.filter(actor => actor.role === 'UNDEAD');
   const encounter = save.story?.encounters[battle.encounterId];
-  const enemyLabel = encounter && NecromanceOpeningRules.encounter(encounter.definitionId).origin === 'UNKNOWN' ? '番獣' :
-    Rules.species(battle.definition.speciesId).skeletonDefinition.nameJa;
-  const actorLabel = (actor: Participant) => actor.role === 'PROTAGONIST' ? '主人公' : actor.role === 'ENEMY' ? '敵' :
+  const enemyLabel = battle.storyActor?.label ?? (encounter && NecromanceOpeningRules.encounter(encounter.definitionId).origin === 'UNKNOWN' ? '番獣' :
+    Rules.species(battle.definition.speciesId).skeletonDefinition.nameJa);
+  const actorLabel = (actor: Participant) => actor.role === 'PROTAGONIST' ? '主人公' : actor.role === 'ENEMY' ? battle.storyActor?.label ?? '敵' :
     actor.role === 'RESCUE' ? '救援対象' : save.actors.undeadById[actor.id].name;
   const name = (id: string) => {
     const actor = battle.participants.find(actor => actor.id === id);
