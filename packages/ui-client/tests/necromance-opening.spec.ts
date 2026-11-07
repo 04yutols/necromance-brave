@@ -458,6 +458,42 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'campaign-descend').click();
   await expect(page.getByRole('heading', { name: '深度 42', exact: true })).toBeVisible();
   const templeEnd = await stored(page);
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '盆地の中継所', exact: true })).toBeVisible();
+  const basinCamp = await stored(page);
+  expect(basinCamp.expedition.location).toBe('SAFE');
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 45', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-survey')).toContainText('脇道から荷の記録を確かめる');
+  await expect(run(page, 'campaign-survey')).toBeInViewport();
+  await expect(run(page, 'campaign-hunt')).toBeInViewport();
+  await page.screenshot({ path: info.outputPath('campaign-basin-choice-320x568.png') });
+  await run(page, 'campaign-survey').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 47', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-descend')).toHaveCount(0);
+  await expect(run(page, 'campaign-contact')).toContainText('総長に取引の記録を届ける');
+  const evidence = await stored(page);
+  expect(evidence.campaign!.tradeRecordId).toBeTruthy();
+  expect(evidence.campaign!.deputyResultId).toBeUndefined();
+  await run(page, 'campaign-contact').click();
+  const basin = await stored(page);
+  const contactEvent = basin.events.outbox.filter(event => event.kind === 'CAMPAIGN_CONTACT_RECORDED').at(-1)!;
+  expect(contactEvent.payload.performerRole).toBe('GUILD_LEADER');
+  expect(contactEvent.payload.causalTradeRecordId).toBe(evidence.campaign!.tradeRecordId);
+  await tab(page, 'quests').click();
+  await select(page, '依頼のカテゴリ').selectOption('story');
+  await select(page, '見聞きした物語').selectOption(basin.presentation!.narrative!.entries.at(-1)!.entryId);
+  await run(page, 'open-story').click();
+  await expect(page.getByText(/ギルド総長は処刑を執行した/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(/ギルド総長は処刑を執行した/)).toBeVisible();
+  expect((await stored(page)).campaign).toEqual(basin.campaign);
+  await run(page, 'close-story').click();
+  await tab(page, 'explore').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 50', exact: true })).toBeVisible();
+  const basinEnd = await stored(page);
   expect(pageErrors).toEqual([]);
   await writeFile(info.outputPath('campaign-browser.json'), JSON.stringify({
     depth: contact.campaign!.depth, contactResultId: contact.campaign!.contactResultId,
@@ -468,7 +504,10 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
     campDepth: camp.expedition.depth, traditionResultId: fort.campaign!.traditionResultId, traditionReloaded: true,
     templeDepth: templeEnd.campaign!.depth, templeCampDepth: templeCamp.expedition.depth,
     knightResultId: templeEnd.campaign!.knightResultId, knightBattleReloaded: true, knightStoryReloaded: true,
-    knightBodyOpportunities: stopped.ownership.opportunities.length - beforeKnight.ownership.opportunities.length
+    knightBodyOpportunities: stopped.ownership.opportunities.length - beforeKnight.ownership.opportunities.length,
+    basinDepth: basinEnd.campaign!.depth, basinCampDepth: basinCamp.expedition.depth,
+    tradeRecordId: basinEnd.campaign!.tradeRecordId, deputyResultId: basinEnd.campaign!.deputyResultId,
+    deputyPerformer: contactEvent.payload.performerRole, basinStoryReloaded: true
   }, null, 2) + '\n');
 });
 

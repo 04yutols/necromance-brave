@@ -43,3 +43,5 @@ capabilities の最新実行版を `NB-SUPPLY-CONTACT-1.0.0` とし、`openingSu
 `NB-CAMPAIGN-ENTRY-1.3.0` は同じキャンペーンprogressに第4章の現在地、封鎖の巡回路に必要な補給費、魂の伝承の観測状態を追加する。物語射影は本人が観測した本文だけを返す。対応範囲は `campaignFort` で公開する。
 
 `NB-CAMPAIGN-ENTRY-1.4.0` は神殿の現在地、対峙・持ち替えの可否、騎士の目撃・戦闘の決着・武具の調査の状態をキャンペーンprogressで射影する。対応範囲は `campaignTemple` で公開する。
+
+`NB-CAMPAIGN-ENTRY-1.5.0` は、深度50までの現在地・通行選択と、盆地の取引記録・事件を観測した状態を返す。対応範囲は `campaignBasin` で公開する。地域生成器で得た候補と、プレイヤーが実際に観測した固定事件は別に扱う。

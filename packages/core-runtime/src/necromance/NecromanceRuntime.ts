@@ -6,7 +6,7 @@ import { hasNarrativeRuntime, initializeNecromanceStory, captureNecromanceStory,
 import { hasOpeningRuntime, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible } from '../narrative/NecromanceOpeningRuntime.js';
 import { hasTacticalCombat, initialTraining, trainNecromance, prepareTactics, beginTacticalEncounter, resolveTacticalInput, advanceTactical, selectTacticalNext } from './NecromanceCombat.js';
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
-  NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_FORT_VERSION, NECROMANCE_CAMPAIGN_TEMPLE_VERSION, NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION, isNecromanceCampaignVersion, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion, necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
+  canUpgradeNecromanceCampaign, isNecromanceCampaignVersion, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion, necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
 import type { NecromanceSave, NewNecromanceGame, Command, CommandResult, Operation, Participant, GrowthReceipt } from './NecromanceState.js';
 import { fail, exact, integer, identifier, member, strictJson, digest } from './NecromanceValidation.js';
 export const stableId = (domain: string, ...parts: (string | number)[]) => 'N_' + domain + '_' + sha256(canonicalJson(parts)).slice(0, 32);
@@ -118,10 +118,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     case 'DEPART': depart(s); break;
     case 'UPGRADE_EXECUTION': {
       const from = s.rules.rulesetVersion;
-      if ((isNecromanceCampaignVersion(from) && from !== NECROMANCE_CAMPAIGN_TEMPLE_VERSION && op.rulesetVersion === NECROMANCE_CAMPAIGN_TEMPLE_VERSION) ||
-        ([NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION, NECROMANCE_CAMPAIGN_CITY_VERSION].includes(from) && op.rulesetVersion === NECROMANCE_CAMPAIGN_FORT_VERSION) ||
-        (from === NECROMANCE_CAMPAIGN_VERSION && op.rulesetVersion === NECROMANCE_CAMPAIGN_ROUTE_VERSION) ||
-        ([NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION].includes(from) && op.rulesetVersion === NECROMANCE_CAMPAIGN_CITY_VERSION)) {
+      if (canUpgradeNecromanceCampaign(from, op.rulesetVersion)) {
         if (s.combat && s.combat.phase !== 'SETTLED') fail('COMBAT_ACTIVE');
         noPending(s);
         if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');

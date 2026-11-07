@@ -10,9 +10,7 @@ export const NECROMANCE_CAMPAIGN_ROUTE_VERSION = 'NB-CAMPAIGN-ENTRY-1.1.0';
 export const NECROMANCE_CAMPAIGN_CITY_VERSION = 'NB-CAMPAIGN-ENTRY-1.2.0';
 export const NECROMANCE_CAMPAIGN_FORT_VERSION = 'NB-CAMPAIGN-ENTRY-1.3.0';
 export const NECROMANCE_CAMPAIGN_TEMPLE_VERSION = 'NB-CAMPAIGN-ENTRY-1.4.0';
-export const isNecromanceCampaignVersion = (version: string) =>
-  version === NECROMANCE_CAMPAIGN_VERSION || version === NECROMANCE_CAMPAIGN_ROUTE_VERSION ||
-  version === NECROMANCE_CAMPAIGN_CITY_VERSION || version === NECROMANCE_CAMPAIGN_FORT_VERSION || version === NECROMANCE_CAMPAIGN_TEMPLE_VERSION;
+export const NECROMANCE_CAMPAIGN_BASIN_VERSION = 'NB-CAMPAIGN-ENTRY-1.5.0';
 export const campaignRouteRules = {
   stops: [
     { depth: 2, surveyLabel: '崩れた回廊の足場を確かめる' },
@@ -54,6 +52,47 @@ export const campaignTempleRules = {
     origin: { kind: 'TRANSFORMED_PERSON', sourceId: 'NB_BEAT_KNIGHT_KILLED' }, label: '変貌した騎士' },
   stops: [{ depth: 36, surveyLabel: '崩れた祭廊から神殿の奥への道を調べる' }],
 } as const;
+
+export const campaignBasinRules = {
+  reachableDepth: 50,
+  campDepth: 43,
+  rescueDepth: 45,
+  tradeDepth: 47,
+  tradeBeatId: 'NB_BEAT_DEPUTY_EXECUTED',
+  stops: [{ depth: 45, surveyLabel: '脇道から荷の記録を確かめる' }],
+} as const;
+
+const travelStages = [
+  { version: NECROMANCE_CAMPAIGN_VERSION, end: campaignEntryRules.reachableDepth, stops: [], waypoints: [], safeDepths: [campaignEntryRules.reachableDepth] },
+  { version: NECROMANCE_CAMPAIGN_ROUTE_VERSION, end: campaignEntryRules.reachableDepth, stops: campaignRouteRules.stops, waypoints: [], safeDepths: [] },
+  { version: NECROMANCE_CAMPAIGN_CITY_VERSION, end: campaignCityRules.reachableDepth, stops: campaignCityRules.stops, waypoints: [], safeDepths: [] },
+  { version: NECROMANCE_CAMPAIGN_FORT_VERSION, end: campaignFortRules.reachableDepth, stops: campaignFortRules.stops,
+    waypoints: [campaignFortRules.campDepth, campaignFortRules.traditionDepth], safeDepths: [campaignFortRules.campDepth] },
+  { version: NECROMANCE_CAMPAIGN_TEMPLE_VERSION, end: campaignTempleRules.reachableDepth, stops: campaignTempleRules.stops,
+    waypoints: [campaignTempleRules.campDepth, campaignTempleRules.knightDepth], safeDepths: [campaignTempleRules.campDepth] },
+  { version: NECROMANCE_CAMPAIGN_BASIN_VERSION, end: campaignBasinRules.reachableDepth, stops: campaignBasinRules.stops,
+    waypoints: [campaignBasinRules.campDepth, campaignBasinRules.tradeDepth], safeDepths: [campaignBasinRules.campDepth] },
+];
+const travelByVersion = new Map(travelStages.map((stage, level) => {
+  const unlocked = travelStages.slice(0, level + 1);
+  return [stage.version, Object.freeze({
+    level, end: stage.end, groupedTravel: level > 0,
+    stops: Object.freeze(unlocked.flatMap(entry => [...entry.stops]).map(stop => Object.freeze({ ...stop }))),
+    waypoints: Object.freeze([...new Set(unlocked.flatMap(entry => [entry.end, ...entry.waypoints, ...entry.stops.map(stop => stop.depth)]))].sort((a, b) => a - b)),
+    safeDepths: Object.freeze(unlocked.flatMap<number>(entry => entry.safeDepths)),
+  })] as const;
+}));
+export const isNecromanceCampaignVersion = (version: string) => travelByVersion.has(version);
+export function supportsNecromanceCampaignStage(version: string, stage: string) {
+  const current = travelByVersion.get(version), required = travelByVersion.get(stage);
+  return Boolean(current && required && current.level >= required.level);
+}
+export function canUpgradeNecromanceCampaign(from: string, to: string) {
+  return from !== to && supportsNecromanceCampaignStage(to, from);
+}
+export function necromanceCampaignTravel(version: string) {
+  return travelByVersion.get(version) ?? reject('CAMPAIGN_VERSION_REQUIRED', 'Expected a published campaign version');
+}
 
 function reject(code: string, message: string): never { return necromanceFail(code, '$.campaign', 'GOV-03', message); }
 

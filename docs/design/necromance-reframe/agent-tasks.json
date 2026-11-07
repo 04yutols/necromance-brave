@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-07-nb6-02-temple-recorded-1",
+  "planRevision": "2026-11-07-nb6-02-basin-recorded-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -3234,7 +3234,8 @@
         "深度9までの操作短縮と旧・新の同条件比較、途中からの明示切替",
         "深度20までの都市救援・迂回と第3章の本人事件、Chrome再読込と版付き再生",
         "深度33までの境界安全点・封鎖の水路と巡回路・魂の伝承、費用と撤退の再生",
-        "深度42までの神殿と騎士戦、退避点での武器更新、本人の決着・武具調査・人物の獲得除外"
+        "深度42までの神殿と騎士戦、退避点での武器更新、本人の決着・武具調査・人物の獲得除外",
+        "深度50までの盆地、地域生成の救援、荷の記録と総長による固定事件、版ごとの通行表の共通化"
       ],
       "verificationProfiles": [
         "bake",
@@ -3262,7 +3263,10 @@
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/fort/run/report.json",
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/temple/review.md",
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/temple/verification.json",
-        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/temple/run/report.json"
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/temple/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/basin/review.md",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/basin/verification.json",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/basin/run/report.json"
       ]
     },
     {
