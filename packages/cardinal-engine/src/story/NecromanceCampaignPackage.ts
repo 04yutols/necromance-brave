@@ -13,6 +13,7 @@ export const NECROMANCE_CAMPAIGN_TEMPLE_VERSION = 'NB-CAMPAIGN-ENTRY-1.4.0';
 export const NECROMANCE_CAMPAIGN_BASIN_VERSION = 'NB-CAMPAIGN-ENTRY-1.5.0';
 export const NECROMANCE_CAMPAIGN_GATEWAY_VERSION = 'NB-CAMPAIGN-ENTRY-1.6.0';
 export const NECROMANCE_CAMPAIGN_FOREST_VERSION = 'NB-CAMPAIGN-ENTRY-1.7.0';
+export const NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION = 'NB-CAMPAIGN-ENTRY-1.8.0';
 export const campaignRouteRules = {
   stops: [
     { depth: 2, surveyLabel: '崩れた回廊の足場を確かめる' },
@@ -88,6 +89,17 @@ export const campaignForestRules = {
   stops: [{ depth: 65, surveyLabel: '濁りを避けて根の間の道を調べる' }],
 } as const;
 
+export const campaignCastleGateRules = {
+  firstDepth: 73,
+  reachableDepth: 82,
+  campDepth: 76,
+  resolveDepth: 78,
+  defenseDepth: 80,
+  resolveBeatId: 'NB_BEAT_HERO_RESOLVE',
+  defenseRank: 'NORMAL',
+  stops: [{ depth: 75, surveyLabel: '城壁沿いの斜面から外門への道を調べる' }],
+} as const;
+
 const travelStages = [
   { version: NECROMANCE_CAMPAIGN_VERSION, end: campaignEntryRules.reachableDepth, stops: [], waypoints: [], safeDepths: [campaignEntryRules.reachableDepth] },
   { version: NECROMANCE_CAMPAIGN_ROUTE_VERSION, end: campaignEntryRules.reachableDepth, stops: campaignRouteRules.stops, waypoints: [], safeDepths: [] },
@@ -104,6 +116,9 @@ const travelStages = [
   { version: NECROMANCE_CAMPAIGN_FOREST_VERSION, end: campaignForestRules.reachableDepth, stops: campaignForestRules.stops,
     waypoints: [campaignForestRules.traceDepth, campaignForestRules.campDepth, campaignForestRules.predecessorDepth],
     safeDepths: [campaignForestRules.campDepth] },
+  { version: NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION, end: campaignCastleGateRules.reachableDepth, stops: campaignCastleGateRules.stops,
+    waypoints: [campaignCastleGateRules.campDepth, campaignCastleGateRules.resolveDepth, campaignCastleGateRules.defenseDepth],
+    safeDepths: [campaignCastleGateRules.campDepth] },
 ];
 const travelByVersion = new Map(travelStages.map((stage, level) => {
   const unlocked = travelStages.slice(0, level + 1);

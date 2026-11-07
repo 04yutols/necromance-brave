@@ -4,9 +4,9 @@ import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION, NECROMANCE_CAMPAIGN_CITY_VERSION,
   NECROMANCE_CAMPAIGN_FORT_VERSION, NECROMANCE_CAMPAIGN_TEMPLE_VERSION, NECROMANCE_CAMPAIGN_BASIN_VERSION,
-  NECROMANCE_CAMPAIGN_GATEWAY_VERSION, NECROMANCE_CAMPAIGN_FOREST_VERSION,
+  NECROMANCE_CAMPAIGN_GATEWAY_VERSION, NECROMANCE_CAMPAIGN_FOREST_VERSION, NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION,
   campaignEntryRules, campaignCityRules, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules,
-  NecromanceExecutionRules, necromanceCombatTuning,
+  campaignCastleGateRules, NecromanceExecutionRules, necromanceCombatTuning,
   NECROMANCE_SUPPLY_CONTACT_VERSION, NECROMANCE_REGIONAL_GENERATOR, NecromanceRegionalRules,
   NecromanceCampaignPackage, canonicalJson, sha256 } from '../packages/cardinal-engine/dist/index.js';
 import { createNecromanceGame, applyNecromanceCommand, encodeNecromanceSave, decodeNecromanceSave,
@@ -24,6 +24,7 @@ try {
   await writeFile(resolve(directory, 'campaign-package.json'), JSON.stringify(pack, null, 2) + '\n', { flag: 'wx' });
 
   const records = [], cityRecords = [], fortRecords = [], templeRecords = [], basinRecords = [], gatewayRecords = [], forestRecords = [];
+  const castleGateRecords = [];
   const seeds = [0, 2, 42, 101];
   for (const rulesetVersion of [NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION]) for (const seed of seeds) for (const optionalHunt of [false, true]) {
     const recipe = NECROMANCE_OPENING_AUDIT_CONTRACT.cases.find(c => c.id === 'ONE');
@@ -619,9 +620,94 @@ try {
     const forestDepths = state.events.outbox.filter(e => e.seq >= firstForestEvent && e.kind === 'CAMPAIGN_REACHED').map(e => e.payload.depth);
     assert.deepEqual(forestDepths, [61, 62, 63, 64, 65, 66, 67, 68, 69, ...(outcomes.length > 1 ? [67, 68, 69] : []), 70, 71, 72]);
     assert.equal(extensionMovementTicks, (outcomes.length > 1 ? 15 : 12) * campaignEntryRules.moveTicks);
+    const forestDigest = sha256(canonicalJson(state));
     forestRecords.push({ seed, optionalHunt, outcomes, forestDepths, movementTicks: extensionMovementTicks,
       forestTraceResultId: trace.sourceResultId, victoryId, forestReleaseResultId: release.sourceResultId,
-      ticks: state.world.tick - beforeForest.world.tick, commands: commands.slice(forestStart), sourceDigest: gatewayDigest, finalDigest: sha256(canonicalJson(state)) });
+      ticks: state.world.tick - beforeForest.world.tick, commands: commands.slice(forestStart), sourceDigest: gatewayDigest, finalDigest: forestDigest });
+
+    const castleStart = commands.length, firstCastleEvent = state.events.nextSeq, beforeCastle = state;
+    send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION });
+    assert.deepEqual(state.campaign, beforeCastle.campaign);
+    assert.deepEqual(state.knowledge, beforeCastle.knowledge);
+    assert.deepEqual(state.world, beforeCastle.world);
+    extensionMovementTicks = 0;
+    descend(75);
+    blocked('CAMPAIGN_DESCEND');
+    send({ kind: 'CAMPAIGN_SURVEY' });
+    descend(76);
+    assert.equal(state.expedition.location, 'SAFE');
+    const unprepared = seed === 0 && !optionalHunt;
+    const retreatFirstGate = seed === 2 && optionalHunt;
+    const prepareGate = () => {
+      prepare();
+      if (state.inventory.weapon.depth < 76) send({ kind: 'CAMPAIGN_REFIT' });
+      assert.equal(state.inventory.weapon.depth, 76);
+    };
+    if (unprepared) {
+      send({ kind: 'PREPARE', deployedIds: [], core: 'DOMINION' });
+      send({ kind: 'RECOVER' });
+    } else prepareGate();
+    const resolveScene = checkContact(78, campaignCastleGateRules.resolveBeatId, 'NB_FACT_HERO_RESOLVE');
+    const resolveEvent = state.events.outbox.find(e => e.seq >= firstCastleEvent && e.kind === 'CAMPAIGN_CONTACT_RECORDED');
+    assert.equal(resolveEvent.payload.causalReleaseResultId, release.sourceResultId);
+    assert.equal(resolveEvent.payload.companionSoulId, state.identity.cohabitingSoulId);
+    const resolveSave = encodeNecromanceSave(state);
+    state = decodeNecromanceSave(resolveSave);
+    assert.equal(encodeNecromanceSave(state), resolveSave);
+    const gatePackage = NecromanceRegionalRules.generate({ generatorVersion: NECROMANCE_REGIONAL_GENERATOR, seed, depth: campaignCastleGateRules.defenseDepth });
+    const gateHabitat = gatePackage.work.habitat;
+    assert.equal(gatePackage.geography.chapterId, 'CH09');
+    assert.equal(gateHabitat.objective, 'DEFEAT');
+    const gateAttempts = [];
+    const gateRewards = Object.keys(state.progression.rewards).length;
+    const defendGate = (retreat, basicOnly) => {
+      descend(80);
+      blocked('CAMPAIGN_DESCEND');
+      rejects({ kind: 'CAMPAIGN_SURVEY' }, /CAMPAIGN_SURVEY_UNAVAILABLE/);
+      const col = state.inventory.wallet.col;
+      send({ kind: 'CAMPAIGN_HUNT' });
+      assert.equal(state.inventory.wallet.col, col);
+      assert.deepEqual(state.combat.definition, NecromanceExecutionRules.encounter(80, gateHabitat.encounter.speciesId, campaignCastleGateRules.defenseRank));
+      assert.equal(state.combat.control.hazard, gateHabitat.hazard);
+      assert.ok(!state.combat.participants.some(p => p.id === state.identity.cohabitingSoulId));
+      const enemy = state.combat.participants.find(p => p.role === 'ENEMY').id;
+      let actions = 0;
+      while (state.combat.phase !== 'SETTLED') {
+        assert.ok(actions++ < 250);
+        const waiting = state.combat.phase === 'WAITING_INPUT';
+        send(retreat && waiting ? { kind: 'RETREAT' } : basicOnly && waiting ? { kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: enemy } : chooseOpeningAuditInput(state));
+        if (actions === 3) state = decodeNecromanceSave(encodeNecromanceSave(state));
+      }
+      return { outcome: state.combat.outcome, actions, metrics: state.combat.control.metrics };
+    };
+    if (unprepared || retreatFirstGate) {
+      gateAttempts.push(defendGate(retreatFirstGate, unprepared));
+      assert.equal(gateAttempts[0].outcome, unprepared ? 'DEFEAT' : 'RETREAT');
+      assert.equal(state.campaign.depth, 76);
+      assert.equal(state.expedition.location, 'SAFE');
+      assert.equal(state.campaign.heroResolveResultId, resolveScene.sourceResultId);
+      assert.equal(Object.keys(state.progression.rewards).length, gateRewards);
+      prepareGate();
+      descend(78);
+      rejects({ kind: 'CAMPAIGN_CONTACT' }, /CAMPAIGN_CONTACT_UNAVAILABLE/);
+    }
+    gateAttempts.push(defendGate(false, false));
+    assert.equal(gateAttempts.at(-1).outcome, 'VICTORY', JSON.stringify({ seed, optionalHunt, gateAttempts }));
+    assert.equal(Object.keys(state.progression.rewards).length, gateRewards + 1);
+    assert.ok(state.campaign.huntVictories.includes(80));
+    assert.equal(state.events.outbox.filter(e => e.seq >= firstCastleEvent && e.kind === 'CAMPAIGN_PASSAGE_SECURED').length, 1);
+    const body = state.ownership.opportunities.at(-1);
+    assert.equal(body.encounterId, state.combat.encounterId);
+    send({ kind: 'ACQUIRE', opportunityId: body.opportunityId, choice: 'PASS' });
+    rejects({ kind: 'CAMPAIGN_HUNT' }, /CAMPAIGN_HUNT_UNAVAILABLE/);
+    descend(82);
+    blocked('CAMPAIGN_DESCEND');
+    const castleDepths = state.events.outbox.filter(e => e.seq >= firstCastleEvent && e.kind === 'CAMPAIGN_REACHED').map(e => e.payload.depth);
+    assert.deepEqual(castleDepths, [73, 74, 75, 76, 77, 78, 79, 80, ...(gateAttempts.length > 1 ? [77, 78, 79, 80] : []), 81, 82]);
+    assert.equal(extensionMovementTicks, (gateAttempts.length > 1 ? 14 : 10) * campaignEntryRules.moveTicks);
+    castleGateRecords.push({ seed, optionalHunt, gateAttempts, castleDepths, movementTicks: extensionMovementTicks,
+      regionDigest: gatePackage.digest, speciesId: gateHabitat.encounter.speciesId, heroResolveResultId: resolveScene.sourceResultId,
+      ticks: state.world.tick - beforeCastle.world.tick, commands: commands.slice(castleStart), sourceDigest: forestDigest, finalDigest: sha256(canonicalJson(state)) });
   }
   for (const current of records.filter(record => record.rulesetVersion === NECROMANCE_CAMPAIGN_ROUTE_VERSION)) {
     const old = records.find(record => record.rulesetVersion === NECROMANCE_CAMPAIGN_VERSION && record.seed === current.seed && record.optionalHunt === current.optionalHunt);
@@ -651,7 +737,9 @@ try {
   await writeFile(resolve(directory, 'campaign-gateway-paths.json'), JSON.stringify({ digest: gatewayTraceDigest, records: gatewayRecords }, null, 2) + '\n', { flag: 'wx' });
   const forestTraceDigest = sha256(canonicalJson(forestRecords));
   await writeFile(resolve(directory, 'campaign-forest-paths.json'), JSON.stringify({ digest: forestTraceDigest, records: forestRecords }, null, 2) + '\n', { flag: 'wx' });
-  console.log(JSON.stringify({ passed: true, scope: 'CAMPAIGN_THROUGH_CH08_FOREST_AND_STATIC_LATER_NARRATIVE', packDigest: pack.digest,
+  const castleGateTraceDigest = sha256(canonicalJson(castleGateRecords));
+  await writeFile(resolve(directory, 'campaign-castle-gate-paths.json'), JSON.stringify({ digest: castleGateTraceDigest, records: castleGateRecords }, null, 2) + '\n', { flag: 'wx' });
+  console.log(JSON.stringify({ passed: true, scope: 'CAMPAIGN_THROUGH_CH09_CASTLE_GATE_AND_STATIC_LATER_NARRATIVE', packDigest: pack.digest,
     scenesBaked: pack.scenes.length, chaptersBudgeted: pack.budget.length, paths: records.length, traceDigest: digest,
     pathsSummary: records.map(({ initial, openingCommands, campaignCommands, finalDigest, ...summary }) => summary),
     cityPaths: cityRecords.length, cityTraceDigest,
@@ -666,7 +754,9 @@ try {
     gatewayPathsSummary: gatewayRecords.map(({ commands, sourceDigest, finalDigest, ...summary }) => ({ ...summary, commands: commands.length })),
     forestPaths: forestRecords.length, forestTraceDigest,
     forestPathsSummary: forestRecords.map(({ commands, sourceDigest, finalDigest, ...summary }) => ({ ...summary, commands: commands.length })),
-    notExecuted: ['Depth 73 onward and EX runtime reachability', 'Long campaign pacing and hours', 'Physical devices and first-time player review'] }));
+    castleGatePaths: castleGateRecords.length, castleGateTraceDigest,
+    castleGatePathsSummary: castleGateRecords.map(({ commands, sourceDigest, finalDigest, ...summary }) => ({ ...summary, commands: commands.length })),
+    notExecuted: ['Depth 83 onward and EX runtime reachability', 'Long campaign pacing and hours', 'Physical devices and first-time player review'] }));
 } catch (error) {
   console.error(JSON.stringify({ passed: false, message: String(error), stack: error.stack }));
   process.exitCode = 1;

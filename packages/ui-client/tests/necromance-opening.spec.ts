@@ -86,7 +86,7 @@ async function capture(page: Page, info: TestInfo, name: string) {
 }
 
 test('normal opening keeps a real roster, battle, story cursor and return in IndexedDB', async ({ page }, info) => {
-  test.setTimeout(150_000);
+  test.setTimeout(210_000);
   const pageErrors: string[] = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.addInitScript(() => {
@@ -596,6 +596,60 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'campaign-descend').click();
   await expect(page.getByRole('heading', { name: '深度 72', exact: true })).toBeVisible();
   const forestEnd = await stored(page);
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 75', exact: true })).toBeVisible();
+  await run(page, 'campaign-survey').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '城外の退避点', exact: true })).toBeVisible();
+  await run(page, 'campaign-refit').click();
+  await expect.poll(async () => (await stored(page)).inventory.weapon.depth).toBe(76);
+  await tab(page, 'roster').click();
+  for (const id of [first, second]) {
+    await select(page, '選ぶ個体').selectOption(id);
+    if ((await stored(page)).actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
+    await select(page, '個体の詳細').selectOption('growth');
+    if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
+  }
+  await tab(page, 'prep').click();
+  await select(page, '準備のカテゴリ').selectOption('recovery');
+  await run(page, 'recover').click();
+  await tab(page, 'explore').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 78', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-descend')).toHaveCount(0);
+  await run(page, 'campaign-contact').click();
+  const castleResolve = await stored(page);
+  expect(castleResolve.campaign!.heroResolveResultId).toBeTruthy();
+  expect(castleResolve.ownership.deployedIds).toEqual(forestEnd.ownership.deployedIds);
+  await tab(page, 'quests').click();
+  await select(page, '依頼のカテゴリ').selectOption('story');
+  await select(page, '見聞きした物語').selectOption(castleResolve.presentation!.narrative!.entries.at(-1)!.entryId);
+  await run(page, 'open-story').click();
+  await expect(page.getByText(/二人は玉座まで進む覚悟を確かめた/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(/二人は玉座まで進む覚悟を確かめた/)).toBeVisible();
+  await run(page, 'close-story').click();
+  await tab(page, 'explore').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 80', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-descend')).toHaveCount(0);
+  await expect(run(page, 'campaign-hunt')).toContainText('城門を守る魔物と戦う');
+  await expect(run(page, 'campaign-hunt')).toBeInViewport();
+  await page.screenshot({ path: info.outputPath('campaign-castle-gate-320x568.png') });
+  const beforeCastleDefense = await stored(page);
+  await run(page, 'campaign-hunt').click();
+  await expect(page.locator('[data-phase="WAITING_INPUT"]')).toBeVisible();
+  const castleBattle = await stored(page);
+  expect(castleBattle.inventory.wallet.col).toBe(beforeCastleDefense.inventory.wallet.col);
+  expect(castleBattle.combat!.participants.some(actor => actor.id === castleBattle.identity.cohabitingSoulId)).toBe(false);
+  await page.reload();
+  await expect(page.locator('[data-phase="WAITING_INPUT"]')).toBeVisible();
+  expect((await stored(page)).combat).toEqual(castleBattle.combat);
+  await finishBattle(page);
+  await run(page, 'campaign-body-PASS').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 82', exact: true })).toBeVisible();
+  const castleEnd = await stored(page);
   expect(pageErrors).toEqual([]);
   await writeFile(info.outputPath('campaign-browser.json'), JSON.stringify({
     depth: contact.campaign!.depth, contactResultId: contact.campaign!.contactResultId,
@@ -614,7 +668,9 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
     banditResultId: gatewayEnd.campaign!.banditResultId, surveillanceResultId: gatewayEnd.campaign!.surveillanceResultId,
     gatewayStoryReloaded: true, forestDepth: forestEnd.campaign!.depth, forestTraceResultId: forestEnd.campaign!.forestTraceResultId,
     forestReleaseResultId: forestEnd.campaign!.forestReleaseResultId, forestBattleReloaded: true, forestStoryReloaded: true,
-    predecessorBodyOpportunities: predecessorStopped.ownership.opportunities.length - beforePredecessor.ownership.opportunities.length
+    predecessorBodyOpportunities: predecessorStopped.ownership.opportunities.length - beforePredecessor.ownership.opportunities.length,
+    castleGateDepth: castleEnd.campaign!.depth, heroResolveResultId: castleEnd.campaign!.heroResolveResultId,
+    castleGateCleared: castleEnd.campaign!.huntVictories.includes(80), castleBattleReloaded: true, castleStoryReloaded: true
   }, null, 2) + '\n');
 });
 

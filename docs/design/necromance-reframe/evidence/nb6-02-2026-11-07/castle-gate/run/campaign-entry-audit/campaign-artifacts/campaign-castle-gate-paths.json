@@ -1,0 +1,6133 @@
+{
+  "digest": "5e1ac6cdbc8055f4471c76064c4414ee8a4bcb53a43b4780ae2a91874270e4b9",
+  "records": [
+    {
+      "seed": 0,
+      "optionalHunt": false,
+      "gateAttempts": [
+        {
+          "outcome": "DEFEAT",
+          "actions": 10,
+          "metrics": {
+            "heroDamage": 75588,
+            "undeadDamage": 0,
+            "enemyDamage": 1991,
+            "prevented": 0,
+            "interrupts": 0,
+            "expiredDirectives": 0,
+            "heroOpportunities": 8,
+            "undeadOpportunities": 0,
+            "enemyOpportunities": 2,
+            "spSpent": 0,
+            "dispersed": 0
+          }
+        },
+        {
+          "outcome": "VICTORY",
+          "actions": 42,
+          "metrics": {
+            "heroDamage": 123101,
+            "undeadDamage": 40116,
+            "enemyDamage": 0,
+            "prevented": 0,
+            "interrupts": 1,
+            "expiredDirectives": 0,
+            "heroOpportunities": 6,
+            "undeadOpportunities": 35,
+            "enemyOpportunities": 1,
+            "spSpent": 276,
+            "dispersed": 0
+          }
+        }
+      ],
+      "castleDepths": [
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "movementTicks": 42,
+      "regionDigest": "db70ebfe9bbe5e69fd2681af8f5ccf85a60c1bc880c69d9a6a473a7985596ab1",
+      "speciesId": "NRS_WOLF",
+      "heroResolveResultId": "N_campaign_result_4834900fc1ff89403dfeb1e408413330",
+      "ticks": 61,
+      "commands": [
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_185",
+          "actionSeq": 185,
+          "expectedRevision": 243,
+          "operation": {
+            "kind": "UPGRADE_EXECUTION",
+            "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.8.0"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_186",
+          "actionSeq": 186,
+          "expectedRevision": 244,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_187",
+          "actionSeq": 187,
+          "expectedRevision": 245,
+          "operation": {
+            "kind": "CAMPAIGN_SURVEY"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_188",
+          "actionSeq": 188,
+          "expectedRevision": 246,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_189",
+          "actionSeq": 189,
+          "expectedRevision": 247,
+          "operation": {
+            "kind": "PREPARE",
+            "deployedIds": [],
+            "core": "DOMINION"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_190",
+          "actionSeq": 190,
+          "expectedRevision": 248,
+          "operation": {
+            "kind": "RECOVER"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_191",
+          "actionSeq": 191,
+          "expectedRevision": 249,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_192",
+          "actionSeq": 192,
+          "expectedRevision": 250,
+          "operation": {
+            "kind": "CAMPAIGN_CONTACT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_193",
+          "actionSeq": 193,
+          "expectedRevision": 251,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_194",
+          "actionSeq": 194,
+          "expectedRevision": 252,
+          "operation": {
+            "kind": "CAMPAIGN_HUNT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_195",
+          "actionSeq": 195,
+          "expectedRevision": 253,
+          "operation": {
+            "kind": "ACT",
+            "abilityId": "NRA_HERO_ATTACK",
+            "targetId": "N_enemy_c45de55861a7baa533a378c0768ac5a8"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_196",
+          "actionSeq": 196,
+          "expectedRevision": 254,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_197",
+          "actionSeq": 197,
+          "expectedRevision": 255,
+          "operation": {
+            "kind": "ACT",
+            "abilityId": "NRA_HERO_ATTACK",
+            "targetId": "N_enemy_c45de55861a7baa533a378c0768ac5a8"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_198",
+          "actionSeq": 198,
+          "expectedRevision": 256,
+          "operation": {
+            "kind": "ACT",
+            "abilityId": "NRA_HERO_ATTACK",
+            "targetId": "N_enemy_c45de55861a7baa533a378c0768ac5a8"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_199",
+          "actionSeq": 199,
+          "expectedRevision": 257,
+          "operation": {
+            "kind": "ACT",
+            "abilityId": "NRA_HERO_ATTACK",
+            "targetId": "N_enemy_c45de55861a7baa533a378c0768ac5a8"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_200",
+          "actionSeq": 200,
+          "expectedRevision": 258,
+          "operation": {
+            "kind": "ACT",
+            "abilityId": "NRA_HERO_ATTACK",
+            "targetId": "N_enemy_c45de55861a7baa533a378c0768ac5a8"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_201",
+          "actionSeq": 201,
+          "expectedRevision": 259,
+          "operation": {
+            "kind": "ACT",
+            "abilityId": "NRA_HERO_ATTACK",
+            "targetId": "N_enemy_c45de55861a7baa533a378c0768ac5a8"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_202",
+          "actionSeq": 202,
+          "expectedRevision": 260,
+          "operation": {
+            "kind": "ACT",
+            "abilityId": "NRA_HERO_ATTACK",
+            "targetId": "N_enemy_c45de55861a7baa533a378c0768ac5a8"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_203",
+          "actionSeq": 203,
+          "expectedRevision": 261,
+          "operation": {
+            "kind": "ACT",
+            "abilityId": "NRA_HERO_ATTACK",
+            "targetId": "N_enemy_c45de55861a7baa533a378c0768ac5a8"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_204",
+          "actionSeq": 204,
+          "expectedRevision": 262,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_205",
+          "actionSeq": 205,
+          "expectedRevision": 263,
+          "operation": {
+            "kind": "CATCH_UP",
+            "individualId": "N_individual_723ce0e05a838037f3161f9d9fd12d8c"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_206",
+          "actionSeq": 206,
+          "expectedRevision": 264,
+          "operation": {
+            "kind": "PREPARE",
+            "deployedIds": [
+              "N_individual_723ce0e05a838037f3161f9d9fd12d8c"
+            ],
+            "core": "DOMINION"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_207",
+          "actionSeq": 207,
+          "expectedRevision": 265,
+          "operation": {
+            "kind": "RECOVER"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_208",
+          "actionSeq": 208,
+          "expectedRevision": 266,
+          "operation": {
+            "kind": "CAMPAIGN_REFIT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_209",
+          "actionSeq": 209,
+          "expectedRevision": 267,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_210",
+          "actionSeq": 210,
+          "expectedRevision": 268,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_211",
+          "actionSeq": 211,
+          "expectedRevision": 269,
+          "operation": {
+            "kind": "CAMPAIGN_HUNT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_212",
+          "actionSeq": 212,
+          "expectedRevision": 270,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_8e4832c0147ef7cbefe3d05cb953fe18",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_213",
+          "actionSeq": 213,
+          "expectedRevision": 271,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_214",
+          "actionSeq": 214,
+          "expectedRevision": 272,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_215",
+          "actionSeq": 215,
+          "expectedRevision": 273,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_216",
+          "actionSeq": 216,
+          "expectedRevision": 274,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_217",
+          "actionSeq": 217,
+          "expectedRevision": 275,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_218",
+          "actionSeq": 218,
+          "expectedRevision": 276,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_219",
+          "actionSeq": 219,
+          "expectedRevision": 277,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_220",
+          "actionSeq": 220,
+          "expectedRevision": 278,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_221",
+          "actionSeq": 221,
+          "expectedRevision": 279,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_BIND",
+            "targetId": "N_enemy_8e4832c0147ef7cbefe3d05cb953fe18",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_222",
+          "actionSeq": 222,
+          "expectedRevision": 280,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_223",
+          "actionSeq": 223,
+          "expectedRevision": 281,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_224",
+          "actionSeq": 224,
+          "expectedRevision": 282,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_225",
+          "actionSeq": 225,
+          "expectedRevision": 283,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_226",
+          "actionSeq": 226,
+          "expectedRevision": 284,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_227",
+          "actionSeq": 227,
+          "expectedRevision": 285,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_228",
+          "actionSeq": 228,
+          "expectedRevision": 286,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_229",
+          "actionSeq": 229,
+          "expectedRevision": 287,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_8e4832c0147ef7cbefe3d05cb953fe18",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_230",
+          "actionSeq": 230,
+          "expectedRevision": 288,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_231",
+          "actionSeq": 231,
+          "expectedRevision": 289,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_232",
+          "actionSeq": 232,
+          "expectedRevision": 290,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_233",
+          "actionSeq": 233,
+          "expectedRevision": 291,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_234",
+          "actionSeq": 234,
+          "expectedRevision": 292,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_235",
+          "actionSeq": 235,
+          "expectedRevision": 293,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_236",
+          "actionSeq": 236,
+          "expectedRevision": 294,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_237",
+          "actionSeq": 237,
+          "expectedRevision": 295,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_8e4832c0147ef7cbefe3d05cb953fe18",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_238",
+          "actionSeq": 238,
+          "expectedRevision": 296,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_239",
+          "actionSeq": 239,
+          "expectedRevision": 297,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_240",
+          "actionSeq": 240,
+          "expectedRevision": 298,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_241",
+          "actionSeq": 241,
+          "expectedRevision": 299,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_242",
+          "actionSeq": 242,
+          "expectedRevision": 300,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_243",
+          "actionSeq": 243,
+          "expectedRevision": 301,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_244",
+          "actionSeq": 244,
+          "expectedRevision": 302,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_245",
+          "actionSeq": 245,
+          "expectedRevision": 303,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_8e4832c0147ef7cbefe3d05cb953fe18",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_246",
+          "actionSeq": 246,
+          "expectedRevision": 304,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_247",
+          "actionSeq": 247,
+          "expectedRevision": 305,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_248",
+          "actionSeq": 248,
+          "expectedRevision": 306,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_249",
+          "actionSeq": 249,
+          "expectedRevision": 307,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_250",
+          "actionSeq": 250,
+          "expectedRevision": 308,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_251",
+          "actionSeq": 251,
+          "expectedRevision": 309,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_252",
+          "actionSeq": 252,
+          "expectedRevision": 310,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_253",
+          "actionSeq": 253,
+          "expectedRevision": 311,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_ATTACK",
+            "targetId": "N_enemy_8e4832c0147ef7cbefe3d05cb953fe18",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_254",
+          "actionSeq": 254,
+          "expectedRevision": 312,
+          "operation": {
+            "kind": "ACQUIRE",
+            "opportunityId": "N_opportunity_8e4832c0147ef7cbefe3d05cb953fe18",
+            "choice": "PASS"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_255",
+          "actionSeq": 255,
+          "expectedRevision": 313,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        }
+      ],
+      "sourceDigest": "12fa8806732798b91cfe162d5f22c4a8c6c52d22e307312624b46bb3d20a854e",
+      "finalDigest": "76495b3196002d63cc5ef705e7c98249cf0cf694736348cc9ad42cc99f8c9321"
+    },
+    {
+      "seed": 0,
+      "optionalHunt": true,
+      "gateAttempts": [
+        {
+          "outcome": "VICTORY",
+          "actions": 47,
+          "metrics": {
+            "heroDamage": 114759,
+            "undeadDamage": 48458,
+            "enemyDamage": 0,
+            "prevented": 0,
+            "interrupts": 1,
+            "expiredDirectives": 0,
+            "heroOpportunities": 5,
+            "undeadOpportunities": 41,
+            "enemyOpportunities": 1,
+            "spSpent": 360,
+            "dispersed": 0
+          }
+        }
+      ],
+      "castleDepths": [
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "movementTicks": 30,
+      "regionDigest": "db70ebfe9bbe5e69fd2681af8f5ccf85a60c1bc880c69d9a6a473a7985596ab1",
+      "speciesId": "NRS_WOLF",
+      "heroResolveResultId": "N_campaign_result_4834900fc1ff89403dfeb1e408413330",
+      "ticks": 45,
+      "commands": [
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_305",
+          "actionSeq": 305,
+          "expectedRevision": 363,
+          "operation": {
+            "kind": "UPGRADE_EXECUTION",
+            "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.8.0"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_306",
+          "actionSeq": 306,
+          "expectedRevision": 364,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_307",
+          "actionSeq": 307,
+          "expectedRevision": 365,
+          "operation": {
+            "kind": "CAMPAIGN_SURVEY"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_308",
+          "actionSeq": 308,
+          "expectedRevision": 366,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_309",
+          "actionSeq": 309,
+          "expectedRevision": 367,
+          "operation": {
+            "kind": "CATCH_UP",
+            "individualId": "N_individual_723ce0e05a838037f3161f9d9fd12d8c"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_310",
+          "actionSeq": 310,
+          "expectedRevision": 368,
+          "operation": {
+            "kind": "CATCH_UP",
+            "individualId": "N_individual_40c9bffdc2217186792ffc2265ac9652"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_311",
+          "actionSeq": 311,
+          "expectedRevision": 369,
+          "operation": {
+            "kind": "PREPARE",
+            "deployedIds": [
+              "N_individual_723ce0e05a838037f3161f9d9fd12d8c",
+              "N_individual_40c9bffdc2217186792ffc2265ac9652"
+            ],
+            "core": "DOMINION"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_312",
+          "actionSeq": 312,
+          "expectedRevision": 370,
+          "operation": {
+            "kind": "RECOVER"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_313",
+          "actionSeq": 313,
+          "expectedRevision": 371,
+          "operation": {
+            "kind": "CAMPAIGN_REFIT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_314",
+          "actionSeq": 314,
+          "expectedRevision": 372,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_315",
+          "actionSeq": 315,
+          "expectedRevision": 373,
+          "operation": {
+            "kind": "CAMPAIGN_CONTACT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_316",
+          "actionSeq": 316,
+          "expectedRevision": 374,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_317",
+          "actionSeq": 317,
+          "expectedRevision": 375,
+          "operation": {
+            "kind": "CAMPAIGN_HUNT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_318",
+          "actionSeq": 318,
+          "expectedRevision": 376,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_2b75ae1efc7eb88d3a7dc74f34b36c30",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_319",
+          "actionSeq": 319,
+          "expectedRevision": 377,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_320",
+          "actionSeq": 320,
+          "expectedRevision": 378,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_321",
+          "actionSeq": 321,
+          "expectedRevision": 379,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_322",
+          "actionSeq": 322,
+          "expectedRevision": 380,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_323",
+          "actionSeq": 323,
+          "expectedRevision": 381,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_324",
+          "actionSeq": 324,
+          "expectedRevision": 382,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_325",
+          "actionSeq": 325,
+          "expectedRevision": 383,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_326",
+          "actionSeq": 326,
+          "expectedRevision": 384,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_327",
+          "actionSeq": 327,
+          "expectedRevision": 385,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_328",
+          "actionSeq": 328,
+          "expectedRevision": 386,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_329",
+          "actionSeq": 329,
+          "expectedRevision": 387,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_330",
+          "actionSeq": 330,
+          "expectedRevision": 388,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_BIND",
+            "targetId": "N_enemy_2b75ae1efc7eb88d3a7dc74f34b36c30",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_331",
+          "actionSeq": 331,
+          "expectedRevision": 389,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_332",
+          "actionSeq": 332,
+          "expectedRevision": 390,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_333",
+          "actionSeq": 333,
+          "expectedRevision": 391,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_334",
+          "actionSeq": 334,
+          "expectedRevision": 392,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_335",
+          "actionSeq": 335,
+          "expectedRevision": 393,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_336",
+          "actionSeq": 336,
+          "expectedRevision": 394,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_337",
+          "actionSeq": 337,
+          "expectedRevision": 395,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_338",
+          "actionSeq": 338,
+          "expectedRevision": 396,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_339",
+          "actionSeq": 339,
+          "expectedRevision": 397,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_2b75ae1efc7eb88d3a7dc74f34b36c30",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_340",
+          "actionSeq": 340,
+          "expectedRevision": 398,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_341",
+          "actionSeq": 341,
+          "expectedRevision": 399,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_342",
+          "actionSeq": 342,
+          "expectedRevision": 400,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_343",
+          "actionSeq": 343,
+          "expectedRevision": 401,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_344",
+          "actionSeq": 344,
+          "expectedRevision": 402,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_345",
+          "actionSeq": 345,
+          "expectedRevision": 403,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_346",
+          "actionSeq": 346,
+          "expectedRevision": 404,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_347",
+          "actionSeq": 347,
+          "expectedRevision": 405,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_348",
+          "actionSeq": 348,
+          "expectedRevision": 406,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_349",
+          "actionSeq": 349,
+          "expectedRevision": 407,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_350",
+          "actionSeq": 350,
+          "expectedRevision": 408,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_2b75ae1efc7eb88d3a7dc74f34b36c30",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_351",
+          "actionSeq": 351,
+          "expectedRevision": 409,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_352",
+          "actionSeq": 352,
+          "expectedRevision": 410,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_353",
+          "actionSeq": 353,
+          "expectedRevision": 411,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_354",
+          "actionSeq": 354,
+          "expectedRevision": 412,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_355",
+          "actionSeq": 355,
+          "expectedRevision": 413,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_356",
+          "actionSeq": 356,
+          "expectedRevision": 414,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_357",
+          "actionSeq": 357,
+          "expectedRevision": 415,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_358",
+          "actionSeq": 358,
+          "expectedRevision": 416,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_359",
+          "actionSeq": 359,
+          "expectedRevision": 417,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_360",
+          "actionSeq": 360,
+          "expectedRevision": 418,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_361",
+          "actionSeq": 361,
+          "expectedRevision": 419,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_2b75ae1efc7eb88d3a7dc74f34b36c30",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_362",
+          "actionSeq": 362,
+          "expectedRevision": 420,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_363",
+          "actionSeq": 363,
+          "expectedRevision": 421,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_364",
+          "actionSeq": 364,
+          "expectedRevision": 422,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_365",
+          "actionSeq": 365,
+          "expectedRevision": 423,
+          "operation": {
+            "kind": "ACQUIRE",
+            "opportunityId": "N_opportunity_2b75ae1efc7eb88d3a7dc74f34b36c30",
+            "choice": "PASS"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_366",
+          "actionSeq": 366,
+          "expectedRevision": 424,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        }
+      ],
+      "sourceDigest": "6ea8b98a28dd93e7f233074ff3db85efc184037616a1a75f11cef82989bd6f2c",
+      "finalDigest": "9938ee13a7d7afeaff7466ca05fd089ed006132306b8522661bdc619d5fdf058"
+    },
+    {
+      "seed": 2,
+      "optionalHunt": false,
+      "gateAttempts": [
+        {
+          "outcome": "VICTORY",
+          "actions": 42,
+          "metrics": {
+            "heroDamage": 123222,
+            "undeadDamage": 39995,
+            "enemyDamage": 0,
+            "prevented": 0,
+            "interrupts": 1,
+            "expiredDirectives": 0,
+            "heroOpportunities": 6,
+            "undeadOpportunities": 35,
+            "enemyOpportunities": 1,
+            "spSpent": 276,
+            "dispersed": 0
+          }
+        }
+      ],
+      "castleDepths": [
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "movementTicks": 30,
+      "regionDigest": "f2f55fb8468942bcfda3fb892b405e8b8fb452e23e3e706359bfcd76d2b8b30e",
+      "speciesId": "NRS_WOLF",
+      "heroResolveResultId": "N_campaign_result_445bf3883ab132b09a3f08e83571d532",
+      "ticks": 44,
+      "commands": [
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_157",
+          "actionSeq": 157,
+          "expectedRevision": 215,
+          "operation": {
+            "kind": "UPGRADE_EXECUTION",
+            "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.8.0"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_158",
+          "actionSeq": 158,
+          "expectedRevision": 216,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_159",
+          "actionSeq": 159,
+          "expectedRevision": 217,
+          "operation": {
+            "kind": "CAMPAIGN_SURVEY"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_160",
+          "actionSeq": 160,
+          "expectedRevision": 218,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_161",
+          "actionSeq": 161,
+          "expectedRevision": 219,
+          "operation": {
+            "kind": "CATCH_UP",
+            "individualId": "N_individual_004b2e1fffa6bbe7ee76766e4b06d714"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_162",
+          "actionSeq": 162,
+          "expectedRevision": 220,
+          "operation": {
+            "kind": "PREPARE",
+            "deployedIds": [
+              "N_individual_004b2e1fffa6bbe7ee76766e4b06d714"
+            ],
+            "core": "DOMINION"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_163",
+          "actionSeq": 163,
+          "expectedRevision": 221,
+          "operation": {
+            "kind": "RECOVER"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_164",
+          "actionSeq": 164,
+          "expectedRevision": 222,
+          "operation": {
+            "kind": "CAMPAIGN_REFIT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_165",
+          "actionSeq": 165,
+          "expectedRevision": 223,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_166",
+          "actionSeq": 166,
+          "expectedRevision": 224,
+          "operation": {
+            "kind": "CAMPAIGN_CONTACT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_167",
+          "actionSeq": 167,
+          "expectedRevision": 225,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_168",
+          "actionSeq": 168,
+          "expectedRevision": 226,
+          "operation": {
+            "kind": "CAMPAIGN_HUNT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_169",
+          "actionSeq": 169,
+          "expectedRevision": 227,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_91bf265ee723c37ad4d1ce628c2797ef",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_170",
+          "actionSeq": 170,
+          "expectedRevision": 228,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_171",
+          "actionSeq": 171,
+          "expectedRevision": 229,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_172",
+          "actionSeq": 172,
+          "expectedRevision": 230,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_173",
+          "actionSeq": 173,
+          "expectedRevision": 231,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_174",
+          "actionSeq": 174,
+          "expectedRevision": 232,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_175",
+          "actionSeq": 175,
+          "expectedRevision": 233,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_176",
+          "actionSeq": 176,
+          "expectedRevision": 234,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_177",
+          "actionSeq": 177,
+          "expectedRevision": 235,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_178",
+          "actionSeq": 178,
+          "expectedRevision": 236,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_BIND",
+            "targetId": "N_enemy_91bf265ee723c37ad4d1ce628c2797ef",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_179",
+          "actionSeq": 179,
+          "expectedRevision": 237,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_180",
+          "actionSeq": 180,
+          "expectedRevision": 238,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_181",
+          "actionSeq": 181,
+          "expectedRevision": 239,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_182",
+          "actionSeq": 182,
+          "expectedRevision": 240,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_183",
+          "actionSeq": 183,
+          "expectedRevision": 241,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_184",
+          "actionSeq": 184,
+          "expectedRevision": 242,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_185",
+          "actionSeq": 185,
+          "expectedRevision": 243,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_186",
+          "actionSeq": 186,
+          "expectedRevision": 244,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_91bf265ee723c37ad4d1ce628c2797ef",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_187",
+          "actionSeq": 187,
+          "expectedRevision": 245,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_188",
+          "actionSeq": 188,
+          "expectedRevision": 246,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_189",
+          "actionSeq": 189,
+          "expectedRevision": 247,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_190",
+          "actionSeq": 190,
+          "expectedRevision": 248,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_191",
+          "actionSeq": 191,
+          "expectedRevision": 249,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_192",
+          "actionSeq": 192,
+          "expectedRevision": 250,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_193",
+          "actionSeq": 193,
+          "expectedRevision": 251,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_194",
+          "actionSeq": 194,
+          "expectedRevision": 252,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_91bf265ee723c37ad4d1ce628c2797ef",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_195",
+          "actionSeq": 195,
+          "expectedRevision": 253,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_196",
+          "actionSeq": 196,
+          "expectedRevision": 254,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_197",
+          "actionSeq": 197,
+          "expectedRevision": 255,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_198",
+          "actionSeq": 198,
+          "expectedRevision": 256,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_199",
+          "actionSeq": 199,
+          "expectedRevision": 257,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_200",
+          "actionSeq": 200,
+          "expectedRevision": 258,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_201",
+          "actionSeq": 201,
+          "expectedRevision": 259,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_202",
+          "actionSeq": 202,
+          "expectedRevision": 260,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_91bf265ee723c37ad4d1ce628c2797ef",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_203",
+          "actionSeq": 203,
+          "expectedRevision": 261,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_204",
+          "actionSeq": 204,
+          "expectedRevision": 262,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_205",
+          "actionSeq": 205,
+          "expectedRevision": 263,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_206",
+          "actionSeq": 206,
+          "expectedRevision": 264,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_207",
+          "actionSeq": 207,
+          "expectedRevision": 265,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_208",
+          "actionSeq": 208,
+          "expectedRevision": 266,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_209",
+          "actionSeq": 209,
+          "expectedRevision": 267,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_210",
+          "actionSeq": 210,
+          "expectedRevision": 268,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_ATTACK",
+            "targetId": "N_enemy_91bf265ee723c37ad4d1ce628c2797ef",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_211",
+          "actionSeq": 211,
+          "expectedRevision": 269,
+          "operation": {
+            "kind": "ACQUIRE",
+            "opportunityId": "N_opportunity_91bf265ee723c37ad4d1ce628c2797ef",
+            "choice": "PASS"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_212",
+          "actionSeq": 212,
+          "expectedRevision": 270,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        }
+      ],
+      "sourceDigest": "9e111e6fcb7d1bdffbe0d30b20701294c66007fbb7ea3e21d2e9da9ae9cf641b",
+      "finalDigest": "13fa148d676582cfb6843bd0e9dc33689e5a85d6c50c00602ffc7bc266218f1e"
+    },
+    {
+      "seed": 2,
+      "optionalHunt": true,
+      "gateAttempts": [
+        {
+          "outcome": "RETREAT",
+          "actions": 1,
+          "metrics": {
+            "heroDamage": 0,
+            "undeadDamage": 0,
+            "enemyDamage": 0,
+            "prevented": 0,
+            "interrupts": 0,
+            "expiredDirectives": 0,
+            "heroOpportunities": 1,
+            "undeadOpportunities": 0,
+            "enemyOpportunities": 0,
+            "spSpent": 0,
+            "dispersed": 0
+          }
+        },
+        {
+          "outcome": "VICTORY",
+          "actions": 58,
+          "metrics": {
+            "heroDamage": 117468,
+            "undeadDamage": 45749,
+            "enemyDamage": 0,
+            "prevented": 0,
+            "interrupts": 1,
+            "expiredDirectives": 0,
+            "heroOpportunities": 6,
+            "undeadOpportunities": 51,
+            "enemyOpportunities": 1,
+            "spSpent": 264,
+            "dispersed": 0
+          }
+        }
+      ],
+      "castleDepths": [
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "movementTicks": 42,
+      "regionDigest": "f2f55fb8468942bcfda3fb892b405e8b8fb452e23e3e706359bfcd76d2b8b30e",
+      "speciesId": "NRS_WOLF",
+      "heroResolveResultId": "N_campaign_result_445bf3883ab132b09a3f08e83571d532",
+      "ticks": 64,
+      "commands": [
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_252",
+          "actionSeq": 252,
+          "expectedRevision": 310,
+          "operation": {
+            "kind": "UPGRADE_EXECUTION",
+            "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.8.0"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_253",
+          "actionSeq": 253,
+          "expectedRevision": 311,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_254",
+          "actionSeq": 254,
+          "expectedRevision": 312,
+          "operation": {
+            "kind": "CAMPAIGN_SURVEY"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_255",
+          "actionSeq": 255,
+          "expectedRevision": 313,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_256",
+          "actionSeq": 256,
+          "expectedRevision": 314,
+          "operation": {
+            "kind": "CATCH_UP",
+            "individualId": "N_individual_004b2e1fffa6bbe7ee76766e4b06d714"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_257",
+          "actionSeq": 257,
+          "expectedRevision": 315,
+          "operation": {
+            "kind": "CATCH_UP",
+            "individualId": "N_individual_1ac1e918ffb0f19d96169cc0a2eda2d3"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_258",
+          "actionSeq": 258,
+          "expectedRevision": 316,
+          "operation": {
+            "kind": "PREPARE",
+            "deployedIds": [
+              "N_individual_004b2e1fffa6bbe7ee76766e4b06d714",
+              "N_individual_1ac1e918ffb0f19d96169cc0a2eda2d3"
+            ],
+            "core": "DOMINION"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_259",
+          "actionSeq": 259,
+          "expectedRevision": 317,
+          "operation": {
+            "kind": "RECOVER"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_260",
+          "actionSeq": 260,
+          "expectedRevision": 318,
+          "operation": {
+            "kind": "CAMPAIGN_REFIT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_261",
+          "actionSeq": 261,
+          "expectedRevision": 319,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_262",
+          "actionSeq": 262,
+          "expectedRevision": 320,
+          "operation": {
+            "kind": "CAMPAIGN_CONTACT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_263",
+          "actionSeq": 263,
+          "expectedRevision": 321,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_264",
+          "actionSeq": 264,
+          "expectedRevision": 322,
+          "operation": {
+            "kind": "CAMPAIGN_HUNT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_265",
+          "actionSeq": 265,
+          "expectedRevision": 323,
+          "operation": {
+            "kind": "RETREAT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_266",
+          "actionSeq": 266,
+          "expectedRevision": 324,
+          "operation": {
+            "kind": "CATCH_UP",
+            "individualId": "N_individual_004b2e1fffa6bbe7ee76766e4b06d714"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_267",
+          "actionSeq": 267,
+          "expectedRevision": 325,
+          "operation": {
+            "kind": "CATCH_UP",
+            "individualId": "N_individual_1ac1e918ffb0f19d96169cc0a2eda2d3"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_268",
+          "actionSeq": 268,
+          "expectedRevision": 326,
+          "operation": {
+            "kind": "PREPARE",
+            "deployedIds": [
+              "N_individual_004b2e1fffa6bbe7ee76766e4b06d714",
+              "N_individual_1ac1e918ffb0f19d96169cc0a2eda2d3"
+            ],
+            "core": "DOMINION"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_269",
+          "actionSeq": 269,
+          "expectedRevision": 327,
+          "operation": {
+            "kind": "RECOVER"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_270",
+          "actionSeq": 270,
+          "expectedRevision": 328,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_271",
+          "actionSeq": 271,
+          "expectedRevision": 329,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_272",
+          "actionSeq": 272,
+          "expectedRevision": 330,
+          "operation": {
+            "kind": "CAMPAIGN_HUNT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_273",
+          "actionSeq": 273,
+          "expectedRevision": 331,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_634d14945235b8055e17e342e401d297",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_274",
+          "actionSeq": 274,
+          "expectedRevision": 332,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_275",
+          "actionSeq": 275,
+          "expectedRevision": 333,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_276",
+          "actionSeq": 276,
+          "expectedRevision": 334,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_277",
+          "actionSeq": 277,
+          "expectedRevision": 335,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_278",
+          "actionSeq": 278,
+          "expectedRevision": 336,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_279",
+          "actionSeq": 279,
+          "expectedRevision": 337,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_280",
+          "actionSeq": 280,
+          "expectedRevision": 338,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_281",
+          "actionSeq": 281,
+          "expectedRevision": 339,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_282",
+          "actionSeq": 282,
+          "expectedRevision": 340,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_283",
+          "actionSeq": 283,
+          "expectedRevision": 341,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_284",
+          "actionSeq": 284,
+          "expectedRevision": 342,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_285",
+          "actionSeq": 285,
+          "expectedRevision": 343,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_286",
+          "actionSeq": 286,
+          "expectedRevision": 344,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_BIND",
+            "targetId": "N_enemy_634d14945235b8055e17e342e401d297",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_287",
+          "actionSeq": 287,
+          "expectedRevision": 345,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_288",
+          "actionSeq": 288,
+          "expectedRevision": 346,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_289",
+          "actionSeq": 289,
+          "expectedRevision": 347,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_290",
+          "actionSeq": 290,
+          "expectedRevision": 348,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_291",
+          "actionSeq": 291,
+          "expectedRevision": 349,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_292",
+          "actionSeq": 292,
+          "expectedRevision": 350,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_293",
+          "actionSeq": 293,
+          "expectedRevision": 351,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_294",
+          "actionSeq": 294,
+          "expectedRevision": 352,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_295",
+          "actionSeq": 295,
+          "expectedRevision": 353,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_296",
+          "actionSeq": 296,
+          "expectedRevision": 354,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_634d14945235b8055e17e342e401d297",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_297",
+          "actionSeq": 297,
+          "expectedRevision": 355,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_298",
+          "actionSeq": 298,
+          "expectedRevision": 356,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_299",
+          "actionSeq": 299,
+          "expectedRevision": 357,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_300",
+          "actionSeq": 300,
+          "expectedRevision": 358,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_301",
+          "actionSeq": 301,
+          "expectedRevision": 359,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_302",
+          "actionSeq": 302,
+          "expectedRevision": 360,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_303",
+          "actionSeq": 303,
+          "expectedRevision": 361,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_304",
+          "actionSeq": 304,
+          "expectedRevision": 362,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_305",
+          "actionSeq": 305,
+          "expectedRevision": 363,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_306",
+          "actionSeq": 306,
+          "expectedRevision": 364,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_307",
+          "actionSeq": 307,
+          "expectedRevision": 365,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_634d14945235b8055e17e342e401d297",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_308",
+          "actionSeq": 308,
+          "expectedRevision": 366,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_309",
+          "actionSeq": 309,
+          "expectedRevision": 367,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_310",
+          "actionSeq": 310,
+          "expectedRevision": 368,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_311",
+          "actionSeq": 311,
+          "expectedRevision": 369,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_312",
+          "actionSeq": 312,
+          "expectedRevision": 370,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_313",
+          "actionSeq": 313,
+          "expectedRevision": 371,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_314",
+          "actionSeq": 314,
+          "expectedRevision": 372,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_315",
+          "actionSeq": 315,
+          "expectedRevision": 373,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_316",
+          "actionSeq": 316,
+          "expectedRevision": 374,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_317",
+          "actionSeq": 317,
+          "expectedRevision": 375,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_318",
+          "actionSeq": 318,
+          "expectedRevision": 376,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_319",
+          "actionSeq": 319,
+          "expectedRevision": 377,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_634d14945235b8055e17e342e401d297",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_320",
+          "actionSeq": 320,
+          "expectedRevision": 378,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_321",
+          "actionSeq": 321,
+          "expectedRevision": 379,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_322",
+          "actionSeq": 322,
+          "expectedRevision": 380,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_323",
+          "actionSeq": 323,
+          "expectedRevision": 381,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_324",
+          "actionSeq": 324,
+          "expectedRevision": 382,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_325",
+          "actionSeq": 325,
+          "expectedRevision": 383,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_326",
+          "actionSeq": 326,
+          "expectedRevision": 384,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_327",
+          "actionSeq": 327,
+          "expectedRevision": 385,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_328",
+          "actionSeq": 328,
+          "expectedRevision": 386,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_329",
+          "actionSeq": 329,
+          "expectedRevision": 387,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_330",
+          "actionSeq": 330,
+          "expectedRevision": 388,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_ATTACK",
+            "targetId": "N_enemy_634d14945235b8055e17e342e401d297",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_331",
+          "actionSeq": 331,
+          "expectedRevision": 389,
+          "operation": {
+            "kind": "ACQUIRE",
+            "opportunityId": "N_opportunity_634d14945235b8055e17e342e401d297",
+            "choice": "PASS"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_332",
+          "actionSeq": 332,
+          "expectedRevision": 390,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        }
+      ],
+      "sourceDigest": "29c24dd92d09a7b4c0d849b2825849a77309b993fc0ca2b7e182a4b7c9b2e5db",
+      "finalDigest": "22688d72c651cdf8505e804f112f18af1b615baa7e243c6d90f9792a37bb5fd2"
+    },
+    {
+      "seed": 42,
+      "optionalHunt": false,
+      "gateAttempts": [
+        {
+          "outcome": "VICTORY",
+          "actions": 42,
+          "metrics": {
+            "heroDamage": 123515,
+            "undeadDamage": 39702,
+            "enemyDamage": 0,
+            "prevented": 0,
+            "interrupts": 1,
+            "expiredDirectives": 0,
+            "heroOpportunities": 6,
+            "undeadOpportunities": 35,
+            "enemyOpportunities": 1,
+            "spSpent": 276,
+            "dispersed": 0
+          }
+        }
+      ],
+      "castleDepths": [
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "movementTicks": 30,
+      "regionDigest": "e4565e5c22f69109c861f7dc6bedc5bd41c5626bb5132a3d15e99cabb594d760",
+      "speciesId": "NRS_WOLF",
+      "heroResolveResultId": "N_campaign_result_46dc096192d341f4902f16bf57666bd1",
+      "ticks": 44,
+      "commands": [
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_153",
+          "actionSeq": 153,
+          "expectedRevision": 212,
+          "operation": {
+            "kind": "UPGRADE_EXECUTION",
+            "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.8.0"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_154",
+          "actionSeq": 154,
+          "expectedRevision": 213,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_155",
+          "actionSeq": 155,
+          "expectedRevision": 214,
+          "operation": {
+            "kind": "CAMPAIGN_SURVEY"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_156",
+          "actionSeq": 156,
+          "expectedRevision": 215,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_157",
+          "actionSeq": 157,
+          "expectedRevision": 216,
+          "operation": {
+            "kind": "CATCH_UP",
+            "individualId": "N_individual_150220b04999adeb413a51f4fd0d8d05"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_158",
+          "actionSeq": 158,
+          "expectedRevision": 217,
+          "operation": {
+            "kind": "PREPARE",
+            "deployedIds": [
+              "N_individual_150220b04999adeb413a51f4fd0d8d05"
+            ],
+            "core": "DOMINION"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_159",
+          "actionSeq": 159,
+          "expectedRevision": 218,
+          "operation": {
+            "kind": "RECOVER"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_160",
+          "actionSeq": 160,
+          "expectedRevision": 219,
+          "operation": {
+            "kind": "CAMPAIGN_REFIT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_161",
+          "actionSeq": 161,
+          "expectedRevision": 220,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_162",
+          "actionSeq": 162,
+          "expectedRevision": 221,
+          "operation": {
+            "kind": "CAMPAIGN_CONTACT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_163",
+          "actionSeq": 163,
+          "expectedRevision": 222,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_164",
+          "actionSeq": 164,
+          "expectedRevision": 223,
+          "operation": {
+            "kind": "CAMPAIGN_HUNT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_165",
+          "actionSeq": 165,
+          "expectedRevision": 224,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_2f391a423728cc9031b54e8083da9617",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_166",
+          "actionSeq": 166,
+          "expectedRevision": 225,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_167",
+          "actionSeq": 167,
+          "expectedRevision": 226,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_168",
+          "actionSeq": 168,
+          "expectedRevision": 227,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_169",
+          "actionSeq": 169,
+          "expectedRevision": 228,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_170",
+          "actionSeq": 170,
+          "expectedRevision": 229,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_171",
+          "actionSeq": 171,
+          "expectedRevision": 230,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_172",
+          "actionSeq": 172,
+          "expectedRevision": 231,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_173",
+          "actionSeq": 173,
+          "expectedRevision": 232,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_174",
+          "actionSeq": 174,
+          "expectedRevision": 233,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_BIND",
+            "targetId": "N_enemy_2f391a423728cc9031b54e8083da9617",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_175",
+          "actionSeq": 175,
+          "expectedRevision": 234,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_176",
+          "actionSeq": 176,
+          "expectedRevision": 235,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_177",
+          "actionSeq": 177,
+          "expectedRevision": 236,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_178",
+          "actionSeq": 178,
+          "expectedRevision": 237,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_179",
+          "actionSeq": 179,
+          "expectedRevision": 238,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_180",
+          "actionSeq": 180,
+          "expectedRevision": 239,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_181",
+          "actionSeq": 181,
+          "expectedRevision": 240,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_182",
+          "actionSeq": 182,
+          "expectedRevision": 241,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_2f391a423728cc9031b54e8083da9617",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_183",
+          "actionSeq": 183,
+          "expectedRevision": 242,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_184",
+          "actionSeq": 184,
+          "expectedRevision": 243,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_185",
+          "actionSeq": 185,
+          "expectedRevision": 244,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_186",
+          "actionSeq": 186,
+          "expectedRevision": 245,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_187",
+          "actionSeq": 187,
+          "expectedRevision": 246,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_188",
+          "actionSeq": 188,
+          "expectedRevision": 247,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_189",
+          "actionSeq": 189,
+          "expectedRevision": 248,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_190",
+          "actionSeq": 190,
+          "expectedRevision": 249,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_2f391a423728cc9031b54e8083da9617",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_191",
+          "actionSeq": 191,
+          "expectedRevision": 250,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_192",
+          "actionSeq": 192,
+          "expectedRevision": 251,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_193",
+          "actionSeq": 193,
+          "expectedRevision": 252,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_194",
+          "actionSeq": 194,
+          "expectedRevision": 253,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_195",
+          "actionSeq": 195,
+          "expectedRevision": 254,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_196",
+          "actionSeq": 196,
+          "expectedRevision": 255,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_197",
+          "actionSeq": 197,
+          "expectedRevision": 256,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_198",
+          "actionSeq": 198,
+          "expectedRevision": 257,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_2f391a423728cc9031b54e8083da9617",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_199",
+          "actionSeq": 199,
+          "expectedRevision": 258,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_200",
+          "actionSeq": 200,
+          "expectedRevision": 259,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_201",
+          "actionSeq": 201,
+          "expectedRevision": 260,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_202",
+          "actionSeq": 202,
+          "expectedRevision": 261,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_203",
+          "actionSeq": 203,
+          "expectedRevision": 262,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_204",
+          "actionSeq": 204,
+          "expectedRevision": 263,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_205",
+          "actionSeq": 205,
+          "expectedRevision": 264,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_206",
+          "actionSeq": 206,
+          "expectedRevision": 265,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_ATTACK",
+            "targetId": "N_enemy_2f391a423728cc9031b54e8083da9617",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_207",
+          "actionSeq": 207,
+          "expectedRevision": 266,
+          "operation": {
+            "kind": "ACQUIRE",
+            "opportunityId": "N_opportunity_2f391a423728cc9031b54e8083da9617",
+            "choice": "PASS"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_208",
+          "actionSeq": 208,
+          "expectedRevision": 267,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        }
+      ],
+      "sourceDigest": "99133a16313489851f2efcbae886bbf9c9267334366b778bce497ad9787b2032",
+      "finalDigest": "ed60eb0840ff10739cfa97f613d94edfcabd3821998a550ebebf2bc34201fa74"
+    },
+    {
+      "seed": 42,
+      "optionalHunt": true,
+      "gateAttempts": [
+        {
+          "outcome": "VICTORY",
+          "actions": 48,
+          "metrics": {
+            "heroDamage": 113934,
+            "undeadDamage": 49283,
+            "enemyDamage": 0,
+            "prevented": 0,
+            "interrupts": 1,
+            "expiredDirectives": 0,
+            "heroOpportunities": 5,
+            "undeadOpportunities": 42,
+            "enemyOpportunities": 1,
+            "spSpent": 360,
+            "dispersed": 0
+          }
+        }
+      ],
+      "castleDepths": [
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "movementTicks": 30,
+      "regionDigest": "e4565e5c22f69109c861f7dc6bedc5bd41c5626bb5132a3d15e99cabb594d760",
+      "speciesId": "NRS_WOLF",
+      "heroResolveResultId": "N_campaign_result_46dc096192d341f4902f16bf57666bd1",
+      "ticks": 45,
+      "commands": [
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_360",
+          "actionSeq": 360,
+          "expectedRevision": 419,
+          "operation": {
+            "kind": "UPGRADE_EXECUTION",
+            "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.8.0"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_361",
+          "actionSeq": 361,
+          "expectedRevision": 420,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_362",
+          "actionSeq": 362,
+          "expectedRevision": 421,
+          "operation": {
+            "kind": "CAMPAIGN_SURVEY"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_363",
+          "actionSeq": 363,
+          "expectedRevision": 422,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_364",
+          "actionSeq": 364,
+          "expectedRevision": 423,
+          "operation": {
+            "kind": "CATCH_UP",
+            "individualId": "N_individual_150220b04999adeb413a51f4fd0d8d05"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_365",
+          "actionSeq": 365,
+          "expectedRevision": 424,
+          "operation": {
+            "kind": "CATCH_UP",
+            "individualId": "N_individual_de88a9429ebfc27f0d199be4fc1205ec"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_366",
+          "actionSeq": 366,
+          "expectedRevision": 425,
+          "operation": {
+            "kind": "PREPARE",
+            "deployedIds": [
+              "N_individual_150220b04999adeb413a51f4fd0d8d05",
+              "N_individual_de88a9429ebfc27f0d199be4fc1205ec"
+            ],
+            "core": "DOMINION"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_367",
+          "actionSeq": 367,
+          "expectedRevision": 426,
+          "operation": {
+            "kind": "RECOVER"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_368",
+          "actionSeq": 368,
+          "expectedRevision": 427,
+          "operation": {
+            "kind": "CAMPAIGN_REFIT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_369",
+          "actionSeq": 369,
+          "expectedRevision": 428,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_370",
+          "actionSeq": 370,
+          "expectedRevision": 429,
+          "operation": {
+            "kind": "CAMPAIGN_CONTACT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_371",
+          "actionSeq": 371,
+          "expectedRevision": 430,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_372",
+          "actionSeq": 372,
+          "expectedRevision": 431,
+          "operation": {
+            "kind": "CAMPAIGN_HUNT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_373",
+          "actionSeq": 373,
+          "expectedRevision": 432,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_f326941e32fcc185718b80b5828caf90",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_374",
+          "actionSeq": 374,
+          "expectedRevision": 433,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_375",
+          "actionSeq": 375,
+          "expectedRevision": 434,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_376",
+          "actionSeq": 376,
+          "expectedRevision": 435,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_377",
+          "actionSeq": 377,
+          "expectedRevision": 436,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_378",
+          "actionSeq": 378,
+          "expectedRevision": 437,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_379",
+          "actionSeq": 379,
+          "expectedRevision": 438,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_380",
+          "actionSeq": 380,
+          "expectedRevision": 439,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_381",
+          "actionSeq": 381,
+          "expectedRevision": 440,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_382",
+          "actionSeq": 382,
+          "expectedRevision": 441,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_383",
+          "actionSeq": 383,
+          "expectedRevision": 442,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_384",
+          "actionSeq": 384,
+          "expectedRevision": 443,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_385",
+          "actionSeq": 385,
+          "expectedRevision": 444,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_BIND",
+            "targetId": "N_enemy_f326941e32fcc185718b80b5828caf90",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_386",
+          "actionSeq": 386,
+          "expectedRevision": 445,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_387",
+          "actionSeq": 387,
+          "expectedRevision": 446,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_388",
+          "actionSeq": 388,
+          "expectedRevision": 447,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_389",
+          "actionSeq": 389,
+          "expectedRevision": 448,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_390",
+          "actionSeq": 390,
+          "expectedRevision": 449,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_391",
+          "actionSeq": 391,
+          "expectedRevision": 450,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_392",
+          "actionSeq": 392,
+          "expectedRevision": 451,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_393",
+          "actionSeq": 393,
+          "expectedRevision": 452,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_394",
+          "actionSeq": 394,
+          "expectedRevision": 453,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_f326941e32fcc185718b80b5828caf90",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_395",
+          "actionSeq": 395,
+          "expectedRevision": 454,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_396",
+          "actionSeq": 396,
+          "expectedRevision": 455,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_397",
+          "actionSeq": 397,
+          "expectedRevision": 456,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_398",
+          "actionSeq": 398,
+          "expectedRevision": 457,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_399",
+          "actionSeq": 399,
+          "expectedRevision": 458,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_400",
+          "actionSeq": 400,
+          "expectedRevision": 459,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_401",
+          "actionSeq": 401,
+          "expectedRevision": 460,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_402",
+          "actionSeq": 402,
+          "expectedRevision": 461,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_403",
+          "actionSeq": 403,
+          "expectedRevision": 462,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_404",
+          "actionSeq": 404,
+          "expectedRevision": 463,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_405",
+          "actionSeq": 405,
+          "expectedRevision": 464,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_f326941e32fcc185718b80b5828caf90",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_406",
+          "actionSeq": 406,
+          "expectedRevision": 465,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_407",
+          "actionSeq": 407,
+          "expectedRevision": 466,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_408",
+          "actionSeq": 408,
+          "expectedRevision": 467,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_409",
+          "actionSeq": 409,
+          "expectedRevision": 468,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_410",
+          "actionSeq": 410,
+          "expectedRevision": 469,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_411",
+          "actionSeq": 411,
+          "expectedRevision": 470,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_412",
+          "actionSeq": 412,
+          "expectedRevision": 471,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_413",
+          "actionSeq": 413,
+          "expectedRevision": 472,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_414",
+          "actionSeq": 414,
+          "expectedRevision": 473,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_415",
+          "actionSeq": 415,
+          "expectedRevision": 474,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_416",
+          "actionSeq": 416,
+          "expectedRevision": 475,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_f326941e32fcc185718b80b5828caf90",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_417",
+          "actionSeq": 417,
+          "expectedRevision": 476,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_418",
+          "actionSeq": 418,
+          "expectedRevision": 477,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_419",
+          "actionSeq": 419,
+          "expectedRevision": 478,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_420",
+          "actionSeq": 420,
+          "expectedRevision": 479,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_421",
+          "actionSeq": 421,
+          "expectedRevision": 480,
+          "operation": {
+            "kind": "ACQUIRE",
+            "opportunityId": "N_opportunity_f326941e32fcc185718b80b5828caf90",
+            "choice": "PASS"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_422",
+          "actionSeq": 422,
+          "expectedRevision": 481,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        }
+      ],
+      "sourceDigest": "bd9b770942c127e577d719e8493611e9d08e3c8cc42636a80931d506107c1186",
+      "finalDigest": "a2daaf29b1d96790eef7fa6e3ecb4bd7e3203a22d095fa4266fbfaff948a0530"
+    },
+    {
+      "seed": 101,
+      "optionalHunt": false,
+      "gateAttempts": [
+        {
+          "outcome": "VICTORY",
+          "actions": 82,
+          "metrics": {
+            "heroDamage": 149512,
+            "undeadDamage": 57229,
+            "enemyDamage": 0,
+            "prevented": 0,
+            "interrupts": 1,
+            "expiredDirectives": 0,
+            "heroOpportunities": 11,
+            "undeadOpportunities": 69,
+            "enemyOpportunities": 2,
+            "spSpent": 448,
+            "dispersed": 0
+          }
+        }
+      ],
+      "castleDepths": [
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "movementTicks": 30,
+      "regionDigest": "e00b6e10c2a10d2104b6e9ab05e11406bf6cf175ce94442fccc749fd0264adcb",
+      "speciesId": "NRS_SHELL",
+      "heroResolveResultId": "N_campaign_result_af7a281c3c80b58693e8e7f2d15c0497",
+      "ticks": 47,
+      "commands": [
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_153",
+          "actionSeq": 153,
+          "expectedRevision": 213,
+          "operation": {
+            "kind": "UPGRADE_EXECUTION",
+            "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.8.0"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_154",
+          "actionSeq": 154,
+          "expectedRevision": 214,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_155",
+          "actionSeq": 155,
+          "expectedRevision": 215,
+          "operation": {
+            "kind": "CAMPAIGN_SURVEY"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_156",
+          "actionSeq": 156,
+          "expectedRevision": 216,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_157",
+          "actionSeq": 157,
+          "expectedRevision": 217,
+          "operation": {
+            "kind": "CATCH_UP",
+            "individualId": "N_individual_d00d363f6de8690c846c4ac243d6962c"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_158",
+          "actionSeq": 158,
+          "expectedRevision": 218,
+          "operation": {
+            "kind": "PREPARE",
+            "deployedIds": [
+              "N_individual_d00d363f6de8690c846c4ac243d6962c"
+            ],
+            "core": "DOMINION"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_159",
+          "actionSeq": 159,
+          "expectedRevision": 219,
+          "operation": {
+            "kind": "RECOVER"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_160",
+          "actionSeq": 160,
+          "expectedRevision": 220,
+          "operation": {
+            "kind": "CAMPAIGN_REFIT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_161",
+          "actionSeq": 161,
+          "expectedRevision": 221,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_162",
+          "actionSeq": 162,
+          "expectedRevision": 222,
+          "operation": {
+            "kind": "CAMPAIGN_CONTACT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_163",
+          "actionSeq": 163,
+          "expectedRevision": 223,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_164",
+          "actionSeq": 164,
+          "expectedRevision": 224,
+          "operation": {
+            "kind": "CAMPAIGN_HUNT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_165",
+          "actionSeq": 165,
+          "expectedRevision": 225,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_9c588ccaf127b7ff4145630784c23c77",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_166",
+          "actionSeq": 166,
+          "expectedRevision": 226,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_167",
+          "actionSeq": 167,
+          "expectedRevision": 227,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_168",
+          "actionSeq": 168,
+          "expectedRevision": 228,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_169",
+          "actionSeq": 169,
+          "expectedRevision": 229,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_170",
+          "actionSeq": 170,
+          "expectedRevision": 230,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_171",
+          "actionSeq": 171,
+          "expectedRevision": 231,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_172",
+          "actionSeq": 172,
+          "expectedRevision": 232,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_173",
+          "actionSeq": 173,
+          "expectedRevision": 233,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_174",
+          "actionSeq": 174,
+          "expectedRevision": 234,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_BIND",
+            "targetId": "N_enemy_9c588ccaf127b7ff4145630784c23c77",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_175",
+          "actionSeq": 175,
+          "expectedRevision": 235,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_176",
+          "actionSeq": 176,
+          "expectedRevision": 236,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_177",
+          "actionSeq": 177,
+          "expectedRevision": 237,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_178",
+          "actionSeq": 178,
+          "expectedRevision": 238,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_179",
+          "actionSeq": 179,
+          "expectedRevision": 239,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_180",
+          "actionSeq": 180,
+          "expectedRevision": 240,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_181",
+          "actionSeq": 181,
+          "expectedRevision": 241,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_182",
+          "actionSeq": 182,
+          "expectedRevision": 242,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_9c588ccaf127b7ff4145630784c23c77",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_183",
+          "actionSeq": 183,
+          "expectedRevision": 243,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_184",
+          "actionSeq": 184,
+          "expectedRevision": 244,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_185",
+          "actionSeq": 185,
+          "expectedRevision": 245,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_186",
+          "actionSeq": 186,
+          "expectedRevision": 246,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_187",
+          "actionSeq": 187,
+          "expectedRevision": 247,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_188",
+          "actionSeq": 188,
+          "expectedRevision": 248,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_189",
+          "actionSeq": 189,
+          "expectedRevision": 249,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_190",
+          "actionSeq": 190,
+          "expectedRevision": 250,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_9c588ccaf127b7ff4145630784c23c77",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_191",
+          "actionSeq": 191,
+          "expectedRevision": 251,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_192",
+          "actionSeq": 192,
+          "expectedRevision": 252,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_193",
+          "actionSeq": 193,
+          "expectedRevision": 253,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_194",
+          "actionSeq": 194,
+          "expectedRevision": 254,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_195",
+          "actionSeq": 195,
+          "expectedRevision": 255,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_196",
+          "actionSeq": 196,
+          "expectedRevision": 256,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_197",
+          "actionSeq": 197,
+          "expectedRevision": 257,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_198",
+          "actionSeq": 198,
+          "expectedRevision": 258,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_9c588ccaf127b7ff4145630784c23c77",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_199",
+          "actionSeq": 199,
+          "expectedRevision": 259,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_200",
+          "actionSeq": 200,
+          "expectedRevision": 260,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_201",
+          "actionSeq": 201,
+          "expectedRevision": 261,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_202",
+          "actionSeq": 202,
+          "expectedRevision": 262,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_203",
+          "actionSeq": 203,
+          "expectedRevision": 263,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_204",
+          "actionSeq": 204,
+          "expectedRevision": 264,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_205",
+          "actionSeq": 205,
+          "expectedRevision": 265,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_206",
+          "actionSeq": 206,
+          "expectedRevision": 266,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_ATTACK",
+            "targetId": "N_enemy_9c588ccaf127b7ff4145630784c23c77",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_207",
+          "actionSeq": 207,
+          "expectedRevision": 267,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_208",
+          "actionSeq": 208,
+          "expectedRevision": 268,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_209",
+          "actionSeq": 209,
+          "expectedRevision": 269,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_210",
+          "actionSeq": 210,
+          "expectedRevision": 270,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_211",
+          "actionSeq": 211,
+          "expectedRevision": 271,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_212",
+          "actionSeq": 212,
+          "expectedRevision": 272,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_213",
+          "actionSeq": 213,
+          "expectedRevision": 273,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_GUARD",
+            "targetId": "N_individual_d00d363f6de8690c846c4ac243d6962c",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_214",
+          "actionSeq": 214,
+          "expectedRevision": 274,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_215",
+          "actionSeq": 215,
+          "expectedRevision": 275,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_216",
+          "actionSeq": 216,
+          "expectedRevision": 276,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_217",
+          "actionSeq": 217,
+          "expectedRevision": 277,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_218",
+          "actionSeq": 218,
+          "expectedRevision": 278,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_219",
+          "actionSeq": 219,
+          "expectedRevision": 279,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_220",
+          "actionSeq": 220,
+          "expectedRevision": 280,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_GUARD",
+            "targetId": "N_individual_d00d363f6de8690c846c4ac243d6962c",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_221",
+          "actionSeq": 221,
+          "expectedRevision": 281,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_222",
+          "actionSeq": 222,
+          "expectedRevision": 282,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_223",
+          "actionSeq": 223,
+          "expectedRevision": 283,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_224",
+          "actionSeq": 224,
+          "expectedRevision": 284,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_225",
+          "actionSeq": 225,
+          "expectedRevision": 285,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_226",
+          "actionSeq": 226,
+          "expectedRevision": 286,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_227",
+          "actionSeq": 227,
+          "expectedRevision": 287,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_GUARD",
+            "targetId": "N_individual_d00d363f6de8690c846c4ac243d6962c",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_228",
+          "actionSeq": 228,
+          "expectedRevision": 288,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_229",
+          "actionSeq": 229,
+          "expectedRevision": 289,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_230",
+          "actionSeq": 230,
+          "expectedRevision": 290,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_231",
+          "actionSeq": 231,
+          "expectedRevision": 291,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_232",
+          "actionSeq": 232,
+          "expectedRevision": 292,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_233",
+          "actionSeq": 233,
+          "expectedRevision": 293,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_234",
+          "actionSeq": 234,
+          "expectedRevision": 294,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_ATTACK",
+            "targetId": "N_enemy_9c588ccaf127b7ff4145630784c23c77",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_235",
+          "actionSeq": 235,
+          "expectedRevision": 295,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_236",
+          "actionSeq": 236,
+          "expectedRevision": 296,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_237",
+          "actionSeq": 237,
+          "expectedRevision": 297,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_238",
+          "actionSeq": 238,
+          "expectedRevision": 298,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_239",
+          "actionSeq": 239,
+          "expectedRevision": 299,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_240",
+          "actionSeq": 240,
+          "expectedRevision": 300,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_GUARD",
+            "targetId": "N_individual_d00d363f6de8690c846c4ac243d6962c",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_241",
+          "actionSeq": 241,
+          "expectedRevision": 301,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_242",
+          "actionSeq": 242,
+          "expectedRevision": 302,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_243",
+          "actionSeq": 243,
+          "expectedRevision": 303,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_244",
+          "actionSeq": 244,
+          "expectedRevision": 304,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_245",
+          "actionSeq": 245,
+          "expectedRevision": 305,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_246",
+          "actionSeq": 246,
+          "expectedRevision": 306,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_247",
+          "actionSeq": 247,
+          "expectedRevision": 307,
+          "operation": {
+            "kind": "ACQUIRE",
+            "opportunityId": "N_opportunity_9c588ccaf127b7ff4145630784c23c77",
+            "choice": "PASS"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_248",
+          "actionSeq": 248,
+          "expectedRevision": 308,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        }
+      ],
+      "sourceDigest": "f6350d63cc64304de75dbcffcf9abfe337206b09b5a21a7f697c1f62c1b86a8e",
+      "finalDigest": "c3e67165ca793169f6d12bbe49a9501a99af35bf5a8e0ab03255f55cb373dbd3"
+    },
+    {
+      "seed": 101,
+      "optionalHunt": true,
+      "gateAttempts": [
+        {
+          "outcome": "VICTORY",
+          "actions": 101,
+          "metrics": {
+            "heroDamage": 153585,
+            "undeadDamage": 53156,
+            "enemyDamage": 0,
+            "prevented": 0,
+            "interrupts": 1,
+            "expiredDirectives": 0,
+            "heroOpportunities": 12,
+            "undeadOpportunities": 87,
+            "enemyOpportunities": 2,
+            "spSpent": 400,
+            "dispersed": 0
+          }
+        }
+      ],
+      "castleDepths": [
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "movementTicks": 30,
+      "regionDigest": "e00b6e10c2a10d2104b6e9ab05e11406bf6cf175ce94442fccc749fd0264adcb",
+      "speciesId": "NRS_SHELL",
+      "heroResolveResultId": "N_campaign_result_af7a281c3c80b58693e8e7f2d15c0497",
+      "ticks": 48,
+      "commands": [
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_292",
+          "actionSeq": 292,
+          "expectedRevision": 352,
+          "operation": {
+            "kind": "UPGRADE_EXECUTION",
+            "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.8.0"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_293",
+          "actionSeq": 293,
+          "expectedRevision": 353,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_294",
+          "actionSeq": 294,
+          "expectedRevision": 354,
+          "operation": {
+            "kind": "CAMPAIGN_SURVEY"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_295",
+          "actionSeq": 295,
+          "expectedRevision": 355,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_296",
+          "actionSeq": 296,
+          "expectedRevision": 356,
+          "operation": {
+            "kind": "CATCH_UP",
+            "individualId": "N_individual_d00d363f6de8690c846c4ac243d6962c"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_297",
+          "actionSeq": 297,
+          "expectedRevision": 357,
+          "operation": {
+            "kind": "CATCH_UP",
+            "individualId": "N_individual_c2d73591bf3429bd4f4c0300422ee2b8"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_298",
+          "actionSeq": 298,
+          "expectedRevision": 358,
+          "operation": {
+            "kind": "PREPARE",
+            "deployedIds": [
+              "N_individual_d00d363f6de8690c846c4ac243d6962c",
+              "N_individual_c2d73591bf3429bd4f4c0300422ee2b8"
+            ],
+            "core": "DOMINION"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_299",
+          "actionSeq": 299,
+          "expectedRevision": 359,
+          "operation": {
+            "kind": "RECOVER"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_300",
+          "actionSeq": 300,
+          "expectedRevision": 360,
+          "operation": {
+            "kind": "CAMPAIGN_REFIT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_301",
+          "actionSeq": 301,
+          "expectedRevision": 361,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_302",
+          "actionSeq": 302,
+          "expectedRevision": 362,
+          "operation": {
+            "kind": "CAMPAIGN_CONTACT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_303",
+          "actionSeq": 303,
+          "expectedRevision": 363,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_304",
+          "actionSeq": 304,
+          "expectedRevision": 364,
+          "operation": {
+            "kind": "CAMPAIGN_HUNT"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_305",
+          "actionSeq": 305,
+          "expectedRevision": 365,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_1715cf7198c30165f03c7a639de26465",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_306",
+          "actionSeq": 306,
+          "expectedRevision": 366,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_307",
+          "actionSeq": 307,
+          "expectedRevision": 367,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_308",
+          "actionSeq": 308,
+          "expectedRevision": 368,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_309",
+          "actionSeq": 309,
+          "expectedRevision": 369,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_310",
+          "actionSeq": 310,
+          "expectedRevision": 370,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_311",
+          "actionSeq": 311,
+          "expectedRevision": 371,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_312",
+          "actionSeq": 312,
+          "expectedRevision": 372,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_313",
+          "actionSeq": 313,
+          "expectedRevision": 373,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_314",
+          "actionSeq": 314,
+          "expectedRevision": 374,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_315",
+          "actionSeq": 315,
+          "expectedRevision": 375,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_316",
+          "actionSeq": 316,
+          "expectedRevision": 376,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_BIND",
+            "targetId": "N_enemy_1715cf7198c30165f03c7a639de26465",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_317",
+          "actionSeq": 317,
+          "expectedRevision": 377,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_318",
+          "actionSeq": 318,
+          "expectedRevision": 378,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_319",
+          "actionSeq": 319,
+          "expectedRevision": 379,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_320",
+          "actionSeq": 320,
+          "expectedRevision": 380,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_321",
+          "actionSeq": 321,
+          "expectedRevision": 381,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_322",
+          "actionSeq": 322,
+          "expectedRevision": 382,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_323",
+          "actionSeq": 323,
+          "expectedRevision": 383,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_324",
+          "actionSeq": 324,
+          "expectedRevision": 384,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_325",
+          "actionSeq": 325,
+          "expectedRevision": 385,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_326",
+          "actionSeq": 326,
+          "expectedRevision": 386,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_1715cf7198c30165f03c7a639de26465",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_327",
+          "actionSeq": 327,
+          "expectedRevision": 387,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_328",
+          "actionSeq": 328,
+          "expectedRevision": 388,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_329",
+          "actionSeq": 329,
+          "expectedRevision": 389,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_330",
+          "actionSeq": 330,
+          "expectedRevision": 390,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_331",
+          "actionSeq": 331,
+          "expectedRevision": 391,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_332",
+          "actionSeq": 332,
+          "expectedRevision": 392,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_333",
+          "actionSeq": 333,
+          "expectedRevision": 393,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_334",
+          "actionSeq": 334,
+          "expectedRevision": 394,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_335",
+          "actionSeq": 335,
+          "expectedRevision": 395,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_336",
+          "actionSeq": 336,
+          "expectedRevision": 396,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_1715cf7198c30165f03c7a639de26465",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_337",
+          "actionSeq": 337,
+          "expectedRevision": 397,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_338",
+          "actionSeq": 338,
+          "expectedRevision": 398,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_339",
+          "actionSeq": 339,
+          "expectedRevision": 399,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_340",
+          "actionSeq": 340,
+          "expectedRevision": 400,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_341",
+          "actionSeq": 341,
+          "expectedRevision": 401,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_342",
+          "actionSeq": 342,
+          "expectedRevision": 402,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_343",
+          "actionSeq": 343,
+          "expectedRevision": 403,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_344",
+          "actionSeq": 344,
+          "expectedRevision": 404,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_345",
+          "actionSeq": 345,
+          "expectedRevision": 405,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_346",
+          "actionSeq": 346,
+          "expectedRevision": 406,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_BREAK",
+            "targetId": "N_enemy_1715cf7198c30165f03c7a639de26465",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_347",
+          "actionSeq": 347,
+          "expectedRevision": 407,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_348",
+          "actionSeq": 348,
+          "expectedRevision": 408,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_349",
+          "actionSeq": 349,
+          "expectedRevision": 409,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_350",
+          "actionSeq": 350,
+          "expectedRevision": 410,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_351",
+          "actionSeq": 351,
+          "expectedRevision": 411,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_352",
+          "actionSeq": 352,
+          "expectedRevision": 412,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_353",
+          "actionSeq": 353,
+          "expectedRevision": 413,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_354",
+          "actionSeq": 354,
+          "expectedRevision": 414,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_355",
+          "actionSeq": 355,
+          "expectedRevision": 415,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_356",
+          "actionSeq": 356,
+          "expectedRevision": 416,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_ATTACK",
+            "targetId": "N_enemy_1715cf7198c30165f03c7a639de26465",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_357",
+          "actionSeq": 357,
+          "expectedRevision": 417,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_358",
+          "actionSeq": 358,
+          "expectedRevision": 418,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_359",
+          "actionSeq": 359,
+          "expectedRevision": 419,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_360",
+          "actionSeq": 360,
+          "expectedRevision": 420,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_361",
+          "actionSeq": 361,
+          "expectedRevision": 421,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_362",
+          "actionSeq": 362,
+          "expectedRevision": 422,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_363",
+          "actionSeq": 363,
+          "expectedRevision": 423,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_ATTACK",
+            "targetId": "N_enemy_1715cf7198c30165f03c7a639de26465",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_364",
+          "actionSeq": 364,
+          "expectedRevision": 424,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_365",
+          "actionSeq": 365,
+          "expectedRevision": 425,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_366",
+          "actionSeq": 366,
+          "expectedRevision": 426,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_367",
+          "actionSeq": 367,
+          "expectedRevision": 427,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_368",
+          "actionSeq": 368,
+          "expectedRevision": 428,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_369",
+          "actionSeq": 369,
+          "expectedRevision": 429,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_370",
+          "actionSeq": 370,
+          "expectedRevision": 430,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_371",
+          "actionSeq": 371,
+          "expectedRevision": 431,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_GUARD",
+            "targetId": "N_individual_d00d363f6de8690c846c4ac243d6962c",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_372",
+          "actionSeq": 372,
+          "expectedRevision": 432,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_373",
+          "actionSeq": 373,
+          "expectedRevision": 433,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_374",
+          "actionSeq": 374,
+          "expectedRevision": 434,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_375",
+          "actionSeq": 375,
+          "expectedRevision": 435,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_376",
+          "actionSeq": 376,
+          "expectedRevision": 436,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_377",
+          "actionSeq": 377,
+          "expectedRevision": 437,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_378",
+          "actionSeq": 378,
+          "expectedRevision": 438,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_379",
+          "actionSeq": 379,
+          "expectedRevision": 439,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_380",
+          "actionSeq": 380,
+          "expectedRevision": 440,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_GUARD",
+            "targetId": "N_individual_d00d363f6de8690c846c4ac243d6962c",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_381",
+          "actionSeq": 381,
+          "expectedRevision": 441,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_382",
+          "actionSeq": 382,
+          "expectedRevision": 442,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_383",
+          "actionSeq": 383,
+          "expectedRevision": 443,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_384",
+          "actionSeq": 384,
+          "expectedRevision": 444,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_385",
+          "actionSeq": 385,
+          "expectedRevision": 445,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_386",
+          "actionSeq": 386,
+          "expectedRevision": 446,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_387",
+          "actionSeq": 387,
+          "expectedRevision": 447,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_388",
+          "actionSeq": 388,
+          "expectedRevision": 448,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_GUARD",
+            "targetId": "N_individual_d00d363f6de8690c846c4ac243d6962c",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_389",
+          "actionSeq": 389,
+          "expectedRevision": 449,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_390",
+          "actionSeq": 390,
+          "expectedRevision": 450,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_391",
+          "actionSeq": 391,
+          "expectedRevision": 451,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_392",
+          "actionSeq": 392,
+          "expectedRevision": 452,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_393",
+          "actionSeq": 393,
+          "expectedRevision": 453,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_394",
+          "actionSeq": 394,
+          "expectedRevision": 454,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_395",
+          "actionSeq": 395,
+          "expectedRevision": 455,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_396",
+          "actionSeq": 396,
+          "expectedRevision": 456,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_397",
+          "actionSeq": 397,
+          "expectedRevision": 457,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_GUARD",
+            "targetId": "N_individual_d00d363f6de8690c846c4ac243d6962c",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_398",
+          "actionSeq": 398,
+          "expectedRevision": 458,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_399",
+          "actionSeq": 399,
+          "expectedRevision": 459,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_400",
+          "actionSeq": 400,
+          "expectedRevision": 460,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_401",
+          "actionSeq": 401,
+          "expectedRevision": 461,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_402",
+          "actionSeq": 402,
+          "expectedRevision": 462,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_403",
+          "actionSeq": 403,
+          "expectedRevision": 463,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_404",
+          "actionSeq": 404,
+          "expectedRevision": 464,
+          "operation": {
+            "kind": "ADVANCE"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_405",
+          "actionSeq": 405,
+          "expectedRevision": 465,
+          "operation": {
+            "kind": "ACT_TACTICAL",
+            "abilityId": "NRA_HERO_ATTACK",
+            "targetId": "N_enemy_1715cf7198c30165f03c7a639de26465",
+            "directive": null,
+            "policyChanges": {}
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_406",
+          "actionSeq": 406,
+          "expectedRevision": 466,
+          "operation": {
+            "kind": "ACQUIRE",
+            "opportunityId": "N_opportunity_1715cf7198c30165f03c7a639de26465",
+            "choice": "PASS"
+          }
+        },
+        {
+          "producerId": "CAMPAIGN_AUDIT",
+          "commandId": "CAMPAIGN_AUDIT_407",
+          "actionSeq": 407,
+          "expectedRevision": 467,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          }
+        }
+      ],
+      "sourceDigest": "0d654c54da3c45fa0b4634371204cd8747d85c05f45dfe2ef17477c67d13ef15",
+      "finalDigest": "7a919903876716359557bb059bca85fd106b2477b6cbd45c53d2fd5d6192492a"
+    }
+  ]
+}

@@ -49,3 +49,5 @@ capabilities の最新実行版を `NB-SUPPLY-CONTACT-1.0.0` とし、`openingSu
 `NB-CAMPAIGN-ENTRY-1.6.0` は、深度60までの現在地・通行選択、盗賊団との再会と関門を越えた後の観測状態を返す。巡回路のランクと補給費は、該当する地点で戦闘を選べる段階に射影する。対応範囲は `campaignGateway` で公開する。
 
 `NB-CAMPAIGN-ENTRY-1.7.0` は、深度72までの通行、痕跡の観測、先代団長を止めた状態、本人による魂の解放を射影する。対応範囲は `campaignForest` で公開する。
+
+`NB-CAMPAIGN-ENTRY-1.8.0` は、深度82までの現在地・通行選択、親友との決意、城門の防備と突破の状態を射影する。対応範囲は `campaignCastleGate` で公開する。
