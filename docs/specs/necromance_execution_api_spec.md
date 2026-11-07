@@ -36,3 +36,6 @@ capabilities の最新実行版を `NB-SUPPLY-CONTACT-1.0.0` とし、`openingSu
 ## NB6-01の局地遠征
 
 `cardinal_generate_necromance_region` は生成器版・深度2〜99・seedを受け取る。`cardinal_get_necromance_regional_progress` は `NB-REGIONAL-AUDIT-1.0.0` の設定済み監査保存を再生して現在地と選べる行き先を返す。二つとも書込みなし。最新通常実行版は従来の補給隊版。 [地域生成と局地遠征](necromance_regional_spec.md)
+## NB6-02の都市から山稜への連絡路
+
+`cardinal_get_necromance_campaign_progress` は版付きチェックポイントを再生して現在地と選択肢を返す。`NB-CAMPAIGN-ENTRY-1.2.0` で深度20までの射影を追加し、救援戦の地点、山稜事件を観測済みか、安全点からの出発に回復や再構成が必要かを返す。旧版の射影と通常開始版を保持する。対応範囲は `campaignCityAndRidge` で公開する。 [長編の物語と通行](necromance_campaign_spec.md)

@@ -331,11 +331,43 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await page.reload();
   await expect(page.getByText(/若い騎士は地図を広げ/)).toBeVisible();
   expect((await stored(page)).campaign).toEqual(contact.campaign);
+  await run(page, 'close-story').click();
+  await tab(page, 'explore').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 12', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-survey')).toContainText('避難区画を迂回');
+  await expect(run(page, 'campaign-hunt')).toContainText('避難者を救援');
+  await expect(run(page, 'campaign-survey')).toBeInViewport();
+  await expect(run(page, 'campaign-hunt')).toBeInViewport();
+  await page.screenshot({ path: info.outputPath('campaign-city-rescue-choice-320x568.png') });
+  await run(page, 'campaign-survey').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 16', exact: true })).toBeVisible();
+  await run(page, 'campaign-survey').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 20', exact: true })).toBeVisible();
+  await expect(page.getByText(/村の方に煙が見えます/)).toBeVisible();
+  await expect(run(page, 'campaign-contact')).toBeInViewport();
+  await page.screenshot({ path: info.outputPath('campaign-ridge-choice-320x568.png') });
+  await run(page, 'campaign-contact').click();
+  await expect(page.getByText('山稜での追跡を記録しました。')).toBeVisible();
+  const ridge = await stored(page);
+  expect(ridge.campaign!.ridgeResultId).toBeTruthy();
+  await tab(page, 'quests').click();
+  await select(page, '依頼のカテゴリ').selectOption('story');
+  await select(page, '見聞きした物語').selectOption(ridge.presentation!.narrative!.entries.at(-1)!.entryId);
+  await run(page, 'open-story').click();
+  await expect(page.getByText(/村を背にした/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(/村を背にした/)).toBeVisible();
+  expect((await stored(page)).campaign).toEqual(ridge.campaign);
   expect(pageErrors).toEqual([]);
   await writeFile(info.outputPath('campaign-browser.json'), JSON.stringify({
     depth: contact.campaign!.depth, contactResultId: contact.campaign!.contactResultId,
     migratedFrom: beforeCampaign.rules.rulesetVersion, rulesetVersion: contact.rules.rulesetVersion,
-    huntVictories: contact.campaign!.huntVictories, travelStops: contact.campaign!.surveyed, reloadedScene: true, pageErrors
+    huntVictories: contact.campaign!.huntVictories, travelStops: contact.campaign!.surveyed, reloadedScene: true,
+    ridgeDepth: ridge.campaign!.depth, ridgeResultId: ridge.campaign!.ridgeResultId, ridgeReloaded: true,
+    cityTravelStops: ridge.campaign!.surveyed, pageErrors
   }, null, 2) + '\n');
 });
 

@@ -7,8 +7,9 @@ import { validateNecromanceStoryCanon, NecromanceStoryPackage } from './Necroman
 export const NECROMANCE_CAMPAIGN_VERSION = 'NB-CAMPAIGN-ENTRY-1.0.0';
 export const campaignEntryRules = { firstDepth: 1, reachableDepth: 9, openingRouteEdges: 4, huntDepths: [2, 5, 8] as readonly number[], surveyTicks: 2, moveTicks: 3 } as const;
 export const NECROMANCE_CAMPAIGN_ROUTE_VERSION = 'NB-CAMPAIGN-ENTRY-1.1.0';
+export const NECROMANCE_CAMPAIGN_CITY_VERSION = 'NB-CAMPAIGN-ENTRY-1.2.0';
 export const isNecromanceCampaignVersion = (version: string) =>
-  version === NECROMANCE_CAMPAIGN_VERSION || version === NECROMANCE_CAMPAIGN_ROUTE_VERSION;
+  version === NECROMANCE_CAMPAIGN_VERSION || version === NECROMANCE_CAMPAIGN_ROUTE_VERSION || version === NECROMANCE_CAMPAIGN_CITY_VERSION;
 export const campaignRouteRules = {
   stops: [
     { depth: 2, surveyLabel: '崩れた回廊の足場を確かめる' },
@@ -18,6 +19,16 @@ export const campaignRouteRules = {
   huntSecuresPassage: true,
 } as const;
 
+export const campaignCityRules = {
+  reachableDepth: 20,
+  rescueDepth: 12,
+  mountainStartsAt: 17,
+  ridgeBeatId: 'NB_BEAT_VILLAGE_ABANDONED',
+  stops: [
+    { depth: 12, surveyLabel: '避難区画を迂回する道を調べる' },
+    { depth: 16, surveyLabel: '山稜へ続く連絡路を確かめる' },
+  ],
+} as const;
 
 function reject(code: string, message: string): never { return necromanceFail(code, '$.campaign', 'GOV-03', message); }
 

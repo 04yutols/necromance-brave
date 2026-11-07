@@ -1,0 +1,498 @@
+{
+  "kind": "NECROMANCE_CAMPAIGN_PACKAGE",
+  "usage": "NARRATIVE_DEFINITION_NOT_SAVE",
+  "version": "NB-CAMPAIGN-PACK-1.0.0",
+  "source": {
+    "version": "NB-CAMPAIGN-PACK-1.0.0",
+    "chapterBudgetWeights": [
+      6,
+      7,
+      8,
+      9,
+      9,
+      8,
+      9,
+      10,
+      8,
+      10,
+      8,
+      6,
+      2
+    ],
+    "scenes": [
+      {
+        "beatId": "NB_BEAT_GUILD_CONTACT",
+        "depth": 9,
+        "title": "幽霊都市の地下拠点",
+        "text": "避難区画の入口で、ギルド総長と副団長が旅の理由を聞いた。若い騎士は地図を広げ、都市から山稜へ向かう道を示した。商人たちが荷を運び込む音が、通路の奥で続いている。"
+      },
+      {
+        "beatId": "NB_BEAT_VILLAGE_ABANDONED",
+        "depth": 20,
+        "title": "山稜の分かれ道",
+        "text": "若い騎士と追ってきた足跡は、谷へ下る道と分かれた。村の方で煙が上がっている。主人公は追跡を続け、村を背にした。"
+      },
+      {
+        "beatId": "NB_BEAT_TRADITION",
+        "depth": 29,
+        "title": "砦に伝わる話",
+        "text": "軍団長は死霊術を忌み、主人公を退けた。砦で出会った伝承の守り手も距離を置いたが、死後の魂が向かう先について、伝わる話を語った。"
+      },
+      {
+        "beatId": "NB_BEAT_KNIGHT_KILLED",
+        "depth": 38,
+        "title": "神殿に残った武具",
+        "text": "致命傷を負った若い騎士の身体を、古い武具の呪いが変えていった。主人公は自らの手で騎士を止めた。残された武具を調べると、研究者たちが実験のために流したものだと分かった。"
+      },
+      {
+        "beatId": "NB_BEAT_DEPUTY_EXECUTED",
+        "depth": 47,
+        "title": "盆地の取引記録",
+        "text": "商兵連合を通じた魔族との取引が記録に残っていた。副団長が拠点を裏切った証拠を前に、ギルド総長は処刑を執行した。"
+      },
+      {
+        "beatId": "NB_BEAT_BANDIT_REUNION",
+        "depth": 53,
+        "title": "関門での再会",
+        "text": "あの盗賊団の飛空艇が、深域の関門を見下ろしていた。首領と主人公は互いの行き先を確かめ、関門を越える間だけ手を貸し合うことにした。"
+      },
+      {
+        "beatId": "NB_BEAT_SURVEILLANCE",
+        "depth": 58,
+        "title": "遠い視線",
+        "text": "聖女の視線は、道が分かれたあとも残っているようだった。何を見ていたのか、主人公には分からない。"
+      },
+      {
+        "beatId": "NB_BEAT_PREDECESSOR_TRACE",
+        "depth": 62,
+        "title": "腐海の足跡",
+        "text": "森で暮らすはぐれ魔族たちは、ここで暮らす道もあると伝えた。主人公は復讐を続ける。根の奥に残った痕跡は、砦で聞いた魂の伝承を思い起こさせた。"
+      },
+      {
+        "beatId": "NB_BEAT_PREDECESSOR_RELEASED",
+        "depth": 69,
+        "title": "森の決着",
+        "text": "アンデッドとなった先代団長が一行の前に立ちはだかり、軍団長も戦いに加わった。決着のあと、主人公たちは先代の魂を解放した。"
+      },
+      {
+        "beatId": "NB_BEAT_HERO_RESOLVE",
+        "depth": 78,
+        "title": "城門の手前",
+        "text": "城門の前で、同居する親友はここまでの犠牲を思い返した。二人は玉座まで進む覚悟を確かめた。"
+      },
+      {
+        "beatId": "NB_BEAT_RESEARCH_TRACE",
+        "depth": 88,
+        "title": "研究区画の痕跡",
+        "text": "城の研究区画で見つけた記録には、神殿で見た武具と同じ印があった。主人公は記録を残し、玉座へ続く通路を調べた。"
+      },
+      {
+        "beatId": "NB_BEAT_THRONE_APPROACH",
+        "depth": 99,
+        "title": "玉座へ続く通路",
+        "text": "防備を越えると、玉座へ向かう通路が開けた。主人公は退避点への帰路を確かめ、最後に連れていく死霊と携行品を選ぶ。"
+      },
+      {
+        "beatId": "NB_BEAT_MONARCH_DEFEATED",
+        "depth": 100,
+        "title": "玉座での決着",
+        "text": "主人公は玉座で魔王を討ち果たした。魔王は「楔は打たれた」と言い残し、姿を消した。"
+      },
+      {
+        "beatId": "NB_BEAT_FALSE_PEACE",
+        "depth": 100,
+        "title": "静まり返る玉座",
+        "text": "玉座の間から戦いの音が消えた。出口へ向かう足音が戻り、ようやく戦いが終わったように思えた。"
+      },
+      {
+        "beatId": "NB_BEAT_RECOVERY_RESISTED",
+        "depth": 100,
+        "title": "結ばれた魂",
+        "text": "主人公と親友を結ぶ魂は、引き離そうとする力に抵抗した。結びつきが保たれる一方で、玉座の上に亀裂が走った。"
+      },
+      {
+        "beatId": "NB_BEAT_WATCHER_REVEALED",
+        "depth": 100,
+        "title": "亀裂の向こう",
+        "text": "天が割れ、聖女は監視者として姿を現した。魔王の真意は天界への反逆にあり、楔はその領域へ侵入するためのものだった。"
+      }
+    ]
+  },
+  "sourceDigest": "e62162f95bdaf479ec01c51a3efd1a369f1a3b898585f8f3a3ef2f2242e570b4",
+  "openingDigest": "7809da0b4ef589180495c21ebfb9d0cdca2cfdc20120f63a8c86acc4ea0001d6",
+  "canonDigest": "c6d9fc1de8b49f7505868e4e0c2b732a9b6cab0a9f35104d43eddc570c40305a",
+  "scenes": [
+    {
+      "beatId": "NB_BEAT_GUILD_CONTACT",
+      "depth": 9,
+      "chapterId": "CH02",
+      "regionId": "NR_GHOST_CITY",
+      "regionLabel": "幽霊都市",
+      "requiredOwner": "PROTAGONIST",
+      "requiresFacts": [],
+      "grantsFacts": [
+        "NB_FACT_GUILD_MET",
+        "NB_FACT_KNIGHT_MET",
+        "NB_FACT_DEPUTY_MET"
+      ],
+      "irreversible": "NONE",
+      "title": "幽霊都市の地下拠点",
+      "text": "避難区画の入口で、ギルド総長と副団長が旅の理由を聞いた。若い騎士は地図を広げ、都市から山稜へ向かう道を示した。商人たちが荷を運び込む音が、通路の奥で続いている。"
+    },
+    {
+      "beatId": "NB_BEAT_VILLAGE_ABANDONED",
+      "depth": 20,
+      "chapterId": "CH03",
+      "regionId": "NR_FORGOTTEN_RIDGE",
+      "regionLabel": "忘却の山稜",
+      "requiredOwner": "PROTAGONIST",
+      "requiresFacts": [
+        "NB_FACT_KNIGHT_MET"
+      ],
+      "grantsFacts": [
+        "NB_FACT_VILLAGE_ABANDONED"
+      ],
+      "irreversible": "VILLAGE_ABANDONED",
+      "title": "山稜の分かれ道",
+      "text": "若い騎士と追ってきた足跡は、谷へ下る道と分かれた。村の方で煙が上がっている。主人公は追跡を続け、村を背にした。"
+    },
+    {
+      "beatId": "NB_BEAT_TRADITION",
+      "depth": 29,
+      "chapterId": "CH04",
+      "regionId": "NR_WAR_FORT",
+      "regionLabel": "魔将の砦",
+      "requiredOwner": "PROTAGONIST",
+      "requiresFacts": [
+        "NB_FACT_REMNANT"
+      ],
+      "grantsFacts": [
+        "NB_FACT_SOUL_TRADITION",
+        "NB_FACT_COMMANDER_MET"
+      ],
+      "irreversible": "NONE",
+      "title": "砦に伝わる話",
+      "text": "軍団長は死霊術を忌み、主人公を退けた。砦で出会った伝承の守り手も距離を置いたが、死後の魂が向かう先について、伝わる話を語った。"
+    },
+    {
+      "beatId": "NB_BEAT_KNIGHT_KILLED",
+      "depth": 38,
+      "chapterId": "CH05",
+      "regionId": "NR_OLD_TEMPLE",
+      "regionLabel": "旧神の神殿",
+      "requiredOwner": "PROTAGONIST",
+      "requiresFacts": [
+        "NB_FACT_KNIGHT_MET",
+        "NB_FACT_VILLAGE_ABANDONED"
+      ],
+      "grantsFacts": [
+        "NB_FACT_KNIGHT_DEAD",
+        "NB_FACT_WEAPON_RESEARCH"
+      ],
+      "irreversible": "KNIGHT_DEAD",
+      "title": "神殿に残った武具",
+      "text": "致命傷を負った若い騎士の身体を、古い武具の呪いが変えていった。主人公は自らの手で騎士を止めた。残された武具を調べると、研究者たちが実験のために流したものだと分かった。"
+    },
+    {
+      "beatId": "NB_BEAT_DEPUTY_EXECUTED",
+      "depth": 47,
+      "chapterId": "CH06",
+      "regionId": "NR_WAILING_BASIN",
+      "regionLabel": "慟哭の堆積盆地",
+      "requiredOwner": "PROTAGONIST",
+      "requiresFacts": [
+        "NB_FACT_DEPUTY_MET"
+      ],
+      "grantsFacts": [
+        "NB_FACT_DEPUTY_EXECUTED"
+      ],
+      "irreversible": "DEPUTY_EXECUTED",
+      "title": "盆地の取引記録",
+      "text": "商兵連合を通じた魔族との取引が記録に残っていた。副団長が拠点を裏切った証拠を前に、ギルド総長は処刑を執行した。"
+    },
+    {
+      "beatId": "NB_BEAT_BANDIT_REUNION",
+      "depth": 53,
+      "chapterId": "CH07",
+      "regionId": "NR_DEEP_GATEWAY",
+      "regionLabel": "直轄深域の関門",
+      "requiredOwner": "PROTAGONIST",
+      "requiresFacts": [
+        "NB_FACT_BANDIT_MET"
+      ],
+      "grantsFacts": [
+        "NB_FACT_BANDIT_REUNITED"
+      ],
+      "irreversible": "NONE",
+      "title": "関門での再会",
+      "text": "あの盗賊団の飛空艇が、深域の関門を見下ろしていた。首領と主人公は互いの行き先を確かめ、関門を越える間だけ手を貸し合うことにした。"
+    },
+    {
+      "beatId": "NB_BEAT_SURVEILLANCE",
+      "depth": 58,
+      "chapterId": "CH07",
+      "regionId": "NR_DEEP_GATEWAY",
+      "regionLabel": "直轄深域の関門",
+      "requiredOwner": "PROTAGONIST",
+      "requiresFacts": [],
+      "grantsFacts": [
+        "NB_FACT_SURVEILLANCE"
+      ],
+      "irreversible": "NONE",
+      "title": "遠い視線",
+      "text": "聖女の視線は、道が分かれたあとも残っているようだった。何を見ていたのか、主人公には分からない。"
+    },
+    {
+      "beatId": "NB_BEAT_PREDECESSOR_TRACE",
+      "depth": 62,
+      "chapterId": "CH08",
+      "regionId": "NR_CORRUPT_FOREST",
+      "regionLabel": "腐海の森",
+      "requiredOwner": "PROTAGONIST",
+      "requiresFacts": [
+        "NB_FACT_SOUL_TRADITION"
+      ],
+      "grantsFacts": [
+        "NB_FACT_PREDECESSOR_TRACE"
+      ],
+      "irreversible": "NONE",
+      "title": "腐海の足跡",
+      "text": "森で暮らすはぐれ魔族たちは、ここで暮らす道もあると伝えた。主人公は復讐を続ける。根の奥に残った痕跡は、砦で聞いた魂の伝承を思い起こさせた。"
+    },
+    {
+      "beatId": "NB_BEAT_PREDECESSOR_RELEASED",
+      "depth": 69,
+      "chapterId": "CH08",
+      "regionId": "NR_CORRUPT_FOREST",
+      "regionLabel": "腐海の森",
+      "requiredOwner": "PROTAGONIST",
+      "requiresFacts": [
+        "NB_FACT_PREDECESSOR_TRACE",
+        "NB_FACT_COMMANDER_MET"
+      ],
+      "grantsFacts": [
+        "NB_FACT_PREDECESSOR_RELEASED"
+      ],
+      "irreversible": "PREDECESSOR_RELEASED",
+      "title": "森の決着",
+      "text": "アンデッドとなった先代団長が一行の前に立ちはだかり、軍団長も戦いに加わった。決着のあと、主人公たちは先代の魂を解放した。"
+    },
+    {
+      "beatId": "NB_BEAT_HERO_RESOLVE",
+      "depth": 78,
+      "chapterId": "CH09",
+      "regionId": "NR_CASTLE_GATE",
+      "regionLabel": "絶望の城門",
+      "requiredOwner": "PROTAGONIST",
+      "requiresFacts": [
+        "NB_FACT_PREDECESSOR_RELEASED"
+      ],
+      "grantsFacts": [
+        "NB_FACT_HERO_RESOLVE"
+      ],
+      "irreversible": "NONE",
+      "title": "城門の手前",
+      "text": "城門の前で、同居する親友はここまでの犠牲を思い返した。二人は玉座まで進む覚悟を確かめた。"
+    },
+    {
+      "beatId": "NB_BEAT_RESEARCH_TRACE",
+      "depth": 88,
+      "chapterId": "CH10",
+      "regionId": "NR_CASTLE_LABS",
+      "regionLabel": "魔王城の研究区画",
+      "requiredOwner": "PROTAGONIST",
+      "requiresFacts": [
+        "NB_FACT_WEAPON_RESEARCH"
+      ],
+      "grantsFacts": [
+        "NB_FACT_RESEARCH_TRACE"
+      ],
+      "irreversible": "NONE",
+      "title": "研究区画の痕跡",
+      "text": "城の研究区画で見つけた記録には、神殿で見た武具と同じ印があった。主人公は記録を残し、玉座へ続く通路を調べた。"
+    },
+    {
+      "beatId": "NB_BEAT_THRONE_APPROACH",
+      "depth": 99,
+      "chapterId": "CH11",
+      "regionId": "NR_THRONE_APPROACH",
+      "regionLabel": "玉座への接近路",
+      "requiredOwner": "PROTAGONIST",
+      "requiresFacts": [
+        "NB_FACT_RESEARCH_TRACE",
+        "NB_FACT_HERO_RESOLVE"
+      ],
+      "grantsFacts": [
+        "NB_FACT_THRONE_APPROACHED"
+      ],
+      "irreversible": "NONE",
+      "title": "玉座へ続く通路",
+      "text": "防備を越えると、玉座へ向かう通路が開けた。主人公は退避点への帰路を確かめ、最後に連れていく死霊と携行品を選ぶ。"
+    },
+    {
+      "beatId": "NB_BEAT_MONARCH_DEFEATED",
+      "depth": 100,
+      "chapterId": "CH12",
+      "regionId": "NR_THRONE",
+      "regionLabel": "玉座",
+      "requiredOwner": "PROTAGONIST",
+      "requiresFacts": [
+        "NB_FACT_THRONE_APPROACHED"
+      ],
+      "grantsFacts": [
+        "NB_FACT_MONARCH_DEAD"
+      ],
+      "irreversible": "MONARCH_DEAD",
+      "title": "玉座での決着",
+      "text": "主人公は玉座で魔王を討ち果たした。魔王は「楔は打たれた」と言い残し、姿を消した。"
+    },
+    {
+      "beatId": "NB_BEAT_FALSE_PEACE",
+      "depth": 100,
+      "chapterId": "CH12",
+      "regionId": "NR_THRONE",
+      "regionLabel": "玉座",
+      "requiredOwner": "PROTAGONIST",
+      "requiresFacts": [
+        "NB_FACT_MONARCH_DEAD"
+      ],
+      "grantsFacts": [
+        "NB_FACT_FALSE_PEACE"
+      ],
+      "irreversible": "NONE",
+      "title": "静まり返る玉座",
+      "text": "玉座の間から戦いの音が消えた。出口へ向かう足音が戻り、ようやく戦いが終わったように思えた。"
+    },
+    {
+      "beatId": "NB_BEAT_RECOVERY_RESISTED",
+      "depth": 100,
+      "chapterId": "CH12",
+      "regionId": "NR_THRONE",
+      "regionLabel": "玉座",
+      "requiredOwner": "PROTAGONIST",
+      "requiresFacts": [
+        "NB_FACT_FALSE_PEACE"
+      ],
+      "grantsFacts": [
+        "NB_FACT_RECOVERY_RESISTED"
+      ],
+      "irreversible": "NONE",
+      "title": "結ばれた魂",
+      "text": "主人公と親友を結ぶ魂は、引き離そうとする力に抵抗した。結びつきが保たれる一方で、玉座の上に亀裂が走った。"
+    },
+    {
+      "beatId": "NB_BEAT_WATCHER_REVEALED",
+      "depth": 100,
+      "chapterId": "EX",
+      "regionId": "NR_THRONE",
+      "regionLabel": "玉座",
+      "requiredOwner": "PROTAGONIST",
+      "requiresFacts": [
+        "NB_FACT_RECOVERY_RESISTED"
+      ],
+      "grantsFacts": [
+        "NB_FACT_WATCHER_IDENTITY",
+        "NB_FACT_MONARCH_REBELLION"
+      ],
+      "irreversible": "NONE",
+      "title": "亀裂の向こう",
+      "text": "天が割れ、聖女は監視者として姿を現した。魔王の真意は天界への反逆にあり、楔はその領域へ侵入するためのものだった。"
+    }
+  ],
+  "budget": [
+    {
+      "chapterId": "CH01",
+      "minDepth": 1,
+      "maxDepth": 8,
+      "minHours": 18,
+      "maxHours": 24
+    },
+    {
+      "chapterId": "CH02",
+      "minDepth": 9,
+      "maxDepth": 16,
+      "minHours": 21,
+      "maxHours": 28
+    },
+    {
+      "chapterId": "CH03",
+      "minDepth": 17,
+      "maxDepth": 24,
+      "minHours": 24,
+      "maxHours": 32
+    },
+    {
+      "chapterId": "CH04",
+      "minDepth": 25,
+      "maxDepth": 33,
+      "minHours": 27,
+      "maxHours": 36
+    },
+    {
+      "chapterId": "CH05",
+      "minDepth": 34,
+      "maxDepth": 42,
+      "minHours": 27,
+      "maxHours": 36
+    },
+    {
+      "chapterId": "CH06",
+      "minDepth": 43,
+      "maxDepth": 50,
+      "minHours": 24,
+      "maxHours": 32
+    },
+    {
+      "chapterId": "CH07",
+      "minDepth": 51,
+      "maxDepth": 60,
+      "minHours": 27,
+      "maxHours": 36
+    },
+    {
+      "chapterId": "CH08",
+      "minDepth": 61,
+      "maxDepth": 72,
+      "minHours": 30,
+      "maxHours": 40
+    },
+    {
+      "chapterId": "CH09",
+      "minDepth": 73,
+      "maxDepth": 82,
+      "minHours": 24,
+      "maxHours": 32
+    },
+    {
+      "chapterId": "CH10",
+      "minDepth": 83,
+      "maxDepth": 92,
+      "minHours": 30,
+      "maxHours": 40
+    },
+    {
+      "chapterId": "CH11",
+      "minDepth": 93,
+      "maxDepth": 99,
+      "minHours": 24,
+      "maxHours": 32
+    },
+    {
+      "chapterId": "CH12",
+      "minDepth": 100,
+      "maxDepth": 100,
+      "minHours": 18,
+      "maxHours": 24
+    },
+    {
+      "chapterId": "EX",
+      "minDepth": 100,
+      "maxDepth": 100,
+      "minHours": 6,
+      "maxHours": 8
+    }
+  ],
+  "semanticScope": "REGISTERED_TEXT_AND_STATIC_CAUSALITY",
+  "digest": "fe09a8367d02d3f0a785599f53ece2093f94ad581a1ac349ecd24ccdd44b35eb",
+  "compiledDigest": "96015e10118f84d2335b798a7d028c834a444ae21835fb3f0880f280bfae638c"
+}

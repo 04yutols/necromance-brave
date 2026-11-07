@@ -1,0 +1,28 @@
+{
+  "depth": 9,
+  "contactResultId": "N_campaign_result_ba9e417a569536165bf08853840e1417",
+  "migratedFrom": "NB-SUPPLY-CONTACT-1.0.0",
+  "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.2.0",
+  "huntVictories": [
+    2
+  ],
+  "travelStops": [
+    1,
+    2,
+    5,
+    8
+  ],
+  "reloadedScene": true,
+  "ridgeDepth": 20,
+  "ridgeResultId": "N_campaign_result_1e3726d379b4d628e1e6b3b7a92b7cab",
+  "ridgeReloaded": true,
+  "cityTravelStops": [
+    1,
+    2,
+    5,
+    8,
+    12,
+    16
+  ],
+  "pageErrors": []
+}

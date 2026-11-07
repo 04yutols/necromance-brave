@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION, NecromanceCampaignPackage, sha256, canonicalJson } from '@necromance/cardinal-engine';
+import { NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION, NecromanceCampaignPackage, sha256, canonicalJson } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, decodeNecromanceSave, encodeNecromanceSave, createNecromanceGame, MemoryNecromanceAdapter, NecromanceSaveStore, projectNecromanceCampaign, projectNecromanceStory } from '../index.js';
 import type { Command, NecromanceSave, NewNecromanceGame, Operation } from '../index.js';
 
@@ -97,4 +97,44 @@ test('published city entry replays exactly and a mid-route upgrade keeps positio
   assert.deepEqual(next.events.outbox.filter(event => event.seq >= upgraded.events.nextSeq).map(event => event.payload.depth), [4, 5]);
   assert.throws(() => send(next, { kind: 'CAMPAIGN_DESCEND' }), /CAMPAIGN_PASSAGE_UNCONFIRMED/);
   assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(next)), next);
+});
+
+test('city continuation requires firsthand contact at both ends and preserves the unlocked route after return', () => {
+  const original = decodeNecromanceSave(readFileSync(new URL(witness, import.meta.url), 'utf8'));
+  let s = send(original, { kind: 'RETURN' });
+  s = send(s, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_CITY_VERSION });
+  s = send(s, { kind: 'CAMPAIGN_ENTER' });
+  s = send(s, { kind: 'CAMPAIGN_DESCEND' });
+  for (const depth of [2, 5, 8]) {
+    assert.equal(s.campaign?.depth, depth);
+    s = send(s, { kind: 'CAMPAIGN_SURVEY' });
+    s = send(s, { kind: 'CAMPAIGN_DESCEND' });
+  }
+  assert.equal(s.campaign?.depth, 9);
+  assert.equal(projectNecromanceCampaign(s).canDescend, false);
+  assert.throws(() => send(s, { kind: 'CAMPAIGN_DESCEND' }), /CAMPAIGN_PASSAGE_UNCONFIRMED/);
+  s = send(s, { kind: 'CAMPAIGN_CONTACT' });
+  s = send(s, { kind: 'CAMPAIGN_DESCEND' });
+  assert.equal(s.campaign?.depth, 12);
+  assert.equal(projectNecromanceCampaign(s).rescueEncounter, true);
+  assert.throws(() => send(s, { kind: 'CAMPAIGN_CONTACT' }), /CAMPAIGN_CONTACT_UNAVAILABLE/);
+  for (const depth of [12, 16]) {
+    assert.equal(s.campaign?.depth, depth);
+    s = send(s, { kind: 'CAMPAIGN_SURVEY' });
+    s = send(s, { kind: 'CAMPAIGN_DESCEND' });
+  }
+  assert.equal(s.campaign?.depth, 20);
+  const ridge = NecromanceCampaignPackage.registered().scenes.find(scene => scene.beatId === 'NB_BEAT_VILLAGE_ABANDONED')!;
+  const facts = (save: NecromanceSave) => save.knowledge!.factsByViewer[save.identity.protagonistId];
+  assert.ok(ridge.grantsFacts.every(id => !facts(s)[id]));
+  s = send(s, { kind: 'CAMPAIGN_CONTACT' });
+  assert.ok(ridge.grantsFacts.every(id => facts(s)[id].sourceResultId === s.campaign?.ridgeResultId));
+  assert.throws(() => send(s, { kind: 'CAMPAIGN_CONTACT' }), /CAMPAIGN_CONTACT_UNAVAILABLE/);
+  const ridgeResultId = s.campaign?.ridgeResultId;
+  s = send(s, { kind: 'CAMPAIGN_RETURN' });
+  assert.equal(s.campaign?.active, false);
+  s = send(s, { kind: 'CAMPAIGN_ENTER' });
+  assert.equal(s.campaign?.depth, 20);
+  assert.equal(s.campaign?.ridgeResultId, ridgeResultId);
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(s)), s);
 });

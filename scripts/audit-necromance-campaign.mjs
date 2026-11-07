@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
-import { NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION, campaignEntryRules, NECROMANCE_SUPPLY_CONTACT_VERSION, NecromanceCampaignPackage, canonicalJson, sha256 } from '../packages/cardinal-engine/dist/index.js';
+import { NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION, NECROMANCE_CAMPAIGN_CITY_VERSION, campaignEntryRules, campaignCityRules, NECROMANCE_SUPPLY_CONTACT_VERSION, NecromanceCampaignPackage, canonicalJson, sha256 } from '../packages/cardinal-engine/dist/index.js';
 import { createNecromanceGame, applyNecromanceCommand, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceStory } from '../packages/core-runtime/dist/index.js';
 import { chooseOpeningAuditInput, NECROMANCE_OPENING_AUDIT_CONTRACT, runNecromanceOpeningPath } from '../packages/cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 import { claimOutput } from './lib/necromance-verification.mjs';
@@ -16,7 +16,7 @@ try {
   assert.deepEqual(pack, NecromanceCampaignPackage.registered());
   await writeFile(resolve(directory, 'campaign-package.json'), JSON.stringify(pack, null, 2) + '\n', { flag: 'wx' });
 
-  const records = [], seeds = [0, 2, 42, 101];
+  const records = [], cityRecords = [], seeds = [0, 2, 42, 101];
   for (const rulesetVersion of [NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION]) for (const seed of seeds) for (const optionalHunt of [false, true]) {
     const recipe = NECROMANCE_OPENING_AUDIT_CONTRACT.cases.find(c => c.id === 'ONE');
     const opening = runNecromanceOpeningPath(seed, recipe);
@@ -80,8 +80,87 @@ try {
       surveys: commands.filter(c => c.operation.kind === 'CAMPAIGN_SURVEY').length,
       additionalRoundTrips: commands.filter(c => c.operation.kind === 'CAMPAIGN_RETURN').length,
       maximumConsecutiveSurveyOnlyDepths, commands: commands.length };
-    records.push({ ...stats, initial: initial.receipts.initial, openingCommands: initial.receipts.commands, campaignCommands: commands,
-      finalDigest: sha256(canonicalJson(state)) });
+    const finalDigest = sha256(canonicalJson(state));
+    records.push({ ...stats, initial: initial.receipts.initial, openingCommands: initial.receipts.commands, campaignCommands: [...commands], finalDigest });
+    if (!travelStops) continue;
+
+    const start = commands.length;
+    const beforeCity = state;
+    const firstCityEvent = state.events.nextSeq;
+    const blocked = kind => assert.throws(() => applyNecromanceCommand(state, {
+      producerId: 'CAMPAIGN_AUDIT', commandId: 'CAMPAIGN_AUDIT_' + (commands.length + 1),
+      actionSeq: commands.length + 1, expectedRevision: state.revision, operation: { kind }
+    }), /CAMPAIGN_PASSAGE_UNCONFIRMED/);
+    send({ kind: 'STORY_CLOSE' });
+    blocked('CAMPAIGN_DESCEND');
+    send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_CITY_VERSION });
+    assert.deepEqual(state.campaign, beforeCity.campaign);
+    assert.deepEqual(state.knowledge, beforeCity.knowledge);
+    assert.deepEqual(state.world, beforeCity.world);
+    const cityChoice = optionalHunt ? 'RESCUE' : 'BYPASS';
+    const prepare = () => {
+      for (const individualId of state.ownership.ownedIds) {
+        if (state.actors.undeadById[individualId].dispersedExpeditionId !== null) send({ kind: 'RECONSTRUCT', individualId });
+        send({ kind: 'CATCH_UP', individualId });
+      }
+      send({ kind: 'PREPARE', deployedIds: state.ownership.ownedIds.slice(0, 3), core: 'DOMINION' });
+      send({ kind: 'RECOVER' });
+    };
+    if (optionalHunt) prepare();
+    let cityMovementTicks = 0;
+    const descend = depth => {
+      const beforeMove = state.world.tick;
+      send({ kind: 'CAMPAIGN_DESCEND' });
+      assert.equal(state.campaign.depth, depth);
+      cityMovementTicks += state.world.tick - beforeMove;
+    };
+    const ridgeVisible = () => projectNecromanceStory(state, 'HISTORY').entries.some(e => e.sceneId === campaignCityRules.ridgeBeatId);
+    let rescueOutcome = null, rescueActions = 0;
+    descend(12);
+    blocked('CAMPAIGN_DESCEND');
+    if (optionalHunt) {
+      const opportunities = state.ownership.opportunities.length;
+      send({ kind: 'CAMPAIGN_HUNT' });
+      assert.equal(state.combat.control.objective, 'RESCUE');
+      state = decodeNecromanceSave(encodeNecromanceSave(state));
+      while (state.combat.phase !== 'SETTLED') {
+        assert.ok(rescueActions++ < 100);
+        send(chooseOpeningAuditInput(state));
+      }
+      rescueOutcome = state.combat.outcome;
+      assert.equal(state.ownership.opportunities.length, opportunities);
+      if (rescueOutcome !== 'VICTORY') {
+        assert.equal(state.campaign.depth, 9);
+        assert.equal(state.campaign.connectedThrough, 12);
+        assert.equal(state.expedition.location, 'SAFE');
+        prepare();
+        descend(12);
+        send({ kind: 'CAMPAIGN_SURVEY' });
+      }
+    } else send({ kind: 'CAMPAIGN_SURVEY' });
+    descend(16);
+    blocked('CAMPAIGN_DESCEND');
+    send({ kind: 'CAMPAIGN_SURVEY' });
+    assert.equal(ridgeVisible(), false);
+    descend(20);
+    assert.equal(ridgeVisible(), false);
+    send({ kind: 'CAMPAIGN_CONTACT' });
+    const ridge = projectNecromanceStory(state, 'HISTORY').entries.find(e => e.sceneId === campaignCityRules.ridgeBeatId);
+    assert.equal(ridge.sourceResultId, state.campaign.ridgeResultId);
+    assert.equal(state.campaign.contactResultId, beforeCity.campaign.contactResultId);
+    const cityTick = state.world.tick;
+    send({ kind: 'STORY_OPEN', entryId: ridge.entryId, pageIndex: null });
+    const ridgeSave = encodeNecromanceSave(state);
+    state = decodeNecromanceSave(ridgeSave);
+    assert.equal(encodeNecromanceSave(state), ridgeSave);
+    assert.equal(state.world.tick, cityTick);
+    const retracedCity = rescueOutcome !== null && rescueOutcome !== 'VICTORY';
+    const cityDepths = state.events.outbox.filter(e => e.seq >= firstCityEvent && e.kind === 'CAMPAIGN_REACHED').map(e => e.payload.depth);
+    assert.deepEqual(cityDepths, [...(retracedCity ? [10, 11, 12] : []), 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
+    assert.equal(cityMovementTicks, (retracedCity ? 14 : 11) * campaignEntryRules.moveTicks);
+    cityRecords.push({ seed, cityChoice, rescueOutcome, rescueActions, retracedCity, cityDepths, cityMovementTicks,
+      ridgeResultId: ridge.sourceResultId, surveys: commands.slice(start).filter(c => c.operation.kind === 'CAMPAIGN_SURVEY').length,
+      ticks: cityTick - beforeCity.world.tick, commands: commands.slice(start), sourceDigest: finalDigest, finalDigest: sha256(canonicalJson(state)) });
   }
   for (const current of records.filter(record => record.rulesetVersion === NECROMANCE_CAMPAIGN_ROUTE_VERSION)) {
     const old = records.find(record => record.rulesetVersion === NECROMANCE_CAMPAIGN_VERSION && record.seed === current.seed && record.optionalHunt === current.optionalHunt);
@@ -91,10 +170,15 @@ try {
   }
   const digest = sha256(canonicalJson(records));
   await writeFile(resolve(directory, 'campaign-paths.json'), JSON.stringify({ digest, records }, null, 2) + '\n', { flag: 'wx' });
-  console.log(JSON.stringify({ passed: true, scope: 'CAMPAIGN_CITY_ENTRY_AND_STATIC_LATER_NARRATIVE', packDigest: pack.digest,
+  assert.ok(cityRecords.some(path => path.rescueOutcome === 'VICTORY'), 'At least one canonical rescue must succeed');
+  const cityTraceDigest = sha256(canonicalJson(cityRecords));
+  await writeFile(resolve(directory, 'campaign-city-paths.json'), JSON.stringify({ digest: cityTraceDigest, records: cityRecords }, null, 2) + '\n', { flag: 'wx' });
+  console.log(JSON.stringify({ passed: true, scope: 'CAMPAIGN_THROUGH_CH03_RIDGE_AND_STATIC_LATER_NARRATIVE', packDigest: pack.digest,
     scenesBaked: pack.scenes.length, chaptersBudgeted: pack.budget.length, paths: records.length, traceDigest: digest,
     pathsSummary: records.map(({ initial, openingCommands, campaignCommands, finalDigest, ...summary }) => summary),
-    notExecuted: ['Depth 10 onward and EX runtime reachability', 'Long campaign pacing and hours', 'Physical devices and first-time player review'] }));
+    cityPaths: cityRecords.length, cityTraceDigest,
+    cityPathsSummary: cityRecords.map(({ commands, sourceDigest, finalDigest, ...summary }) => ({ ...summary, commands: commands.length })),
+    notExecuted: ['Depth 21 onward and EX runtime reachability', 'Long campaign pacing and hours', 'Physical devices and first-time player review'] }));
 } catch (error) {
   console.error(JSON.stringify({ passed: false, message: String(error), stack: error.stack }));
   process.exitCode = 1;

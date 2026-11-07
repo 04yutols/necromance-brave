@@ -1,0 +1,312 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "NB6-02",
+  "taskStatus": "IN_PROGRESS",
+  "scope": "CAMPAIGN_THROUGH_CH03_RIDGE_DEPTH_20",
+  "passed": true,
+  "sourceBaseCommit": "ec7c2ca06ee223ae77162196cd76d9e30198c8c5",
+  "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.2.0",
+  "saveSchema": "1.6.0",
+  "profile": {
+    "name": "campaign-entry",
+    "steps": 12,
+    "counts": {
+      "campaign-entry-tests": 4,
+      "story-runtime-tests": 9,
+      "execution-contract-tests": 11,
+      "gate-tests": 23,
+      "opening-ui-tests": 3
+    },
+    "inputDigest": "050c30522604b940c89a83d660699fc8be9fdbb9a7e2468258280597a7fd11cc",
+    "report": "run/report.json",
+    "reportSha256": "1eb81801b5a2dee43cec9c352640c818b786ecefad2caa7a6ada80ae78e55959",
+    "inputLogAndArtifactHashesVerified": true
+  },
+  "package": {
+    "sha256": "f32019632f7156a77b0479ea5daf63583da7c9c1e9f86f6d4da6006444451e67",
+    "digest": "fe09a8367d02d3f0a785599f53ece2093f94ad581a1ac349ecd24ccdd44b35eb",
+    "previousBakeByteIdentical": true
+  },
+  "olderPaths": {
+    "count": 16,
+    "digest": "8f9a69bc26941d03a24a28c61254ab89a28a5ab466e9320961a1114d6cdd3972",
+    "sha256": "e2d657c2cb9780b6dd2a38b19ffdf2d445870c90c8398863dc22b52d9aaf3274",
+    "previousArtifactByteIdentical": true
+  },
+  "cityPaths": {
+    "count": 8,
+    "digest": "f9623544462765d63f2297e4ad65ab3d89204c55d1e54739397dccacd64f5581",
+    "sha256": "86ef71b1411db3de6fb3a0e9597a80d97d6bc1405970b39716144fa461376a27",
+    "independentReplay": true,
+    "terminalApiProjectionVerified": true,
+    "summary": [
+      {
+        "seed": 0,
+        "cityChoice": "BYPASS",
+        "rescueOutcome": null,
+        "rescueActions": 0,
+        "retracedCity": false,
+        "cityDepths": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "cityMovementTicks": 33,
+        "ridgeResultId": "N_campaign_result_1e67f363fe15d098e8767f01978986db",
+        "surveys": 2,
+        "ticks": 39,
+        "commands": 9
+      },
+      {
+        "seed": 0,
+        "cityChoice": "RESCUE",
+        "rescueOutcome": "VICTORY",
+        "rescueActions": 11,
+        "retracedCity": false,
+        "cityDepths": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "cityMovementTicks": 33,
+        "ridgeResultId": "N_campaign_result_1e67f363fe15d098e8767f01978986db",
+        "surveys": 1,
+        "ticks": 45,
+        "commands": 24
+      },
+      {
+        "seed": 2,
+        "cityChoice": "BYPASS",
+        "rescueOutcome": null,
+        "rescueActions": 0,
+        "retracedCity": false,
+        "cityDepths": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "cityMovementTicks": 33,
+        "ridgeResultId": "N_campaign_result_8138e24c17eaa13458d869a7a91e6a85",
+        "surveys": 2,
+        "ticks": 39,
+        "commands": 9
+      },
+      {
+        "seed": 2,
+        "cityChoice": "RESCUE",
+        "rescueOutcome": "VICTORY",
+        "rescueActions": 15,
+        "retracedCity": false,
+        "cityDepths": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "cityMovementTicks": 33,
+        "ridgeResultId": "N_campaign_result_8138e24c17eaa13458d869a7a91e6a85",
+        "surveys": 1,
+        "ticks": 46,
+        "commands": 28
+      },
+      {
+        "seed": 42,
+        "cityChoice": "BYPASS",
+        "rescueOutcome": null,
+        "rescueActions": 0,
+        "retracedCity": false,
+        "cityDepths": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "cityMovementTicks": 33,
+        "ridgeResultId": "N_campaign_result_d3d929824b2b16d07d451fa65fea2a1d",
+        "surveys": 2,
+        "ticks": 39,
+        "commands": 9
+      },
+      {
+        "seed": 42,
+        "cityChoice": "RESCUE",
+        "rescueOutcome": "VICTORY",
+        "rescueActions": 13,
+        "retracedCity": false,
+        "cityDepths": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "cityMovementTicks": 33,
+        "ridgeResultId": "N_campaign_result_d3d929824b2b16d07d451fa65fea2a1d",
+        "surveys": 1,
+        "ticks": 45,
+        "commands": 26
+      },
+      {
+        "seed": 101,
+        "cityChoice": "BYPASS",
+        "rescueOutcome": null,
+        "rescueActions": 0,
+        "retracedCity": false,
+        "cityDepths": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "cityMovementTicks": 33,
+        "ridgeResultId": "N_campaign_result_0c0946e3bf0314c7cff192f8fa6765ce",
+        "surveys": 2,
+        "ticks": 39,
+        "commands": 9
+      },
+      {
+        "seed": 101,
+        "cityChoice": "RESCUE",
+        "rescueOutcome": "DEFEAT",
+        "rescueActions": 16,
+        "retracedCity": true,
+        "cityDepths": [
+          10,
+          11,
+          12,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "cityMovementTicks": 42,
+        "ridgeResultId": "N_campaign_result_0c0946e3bf0314c7cff192f8fa6765ce",
+        "surveys": 2,
+        "ticks": 63,
+        "commands": 35
+      }
+    ]
+  },
+  "browser": {
+    "count": 3,
+    "frames": 20,
+    "checkpoint": {
+      "path": "tests/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/campaign-browser.json",
+      "sha256": "7842fd8d58943f17fd92b62da983df1a7434bc359b480076811243b6368025e5",
+      "bytes": 501
+    },
+    "campaign": {
+      "depth": 9,
+      "contactResultId": "N_campaign_result_ba9e417a569536165bf08853840e1417",
+      "migratedFrom": "NB-SUPPLY-CONTACT-1.0.0",
+      "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.2.0",
+      "huntVictories": [
+        2
+      ],
+      "travelStops": [
+        1,
+        2,
+        5,
+        8
+      ],
+      "reloadedScene": true,
+      "ridgeDepth": 20,
+      "ridgeResultId": "N_campaign_result_1e3726d379b4d628e1e6b3b7a92b7cab",
+      "ridgeReloaded": true,
+      "cityTravelStops": [
+        1,
+        2,
+        5,
+        8,
+        12,
+        16
+      ],
+      "pageErrors": []
+    },
+    "screenshots": [
+      {
+        "path": "tests/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/campaign-city-rescue-choice-320x568.png",
+        "sha256": "81dfb2c5ec8e62188040cbaea1001104587f7a14db6e7eff57c0bdb447cb16b3",
+        "bytes": 55351
+      },
+      {
+        "path": "tests/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/campaign-ridge-choice-320x568.png",
+        "sha256": "d5c5132fa334b9576f27653bdc78b36e2de5736f578b542317edb4a2ddd15205",
+        "bytes": 47979
+      }
+    ]
+  },
+  "gates": {
+    "campaignCityAndRidge": {
+      "status": "PASSED",
+      "scope": "NORMAL_CAMPAIGN_THROUGH_CH03_RIDGE_DEPTH_20"
+    },
+    "game": {
+      "status": "NOT_READY",
+      "reason": "Later runtime, reachability, natural-play and device evidence is unavailable. Task DONE labels and legacy tests cannot satisfy this gate."
+    }
+  },
+  "notExecuted": [
+    "Depth 21 onward and EX runtime reachability",
+    "Long campaign pacing and hours",
+    "Physical devices and first-time player review"
+  ]
+}
