@@ -494,6 +494,46 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'campaign-descend').click();
   await expect(page.getByRole('heading', { name: '深度 50', exact: true })).toBeVisible();
   const basinEnd = await stored(page);
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '関門の中継所', exact: true })).toBeVisible();
+  const gatewayCamp = await stored(page);
+  expect(gatewayCamp.expedition.location).toBe('SAFE');
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 53', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-descend')).toHaveCount(0);
+  await expect(run(page, 'campaign-contact')).toContainText('飛空艇の首領と話す');
+  await run(page, 'campaign-contact').click();
+  const reunion = await stored(page);
+  expect(reunion.campaign!.banditResultId).toBeTruthy();
+  expect(reunion.ownership.deployedIds).toEqual(gatewayCamp.ownership.deployedIds);
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 55', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-survey')).toContainText('盗賊団が開けた荷揚げ口を調べる');
+  await expect(run(page, 'campaign-survey')).toBeInViewport();
+  await expect(run(page, 'campaign-hunt')).toBeInViewport();
+  await page.screenshot({ path: info.outputPath('campaign-gateway-choice-320x568.png') });
+  await run(page, 'campaign-survey').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 58', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-descend')).toHaveCount(0);
+  await expect(run(page, 'campaign-contact')).toContainText('遠くの人影に目を向ける');
+  expect((await stored(page)).campaign!.surveillanceResultId).toBeUndefined();
+  await run(page, 'campaign-contact').click();
+  const gateway = await stored(page);
+  expect(gateway.campaign!.surveillanceResultId).toBeTruthy();
+  await tab(page, 'quests').click();
+  await select(page, '依頼のカテゴリ').selectOption('story');
+  await select(page, '見聞きした物語').selectOption(gateway.presentation!.narrative!.entries.at(-1)!.entryId);
+  await run(page, 'open-story').click();
+  await expect(page.getByText(/聖女の視線は/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(/聖女の視線は/)).toBeVisible();
+  expect((await stored(page)).campaign).toEqual(gateway.campaign);
+  await run(page, 'close-story').click();
+  await tab(page, 'explore').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 60', exact: true })).toBeVisible();
+  const gatewayEnd = await stored(page);
   expect(pageErrors).toEqual([]);
   await writeFile(info.outputPath('campaign-browser.json'), JSON.stringify({
     depth: contact.campaign!.depth, contactResultId: contact.campaign!.contactResultId,
@@ -507,7 +547,10 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
     knightBodyOpportunities: stopped.ownership.opportunities.length - beforeKnight.ownership.opportunities.length,
     basinDepth: basinEnd.campaign!.depth, basinCampDepth: basinCamp.expedition.depth,
     tradeRecordId: basinEnd.campaign!.tradeRecordId, deputyResultId: basinEnd.campaign!.deputyResultId,
-    deputyPerformer: contactEvent.payload.performerRole, basinStoryReloaded: true
+    deputyPerformer: contactEvent.payload.performerRole, basinStoryReloaded: true,
+    gatewayDepth: gatewayEnd.campaign!.depth, gatewayCampDepth: gatewayCamp.expedition.depth,
+    banditResultId: gatewayEnd.campaign!.banditResultId, surveillanceResultId: gatewayEnd.campaign!.surveillanceResultId,
+    gatewayStoryReloaded: true
   }, null, 2) + '\n');
 });
 

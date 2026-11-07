@@ -1,0 +1,49 @@
+{
+  "depth": 9,
+  "contactResultId": "N_campaign_result_ba9e417a569536165bf08853840e1417",
+  "migratedFrom": "NB-SUPPLY-CONTACT-1.0.0",
+  "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.6.0",
+  "huntVictories": [
+    2
+  ],
+  "travelStops": [
+    1,
+    2,
+    5,
+    8
+  ],
+  "reloadedScene": true,
+  "ridgeDepth": 20,
+  "ridgeResultId": "N_campaign_result_1e3726d379b4d628e1e6b3b7a92b7cab",
+  "ridgeReloaded": true,
+  "cityTravelStops": [
+    1,
+    2,
+    5,
+    8,
+    12,
+    16
+  ],
+  "pageErrors": [],
+  "fortDepth": 33,
+  "campDepth": 25,
+  "traditionResultId": "N_campaign_result_8389eba16d396dabfa7d0fa437539c53",
+  "traditionReloaded": true,
+  "templeDepth": 42,
+  "templeCampDepth": 34,
+  "knightResultId": "N_campaign_result_ded27f7f146648145044d0b66185a8f3",
+  "knightBattleReloaded": true,
+  "knightStoryReloaded": true,
+  "knightBodyOpportunities": 0,
+  "basinDepth": 50,
+  "basinCampDepth": 43,
+  "tradeRecordId": "N_campaign_trade_record_7a8aaab1e3e39aab45f7069e83689692",
+  "deputyResultId": "N_campaign_result_87f007cbd7bdbc257e573c9ef5c88141",
+  "deputyPerformer": "GUILD_LEADER",
+  "basinStoryReloaded": true,
+  "gatewayDepth": 60,
+  "gatewayCampDepth": 51,
+  "banditResultId": "N_campaign_result_7f6138f64503414998cfd51bdf8f172c",
+  "surveillanceResultId": "N_campaign_result_65e23ed498353fa8f690b8dce3cdd134",
+  "gatewayStoryReloaded": true
+}

@@ -11,6 +11,7 @@ export const NECROMANCE_CAMPAIGN_CITY_VERSION = 'NB-CAMPAIGN-ENTRY-1.2.0';
 export const NECROMANCE_CAMPAIGN_FORT_VERSION = 'NB-CAMPAIGN-ENTRY-1.3.0';
 export const NECROMANCE_CAMPAIGN_TEMPLE_VERSION = 'NB-CAMPAIGN-ENTRY-1.4.0';
 export const NECROMANCE_CAMPAIGN_BASIN_VERSION = 'NB-CAMPAIGN-ENTRY-1.5.0';
+export const NECROMANCE_CAMPAIGN_GATEWAY_VERSION = 'NB-CAMPAIGN-ENTRY-1.6.0';
 export const campaignRouteRules = {
   stops: [
     { depth: 2, surveyLabel: '崩れた回廊の足場を確かめる' },
@@ -62,6 +63,17 @@ export const campaignBasinRules = {
   stops: [{ depth: 45, surveyLabel: '脇道から荷の記録を確かめる' }],
 } as const;
 
+export const campaignGatewayRules = {
+  reachableDepth: 60,
+  campDepth: 51,
+  reunionDepth: 53,
+  blockadeDepth: 55,
+  surveillanceDepth: 58,
+  reunionBeatId: 'NB_BEAT_BANDIT_REUNION',
+  surveillanceBeatId: 'NB_BEAT_SURVEILLANCE',
+  stops: [{ depth: 55, surveyLabel: '盗賊団が開けた荷揚げ口を調べる' }],
+} as const;
+
 const travelStages = [
   { version: NECROMANCE_CAMPAIGN_VERSION, end: campaignEntryRules.reachableDepth, stops: [], waypoints: [], safeDepths: [campaignEntryRules.reachableDepth] },
   { version: NECROMANCE_CAMPAIGN_ROUTE_VERSION, end: campaignEntryRules.reachableDepth, stops: campaignRouteRules.stops, waypoints: [], safeDepths: [] },
@@ -72,6 +84,9 @@ const travelStages = [
     waypoints: [campaignTempleRules.campDepth, campaignTempleRules.knightDepth], safeDepths: [campaignTempleRules.campDepth] },
   { version: NECROMANCE_CAMPAIGN_BASIN_VERSION, end: campaignBasinRules.reachableDepth, stops: campaignBasinRules.stops,
     waypoints: [campaignBasinRules.campDepth, campaignBasinRules.tradeDepth], safeDepths: [campaignBasinRules.campDepth] },
+  { version: NECROMANCE_CAMPAIGN_GATEWAY_VERSION, end: campaignGatewayRules.reachableDepth, stops: campaignGatewayRules.stops,
+    waypoints: [campaignGatewayRules.campDepth, campaignGatewayRules.reunionDepth, campaignGatewayRules.surveillanceDepth],
+    safeDepths: [campaignGatewayRules.campDepth] },
 ];
 const travelByVersion = new Map(travelStages.map((stage, level) => {
   const unlocked = travelStages.slice(0, level + 1);
