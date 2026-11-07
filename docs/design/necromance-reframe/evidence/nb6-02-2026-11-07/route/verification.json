@@ -1,0 +1,630 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "NB6-02",
+  "taskStatus": "IN_PROGRESS",
+  "scope": "CAMPAIGN_ENTRY_PACING_AND_SAVE_COMPATIBILITY",
+  "passed": true,
+  "sourceBaseCommit": "c764b84c23f3ac01268a4b97a6a753e0e59ceea9",
+  "profile": {
+    "name": "campaign-entry",
+    "steps": 12,
+    "counts": {
+      "campaign-entry-tests": 3,
+      "story-runtime-tests": 9,
+      "execution-contract-tests": 11,
+      "gate-tests": 23,
+      "opening-ui-tests": 3
+    },
+    "inputDigest": "3e4f1bac25d69db0f72b2997e992cfc71ec12849ea47699c6ccccf8f51a53f16",
+    "report": "run/report.json",
+    "reportSha256": "31f7d15cc6dfb1c1ac09c9a6babbe18fc3872de583e5b9bef2016f0f833723a1",
+    "logAndArtifactHashesVerified": true
+  },
+  "paths": {
+    "count": 16,
+    "publishedLegacyReplayExact": true,
+    "independentReplay": true,
+    "digest": "8f9a69bc26941d03a24a28c61254ab89a28a5ab466e9320961a1114d6cdd3972",
+    "sha256": "e2d657c2cb9780b6dd2a38b19ffdf2d445870c90c8398863dc22b52d9aaf3274",
+    "summary": [
+      {
+        "seed": 0,
+        "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.0.0",
+        "optionalHunt": false,
+        "movementTicks": 24,
+        "depthsTraversed": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reachedDepth": 9,
+        "ticks": 52,
+        "battles": 0,
+        "surveys": 7,
+        "additionalRoundTrips": 0,
+        "maximumConsecutiveSurveyOnlyDepths": 7,
+        "commands": 19
+      },
+      {
+        "seed": 0,
+        "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.0.0",
+        "optionalHunt": true,
+        "movementTicks": 24,
+        "depthsTraversed": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reachedDepth": 9,
+        "ticks": 57,
+        "battles": 1,
+        "surveys": 7,
+        "additionalRoundTrips": 0,
+        "maximumConsecutiveSurveyOnlyDepths": 6,
+        "commands": 30
+      },
+      {
+        "seed": 2,
+        "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.0.0",
+        "optionalHunt": false,
+        "movementTicks": 24,
+        "depthsTraversed": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reachedDepth": 9,
+        "ticks": 52,
+        "battles": 0,
+        "surveys": 7,
+        "additionalRoundTrips": 0,
+        "maximumConsecutiveSurveyOnlyDepths": 7,
+        "commands": 19
+      },
+      {
+        "seed": 2,
+        "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.0.0",
+        "optionalHunt": true,
+        "movementTicks": 24,
+        "depthsTraversed": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reachedDepth": 9,
+        "ticks": 60,
+        "battles": 1,
+        "surveys": 7,
+        "additionalRoundTrips": 0,
+        "maximumConsecutiveSurveyOnlyDepths": 6,
+        "commands": 33
+      },
+      {
+        "seed": 42,
+        "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.0.0",
+        "optionalHunt": false,
+        "movementTicks": 24,
+        "depthsTraversed": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reachedDepth": 9,
+        "ticks": 52,
+        "battles": 0,
+        "surveys": 7,
+        "additionalRoundTrips": 0,
+        "maximumConsecutiveSurveyOnlyDepths": 7,
+        "commands": 19
+      },
+      {
+        "seed": 42,
+        "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.0.0",
+        "optionalHunt": true,
+        "movementTicks": 24,
+        "depthsTraversed": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reachedDepth": 9,
+        "ticks": 57,
+        "battles": 1,
+        "surveys": 7,
+        "additionalRoundTrips": 0,
+        "maximumConsecutiveSurveyOnlyDepths": 6,
+        "commands": 30
+      },
+      {
+        "seed": 101,
+        "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.0.0",
+        "optionalHunt": false,
+        "movementTicks": 24,
+        "depthsTraversed": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reachedDepth": 9,
+        "ticks": 52,
+        "battles": 0,
+        "surveys": 7,
+        "additionalRoundTrips": 0,
+        "maximumConsecutiveSurveyOnlyDepths": 7,
+        "commands": 19
+      },
+      {
+        "seed": 101,
+        "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.0.0",
+        "optionalHunt": true,
+        "movementTicks": 24,
+        "depthsTraversed": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reachedDepth": 9,
+        "ticks": 60,
+        "battles": 1,
+        "surveys": 7,
+        "additionalRoundTrips": 0,
+        "maximumConsecutiveSurveyOnlyDepths": 6,
+        "commands": 33
+      },
+      {
+        "seed": 0,
+        "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.1.0",
+        "optionalHunt": false,
+        "movementTicks": 24,
+        "depthsTraversed": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reachedDepth": 9,
+        "ticks": 44,
+        "battles": 0,
+        "surveys": 3,
+        "additionalRoundTrips": 0,
+        "maximumConsecutiveSurveyOnlyDepths": 3,
+        "commands": 11
+      },
+      {
+        "seed": 0,
+        "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.1.0",
+        "optionalHunt": true,
+        "movementTicks": 24,
+        "depthsTraversed": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reachedDepth": 9,
+        "ticks": 47,
+        "battles": 1,
+        "surveys": 2,
+        "additionalRoundTrips": 0,
+        "maximumConsecutiveSurveyOnlyDepths": 2,
+        "commands": 21
+      },
+      {
+        "seed": 2,
+        "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.1.0",
+        "optionalHunt": false,
+        "movementTicks": 24,
+        "depthsTraversed": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reachedDepth": 9,
+        "ticks": 44,
+        "battles": 0,
+        "surveys": 3,
+        "additionalRoundTrips": 0,
+        "maximumConsecutiveSurveyOnlyDepths": 3,
+        "commands": 11
+      },
+      {
+        "seed": 2,
+        "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.1.0",
+        "optionalHunt": true,
+        "movementTicks": 24,
+        "depthsTraversed": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reachedDepth": 9,
+        "ticks": 50,
+        "battles": 1,
+        "surveys": 2,
+        "additionalRoundTrips": 0,
+        "maximumConsecutiveSurveyOnlyDepths": 2,
+        "commands": 24
+      },
+      {
+        "seed": 42,
+        "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.1.0",
+        "optionalHunt": false,
+        "movementTicks": 24,
+        "depthsTraversed": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reachedDepth": 9,
+        "ticks": 44,
+        "battles": 0,
+        "surveys": 3,
+        "additionalRoundTrips": 0,
+        "maximumConsecutiveSurveyOnlyDepths": 3,
+        "commands": 11
+      },
+      {
+        "seed": 42,
+        "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.1.0",
+        "optionalHunt": true,
+        "movementTicks": 24,
+        "depthsTraversed": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reachedDepth": 9,
+        "ticks": 47,
+        "battles": 1,
+        "surveys": 2,
+        "additionalRoundTrips": 0,
+        "maximumConsecutiveSurveyOnlyDepths": 2,
+        "commands": 21
+      },
+      {
+        "seed": 101,
+        "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.1.0",
+        "optionalHunt": false,
+        "movementTicks": 24,
+        "depthsTraversed": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reachedDepth": 9,
+        "ticks": 44,
+        "battles": 0,
+        "surveys": 3,
+        "additionalRoundTrips": 0,
+        "maximumConsecutiveSurveyOnlyDepths": 3,
+        "commands": 11
+      },
+      {
+        "seed": 101,
+        "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.1.0",
+        "optionalHunt": true,
+        "movementTicks": 24,
+        "depthsTraversed": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reachedDepth": 9,
+        "ticks": 50,
+        "battles": 1,
+        "surveys": 2,
+        "additionalRoundTrips": 0,
+        "maximumConsecutiveSurveyOnlyDepths": 2,
+        "commands": 24
+      }
+    ]
+  },
+  "browser": {
+    "depth": 9,
+    "contactResultId": "N_campaign_result_ba9e417a569536165bf08853840e1417",
+    "migratedFrom": "NB-SUPPLY-CONTACT-1.0.0",
+    "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.1.0",
+    "huntVictories": [
+      2
+    ],
+    "travelStops": [
+      1,
+      2,
+      5,
+      8
+    ],
+    "reloadedScene": true,
+    "pageErrors": [],
+    "preview": "preview.json"
+  },
+  "retreat": "retreat.json",
+  "gates": {
+    "campaignEntry": {
+      "status": "PASSED",
+      "scope": "NORMAL_CAMPAIGN_ENTRY_THROUGH_DEPTH_9"
+    },
+    "regional": {
+      "status": "NOT_EVALUATED",
+      "scope": "LOCAL_EXPEDITION_AUDIT_NOT_CAMPAIGN"
+    },
+    "supplyContact": {
+      "status": "NOT_EVALUATED",
+      "scope": "ONE_OPENING_FACTION_CONTACT_NOTICES_AND_TRADE"
+    },
+    "openingWorld": {
+      "status": "NOT_EVALUATED",
+      "scope": "SHARED_OPENING_WORLD_NOT_FULL_WORLD"
+    },
+    "supply": {
+      "status": "NOT_EVALUATED",
+      "scope": "INDEPENDENT_B0_SUPPLY_RUNTIME"
+    },
+    "naturalPlayBrowser": {
+      "status": "NOT_EVALUATED",
+      "scope": "NORMAL_BROWSER_JOURNEY_NOT_HUMAN_REVIEW"
+    },
+    "presentationUi": {
+      "status": "NOT_EVALUATED",
+      "scope": "COMMITTED_COMBAT_PRESENTATION_AND_MEDIA_CONTROLS"
+    },
+    "tacticalUi": {
+      "status": "NOT_EVALUATED",
+      "scope": "REGISTERED_TACTICAL_UI_AND_ISOLATED_FORM"
+    },
+    "openingUi": {
+      "status": "NOT_EVALUATED",
+      "scope": "NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB"
+    },
+    "display": {
+      "status": "NOT_EVALUATED",
+      "scope": "CHROME_DISPLAY_BASELINES_AND_LEGACY_UI_COMPATIBILITY"
+    },
+    "story": {
+      "status": "NOT_EVALUATED",
+      "scope": "REGISTERED_OPENING_NARRATIVE_ONLY_NOT_FULL_CHAPTER_GAME"
+    },
+    "opening": {
+      "status": "NOT_EVALUATED",
+      "scope": "HEADLESS_OPENING_ROUTES_RESULTS_KNOWLEDGE_NOT_FORMAL_NARRATIVE_BAKE"
+    },
+    "nb2": {
+      "status": "NOT_EVALUATED",
+      "scope": "HEADLESS_LIFECYCLE_COMMAND_FORM_AND_CONTROLLED_COMBAT_ONLY"
+    },
+    "nb1": {
+      "status": "NOT_EVALUATED",
+      "scope": "FOUNDATION_CONTRACT_STATIC_AUTHORING_AND_PROVENANCE_ONLY"
+    },
+    "game": {
+      "status": "NOT_READY",
+      "reason": "Later runtime, reachability, natural-play and device evidence is unavailable. Task DONE labels and legacy tests cannot satisfy this gate."
+    }
+  },
+  "notExecuted": [
+    {
+      "id": "acquisition-save-runtime",
+      "tasks": [
+        "NB2-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented lifecycle requires its explicit runtime tests in this run."
+    },
+    {
+      "id": "combat-runtime",
+      "tasks": [
+        "NB2-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Command combat is only verified by its explicit runtime profile."
+    },
+    {
+      "id": "form-runtime",
+      "tasks": [
+        "NB2-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented transformation requires its explicit runtime tests in this run."
+    },
+    {
+      "id": "combat-1000",
+      "tasks": [
+        "NB2-04"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented 1000-trial audit requires its complete runtime evidence in this run; legacy trials cannot satisfy it."
+    },
+    {
+      "id": "opening-runtime",
+      "tasks": [
+        "NB3-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented opening routes/results/knowledge require their runtime tests and full normal-command paths in this run."
+    },
+    {
+      "id": "playable-narrative",
+      "tasks": [
+        "NB3-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Registered opening narrative requires its engine/runtime/export tests and full normal-command reachability evidence in this run."
+    },
+    {
+      "id": "full-chapter-narrative",
+      "tasks": [
+        "NB6-02"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Baked later scenes and chapter budgets are recorded. Depth 10 onward and EX runtime reachability and pacing remain outside the city-entry scope."
+    },
+    {
+      "id": "display-baseline",
+      "tasks": [
+        "NB4-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Display baselines require the matching Chrome captures and legacy UI regression in this run."
+    },
+    {
+      "id": "opening-ui",
+      "tasks": [
+        "NB4-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires the normal opening journey, Chrome IndexedDB and five screens in four viewports."
+    },
+    {
+      "id": "tactical-ui",
+      "tasks": [
+        "NB4-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires the normal UI commands, portrait matrix and isolated form study."
+    },
+    {
+      "id": "presentation-ui",
+      "tasks": [
+        "NB4-04"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires Chrome with committed visual and media cues and isolated form/rescue layouts."
+    },
+    {
+      "id": "natural-play-browser",
+      "tasks": [
+        "NB4-05"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires recorded normal browser journeys with input, replay and reload evidence."
+    },
+    {
+      "id": "supply-runtime",
+      "tasks": [
+        "NB5-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires real crew actions, conservation, outcomes and replay in this run."
+    },
+    {
+      "id": "opening-world-runtime",
+      "tasks": [
+        "NB5-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires the shared opening clock, actual claim arbitration, and durable pause/resume in this run."
+    },
+    {
+      "id": "opening-supply-contact",
+      "tasks": [
+        "NB5-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires normal UI contact, contextual notice, trade, treatment and durable observation evidence."
+    },
+    {
+      "id": "regional-expedition-audit",
+      "tasks": [
+        "NB6-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires generated geography, regional reachability, and representative CTB and economy evidence."
+    },
+    {
+      "id": "world-runtime",
+      "tasks": [
+        "NB6-04"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Multiple factions and later chapter world expansion are outside the opening supply case."
+    },
+    {
+      "id": "ui-natural-device-release",
+      "tasks": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02",
+        "NB7-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Human natural-play review, devices and publication require separate evidence."
+    }
+  ]
+}

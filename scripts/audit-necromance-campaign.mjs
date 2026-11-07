@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
-import { NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, NecromanceCampaignPackage, canonicalJson, sha256 } from '../packages/cardinal-engine/dist/index.js';
+import { NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION, campaignEntryRules, NECROMANCE_SUPPLY_CONTACT_VERSION, NecromanceCampaignPackage, canonicalJson, sha256 } from '../packages/cardinal-engine/dist/index.js';
 import { createNecromanceGame, applyNecromanceCommand, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceStory } from '../packages/core-runtime/dist/index.js';
 import { chooseOpeningAuditInput, NECROMANCE_OPENING_AUDIT_CONTRACT, runNecromanceOpeningPath } from '../packages/cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 import { claimOutput } from './lib/necromance-verification.mjs';
@@ -17,7 +17,7 @@ try {
   await writeFile(resolve(directory, 'campaign-package.json'), JSON.stringify(pack, null, 2) + '\n', { flag: 'wx' });
 
   const records = [], seeds = [0, 2, 42, 101];
-  for (const seed of seeds) for (const optionalHunt of [false, true]) {
+  for (const rulesetVersion of [NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION]) for (const seed of seeds) for (const optionalHunt of [false, true]) {
     const recipe = NECROMANCE_OPENING_AUDIT_CONTRACT.cases.find(c => c.id === 'ONE');
     const opening = runNecromanceOpeningPath(seed, recipe);
     let state = createNecromanceGame({ ...opening.input, rulesetVersion: NECROMANCE_SUPPLY_CONTACT_VERSION });
@@ -31,15 +31,18 @@ try {
       state = result.save;
       commands.push(command);
     };
-    send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_VERSION });
+    send({ kind: 'UPGRADE_EXECUTION', rulesetVersion });
     if (optionalHunt) send({ kind: 'RECOVER' });
     const clockBefore = state.world.tick;
     send({ kind: 'CAMPAIGN_ENTER' });
-    let battles = 0, surveyOnlyRun = 0, maximumConsecutiveSurveyOnlyDepths = 0;
-    for (let depth = 1; depth <= 8; depth++) {
-      assert.equal(state.campaign.depth, depth);
-      if (depth > 1) send({ kind: 'CAMPAIGN_SURVEY' });
+    let battles = 0, movementTicks = 0, surveyOnlyRun = 0, maximumConsecutiveSurveyOnlyDepths = 0;
+    const travelStops = rulesetVersion === NECROMANCE_CAMPAIGN_ROUTE_VERSION;
+    const entrySeq = state.events.nextSeq;
+    while (state.campaign.depth < 9) {
+      const { depth } = state.campaign;
       const hunted = depth === 2 && optionalHunt;
+      const surveyed = depth > 1 && (!travelStops || !hunted);
+      if (surveyed) send({ kind: 'CAMPAIGN_SURVEY' });
       if (hunted) {
         send({ kind: 'CAMPAIGN_HUNT' });
         for (let i = 0; state.combat.phase !== 'SETTLED'; i++) {
@@ -51,12 +54,17 @@ try {
         send({ kind: 'ACQUIRE', opportunityId: body.opportunityId, choice: 'ACQUIRE' });
         battles++;
       }
-      surveyOnlyRun = depth > 1 && !hunted ? surveyOnlyRun + 1 : 0;
+      surveyOnlyRun = surveyed && !hunted ? surveyOnlyRun + 1 : 0;
       maximumConsecutiveSurveyOnlyDepths = Math.max(maximumConsecutiveSurveyOnlyDepths, surveyOnlyRun);
+      const beforeMove = state.world.tick;
       send({ kind: 'CAMPAIGN_DESCEND' });
-      if (depth === 5) state = decodeNecromanceSave(encodeNecromanceSave(state));
+      movementTicks += state.world.tick - beforeMove;
+      if (state.campaign.depth === 5) state = decodeNecromanceSave(encodeNecromanceSave(state));
     }
     assert.equal(state.campaign.depth, 9);
+    const depthsTraversed = state.events.outbox.filter(event => event.seq >= entrySeq && event.kind === 'CAMPAIGN_REACHED').map(event => event.payload.depth);
+    assert.deepEqual(depthsTraversed, [2, 3, 4, 5, 6, 7, 8, 9]);
+    assert.equal(movementTicks, (9 - 1) * campaignEntryRules.moveTicks);
     assert.ok(!projectNecromanceStory(state, 'HISTORY').entries.some(e => e.sceneId === 'NB_BEAT_GUILD_CONTACT'));
     send({ kind: 'CAMPAIGN_CONTACT' });
     const scene = projectNecromanceStory(state, 'HISTORY').entries.find(e => e.sceneId === 'NB_BEAT_GUILD_CONTACT');
@@ -68,12 +76,18 @@ try {
     assert.equal(encodeNecromanceSave(state), saved);
     assert.equal(state.world.tick, reachedTick);
     assert.ok(!projectNecromanceStory(state, 'HISTORY').entries.some(e => e.sceneId === 'NB_BEAT_WATCHER_REVEALED'));
-    const stats = { seed, optionalHunt, reachedDepth: state.campaign.depth, ticks: reachedTick - clockBefore, battles,
+    const stats = { seed, rulesetVersion, optionalHunt, movementTicks, depthsTraversed, reachedDepth: state.campaign.depth, ticks: reachedTick - clockBefore, battles,
       surveys: commands.filter(c => c.operation.kind === 'CAMPAIGN_SURVEY').length,
       additionalRoundTrips: commands.filter(c => c.operation.kind === 'CAMPAIGN_RETURN').length,
       maximumConsecutiveSurveyOnlyDepths, commands: commands.length };
     records.push({ ...stats, initial: initial.receipts.initial, openingCommands: initial.receipts.commands, campaignCommands: commands,
       finalDigest: sha256(canonicalJson(state)) });
+  }
+  for (const current of records.filter(record => record.rulesetVersion === NECROMANCE_CAMPAIGN_ROUTE_VERSION)) {
+    const old = records.find(record => record.rulesetVersion === NECROMANCE_CAMPAIGN_VERSION && record.seed === current.seed && record.optionalHunt === current.optionalHunt);
+    assert.equal(current.commands, old.commands - (current.optionalHunt ? 9 : 8));
+    assert.equal(current.battles, old.battles);
+    assert.equal(current.surveys, current.optionalHunt ? 2 : 3);
   }
   const digest = sha256(canonicalJson(records));
   await writeFile(resolve(directory, 'campaign-paths.json'), JSON.stringify({ digest, records }, null, 2) + '\n', { flag: 'wx' });

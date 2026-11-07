@@ -1,11 +1,11 @@
-import { NECROMANCE_CAMPAIGN_VERSION } from '../story/NecromanceCampaignPackage.js';
+import { isNecromanceCampaignVersion } from '../story/NecromanceCampaignPackage.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 
 export const NECROMANCE_WORLD_VERSION = 'NB-WORLD-1.0.0';
 export const NECROMANCE_SUPPLY_CONTACT_VERSION = 'NB-SUPPLY-CONTACT-1.0.0';
 export const isNecromanceWorldVersion = (version: string) =>
-  version === NECROMANCE_WORLD_VERSION || version === NECROMANCE_SUPPLY_CONTACT_VERSION || version === NECROMANCE_CAMPAIGN_VERSION;
+  version === NECROMANCE_WORLD_VERSION || version === NECROMANCE_SUPPLY_CONTACT_VERSION || isNecromanceCampaignVersion(version);
 
 export const necromanceSupplyContactRules = { purchaseTicks: 1, treatmentTicks: 2 } as const;
 

@@ -1,0 +1,15 @@
+{
+  "url": "http://127.0.0.1:4174/necromance-opening.html",
+  "viewport": [
+    320,
+    568
+  ],
+  "depthBefore": 3,
+  "depthAfterUpgrade": 3,
+  "depthAfterMove": 5,
+  "tickBefore": 97,
+  "tickAfterUpgrade": 97,
+  "moveTicks": 6,
+  "originalArchived": true,
+  "pageErrors": []
+}

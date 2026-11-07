@@ -1,5 +1,5 @@
 import { campaignActionTicks } from '../narrative/NecromanceCampaignRuntime.js';
-import { NECROMANCE_CAMPAIGN_VERSION } from '@necromance/cardinal-engine';
+import { isNecromanceCampaignVersion } from '@necromance/cardinal-engine';
 import { NECROMANCE_SUPPLY_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion, necromanceSupplyContactRules,
   NecromanceOpeningRules, NecromanceSupplyRules,
   NecromanceWorldRules as Rules } from '@necromance/cardinal-engine';
@@ -33,7 +33,7 @@ export function initializeNecromanceWorld(s: NecromanceSave) {
   s.schemaVersion = '1.3.0';
   s.world = { tick: 0, ctbCarry: 0, manualPause: false, observation: null, optional: null,
     supply: createNecromanceSupply({ worldId: s.worldId, seed: s.identity.seed, rulesVersion: NECROMANCE_SUPPLY_VERSION }) };
-  if ([NECROMANCE_SUPPLY_CONTACT_VERSION, NECROMANCE_CAMPAIGN_VERSION].includes(s.rules.rulesetVersion)) initializeNecromanceSupplyContact(s);
+  if (s.rules.rulesetVersion === NECROMANCE_SUPPLY_CONTACT_VERSION || isNecromanceCampaignVersion(s.rules.rulesetVersion)) initializeNecromanceSupplyContact(s);
 }
 
 export function canClaimOpeningSalvage(s: NecromanceSave) {

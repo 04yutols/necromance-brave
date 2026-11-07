@@ -70,6 +70,7 @@ try {
     const campaignCheckpoint = artifacts.find(artifact => artifact.path.endsWith('/campaign-browser.json'));
     const campaign = campaignCheckpoint ? JSON.parse(await readFile(resolve(directory, campaignCheckpoint.path), 'utf8')) : null;
     const complete = passed && completeFrames && Boolean(checkpoint) && campaign?.depth === 9 &&
+      campaign.rulesetVersion === 'NB-CAMPAIGN-ENTRY-1.1.0' && campaign.travelStops?.join(',') === '1,2,5,8' &&
       campaign.reloadedScene && campaign.contactResultId && campaign.huntVictories.join(',') === '2' && !campaign.pageErrors.length;
     console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length, statistics: report.stats,
       frames, checkpoint, campaign, campaignCheckpoint, artifacts, output: step ? 'browser-artifacts' : directory,

@@ -6,6 +6,18 @@ import { validateNecromanceStoryCanon, NecromanceStoryPackage } from './Necroman
 
 export const NECROMANCE_CAMPAIGN_VERSION = 'NB-CAMPAIGN-ENTRY-1.0.0';
 export const campaignEntryRules = { firstDepth: 1, reachableDepth: 9, openingRouteEdges: 4, huntDepths: [2, 5, 8] as readonly number[], surveyTicks: 2, moveTicks: 3 } as const;
+export const NECROMANCE_CAMPAIGN_ROUTE_VERSION = 'NB-CAMPAIGN-ENTRY-1.1.0';
+export const isNecromanceCampaignVersion = (version: string) =>
+  version === NECROMANCE_CAMPAIGN_VERSION || version === NECROMANCE_CAMPAIGN_ROUTE_VERSION;
+export const campaignRouteRules = {
+  stops: [
+    { depth: 2, surveyLabel: '崩れた回廊の足場を確かめる' },
+    { depth: 5, surveyLabel: '分岐の道標を読み取る' },
+    { depth: 8, surveyLabel: '地下拠点へ続く階段を確かめる' },
+  ],
+  huntSecuresPassage: true,
+} as const;
+
 
 function reject(code: string, message: string): never { return necromanceFail(code, '$.campaign', 'GOV-03', message); }
 

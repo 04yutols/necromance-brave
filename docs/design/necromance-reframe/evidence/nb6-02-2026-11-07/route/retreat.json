@@ -1,0 +1,9 @@
+{
+  "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.1.0",
+  "seed": 0,
+  "retreatedDepth": 2,
+  "returnedToBase": true,
+  "passageRemainsUnconfirmed": true,
+  "reentryDepth": 2,
+  "replayed": true
+}

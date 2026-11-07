@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_CAMPAIGN_VERSION, NecromanceCampaignPackage } from '@necromance/cardinal-engine';
-import { applyNecromanceCommand, decodeNecromanceSave, encodeNecromanceSave, projectNecromanceStory } from '../index.js';
-import type { NecromanceSave, Operation } from '../index.js';
+import { NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION, NecromanceCampaignPackage, sha256, canonicalJson } from '@necromance/cardinal-engine';
+import { applyNecromanceCommand, decodeNecromanceSave, encodeNecromanceSave, createNecromanceGame, MemoryNecromanceAdapter, NecromanceSaveStore, projectNecromanceCampaign, projectNecromanceStory } from '../index.js';
+import type { Command, NecromanceSave, NewNecromanceGame, Operation } from '../index.js';
 
 const witness = '../../../../docs/design/necromance-reframe/evidence/nb5-03-2026-11-07/run/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-main/checkpoint.json';
 function send(s: NecromanceSave, kind: Operation) {
@@ -64,4 +64,37 @@ test('normal save moves one depth at a time and sees the city scene only after p
   assert.equal(reading.world!.tick, s.world!.tick);
   assert.deepEqual(reading.knowledge, s.knowledge);
   assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(reading)), reading);
+});
+
+const historicalPaths = '../../../../docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/entry/run/campaign-entry-audit/campaign-artifacts/campaign-paths.json';
+
+test('published city entry replays exactly and a mid-route upgrade keeps position, time and archived data', async () => {
+  const { records } = JSON.parse(readFileSync(new URL(historicalPaths, import.meta.url), 'utf8')) as {
+    records: { initial: NewNecromanceGame; openingCommands: Command[]; campaignCommands: Command[]; finalDigest: string }[];
+  };
+  const old = records[0];
+  let replay = createNecromanceGame(old.initial), midRoute: NecromanceSave | undefined;
+  for (const command of [...old.openingCommands, ...old.campaignCommands]) {
+    replay = applyNecromanceCommand(replay, command).save;
+    if (!midRoute && replay.campaign?.depth === 3) midRoute = replay;
+  }
+  assert.equal(sha256(canonicalJson(replay)), old.finalDigest);
+  assert.ok(midRoute);
+  const raw = encodeNecromanceSave(midRoute), adapter = new MemoryNecromanceAdapter(), store = new NecromanceSaveStore(adapter);
+  await store.import(raw);
+  await store.dispatch({ producerId: 'CAMPAIGN_MIGRATION', actionSeq: 1, commandId: 'CAMPAIGN_MIGRATION', expectedRevision: midRoute.revision,
+    operation: { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_ROUTE_VERSION } });
+  const upgraded = store.snapshot();
+  assert.deepEqual(upgraded.campaign, midRoute.campaign);
+  assert.deepEqual(upgraded.world, midRoute.world);
+  assert.deepEqual(upgraded.story, midRoute.story);
+  assert.equal((await adapter.read()).archives.at(-1)?.raw, raw);
+  assert.equal(projectNecromanceCampaign(upgraded).nextDepth, 5);
+  assert.throws(() => send(upgraded, { kind: 'CAMPAIGN_SURVEY' }), /CAMPAIGN_SURVEY_UNAVAILABLE/);
+  const next = send(upgraded, { kind: 'CAMPAIGN_DESCEND' });
+  assert.equal(next.campaign?.depth, 5);
+  assert.equal(next.world!.tick - upgraded.world!.tick, 6);
+  assert.deepEqual(next.events.outbox.filter(event => event.seq >= upgraded.events.nextSeq).map(event => event.payload.depth), [4, 5]);
+  assert.throws(() => send(next, { kind: 'CAMPAIGN_DESCEND' }), /CAMPAIGN_PASSAGE_UNCONFIRMED/);
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(next)), next);
 });

@@ -283,6 +283,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   expect(pageErrors).toEqual([]);
   await writeFile(info.outputPath('redeployed-checkpoint.json'), JSON.stringify(save, null, 2) + '\n');
   await run(page, 'return').click();
+  await page.setViewportSize({ width: 320, height: 568 });
   await expect(run(page, 'campaign-enable')).toBeEnabled();
   await tab(page, 'prep').click();
   await select(page, '準備のカテゴリ').selectOption('recovery');
@@ -292,20 +293,33 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'campaign-enable').click();
   await run(page, 'campaign-enter').click();
   await run(page, 'campaign-descend').click();
-  for (let depth = 2; depth <= 8; depth++) {
+  const beforeTravel = await stored(page);
+  for (const depth of [2, 5, 8]) {
     await expect(page.getByRole('heading', { name: '深度 ' + depth, exact: true })).toBeVisible();
-    await run(page, 'campaign-survey').click();
     if (depth === 2) {
+      await expect(run(page, 'campaign-survey')).toContainText('崩れた回廊の足場');
+      await expect(run(page, 'campaign-hunt')).toContainText('魔物を退けて道を確保');
+      await expect(run(page, 'campaign-survey')).toBeInViewport();
+      await expect(run(page, 'campaign-hunt')).toBeInViewport();
+      const choiceBottom = (await run(page, 'campaign-hunt').boundingBox())!;
+      const returnButton = (await run(page, 'campaign-return').boundingBox())!;
+      expect(returnButton.y).toBeGreaterThan(choiceBottom.y + choiceBottom.height);
+      await page.screenshot({ path: info.outputPath('campaign-route-choice-320x568.png') });
       await run(page, 'campaign-hunt').click();
       await expect(page.locator('[data-phase]')).toBeVisible();
       await finishBattle(page);
       await run(page, 'campaign-body-PASS').click();
-    }
+      await expect(run(page, 'campaign-survey')).toHaveCount(0);
+    } else await run(page, 'campaign-survey').click();
     await run(page, 'campaign-descend').click();
   }
   await expect(page.getByRole('heading', { name: '深度 9', exact: true })).toBeVisible();
   const city = await stored(page);
   expect(city.campaign!.contactResultId).toBeNull();
+  expect(city.campaign!.surveyed).toEqual([1, 2, 5, 8]);
+  const travel = city.events.outbox.filter(event => event.kind === 'CAMPAIGN_REACHED' && event.seq >= beforeTravel.events.nextSeq);
+  expect(travel.map(event => event.payload.depth)).toEqual([3, 4, 5, 6, 7, 8, 9]);
+  await page.screenshot({ path: info.outputPath('campaign-city-320x568.png') });
   await run(page, 'campaign-contact').click();
   await expect(page.getByText('地下拠点での最初の会話を記録しました。')).toBeVisible();
   const contact = await stored(page);
@@ -321,7 +335,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await writeFile(info.outputPath('campaign-browser.json'), JSON.stringify({
     depth: contact.campaign!.depth, contactResultId: contact.campaign!.contactResultId,
     migratedFrom: beforeCampaign.rules.rulesetVersion, rulesetVersion: contact.rules.rulesetVersion,
-    huntVictories: contact.campaign!.huntVictories, reloadedScene: true, pageErrors
+    huntVictories: contact.campaign!.huntVictories, travelStops: contact.campaign!.surveyed, reloadedScene: true, pageErrors
   }, null, 2) + '\n');
 });
 
