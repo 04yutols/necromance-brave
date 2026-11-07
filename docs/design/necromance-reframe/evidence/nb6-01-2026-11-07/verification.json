@@ -1,0 +1,756 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "NB6-01",
+  "taskStatus": "DONE",
+  "scope": "LOCAL_EXPEDITION_AUDIT_NOT_CAMPAIGN",
+  "passed": true,
+  "sourceBaseCommit": "fec6780e05467030902b3ecf1c4b3b2b30f33b09",
+  "binding": {
+    "family": "NECROMANCE",
+    "rulesetVersion": "NB-REGIONAL-AUDIT-1.0.0",
+    "foundationVersion": "1.0.0",
+    "foundationDigest": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+    "scalingVersion": "2.2.0",
+    "abilityVersion": "NRA-FOUNDATION-1.0.0",
+    "eventVersion": "NB-REGIONAL-AUDIT-EVENT-1.0.0",
+    "rulesDigest": "111a164eddfc921c0cd7b8014ebcf90db52541803f4eb507f91c8614520d8431"
+  },
+  "saveSchema": "1.5.0",
+  "profile": {
+    "name": "regional",
+    "steps": 12,
+    "counts": {
+      "regional-tests": 3,
+      "execution-contract-tests": 11,
+      "opening-world-tests": 8,
+      "gate-tests": 23,
+      "opening-ui-tests": 3
+    },
+    "sourceDigest": "a823e616ecfecbd75cd3cf713182bef8b523f0af56efb71fc244ef8029d7a7b9",
+    "planRevisionAtRun": "2026-11-07-nb6-01-verifying-1",
+    "report": "run/report.json",
+    "reportSha256": "dde3a9270eca8a6e656df8a2183740bfbc294044531c2812cbfb4898e7f3493a",
+    "logAndArtifactHashesVerified": true
+  },
+  "regional": {
+    "generated": 392,
+    "trials": 336,
+    "errors": 0,
+    "resumedCases": 84,
+    "seeds": [
+      42,
+      101,
+      65535,
+      4294967295
+    ],
+    "depths": [
+      2,
+      8,
+      9,
+      16,
+      17,
+      25,
+      34,
+      43,
+      51,
+      61,
+      73,
+      83,
+      93,
+      99
+    ],
+    "checks": {
+      "everySurveyExit": true,
+      "everyRegionOptionalVictory": true,
+      "ecology": true,
+      "responses": true,
+      "variedJobs": true,
+      "routeDifferences": true,
+      "difficultAlternatives": true,
+      "formationDifferences": true
+    },
+    "regions": [
+      {
+        "region": "NR_FALLEN_CAPITAL",
+        "rows": 48,
+        "surveyExits": 8,
+        "standardWins": 8,
+        "outcomes": {
+          "STANDARD_ADAPTED": {
+            "trials": 8,
+            "wins": 8,
+            "hpConsumed": 277,
+            "actions": 31
+          },
+          "STANDARD_OFFENSE": {
+            "trials": 8,
+            "wins": 8,
+            "hpConsumed": 259,
+            "actions": 22
+          },
+          "LOW_GROWTH_ADAPTED": {
+            "trials": 8,
+            "wins": 8,
+            "hpConsumed": 783,
+            "actions": 62
+          },
+          "OLD_WEAPON_ADAPTED": {
+            "trials": 8,
+            "wins": 8,
+            "hpConsumed": 277,
+            "actions": 31
+          },
+          "UNDERPREPARED_SOLO": {
+            "trials": 8,
+            "wins": 8,
+            "hpConsumed": 3492,
+            "actions": 70
+          }
+        }
+      },
+      {
+        "region": "NR_GHOST_CITY",
+        "rows": 48,
+        "surveyExits": 8,
+        "standardWins": 8,
+        "outcomes": {
+          "STANDARD_ADAPTED": {
+            "trials": 8,
+            "wins": 8,
+            "hpConsumed": 0,
+            "actions": 16
+          },
+          "STANDARD_OFFENSE": {
+            "trials": 8,
+            "wins": 8,
+            "hpConsumed": 0,
+            "actions": 16
+          },
+          "LOW_GROWTH_ADAPTED": {
+            "trials": 8,
+            "wins": 8,
+            "hpConsumed": 0,
+            "actions": 24
+          },
+          "OLD_WEAPON_ADAPTED": {
+            "trials": 8,
+            "wins": 8,
+            "hpConsumed": 0,
+            "actions": 16
+          },
+          "UNDERPREPARED_SOLO": {
+            "trials": 8,
+            "wins": 8,
+            "hpConsumed": 0,
+            "actions": 77
+          }
+        }
+      },
+      {
+        "region": "NR_FORGOTTEN_RIDGE",
+        "rows": 24,
+        "surveyExits": 4,
+        "standardWins": 4,
+        "outcomes": {
+          "STANDARD_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 16
+          },
+          "STANDARD_OFFENSE": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 12
+          },
+          "LOW_GROWTH_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 22
+          },
+          "OLD_WEAPON_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 16
+          },
+          "UNDERPREPARED_SOLO": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 41
+          }
+        }
+      },
+      {
+        "region": "NR_WAR_FORT",
+        "rows": 24,
+        "surveyExits": 4,
+        "standardWins": 4,
+        "outcomes": {
+          "STANDARD_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 22
+          },
+          "STANDARD_OFFENSE": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 15
+          },
+          "LOW_GROWTH_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 33
+          },
+          "OLD_WEAPON_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 22
+          },
+          "UNDERPREPARED_SOLO": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 4270,
+            "actions": 115
+          }
+        }
+      },
+      {
+        "region": "NR_OLD_TEMPLE",
+        "rows": 24,
+        "surveyExits": 4,
+        "standardWins": 4,
+        "outcomes": {
+          "STANDARD_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 20
+          },
+          "STANDARD_OFFENSE": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 14
+          },
+          "LOW_GROWTH_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 28
+          },
+          "OLD_WEAPON_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 20
+          },
+          "UNDERPREPARED_SOLO": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 6955,
+            "actions": 112
+          }
+        }
+      },
+      {
+        "region": "NR_WAILING_BASIN",
+        "rows": 24,
+        "surveyExits": 4,
+        "standardWins": 4,
+        "outcomes": {
+          "STANDARD_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 28
+          },
+          "STANDARD_OFFENSE": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 19
+          },
+          "LOW_GROWTH_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 59
+          },
+          "OLD_WEAPON_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 28
+          },
+          "UNDERPREPARED_SOLO": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 180
+          }
+        }
+      },
+      {
+        "region": "NR_DEEP_GATEWAY",
+        "rows": 24,
+        "surveyExits": 4,
+        "standardWins": 4,
+        "outcomes": {
+          "STANDARD_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 3694,
+            "actions": 49
+          },
+          "STANDARD_OFFENSE": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 7781,
+            "actions": 26
+          },
+          "LOW_GROWTH_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 4153,
+            "actions": 92
+          },
+          "OLD_WEAPON_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 3694,
+            "actions": 49
+          },
+          "UNDERPREPARED_SOLO": {
+            "trials": 4,
+            "wins": 1,
+            "hpConsumed": 33207,
+            "actions": 162
+          }
+        }
+      },
+      {
+        "region": "NR_CORRUPT_FOREST",
+        "rows": 24,
+        "surveyExits": 4,
+        "standardWins": 4,
+        "outcomes": {
+          "STANDARD_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 40
+          },
+          "STANDARD_OFFENSE": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 24
+          },
+          "LOW_GROWTH_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 52
+          },
+          "OLD_WEAPON_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 40
+          },
+          "UNDERPREPARED_SOLO": {
+            "trials": 4,
+            "wins": 2,
+            "hpConsumed": 0,
+            "actions": 290
+          }
+        }
+      },
+      {
+        "region": "NR_CASTLE_GATE",
+        "rows": 24,
+        "surveyExits": 4,
+        "standardWins": 4,
+        "outcomes": {
+          "STANDARD_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 81
+          },
+          "STANDARD_OFFENSE": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 51
+          },
+          "LOW_GROWTH_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 112
+          },
+          "OLD_WEAPON_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 88
+          },
+          "UNDERPREPARED_SOLO": {
+            "trials": 4,
+            "wins": 0,
+            "hpConsumed": 53120,
+            "actions": 152
+          }
+        }
+      },
+      {
+        "region": "NR_CASTLE_LABS",
+        "rows": 24,
+        "surveyExits": 4,
+        "standardWins": 4,
+        "outcomes": {
+          "STANDARD_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 106
+          },
+          "STANDARD_OFFENSE": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 65
+          },
+          "LOW_GROWTH_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 132
+          },
+          "OLD_WEAPON_ADAPTED": {
+            "trials": 4,
+            "wins": 4,
+            "hpConsumed": 0,
+            "actions": 119
+          },
+          "UNDERPREPARED_SOLO": {
+            "trials": 4,
+            "wins": 0,
+            "hpConsumed": 60220,
+            "actions": 152
+          }
+        }
+      },
+      {
+        "region": "NR_THRONE_APPROACH",
+        "rows": 48,
+        "surveyExits": 8,
+        "standardWins": 8,
+        "outcomes": {
+          "STANDARD_ADAPTED": {
+            "trials": 8,
+            "wins": 8,
+            "hpConsumed": 0,
+            "actions": 244
+          },
+          "STANDARD_OFFENSE": {
+            "trials": 8,
+            "wins": 8,
+            "hpConsumed": 0,
+            "actions": 142
+          },
+          "LOW_GROWTH_ADAPTED": {
+            "trials": 8,
+            "wins": 8,
+            "hpConsumed": 0,
+            "actions": 276
+          },
+          "OLD_WEAPON_ADAPTED": {
+            "trials": 8,
+            "wins": 8,
+            "hpConsumed": 0,
+            "actions": 280
+          },
+          "UNDERPREPARED_SOLO": {
+            "trials": 8,
+            "wins": 0,
+            "hpConsumed": 138900,
+            "actions": 304
+          }
+        }
+      }
+    ],
+    "groups": [
+      {
+        "profile": "STANDARD",
+        "strategy": "SURVEY",
+        "trials": 56,
+        "reachedExit": 56,
+        "hpConsumed": 0,
+        "actions": 0
+      },
+      {
+        "profile": "STANDARD",
+        "strategy": "ADAPTED",
+        "trials": 56,
+        "reachedExit": 56,
+        "hpConsumed": 3971,
+        "actions": 653
+      },
+      {
+        "profile": "STANDARD",
+        "strategy": "OFFENSE",
+        "trials": 56,
+        "reachedExit": 56,
+        "hpConsumed": 8040,
+        "actions": 406
+      },
+      {
+        "profile": "LOW_GROWTH",
+        "strategy": "ADAPTED",
+        "trials": 56,
+        "reachedExit": 56,
+        "hpConsumed": 4936,
+        "actions": 892
+      },
+      {
+        "profile": "OLD_WEAPON",
+        "strategy": "ADAPTED",
+        "trials": 56,
+        "reachedExit": 56,
+        "hpConsumed": 3971,
+        "actions": 709
+      },
+      {
+        "profile": "UNDERPREPARED",
+        "strategy": "SOLO",
+        "trials": 56,
+        "reachedExit": 35,
+        "hpConsumed": 300164,
+        "actions": 1655
+      }
+    ],
+    "artifact": {
+      "path": "regional-audit.json.gz",
+      "sha256": "bcc7a08be6a107c41a7630873591eb350a0dcaa7d813892bb542970883e87742",
+      "rawSha256": "f06999ddb882929113ad1fd4bd54e3871fa142512251c1388a31ba7242e62ca4",
+      "bytes": 96907
+    }
+  },
+  "retreat": "retreat-and-survey.json",
+  "experienceReplay": {
+    "depth": 25,
+    "seed": 42,
+    "canonicalXp": 6250,
+    "recipients": 5
+  },
+  "gates": {
+    "regional": {
+      "status": "PASSED",
+      "scope": "LOCAL_EXPEDITION_AUDIT_NOT_CAMPAIGN"
+    },
+    "supplyContact": {
+      "status": "NOT_EVALUATED",
+      "scope": "ONE_OPENING_FACTION_CONTACT_NOTICES_AND_TRADE"
+    },
+    "openingWorld": {
+      "status": "NOT_EVALUATED",
+      "scope": "SHARED_OPENING_WORLD_NOT_FULL_WORLD"
+    },
+    "supply": {
+      "status": "NOT_EVALUATED",
+      "scope": "INDEPENDENT_B0_SUPPLY_RUNTIME"
+    },
+    "naturalPlayBrowser": {
+      "status": "NOT_EVALUATED",
+      "scope": "NORMAL_BROWSER_JOURNEY_NOT_HUMAN_REVIEW"
+    },
+    "presentationUi": {
+      "status": "NOT_EVALUATED",
+      "scope": "COMMITTED_COMBAT_PRESENTATION_AND_MEDIA_CONTROLS"
+    },
+    "tacticalUi": {
+      "status": "NOT_EVALUATED",
+      "scope": "REGISTERED_TACTICAL_UI_AND_ISOLATED_FORM"
+    },
+    "openingUi": {
+      "status": "NOT_EVALUATED",
+      "scope": "NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB"
+    },
+    "display": {
+      "status": "NOT_EVALUATED",
+      "scope": "CHROME_DISPLAY_BASELINES_AND_LEGACY_UI_COMPATIBILITY"
+    },
+    "story": {
+      "status": "NOT_EVALUATED",
+      "scope": "REGISTERED_OPENING_NARRATIVE_ONLY_NOT_FULL_CHAPTER_GAME"
+    },
+    "opening": {
+      "status": "NOT_EVALUATED",
+      "scope": "HEADLESS_OPENING_ROUTES_RESULTS_KNOWLEDGE_NOT_FORMAL_NARRATIVE_BAKE"
+    },
+    "nb2": {
+      "status": "NOT_EVALUATED",
+      "scope": "HEADLESS_LIFECYCLE_COMMAND_FORM_AND_CONTROLLED_COMBAT_ONLY"
+    },
+    "nb1": {
+      "status": "NOT_EVALUATED",
+      "scope": "FOUNDATION_CONTRACT_STATIC_AUTHORING_AND_PROVENANCE_ONLY"
+    },
+    "game": {
+      "status": "NOT_READY",
+      "reason": "Later runtime, reachability, natural-play and device evidence is unavailable. Task DONE labels and legacy tests cannot satisfy this gate."
+    }
+  },
+  "notExecuted": [
+    {
+      "id": "acquisition-save-runtime",
+      "tasks": [
+        "NB2-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented lifecycle requires its explicit runtime tests in this run."
+    },
+    {
+      "id": "combat-runtime",
+      "tasks": [
+        "NB2-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Command combat is only verified by its explicit runtime profile."
+    },
+    {
+      "id": "form-runtime",
+      "tasks": [
+        "NB2-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented transformation requires its explicit runtime tests in this run."
+    },
+    {
+      "id": "combat-1000",
+      "tasks": [
+        "NB2-04"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented 1000-trial audit requires its complete runtime evidence in this run; legacy trials cannot satisfy it."
+    },
+    {
+      "id": "opening-runtime",
+      "tasks": [
+        "NB3-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Implemented opening routes/results/knowledge require their runtime tests and full normal-command paths in this run."
+    },
+    {
+      "id": "playable-narrative",
+      "tasks": [
+        "NB3-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Registered opening narrative requires its engine/runtime/export tests and full normal-command reachability evidence in this run."
+    },
+    {
+      "id": "full-chapter-narrative",
+      "tasks": [
+        "NB6-01",
+        "NB6-02"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Twelve chapters and EX have static causal definitions only; opening reachability does not establish later chapter runtime or prose."
+    },
+    {
+      "id": "display-baseline",
+      "tasks": [
+        "NB4-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Display baselines require the matching Chrome captures and legacy UI regression in this run."
+    },
+    {
+      "id": "opening-ui",
+      "tasks": [
+        "NB4-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires the normal opening journey, Chrome IndexedDB and five screens in four viewports."
+    },
+    {
+      "id": "tactical-ui",
+      "tasks": [
+        "NB4-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires the normal UI commands, portrait matrix and isolated form study."
+    },
+    {
+      "id": "presentation-ui",
+      "tasks": [
+        "NB4-04"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires Chrome with committed visual and media cues and isolated form/rescue layouts."
+    },
+    {
+      "id": "natural-play-browser",
+      "tasks": [
+        "NB4-05"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires recorded normal browser journeys with input, replay and reload evidence."
+    },
+    {
+      "id": "supply-runtime",
+      "tasks": [
+        "NB5-01"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires real crew actions, conservation, outcomes and replay in this run."
+    },
+    {
+      "id": "opening-world-runtime",
+      "tasks": [
+        "NB5-02"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires the shared opening clock, actual claim arbitration, and durable pause/resume in this run."
+    },
+    {
+      "id": "opening-supply-contact",
+      "tasks": [
+        "NB5-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Requires normal UI contact, contextual notice, trade, treatment and durable observation evidence."
+    },
+    {
+      "id": "world-runtime",
+      "tasks": [
+        "NB6-04"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Multiple factions and later chapter world expansion are outside the opening supply case."
+    },
+    {
+      "id": "ui-natural-device-release",
+      "tasks": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02",
+        "NB7-03"
+      ],
+      "status": "NOT_EXECUTED",
+      "reason": "Human natural-play review, devices and publication require separate evidence."
+    }
+  ]
+}

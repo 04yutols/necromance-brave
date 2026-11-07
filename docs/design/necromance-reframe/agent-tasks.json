@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-07-nb5-03-done-1",
+  "planRevision": "2026-11-07-nb6-01-done-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -536,6 +536,13 @@
       "availability": "EXISTING",
       "prerequisites": [],
       "note": "Requires fresh --output, Chrome and localhost MCP SSE. Game remains NOT_READY."
+    },
+    "verify-necromance-regional": {
+      "command": "npm run verify:necromance:regional",
+      "kind": "NPM_SCRIPT",
+      "availability": "EXISTING",
+      "prerequisites": [],
+      "note": "Requires a fresh --output, local Chrome and localhost MCP SSE. Game remains NOT_READY."
     }
   },
   "verificationProfiles": {
@@ -906,6 +913,16 @@
       "plannedChecks": [
         "Verify one contextual notice, observed-only information, shared salvage choice, stock and wallet, field healing and replay.",
         "Retain prior opening save/replay, automatic turns and separate human/device review."
+      ],
+      "requiresHumanOrDevice": false
+    },
+    "necromance-regional": {
+      "commands": [
+        "verify-necromance-regional"
+      ],
+      "plannedChecks": [
+        "Audit 98 depths across four seeds and compare canonical combat, route gates, rewards and fallback under different formation, growth, weapon and response cases.",
+        "Check exact replay, audit storage isolation, CLI/stdio/localhost SSE and the existing normal opening."
       ],
       "requiresHumanOrDevice": false
     }
@@ -3075,7 +3092,7 @@
       "id": "NB6-01",
       "stage": "NB6",
       "title": "地域・深度ごとの生態、死霊、術式、依頼の生成",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB2-04",
@@ -3101,12 +3118,15 @@
         "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/design/necromance-reframe/abyss-chapter-design.md",
+        "docs/specs/necromance_regional_spec.md"
       ],
       "entryPoints": [
-        "packages/cardinal-engine/src/ecosystem/CardinalMonsterAndSoulGenerator.ts",
-        "packages/cardinal-engine/src/dungeon/CardinalDungeonDAGGenerator.ts",
-        "packages/cardinal-engine/src/floors/CardinalFloorPackage.ts"
+        "packages/cardinal-engine/src/execution/NecromanceRegionalRules.ts",
+        "packages/core-runtime/src/necromance/NecromanceRegionalRuntime.ts",
+        "packages/cardinal-mcp/src/execution/api.ts",
+        "scripts/audit-necromance-regional.mjs"
       ],
       "changeScope": [
         "packages/cardinal-engine/",
@@ -3117,19 +3137,29 @@
         "scripts/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "package.json",
+        "docs/design/necromance-reframe/evidence/nb6-01-2026-11-07/"
       ],
       "deliverables": [
-        "地域・深度ごとの生態、死霊、術式、依頼の生成"
+        "地域・深度ごとの生態、死霊、術式、依頼の生成",
+        "地域生成版と正規Scaler・CTBによる局地遠征の隔離実行版",
+        "生成・読み取りMCPと独立した再現可能な地域監査"
       ],
       "verificationProfiles": [
-        "engine",
-        "world"
+        "necromance-regional"
       ],
       "acceptanceCriteria": [
         "生態、環境、支配、魂の異常、補給事情の変化が編成・対処・探索先を変える。複数シード、育成度、術式、武器の代表条件で到達可能性と報酬・経済・難易度を新規則で監査する"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb6-01-2026-11-07/review.md",
+        "docs/design/necromance-reframe/evidence/nb6-01-2026-11-07/verification.json",
+        "docs/design/necromance-reframe/evidence/nb6-01-2026-11-07/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb6-01-2026-11-07/run/regional-audit/stdout.txt",
+        "docs/design/necromance-reframe/evidence/nb6-01-2026-11-07/run/regional-audit/regional-artifacts/regional-audit.json.gz",
+        "docs/design/necromance-reframe/evidence/nb6-01-2026-11-07/retreat-and-survey.json"
+      ]
     },
     {
       "id": "NB6-02",

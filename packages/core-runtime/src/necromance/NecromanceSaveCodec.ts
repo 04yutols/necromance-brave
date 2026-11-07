@@ -13,8 +13,8 @@ export function decodeNecromanceSave(raw: unknown): NecromanceSave {
   const json = strictJson(value);
   if (!value || typeof value !== 'object' || Array.isArray(value)) fail('INVALID_SHAPE');
   const schema = (value as Record<string, unknown>).schemaVersion;
-  exact(value, ['kind', 'schemaVersion', 'rules', 'worldId', 'revision', 'identity', 'actors', 'ownership', 'inventory', 'progression', 'expedition', 'combat', 'events', 'receipts', ...(['1.1.0', '1.2.0', '1.3.0', '1.4.0'].includes(schema as string) ? ['story', 'knowledge', 'presentation'] : []), ...((schema === '1.3.0' || schema === '1.4.0') ? ['world'] : [])]);
-  if (value.kind !== 'NECROMANCE' || !['1.0.0', '1.1.0', '1.2.0', '1.3.0', '1.4.0'].includes(value.schemaVersion as string)) fail('UNSUPPORTED_SAVE');
+  exact(value, ['kind', 'schemaVersion', 'rules', 'worldId', 'revision', 'identity', 'actors', 'ownership', 'inventory', 'progression', 'expedition', 'combat', 'events', 'receipts', ...(['1.1.0', '1.2.0', '1.3.0', '1.4.0'].includes(schema as string) ? ['story', 'knowledge', 'presentation'] : []), ...((schema === '1.3.0' || schema === '1.4.0') ? ['world'] : []), ...(schema === '1.5.0' ? ['regional'] : [])]);
+  if (value.kind !== 'NECROMANCE' || !['1.0.0', '1.1.0', '1.2.0', '1.3.0', '1.4.0', '1.5.0'].includes(value.schemaVersion as string)) fail('UNSUPPORTED_SAVE');
   const candidate = value as unknown as NecromanceSave;
   exact(candidate.receipts, ['initial', 'commands', 'byProducer']);
   if (!Array.isArray(candidate.receipts.commands)) fail('INVALID_HISTORY');

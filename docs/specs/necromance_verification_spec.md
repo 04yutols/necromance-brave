@@ -117,3 +117,7 @@ storyの専用engine/runtime/export/APIテストと完全到達監査が成功�
 ## NB5-03の補給隊との接触
 
 `npm run verify:necromance:supply-contact -- --output dist/necromance-verification/supply-contact-UNIQUE` は序盤共有時計の既存検証、通常Chromeでの同じ場所での接触と通知・取引・再読込・手当て、本筋と寄り道の通常プレイ、CLI・stdio・localhost SSEの公開射影を実行する。成功時に `opening-supply-contact` を `notExecuted` から外す。複数勢力、初見の人手評価、実機は残し、gameは `NOT_READY`。 [序盤共有世界の契約](necromance_opening_world_spec.md)
+
+## NB6-01の局地遠征
+
+regional profileは生成392件、正規CTBと局地経路を使う336条件、途中再開84件、CLI・stdio・localhost SSE、序盤保存とChrome通常経路の回帰を実行する。成功時に regional-expedition-audit の項目だけを実証し、gameは NOT_READY。 [地域生成と局地遠征](necromance_regional_spec.md)

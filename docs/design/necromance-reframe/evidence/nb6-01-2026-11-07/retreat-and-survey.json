@@ -1,0 +1,70 @@
+{
+  "depth": 99,
+  "seed": 42,
+  "outcome": "DEFEAT",
+  "safeCamp": true,
+  "reachedExitAfterRecovery": true,
+  "extraColSpent": 0,
+  "baselineArtifactSha256": "bcc7a08be6a107c41a7630873591eb350a0dcaa7d813892bb542970883e87742",
+  "commands": [
+    {
+      "producerId": "RETREAT_REPLAY",
+      "commandId": "RETREAT_1",
+      "actionSeq": 1,
+      "expectedRevision": 89,
+      "operation": {
+        "kind": "RECOVER"
+      }
+    },
+    {
+      "producerId": "RETREAT_REPLAY",
+      "commandId": "RETREAT_2",
+      "actionSeq": 2,
+      "expectedRevision": 90,
+      "operation": {
+        "kind": "REGIONAL_MOVE",
+        "destination": "APPROACH"
+      }
+    },
+    {
+      "producerId": "RETREAT_REPLAY",
+      "commandId": "RETREAT_3",
+      "actionSeq": 3,
+      "expectedRevision": 91,
+      "operation": {
+        "kind": "REGIONAL_MOVE",
+        "destination": "SURVEY"
+      }
+    },
+    {
+      "producerId": "RETREAT_REPLAY",
+      "commandId": "RETREAT_4",
+      "actionSeq": 4,
+      "expectedRevision": 92,
+      "operation": {
+        "kind": "REGIONAL_WORK"
+      }
+    },
+    {
+      "producerId": "RETREAT_REPLAY",
+      "commandId": "RETREAT_5",
+      "actionSeq": 5,
+      "expectedRevision": 93,
+      "operation": {
+        "kind": "REGIONAL_MOVE",
+        "destination": "EXIT"
+      }
+    },
+    {
+      "producerId": "RETREAT_REPLAY",
+      "commandId": "RETREAT_6",
+      "actionSeq": 6,
+      "expectedRevision": 94,
+      "operation": {
+        "kind": "REGIONAL_RETURN"
+      }
+    }
+  ],
+  "sourceTrialDigest": "766e44e08bc060ba7e5e0baa3d4322a5e7c963c55411040ba9e0a41349ed0021",
+  "finalDigest": "66846bba7d894157f1e89fa388b0bb96c5c87ad6d8af32bda2a768047936c905"
+}

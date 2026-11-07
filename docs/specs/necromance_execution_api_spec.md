@@ -32,3 +32,7 @@ capabilitiesの最新実行版は `NB-WORLD-1.0.0` となり、`openingWorldRunt
 ## NB5-03の補給隊との接触
 
 capabilities の最新実行版を `NB-SUPPLY-CONTACT-1.0.0` とし、`openingSupplyContact` を公開する。既存の序盤progressは対応する保存でだけ `world.contact` を追加し、直接の接触可否、観測した報告、拠点にいる場合の取引、本人の携行薬と手当て可否を返す。旧保存の射影とNB2監査の既定版を保つ。 [序盤共有世界の契約](necromance_opening_world_spec.md)
+
+## NB6-01の局地遠征
+
+`cardinal_generate_necromance_region` は生成器版・深度2〜99・seedを受け取る。`cardinal_get_necromance_regional_progress` は `NB-REGIONAL-AUDIT-1.0.0` の設定済み監査保存を再生して現在地と選べる行き先を返す。二つとも書込みなし。最新通常実行版は従来の補給隊版。 [地域生成と局地遠征](necromance_regional_spec.md)
