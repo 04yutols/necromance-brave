@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: campaign bake retains the fixed canon, budgets and EX disclosure gates
+ok 1 - campaign bake retains the fixed canon, budgets and EX disclosure gates
+  ---
+  duration_ms: 19.169792
+  type: 'test'
+  ...
+# Subtest: normal save moves one depth at a time and sees the city scene only after personal contact
+ok 2 - normal save moves one depth at a time and sees the city scene only after personal contact
+  ---
+  duration_ms: 185.331167
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 415.524667

@@ -1,7 +1,7 @@
 import { NecromanceAuthoring, NecromanceRules as Rules, NecromanceOpeningRules } from '@necromance/cardinal-engine';
 import type { NecromancePolicy } from '@necromance/cardinal-engine';
 import { abilityUnavailable, canReleaseNecromanceBinding, formActionUnavailable, formAllowsDemon,
-  hasOpeningRuntime, getNecromanceOpeningProgress, predictNecromanceUndeadAction } from '@necromance/core-runtime';
+  hasOpeningRuntime, getNecromanceOpeningProgress, projectNecromanceCampaign, predictNecromanceUndeadAction } from '@necromance/core-runtime';
 import type { Directive, NecromanceSave, Operation, Participant } from '@necromance/core-runtime';
 import { battleArtwork } from './BattleArtwork.js';
 import { describeBattleCue } from './BattlePlayback.js';
@@ -191,7 +191,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       ${ready && binding && demon ? '<div class="no-controls">' + selectField('battleBinding', '魔神技での拘束の扱い', [['KEEP','拘束を維持'],['RELEASE','魔神の打撃で拘束を放出']], isRelease ? 'RELEASE' : 'KEEP') + '</div>' : ''}
       ${mode !== 'NONE' ? '<p>行動画面で技を選ぶと確定します。</p>' : ''}`,
   };
-  const where = hasOpeningRuntime(save) ? getNecromanceOpeningProgress(save).location.label :
+  const where = save.campaign?.active ? projectNecromanceCampaign(save).label : hasOpeningRuntime(save) ? getNecromanceOpeningProgress(save).location.label :
     ctrl.objective === 'RESCUE' ? '救援の検証戦' : '魔神化の検証戦';
   const tabs = [['actions', '行動'], ['directive', '指示'], ['status', '状態'], ['form', '魔神化'], ['media', '演出']] as const;
   return { ready, commands, cueText,

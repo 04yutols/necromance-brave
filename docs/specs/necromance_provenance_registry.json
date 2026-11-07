@@ -73,6 +73,7 @@
         "packages/cardinal-engine/src/skills/CardinalTelemetryRules.ts",
         "packages/cardinal-engine/src/skills/CardinalTelemetrySynthesizer.ts",
         "packages/cardinal-engine/src/skills/CardinalUniqueSkillSynthesizer.ts",
+        "packages/cardinal-engine/src/story/NecromanceCampaignPackage.ts",
         "packages/cardinal-engine/src/story/NecromanceStoryContract.ts",
         "packages/cardinal-engine/src/story/NecromanceStoryPackage.ts",
         "packages/cardinal-engine/src/text/HybridCardinalTextProvider.ts",
@@ -179,6 +180,7 @@
         "packages/core-runtime/src/index.ts",
         "packages/core-runtime/src/loot/CardinalLootResolver.ts",
         "packages/core-runtime/src/narrative/NarrativeRuntime.ts",
+        "packages/core-runtime/src/narrative/NecromanceCampaignRuntime.ts",
         "packages/core-runtime/src/narrative/NecromanceOpeningRuntime.ts",
         "packages/core-runtime/src/narrative/NecromanceStoryRuntime.ts",
         "packages/core-runtime/src/necromance/NecromanceCombat.ts",
@@ -301,6 +303,8 @@
     "docs/specs/necromance_authoring_manifest.json",
     "docs/specs/necromance_authoring_pipeline_spec.md",
     "docs/specs/necromance_battle_presentation_spec.md",
+    "docs/specs/necromance_campaign_intent.json",
+    "docs/specs/necromance_campaign_spec.md",
     "docs/specs/necromance_display_baseline_spec.md",
     "docs/specs/necromance_execution_api_spec.md",
     "docs/specs/necromance_execution_spec.md",
@@ -433,6 +437,7 @@
     "docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/save-v3-audit.json",
     "docs/design/necromance-reframe/evidence/nb3-03-2026-11-05/save-story-return.json",
     "docs/design/necromance-reframe/evidence/nb4-01-2026-11-06/run/display-baselines/browser-artifacts/tests/necromance-display-registered-display-normal-at-390x844/normal-390x844.png",
+    "docs/design/necromance-reframe/evidence/nb5-03-2026-11-07/run/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-main/checkpoint.json",
     "package-lock.json",
     "package.json",
     "packages/cardinal-engine/package.json",
@@ -440,6 +445,7 @@
     "packages/cardinal-mcp/package.json",
     "packages/cardinal-mcp/tsconfig.json",
     "packages/core-runtime/package.json",
+    "packages/core-runtime/src/__tests__/necromance-campaign.test.ts",
     "packages/core-runtime/src/__tests__/necromance-regional.test.ts",
     "packages/core-runtime/src/__tests__/necromance-supply.test.ts",
     "packages/core-runtime/src/__tests__/necromance-world.test.ts",
@@ -473,6 +479,7 @@
     "packages/ui-client/tsconfig.json",
     "packages/ui-client/vite.config.ts",
     "scripts/audit-necromance-authoring.mjs",
+    "scripts/audit-necromance-campaign.mjs",
     "scripts/audit-necromance-combat.mjs",
     "scripts/audit-necromance-display.mjs",
     "scripts/audit-necromance-foundation.mjs",
@@ -588,7 +595,8 @@
       "builtDirectory": "packages/cardinal-engine/dist/generated/necromance/story",
       "copies": {
         "intent.json": "docs/specs/necromance_story_intent.json",
-        "catalog.json": "docs/specs/necromance_authoring_catalog.json"
+        "catalog.json": "docs/specs/necromance_authoring_catalog.json",
+        "campaign-intent.json": "docs/specs/necromance_campaign_intent.json"
       },
       "provenanceFile": "provenance.json"
     }
@@ -603,6 +611,8 @@
       "docs/specs/necromance_authoring_manifest.json",
       "docs/specs/necromance_authoring_pipeline_spec.md",
       "docs/specs/necromance_battle_presentation_spec.md",
+      "docs/specs/necromance_campaign_intent.json",
+      "docs/specs/necromance_campaign_spec.md",
       "docs/specs/necromance_display_baseline_spec.md",
       "docs/specs/necromance_execution_api_spec.md",
       "docs/specs/necromance_execution_spec.md",

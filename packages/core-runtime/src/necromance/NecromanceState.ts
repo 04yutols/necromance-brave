@@ -1,3 +1,4 @@
+import type { CampaignProgress } from '../narrative/NecromanceCampaignRuntime.js';
 import type { NecromanceRegionalProfile } from '@necromance/cardinal-engine';
 import type { RegionalExpedition } from './NecromanceRegionalRuntime.js';
 import type { NecromanceWorldState } from '../world/NecromanceWorldRuntime.js';
@@ -10,6 +11,7 @@ export type Operation =
   | { kind: 'REGIONAL_CONFIGURE'; depth: number; profile: NecromanceRegionalProfile }
   | { kind: 'REGIONAL_PROVISION' | 'REGIONAL_WORK' | 'REGIONAL_RETURN' }
   | { kind: 'REGIONAL_MOVE'; destination: 'APPROACH' | 'SURVEY' | 'HABITAT' | 'EXIT' }
+  | { kind: 'CAMPAIGN_ENTER' | 'CAMPAIGN_RETURN' | 'CAMPAIGN_DESCEND' | 'CAMPAIGN_SURVEY' | 'CAMPAIGN_HUNT' | 'CAMPAIGN_CONTACT' }
   | { kind: 'WORLD_WAIT'; ticks: number }
   | { kind: 'WORLD_SET_PAUSE'; paused: boolean }
   | { kind: 'WORLD_CLAIM_SALVAGE' }
@@ -77,7 +79,7 @@ export interface OpeningKnowledge {
   factsByViewer: Record<string, Record<string, { sourceResultId: string; observationId: string; observedByCommandId: string | null; observedAtRevision: number }>>;
 }
 export interface NecromanceSave {
-  kind: 'NECROMANCE'; schemaVersion: '1.0.0' | '1.1.0' | '1.2.0' | '1.3.0' | '1.4.0' | '1.5.0'; rules: ReturnType<typeof NecromanceExecutionRules.binding>; worldId: string; revision: number;
+  kind: 'NECROMANCE'; schemaVersion: '1.0.0' | '1.1.0' | '1.2.0' | '1.3.0' | '1.4.0' | '1.5.0' | '1.6.0'; rules: ReturnType<typeof NecromanceExecutionRules.binding>; worldId: string; revision: number;
   identity: { protagonistId: string; cohabitingSoulId: string; name: string; seed: number; prngStates: { combat: number } };
   actors: { undeadById: Record<string, Individual>; releasedIds: string[] };
   ownership: { ownedIds: string[]; deployedIds: string[]; opportunities: Opportunity[] };
@@ -88,6 +90,7 @@ export interface NecromanceSave {
   story?: OpeningStory; knowledge?: OpeningKnowledge; presentation?: { acknowledgedResultIds: string[]; narrative?: NarrativePresentation };
   combat: Battle | null;
   world?: NecromanceWorldState;
+  campaign?: CampaignProgress;
   regional?: RegionalExpedition | null;
   events: { nextSeq: number; outbox: DomainEvent[] };
   receipts: { initial: NewNecromanceGame; commands: Command[]; byProducer: Record<string, { highWater: number; entries: Record<string, { digest: string; commandId: string; result: CommandResult }> }> };

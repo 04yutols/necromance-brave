@@ -1,4 +1,4 @@
-import { NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_VERSION, NecromanceStoryPackage, NecromanceOpeningRules, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
+import { NecromanceCampaignPackage, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_VERSION, NecromanceStoryPackage, NecromanceOpeningRules, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import type { NecromanceSave, NarrativePresentation, Command } from '../necromance/NecromanceState.js';
 import { stableId, createNecromanceGame, applyNecromanceCommand } from '../necromance/NecromanceRuntime.js';
 import { fail, integer, member } from '../necromance/NecromanceValidation.js';
@@ -53,10 +53,18 @@ function reconstruct(s: NecromanceSave) {
   return narrative;
 }
 export function upgradeNecromanceStory(s: NecromanceSave) { const n = reconstruct(s); s.schemaVersion = '1.2.0'; s.presentation!.narrative = n; }
+function sceneFor(entry: NarrativePresentation['entries'][number], opening: ReturnType<typeof NecromanceStoryPackage.registered>) {
+  if (entry.siteId === 'CAMPAIGN_D9') {
+    const scene = NecromanceCampaignPackage.registered().scenes[0];
+    return { title: scene.title, objective: '地下拠点での最初の会話', channel: 'SCENE',
+      lines: [{ speaker: 'NARRATOR', text: scene.text }] };
+  }
+  return opening.definition.find(scene => scene.id === entry.sceneId)!;
+}
 function entry(s: NecromanceSave, entryId: string) {
   const n = s.presentation!.narrative!, e = n.entries.find(e => e.entryId === entryId);
   if (!e) return fail('UNKNOWN_OBSERVED_STORY_ENTRY');
-  const scene = NecromanceStoryPackage.registered().definition.find(d => d.id === e.sceneId)!;
+  const scene = sceneFor(e, NecromanceStoryPackage.registered());
   return { n, e, scene };
 }
 function seen(n: NarrativePresentation, entryId: string, pageIndex: number) {
@@ -95,7 +103,7 @@ export function projectNecromanceStory(s: NecromanceSave, view: 'CURRENT' | 'HIS
   const n = hasNarrativeRuntime(s) ? s.presentation!.narrative! : reconstruct(s), pkg = NecromanceStoryPackage.registered();
   if (n.packageDigest !== pkg.digest) return fail('STORY_PACKAGE_BINDING_MISMATCH');
   const observed = n.entries.map(e => {
-    const scene = pkg.definition.find(d => d.id === e.sceneId)!;
+    const scene = sceneFor(e, pkg);
     const render = (t: string) => t.replace(/\{([^{}]+)\}/g, (_, key: string) => e.bindings[key]);
     const pages = scene.lines.map((line, pageIndex) => ({ pageIndex, role: line.speaker,
       speaker: line.speaker === 'NARRATOR' ? null : line.speaker === 'PROTAGONIST' ? s.identity.name : line.speaker === 'COMPANION_SOUL' ? '同居する親友' : '盗賊団の首領', text: render(line.text), seen: n.seenPages[e.entryId]?.includes(pageIndex) ?? false }));
@@ -103,7 +111,7 @@ export function projectNecromanceStory(s: NecromanceSave, view: 'CURRENT' | 'HIS
       title: render(scene.title), objective: render(scene.objective), channel: scene.channel, pages,
       read: pages.every(p => p.seen), skipped: n.skippedEntryIds.includes(e.entryId), resumePage: n.resumePages[e.entryId] ?? 0 };
   });
-  return { scope: 'OBSERVED_OPENING_NARRATIVE_NOT_FULL_CHAPTER_REACHABILITY', rulesetVersion: s.rules.rulesetVersion, packageDigest: n.packageDigest,
+  return { scope: s.campaign ? 'OBSERVED_OPENING_AND_CITY_ENTRY_NARRATIVE' : 'OBSERVED_OPENING_NARRATIVE_NOT_FULL_CHAPTER_REACHABILITY', rulesetVersion: s.rules.rulesetVersion, packageDigest: n.packageDigest,
     stateChanged: false, mode: n.mode, cursor: structuredClone(n.cursor), unreadCount: observed.filter(e => !e.read).length,
     entries: observed.filter(e => view === 'HISTORY' || !e.read || n.cursor?.entryId === e.entryId) };
 }

@@ -59,7 +59,10 @@ export class NecromanceRegionalRules {
   }
 
   static generate(value: unknown) {
-    authoringJson(value);
+    if (value && typeof value === 'object' && (Object.getOwnPropertySymbols(value).length ||
+      ![Object.prototype, null].includes(Object.getPrototypeOf(value)))) {
+      necromanceFail('NON_JSON_DATA', '$', 'AUTH-01', 'Expected a plain regional input');
+    }
     const input = authoringObject(value, ['generatorVersion', 'seed', 'depth'], '$');
     if (input.generatorVersion !== NECROMANCE_REGIONAL_GENERATOR) necromanceFail('INVALID_REGIONAL_GENERATOR', '$.generatorVersion', 'AUTH-02', 'Unknown regional generator');
     const seed = input.seed as number, depth = input.depth as number;

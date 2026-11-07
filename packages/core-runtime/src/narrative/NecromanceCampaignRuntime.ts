@@ -1,0 +1,150 @@
+import { NECROMANCE_CAMPAIGN_VERSION, campaignEntryRules as Rules, NecromanceCampaignPackage,
+  NECROMANCE_REGIONAL_GENERATOR, NecromanceRegionalRules } from '@necromance/cardinal-engine';
+import { emitNecromanceEvent as emit, stableId } from '../necromance/NecromanceRuntime.js';
+import type { Command, NecromanceSave, Operation } from '../necromance/NecromanceState.js';
+import { fail } from '../necromance/NecromanceValidation.js';
+
+export interface CampaignProgress {
+  active: boolean;
+  depth: number;
+  connectedThrough: number;
+  surveyed: number[];
+  huntVictories: number[];
+  encounterId: string | null;
+  contactResultId: string | null;
+}
+export const isCampaignVersion = (s: NecromanceSave) => s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_VERSION;
+
+export function initializeNecromanceCampaign(s: NecromanceSave) {
+  s.schemaVersion = '1.6.0';
+  s.campaign = { active: false, depth: 1, connectedThrough: 1, surveyed: [1], huntVictories: [], encounterId: null, contactResultId: null };
+}
+
+function regional(s: NecromanceSave) {
+  return NecromanceRegionalRules.generate({ generatorVersion: NECROMANCE_REGIONAL_GENERATOR, seed: s.identity.seed, depth: s.campaign!.depth });
+}
+function idle(s: NecromanceSave) {
+  if (s.combat && s.combat.phase !== 'SETTLED') fail('COMBAT_ACTIVE');
+  if (s.ownership.opportunities.some(o => o.choice === null)) fail('ACQUISITION_CHOICE_REQUIRED');
+  if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
+}
+function returnToBase(s: NecromanceSave) {
+  s.campaign!.active = false;
+  s.campaign!.depth = Rules.firstDepth;
+  s.expedition.location = 'SAFE';
+  s.expedition.depth = Rules.firstDepth;
+  s.expedition.id = null;
+}
+function regionLocation(s: NecromanceSave, depth: number) {
+  s.campaign!.depth = depth;
+  s.expedition.depth = depth;
+  if (depth === Rules.reachableDepth) {
+    s.expedition.location = 'SAFE'; s.expedition.id = null;
+    if (!s.expedition.registeredSafeDepths.includes(depth)) s.expedition.registeredSafeDepths.push(depth);
+    s.progression.highestSafeDepth = Math.max(s.progression.highestSafeDepth, depth);
+  } else {
+    s.expedition.location = 'FIELD';
+    if (!s.expedition.id) s.expedition.id = stableId('expedition', s.worldId, ++s.expedition.serial);
+  }
+}
+export function resolveCampaignOperation(s: NecromanceSave, c: Command,
+  begin: (s: NecromanceSave, c: Command, op: Extract<Operation, { kind: 'TACTICAL_ENCOUNTER' }>) => void) {
+  const op = c.operation;
+  if (!op.kind.startsWith('CAMPAIGN_')) {
+    if (s.campaign?.active && (op.kind.startsWith('OPENING_') || ['RETURN', 'WORLD_OBSERVE_SUPPLY', 'WORLD_BUY_MEDICINE', 'UPGRADE_EXECUTION'].includes(op.kind))) {
+      fail('CAMPAIGN_ROUTE_REQUIRED');
+    }
+    return false;
+  }
+  const state = s.campaign;
+  if (!state) fail('CAMPAIGN_VERSION_REQUIRED');
+  idle(s);
+  switch (op.kind) {
+    case 'CAMPAIGN_ENTER':
+      if (state.active || s.expedition.siteId !== 'B0' || !s.story?.results.NBO_RETURN) fail('CAMPAIGN_OPENING_RETURN_REQUIRED');
+      if (s.inventory.resourcesByOwner[s.identity.protagonistId].hp <= 0) fail('RECOVERY_REQUIRED');
+      if (s.ownership.deployedIds.some(id => s.actors.undeadById[id].dispersedExpeditionId !== null)) fail('RECONSTRUCTION_REQUIRED');
+      s.combat = null; state.active = true; regionLocation(s, state.connectedThrough);
+      emit(s, c, 'CAMPAIGN_ENTERED', { depth: state.depth, ownerId: s.identity.protagonistId });
+      return true;
+    case 'CAMPAIGN_RETURN':
+      if (!state.active) fail('CAMPAIGN_ROUTE_REQUIRED');
+      returnToBase(s);
+      emit(s, c, 'CAMPAIGN_RETURNED', { depth: state.connectedThrough });
+      return true;
+    case 'CAMPAIGN_SURVEY':
+      if (!state.active || state.depth >= Rules.reachableDepth || state.surveyed.includes(state.depth)) fail('CAMPAIGN_SURVEY_UNAVAILABLE');
+      state.surveyed.push(state.depth);
+      emit(s, c, 'CAMPAIGN_SURVEYED', { depth: state.depth, ownerId: s.identity.protagonistId });
+      return true;
+    case 'CAMPAIGN_DESCEND':
+      if (!state.active || state.depth >= Rules.reachableDepth || !state.surveyed.includes(state.depth)) fail('CAMPAIGN_PASSAGE_UNCONFIRMED');
+      regionLocation(s, state.depth + 1); state.connectedThrough = state.depth;
+      emit(s, c, 'CAMPAIGN_REACHED', { depth: state.depth, ownerId: s.identity.protagonistId });
+      return true;
+    case 'CAMPAIGN_HUNT': {
+      if (!state.active || !Rules.huntDepths.includes(state.depth) || !state.surveyed.includes(state.depth) ||
+        state.huntVictories.includes(state.depth)) fail('CAMPAIGN_HUNT_UNAVAILABLE');
+      const job = regional(s).work.habitat;
+      if (!job.body || job.supplyCost || job.objective !== 'DEFEAT') fail('CAMPAIGN_HUNT_UNAVAILABLE');
+      begin(s, c, { kind: 'TACTICAL_ENCOUNTER', speciesId: job.encounter.speciesId, rank: job.encounter.rank,
+        objective: job.objective, hazard: job.hazard, enemyInitiative: false });
+      state.encounterId = s.combat!.encounterId;
+      return true;
+    }
+    case 'CAMPAIGN_CONTACT': {
+      if (!state.active || state.depth !== Rules.reachableDepth || state.contactResultId) fail('CAMPAIGN_CONTACT_UNAVAILABLE');
+      const scene = NecromanceCampaignPackage.registered().scenes[0], hero = s.identity.protagonistId;
+      const facts = s.knowledge!.factsByViewer[hero];
+      if (scene.requiresFacts.some(id => !facts[id])) fail('CAMPAIGN_PASSAGE_UNCONFIRMED');
+      const resultId = stableId('campaign_result', s.worldId, scene.beatId);
+      state.contactResultId = resultId;
+      for (const factId of scene.grantsFacts) {
+        facts[factId] = { sourceResultId: resultId, observationId: stableId('campaign_fact', resultId, factId),
+          observedByCommandId: c.commandId, observedAtRevision: s.revision + 1 };
+      }
+      const groupKey = resultId + ':' + scene.beatId;
+      s.presentation!.narrative!.entries.push({ entryId: stableId('story_entry', s.worldId, groupKey), sceneId: scene.beatId,
+        groupKey, sourceResultId: resultId, observedAtRevision: s.revision + 1, siteId: 'CAMPAIGN_D9', bindings: {} });
+      emit(s, c, 'CAMPAIGN_CONTACT_RECORDED', { resultId, beatId: scene.beatId, ownerId: hero, depth: state.depth });
+      return true;
+    }
+    default: return fail('UNKNOWN_OPERATION');
+  }
+}
+
+export const isCampaignHunt = (s: NecromanceSave) => Boolean(s.combat && s.campaign?.encounterId === s.combat.encounterId);
+export function observeCampaignOperation(s: NecromanceSave, c: Command) {
+  if (!isCampaignHunt(s) || s.combat!.phase !== 'SETTLED') return;
+  const state = s.campaign!;
+  state.encounterId = null;
+  if (s.combat!.outcome === 'VICTORY') state.huntVictories.push(state.depth);
+  else returnToBase(s);
+  emit(s, c, 'CAMPAIGN_HUNT_SETTLED', { encounterId: s.combat!.encounterId, outcome: s.combat!.outcome });
+}
+
+export function projectNecromanceCampaign(s: NecromanceSave) {
+  const state = s.campaign;
+  if (!state) fail('CAMPAIGN_VERSION_REQUIRED');
+  const atCity = state.depth === Rules.reachableDepth;
+  const ready = (!s.combat || s.combat.phase === 'SETTLED') && !s.ownership.opportunities.some(o => o.choice === null) &&
+    !s.presentation?.narrative?.cursor && !s.world?.manualPause;
+  return { scope: 'CAMPAIGN_ENTRY_THROUGH_CH02_FIRST_CONTACT', active: state.active, depth: state.depth,
+    chapterId: atCity ? 'CH02' : 'CH01', label: atCity ? '幽霊都市の地下拠点' : '陥没した王都の連絡路',
+    canEnter: ready && !state.active && s.expedition.siteId === 'B0' && Boolean(s.story?.results.NBO_RETURN),
+    canSurvey: ready && state.active && !atCity && !state.surveyed.includes(state.depth),
+    canDescend: ready && state.active && !atCity && state.surveyed.includes(state.depth),
+    canHunt: ready && state.active && Rules.huntDepths.includes(state.depth) && state.surveyed.includes(state.depth) && !state.huntVictories.includes(state.depth),
+    canContact: ready && state.active && atCity && !state.contactResultId,
+    contactObserved: Boolean(state.contactResultId), stateChanged: false };
+}
+
+export function campaignActionTicks(before: NecromanceSave, op: Operation) {
+  switch (op.kind) {
+    case 'CAMPAIGN_ENTER': return (Rules.openingRouteEdges + before.campaign!.connectedThrough - Rules.firstDepth) * Rules.moveTicks;
+    case 'CAMPAIGN_RETURN': return (Rules.openingRouteEdges + before.campaign!.depth - Rules.firstDepth) * Rules.moveTicks;
+    case 'CAMPAIGN_DESCEND': return Rules.moveTicks;
+    case 'CAMPAIGN_SURVEY': case 'CAMPAIGN_CONTACT': return Rules.surveyTicks;
+    default: return 0;
+  }
+}

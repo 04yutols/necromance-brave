@@ -1,5 +1,5 @@
 import { NECROMANCE_REGIONAL_GENERATOR, NecromanceRegionalRules } from '@necromance/cardinal-engine';
-import { projectNecromanceRegionalExpedition } from '@necromance/core-runtime';
+import { projectNecromanceCampaign, projectNecromanceRegionalExpedition } from '@necromance/core-runtime';
 import { NecromanceExecutionRules, NECROMANCE_EXECUTION_REGISTRY, NECROMANCE_EXECUTION_VERSION, NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_VERSION, NecromanceOpeningRules, NecromanceContractError, sha256, canonicalJson } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, predictNecromanceAutonomy, validateNecromanceJson, getNecromanceOpeningProgress, projectNecromanceWorld } from '@necromance/core-runtime';
 import { auditNecromanceCombat, summarizeNecromanceCombatAudit, NECROMANCE_AUDIT_CONTRACT } from '../simulator/NecromanceCombatAuditor.js';
@@ -20,6 +20,7 @@ export const EXECUTION_TOOLS = [
   { name: 'cardinal_predict_necromance_autonomy', description: 'Use the same pure public-state choice as the new runtime; no RNG or save changes.', inputSchema: schema({ checkpoint: { type: 'object' }, actorId: { type: 'string', pattern: '^[A-Za-z0-9_-]{1,96}$' } }), outputSchema: { type: 'object' as const, required: ['abilityId', 'targetId', 'reason', 'fallbackReason'], additionalProperties: true } },
   { name: 'cardinal_audit_necromance_combat', description: 'Run the canonical headless runtime. FULL is exactly 1000 trials plus separate comparisons; SMOKE cannot satisfy completion.', inputSchema: schema({ rulesetVersion: { type: 'string', const: NECROMANCE_EXECUTION_VERSION }, seed: { type: 'integer', minimum: 0, maximum: 4294967295 }, mode: { type: 'string', enum: ['FULL', 'SMOKE'] } }), outputSchema: { type: 'object' as const, required: ['scope', 'trials', 'completedTrials', 'errors', 'checks', 'passed'], additionalProperties: true } },
   { name: 'cardinal_generate_necromance_region', description: 'Generate and bind a regional expedition for depths 2 through 99. Does not grant campaign access.', inputSchema: schema({ generatorVersion: { type: 'string', const: NECROMANCE_REGIONAL_GENERATOR }, depth: { type: 'integer', minimum: 2, maximum: 99 }, seed: { type: 'integer', minimum: 0, maximum: 4294967295 } }), outputSchema: { type: 'object' as const, required: ['kind', 'scope', 'digest'], additionalProperties: true } },
+  { name: 'cardinal_get_necromance_campaign_progress', description: 'Replay a normal campaign entry save and return current local passage options. Does not expose later scenes.', inputSchema: schema({ checkpoint: { type: 'object' } }), outputSchema: { type: 'object' as const, required: ['scope', 'depth', 'stateChanged'], additionalProperties: true } },
   { name: 'cardinal_get_necromance_regional_progress', description: 'Replay a regional audit checkpoint and return the local route and package. Does not write a save.', inputSchema: schema({ checkpoint: { type: 'object' } }), outputSchema: { type: 'object' as const, required: ['scope', 'package', 'expedition', 'moves', 'stateChanged'], additionalProperties: true } },
   { name: 'cardinal_get_necromance_opening_progress', description: 'Replay a normal opening checkpoint and return only current legal actions and known result facts. No narrative package or writes.', inputSchema: schema({ checkpoint: { type: 'object' } }), outputSchema: { type: 'object' as const, required: ['scope', 'rulesetVersion', 'location', 'complete', 'stateChanged'], additionalProperties: true } },
   { name: 'cardinal_audit_necromance_opening', description: 'Execute normal starting commands, acquisition choices and 0-3 formations through the opening. FULL is 48 deterministic paths; no audit growth or story bake.', inputSchema: schema({ rulesetVersion: { type: 'string', const: NECROMANCE_OPENING_VERSION }, mode: { type: 'string', enum: ['FULL', 'SMOKE'] } }), outputSchema: { type: 'object' as const, required: ['scope', 'trials', 'completedTrials', 'errors', 'checks', 'passed'], additionalProperties: true } },
@@ -31,7 +32,7 @@ export function executionCapabilities() {
     latestRulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION,
     published: Object.entries(NECROMANCE_EXECUTION_REGISTRY).map(([version, capabilities]) => ({ binding: NecromanceExecutionRules.binding(version), capabilities: [...capabilities] })),
     capabilities: { acquisitionGrowthFormation: true, headlessCommandCombat: true, transformation: true, transformationStoryAcquisition: false, combatAudit1000: true,
-      openingRouteResultsKnowledge: true, openingNarrativePackage: true, openingNarrativeReachability: true, openingWorldRuntime: true, openingSupplyContact: true, regionalGeneration: true, regionalExpeditionAudit: true, fullChapterReachability: false,
+      openingRouteResultsKnowledge: true, openingNarrativePackage: true, openingNarrativeReachability: true, openingWorldRuntime: true, openingSupplyContact: true, regionalGeneration: true, regionalExpeditionAudit: true, campaignCityEntry: true, fullChapterReachability: false,
       saveCodec: true, atomicStorageAdapter: true, indexedDbBrowserVerified: false, authoringPackIsSave: false, worldRuntime: false, storyReachability: false, ui: false, cloud: false, gameGate: 'NOT_READY' } };
 }
 export function readExecutionResource(uri: string) {
@@ -70,11 +71,13 @@ export function callExecutionTool(name: string, raw: unknown): Record<string, un
   }
   if (name === 'cardinal_generate_necromance_region') return NecromanceRegionalRules.generate({ generatorVersion: args.generatorVersion, depth: args.depth, seed: args.seed });
   const state = decodeNecromanceSave(args.checkpoint);
+  if (name === 'cardinal_get_necromance_campaign_progress') return projectNecromanceCampaign(state);
   if (name === 'cardinal_get_necromance_regional_progress') return projectNecromanceRegionalExpedition(state);
   if (name === 'cardinal_project_necromance_story') {
     if (!['CURRENT', 'HISTORY'].includes(args.view as string)) executionFailure('INVALID_ARGUMENTS', 'Invalid story projection view');
     return projectNecromanceStory(state, args.view as 'CURRENT' | 'HISTORY');
   }
+  if (name === 'cardinal_get_necromance_opening_progress' && state.campaign?.active) executionFailure('CAMPAIGN_ROUTE_REQUIRED', 'Use the campaign progress tool for the current route');
   if (name === 'cardinal_get_necromance_opening_progress') return { ...getNecromanceOpeningProgress(state), ...(state.world ? { world: projectNecromanceWorld(state) } : {}) };
   if (name === 'cardinal_replay_necromance_checkpoint') return { valid: true, purpose: state.receipts.initial.purpose === 'AUDIT' ? 'AUDIT_NOT_NORMAL_PROGRESS' : 'NORMAL_HEADLESS_SUBSET', binding: state.rules, digest: sha256(canonicalJson(state)) };
   if (typeof args.actorId !== 'string' || !/^[A-Za-z0-9_-]{1,96}$/.test(args.actorId)) executionFailure('INVALID_ACTOR_ID', 'Expected a stable actor ID');

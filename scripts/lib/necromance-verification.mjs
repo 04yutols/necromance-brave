@@ -45,6 +45,8 @@ export const STEPS = {
     inputs: ['packages/ui-client/tests/necromance-presentation.spec.ts'] },
   'natural-play-browser': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'natural'), format: 'json', timeoutMs: 450000,
     inputs: ['packages/ui-client/tests/necromance-natural-play.spec.ts'] },
+  'campaign-entry-tests': tests('packages/core-runtime/dist/__tests__/necromance-campaign.test.js'),
+  'campaign-entry-audit': audit('audit-necromance-campaign'),
   'regional-tests': tests('packages/core-runtime/dist/__tests__/necromance-regional.test.js'),
   'regional-audit': { ...audit('audit-necromance-regional'), evidence: 'regionalAudit' },
   'opening-world-tests': tests('packages/core-runtime/dist/__tests__/necromance-world.test.js'),
@@ -89,6 +91,7 @@ PROFILES['opening-world'] = [...common, 'supply-tests', 'supply-audit', 'opening
   'opening-world-audit', 'execution-contract-tests', 'build-ui-display', 'opening-ui-tests', 'opening-world-ui', 'gate-tests'];
 PROFILES['supply-contact'] = [...PROFILES['opening-world'].slice(0, -1), 'natural-play-browser', 'gate-tests'];
 PROFILES.regional = [...common, 'regional-tests', 'regional-audit', 'execution-contract-tests', 'opening-world-tests', 'build-ui-display', 'opening-ui-tests', 'gate-tests'];
+PROFILES['campaign-entry'] = [...common, 'campaign-entry-tests', 'campaign-entry-audit', 'story-runtime-tests', 'execution-contract-tests', 'build-ui-display', 'opening-ui-tests', 'gate-tests'];
 PROFILES.game = [];
 export const NOT_EXECUTED = [
   { id: 'acquisition-save-runtime', tasks: ['NB2-01'], status: 'NOT_EXECUTED', reason: 'Implemented lifecycle requires its explicit runtime tests in this run.' },
@@ -97,7 +100,8 @@ export const NOT_EXECUTED = [
   { id: 'combat-1000', tasks: ['NB2-04'], status: 'NOT_EXECUTED', reason: 'Implemented 1000-trial audit requires its complete runtime evidence in this run; legacy trials cannot satisfy it.' },
   { id: 'opening-runtime', tasks: ['NB3-02'], status: 'NOT_EXECUTED', reason: 'Implemented opening routes/results/knowledge require their runtime tests and full normal-command paths in this run.' },
   { id: 'playable-narrative', tasks: ['NB3-03'], status: 'NOT_EXECUTED', reason: 'Registered opening narrative requires its engine/runtime/export tests and full normal-command reachability evidence in this run.' },
-  { id: 'full-chapter-narrative', tasks: ['NB6-01', 'NB6-02'], status: 'NOT_IMPLEMENTED', reason: 'Twelve chapters and EX have static causal definitions only; opening reachability does not establish later chapter runtime or prose.' },
+  { id: 'campaign-city-entry', tasks: ['NB6-02'], status: 'NOT_EXECUTED', reason: 'Requires campaign package and normal city-entry replay through depth 9 in this run.' },
+  { id: 'full-chapter-narrative', tasks: ['NB6-02'], status: 'NOT_IMPLEMENTED', reason: 'Baked later scenes and chapter budgets are recorded. Depth 10 onward and EX runtime reachability and pacing remain outside the city-entry scope.' },
   { id: 'display-baseline', tasks: ['NB4-01'], status: 'NOT_EXECUTED', reason: 'Display baselines require the matching Chrome captures and legacy UI regression in this run.' },
   { id: 'opening-ui', tasks: ['NB4-02'], status: 'NOT_EXECUTED', reason: 'Requires the normal opening journey, Chrome IndexedDB and five screens in four viewports.' },
   { id: 'tactical-ui', tasks: ['NB4-03'], status: 'NOT_EXECUTED', reason: 'Requires the normal UI commands, portrait matrix and isolated form study.' },
@@ -301,6 +305,7 @@ export function completion(profile, steps) {
   const expected = PROFILES[profile];
   const passed = profile !== 'game' && expected.length === steps.length && expected.every((id, i) => steps[i].id === id && steps[i].status === 'PASSED');
   return { passed, gates: {
+    campaignEntry: { status: profile === 'campaign-entry' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'NORMAL_CAMPAIGN_ENTRY_THROUGH_DEPTH_9' },
     regional: { status: profile === 'regional' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'LOCAL_EXPEDITION_AUDIT_NOT_CAMPAIGN' },
     supplyContact: { status: profile === 'supply-contact' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'ONE_OPENING_FACTION_CONTACT_NOTICES_AND_TRADE' },
     openingWorld: { status: ['opening-world', 'supply-contact'].includes(profile) ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'SHARED_OPENING_WORLD_NOT_FULL_WORLD' },
@@ -363,11 +368,12 @@ export async function runVerification({ root, profile, output, executor = execut
     if (['opening-world', 'supply-contact'].includes(profile) && ['opening-world-tests', 'opening-world-audit', 'opening-world-ui'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'opening-world-runtime');
     if (profile === 'supply-contact' && ['opening-world-tests', 'opening-world-ui', 'natural-play-browser', 'execution-contract-tests'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'opening-supply-contact');
     if (profile === 'regional' && ['regional-tests', 'regional-audit', 'execution-contract-tests'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'regional-expedition-audit');
+    if (profile === 'campaign-entry' && ['campaign-entry-tests', 'campaign-entry-audit', 'execution-contract-tests', 'opening-ui-tests'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'campaign-city-entry');
     if (profile === 'display' && ['legacy-ui-tests', 'display-baselines'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'display-baseline');
     const after = await snapshot(root);
     if (report.inputs.digest !== after.digest) report.diagnostics.push(diagnostic('VERIFICATION_INPUT_DRIFT', '$.inputs', 'Source, plan or test inputs changed during the run'));
     Object.assign(report, completion(profile, report.steps));
-    if (report.diagnostics.length) { report.passed = false; if (profile === 'nb1') report.gates.nb1.status = 'FAILED'; if (profile === 'nb2') report.gates.nb2.status = 'FAILED'; if (profile === 'opening') report.gates.opening.status = 'FAILED'; if (profile === 'story') report.gates.story.status = 'FAILED'; if (profile === 'display') report.gates.display.status = 'FAILED'; if (profile === 'opening-ui') report.gates.openingUi.status = 'FAILED'; if (profile === 'tactical-ui') report.gates.tacticalUi.status = 'FAILED'; if (profile === 'presentation-ui') report.gates.presentationUi.status = 'FAILED'; if (profile === 'natural-play-browser') report.gates.naturalPlayBrowser.status = 'FAILED'; if (profile === 'supply') report.gates.supply.status = 'FAILED'; if (['opening-world', 'supply-contact'].includes(profile)) report.gates.openingWorld.status = 'FAILED'; if (profile === 'supply-contact') report.gates.supplyContact.status = 'FAILED'; if (profile === 'regional') report.gates.regional.status = 'FAILED'; }
+    if (report.diagnostics.length) { report.passed = false; if (profile === 'nb1') report.gates.nb1.status = 'FAILED'; if (profile === 'nb2') report.gates.nb2.status = 'FAILED'; if (profile === 'opening') report.gates.opening.status = 'FAILED'; if (profile === 'story') report.gates.story.status = 'FAILED'; if (profile === 'display') report.gates.display.status = 'FAILED'; if (profile === 'opening-ui') report.gates.openingUi.status = 'FAILED'; if (profile === 'tactical-ui') report.gates.tacticalUi.status = 'FAILED'; if (profile === 'presentation-ui') report.gates.presentationUi.status = 'FAILED'; if (profile === 'natural-play-browser') report.gates.naturalPlayBrowser.status = 'FAILED'; if (profile === 'supply') report.gates.supply.status = 'FAILED'; if (['opening-world', 'supply-contact'].includes(profile)) report.gates.openingWorld.status = 'FAILED'; if (profile === 'supply-contact') report.gates.supplyContact.status = 'FAILED'; if (profile === 'regional') report.gates.regional.status = 'FAILED'; if (profile === 'campaign-entry') report.gates.campaignEntry.status = 'FAILED'; }
     if (report.passed) exitCode = 0;
   } catch (e) {
     exitCode = 1;

@@ -88,7 +88,7 @@ async function load() {
       if (save?.presentation?.narrative?.cursor) {
         tab = 'quests';
         values.questCategory = 'story';
-      } else if (save?.expedition.location === 'FIELD') tab = 'explore';
+      } else if (save?.campaign?.active || save?.expedition.location === 'FIELD') tab = 'explore';
     }
   } catch {
     needsReload = true;
@@ -119,7 +119,7 @@ async function commit(operation?: Operation) {
       save = store.snapshot();
       playback.cues = committedBattleCues(before, save, result);
       play = playback.cues.length > 0;
-      if (operation.kind === 'OPENING_ENCOUNTER' || operation.kind.startsWith('ACT')) battleChoices = {};
+      if (operation.kind === 'OPENING_ENCOUNTER' || operation.kind === 'CAMPAIGN_HUNT' || operation.kind.startsWith('ACT')) battleChoices = {};
       if (operation.kind === 'RETURN' || wasFighting && !battleActive()) tab = 'explore';
       if (operation.kind === 'WORLD_OBSERVE_SUPPLY' && save.world?.contact) {
         tab = 'prep';

@@ -67,9 +67,12 @@ try {
         frame.noHorizontalOverflow && frame.navTargets === 5 && frame.documentHeight === frame.viewportHeight && frame.minimumControlWidth >= 44 && frame.minimumControlHeight >= 44 && frame.contentHeight <= frame.stageHeight + 1).length === 1 &&
         artifacts.filter(artifact => artifact.path.endsWith(`/${name}.png`) && artifact.bytes > 0).length === 1;
     }));
-    const complete = passed && completeFrames && Boolean(checkpoint);
+    const campaignCheckpoint = artifacts.find(artifact => artifact.path.endsWith('/campaign-browser.json'));
+    const campaign = campaignCheckpoint ? JSON.parse(await readFile(resolve(directory, campaignCheckpoint.path), 'utf8')) : null;
+    const complete = passed && completeFrames && Boolean(checkpoint) && campaign?.depth === 9 &&
+      campaign.reloadedScene && campaign.contactResultId && campaign.huntVictories.join(',') === '2' && !campaign.pageErrors.length;
     console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length, statistics: report.stats,
-      frames, checkpoint, artifacts, output: step ? 'browser-artifacts' : directory,
+      frames, checkpoint, campaign, campaignCheckpoint, artifacts, output: step ? 'browser-artifacts' : directory,
       notExecuted: ['Human natural-play review', 'Physical device and non-Chrome browsers'] }));
     if (!complete) process.exitCode = 1;
   } else if (suite === 'tactics') {

@@ -1,4 +1,4 @@
-import { NECROMANCE_REGIONAL_GENERATOR, NECROMANCE_REGIONAL_VERSION } from '@necromance/cardinal-engine';
+import { NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_REGIONAL_GENERATOR, NECROMANCE_REGIONAL_VERSION } from '@necromance/cardinal-engine';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -17,8 +17,8 @@ const entry = new URL('../execution/index.js', import.meta.url).pathname;
 const checkpoint = JSON.parse(readFileSync(new URL('../../../../docs/design/necromance-reframe/evidence/nb2-02-2026-11-05/save-v2.json', import.meta.url), 'utf8'));
 const auditArgs = { apiVersion: '1.0.0', rulesetVersion: NECROMANCE_EXECUTION_VERSION, seed: 42, mode: 'SMOKE' };
 test('explicit execution declarations and resources preserve older checkpoints and reject producer/shape/version drift', () => {
-  assert.equal(EXECUTION_TOOLS.length, 13); const capabilities = executionCapabilities(); assert.equal(capabilities.capabilities.gameGate, 'NOT_READY');
-  assert.equal(capabilities.published.length, 9); capabilities.published[0].capabilities.length = 0; assert.ok(executionCapabilities().published[0].capabilities.length > 0); for (const uri of EXECUTION_RESOURCE_URIS) assert.ok(readExecutionResource(uri));
+  assert.equal(EXECUTION_TOOLS.length, 14); const capabilities = executionCapabilities(); assert.equal(capabilities.capabilities.gameGate, 'NOT_READY');
+  assert.equal(capabilities.published.length, 10); capabilities.published[0].capabilities.length = 0; assert.ok(executionCapabilities().published[0].capabilities.length > 0); for (const uri of EXECUTION_RESOURCE_URIS) assert.ok(readExecutionResource(uri));
   const result = callExecutionTool('cardinal_replay_necromance_checkpoint', { apiVersion: '1.0.0', checkpoint }); assert.equal(result.valid, true);
   for (const value of [{ ...auditArgs, apiVersion: '99' }, { ...auditArgs, trials: 1000 }, { ...auditArgs, rulesetVersion: '1.7.0' }, { ...auditArgs, seed: '42' }, { ...auditArgs, mode: 'LEGACY' }]) assert.throws(() => callExecutionTool('cardinal_audit_necromance_combat', value));
   const drift = structuredClone(checkpoint); drift.inventory.wallet.col++; assert.throws(() => callExecutionTool('cardinal_replay_necromance_checkpoint', { apiVersion: '1.0.0', checkpoint: drift }), /SAVE_REPLAY_MISMATCH/);
@@ -99,6 +99,13 @@ async function exercise(client: Client) {
   const regionalProgress = await client.callTool({ name: 'cardinal_get_necromance_regional_progress', arguments: regionalArgs });
   assert.equal(regionalProgress.isError, undefined);
   assert.deepEqual(regionalProgress.structuredContent, callExecutionTool('cardinal_get_necromance_regional_progress', regionalArgs));
+  const campaign = createNecromanceGame({ worldId: 'API_CAMPAIGN', seed: 42, rulesetVersion: NECROMANCE_CAMPAIGN_VERSION });
+  const campaignArgs = { apiVersion: '1.0.0', checkpoint: campaign };
+  const campaignProgress = await client.callTool({ name: 'cardinal_get_necromance_campaign_progress', arguments: campaignArgs });
+  assert.equal(campaignProgress.isError, undefined);
+  assert.deepEqual(campaignProgress.structuredContent, callExecutionTool('cardinal_get_necromance_campaign_progress', campaignArgs));
+  assert.equal(campaignProgress.structuredContent?.canEnter, false);
+  assert.ok(!JSON.stringify(campaignProgress.structuredContent).includes('WATCHER'));
   const wrong = await client.callTool({ name: 'cardinal_get_necromance_opening_progress', arguments: { apiVersion: '1.0.0', checkpoint } }); assert.equal(wrong.isError, true);
   const openingAudit = await client.callTool({ name: 'cardinal_audit_necromance_opening', arguments: { apiVersion: '1.0.0', rulesetVersion: NECROMANCE_OPENING_VERSION, mode: 'SMOKE' } });
   assert.equal(openingAudit.isError, undefined); assert.equal((openingAudit.structuredContent as any).trials, 6); assert.equal((openingAudit.structuredContent as any).passed, true);

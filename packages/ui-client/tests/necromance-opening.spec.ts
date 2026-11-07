@@ -282,6 +282,47 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   expect(save.receipts.commands.every(command => command.producerId === 'OPENING_UI')).toBe(true);
   expect(pageErrors).toEqual([]);
   await writeFile(info.outputPath('redeployed-checkpoint.json'), JSON.stringify(save, null, 2) + '\n');
+  await run(page, 'return').click();
+  await expect(run(page, 'campaign-enable')).toBeEnabled();
+  await tab(page, 'prep').click();
+  await select(page, '準備のカテゴリ').selectOption('recovery');
+  await run(page, 'recover').click();
+  await tab(page, 'explore').click();
+  const beforeCampaign = await stored(page);
+  await run(page, 'campaign-enable').click();
+  await run(page, 'campaign-enter').click();
+  await run(page, 'campaign-descend').click();
+  for (let depth = 2; depth <= 8; depth++) {
+    await expect(page.getByRole('heading', { name: '深度 ' + depth, exact: true })).toBeVisible();
+    await run(page, 'campaign-survey').click();
+    if (depth === 2) {
+      await run(page, 'campaign-hunt').click();
+      await expect(page.locator('[data-phase]')).toBeVisible();
+      await finishBattle(page);
+      await run(page, 'campaign-body-PASS').click();
+    }
+    await run(page, 'campaign-descend').click();
+  }
+  await expect(page.getByRole('heading', { name: '深度 9', exact: true })).toBeVisible();
+  const city = await stored(page);
+  expect(city.campaign!.contactResultId).toBeNull();
+  await run(page, 'campaign-contact').click();
+  await expect(page.getByText('地下拠点での最初の会話を記録しました。')).toBeVisible();
+  const contact = await stored(page);
+  expect(contact.campaign!.contactResultId).toBeTruthy();
+  await tab(page, 'quests').click();
+  await select(page, '依頼のカテゴリ').selectOption('story');
+  await run(page, 'open-story').click();
+  await expect(page.getByText(/若い騎士は地図を広げ/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(/若い騎士は地図を広げ/)).toBeVisible();
+  expect((await stored(page)).campaign).toEqual(contact.campaign);
+  expect(pageErrors).toEqual([]);
+  await writeFile(info.outputPath('campaign-browser.json'), JSON.stringify({
+    depth: contact.campaign!.depth, contactResultId: contact.campaign!.contactResultId,
+    migratedFrom: beforeCampaign.rules.rulesetVersion, rulesetVersion: contact.rules.rulesetVersion,
+    huntVictories: contact.campaign!.huntVictories, reloadedScene: true, pageErrors
+  }, null, 2) + '\n');
 });
 
 test('a second tab reloads the durable save after a write conflict', async ({ context, page }) => {

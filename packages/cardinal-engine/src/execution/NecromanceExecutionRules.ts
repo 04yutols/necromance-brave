@@ -1,3 +1,4 @@
+import { NECROMANCE_CAMPAIGN_VERSION, campaignEntryRules, NecromanceCampaignPackage } from '../story/NecromanceCampaignPackage.js';
 import { NECROMANCE_REGIONAL_VERSION, NecromanceRegionalRules } from './NecromanceRegionalRules.js';
 import { CardinalFloorScaler as Scaler } from '../scaling/CardinalFloorScaler.js';
 import { CardinalProgressionRules as Progression } from '../scaling/CardinalProgressionRules.js';
@@ -17,7 +18,7 @@ import { NecromanceSupplyRules } from '../world/NecromanceSupplyRules.js';
 export const NECROMANCE_EXECUTION_VERSION = 'NB-AUDIT-1.0.0';
 export const NECROMANCE_LATEST_EXECUTION_VERSION = NECROMANCE_SUPPLY_CONTACT_VERSION;
 // The existing default remains the version of the published NB2 combat audit.
-export const NECROMANCE_EXECUTION_REGISTRY = { 'NB-ACQUISITION-1.0.0': ['LIFECYCLE', 'BASIC_ENCOUNTER'], 'NB-CTB-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB'], 'NB-FORM-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'FORM_RUNTIME_AUDIT_LEARNING_ONLY'], 'NB-AUDIT-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'FORM_RUNTIME_AUDIT_LEARNING_ONLY', 'CONTROLLED_AUDIT_PROFILES'], 'NB-OPENING-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE'], 'NB-NARRATIVE-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE', 'REGISTERED_STORY_PACKAGE_AND_PRESENTATION'], [NECROMANCE_WORLD_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE', 'REGISTERED_STORY_PACKAGE_AND_PRESENTATION', 'SHARED_OPENING_WORLD'], [NECROMANCE_SUPPLY_CONTACT_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE', 'REGISTERED_STORY_PACKAGE_AND_PRESENTATION', 'SHARED_OPENING_WORLD', 'OPENING_SUPPLY_CONTACT'], [NECROMANCE_REGIONAL_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'REGIONAL_EXPEDITION_AUDIT_ONLY'] } as const;
+export const NECROMANCE_EXECUTION_REGISTRY = { 'NB-ACQUISITION-1.0.0': ['LIFECYCLE', 'BASIC_ENCOUNTER'], 'NB-CTB-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB'], 'NB-FORM-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'FORM_RUNTIME_AUDIT_LEARNING_ONLY'], 'NB-AUDIT-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'FORM_RUNTIME_AUDIT_LEARNING_ONLY', 'CONTROLLED_AUDIT_PROFILES'], 'NB-OPENING-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE'], 'NB-NARRATIVE-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE', 'REGISTERED_STORY_PACKAGE_AND_PRESENTATION'], [NECROMANCE_WORLD_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE', 'REGISTERED_STORY_PACKAGE_AND_PRESENTATION', 'SHARED_OPENING_WORLD'], [NECROMANCE_SUPPLY_CONTACT_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE', 'REGISTERED_STORY_PACKAGE_AND_PRESENTATION', 'SHARED_OPENING_WORLD', 'OPENING_SUPPLY_CONTACT'], [NECROMANCE_REGIONAL_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'REGIONAL_EXPEDITION_AUDIT_ONLY'], [NECROMANCE_CAMPAIGN_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY'] } as const;
 export const executionTuning = {
   waitNumerator: 20, minimumWait: 1, enemyWait: 24, defenseDivisor: 2,
   damageMinBps: 9500, damageMaxBps: 10500, basicSpRecovery: 6,
@@ -31,7 +32,7 @@ export class NecromanceExecutionRules {
     if (!Object.hasOwn(NECROMANCE_EXECUTION_REGISTRY, version)) necromanceFail('UNSUPPORTED_EXECUTION_RULESET', 'rulesetVersion', 'AUTH-02', 'Unknown execution version');
     return { family: 'NECROMANCE', rulesetVersion: version, foundationVersion: Foundation.version,
       foundationDigest: foundationProvenance.digest, scalingVersion: Scaler.version,
-      abilityVersion: 'NRA-FOUNDATION-1.0.0', eventVersion: version === NECROMANCE_REGIONAL_VERSION ? 'NB-REGIONAL-AUDIT-EVENT-1.0.0' : version === NECROMANCE_SUPPLY_CONTACT_VERSION ? 'NB-SUPPLY-CONTACT-EVENT-1.0.0' : version === NECROMANCE_WORLD_VERSION ? 'NB-WORLD-EVENT-1.0.0' : version === NECROMANCE_NARRATIVE_VERSION ? 'NB-NARRATIVE-EVENT-1.0.0' : version === NECROMANCE_OPENING_VERSION ? 'NB-OPENING-EVENT-1.0.0' : 'NB-HEADLESS-EVENT-1.0.0',
+      abilityVersion: 'NRA-FOUNDATION-1.0.0', eventVersion: version === NECROMANCE_CAMPAIGN_VERSION ? 'NB-CAMPAIGN-ENTRY-EVENT-1.0.0' : version === NECROMANCE_REGIONAL_VERSION ? 'NB-REGIONAL-AUDIT-EVENT-1.0.0' : version === NECROMANCE_SUPPLY_CONTACT_VERSION ? 'NB-SUPPLY-CONTACT-EVENT-1.0.0' : version === NECROMANCE_WORLD_VERSION ? 'NB-WORLD-EVENT-1.0.0' : version === NECROMANCE_NARRATIVE_VERSION ? 'NB-NARRATIVE-EVENT-1.0.0' : version === NECROMANCE_OPENING_VERSION ? 'NB-OPENING-EVENT-1.0.0' : 'NB-HEADLESS-EVENT-1.0.0',
       rulesDigest: sha256(canonicalJson({ version, executionTuning, foundation: Foundation.snapshot(),
         ...(version === 'NB-ACQUISITION-1.0.0' ? {} : { combatTuning: necromanceCombatTuning }),
         ...(['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0', NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION].includes(version) || isNecromanceWorldVersion(version) ? { formTuning: necromanceFormTuning } : {}),
@@ -40,7 +41,8 @@ export class NecromanceExecutionRules {
         ...(version === NECROMANCE_NARRATIVE_VERSION || isNecromanceWorldVersion(version) ? { storyPackageDigest: NecromanceStoryPackage.registered().digest } : {}),
         ...(isNecromanceWorldVersion(version) ? { world: NecromanceWorldRules.snapshot(), supply: NecromanceSupplyRules.binding() } : {}),
         ...(version === NECROMANCE_REGIONAL_VERSION ? { regional: NecromanceRegionalRules.snapshot(), auditedCombat: necromanceAuditedCombatTuning } : {}),
-        ...(version === NECROMANCE_SUPPLY_CONTACT_VERSION ? { supplyContact: necromanceSupplyContactRules } : {}),
+        ...([NECROMANCE_SUPPLY_CONTACT_VERSION, NECROMANCE_CAMPAIGN_VERSION].includes(version) ? { supplyContact: necromanceSupplyContactRules } : {}),
+        ...(version === NECROMANCE_CAMPAIGN_VERSION ? { campaign: campaignEntryRules, campaignDigest: NecromanceCampaignPackage.registered().digest, regional: NecromanceRegionalRules.snapshot() } : {}),
       })) };
   }
   static encounter(depth: number, speciesId: string, rank: 'NORMAL' | 'ELITE' = 'NORMAL') {

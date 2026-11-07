@@ -119,7 +119,8 @@
     "verify:necromance:supply": "node scripts/verify-necromance.mjs --profile supply",
     "verify:necromance:opening-world": "node scripts/verify-necromance.mjs --profile opening-world",
     "verify:necromance:supply-contact": "node scripts/verify-necromance.mjs --profile supply-contact",
-    "verify:necromance:regional": "node scripts/verify-necromance.mjs --profile regional"
+    "verify:necromance:regional": "node scripts/verify-necromance.mjs --profile regional",
+    "verify:necromance:campaign-entry": "node scripts/verify-necromance.mjs --profile campaign-entry"
   },
   "engines": {
     "node": ">=22.22.0 <23",

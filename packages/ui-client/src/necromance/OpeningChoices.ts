@@ -21,6 +21,8 @@ const errors: Record<string, string> = {
   WORLD_READING_PAUSED: '読んでいる物語を閉じてください。',
   WORLD_HIDDEN_PAUSED: '画面を表示してから操作してください。',
   WORLD_UPGRADE_REQUIRES_B0: '縁辺の拠点へ帰還してから世界時計へ切り替えてください。',
+  CAMPAIGN_OPENING_RETURN_REQUIRED: '序盤の調査を終え、縁辺の拠点に帰還してください。',
+  CAMPAIGN_PASSAGE_UNCONFIRMED: '下り道を調べると進めます。',
   SUPPLY_CONTACT_UNAVAILABLE: 'いま聞ける報告はありません。',
   SUPPLY_TRADE_UNAVAILABLE: '補給隊の報告を読んだ後、縁辺の拠点で取引できます。',
   SUPPLY_MEDICINE_SOLD_OUT: '携行薬は売り切れです。',

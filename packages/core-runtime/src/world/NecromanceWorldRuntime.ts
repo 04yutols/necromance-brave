@@ -1,3 +1,5 @@
+import { campaignActionTicks } from '../narrative/NecromanceCampaignRuntime.js';
+import { NECROMANCE_CAMPAIGN_VERSION } from '@necromance/cardinal-engine';
 import { NECROMANCE_SUPPLY_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion, necromanceSupplyContactRules,
   NecromanceOpeningRules, NecromanceSupplyRules,
   NecromanceWorldRules as Rules } from '@necromance/cardinal-engine';
@@ -31,7 +33,7 @@ export function initializeNecromanceWorld(s: NecromanceSave) {
   s.schemaVersion = '1.3.0';
   s.world = { tick: 0, ctbCarry: 0, manualPause: false, observation: null, optional: null,
     supply: createNecromanceSupply({ worldId: s.worldId, seed: s.identity.seed, rulesVersion: NECROMANCE_SUPPLY_VERSION }) };
-  if (s.rules.rulesetVersion === NECROMANCE_SUPPLY_CONTACT_VERSION) initializeNecromanceSupplyContact(s);
+  if ([NECROMANCE_SUPPLY_CONTACT_VERSION, NECROMANCE_CAMPAIGN_VERSION].includes(s.rules.rulesetVersion)) initializeNecromanceSupplyContact(s);
 }
 
 export function canClaimOpeningSalvage(s: NecromanceSave) {
@@ -40,7 +42,7 @@ export function canClaimOpeningSalvage(s: NecromanceSave) {
 }
 
 function b0Report(s: NecromanceSave) {
-  return s.expedition.siteId === 'B0' && s.world ? projectNecromanceSupplyAtB0(s.world.supply).report : null;
+  return s.expedition.siteId === 'B0' && !s.campaign?.active && s.world ? projectNecromanceSupplyAtB0(s.world.supply).report : null;
 }
 function freeToInteract(s: NecromanceSave) {
   return (!s.combat || s.combat.phase === 'SETTLED') && !s.ownership.opportunities.some(item => item.choice === null);
@@ -140,6 +142,7 @@ function returnDistance(s: NecromanceSave) {
   return fail('RETURN_ROUTE_UNKNOWN');
 }
 function actionTicks(before: NecromanceSave, op: Operation) {
+  if (op.kind.startsWith('CAMPAIGN_')) return campaignActionTicks(before, op);
   switch (op.kind) {
     case 'OPENING_MOVE': return T.movementTicks;
     case 'RETURN': return returnDistance(before) * T.movementTicks;
@@ -162,7 +165,7 @@ export function settleNecromanceWorld(before: NecromanceSave, s: NecromanceSave,
   const nextCtb = newCombat?.count ?? 0;
   const converted = NecromanceSupplyRules.ctbElapsed(priorCtb, nextCtb, world.ctbCarry);
   const elapsed = actionTicks(before, op) + converted.ticks;
-  const battleAction = ['OPENING_ENCOUNTER', 'ACT', 'ACT_TACTICAL', 'ACT_FORM', 'ADVANCE', 'RETREAT'].includes(op.kind);
+  const battleAction = ['OPENING_ENCOUNTER', 'CAMPAIGN_HUNT', 'ACT', 'ACT_TACTICAL', 'ACT_FORM', 'ADVANCE', 'RETREAT'].includes(op.kind);
   if (elapsed || battleAction) {
     if (world.manualPause) fail('WORLD_MANUALLY_PAUSED');
     if (before.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
@@ -197,7 +200,7 @@ export function settleNecromanceWorld(before: NecromanceSave, s: NecromanceSave,
 export function projectNecromanceWorld(s: NecromanceSave) {
   const world = s.world;
   if (!world) fail('WORLD_RUNTIME_REQUIRED');
-  const atB0 = s.expedition.siteId === 'B0';
+  const atB0 = s.expedition.siteId === 'B0' && !s.campaign?.active;
   const current = atB0 ? projectNecromanceSupplyAtB0(world.supply) : null;
   const logged = world.observation && projectNecromanceSupplyAtB0(world.supply).report;
   const medicines = world.contact ? world.contact.purchased - world.contact.used : 0;

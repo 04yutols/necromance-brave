@@ -1,0 +1,78 @@
+import intent from '../generated/necromance/story/campaign-intent.json' with { type: 'json' };
+import { authoringCatalog, authoringText } from '../authoring/necromance/AuthoringCatalog.js';
+import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
+import { necromanceFail } from '../necromance/NecromanceRules.js';
+import { validateNecromanceStoryCanon, NecromanceStoryPackage } from './NecromanceStoryPackage.js';
+
+export const NECROMANCE_CAMPAIGN_VERSION = 'NB-CAMPAIGN-ENTRY-1.0.0';
+export const campaignEntryRules = { firstDepth: 1, reachableDepth: 9, openingRouteEdges: 4, huntDepths: [2, 5, 8] as readonly number[], surveyTicks: 2, moveTicks: 3 } as const;
+
+function reject(code: string, message: string): never { return necromanceFail(code, '$.campaign', 'GOV-03', message); }
+
+export class NecromanceCampaignPackage {
+  static source() { return structuredClone(intent); }
+
+  static compile(raw: unknown) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw) || Object.keys(raw).sort().join(',') !== 'chapterBudgetWeights,scenes,version') {
+      return reject('CAMPAIGN_SHAPE', 'Expected the versioned campaign intent');
+    }
+    const input = raw as typeof intent;
+    if (input.version !== intent.version || !Array.isArray(input.scenes) || input.scenes.length !== 16 ||
+      !Array.isArray(input.chapterBudgetWeights) || input.chapterBudgetWeights.length !== 13 ||
+      input.chapterBudgetWeights.some(n => !Number.isSafeInteger(n) || n < 1) || input.chapterBudgetWeights.reduce((sum, n) => sum + n, 0) !== 100) {
+      return reject('CAMPAIGN_SHAPE', 'Require sixteen new scenes and a complete chapter budget');
+    }
+    const canon = validateNecromanceStoryCanon(authoringCatalog);
+    const beats = authoringCatalog.beats.filter(b => b.chapterId !== 'CH01');
+    const known = new Set(authoringCatalog.facts.filter(f => f.chapterId === 'CH01').map(f => f.id));
+    const scenes = input.scenes.map((scene, index) => {
+      const beat = beats[index];
+      const chapter = authoringCatalog.chapters.find(ch => ch.id === beat.chapterId)!;
+      if (!scene || typeof scene !== 'object' || Object.keys(scene).sort().join(',') !== 'beatId,depth,text,title' ||
+        scene.beatId !== beat.id || !Number.isSafeInteger(scene.depth) || scene.depth < chapter.minDepth || scene.depth > chapter.maxDepth ||
+        (index > 0 && scene.depth < input.scenes[index - 1].depth) || beat.requiresFacts.some(id => !known.has(id))) {
+        return reject('CAMPAIGN_CAUSAL_GATE', 'Beat, chapter, depth and knowledge order must agree');
+      }
+      for (const id of beat.grantsFacts) {
+        const fact = authoringCatalog.facts.find(f => f.id === id)!;
+        if (fact.requires.some(f => !known.has(f))) return reject('CAMPAIGN_CAUSAL_GATE', 'Missing fact prerequisite');
+      }
+      const visible = [...known, ...beat.grantsFacts];
+      for (const part of [scene.title, scene.text]) {
+        if (typeof part !== 'string' || !part.trim() || part.length > 2000 || /[{}]/u.test(part)) {
+          return reject('CAMPAIGN_TEXT', 'The campaign uses bounded text and no unbound story variables');
+        }
+        authoringText(part, visible, '$.campaign.scenes.' + scene.beatId);
+        if (chapter.id !== 'EX' && /天界|監視者|魔王の真意/u.test(part)) return reject('CAMPAIGN_EARLY_REVELATION', 'EX revelation is protected');
+      }
+      beat.grantsFacts.forEach(id => known.add(id));
+      return { beatId: scene.beatId, depth: scene.depth, chapterId: chapter.id, regionId: chapter.regionId, regionLabel: chapter.regionLabel,
+        requiredOwner: beat.requiredOwner, requiresFacts: [...beat.requiresFacts], grantsFacts: [...beat.grantsFacts],
+        irreversible: beat.irreversible, title: scene.title, text: scene.text };
+    });
+    const budget = authoringCatalog.chapters.map((chapter, index) => {
+      const weight = input.chapterBudgetWeights[index];
+      return { chapterId: chapter.id, minDepth: chapter.minDepth, maxDepth: chapter.maxDepth, minHours: 3 * weight, maxHours: 4 * weight };
+    });
+    const body = { kind: 'NECROMANCE_CAMPAIGN_COMPILED', usage: 'NARRATIVE_DEFINITION_NOT_SAVE', version: input.version,
+      source: structuredClone(input), sourceDigest: sha256(canonicalJson(input)), openingDigest: NecromanceStoryPackage.registered().digest,
+      canonDigest: canon.digest, scenes, budget, semanticScope: 'REGISTERED_TEXT_AND_STATIC_CAUSALITY' };
+    return { ...body, digest: sha256(canonicalJson(body)) };
+  }
+
+  static bake(value: unknown) {
+    if (!value || typeof value !== 'object' || !('source' in value)) return reject('CAMPAIGN_ARTIFACT', 'Expected a compiled campaign');
+    const compiled = this.compile(value.source);
+    if (canonicalJson(value) !== canonicalJson(compiled) || canonicalJson(compiled.source) !== canonicalJson(intent)) {
+      return reject('CAMPAIGN_ARTIFACT', 'Only the exact reviewed campaign can be baked');
+    }
+    const body = { ...compiled, kind: 'NECROMANCE_CAMPAIGN_PACKAGE', compiledDigest: compiled.digest };
+    return { ...body, digest: sha256(canonicalJson(body)) };
+  }
+
+  static registered() {
+    registered ??= this.bake(this.compile(intent));
+    return structuredClone(registered);
+  }
+}
+let registered: ReturnType<typeof NecromanceCampaignPackage.bake> | undefined;

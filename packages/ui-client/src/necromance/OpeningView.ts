@@ -1,6 +1,6 @@
-import { CardinalFloorScaler, NECROMANCE_SUPPLY_CONTACT_VERSION, NecromanceRules, NecromanceExecutionRules } from '@necromance/cardinal-engine';
+import { CardinalFloorScaler, NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, NecromanceRules, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { NecromanceCore, NecromancePolicy } from '@necromance/cardinal-engine';
-import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory, projectNecromanceWorld, necromanceLessons } from '@necromance/core-runtime';
+import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons } from '@necromance/core-runtime';
 import type { Loadout, NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
@@ -231,7 +231,23 @@ function quests(save: NecromanceSave, values: Selections, button: Button) {
       button('skip-story', '既読にする', { kind: 'STORY_SKIP', entryId: id }, observed.read ? '確認済みです。' : undefined)) + '</div>');
 }
 
+function campaignExploration(save: NecromanceSave, button: Button) {
+  const campaign = projectNecromanceCampaign(save);
+  const pending = getNecromanceOpeningProgress(save).pendingAcquisitions[0];
+  const travel = campaign.canSurvey ? button('campaign-survey', '下り道を調べる', { kind: 'CAMPAIGN_SURVEY' }) :
+    campaign.canDescend ? button('campaign-descend', '深度 ' + (campaign.depth + 1) + ' へ下る', { kind: 'CAMPAIGN_DESCEND' }) :
+    campaign.canContact ? button('campaign-contact', '地下拠点で話を聞く', { kind: 'CAMPAIGN_CONTACT' }) : '';
+  return panel('<h2>深度 ' + campaign.depth + '</h2>' +
+    '<p>' + (campaign.contactObserved && campaign.depth === 9 ? '地下拠点での最初の会話を記録しました。' : '下り道を確認し、幽霊都市の地下拠点へ向かいます。') + '</p>') +
+    (pending ? panel('<p>残った身体の扱いを決めてください。</p>' + controls(...pending.choices.map(choice => {
+      const label = choice === 'ACQUIRE' ? '死霊にする' : choice === 'MATERIAL' ? '素材を採る' : '見送る';
+      return button('campaign-body-' + choice, label, { kind: 'ACQUIRE', opportunityId: pending.opportunityId, choice: choice as 'ACQUIRE' | 'MATERIAL' | 'PASS' });
+    }))) : controls(travel, campaign.canHunt ? button('campaign-hunt', '生息地を探る', { kind: 'CAMPAIGN_HUNT' }) : '',
+      button('campaign-return', '縁辺の拠点へ帰還', { kind: 'CAMPAIGN_RETURN' })));
+}
+
 function exploration(save: NecromanceSave, values: Selections, button: Button) {
+  if (save.campaign?.active) return campaignExploration(save, button);
   const progress = getNecromanceOpeningProgress(save);
   const choices = explorationChoices(save);
   const options = choices.map(item => [item.id, item.title] as const), field = 'route-' + progress.location.id;
@@ -247,7 +263,10 @@ function exploration(save: NecromanceSave, values: Selections, button: Button) {
       ' / 確認 ' + fieldReport.observedAtTick + ' tick') : '';
   const sharedText = shared ? shared.status === 'WON' ? '共有の回収物を ' + shared.quantity + ' 個確保しました。' :
     shared.status === 'EXPIRED' ? '共有回収の期限が過ぎました。' : '補給隊が先に共有の回収物を確保しました。' : '';
-  return goal(save) + (fieldNotice || supplyNotice(save, button)) + (sharedText ? detail('共有回収', sharedText) : '') + (selection ? controls(choice(field, progress.pendingAcquisitions.length ? '身体の扱い' : '探索の行き先と行動', options, selection.id)) +
+  const campaign = progress.location.id === 'B0' && progress.complete && save.rules.rulesetVersion === NECROMANCE_SUPPLY_CONTACT_VERSION ?
+    controls(button('campaign-enable', '幽霊都市への連絡路を開く', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_VERSION })) :
+    save.campaign && projectNecromanceCampaign(save).canEnter ? controls(button('campaign-enter', '連絡路へ向かう', { kind: 'CAMPAIGN_ENTER' })) : '';
+  return goal(save) + campaign + (fieldNotice || supplyNotice(save, button)) + (sharedText ? detail('共有回収', sharedText) : '') + (selection ? controls(choice(field, progress.pendingAcquisitions.length ? '身体の扱い' : '探索の行き先と行動', options, selection.id)) +
     panel(`<h2>${esc(selection.title)}</h2><p>${esc(selection.description ?? '')}</p>`) :
     panel('<p>現在地で選べる探索行動はありません。</p>')) + '<div class="no-footer">' +
     (contact?.treatment ? controls(button('world-treat', '携行薬を使う（HP +' + contact.treatment + '）', { kind: 'WORLD_USE_MEDICINE' })) : '') +
@@ -261,7 +280,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     return `<div class="no-action"><button type="button" data-run="${id}" ${reason ? 'disabled aria-description="' + esc(reason) + '"' : ''}>${esc(label)}</button>${reason ? '<small>' + esc(reason) + '</small>' : ''}</div>`;
   };
   const progress = getNecromanceOpeningProgress(save);
-  const site = progress.location.label;
+  const site = save.campaign?.active ? projectNecromanceCampaign(save).label : progress.location.label;
   let content: string;
   switch (tab) {
     case 'roster': content = roster(save, values, button); break;
