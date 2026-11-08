@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "NB6-02",
+  "scope": "NORMAL_BROWSER_COMMAND_TRACE_NOT_HUMAN_PLAY_TIME",
+  "passed": true,
+  "sourceBaseCommit": "a09f5bf9c0d522581b5359df705d70c6793a39d6",
+  "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.11.0",
+  "seed": 42,
+  "statusAtVerification": "IN_PROGRESS",
+  "profile": {
+    "name": "campaign-entry",
+    "steps": 12,
+    "inputDigest": "2e859e82234bc210ed6278a7b9854fd3ce6e859c9bf9210d1350ffc34b02cd91",
+    "report": "run/report.json",
+    "reportSha256": "171aba910b3db5bca9054f71c07870855ad2b6d05fc10a059f79b690d0a502d0"
+  },
+  "browser": {
+    "routeCount": 1,
+    "scriptedElapsedMs": 264113,
+    "commandTrace": {
+      "path": "run/opening-ui-tests/browser-artifacts/tests/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/campaign-command-trace.json",
+      "sha256": "12af65f5188efe939c905d02fa4a606ad4a41c9a34ee383635f7d718f0e9a840"
+    },
+    "pacing": {
+      "path": "run/opening-ui-tests/browser-artifacts/campaign-pacing.json",
+      "sha256": "e81922ef2b980266824d7cf34497670c28612146ecdd635f6d81a1ed1b8799b0"
+    },
+    "commanderScreenshot": {
+      "path": "tests/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/campaign-commander-battle-320x568.png",
+      "sha256": "407f9541105663d824914a0c1a62ca463e799106f7330aa894da99520af3d852",
+      "bytes": 92701
+    }
+  },
+  "traceReplay": {
+    "finalDigest": "69d72f3b225d14a245ce3f517fa9d7fd1b0b2bb08c15c15c4b20a245d78ecfd3",
+    "chapters": 13,
+    "ticks": 553,
+    "commands": 590,
+    "priorHeadlessPathsByteIdentical": 96,
+    "commanderPaths": 8
+  },
+  "gates": {
+    "campaignPacingTrace": {
+      "status": "PASSED",
+      "scope": "NORMAL_BROWSER_COMMAND_TRACE_NOT_HUMAN_PLAY_TIME"
+    },
+    "game": {
+      "status": "NOT_READY",
+      "reason": "Later runtime, reachability, natural-play and device evidence is unavailable. Task DONE labels and legacy tests cannot satisfy this gate."
+    }
+  },
+  "notExecuted": [
+    "Human full-campaign playtime and pacing",
+    "Physical device and non-Chrome browsers"
+  ],
+  "completion": {
+    "status": "DONE",
+    "plan": "run/plan-after.json",
+    "sha256": "ee069c6a07f0648044044e18d4b27655605813c8b862e261995733e19d89f3a7"
+  }
+}

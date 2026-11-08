@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page, TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
+import { canonicalJson, sha256 } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
@@ -405,12 +406,16 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect(page.locator('[data-phase="WAITING_INPUT"]')).toBeVisible();
   await expect(page.locator('[data-shape="commander"]')).toBeInViewport();
   await expect(page.locator('[data-duel-progress]')).toHaveText('構えの妨害 未 / 主人公の一撃 未');
+  for (const abilityId of ['NRA_BIND', 'NRA_HERO_ATTACK', 'NRA_HERO_DEFEND']) {
+    await expect(page.locator(`[data-command="${abilityId}"]`)).toBeInViewport({ ratio: 0.95 });
+  }
   const commanderBattle = await stored(page);
   expect(commanderBattle.combat!.storyActor!.origin.kind).toBe('PERSON');
   await page.screenshot({ path: info.outputPath('campaign-commander-battle-320x568.png') });
   await page.reload();
   await expect(page.locator('[data-phase="WAITING_INPUT"]')).toBeVisible();
   expect((await stored(page)).combat).toEqual(commanderBattle.combat);
+  await expect(page.locator('[data-command="NRA_BIND"]')).toBeInViewport({ ratio: 0.95 });
   await finishBattle(page);
   const commanderStopped = await stored(page);
   expect(commanderStopped.ownership.opportunities).toEqual(beforeCommander.ownership.opportunities);
@@ -810,8 +815,12 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect(page.getByText(/天界への反逆にあり/)).toBeVisible();
   await page.reload();
   await expect(page.getByText(/天界への反逆にあり/)).toBeVisible();
-  expect((await stored(page)).campaign).toEqual(finale.campaign);
+  const finaleReloaded = await stored(page);
+  expect(finaleReloaded.campaign).toEqual(finale.campaign);
   expect(pageErrors).toEqual([]);
+  await writeFile(info.outputPath('campaign-command-trace.json'), JSON.stringify({
+    initial: finaleReloaded.receipts.initial, commands: finaleReloaded.receipts.commands, finalDigest: sha256(canonicalJson(finaleReloaded))
+  }) + '\n');
   await writeFile(info.outputPath('campaign-browser.json'), JSON.stringify({
     depth: contact.campaign!.depth, contactResultId: contact.campaign!.contactResultId,
     migratedFrom: beforeCampaign.rules.rulesetVersion, rulesetVersion: contact.rules.rulesetVersion,

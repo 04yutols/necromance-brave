@@ -499,6 +499,7 @@
     "scripts/build-service-worker.mjs",
     "scripts/check-necromance-bake-export.mjs",
     "scripts/check-reproducible-build.mjs",
+    "scripts/lib/necromance-campaign-pacing.mjs",
     "scripts/lib/necromance-provenance.mjs",
     "scripts/lib/necromance-verification.mjs",
     "scripts/sync-masters.mjs",

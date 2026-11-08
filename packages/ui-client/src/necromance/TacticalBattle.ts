@@ -139,7 +139,9 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const mode = selectedValue(modeOptions, choice.battleForm) as 'NONE' | 'ACTIVATE' | 'DISMISS';
   const demon = formAllowsDemon(save, mode);
   const training = save.progression.training!.loadout;
-  const skillIds = [...new Set(['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', ...training.hero, training.necromancy, training.free,
+  const duelInterrupt = commanderDuel ? [training.necromancy, training.free, ...training.hero].find(id =>
+    id && ['BIND', 'INTERRUPT'].includes(Rules.ability(id).effect)) : null;
+  const skillIds = [...new Set([duelInterrupt ?? null, 'NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', ...training.hero, training.necromancy, training.free,
     ...(demon ? ['NRA_DEMON_STRIKE', 'NRA_DEMON_GUARD', 'NRA_DEMON_SUPPORT'] : [])].filter((id): id is string => id !== null))];
   const canChooseAllies = skillIds.some(id => ['ALLY', 'DEPLOYED_UNDEAD'].includes(Rules.ability(id).target));
   const allyOptions: Option[] = alive.filter(actor => actor.role !== 'ENEMY').map(actor => [actor.id, actorLabel(actor)]);
@@ -158,6 +160,9 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     return action(id, abilityName(id), sourceNames[a.source] + ' / ' + cost + ' SP' + (a.target !== 'ENEMY' && a.target !== 'SELF' && targetId ? ' → ' + name(targetId) : ''), command,
       reason ? reasons[reason] ?? '現在は使用不可' : receiver && !directive ? '指示の対象なし' : null);
   }).join('') : '';
+  const actionControls = ready ? '<section class="nb-commands" aria-label="主人公の行動">' + actionHtml + '</section>' : '';
+  const allyTarget = ready && canChooseAllies ? '<div class="no-controls">' +
+    selectField('battleAlly', '味方を対象にする技の対象', allyOptions, ally) + '</div>' : '';
 
   const cueText = playback.cues.map(cue => describeBattleCue(cue, name, abilityName));
   const cueMarkup = playback.cues.length ? `<p class="nt-cue" role="status">${playback.cues.map((cue, index) =>
@@ -169,10 +174,10 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     actions: `${battleArtwork(save, id => id === enemy.id ? enemyLabel : name(id))}
       <p class="nt-resources">主人公 HP ${save.inventory.resourcesByOwner[hero].hp}/${protagonist.stats.maxHp}　
       SP ${save.inventory.resourcesByOwner[hero].sp}/${protagonist.stats.maxSp}　敵 HP ${save.inventory.resourcesByOwner[enemy.id].hp}/${enemy.stats.maxHp}</p>${cueMarkup}
-      ${ready && canChooseAllies ? '<div class="no-controls">' + selectField('battleAlly', '味方を対象にする技の対象', allyOptions, ally) + '</div>' : ''}
+      ${commanderDuel ? actionControls : allyTarget}
       ${directive || policyActor && policy !== currentPolicy || mode !== 'NONE' ? `<p class="nt-note">同時確定 ${directive === 'CANCEL' ? '予約取消' : directive ? '指示1件' : ''} ${policyActor && policy !== currentPolicy ? '方針変更' : ''} ${mode === 'ACTIVATE' ? '魔神化起動' : mode === 'DISMISS' ? '魔神化解除' : ''}</p>` : ''}
-      ${ready ? '<section class="nb-commands" aria-label="主人公の行動">' + actionHtml + '</section>' :
-        paused ? '' : automatic ? '<p>敵と死霊の行動が終わると、あなたの手番で止まります。</p>' :
+      ${commanderDuel ? allyTarget : actionControls}
+      ${ready || paused ? '' : automatic ? '<p>敵と死霊の行動が終わると、あなたの手番で止まります。</p>' :
           '<p>次の行動へ進むと、表示した手番を一つ解決します。</p>'}`,
     directive: `<p>実行待ち　${esc(pendingLabel)}</p>
       ${ready && undead.length ? '<div class="no-controls">' + selectField('battleOrders', '指示画面の項目', [['directive','任意指示'],['policy','自律方針']], showPolicies ? 'policy' : 'directive') +

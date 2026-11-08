@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-08-nb6-02-commander-recorded-1",
+  "planRevision": "2026-11-08-nb6-02-pacing-done-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -3181,7 +3181,7 @@
       "id": "NB6-02",
       "stage": "NB6",
       "title": "12章＋EXの事件と長編の進行配分",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB6-01"
@@ -3213,7 +3213,8 @@
         "packages/cardinal-engine/src/experience/QuestExperienceAnalyzer.ts",
         "packages/cardinal-engine/src/story/NecromanceCampaignPackage.ts",
         "packages/core-runtime/src/narrative/NecromanceCampaignRuntime.ts",
-        "scripts/audit-necromance-campaign.mjs"
+        "scripts/audit-necromance-campaign.mjs",
+        "scripts/lib/necromance-campaign-pacing.mjs"
       ],
       "changeScope": [
         "packages/cardinal-engine/",
@@ -3242,7 +3243,8 @@
         "深度82までの絶望の城門、同居する親友との決意、生成された防備と再挑戦",
         "深度99までの研究記録と玉座前、生成警備・防備、痕跡の因果と決戦前の安全点",
         "深度100の魔王戦、敗北・撤退からの再出撃、決着と同地点のEXの順序・途中再開",
-        "深度28の軍団長本人との非殺傷の対決、伝承と第8章への因果、通過済み旧保存の移行"
+        "深度28の軍団長本人との非殺傷の対決、伝承と第8章への因果、通過済み旧保存の移行",
+        "通常開始からEXまでの再生可能な操作列、章ごとの設計予算・戦闘・移動・追加帰還の計測"
       ],
       "verificationProfiles": [
         "bake",
@@ -3291,7 +3293,10 @@
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/finale/run/report.json",
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/commander/review.md",
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/commander/verification.json",
-        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/commander/run/report.json"
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/commander/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/pacing/review.md",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/pacing/verification.json",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/pacing/run/report.json"
       ]
     },
     {

@@ -1,10 +1,11 @@
-import { open, readFile, readdir } from 'node:fs/promises';
+import { open, readFile, readdir, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { claimOutput } from './lib/necromance-verification.mjs';
 import { sha } from './lib/necromance-provenance.mjs';
+import { measureCampaignPacing } from './lib/necromance-campaign-pacing.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const ui = resolve(root, 'packages/ui-client');
@@ -69,7 +70,18 @@ try {
     }));
     const campaignCheckpoint = artifacts.find(artifact => artifact.path.endsWith('/campaign-browser.json'));
     const campaign = campaignCheckpoint ? JSON.parse(await readFile(resolve(directory, campaignCheckpoint.path), 'utf8')) : null;
+    const campaignTrace = artifacts.find(artifact => artifact.path.endsWith('/campaign-command-trace.json'));
+    let campaignPacing = null;
+    if (passed && campaignTrace) {
+      const pacing = await measureCampaignPacing(JSON.parse(await readFile(resolve(directory, campaignTrace.path), 'utf8')));
+      const raw = JSON.stringify(pacing, null, 2) + '\n';
+      await writeFile(resolve(directory, 'campaign-pacing.json'), raw, { flag: 'wx' });
+      campaignPacing = { path: 'campaign-pacing.json', sha256: sha(raw), bytes: Buffer.byteLength(raw),
+        commands: pacing.totals.commands, chapters: pacing.chapters.length };
+      artifacts.push(campaignPacing);
+    }
     const complete = passed && completeFrames && Boolean(checkpoint) && campaign?.depth === 9 &&
+      campaignPacing?.chapters === 13 &&
       campaign.rulesetVersion === 'NB-CAMPAIGN-ENTRY-1.11.0' && campaign.travelStops?.join(',') === '1,2,5,8' &&
       campaign.reloadedScene && campaign.contactResultId && campaign.huntVictories.join(',') === '2' && !campaign.pageErrors.length &&
       campaign.ridgeDepth === 20 && campaign.ridgeResultId && campaign.ridgeReloaded && campaign.cityTravelStops?.join(',') === '1,2,5,8,12,16' &&
@@ -91,7 +103,7 @@ try {
       campaign.finaleDepth === 100 && campaign.monarchResultId && campaign.peaceResultId && campaign.resistanceResultId &&
       campaign.watcherResultId && campaign.monarchBattleReloaded && campaign.exStoryReloaded && campaign.monarchBodyOpportunities === 0;
     console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length, statistics: report.stats,
-      frames, checkpoint, campaign, campaignCheckpoint, artifacts, output: step ? 'browser-artifacts' : directory,
+      frames, checkpoint, campaign, campaignCheckpoint, campaignTrace, campaignPacing, artifacts, output: step ? 'browser-artifacts' : directory,
       notExecuted: ['Human natural-play review', 'Physical device and non-Chrome browsers'] }));
     if (!complete) process.exitCode = 1;
   } else if (suite === 'tactics') {
