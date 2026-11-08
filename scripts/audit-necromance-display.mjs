@@ -14,7 +14,7 @@ const suites = {
   legacy: { files: ['game.spec.ts', 'battle-language.spec.ts', 'world.spec.ts', '--grep-invert', 'authenticated HTTP sync'], tests: 49, scope: 'LEGACY_UI_COMPATIBILITY' },
   opening: { files: ['necromance-opening.spec.ts'], tests: 3, scope: 'NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB', timeout: 410000 },
   tactics: { files: ['necromance-tactics.spec.ts'], tests: 3, scope: 'REGISTERED_TACTICAL_UI_AND_ISOLATED_FORM' },
-  presentation: { files: ['necromance-presentation.spec.ts'], tests: 3, scope: 'COMMITTED_COMBAT_PRESENTATION_AND_MEDIA_CONTROLS' },
+  presentation: { files: ['necromance-presentation.spec.ts'], tests: 4, scope: 'COMMITTED_COMBAT_PRESENTATION_AND_MEDIA_CONTROLS' },
   natural: { files: ['necromance-natural-play.spec.ts'], tests: 2, scope: 'NORMAL_BROWSER_JOURNEY_NOT_HUMAN_REVIEW' },
   world: { files: ['necromance-world.spec.ts'], tests: 2, scope: 'OPENING_WORLD_INDEXEDDB_PAUSE_AND_SUPPLY_CONTACT' },
   baselines: { files: ['necromance-display.spec.ts'], tests: 24, scope: 'REGISTERED_RUNTIME_DISPLAY_BASELINES' },
@@ -126,15 +126,19 @@ try {
     const geometry = byName('presentation-frames.json'), receipt = byName('committed-cue.json');
     const visual = geometry ? JSON.parse(await readFile(resolve(directory, geometry.path), 'utf8')) : { frames: [], pageErrors: [] };
     const cue = receipt ? JSON.parse(await readFile(resolve(directory, receipt.path), 'utf8')) : null;
+    const swordReceipt = byName('hero-sword-receipt.json');
+    const sword = swordReceipt ? JSON.parse(await readFile(resolve(directory, swordReceipt.path), 'utf8')) : null;
     const completeFrames = visual.frames.length === 8 && ['rescue', 'demon'].every(scenario => sizes.every(size =>
       visual.frames.filter(frame => frame.scenario === scenario && `${frame.width}x${frame.height}` === size &&
         frame.artHeights.length === (scenario === 'rescue' ? 6 : 5) && frame.artHeights.every(height => height >= 44) &&
         frame.contentWidth === frame.stageWidth && frame.contentHeight <= frame.stageHeight + 1).length === 1 &&
       byName(`${scenario}-${size}.png`)?.bytes > 0));
     const complete = passed && completeFrames && visual.pageErrors.length === 0 && cue?.version === 'nb-opening-presentation-1.0.0' &&
-      cue.optInAudioCalls === 1 && cue.optInVibrationCalls === 1 && cue.reducedMotionCalls === 0 && cue.replayedCalls === 0 && cue.motionCalls > 0;
+      cue.optInAudioCalls === 1 && cue.optInVibrationCalls === 1 && cue.reducedMotionCalls === 0 && cue.replayedCalls === 0 && cue.motionCalls > 0 &&
+      sword?.damage > 0 && sword.firstHitEventId !== sword.settledHitEventId && sword.continuedAfterReload && !sword.errors.length &&
+      byName('hero-sword-idle-320x568.png')?.bytes > 0 && byName('hero-sword-impact.png')?.bytes > 0;
     console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length, statistics: report.stats,
-      frames: visual.frames, receipt, artifacts, output: step ? 'browser-artifacts' : directory,
+      frames: visual.frames, receipt, swordReceipt, artifacts, output: step ? 'browser-artifacts' : directory,
       notExecuted: ['Physical audio and vibration', 'Human play and presentation review', 'Normal story access to form and rescue'] }));
     if (!complete) process.exitCode = 1;
   } else if (suite === 'natural') {

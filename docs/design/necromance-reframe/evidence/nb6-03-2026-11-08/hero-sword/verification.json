@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "NB6-03",
+  "taskStatus": "IN_PROGRESS",
+  "scope": "ORIGINAL_HERO_SWORD_IN_NORMAL_CTB",
+  "passed": true,
+  "sourceBaseCommit": "8558386052a17d8877c0af473e7c28bf50a4820a",
+  "presentationDurationMs": 300,
+  "profile": {
+    "name": "presentation-ui",
+    "steps": 10,
+    "inputDigest": "ab35f89a358b5e6a322106931b03b70fba43df6fc4910e4dc18cb430f8a62cae",
+    "reportSha256": "903eb1ea72afd98650d5bc3bf1c08c6bb608e93c2e702d6463acf4c8df6098bb"
+  },
+  "legacyEngine": {
+    "tests": 15,
+    "logSha256": "8c17c7d0b3151107fc2efff7b381550d28244cfedd6f5189270226ba5067c9d4"
+  },
+  "browser": {
+    "presentation": 4,
+    "tactics": 3,
+    "opening": 3,
+    "sword": {
+      "firstHitEventId": "N_event_45552e1e9dd47bcb1b83fc450ee37446",
+      "damage": 106,
+      "settledHitEventId": "N_event_4f499de2e9c363f6266526029e2776ba",
+      "continuedAfterReload": true,
+      "errors": []
+    },
+    "screenshots": [
+      {
+        "path": "tests/necromance-presentation-th-6290b-the-battle-in-the-normal-UI/hero-sword-idle-320x568.png",
+        "sha256": "e56cb087cddcba868fa4ec39ee9773a8673acf76fd64bc335c0132dd923820f5",
+        "bytes": 71920
+      },
+      {
+        "path": "tests/necromance-presentation-th-6290b-the-battle-in-the-normal-UI/hero-sword-impact.png",
+        "sha256": "231bbd026129b1998a07bd95b34cd022351512f30a48c531109667038070023d",
+        "bytes": 3570
+      }
+    ]
+  },
+  "campaign": {
+    "commands": 590,
+    "finalDigest": "69d72f3b225d14a245ce3f517fa9d7fd1b0b2bb08c15c15c4b20a245d78ecfd3",
+    "traceAndMetricsByteIdentical": true
+  },
+  "gates": {
+    "presentationUi": {
+      "status": "PASSED",
+      "scope": "COMMITTED_COMBAT_PRESENTATION_AND_MEDIA_CONTROLS"
+    },
+    "game": {
+      "status": "NOT_READY",
+      "reason": "Later runtime, reachability, natural-play and device evidence is unavailable. Task DONE labels and legacy tests cannot satisfy this gate."
+    }
+  },
+  "notExecuted": [
+    "Full roster and boss asset conversion",
+    "Deep combat pacing changes",
+    "Physical device and first-time play"
+  ]
+}

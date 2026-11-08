@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { NECROMANCE_BATTLE_PRESENTATION_VERSION, necromanceBattleCues, necromanceSilhouette } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
+import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 
 const command = (page: Page, id: string) => page.locator(`[data-command="${id}"]`);
 const panel = (page: Page, id: string) => page.locator(`[data-battle-panel="${id}"]`);
@@ -153,4 +154,83 @@ test('form and rescue scenes retain distinct silhouettes and fit all portrait si
   expect(errors).toEqual([]);
   expect(await page.evaluate(async () => (await indexedDB.databases()).length)).toBe(0);
   await writeFile(info.outputPath('presentation-frames.json'), JSON.stringify({ frames, pageErrors: errors }, null, 2) + '\n');
+});
+
+test('the original sword rig reaches the committed target and finishes the battle in the normal UI', async ({ page }, info) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 320, height: 568 });
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => {
+    const random = crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues = function (array) {
+      if (array instanceof Uint32Array && array.length === 1) { array[0] = 42; return array; }
+      return random(array);
+    };
+    crypto.randomUUID = () => '524c60e5-bd7c-489b-83cf-4c51ac2d6af1';
+    const impacts: { eventId: string; phase: string | null; pixels: string }[] = [];
+    Object.defineProperty(window, '__swordImpacts', { value: impacts });
+    new MutationObserver(() => {
+      const tableau = document.querySelector<HTMLElement>('[data-sword-frame="impact"]');
+      const canvas = tableau?.querySelector('canvas');
+      const eventId = tableau?.dataset.swordEvent;
+      if (canvas && eventId && !impacts.some(item => item.eventId === eventId)) {
+        impacts.push({ eventId, phase: tableau.closest('[data-phase]')?.getAttribute('data-phase') ?? null, pixels: canvas.toDataURL() });
+      }
+    }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-sword-frame'] });
+  });
+  const impacts = () => page.evaluate(() => (window as unknown as {
+    __swordImpacts: { eventId: string; phase: string | null; pixels: string }[]
+  }).__swordImpacts);
+  await page.goto('/necromance-opening.html');
+  await page.getByRole('button', { name: '冒険を始める' }).click();
+  await page.locator('nav [data-tab="explore"]').click();
+  const go = page.locator('[data-run="explore"]');
+  await go.click();
+  const route = media(page, '探索の行き先と行動');
+  await route.selectOption('D1_ENTRY');
+  await go.click();
+  await route.selectOption('NBO_ENCOUNTER_FIRST');
+  await go.click();
+  const tableau = page.locator('[data-hero-sword-ready="true"]');
+  await expect(tableau).toBeVisible();
+  const idle = await tableau.locator('canvas').evaluate(canvas => (canvas as HTMLCanvasElement).toDataURL());
+  await page.screenshot({ path: info.outputPath('hero-sword-idle-320x568.png') });
+  const before = await saveOf(page);
+  await command(page, 'NRA_HERO_ATTACK').click();
+  await expect.poll(async () => (await impacts()).length).toBe(1);
+  const first = (await impacts())[0];
+  expect(first.pixels).not.toBe(idle);
+  const after = await saveOf(page);
+  const hit = after.events.outbox.find(event => event.eventId === first.eventId)!;
+  expect(hit.kind).toBe('ACTION_RESOLVED');
+  expect(hit.payload).toMatchObject({ actorId: before.identity.protagonistId, abilityId: 'NRA_HERO_ATTACK' });
+  expect(Number(hit.payload.damage)).toBeGreaterThan(0);
+  await writeFile(info.outputPath('hero-sword-impact.png'), Buffer.from(first.pixels.split(',')[1], 'base64'));
+  await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase', 'WAITING_INPUT');
+  await page.reload();
+  await expect(tableau).toBeVisible();
+  expect(await impacts()).toEqual([]);
+  await expect(result(page)).toHaveCount(0);
+
+  for (let attempt = 0; attempt < 15; attempt++) {
+    await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase', 'WAITING_INPUT');
+    const current = await saveOf(page);
+    const operation = chooseOpeningAuditInput(current);
+    if (operation.kind !== 'ACT_TACTICAL') throw new Error('主人公の手番が必要です。');
+    const previousImpacts = (await impacts()).length;
+    await command(page, operation.abilityId).click();
+    if (operation.abilityId === 'NRA_HERO_ATTACK') await expect.poll(async () => (await impacts()).length).toBe(previousImpacts + 1);
+    await expect.poll(async () => (await saveOf(page)).revision).toBeGreaterThan(current.revision);
+    if ((await saveOf(page)).combat!.phase === 'SETTLED') break;
+  }
+  const finished = (await impacts()).at(-1)!;
+  expect(finished.phase).toBe('SETTLED');
+  expect((await saveOf(page)).combat!.outcome).toBe('VICTORY');
+  await expect(page.locator('[data-screen="explore"]')).toBeVisible();
+  expect(errors).toEqual([]);
+  await writeFile(info.outputPath('hero-sword-receipt.json'), JSON.stringify({
+    firstHitEventId: first.eventId, damage: hit.payload.damage, settledHitEventId: finished.eventId,
+    continuedAfterReload: true, errors
+  }, null, 2) + '\n');
 });

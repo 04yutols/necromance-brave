@@ -177,7 +177,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       ${commanderDuel ? actionControls : allyTarget}
       ${directive || policyActor && policy !== currentPolicy || mode !== 'NONE' ? `<p class="nt-note">同時確定 ${directive === 'CANCEL' ? '予約取消' : directive ? '指示1件' : ''} ${policyActor && policy !== currentPolicy ? '方針変更' : ''} ${mode === 'ACTIVATE' ? '魔神化起動' : mode === 'DISMISS' ? '魔神化解除' : ''}</p>` : ''}
       ${commanderDuel ? allyTarget : actionControls}
-      ${ready || paused ? '' : automatic ? '<p>敵と死霊の行動が終わると、あなたの手番で止まります。</p>' :
+      ${ready || paused || battle.phase === 'SETTLED' ? '' : automatic ? '<p>敵と死霊の行動が終わると、あなたの手番で止まります。</p>' :
           '<p>次の行動へ進むと、表示した手番を一つ解決します。</p>'}`,
     directive: `<p>実行待ち　${esc(pendingLabel)}</p>
       ${ready && undead.length ? '<div class="no-controls">' + selectField('battleOrders', '指示画面の項目', [['directive','任意指示'],['policy','自律方針']], showPolicies ? 'policy' : 'directive') +
@@ -206,7 +206,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   return { ready, commands, cueText,
     html: `<main class="no-stage nt-stage" data-phase="${battle.phase}" data-revision="${save.revision}" data-form="${form?.kind ?? ''}">
       <header class="nb-location"><h1 tabindex="-1">${esc(where)}</h1><span data-count>${battle.count} CTB</span></header>
-      <section class="nb-decision"><div><h2>${paused ? '世界時間は停止中' : ready ? 'あなたの手番' : esc(name(battle.activeId ?? '')) + (automatic ? 'の行動' : 'の行動待ち')}</h2>
+      <section class="nb-decision"><div><h2>${battle.phase === 'SETTLED' ? '戦闘の決着' : paused ? '世界時間は停止中' : ready ? 'あなたの手番' : esc(name(battle.activeId ?? '')) + (automatic ? 'の行動' : 'の行動待ち')}</h2>
       ${resumed ? '<p class="nb-resume">保存した行動順で再開。</p>' : ''}${statusText ? '<p>' + esc(statusText) + '</p>' : ''}</div>
       ${automatic && paused && field !== 'media' ? '<button type="button" data-command="world-pause" class="nb-primary">世界時間を再開</button>' : ''}
       ${commands.has('advance') ? '<button type="button" data-command="advance" class="nb-primary">次の行動へ</button>' : ''}</section>

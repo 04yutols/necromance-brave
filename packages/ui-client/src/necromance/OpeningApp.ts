@@ -22,6 +22,7 @@ let notice = '';
 let busy = false;
 let needsReload = false;
 let resumed = false;
+let finishingHit = false;
 let automaticTurn: number | undefined;
 let commands = new Map<string, Operation>();
 const battleActive = () => save?.combat && save.combat.phase !== 'SETTLED';
@@ -38,6 +39,7 @@ function scheduleAutomaticTurn() {
 
 document.addEventListener('visibilitychange', () => {
   store.setWorldHidden(document.hidden);
+  if (document.hidden) playback.stopSword();
   scheduleAutomaticTurn();
 });
 
@@ -57,11 +59,12 @@ function render(preserveFocus = false) {
       <p>${needsReload ? esc(notice) : '親友の魂と結ばれた勇者が、魔界で旅を始めます。'}</p>
       </div><div class="no-footer no-controls">${needsReload ? '<button data-reload>保存を読み直す</button>' : '<button data-start>冒険を始める</button>'}</div></main>`,
       '<a class="no-link" href="./">タイトルへ戻る</a>');
-  } else if (battleActive()) {
+  } else if (battleActive() || finishingHit) {
     const view = tacticalBattle(save, battleChoices, resumed, playback, true);
     commands = view.commands;
     root.innerHTML = frame(view.html + (notice ? `<p role="status" class="no-notice">${esc(notice)}</p>` : ''),
       `<span class="nt-durable-cue">${esc(view.cueText.at(-1) ?? '行動ごとに保存')}</span>` + (view.ready ? '<button type="button" data-command="retreat">戦闘から退く</button>' : ''));
+    playback.attachSword(root, save);
   } else {
     const view = openingView(save, tab, values, notice);
     commands = view.commands;
@@ -106,6 +109,7 @@ async function commit(operation?: Operation) {
   root.setAttribute('aria-disabled', 'true');
   notice = '';
   window.clearTimeout(automaticTurn);
+  playback.stopSword();
   store.setWorldHidden(document.hidden);
   let play = false;
   try {
@@ -130,6 +134,7 @@ async function commit(operation?: Operation) {
       else if (operation.kind === 'WORLD_USE_MEDICINE') notice = '主人公の傷を手当てしました。';
       else if (operation.kind === 'RETURN') notice = '拠点へ帰還しました。';
       else if (wasFighting && !battleActive()) {
+        finishingHit = tab === 'explore' && playback.canPlaySword(save);
         notice = save.combat?.outcome === 'VICTORY' ? '戦闘に勝利しました。' :
           save.combat?.outcome === 'DEFEAT' ? '安全点に退避しました。準備で回復できます。' : '戦闘から退きました。';
         const finalCue = playback.cues.at(-1);
@@ -150,14 +155,17 @@ async function commit(operation?: Operation) {
     root.removeAttribute('aria-busy');
     root.removeAttribute('aria-disabled');
     render(true);
-    if (play) playback.play(root);
+    if (play) playback.play(root, save, finishingHit ? () => {
+      finishingHit = false;
+      render(true);
+    } : undefined);
     scheduleAutomaticTurn();
   }
 }
 
 root.addEventListener('click', event => {
   const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button') : null;
-  if (!target || target.disabled || busy) return;
+  if (!target || target.disabled || busy || finishingHit) return;
   if ('reload' in target.dataset) { void load(); return; }
   if (needsReload) return;
   if ('start' in target.dataset && !save) { void commit(); return; }

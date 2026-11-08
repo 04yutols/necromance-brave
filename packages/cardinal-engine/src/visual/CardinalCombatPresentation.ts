@@ -72,6 +72,10 @@ export class CardinalCombatPresentation {
   this.baseTime(r,r.impactAt);const {contact,front}=this.contactLayout(r,this.study(r.scene.actor,r.scene.weapon,r.skill)),{enemy}=this.target(r,-r.stop),eb=bounds(enemy,256);
   return{contact,enemyOffset:[this.projectEnemy(contact,front,eb.right,0),32] as SwordPoint};
  }
+ public renderActorPose(r:CombatPresentationRecipe,time:number){
+  const native=this.baseTime(r,time),study=this.study(r.scene.actor,r.scene.weapon,r.skill);
+  return{actor:study.renderActor(r.motion,native),geometry:study.sample(r.motion,native)};
+ }
  public renderFrame(r:CombatPresentationRecipe,time:number,options:CombatPresentationOptions={}){
   const frame=this.renderLayers(r,time,options),foreground=combatSurface(),background=combatBackground();
   for(const layer of [frame.layers.shadow,frame.layers.enemy,frame.layers.back,frame.layers.actor,frame.layers.front])composite(foreground,layer);

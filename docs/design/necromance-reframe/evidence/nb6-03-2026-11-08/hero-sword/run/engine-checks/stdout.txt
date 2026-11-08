@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: existing accepted characters, weapons and motion retain their pixels
+ok 1 - existing accepted characters, weapons and motion retain their pixels
+  ---
+  duration_ms: 2324.600875
+  type: 'test'
+  ...
+# Subtest: new renderer replays complete version-one recipes and rejects mixed versions
+ok 2 - new renderer replays complete version-one recipes and rejects mixed versions
+  ---
+  duration_ms: 2935.26975
+  type: 'test'
+  ...
+# Subtest: idle axe clears every reviewed face without moving the main grip, body or strike
+ok 3 - idle axe clears every reviewed face without moving the main grip, body or strike
+  ---
+  duration_ms: 5867.208125
+  type: 'test'
+  ...
+# Subtest: all four roles and seven actual main weapons preserve ground, contact and recovery on three target sizes
+ok 4 - all four roles and seven actual main weapons preserve ground, contact and recovery on three target sizes
+  ---
+  duration_ms: 5030.120666
+  type: 'test'
+  ...
+# Subtest: every main and secondary topology keeps the actual gear and a connected second arm
+ok 5 - every main and secondary topology keeps the actual gear and a connected second arm
+  ---
+  duration_ms: 6431.021375
+  type: 'test'
+  ...
+# Subtest: new main tips and every secondary pivot lie on visible material, with distinct silhouettes
+ok 6 - new main tips and every secondary pivot lie on visible material, with distinct silhouettes
+  ---
+  duration_ms: 6.436084
+  type: 'test'
+  ...
+# Subtest: stable subject identity keeps the face when equipment changes; healer is a separate material and hood
+ok 7 - stable subject identity keeps the face when equipment changes; healer is a separate material and hood
+  ---
+  duration_ms: 507.415708
+  type: 'test'
+  ...
+# Subtest: recipes reproduce after serialization, cache eviction and seeking; damaged identities are rejected
+ok 8 - recipes reproduce after serialization, cache eviction and seeking; damaged identities are rejected
+  ---
+  duration_ms: 1436.430125
+  type: 'test'
+  ...
+# Subtest: secondary item identity has its own accent stream and never changes the main scene identity
+ok 9 - secondary item identity has its own accent stream and never changes the main scene identity
+  ---
+  duration_ms: 834.362584
+  type: 'test'
+  ...
+# Subtest: the restored signature renderer retains all accepted source pixels
+ok 10 - the restored signature renderer retains all accepted source pixels
+  ---
+  duration_ms: 1032.338667
+  type: 'test'
+  ...
+# Subtest: supported roles and weapons retain real blade contact, hitstop, settled pixels and bounded reaction
+ok 11 - supported roles and weapons retain real blade contact, hitstop, settled pixels and bounded reaction
+  ---
+  duration_ms: 4960.030167
+  type: 'test'
+  ...
+# Subtest: retargeted two-hand grips stay on the shaft with connected IK for the full native timeline
+ok 12 - retargeted two-hand grips stay on the shaft with connected IK for the full native timeline
+  ---
+  duration_ms: 869.292667
+  type: 'test'
+  ...
+# Subtest: effect silhouettes remain distinct, protect the actor, and use one bounded camera impulse
+ok 13 - effect silhouettes remain distinct, protect the actor, and use one bounded camera impulse
+  ---
+  duration_ms: 1075.538792
+  type: 'test'
+  ...
+# Subtest: simultaneous and repeated casts protect faces, preserve focus and reject lane overlaps
+ok 14 - simultaneous and repeated casts protect faces, preserve focus and reject lane overlaps
+  ---
+  duration_ms: 522.377208
+  type: 'test'
+  ...
+# Subtest: seeking and saved recipes reproduce frames while bad versions and mutable outputs cannot change them
+ok 15 - seeking and saved recipes reproduce frames while bad versions and mutable outputs cannot change them
+  ---
+  duration_ms: 62.691125
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26612.034875

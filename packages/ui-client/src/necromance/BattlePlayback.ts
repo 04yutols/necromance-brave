@@ -1,6 +1,7 @@
 import { necromanceBattleCues } from '@necromance/cardinal-engine';
 import type { NecromanceCue } from '@necromance/cardinal-engine';
 import type { CommandResult, NecromanceSave } from '@necromance/core-runtime';
+import { HeroSwordPlayback } from './HeroSwordPlayback.js';
 
 export function committedBattleCues(before: NecromanceSave, after: NecromanceSave, result: CommandResult) {
   if (result.revision !== after.revision || result.revision <= before.revision) return [];
@@ -40,6 +41,28 @@ export class BattlePlayback {
   sound = false;
   haptics = false;
   private context?: AudioContext;
+  private readonly sword = new HeroSwordPlayback();
+
+  private get showMotion() {
+    return this.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  private get cue() {
+    return this.cues.find(item => item.kind === 'form') ??
+      this.cues.find(item => Object.hasOwn(tones, item.kind) && item.kind !== 'contribution') ??
+      this.cues.find(item => item.kind === 'contribution');
+  }
+
+  attachSword(root: HTMLElement, save: NecromanceSave) {
+    if (this.showMotion) this.sword.attach(root, save);
+  }
+
+  stopSword() { this.sword.stop(); }
+
+  canPlaySword(save: NecromanceSave) {
+    const cue = this.cue;
+    return !!cue && this.showMotion && !document.hidden && this.sword.ready(save, cue);
+  }
 
   set(key: string, value: boolean) {
     if (key === 'motion') this.motion = value;
@@ -55,13 +78,12 @@ export class BattlePlayback {
     }
   }
 
-  play(root: HTMLElement) {
-    const cue = this.cues.find(item => item.kind === 'form') ??
-      this.cues.find(item => Object.hasOwn(tones, item.kind) && item.kind !== 'contribution') ??
-      this.cues.find(item => item.kind === 'contribution');
-    if (!cue) return;
+  play(root: HTMLElement, save?: NecromanceSave, complete?: () => void) {
+    const cue = this.cue;
+    if (!cue) { complete?.(); return; }
+    if (save && this.canPlaySword(save) && this.sword.play(cue, () => this.feedback(cue), complete)) return;
 
-    if (this.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (this.showMotion) {
       const unitFor = (id: string | null) => id ? root.querySelector<HTMLElement>(`[data-art-actor="${CSS.escape(id)}"]`) : null;
       const actor = unitFor(cue.actorId), target = unitFor(cue.targetId);
       const direction = actor && target && target.offsetLeft < actor.offsetLeft ? -1 : 1;
@@ -82,7 +104,11 @@ export class BattlePlayback {
         animate(target, cue.kind === 'hit' ? shift(4) : motions.brace, cue.kind);
       }
     }
+    this.feedback(cue);
+    complete?.();
+  }
 
+  private feedback(cue: NecromanceCue) {
     const frequency = tones[cue.kind as keyof typeof tones], context = this.context;
     if (this.sound && context?.state === 'running' && frequency) {
       try {

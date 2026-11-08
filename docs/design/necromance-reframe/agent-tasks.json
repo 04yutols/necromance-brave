@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-08-nb6-02-pacing-done-1",
+  "planRevision": "2026-11-08-nb6-03-hero-sword-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -3303,7 +3303,7 @@
       "id": "NB6-03",
       "stage": "NB6",
       "title": "死霊・武器・技・敵・背景・音の横展開",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB6-01",
@@ -3342,19 +3342,26 @@
         "scripts/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/"
       ],
       "deliverables": [
-        "死霊・武器・技・敵・背景・音の横展開"
+        "死霊・武器・技・敵・背景・音の横展開",
+        "主人公の通常攻撃に既存の剣リグを接続し、確定した命中と決着を再生する"
       ],
       "verificationProfiles": [
         "engine",
-        "ui"
+        "ui",
+        "necromance-presentation-ui"
       ],
       "acceptanceCriteria": [
         "個体と装備の同一性、輪郭、材質、握り、接地、予兆、技の用途と手応えを各表示先で照合。採用する技の表現先と残件を台帳にし、常用技から磨く。魔神化は通常時との造形・動作・音の変化が読める"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/hero-sword/review.md",
+        "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/hero-sword/verification.json",
+        "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/hero-sword/run/report.json"
+      ]
     },
     {
       "id": "NB6-04",

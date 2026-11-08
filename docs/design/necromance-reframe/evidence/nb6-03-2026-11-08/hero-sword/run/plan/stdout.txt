@@ -1,0 +1,34 @@
+{
+  "scope": "DEVELOPMENT_PLAN_ONLY",
+  "planRevision": "2026-11-08-nb6-03-hero-sword-1",
+  "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+  "inputSha256": {
+    "plan": "96064d88100d5ea149e3ab0f5424b75e88b3ea9ccbc226bbf621d6c7516766ac",
+    "roadmap": "f89b1ad688487f7eb91e8d8bf62295f21a255a03f62a98b1eb9ea82a8ba194af",
+    "validator": "624c5a852d7b2df525492ae27cc111f007cec83527398dd010b469ef161930ba"
+  },
+  "passed": true,
+  "taskCount": 37,
+  "statusCounts": {
+    "NOT_STARTED": 4,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 1,
+    "DONE": 31
+  },
+  "readyTasks": [
+    "NB6-04",
+    "NB7-01",
+    "NB7-02"
+  ],
+  "openDecisions": [],
+  "checks": [
+    "plan-structure",
+    "task-ids-and-dependencies",
+    "decision-references",
+    "roadmap-consistency",
+    "existing-reference-and-evidence-paths",
+    "existing-command-registration",
+    "command-dependencies"
+  ],
+  "errors": []
+}
