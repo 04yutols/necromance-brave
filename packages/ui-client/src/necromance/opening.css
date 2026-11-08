@@ -93,6 +93,7 @@
 .nb-unit[data-art-role="UNDEAD"] { --cloth: #394b4d; --metal: #8ab0a8; --edge: #9fbab2; --eye: #b9ffe6; }
 .nb-unit[data-art-role="RESCUE"] { --cloth: #5d5245; --metal: #bb9e78; --edge: #d6bf94; --eye: #fff1c1; }
 .nb-unit[data-shape="demon"] { --cloth: #632f47; --metal: #af5c73; --edge: #ffab92; --eye: #ffe2b7; }
+.nb-unit[data-shape="monarch"] { --cloth: #4b2547; --metal: #76516e; --edge: #de9b75; --eye: #ffcf96; }
 .nb-unit[data-down="true"] .nb-silhouette { opacity: .4; }
 .nb-unit[data-tell="true"]::before, .nb-unit[data-target="true"]::after {
   content: ''; position: absolute; inset: 1px 0 15px; pointer-events: none;

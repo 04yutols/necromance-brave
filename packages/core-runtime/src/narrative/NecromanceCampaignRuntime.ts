@@ -1,7 +1,8 @@
 import { NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_FORT_VERSION, NECROMANCE_CAMPAIGN_TEMPLE_VERSION, NECROMANCE_CAMPAIGN_BASIN_VERSION,
-  NECROMANCE_CAMPAIGN_GATEWAY_VERSION, NECROMANCE_CAMPAIGN_FOREST_VERSION, NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION, NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION,
+  NECROMANCE_CAMPAIGN_GATEWAY_VERSION, NECROMANCE_CAMPAIGN_FOREST_VERSION, NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION, NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION, NECROMANCE_CAMPAIGN_FINALE_VERSION,
   campaignCityRules as City, campaignFortRules as Fort, campaignTempleRules as Temple, campaignBasinRules as Basin,
   campaignGatewayRules as Gateway, campaignForestRules as Forest, campaignCastleGateRules as CastleGate, campaignThroneApproachRules as Throne,
+  campaignFinaleRules as Finale,
   NECROMANCE_CAMPAIGN_ROUTE_VERSION, campaignRouteRules, campaignEntryRules as Rules, NecromanceCampaignPackage,
   necromanceCampaignTravel, supportsNecromanceCampaignStage,
   NECROMANCE_REGIONAL_GENERATOR, NecromanceRegionalRules } from '@necromance/cardinal-engine';
@@ -32,8 +33,14 @@ export interface CampaignProgress {
   heroResolveResultId?: string;
   researchTraceResultId?: string;
   throneApproachResultId?: string;
+  monarchVictoryResultId?: string;
+  monarchResultId?: string;
+  peaceResultId?: string;
+  resistanceResultId?: string;
+  watcherResultId?: string;
 }
-const hasThroneApproach = (s: NecromanceSave) => s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION;
+const hasFinale = (s: NecromanceSave) => s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_FINALE_VERSION;
+const hasThroneApproach = (s: NecromanceSave) => supportsNecromanceCampaignStage(s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION);
 const hasCastleGate = (s: NecromanceSave) => supportsNecromanceCampaignStage(s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION);
 const hasForest = (s: NecromanceSave) => supportsNecromanceCampaignStage(s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_FOREST_VERSION);
 const hasGateway = (s: NecromanceSave) => supportsNecromanceCampaignStage(s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_GATEWAY_VERSION);
@@ -59,11 +66,14 @@ function blockadeReturnDepth(s: NecromanceSave) {
 }
 const isKnightDepth = (s: NecromanceSave) => hasTemple(s) && s.campaign!.depth === Temple.knightDepth;
 const isPredecessorDepth = (s: NecromanceSave) => hasForest(s) && s.campaign!.depth === Forest.predecessorDepth;
+const isFinaleDepth = (s: NecromanceSave) => hasFinale(s) && s.campaign!.depth === Finale.depth;
+const canConfrontMonarch = (s: NecromanceSave) => isFinaleDepth(s) && Boolean(s.campaign!.throneApproachResultId) && !s.campaign!.monarchVictoryResultId;
 function availableRefitDepth(s: NecromanceSave) {
   const depth = s.campaign!.depth;
   if (!s.campaign!.active || s.expedition.location !== 'SAFE' || s.inventory.weapon.depth >= depth) return null;
   return (hasTemple(s) && depth === Temple.campDepth || hasForest(s) && depth === Forest.campDepth ||
-    hasCastleGate(s) && depth === CastleGate.campDepth || hasThroneApproach(s) && depth === Throne.approachStartsAt) ? depth : null;
+    hasCastleGate(s) && depth === CastleGate.campDepth || hasThroneApproach(s) && depth === Throne.approachStartsAt ||
+    hasFinale(s) && depth === Finale.campDepth) ? depth : null;
 }
 function contactAt(s: NecromanceSave) {
   const { depth } = s.campaign!;
@@ -79,6 +89,7 @@ function contactAt(s: NecromanceSave) {
   if (hasCastleGate(s) && depth === CastleGate.resolveDepth) return { beatId: CastleGate.resolveBeatId, resultKey: 'heroResolveResultId' } as const;
   if (hasThroneApproach(s) && depth === Throne.researchDepth) return { beatId: Throne.researchBeatId, resultKey: 'researchTraceResultId' } as const;
   if (hasThroneApproach(s) && depth === Throne.reachableDepth) return { beatId: Throne.approachBeatId, resultKey: 'throneApproachResultId' } as const;
+  if (isFinaleDepth(s)) return Finale.scenes.find(scene => !s.campaign![scene.resultKey]) ?? null;
   return null;
 }
 const canLeaveDepth = (s: NecromanceSave) => {
@@ -216,18 +227,20 @@ export function resolveCampaignOperation(s: NecromanceSave, c: Command,
     }
     case 'CAMPAIGN_CONFRONT': {
       const predecessor = isPredecessorDepth(s);
-      const canStart = predecessor ? !state.predecessorVictoryResultId : isKnightDepth(s) && !state.knightVictoryResultId;
+      const monarch = canConfrontMonarch(s);
+      const canStart = monarch || (predecessor ? !state.predecessorVictoryResultId : isKnightDepth(s) && !state.knightVictoryResultId);
       if (!state.active || !canStart) fail('CAMPAIGN_CONFRONT_UNAVAILABLE');
-      const beatId = predecessor ? Forest.releaseBeatId : Temple.knightBeatId;
+      const beatId = monarch ? Finale.scenes[0].beatId : predecessor ? Forest.releaseBeatId : Temple.knightBeatId;
       const scene = NecromanceCampaignPackage.registered().scenes.find(scene => scene.beatId === beatId)!;
       const facts = s.knowledge!.factsByViewer[s.identity.protagonistId];
-      if (!(predecessor ? state.forestTraceResultId : state.traditionResultId) || scene.requiresFacts.some(id => !facts[id])) fail('CAMPAIGN_PASSAGE_UNCONFIRMED');
-      const enemy = predecessor ? Forest.encounter : Temple.encounter;
+      const prerequisite = monarch ? state.throneApproachResultId : predecessor ? state.forestTraceResultId : state.traditionResultId;
+      if (!prerequisite || scene.requiresFacts.some(id => !facts[id])) fail('CAMPAIGN_PASSAGE_UNCONFIRMED');
+      const enemy = monarch ? Finale.encounter : predecessor ? Forest.encounter : Temple.encounter;
       begin(s, c, { kind: 'TACTICAL_ENCOUNTER', speciesId: enemy.scalingSpeciesId, rank: enemy.rank,
         objective: 'DEFEAT', hazard: enemy.hazard, enemyInitiative: predecessor });
       s.combat!.storyActor = { origin: { ...enemy.origin }, label: enemy.label, ...(predecessor ? { commanderIntervened: false } : {}) };
       state.encounterId = s.combat!.encounterId;
-      if (!predecessor && !state.knightWitnessId) {
+      if (isKnightDepth(s) && !state.knightWitnessId) {
         state.knightWitnessId = stableId('campaign_witness', s.worldId, Temple.knightBeatId);
         emit(s, c, 'CAMPAIGN_KNIGHT_WITNESSED', { resultId: state.knightWitnessId, encounterId: state.encounterId, ownerId: s.identity.protagonistId });
       }
@@ -238,6 +251,7 @@ export function resolveCampaignOperation(s: NecromanceSave, c: Command,
       if (!state.active || !contact || state[contact.resultKey]) fail('CAMPAIGN_CONTACT_UNAVAILABLE');
       if (isKnightDepth(s) && !state.knightVictoryResultId) fail('CAMPAIGN_KNIGHT_VICTORY_REQUIRED');
       if (isPredecessorDepth(s) && !state.predecessorVictoryResultId) fail('CAMPAIGN_PREDECESSOR_VICTORY_REQUIRED');
+      if (isFinaleDepth(s) && !state.monarchVictoryResultId) fail('CAMPAIGN_MONARCH_VICTORY_REQUIRED');
       if (contact.resultKey === 'deputyResultId' && (!state.tradeRecordId || !state.knightResultId)) fail('CAMPAIGN_PASSAGE_UNCONFIRMED');
       if (contact.resultKey === 'surveillanceResultId' && (!state.banditResultId || !state.surveyed.includes(Gateway.blockadeDepth))) fail('CAMPAIGN_PASSAGE_UNCONFIRMED');
       if (contact.resultKey === 'throneApproachResultId' && !state.huntVictories.includes(Throne.defenseDepth)) fail('CAMPAIGN_PASSAGE_UNCONFIRMED');
@@ -264,7 +278,12 @@ export function resolveCampaignOperation(s: NecromanceSave, c: Command,
         ...(resultKey === 'heroResolveResultId' ? { causalReleaseResultId: state.forestReleaseResultId, companionSoulId: s.identity.cohabitingSoulId } : {}),
         ...(resultKey === 'researchTraceResultId' ? { causalWeaponResultId: state.knightResultId } : {}),
         ...(resultKey === 'throneApproachResultId' ? { causalResearchResultId: state.researchTraceResultId,
-          causalResolveResultId: state.heroResolveResultId, clearedDepth: Throne.defenseDepth } : {}) });
+          causalResolveResultId: state.heroResolveResultId, clearedDepth: Throne.defenseDepth } : {}),
+        ...(resultKey === 'monarchResultId' ? { causalVictoryResultId: state.monarchVictoryResultId,
+          causalApproachResultId: state.throneApproachResultId, origin: Finale.encounter.origin } : {}),
+        ...(resultKey === 'peaceResultId' ? { causalMonarchResultId: state.monarchResultId } : {}),
+        ...(resultKey === 'resistanceResultId' ? { causalPeaceResultId: state.peaceResultId, companionSoulId: s.identity.cohabitingSoulId } : {}),
+        ...(resultKey === 'watcherResultId' ? { causalResistanceResultId: state.resistanceResultId } : {}) });
       return true;
     }
     default: return fail('UNKNOWN_OPERATION');
@@ -278,9 +297,15 @@ export function observeCampaignOperation(s: NecromanceSave, c: Command) {
   const state = s.campaign!;
   const knightBattle = isKnightDepth(s);
   const predecessorBattle = isPredecessorDepth(s);
+  const monarchBattle = isFinaleDepth(s);
   const blockadeCamp = blockadeReturnDepth(s);
   state.encounterId = null;
-  if (predecessorBattle) {
+  if (monarchBattle) {
+    if (s.combat!.outcome === 'VICTORY') {
+      state.monarchVictoryResultId = stableId('victory', s.combat!.encounterId);
+      emit(s, c, 'CAMPAIGN_MONARCH_STOPPED', { resultId: state.monarchVictoryResultId, encounterId: s.combat!.encounterId, ownerId: s.identity.protagonistId });
+    } else regionLocation(s, Finale.campDepth);
+  } else if (predecessorBattle) {
     if (s.combat!.outcome === 'VICTORY') {
       state.predecessorVictoryResultId = stableId('victory', s.combat!.encounterId);
       emit(s, c, 'CAMPAIGN_PREDECESSOR_STOPPED', { resultId: state.predecessorVictoryResultId, encounterId: s.combat!.encounterId, ownerId: s.identity.protagonistId });
@@ -302,7 +327,7 @@ export function observeCampaignOperation(s: NecromanceSave, c: Command) {
   else if (isRescueDepth(s)) regionLocation(s, Rules.reachableDepth);
   else if (blockadeCamp !== null) regionLocation(s, blockadeCamp);
   else returnToBase(s);
-  emit(s, c, knightBattle || predecessorBattle ? 'CAMPAIGN_CONFRONT_SETTLED' : 'CAMPAIGN_HUNT_SETTLED', { encounterId: s.combat!.encounterId, outcome: s.combat!.outcome });
+  emit(s, c, knightBattle || predecessorBattle || monarchBattle ? 'CAMPAIGN_CONFRONT_SETTLED' : 'CAMPAIGN_HUNT_SETTLED', { encounterId: s.combat!.encounterId, outcome: s.combat!.outcome });
 }
 
 export function projectNecromanceCampaign(s: NecromanceSave) {
@@ -310,6 +335,7 @@ export function projectNecromanceCampaign(s: NecromanceSave) {
   if (!state) fail('CAMPAIGN_VERSION_REQUIRED');
   const atCity = state.depth === Rules.reachableDepth;
   const contact = contactAt(s);
+  const inFinale = isFinaleDepth(s);
   const inThroneApproach = hasThroneApproach(s) && state.depth >= Throne.approachStartsAt;
   const inResearch = hasThroneApproach(s) && state.depth >= Throne.firstDepth && !inThroneApproach;
   const inCastleGate = hasCastleGate(s) && state.depth >= CastleGate.firstDepth;
@@ -325,9 +351,9 @@ export function projectNecromanceCampaign(s: NecromanceSave) {
   const departureBlock = hasCity(s) && s.expedition.location === 'SAFE' ? travelBlock(s) : null;
   const blockade = !requiredDefense(s) && blockadeReturnDepth(s) !== null && canHuntHere(s) ? regional(s).work.habitat : null;
   const blockadeCost = blockade?.supplyCost ?? null;
-  return { scope: hasThroneApproach(s) ? 'CAMPAIGN_THROUGH_CH11_THRONE_APPROACH' : hasCastleGate(s) ? 'CAMPAIGN_THROUGH_CH09_CASTLE_GATE' : hasForest(s) ? 'CAMPAIGN_THROUGH_CH08_FOREST' : hasGateway(s) ? 'CAMPAIGN_THROUGH_CH07_GATEWAY' : hasBasin(s) ? 'CAMPAIGN_THROUGH_CH06_BASIN' : hasTemple(s) ? 'CAMPAIGN_THROUGH_CH05_TEMPLE' : hasFort(s) ? 'CAMPAIGN_THROUGH_CH04_FORT' : hasCity(s) ? 'CAMPAIGN_THROUGH_CH03_RIDGE' : 'CAMPAIGN_ENTRY_THROUGH_CH02_FIRST_CONTACT', active: state.active, depth: state.depth,
-    chapterId: inThroneApproach ? 'CH11' : inResearch ? 'CH10' : inCastleGate ? 'CH09' : inForest ? 'CH08' : inGateway ? 'CH07' : inBasin ? 'CH06' : inTemple ? 'CH05' : inFort ? 'CH04' : inMountain ? 'CH03' : inCity ? 'CH02' : 'CH01',
-    label: inThroneApproach ? (state.depth === Throne.reachableDepth ? '玉座前の退避点' : state.depth === Throne.approachStartsAt ? '城内の退避点' : '玉座へ続く通路') :
+  return { scope: hasFinale(s) ? 'CAMPAIGN_THROUGH_CH12_AND_EX_REVELATION' : hasThroneApproach(s) ? 'CAMPAIGN_THROUGH_CH11_THRONE_APPROACH' : hasCastleGate(s) ? 'CAMPAIGN_THROUGH_CH09_CASTLE_GATE' : hasForest(s) ? 'CAMPAIGN_THROUGH_CH08_FOREST' : hasGateway(s) ? 'CAMPAIGN_THROUGH_CH07_GATEWAY' : hasBasin(s) ? 'CAMPAIGN_THROUGH_CH06_BASIN' : hasTemple(s) ? 'CAMPAIGN_THROUGH_CH05_TEMPLE' : hasFort(s) ? 'CAMPAIGN_THROUGH_CH04_FORT' : hasCity(s) ? 'CAMPAIGN_THROUGH_CH03_RIDGE' : 'CAMPAIGN_ENTRY_THROUGH_CH02_FIRST_CONTACT', active: state.active, depth: state.depth,
+    chapterId: inFinale ? (state.watcherResultId ? 'EX' : 'CH12') : inThroneApproach ? 'CH11' : inResearch ? 'CH10' : inCastleGate ? 'CH09' : inForest ? 'CH08' : inGateway ? 'CH07' : inBasin ? 'CH06' : inTemple ? 'CH05' : inFort ? 'CH04' : inMountain ? 'CH03' : inCity ? 'CH02' : 'CH01',
+    label: inFinale ? '玉座の間' : inThroneApproach ? (state.depth === Throne.reachableDepth ? '玉座前の退避点' : state.depth === Throne.approachStartsAt ? '城内の退避点' : '玉座へ続く通路') :
       inResearch ? (state.depth === Throne.researchCampDepth ? '研究区画の退避点' : '魔王城深部') :
       inCastleGate ? (state.depth === CastleGate.campDepth ? '城外の退避点' : '絶望の城門') :
       inForest ? (state.depth === Forest.campDepth ? '根の退避点' : '腐海の森') :
@@ -340,13 +366,14 @@ export function projectNecromanceCampaign(s: NecromanceSave) {
     canDescend: ready && state.active && canLeaveDepth(s) && !departureBlock,
     canHunt: ready && state.active && canHuntHere(s) && (blockadeCost === null || s.inventory.wallet.col >= blockadeCost),
     canContact: ready && state.active && Boolean(contact && !state[contact.resultKey]) &&
-      (!isKnightDepth(s) || Boolean(state.knightVictoryResultId)) && (!isPredecessorDepth(s) || Boolean(state.predecessorVictoryResultId)),
+      (!isKnightDepth(s) || Boolean(state.knightVictoryResultId)) && (!isPredecessorDepth(s) || Boolean(state.predecessorVictoryResultId)) &&
+      (!inFinale || Boolean(state.monarchVictoryResultId)),
     contactObserved: Boolean(state.contactResultId), stateChanged: false,
     ...(travel(s).groupedTravel ? { nextDepth: state.depth < travel(s).end ? nextDepth(s) : null, surveyLabel: stopAt(s)?.surveyLabel ?? null } : {}),
     ...(hasCity(s) ? { rescueEncounter: isRescueDepth(s), ridgeObserved: Boolean(state.ridgeResultId), departureBlock } : {}),
     ...(hasFort(s) ? { traditionObserved: Boolean(state.traditionResultId), blockadeCost } : {}),
     ...(hasTemple(s) ? { canConfront: ready && state.active &&
-      (isKnightDepth(s) && !state.knightVictoryResultId || isPredecessorDepth(s) && !state.predecessorVictoryResultId),
+      (isKnightDepth(s) && !state.knightVictoryResultId || isPredecessorDepth(s) && !state.predecessorVictoryResultId || canConfrontMonarch(s)),
       knightWitnessed: Boolean(state.knightWitnessId), knightStopped: Boolean(state.knightVictoryResultId), knightObserved: Boolean(state.knightResultId),
       refitWeaponDepth: ready ? availableRefitDepth(s) : null } : {}),
     ...(hasBasin(s) ? { tradeRecordObserved: Boolean(state.tradeRecordId), tradeOutcomeObserved: Boolean(state.deputyResultId) } : {}),
@@ -358,7 +385,10 @@ export function projectNecromanceCampaign(s: NecromanceSave) {
       castleDefenseCleared: state.huntVictories.includes(CastleGate.defenseDepth) } : {}),
     ...(hasThroneApproach(s) ? { researchTraceObserved: Boolean(state.researchTraceResultId), throneApproachObserved: Boolean(state.throneApproachResultId),
       throneDefenseEncounter: isThroneDefense(s), throneDefenseCleared: state.huntVictories.includes(Throne.defenseDepth),
-      researchPatrolRank: state.depth === Throne.researchBlockadeDepth ? blockade?.encounter.rank ?? null : null } : {}) };
+      researchPatrolRank: state.depth === Throne.researchBlockadeDepth ? blockade?.encounter.rank ?? null : null } : {}),
+    ...(hasFinale(s) ? { monarchStopped: Boolean(state.monarchVictoryResultId), monarchObserved: Boolean(state.monarchResultId),
+      peaceObserved: Boolean(state.peaceResultId), resistanceObserved: Boolean(state.resistanceResultId),
+      exObserved: Boolean(state.watcherResultId) } : {}) };
 }
 
 export function campaignActionTicks(before: NecromanceSave, op: Operation) {

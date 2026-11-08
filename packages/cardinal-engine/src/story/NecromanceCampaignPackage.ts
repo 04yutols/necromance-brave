@@ -15,6 +15,7 @@ export const NECROMANCE_CAMPAIGN_GATEWAY_VERSION = 'NB-CAMPAIGN-ENTRY-1.6.0';
 export const NECROMANCE_CAMPAIGN_FOREST_VERSION = 'NB-CAMPAIGN-ENTRY-1.7.0';
 export const NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION = 'NB-CAMPAIGN-ENTRY-1.8.0';
 export const NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION = 'NB-CAMPAIGN-ENTRY-1.9.0';
+export const NECROMANCE_CAMPAIGN_FINALE_VERSION = 'NB-CAMPAIGN-ENTRY-1.10.0';
 export const campaignRouteRules = {
   stops: [
     { depth: 2, surveyLabel: '崩れた回廊の足場を確かめる' },
@@ -115,6 +116,19 @@ export const campaignThroneApproachRules = {
   stops: [{ depth: 86, surveyLabel: '毒霧を避けて保守通路を調べる' }],
 } as const;
 
+export const campaignFinaleRules = {
+  depth: 100,
+  campDepth: campaignThroneApproachRules.reachableDepth,
+  encounter: { scalingSpeciesId: 'NRS_WISP', rank: 'ELITE', hazard: 'STUN',
+    origin: { kind: 'PERSON', sourceId: 'NB_BEAT_MONARCH_DEFEATED' }, label: '魔王' },
+  scenes: [
+    { beatId: 'NB_BEAT_MONARCH_DEFEATED', resultKey: 'monarchResultId' },
+    { beatId: 'NB_BEAT_FALSE_PEACE', resultKey: 'peaceResultId' },
+    { beatId: 'NB_BEAT_RECOVERY_RESISTED', resultKey: 'resistanceResultId' },
+    { beatId: 'NB_BEAT_WATCHER_REVEALED', resultKey: 'watcherResultId' },
+  ],
+} as const;
+
 const travelStages = [
   { version: NECROMANCE_CAMPAIGN_VERSION, end: campaignEntryRules.reachableDepth, stops: [], waypoints: [], safeDepths: [campaignEntryRules.reachableDepth] },
   { version: NECROMANCE_CAMPAIGN_ROUTE_VERSION, end: campaignEntryRules.reachableDepth, stops: campaignRouteRules.stops, waypoints: [], safeDepths: [] },
@@ -138,6 +152,7 @@ const travelStages = [
     waypoints: [campaignThroneApproachRules.researchCampDepth, campaignThroneApproachRules.researchDepth,
       campaignThroneApproachRules.approachStartsAt, campaignThroneApproachRules.defenseDepth],
     safeDepths: [campaignThroneApproachRules.researchCampDepth, campaignThroneApproachRules.approachStartsAt, campaignThroneApproachRules.reachableDepth] },
+  { version: NECROMANCE_CAMPAIGN_FINALE_VERSION, end: campaignFinaleRules.depth, stops: [], waypoints: [], safeDepths: [] },
 ];
 const travelByVersion = new Map(travelStages.map((stage, level) => {
   const unlocked = travelStages.slice(0, level + 1);

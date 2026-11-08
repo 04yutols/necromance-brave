@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-07-nb6-02-throne-approach-recorded-1",
+  "planRevision": "2026-11-08-nb6-02-finale-recorded-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -3226,7 +3226,8 @@
         "docs/design/necromance-reframe/agent-tasks.json",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "package.json",
-        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/"
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/"
       ],
       "deliverables": [
         "12章＋EXの事件と長編の進行配分",
@@ -3239,7 +3240,8 @@
         "深度60までの関門、盗賊団の一時協力、生成巡回路と荷揚げ口、本人の観測と途中再開",
         "深度72までの腐海の森、先代団長の痕跡と戦闘、軍団長の介入、魂の解放と再挑戦",
         "深度82までの絶望の城門、同居する親友との決意、生成された防備と再挑戦",
-        "深度99までの研究記録と玉座前、生成警備・防備、痕跡の因果と決戦前の安全点"
+        "深度99までの研究記録と玉座前、生成警備・防備、痕跡の因果と決戦前の安全点",
+        "深度100の魔王戦、敗北・撤退からの再出撃、決着と同地点のEXの順序・途中再開"
       ],
       "verificationProfiles": [
         "bake",
@@ -3282,7 +3284,10 @@
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/castle-gate/run/report.json",
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/throne-approach/review.md",
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/throne-approach/verification.json",
-        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/throne-approach/run/report.json"
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/throne-approach/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/finale/review.md",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/finale/verification.json",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/finale/run/report.json"
       ]
     },
     {

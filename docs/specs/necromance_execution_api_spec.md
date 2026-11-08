@@ -53,3 +53,5 @@ capabilities の最新実行版を `NB-SUPPLY-CONTACT-1.0.0` とし、`openingSu
 `NB-CAMPAIGN-ENTRY-1.8.0` は、深度82までの現在地・通行選択、親友との決意、城門の防備と突破の状態を射影する。対応範囲は `campaignCastleGate` で公開する。
 
 `NB-CAMPAIGN-ENTRY-1.9.0` は、深度99までの現在地・通行選択、研究記録の観測、防備の突破、玉座前の準備を射影する。対応範囲は `campaignThroneApproach` で公開する。
+
+`NB-CAMPAIGN-ENTRY-1.10.0` は、深度100の魔王との対峙、勝利、決着、静けさ、魂の回収への抵抗、EXの開示を射影する。対応範囲は `campaignFinale` で公開する。開示された本文は `cardinal_project_necromance_story` で取得できる。地域生成APIの対象は深度2〜99のまま。

@@ -91,7 +91,7 @@ async function capture(page: Page, info: TestInfo, name: string) {
 }
 
 test('normal opening keeps a real roster, battle, story cursor and return in IndexedDB', async ({ page }, info) => {
-  test.setTimeout(220_000);
+  test.setTimeout(310_000);
   const pageErrors: string[] = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.addInitScript(() => {
@@ -708,6 +708,63 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await page.reload();
   await expect(page.getByText(/最後に連れていく死霊と携行品を選ぶ/)).toBeVisible();
   expect((await stored(page)).campaign).toEqual(throne.campaign);
+  await run(page, 'close-story').click();
+  await tab(page, 'explore').click();
+  await run(page, 'campaign-refit').click();
+  await tab(page, 'roster').click();
+  for (const id of [first, second]) {
+    await select(page, '選ぶ個体').selectOption(id);
+    if ((await stored(page)).actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
+    await select(page, '個体の詳細').selectOption('growth');
+    if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
+  }
+  await tab(page, 'prep').click();
+  await select(page, '準備のカテゴリ').selectOption('recovery');
+  await run(page, 'recover').click();
+  await tab(page, 'explore').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 100', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-contact')).toHaveCount(0);
+  await expect(run(page, 'campaign-confront')).toHaveText('魔王に挑む');
+  await expect(run(page, 'campaign-confront')).toBeInViewport();
+  const beforeMonarch = await stored(page);
+  await run(page, 'campaign-confront').click();
+  await expect(page.locator('[data-phase="WAITING_INPUT"]')).toBeVisible();
+  await expect(page.locator('[data-shape="monarch"]')).toBeVisible();
+  await page.screenshot({ path: info.outputPath('campaign-monarch-battle-320x568.png') });
+  const monarchBattle = await stored(page);
+  await page.reload();
+  await expect(page.locator('[data-phase="WAITING_INPUT"]')).toBeVisible();
+  expect((await stored(page)).combat).toEqual(monarchBattle.combat);
+  await finishBattle(page);
+  const monarchStopped = await stored(page);
+  expect(monarchStopped.campaign!.monarchVictoryResultId).toBeTruthy();
+  expect(monarchStopped.ownership.opportunities.length).toBe(beforeMonarch.ownership.opportunities.length);
+  await expect(run(page, 'campaign-confront')).toHaveCount(0);
+  for (const [label, passage] of [
+    ['魔王の最期を見届ける', /楔は打たれた/],
+    ['玉座の間を見渡す', /戦いの音が消えた/],
+    ['親友の声を聞く', /引き離そうとする力に抵抗した/],
+    ['天の亀裂を見上げる', /監視者として姿を現した/],
+  ] as const) {
+    await expect(page.getByText(/監視者として姿を現した/)).toHaveCount(0);
+    await expect(run(page, 'campaign-contact')).toHaveText(label);
+    await expect(run(page, 'campaign-contact')).toBeInViewport();
+    await run(page, 'campaign-contact').click();
+    await expect(page.getByText(passage)).toBeVisible();
+  }
+  await expect(run(page, 'campaign-descend')).toHaveCount(0);
+  await expect(run(page, 'campaign-contact')).toHaveCount(0);
+  const finale = await stored(page);
+  await page.screenshot({ path: info.outputPath('campaign-ex-revelation-320x568.png') });
+  await tab(page, 'quests').click();
+  await select(page, '依頼のカテゴリ').selectOption('story');
+  await select(page, '見聞きした物語').selectOption(finale.presentation!.narrative!.entries.at(-1)!.entryId);
+  await run(page, 'open-story').click();
+  await expect(page.getByText(/天界への反逆にあり/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(/天界への反逆にあり/)).toBeVisible();
+  expect((await stored(page)).campaign).toEqual(finale.campaign);
   expect(pageErrors).toEqual([]);
   await writeFile(info.outputPath('campaign-browser.json'), JSON.stringify({
     depth: contact.campaign!.depth, contactResultId: contact.campaign!.contactResultId,
@@ -731,7 +788,11 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
     castleGateCleared: castleEnd.campaign!.huntVictories.includes(80), castleBattleReloaded: true, castleStoryReloaded: true,
     throneApproachDepth: throne.campaign!.depth, throneApproachResultId: throne.campaign!.throneApproachResultId,
     researchTraceResultId: throne.campaign!.researchTraceResultId, throneDefenseCleared: throne.campaign!.huntVictories.includes(96),
-    throneCampIsSafe: throneCamp.expedition.location === 'SAFE', throneStoryReloaded: true
+    throneCampIsSafe: throneCamp.expedition.location === 'SAFE', throneStoryReloaded: true,
+    finaleDepth: finale.campaign!.depth, monarchResultId: finale.campaign!.monarchResultId, peaceResultId: finale.campaign!.peaceResultId,
+    resistanceResultId: finale.campaign!.resistanceResultId, watcherResultId: finale.campaign!.watcherResultId,
+    monarchBattleReloaded: true, exStoryReloaded: true,
+    monarchBodyOpportunities: monarchStopped.ownership.opportunities.length - beforeMonarch.ownership.opportunities.length
   }, null, 2) + '\n');
 });
 

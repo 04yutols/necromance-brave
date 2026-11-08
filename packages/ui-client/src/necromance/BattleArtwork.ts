@@ -3,7 +3,11 @@ import type { NecromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 
-const shapes: Record<NecromanceSilhouette | 'cursed-knight' | 'bound-predecessor', string> = {
+const shapes: Record<NecromanceSilhouette | 'cursed-knight' | 'bound-predecessor' | 'monarch', string> = {
+  monarch: `<path class="art-cloth" d="M24 21L13 26 5 59l17-5 11 9 13-7 18 3-9-34-14-4z"/>
+    <path class="art-metal" d="M20 26l12 4 13-4 4 13-16 13-17-13zM25 11l8-5 10 6-3 13-7 4-8-6zM24 13L16 4l5 14 6 2m14-7 8-9-5 14-5 2"/>
+    <path class="art-blade" d="M56 58l-2-26-4-5 5-16 7 13-3 7 1 27z"/>
+    <path class="art-light" d="M27 17l6 3 6-3M32 33l5 4-4 5-4-5z"/><path class="art-rib" d="M16 43l-5 11m35-10 6 10"/>`,
   'bound-predecessor': `<path class="art-cloth" d="M27 16l-9 13-6 31 22-10 15 11 8-7-7-26-8-11z"/>
     <path class="art-metal" d="M22 28l13 3 11-5 5 14-17 11-17-9zM25 50l-5 12h9l6-12 6 12h9l-6-13zM26 11l9-7 10 8-2 12-9 3-9-6z"/>
     <path class="art-metal" d="M7 33l10-5 9 6-2 14-9 8-8-8z"/><path class="art-blade" d="M50 49l8-4 9-29 2 11-8 24-7 4z"/>
@@ -56,7 +60,8 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
       const isHero = actor.role === 'PROTAGONIST';
       const speciesId = actor.role === 'ENEMY' ? enemyId : save.actors.undeadById[actor.id]?.origin.speciesId;
       const shape = actor.role === 'ENEMY' && battle.storyActor ?
-        (battle.storyActor.origin.kind === 'PERSONALITY_BOUND' ? 'bound-predecessor' : 'cursed-knight') :
+        (battle.storyActor.origin.kind === 'PERSON' ? 'monarch' :
+          battle.storyActor.origin.kind === 'PERSONALITY_BOUND' ? 'bound-predecessor' : 'cursed-knight') :
         necromanceSilhouette(actor.role, speciesId, isHero && control?.form?.state.kind === 'ACTIVE');
       const resource = save.inventory.resourcesByOwner[actor.id];
       const ratio = Math.max(0, Math.min(100, resource.hp / actor.stats.maxHp * 100));
