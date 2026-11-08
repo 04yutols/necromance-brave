@@ -1,6 +1,6 @@
 import { hasFormRuntime, formAllowsDemon, applyFormModifier, registerFormSource, acceptFormContribution, finishFormOpportunity, resetFormBattle } from './NecromanceForm.js';
 import { NecromanceRules as F, NecromanceExecutionRules as R, executionTuning as T, necromanceCombatTuning as C,
-  chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
+  chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Participant, Directive, CombatControl, Loadout, Operation } from './NecromanceState.js';
 import { fail, exact, identifier, member } from './NecromanceValidation.js';
 import { stableId, actorStats, emitNecromanceEvent as emit, settleNecromanceVictory } from './NecromanceRuntime.js';
@@ -206,7 +206,9 @@ function executeEnemy(s: NecromanceSave, c: Command, actor: Participant) {
       emit(s, c, 'ENEMY_PREPARED', { actorId: actor.id, ...ctrl.enemyIntent });
       if (commanderIntervenes) {
         b.storyActor!.commanderIntervened = true;
-        emit(s, c, 'CAMPAIGN_COMMANDER_INTERVENED', { encounterId: b.encounterId, targetId: actor.id, resolveAt });
+        emit(s, c, 'CAMPAIGN_COMMANDER_INTERVENED', { encounterId: b.encounterId, targetId: actor.id, resolveAt,
+          ...(s.campaign?.commanderDuelResultId ? { commanderId: campaignCommanderRules.encounter.origin.sourceId,
+            causalDuelResultId: s.campaign.commanderDuelResultId } : {}) });
       }
       b.actionCount++; selectTacticalNext(s, c); return;
     }
@@ -236,7 +238,9 @@ function endOpportunity(s: NecromanceSave, c: Command, actor: Participant, wait:
 function checkEnd(s: NecromanceSave, c: Command) {
   const b = s.combat!, ctrl = b.control!;
   const lost = !alive(s, s.identity.protagonistId) || b.participants.some(p => p.role === 'RESCUE' && !alive(s, p.id));
-  const won = !b.participants.some(p => p.role === 'ENEMY' && alive(s, p.id));
+  const commanderConcedes = b.storyActor?.origin.sourceId === campaignCommanderRules.encounter.origin.sourceId &&
+    ctrl.metrics.interrupts >= campaignCommanderRules.resolution.interrupts && ctrl.metrics.heroDamage >= campaignCommanderRules.resolution.heroDamage;
+  const won = commanderConcedes || !b.participants.some(p => p.role === 'ENEMY' && alive(s, p.id));
   if (!lost && !won) return false;
   b.outcome = lost ? 'DEFEAT' : 'VICTORY'; b.phase = 'SETTLED'; b.activeId = null; expireDirective(s, c, 'COMBAT_ENDED');
   if (b.outcome === 'VICTORY') settleNecromanceVictory(s, c); else { s.expedition.location = 'SAFE'; s.expedition.id = null; }

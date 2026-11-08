@@ -303,6 +303,7 @@
     "docs/specs/necromance_authoring_manifest.json",
     "docs/specs/necromance_authoring_pipeline_spec.md",
     "docs/specs/necromance_battle_presentation_spec.md",
+    "docs/specs/necromance_campaign_commander_intent.json",
     "docs/specs/necromance_campaign_intent.json",
     "docs/specs/necromance_campaign_spec.md",
     "docs/specs/necromance_display_baseline_spec.md",
@@ -597,7 +598,8 @@
       "copies": {
         "intent.json": "docs/specs/necromance_story_intent.json",
         "catalog.json": "docs/specs/necromance_authoring_catalog.json",
-        "campaign-intent.json": "docs/specs/necromance_campaign_intent.json"
+        "campaign-intent.json": "docs/specs/necromance_campaign_intent.json",
+        "campaign-commander-intent.json": "docs/specs/necromance_campaign_commander_intent.json"
       },
       "provenanceFile": "provenance.json"
     }
@@ -612,6 +614,7 @@
       "docs/specs/necromance_authoring_manifest.json",
       "docs/specs/necromance_authoring_pipeline_spec.md",
       "docs/specs/necromance_battle_presentation_spec.md",
+      "docs/specs/necromance_campaign_commander_intent.json",
       "docs/specs/necromance_campaign_intent.json",
       "docs/specs/necromance_campaign_spec.md",
       "docs/specs/necromance_display_baseline_spec.md",

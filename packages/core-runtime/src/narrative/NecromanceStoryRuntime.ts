@@ -1,4 +1,4 @@
-import { NECROMANCE_CAMPAIGN_FINALE_VERSION, NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION, NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION, NECROMANCE_CAMPAIGN_FOREST_VERSION, NECROMANCE_CAMPAIGN_GATEWAY_VERSION, NECROMANCE_CAMPAIGN_BASIN_VERSION, NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_FORT_VERSION, NECROMANCE_CAMPAIGN_TEMPLE_VERSION, NecromanceCampaignPackage, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_VERSION, NecromanceStoryPackage, NecromanceOpeningRules, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
+import { NECROMANCE_CAMPAIGN_COMMANDER_VERSION, campaignCommanderRules, NECROMANCE_CAMPAIGN_FINALE_VERSION, NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION, NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION, NECROMANCE_CAMPAIGN_FOREST_VERSION, NECROMANCE_CAMPAIGN_GATEWAY_VERSION, NECROMANCE_CAMPAIGN_BASIN_VERSION, NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_FORT_VERSION, NECROMANCE_CAMPAIGN_TEMPLE_VERSION, NecromanceCampaignPackage, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_VERSION, NecromanceStoryPackage, NecromanceOpeningRules, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import type { NecromanceSave, NarrativePresentation, Command } from '../necromance/NecromanceState.js';
 import { stableId, createNecromanceGame, applyNecromanceCommand } from '../necromance/NecromanceRuntime.js';
 import { fail, integer, member } from '../necromance/NecromanceValidation.js';
@@ -55,9 +55,11 @@ function reconstruct(s: NecromanceSave) {
 export function upgradeNecromanceStory(s: NecromanceSave) { const n = reconstruct(s); s.schemaVersion = '1.2.0'; s.presentation!.narrative = n; }
 function sceneFor(entry: NarrativePresentation['entries'][number], opening: ReturnType<typeof NecromanceStoryPackage.registered>) {
   if (entry.siteId.startsWith('CAMPAIGN_D')) {
-    const scene = NecromanceCampaignPackage.registered().scenes.find(scene => scene.beatId === entry.sceneId)!;
+    const version = entry.sceneId === campaignCommanderRules.beatId ? NECROMANCE_CAMPAIGN_COMMANDER_VERSION : undefined;
+    const scene = NecromanceCampaignPackage.registered(version).scenes.find(scene => scene.beatId === entry.sceneId)!;
     const objective = entry.sceneId === 'NB_BEAT_GUILD_CONTACT' ? '地下拠点での最初の会話' :
       entry.sceneId === 'NB_BEAT_VILLAGE_ABANDONED' ? '山稜での追跡の記録' :
+      entry.sceneId === campaignCommanderRules.beatId ? '砦で軍団長と剣を交えた記録' :
       entry.sceneId === 'NB_BEAT_KNIGHT_KILLED' ? '騎士との決着と残された武具の調査' :
       entry.sceneId === 'NB_BEAT_DEPUTY_EXECUTED' ? '取引記録を届けた結果' :
       entry.sceneId === 'NB_BEAT_BANDIT_REUNION' ? '関門で交わした約束' :
@@ -126,7 +128,7 @@ export function projectNecromanceStory(s: NecromanceSave, view: 'CURRENT' | 'HIS
       title: render(scene.title), objective: render(scene.objective), channel: scene.channel, pages,
       read: pages.every(p => p.seen), skipped: n.skippedEntryIds.includes(e.entryId), resumePage: n.resumePages[e.entryId] ?? 0 };
   });
-  const scope = s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_FINALE_VERSION ? 'OBSERVED_NARRATIVE_THROUGH_CH12_AND_EX_REVELATION' :
+  const scope = s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_COMMANDER_VERSION || s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_FINALE_VERSION ? 'OBSERVED_NARRATIVE_THROUGH_CH12_AND_EX_REVELATION' :
     s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION ? 'OBSERVED_NARRATIVE_THROUGH_CH11_THRONE_APPROACH' :
     s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION ? 'OBSERVED_NARRATIVE_THROUGH_CH09_CASTLE_GATE' :
     s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_FOREST_VERSION ? 'OBSERVED_NARRATIVE_THROUGH_CH08_FOREST' :

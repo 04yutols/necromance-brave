@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION, NECROMANCE_CAMPAIGN_CITY_VERSION,
   NECROMANCE_CAMPAIGN_FORT_VERSION, NECROMANCE_CAMPAIGN_TEMPLE_VERSION, NECROMANCE_CAMPAIGN_BASIN_VERSION,
   NECROMANCE_CAMPAIGN_GATEWAY_VERSION, NECROMANCE_CAMPAIGN_FOREST_VERSION, NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION, NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION,
-  NECROMANCE_CAMPAIGN_FINALE_VERSION, campaignFinaleRules,
+  NECROMANCE_CAMPAIGN_FINALE_VERSION, campaignFinaleRules, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, campaignCommanderRules,
   campaignEntryRules, campaignCityRules, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules,
   campaignCastleGateRules, campaignThroneApproachRules, NecromanceExecutionRules, necromanceCombatTuning,
   NECROMANCE_SUPPLY_CONTACT_VERSION, NECROMANCE_REGIONAL_GENERATOR, NecromanceRegionalRules,
@@ -15,6 +15,141 @@ import { createNecromanceGame, applyNecromanceCommand, encodeNecromanceSave, dec
 import { chooseOpeningAuditInput, NECROMANCE_OPENING_AUDIT_CONTRACT, runNecromanceOpeningPath } from '../packages/cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 import { claimOutput } from './lib/necromance-verification.mjs';
 
+function auditCommanderRoute(initial, seed, optionalHunt) {
+  let state = initial;
+  const commands = [];
+  const envelope = operation => {
+    const actionSeq = commands.length + 1;
+    return { producerId: 'COMMANDER_AUDIT', commandId: 'COMMANDER_AUDIT_' + actionSeq, actionSeq, expectedRevision: state.revision, operation };
+  };
+  const send = operation => {
+    const command = envelope(operation);
+    state = applyNecromanceCommand(state, command).save;
+    assert.equal(applyNecromanceCommand(state, command).save, state);
+    commands.push(command);
+  };
+  const reject = (kind, error) => assert.throws(() => applyNecromanceCommand(state, envelope({ kind })), error);
+  const move = depth => {
+    send({ kind: 'CAMPAIGN_DESCEND' });
+    assert.equal(state.campaign.depth, depth);
+  };
+  const prepare = () => {
+    for (const individualId of state.ownership.ownedIds) {
+      if (state.actors.undeadById[individualId].dispersedExpeditionId !== null) send({ kind: 'RECONSTRUCT', individualId });
+      send({ kind: 'CATCH_UP', individualId });
+    }
+    send({ kind: 'PREPARE', deployedIds: state.ownership.ownedIds.slice(0, 3), core: 'DOMINION' });
+    send({ kind: 'RECOVER' });
+  };
+  const fight = (mode, limit) => {
+    let actions = 0;
+    const enemy = state.combat.participants.find(p => p.role === 'ENEMY');
+    while (state.combat.phase !== 'SETTLED') {
+      assert.ok(actions++ < limit);
+      const waiting = state.combat.phase === 'WAITING_INPUT';
+      send(waiting && mode === 'RETREAT' ? { kind: 'RETREAT' } :
+        waiting && mode === 'SOLO_ATTACK' ? { kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id } :
+        waiting && mode === 'SOLO_TACTICAL' && state.combat.control.metrics.interrupts > 0 ?
+          { kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id } :
+          chooseOpeningAuditInput(state));
+      if (actions === 3 && mode !== 'PATROL') state = decodeNecromanceSave(encodeNecromanceSave(state));
+    }
+    return { mode, outcome: state.combat.outcome, actions, metrics: state.combat.control.metrics };
+  };
+  if (state.presentation.narrative.cursor) send({ kind: 'STORY_CLOSE' });
+  send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_COMMANDER_VERSION });
+  assert.deepEqual(state.campaign, initial.campaign);
+  assert.deepEqual(state.knowledge, initial.knowledge);
+  move(24);
+  send({ kind: 'CAMPAIGN_SURVEY' });
+  move(25);
+  prepare();
+  const firstAttempt = seed === 0 && !optionalHunt ? 'SOLO_ATTACK' : seed === 2 && optionalHunt ? 'RETREAT' : null;
+  const solo = seed === 101 && !optionalHunt;
+  if (solo || firstAttempt === 'SOLO_ATTACK') send({ kind: 'PREPARE', deployedIds: [], core: 'DOMINION' });
+  if (firstAttempt !== 'SOLO_ATTACK') send({ kind: 'CAMPAIGN_REFIT' });
+  move(27);
+  let patrol = null;
+  if (optionalHunt && projectNecromanceCampaign(state).canHunt) {
+    send({ kind: 'CAMPAIGN_HUNT' });
+    patrol = fight('PATROL', 200);
+    if (patrol.outcome === 'VICTORY') send({ kind: 'ACQUIRE', opportunityId: state.ownership.opportunities.at(-1).opportunityId, choice: 'PASS' });
+    else {
+      assert.equal(state.campaign.depth, 25);
+      prepare();
+      move(27);
+    }
+  }
+  if (patrol?.outcome !== 'VICTORY') send({ kind: 'CAMPAIGN_SURVEY' });
+  const rewards = Object.keys(state.progression.rewards).length, opportunities = state.ownership.opportunities.length;
+  const { depth, beatId, encounter } = campaignCommanderRules;
+  const observed = () => projectNecromanceStory(state, 'HISTORY').entries.find(e => e.sceneId === beatId);
+  const duel = mode => {
+    move(depth);
+    reject('CAMPAIGN_DESCEND', /CAMPAIGN_PASSAGE_UNCONFIRMED/);
+    reject('CAMPAIGN_CONTACT', /CAMPAIGN_COMMANDER_VICTORY_REQUIRED/);
+    assert.equal(observed(), undefined);
+    assert.equal(projectNecromanceCampaign(state).canConfront, true);
+    const col = state.inventory.wallet.col;
+    send({ kind: 'CAMPAIGN_CONFRONT' });
+    const firstCombatEvent = state.events.nextSeq;
+    assert.deepEqual(state.combat.definition, NecromanceExecutionRules.encounter(depth, encounter.scalingSpeciesId, encounter.rank));
+    assert.deepEqual(state.combat.storyActor.origin, encounter.origin);
+    assert.equal(state.combat.control.hazard, encounter.hazard);
+    assert.equal(state.inventory.wallet.col, col);
+    const result = fight(mode, 250);
+    const combatEvents = state.events.outbox.filter(e => e.seq >= firstCombatEvent);
+    const firstTell = combatEvents.find(e => e.kind === 'ENEMY_PREPARED');
+    const firstHeroAction = combatEvents.find(e => e.kind === 'ACTION_RESOLVED' && e.payload.actorId === state.identity.protagonistId);
+    assert.ok(firstTell);
+    if (firstHeroAction) assert.ok(firstTell.seq < firstHeroAction.seq);
+    assert.equal(state.ownership.opportunities.length, opportunities);
+    assert.equal(observed(), undefined);
+    return result;
+  };
+  const attempts = [];
+  if (firstAttempt) {
+    attempts.push(duel(firstAttempt));
+    assert.equal(attempts[0].outcome, firstAttempt === 'RETREAT' ? 'RETREAT' : 'DEFEAT');
+    assert.equal(state.campaign.depth, 25);
+    assert.equal(state.expedition.location, 'SAFE');
+    assert.equal(Object.keys(state.progression.rewards).length, rewards);
+    prepare();
+    if (state.inventory.weapon.depth < 25) send({ kind: 'CAMPAIGN_REFIT' });
+    move(27);
+  }
+  attempts.push(duel(solo ? 'SOLO_TACTICAL' : 'PREPARED'));
+  assert.equal(attempts.at(-1).outcome, 'VICTORY', JSON.stringify({ seed, optionalHunt, attempts }));
+  if (solo) {
+    const enemy = state.combat.participants.find(p => p.role === 'ENEMY');
+    assert.ok(state.inventory.resourcesByOwner[enemy.id].hp > 0);
+    assert.equal(state.combat.control.metrics.undeadOpportunities, 0);
+  }
+  assert.equal(Object.keys(state.progression.rewards).length, rewards + 1);
+  reject('CAMPAIGN_CONFRONT', /CAMPAIGN_CONFRONT_UNAVAILABLE/);
+  reject('CAMPAIGN_DESCEND', /CAMPAIGN_PASSAGE_UNCONFIRMED/);
+  send({ kind: 'CAMPAIGN_CONTACT' });
+  const entry = observed();
+  const resultId = state.campaign.commanderDuelResultId;
+  assert.equal(entry.sourceResultId, resultId);
+  const contact = state.events.outbox.find(e => e.kind === 'CAMPAIGN_CONTACT_RECORDED' && e.payload.resultId === resultId);
+  assert.equal(contact.payload.commanderId, encounter.origin.sourceId);
+  assert.equal(contact.payload.outcome, 'NONLETHAL');
+  assert.equal(contact.payload.causalVictoryResultId, state.campaign.commanderVictoryResultId);
+  reject('CAMPAIGN_CONTACT', /CAMPAIGN_CONTACT_UNAVAILABLE/);
+  send({ kind: 'STORY_OPEN', entryId: entry.entryId, pageIndex: null });
+  state = decodeNecromanceSave(encodeNecromanceSave(state));
+  assert.equal(state.presentation.narrative.cursor.entryId, entry.entryId);
+  send({ kind: 'STORY_CLOSE' });
+  move(29);
+  send({ kind: 'CAMPAIGN_CONTACT' });
+  const tradition = state.events.outbox.find(e => e.kind === 'CAMPAIGN_CONTACT_RECORDED' && e.payload.resultId === state.campaign.traditionResultId);
+  assert.equal(tradition.payload.causalDuelResultId, resultId);
+  move(33);
+  return { seed, optionalHunt, patrol, attempts, resultId, traditionResultId: state.campaign.traditionResultId,
+    ticks: state.world.tick - initial.world.tick, commands, sourceDigest: sha256(canonicalJson(initial)), finalDigest: sha256(canonicalJson(state)) };
+}
+
 const project = new URL('../', import.meta.url);
 try {
   const root = fileURLToPath(project), args = process.argv.slice(2), step = process.env.NECROMANCE_VERIFICATION_STEP_OUTPUT;
@@ -23,9 +158,13 @@ try {
   const pack = NecromanceCampaignPackage.bake(NecromanceCampaignPackage.compile(NecromanceCampaignPackage.source()));
   assert.deepEqual(pack, NecromanceCampaignPackage.registered());
   await writeFile(resolve(directory, 'campaign-package.json'), JSON.stringify(pack, null, 2) + '\n', { flag: 'wx' });
+  const commanderPackage = NecromanceCampaignPackage.registered(NECROMANCE_CAMPAIGN_COMMANDER_VERSION);
+  assert.equal(commanderPackage.scenes.length, pack.scenes.length + 1);
+  assert.deepEqual(commanderPackage.scenes.filter(scene => scene.beatId !== campaignCommanderRules.beatId), pack.scenes);
+  await writeFile(resolve(directory, 'campaign-commander-package.json'), JSON.stringify(commanderPackage, null, 2) + '\n', { flag: 'wx' });
 
   const records = [], cityRecords = [], fortRecords = [], templeRecords = [], basinRecords = [], gatewayRecords = [], forestRecords = [];
-  const castleGateRecords = [], throneApproachRecords = [], finaleRecords = [];
+  const castleGateRecords = [], throneApproachRecords = [], finaleRecords = [], commanderRecords = [];
   const seeds = [0, 2, 42, 101];
   for (const rulesetVersion of [NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION]) for (const seed of seeds) for (const optionalHunt of [false, true]) {
     const recipe = NECROMANCE_OPENING_AUDIT_CONTRACT.cases.find(c => c.id === 'ONE');
@@ -174,6 +313,7 @@ try {
       ticks: cityTick - beforeCity.world.tick, commands: commands.slice(start), sourceDigest: finalDigest, finalDigest: ridgeDigest });
 
     const fortStart = commands.length, firstFortEvent = state.events.nextSeq, beforeFort = state;
+    const commander = auditCommanderRoute(beforeFort, seed, optionalHunt);
     send({ kind: 'STORY_CLOSE' });
     blocked('CAMPAIGN_DESCEND');
     send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_FORT_VERSION });
@@ -255,6 +395,15 @@ try {
     fortRecords.push({ seed, fortChoice: fight ? 'PATROL' : 'WATERWAY', blockadeOutcome, blockadeActions, spent, insufficientFunds, retraced, fortDepths,
       movementTicks: extensionMovementTicks, traditionResultId: tradition.sourceResultId, ticks: state.world.tick - beforeFort.world.tick,
       commands: commands.slice(fortStart), sourceDigest: ridgeDigest, finalDigest: fortDigest });
+    const legacyUpgrade = { producerId: 'COMMANDER_LEGACY', commandId: 'COMMANDER_LEGACY_1', actionSeq: 1, expectedRevision: state.revision,
+      operation: { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_COMMANDER_VERSION } };
+    const migrated = applyNecromanceCommand(state, legacyUpgrade).save;
+    assert.deepEqual(migrated.campaign, { ...state.campaign, commanderLegacyPassage: true });
+    assert.deepEqual(migrated.presentation, state.presentation);
+    assert.deepEqual(migrated.knowledge, state.knowledge);
+    assert.equal(projectNecromanceCampaign(migrated).canDescend, true);
+    assert.equal(projectNecromanceCampaign(migrated).commanderObserved, false);
+    commanderRecords.push({ ...commander, legacyUpgrade: { sourceDigest: fortDigest, command: legacyUpgrade, finalDigest: sha256(canonicalJson(migrated)) } });
 
     const templeStart = commands.length, firstTempleEvent = state.events.nextSeq, beforeTemple = state;
     const rejects = (operation, reason) => assert.throws(() => applyNecromanceCommand(state, {
@@ -971,6 +1120,8 @@ try {
   await writeFile(resolve(directory, 'campaign-throne-approach-paths.json'), JSON.stringify({ digest: throneApproachTraceDigest, records: throneApproachRecords }, null, 2) + '\n', { flag: 'wx' });
   const finaleTraceDigest = sha256(canonicalJson(finaleRecords));
   await writeFile(resolve(directory, 'campaign-finale-paths.json'), JSON.stringify({ digest: finaleTraceDigest, records: finaleRecords }, null, 2) + '\n', { flag: 'wx' });
+  const commanderTraceDigest = sha256(canonicalJson(commanderRecords));
+  await writeFile(resolve(directory, 'campaign-commander-paths.json'), JSON.stringify({ digest: commanderTraceDigest, records: commanderRecords }, null, 2) + '\n', { flag: 'wx' });
   console.log(JSON.stringify({ passed: true, scope: 'CAMPAIGN_THROUGH_CH12_AND_EX_REVELATION', packDigest: pack.digest,
     scenesBaked: pack.scenes.length, chaptersBudgeted: pack.budget.length, paths: records.length, traceDigest: digest,
     pathsSummary: records.map(({ initial, openingCommands, campaignCommands, finalDigest, ...summary }) => summary),
@@ -992,7 +1143,9 @@ try {
     throneApproachPathsSummary: throneApproachRecords.map(({ commands, sourceDigest, finalDigest, ...summary }) => ({ ...summary, commands: commands.length })),
     finalePaths: finaleRecords.length, finaleTraceDigest,
     finalePathsSummary: finaleRecords.map(({ commands, sourceDigest, finalDigest, ...summary }) => ({ ...summary, commands: commands.length })),
-    notExecuted: ['Standalone fortress commander duel', 'Long campaign pacing and hours', 'Physical devices and first-time player review'] }));
+    commanderPaths: commanderRecords.length, commanderTraceDigest, commanderPackageDigest: commanderPackage.digest,
+    commanderPathsSummary: commanderRecords.map(({ commands, sourceDigest, finalDigest, legacyUpgrade, ...summary }) => ({ ...summary, commands: commands.length })),
+    notExecuted: ['Long campaign pacing and hours', 'Physical devices and first-time player review'] }));
 } catch (error) {
   console.error(JSON.stringify({ passed: false, message: String(error), stack: error.stack }));
   process.exitCode = 1;

@@ -1,0 +1,528 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "NB6-02",
+  "taskStatus": "IN_PROGRESS",
+  "scope": "NORMAL_FORTRESS_DUEL_WITH_FOREST_CALLBACK",
+  "passed": true,
+  "sourceBaseCommit": "57ce4f846283d43f40b9513585c5aca349cb395a",
+  "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.11.0",
+  "saveSchema": "1.6.0",
+  "profile": {
+    "name": "campaign-entry",
+    "steps": 12,
+    "counts": {
+      "campaign-entry-tests": 4,
+      "story-runtime-tests": 9,
+      "execution-contract-tests": 11,
+      "gate-tests": 23,
+      "opening-ui-tests": 3
+    },
+    "inputDigest": "10526234acdb256dbdce313255f9ab99314b70a93b33b33fea101e08b48781f4",
+    "report": "run/report.json",
+    "reportSha256": "3a2999d6cdfab64aefb82c1ed8a06c9b299485900f8e6d24a341835581c36f18",
+    "inputLogAndArtifactHashesVerified": true
+  },
+  "packages": {
+    "previousSha256": "f32019632f7156a77b0479ea5daf63583da7c9c1e9f86f6d4da6006444451e67",
+    "previousBakeByteIdentical": true,
+    "current": {
+      "path": "run/campaign-entry-audit/campaign-artifacts/campaign-commander-package.json",
+      "digest": "7298354256fa77526b2053f32a2227dcb6ef5356f25f2a86e3e6f9d5d98e91aa",
+      "sha256": "32370e5e6fac4fb775789205239d4f1244bae9cc31ee0edea076331341e78bda"
+    }
+  },
+  "previousPaths": {
+    "campaign-paths": {
+      "count": 16,
+      "digest": "8f9a69bc26941d03a24a28c61254ab89a28a5ab466e9320961a1114d6cdd3972",
+      "sha256": "e2d657c2cb9780b6dd2a38b19ffdf2d445870c90c8398863dc22b52d9aaf3274"
+    },
+    "campaign-city-paths": {
+      "count": 8,
+      "digest": "f9623544462765d63f2297e4ad65ab3d89204c55d1e54739397dccacd64f5581",
+      "sha256": "86ef71b1411db3de6fb3a0e9597a80d97d6bc1405970b39716144fa461376a27"
+    },
+    "campaign-fort-paths": {
+      "count": 8,
+      "digest": "c82cd95a8b60562d7f665b18ee594736e4c21d520da53049b5f96768258f218b",
+      "sha256": "084e47b16a851c96024886fda78e73aab68f2e612f0f5293d243f3bf6194dda8"
+    },
+    "campaign-temple-paths": {
+      "count": 8,
+      "digest": "d3cd7e31d9ea2b0f5b890f6fb0524c28c46610cfb7b6c4c195976cdd47ff16dc",
+      "sha256": "892bb3d330a7b32bf2d27af95d6558182e0dfcb459d1eecaa979b5a166538f37"
+    },
+    "campaign-basin-paths": {
+      "count": 8,
+      "digest": "df348717b5c716c0be5002b6f444945469aed05b5e3464c6230de5e9187daca2",
+      "sha256": "b27c5c9abca3c09760fba8cc307d6418e375083d22f8b5e5766698c58915287d"
+    },
+    "campaign-gateway-paths": {
+      "count": 8,
+      "digest": "6ca4bc1428a7dc774f8265dee68c3fd6edfe4ea2b30248ec9e64a5bc94716661",
+      "sha256": "d0db0ccd587718d9e182ebab5d817c5f61257b386dcdb943a3b084d5c9d76b86"
+    },
+    "campaign-forest-paths": {
+      "count": 8,
+      "digest": "3f82cf001fadbb4d58e35df59288027200aa7d0d69ef898da703d0298c7b96c2",
+      "sha256": "280385ee632c60b82c181f85c4c3fff509853e32f24b32bd5af8c450280f83c9"
+    },
+    "campaign-castle-gate-paths": {
+      "count": 8,
+      "digest": "5e1ac6cdbc8055f4471c76064c4414ee8a4bcb53a43b4780ae2a91874270e4b9",
+      "sha256": "9767f2859654f38e364a61369999cdf43a12c5157e778ef4a1cd736f82c1282b"
+    },
+    "campaign-throne-approach-paths": {
+      "count": 8,
+      "digest": "24c03c7eb2aee3e1e9a12db4f42174baa3b825133bfbeb3256f58111caa38527",
+      "sha256": "d5dea014acd9523aa4f6cb331514e1cf4368b79bec8d94d79125bbc594d4ee98"
+    },
+    "campaign-finale-paths": {
+      "count": 8,
+      "digest": "05ae5d4950b31410202020aaea426bbe2a0701c50f056de0a2dcd565b1899d19",
+      "sha256": "79f03bec43ed3c545d198c65532812ed68d5d58c410a22242f1071411280b9f7"
+    }
+  },
+  "commanderPaths": {
+    "path": "run/campaign-entry-audit/campaign-artifacts/campaign-commander-paths.json",
+    "count": 8,
+    "digest": "cc3adab1b66e6a89830ff32cae0a5ef60526b857bc105ff6505081820c7d7713",
+    "sha256": "0e2334d8a583ea5f093186db15d865e0e8a331cd2dfac4a30592ea4daa69bc69",
+    "independentReplayWithLegacyUpgradeAndMcpProjection": true,
+    "summary": [
+      {
+        "seed": 0,
+        "optionalHunt": false,
+        "patrol": null,
+        "attempts": [
+          {
+            "mode": "SOLO_ATTACK",
+            "outcome": "DEFEAT",
+            "actions": 4,
+            "metrics": {
+              "heroDamage": 2,
+              "undeadDamage": 0,
+              "enemyDamage": 642,
+              "prevented": 0,
+              "interrupts": 0,
+              "expiredDirectives": 0,
+              "heroOpportunities": 2,
+              "undeadOpportunities": 0,
+              "enemyOpportunities": 2,
+              "spSpent": 0,
+              "dispersed": 0
+            }
+          },
+          {
+            "mode": "PREPARED",
+            "outcome": "VICTORY",
+            "actions": 31,
+            "metrics": {
+              "heroDamage": 0,
+              "undeadDamage": 9622,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 3,
+              "undeadOpportunities": 26,
+              "enemyOpportunities": 2,
+              "spSpent": 200,
+              "dispersed": 0
+            }
+          }
+        ],
+        "resultId": "N_campaign_result_644fa6917b3ba4f07f38635112f7e36a",
+        "traditionResultId": "N_campaign_result_e6252c2090659a2d57cda6e437e622af",
+        "ticks": 75,
+        "commands": 61
+      },
+      {
+        "seed": 0,
+        "optionalHunt": true,
+        "patrol": {
+          "mode": "PATROL",
+          "outcome": "VICTORY",
+          "actions": 9,
+          "metrics": {
+            "heroDamage": 1021,
+            "undeadDamage": 2739,
+            "enemyDamage": 0,
+            "prevented": 0,
+            "interrupts": 0,
+            "expiredDirectives": 0,
+            "heroOpportunities": 1,
+            "undeadOpportunities": 7,
+            "enemyOpportunities": 1,
+            "spSpent": 99,
+            "dispersed": 0
+          }
+        },
+        "attempts": [
+          {
+            "mode": "PREPARED",
+            "outcome": "VICTORY",
+            "actions": 13,
+            "metrics": {
+              "heroDamage": 1058,
+              "undeadDamage": 4338,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 2,
+              "undeadOpportunities": 10,
+              "enemyOpportunities": 1,
+              "spSpent": 135,
+              "dispersed": 0
+            }
+          }
+        ],
+        "resultId": "N_campaign_result_644fa6917b3ba4f07f38635112f7e36a",
+        "traditionResultId": "N_campaign_result_e6252c2090659a2d57cda6e437e622af",
+        "ticks": 56,
+        "commands": 43
+      },
+      {
+        "seed": 2,
+        "optionalHunt": false,
+        "patrol": null,
+        "attempts": [
+          {
+            "mode": "PREPARED",
+            "outcome": "VICTORY",
+            "actions": 31,
+            "metrics": {
+              "heroDamage": 0,
+              "undeadDamage": 9622,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 3,
+              "undeadOpportunities": 26,
+              "enemyOpportunities": 2,
+              "spSpent": 200,
+              "dispersed": 0
+            }
+          }
+        ],
+        "resultId": "N_campaign_result_07c0c156051858a2ffa0ad8d21e719b8",
+        "traditionResultId": "N_campaign_result_ce6be28ab9f51f2d495d127836efe40d",
+        "ticks": 59,
+        "commands": 50
+      },
+      {
+        "seed": 2,
+        "optionalHunt": true,
+        "patrol": {
+          "mode": "PATROL",
+          "outcome": "VICTORY",
+          "actions": 28,
+          "metrics": {
+            "heroDamage": 2078,
+            "undeadDamage": 6947,
+            "enemyDamage": 0,
+            "prevented": 0,
+            "interrupts": 1,
+            "expiredDirectives": 0,
+            "heroOpportunities": 3,
+            "undeadOpportunities": 23,
+            "enemyOpportunities": 2,
+            "spSpent": 162,
+            "dispersed": 0
+          }
+        },
+        "attempts": [
+          {
+            "mode": "RETREAT",
+            "outcome": "RETREAT",
+            "actions": 5,
+            "metrics": {
+              "heroDamage": 0,
+              "undeadDamage": 961,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 0,
+              "expiredDirectives": 0,
+              "heroOpportunities": 1,
+              "undeadOpportunities": 3,
+              "enemyOpportunities": 1,
+              "spSpent": 12,
+              "dispersed": 0
+            }
+          },
+          {
+            "mode": "PREPARED",
+            "outcome": "VICTORY",
+            "actions": 9,
+            "metrics": {
+              "heroDamage": 1113,
+              "undeadDamage": 2088,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 2,
+              "undeadOpportunities": 6,
+              "enemyOpportunities": 1,
+              "spSpent": 75,
+              "dispersed": 0
+            }
+          }
+        ],
+        "resultId": "N_campaign_result_07c0c156051858a2ffa0ad8d21e719b8",
+        "traditionResultId": "N_campaign_result_ce6be28ab9f51f2d495d127836efe40d",
+        "ticks": 73,
+        "commands": 70
+      },
+      {
+        "seed": 42,
+        "optionalHunt": false,
+        "patrol": null,
+        "attempts": [
+          {
+            "mode": "PREPARED",
+            "outcome": "VICTORY",
+            "actions": 31,
+            "metrics": {
+              "heroDamage": 0,
+              "undeadDamage": 9622,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 3,
+              "undeadOpportunities": 26,
+              "enemyOpportunities": 2,
+              "spSpent": 200,
+              "dispersed": 0
+            }
+          }
+        ],
+        "resultId": "N_campaign_result_499dc12e9af81eec130b7bc194adad78",
+        "traditionResultId": "N_campaign_result_e371b7ddb1053180d3b2e2206465e187",
+        "ticks": 59,
+        "commands": 50
+      },
+      {
+        "seed": 42,
+        "optionalHunt": true,
+        "patrol": {
+          "mode": "PATROL",
+          "outcome": "VICTORY",
+          "actions": 15,
+          "metrics": {
+            "heroDamage": 923,
+            "undeadDamage": 3840,
+            "enemyDamage": 0,
+            "prevented": 0,
+            "interrupts": 1,
+            "expiredDirectives": 0,
+            "heroOpportunities": 2,
+            "undeadOpportunities": 12,
+            "enemyOpportunities": 1,
+            "spSpent": 171,
+            "dispersed": 0
+          }
+        },
+        "attempts": [
+          {
+            "mode": "PREPARED",
+            "outcome": "VICTORY",
+            "actions": 15,
+            "metrics": {
+              "heroDamage": 1040,
+              "undeadDamage": 4690,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 2,
+              "undeadOpportunities": 12,
+              "enemyOpportunities": 1,
+              "spSpent": 99,
+              "dispersed": 0
+            }
+          }
+        ],
+        "resultId": "N_campaign_result_499dc12e9af81eec130b7bc194adad78",
+        "traditionResultId": "N_campaign_result_e371b7ddb1053180d3b2e2206465e187",
+        "ticks": 57,
+        "commands": 51
+      },
+      {
+        "seed": 101,
+        "optionalHunt": false,
+        "patrol": null,
+        "attempts": [
+          {
+            "mode": "SOLO_TACTICAL",
+            "outcome": "VICTORY",
+            "actions": 4,
+            "metrics": {
+              "heroDamage": 580,
+              "undeadDamage": 0,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 2,
+              "undeadOpportunities": 0,
+              "enemyOpportunities": 2,
+              "spSpent": 12,
+              "dispersed": 0
+            }
+          }
+        ],
+        "resultId": "N_campaign_result_f7ae646265f6dc01985770dd882feb4f",
+        "traditionResultId": "N_campaign_result_f1e576c1c3eeca37f3d840f2b0443d58",
+        "ticks": 57,
+        "commands": 24
+      },
+      {
+        "seed": 101,
+        "optionalHunt": true,
+        "patrol": null,
+        "attempts": [
+          {
+            "mode": "PREPARED",
+            "outcome": "VICTORY",
+            "actions": 21,
+            "metrics": {
+              "heroDamage": 1027,
+              "undeadDamage": 5703,
+              "enemyDamage": 0,
+              "prevented": 0,
+              "interrupts": 1,
+              "expiredDirectives": 0,
+              "heroOpportunities": 2,
+              "undeadOpportunities": 18,
+              "enemyOpportunities": 1,
+              "spSpent": 135,
+              "dispersed": 0
+            }
+          }
+        ],
+        "resultId": "N_campaign_result_f7ae646265f6dc01985770dd882feb4f",
+        "traditionResultId": "N_campaign_result_f1e576c1c3eeca37f3d840f2b0443d58",
+        "ticks": 58,
+        "commands": 41
+      }
+    ]
+  },
+  "browser": {
+    "count": 3,
+    "checkpoint": {
+      "path": "tests/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/campaign-browser.json",
+      "sha256": "5371eda7cda788015f4894f75e46df272ca98ee2c99d00e54c07c53418d5c754",
+      "bytes": 2823
+    },
+    "campaign": {
+      "depth": 9,
+      "contactResultId": "N_campaign_result_ba9e417a569536165bf08853840e1417",
+      "migratedFrom": "NB-SUPPLY-CONTACT-1.0.0",
+      "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.11.0",
+      "huntVictories": [
+        2
+      ],
+      "travelStops": [
+        1,
+        2,
+        5,
+        8
+      ],
+      "reloadedScene": true,
+      "ridgeDepth": 20,
+      "ridgeResultId": "N_campaign_result_1e3726d379b4d628e1e6b3b7a92b7cab",
+      "ridgeReloaded": true,
+      "cityTravelStops": [
+        1,
+        2,
+        5,
+        8,
+        12,
+        16
+      ],
+      "pageErrors": [],
+      "fortDepth": 33,
+      "campDepth": 25,
+      "traditionResultId": "N_campaign_result_8389eba16d396dabfa7d0fa437539c53",
+      "traditionReloaded": true,
+      "commanderDepth": 28,
+      "commanderDuelResultId": "N_campaign_result_5936d6a4e007bc53e5d3f8f147a5780d",
+      "commanderBattleReloaded": true,
+      "commanderStoryReloaded": true,
+      "commanderBodyOpportunities": 0,
+      "commanderForestLink": "N_campaign_result_5936d6a4e007bc53e5d3f8f147a5780d",
+      "templeDepth": 42,
+      "templeCampDepth": 34,
+      "knightResultId": "N_campaign_result_ded27f7f146648145044d0b66185a8f3",
+      "knightBattleReloaded": true,
+      "knightStoryReloaded": true,
+      "knightBodyOpportunities": 0,
+      "basinDepth": 50,
+      "basinCampDepth": 43,
+      "tradeRecordId": "N_campaign_trade_record_7a8aaab1e3e39aab45f7069e83689692",
+      "deputyResultId": "N_campaign_result_87f007cbd7bdbc257e573c9ef5c88141",
+      "deputyPerformer": "GUILD_LEADER",
+      "basinStoryReloaded": true,
+      "gatewayDepth": 60,
+      "gatewayCampDepth": 51,
+      "banditResultId": "N_campaign_result_7f6138f64503414998cfd51bdf8f172c",
+      "surveillanceResultId": "N_campaign_result_65e23ed498353fa8f690b8dce3cdd134",
+      "gatewayStoryReloaded": true,
+      "forestDepth": 72,
+      "forestTraceResultId": "N_campaign_result_b32ed911cef9fd0a8022819b1dbc8356",
+      "forestReleaseResultId": "N_campaign_result_85d81f7babed33aab62f3b7790a397e6",
+      "forestBattleReloaded": true,
+      "forestStoryReloaded": true,
+      "predecessorBodyOpportunities": 0,
+      "castleGateDepth": 82,
+      "heroResolveResultId": "N_campaign_result_57dd7a8e58fa84343664c93113a5930e",
+      "castleGateCleared": true,
+      "castleBattleReloaded": true,
+      "castleStoryReloaded": true,
+      "throneApproachDepth": 99,
+      "throneApproachResultId": "N_campaign_result_e064f49431c88f3944926509d669567e",
+      "researchTraceResultId": "N_campaign_result_e3ab5e75e5ac262183ad1d3de27e802e",
+      "throneDefenseCleared": true,
+      "throneCampIsSafe": true,
+      "throneStoryReloaded": true,
+      "finaleDepth": 100,
+      "monarchResultId": "N_campaign_result_996be7d5df762f40b638a55ca027a6ab",
+      "peaceResultId": "N_campaign_result_3ae3d1a002bb50c3678d32188330f607",
+      "resistanceResultId": "N_campaign_result_fd5183c50cc1be7ffa03e388b2c7bea0",
+      "watcherResultId": "N_campaign_result_2335b8f5bb314a0aa3072fd2aace4718",
+      "monarchBattleReloaded": true,
+      "exStoryReloaded": true,
+      "monarchBodyOpportunities": 0
+    },
+    "screenshots": [
+      {
+        "path": "tests/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/campaign-commander-battle-320x568.png",
+        "sha256": "55e6824a345f5d6f33d1616595504fce4cc1d104ac5a1daab3ca193bc0b2329b",
+        "bytes": 84464
+      },
+      {
+        "path": "tests/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/campaign-commander-result-320x568.png",
+        "sha256": "8e0f856e2ca1b76fefaeb8f72529624aafe5137c6eda338ea2d660eaa65b8883",
+        "bytes": 54390
+      }
+    ]
+  },
+  "gates": {
+    "campaignCommanderDuel": {
+      "status": "PASSED",
+      "scope": "NORMAL_FORTRESS_DUEL_WITH_FOREST_CALLBACK"
+    },
+    "game": {
+      "status": "NOT_READY",
+      "reason": "Later runtime, reachability, natural-play and device evidence is unavailable. Task DONE labels and legacy tests cannot satisfy this gate."
+    }
+  },
+  "notExecuted": [
+    "Long campaign pacing and hours",
+    "Physical devices and first-time player review"
+  ]
+}

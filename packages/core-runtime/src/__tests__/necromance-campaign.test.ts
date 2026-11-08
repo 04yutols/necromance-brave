@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION, NecromanceCampaignPackage, sha256, canonicalJson } from '@necromance/cardinal-engine';
+import { NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION, campaignCommanderRules, NecromanceCampaignPackage, sha256, canonicalJson } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, decodeNecromanceSave, encodeNecromanceSave, createNecromanceGame, MemoryNecromanceAdapter, NecromanceSaveStore, projectNecromanceCampaign, projectNecromanceStory } from '../index.js';
 import type { Command, NecromanceSave, NewNecromanceGame, Operation } from '../index.js';
 
@@ -28,6 +28,14 @@ test('campaign bake retains the fixed canon, budgets and EX disclosure gates', (
   const wrongOrder = NecromanceCampaignPackage.source();
   [wrongOrder.scenes[1], wrongOrder.scenes[2]] = [wrongOrder.scenes[2], wrongOrder.scenes[1]];
   assert.throws(() => NecromanceCampaignPackage.compile(wrongOrder), /CAMPAIGN_CAUSAL_GATE/);
+  const extended = NecromanceCampaignPackage.registered(NECROMANCE_CAMPAIGN_COMMANDER_VERSION);
+  const duel = extended.scenes.find(scene => scene.beatId === campaignCommanderRules.beatId)!;
+  assert.equal(duel.depth, 28);
+  assert.equal(duel.irreversible, 'NONE');
+  assert.deepEqual(extended.scenes.filter(scene => scene !== duel), p.scenes);
+  const wrongDuel = NecromanceCampaignPackage.source(NECROMANCE_CAMPAIGN_COMMANDER_VERSION);
+  wrongDuel.scenes.find(scene => scene.beatId === duel.beatId)!.depth = 29;
+  assert.throws(() => NecromanceCampaignPackage.compile(wrongDuel), /CAMPAIGN_CAUSAL_GATE/);
 });
 
 test('normal save moves one depth at a time and sees the city scene only after personal contact', () => {

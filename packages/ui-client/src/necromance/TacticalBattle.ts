@@ -1,4 +1,4 @@
-import { NecromanceAuthoring, NecromanceRules as Rules, NecromanceOpeningRules } from '@necromance/cardinal-engine';
+import { campaignCommanderRules, NecromanceAuthoring, NecromanceRules as Rules, NecromanceOpeningRules } from '@necromance/cardinal-engine';
 import type { NecromancePolicy } from '@necromance/cardinal-engine';
 import { abilityUnavailable, canReleaseNecromanceBinding, formActionUnavailable, formAllowsDemon,
   hasOpeningRuntime, getNecromanceOpeningProgress, projectNecromanceCampaign, predictNecromanceUndeadAction } from '@necromance/core-runtime';
@@ -77,7 +77,11 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   if (ready) commands.set('retreat', { kind: 'RETREAT' });
 
   const intent = ctrl.enemyIntent;
-  const intentText = intent ? `${intent.kind === 'HEAVY' ? '強撃' : '呪詛'} → ${name(intent.targetId)} / 発動 ${intent.resolveAt} CTB` : '公開された構えはありません。';
+  const commanderDuel = battle.storyActor?.origin.sourceId === campaignCommanderRules.encounter.origin.sourceId;
+  const intentText = intent ? `${intent.kind === 'HEAVY' ? '強撃' : commanderDuel ? '崩しの一撃' : '呪詛'} → ${name(intent.targetId)} / 発動 ${intent.resolveAt} CTB` : '公開された構えはありません。';
+  const duelProgress = commanderDuel ? '<p class="nb-intent" data-duel-progress>構えの妨害 ' +
+    (ctrl.metrics.interrupts >= campaignCommanderRules.resolution.interrupts ? '済' : '未') + ' / 主人公の一撃 ' +
+    (ctrl.metrics.heroDamage >= campaignCommanderRules.resolution.heroDamage ? '済' : '未') + '</p>' : '';
   const order = [...alive].filter(actor => actor.role !== 'RESCUE').sort((a, b) => a.nextAt - b.nextAt || a.tieKey - b.tieKey);
   const orderHtml = order.map(actor => `<li data-next-at="${actor.nextAt}" data-active="${actor.id === battle.activeId}">
     <span>${actor.id === battle.activeId ? '次' : actor.nextAt}</span><b>${esc(actorLabel(actor))}</b></li>`).join('');
@@ -202,7 +206,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       ${automatic && paused && field !== 'media' ? '<button type="button" data-command="world-pause" class="nb-primary">世界時間を再開</button>' : ''}
       ${commands.has('advance') ? '<button type="button" data-command="advance" class="nb-primary">次の行動へ</button>' : ''}</section>
       <section class="nb-order" aria-label="行動順"><span>行動順</span><ol>${orderHtml}</ol></section>
-      <p class="nb-intent" data-intent>${esc(intentText)}</p>
+      <p class="nb-intent" data-intent>${esc(intentText)}</p>${duelProgress}
       <div class="nt-tabs" role="group" aria-label="戦闘の表示">${tabs.map(([id, title]) =>
         `<button type="button" data-battle-panel="${id}" aria-pressed="${field === id}">${title}</button>`).join('')}</div>
       <section class="nt-panel" data-battle-detail="${esc(field)}">${panels[field] ?? panels.actions}</section>

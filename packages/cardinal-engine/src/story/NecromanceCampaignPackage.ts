@@ -1,4 +1,5 @@
 import intent from '../generated/necromance/story/campaign-intent.json' with { type: 'json' };
+import commanderIntent from '../generated/necromance/story/campaign-commander-intent.json' with { type: 'json' };
 import { authoringCatalog, authoringText } from '../authoring/necromance/AuthoringCatalog.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import { necromanceFail } from '../necromance/NecromanceRules.js';
@@ -16,6 +17,7 @@ export const NECROMANCE_CAMPAIGN_FOREST_VERSION = 'NB-CAMPAIGN-ENTRY-1.7.0';
 export const NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION = 'NB-CAMPAIGN-ENTRY-1.8.0';
 export const NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION = 'NB-CAMPAIGN-ENTRY-1.9.0';
 export const NECROMANCE_CAMPAIGN_FINALE_VERSION = 'NB-CAMPAIGN-ENTRY-1.10.0';
+export const NECROMANCE_CAMPAIGN_COMMANDER_VERSION = 'NB-CAMPAIGN-ENTRY-1.11.0';
 export const campaignRouteRules = {
   stops: [
     { depth: 2, surveyLabel: '崩れた回廊の足場を確かめる' },
@@ -46,6 +48,15 @@ export const campaignFortRules = {
     { depth: 24, surveyLabel: '足跡をたどって稜線の下降路を調べる' },
     { depth: 27, surveyLabel: '水路を通って封鎖を抜ける' },
   ],
+} as const;
+
+export const campaignCommanderRules = {
+  depth: 28,
+  beatId: 'NB_BEAT_COMMANDER_DUEL',
+  requiresFacts: ['NB_FACT_VILLAGE_ABANDONED'],
+  resolution: { interrupts: 1, heroDamage: 1 },
+  encounter: { scalingSpeciesId: 'NRS_WOLF', rank: 'ELITE', hazard: 'STUN', enemyInitiative: true,
+    origin: { kind: 'PERSON', sourceId: 'NB_ACTOR_LEGION_COMMANDER' }, label: '軍団長' },
 } as const;
 
 export const campaignTempleRules = {
@@ -153,6 +164,7 @@ const travelStages = [
       campaignThroneApproachRules.approachStartsAt, campaignThroneApproachRules.defenseDepth],
     safeDepths: [campaignThroneApproachRules.researchCampDepth, campaignThroneApproachRules.approachStartsAt, campaignThroneApproachRules.reachableDepth] },
   { version: NECROMANCE_CAMPAIGN_FINALE_VERSION, end: campaignFinaleRules.depth, stops: [], waypoints: [], safeDepths: [] },
+  { version: NECROMANCE_CAMPAIGN_COMMANDER_VERSION, end: campaignFinaleRules.depth, stops: [], waypoints: [campaignCommanderRules.depth], safeDepths: [] },
 ];
 const travelByVersion = new Map(travelStages.map((stage, level) => {
   const unlocked = travelStages.slice(0, level + 1);
@@ -178,26 +190,41 @@ export function necromanceCampaignTravel(version: string) {
 function reject(code: string, message: string): never { return necromanceFail(code, '$.campaign', 'GOV-03', message); }
 
 export class NecromanceCampaignPackage {
-  static source() { return structuredClone(intent); }
+  static source(rulesetVersion?: string) {
+    const source = structuredClone(intent);
+    if (rulesetVersion === NECROMANCE_CAMPAIGN_COMMANDER_VERSION) {
+      source.version = commanderIntent.version;
+      const index = source.scenes.findIndex(scene => scene.beatId === campaignFortRules.traditionBeatId);
+      source.scenes.splice(index, 0, structuredClone(commanderIntent.scene));
+    }
+    return source;
+  }
 
   static compile(raw: unknown) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw) || Object.keys(raw).sort().join(',') !== 'chapterBudgetWeights,scenes,version') {
       return reject('CAMPAIGN_SHAPE', 'Expected the versioned campaign intent');
     }
     const input = raw as typeof intent;
-    if (input.version !== intent.version || !Array.isArray(input.scenes) || input.scenes.length !== 16 ||
+    const hasCommander = input.version === commanderIntent.version;
+    if ((!hasCommander && input.version !== intent.version) || !Array.isArray(input.scenes) || input.scenes.length !== (hasCommander ? 17 : 16) ||
       !Array.isArray(input.chapterBudgetWeights) || input.chapterBudgetWeights.length !== 13 ||
       input.chapterBudgetWeights.some(n => !Number.isSafeInteger(n) || n < 1) || input.chapterBudgetWeights.reduce((sum, n) => sum + n, 0) !== 100) {
-      return reject('CAMPAIGN_SHAPE', 'Require sixteen new scenes and a complete chapter budget');
+      return reject('CAMPAIGN_SHAPE', 'Require the registered scene count and a complete chapter budget');
     }
     const canon = validateNecromanceStoryCanon(authoringCatalog);
     const beats = authoringCatalog.beats.filter(b => b.chapterId !== 'CH01');
+    if (hasCommander) {
+      const index = beats.findIndex(beat => beat.id === campaignFortRules.traditionBeatId);
+      beats.splice(index, 0, { id: campaignCommanderRules.beatId, chapterId: 'CH04', requiredOwner: 'PROTAGONIST',
+        requiresFacts: [...campaignCommanderRules.requiresFacts], grantsFacts: [], irreversible: 'NONE', meaning: 'NONLETHAL_COMMANDER_DUEL' });
+    }
     const known = new Set(authoringCatalog.facts.filter(f => f.chapterId === 'CH01').map(f => f.id));
     const scenes = input.scenes.map((scene, index) => {
       const beat = beats[index];
       const chapter = authoringCatalog.chapters.find(ch => ch.id === beat.chapterId)!;
       if (!scene || typeof scene !== 'object' || Object.keys(scene).sort().join(',') !== 'beatId,depth,text,title' ||
         scene.beatId !== beat.id || !Number.isSafeInteger(scene.depth) || scene.depth < chapter.minDepth || scene.depth > chapter.maxDepth ||
+        (beat.id === campaignCommanderRules.beatId && scene.depth !== campaignCommanderRules.depth) ||
         (index > 0 && scene.depth < input.scenes[index - 1].depth) || beat.requiresFacts.some(id => !known.has(id))) {
         return reject('CAMPAIGN_CAUSAL_GATE', 'Beat, chapter, depth and knowledge order must agree');
       }
@@ -231,16 +258,18 @@ export class NecromanceCampaignPackage {
   static bake(value: unknown) {
     if (!value || typeof value !== 'object' || !('source' in value)) return reject('CAMPAIGN_ARTIFACT', 'Expected a compiled campaign');
     const compiled = this.compile(value.source);
-    if (canonicalJson(value) !== canonicalJson(compiled) || canonicalJson(compiled.source) !== canonicalJson(intent)) {
+    const registeredSource = this.source(compiled.version === commanderIntent.version ? NECROMANCE_CAMPAIGN_COMMANDER_VERSION : undefined);
+    if (canonicalJson(value) !== canonicalJson(compiled) || canonicalJson(compiled.source) !== canonicalJson(registeredSource)) {
       return reject('CAMPAIGN_ARTIFACT', 'Only the exact reviewed campaign can be baked');
     }
     const body = { ...compiled, kind: 'NECROMANCE_CAMPAIGN_PACKAGE', compiledDigest: compiled.digest };
     return { ...body, digest: sha256(canonicalJson(body)) };
   }
 
-  static registered() {
-    registered ??= this.bake(this.compile(intent));
-    return structuredClone(registered);
+  static registered(rulesetVersion?: string) {
+    const version = rulesetVersion === NECROMANCE_CAMPAIGN_COMMANDER_VERSION ? commanderIntent.version : intent.version;
+    if (!registered.has(version)) registered.set(version, this.bake(this.compile(this.source(rulesetVersion))));
+    return structuredClone(registered.get(version)!);
   }
 }
-let registered: ReturnType<typeof NecromanceCampaignPackage.bake> | undefined;
+const registered = new Map<string, ReturnType<typeof NecromanceCampaignPackage.bake>>();

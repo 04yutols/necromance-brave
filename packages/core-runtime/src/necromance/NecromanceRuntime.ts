@@ -1,4 +1,4 @@
-import { campaignBodyEligible, initializeNecromanceCampaign, isCampaignHunt, observeCampaignOperation, resolveCampaignOperation } from '../narrative/NecromanceCampaignRuntime.js';
+import { campaignBodyEligible, initializeNecromanceCampaign, isCampaignHunt, observeCampaignOperation, preservePassedCommanderRoute, resolveCampaignOperation } from '../narrative/NecromanceCampaignRuntime.js';
 import { observeRegionalOperation, regionalBodyEligible, resolveRegionalOperation } from './NecromanceRegionalRuntime.js';
 import { hasNecromanceWorld, initializeNecromanceWorld, initializeNecromanceSupplyContact, resolveNecromanceWorldOperation, settleNecromanceWorld } from '../world/NecromanceWorldRuntime.js';
 import { hasFormRuntime, beginFormBattle, learnFormForAudit, resetFormBattle } from './NecromanceForm.js';
@@ -123,6 +123,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
         noPending(s);
         if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
         s.rules = Rules.binding(op.rulesetVersion);
+        preservePassedCommanderRoute(s);
         break;
       }
       safe(s); noPending(s);

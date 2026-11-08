@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-08-nb6-02-finale-recorded-1",
+  "planRevision": "2026-11-08-nb6-02-commander-recorded-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -3241,7 +3241,8 @@
         "深度72までの腐海の森、先代団長の痕跡と戦闘、軍団長の介入、魂の解放と再挑戦",
         "深度82までの絶望の城門、同居する親友との決意、生成された防備と再挑戦",
         "深度99までの研究記録と玉座前、生成警備・防備、痕跡の因果と決戦前の安全点",
-        "深度100の魔王戦、敗北・撤退からの再出撃、決着と同地点のEXの順序・途中再開"
+        "深度100の魔王戦、敗北・撤退からの再出撃、決着と同地点のEXの順序・途中再開",
+        "深度28の軍団長本人との非殺傷の対決、伝承と第8章への因果、通過済み旧保存の移行"
       ],
       "verificationProfiles": [
         "bake",
@@ -3287,7 +3288,10 @@
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-07/throne-approach/run/report.json",
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/finale/review.md",
         "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/finale/verification.json",
-        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/finale/run/report.json"
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/finale/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/commander/review.md",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/commander/verification.json",
+        "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/commander/run/report.json"
       ]
     },
     {

@@ -91,7 +91,7 @@ async function capture(page: Page, info: TestInfo, name: string) {
 }
 
 test('normal opening keeps a real roster, battle, story cursor and return in IndexedDB', async ({ page }, info) => {
-  test.setTimeout(310_000);
+  test.setTimeout(380_000);
   const pageErrors: string[] = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.addInitScript(() => {
@@ -375,6 +375,18 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect(page.getByRole('heading', { name: '境界の野営地', exact: true })).toBeVisible();
   const camp = await stored(page);
   expect(camp.expedition.location).toBe('SAFE');
+  await run(page, 'campaign-refit').click();
+  await tab(page, 'roster').click();
+  for (const id of [first, second]) {
+    await select(page, '選ぶ個体').selectOption(id);
+    if ((await stored(page)).actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
+    await select(page, '個体の詳細').selectOption('growth');
+    if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
+  }
+  await tab(page, 'prep').click();
+  await select(page, '準備のカテゴリ').selectOption('recovery');
+  await run(page, 'recover').click();
+  await tab(page, 'explore').click();
   await run(page, 'campaign-descend').click();
   await expect(page.getByRole('heading', { name: '深度 27', exact: true })).toBeVisible();
   await expect(run(page, 'campaign-survey')).toContainText('水路を通って封鎖を抜ける');
@@ -383,6 +395,36 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect(run(page, 'campaign-hunt')).toBeInViewport();
   await page.screenshot({ path: info.outputPath('campaign-fort-blockade-320x568.png') });
   await run(page, 'campaign-survey').click();
+  await run(page, 'campaign-descend').click();
+  await expect(page.getByRole('heading', { name: '深度 28', exact: true })).toBeVisible();
+  await expect(run(page, 'campaign-descend')).toHaveCount(0);
+  await expect(run(page, 'campaign-confront')).toHaveText('軍団長と剣を交える');
+  await expect(run(page, 'campaign-confront')).toBeInViewport();
+  const beforeCommander = await stored(page);
+  await run(page, 'campaign-confront').click();
+  await expect(page.locator('[data-phase="WAITING_INPUT"]')).toBeVisible();
+  await expect(page.locator('[data-shape="commander"]')).toBeInViewport();
+  await expect(page.locator('[data-duel-progress]')).toHaveText('構えの妨害 未 / 主人公の一撃 未');
+  const commanderBattle = await stored(page);
+  expect(commanderBattle.combat!.storyActor!.origin.kind).toBe('PERSON');
+  await page.screenshot({ path: info.outputPath('campaign-commander-battle-320x568.png') });
+  await page.reload();
+  await expect(page.locator('[data-phase="WAITING_INPUT"]')).toBeVisible();
+  expect((await stored(page)).combat).toEqual(commanderBattle.combat);
+  await finishBattle(page);
+  const commanderStopped = await stored(page);
+  expect(commanderStopped.ownership.opportunities).toEqual(beforeCommander.ownership.opportunities);
+  expect(commanderStopped.campaign!.commanderVictoryResultId).toBeTruthy();
+  expect(commanderStopped.campaign!.commanderDuelResultId).toBeUndefined();
+  await expect(run(page, 'campaign-confront')).toHaveCount(0);
+  await expect(run(page, 'campaign-contact')).toBeInViewport();
+  await run(page, 'campaign-contact').click();
+  await expect(page.getByText(/軍団長は剣を引いた/)).toBeVisible();
+  const commander = await stored(page);
+  await page.screenshot({ path: info.outputPath('campaign-commander-result-320x568.png') });
+  await page.reload();
+  await expect(page.getByText(/軍団長は剣を引いた/)).toBeVisible();
+  expect((await stored(page)).campaign).toEqual(commander.campaign);
   await run(page, 'campaign-descend').click();
   await expect(page.getByRole('heading', { name: '深度 29', exact: true })).toBeVisible();
   await expect(run(page, 'campaign-descend')).toHaveCount(0);
@@ -574,6 +616,10 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   const predecessorBattle = await stored(page);
   expect(predecessorBattle.combat!.storyActor!.origin.kind).toBe('PERSONALITY_BOUND');
   expect(predecessorBattle.combat!.storyActor!.commanderIntervened).toBe(true);
+  const commanderIntervention = predecessorBattle.events.outbox.find(event => event.kind === 'CAMPAIGN_COMMANDER_INTERVENED' &&
+    event.payload.encounterId === predecessorBattle.combat!.encounterId);
+  expect(commanderIntervention?.payload.commanderId).toBe(commanderBattle.combat!.storyActor!.origin.sourceId);
+  expect(commanderIntervention?.payload.causalDuelResultId).toBe(commander.campaign!.commanderDuelResultId);
   await page.screenshot({ path: info.outputPath('campaign-forest-predecessor-320x568.png') });
   await page.reload();
   await expect(predecessorArt).toBeVisible();
@@ -773,6 +819,10 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
     ridgeDepth: ridge.campaign!.depth, ridgeResultId: ridge.campaign!.ridgeResultId, ridgeReloaded: true,
     cityTravelStops: ridge.campaign!.surveyed, pageErrors, fortDepth: fortEnd.campaign!.depth,
     campDepth: camp.expedition.depth, traditionResultId: fort.campaign!.traditionResultId, traditionReloaded: true,
+    commanderDepth: commander.campaign!.depth, commanderDuelResultId: commander.campaign!.commanderDuelResultId,
+    commanderBattleReloaded: true, commanderStoryReloaded: true,
+    commanderBodyOpportunities: commanderStopped.ownership.opportunities.length - beforeCommander.ownership.opportunities.length,
+    commanderForestLink: commanderIntervention?.payload.causalDuelResultId,
     templeDepth: templeEnd.campaign!.depth, templeCampDepth: templeCamp.expedition.depth,
     knightResultId: templeEnd.campaign!.knightResultId, knightBattleReloaded: true, knightStoryReloaded: true,
     knightBodyOpportunities: stopped.ownership.opportunities.length - beforeKnight.ownership.opportunities.length,

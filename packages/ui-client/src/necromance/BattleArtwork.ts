@@ -1,9 +1,13 @@
-import { NecromanceOpeningRules, necromanceSilhouette } from '@necromance/cardinal-engine';
+import { campaignCommanderRules, NecromanceOpeningRules, necromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 
-const shapes: Record<NecromanceSilhouette | 'cursed-knight' | 'bound-predecessor' | 'monarch', string> = {
+const shapes: Record<NecromanceSilhouette | 'cursed-knight' | 'bound-predecessor' | 'monarch' | 'commander', string> = {
+  commander: `<path class="art-cloth" d="M22 18l-8 11-3 23 10-4 8 14 15-4 7-26-9-13z"/>
+    <path class="art-metal" d="M22 28l12 5 13-6-4 16-10 9-13-10zM24 11l9-8 10 5-1 13-10 5-8-5zM22 44l-6 17h10l7-13 6 13h10l-6-18"/>
+    <path class="art-metal" d="M19 23l-9 7 3 11 10-7zm26 0 8 4 2 9-10-1z"/>
+    <path class="art-blade" d="M55 41l7-8 6-25-9 7-9 21 1 8zM48 38l12 7-3 4-12-8z"/><path class="art-light" d="M28 16l5 2 6-3"/>`,
   monarch: `<path class="art-cloth" d="M24 21L13 26 5 59l17-5 11 9 13-7 18 3-9-34-14-4z"/>
     <path class="art-metal" d="M20 26l12 4 13-4 4 13-16 13-17-13zM25 11l8-5 10 6-3 13-7 4-8-6zM24 13L16 4l5 14 6 2m14-7 8-9-5 14-5 2"/>
     <path class="art-blade" d="M56 58l-2-26-4-5 5-16 7 13-3 7 1 27z"/>
@@ -60,7 +64,8 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
       const isHero = actor.role === 'PROTAGONIST';
       const speciesId = actor.role === 'ENEMY' ? enemyId : save.actors.undeadById[actor.id]?.origin.speciesId;
       const shape = actor.role === 'ENEMY' && battle.storyActor ?
-        (battle.storyActor.origin.kind === 'PERSON' ? 'monarch' :
+        (battle.storyActor.origin.sourceId === campaignCommanderRules.encounter.origin.sourceId ? 'commander' :
+          battle.storyActor.origin.kind === 'PERSON' ? 'monarch' :
           battle.storyActor.origin.kind === 'PERSONALITY_BOUND' ? 'bound-predecessor' : 'cursed-knight') :
         necromanceSilhouette(actor.role, speciesId, isHero && control?.form?.state.kind === 'ACTIVE');
       const resource = save.inventory.resourcesByOwner[actor.id];

@@ -11,7 +11,7 @@ const ui = resolve(root, 'packages/ui-client');
 const playwright = createRequire(resolve(ui, 'package.json')).resolve('@playwright/test/cli');
 const suites = {
   legacy: { files: ['game.spec.ts', 'battle-language.spec.ts', 'world.spec.ts', '--grep-invert', 'authenticated HTTP sync'], tests: 49, scope: 'LEGACY_UI_COMPATIBILITY' },
-  opening: { files: ['necromance-opening.spec.ts'], tests: 3, scope: 'NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB', timeout: 340000 },
+  opening: { files: ['necromance-opening.spec.ts'], tests: 3, scope: 'NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB', timeout: 410000 },
   tactics: { files: ['necromance-tactics.spec.ts'], tests: 3, scope: 'REGISTERED_TACTICAL_UI_AND_ISOLATED_FORM' },
   presentation: { files: ['necromance-presentation.spec.ts'], tests: 3, scope: 'COMMITTED_COMBAT_PRESENTATION_AND_MEDIA_CONTROLS' },
   natural: { files: ['necromance-natural-play.spec.ts'], tests: 2, scope: 'NORMAL_BROWSER_JOURNEY_NOT_HUMAN_REVIEW' },
@@ -70,10 +70,12 @@ try {
     const campaignCheckpoint = artifacts.find(artifact => artifact.path.endsWith('/campaign-browser.json'));
     const campaign = campaignCheckpoint ? JSON.parse(await readFile(resolve(directory, campaignCheckpoint.path), 'utf8')) : null;
     const complete = passed && completeFrames && Boolean(checkpoint) && campaign?.depth === 9 &&
-      campaign.rulesetVersion === 'NB-CAMPAIGN-ENTRY-1.10.0' && campaign.travelStops?.join(',') === '1,2,5,8' &&
+      campaign.rulesetVersion === 'NB-CAMPAIGN-ENTRY-1.11.0' && campaign.travelStops?.join(',') === '1,2,5,8' &&
       campaign.reloadedScene && campaign.contactResultId && campaign.huntVictories.join(',') === '2' && !campaign.pageErrors.length &&
       campaign.ridgeDepth === 20 && campaign.ridgeResultId && campaign.ridgeReloaded && campaign.cityTravelStops?.join(',') === '1,2,5,8,12,16' &&
       campaign.fortDepth === 33 && campaign.campDepth === 25 && campaign.traditionResultId && campaign.traditionReloaded &&
+      campaign.commanderDepth === 28 && campaign.commanderDuelResultId && campaign.commanderBattleReloaded && campaign.commanderStoryReloaded &&
+      campaign.commanderBodyOpportunities === 0 && campaign.commanderForestLink === campaign.commanderDuelResultId &&
       campaign.templeDepth === 42 && campaign.templeCampDepth === 34 && campaign.knightResultId &&
       campaign.knightBattleReloaded && campaign.knightStoryReloaded && campaign.knightBodyOpportunities === 0 &&
       campaign.basinDepth === 50 && campaign.basinCampDepth === 43 && campaign.tradeRecordId && campaign.deputyResultId &&
