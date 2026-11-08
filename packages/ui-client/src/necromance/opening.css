@@ -110,6 +110,19 @@
 .nb-unit[data-shape="demon"] { --cloth: #632f47; --metal: #af5c73; --edge: #ffab92; --eye: #ffe2b7; }
 .nb-unit[data-shape="monarch"] { --cloth: #4b2547; --metal: #76516e; --edge: #de9b75; --eye: #ffcf96; }
 .nb-unit[data-shape="commander"] { --cloth: #50252b; --metal: #69717d; --edge: #d4a885; --eye: #ffcf96; }
+.nt-stage[data-monarch-layout] { gap: .35rem; }
+.nt-stage[data-monarch-layout] .nb-decision { min-height: 36px; padding-block: .25rem; }
+.nt-stage[data-monarch-layout] .nb-tableau {
+  min-height: 82px;
+  border-color: #77505e;
+  background:
+    linear-gradient(90deg, #211923 0 10%, transparent 10% 14%, #47303c 14% 15%, transparent 15% 85%, #47303c 85% 86%, transparent 86% 90%, #211923 90%),
+    radial-gradient(ellipse at 76% 24%, #65343e 0, transparent 46%),
+    linear-gradient(#211823 55%, #43303a 56%, #271d28 88%);
+}
+.nt-stage[data-monarch-layout] .nb-unit[data-shape="monarch"] { grid-template-rows: 56px auto 3px; }
+.nt-stage[data-monarch-layout] .nb-unit[data-shape="monarch"] .nb-silhouette { height: 56px; }
+.nt-stage[data-monarch-layout] .nb-commands button { min-height: 44px; }
 .nb-unit[data-down="true"] .nb-silhouette { opacity: .4; }
 .nb-unit[data-tell="true"]::before, .nb-unit[data-target="true"]::after {
   content: ''; position: absolute; inset: 1px 0 15px; pointer-events: none;

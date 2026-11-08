@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-08-nb6-03-hero-sword-1",
+  "planRevision": "2026-11-08-nb6-03-late-tempo-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -3347,7 +3347,8 @@
       ],
       "deliverables": [
         "死霊・武器・技・敵・背景・音の横展開",
-        "主人公の通常攻撃に既存の剣リグを接続し、確定した命中と決着を再生する"
+        "主人公の通常攻撃に既存の剣リグを接続し、確定した命中と決着を再生する",
+        "深度96・100の待ち時間計測、魔王戦の主要コマンドと予兆の一画面化、保存競合の回帰"
       ],
       "verificationProfiles": [
         "engine",
@@ -3360,7 +3361,10 @@
       "evidence": [
         "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/hero-sword/review.md",
         "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/hero-sword/verification.json",
-        "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/hero-sword/run/report.json"
+        "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/hero-sword/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/late-combat/review.md",
+        "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/late-combat/verification.json",
+        "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/late-combat/run/report.json"
       ]
     },
     {

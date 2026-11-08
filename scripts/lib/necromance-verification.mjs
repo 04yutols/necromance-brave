@@ -43,6 +43,10 @@ export const STEPS = {
     inputs: ['packages/ui-client/tests/necromance-tactics.spec.ts'] },
   'presentation-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'presentation'), format: 'json',
     inputs: ['packages/ui-client/tests/necromance-presentation.spec.ts'] },
+  'late-combat-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'late'), format: 'json',
+    inputs: ['packages/ui-client/tests/necromance-late-combat.spec.ts',
+      'docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/pacing/verification.json',
+      'docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/pacing/run/opening-ui-tests/browser-artifacts/tests/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/campaign-command-trace.json'] },
   'natural-play-browser': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'natural'), format: 'json', timeoutMs: 450000,
     inputs: ['packages/ui-client/tests/necromance-natural-play.spec.ts'] },
   'campaign-entry-tests': tests('packages/core-runtime/dist/__tests__/necromance-campaign.test.js'),
@@ -84,7 +88,7 @@ PROFILES.display = [...common, 'build-ui-display', 'legacy-ui-tests', 'display-b
 PROFILES['opening-ui'] = [...common, 'build-ui-display', 'display-baselines', 'opening-ui-tests', 'gate-tests'];
 PROFILES['tactical-ui'] = [...common, 'build-ui-display', 'opening-ui-tests', 'tactical-ui-tests',
   'command-tests', 'form-tests', 'execution-contract-tests', 'combat-1000', 'gate-tests'];
-PROFILES['presentation-ui'] = [...common, 'build-ui-display', 'opening-ui-tests', 'tactical-ui-tests', 'presentation-ui-tests', 'gate-tests'];
+PROFILES['presentation-ui'] = [...common, 'build-ui-display', 'opening-ui-tests', 'tactical-ui-tests', 'presentation-ui-tests', 'late-combat-ui-tests', 'lifecycle-tests', 'gate-tests'];
 PROFILES['natural-play-browser'] = [...common, 'build-ui-display', 'natural-play-browser', 'tactical-ui-tests', 'gate-tests'];
 PROFILES.supply = [...common, 'supply-tests', 'supply-audit', 'gate-tests'];
 PROFILES['opening-world'] = [...common, 'supply-tests', 'supply-audit', 'opening-world-tests', 'story-runtime-tests',
@@ -117,6 +121,7 @@ export const NOT_EXECUTED = [
   { id: 'opening-ui', tasks: ['NB4-02'], status: 'NOT_EXECUTED', reason: 'Requires the normal opening journey, Chrome IndexedDB and five screens in four viewports.' },
   { id: 'tactical-ui', tasks: ['NB4-03'], status: 'NOT_EXECUTED', reason: 'Requires the normal UI commands, portrait matrix and isolated form study.' },
   { id: 'presentation-ui', tasks: ['NB4-04'], status: 'NOT_EXECUTED', reason: 'Requires Chrome with committed visual and media cues and isolated form/rescue layouts.' },
+  { id: 'late-combat-ui', tasks: ['NB6-03'], status: 'NOT_EXECUTED', reason: 'Requires the same recorded battles through browser save, resume and visible commands.' },
   { id: 'natural-play-browser', tasks: ['NB4-05'], status: 'NOT_EXECUTED', reason: 'Requires recorded normal browser journeys with input, replay and reload evidence.' },
   { id: 'supply-runtime', tasks: ['NB5-01'], status: 'NOT_EXECUTED', reason: 'Requires real crew actions, conservation, outcomes and replay in this run.' },
   { id: 'opening-world-runtime', tasks: ['NB5-02'], status: 'NOT_EXECUTED', reason: 'Requires the shared opening clock, actual claim arbitration, and durable pause/resume in this run.' },
@@ -333,6 +338,7 @@ export function completion(profile, steps) {
     openingWorld: { status: ['opening-world', 'supply-contact'].includes(profile) ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'SHARED_OPENING_WORLD_NOT_FULL_WORLD' },
     supply: { status: profile === 'supply' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'INDEPENDENT_B0_SUPPLY_RUNTIME' },
     naturalPlayBrowser: { status: profile === 'natural-play-browser' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'NORMAL_BROWSER_JOURNEY_NOT_HUMAN_REVIEW' },
+    lateCombatUi: { status: profile === 'presentation-ui' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'LATE_COMBAT_DURABLE_TEMPO_AND_MONARCH_LAYOUT' },
     presentationUi: { status: profile === 'presentation-ui' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'COMMITTED_COMBAT_PRESENTATION_AND_MEDIA_CONTROLS' },
     tacticalUi: { status: profile === 'tactical-ui' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'REGISTERED_TACTICAL_UI_AND_ISOLATED_FORM' },
     openingUi: { status: profile === 'opening-ui' ? passed ? 'PASSED' : 'FAILED' : 'NOT_EVALUATED', scope: 'NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB' },
@@ -385,6 +391,7 @@ export async function runVerification({ root, profile, output, executor = execut
     if (['opening-ui', 'tactical-ui', 'presentation-ui'].includes(profile) && report.steps.some(s => s.id === 'opening-ui-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'opening-ui');
     if (profile === 'tactical-ui' && ['opening-ui-tests', 'tactical-ui-tests'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'tactical-ui');
     if (profile === 'presentation-ui' && report.steps.some(s => s.id === 'presentation-ui-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'presentation-ui');
+    if (profile === 'presentation-ui' && report.steps.some(s => s.id === 'late-combat-ui-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'late-combat-ui');
     if (['natural-play-browser', 'supply-contact'].includes(profile) && report.steps.some(s => s.id === 'natural-play-browser' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'natural-play-browser');
     if (['supply', 'opening-world', 'supply-contact'].includes(profile) && ['supply-tests', 'supply-audit'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'supply-runtime');
     if (['opening-world', 'supply-contact'].includes(profile) && ['opening-world-tests', 'opening-world-audit', 'opening-world-ui'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'opening-world-runtime');
@@ -395,7 +402,7 @@ export async function runVerification({ root, profile, output, executor = execut
     const after = await snapshot(root);
     if (report.inputs.digest !== after.digest) report.diagnostics.push(diagnostic('VERIFICATION_INPUT_DRIFT', '$.inputs', 'Source, plan or test inputs changed during the run'));
     Object.assign(report, completion(profile, report.steps));
-    if (report.diagnostics.length) { report.passed = false; if (profile === 'nb1') report.gates.nb1.status = 'FAILED'; if (profile === 'nb2') report.gates.nb2.status = 'FAILED'; if (profile === 'opening') report.gates.opening.status = 'FAILED'; if (profile === 'story') report.gates.story.status = 'FAILED'; if (profile === 'display') report.gates.display.status = 'FAILED'; if (profile === 'opening-ui') report.gates.openingUi.status = 'FAILED'; if (profile === 'tactical-ui') report.gates.tacticalUi.status = 'FAILED'; if (profile === 'presentation-ui') report.gates.presentationUi.status = 'FAILED'; if (profile === 'natural-play-browser') report.gates.naturalPlayBrowser.status = 'FAILED'; if (profile === 'supply') report.gates.supply.status = 'FAILED'; if (['opening-world', 'supply-contact'].includes(profile)) report.gates.openingWorld.status = 'FAILED'; if (profile === 'supply-contact') report.gates.supplyContact.status = 'FAILED'; if (profile === 'regional') report.gates.regional.status = 'FAILED'; if (profile === 'campaign-entry') { report.gates.campaignEntry.status = 'FAILED'; report.gates.campaignCityAndRidge.status = 'FAILED'; report.gates.campaignFort.status = 'FAILED'; report.gates.campaignTemple.status = 'FAILED'; report.gates.campaignBasin.status = 'FAILED'; report.gates.campaignGateway.status = 'FAILED'; report.gates.campaignForest.status = 'FAILED'; report.gates.campaignCastleGate.status = 'FAILED'; report.gates.campaignThroneApproach.status = 'FAILED'; report.gates.campaignFinale.status = 'FAILED'; report.gates.campaignCommanderDuel.status = 'FAILED'; report.gates.campaignPacingTrace.status = 'FAILED'; } }
+    if (report.diagnostics.length) { report.passed = false; if (profile === 'nb1') report.gates.nb1.status = 'FAILED'; if (profile === 'nb2') report.gates.nb2.status = 'FAILED'; if (profile === 'opening') report.gates.opening.status = 'FAILED'; if (profile === 'story') report.gates.story.status = 'FAILED'; if (profile === 'display') report.gates.display.status = 'FAILED'; if (profile === 'opening-ui') report.gates.openingUi.status = 'FAILED'; if (profile === 'tactical-ui') report.gates.tacticalUi.status = 'FAILED'; if (profile === 'presentation-ui') { report.gates.presentationUi.status = 'FAILED'; report.gates.lateCombatUi.status = 'FAILED'; } if (profile === 'natural-play-browser') report.gates.naturalPlayBrowser.status = 'FAILED'; if (profile === 'supply') report.gates.supply.status = 'FAILED'; if (['opening-world', 'supply-contact'].includes(profile)) report.gates.openingWorld.status = 'FAILED'; if (profile === 'supply-contact') report.gates.supplyContact.status = 'FAILED'; if (profile === 'regional') report.gates.regional.status = 'FAILED'; if (profile === 'campaign-entry') { report.gates.campaignEntry.status = 'FAILED'; report.gates.campaignCityAndRidge.status = 'FAILED'; report.gates.campaignFort.status = 'FAILED'; report.gates.campaignTemple.status = 'FAILED'; report.gates.campaignBasin.status = 'FAILED'; report.gates.campaignGateway.status = 'FAILED'; report.gates.campaignForest.status = 'FAILED'; report.gates.campaignCastleGate.status = 'FAILED'; report.gates.campaignThroneApproach.status = 'FAILED'; report.gates.campaignFinale.status = 'FAILED'; report.gates.campaignCommanderDuel.status = 'FAILED'; report.gates.campaignPacingTrace.status = 'FAILED'; } }
     if (report.passed) exitCode = 0;
   } catch (e) {
     exitCode = 1;

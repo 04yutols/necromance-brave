@@ -17,6 +17,21 @@ export class MemoryNecromanceAdapter implements NecromanceSaveAdapter {
     this.backend.record = structuredClone(next);
   }
 }
+
+// IndexedDB returns structured clones of the record. The large save strings
+// and archived copies can be compared directly without serializing and hashing them.
+function equalStoredJson(current: unknown, expected: unknown): boolean {
+  if (current === expected) return true;
+  if (!current || !expected || typeof current !== 'object' || typeof expected !== 'object') return false;
+  const prototype = Object.getPrototypeOf(current);
+  if (prototype !== Object.getPrototypeOf(expected) || (prototype !== Object.prototype && prototype !== Array.prototype)) return false;
+  if (Array.isArray(current) && current.length !== (expected as unknown[]).length) return false;
+  const left = current as Record<string, unknown>, right = expected as Record<string, unknown>;
+  const keys = Object.keys(right);
+  return Object.keys(left).length === keys.length &&
+    keys.every(key => Object.hasOwn(left, key) && equalStoredJson(left[key], right[key]));
+}
+
 export class IndexedDbNecromanceAdapter implements NecromanceSaveAdapter {
   constructor(private readonly factory: any) {}
   private async database() {
@@ -41,7 +56,7 @@ export class IndexedDbNecromanceAdapter implements NecromanceSaveAdapter {
       let failure: unknown;
       request.onsuccess = () => {
         const current = request.result ?? { current: null, generation: 0, backups: [], archives: [] };
-        try { if (digest(current) !== digest(expected)) fail('STORAGE_CONFLICT'); store.put(next, 'current'); }
+        try { if (!equalStoredJson(current, expected)) fail('STORAGE_CONFLICT'); store.put(next, 'current'); }
         catch (e) { failure = e; tx.abort(); }
       };
       tx.oncomplete = () => resolve(); tx.onabort = () => reject(failure ?? new Error(tx.error?.message ?? 'STORAGE_ABORTED'));

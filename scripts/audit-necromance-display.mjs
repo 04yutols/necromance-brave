@@ -15,6 +15,7 @@ const suites = {
   opening: { files: ['necromance-opening.spec.ts'], tests: 3, scope: 'NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB', timeout: 410000 },
   tactics: { files: ['necromance-tactics.spec.ts'], tests: 3, scope: 'REGISTERED_TACTICAL_UI_AND_ISOLATED_FORM' },
   presentation: { files: ['necromance-presentation.spec.ts'], tests: 4, scope: 'COMMITTED_COMBAT_PRESENTATION_AND_MEDIA_CONTROLS' },
+  late: { files: ['necromance-late-combat.spec.ts'], tests: 2, scope: 'LATE_COMBAT_DURABLE_TEMPO_AND_MONARCH_LAYOUT' },
   natural: { files: ['necromance-natural-play.spec.ts'], tests: 2, scope: 'NORMAL_BROWSER_JOURNEY_NOT_HUMAN_REVIEW' },
   world: { files: ['necromance-world.spec.ts'], tests: 2, scope: 'OPENING_WORLD_INDEXEDDB_PAUSE_AND_SUPPLY_CONTACT' },
   baselines: { files: ['necromance-display.spec.ts'], tests: 24, scope: 'REGISTERED_RUNTIME_DISPLAY_BASELINES' },
@@ -27,7 +28,7 @@ try {
   const args = process.argv.slice(2), step = process.env.NECROMANCE_VERIFICATION_STEP_OUTPUT;
   const [flag, suite, outputFlag, output] = args;
   if (flag !== '--suite' || !Object.hasOwn(suites, suite) || !(step ? args.length === 2 : args.length === 4 && outputFlag === '--output' && output)) {
-    throw new Error('Use --suite legacy|baselines|opening|tactics|presentation|natural|world --output FRESH_DIRECTORY');
+    throw new Error('Use --suite legacy|baselines|opening|tactics|presentation|late|natural|world --output FRESH_DIRECTORY');
   }
   const settings = suites[suite];
   const directory = await claimOutput(root, step ? resolve(step, 'browser-artifacts') : output);
@@ -140,6 +141,18 @@ try {
     console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length, statistics: report.stats,
       frames: visual.frames, receipt, swordReceipt, artifacts, output: step ? 'browser-artifacts' : directory,
       notExecuted: ['Physical audio and vibration', 'Human play and presentation review', 'Normal story access to form and rescue'] }));
+    if (!complete) process.exitCode = 1;
+  } else if (suite === 'late') {
+    const timings = await Promise.all([96, 100].map(async depth => {
+      const artifact = artifacts.find(item => item.path.endsWith('/depth-' + depth + '-timing.json'));
+      return artifact ? JSON.parse(await readFile(resolve(directory, artifact.path), 'utf8')) : null;
+    }));
+    const complete = passed && timings.every((entry, index) => entry?.mode === 'UPDATED' && entry.depth === [96, 100][index] &&
+      entry.matchingSave && entry.battleResumed && entry.automatic === [83, 107][index] && entry.commitThroughIndexedDbMs.samples === entry.commands &&
+      entry.clickToControlMs.samples === [13, 21][index] && entry.errors.length === 0) &&
+      artifacts.some(item => item.path.endsWith('/monarch-320x568.png') && item.bytes > 0);
+    console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length,
+      timings: timings.map(entry => { if (!entry) return null; const { timing, ...summary } = entry; return summary; }), artifacts }));
     if (!complete) process.exitCode = 1;
   } else if (suite === 'natural') {
     const { decodeNecromanceSave, createNecromanceGame, applyNecromanceCommand, encodeNecromanceSave } =

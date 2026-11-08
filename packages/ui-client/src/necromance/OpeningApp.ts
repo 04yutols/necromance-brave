@@ -1,4 +1,4 @@
-import { NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
+import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import { IndexedDbNecromanceAdapter, NecromanceSaveStore } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
@@ -24,6 +24,9 @@ let needsReload = false;
 let resumed = false;
 let finishingHit = false;
 let automaticTurn: number | undefined;
+const standardTurnDelay = 320;
+const routineUndeadDelay = 48;
+let automaticTurnDelay = standardTurnDelay;
 let commands = new Map<string, Operation>();
 const battleActive = () => save?.combat && save.combat.phase !== 'SETTLED';
 
@@ -34,7 +37,7 @@ function scheduleAutomaticTurn() {
   automaticTurn = window.setTimeout(() => {
     if (!busy && !needsReload && !document.hidden && save?.revision === revision && !save.world?.manualPause &&
       save.combat?.phase === 'AUTO_PENDING') void commit({ kind: 'ADVANCE' });
-  }, 320);
+  }, automaticTurnDelay);
 }
 
 document.addEventListener('visibilitychange', () => {
@@ -63,7 +66,7 @@ function render(preserveFocus = false) {
     const view = tacticalBattle(save, battleChoices, resumed, playback, true);
     commands = view.commands;
     root.innerHTML = frame(view.html + (notice ? `<p role="status" class="no-notice">${esc(notice)}</p>` : ''),
-      `<span class="nt-durable-cue">${esc(view.cueText.at(-1) ?? '行動ごとに保存')}</span>` + (view.ready ? '<button type="button" data-command="retreat">戦闘から退く</button>' : ''));
+      `<span class="nt-durable-cue"${view.monarchBattle ? ' role="status"' : ''}>${esc(view.cueText.at(-1) ?? '行動ごとに保存')}</span>` + (view.ready ? '<button type="button" data-command="retreat">戦闘から退く</button>' : ''));
     playback.attachSword(root, save);
   } else {
     const view = openingView(save, tab, values, notice);
@@ -122,7 +125,13 @@ async function commit(operation?: Operation) {
       const result = await store.dispatch(openingCommand(save, operation));
       save = store.snapshot();
       playback.cues = committedBattleCues(before, save, result);
-      play = playback.cues.length > 0;
+      const routineUndead = operation.kind === 'ADVANCE' && before.campaign?.active && before.combat && save.combat?.phase !== 'SETTLED' &&
+        (before.combat.depth === campaignThroneApproachRules.defenseDepth || before.combat.depth === campaignFinaleRules.depth) &&
+        before.combat.participants.some(actor => actor.id === before.combat!.activeId && actor.role === 'UNDEAD') &&
+        before.combat.control?.pendingDirective?.actorId !== before.combat.activeId &&
+        playback.cues.every(cue => ['hit', 'guard', 'support', 'ineffective'].includes(cue.kind));
+      automaticTurnDelay = routineUndead ? routineUndeadDelay : standardTurnDelay;
+      play = playback.cues.length > 0 && !routineUndead;
       if (operation.kind === 'OPENING_ENCOUNTER' || operation.kind === 'CAMPAIGN_HUNT' || operation.kind === 'CAMPAIGN_CONFRONT' || operation.kind.startsWith('ACT')) battleChoices = {};
       if (operation.kind === 'RETURN' || wasFighting && !battleActive()) tab = 'explore';
       if (operation.kind === 'WORLD_OBSERVE_SUPPLY' && save.world?.contact) {
