@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-09-nb7-01-02-verifying-1",
+  "planRevision": "2026-11-09-nb7-03-prepared-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -3585,11 +3585,13 @@
       "readFirst": [
         "AGENTS.md",
         "docs/specs/necromance_rules_authority_spec.md",
+        "docs/specs/necromance_release_recovery_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
+        "packages/ui-client/tests/necromance-release-recovery.spec.ts",
         "packages/core-runtime/src/store/LocalSaveCodec.ts",
         "packages/core-runtime/src/world/WorldSaveCodec.ts",
         "packages/ui-client/tests/offline-update.spec.ts",
@@ -3600,6 +3602,7 @@
         "packages/core-runtime/",
         "packages/cardinal-mcp/",
         "docs/design/",
+        "docs/design/necromance-reframe/evidence/nb7-03-2026-11-09/",
         "scripts/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
@@ -3614,7 +3617,12 @@
       "acceptanceCriteria": [
         "オフライン、容量不足、大きい保存、複数タブ、同期競合、戦闘/変身/世界時間の途中再開、旧版からの更新、試作保存からの復帰を照合。公開対象の端末・層・モード・残件を明示する"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb7-03-2026-11-09/review.md",
+        "docs/design/necromance-reframe/evidence/nb7-03-2026-11-09/verification.json",
+        "docs/design/necromance-reframe/evidence/nb7-03-2026-11-09/release-notes.md",
+        "docs/design/necromance-reframe/evidence/nb7-03-2026-11-09/release-recovery-evaluation.json"
+      ]
     }
   ]
 }

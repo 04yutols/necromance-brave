@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "NB7-03",
+  "taskStatus": "NOT_STARTED",
+  "scope": "RELEASE_RECOVERY_AND_DISTRIBUTION_NOTES",
+  "specVersion": "NB-RELEASE-RECOVERY-1.0.0",
+  "automatedHarnessPassed": true,
+  "physicalDeviceEndurancePending": true,
+  "humanPlayReviewPending": true,
+  "evidenceFiles": [
+    "docs/design/necromance-reframe/evidence/nb7-03-2026-11-09/review.md",
+    "docs/design/necromance-reframe/evidence/nb7-03-2026-11-09/verification.json",
+    "docs/design/necromance-reframe/evidence/nb7-03-2026-11-09/release-notes.md",
+    "docs/design/necromance-reframe/evidence/nb7-03-2026-11-09/release-recovery-evaluation.json"
+  ],
+  "automatedSummary": {
+    "offlinePassed": true,
+    "quotaFailureRecoveryPassed": true,
+    "largeSaveBrowserPassed": true,
+    "multiTabConflictPassed": true,
+    "midStateResumePassed": true,
+    "olderVersionUpgradePassed": true,
+    "prototypeSaveRecoveryPassed": true
+  },
+  "notes": "Automated Playwright evaluation passed all 7 recovery scenarios. Release notes and public scope matrix published. Task status remains NOT_STARTED per dependency rule (NB4-05, NB7-01, NB7-02 remain VERIFYING pending human/device review)."
+}

@@ -1,0 +1,44 @@
+{
+  "specVersion": "NB-RELEASE-RECOVERY-1.0.0",
+  "timestamp": "2026-11-09T10:21:59.775Z",
+  "scenarios": {
+    "offline": {
+      "verified": true,
+      "revisionCommittedOffline": 1
+    },
+    "quotaFailureRecovery": {
+      "verified": true,
+      "atomicRollbackConfirmed": true,
+      "reloadRecoveryConfirmed": true
+    },
+    "largeSaveBrowser": {
+      "verified": true,
+      "ownedUndeadCount": 12,
+      "equipmentSlotsRendered": 5,
+      "rulesetVersion": "NB-WORLD-FACTIONS-1.0.0",
+      "encodedByteSize": 229466
+    },
+    "multiTabConflict": {
+      "verified": true,
+      "conflictDetected": true,
+      "synchronizedRevision": 228
+    },
+    "midStateResume": {
+      "verified": true,
+      "midBattleReloadPreserved": true,
+      "demonFormReplayPreserved": true
+    },
+    "olderVersionUpgrade": {
+      "verified": true,
+      "fromRuleset": "NB-NARRATIVE-1.0.0",
+      "toRuleset": "NB-SUPPLY-CONTACT-1.0.0",
+      "archivedOriginalPreserved": true,
+      "archiveReason": "UPGRADE_WORLD_EXECUTION"
+    },
+    "prototypeSaveRecovery": {
+      "verified": true,
+      "incompatibleRulesetNoticeChecked": true,
+      "corruptJsonNoticeChecked": true
+    }
+  }
+}
