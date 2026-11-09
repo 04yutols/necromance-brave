@@ -30,6 +30,60 @@ let automaticTurnDelay = standardTurnDelay;
 let commands = new Map<string, Operation>();
 const battleActive = () => save?.combat && save.combat.phase !== 'SETTLED';
 
+interface OpeningMetricSample {
+  index: number;
+  operationKind: string;
+  inputAcceptedMs: number;
+  saveCommittedMs: number;
+  presentationStartedMs: number;
+  controlRestoredMs: number;
+  hadPlayback: boolean;
+  revision: number;
+}
+const samples: OpeningMetricSample[] = [];
+let hiddenPauses = 0;
+let resumes = 0;
+
+function percentile(values: number[], p: number): number | null {
+  if (values.length === 0) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.min(sorted.length - 1, Math.max(0, Math.ceil((p / 100) * sorted.length) - 1))];
+}
+
+Object.defineProperty(window, '__nbOpeningMetrics', {
+  configurable: true,
+  value: {
+    samples,
+    get hiddenPauses() { return hiddenPauses; },
+    get resumes() { return resumes; },
+    clear() {
+      samples.length = 0;
+      hiddenPauses = 0;
+      resumes = 0;
+    },
+    summary() {
+      const inputAccepted = samples.map(s => s.inputAcceptedMs);
+      const saveCommitted = samples.map(s => s.saveCommittedMs);
+      const presentationStarted = samples.map(s => s.presentationStartedMs);
+      const controlRestored = samples.map(s => s.controlRestoredMs);
+      return {
+        count: samples.length,
+        inputAcceptedP50Ms: percentile(inputAccepted, 50),
+        inputAcceptedP95Ms: percentile(inputAccepted, 95),
+        saveCommittedP50Ms: percentile(saveCommitted, 50),
+        saveCommittedP95Ms: percentile(saveCommitted, 95),
+        presentationStartedP50Ms: percentile(presentationStarted, 50),
+        presentationStartedP95Ms: percentile(presentationStarted, 95),
+        controlRestoredP50Ms: percentile(controlRestored, 50),
+        controlRestoredP95Ms: percentile(controlRestored, 95),
+        maxInputAcceptedMs: inputAccepted.length ? Math.max(...inputAccepted) : null,
+        hiddenPauses,
+        resumes,
+      };
+    },
+  },
+});
+
 function scheduleAutomaticTurn() {
   window.clearTimeout(automaticTurn);
   if (busy || needsReload || document.hidden || save?.world?.manualPause || save?.combat?.phase !== 'AUTO_PENDING') return;
@@ -42,7 +96,12 @@ function scheduleAutomaticTurn() {
 
 document.addEventListener('visibilitychange', () => {
   store.setWorldHidden(document.hidden);
-  if (document.hidden) playback.stopSword();
+  if (document.hidden) {
+    hiddenPauses++;
+    playback.stopSword();
+  } else {
+    resumes++;
+  }
   scheduleAutomaticTurn();
 });
 
@@ -107,9 +166,12 @@ async function load() {
 }
 
 async function commit(operation?: Operation) {
+  const t0 = performance.now();
   busy = true;
   root.setAttribute('aria-busy', 'true');
   root.setAttribute('aria-disabled', 'true');
+  const tAccepted = performance.now();
+  let tSaved = tAccepted;
   notice = '';
   window.clearTimeout(automaticTurn);
   playback.stopSword();
@@ -119,10 +181,12 @@ async function commit(operation?: Operation) {
     if (!operation && !save) {
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
       save = await store.start({ worldId: crypto.randomUUID(), seed, rulesetVersion: NECROMANCE_SUPPLY_CONTACT_VERSION });
+      tSaved = performance.now();
     } else if (operation && save) {
       const wasFighting = battleActive();
       const before = save;
       const result = await store.dispatch(openingCommand(save, operation));
+      tSaved = performance.now();
       save = store.snapshot();
       playback.cues = committedBattleCues(before, save, result);
       const routineUndead = operation.kind === 'ADVANCE' && before.campaign?.active && before.combat && save.combat?.phase !== 'SETTLED' &&
@@ -168,7 +232,20 @@ async function commit(operation?: Operation) {
     root.removeAttribute('aria-busy');
     root.removeAttribute('aria-disabled');
     render(true);
+    const tPresentation = performance.now();
+    const sample: OpeningMetricSample = {
+      index: samples.length + 1,
+      operationKind: operation?.kind ?? 'START',
+      inputAcceptedMs: Number((tAccepted - t0).toFixed(3)),
+      saveCommittedMs: Number((tSaved - t0).toFixed(3)),
+      presentationStartedMs: Number((tPresentation - t0).toFixed(3)),
+      controlRestoredMs: Number((tPresentation - t0).toFixed(3)),
+      hadPlayback: play,
+      revision: save?.revision ?? 0,
+    };
+    samples.push(sample);
     if (play) playback.play(root, save, finishingHit ? () => {
+      sample.controlRestoredMs = Number((performance.now() - t0).toFixed(3));
       finishingHit = false;
       render(true);
     } : undefined);

@@ -167,3 +167,6 @@
   .nb-unit { grid-template-rows: 64px auto 3px; }
   .nb-silhouette { height: 64px; }
 }
+@media (orientation: landscape) and (max-height: 500px) {
+  #nb-opening { width: min(100%, 480px); }
+}

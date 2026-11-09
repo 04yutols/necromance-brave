@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "NB7-01",
+  "taskStatus": "VERIFYING",
+  "scope": "DEVICE_AND_ACCESSIBILITY_EVALUATION",
+  "specVersion": "NB-DEVICE-ACCESSIBILITY-1.0.0",
+  "automatedHarnessPassed": true,
+  "physicalDeviceVerified": false,
+  "evidenceFiles": [
+    "docs/design/necromance-reframe/evidence/nb7-01-2026-11-09/review.md",
+    "docs/design/necromance-reframe/evidence/nb7-01-2026-11-09/verification.json",
+    "docs/design/necromance-reframe/evidence/nb7-01-2026-11-09/physical-device-checklist.md",
+    "docs/design/necromance-reframe/evidence/nb7-01-2026-11-09/device-accessibility-evaluation.json"
+  ],
+  "automatedSummary": {
+    "safeAreasPassed": true,
+    "androidUrlBarResizePassed": true,
+    "zoom200Passed": true,
+    "keyboardAndFocusPassed": true,
+    "screenReaderAndNonColorPassed": true,
+    "orientationSwitchPassed": true
+  },
+  "notes": "Automated Playwright evaluation passed across all viewports and accessibility checks. Physical device verification pending via physical-device-checklist.md. Task status set to VERIFYING per governance rules."
+}

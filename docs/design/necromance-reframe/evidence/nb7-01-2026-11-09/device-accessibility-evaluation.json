@@ -1,0 +1,59 @@
+{
+  "specVersion": "NB-DEVICE-ACCESSIBILITY-1.0.0",
+  "timestamp": "2026-11-09T06:02:08.125Z",
+  "checks": {
+    "safeAreas": {
+      "iPhone 13/14 (390x844)": {
+        "paddingTop": "47px",
+        "paddingBottom": "34px",
+        "noHorizontalOverflow": true
+      },
+      "iPhone SE (320x568)": {
+        "paddingTop": "47px",
+        "paddingBottom": "34px",
+        "noHorizontalOverflow": true
+      }
+    },
+    "androidUrlBarResize": {
+      "Pixel standard (390x645 -> 390x585 -> 390x645)": {
+        "h1": 645,
+        "h2": 585,
+        "restored": 645,
+        "statePreserved": true
+      },
+      "Pixel large (430x932 -> 430x860 -> 430x932)": {
+        "h1": 932,
+        "h2": 860,
+        "restored": 932,
+        "statePreserved": true
+      }
+    },
+    "zoom200": {
+      "stageScrollWidth": 390,
+      "stageClientWidth": 390,
+      "noHorizontalClipping": true,
+      "allowsVerticalScroll": true,
+      "minControlWidth": 61.359375,
+      "minControlHeight": 57.703125,
+      "allControlsAbove44px": true
+    },
+    "keyboardAndFocus": {
+      "tabAccessible": true,
+      "focusVisibleConfirmed": true,
+      "preserveFocusConfirmed": true
+    },
+    "screenReaderAndNonColor": {
+      "navAriaLabel": "序盤の画面",
+      "activeNavCurrent": "拠点",
+      "h1Accessible": true,
+      "nonColorStatusIndicators": true
+    },
+    "orientationSwitch": {
+      "portraitWidth": 390,
+      "landscapeWidth": 480,
+      "restoredPortraitWidth": 390,
+      "notSquished": true,
+      "noHorizontalOverflow": true
+    }
+  }
+}

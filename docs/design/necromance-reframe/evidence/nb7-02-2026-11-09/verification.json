@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "NB7-02",
+  "taskStatus": "VERIFYING",
+  "scope": "DEVICE_METRICS_AND_ENDURANCE_EVALUATION",
+  "specVersion": "NB-DEVICE-METRICS-1.0.0",
+  "automatedHarnessPassed": true,
+  "physicalDeviceEnduranceVerified": false,
+  "evidenceFiles": [
+    "docs/design/necromance-reframe/evidence/nb7-02-2026-11-09/review.md",
+    "docs/design/necromance-reframe/evidence/nb7-02-2026-11-09/verification.json",
+    "docs/design/necromance-reframe/evidence/nb7-02-2026-11-09/endurance-protocol.md",
+    "docs/design/necromance-reframe/evidence/nb7-02-2026-11-09/device-metrics-evaluation.json"
+  ],
+  "automatedSummary": {
+    "sampleCount": 45,
+    "inputAcceptedP50Ms": 0.0,
+    "inputAcceptedP95Ms": 0.1,
+    "saveCommittedP95Ms": 18.1,
+    "presentationStartedP95Ms": 21.4,
+    "controlRestoredP95Ms": 331.5,
+    "provisionalP95TargetMet": true,
+    "hiddenPausesVerified": true,
+    "resumesVerified": true,
+    "boundedDomNodes": true
+  },
+  "notes": "Automated Playwright evaluation passed with P95 input acceptance latency of 0.1ms (<= 100ms) and bounded DOM node count (< 500). Physical 30m/90m device endurance testing pending via endurance-protocol.md. Task status set to VERIFYING per governance rules."
+}

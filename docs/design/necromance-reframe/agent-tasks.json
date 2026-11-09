@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-09-nb6-04-done-1",
+  "planRevision": "2026-11-09-nb7-01-02-verifying-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -3439,7 +3439,7 @@
       "id": "NB7-01",
       "stage": "NB7",
       "title": "端末とアクセシビリティの評価",
-      "status": "NOT_STARTED",
+      "status": "VERIFYING",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB4-02"
@@ -3459,11 +3459,13 @@
       "readFirst": [
         "AGENTS.md",
         "docs/specs/necromance_rules_authority_spec.md",
+        "docs/specs/necromance_device_accessibility_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
+        "packages/ui-client/tests/necromance-device-accessibility.spec.ts",
         "packages/ui-client/tests/device-delivery.spec.ts",
         "packages/ui-client/tests/entry-quality.spec.ts",
         "packages/ui-client/src"
@@ -3473,6 +3475,7 @@
         "packages/core-runtime/",
         "packages/cardinal-mcp/",
         "docs/design/",
+        "docs/design/necromance-reframe/evidence/nb7-01-2026-11-09/",
         "scripts/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
@@ -3487,13 +3490,18 @@
       "acceptanceCriteria": [
         "対象のiPhone/Safari、Android/Chromeを明示し、セーフエリア、ブラウザ伸縮、拡大、キーボード、読み上げ、向きを確認。操作・読順・誤操作・疲労を記録し、PC幅の変更だけで実機合格にしない"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb7-01-2026-11-09/review.md",
+        "docs/design/necromance-reframe/evidence/nb7-01-2026-11-09/verification.json",
+        "docs/design/necromance-reframe/evidence/nb7-01-2026-11-09/physical-device-checklist.md",
+        "docs/design/necromance-reframe/evidence/nb7-01-2026-11-09/device-accessibility-evaluation.json"
+      ]
     },
     {
       "id": "NB7-02",
       "stage": "NB7",
       "title": "応答・演出・連続動作の測定",
-      "status": "NOT_STARTED",
+      "status": "VERIFYING",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB4-04"
@@ -3513,11 +3521,13 @@
       "readFirst": [
         "AGENTS.md",
         "docs/specs/necromance_rules_authority_spec.md",
+        "docs/specs/necromance_device_metrics_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
         "docs/design/necromance-reframe/world-time-events-design.md"
       ],
       "entryPoints": [
+        "packages/ui-client/tests/necromance-device-metrics.spec.ts",
         "packages/ui-client/tests/battle-device-metrics.spec.ts",
         "packages/ui-client/tests/battle-device-loading.spec.ts",
         "packages/ui-client/tests/battle-device-recovery.spec.ts"
@@ -3527,6 +3537,7 @@
         "packages/core-runtime/",
         "packages/cardinal-mcp/",
         "docs/design/",
+        "docs/design/necromance-reframe/evidence/nb7-02-2026-11-09/",
         "scripts/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
@@ -3541,7 +3552,12 @@
       "acceptanceCriteria": [
         "入力受付、保存、演出開始、操作復帰を分けて測定。素材準備後の受付表示P95 100ms以内を暫定目標とし、30分/90分の連続利用、熱、メモリー、電力、中断復帰を機種・条件・標本数付きで評価する"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb7-02-2026-11-09/review.md",
+        "docs/design/necromance-reframe/evidence/nb7-02-2026-11-09/verification.json",
+        "docs/design/necromance-reframe/evidence/nb7-02-2026-11-09/endurance-protocol.md",
+        "docs/design/necromance-reframe/evidence/nb7-02-2026-11-09/device-metrics-evaluation.json"
+      ]
     },
     {
       "id": "NB7-03",

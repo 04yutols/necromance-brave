@@ -40,9 +40,18 @@ button:disabled { color: #cec3b3; border-color: #625952; background: #221e20; }
   background: #19181d;
   font-size: .75rem;
 }
-.nb-frame-header { justify-content: space-between; border-bottom: 1px solid #61493f; }
+.nb-frame-header {
+  justify-content: space-between;
+  border-bottom: 1px solid #61493f;
+  padding-top: env(safe-area-inset-top, var(--nb-safe-top, 0px));
+  padding-top: max(env(safe-area-inset-top, 0px), var(--nb-safe-top, 0px));
+}
 .nb-frame-header span { color: #dcb38c; }
-.nb-frame-footer { border-top: 1px solid #61493f; padding-bottom: env(safe-area-inset-bottom); }
+.nb-frame-footer {
+  border-top: 1px solid #61493f;
+  padding-bottom: env(safe-area-inset-bottom, var(--nb-safe-bottom, 0px));
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--nb-safe-bottom, 0px));
+}
 .nb-frame-footer select { flex: 1; padding-inline: .35rem; }
 .nb-frame-footer button { padding-inline: .55rem; }
 [data-display-stage] { min-width: 0; overflow: auto; }
