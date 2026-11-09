@@ -44,6 +44,7 @@ function render(focus?: HTMLElement) {
     <footer class="nb-frame-footer"><button type="button" data-reset="ready">準備済みに戻す</button>
     <button type="button" data-reset="active">発動中を開く</button>
     <button type="button" data-replay>保存形式で再開</button></footer>`;
+  void playback.attachSword(root, save);
   if (!focus) return;
   const attrs = ['data-select', 'data-command', 'data-battle-panel', 'data-reset', 'data-replay'];
   const attr = attrs.find(key => focus.hasAttribute(key));
@@ -88,6 +89,6 @@ root.addEventListener('click', event => {
     } catch (error) { notice = openingError(error); }
   }
   render(target);
-  if (play) playback.play(root);
+  if (play) playback.play(root, save);
 });
 render();

@@ -1,13 +1,99 @@
-import type { CardinalCharacterPresentation, NecromanceCue } from '@necromance/cardinal-engine';
+import type {
+  CardinalCharacterPresentation,
+  NecromanceCue,
+  BossAsset,
+  EnemyPartAsset,
+  SignatureSkill,
+  WeaponCategory,
+  VisualEquipment,
+} from '@necromance/cardinal-engine';
+import {
+  renderEnemyFrame,
+  renderBossFrame,
+  isEnemyPartAsset,
+  isBossAsset,
+} from '@necromance/cardinal-engine';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { loadCombatMaterials } from '../renderer/CombatMaterials.js';
 
 type Geometry = ReturnType<CardinalCharacterPresentation['renderActorPose']>['geometry'];
 type Pose = { time: number; image: HTMLCanvasElement; geometry: Geometry };
-type Motion = { key: string; poses: Pose[]; impact: Pose; nativeDuration: number };
+type Motion = {
+  key: string;
+  poses: Pose[];
+  impact: Pose;
+  nativeDuration: number;
+  skill: SignatureSkill;
+  isDemon: boolean;
+};
+
 const frameWidth = 256, frameHeight = 224;
 export const HERO_SWORD_DURATION_MS = 300;
 const smooth = (value: number) => value * value * (3 - 2 * value);
+
+const TONE_MAP: Record<string, number> = {
+  BONE: 1,
+  RUST: 2,
+  ASH: 0,
+  EMBER: 1,
+  STEEL: 0,
+  IRON: 1,
+  MOSS: 2,
+};
+const resolveTone = (t?: string | number): number =>
+  typeof t === 'number' ? t : (t ? TONE_MAP[t] ?? 0 : 0);
+
+function mapProtagonistSkill(abilityId?: string): SignatureSkill {
+  if (abilityId === 'NRA_HERO_BREAK' || abilityId === 'NRA_RESONANCE' || abilityId === 'NRA_DEMON_STRIKE') {
+    return 'HEAVY_CLEAVE';
+  }
+  if (abilityId === 'NRA_WEAPON_APPLICATION') {
+    return 'THUNDER_THRUST';
+  }
+  return 'FIRE_SWEEP';
+}
+
+function resolveEquipment(save: NecromanceSave): { weapon: WeaponCategory; subEquipment: VisualEquipment } {
+  const eq = save.inventory.equipment;
+  if (!eq) {
+    return { weapon: 'SWORD_1H', subEquipment: 'EMPTY' };
+  }
+  let weapon: WeaponCategory = 'SWORD_1H';
+  const weaponId = eq.equipped?.WEAPON;
+  if (weaponId) {
+    const item = eq.items.find(i => i.id === weaponId);
+    const arch = item?.archetype as string | undefined;
+    if (arch === 'ASSASSIN') weapon = 'DAGGER';
+    else if (arch === 'GALE') weapon = 'RAPIER';
+    else if (arch === 'EXECUTIONER') weapon = 'KATANA';
+    else if (arch === 'WARDEN' || arch === 'WARLORD') weapon = 'SWORD_1H';
+  }
+  const armId = eq.equipped?.ARM;
+  const subEquipment: VisualEquipment = armId && eq.items.some(i => i.id === armId) ? 'SHIELD' : 'EMPTY';
+  return { weapon, subEquipment };
+}
+
+function tintDemonActor(actorPixels: Uint8ClampedArray) {
+  for (let i = 0; i < actorPixels.length; i += 4) {
+    const a = actorPixels[i + 3];
+    if (!a) continue;
+    const r = actorPixels[i], g = actorPixels[i + 1], b = actorPixels[i + 2];
+    const lum = (r * 299 + g * 587 + b * 114) / 1000;
+    if (lum > 140) {
+      actorPixels[i] = Math.round(r * 0.3 + 217 * 0.7);
+      actorPixels[i + 1] = Math.round(g * 0.2 + 72 * 0.8);
+      actorPixels[i + 2] = Math.round(b * 0.2 + 59 * 0.8);
+    } else if (lum > 70) {
+      actorPixels[i] = Math.round(r * 0.3 + 111 * 0.7);
+      actorPixels[i + 1] = Math.round(g * 0.2 + 29 * 0.8);
+      actorPixels[i + 2] = Math.round(b * 0.2 + 40 * 0.8);
+    } else {
+      actorPixels[i] = Math.round(r * 0.4 + 35 * 0.6);
+      actorPixels[i + 1] = Math.round(g * 0.4 + 17 * 0.6);
+      actorPixels[i + 2] = Math.round(b * 0.4 + 28 * 0.6);
+    }
+  }
+}
 
 /** Adapts the existing pixel actor and sword rig to the committed CTB tableau. */
 export class HeroSwordPlayback {
@@ -16,128 +102,513 @@ export class HeroSwordPlayback {
   private canvas?: HTMLCanvasElement;
   private hero?: HTMLElement;
   private tableau?: HTMLElement;
+  private currentSave?: NecromanceSave;
   private raf?: number;
   private finish?: () => void;
+  private materials?: Awaited<ReturnType<typeof loadCombatMaterials>>;
+  private readonly unitFrameCache = new Map<string, { canvas: HTMLCanvasElement; bounds: { left: number; top: number; right: number; bottom: number } }>();
+  private readonly motionCache = new Map<string, Motion>();
 
-  supported(save: NecromanceSave, cue?: NecromanceCue) {
-    return save.combat?.control?.form?.state.kind !== 'ACTIVE' &&
-      (!cue || cue.kind === 'hit' && cue.abilityId === 'NRA_HERO_ATTACK' && cue.actorId === save.identity.protagonistId && !!cue.targetId);
+  canPlay(save: NecromanceSave, cue?: NecromanceCue): boolean {
+    if (!cue) return false;
+    const isProtagonist = cue.actorId === 'protagonist' || cue.actorId === save.identity.protagonistId;
+    return cue.kind === 'hit' && isProtagonist && Boolean(cue.targetId);
   }
 
-  ready(save: NecromanceSave, cue: NecromanceCue) {
-    return this.supported(save, cue) && this.motion?.key === save.inventory.weapon.id;
+  supported(save: NecromanceSave, cue?: NecromanceCue): boolean {
+    return this.canPlay(save, cue);
+  }
+
+  ready(save: NecromanceSave, cue: NecromanceCue): boolean {
+    return this.canPlay(save, cue);
   }
 
   attach(root: HTMLElement, save: NecromanceSave) {
+    this.currentSave = save;
     const tableau = root.querySelector<HTMLElement>('.nb-tableau');
-    const hero = tableau?.querySelector<HTMLElement>('[data-shape="hero"]');
-    if (!tableau || !hero || !this.supported(save)) return;
-    const key = save.inventory.weapon.id;
-    const mount = () => {
-      if (!tableau.isConnected || this.motion?.key !== key || tableau.querySelector('.nb-hero-sword')) return;
-      const canvas = document.createElement('canvas');
+    const hero = tableau?.querySelector<HTMLElement>('[data-art-role="PROTAGONIST"]') ??
+      tableau?.querySelector<HTMLElement>('[data-shape="hero"], [data-shape="demon"]');
+    if (!tableau || !hero) return;
+
+    const isDemon = save.combat?.control?.form?.state.kind === 'ACTIVE' ||
+      hero.dataset.shape === 'demon';
+    if (isDemon) {
+      tableau.dataset.demonForm = 'active';
+    } else {
+      delete tableau.dataset.demonForm;
+    }
+
+    const { weapon } = resolveEquipment(save);
+    const key = `${save.inventory.weapon.id}_${weapon}_FIRE_SWEEP_${isDemon ? 'demon' : 'hero'}`;
+
+    let canvas = tableau.querySelector<HTMLCanvasElement>('.nb-hero-sword');
+    if (!canvas) {
+      canvas = document.createElement('canvas');
       canvas.className = 'nb-hero-sword';
       canvas.setAttribute('aria-hidden', 'true');
+      tableau.append(canvas);
+    }
+    this.canvas = canvas;
+    this.hero = hero;
+    this.tableau = tableau;
+
+    const mount = () => {
+      if (!tableau.isConnected) return;
       this.canvas = canvas;
       this.hero = hero;
       this.tableau = tableau;
-      tableau.append(canvas);
-      this.draw(this.motion.poses[0], null, 0);
       tableau.dataset.heroSwordReady = 'true';
+      tableau.dataset.heroSkill = 'IDLE';
+      const m = this.motionCache.get(key) ?? this.motion;
+      if (m) {
+        this.motion = m;
+        this.draw(m.poses[0], null, 0, false);
+      }
     };
-    if (this.motion?.key === key) { mount(); return; }
+
+    if (this.motionCache.has(key)) {
+      this.motion = this.motionCache.get(key);
+      mount();
+      return;
+    }
     this.requested = key;
-    void this.prepare(save).then(mount).catch(() => {});
+    void this.prepare(save, 'NRA_HERO_ATTACK', isDemon).then(m => {
+      if (m && this.requested === key) {
+        this.motion = m;
+        mount();
+      }
+    }).catch(() => {});
   }
 
-  private pending?: { key: string; work: Promise<void> };
-  private prepare(save: NecromanceSave) {
-    const { id: key, depth } = save.inventory.weapon;
-    if (this.pending?.key === key) return this.pending.work;
-    const work = loadCombatMaterials().then(({ director }) => {
-      if (this.requested !== key) return;
-      // The accepted sweep supplies the pose and impact clock. Only its actor layer is used.
-      const recipe = director.recipe({ seed: save.identity.seed, actor: 'PLAYER', weapon: 'SWORD_1H', subjectId: save.identity.protagonistId,
-        itemId: key, floor: depth, enemy: 'WOLF', enemyId: 'sword-motion-reference' }, 'FIRE_SWEEP');
-      const times = [...new Set([...Array.from({ length: 12 }, (_, index) => Math.round(index * recipe.duration / 11)),
-        recipe.impactAt, recipe.impactAt + recipe.stop])].sort((a, b) => a - b);
+  private pendingPrepares = new Map<string, Promise<Motion | undefined>>();
+
+  private async prepare(save: NecromanceSave, abilityId: string, isDemon: boolean): Promise<Motion | undefined> {
+    const { id: weaponItemId, depth } = save.inventory.weapon;
+    const skill = mapProtagonistSkill(abilityId);
+    const { weapon, subEquipment } = resolveEquipment(save);
+    const key = `${weaponItemId}_${weapon}_${skill}_${isDemon ? 'demon' : 'hero'}`;
+
+    if (this.motionCache.has(key)) {
+      return this.motionCache.get(key);
+    }
+    if (this.pendingPrepares.has(key)) {
+      return this.pendingPrepares.get(key);
+    }
+
+    const work = (async () => {
+      const materials = await loadCombatMaterials();
+      this.materials = materials;
+      const { director } = materials;
+      const recipe = director.recipe({
+        seed: save.identity.seed,
+        actor: 'PLAYER',
+        weapon,
+        subEquipment,
+        subjectId: save.identity.protagonistId,
+        itemId: weaponItemId,
+        floor: depth,
+        enemy: 'WOLF',
+        enemyId: 'sword-motion-reference',
+      }, skill);
+
+      const times = [...new Set([
+        ...Array.from({ length: 12 }, (_, index) => Math.round(index * recipe.duration / 11)),
+        recipe.impactAt,
+        recipe.impactAt + recipe.stop,
+      ])].sort((a, b) => a - b);
+
       const poses = times.map(time => {
         const { actor, geometry } = director.renderActorPose(recipe, time);
         const image = document.createElement('canvas');
         image.width = frameWidth;
         image.height = frameHeight;
         const ctx = image.getContext('2d')!;
-        ctx.putImageData(new ImageData(new Uint8ClampedArray(actor), frameWidth, frameHeight), 0, 0);
-        // The soul-binding mark travels with the original actor's torso.
-        ctx.fillStyle = '#a4dfd1';
-        const x = Math.round((geometry.head[0] + geometry.hips[0]) / 2), y = Math.round(geometry.head[1] * .4 + geometry.hips[1] * .6);
-        ctx.fillRect(x, y, 3, 3);
+
+        const actorCopy = new Uint8ClampedArray(actor);
+        if (isDemon) {
+          tintDemonActor(actorCopy);
+        }
+        ctx.putImageData(new ImageData(actorCopy, frameWidth, frameHeight), 0, 0);
+
+        if (isDemon) {
+          const hx = Math.round(geometry.head[0]), hy = Math.round(geometry.head[1]);
+          ctx.fillStyle = '#6f1d28';
+          ctx.fillRect(hx - 4, hy - 6, 2, 4);
+          ctx.fillRect(hx + 3, hy - 6, 2, 4);
+          ctx.fillStyle = '#d9483b';
+          ctx.fillRect(hx - 5, hy - 9, 2, 4);
+          ctx.fillRect(hx + 4, hy - 9, 2, 4);
+
+          const cx = Math.round((geometry.head[0] + geometry.hips[0]) / 2);
+          const cy = Math.round(geometry.head[1] * 0.4 + geometry.hips[1] * 0.6);
+          ctx.fillStyle = '#6f1d28';
+          ctx.fillRect(cx - 2, cy - 2, 6, 6);
+          ctx.fillStyle = '#d9483b';
+          ctx.fillRect(cx - 1, cy - 1, 4, 4);
+          ctx.fillStyle = '#ff7b6b';
+          ctx.fillRect(cx, cy, 2, 2);
+        } else {
+          ctx.fillStyle = '#a4dfd1';
+          const cx = Math.round((geometry.head[0] + geometry.hips[0]) / 2);
+          const cy = Math.round(geometry.head[1] * 0.4 + geometry.hips[1] * 0.6);
+          ctx.fillRect(cx, cy, 3, 3);
+        }
         return { time, image, geometry };
       });
-      this.motion = { key, poses, impact: poses.find(pose => pose.time === recipe.impactAt)!, nativeDuration: recipe.duration };
-    }).finally(() => { if (this.pending?.key === key) this.pending = undefined; });
-    this.pending = { key, work };
+
+      const impactPose = poses.find(pose => pose.time === recipe.impactAt) ?? poses[Math.floor(poses.length / 2)];
+      const motion: Motion = {
+        key,
+        poses,
+        impact: impactPose,
+        nativeDuration: recipe.duration,
+        skill,
+        isDemon,
+      };
+      this.motionCache.set(key, motion);
+      return motion;
+    })().finally(() => {
+      this.pendingPrepares.delete(key);
+    });
+
+    this.pendingPrepares.set(key, work);
     return work;
   }
 
-  private draw(pose: Pose, target: HTMLElement | null, progress: number) {
+  private renderOtherUnits(
+    ctx: CanvasRenderingContext2D,
+    tableau: HTMLElement,
+    save: NecromanceSave,
+    area: DOMRect,
+    targetUnit: HTMLElement | null,
+    contacted: boolean,
+  ) {
+    const units = tableau.querySelectorAll<HTMLElement>('.nb-unit[data-art-actor]');
+    const materialsSync = this.materials;
+
+    for (const unit of Array.from(units)) {
+      const actorId = unit.dataset.artActor;
+      const role = unit.dataset.artRole;
+      const shape = unit.dataset.shape;
+      if (!actorId || role === 'PROTAGONIST' || shape === 'hero' || shape === 'demon' || role === 'RESCUE' || shape === 'living') {
+        continue;
+      }
+
+      let assetName = 'WOLF';
+      let tone: string | number = 0;
+      let isBoss = false;
+      let bossAction: 'IDLE' | 'CHARGE' | 'ATTACK' | 'HURT' = 'IDLE';
+      let bossMotion: 'CLEAVE' | 'STAMP' = 'CLEAVE';
+
+      if (role === 'UNDEAD') {
+        if (shape === 'wolf' || shape === 'quad') {
+          assetName = 'WOLF';
+          tone = 'BONE';
+        } else if (shape === 'shell' || shape === 'carapace') {
+          assetName = 'INSECT';
+          tone = 'RUST';
+        } else if (shape === 'wisp') {
+          assetName = 'WRAITH';
+          tone = 'ASH';
+        } else {
+          assetName = 'WOLF';
+          tone = 'BONE';
+        }
+      } else if (role === 'ENEMY') {
+        const storyActor = save.combat?.storyActor;
+        const enemyList = (save.combat as unknown as { enemies?: { instanceId: string; templateId?: string }[] })?.enemies;
+        const templateId = enemyList?.find(e => e.instanceId === actorId)?.templateId;
+
+        if (templateId === 'NRE_ABYSS_MONARCH' || storyActor?.origin.kind === 'PERSON' || shape === 'monarch') {
+          assetName = 'DEMON_LARGE';
+          tone = 'EMBER';
+        } else if (templateId === 'NRE_FIRST_COMMANDER' || shape === 'commander') {
+          assetName = 'KOBOLD_LORD_BLADE';
+          isBoss = true;
+          bossMotion = 'CLEAVE';
+          tone = 'STEEL';
+        } else if (templateId === 'NRE_TEMPLE_KNIGHT' || shape === 'cursed-knight') {
+          assetName = 'KOBOLD_LORD_SHIELD';
+          isBoss = true;
+          bossMotion = 'STAMP';
+          tone = 'IRON';
+        } else if (templateId === 'NRE_BOUND_PREDECESSOR' || shape === 'bound-predecessor') {
+          assetName = 'WRAITH_LARGE';
+          tone = 'ASH';
+        } else if (shape === 'sentinel' || shape === 'guardian') {
+          assetName = 'WOLF';
+          tone = 'ASH';
+        } else if (shape === 'quad' || shape === 'wolf') {
+          assetName = 'WOLF';
+          tone = 'IRON';
+        } else if (shape === 'carapace' || shape === 'shell') {
+          assetName = 'INSECT';
+          tone = 'MOSS';
+        } else if (shape === 'wisp') {
+          assetName = 'WRAITH';
+          tone = 'ASH';
+        } else {
+          assetName = 'WOLF';
+          tone = 'IRON';
+        }
+      }
+
+      const isTargetHit = unit === targetUnit && contacted;
+      let action: 'IDLE' | 'ATTACK' | 'HURT' = 'IDLE';
+      let time = 200;
+
+      if (isTargetHit) {
+        action = 'HURT';
+        time = 70;
+        bossAction = 'HURT';
+      } else if (unit.dataset.tell === 'true') {
+        action = 'ATTACK';
+        time = 160;
+        bossAction = 'CHARGE';
+      } else {
+        action = 'IDLE';
+        time = 200;
+        bossAction = 'IDLE';
+      }
+
+      const frameKey = `${assetName}_${isBoss ? bossAction + '_' + bossMotion : action}_${tone}_${time}`;
+      let cached = this.unitFrameCache.get(frameKey);
+
+      if (!cached) {
+        try {
+          let pixels: Uint8ClampedArray;
+          let boundsObj: { left: number; top: number; right: number; bottom: number };
+
+          if (isBoss) {
+            const bFrame = renderBossFrame(assetName as BossAsset, bossAction, time, resolveTone(tone), bossMotion, 0);
+            pixels = bFrame.pixels;
+            boundsObj = bFrame.bounds;
+          } else if (isEnemyPartAsset(assetName)) {
+            const eFrame = renderEnemyFrame(assetName as EnemyPartAsset, action, time, resolveTone(tone));
+            pixels = eFrame.pixels;
+            boundsObj = eFrame.bounds;
+          } else if (materialsSync?.catalog.enemies[assetName]) {
+            const e = materialsSync.catalog.enemies[assetName];
+            const pName = action === 'HURT' ? 'HURT' : action === 'ATTACK' ? 'STRIKE' : 'IDLE';
+            const pose = e.poses[pName] ?? e.poses.IDLE;
+            const surf = new Uint8ClampedArray(256 * 224 * 4);
+            for (let py = 0; py < pose.height; py++) {
+              for (let px = 0; px < pose.width; px++) {
+                const cIdx = pose.pixels[py * pose.width + px];
+                const color = e.palette[cIdx];
+                if (color && color[3]) {
+                  const idx = ((pose.y + py) * 256 + (pose.x + px)) * 4;
+                  surf[idx] = color[0];
+                  surf[idx + 1] = color[1];
+                  surf[idx + 2] = color[2];
+                  surf[idx + 3] = color[3];
+                }
+              }
+            }
+            pixels = surf;
+            boundsObj = { left: pose.x, top: pose.y, right: pose.x + pose.width - 1, bottom: pose.y + pose.height - 1 };
+          } else {
+            continue;
+          }
+
+          const offscreen = document.createElement('canvas');
+          offscreen.width = 256;
+          offscreen.height = 224;
+          const octx = offscreen.getContext('2d')!;
+          octx.putImageData(new ImageData(new Uint8ClampedArray(pixels), 256, 224), 0, 0);
+          cached = { canvas: offscreen, bounds: boundsObj };
+          this.unitFrameCache.set(frameKey, cached);
+        } catch {
+          continue;
+        }
+      }
+
+      const sil = unit.querySelector('.nb-silhouette') as HTMLElement | null;
+      if (!sil) continue;
+      const uRect = sil.getBoundingClientRect();
+      const destX = uRect.left - area.left;
+      const destY = uRect.top - area.top;
+      const destW = uRect.width;
+      const destH = uRect.height;
+      const sw = cached.bounds.right - cached.bounds.left + 1;
+      const sh = cached.bounds.bottom - cached.bounds.top + 1;
+      if (sw <= 0 || sh <= 0) continue;
+
+      const fitScale = Math.min(destW / sw, destH / sh);
+      const renderW = sw * fitScale;
+      const renderH = sh * fitScale;
+      const renderX = destX + (destW - renderW) / 2;
+      const renderY = destY + (destH - renderH);
+
+      if (role === 'UNDEAD') {
+        ctx.save();
+        ctx.translate(Math.round(destX + destW / 2), 0);
+        ctx.scale(-1, 1);
+        ctx.translate(-Math.round(destX + destW / 2), 0);
+        ctx.drawImage(
+          cached.canvas,
+          cached.bounds.left,
+          cached.bounds.top,
+          sw,
+          sh,
+          Math.round(renderX),
+          Math.round(renderY),
+          Math.round(renderW),
+          Math.round(renderH),
+        );
+        ctx.restore();
+      } else {
+        ctx.drawImage(
+          cached.canvas,
+          cached.bounds.left,
+          cached.bounds.top,
+          sw,
+          sh,
+          Math.round(renderX),
+          Math.round(renderY),
+          Math.round(renderW),
+          Math.round(renderH),
+        );
+      }
+      unit.dataset.pixelRendered = 'true';
+    }
+  }
+
+  private draw(pose: Pose, target: HTMLElement | null, progress: number, contacted: boolean) {
     const canvas = this.canvas!, hero = this.hero!, tableau = this.tableau!, motion = this.motion!;
-    const area = tableau.getBoundingClientRect(), resting = hero.querySelector('svg')!.getBoundingClientRect();
+    const area = tableau.getBoundingClientRect();
+    const restingSvg = hero.querySelector('svg');
+    if (!restingSvg) return;
+    const resting = restingSvg.getBoundingClientRect();
     const idle = motion.poses[0].geometry;
     const targetArt = target?.querySelector('svg')?.getBoundingClientRect();
     const width = tableau.clientWidth, height = tableau.clientHeight;
     if (canvas.width !== width) canvas.width = width;
     if (canvas.height !== height) canvas.height = height;
     const ctx = canvas.getContext('2d')!;
+
     const scale = resting.height / 110;
     const origin = resting.left + resting.width / 2 - area.left - idle.hips[0] * scale;
-    const contact = targetArt ? targetArt.left + targetArt.width * .38 - area.left - motion.impact.geometry.tip[0] * scale : origin;
+    const contact = targetArt ? targetArt.left + targetArt.width * 0.38 - area.left - motion.impact.geometry.tip[0] * scale : origin;
     const ground = resting.bottom - area.top - 4;
     const impact = motion.impact.time / motion.nativeDuration;
     const approach = progress <= impact ? smooth(progress / impact) : smooth(1 - (progress - impact) / (1 - impact));
     const x = origin + (contact - origin) * approach;
     const y = ground - Math.max(idle.rearFoot[1], idle.frontFoot[1]) * scale;
+
     ctx.clearRect(0, 0, width, height);
     ctx.imageSmoothingEnabled = false;
+
+    if (this.currentSave) {
+      this.renderOtherUnits(ctx, tableau, this.currentSave, area, target, contacted);
+    }
+
     ctx.drawImage(pose.image, Math.round(x), Math.round(y), frameWidth * scale, frameHeight * scale);
+
     if (target && pose.time === motion.impact.time) {
-      const tipX = Math.round(x + pose.geometry.tip[0] * scale), tipY = Math.round(y + pose.geometry.tip[1] * scale);
-      ctx.fillStyle = '#e4b48a';
-      ctx.fillRect(tipX - 3, tipY, 7, 1);
-      ctx.fillRect(tipX, tipY - 3, 1, 7);
+      const tipX = Math.round(x + pose.geometry.tip[0] * scale);
+      const tipY = Math.round(y + pose.geometry.tip[1] * scale);
+      if (motion.isDemon) {
+        ctx.fillStyle = '#6f1d28';
+        ctx.fillRect(tipX - 8, tipY - 2, 17, 5);
+        ctx.fillRect(tipX - 2, tipY - 8, 5, 17);
+        ctx.fillStyle = '#d9483b';
+        ctx.fillRect(tipX - 6, tipY - 1, 13, 3);
+        ctx.fillRect(tipX - 1, tipY - 6, 3, 13);
+        ctx.fillStyle = '#ff9b8b';
+        ctx.fillRect(tipX - 3, tipY, 7, 1);
+        ctx.fillRect(tipX, tipY - 3, 1, 7);
+      } else if (motion.skill === 'HEAVY_CLEAVE' || motion.skill === 'THUNDER_THRUST') {
+        ctx.fillStyle = '#cd5c3b';
+        ctx.fillRect(tipX - 6, tipY - 1, 13, 3);
+        ctx.fillRect(tipX - 1, tipY - 6, 3, 13);
+        ctx.fillStyle = '#f0c49a';
+        ctx.fillRect(tipX - 3, tipY, 7, 1);
+        ctx.fillRect(tipX, tipY - 3, 1, 7);
+      } else {
+        ctx.fillStyle = '#e4b48a';
+        ctx.fillRect(tipX - 3, tipY, 7, 1);
+        ctx.fillRect(tipX, tipY - 3, 1, 7);
+      }
     }
   }
 
-  play(cue: NecromanceCue, contact: () => void, complete?: () => void) {
-    const tableau = this.tableau, motion = this.motion;
-    if (!tableau?.isConnected || !motion || !this.canvas?.isConnected || !cue.targetId) return false;
+  play(cue: NecromanceCue, contact: () => void, complete?: () => void): boolean {
+    const tableau = this.tableau;
+    if (!tableau?.isConnected || !this.canvas?.isConnected || !cue.targetId) return false;
     const target = tableau.querySelector<HTMLElement>(`[data-art-actor="${CSS.escape(cue.targetId)}"]`);
     if (!target) return false;
-    this.stop();
-    this.finish = complete;
-    const start = performance.now();
-    let hit = false;
-    tableau.dataset.swordEvent = cue.eventId;
-    tableau.dataset.swordFrame = 'windup';
-    const frame = (now: number) => {
-      if (!tableau.isConnected || document.hidden) { this.stop(); return; }
-      const progress = Math.max(0, Math.min(1, (now - start) / HERO_SWORD_DURATION_MS));
-      const time = progress * motion.nativeDuration;
-      const impactNow = !hit && time >= motion.impact.time;
-      if (impactNow) {
-        hit = true;
-        tableau.dataset.swordFrame = 'impact';
-        target.querySelector('svg')?.animate?.([{ transform: 'translateX(0)' }, { transform: 'translateX(5px)' },
-          { transform: 'translateX(0)' }], { duration: 145, easing: 'ease-out' });
-        contact();
-      }
-      const nextPose = motion.poses.findIndex(candidate => candidate.time > time);
-      const pose = impactNow ? motion.impact : motion.poses[nextPose < 0 ? motion.poses.length - 1 : nextPose - 1];
-      this.draw(pose, target, impactNow ? motion.impact.time / motion.nativeDuration : progress);
-      if (progress < 1) this.raf = requestAnimationFrame(frame);
-      else this.stop();
+
+    const save = this.currentSave;
+    if (!save) return false;
+
+    const isDemon = save.combat?.control?.form?.state.kind === 'ACTIVE' ||
+      this.hero?.dataset.shape === 'demon';
+    const skillAbility = cue.abilityId ?? 'NRA_HERO_ATTACK';
+
+    const launchAnimation = (motion: Motion) => {
+      this.motion = motion;
+      this.stop();
+      this.finish = complete;
+      const start = performance.now();
+      let hit = false;
+      tableau.dataset.swordEvent = cue.eventId;
+      tableau.dataset.swordFrame = 'windup';
+      tableau.dataset.heroSkill = skillAbility;
+      tableau.dataset.lastHeroSkill = skillAbility;
+
+      const frame = (now: number) => {
+        if (!tableau.isConnected || document.hidden) {
+          this.stop();
+          return;
+        }
+        const progress = Math.max(0, Math.min(1, (now - start) / HERO_SWORD_DURATION_MS));
+        const time = progress * motion.nativeDuration;
+        const impactNow = !hit && time >= motion.impact.time;
+        if (impactNow) {
+          hit = true;
+          tableau.dataset.swordFrame = 'impact';
+          target.querySelector('svg')?.animate?.(
+            [{ transform: 'translateX(0)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }],
+            { duration: 145, easing: 'ease-out' },
+          );
+          contact();
+        }
+        const nextPose = motion.poses.findIndex(candidate => candidate.time > time);
+        const pose = impactNow
+          ? motion.impact
+          : motion.poses[nextPose < 0 ? motion.poses.length - 1 : nextPose - 1];
+        this.draw(pose, target, impactNow ? motion.impact.time / motion.nativeDuration : progress, hit);
+        if (progress < 1) {
+          this.raf = requestAnimationFrame(frame);
+        } else {
+          this.stop();
+        }
+      };
+      this.raf = requestAnimationFrame(frame);
     };
-    this.raf = requestAnimationFrame(frame);
+
+    const { weapon } = resolveEquipment(save);
+    const motionSkill = mapProtagonistSkill(skillAbility);
+    const key = `${save.inventory.weapon.id}_${weapon}_${motionSkill}_${isDemon ? 'demon' : 'hero'}`;
+    const cached = this.motionCache.get(key);
+    if (cached) {
+      launchAnimation(cached);
+      return true;
+    }
+
+    void this.prepare(save, skillAbility, isDemon).then(motion => {
+      if (motion && tableau.isConnected) {
+        launchAnimation(motion);
+      } else {
+        contact();
+        complete?.();
+      }
+    }).catch(() => {
+      contact();
+      complete?.();
+    });
+
     return true;
   }
 
@@ -145,10 +616,11 @@ export class HeroSwordPlayback {
     const playing = this.raf !== undefined;
     if (playing) cancelAnimationFrame(this.raf!);
     this.raf = undefined;
-    if (playing && this.tableau?.isConnected && this.motion && this.canvas) {
+    if (this.tableau?.isConnected && this.motion && this.canvas) {
       delete this.tableau.dataset.swordEvent;
       delete this.tableau.dataset.swordFrame;
-      this.draw(this.motion.poses[0], null, 0);
+      this.tableau.dataset.heroSkill = 'IDLE';
+      this.draw(this.motion.poses[0], null, 0, false);
     }
     const complete = this.finish;
     this.finish = undefined;

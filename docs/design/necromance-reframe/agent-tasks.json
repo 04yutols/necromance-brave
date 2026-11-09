@@ -3303,7 +3303,7 @@
       "id": "NB6-03",
       "stage": "NB6",
       "title": "死霊・武器・技・敵・背景・音の横展開",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB6-01",
@@ -3364,7 +3364,10 @@
         "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/hero-sword/run/report.json",
         "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/late-combat/review.md",
         "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/late-combat/verification.json",
-        "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/late-combat/run/report.json"
+        "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/late-combat/run/report.json",
+        "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/rollout/review.md",
+        "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/rollout/verification.json",
+        "docs/design/necromance-reframe/evidence/nb6-03-2026-11-08/rollout/run/report.json"
       ]
     },
     {

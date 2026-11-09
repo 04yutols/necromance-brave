@@ -120,7 +120,13 @@ test('form and rescue scenes retain distinct silhouettes and fit all portrait si
   const frames = [];
   for (const scenario of ['rescue', 'demon']) {
     await page.goto('/necromance-tactics.html' + (scenario === 'rescue' ? '?case=rescue' : ''));
-    if (scenario === 'demon') await page.getByRole('button', { name: '発動中を開く' }).click();
+    if (scenario === 'demon') {
+      await page.getByRole('button', { name: '発動中を開く' }).click();
+      const demonTableau = page.locator('.nb-tableau[data-hero-sword-ready="true"][data-demon-form="active"]');
+      await expect(demonTableau).toBeVisible();
+      const canvasData = await demonTableau.locator('canvas').evaluate(el => (el as HTMLCanvasElement).toDataURL());
+      expect(canvasData.length).toBeGreaterThan(100);
+    }
     const shapes = page.locator('[data-art-actor]');
     await expect(shapes).toHaveCount(scenario === 'rescue' ? 6 : 5);
     if (scenario === 'rescue') {
@@ -149,6 +155,16 @@ test('form and rescue scenes retain distinct silhouettes and fit all portrait si
       expect(geometry.contentHeight).toBeLessThanOrEqual(geometry.stageHeight + 1);
       frames.push({ scenario, width, height, ...geometry });
       await page.screenshot({ path: info.outputPath(`${scenario}-${width}x${height}.png`), animations: 'disabled', caret: 'hide' });
+    }
+    if (scenario === 'demon') {
+      for (let step = 0; step < 10; step++) {
+        if (await page.locator('[data-phase]').getAttribute('data-phase') === 'WAITING_INPUT') break;
+        await command(page, 'advance').click();
+      }
+      const demonStrikeBtn = command(page, 'NRA_DEMON_STRIKE');
+      await expect(demonStrikeBtn).toBeVisible();
+      await demonStrikeBtn.click();
+      await expect(page.locator('.nb-tableau')).toHaveAttribute('data-last-hero-skill', 'NRA_DEMON_STRIKE');
     }
   }
   expect(errors).toEqual([]);
@@ -194,6 +210,7 @@ test('the original sword rig reaches the committed target and finishes the battl
   await go.click();
   const tableau = page.locator('[data-hero-sword-ready="true"]');
   await expect(tableau).toBeVisible();
+  await expect(page.locator('.nb-tableau .nb-unit[data-art-role="ENEMY"]')).toHaveAttribute('data-pixel-rendered', 'true');
   const idle = await tableau.locator('canvas').evaluate(canvas => (canvas as HTMLCanvasElement).toDataURL());
   await page.screenshot({ path: info.outputPath('hero-sword-idle-320x568.png') });
   const before = await saveOf(page);

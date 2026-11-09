@@ -85,10 +85,21 @@
   filter: saturate(.72) sepia(.12);
   pointer-events: none;
 }
-.nb-tableau[data-hero-sword-ready] [data-shape="hero"] > svg { opacity: 0; }
+.nb-tableau[data-hero-sword-ready] [data-shape="hero"] > svg,
+.nb-tableau[data-hero-sword-ready] [data-shape="demon"] > svg,
+.nb-tableau[data-hero-sword-ready] .nb-unit[data-pixel-rendered="true"] > svg {
+  opacity: 0;
+}
 @media (prefers-reduced-motion: reduce) {
-  .nb-hero-sword { display: none; }
-  .nb-tableau[data-hero-sword-ready] [data-shape="hero"] > svg { opacity: 1; }
+  .nb-hero-sword {
+    display: none;
+  }
+
+  .nb-tableau[data-hero-sword-ready] [data-shape="hero"] > svg,
+  .nb-tableau[data-hero-sword-ready] [data-shape="demon"] > svg,
+  .nb-tableau[data-hero-sword-ready] .nb-unit[data-pixel-rendered="true"] > svg {
+    opacity: 1;
+  }
 }
 .nb-unit {
   position: relative;

@@ -61,7 +61,7 @@ export class BattlePlayback {
 
   canPlaySword(save: NecromanceSave) {
     const cue = this.cue;
-    return !!cue && this.showMotion && !document.hidden && this.sword.ready(save, cue);
+    return !!cue && this.showMotion && !document.hidden && this.sword.canPlay(save, cue);
   }
 
   set(key: string, value: boolean) {
@@ -81,7 +81,7 @@ export class BattlePlayback {
   play(root: HTMLElement, save?: NecromanceSave, complete?: () => void) {
     const cue = this.cue;
     if (!cue) { complete?.(); return; }
-    if (save && this.canPlaySword(save) && this.sword.play(cue, () => this.feedback(cue), complete)) return;
+    if (save && this.canPlaySword(save) && this.sword.play(cue, () => this.feedback(cue, save), complete)) return;
 
     if (this.showMotion) {
       const unitFor = (id: string | null) => id ? root.querySelector<HTMLElement>(`[data-art-actor="${CSS.escape(id)}"]`) : null;
@@ -104,26 +104,65 @@ export class BattlePlayback {
         animate(target, cue.kind === 'hit' ? shift(4) : motions.brace, cue.kind);
       }
     }
-    this.feedback(cue);
+    this.feedback(cue, save);
+    if (save && this.showMotion) {
+      void this.sword.attach(root, save);
+    }
     complete?.();
   }
 
-  private feedback(cue: NecromanceCue) {
-    const frequency = tones[cue.kind as keyof typeof tones], context = this.context;
-    if (this.sound && context?.state === 'running' && frequency) {
+  private feedback(cue: NecromanceCue, save?: NecromanceSave) {
+    const context = this.context;
+    if (this.sound && context?.state === 'running') {
       try {
-        const start = context.currentTime;
-        const oscillator = context.createOscillator(), gain = context.createGain();
-        oscillator.type = cue.kind === 'hit' ? 'triangle' : 'sine';
-        oscillator.frequency.setValueAtTime(frequency[0], start);
-        oscillator.frequency.exponentialRampToValueAtTime(frequency[1], start + .13);
-        gain.gain.setValueAtTime(.0001, start);
-        gain.gain.exponentialRampToValueAtTime(.075, start + .018);
-        gain.gain.exponentialRampToValueAtTime(.0001, start + .16);
-        oscillator.connect(gain).connect(context.destination);
-        oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
-        oscillator.start(start);
-        oscillator.stop(start + .17);
+        const isDemonActive = save?.combat?.control?.form?.state.kind === 'ACTIVE';
+        const isHero = cue.actorId === 'protagonist' || (save && cue.actorId === save.identity.protagonistId);
+        let frequency: readonly [number, number] | undefined;
+        let waveform: OscillatorType = cue.kind === 'hit' ? 'triangle' : 'sine';
+        let duration = 0.17;
+        let ramp = 0.13;
+
+        if (cue.abilityId === 'NRA_DEMON_STRIKE' || (isHero && isDemonActive && cue.kind === 'hit')) {
+          frequency = [98, 49];
+          waveform = 'sawtooth';
+          duration = 0.14;
+          ramp = 0.11;
+        } else if (cue.abilityId === 'NRA_DEMON_AWAKEN') {
+          frequency = [196, 392];
+          waveform = 'sawtooth';
+          duration = 0.14;
+          ramp = 0.11;
+        } else if (cue.abilityId === 'NRA_HERO_BREAK' || cue.abilityId === 'NRA_RESONANCE') {
+          frequency = [123, 62];
+          waveform = 'triangle';
+          duration = 0.12;
+          ramp = 0.10;
+        } else if (cue.abilityId === 'NRA_WEAPON_APPLICATION') {
+          frequency = [185, 110];
+          waveform = 'triangle';
+          duration = 0.10;
+          ramp = 0.08;
+        } else {
+          frequency = tones[cue.kind as keyof typeof tones];
+          waveform = cue.kind === 'hit' ? 'triangle' : 'sine';
+          duration = 0.17;
+          ramp = 0.13;
+        }
+
+        if (frequency) {
+          const start = context.currentTime;
+          const oscillator = context.createOscillator(), gain = context.createGain();
+          oscillator.type = waveform;
+          oscillator.frequency.setValueAtTime(frequency[0], start);
+          oscillator.frequency.exponentialRampToValueAtTime(frequency[1], start + ramp);
+          gain.gain.setValueAtTime(.0001, start);
+          gain.gain.exponentialRampToValueAtTime(.075, start + .018);
+          gain.gain.exponentialRampToValueAtTime(.0001, start + duration - 0.01);
+          oscillator.connect(gain).connect(context.destination);
+          oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+          oscillator.start(start);
+          oscillator.stop(start + duration);
+        }
       } catch { /* Unsupported audio does not affect the committed action. */ }
     }
 

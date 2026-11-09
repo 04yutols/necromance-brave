@@ -1,0 +1,162 @@
+[
+  {
+    "panel": "actions",
+    "width": 320,
+    "height": 568,
+    "stageHeight": 454,
+    "contentHeight": 454,
+    "noHorizontalOverflow": true,
+    "minWidth": 57.5,
+    "minHeight": 44
+  },
+  {
+    "panel": "directive",
+    "width": 320,
+    "height": 568,
+    "stageHeight": 454,
+    "contentHeight": 454,
+    "noHorizontalOverflow": true,
+    "minWidth": 57.5,
+    "minHeight": 44
+  },
+  {
+    "panel": "status",
+    "width": 320,
+    "height": 568,
+    "stageHeight": 454,
+    "contentHeight": 454,
+    "noHorizontalOverflow": true,
+    "minWidth": 57.5,
+    "minHeight": 44
+  },
+  {
+    "panel": "form",
+    "width": 320,
+    "height": 568,
+    "stageHeight": 454,
+    "contentHeight": 454,
+    "noHorizontalOverflow": true,
+    "minWidth": 57.5,
+    "minHeight": 44
+  },
+  {
+    "panel": "actions",
+    "width": 390,
+    "height": 645,
+    "stageHeight": 516,
+    "contentHeight": 516,
+    "noHorizontalOverflow": true,
+    "minWidth": 65.203125,
+    "minHeight": 44
+  },
+  {
+    "panel": "directive",
+    "width": 390,
+    "height": 645,
+    "stageHeight": 516,
+    "contentHeight": 516,
+    "noHorizontalOverflow": true,
+    "minWidth": 65.203125,
+    "minHeight": 44
+  },
+  {
+    "panel": "status",
+    "width": 390,
+    "height": 645,
+    "stageHeight": 516,
+    "contentHeight": 516,
+    "noHorizontalOverflow": true,
+    "minWidth": 65.203125,
+    "minHeight": 44
+  },
+  {
+    "panel": "form",
+    "width": 390,
+    "height": 645,
+    "stageHeight": 516,
+    "contentHeight": 516,
+    "noHorizontalOverflow": true,
+    "minWidth": 65.203125,
+    "minHeight": 44
+  },
+  {
+    "panel": "actions",
+    "width": 390,
+    "height": 844,
+    "stageHeight": 675,
+    "contentHeight": 675,
+    "noHorizontalOverflow": true,
+    "minWidth": 70.640625,
+    "minHeight": 44
+  },
+  {
+    "panel": "directive",
+    "width": 390,
+    "height": 844,
+    "stageHeight": 675,
+    "contentHeight": 675,
+    "noHorizontalOverflow": true,
+    "minWidth": 70.640625,
+    "minHeight": 44
+  },
+  {
+    "panel": "status",
+    "width": 390,
+    "height": 844,
+    "stageHeight": 675,
+    "contentHeight": 675,
+    "noHorizontalOverflow": true,
+    "minWidth": 70.640625,
+    "minHeight": 44
+  },
+  {
+    "panel": "form",
+    "width": 390,
+    "height": 844,
+    "stageHeight": 675,
+    "contentHeight": 675,
+    "noHorizontalOverflow": true,
+    "minWidth": 70.640625,
+    "minHeight": 44
+  },
+  {
+    "panel": "actions",
+    "width": 430,
+    "height": 932,
+    "stageHeight": 746,
+    "contentHeight": 746,
+    "noHorizontalOverflow": true,
+    "minWidth": 78.640625,
+    "minHeight": 44
+  },
+  {
+    "panel": "directive",
+    "width": 430,
+    "height": 932,
+    "stageHeight": 746,
+    "contentHeight": 746,
+    "noHorizontalOverflow": true,
+    "minWidth": 78.640625,
+    "minHeight": 44
+  },
+  {
+    "panel": "status",
+    "width": 430,
+    "height": 932,
+    "stageHeight": 746,
+    "contentHeight": 746,
+    "noHorizontalOverflow": true,
+    "minWidth": 78.640625,
+    "minHeight": 44
+  },
+  {
+    "panel": "form",
+    "width": 430,
+    "height": 932,
+    "stageHeight": 746,
+    "contentHeight": 746,
+    "noHorizontalOverflow": true,
+    "minWidth": 78.640625,
+    "minHeight": 44
+  }
+]

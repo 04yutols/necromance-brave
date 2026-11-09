@@ -19,3 +19,61 @@
 深度96・100では、指示予約を実行していない死霊の通常の自律行動を48 ms間隔で続ける。結果は確定のたびに保存して文字で表示する。主人公の行動、敵の予兆と結果、妨害、状態異常、指示、決着は通常の表示間隔を使う。
 
 玉座の画面では魔王の構え、対象、発動までのCTBと妨害の可否を行動欄と同時に表示する。味方を守る技は構えの対象を初期選択し、状態タブから対象を選び直せる。主要な技は画面内に置き、戦闘結果の文字は下部に残す。
+
+## 死霊・敵・常用技・魔神化の横展開と表現台帳
+
+主人公の常用技、武具種、魔神化、出撃死霊、敵・ボスのピクセル造形を共有キャンバス（`nb-hero-sword`）へ横展開する。
+
+### 主人公の常用技と装具の反映
+- `NRA_HERO_ATTACK`: 横斬り（`FIRE_SWEEP`）
+- `NRA_HERO_BREAK` / `NRA_RESONANCE`: 強断ち（`HEAVY_CLEAVE`）
+- `NRA_WEAPON_APPLICATION`: 踏み込み突き（`THUNDER_THRUST`）
+- 武具種の反映（`NB-EQUIPMENT-1.0.0` 装具系有効時）:
+  - `ASSASSIN` -> `DAGGER`
+  - `GALE` -> `RAPIER`
+  - `EXECUTIONER` -> `KATANA`
+  - `WARDEN` / `WARLORD` -> `SWORD_1H`
+  - 盾（`ARM`）装備時は `subEquipment: 'SHIELD'`、未装備時は `'EMPTY'`。旧保存では `SWORD_1H` と `EMPTY` を維持。
+
+### 魔神化の造形と演出
+- 魔神化発動中（`ACTIVE`）および `NRA_DEMON_STRIKE`:
+  - 深淵の紅紫パレット（`#d9483b` / `#6f1d28` / `#23111c`）への色調変化
+  - 頭部から伸びる双角（`[-3, -7]`, `[3, -7]`）と拡大された胸部の紅魂紋
+  - 深淵断ち（`HEAVY_CLEAVE`）の軌跡と、着弾点での紅紫十字重衝突閃光
+  - 低周波ノコギリ波による共鳴音（`98 -> 49 Hz`、持続 0.14 秒）
+
+### 死霊と敵・ボスのピクセル素材接続
+- 出撃死霊（`UNDEAD`）:
+  - 狼種（`NRS_WOLF`）: `SKEL_WOLF` / `WOLF`（色調 `BONE`）
+  - 甲殻種（`NRS_SHELL`）: `SKEL_INSECT` / `INSECT`（色調 `RUST`）
+  - 浮遊種（`NRS_WISP`）: `SKEL_WRAITH` / `WRAITH`（色調 `ASH`）
+  - 敵側（右向き）に対面するため水平反転して描画
+- 敵およびボス（`ENEMY`）:
+  - 魔王（`NRE_ABYSS_MONARCH` / `monarch`）: `DEMON_LARGE` / `DEMON`（色調 `EMBER`）
+  - 先代軍団長（`NRE_FIRST_COMMANDER` / `commander`）: `KOBOLD_LORD_BLADE`（`CLEAVE` / `STEEL`）
+  - 寺院騎士（`NRE_TEMPLE_KNIGHT` / `cursed-knight`）: `KOBOLD_LORD_SHIELD`（`SLAM` / `IRON`）
+  - 先代勇者（`NRE_BOUND_PREDECESSOR` / `bound-predecessor`）: `WRAITH_LARGE` / `WRAITH`（色調 `ASH`）
+  - 一般敵: 番獣（`sentinel`）は `SKEL_WOLF`、その他四足・甲殻・浮遊はそれぞれの色調で描画
+- 動作状態の反映:
+  - 予兆構え（`data-tell="true"`）: `ATTACK` / `CHARGE` 姿勢を保持
+  - 被弾時: `HURT` 姿勢
+  - 通常時: `IDLE` 姿勢
+- 代替表示:
+  - 救援対象（`RESCUE`）はランタンSVG表示を保護
+  - 動きを減らす設定（`prefers-reduced-motion: reduce`）ではSVG表示へ即時復帰
+
+### 表現台帳（Adopted Presentation Ledger）
+| 対象区分 | 種別・技名 | 視覚・運動表現 | 音響表現 | 状態 |
+| :--- | :--- | :--- | :--- | :--- |
+| 主人公 | `NRA_HERO_ATTACK` | 片手剣・横斬り（`FIRE_SWEEP`） | 三角波 `120 -> 64 Hz` | 採用 |
+| 主人公 | `NRA_HERO_BREAK` / `NRA_RESONANCE` | 大断ち（`HEAVY_CLEAVE`） | 三角波 `123 -> 62 Hz` | 採用 |
+| 主人公 | `NRA_WEAPON_APPLICATION` | 踏み込み突き（`THUNDER_THRUST`） | 三角波 `185 -> 110 Hz` | 採用 |
+| 魔神化 | `NRA_DEMON_AWAKEN` | 覚醒演出・双角紋章展開 | ノコギリ波 `196 -> 392 Hz` | 採用 |
+| 魔神化 | `NRA_DEMON_STRIKE` | 深淵断ち＋紅紫十字重衝突閃光 | ノコギリ波 `98 -> 49 Hz` | 採用 |
+| 死霊 | `NRS_WOLF` / `NRS_SHELL` / `NRS_WISP` | 反転待機・被弾・構えピクセル | （通常戦闘音） | 採用 |
+| 敵・ボス | 番獣・先代軍団長・寺院騎士・先代・魔王 | 固有ボス・大型素体ピクセル | （予兆・被弾音） | 採用 |
+
+#### 残課題（Remaining Items）
+- 物語内での魔神化初習得イベント演出
+- 実機端末での振動・音響評価
+
