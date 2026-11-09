@@ -19,9 +19,12 @@ export const NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION = 'NB-CAMPAIGN-ENTRY-1.
 export const NECROMANCE_CAMPAIGN_FINALE_VERSION = 'NB-CAMPAIGN-ENTRY-1.10.0';
 export const NECROMANCE_CAMPAIGN_COMMANDER_VERSION = 'NB-CAMPAIGN-ENTRY-1.11.0';
 export const NECROMANCE_EQUIPMENT_VERSION = 'NB-EQUIPMENT-1.0.0';
+export const NECROMANCE_WORLD_FACTIONS_VERSION = 'NB-WORLD-FACTIONS-1.0.0';
 export const hasNecromanceCommanderStage = (version: string) =>
-  version === NECROMANCE_CAMPAIGN_COMMANDER_VERSION || version === NECROMANCE_EQUIPMENT_VERSION;
-export const hasNecromanceEquipmentSystem = (version: string) => version === NECROMANCE_EQUIPMENT_VERSION;
+  version === NECROMANCE_CAMPAIGN_COMMANDER_VERSION || version === NECROMANCE_EQUIPMENT_VERSION || version === NECROMANCE_WORLD_FACTIONS_VERSION;
+export const hasNecromanceEquipmentSystem = (version: string) =>
+  version === NECROMANCE_EQUIPMENT_VERSION || version === NECROMANCE_WORLD_FACTIONS_VERSION;
+export const hasNecromanceWorldFactions = (version: string) => version === NECROMANCE_WORLD_FACTIONS_VERSION;
 export const campaignRouteRules = {
   stops: [
     { depth: 2, surveyLabel: '崩れた回廊の足場を確かめる' },
@@ -170,6 +173,7 @@ const travelStages = [
   { version: NECROMANCE_CAMPAIGN_FINALE_VERSION, end: campaignFinaleRules.depth, stops: [], waypoints: [], safeDepths: [] },
   { version: NECROMANCE_CAMPAIGN_COMMANDER_VERSION, end: campaignFinaleRules.depth, stops: [], waypoints: [campaignCommanderRules.depth], safeDepths: [] },
   { version: NECROMANCE_EQUIPMENT_VERSION, end: campaignFinaleRules.depth, stops: [], waypoints: [], safeDepths: [] },
+  { version: NECROMANCE_WORLD_FACTIONS_VERSION, end: campaignFinaleRules.depth, stops: [], waypoints: [], safeDepths: [] },
 ];
 const travelByVersion = new Map(travelStages.map((stage, level) => {
   const unlocked = travelStages.slice(0, level + 1);

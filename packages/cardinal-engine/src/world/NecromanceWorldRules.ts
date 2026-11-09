@@ -1,6 +1,9 @@
-import { isNecromanceCampaignVersion } from '../story/NecromanceCampaignPackage.js';
+import { isNecromanceCampaignVersion, NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions } from '../story/NecromanceCampaignPackage.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
+import { SyllableNameGenerator } from '../naming/SyllableNameGenerator.js';
+
+export { NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions } from '../story/NecromanceCampaignPackage.js';
 
 export const NECROMANCE_WORLD_VERSION = 'NB-WORLD-1.0.0';
 export const NECROMANCE_SUPPLY_CONTACT_VERSION = 'NB-SUPPLY-CONTACT-1.0.0';
@@ -8,6 +11,28 @@ export const isNecromanceWorldVersion = (version: string) =>
   version === NECROMANCE_WORLD_VERSION || version === NECROMANCE_SUPPLY_CONTACT_VERSION || isNecromanceCampaignVersion(version);
 
 export const necromanceSupplyContactRules = { purchaseTicks: 1, treatmentTicks: 2 } as const;
+
+export const necromanceFactionRules = {
+  version: 'NB-WORLD-FACTIONS-1.0.0',
+  survey: {
+    jobId: 'NBJ_REGIONAL_SURVEY',
+    factionRole: '深層調査・記録隊',
+    surveyDepths: [9, 20, 33, 42, 50, 60, 72] as readonly number[],
+    durations: { prepare: 4, travel: 6, survey: 4, return: 6, rest: 8 },
+    remnantsPerSurvey: 2,
+  },
+  challenger: {
+    jobId: 'NBJ_MARTIAL_TRIAL',
+    factionRole: '武力試験・将位挑戦者',
+    meritDepths: [25, 34] as readonly number[],
+    trialDepth: 51,
+    durations: { prepare: 5, merit: 8, trialTravel: 6, trialBattle: 6, cooldown: 12 },
+    playerTrialTicks: 4,
+    minQualificationDepth: 25,
+    certificationCol: 240,
+    certificationRemnants: 4,
+  },
+} as const;
 
 const contract = {
   movementTicks: 3, investigationTicks: 2, handlingTicks: 1, preparationTicks: 2,
@@ -17,11 +42,31 @@ const contract = {
 
 export class NecromanceWorldRules {
   static snapshot() { return structuredClone(contract); }
+  static factionsSnapshot() { return structuredClone(necromanceFactionRules); }
 
   static chooseClaim(seed: number, instanceId: string, tick: number, candidates: readonly string[]) {
     const ordered = [...new Set(candidates)].sort();
     if (!ordered.length) throw new Error('EMPTY_WORLD_CLAIM');
     const domain = canonicalJson([NECROMANCE_WORLD_VERSION, seed, instanceId, tick, 0, 1, ordered]);
     return { candidates: ordered, winnerId: new SeededPRNG(Number.parseInt(sha256(domain).slice(0, 8), 16)).pick(ordered) };
+  }
+
+  static generateChallenger(seed: number, worldId: string): { name: string; firstAttemptWins: boolean } {
+    const domain = canonicalJson(['CHALLENGER', seed, worldId]);
+    const prngSeed = Number.parseInt(sha256(domain).slice(0, 8), 16);
+    const prng = new SeededPRNG(prngSeed);
+    const name = SyllableNameGenerator.generateCharacterName(prng, 'DPS');
+    const firstAttemptWins = prng.nextFloat() >= 0.5;
+    return { name, firstAttemptWins };
+  }
+
+  static computeUnverifiedDepths(verifiedDepths: readonly number[]): { verifiedDepths: number[]; unverifiedDepths: number[] } {
+    const set = new Set(verifiedDepths.filter(d => Number.isSafeInteger(d) && d >= 1 && d <= 100));
+    const verified = Array.from(set).sort((a, b) => a - b);
+    const unverified: number[] = [];
+    for (let d = 1; d <= 100; d++) {
+      if (!set.has(d)) unverified.push(d);
+    }
+    return { verifiedDepths: verified, unverifiedDepths: unverified };
   }
 }

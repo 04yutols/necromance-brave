@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "NB6-04",
+  "taskStatus": "DONE",
+  "scope": "MULTI_FACTION_CPU_ROLES_AND_LARGE_SAVE_MIGRATION",
+  "sourceBaseCommit": "3bf90f717f2f55fb45cb0d5565028d77f229ad69",
+  "passed": true,
+  "rulesetVersion": "NB-WORLD-FACTIONS-1.0.0",
+  "eventVersion": "NB-WORLD-FACTIONS-EVENT-1.0.0",
+  "saveSchema": "1.4.0",
+  "profiles": [
+    "engine",
+    "world"
+  ],
+  "counts": {
+    "check-masters": 1,
+    "engine-tests": 211,
+    "runtime-tests": 279,
+    "mcp-contract-tests": 29,
+    "execution-contract-tests": 11
+  },
+  "provenance": {
+    "passed": true,
+    "expectedCopies": 168,
+    "graphDigest": "ee6f9b6741e04b8e69ed38e9246697b2ad88a7e6a82b7a1a5f4dba736e8796ee",
+    "sourceFiles": 344,
+    "compiledOutputs": 1128
+  },
+  "factions": {
+    "roles": [
+      {
+        "id": "SALVAGE_SUPPLY",
+        "jobId": "NBJ_UPPER_SALVAGE_SUPPLY",
+        "role": "回収・補給隊",
+        "depths": [1]
+      },
+      {
+        "id": "REGIONAL_SURVEY",
+        "jobId": "NBJ_REGIONAL_SURVEY",
+        "role": "深層調査・記録隊",
+        "depths": [9, 20, 33, 42, 50, 60, 72],
+        "cycleTicks": 28,
+        "remnantsPerReport": 2
+      },
+      {
+        "id": "TRIAL_CHALLENGER",
+        "jobId": "NBJ_MARTIAL_TRIAL",
+        "role": "武力試験・将位挑戦者",
+        "meritDepths": [25, 34],
+        "trialDepth": 51,
+        "nonLethal": true,
+        "cooldownTicks": 12,
+        "playerCertificationReward": {
+          "col": 240,
+          "researchRemnants": 4
+        }
+      }
+    ],
+    "duplicateRewardPrevention": {
+      "surveyReportClaimedIds": true,
+      "playerTrialSingleCertificationReceipt": true,
+      "personalStoryProtectedFromCpu": true
+    }
+  },
+  "largeSaveMigration": {
+    "upgradeChain": [
+      "NB-SUPPLY-CONTACT-1.0.0",
+      "NB-CAMPAIGN-ENTRY-1.11.0",
+      "NB-EQUIPMENT-1.0.0",
+      "NB-WORLD-FACTIONS-1.0.0"
+    ],
+    "ownedUndeadCount": 12,
+    "releasedUndeadHistoryCount": 1,
+    "equipmentSlotsCovered": [
+      "WEAPON",
+      "HEAD",
+      "BODY",
+      "ARM",
+      "ACCESSORY"
+    ],
+    "verifiedDepths": [1, 9, 20],
+    "unverifiedDepthCount": 97,
+    "unverifiedDepthRanges": [
+      "2..8",
+      "10..19",
+      "21..100"
+    ],
+    "deterministicReplayMatched": true
+  },
+  "gameGate": "NOT_READY"
+}

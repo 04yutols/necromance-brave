@@ -334,6 +334,7 @@
     "docs/specs/necromance_supply_runtime_spec.md",
     "docs/specs/necromance_tactical_ui_spec.md",
     "docs/specs/necromance_verification_spec.md",
+    "docs/specs/necromance_world_factions_spec.md",
     "docs/specs/spec01_master_data_authority_spec.md"
   ],
   "components": [
@@ -650,7 +651,8 @@
       "docs/specs/necromance_story_runtime_spec.md",
       "docs/specs/necromance_supply_runtime_spec.md",
       "docs/specs/necromance_tactical_ui_spec.md",
-      "docs/specs/necromance_verification_spec.md"
+      "docs/specs/necromance_verification_spec.md",
+      "docs/specs/necromance_world_factions_spec.md"
     ]
   }
 }

@@ -1,12 +1,13 @@
 import { campaignBodyEligible, initializeNecromanceCampaign, isCampaignHunt, observeCampaignOperation, preservePassedCommanderRoute, resolveCampaignOperation } from '../narrative/NecromanceCampaignRuntime.js';
 import { observeRegionalOperation, regionalBodyEligible, resolveRegionalOperation } from './NecromanceRegionalRuntime.js';
-import { hasNecromanceWorld, initializeNecromanceWorld, initializeNecromanceSupplyContact, resolveNecromanceWorldOperation, settleNecromanceWorld } from '../world/NecromanceWorldRuntime.js';
+import { hasNecromanceWorld, initializeNecromanceWorld, initializeNecromanceSupplyContact, initializeNecromanceWorldFactions, resolveNecromanceWorldOperation, settleNecromanceWorld } from '../world/NecromanceWorldRuntime.js';
 import { hasFormRuntime, beginFormBattle, learnFormForAudit, resetFormBattle } from './NecromanceForm.js';
 import { hasNarrativeRuntime, initializeNecromanceStory, captureNecromanceStory, resolveNecromanceStoryOperation, upgradeNecromanceStory } from '../narrative/NecromanceStoryRuntime.js';
 import { hasOpeningRuntime, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible } from '../narrative/NecromanceOpeningRuntime.js';
 import { hasTacticalCombat, initialTraining, trainNecromance, prepareTactics, beginTacticalEncounter, resolveTacticalInput, advanceTactical, selectTacticalNext } from './NecromanceCombat.js';
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
   NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
+  NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions,
   canUpgradeNecromanceCampaign, isNecromanceCampaignVersion, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion, necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
 import type { NecromanceStats18 } from '@necromance/cardinal-engine';
 import type { NecromanceSave, NewNecromanceGame, Command, CommandResult, Operation, Participant, GrowthReceipt } from './NecromanceState.js';
@@ -102,6 +103,7 @@ function validateCommand(c: Command) {
     REGIONAL_CONFIGURE: ['depth', 'profile'], REGIONAL_PROVISION: [], REGIONAL_MOVE: ['destination'], REGIONAL_WORK: [], REGIONAL_RETURN: [],
     WORLD_WAIT: ['ticks'], WORLD_SET_PAUSE: ['paused'], WORLD_CLAIM_SALVAGE: [], WORLD_OBSERVE_SUPPLY: [],
     WORLD_CONTACT_SUPPLY: [], WORLD_BUY_MEDICINE: [], WORLD_USE_MEDICINE: [],
+    WORLD_OBSERVE_FACTIONS: [], WORLD_UNDERTAKE_TRIAL: [],
     STORY_OPEN: ['entryId', 'pageIndex'], STORY_NEXT: [], STORY_CLOSE: [], STORY_SKIP: ['entryId'], STORY_SET_MODE: ['mode'],
     OPENING_BEGIN: [], OPENING_MOVE: ['destinationId'], OPENING_ENCOUNTER: ['definitionId'], OPENING_INVESTIGATE: ['investigationId'], OPENING_ACKNOWLEDGE: ['resultId'],
     PREPARE: ['deployedIds', 'core'], UPGRADE_EXECUTION: ['rulesetVersion'], DEPART: [], ENCOUNTER: ['speciesId', 'rank'], ACT: ['abilityId', 'targetId'], ADVANCE: [],
@@ -180,6 +182,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
         s.rules = Rules.binding(op.rulesetVersion);
         preservePassedCommanderRoute(s);
         if (hasEquipmentSystem(s)) initializeNecromanceEquipment(s);
+        if (hasNecromanceWorldFactions(op.rulesetVersion)) initializeNecromanceWorldFactions(s);
         break;
       }
       safe(s); noPending(s);
@@ -189,6 +192,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
         s.rules = Rules.binding(op.rulesetVersion);
         initializeNecromanceCampaign(s);
         if (hasEquipmentSystem(s)) initializeNecromanceEquipment(s);
+        if (hasNecromanceWorldFactions(op.rulesetVersion)) initializeNecromanceWorldFactions(s);
         break;
       }
       if (isNecromanceWorldVersion(op.rulesetVersion)) {

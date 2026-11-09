@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_NARRATIVE_VERSION, NECROMANCE_WORLD_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, NecromanceSupplyRules, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
+import { NECROMANCE_NARRATIVE_VERSION, NECROMANCE_WORLD_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION,
+  NECROMANCE_WORLD_FACTIONS_VERSION, NECROMANCE_EQUIPMENT_VERSION, NECROMANCE_EQUIPMENT_SLOTS,
+  necromanceFactionRules, NecromanceSupplyRules, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
 import { advanceNecromanceSupply, applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave,
   MemoryNecromanceAdapter, NecromanceSaveStore, projectNecromanceStory, projectNecromanceWorld } from '../index.js';
 import type { Command, NecromanceSave, Operation, StoredNecromance } from '../index.js';
@@ -243,4 +245,182 @@ test('the contact upgrade archives schema 1.3 without resetting time, notices or
   let emptyWallet = wait(start(2, NECROMANCE_SUPPLY_CONTACT_VERSION, 'NB5_SUPPLY'), 24);
   emptyWallet = send(emptyWallet, { kind: 'WORLD_OBSERVE_SUPPLY' });
   assert.throws(() => send(emptyWallet, buy), /SUPPLY_INSUFFICIENT_COL/);
+});
+
+const witnessPath = '../../../../docs/design/necromance-reframe/evidence/nb5-03-2026-11-07/run/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-main/checkpoint.json';
+
+test('multi-faction world advances survey reports and non-lethal martial challenger with durable claims', () => {
+  let s = start(4, NECROMANCE_WORLD_FACTIONS_VERSION, 'NB5_FACTIONS');
+  assert.equal(NecromanceWorldRules.generateChallenger(4, 'NB5_FACTIONS').firstAttemptWins, false);
+
+  const initialStory = structuredClone(s.story);
+  const initialIdentity = structuredClone(s.identity);
+
+  assert.equal(s.world!.factions!.playerTrial.qualification, 'UNQUALIFIED');
+  assert.throws(() => send(s, { kind: 'WORLD_UNDERTAKE_TRIAL' }), /TRIAL_QUALIFICATION_REQUIRED/);
+
+  assert.equal(s.world!.factions!.survey.stage, 'PREPARE');
+  assert.equal(s.world!.factions!.survey.depth, 1);
+  assert.equal(s.world!.factions!.survey.due, 4);
+
+  s = wait(s, 4);
+  assert.equal(s.world!.factions!.survey.stage, 'TRAVEL');
+  assert.equal(s.world!.factions!.survey.depth, 9);
+  assert.equal(s.world!.factions!.survey.due, 10);
+
+  s = wait(s, 6);
+  assert.equal(s.world!.factions!.survey.stage, 'SURVEY');
+  assert.equal(s.world!.factions!.survey.depth, 9);
+  assert.equal(s.world!.factions!.survey.due, 14);
+
+  s = wait(s, 4);
+  assert.equal(s.world!.factions!.survey.stage, 'RETURN');
+  assert.equal(s.world!.factions!.survey.depth, 1);
+  assert.equal(s.world!.factions!.survey.due, 20);
+  assert.equal(s.world!.factions!.survey.reports.length, 1);
+  assert.equal(s.world!.factions!.survey.reports[0].depth, 9);
+  assert.equal(s.world!.factions!.survey.reports[0].remnants, 2);
+
+  s = wait(s, 6);
+  assert.equal(s.world!.factions!.survey.stage, 'REST');
+  assert.equal(s.world!.factions!.survey.due, 28);
+
+  s = wait(s, 24);
+  s = wait(s, 16);
+
+  const challenger = s.world!.factions!.challenger;
+  assert.equal(challenger.stage, 'CERTIFIED');
+  assert.equal(challenger.qualification, 'CERTIFIED');
+  assert.equal(challenger.events.length, 4);
+
+  assert.equal(challenger.events[0].kind, 'MERIT_RECOGNIZED');
+  assert.equal(challenger.events[0].depth, 25);
+  assert.equal(challenger.events[0].nonLethal, true);
+
+  assert.equal(challenger.events[1].kind, 'MERIT_RECOGNIZED');
+  assert.equal(challenger.events[1].depth, 34);
+  assert.equal(challenger.events[1].nonLethal, true);
+
+  assert.equal(challenger.events[2].kind, 'TRIAL_REPELLED');
+  assert.equal(challenger.events[2].depth, 51);
+  assert.equal(challenger.events[2].nonLethal, true);
+
+  assert.equal(challenger.events[3].kind, 'TRIAL_CERTIFIED');
+  assert.equal(challenger.events[3].depth, 51);
+  assert.equal(challenger.events[3].nonLethal, true);
+
+  assert.deepEqual(s.story, initialStory);
+  assert.deepEqual(s.identity, initialIdentity);
+
+  const initialRemnants = s.inventory.wallet.researchRemnants;
+  const projectedBefore = projectNecromanceWorld(s);
+  assert.ok(projectedBefore.factions!.unobservedCount > 0);
+
+  s = send(s, { kind: 'WORLD_OBSERVE_FACTIONS' });
+
+  const expectedRemnantsGained = s.world!.factions!.survey.reports.length * 2;
+  assert.equal(s.inventory.wallet.researchRemnants - initialRemnants, expectedRemnantsGained);
+  assert.equal(projectNecromanceWorld(s).factions!.unobservedCount, 0);
+
+  assert.throws(() => send(s, { kind: 'WORLD_OBSERVE_FACTIONS' }), /NO_NEW_FACTION_REPORTS/);
+
+  s.progression.highestSafeDepth = 25;
+  s = wait(s, 1);
+  assert.equal(s.world!.factions!.playerTrial.qualification, 'ELIGIBLE');
+
+  const beforeCol = s.inventory.wallet.col;
+  const beforeRemnants = s.inventory.wallet.researchRemnants;
+  const beforeTick = s.world!.tick;
+
+  s = send(s, { kind: 'WORLD_UNDERTAKE_TRIAL' });
+
+  assert.equal(s.world!.tick - beforeTick, necromanceFactionRules.challenger.playerTrialTicks);
+  assert.equal(s.inventory.wallet.col - beforeCol, necromanceFactionRules.challenger.certificationCol);
+  assert.equal(s.inventory.wallet.researchRemnants - beforeRemnants, necromanceFactionRules.challenger.certificationRemnants);
+  assert.equal(s.world!.factions!.playerTrial.qualification, 'CERTIFIED');
+
+  const certResultId = s.world!.factions!.playerTrial.certificationResultId;
+  assert.ok(certResultId);
+  assert.ok(s.progression.rewards[certResultId]);
+
+  assert.throws(() => send(s, { kind: 'WORLD_UNDERTAKE_TRIAL' }), /TRIAL_ALREADY_CERTIFIED/);
+
+  assert.deepEqual(s.story, initialStory);
+  assert.deepEqual(s.identity, initialIdentity);
+});
+
+test('large-scale save migration preserves 12 owned undead, released history, 5 equipment slots and depth map', () => {
+  let s = decodeNecromanceSave(readFileSync(new URL(witnessPath, import.meta.url), 'utf8'));
+
+  s = send(s, { kind: 'RETURN' });
+  s = send(s, { kind: 'PREPARE', deployedIds: [], core: 'BINDING' });
+  s = send(s, { kind: 'RECOVER' });
+  s = send(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+
+  while (s.ownership.ownedIds.length < 12) {
+    if (s.inventory.resourcesByOwner[s.identity.protagonistId].hp < 250) {
+      s = send(s, { kind: 'RETURN' });
+      s = send(s, { kind: 'RECOVER' });
+      s = send(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+    }
+    s = send(s, { kind: 'OPENING_ENCOUNTER', definitionId: 'NBO_ENCOUNTER_WOLF_REVISIT' });
+    let steps = 0;
+    while (s.combat && s.combat.phase !== 'SETTLED') {
+      if (++steps > 200) throw new Error('BATTLE_DID_NOT_SETTLE');
+      const enemy = s.combat.participants.find(p => p.role === 'ENEMY')!.id;
+      s = send(s, s.combat.phase === 'WAITING_INPUT' ? { kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: enemy } : { kind: 'ADVANCE' });
+    }
+    const opp = s.ownership.opportunities.at(-1)!;
+    s = send(s, { kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: 'ACQUIRE' });
+  }
+
+  s = send(s, { kind: 'RETURN' });
+  s = send(s, { kind: 'RECOVER' });
+
+  const toRelease = s.ownership.ownedIds[1];
+  s = send(s, { kind: 'RELEASE', individualId: toRelease, confirmedId: toRelease });
+  assert.equal(s.ownership.ownedIds.length, 11);
+  assert.equal(s.actors.releasedIds.length, 1);
+
+  s = send(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  s = send(s, { kind: 'OPENING_ENCOUNTER', definitionId: 'NBO_ENCOUNTER_WOLF_REVISIT' });
+  let steps = 0;
+  while (s.combat && s.combat.phase !== 'SETTLED') {
+    if (++steps > 200) throw new Error('BATTLE_DID_NOT_SETTLE');
+    const enemy = s.combat.participants.find(p => p.role === 'ENEMY')!.id;
+    s = send(s, s.combat.phase === 'WAITING_INPUT' ? { kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: enemy } : { kind: 'ADVANCE' });
+  }
+  const opp = s.ownership.opportunities.at(-1)!;
+  s = send(s, { kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: 'ACQUIRE' });
+
+  s = send(s, { kind: 'RETURN' });
+  s = send(s, { kind: 'RECOVER' });
+
+  assert.equal(s.ownership.ownedIds.length, 12);
+  assert.equal(s.actors.releasedIds.length, 1);
+
+  s = send(s, { kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-CAMPAIGN-ENTRY-1.11.0' });
+  assert.equal(s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.11.0');
+
+  s = send(s, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_VERSION });
+  assert.equal(s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_VERSION);
+
+  s = send(s, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_WORLD_FACTIONS_VERSION });
+  assert.equal(s.rules.rulesetVersion, NECROMANCE_WORLD_FACTIONS_VERSION);
+
+  assert.ok(s.inventory.equipment);
+  for (const slot of NECROMANCE_EQUIPMENT_SLOTS) {
+    assert.ok(s.inventory.equipment.equipped[slot]);
+    assert.ok(s.inventory.equipment.items.some(i => i.slot === slot));
+  }
+
+  const projected = projectNecromanceWorld(s);
+  assert.ok(projected.factions);
+  assert.equal(projected.factions.verifiedDepths.length + projected.factions.unverifiedDepths.length, 100);
+
+  const raw = encodeNecromanceSave(s);
+  const restored = decodeNecromanceSave(raw);
+  assert.deepEqual(restored, s);
+  assert.equal(restored.ownership.ownedIds.length, 12);
+  assert.equal(restored.actors.releasedIds.length, 1);
 });

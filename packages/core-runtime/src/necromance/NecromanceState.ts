@@ -24,6 +24,8 @@ export type Operation =
   | { kind: 'WORLD_CONTACT_SUPPLY' }
   | { kind: 'WORLD_BUY_MEDICINE' }
   | { kind: 'WORLD_USE_MEDICINE' }
+  | { kind: 'WORLD_OBSERVE_FACTIONS' }
+  | { kind: 'WORLD_UNDERTAKE_TRIAL' }
   | { kind: 'STORY_OPEN'; entryId: string; pageIndex: number | null }
   | { kind: 'STORY_NEXT' }
   | { kind: 'STORY_CLOSE' }

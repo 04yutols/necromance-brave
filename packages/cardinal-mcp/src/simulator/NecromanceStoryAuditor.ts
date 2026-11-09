@@ -75,10 +75,10 @@ export function auditNecromanceStory(mode: 'FULL' | 'SMOKE' = 'FULL') {
     { id: 'normal-command-only', passed: records.every(r => !r.input.purpose && r.commands.every(c => !c.operation.kind.startsWith('AUDIT_'))) },
     { id: 'cursor-checkpoint-and-retry', passed: records.length > 0 && records.every(r => r.mode === 'SKIP' || r.checkpoints.length === 1) },
   ];
-  const registry = JSON.parse(readFileSync('docs/specs/necromance_provenance_registry.json', 'utf8'));
+  const registry = JSON.parse(readFileSync(new URL('../../../../docs/specs/necromance_provenance_registry.json', import.meta.url), 'utf8'));
   const paths = [...new Set<string>([...registry.inventories.flatMap((i: { files: string[] }) => i.files), 'docs/specs/necromance_story_intent.json', 'docs/specs/necromance_opening_story_design.json', 'docs/specs/necromance_authoring_catalog.json'])].sort();
   return { scope: NECROMANCE_STORY_AUDIT_CONTRACT.scope, mode, contract: structuredClone(NECROMANCE_STORY_AUDIT_CONTRACT), binding: NecromanceExecutionRules.binding(NECROMANCE_NARRATIVE_VERSION), packageDigest: pkg.digest,
-    sourceSha256: Object.fromEntries(paths.map(p => [p, sha256(readFileSync(p, 'utf8'))])), trials: seeds.length * 6 * 3, completedTrials: records.length, errors: diagnostics.length, diagnostics,
+    sourceSha256: Object.fromEntries(paths.map(p => [p, sha256(readFileSync(new URL('../../../../' + p, import.meta.url), 'utf8'))])), trials: seeds.length * 6 * 3, completedTrials: records.length, errors: diagnostics.length, diagnostics,
     deterministicRepetitions: 2, sceneIds, checks, passed: checks.every(c => c.passed), records,
     notExecuted: ['Full twelve chapter and EX runtime reachability', 'World, UI, natural play, device/browser persistence and formal transformation learning'] };
 }

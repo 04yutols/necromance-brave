@@ -148,7 +148,7 @@ export function auditNecromanceOpening(mode: 'SMOKE' | 'FULL' = 'FULL') {
     ...['NecromanceRules', 'NecromanceTypes', 'NecromanceFoundation'].map(n => 'packages/cardinal-engine/src/necromance/' + n + '.ts'),
     'packages/cardinal-engine/src/scaling/CardinalFloorScaler.ts', 'packages/cardinal-engine/src/scaling/CardinalProgressionRules.ts', 'docs/specs/necromance_opening_story_design.json'];
   return { scope: NECROMANCE_OPENING_AUDIT_CONTRACT.scope, mode, contract: structuredClone(NECROMANCE_OPENING_AUDIT_CONTRACT), binding: R.binding(NECROMANCE_OPENING_VERSION),
-    masterDataDigest: MASTER_PROVENANCE.masterDataDigest, sourceSha256: Object.fromEntries(sourcePaths.map(p => [p, sha256(readFileSync(p, 'utf8'))])),
+    masterDataDigest: MASTER_PROVENANCE.masterDataDigest, sourceSha256: Object.fromEntries(sourcePaths.map(p => [p, sha256(readFileSync(new URL('../../../../' + p, import.meta.url), 'utf8'))])),
     trials: seeds.length * 6, completedTrials: records.length, errors: errors.length, diagnostics: errors, deterministicRepetitions: 2, summaries, checks, passed: checks.every(c => c.passed), records,
     notExecuted: ['Formal narrative censorship/bake and all-chapter reachability', 'UI/natural progression/human/device evaluation', 'World clock/CPU, actual browser IndexedDB and formal transformation learning'] };
 }

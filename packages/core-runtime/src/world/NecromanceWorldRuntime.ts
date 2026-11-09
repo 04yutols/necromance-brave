@@ -1,5 +1,5 @@
 import { campaignActionTicks } from '../narrative/NecromanceCampaignRuntime.js';
-import { isNecromanceCampaignVersion } from '@necromance/cardinal-engine';
+import { isNecromanceCampaignVersion, hasNecromanceWorldFactions, necromanceFactionRules, NECROMANCE_REGIONAL_GENERATOR, NecromanceRegionalRules } from '@necromance/cardinal-engine';
 import { NECROMANCE_SUPPLY_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion, necromanceSupplyContactRules,
   NecromanceOpeningRules, NecromanceSupplyRules,
   NecromanceWorldRules as Rules } from '@necromance/cardinal-engine';
@@ -11,6 +11,52 @@ import { fail, integer } from '../necromance/NecromanceValidation.js';
 
 const T = Rules.snapshot();
 const maxSupplyTick = NecromanceSupplyRules.snapshot().maxHorizon;
+
+export interface SurveyReportEntry {
+  resultId: string;
+  depth: number;
+  regionId: string;
+  hazard: string;
+  tick: number;
+  remnants: number;
+}
+
+export interface ChallengerTrialEvent {
+  resultId: string;
+  kind: 'MERIT_RECOGNIZED' | 'TRIAL_REPELLED' | 'TRIAL_CERTIFIED';
+  depth: number;
+  tick: number;
+  nonLethal: true;
+}
+
+export interface NecromanceFactionsState {
+  survey: {
+    factionId: string;
+    stage: 'PREPARE' | 'TRAVEL' | 'SURVEY' | 'RETURN' | 'REST' | 'DONE';
+    cursor: number;
+    depth: number;
+    due: number | null;
+    reports: SurveyReportEntry[];
+    claimedReportIds: string[];
+  };
+  challenger: {
+    factionId: string;
+    name: string;
+    qualification: 'UNQUALIFIED' | 'ELIGIBLE' | 'CERTIFIED';
+    stage: 'PREPARE' | 'MERIT_25' | 'MERIT_34' | 'TRIAL' | 'COOLDOWN' | 'CERTIFIED';
+    depth: number;
+    due: number | null;
+    attempts: number;
+    certificationResultId: string | null;
+    events: ChallengerTrialEvent[];
+  };
+  playerTrial: {
+    qualification: 'UNQUALIFIED' | 'ELIGIBLE' | 'CERTIFIED';
+    certificationResultId: string | null;
+    observedResultIds: string[];
+  };
+}
+
 export interface NecromanceWorldState {
   tick: number;
   ctbCarry: number;
@@ -23,17 +69,53 @@ export interface NecromanceWorldState {
     purchased: number;
     used: number;
   };
+  factions?: NecromanceFactionsState;
 }
 export const hasNecromanceWorld = (s: NecromanceSave) => isNecromanceWorldVersion(s.rules.rulesetVersion);
 export function initializeNecromanceSupplyContact(s: NecromanceSave) {
   s.schemaVersion = '1.4.0';
   s.world!.contact = { fieldReport: null, purchased: 0, used: 0 };
 }
+export function initializeNecromanceWorldFactions(s: NecromanceSave) {
+  if (hasNecromanceWorldFactions(s.rules.rulesetVersion) && s.world && !s.world.factions) {
+    const challengerGen = Rules.generateChallenger(s.identity.seed, s.worldId);
+    const eligible = s.progression.highestSafeDepth >= necromanceFactionRules.challenger.minQualificationDepth ||
+      Boolean(s.campaign?.active && s.campaign.connectedThrough >= necromanceFactionRules.challenger.minQualificationDepth);
+    s.world.factions = {
+      survey: {
+        factionId: necromanceFactionRules.survey.jobId,
+        stage: 'PREPARE',
+        cursor: 0,
+        depth: 1,
+        due: necromanceFactionRules.survey.durations.prepare,
+        reports: [],
+        claimedReportIds: [],
+      },
+      challenger: {
+        factionId: necromanceFactionRules.challenger.jobId,
+        name: challengerGen.name,
+        qualification: 'UNQUALIFIED',
+        stage: 'PREPARE',
+        depth: 1,
+        due: necromanceFactionRules.challenger.durations.prepare,
+        attempts: 0,
+        certificationResultId: null,
+        events: [],
+      },
+      playerTrial: {
+        qualification: eligible ? 'ELIGIBLE' : 'UNQUALIFIED',
+        certificationResultId: null,
+        observedResultIds: [],
+      },
+    };
+  }
+}
 export function initializeNecromanceWorld(s: NecromanceSave) {
   s.schemaVersion = '1.3.0';
   s.world = { tick: 0, ctbCarry: 0, manualPause: false, observation: null, optional: null,
     supply: createNecromanceSupply({ worldId: s.worldId, seed: s.identity.seed, rulesVersion: NECROMANCE_SUPPLY_VERSION }) };
   if (s.rules.rulesetVersion === NECROMANCE_SUPPLY_CONTACT_VERSION || isNecromanceCampaignVersion(s.rules.rulesetVersion)) initializeNecromanceSupplyContact(s);
+  if (hasNecromanceWorldFactions(s.rules.rulesetVersion)) initializeNecromanceWorldFactions(s);
 }
 
 export function canClaimOpeningSalvage(s: NecromanceSave) {
@@ -122,6 +204,50 @@ export function resolveNecromanceWorldOperation(s: NecromanceSave, c: Command) {
       emit(s, c, 'WORLD_MEDICINE_USED', { ownerId: s.identity.protagonistId, restored, tick: s.world.tick });
       return true;
     }
+    case 'WORLD_OBSERVE_FACTIONS': {
+      if (!s.world.factions || s.expedition.location !== 'SAFE' || !freeToInteract(s)) fail('FACTION_REPORTS_UNAVAILABLE');
+      const factions = s.world.factions;
+      const unobservedReports = factions.survey.reports.filter(r => !factions.playerTrial.observedResultIds.includes(r.resultId));
+      const unobservedEvents = factions.challenger.events.filter(e => !factions.playerTrial.observedResultIds.includes(e.resultId));
+      if (unobservedReports.length === 0 && unobservedEvents.length === 0) fail('NO_NEW_FACTION_REPORTS');
+      const newResultIds: string[] = [];
+      for (const r of unobservedReports) {
+        factions.playerTrial.observedResultIds.push(r.resultId);
+        newResultIds.push(r.resultId);
+      }
+      for (const e of unobservedEvents) {
+        factions.playerTrial.observedResultIds.push(e.resultId);
+        newResultIds.push(e.resultId);
+      }
+      let remnantsGained = 0;
+      for (const r of unobservedReports) {
+        if (!factions.survey.claimedReportIds.includes(r.resultId)) {
+          factions.survey.claimedReportIds.push(r.resultId);
+          s.inventory.wallet.researchRemnants += r.remnants;
+          remnantsGained += r.remnants;
+        }
+      }
+      emit(s, c, 'WORLD_FACTIONS_OBSERVED', { ownerId: s.identity.protagonistId, tick: s.world.tick, newResultIds, remnantsGained });
+      return true;
+    }
+    case 'WORLD_UNDERTAKE_TRIAL': {
+      if (!s.world.factions || s.expedition.location !== 'SAFE' || !freeToInteract(s)) fail('TRIAL_UNAVAILABLE');
+      const factions = s.world.factions;
+      if (factions.playerTrial.qualification === 'CERTIFIED') fail('TRIAL_ALREADY_CERTIFIED');
+      const eligible = s.progression.highestSafeDepth >= necromanceFactionRules.challenger.minQualificationDepth ||
+        Boolean(s.campaign?.active && s.campaign.connectedThrough >= necromanceFactionRules.challenger.minQualificationDepth);
+      if (!eligible) fail('TRIAL_QUALIFICATION_REQUIRED');
+      const certificationResultId = stableId('player_trial_certified', s.worldId, s.identity.protagonistId);
+      factions.playerTrial.qualification = 'CERTIFIED';
+      factions.playerTrial.certificationResultId = certificationResultId;
+      const colGained = necromanceFactionRules.challenger.certificationCol;
+      const remnantsGained = necromanceFactionRules.challenger.certificationRemnants;
+      s.inventory.wallet.col += colGained;
+      s.inventory.wallet.researchRemnants += remnantsGained;
+      s.progression.rewards[certificationResultId] = { preAcquisitionOwnedIds: [...s.ownership.ownedIds], grants: [] };
+      emit(s, c, 'WORLD_TRIAL_CERTIFIED', { ownerId: s.identity.protagonistId, certificationResultId, nonLethal: true, colGained, remnantsGained });
+      return true;
+    }
     default: return fail('UNKNOWN_OPERATION');
   }
 }
@@ -153,6 +279,7 @@ function actionTicks(before: NecromanceSave, op: Operation) {
     case 'WORLD_CLAIM_SALVAGE': return T.optionalTravelTicks;
     case 'WORLD_BUY_MEDICINE': return necromanceSupplyContactRules.purchaseTicks;
     case 'WORLD_USE_MEDICINE': return necromanceSupplyContactRules.treatmentTicks;
+    case 'WORLD_UNDERTAKE_TRIAL': return necromanceFactionRules.challenger.playerTrialTicks;
     default: return 0;
   }
 }
@@ -195,6 +322,156 @@ export function settleNecromanceWorld(before: NecromanceSave, s: NecromanceSave,
       emit(s, c, 'WORLD_OPTIONAL_RESULT', { ...world.optional, ownerId: s.identity.protagonistId, tick: world.tick });
     }
   }
+
+  if (world.factions) {
+    const factions = world.factions;
+    const survey = factions.survey;
+    const challenger = factions.challenger;
+    const surveyRules = necromanceFactionRules.survey;
+    const challengerRules = necromanceFactionRules.challenger;
+
+    while (survey.due !== null && survey.due <= world.tick) {
+      switch (survey.stage) {
+        case 'PREPARE': {
+          survey.stage = 'TRAVEL';
+          survey.depth = surveyRules.surveyDepths[survey.cursor];
+          survey.due += surveyRules.durations.travel;
+          break;
+        }
+        case 'TRAVEL': {
+          survey.stage = 'SURVEY';
+          survey.due += surveyRules.durations.survey;
+          break;
+        }
+        case 'SURVEY': {
+          const pkg = NecromanceRegionalRules.generate({
+            generatorVersion: NECROMANCE_REGIONAL_GENERATOR,
+            seed: s.identity.seed,
+            depth: survey.depth,
+          });
+          const regionId = (pkg as any).region?.id ?? pkg.geography.regionId;
+          const hazard = (pkg as any).environment?.hazard ?? pkg.work.habitat.hazard;
+          survey.reports.push({
+            resultId: stableId('survey_report', s.worldId, survey.depth),
+            depth: survey.depth,
+            regionId,
+            hazard,
+            tick: survey.due,
+            remnants: surveyRules.remnantsPerSurvey,
+          });
+          survey.stage = 'RETURN';
+          survey.depth = 1;
+          survey.due += surveyRules.durations.return;
+          break;
+        }
+        case 'RETURN': {
+          if (survey.cursor + 1 < surveyRules.surveyDepths.length) {
+            survey.stage = 'REST';
+            survey.cursor++;
+            survey.due += surveyRules.durations.rest;
+          } else {
+            survey.stage = 'DONE';
+            survey.due = null;
+          }
+          break;
+        }
+        case 'REST': {
+          survey.stage = 'PREPARE';
+          survey.due += surveyRules.durations.prepare;
+          break;
+        }
+        default:
+          survey.due = null;
+          break;
+      }
+    }
+
+    while (challenger.due !== null && challenger.due <= world.tick) {
+      switch (challenger.stage) {
+        case 'PREPARE': {
+          challenger.stage = 'MERIT_25';
+          challenger.depth = 25;
+          challenger.due += challengerRules.durations.merit;
+          break;
+        }
+        case 'MERIT_25': {
+          const event: ChallengerTrialEvent = {
+            resultId: stableId('challenger_merit', s.worldId, 25),
+            kind: 'MERIT_RECOGNIZED',
+            depth: 25,
+            tick: challenger.due,
+            nonLethal: true,
+          };
+          challenger.events.push(event);
+          challenger.stage = 'MERIT_34';
+          challenger.depth = 34;
+          challenger.due += challengerRules.durations.merit;
+          break;
+        }
+        case 'MERIT_34': {
+          const event: ChallengerTrialEvent = {
+            resultId: stableId('challenger_merit', s.worldId, 34),
+            kind: 'MERIT_RECOGNIZED',
+            depth: 34,
+            tick: challenger.due,
+            nonLethal: true,
+          };
+          challenger.events.push(event);
+          challenger.qualification = 'ELIGIBLE';
+          challenger.stage = 'TRIAL';
+          challenger.depth = 51;
+          challenger.attempts++;
+          challenger.due += challengerRules.durations.trialTravel + challengerRules.durations.trialBattle;
+          break;
+        }
+        case 'TRIAL': {
+          const challengerGen = Rules.generateChallenger(s.identity.seed, s.worldId);
+          if (challenger.attempts === 1 && !challengerGen.firstAttemptWins) {
+            const event: ChallengerTrialEvent = {
+              resultId: stableId('challenger_trial_repelled', s.worldId, challenger.attempts),
+              kind: 'TRIAL_REPELLED',
+              depth: 51,
+              tick: challenger.due,
+              nonLethal: true,
+            };
+            challenger.events.push(event);
+            challenger.stage = 'COOLDOWN';
+            challenger.due += challengerRules.durations.cooldown;
+          } else {
+            const event: ChallengerTrialEvent = {
+              resultId: stableId('challenger_trial_certified', s.worldId, challenger.attempts),
+              kind: 'TRIAL_CERTIFIED',
+              depth: 51,
+              tick: challenger.due,
+              nonLethal: true,
+            };
+            challenger.events.push(event);
+            challenger.qualification = 'CERTIFIED';
+            challenger.certificationResultId = event.resultId;
+            challenger.stage = 'CERTIFIED';
+            challenger.due = null;
+          }
+          break;
+        }
+        case 'COOLDOWN': {
+          challenger.stage = 'TRIAL';
+          challenger.depth = 51;
+          challenger.attempts++;
+          challenger.due += challengerRules.durations.trialTravel + challengerRules.durations.trialBattle;
+          break;
+        }
+        default:
+          challenger.due = null;
+          break;
+      }
+    }
+
+    if (factions.playerTrial.qualification === 'UNQUALIFIED' &&
+        (s.progression.highestSafeDepth >= challengerRules.minQualificationDepth ||
+         Boolean(s.campaign?.active && s.campaign.connectedThrough >= challengerRules.minQualificationDepth))) {
+      factions.playerTrial.qualification = 'ELIGIBLE';
+    }
+  }
 }
 
 export function projectNecromanceWorld(s: NecromanceSave) {
@@ -219,5 +496,23 @@ export function projectNecromanceWorld(s: NecromanceSave) {
       shop: atB0 && world.observation && b0Report(s) ? medicineCounter(s) : null,
       treatment: medicines > 0 ? treatmentAmount(s) : 0,
     } } : {}),
+    ...(world.factions ? {
+      factions: {
+        observedReports: world.factions.survey.reports.filter(r => world.factions!.playerTrial.observedResultIds.includes(r.resultId)),
+        observedChallengerEvents: world.factions.challenger.events.filter(e => world.factions!.playerTrial.observedResultIds.includes(e.resultId)),
+        unobservedCount:
+          world.factions.survey.reports.filter(r => !world.factions!.playerTrial.observedResultIds.includes(r.resultId)).length +
+          world.factions.challenger.events.filter(e => !world.factions!.playerTrial.observedResultIds.includes(e.resultId)).length,
+        challengerQualification: world.factions.challenger.qualification,
+        playerTrial: structuredClone(world.factions.playerTrial),
+        ...Rules.computeUnverifiedDepths([
+          ...(s.expedition.registeredSafeDepths.filter(d => d >= 1)),
+          ...(s.campaign?.surveyed ?? []),
+          ...world.factions.survey.reports
+            .filter(r => world.factions!.playerTrial.observedResultIds.includes(r.resultId))
+            .map(r => r.depth),
+        ]),
+      },
+    } : {}),
   };
 }

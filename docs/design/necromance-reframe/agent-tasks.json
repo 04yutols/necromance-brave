@@ -1,6 +1,6 @@
 {
   "planSchemaVersion": "1.0.0",
-  "planRevision": "2026-11-08-nb6-03-late-tempo-1",
+  "planRevision": "2026-11-09-nb6-04-done-1",
   "scope": "DEVELOPMENT_PLAN_NOT_GAME_RULESET",
   "roadmap": "docs/design/quality-improvement-roadmap.md",
   "executionDesign": "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
@@ -3374,7 +3374,7 @@
       "id": "NB6-04",
       "stage": "NB6",
       "title": "成立したCPUの役割と大規模保存の拡張",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "workKind": "IMPLEMENTATION",
       "dependsOn": [
         "NB5-03",
@@ -3397,12 +3397,15 @@
         "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
-        "docs/design/necromance-reframe/world-time-events-design.md"
+        "docs/design/necromance-reframe/world-time-events-design.md",
+        "docs/specs/necromance_world_factions_spec.md"
       ],
       "entryPoints": [
         "packages/cardinal-engine/src/world/CardinalCpuPlanner.ts",
         "packages/core-runtime/src/world/WorldRuntime.ts",
-        "packages/core-runtime/src/world/WorldSaveCodec.ts"
+        "packages/core-runtime/src/world/WorldSaveCodec.ts",
+        "packages/cardinal-engine/src/world/NecromanceWorldRules.ts",
+        "packages/core-runtime/src/world/NecromanceWorldRuntime.ts"
       ],
       "changeScope": [
         "packages/cardinal-engine/",
@@ -3413,10 +3416,12 @@
         "scripts/",
         "docs/design/quality-improvement-roadmap.md",
         "docs/design/necromance-reframe/agent-tasks.json",
-        "docs/design/necromance-reframe/cardinal-agent-execution-design.md"
+        "docs/design/necromance-reframe/cardinal-agent-execution-design.md",
+        "docs/design/necromance-reframe/evidence/nb6-04-2026-11-09/"
       ],
       "deliverables": [
-        "成立したCPUの役割と大規模保存の拡張"
+        "成立したCPUの役割と大規模保存の拡張",
+        "深層調査・記録隊と非殺傷の将位挑戦者、単回受領の報告・資格報酬、12体所持・解放履歴・5部位装備移行と未確認層の一覧"
       ],
       "verificationProfiles": [
         "engine",
@@ -3425,7 +3430,10 @@
       "acceptanceCriteria": [
         "意味のある異なる目的を順に追加し、活動範囲と頻度を調整。大量所持・記録・複数勢力・章移行・旧版再生/移行を確認し、重複報酬や実績消失を防ぐ。未確認の層は一覧で残す"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/nb6-04-2026-11-09/review.md",
+        "docs/design/necromance-reframe/evidence/nb6-04-2026-11-09/verification.json"
+      ]
     },
     {
       "id": "NB7-01",
