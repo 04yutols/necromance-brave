@@ -2,12 +2,17 @@ import type { CampaignProgress } from '../narrative/NecromanceCampaignRuntime.js
 import type { NecromanceRegionalProfile } from '@necromance/cardinal-engine';
 import type { RegionalExpedition } from './NecromanceRegionalRuntime.js';
 import type { NecromanceWorldState } from '../world/NecromanceWorldRuntime.js';
-import type { NecromanceCore, NecromanceGrowth, NecromancePolicy, NecromanceOrigin, NecromanceStats, NecromanceFormState } from '@necromance/cardinal-engine';
+import type { NecromanceCore, NecromanceGrowth, NecromancePolicy, NecromanceOrigin, NecromanceStats, NecromanceFormState,
+  NecromanceEquipmentItem, NecromanceEquippedLoadout, NecromanceUniqueLotteryState, NecromanceLinkAllocation, NecromanceStats18 } from '@necromance/cardinal-engine';
 import { NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { OpeningSiteId } from '@necromance/cardinal-engine';
 export interface NewNecromanceGame { worldId: string; seed: number; rulesetVersion: string; purpose?: 'AUDIT' }
 export interface Command { producerId: string; actionSeq: number; commandId: string; expectedRevision: number; operation: Operation }
 export type Operation =
+  | { kind: 'EQUIP_ITEM'; itemId: string }
+  | { kind: 'UPGRADE_ITEM'; itemId: string }
+  | { kind: 'DISMANTLE_ITEM'; itemId: string }
+  | { kind: 'ALLOCATE_LINK_POINTS'; hpPoints: number; atkPoints: number; defPoints: number }
   | { kind: 'REGIONAL_CONFIGURE'; depth: number; profile: NecromanceRegionalProfile }
   | { kind: 'REGIONAL_PROVISION' | 'REGIONAL_WORK' | 'REGIONAL_RETURN' }
   | { kind: 'REGIONAL_MOVE'; destination: 'APPROACH' | 'SURVEY' | 'HABITAT' | 'EXIT' }
@@ -55,7 +60,7 @@ export interface Individual {
   growth: NecromanceGrowth; policy: NecromancePolicy; favorite: boolean; dispersedExpeditionId: string | null;
 }
 export interface Resource { hp: number; sp: number }
-export interface Participant { id: string; role: 'PROTAGONIST' | 'UNDEAD' | 'ENEMY' | 'RESCUE'; tieKey: number; nextAt: number; opportunitySeq: number; stats: NecromanceStats; guardUntilSeq: number; guardPower: number }
+export interface Participant { id: string; role: 'PROTAGONIST' | 'UNDEAD' | 'ENEMY' | 'RESCUE'; tieKey: number; nextAt: number; opportunitySeq: number; stats: NecromanceStats; stats18?: NecromanceStats18; guardUntilSeq: number; guardPower: number }
 export interface Battle {
   encounterId: string; definition: ReturnType<typeof NecromanceExecutionRules.encounter>; depth: number; count: number;
   participants: Participant[]; phase: 'WAITING_INPUT' | 'AUTO_PENDING' | 'SETTLED'; activeId: string | null;
@@ -84,8 +89,9 @@ export interface NecromanceSave {
   identity: { protagonistId: string; cohabitingSoulId: string; name: string; seed: number; prngStates: { combat: number } };
   actors: { undeadById: Record<string, Individual>; releasedIds: string[] };
   ownership: { ownedIds: string[]; deployedIds: string[]; opportunities: Opportunity[] };
-  inventory: { resourcesByOwner: Record<string, Resource>; wallet: { col: number; researchRemnants: number }; weapon: { id: string; depth: number } };
-  progression: { hero: NecromanceGrowth; necromancy: NecromanceGrowth; core: NecromanceCore; highestSafeDepth: number; rewards: Record<string, { preAcquisitionOwnedIds: string[]; grants: GrowthReceipt[] }>; auditProfile?: { id: string; scope: 'AUDIT_NOT_NORMAL_PROGRESS' }; formLearning?: { sourceResultId: string; scope: 'AUDIT_NOT_STORY_PROGRESS' } | null; training?: { learned: string[]; lessonResults: string[]; loadout: Loadout } };
+  inventory: { resourcesByOwner: Record<string, Resource>; wallet: { col: number; researchRemnants: number }; weapon: { id: string; depth: number };
+    equipment?: { items: NecromanceEquipmentItem[]; equipped: NecromanceEquippedLoadout; lottery: NecromanceUniqueLotteryState } };
+  progression: { hero: NecromanceGrowth; necromancy: NecromanceGrowth; core: NecromanceCore; highestSafeDepth: number; rewards: Record<string, { preAcquisitionOwnedIds: string[]; grants: GrowthReceipt[] }>; linkAllocation?: NecromanceLinkAllocation; auditProfile?: { id: string; scope: 'AUDIT_NOT_NORMAL_PROGRESS' }; formLearning?: { sourceResultId: string; scope: 'AUDIT_NOT_STORY_PROGRESS' } | null; training?: { learned: string[]; lessonResults: string[]; loadout: Loadout } };
   expedition: { id: string | null; serial: number; location: 'SAFE' | 'FIELD'; depth: number; registeredSafeDepths: number[]; encounterSerial: number;
     siteId?: OpeningSiteId; visitedSiteIds?: OpeningSiteId[]; registeredSafeSiteIds?: OpeningSiteId[] };
   story?: OpeningStory; knowledge?: OpeningKnowledge; presentation?: { acknowledgedResultIds: string[]; narrative?: NarrativePresentation };

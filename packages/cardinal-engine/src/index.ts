@@ -114,4 +114,5 @@ export * from './story/NecromanceStoryPackage.js';
 export * from './world/NecromanceSupplyRules.js';
 export * from './world/NecromanceWorldRules.js';
 export * from './execution/NecromanceRegionalRules.js';
+export * from './execution/NecromanceEquipmentRules.js';
 export * from './story/NecromanceCampaignPackage.js';

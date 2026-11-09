@@ -46,6 +46,7 @@
         "packages/cardinal-engine/src/ecosystem/CardinalSoulRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceAuditRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceCombatRules.ts",
+        "packages/cardinal-engine/src/execution/NecromanceEquipmentRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceExecutionRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceFormRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceOpeningRules.ts",

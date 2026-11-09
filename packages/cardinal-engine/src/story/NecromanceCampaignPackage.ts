@@ -18,6 +18,10 @@ export const NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION = 'NB-CAMPAIGN-ENTRY-1.8.0'
 export const NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION = 'NB-CAMPAIGN-ENTRY-1.9.0';
 export const NECROMANCE_CAMPAIGN_FINALE_VERSION = 'NB-CAMPAIGN-ENTRY-1.10.0';
 export const NECROMANCE_CAMPAIGN_COMMANDER_VERSION = 'NB-CAMPAIGN-ENTRY-1.11.0';
+export const NECROMANCE_EQUIPMENT_VERSION = 'NB-EQUIPMENT-1.0.0';
+export const hasNecromanceCommanderStage = (version: string) =>
+  version === NECROMANCE_CAMPAIGN_COMMANDER_VERSION || version === NECROMANCE_EQUIPMENT_VERSION;
+export const hasNecromanceEquipmentSystem = (version: string) => version === NECROMANCE_EQUIPMENT_VERSION;
 export const campaignRouteRules = {
   stops: [
     { depth: 2, surveyLabel: '崩れた回廊の足場を確かめる' },
@@ -165,6 +169,7 @@ const travelStages = [
     safeDepths: [campaignThroneApproachRules.researchCampDepth, campaignThroneApproachRules.approachStartsAt, campaignThroneApproachRules.reachableDepth] },
   { version: NECROMANCE_CAMPAIGN_FINALE_VERSION, end: campaignFinaleRules.depth, stops: [], waypoints: [], safeDepths: [] },
   { version: NECROMANCE_CAMPAIGN_COMMANDER_VERSION, end: campaignFinaleRules.depth, stops: [], waypoints: [campaignCommanderRules.depth], safeDepths: [] },
+  { version: NECROMANCE_EQUIPMENT_VERSION, end: campaignFinaleRules.depth, stops: [], waypoints: [], safeDepths: [] },
 ];
 const travelByVersion = new Map(travelStages.map((stage, level) => {
   const unlocked = travelStages.slice(0, level + 1);
@@ -192,7 +197,7 @@ function reject(code: string, message: string): never { return necromanceFail(co
 export class NecromanceCampaignPackage {
   static source(rulesetVersion?: string) {
     const source = structuredClone(intent);
-    if (rulesetVersion === NECROMANCE_CAMPAIGN_COMMANDER_VERSION) {
+    if (rulesetVersion && hasNecromanceCommanderStage(rulesetVersion)) {
       source.version = commanderIntent.version;
       const index = source.scenes.findIndex(scene => scene.beatId === campaignFortRules.traditionBeatId);
       source.scenes.splice(index, 0, structuredClone(commanderIntent.scene));
@@ -267,7 +272,7 @@ export class NecromanceCampaignPackage {
   }
 
   static registered(rulesetVersion?: string) {
-    const version = rulesetVersion === NECROMANCE_CAMPAIGN_COMMANDER_VERSION ? commanderIntent.version : intent.version;
+    const version = rulesetVersion && hasNecromanceCommanderStage(rulesetVersion) ? commanderIntent.version : intent.version;
     if (!registered.has(version)) registered.set(version, this.bake(this.compile(this.source(rulesetVersion))));
     return structuredClone(registered.get(version)!);
   }

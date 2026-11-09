@@ -1,6 +1,8 @@
-import { CardinalFloorScaler, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignEntryRules, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules } from '@necromance/cardinal-engine';
-import type { NecromanceCore, NecromancePolicy } from '@necromance/cardinal-engine';
-import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons } from '@necromance/core-runtime';
+import { CardinalFloorScaler, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignEntryRules, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
+  hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning } from '@necromance/cardinal-engine';
+import type { NecromanceCore, NecromancePolicy, NecromanceEquipmentSlot } from '@necromance/cardinal-engine';
+import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
+  actorStats18 } from '@necromance/core-runtime';
 import type { Loadout, NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
@@ -98,8 +100,110 @@ function supplyNotice(save: NecromanceSave, button: Button) {
 function preparation(save: NecromanceSave, values: Selections, button: Button) {
   const categories: Option[] = [['formation', '編成'], ['training', '技と訓練'], ['loadout', '技の装着'], ['weapon', '武器と能力'], ['recovery', '回復'], ['world', '世界時間']];
   if (save.world?.contact) categories.push(['supply', '補給']);
+  if (hasNecromanceEquipmentSystem(save.rules.rulesetVersion) && save.inventory.equipment) {
+    categories.push(['equipment', '武具']);
+    categories.push(['link', '死霊連結']);
+  }
   const category = selected(categories, values.prepCategory), training = save.progression.training!;
   const top = controls(choice('prepCategory', '準備のカテゴリ', categories, category));
+  if (category === 'equipment') {
+    if (!save.inventory.equipment) return top + panel('<p>武具データがありません。</p>');
+    const eq = save.inventory.equipment;
+    const s18 = actorStats18(save, save.identity.protagonistId);
+    const slotNames: Record<NecromanceEquipmentSlot, string> = {
+      WEAPON: '主武器',
+      HEAD: '頭防具',
+      BODY: '胴防具',
+      ARM: '腕防具',
+      ACCESSORY: '装飾品',
+    };
+    const slotOptions = NECROMANCE_EQUIPMENT_SLOTS.map(s => [s, slotNames[s]] as const);
+    const curSlot = selected(slotOptions, values.equipmentSlot) as NecromanceEquipmentSlot;
+    const equippedItem = eq.items.find(i => i.id === eq.equipped[curSlot])!;
+    const statsHtml = panel('<h2>勇者の18能力値</h2>' +
+      detail('生命・魔力', `HP ${s18.maxHp} / SP ${s18.maxSp} (自然再生 +${s18.spRegen})`) +
+      detail('攻勢能力', `物攻 ${s18.patk} / 魔攻 ${s18.matk} / 会心率 ${(s18.critRateBps / 100).toFixed(1)}% (倍率 ${(s18.critMultBps / 10000).toFixed(2)}倍)`) +
+      detail('防壁能力', `物防 ${s18.pdef} / 魔防 ${s18.mdef} / ガード効果 ${(s18.guardBps / 100).toFixed(1)}%`) +
+      detail('機動・強靭', `速度 ${s18.agi} / 技量 ${s18.dex} / 強靭 ${s18.poise}`) +
+      detail('特殊耐性', `状態耐性 ${(s18.ailmentResBps / 100).toFixed(1)}% / 重撃耐性 ${(s18.heavyResBps / 100).toFixed(1)}%`) +
+      detail('死霊連結', `HP ${(s18.linkHpBps / 100).toFixed(1)}% / 攻撃 ${(s18.linkAtkBps / 100).toFixed(1)}% / 防御 ${(s18.linkDefBps / 100).toFixed(1)}%`));
+
+    const maxPlus = equippedItem.rarity === 'FLOOR_UNIQUE' ? 10 : equippedItem.rarity === 'COMMON' || equippedItem.rarity === 'MAGIC' ? 5 : 15;
+    const canUpgrade = equippedItem.plusLevel < maxPlus;
+    const cost = canUpgrade ? NecromanceEquipmentRules.upgradeCost(equippedItem) : null;
+    const canAfford = cost && save.inventory.wallet.col >= cost.col && save.inventory.wallet.researchRemnants >= cost.remnants;
+    const upgradeReason = !canUpgrade ? '強化上限に達しています。' : !canAfford ? '所持金または研究残滓が不足しています。' : undefined;
+    const upgradeButton = button('upgrade-item', cost ? `強化 (+${cost.nextPlusLevel}) [${cost.col} COL / 残滓 ${cost.remnants}]` : '強化上限', { kind: 'UPGRADE_ITEM', itemId: equippedItem.id }, upgradeReason);
+
+    const equippedHtml = panel(`<h2>装備枠: ${slotNames[curSlot]}</h2>` +
+      detail('装着中', `${equippedItem.name}${equippedItem.plusLevel > 0 ? ` +${equippedItem.plusLevel}` : ''} (${equippedItem.rarity} / 深度 ${equippedItem.depth})`) +
+      detail('特性', equippedItem.signaturePassive ? `固有特性: ${equippedItem.signaturePassive}` : '通常装備') +
+      controls(choice('equipmentSlot', '確認する装備枠', slotOptions, curSlot)) +
+      controls(upgradeButton));
+
+    const unequippedForSlot = eq.items.filter(i => i.slot === curSlot && i.id !== equippedItem.id);
+    const equipOptions: Option[] = [['', '他の装備候補を選ぶ'], ...unequippedForSlot.map(i => [i.id, `${i.name}${i.plusLevel > 0 ? ` +${i.plusLevel}` : ''} (${i.rarity} 深度${i.depth})`] as const)];
+    const candidateId = selected(equipOptions, values['candidate-' + curSlot]);
+    const candidateItem = unequippedForSlot.find(i => i.id === candidateId);
+    const equipButton = candidateItem ? button('equip-item', 'この武具を装着する', { kind: 'EQUIP_ITEM', itemId: candidateItem.id }) : '';
+    const switchHtml = unequippedForSlot.length > 0 ? panel('<h2>装備の変更</h2>' +
+      controls(choice('candidate-' + curSlot, '装着候補', equipOptions, candidateId)) +
+      (candidateItem ? detail('候補の性能', `${candidateItem.name} (${candidateItem.rarity} 深度${candidateItem.depth})`) : '') +
+      controls(equipButton)) : '';
+
+    const allUnequipped = eq.items.filter(i => !NECROMANCE_EQUIPMENT_SLOTS.some(s => eq.equipped[s] === i.id));
+    const dismantleOptions: Option[] = [['', '分解する武具を選ぶ'], ...allUnequipped.map(i => [i.id, `[${slotNames[i.slot]}] ${i.name}${i.plusLevel > 0 ? ` +${i.plusLevel}` : ''} (${i.rarity})`] as const)];
+    const dismantleId = selected(dismantleOptions, values.dismantleId);
+    const dismantleItem = allUnequipped.find(i => i.id === dismantleId);
+    const dismantleValue = dismantleItem ? NecromanceEquipmentRules.dismantleValue(dismantleItem) : null;
+    const dismantleButton = dismantleItem && dismantleValue ? button('dismantle-item', `分解する (+${dismantleValue.col} COL, +${dismantleValue.remnants} 残滓)`, { kind: 'DISMANTLE_ITEM', itemId: dismantleItem.id }) : '';
+    const dismantleHtml = allUnequipped.length > 0 ? panel('<h2>武具の分解</h2>' +
+      controls(choice('dismantleId', '分解対象', dismantleOptions, dismantleId)) +
+      (dismantleItem && dismantleValue ? detail('獲得見込み', `${dismantleValue.col} COL / 研究残滓 ${dismantleValue.remnants} 個`) : '') +
+      controls(dismantleButton)) : '';
+
+    return top + statsHtml + equippedHtml + switchHtml + dismantleHtml +
+      '<div class="no-footer">' + controls(nav('home', '拠点へ戻る')) + '</div>';
+  }
+  if (category === 'link') {
+    const necroLevel = save.progression.necromancy.level;
+    const availablePoints = NecromanceEquipmentRules.availableLinkPoints(necroLevel);
+    const curAllocation = save.progression.linkAllocation ?? NecromanceEquipmentRules.defaultLinkAllocation(necroLevel);
+    const presets: Option[] = [
+      ['current', `現在の配分 (HP ${curAllocation.hpPoints} / 攻 ${curAllocation.atkPoints} / 防 ${curAllocation.defPoints})`],
+      ['balanced', `均等配分 (HP ${necroLevel} / 攻 ${necroLevel} / 防 ${necroLevel})`],
+      ['assault', `攻撃特化 (攻 ${availablePoints - 2 * Math.floor(availablePoints * 0.2)} / HP ${Math.floor(availablePoints * 0.2)} / 防 ${Math.floor(availablePoints * 0.2)})`],
+      ['guardian', `防壁特化 (防 ${availablePoints - Math.floor(availablePoints * 0.4) - Math.floor(availablePoints * 0.2)} / HP ${Math.floor(availablePoints * 0.4)} / 攻 ${Math.floor(availablePoints * 0.2)})`],
+      ['vitality', `生命特化 (HP ${availablePoints - 2 * Math.floor(availablePoints * 0.2)} / 攻 ${Math.floor(availablePoints * 0.2)} / 防 ${Math.floor(availablePoints * 0.2)})`],
+    ];
+    const presetKey = selected(presets, values.linkPreset ?? 'current');
+    let hpPoints = curAllocation.hpPoints, atkPoints = curAllocation.atkPoints, defPoints = curAllocation.defPoints;
+    if (presetKey === 'balanced') {
+      const p = Math.floor(availablePoints / 3);
+      hpPoints = p; atkPoints = p; defPoints = availablePoints - 2 * p;
+    } else if (presetKey === 'assault') {
+      const p = Math.floor(availablePoints * 0.2);
+      hpPoints = p; defPoints = p; atkPoints = availablePoints - 2 * p;
+    } else if (presetKey === 'guardian') {
+      hpPoints = Math.floor(availablePoints * 0.4);
+      atkPoints = Math.floor(availablePoints * 0.2);
+      defPoints = availablePoints - hpPoints - atkPoints;
+    } else if (presetKey === 'vitality') {
+      const p = Math.floor(availablePoints * 0.2);
+      atkPoints = p; defPoints = p; hpPoints = availablePoints - 2 * p;
+    }
+    const isSame = hpPoints === curAllocation.hpPoints && atkPoints === curAllocation.atkPoints && defPoints === curAllocation.defPoints;
+    const allocButton = button('allocate-link', '配分を確定する', { kind: 'ALLOCATE_LINK_POINTS', hpPoints, atkPoints, defPoints }, isSame ? '配分方針を選択してください。' : undefined);
+
+    return top + panel('<h2>死霊連結補正の配分</h2>' +
+      detail('死霊術レベル', `Lv.${necroLevel}`) +
+      detail('利用可能な補正点', `${availablePoints} 点 (全3枠)`) +
+      detail('現在配分', `HP補正: ${curAllocation.hpPoints} 点 / 攻撃補正: ${curAllocation.atkPoints} 点 / 防御補正: ${curAllocation.defPoints} 点`) +
+      detail('配分後の連結率', `HP +${hpPoints}% / 攻撃 +${atkPoints}% / 防御 +${defPoints}%`) +
+      controls(choice('linkPreset', '配分方針', presets, presetKey)) +
+      controls(allocButton)) +
+      '<div class="no-footer">' + controls(nav('home', '拠点へ戻る')) + '</div>';
+  }
   if (category === 'supply') {
     const contact = projectNecromanceWorld(save).contact!;
     const report = contact.report;

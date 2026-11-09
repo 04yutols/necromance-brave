@@ -30,6 +30,14 @@ const errors: Record<string, string> = {
   SUPPLY_TREATMENT_UNAVAILABLE: '携行薬は遠征中、戦闘の合間に傷を手当てできます。',
   STORAGE_CONFLICT: '別のタブで進行が更新されました。',
   STORE_STOPPED: '保存を読み直してください。',
+  EQUIPMENT_SYSTEM_REQUIRED: '武具システムに対応していません。',
+  EQUIPMENT_NOT_FOUND: '指定された装備が見つかりません。',
+  EQUIPMENT_EQUIPPED_PROTECTED: '装着中の装備は分解できません。',
+  EQUIPMENT_MAX_PLUS: '強化上限に達しています。',
+  INSUFFICIENT_COL: '所持金が足りません。',
+  INSUFFICIENT_REMNANTS: '研究残滓が足りません。',
+  LINK_POINTS_MISMATCH: '連結補正の配分が正しくありません。',
+  EQUIPMENT_SLOT_MISMATCH: '装備枠が一致しません。',
 };
 export const diagnostic = (error: unknown) => (error as { diagnostic?: { code?: string } })?.diagnostic?.code ?? '';
 export const openingError = (error: unknown) => errors[diagnostic(error)] ?? '操作を確定できませんでした。状態を確認してください。';

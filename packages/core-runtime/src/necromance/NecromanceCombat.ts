@@ -1,9 +1,9 @@
 import { hasFormRuntime, formAllowsDemon, applyFormModifier, registerFormSource, acceptFormContribution, finishFormOpportunity, resetFormBattle } from './NecromanceForm.js';
 import { NecromanceRules as F, NecromanceExecutionRules as R, executionTuning as T, necromanceCombatTuning as C,
-  chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
+  chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion, emptyStats18 } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Participant, Directive, CombatControl, Loadout, Operation } from './NecromanceState.js';
 import { fail, exact, identifier, member } from './NecromanceValidation.js';
-import { stableId, actorStats, emitNecromanceEvent as emit, settleNecromanceVictory } from './NecromanceRuntime.js';
+import { stableId, actorStats, emitNecromanceEvent as emit, settleNecromanceVictory, hasEquipmentSystem, actorStats18 } from './NecromanceRuntime.js';
 const hasAuditedCombat = (s: NecromanceSave) => ['NB-AUDIT-1.0.0', 'NB-OPENING-1.0.0', 'NB-NARRATIVE-1.0.0', NECROMANCE_REGIONAL_VERSION].includes(s.rules.rulesetVersion) || isNecromanceWorldVersion(s.rules.rulesetVersion);
 export const hasTacticalCombat = (s: NecromanceSave) => s.rules.rulesetVersion !== 'NB-ACQUISITION-1.0.0';
 export const initialTraining = () => ({ learned: ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', 'NRA_BIND'], lessonResults: [] as string[], loadout: { hero: [], necromancy: 'NRA_BIND', free: null } as Loadout });
@@ -40,7 +40,16 @@ export function beginTacticalEncounter(s: NecromanceSave, options?: Extract<Oper
     metrics: { heroDamage: 0, undeadDamage: 0, enemyDamage: 0, prevented: 0, interrupts: 0, expiredDirectives: 0, heroOpportunities: 0, undeadOpportunities: 0, enemyOpportunities: 0, spSpent: 0, dispersed: 0 } };
   if (objective === 'RESCUE') {
     const stats = F.heroStats(hasAuditedCombat(s) ? s.progression.hero.level : 1, s.inventory.weapon.depth), id = stableId('rescue', b.encounterId);
-    b.participants.push({ id, role: 'RESCUE', tieKey: b.participants.length, nextAt: 0, opportunitySeq: 0, stats, guardPower: 0, guardUntilSeq: 0 });
+    const rescueStats18 = hasEquipmentSystem(s) ? {
+      ...emptyStats18(),
+      maxHp: stats.maxHp,
+      pdef: stats.def,
+      mdef: stats.def,
+      agi: stats.agi,
+      dex: stats.dex,
+      poise: 10,
+    } : undefined;
+    b.participants.push({ id, role: 'RESCUE', tieKey: b.participants.length, nextAt: 0, opportunitySeq: 0, stats, ...(rescueStats18 ? { stats18: rescueStats18 } : {}), guardPower: 0, guardUntilSeq: 0 });
     s.inventory.resourcesByOwner[id] = { hp: stats.maxHp, sp: 0 };
   }
   if (options?.enemyInitiative) for (const p of b.participants) if (p.role !== 'ENEMY' && p.role !== 'RESCUE') p.nextAt = R.wait(F.ability(p.role === 'PROTAGONIST' ? 'NRA_HERO_ATTACK' : 'NRA_UNDEAD_ATTACK').nextWait, p.stats.agi);
@@ -70,8 +79,11 @@ export function predictNecromanceAutonomy(s: NecromanceSave, actorId: string) {
   const b = s.combat; if (!b?.control) fail('TACTICAL_COMBAT_REQUIRED');
   const u = s.actors.undeadById[actorId]; if (!u || !s.ownership.deployedIds.includes(actorId) || !alive(s, actorId)) fail('INELIGIBLE_USER');
   const ability = F.ability(F.species(u.origin.speciesId).abilityId), enemyId = b.participants.find(p => p.role === 'ENEMY')!.id;
+  const actor = b.participants.find(p => p.id === actorId)!;
+  const guardWindow = !hasEquipmentSystem(s) || (b.control.enemyIntent !== null && b.count + R.wait(F.ability('NRA_UNDEAD_ATTACK').nextWait, actor.stats.agi) >= b.control.enemyIntent.resolveAt);
+  const intentTargetId = guardWindow ? (b.control.enemyIntent?.targetId ?? null) : null;
   return chooseNecromanceAutonomy({ actorId, speciesAbility: ability.id, policy: b.control.policies[actorId], sp: s.inventory.resourcesByOwner[actorId].sp,
-    abilityCost: ability.spCost, enemyId, intentTargetId: b.control.enemyIntent?.targetId ?? null,
+    abilityCost: ability.spCost, enemyId, intentTargetId,
     interruptible: b.control.enemyIntent !== null && b.count >= b.control.interruptImmuneUntil,
     targetAlreadyGuarded: b.control.effects.some(e => e.kind === 'GUARD' && e.targetId === b.control!.enemyIntent?.targetId) });
 }
@@ -141,14 +153,29 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
   const speciesAction = u && abilityId === F.species(u.origin.speciesId).abilityId;
   const supportBonus = speciesAction ? oneUseSupport?.power ?? 0 : 0;
   const resource = s.inventory.resourcesByOwner[actor.id]; resource.sp -= a.spCost; ctrl.metrics.spSpent += a.spCost;
+  const isMagic = ['NRA_RESONANCE', 'NRA_BIND', 'NRA_DOMINION', 'NRA_BINDING', 'NRA_WARD', 'NRA_DISRUPT', 'NRA_DEMON_SUPPORT'].includes(abilityId);
+  const equipActive = hasEquipmentSystem(s) && Boolean(actor.stats18);
   let effective = false, damage = 0;
   if (a.effect === 'DAMAGE') {
     const support = ctrl.effects.filter(e => e.kind === 'SUPPORT' && !e.consumable && e.targetId === actor.id).reduce((best, e) => Math.max(best, e.power), 0);
     const released = strikeBinding === 'RELEASE';
     if (released) ctrl.binding = null;
-    damage = hit(s, c, actor, target, Math.floor((a.rawPower + support + supportBonus) * (released ? FT.releasedStrikePowerBps : 10000) / 10000), released); effective = damage > 0;
+    const basePower = equipActive
+      ? Math.floor((isMagic ? actor.stats18!.matk : actor.stats18!.patk) * a.potencyBps / 10000)
+      : a.rawPower;
+    const damageKind: 'PHYSICAL' | 'MAGIC' = isMagic ? 'MAGIC' : 'PHYSICAL';
+    damage = hit(s, c, actor, target, Math.floor((basePower + support + supportBonus) * (released ? FT.releasedStrikePowerBps : 10000) / 10000), released, damageKind);
+    effective = damage > 0;
   } else if (a.effect === 'GUARD' || a.effect === 'SUPPORT') {
-    const kind = a.effect, power = a.rawPower * (kind === 'GUARD' ? hasAuditedCombat(s) ? AC.guardPowerScale : C.guardPowerScale : C.supportPowerScale) + supportBonus;
+    const kind = a.effect;
+    let power: number;
+    if (equipActive && kind === 'GUARD') {
+      const guardStat = abilityId === 'NRA_WARD' ? actor.stats18!.mdef : Math.max(actor.stats18!.pdef, Math.floor(actor.stats18!.patk * 0.6));
+      const rawGuard = Math.floor(guardStat * a.potencyBps / 10000);
+      power = Math.floor(rawGuard * (hasAuditedCombat(s) ? AC.guardPowerScale : C.guardPowerScale) * actor.stats18!.guardBps / 10000) + supportBonus;
+    } else {
+      power = a.rawPower * (kind === 'GUARD' ? hasAuditedCombat(s) ? AC.guardPowerScale : C.guardPowerScale : C.supportPowerScale) + supportBonus;
+    }
     if (abilityId === 'NRA_DEMON_SUPPORT') ctrl.effects = ctrl.effects.filter(e => e.sourceAbilityId !== abilityId);
     const existing = ctrl.effects.find(e => e.kind === kind && e.targetId === targetId);
     if (!existing || existing.power < power) {
@@ -158,7 +185,10 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
         power, expiresAtOpportunity: actor.opportunitySeq + duration, scope: 'SKILL_DEADLINE', ...(abilityId === 'NRA_DEMON_SUPPORT' ? { consumable: true } : {}), ...(abilityId === 'NRA_DEMON_GUARD' ? { remainingPool: power } : {}) }); effective = true;
     }
   } else if ((a.effect === 'INTERRUPT' || a.effect === 'BIND') && b.count >= ctrl.interruptImmuneUntil && (a.effect === 'BIND' || ctrl.enemyIntent)) {
-    const nextAt = Math.max(target.nextAt, b.count + C.bindDelay + supportBonus);
+    const dexBonus = equipActive
+      ? Math.min(12, Math.floor(actor.stats18!.dex / Math.max(10, target.stats18?.poise ?? 20) * 4))
+      : 0;
+    const nextAt = Math.max(target.nextAt, b.count + C.bindDelay + dexBonus + supportBonus);
     const changesResult = ctrl.enemyIntent !== null || nextAt > target.nextAt;
     if (!hasAuditedCombat(s) || changesResult) {
       target.nextAt = nextAt; ctrl.enemyIntent = null; ctrl.interruptImmuneUntil = b.count + C.interruptImmunityCounts;
@@ -169,13 +199,34 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
   if (effective && ['DAMAGE', 'BIND', 'INTERRUPT'].includes(a.effect)) acceptFormContribution(s, c, c.commandId);
   if (supportBonus > 0 && effective && oneUseSupport) acceptFormContribution(s, c, oneUseSupport.sourceActionId);
   if (u) ctrl.effects = ctrl.effects.filter(e => !(e.consumable && e.targetId === actor.id));
-  if (a.spCost === 0) resource.sp = Math.min(actor.stats.maxSp, resource.sp + T.basicSpRecovery);
+  if (a.spCost === 0) {
+    const spRecovery = equipActive ? actor.stats18!.spRegen : T.basicSpRecovery;
+    resource.sp = Math.min(actor.stats.maxSp, resource.sp + spRecovery);
+  }
   emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId, abilityId, opportunitySeq: actor.opportunitySeq, reason, fallbackReason, spCost: a.spCost, damage, effective });
   endOpportunity(s, c, actor, a.nextWait);
 }
-function hit(s: NecromanceSave, c: Command, actor: Participant, target: Participant, power: number, ignoreDefense = false) {
+function hit(s: NecromanceSave, c: Command, actor: Participant, target: Participant, power: number, ignoreDefense = false, damageKind: 'PHYSICAL' | 'MAGIC' | 'HEAVY' | 'HEX' = 'PHYSICAL') {
   const b = s.combat!, ctrl = b.control!, rng = new SeededPRNG(s.identity.prngStates.combat);
-  const raw = R.damage(power, ignoreDefense ? 0 : target.stats.def, rng.nextInt(T.damageMinBps, T.damageMaxBps)); s.identity.prngStates.combat = rng.getState();
+  const roll = rng.nextInt(T.damageMinBps, T.damageMaxBps); s.identity.prngStates.combat = rng.getState();
+  let raw: number;
+  if (hasEquipmentSystem(s) && actor.stats18 && target.stats18) {
+    let def = ignoreDefense ? 0 : (damageKind === 'MAGIC' || damageKind === 'HEX' ? target.stats18.mdef : target.stats18.pdef);
+    if (damageKind === 'HEAVY') {
+      power = Math.floor(power * (10000 - target.stats18.heavyResBps) / 10000);
+    } else if (damageKind === 'HEX') {
+      power = Math.floor(power * (10000 - Math.floor(target.stats18.ailmentResBps / 2)) / 10000);
+    }
+    if (actor.role !== 'ENEMY') {
+      if ((roll - T.damageMinBps) * 10 < actor.stats18.critRateBps) {
+        power = Math.floor(power * actor.stats18.critMultBps / 10000);
+        def = Math.floor(def * 0.75);
+      }
+    }
+    raw = R.damage(power, def, roll);
+  } else {
+    raw = R.damage(power, ignoreDefense ? 0 : target.stats.def, roll);
+  }
   const guard = ctrl.effects.filter(e => e.kind === 'GUARD' && e.targetId === target.id).sort((a, z) => (z.remainingPool ?? z.power) - (a.remainingPool ?? a.power) || a.id.localeCompare(z.id))[0];
   const damage = Math.max(1, raw - (guard?.remainingPool ?? guard?.power ?? 0)), resource = s.inventory.resourcesByOwner[target.id], actual = Math.min(resource.hp, damage);
   if (guard) {
@@ -212,18 +263,25 @@ function executeEnemy(s: NecromanceSave, c: Command, actor: Participant) {
       }
       b.actionCount++; selectTacticalNext(s, c); return;
     }
-    const damage = hit(s, c, actor, target, actor.stats.atk);
+    const damage = hit(s, c, actor, target, actor.stats.atk, false, 'PHYSICAL');
     emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId: target.id, abilityId: 'ENEMY_ATTACK', damage, effective: damage > 0 });
   } else {
     const intent = ctrl.enemyIntent; ctrl.enemyIntent = null;
     const target = b.participants.find(p => p.id === intent.targetId);
     if (target && alive(s, target.id)) {
-      const damage = hit(s, c, actor, target, Math.floor(actor.stats.atk * (intent.kind === 'HEAVY' ? C.heavyPowerBps : 10000) / 10000));
+      const damage = hit(s, c, actor, target, Math.floor(actor.stats.atk * (intent.kind === 'HEAVY' ? C.heavyPowerBps : 10000) / 10000), false, intent.kind);
       if (intent.kind === 'HEX') {
         const kind = ctrl.hazard === 'STUN' ? 'STUN' : 'POISON';
-        ctrl.statuses = ctrl.statuses.filter(e => !(e.targetId === target.id && e.kind === kind));
-        ctrl.statuses.push({ id: stableId('status', c.commandId, target.id), targetId: target.id, ownerId: target.role === 'RESCUE' ? actor.id : target.id, kind, remainingOpportunities: kind === 'STUN' ? 1 : C.poisonOpportunities,
-          power: Math.max(1, Math.floor(target.stats.maxHp * C.poisonPowerBps / 10000)) });
+        const resistedStun = hasEquipmentSystem(s) && target.stats18 && kind === 'STUN' &&
+          (target.stats18.ailmentResBps >= 5000 || target.stats18.poise >= (actor.stats18?.poise ?? 20) * 2);
+        if (!resistedStun) {
+          ctrl.statuses = ctrl.statuses.filter(e => !(e.targetId === target.id && e.kind === kind));
+          const poisonPower = hasEquipmentSystem(s) && target.stats18
+            ? Math.max(1, Math.floor(target.stats.maxHp * C.poisonPowerBps / 10000 * (10000 - target.stats18.ailmentResBps) / 10000))
+            : Math.max(1, Math.floor(target.stats.maxHp * C.poisonPowerBps / 10000));
+          ctrl.statuses.push({ id: stableId('status', c.commandId, target.id), targetId: target.id, ownerId: target.role === 'RESCUE' ? actor.id : target.id, kind, remainingOpportunities: kind === 'STUN' ? 1 : C.poisonOpportunities,
+            power: poisonPower });
+        }
       }
       emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId: target.id, abilityId: intent.kind, damage, effective: damage > 0 });
     }

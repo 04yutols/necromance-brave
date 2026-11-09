@@ -6,10 +6,47 @@ import { hasNarrativeRuntime, initializeNecromanceStory, captureNecromanceStory,
 import { hasOpeningRuntime, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible } from '../narrative/NecromanceOpeningRuntime.js';
 import { hasTacticalCombat, initialTraining, trainNecromance, prepareTactics, beginTacticalEncounter, resolveTacticalInput, advanceTactical, selectTacticalNext } from './NecromanceCombat.js';
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
+  NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
   canUpgradeNecromanceCampaign, isNecromanceCampaignVersion, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion, necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
+import type { NecromanceStats18 } from '@necromance/cardinal-engine';
 import type { NecromanceSave, NewNecromanceGame, Command, CommandResult, Operation, Participant, GrowthReceipt } from './NecromanceState.js';
 import { fail, exact, integer, identifier, member, strictJson, digest } from './NecromanceValidation.js';
 export const stableId = (domain: string, ...parts: (string | number)[]) => 'N_' + domain + '_' + sha256(canonicalJson(parts)).slice(0, 32);
+export const hasEquipmentSystem = (s: NecromanceSave) => hasNecromanceEquipmentSystem(s.rules.rulesetVersion);
+export function initializeNecromanceEquipment(s: NecromanceSave) {
+  if (!hasEquipmentSystem(s)) return;
+  const oldHeroMaxHp = s.inventory.resourcesByOwner[s.identity.protagonistId]?.hp ?? 0;
+  const oldUndeadHp = Object.fromEntries(s.ownership.ownedIds.map(id => [id, s.inventory.resourcesByOwner[id]?.hp ?? 0]));
+  const depth = Math.max(1, s.inventory.weapon.depth);
+  if (!s.inventory.equipment) {
+    const starter = NecromanceEquipmentRules.starterSet(s.worldId, depth);
+    const unlockedDepth = Math.max(1, s.progression.highestSafeDepth, depth);
+    const milestones = Math.max(1, Math.floor(unlockedDepth / 10) + 1);
+    s.inventory.equipment = {
+      items: starter.items,
+      equipped: starter.equipped,
+      lottery: {
+        unlockedDepth,
+        cachedBaseUniqueRate: Math.min(necromanceEquipmentTuning.maxBaseUniqueRate, milestones * necromanceEquipmentTuning.baseUniqueRatePerMilestone),
+        uniquePityPoints: 0,
+      },
+    };
+    s.inventory.weapon = { id: starter.equipped.WEAPON, depth };
+  }
+  if (!s.progression.linkAllocation) {
+    s.progression.linkAllocation = NecromanceEquipmentRules.defaultLinkAllocation(s.progression.necromancy.level);
+  }
+  const heroStats = actorStats(s, s.identity.protagonistId);
+  if (oldHeroMaxHp > 0) {
+    s.inventory.resourcesByOwner[s.identity.protagonistId] = { hp: heroStats.maxHp, sp: heroStats.maxSp };
+  }
+  for (const id of s.ownership.ownedIds) {
+    if ((oldUndeadHp[id] ?? 0) > 0 && s.actors.undeadById[id].dispersedExpeditionId === null) {
+      const uStats = actorStats(s, id);
+      s.inventory.resourcesByOwner[id] = { hp: uStats.maxHp, sp: uStats.maxSp };
+    }
+  }
+}
 export function createNecromanceGame(input: NewNecromanceGame): NecromanceSave {
   strictJson(input); if (!input || typeof input !== 'object' || Array.isArray(input)) fail('INVALID_SHAPE');
   exact(input, ['worldId', 'seed', 'rulesetVersion', ...(Object.hasOwn(input, 'purpose') ? ['purpose'] : [])]);
@@ -29,9 +66,26 @@ export function createNecromanceGame(input: NewNecromanceGame): NecromanceSave {
   if (hasNarrativeRuntime(save)) initializeNecromanceStory(save);
   if (hasNecromanceWorld(save)) initializeNecromanceWorld(save);
   if (isNecromanceCampaignVersion(input.rulesetVersion)) initializeNecromanceCampaign(save);
+  if (hasEquipmentSystem(save)) initializeNecromanceEquipment(save);
   return save;
 }
+export function actorStats18(s: NecromanceSave, id: string): NecromanceStats18 {
+  if (!hasEquipmentSystem(s) || !s.inventory.equipment) fail('EQUIPMENT_SYSTEM_REQUIRED');
+  const eq = s.inventory.equipment;
+  const equippedItems = NECROMANCE_EQUIPMENT_SLOTS.map(slot => eq.items.find(i => i.id === eq.equipped[slot])!);
+  const hero18 = NecromanceEquipmentRules.heroStats18({ hero: s.progression.hero, necromancy: s.progression.necromancy }, equippedItems, s.progression.linkAllocation);
+  if (id === s.identity.protagonistId) return hero18;
+  const u = s.actors.undeadById[id];
+  if (u) return NecromanceEquipmentRules.undeadStats18(u.origin.speciesId, u.growth.level, s.progression.necromancy.level, hero18).stats18;
+  const p = s.combat?.participants.find(p => p.id === id);
+  if (p?.stats18) return p.stats18;
+  return fail('UNKNOWN_ACTOR');
+}
 export function actorStats(s: NecromanceSave, id: string) {
+  if (hasEquipmentSystem(s) && s.inventory.equipment && (id === s.identity.protagonistId || s.actors.undeadById[id])) {
+    const s18 = actorStats18(s, id);
+    return { maxHp: s18.maxHp, maxSp: s18.maxSp, atk: Math.max(s18.patk, s18.matk), def: s18.pdef, agi: s18.agi, dex: s18.dex };
+  }
   if (id === s.identity.protagonistId) return Foundation.heroStats(s.progression.hero.level, s.inventory.weapon.depth);
   const u = s.actors.undeadById[id];
   if (u) return Foundation.undeadStats(u.origin.speciesId, u.growth.level, s.progression.necromancy.level).effective;
@@ -43,6 +97,7 @@ function validateCommand(c: Command) {
   strictJson(c); exact(c, ['producerId', 'actionSeq', 'commandId', 'expectedRevision', 'operation']);
   identifier(c.producerId); identifier(c.commandId); integer(c.actionSeq, 1); integer(c.expectedRevision);
   const shapes: Record<Operation['kind'], string[]> = {
+    EQUIP_ITEM: ['itemId'], UPGRADE_ITEM: ['itemId'], DISMANTLE_ITEM: ['itemId'], ALLOCATE_LINK_POINTS: ['hpPoints', 'atkPoints', 'defPoints'],
     CAMPAIGN_ENTER: [], CAMPAIGN_RETURN: [], CAMPAIGN_SURVEY: [], CAMPAIGN_DESCEND: [], CAMPAIGN_HUNT: [], CAMPAIGN_CONTACT: [], CAMPAIGN_CONFRONT: [], CAMPAIGN_REFIT: [],
     REGIONAL_CONFIGURE: ['depth', 'profile'], REGIONAL_PROVISION: [], REGIONAL_MOVE: ['destination'], REGIONAL_WORK: [], REGIONAL_RETURN: [],
     WORLD_WAIT: ['ticks'], WORLD_SET_PAUSE: ['paused'], WORLD_CLAIM_SALVAGE: [], WORLD_OBSERVE_SUPPLY: [],
@@ -124,6 +179,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
         if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
         s.rules = Rules.binding(op.rulesetVersion);
         preservePassedCommanderRoute(s);
+        if (hasEquipmentSystem(s)) initializeNecromanceEquipment(s);
         break;
       }
       safe(s); noPending(s);
@@ -132,6 +188,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
         if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
         s.rules = Rules.binding(op.rulesetVersion);
         initializeNecromanceCampaign(s);
+        if (hasEquipmentSystem(s)) initializeNecromanceEquipment(s);
         break;
       }
       if (isNecromanceWorldVersion(op.rulesetVersion)) {
@@ -147,6 +204,76 @@ function resolveOperation(s: NecromanceSave, c: Command) {
       if (op.rulesetVersion === 'NB-NARRATIVE-1.0.0') upgradeNecromanceStory(s);
       s.rules = Rules.binding(op.rulesetVersion); if (!s.progression.training) s.progression.training = initialTraining();
       if (op.rulesetVersion === 'NB-FORM-1.0.0') s.progression.formLearning = null; break;
+    }
+    case 'EQUIP_ITEM': {
+      safe(s); noPending(s);
+      if (!hasEquipmentSystem(s) || !s.inventory.equipment) fail('CAPABILITY_UNAVAILABLE');
+      const eq = s.inventory.equipment, item = eq.items.find(i => i.id === op.itemId);
+      if (!item) fail('EQUIPMENT_NOT_FOUND');
+      const prevHeroStats = actorStats(s, hero), heroRes = s.inventory.resourcesByOwner[hero];
+      const wasFullHp = heroRes.hp >= prevHeroStats.maxHp;
+      eq.equipped[item.slot] = item.id;
+      if (item.slot === 'WEAPON') s.inventory.weapon = { id: item.id, depth: item.depth };
+      const nextHeroStats = actorStats(s, hero);
+      heroRes.hp = wasFullHp ? nextHeroStats.maxHp : Math.min(heroRes.hp, nextHeroStats.maxHp);
+      heroRes.sp = Math.min(heroRes.sp, nextHeroStats.maxSp);
+      for (const id of s.ownership.ownedIds) {
+        if (s.actors.undeadById[id].dispersedExpeditionId === null) {
+          const uStats = actorStats(s, id), uRes = s.inventory.resourcesByOwner[id];
+          uRes.hp = Math.min(uRes.hp, uStats.maxHp);
+          uRes.sp = Math.min(uRes.sp, uStats.maxSp);
+        }
+      }
+      emitNecromanceEvent(s, c, 'EQUIPMENT_EQUIPPED', { ownerId: hero, slot: item.slot, itemId: item.id, depth: item.depth, archetype: item.archetype, rarity: item.rarity, plusLevel: item.plusLevel });
+      break;
+    }
+    case 'UPGRADE_ITEM': {
+      safe(s); noPending(s);
+      if (!hasEquipmentSystem(s) || !s.inventory.equipment) fail('CAPABILITY_UNAVAILABLE');
+      const eq = s.inventory.equipment, idx = eq.items.findIndex(i => i.id === op.itemId);
+      if (idx < 0) fail('EQUIPMENT_NOT_FOUND');
+      const item = eq.items[idx], cost = NecromanceEquipmentRules.upgradeCost(item);
+      if (s.inventory.wallet.col < cost.col) fail('INSUFFICIENT_COL');
+      if (s.inventory.wallet.researchRemnants < cost.remnants) fail('INSUFFICIENT_REMNANTS');
+      const prevHeroStats = actorStats(s, hero), heroRes = s.inventory.resourcesByOwner[hero];
+      const wasFullHp = heroRes.hp >= prevHeroStats.maxHp;
+      s.inventory.wallet.col -= cost.col;
+      s.inventory.wallet.researchRemnants -= cost.remnants;
+      const upgraded = NecromanceEquipmentRules.buildItem({
+        id: item.id, slot: item.slot, archetype: item.archetype, rarity: item.rarity, depth: item.depth, plusLevel: cost.nextPlusLevel,
+      });
+      eq.items[idx] = upgraded;
+      if (wasFullHp) heroRes.hp = actorStats(s, hero).maxHp;
+      emitNecromanceEvent(s, c, 'EQUIPMENT_UPGRADED', { ownerId: hero, itemId: upgraded.id, slot: upgraded.slot, plusLevel: upgraded.plusLevel, colSpent: cost.col, remnantsSpent: cost.remnants });
+      break;
+    }
+    case 'DISMANTLE_ITEM': {
+      safe(s); noPending(s);
+      if (!hasEquipmentSystem(s) || !s.inventory.equipment) fail('CAPABILITY_UNAVAILABLE');
+      const eq = s.inventory.equipment, item = eq.items.find(i => i.id === op.itemId);
+      if (!item) fail('EQUIPMENT_NOT_FOUND');
+      if (eq.equipped[item.slot] === item.id) fail('EQUIPMENT_EQUIPPED_PROTECTED');
+      const gain = NecromanceEquipmentRules.dismantleValue(item);
+      eq.items = eq.items.filter(i => i.id !== item.id);
+      s.inventory.wallet.col += gain.col;
+      s.inventory.wallet.researchRemnants += gain.remnants;
+      emitNecromanceEvent(s, c, 'EQUIPMENT_DISMANTLED', { ownerId: hero, itemId: item.id, slot: item.slot, colGained: gain.col, remnantsGained: gain.remnants });
+      break;
+    }
+    case 'ALLOCATE_LINK_POINTS': {
+      safe(s); noPending(s);
+      if (!hasEquipmentSystem(s) || !s.inventory.equipment) fail('CAPABILITY_UNAVAILABLE');
+      const validated = NecromanceEquipmentRules.validateLinkAllocation({ hpPoints: op.hpPoints, atkPoints: op.atkPoints, defPoints: op.defPoints }, s.progression.necromancy.level);
+      const prevMaxByUndead = Object.fromEntries(s.ownership.ownedIds.map(id => [id, actorStats(s, id).maxHp]));
+      s.progression.linkAllocation = validated;
+      for (const id of s.ownership.ownedIds) {
+        if (s.actors.undeadById[id].dispersedExpeditionId === null) {
+          const uStats = actorStats(s, id), uRes = s.inventory.resourcesByOwner[id];
+          uRes.hp = uRes.hp >= prevMaxByUndead[id] ? uStats.maxHp : Math.min(uRes.hp, uStats.maxHp);
+        }
+      }
+      emitNecromanceEvent(s, c, 'LINK_POINTS_ALLOCATED', { ownerId: hero, ...validated, availablePoints: NecromanceEquipmentRules.availableLinkPoints(s.progression.necromancy.level) });
+      break;
     }
     case 'AUDIT_BATTLE_PROFILE': {
       safe(s); noPending(s);
@@ -243,8 +370,23 @@ function beginNecromanceEncounter(s: NecromanceSave, c: Command, op: Extract<Ope
   const definition = Rules.encounter(s.expedition.depth, op.speciesId, op.rank);
   const encounterId = stableId('encounter', s.worldId, ++s.expedition.encounterSerial), enemyId = stableId('enemy', encounterId);
   const ids = [hero, ...s.ownership.deployedIds.filter(id => s.actors.undeadById[id].dispersedExpeditionId === null)];
-  const participants: Participant[] = ids.map((id, tieKey) => ({ id, role: id === hero ? 'PROTAGONIST' : 'UNDEAD', tieKey, nextAt: 0, opportunitySeq: 0, stats: actorStats(s, id), guardUntilSeq: 0, guardPower: 0 }));
-  participants.push({ id: enemyId, role: 'ENEMY', tieKey: participants.length, nextAt: 0, opportunitySeq: 0, stats: { maxHp: definition.maxHp, maxSp: definition.maxSp, atk: definition.atk, def: definition.def, agi: definition.agi, dex: definition.dex }, guardUntilSeq: 0, guardPower: 0 });
+  const equipActive = hasEquipmentSystem(s);
+  const participants: Participant[] = ids.map((id, tieKey) => ({
+    id, role: id === hero ? 'PROTAGONIST' : 'UNDEAD', tieKey, nextAt: 0, opportunitySeq: 0, stats: actorStats(s, id),
+    ...(equipActive ? { stats18: actorStats18(s, id) } : {}), guardUntilSeq: 0, guardPower: 0,
+  }));
+  const enemyStats18: NecromanceStats18 = {
+    ...emptyStats18(),
+    maxHp: definition.maxHp, maxSp: definition.maxSp, spRegen: 6,
+    patk: definition.atk, matk: definition.atk, critRateBps: 0, critMultBps: 15000,
+    pdef: definition.def, mdef: definition.def, guardBps: 10000,
+    agi: definition.agi, dex: definition.dex, poise: 20 + s.expedition.depth * 2,
+  };
+  participants.push({
+    id: enemyId, role: 'ENEMY', tieKey: participants.length, nextAt: 0, opportunitySeq: 0,
+    stats: { maxHp: definition.maxHp, maxSp: definition.maxSp, atk: definition.atk, def: definition.def, agi: definition.agi, dex: definition.dex },
+    ...(equipActive ? { stats18: enemyStats18 } : {}), guardUntilSeq: 0, guardPower: 0,
+  });
   s.inventory.resourcesByOwner[enemyId] = { hp: definition.maxHp, sp: definition.maxSp };
   s.combat = { encounterId, definition, depth: s.expedition.depth, count: 0, participants, phase: 'AUTO_PENDING', activeId: null, outcome: null, actionCount: 0 };
   if (hasTacticalCombat(s)) { beginTacticalEncounter(s, op.kind === 'TACTICAL_ENCOUNTER' ? op : undefined); if (hasFormRuntime(s)) beginFormBattle(s); selectTacticalNext(s, c); }
@@ -286,6 +428,7 @@ function basicAction(s: NecromanceSave, c: Command, actor: Participant, abilityI
 export function settleNecromanceVictory(s: NecromanceSave, c: Command) {
   const b = s.combat!, victoryResultId = stableId('victory', b.encounterId), rewardId = stableId('reward', b.encounterId);
   if (s.progression.rewards[rewardId]) fail('DUPLICATE_REWARD');
+  const prevNecroLevel = s.progression.necromancy.level;
   const grants: GrowthReceipt[] = [], owned = [...s.ownership.ownedIds];
   const grant = (recipientId: string, track: string, growth: { level: number; xp: number }) => {
     const before = { ...growth }, result = Foundation.grantGrowth(growth, b.definition.xp, s.progression.highestSafeDepth);
@@ -296,4 +439,29 @@ export function settleNecromanceVictory(s: NecromanceSave, c: Command) {
   s.progression.rewards[rewardId] = { preAcquisitionOwnedIds: owned, grants }; s.inventory.wallet.col += b.definition.col;
   if ((isCampaignHunt(s) ? campaignBodyEligible(s) : !hasOpeningRuntime(s) || openingBodyEligible(s)) && !b.storyActor && regionalBodyEligible(s)) s.ownership.opportunities.push({ opportunityId: stableId('opportunity', b.encounterId), bodyId: stableId('body', b.encounterId), encounterId: b.encounterId, victoryResultId, speciesId: b.definition.speciesId, choice: null, individualId: null });
   emitNecromanceEvent(s, c, 'GROWTH_GRANTED', { rewardId, preAcquisitionOwnedIds: owned, grants });
+  if (hasEquipmentSystem(s) && s.inventory.equipment) {
+    const gainedLevels = s.progression.necromancy.level - prevNecroLevel;
+    if (gainedLevels > 0 && s.progression.linkAllocation) {
+      s.progression.linkAllocation.hpPoints += gainedLevels;
+      s.progression.linkAllocation.atkPoints += gainedLevels;
+      s.progression.linkAllocation.defPoints += gainedLevels;
+    }
+    const eq = s.inventory.equipment;
+    eq.lottery.unlockedDepth = Math.max(eq.lottery.unlockedDepth, b.depth);
+    const dropSeed = parseInt(sha256(canonicalJson([s.worldId, b.encounterId, eq.lottery.uniquePityPoints])).slice(0, 8), 16);
+    const rank = b.storyActor ? 'FLOOR_BOSS' : b.definition.rank;
+    const drop = NecromanceEquipmentRules.rollBattleDrop({
+      worldId: s.worldId, encounterId: b.encounterId, depth: b.depth, rank, rngState: dropSeed, lottery: eq.lottery,
+    });
+    eq.lottery = drop.nextLottery;
+    if (eq.items.length < necromanceEquipmentTuning.maxInventoryItems && !eq.items.some(i => i.id === drop.item.id)) {
+      eq.items.push(drop.item);
+      emitNecromanceEvent(s, c, 'EQUIPMENT_DROPPED', { encounterId: b.encounterId, item: drop.item, autoDismantled: false });
+    } else {
+      const gain = NecromanceEquipmentRules.dismantleValue(drop.item);
+      s.inventory.wallet.col += gain.col;
+      s.inventory.wallet.researchRemnants += gain.remnants;
+      emitNecromanceEvent(s, c, 'EQUIPMENT_DROPPED', { encounterId: b.encounterId, item: drop.item, autoDismantled: true, colGained: gain.col, remnantsGained: gain.remnants });
+    }
+  }
 }

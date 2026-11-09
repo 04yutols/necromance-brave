@@ -140,6 +140,10 @@ async function commit(operation?: Operation) {
       }
       if (operation.kind === 'WORLD_BUY_MEDICINE') notice = '携行薬を1個買いました。';
       else if (operation.kind === 'CAMPAIGN_REFIT') notice = '予備武器に持ち替えました。';
+      else if (operation.kind === 'EQUIP_ITEM') notice = '装備を変更しました。';
+      else if (operation.kind === 'UPGRADE_ITEM') notice = '装備を強化しました。';
+      else if (operation.kind === 'DISMANTLE_ITEM') notice = '装備を分解しました。';
+      else if (operation.kind === 'ALLOCATE_LINK_POINTS') notice = '死霊連結補正を配分しました。';
       else if (operation.kind === 'WORLD_USE_MEDICINE') notice = '主人公の傷を手当てしました。';
       else if (operation.kind === 'RETURN') notice = '拠点へ帰還しました。';
       else if (wasFighting && !battleActive()) {

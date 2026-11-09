@@ -5,8 +5,9 @@ import { NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_FORT_VERSION, NEC
   campaignFinaleRules as Finale, campaignCommanderRules as Commander,
   NECROMANCE_CAMPAIGN_ROUTE_VERSION, campaignRouteRules, campaignEntryRules as Rules, NecromanceCampaignPackage,
   necromanceCampaignTravel, supportsNecromanceCampaignStage,
-  NECROMANCE_REGIONAL_GENERATOR, NecromanceRegionalRules } from '@necromance/cardinal-engine';
-import { emitNecromanceEvent as emit, stableId } from '../necromance/NecromanceRuntime.js';
+  NECROMANCE_REGIONAL_GENERATOR, NecromanceRegionalRules,
+  hasNecromanceEquipmentSystem, hasNecromanceCommanderStage, NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning } from '@necromance/cardinal-engine';
+import { emitNecromanceEvent as emit, stableId, actorStats } from '../necromance/NecromanceRuntime.js';
 import type { Command, NecromanceSave, Operation } from '../necromance/NecromanceState.js';
 import { fail } from '../necromance/NecromanceValidation.js';
 
@@ -42,7 +43,7 @@ export interface CampaignProgress {
   resistanceResultId?: string;
   watcherResultId?: string;
 }
-const hasCommander = (s: NecromanceSave) => s.rules.rulesetVersion === NECROMANCE_CAMPAIGN_COMMANDER_VERSION;
+const hasCommander = (s: NecromanceSave) => hasNecromanceCommanderStage(s.rules.rulesetVersion);
 const hasFinale = (s: NecromanceSave) => supportsNecromanceCampaignStage(s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_FINALE_VERSION);
 const hasThroneApproach = (s: NecromanceSave) => supportsNecromanceCampaignStage(s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION);
 const hasCastleGate = (s: NecromanceSave) => supportsNecromanceCampaignStage(s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION);
@@ -75,10 +76,21 @@ const isFinaleDepth = (s: NecromanceSave) => hasFinale(s) && s.campaign!.depth =
 const canConfrontMonarch = (s: NecromanceSave) => isFinaleDepth(s) && Boolean(s.campaign!.throneApproachResultId) && !s.campaign!.monarchVictoryResultId;
 function availableRefitDepth(s: NecromanceSave) {
   const depth = s.campaign!.depth;
-  if (!s.campaign!.active || s.expedition.location !== 'SAFE' || s.inventory.weapon.depth >= depth) return null;
-  return (hasTemple(s) && depth === Temple.campDepth || hasForest(s) && depth === Forest.campDepth ||
+  if (!s.campaign!.active || s.expedition.location !== 'SAFE') return null;
+  const isCamp = (hasTemple(s) && depth === Temple.campDepth || hasForest(s) && depth === Forest.campDepth ||
     hasCastleGate(s) && depth === CastleGate.campDepth || hasThroneApproach(s) && depth === Throne.approachStartsAt ||
-    hasFinale(s) && depth === Finale.campDepth || hasCommander(s) && depth === Fort.campDepth) ? depth : null;
+    hasFinale(s) && depth === Finale.campDepth || hasCommander(s) && depth === Fort.campDepth);
+  if (!isCamp) return null;
+  if (hasNecromanceEquipmentSystem(s.rules.rulesetVersion) && s.inventory.equipment) {
+    const eq = s.inventory.equipment;
+    const hasUnderleveledSlot = NECROMANCE_EQUIPMENT_SLOTS.some(slot => {
+      const item = eq.items.find(i => i.id === eq.equipped[slot]);
+      return !item || item.depth < depth;
+    });
+    return hasUnderleveledSlot ? depth : null;
+  }
+  if (s.inventory.weapon.depth >= depth) return null;
+  return depth;
 }
 function contactAt(s: NecromanceSave) {
   const { depth } = s.campaign!;
@@ -195,6 +207,10 @@ export function resolveCampaignOperation(s: NecromanceSave, c: Command,
     case 'CAMPAIGN_SURVEY':
       if (!state.active || !needsSurvey(s)) fail('CAMPAIGN_SURVEY_UNAVAILABLE');
       state.surveyed.push(state.depth);
+      if (hasNecromanceEquipmentSystem(s.rules.rulesetVersion) && s.inventory.equipment) {
+        s.inventory.equipment.lottery.unlockedDepth = Math.max(s.inventory.equipment.lottery.unlockedDepth, state.depth);
+        s.inventory.equipment.lottery.cachedBaseUniqueRate = Math.min(necromanceEquipmentTuning.maxBaseUniqueRate, s.inventory.equipment.lottery.cachedBaseUniqueRate + necromanceEquipmentTuning.baseUniqueRatePerMilestone);
+      }
       if (isBasinRescue(s)) state.tradeRecordId = stableId('campaign_trade_record', s.worldId, state.depth);
       emit(s, c, 'CAMPAIGN_SURVEYED', { depth: state.depth, ownerId: s.identity.protagonistId,
         ...(isBasinRescue(s) ? { tradeRecordId: state.tradeRecordId } : {}) });
@@ -203,7 +219,42 @@ export function resolveCampaignOperation(s: NecromanceSave, c: Command,
       const depth = availableRefitDepth(s);
       if (depth === null) fail('CAMPAIGN_REFIT_UNAVAILABLE');
       const previousWeaponId = s.inventory.weapon.id;
-      s.inventory.weapon = { id: stableId('campaign_weapon', s.worldId, depth), depth };
+      if (hasNecromanceEquipmentSystem(s.rules.rulesetVersion) && s.inventory.equipment) {
+        const eq = s.inventory.equipment;
+        for (const slot of NECROMANCE_EQUIPMENT_SLOTS) {
+          const currentItem = eq.items.find(i => i.id === eq.equipped[slot]);
+          if (!currentItem || currentItem.depth < depth) {
+            const archetype = currentItem?.archetype ?? 'BASTION';
+            const newItemId = stableId('campaign_equip', s.worldId, slot, depth);
+            const newItem = NecromanceEquipmentRules.buildItem({
+              id: newItemId,
+              slot,
+              archetype,
+              rarity: 'COMMON',
+              depth,
+              plusLevel: 0,
+            });
+            const oldIdx = eq.items.findIndex(i => i.id === currentItem?.id);
+            if (oldIdx >= 0) {
+              eq.items[oldIdx] = newItem;
+            } else if (eq.items.length < necromanceEquipmentTuning.maxInventoryItems) {
+              eq.items.push(newItem);
+            }
+            eq.equipped[slot] = newItem.id;
+          }
+        }
+        s.inventory.weapon = { id: eq.equipped.WEAPON, depth };
+        const heroStats = actorStats(s, s.identity.protagonistId);
+        s.inventory.resourcesByOwner[s.identity.protagonistId] = { hp: heroStats.maxHp, sp: heroStats.maxSp };
+        for (const id of s.ownership.ownedIds) {
+          if (s.actors.undeadById[id]?.dispersedExpeditionId === null) {
+            const uStats = actorStats(s, id);
+            s.inventory.resourcesByOwner[id] = { hp: uStats.maxHp, sp: uStats.maxSp };
+          }
+        }
+      } else {
+        s.inventory.weapon = { id: stableId('campaign_weapon', s.worldId, depth), depth };
+      }
       emit(s, c, 'CAMPAIGN_WEAPON_REFITTED', { ownerId: s.identity.protagonistId, previousWeaponId, weapon: { ...s.inventory.weapon } });
       return true;
     }
@@ -277,6 +328,10 @@ export function resolveCampaignOperation(s: NecromanceSave, c: Command,
       for (const factId of scene.grantsFacts) {
         facts[factId] = { sourceResultId: resultId, observationId: stableId('campaign_fact', resultId, factId),
           observedByCommandId: c.commandId, observedAtRevision: s.revision + 1 };
+      }
+      if (hasNecromanceEquipmentSystem(s.rules.rulesetVersion) && s.inventory.equipment) {
+        s.inventory.equipment.lottery.unlockedDepth = Math.max(s.inventory.equipment.lottery.unlockedDepth, state.depth);
+        s.inventory.equipment.lottery.cachedBaseUniqueRate = Math.min(necromanceEquipmentTuning.maxBaseUniqueRate, s.inventory.equipment.lottery.cachedBaseUniqueRate + necromanceEquipmentTuning.baseUniqueRatePerMilestone);
       }
       const groupKey = resultId + ':' + scene.beatId;
       s.presentation!.narrative!.entries.push({ entryId: stableId('story_entry', s.worldId, groupKey), sceneId: scene.beatId,

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { NECROMANCE_OPENING_VERSION, NecromanceExecutionRules as R, NecromanceRules as F, NecromanceOpeningRules,
-  canonicalJson, sha256, MASTER_PROVENANCE } from '@necromance/cardinal-engine';
+  canonicalJson, sha256, MASTER_PROVENANCE, hasNecromanceEquipmentSystem } from '@necromance/cardinal-engine';
 import { createNecromanceGame, applyNecromanceCommand, abilityUnavailable, decodeNecromanceSave, encodeNecromanceSave, getNecromanceOpeningProgress } from '@necromance/core-runtime';
 import type { NecromanceSave, NewNecromanceGame, Command, Operation, CombatControl } from '@necromance/core-runtime';
 export const NECROMANCE_OPENING_AUDIT_CONTRACT = {
@@ -23,10 +23,13 @@ export function chooseOpeningAuditInput(s: NecromanceSave): Operation {
   const b = s.combat!, ctrl = b.control!, hero = s.identity.protagonistId, enemy = b.participants.find(p => p.role === 'ENEMY')!.id;
   if (b.phase === 'AUTO_PENDING') return { kind: 'ADVANCE' };
   const intent = ctrl.enemyIntent; let abilityId = 'NRA_HERO_ATTACK', targetId = enemy;
+  const heroActor = b.participants.find(p => p.id === hero)!;
+  const guardWindow = !hasNecromanceEquipmentSystem(s.rules.rulesetVersion) ||
+    (intent !== null && b.count + R.wait(F.ability('NRA_HERO_ATTACK').nextWait, heroActor.stats.agi) >= intent.resolveAt);
   if (intent && b.count >= ctrl.interruptImmuneUntil && !abilityUnavailable(s, hero, 'NRA_BIND', enemy)) abilityId = 'NRA_BIND';
-  else if (intent && !ctrl.effects.some(e => e.kind === 'GUARD' && e.targetId === intent.targetId) && !abilityUnavailable(s, hero, 'NRA_HERO_GUARD', intent.targetId)) { abilityId = 'NRA_HERO_GUARD'; targetId = intent.targetId; }
+  else if (intent && guardWindow && !ctrl.effects.some(e => e.kind === 'GUARD' && e.targetId === intent.targetId) && !abilityUnavailable(s, hero, 'NRA_HERO_GUARD', intent.targetId)) { abilityId = 'NRA_HERO_GUARD'; targetId = intent.targetId; }
   else if (!abilityUnavailable(s, hero, 'NRA_HERO_BREAK', enemy) && s.inventory.resourcesByOwner[hero].sp >= 35) abilityId = 'NRA_HERO_BREAK';
-  else if (intent?.targetId === hero && intent.resolveAt <= b.count + R.wait(F.ability('NRA_HERO_ATTACK').nextWait, b.participants.find(p => p.id === hero)!.stats.agi)) { abilityId = 'NRA_HERO_DEFEND'; targetId = hero; }
+  else if (intent?.targetId === hero && intent.resolveAt <= b.count + R.wait(F.ability('NRA_HERO_ATTACK').nextWait, heroActor.stats.agi)) { abilityId = 'NRA_HERO_DEFEND'; targetId = hero; }
   const wisp = b.participants.find(p => p.role === 'UNDEAD' && s.actors.undeadById[p.id].origin.speciesId === 'NRS_WISP' && s.inventory.resourcesByOwner[p.id].hp > 0);
   const directive = intent && wisp && abilityId !== 'NRA_BIND' && b.count >= ctrl.interruptImmuneUntil && !abilityUnavailable(s, wisp.id, 'NRA_DISRUPT', enemy)
     ? { actorId: wisp.id, abilityId: 'NRA_DISRUPT', targetId: enemy } : null;
