@@ -1,17 +1,17 @@
 {
   "specVersion": "NB-DEVICE-METRICS-1.0.0",
-  "timestamp": "2026-11-11T05:20:04.352Z",
+  "timestamp": "2026-11-11T07:55:08.074Z",
   "phases": {
     "commandLatency": {
       "sampleCount": 45,
       "inputAcceptedP50Ms": 0,
-      "inputAcceptedP95Ms": 0,
+      "inputAcceptedP95Ms": 0.1,
       "saveCommittedP50Ms": 15.7,
       "saveCommittedP95Ms": 17.5,
       "presentationStartedP50Ms": 17.9,
-      "presentationStartedP95Ms": 19.8,
-      "controlRestoredP50Ms": 18,
-      "controlRestoredP95Ms": 331.3,
+      "presentationStartedP95Ms": 20.6,
+      "controlRestoredP50Ms": 18.1,
+      "controlRestoredP95Ms": 330,
       "maxInputAcceptedMs": 0.1,
       "provisionalP95TargetMet": true
     },
@@ -22,19 +22,19 @@
         {
           "cycle": 1,
           "revision": 58,
-          "domNodeCount": 118,
+          "domNodeCount": 121,
           "location": "B0"
         },
         {
           "cycle": 2,
           "revision": 59,
-          "domNodeCount": 85,
+          "domNodeCount": 105,
           "location": "D1_ENTRY"
         },
         {
           "cycle": 3,
           "revision": 59,
-          "domNodeCount": 85,
+          "domNodeCount": 105,
           "location": "D1_ENTRY"
         }
       ],

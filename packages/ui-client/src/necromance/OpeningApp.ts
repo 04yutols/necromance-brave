@@ -7,7 +7,7 @@ import { abilityName, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
 import { diagnostic, openingCommand, openingError } from './OpeningChoices.js';
 import { nav, openingView, tabs } from './OpeningView.js';
-import type { Tab, Selections } from './OpeningView.js';
+import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
 import '../ui-theme.css';
 import '../style.css';
 import './display.css';
@@ -30,6 +30,7 @@ const standardTurnDelay = 320;
 const routineUndeadDelay = 48;
 let automaticTurnDelay = standardTurnDelay;
 let commands = new Map<string, Operation>();
+let currentPrimaryAction: PrimaryAction | undefined;
 const battleActive = () => save?.combat && save.combat.phase !== 'SETTLED';
 
 interface OpeningMetricSample {
@@ -132,39 +133,53 @@ function render(preserveFocus = false) {
   } else {
     const view = openingView(save, tab, values, notice);
     commands = view.commands;
+    currentPrimaryAction = view.primaryAction;
+    let primaryHtml = '';
+    if (view.primaryAction) {
+      const pa = view.primaryAction;
+      const tabAttr = pa.tab ? `data-tab="${esc(pa.tab)}"` : '';
+      const disabledAttr = pa.disabled ? `disabled aria-description="${esc(pa.reason ?? '')}"` : '';
+      primaryHtml = `<div class="nb-primary-action-deck"><button type="button" class="nb-primary-btn" data-primary-action="${esc(pa.id)}" ${tabAttr} ${disabledAttr}><span>${esc(pa.label)}</span></button></div>`;
+    }
     root.innerHTML = frame(view.html,
-      `<nav class="no-nav" aria-label="序盤の画面">${Object.entries(tabs).map(([id, title]) => nav(id as Tab, title, tab === id)).join('')}</nav>`);
+      `${primaryHtml}<nav class="no-nav" aria-label="序盤の画面">${Object.entries(tabs).map(([id, title]) => nav(id as Tab, title, tab === id)).join('')}</nav>`);
   }
   const replacement = focusKey && focusId ?
     root.querySelector<HTMLElement>(`[data-${focusKey === 'battlePanel' ? 'battle-panel' : focusKey}="${CSS.escape(focusId)}"]:not(:disabled)`) : null;
   if (preserveFocus) (replacement ?? root.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
 }
 
-async function load() {
+let loadPromise: Promise<void> | null = null;
+
+function load(): Promise<void> {
   busy = true;
-  try {
-    save = await store.load();
-    playback.cues = [];
-    if (save && save.rules.rulesetVersion !== NECROMANCE_NARRATIVE_VERSION && !isNecromanceWorldVersion(save.rules.rulesetVersion)) {
+  loadPromise = (async () => {
+    try {
+      save = await store.load();
+      playback.cues = [];
+      if (save && save.rules.rulesetVersion !== NECROMANCE_NARRATIVE_VERSION && !isNecromanceWorldVersion(save.rules.rulesetVersion)) {
+        needsReload = true;
+        notice = 'この保存の実行版に対応する画面で開いてください。';
+      } else {
+        needsReload = false;
+        notice = '';
+        resumed = Boolean(battleActive());
+        if (save?.presentation?.narrative?.cursor) {
+          tab = 'quests';
+          values.questCategory = 'story';
+        } else if (save?.campaign?.active || save?.expedition.location === 'FIELD') tab = 'explore';
+      }
+    } catch {
       needsReload = true;
-      notice = 'この保存の実行版に対応する画面で開いてください。';
-    } else {
-      needsReload = false;
-      notice = '';
-      resumed = Boolean(battleActive());
-      if (save?.presentation?.narrative?.cursor) {
-        tab = 'quests';
-        values.questCategory = 'story';
-      } else if (save?.campaign?.active || save?.expedition.location === 'FIELD') tab = 'explore';
+      notice = '保存を読み込めませんでした。ブラウザーの保存設定を確認して読み直してください。';
+    } finally {
+      busy = false;
+      render();
+      scheduleAutomaticTurn();
+      loadPromise = null;
     }
-  } catch {
-    needsReload = true;
-    notice = '保存を読み込めませんでした。ブラウザーの保存設定を確認して読み直してください。';
-  } finally {
-    busy = false;
-    render();
-    scheduleAutomaticTurn();
-  }
+  })();
+  return loadPromise;
 }
 
 async function commit(operation?: Operation) {
@@ -261,9 +276,97 @@ function hapticPulse(ms = 8) {
   }
 }
 
-root.addEventListener('click', event => {
+function showRipple(clientX: number, clientY: number, stage: HTMLElement) {
+  const rect = stage.getBoundingClientRect();
+  const ripple = document.createElement('div');
+  ripple.className = 'nb-anywhere-ripple';
+  ripple.style.left = `${clientX - rect.left}px`;
+  ripple.style.top = `${clientY - rect.top}px`;
+  stage.appendChild(ripple);
+  ripple.addEventListener('animationend', () => ripple.remove());
+  setTimeout(() => ripple.remove(), 450);
+}
+
+function getProgressionAction(): Operation | undefined {
+  if (commands.has('advance')) return commands.get('advance');
+  const isStoryReading = Boolean(save?.presentation?.narrative?.cursor);
+  const isExploration = tab === 'explore';
+  if ((isStoryReading || isExploration) && currentPrimaryAction?.operation) {
+    return currentPrimaryAction.operation;
+  }
+  return undefined;
+}
+
+let longPressTimer: ReturnType<typeof setTimeout> | undefined;
+let fastSkipInterval: ReturnType<typeof setInterval> | undefined;
+let didFastSkip = false;
+
+function clearLongPress() {
+  if (longPressTimer) {
+    clearTimeout(longPressTimer);
+    longPressTimer = undefined;
+  }
+  if (fastSkipInterval) {
+    clearInterval(fastSkipInterval);
+    fastSkipInterval = undefined;
+  }
+}
+
+root.addEventListener('pointerdown', event => {
+  clearLongPress();
+  const target = event.target instanceof Element ? event.target : null;
+  if (!target || target.closest('button, a, input, select, textarea, label')) return;
+  const stage = root.querySelector<HTMLElement>('[data-opening-stage]');
+  if (!stage || !stage.contains(target)) return;
+
+  const initialOp = getProgressionAction();
+  if (!initialOp) return;
+
+  longPressTimer = setTimeout(() => {
+    didFastSkip = true;
+    showRipple(event.clientX, event.clientY, stage);
+    fastSkipInterval = setInterval(() => {
+      const nextOp = getProgressionAction();
+      if (nextOp && !busy && !needsReload) {
+        hapticPulse(6);
+        void commit(nextOp);
+      } else if (!nextOp) {
+        clearLongPress();
+      }
+    }, 120);
+  }, 500);
+});
+
+root.addEventListener('pointerup', clearLongPress);
+root.addEventListener('pointercancel', clearLongPress);
+root.addEventListener('pointerleave', clearLongPress);
+
+root.addEventListener('click', async event => {
+  if (loadPromise) await loadPromise;
   const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button') : null;
-  if (!target || target.disabled || busy || finishingHit) return;
+  if (!target) {
+    // Anywhere-tap: Stage blank space or text click
+    const clickTarget = event.target instanceof Element ? event.target : null;
+    const isInteractive = clickTarget?.closest('button, a, input, select, textarea, label');
+    const stage = root.querySelector<HTMLElement>('[data-opening-stage]');
+    if (!isInteractive && stage && clickTarget && stage.contains(clickTarget) && !busy && !needsReload) {
+      if (didFastSkip) {
+        didFastSkip = false;
+        return;
+      }
+      if (finishingHit) {
+        return;
+      }
+      const progOp = getProgressionAction();
+      if (progOp) {
+        hapticPulse(10);
+        showRipple(event.clientX, event.clientY, stage);
+        void commit(progOp);
+      }
+    }
+    return;
+  }
+  if (target.disabled || busy || finishingHit) return;
   hapticPulse(10);
   if ('reload' in target.dataset) { void load(); return; }
   if (needsReload) return;
@@ -275,13 +378,115 @@ root.addEventListener('click', event => {
     render(true);
     return;
   }
+  if (target.dataset.primaryAction) {
+    if (currentPrimaryAction?.operation) {
+      void commit(currentPrimaryAction.operation);
+      return;
+    }
+    const paId = target.dataset.primaryAction;
+    const op = commands.get(paId);
+    if (op) {
+      void commit(op);
+      return;
+    }
+    if (currentPrimaryAction?.tab && Object.hasOwn(tabs, currentPrimaryAction.tab)) {
+      tab = currentPrimaryAction.tab;
+      render(true);
+      return;
+    }
+  }
+  if (target.dataset.quickSlot) {
+    const slot = target.dataset.quickSlot;
+    values.quickSlot = values.quickSlot === slot ? '' : slot;
+    render(true);
+    return;
+  }
+  if (target.dataset.quickClose) {
+    values.quickSlot = '';
+    render(true);
+    return;
+  }
+  if (target.dataset.quickAction && save) {
+    const act = target.dataset.quickAction;
+    const slotIdx = Number(target.dataset.slot) - 1;
+    const actorId = target.dataset.actorId;
+    const deployed = [...save.ownership.deployedIds];
+    if (act === 'remove') {
+      const curId = deployed[slotIdx];
+      if (curId) {
+        void commit({ kind: 'PREPARE', core: save.progression.core, deployedIds: deployed.filter(id => id !== curId) });
+      }
+      values.quickSlot = '';
+      return;
+    }
+    if (act === 'swap' && actorId) {
+      if (slotIdx < deployed.length) {
+        deployed[slotIdx] = actorId;
+      } else {
+        deployed.push(actorId);
+      }
+      void commit({ kind: 'PREPARE', core: save.progression.core, deployedIds: deployed });
+      values.quickSlot = '';
+      return;
+    }
+    if (act === 'reconstruct' && actorId) {
+      void commit({ kind: 'RECONSTRUCT', individualId: actorId });
+      return;
+    }
+  }
+  if (target.dataset.slotSwitch) {
+    values.equipmentSlot = target.dataset.slotSwitch;
+    render(true);
+    return;
+  }
+  if (target.dataset.equipItemId) {
+    void commit({ kind: 'EQUIP_ITEM', itemId: target.dataset.equipItemId });
+    return;
+  }
+  const registeredOp = commands.get((battleActive() ? target.dataset.command : target.dataset.run) ?? '');
+  if (registeredOp) {
+    void commit(registeredOp);
+    return;
+  }
+  if (target.dataset.rosterAction && target.dataset.actorId && save) {
+    const act = target.dataset.rosterAction;
+    const actorId = target.dataset.actorId;
+    const deployed = save.ownership.deployedIds;
+    if (act === 'remove') {
+      void commit({ kind: 'PREPARE', core: save.progression.core, deployedIds: deployed.filter(id => id !== actorId) });
+      return;
+    }
+    if (act === 'add') {
+      if (deployed.length < 3 && !deployed.includes(actorId)) {
+        void commit({ kind: 'PREPARE', core: save.progression.core, deployedIds: [...deployed, actorId] });
+      }
+      return;
+    }
+    if (act === 'reconstruct') {
+      void commit({ kind: 'RECONSTRUCT', individualId: actorId });
+      return;
+    }
+    if (act === 'catch-up') {
+      void commit({ kind: 'CATCH_UP', individualId: actorId });
+      return;
+    }
+    if (act === 'toggle-policy') {
+      const actor = save.actors.undeadById[actorId];
+      if (actor) {
+        const policies = ['ASSAULT', 'GUARD', 'DISRUPT'] as const;
+        const curIdx = policies.indexOf(actor.policy as any);
+        const next = policies[(curIdx + 1) % policies.length];
+        values['policy-' + actorId] = next;
+        void commit({ kind: 'PREPARE_TACTICS', loadout: save.progression.training!.loadout, policies: { [actorId]: next } });
+        return;
+      }
+    }
+  }
   if (target.dataset.battlePanel && battleActive()) {
     battleChoices.battlePanel = target.dataset.battlePanel;
     render(true);
     return;
   }
-  const operation = commands.get((battleActive() ? target.dataset.command : target.dataset.run) ?? '');
-  if (operation) void commit(operation);
 });
 
 root.addEventListener('change', event => {
@@ -292,4 +497,5 @@ root.addEventListener('change', event => {
   render(true);
 });
 
+render();
 void load();

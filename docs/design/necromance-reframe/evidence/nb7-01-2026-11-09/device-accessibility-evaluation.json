@@ -1,6 +1,6 @@
 {
   "specVersion": "NB-DEVICE-ACCESSIBILITY-1.0.0",
-  "timestamp": "2026-11-11T05:19:17.809Z",
+  "timestamp": "2026-11-11T07:54:46.277Z",
   "checks": {
     "safeAreas": {
       "iPhone 13/14 (390x844)": {
@@ -34,7 +34,7 @@
       "noHorizontalClipping": true,
       "allowsVerticalScroll": true,
       "minControlWidth": 64.796875,
-      "minControlHeight": 78.78125,
+      "minControlHeight": 62.171875,
       "allControlsAbove44px": true
     },
     "keyboardAndFocus": {
