@@ -83,8 +83,9 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const duelProgress = commanderDuel ? '<p class="nb-intent" data-duel-progress>構えの妨害 ' +
     (ctrl.metrics.interrupts >= campaignCommanderRules.resolution.interrupts ? '済' : '未') + ' / 主人公の一撃 ' +
     (ctrl.metrics.heroDamage >= campaignCommanderRules.resolution.heroDamage ? '済' : '未') + '</p>' : '';
+  const pending = ctrl.pendingDirective;
   const order = [...alive].filter(actor => actor.role !== 'RESCUE').sort((a, b) => a.nextAt - b.nextAt || a.tieKey - b.tieKey);
-  const orderHtml = order.map(actor => `<li data-next-at="${actor.nextAt}" data-active="${actor.id === battle.activeId}">
+  const orderHtml = order.map(actor => `<li data-next-at="${actor.nextAt}" data-active="${actor.id === battle.activeId}" data-role="${actor.role}" data-actor-id="${esc(actor.id)}"${pending && pending.actorId === actor.id ? ' data-directive-target="true"' : ''}>
     <span>${actor.id === battle.activeId ? '次' : actor.nextAt}</span><b>${esc(actorLabel(actor))}</b></li>`).join('');
   const vital = (actor: Participant) => {
     const current = save.inventory.resourcesByOwner[actor.id];
@@ -93,7 +94,6 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       <span>HP ${current.hp}/${actor.stats.maxHp}${actor.role !== 'ENEMY' ? '　SP ' + current.sp + '/' + actor.stats.maxSp : ''}</span></div>`;
   };
 
-  const pending = ctrl.pendingDirective;
   const orderOptions: Option[] = [['keep', pending ? '現在の予約を維持' : '指示なし']];
   if (pending) orderOptions.push(['cancel', '現在の予約を取消']);
   orderOptions.push(...undead.map(actor => [actor.id, '指示先　' + actorLabel(actor)] as const));
@@ -183,7 +183,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
         '魔王 HP ' + Math.ceil(save.inventory.resourcesByOwner[enemy.id].hp / enemy.stats.maxHp * 100) + '%' :
         '敵 HP ' + save.inventory.resourcesByOwner[enemy.id].hp + '/' + enemy.stats.maxHp}</p>${monarchBattle ? '' : cueMarkup}
       ${commanderDuel || monarchBattle ? actionControls : allyTarget}
-      ${directive || policyActor && policy !== currentPolicy || mode !== 'NONE' ? `<p class="nt-note">同時確定 ${directive === 'CANCEL' ? '予約取消' : directive ? '指示1件' : ''} ${policyActor && policy !== currentPolicy ? '方針変更' : ''} ${mode === 'ACTIVATE' ? '魔神化起動' : mode === 'DISMISS' ? '魔神化解除' : ''}</p>` : ''}
+      ${directive || policyActor && policy !== currentPolicy || mode !== 'NONE' ? `<p class="nt-note" data-directive-pending="true">同時確定 ${directive === 'CANCEL' ? '予約取消' : directive ? '指示1件' : ''} ${policyActor && policy !== currentPolicy ? '方針変更' : ''} ${mode === 'ACTIVATE' ? '魔神化起動' : mode === 'DISMISS' ? '魔神化解除' : ''}</p>` : ''}
       ${commanderDuel ? allyTarget : monarchBattle ? '' : actionControls}
       ${ready || paused || battle.phase === 'SETTLED' ? '' : automatic ? '<p>敵と死霊の行動が終わると、あなたの手番で止まります。</p>' :
           '<p>次の行動へ進むと、表示した手番を一つ解決します。</p>'}`,
@@ -210,18 +210,19 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   };
   const where = save.campaign?.active ? projectNecromanceCampaign(save).label : hasOpeningRuntime(save) ? getNecromanceOpeningProgress(save).location.label :
     ctrl.objective === 'RESCUE' ? '救援の検証戦' : '魔神化の検証戦';
+  const intentBadge = intent ? `<span class="nb-intent-badge" aria-hidden="true">${intent.kind === 'HEAVY' ? '警告: 強撃' : commanderDuel ? '警告: 崩し' : '警告: 呪詛'}</span> ` : '';
   const tabs = [['actions', '行動'], ['directive', '指示'], ['status', '状態'], ['form', '魔神化'], ['media', '演出']] as const;
   return { ready, commands, cueText, monarchBattle,
-    html: `<main class="no-stage nt-stage"${monarchBattle ? ' data-monarch-layout' : ''} data-phase="${battle.phase}" data-revision="${save.revision}" data-form="${form?.kind ?? ''}">
+    html: `<main class="no-stage nt-stage"${monarchBattle ? ' data-monarch-layout' : ''} data-phase="${battle.phase}" data-revision="${save.revision}" data-form="${form?.kind ?? ''}" data-intent-kind="${intent?.kind ?? 'NONE'}">
       <header class="nb-location"><h1 tabindex="-1">${esc(where)}</h1><span data-count>${battle.count} CTB</span></header>
-      <section class="nb-decision"><div><h2>${battle.phase === 'SETTLED' ? '戦闘の決着' : paused ? '世界時間は停止中' : ready ? 'あなたの手番' : esc(name(battle.activeId ?? '')) + (automatic ? 'の行動' : 'の行動待ち')}</h2>
+      <section class="nb-decision"${ready ? ' data-ready="true"' : ''}><div><h2>${battle.phase === 'SETTLED' ? '戦闘の決着' : paused ? '世界時間は停止中' : ready ? 'あなたの手番' : esc(name(battle.activeId ?? '')) + (automatic ? 'の行動' : 'の行動待ち')}</h2>${ready ? '<span class="nb-decision-badge" aria-hidden="true">COMMAND DECISION</span>' : ''}
       ${resumed ? '<p class="nb-resume">保存した行動順で再開。</p>' : ''}${statusText ? '<p>' + esc(statusText) + '</p>' : ''}</div>
       ${automatic && paused && field !== 'media' ? '<button type="button" data-command="world-pause" class="nb-primary">世界時間を再開</button>' : ''}
       ${commands.has('advance') ? '<button type="button" data-command="advance" class="nb-primary">次の行動へ</button>' : ''}</section>
-      <section class="nb-order" aria-label="行動順"><span>行動順</span><ol>${orderHtml}</ol></section>
-      <p class="nb-intent" data-intent>${esc(monarchBattle ? monarchIntent : intentText)}${monarchBattle && monarchResponse ? '<br>' + esc(monarchResponse) : ''}</p>${duelProgress}
+      <section class="nb-order" aria-label="行動順"><span class="nb-order-label">行動順</span><ol>${orderHtml}</ol></section>
+      <p class="nb-intent" data-intent data-intent-kind="${intent?.kind ?? 'NONE'}">${intentBadge}${esc(monarchBattle ? monarchIntent : intentText)}${monarchBattle && monarchResponse ? '<br>' + esc(monarchResponse) : ''}</p>${duelProgress}
       <div class="nt-tabs" role="group" aria-label="戦闘の表示">${tabs.map(([id, title]) =>
-        `<button type="button" data-battle-panel="${id}" aria-pressed="${field === id}">${title}</button>`).join('')}</div>
+        `<button type="button" data-battle-panel="${id}" aria-pressed="${field === id}"${id === 'form' && form?.kind === 'READY' ? ' data-form-ready="true"' : ''}>${title}</button>`).join('')}</div>
       <section class="nt-panel" data-battle-detail="${esc(field)}">${panels[field] ?? panels.actions}</section>
     </main>` };
 }

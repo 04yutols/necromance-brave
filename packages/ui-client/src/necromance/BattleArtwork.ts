@@ -3,7 +3,7 @@ import type { NecromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 
-const shapes: Record<NecromanceSilhouette | 'cursed-knight' | 'bound-predecessor' | 'monarch' | 'commander', string> = {
+export const shapes: Record<NecromanceSilhouette | 'cursed-knight' | 'bound-predecessor' | 'monarch' | 'commander', string> = {
   commander: `<path class="art-cloth" d="M22 18l-8 11-3 23 10-4 8 14 15-4 7-26-9-13z"/>
     <path class="art-metal" d="M22 28l12 5 13-6-4 16-10 9-13-10zM24 11l9-8 10 5-1 13-10 5-8-5zM22 44l-6 17h10l7-13 6 13h10l-6-18"/>
     <path class="art-metal" d="M19 23l-9 7 3 11 10-7zm26 0 8 4 2 9-10-1z"/>
@@ -52,6 +52,22 @@ const shapes: Record<NecromanceSilhouette | 'cursed-knight' | 'bound-predecessor
   unknown: `<path class="art-cloth" d="M9 50l10-22 17-11 18 14 9 20-17 7-21-2z"/><path class="art-light" d="M27 37h16"/>`,
 };
 
+export function undeadArtworkSvg(speciesId: string, state: 'deployed' | 'reserve' | 'dispersed'): string {
+  const shape = necromanceSilhouette('UNDEAD', speciesId);
+  return `<svg class="nb-undead-art-svg" viewBox="0 0 72 68" aria-hidden="true">
+    <ellipse cx="35" cy="62" rx="26" ry="4" class="art-shadow"/>
+    <ellipse cx="35" cy="62" rx="15" ry="2.2" class="art-shadow-core"/>
+    <g class="art-unit-shape">${shapes[shape]}</g>
+    <g class="art-sigil">
+      <circle cx="35" cy="39" r="26" class="art-sigil-outer"/>
+      <ellipse cx="35" cy="39" rx="25" ry="23"/>
+      <path class="art-sigil-star" d="M35 12l28 27-28 27L7 39z"/>
+      <path class="art-sigil-cross" d="M17 39h36M35 21v36"/>
+      <circle cx="35" cy="39" r="4.5" class="art-sigil-core"/>
+    </g>
+  </svg>`;
+}
+
 export function battleArtwork(save: NecromanceSave, name: (id: string) => string) {
   const battle = save.combat!, control = battle.control;
   const encounter = save.story?.encounters[battle.encounterId];
@@ -72,10 +88,27 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
       const ratio = Math.max(0, Math.min(100, resource.hp / actor.stats.maxHp * 100));
       return `<figure class="nb-unit" aria-label="${esc(roleLabels[actor.role] + '　' + name(actor.id))}"
         data-art-actor="${esc(actor.id)}" data-art-role="${actor.role}" data-shape="${shape}"
-        data-down="${resource.hp === 0}" data-tell="${actor.role === 'ENEMY' && !!control?.enemyIntent}" data-target="${control?.enemyIntent?.targetId === actor.id}">
-        <svg class="nb-silhouette" viewBox="0 0 72 68" aria-hidden="true"><ellipse cx="35" cy="62" rx="26" ry="4" class="art-shadow"/>
-        <g>${shapes[shape]}</g><g class="art-sigil"><ellipse cx="35" cy="39" rx="25" ry="23"/>
-        <path d="M35 12l28 27-28 27L7 39zM17 39h36M35 21v36"/></g></svg>
+        data-down="${resource.hp === 0}" data-tell="${actor.role === 'ENEMY' && !!control?.enemyIntent}" data-target="${control?.enemyIntent?.targetId === actor.id}"
+        data-active="${actor.id === battle.activeId}" data-directive="${Boolean(control?.pendingDirective && control.pendingDirective.actorId === actor.id)}">
+        <svg class="nb-silhouette" viewBox="0 0 72 68" aria-hidden="true">
+          <ellipse cx="35" cy="62" rx="26" ry="4" class="art-shadow"/>
+          <ellipse cx="35" cy="62" rx="15" ry="2.2" class="art-shadow-core"/>
+          ${shape === 'demon' ? `<g class="art-demon-flame" aria-hidden="true">
+            <path class="art-flame-outer" d="M25 46q-9-13-2-28q6 5 4 11q6-15 17-21q-3 10 4 13q8-15 16-7q-7 9-3 19q-4-3-8 0q-2 11-13 13z"/>
+            <path class="art-flame-inner" d="M29 42q-5-9-1-18q4 3 3 7q5-10 12-14q-1 6 3 9q6-10 11-4q-4 6-2 13q-3-2-6 0q-1 7-9 7z"/>
+          </g>` : ''}
+          ${actor.role === 'ENEMY' ? `<g class="art-enemy-aura" aria-hidden="true">
+            <path class="art-dread-wave" d="M9 58Q5 32 24 16Q35 6 48 12Q64 20 65 58"/>
+          </g>` : ''}
+          <g class="art-unit-shape">${shapes[shape]}</g>
+          <g class="art-sigil">
+            <circle cx="35" cy="39" r="26" class="art-sigil-outer"/>
+            <ellipse cx="35" cy="39" rx="25" ry="23"/>
+            <path class="art-sigil-star" d="M35 12l28 27-28 27L7 39z"/>
+            <path class="art-sigil-cross" d="M17 39h36M35 21v36"/>
+            <circle cx="35" cy="39" r="4.5" class="art-sigil-core"/>
+          </g>
+        </svg>
         <figcaption title="${esc(name(actor.id))}">${esc(actor.role === 'RESCUE' ? '生者' : name(actor.id))}</figcaption>
         <div class="nb-art-hp" role="meter" aria-label="${esc(name(actor.id))}のHP" aria-valuemin="0" aria-valuemax="${actor.stats.maxHp}" aria-valuenow="${resource.hp}">
           <span style="width:${ratio}%"></span></div>

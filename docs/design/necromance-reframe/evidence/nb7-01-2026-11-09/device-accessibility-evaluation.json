@@ -1,6 +1,6 @@
 {
   "specVersion": "NB-DEVICE-ACCESSIBILITY-1.0.0",
-  "timestamp": "2026-11-09T12:48:12.356Z",
+  "timestamp": "2026-11-11T05:19:17.809Z",
   "checks": {
     "safeAreas": {
       "iPhone 13/14 (390x844)": {
@@ -29,12 +29,12 @@
       }
     },
     "zoom200": {
-      "stageScrollWidth": 390,
-      "stageClientWidth": 390,
+      "stageScrollWidth": 388,
+      "stageClientWidth": 388,
       "noHorizontalClipping": true,
       "allowsVerticalScroll": true,
-      "minControlWidth": 61.359375,
-      "minControlHeight": 57.703125,
+      "minControlWidth": 64.796875,
+      "minControlHeight": 78.78125,
       "allControlsAbove44px": true
     },
     "keyboardAndFocus": {

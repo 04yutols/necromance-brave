@@ -1,12 +1,14 @@
 import { CardinalFloorScaler, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignEntryRules, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
   hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning } from '@necromance/cardinal-engine';
-import type { NecromanceCore, NecromancePolicy, NecromanceEquipmentSlot } from '@necromance/cardinal-engine';
+import type { NecromanceCore, NecromancePolicy, NecromanceEquipmentSlot, NecromanceEquipmentItem } from '@necromance/cardinal-engine';
 import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
   actorStats18 } from '@necromance/core-runtime';
 import type { Loadout, NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
 import { completedObjectives, explorationChoices, objective, unavailable } from './OpeningChoices.js';
+import { ProceduralWeaponAndPaperDollRenderer } from '../renderer/ProceduralWeaponAndPaperDollRenderer.js';
+import { undeadArtworkSvg } from './BattleArtwork.js';
 
 export const tabs = { home: '拠点', roster: '死霊', prep: '準備', quests: '依頼', explore: '探索' };
 export type Tab = keyof typeof tabs;
@@ -14,8 +16,23 @@ export type Selections = Record<string, string>;
 type Button = (id: string, label: string, operation: Operation, reason?: string) => string;
 type Option = readonly [string, string];
 
+function navIconSvg(id: Tab): string {
+  switch (id) {
+    case 'home':
+      return `<svg class="nb-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V21H9V15H15V21H20V10L12 3L4 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 7V10" stroke="currentColor" stroke-width="1.8"/></svg>`;
+    case 'roster':
+      return `<svg class="nb-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7.5 3 4 6.5 4 11C4 13.5 5.2 15.8 7 17.2V20H17V17.2C18.8 15.8 20 13.5 20 11C20 6.5 16.5 3 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="11" r="1.5" fill="currentColor"/><circle cx="15" cy="11" r="1.5" fill="currentColor"/><path d="M10 17V20M14 17V20" stroke="currentColor" stroke-width="1.6"/></svg>`;
+    case 'prep':
+      return `<svg class="nb-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L4 5V11C4 16.5 7.5 21.2 12 22C16.5 21.2 20 16.5 20 11V5L12 2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 7V15M9 10H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+    case 'quests':
+      return `<svg class="nb-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4H7.5C5.5 4 4 5.5 4 7.5S5.5 11 7.5 11H19V20H6C4.5 20 3 18.8 3 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M19 4C20.7 4 22 5.3 22 7V17C22 18.7 20.7 20 19 20" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="8" y1="7" x2="15" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="8" y1="15" x2="15" y2="15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+    case 'explore':
+      return `<svg class="nb-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><polygon points="12,6 14.5,10.5 19,12 14.5,13.5 12,18 9.5,13.5 5,12 9.5,10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+  }
+}
+
 export const nav = (id: Tab, label: string, current = false) =>
-  `<button type="button" data-tab="${id}" ${current ? 'aria-current="page"' : ''}>${esc(label)}</button>`;
+  `<button type="button" data-tab="${id}" ${current ? 'aria-current="page"' : ''}>${navIconSvg(id)}<span>${esc(label)}</span></button>`;
 const panel = (content: string) => '<section class="no-panel">' + content + '</section>';
 const controls = (...content: string[]) => '<div class="no-controls">' + content.join('') + '</div>';
 const detail = (label: string, value: string) => `<p><small>${esc(label)}</small> ${esc(value)}</p>`;
@@ -36,6 +53,169 @@ function comparison(save: NecromanceSave, ids: [string, string]) {
     ${statValues(save, id).slice(0, 5).map(value => `<td>${value}</td>`).join('')}</tr>`).join('');
   return `<table class="no-comparison" aria-label="能力の比較"><thead><tr><th scope="col">個体</th>
     ${statLabels.slice(0, 5).map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function rosterHud(save: NecromanceSave) {
+  const deployed = save.ownership.deployedIds;
+  const slots = [0, 1, 2].map(slotIndex => {
+    const actorId = deployed[slotIndex];
+    if (actorId && save.actors.undeadById[actorId]) {
+      const actor = save.actors.undeadById[actorId];
+      return `<div class="nb-hud-slot nb-hud-slot-filled" data-slot="${slotIndex + 1}">
+        <span class="nb-hud-slot-idx">枠${slotIndex + 1}</span>
+        <div class="nb-hud-slot-art" aria-hidden="true">${undeadArtworkSvg(actor.origin.speciesId, 'deployed')}</div>
+        <div class="nb-hud-slot-meta">
+          <span class="nb-hud-slot-name">${esc(actor.name)}</span>
+          <span class="nb-hud-slot-sub">Lv.${actor.growth.level} / ${policyNames[actor.policy]}</span>
+        </div>
+      </div>`;
+    }
+    return `<div class="nb-hud-slot nb-hud-slot-empty" data-slot="${slotIndex + 1}">
+      <span class="nb-hud-slot-idx">枠${slotIndex + 1}</span>
+      <span class="nb-hud-slot-empty-label">未出撃</span>
+    </div>`;
+  }).join('');
+  return `<div class="nb-roster-hud" aria-label="出撃3スロット配置">${slots}</div>`;
+}
+
+function undeadPortrait(save: NecromanceSave, actorId: string, state: 'deployed' | 'reserve' | 'dispersed') {
+  const actor = save.actors.undeadById[actorId];
+  const speciesId = actor.origin.speciesId;
+  const stateLabels = { deployed: '出撃中', reserve: '待機中', dispersed: '離散中' };
+  return `<div class="nb-roster-portrait" data-roster-state="${state}" aria-hidden="true">
+    <div class="nb-roster-frame">
+      <div class="nb-roster-art-box">${undeadArtworkSvg(speciesId, state)}</div>
+      <div class="nb-roster-frame-glimmer" aria-hidden="true"></div>
+      <div class="nb-roster-aura" aria-hidden="true"></div>
+    </div>
+    <div class="nb-roster-state-badge" data-state="${state}">${stateLabels[state]}</div>
+  </div>`;
+}
+
+function heroPortraitPanel(save: NecromanceSave) {
+  const depth = Math.max(1, Math.min(100, save.progression.highestSafeDepth || save.inventory.weapon.depth || 1));
+  const mainType = 'SWORD_1H';
+  const eq = save.inventory.equipment;
+  const equippedWeaponId = eq?.equipped?.WEAPON;
+  const equippedWeapon = eq?.items.find(i => i.id === equippedWeaponId);
+  const weaponName = equippedWeapon ? `${equippedWeapon.name}${equippedWeapon.plusLevel > 0 ? ` +${equippedWeapon.plusLevel}` : ''}` : `黒鉄の長剣 (深度 ${depth})`;
+  const weaponRarity = equippedWeapon ? equippedWeapon.rarity : 'COMMON';
+  const identity = {
+    seed: save.identity.seed,
+    subjectId: save.identity.protagonistId,
+    mainItemId: equippedWeapon ? equippedWeapon.id : `hero_weapon_d${depth}`,
+    mainRarity: weaponRarity as any,
+  };
+  const dollSvg = ProceduralWeaponAndPaperDollRenderer.paperDollSvg(mainType, depth, 'PLAYER', 'EMPTY', depth, identity);
+  const weaponSvg = ProceduralWeaponAndPaperDollRenderer.weapon(mainType, depth, 76, identity);
+  const heroLevel = save.progression.hero.level;
+  const necroLevel = save.progression.necromancy.level;
+
+  return `<div class="nb-hero-portrait-panel" aria-label="勇者の姿と主武器">
+    <div class="nb-hero-frame">
+      <div class="nb-hero-doll-box" aria-hidden="true">${dollSvg}</div>
+      <div class="nb-hero-frame-glimmer" aria-hidden="true"></div>
+      <div class="nb-hero-badge">
+        <span class="nb-hero-badge-title">勇者</span>
+        <span class="nb-hero-badge-lv">Lv.${heroLevel}</span>
+      </div>
+    </div>
+    <div class="nb-hero-weapon-showcase">
+      <div class="nb-hero-weapon-box" aria-hidden="true">${weaponSvg}</div>
+      <div class="nb-hero-weapon-info">
+        <div class="nb-hero-weapon-name">${esc(weaponName)}</div>
+        <div class="nb-hero-weapon-meta">深度 ${depth} / 死霊術 Lv.${necroLevel}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function equipmentDiffCard(equipped: NecromanceEquipmentItem, candidate: NecromanceEquipmentItem) {
+  const statsList = [
+    { label: '物攻', cur: equipped.stats.patk, next: candidate.stats.patk },
+    { label: '魔攻', cur: equipped.stats.matk, next: candidate.stats.matk },
+    { label: '物防', cur: equipped.stats.pdef, next: candidate.stats.pdef },
+    { label: '魔防', cur: equipped.stats.mdef, next: candidate.stats.mdef },
+    { label: 'HP', cur: equipped.stats.maxHp, next: candidate.stats.maxHp },
+    { label: '速度', cur: equipped.stats.agi, next: candidate.stats.agi },
+  ];
+  const items = statsList.map(s => {
+    const diff = s.next - s.cur;
+    const diffText = diff > 0 ? `+${diff}` : diff < 0 ? `${diff}` : '±0';
+    const diffCls = diff > 0 ? 'nb-diff-pos' : diff < 0 ? 'nb-diff-neg' : 'nb-diff-eq';
+    return `<div class="nb-equip-diff-item"><dt>${esc(s.label)}</dt><dd>${s.cur} → <b>${s.next}</b> <span class="nb-diff-badge ${diffCls}">${diffText}</span></dd></div>`;
+  }).join('');
+  const passive = candidate.signaturePassive ? `<p class="nb-equip-passive">固有特性: <b>${esc(candidate.signaturePassive)}</b></p>` : '';
+  return `<div class="nb-equip-diff-card" aria-label="武具性能の比較">
+    <div class="nb-equip-diff-head">
+      <span class="nb-equip-diff-name">${esc(candidate.name)}${candidate.plusLevel > 0 ? ` +${candidate.plusLevel}` : ''}</span>
+      <span class="nb-equip-rarity-badge" data-rarity="${candidate.rarity}">${candidate.rarity}</span>
+    </div>
+    <dl class="nb-equip-diff-grid">${items}</dl>
+    ${passive}
+  </div>`;
+}
+
+function equipmentSlotsBar(save: NecromanceSave, curSlot: NecromanceEquipmentSlot) {
+  const eq = save.inventory.equipment;
+  if (!eq) return '';
+  const slotLabels: Record<NecromanceEquipmentSlot, string> = {
+    WEAPON: '主武器', HEAD: '頭防具', BODY: '胴防具', ARM: '腕防具', ACCESSORY: '装飾品'
+  };
+  const items = NECROMANCE_EQUIPMENT_SLOTS.map(slot => {
+    const itemId = eq.equipped[slot];
+    const item = eq.items.find(i => i.id === itemId);
+    const active = slot === curSlot;
+    const name = item ? `${item.name}${item.plusLevel > 0 ? `+${item.plusLevel}` : ''}` : '未装備';
+    const rarity = item ? item.rarity : 'COMMON';
+    return `<div class="nb-slot-chip ${active ? 'is-active' : ''}" data-slot="${slot}" data-rarity="${rarity}">
+      <span class="nb-slot-chip-label">${slotLabels[slot]}</span>
+      <span class="nb-slot-chip-val">${esc(name)}</span>
+    </div>`;
+  }).join('');
+  return `<div class="nb-equip-slots-bar" aria-label="装備部位一覧">${items}</div>`;
+}
+
+function exploreProgressHud(save: NecromanceSave) {
+  const campaign = save.campaign?.active ? projectNecromanceCampaign(save) : null;
+  const progress = getNecromanceOpeningProgress(save);
+  const depth = campaign ? campaign.depth : progress.location.id === 'B0' ? 0 : Math.max(1, save.progression.highestSafeDepth || 1);
+  const locationName = campaign ? campaign.label : progress.location.label;
+  const isSafe = campaign ? (campaign.depth === campaignFortRules.campDepth || campaign.depth === campaignTempleRules.campDepth || campaign.depth === campaignBasinRules.campDepth || campaign.depth === campaignGatewayRules.campDepth || campaign.depth === campaignForestRules.campDepth || campaign.depth === campaignCastleGateRules.campDepth || campaign.depth === campaignThroneApproachRules.approachStartsAt) : progress.location.id === 'B0';
+  const depthPercent = Math.min(100, Math.max(4, depth));
+  return `<div class="nb-explore-hud" aria-label="探索進行状況">
+    <div class="nb-explore-hud-top">
+      <div class="nb-depth-indicator">
+        <span class="nb-depth-label">${depth === 0 ? '拠点' : `深度 ${depth}`}</span>
+        <span class="nb-depth-status-badge ${isSafe ? 'is-safe' : 'is-hostile'}">${isSafe ? '安全点' : '危険域'}</span>
+      </div>
+      <div class="nb-explore-site-name">${esc(locationName)}</div>
+    </div>
+    <div class="nb-depth-meter" role="progressbar" aria-valuenow="${depth}" aria-valuemin="0" aria-valuemax="100" aria-label="魔界深度">
+      <div class="nb-depth-meter-fill" style="width: ${depthPercent}%"></div>
+    </div>
+  </div>`;
+}
+
+function homeClockBanner(save: NecromanceSave) {
+  const tick = save.world ? save.world.tick : 0;
+  const paused = Boolean(save.world?.manualPause);
+  const contact = save.world?.contact ? projectNecromanceWorld(save).contact : null;
+  const clockSvg = `<svg class="nb-widget-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><polyline points="12 7 12 12 15 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  const supplySvg = `<svg class="nb-widget-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8H19L21 19H3L5 8Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 8V6C9 4.3 10.3 3 12 3C13.7 3 15 4.3 15 6V8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
+  return `<div class="nb-home-ribbon">
+    <div class="nb-world-clock-badge">
+      ${clockSvg}
+      <span class="nb-clock-title">魔界時間</span>
+      <span class="nb-clock-tick">${tick} tick</span>
+      <span class="nb-clock-status ${paused ? 'is-paused' : 'is-running'}">${paused ? '停止中' : '稼働中'}</span>
+    </div>
+    ${contact ? `<div class="nb-supply-badge">
+      ${supplySvg}
+      <span class="nb-supply-title">補給隊</span>
+      <span class="nb-supply-med">薬 ${contact.medicine}個</span>
+    </div>` : ''}
+  </div>`;
 }
 
 function roster(save: NecromanceSave, values: Selections, button: Button) {
@@ -78,12 +258,20 @@ function roster(save: NecromanceSave, values: Selections, button: Button) {
     detail('育成', 'Lv.' + actor.growth.level + ' / 経験 ' + actor.growth.xp + ' / 安全点の追いつき Lv.' + catchUp) +
     controls(button('catch-up', '追いつき育成を確定', { kind: 'CATCH_UP', individualId: id },
       actor.growth.level >= catchUp ? '追いつき水準に到達済みです。' : undefined)));
-  const status = isDispersed ? '離散中' : isDeployed ? '出撃中' : '待機中';
+  const stateOf = (otherId: string): 'deployed' | 'reserve' | 'dispersed' => {
+    const a = save.actors.undeadById[otherId];
+    return a.dispersedExpeditionId !== null ? 'dispersed' : deployed.includes(otherId) ? 'deployed' : 'reserve';
+  };
+  const statusOf = (otherId: string) => {
+    const a = save.actors.undeadById[otherId];
+    return a.dispersedExpeditionId !== null ? '離散中' : deployed.includes(otherId) ? '出撃中' : '待機中';
+  };
   const name = (otherId: string) => `<h2>${esc(save.actors.undeadById[otherId].name)}</h2>`;
-  const individual = name(id) + details(id) + detail('状態', status);
-  const content = compareId ? '<div class="no-compare-head"><div>' + individual + '</div><div>' +
+  const visualCard = (otherId: string) => `<div class="nb-roster-card">${undeadPortrait(save, otherId, stateOf(otherId))}<div class="nb-roster-card-info">${name(otherId)}${details(otherId)}${detail('状態', statusOf(otherId))}</div></div>`;
+  const individual = visualCard(id);
+  const content = compareId ? '<div class="no-compare-head"><div>' + name(id) + details(id) + '</div><div>' +
     name(compareId) + details(compareId) + '</div></div>' + comparison(save, [id, compareId]) : individual + stats(save, id);
-  return top + controls(choice(compareField, '比較対象', comparisons, compareId)) + panel(content) +
+  return (compareId ? '' : rosterHud(save)) + top + controls(choice(compareField, '比較対象', comparisons, compareId)) + panel(content) +
     (compareId ? '' : controls(choice(growthField, '個体の詳細', growthOptions, growthPage ? 'growth' : 'tactics'),
       growthPage ? '' : choice(policyField, '個体の方針', Object.entries(policyNames), policy), growthPage ? '' : changePolicy) + (growthPage ? growth : '')) +
     '<div class="no-footer">' + detail('編成・方針・再構成', noFee) + controls(nav('prep', '準備へ戻る'), formation, reconstruct) + '</div>';
@@ -148,7 +336,7 @@ function preparation(save: NecromanceSave, values: Selections, button: Button) {
     const equipButton = candidateItem ? button('equip-item', 'この武具を装着する', { kind: 'EQUIP_ITEM', itemId: candidateItem.id }) : '';
     const switchHtml = unequippedForSlot.length > 0 ? panel('<h2>装備の変更</h2>' +
       controls(choice('candidate-' + curSlot, '装着候補', equipOptions, candidateId)) +
-      (candidateItem ? detail('候補の性能', `${candidateItem.name} (${candidateItem.rarity} 深度${candidateItem.depth})`) : '') +
+      (candidateItem ? equipmentDiffCard(equippedItem, candidateItem) : '') +
       controls(equipButton)) : '';
 
     const allUnequipped = eq.items.filter(i => !NECROMANCE_EQUIPMENT_SLOTS.some(s => eq.equipped[s] === i.id));
@@ -162,7 +350,7 @@ function preparation(save: NecromanceSave, values: Selections, button: Button) {
       (dismantleItem && dismantleValue ? detail('獲得見込み', `${dismantleValue.col} COL / 研究残滓 ${dismantleValue.remnants} 個`) : '') +
       controls(dismantleButton)) : '';
 
-    return top + statsHtml + equippedHtml + switchHtml + dismantleHtml +
+    return top + heroPortraitPanel(save) + equipmentSlotsBar(save, curSlot) + statsHtml + equippedHtml + switchHtml + dismantleHtml +
       '<div class="no-footer">' + controls(nav('home', '拠点へ戻る')) + '</div>';
   }
   if (category === 'link') {
@@ -237,7 +425,7 @@ function preparation(save: NecromanceSave, values: Selections, button: Button) {
     const depths = [...new Set([depth, Math.min(depth + 1, 100), Math.min(depth + 2, 100)])].map(value => [String(value), '深度 ' + value + ' の基準'] as const);
     const compared = Number(selected(depths, values.weaponDepth));
     const heroLevel = save.progression.hero.level;
-    return top + controls(choice('weaponDepth', '比較する武器深度', depths, String(compared))) +
+    return top + heroPortraitPanel(save) + controls(choice('weaponDepth', '比較する武器深度', depths, String(compared))) +
       panel('<h2>武器の基準と勇者の攻撃</h2>' +
         detail('現在　深度 ' + depth, '武器基準 ' + CardinalFloorScaler.getWeaponBaseAtk(depth) + ' / 本人攻撃 ' + NecromanceRules.heroStats(heroLevel, depth).atk) +
         detail('比較　深度 ' + compared, '武器基準 ' + CardinalFloorScaler.getWeaponBaseAtk(compared) + ' / 本人攻撃 ' + NecromanceRules.heroStats(heroLevel, compared).atk) +
@@ -420,7 +608,7 @@ function campaignExploration(save: NecromanceSave, button: Button) {
     campaign.monarchObserved && (campaign.chapterId === 'CH12' || campaign.chapterId === 'EX');
   const observedEntry = inlineStory ?
     projectNecromanceStory(save, 'HISTORY').entries.filter(entry => entry.siteId === 'CAMPAIGN_D' + campaign.depth).at(-1) : undefined;
-  return upgrade + panel('<h2>深度 ' + campaign.depth + '</h2>' +
+  return exploreProgressHud(save) + upgrade + panel('<h2>深度 ' + campaign.depth + '</h2>' +
     (observedEntry ? '<h3>' + esc(observedEntry.title) + '</h3>' + observedEntry.pages.map(page => '<p>' + esc(page.text) + '</p>').join('') :
       '<p>' + description + '</p>') +
     refitHint +
@@ -456,7 +644,8 @@ function exploration(save: NecromanceSave, values: Selections, button: Button) {
     save.campaign && projectNecromanceCampaign(save).canEnter ? controls(button('campaign-enter', '連絡路へ向かう', { kind: 'CAMPAIGN_ENTER' }),
       save.rules.rulesetVersion !== NECROMANCE_CAMPAIGN_COMMANDER_VERSION ? button('campaign-update', '物語の最新版へ切り替える',
         { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_COMMANDER_VERSION }) : '') : '';
-  return goal(save) + campaign + (fieldNotice || supplyNotice(save, button)) + (sharedText ? detail('共有回収', sharedText) : '') + (selection ? controls(choice(field, progress.pendingAcquisitions.length ? '身体の扱い' : '探索の行き先と行動', options, selection.id)) +
+  const hud = progress.location.id !== 'B0' ? exploreProgressHud(save) : '';
+  return hud + goal(save) + campaign + (fieldNotice || supplyNotice(save, button)) + (sharedText ? detail('共有回収', sharedText) : '') + (selection ? controls(choice(field, progress.pendingAcquisitions.length ? '身体の扱い' : '探索の行き先と行動', options, selection.id)) +
     panel(`<h2>${esc(selection.title)}</h2><p>${esc(selection.description ?? '')}</p>`) :
     panel('<p>現在地で選べる探索行動はありません。</p>')) + '<div class="no-footer">' +
     (contact?.treatment ? controls(button('world-treat', '携行薬を使う（HP +' + contact.treatment + '）', { kind: 'WORLD_USE_MEDICINE' })) : '') +
@@ -477,7 +666,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     case 'prep': content = preparation(save, values, button); break;
     case 'quests': content = quests(save, values, button); break;
     case 'explore': content = exploration(save, values, button); break;
-    case 'home': content = goal(save) + supplyNotice(save, button) + panel('<h2>' + esc(save.identity.name) + '</h2>' +
+    case 'home': content = homeClockBanner(save) + goal(save) + supplyNotice(save, button) + panel('<h2>' + esc(save.identity.name) + '</h2>' +
       detail('状態', save.expedition.location === 'SAFE' ? '安全点' : '遠征中') + stats(save, save.identity.protagonistId) +
       detail('携行資源', save.inventory.wallet.col + ' COL / 研究素材 ' + save.inventory.wallet.researchRemnants)) +
       '<div class="no-footer">' + controls(nav('prep', '出撃の準備'), nav('explore', '出発・探索')) + '</div>'; break;

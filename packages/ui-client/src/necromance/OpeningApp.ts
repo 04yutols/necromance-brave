@@ -8,6 +8,8 @@ import type { BattleChoices } from './TacticalBattle.js';
 import { diagnostic, openingCommand, openingError } from './OpeningChoices.js';
 import { nav, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections } from './OpeningView.js';
+import '../ui-theme.css';
+import '../style.css';
 import './display.css';
 import './opening.css';
 
@@ -253,9 +255,16 @@ async function commit(operation?: Operation) {
   }
 }
 
+function hapticPulse(ms = 8) {
+  if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+    try { navigator.vibrate(ms); } catch { /* ignore */ }
+  }
+}
+
 root.addEventListener('click', event => {
   const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button') : null;
   if (!target || target.disabled || busy || finishingHit) return;
+  hapticPulse(10);
   if ('reload' in target.dataset) { void load(); return; }
   if (needsReload) return;
   if ('start' in target.dataset && !save) { void commit(); return; }

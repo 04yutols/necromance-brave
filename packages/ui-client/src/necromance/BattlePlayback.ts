@@ -35,6 +35,16 @@ const motions = {
   rise: [{ transform: 'translateY(0)' }, { transform: 'translateY(-4px)' }, { transform: 'translateY(0)' }],
 };
 
+function spawnPopup(parent: HTMLElement | null, text: string, extraClass?: string) {
+  if (!parent) return;
+  const pop = document.createElement('div');
+  pop.className = 'nb-damage-pop' + (extraClass ? ' ' + extraClass : '');
+  pop.textContent = text;
+  pop.setAttribute('aria-hidden', 'true');
+  parent.appendChild(pop);
+  setTimeout(() => { pop.remove(); }, 750);
+}
+
 export class BattlePlayback {
   cues: NecromanceCue[] = [];
   motion = true;
@@ -102,6 +112,24 @@ export class BattlePlayback {
       animate(actor, cue.kind === 'hit' ? shift(5) : cue.kind === 'guard' ? motions.brace : motions.rise, cue.kind);
       if (cue.targetId !== cue.actorId && cue.kind !== 'tell') {
         animate(target, cue.kind === 'hit' ? shift(4) : motions.brace, cue.kind);
+      }
+
+      if (cue.kind === 'hit' && target) {
+        target.classList.add('nb-hit-shake', 'nb-hit-flash');
+        setTimeout(() => {
+          target.classList.remove('nb-hit-shake', 'nb-hit-flash');
+        }, 340);
+        if (cue.damage !== undefined) {
+          spawnPopup(target, `-${cue.damage}`);
+        }
+      } else if (cue.kind === 'guard') {
+        spawnPopup(target ?? actor, 'GUARD', 'nb-pop-guard');
+      } else if (cue.kind === 'interrupt') {
+        spawnPopup(target ?? actor, 'INTERRUPT', 'nb-pop-interrupt');
+      } else if (cue.kind === 'status') {
+        spawnPopup(target ?? actor, cue.detail === 'STUN' ? 'STUN' : 'POISON', 'nb-pop-status');
+      } else if (cue.kind === 'form') {
+        spawnPopup(actor, cue.detail === 'ACTIVE' ? 'DEMON AWAKEN' : 'DEMON RELEASE', 'nb-pop-form');
       }
     }
     this.feedback(cue, save);
