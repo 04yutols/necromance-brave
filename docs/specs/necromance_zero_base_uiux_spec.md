@@ -289,3 +289,4 @@
      - `[data-command="..."]`
 3. **ノン・スクロール1画面保証**:
    - iPhone SE（320×568）を含む全寸法において、`contentHeight <= stageHeight + 1` を厳密に満たす。
+

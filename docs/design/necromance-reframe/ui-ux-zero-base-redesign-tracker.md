@@ -22,8 +22,8 @@
 | :--- | :--- | :--- | :--- |
 | **Phase 1** | 縦画面モバイルRPGのUI/UX徹底調査・傾向分析 | 調査レポート（`vertical-mobile-rpg-uiux-survey.md`）策定、3ゾーン黄金比・Thumb Zone・世界観適合方針の確立 | **完了** |
 | **Phase 2** | 全画面ゼロベース設計仕様書の策定 | 全5画面（戦闘・探索・編成・装備・拠点）のワイヤーフレーム、視線動線、コンポーネント仕様 | **完了** |
-| **Phase 3** | UIコンポーネントシステム＆アートアセット構築 | ゲーム特化の独立UIコンポーネント群（カード、タイムライン、スロット、ボタン、HUD） | **着手** |
-| **Phase 4** | クライアント全面リプレイス実装 | 既存Webフォーム型DOMの完全破棄と、新ゲームUIコンポーネントツリーの配線 | 未着手 |
+| **Phase 3** | UIコンポーネントシステム＆アートアセット構築 | ゲーム特化の独立UIコンポーネント群（カード、タイムライン、スロット、ボタン、HUD） | **完了** |
+| **Phase 4** | クライアント全面リプレイス実装 | 既存Webフォーム型DOMの完全破棄と、新ゲームUIコンポーネントツリーの配線 | **着手** |
 | **Phase 5** | 実機操作テスト・品質測定・Playwright回帰検証 | iPhone/Android実機での親指可動域・誤操作率実測、全テスト完走確認 | 未着手 |
 
 ---
@@ -93,9 +93,15 @@
 ---
 
 ### Phase 3: UIコンポーネントシステム＆アートアセット構築
-- [ ] **3-1**: デザインシステム・トークン定義（黒鉄・深紅・琥珀金・ソウルエメラルド）
-- [ ] **3-2**: ベクターSVGアイコン・フレーム・装飾ライブラリ（絵文字ゼロ）
-- [ ] **3-3**: 独立UIコンポーネント群の実装（BattleHud, ActionDeck, RosterBinder, ForgeSlots）
+- [x] **3-1**: デザインシステム・トークン定義（黒鉄・深紅・琥珀金・ソウルエメラルド）
+  - 成果物: `packages/ui-client/src/necromance/zero-base-tokens.css`
+  - 7大世界観トークン、3ゾーン（42%:28%:30%）グリッド、0.7px細線アンティークパネル、触覚連動アクティブ演出
+- [x] **3-2**: ベクターSVGアイコン・フレーム・装飾ライブラリ（絵文字ゼロ）
+  - 成果物: `packages/ui-client/src/necromance/ZeroBaseArt.ts`
+  - 霊糸（Soul Threads）、親友の魂が宿る剣（Alive Blade）、CTBタイムラインレール、敵頭上HUD、垂直下降鎖
+- [x] **3-3**: 独立UIコンポーネント群の実装（BattleHud, ActionDeck, RosterBinder, SoulForge, AbyssDescent）
+  - 成果物: `BattleStageComponent.ts`, `ActionDeckComponent.ts`, `AbyssDescentComponent.ts`, `RosterBinderComponent.ts`, `SoulForgeComponent.ts`, `zero-base-components.css`
+  - 320x568〜430x932のノン・スクロール1画面固定とPlaywright後方互換属性を完備
 
 ---
 
