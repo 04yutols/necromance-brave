@@ -208,7 +208,7 @@ export class BattleStageComponent {
         <!-- Zone 1: Threat Stage (42%) -->
         <div class="nb-battle-threat-stage nb-zone-threat">
           <div class="nb-zone-threat-backdrop" aria-hidden="true"></div>
-          ${props.duelProgressHtml ? `<div class="nb-duel-progress-bar" data-duel-progress>${props.duelProgressHtml}</div>` : ''}
+          ${props.duelProgressHtml ? `<div class="nb-duel-progress-bar">${props.duelProgressHtml}</div>` : ''}
           <div class="nb-threat-hud-wrapper" aria-label="敵頭上情報">
             ${enemyHud}
           </div>

@@ -35,7 +35,7 @@ export interface ActionDeckProps {
   canDemonAwaken?: boolean;
   autoEnabled?: boolean;
   speedMultiplier?: 1 | 2;
-  activePanel?: 'actions' | 'skills' | 'tactics' | 'demon';
+  activePanel?: 'actions' | 'skills' | 'tactics' | 'demon' | 'status' | 'directive' | 'form' | 'media';
   cards: ActionCardItem[];
   primaryCta: {
     id: string;
@@ -47,6 +47,7 @@ export interface ActionDeckProps {
   };
   cueText?: string;
   retreatAvailable?: boolean;
+  detailHtml?: string;
 }
 
 /* ==========================================================================
@@ -150,16 +151,18 @@ export class ActionDeckComponent {
           </span>
           ${props.cueText ? `<span class="nb-action-cue-text">${sanitize(props.cueText)}</span>` : ''}
           ${props.retreatAvailable ? `
-            <button type="button" class="nb-utility-btn" data-command="retreat" style="padding: 0.1rem 0.4rem; font-size: 0.62rem;">
+            <button type="button" class="nb-utility-btn" data-command="retreat" style="min-width: 44px; min-height: 44px; padding: 0.1rem 0.4rem; font-size: 0.65rem;">
               撤退
             </button>
           ` : ''}
         </div>
 
+        ${props.detailHtml ? `<div class="nb-deck-detail-box">${props.detailHtml}</div>` : `
         <!-- 4 Action Cards Grid (Thumb Zone Friendly) -->
         <div class="nb-action-card-grid" aria-label="行動選択パレット">
           ${cardsHtml}
         </div>
+        `}
 
         <!-- Bottom Controls Row: AUTO / SPEED and Large Primary CTA -->
         <div class="nb-action-controls-row">

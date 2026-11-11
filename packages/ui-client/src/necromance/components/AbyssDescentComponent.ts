@@ -118,7 +118,7 @@ export class AbyssDescentComponent {
 
       return `
         <div class="nb-route-card"
-             data-run="${sanitize(route.runCommandId)}"
+             data-route-choice="${sanitize(route.id)}"
              data-route-id="${sanitize(route.id)}"
              ${selectedAttr}
              role="button"

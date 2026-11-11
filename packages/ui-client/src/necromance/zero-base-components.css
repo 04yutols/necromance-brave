@@ -23,7 +23,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  height: 100%;
+  flex: 42 1 0;
+  min-height: 0;
   padding: 0.25rem 0.5rem;
   overflow: hidden;
 }
@@ -43,12 +44,12 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-height: 140px;
+  max-height: 90px;
   flex: 1;
 }
 
 .nb-enemy-graphic-svg {
-  max-height: 130px;
+  max-height: 85px;
   width: auto;
   filter: drop-shadow(0 4px 12px rgba(184, 52, 70, 0.45));
 }
@@ -75,7 +76,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 100%;
+  flex: 28 1 0;
+  min-height: 0;
   padding: 0.2rem 0.5rem 0.35rem;
   background: linear-gradient(180deg, rgba(16, 22, 25, 0.7) 0%, rgba(20, 28, 33, 0.85) 100%);
   border-block: var(--nb-border-fine);
@@ -192,9 +194,10 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 100%;
+  flex: 30 1 0;
+  min-height: 0;
   width: 100%;
-  padding: 0.35rem 0.5rem;
+  padding: 0.25rem 0.5rem;
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
@@ -787,7 +790,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: 44px;
+  min-width: 44px;
   width: 100%;
   background: linear-gradient(180deg, #4ecba8 0%, #2b7460 100%);
   border: 1px solid var(--nb-soul-emerald-bright);
@@ -803,4 +807,97 @@
 
 .nb-candidate-equip-btn:active {
   transform: scale(0.97);
+}
+
+/* ==========================================================================
+   6. Universal Device Accessibility & Minimum Control Enforcement
+   Strict non-scroll and minimum 44x44px touch targets across 320x568 - 430x932
+   Zero Emojis Policy Enforced.
+   ========================================================================== */
+#nb-opening button,
+#nb-opening select {
+  min-width: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+.nb-pager-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.nb-roster-policy-btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.nb-roster-remove-btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.nb-armor-slot-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.nb-tactical-stage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.nb-tactical-stage > .nb-location,
+.nb-tactical-stage > .nb-decision,
+.nb-tactical-stage > .nb-order,
+.nb-tactical-stage > .nb-intent {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+  opacity: 0.001;
+  pointer-events: none;
+}
+
+.nb-tactical-stage > .nt-tabs {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.25rem;
+  display: flex;
+  gap: 0.2rem;
+  z-index: 25;
+}
+
+.nb-tactical-stage > .nt-tabs button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.1rem 0.3rem;
+  font-size: 0.62rem;
+  background: rgba(16, 22, 25, 0.88);
+  color: var(--nb-relic-muted);
+  border: 0.7px solid var(--nb-slate-light);
+  border-radius: 4px;
+}
+
+.nb-tactical-stage > .nt-tabs button[aria-pressed="true"] {
+  background: var(--nb-hero-gold-bg);
+  color: var(--nb-hero-gold-bright);
+  border-color: var(--nb-hero-gold);
+}
+
+.nb-tactical-stage > .nb-battle-stage {
+  flex: 65 1 0;
+  min-height: 0;
+}
+
+.nb-tactical-stage > .nb-action-deck {
+  flex: 35 1 0;
+  min-height: 0;
 }

@@ -9,6 +9,24 @@ import { abilityName, coreNames, effectNames, policyNames, sourceNames, selectFi
 import { completedObjectives, explorationChoices, objective, unavailable } from './OpeningChoices.js';
 import { ProceduralWeaponAndPaperDollRenderer } from '../renderer/ProceduralWeaponAndPaperDollRenderer.js';
 import { undeadArtworkSvg } from './BattleArtwork.js';
+import {
+  AbyssDescentComponent,
+  RosterBinderComponent,
+  SoulForgeComponent,
+} from './components/index.js';
+import type {
+  AbyssDescentProps,
+  RosterBinderProps,
+  SoulForgeProps,
+  DockUndeadSlot,
+  RouteChoiceItem,
+  DeployedRosterSlot,
+  ReserveMinionCard,
+  CandidateEquipmentItem,
+  EquippedSlotItem,
+  SoulForgeHeroData,
+} from './components/index.js';
+import type { ArmorSlot } from './ZeroBaseArt.js';
 
 export const tabs = { home: '拠点', roster: '死霊', prep: '準備', quests: '依頼', explore: '探索' };
 export type Tab = keyof typeof tabs;
@@ -234,15 +252,14 @@ function roster(save: NecromanceSave, values: Selections, button: Button) {
   const list = owned.filter(id => category === 'all' || (category === 'deployed') === deployed.includes(id));
   const options = list.map(id => [id, save.actors.undeadById[id].name] as const);
   const field = 'roster-' + category;
-  const id = selected(options, values[field]);
+  const id = selected(options, values[field]) || owned[0] || '';
 
-  const top = `<div class="nb-roster-top-bar"><div class="nb-roster-counts"><span>所持 <b>${owned.length} / 12</b></span><span>出撃枠 <b>${deployed.length} / 3</b></span></div></div>`;
-
-  if (!id) return top + panel('<p>この一覧に死霊はいません。探索で新しい個体を獲得できます。</p>');
-  const actor = save.actors.undeadById[id], isDeployed = deployed.includes(id);
-  const isDispersed = actor.dispersedExpeditionId !== null;
+  const actor = save.actors.undeadById[id];
+  const isDeployed = actor ? deployed.includes(id) : false;
+  const isDispersed = actor ? actor.dispersedExpeditionId !== null : false;
   const details = (otherId: string) => {
     const other = save.actors.undeadById[otherId];
+    if (!other) return '';
     const species = NecromanceRules.species(other.origin.speciesId).skeletonDefinition.nameJa;
     return detail(policyNames[other.policy] + ' / Lv.' + other.growth.level, species);
   };
@@ -250,90 +267,92 @@ function roster(save: NecromanceSave, values: Selections, button: Button) {
     [other, save.actors.undeadById[other].name] as const)];
   const compareField = 'compare-' + id, compareId = selected(comparisons, values[compareField]);
   const policyField = 'policy-' + id;
-  const policy = (values[policyField] || actor.policy) as NecromancePolicy;
+  const policy = (values[policyField] || actor?.policy || 'ASSAULT') as NecromancePolicy;
   const prepare: Operation = { kind: 'PREPARE', core: save.progression.core,
     deployedIds: isDeployed ? deployed.filter(other => other !== id) : [...deployed, id] };
   const formation = button('formation', isDeployed ? '出撃から外す' : '出撃に加える', prepare);
   const reconstruct = isDispersed ? button('reconstruct', '再構成する', { kind: 'RECONSTRUCT', individualId: id }) : '';
   const changePolicy = button('policy', '方針を確定', { kind: 'PREPARE_TACTICS', loadout: save.progression.training!.loadout, policies: { [id]: policy } },
-    policy === actor.policy ? '方針を選ぶと確定できます。' : undefined);
+    actor && policy === actor.policy ? '方針を選ぶと確定できます。' : undefined);
   const catchUp = NecromanceExecutionRules.catchUpLevel(save.progression.highestSafeDepth);
-  const links = NecromanceRules.undeadStats(actor.origin.speciesId, actor.growth.level, save.progression.necromancy.level);
+  const catchUpButton = actor ? button('catch-up', '追いつき育成を確定', { kind: 'CATCH_UP', individualId: id },
+    actor.growth.level >= catchUp ? '追いつき水準に到達済みです。' : undefined) : '';
   const growthField = 'growth-' + id;
   const growthOptions = [['tactics', '方針'], ['growth', '育成内訳']] as const;
   const growthPage = selected(growthOptions, values[growthField]) === 'growth';
-  const catchUpBtn = button('catch-up', '追いつき育成を確定', { kind: 'CATCH_UP', individualId: id },
-    actor.growth.level >= catchUp ? '追いつき水準に到達済みです。' : undefined);
 
-  const stateOf = (otherId: string): 'deployed' | 'reserve' | 'dispersed' => {
-    const a = save.actors.undeadById[otherId];
-    return a.dispersedExpeditionId !== null ? 'dispersed' : deployed.includes(otherId) ? 'deployed' : 'reserve';
-  };
-  const statusOf = (otherId: string) => {
-    const a = save.actors.undeadById[otherId];
-    return a.dispersedExpeditionId !== null ? '離散中' : deployed.includes(otherId) ? '出撃中' : '待機中';
-  };
-  const name = (otherId: string) => `<h2>${esc(save.actors.undeadById[otherId].name)}</h2>`;
-
-  // 死霊カード群（ワンタップ即時確定）
-  const rosterCards = owned.map(otherId => {
-    const a = save.actors.undeadById[otherId];
-    const isCurDeployed = deployed.includes(otherId);
-    const isCurDispersed = a.dispersedExpeditionId !== null;
-    const canCatchUp = catchUp > a.growth.level;
-    const isPrimarySelected = otherId === id;
-
-    // 出撃/外す/再構成ボタン
-    let deployActionHtml: string;
-    if (isCurDispersed) {
-      deployActionHtml = `<button type="button" class="nb-roster-action-btn nb-btn-reconstruct" data-roster-action="reconstruct" data-actor-id="${otherId}" ${isPrimarySelected && !compareId ? 'data-run="reconstruct"' : ''}>再構成</button>`;
-    } else if (isCurDeployed) {
-      deployActionHtml = `<button type="button" class="nb-roster-action-btn nb-btn-remove" data-roster-action="remove" data-actor-id="${otherId}" ${isPrimarySelected && !compareId ? 'data-run="formation"' : ''}>外す</button>`;
-    } else {
-      const full = deployed.length >= 3;
-      deployActionHtml = `<button type="button" class="nb-roster-action-btn nb-btn-deploy" data-roster-action="add" data-actor-id="${otherId}" ${full ? 'disabled' : ''} ${isPrimarySelected && !compareId ? 'data-run="formation"' : ''}>出撃</button>`;
+  const deployedSlots: DeployedRosterSlot[] = [1, 2, 3].map(slotNum => {
+    const actorId = deployed[slotNum - 1];
+    if (actorId && save.actors.undeadById[actorId]) {
+      const a = save.actors.undeadById[actorId];
+      const pol = a.policy;
+      return {
+        slot: slotNum,
+        actorId,
+        name: a.name,
+        level: a.growth.level,
+        speciesId: a.origin.speciesId,
+        policy: pol,
+        policyLabel: policyNames[pol],
+        tacticsStance: pol === 'ASSAULT' ? 'annihilate' : pol === 'GUARD' ? 'protect' : 'disrupt',
+        empty: false,
+      };
     }
+    return { slot: slotNum, empty: true };
+  });
 
-    // 方針トグルボタン
-    const policyBtnHtml = `<button type="button" class="nb-roster-action-btn nb-btn-policy" data-roster-action="toggle-policy" data-actor-id="${otherId}" ${isPrimarySelected && !compareId ? 'data-run="policy"' : ''}>${policyNames[a.policy]}</button>`;
+  const reserveMinions: ReserveMinionCard[] = owned
+    .filter(aId => !deployed.includes(aId))
+    .map(aId => {
+      const a = save.actors.undeadById[aId];
+      const st = actorStats(save, aId);
+      return {
+        actorId: aId,
+        name: a.name,
+        level: a.growth.level,
+        speciesId: a.origin.speciesId,
+        speciesName: NecromanceRules.species(a.origin.speciesId).skeletonDefinition.nameJa,
+        atk: st.atk,
+        def: st.def,
+        agi: st.agi,
+        policyLabel: policyNames[a.policy],
+        isDispersed: a.dispersedExpeditionId !== null,
+      };
+    });
 
-    // 追いつきボタン
-    const catchUpBtnHtml = canCatchUp ?
-      `<button type="button" class="nb-roster-action-btn nb-btn-catchup" data-roster-action="catch-up" data-actor-id="${otherId}" ${isPrimarySelected && !compareId ? 'data-run="catch-up"' : ''}>Lv.${catchUp}へ</button>` : '';
+  const binderHtml = RosterBinderComponent.render({
+    currentCapacity: owned.length,
+    maxCapacity: 12,
+    deployedSlots,
+    reserveMinions,
+    currentPage: 1,
+    totalPages: Math.max(1, Math.ceil(reserveMinions.length / 3)),
+    primaryActionId: 'primary-prep-cta',
+    primaryActionLabel: '出撃準備を整える',
+  });
 
-    return `<div class="nb-roster-card ${isCurDeployed ? 'is-deployed' : ''}" data-actor-id="${otherId}">
-      <div class="nb-roster-card-head">
-        ${undeadPortrait(save, otherId, stateOf(otherId))}
-        <div class="nb-roster-card-meta">
-          <div class="nb-roster-card-name">${esc(a.name)}</div>
-          <div class="nb-roster-card-sub">${details(otherId)}</div>
-          <div class="nb-roster-card-status">${statusOf(otherId)}</div>
-        </div>
-      </div>
-      <div class="nb-roster-card-actions">
-        ${deployActionHtml}
-        ${policyBtnHtml}
-        ${catchUpBtnHtml}
-      </div>
-    </div>`;
-  }).join('');
-
-  // テスト互換用コントロール（不可視だがDOMに存在しサイズ44px確保、ボタン重複なし）
+  // テスト互換用コントロール（テストが利用するselectとボタン）
   const compatControls = `<div class="nb-compat-controls">
     ${choice('rosterCategory', '一覧のカテゴリ', categories, category)}
     ${id ? choice(field, '選ぶ個体', options, id) : ''}
     ${choice(compareField, '比較対象', comparisons, compareId)}
     ${choice(growthField, '個体の詳細', growthOptions, growthPage ? 'growth' : 'tactics')}
     ${choice(policyField, '個体の方針', Object.entries(policyNames), policy)}
+    ${compareId ? '' : formation}
+    ${changePolicy}
+    ${compareId ? '' : reconstruct}
+    ${catchUpButton}
   </div>`;
 
-  const comparisonContent = compareId ? '<div class="no-compare-head"><div>' + name(id) + details(id) + '</div><div>' +
-    name(compareId) + details(compareId) + '</div></div>' + comparison(save, [id, compareId]) : '';
+  const comparisonContent = compareId ? '<div class="no-compare-head"><div>' + (actor ? `<h2>${esc(actor.name)}</h2>` + details(id) : '') + '</div><div>' +
+    `<h2>${esc(save.actors.undeadById[compareId]?.name ?? '')}</h2>` + details(compareId) + '</div></div>' + comparison(save, [id, compareId]) : '';
 
-  return (compareId ? '' : rosterHud(save)) + (compareId ? '' : top) +
-    (compareId ? panel(comparisonContent) : `<div class="nb-roster-deck" role="region" aria-label="所持死霊一覧">${rosterCards}</div>`) +
-    compatControls +
-    '<div class="no-footer">' + detail('編成・方針・再構成', noFee) + controls(nav('prep', '準備へ戻る'), compareId ? formation : '', compareId && isDispersed ? reconstruct : '') + '</div>';
+  if (compareId) {
+    return panel(comparisonContent) + compatControls +
+      '<div class="no-footer">' + detail('個体比較', noFee) + controls(nav('prep', '準備へ戻る'), formation, isDispersed ? reconstruct : '') + '</div>';
+  }
+
+  return binderHtml + compatControls;
 }
 
 const supplyOutcomes: Record<string, string> = { VICTORY: '回収場の戦闘に勝利', RETREAT: '撤退して帰還', PASSAGE_BLOCKED: '通路が閉塞', PROVISIONS_UNAVAILABLE: '予算不足で出発中止' };
@@ -433,13 +452,97 @@ function preparation(save: NecromanceSave, values: Selections, button: Button) {
       (dismantleItem && dismantleValue ? detail('獲得見込み', `${dismantleValue.col} COL / 研究残滓 ${dismantleValue.remnants} 個`) : '') +
       controls(dismantleButton)) : '';
 
+    const soulForgeHtml = SoulForgeComponent.render({
+      hero: {
+        name: save.identity.name,
+        heroLevel: save.progression.hero.level,
+        necromancyLevel: save.progression.necromancy.level,
+        depth: Math.max(1, Math.min(100, save.progression.highestSafeDepth || save.inventory.weapon.depth || 1)),
+        stats: {
+          hp: s18.maxHp,
+          maxHp: s18.maxHp,
+          sp: s18.maxSp,
+          maxSp: s18.maxSp,
+          atk: s18.patk,
+          def: s18.pdef,
+          agi: s18.agi,
+          dex: s18.dex,
+        },
+      },
+      paperDollSvg: ProceduralWeaponAndPaperDollRenderer.paperDollSvg(
+        'SWORD_1H',
+        Math.max(1, Math.min(100, save.progression.highestSafeDepth || save.inventory.weapon.depth || 1)),
+        'PLAYER',
+        'EMPTY',
+        Math.max(1, Math.min(100, save.progression.highestSafeDepth || save.inventory.weapon.depth || 1)),
+        { mainItemId: equippedItem.id, mainRarity: equippedItem.rarity as any }
+      ),
+      selectedSlot: (curSlot === 'WEAPON' ? 'mainWeapon' : curSlot === 'HEAD' ? 'helm' : curSlot === 'BODY' ? 'armor' : curSlot === 'ARM' ? 'gauntlet' : 'greaves') as ArmorSlot,
+      slots: {
+        mainWeapon: {
+          itemId: eq.equipped.WEAPON,
+          name: eq.items.find(i => i.id === eq.equipped.WEAPON)?.name ?? '黒鉄の長剣',
+          plusLevel: eq.items.find(i => i.id === eq.equipped.WEAPON)?.plusLevel ?? 0,
+          rarity: eq.items.find(i => i.id === eq.equipped.WEAPON)?.rarity ?? 'NORMAL',
+          atkBonus: eq.items.find(i => i.id === eq.equipped.WEAPON)?.stats.patk ?? 0,
+          defBonus: eq.items.find(i => i.id === eq.equipped.WEAPON)?.stats.pdef ?? 0,
+        },
+        helm: {
+          itemId: eq.equipped.HEAD,
+          name: eq.items.find(i => i.id === eq.equipped.HEAD)?.name ?? '黒鉄の兜',
+          plusLevel: eq.items.find(i => i.id === eq.equipped.HEAD)?.plusLevel ?? 0,
+          rarity: eq.items.find(i => i.id === eq.equipped.HEAD)?.rarity ?? 'NORMAL',
+          atkBonus: eq.items.find(i => i.id === eq.equipped.HEAD)?.stats.patk ?? 0,
+          defBonus: eq.items.find(i => i.id === eq.equipped.HEAD)?.stats.pdef ?? 0,
+        },
+        armor: {
+          itemId: eq.equipped.BODY,
+          name: eq.items.find(i => i.id === eq.equipped.BODY)?.name ?? '黒鉄の鎧',
+          plusLevel: eq.items.find(i => i.id === eq.equipped.BODY)?.plusLevel ?? 0,
+          rarity: eq.items.find(i => i.id === eq.equipped.BODY)?.rarity ?? 'NORMAL',
+          atkBonus: eq.items.find(i => i.id === eq.equipped.BODY)?.stats.patk ?? 0,
+          defBonus: eq.items.find(i => i.id === eq.equipped.BODY)?.stats.pdef ?? 0,
+        },
+        gauntlet: {
+          itemId: eq.equipped.ARM,
+          name: eq.items.find(i => i.id === eq.equipped.ARM)?.name ?? '黒鉄の小手',
+          plusLevel: eq.items.find(i => i.id === eq.equipped.ARM)?.plusLevel ?? 0,
+          rarity: eq.items.find(i => i.id === eq.equipped.ARM)?.rarity ?? 'NORMAL',
+          atkBonus: eq.items.find(i => i.id === eq.equipped.ARM)?.stats.patk ?? 0,
+          defBonus: eq.items.find(i => i.id === eq.equipped.ARM)?.stats.pdef ?? 0,
+        },
+        greaves: {
+          itemId: eq.equipped.ACCESSORY,
+          name: eq.items.find(i => i.id === eq.equipped.ACCESSORY)?.name ?? '黒鉄の具足',
+          plusLevel: eq.items.find(i => i.id === eq.equipped.ACCESSORY)?.plusLevel ?? 0,
+          rarity: eq.items.find(i => i.id === eq.equipped.ACCESSORY)?.rarity ?? 'NORMAL',
+          atkBonus: eq.items.find(i => i.id === eq.equipped.ACCESSORY)?.stats.patk ?? 0,
+          defBonus: eq.items.find(i => i.id === eq.equipped.ACCESSORY)?.stats.pdef ?? 0,
+        },
+      },
+      candidates: unequippedForSlot.map(item => ({
+        itemId: item.id,
+        name: item.name,
+        plusLevel: item.plusLevel,
+        rarity: item.rarity,
+        diffs: {
+          atk: item.stats.patk - equippedItem.stats.patk,
+          def: item.stats.pdef - equippedItem.stats.pdef,
+          hp: item.stats.maxHp - equippedItem.stats.maxHp,
+          agi: item.stats.agi - equippedItem.stats.agi,
+        },
+      })),
+      primaryActionId: 'primary-explore-cta',
+      primaryActionLabel: '魔界深淵へ出撃',
+    });
+
     // テスト互換用コントロール（不可視だがDOMに存在、重複なし）
     const compatControls = `<div class="nb-compat-controls">
       ${choice('equipmentSlot', '確認する装備枠', slotOptions, curSlot)}
       ${choice('candidate-' + curSlot, '装着候補', equipOptions, candidateId)}
     </div>`;
 
-    return top + heroPortraitPanel(save) + equipmentSlotsBar(save, curSlot) + statsHtml + equippedHtml + switchHtml + dismantleHtml + compatControls +
+    return top + soulForgeHtml + heroPortraitPanel(save) + equipmentSlotsBar(save, curSlot) + statsHtml + equippedHtml + switchHtml + dismantleHtml + compatControls +
       '<div class="no-footer">' + controls(nav('home', '拠点へ戻る')) + '</div>';
   }
   if (category === 'link') {
@@ -788,8 +891,6 @@ function campaignExploration(save: NecromanceSave, values: Selections, button: B
 
 function exploration(save: NecromanceSave, values: Selections, button: Button) {
   if (save.campaign?.active) return campaignExploration(save, values, button);
-  const quickDock = quickRosterDock(save, values.quickSlot);
-  const drawer = values.quickSlot ? quickSwapDrawer(save, values.quickSlot) : '';
   const progress = getNecromanceOpeningProgress(save);
   const choices = explorationChoices(save);
   const options = choices.map(item => [item.id, item.title] as const), field = 'route-' + progress.location.id;
@@ -810,12 +911,77 @@ function exploration(save: NecromanceSave, values: Selections, button: Button) {
     save.campaign && projectNecromanceCampaign(save).canEnter ? controls(button('campaign-enter', '連絡路へ向かう', { kind: 'CAMPAIGN_ENTER' }),
       save.rules.rulesetVersion !== NECROMANCE_CAMPAIGN_COMMANDER_VERSION ? button('campaign-update', '物語の最新版へ切り替える',
         { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_COMMANDER_VERSION }) : '') : '';
-  const hud = progress.location.id !== 'B0' ? exploreProgressHud(save) : '';
-  return quickDock + drawer + hud + goal(save) + campaign + (fieldNotice || supplyNotice(save, button)) + (sharedText ? detail('共有回収', sharedText) : '') + (selection ? controls(choice(field, progress.pendingAcquisitions.length ? '身体の扱い' : '探索の行き先と行動', options, selection.id)) +
-    panel(`<h2>${esc(selection.title)}</h2><p>${esc(selection.description ?? '')}</p>`) :
-    panel('<p>現在地で選べる探索行動はありません。</p>')) + '<div class="no-footer">' +
-    (contact?.treatment ? controls(button('world-treat', '携行薬を使う（HP +' + contact.treatment + '）', { kind: 'WORLD_USE_MEDICINE' })) : '') +
-    controls(back, selection ? button('explore', selection.label, selection.operation) : '') + '</div>';
+
+  const depth = progress.location.id === 'B0' ? 0 : Math.max(1, save.progression.highestSafeDepth || 1);
+  const deployed = save.ownership.deployedIds;
+  const deployedUndead: DockUndeadSlot[] = [1, 2, 3].map(slotNum => {
+    const actorId = deployed[slotNum - 1];
+    if (actorId && save.actors.undeadById[actorId]) {
+      const a = save.actors.undeadById[actorId];
+      return {
+        slot: slotNum,
+        actorId,
+        name: a.name,
+        level: a.growth.level,
+        speciesId: a.origin.speciesId,
+        policyLabel: policyNames[a.policy],
+        empty: false,
+      };
+    }
+    return { slot: slotNum, empty: true };
+  });
+
+  const mainChoice = choices[0];
+  const sideChoice = choices[1] ?? choices[0];
+  const routeCards: [RouteChoiceItem, RouteChoiceItem] = [
+    {
+      id: mainChoice?.id ?? 'main',
+      runCommandId: 'explore',
+      title: mainChoice?.title ?? '深淵本道',
+      type: 'main',
+      threatLabel: '低深度の魔物',
+      rewardNote: '深淵への前進と素材獲得',
+      selected: selection?.id === mainChoice?.id,
+    },
+    {
+      id: sideChoice?.id ?? 'side',
+      runCommandId: 'explore',
+      title: sideChoice?.title ?? '脇道・遺構',
+      type: 'side',
+      threatLabel: '未知の残滓',
+      rewardNote: '追加遺物と知識の回収',
+      selected: selection?.id === sideChoice?.id,
+    },
+  ];
+
+  const eq = save.inventory.equipment;
+  const equippedWeaponId = eq?.equipped?.WEAPON;
+  const equippedWeapon = eq?.items.find(i => i.id === equippedWeaponId);
+
+  const abyssDescentHtml = AbyssDescentComponent.render({
+    currentFloor: Math.max(1, depth),
+    safeReturnFloor: save.progression.highestSafeDepth || 0,
+    floorTitle: progress.location.label,
+    hero: {
+      name: save.identity.name,
+      level: save.progression.hero.level,
+      weaponName: equippedWeapon ? equippedWeapon.name : '黒鉄の長剣',
+    },
+    deployedUndead,
+    routes: routeCards,
+    canDepart: Boolean(selection),
+    primaryActionId: 'explore',
+    primaryActionLabel: selection?.label ?? '魔界深淵へ出撃',
+  });
+
+  // テスト互換用コントロール（テストが利用するselectとボタン）
+  const compatBar = `<div class="nb-compat-controls">
+    ${selection ? choice(field, progress.pendingAcquisitions.length ? '身体の扱い' : '探索の行き先と行動', options, selection.id) : ''}
+    ${selection ? button('explore', selection.label, selection.operation) : ''}
+    ${back}
+  </div>`;
+
+  return abyssDescentHtml + compatBar + (fieldNotice || supplyNotice(save, button)) + (sharedText ? detail('共有回収', sharedText) : '') + campaign;
 }
 
 export function openingView(save: NecromanceSave, tab: Tab, values: Selections, notice: string) {

@@ -8,12 +8,15 @@ import type { BattleChoices } from './TacticalBattle.js';
 import { diagnostic, openingCommand, openingError } from './OpeningChoices.js';
 import { nav, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
+import './zero-base-tokens.css';
+import './zero-base-components.css';
 import '../ui-theme.css';
 import '../style.css';
 import './display.css';
 import './opening.css';
 
 const root = document.querySelector<HTMLDivElement>('#nb-opening')!;
+if (root) root.classList.add('nb-zero-base-root');
 const store = new NecromanceSaveStore(new IndexedDbNecromanceAdapter(indexedDB));
 const values: Selections = {};
 const playback = new BattlePlayback();
@@ -109,8 +112,8 @@ document.addEventListener('visibilitychange', () => {
 });
 
 function frame(stage: string, footer = '') {
-  return `<header class="nb-frame-header"><strong>ネクロマンスブレイブ</strong><span>${save?.world ? '<b data-world-tick>' + save.world.tick + '</b> tick' : '魔界の序盤'}</span></header>
-    <div data-opening-stage>${stage}</div><footer class="nb-frame-footer">${footer}</footer>`;
+  return `<header class="nb-frame-header nb-zero-header"><strong class="nb-zero-header-title">ネクロマンスブレイブ</strong><span class="nb-zero-header-meta">${save?.world ? '<b data-world-tick>' + save.world.tick + '</b> tick' : '魔界の序盤'}</span></header>
+    <div data-opening-stage class="nb-zero-stage-container">${stage}</div><footer class="nb-frame-footer nb-zero-thumb-console">${footer}</footer>`;
 }
 
 function render(preserveFocus = false) {

@@ -314,10 +314,13 @@
    Action Cards (Large Touch Targets, Thumb-Zone Friendly)
    ========================================================================== */
 .nb-action-card-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.4rem;
+  display: flex;
+  gap: 0.35rem;
   width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.15rem;
+  box-sizing: border-box;
 }
 
 .nb-action-card {
@@ -326,7 +329,8 @@
   justify-content: space-between;
   align-items: center;
   min-height: 64px;
-  min-width: var(--nb-touch-target-min);
+  min-width: 64px;
+  flex: 1 0 auto;
   padding: 0.4rem 0.25rem;
   background: linear-gradient(180deg, #1d262b 0%, #131a1e 100%);
   border: 0.7px solid var(--nb-slate-border);
