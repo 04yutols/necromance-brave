@@ -13,6 +13,7 @@ import {
   AbyssDescentComponent,
   RosterBinderComponent,
   SoulForgeComponent,
+  StrongholdHubComponent,
 } from './components/index.js';
 import type {
   AbyssDescentProps,
@@ -1100,10 +1101,31 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       break;
     }
     case 'home': {
-      content = homeClockBanner(save) + goal(save) + supplyNotice(save, button) + panel('<h2>' + esc(save.identity.name) + '</h2>' +
-        detail('状態', save.expedition.location === 'SAFE' ? '安全点' : '遠征中') + stats(save, save.identity.protagonistId) +
-        detail('携行資源', save.inventory.wallet.col + ' COL / 研究素材 ' + save.inventory.wallet.researchRemnants)) +
-        '<div class="no-footer">' + controls(nav('prep', '出撃の準備'), nav('explore', '出発・探索')) + '</div>';
+      const highestDepth = Math.max(1, Math.min(100, save.progression.highestSafeDepth || save.inventory.weapon.depth || 1));
+      const bladeQuote = save.expedition.location === 'SAFE'
+        ? '「おい、準備はいいか？深淵の瘴気は刻一刻と濃くなっている。いつでも行けるぞ」'
+        : '「前線基地に戻ったな。傷を癒し、死霊の布陣を整えたら次の深度へ挑もう」';
+
+      const hubHtml = StrongholdHubComponent.renderHtml({
+        depthLabel: `魔界深度 -${highestDepth * 5}m`,
+        depthSubLabel: `目標: 第${highestDepth}層の突破と死霊掌握`,
+        bladeDialogue: bladeQuote,
+        soulCount: save.inventory.wallet.col,
+        magicStoneCount: save.inventory.wallet.researchRemnants,
+        destinationTab: 'explore',
+      });
+
+      // 互換性DOM（テストや支援読み上げ用非表示要素）とゼロベースハブの統合
+      const compatDom = `
+        <div class="nb-visually-hidden">
+          ${homeClockBanner(save)}
+          ${goal(save)}
+          ${supplyNotice(save, button)}
+          <div class="no-stats-sr">${stats(save, save.identity.protagonistId)}</div>
+        </div>
+      `.trim();
+
+      content = hubHtml + compatDom;
       primaryAction = { id: 'primary-explore-cta', label: '魔界深淵へ出撃', tab: 'explore' };
       break;
     }

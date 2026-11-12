@@ -676,3 +676,167 @@ export function armorSlotIconSvg(slot: ArmorSlot, size: number = 24): string {
       `.trim();
   }
 }
+
+/* ==========================================================================
+   7. Global Bottom Navigation Icons (全画面ボトムナビ用幾何SVG)
+   ========================================================================== */
+
+export type NavTabKind = 'stronghold' | 'descent' | 'formation' | 'forge' | 'crypt';
+
+/**
+ * Generates vector SVG for the 5 global bottom navigation tabs.
+ */
+export function bottomNavIconSvg(tab: NavTabKind, size: number = 24, isActive: boolean = false): string {
+  const strokeColor = isActive ? '#e6b170' : '#8c9ea3';
+  const fillColor = isActive ? 'rgba(230, 177, 112, 0.15)' : 'none';
+
+  switch (tab) {
+    case 'stronghold':
+      // Fortress / Throne icon
+      return `
+        <svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-label="Nav: Stronghold">
+          <path d="M 4 21 V 9 L 12 3 L 20 9 V 21 H 15 V 14 H 9 V 21 Z" fill="${fillColor}" stroke="${strokeColor}" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M 12 8 V 11" stroke="${strokeColor}" stroke-width="1.5"/>
+        </svg>
+      `.trim();
+    case 'descent':
+      // Downward Abyss Gate / Descent Arrows
+      return `
+        <svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-label="Nav: Descent">
+          <path d="M 4 5 H 20 M 6 10 L 12 16 L 18 10 M 12 5 V 19" fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `.trim();
+    case 'formation':
+      // 3-Slot Undead Triangle Formation
+      return `
+        <svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-label="Nav: Formation">
+          <circle cx="12" cy="6" r="3" fill="${fillColor}" stroke="${strokeColor}" stroke-width="1.8"/>
+          <circle cx="6" cy="18" r="3" fill="${fillColor}" stroke="${strokeColor}" stroke-width="1.8"/>
+          <circle cx="18" cy="18" r="3" fill="${fillColor}" stroke="${strokeColor}" stroke-width="1.8"/>
+          <path d="M 12 9 L 6 15 M 12 9 L 18 15" stroke="${strokeColor}" stroke-width="1.2" stroke-dasharray="2 2"/>
+        </svg>
+      `.trim();
+    case 'forge':
+      // Anvil & Living Blade Hammer
+      return `
+        <svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-label="Nav: Forge">
+          <path d="M 4 15 H 20 L 18 20 H 6 Z M 7 9 L 14 3 L 17 6 L 10 12 Z" fill="${fillColor}" stroke="${strokeColor}" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      `.trim();
+    case 'crypt':
+      // Soul Urn / Crypt Tombstone
+      return `
+        <svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-label="Nav: Crypt">
+          <path d="M 6 21 V 9 C 6 5, 18 5, 18 9 V 21 Z M 9 12 H 15 M 12 9 V 16" fill="${fillColor}" stroke="${strokeColor}" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      `.trim();
+  }
+}
+
+/* ==========================================================================
+   8. Route & Exploration Symbols (Slay the Spire / Buriedbornes 式シンボル)
+   ========================================================================== */
+
+export type RouteSymbolKind = 'enemy' | 'elite' | 'treasure' | 'event' | 'rest';
+
+/**
+ * Generates vector SVG for exploration nodes and route cards.
+ */
+export function routeSymbolSvg(kind: RouteSymbolKind, size: number = 28): string {
+  switch (kind) {
+    case 'enemy':
+      // Crossed Scythes / Horned Skull outline
+      return `
+        <svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-label="Route: Enemy">
+          <path d="M 5 6 C 5 3, 9 3, 10 6 C 11 9, 13 9, 14 6 C 15 3, 19 3, 19 6 C 19 12, 17 18, 12 21 C 7 18, 5 12, 5 6 Z" fill="none" stroke="#b83446" stroke-width="1.8"/>
+          <circle cx="9" cy="11" r="1.5" fill="#b83446"/>
+          <circle cx="15" cy="11" r="1.5" fill="#b83446"/>
+          <path d="M 10 16 H 14" stroke="#b83446" stroke-width="1.5"/>
+        </svg>
+      `.trim();
+    case 'elite':
+      // Crowned Demon Skull
+      return `
+        <svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-label="Route: Elite Enemy">
+          <path d="M 4 8 L 8 4 L 12 8 L 16 4 L 20 8 V 14 C 20 18, 12 22, 12 22 C 12 22, 4 18, 4 14 Z" fill="none" stroke="#e6b170" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="9" cy="12" r="1.5" fill="#e6b170"/>
+          <circle cx="15" cy="12" r="1.5" fill="#e6b170"/>
+          <path d="M 10 17 H 14" stroke="#e6b170" stroke-width="1.5"/>
+        </svg>
+      `.trim();
+    case 'treasure':
+      // Ornate Iron Relic Chest
+      return `
+        <svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-label="Route: Treasure">
+          <path d="M 3 10 C 3 7, 21 7, 21 10 V 20 H 3 Z M 3 10 H 21" fill="none" stroke="#4ecba8" stroke-width="1.8"/>
+          <rect x="10.5" y="9" width="3" height="4" fill="#4ecba8"/>
+          <path d="M 7 10 V 20 M 17 10 V 20" stroke="#4ecba8" stroke-width="1.2"/>
+        </svg>
+      `.trim();
+    case 'event':
+      // Mystical Soul Eye / Shroud
+      return `
+        <svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-label="Route: Event">
+          <path d="M 3 12 C 7 6, 17 6, 21 12 C 17 18, 7 18, 3 12 Z" fill="none" stroke="#8c9ea3" stroke-width="1.8"/>
+          <circle cx="12" cy="12" r="3" fill="#8c9ea3"/>
+          <path d="M 12 3 V 5 M 12 19 V 21" stroke="#8c9ea3" stroke-width="1.5"/>
+        </svg>
+      `.trim();
+    case 'rest':
+      // Pale Soul Bonfire
+      return `
+        <svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-label="Route: Rest">
+          <path d="M 5 20 L 19 20 M 7 18 L 17 18" stroke="#8c9ea3" stroke-width="2" stroke-linecap="round"/>
+          <path d="M 12 3 C 14 8, 18 11, 16 16 C 14 18, 10 18, 8 16 C 6 12, 10 9, 12 3 Z" fill="none" stroke="#4ecba8" stroke-width="1.8"/>
+          <path d="M 12 10 C 13 12, 14 14, 13 15 C 12 16, 11 16, 10 15 C 9 14, 11 12, 12 10 Z" fill="#4ecba8"/>
+        </svg>
+      `.trim();
+  }
+}
+
+/* ==========================================================================
+   9. Stronghold Backdrop SVG (黒鉄のアジト空間・玉座と篝火)
+   ========================================================================== */
+
+/**
+ * Generates vector SVG for the Stronghold backdrop (Black Iron Throne & Soul Brazier).
+ */
+export function strongholdBackdropSvg(width: number = 360, height: number = 240): string {
+  return `
+    <svg viewBox="0 0 ${width} ${height}" width="100%" height="100%" class="nb-stronghold-backdrop-svg" preserveAspectRatio="xMidYMid meet" aria-label="Stronghold Throne Room">
+      <defs>
+        <linearGradient id="nb-throne-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#180e10" stop-opacity="0.9"/>
+          <stop offset="50%" stop-color="#101619" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#080a0c" stop-opacity="1.0"/>
+        </linearGradient>
+        <radialGradient id="nb-brazier-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#4ecba8" stop-opacity="0.4"/>
+          <stop offset="60%" stop-color="#241517" stop-opacity="0.1"/>
+          <stop offset="100%" stop-color="#101619" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="${width}" height="${height}" fill="url(#nb-throne-bg)"/>
+
+      <!-- Ambient brazier light cones -->
+      <circle cx="${width * 0.2}" cy="${height * 0.6}" r="60" fill="url(#nb-brazier-glow)"/>
+      <circle cx="${width * 0.8}" cy="${height * 0.6}" r="60" fill="url(#nb-brazier-glow)"/>
+
+      <!-- Arched Crypt Pillars -->
+      <path d="M ${width * 0.1} ${height} V ${height * 0.25} C ${width * 0.1} ${height * 0.15}, ${width * 0.3} ${height * 0.15}, ${width * 0.3} ${height * 0.25} V ${height}" fill="none" stroke="#253238" stroke-width="2"/>
+      <path d="M ${width * 0.7} ${height} V ${height * 0.25} C ${width * 0.7} ${height * 0.15}, ${width * 0.9} ${height * 0.15}, ${width * 0.9} ${height * 0.25} V ${height}" fill="none" stroke="#253238" stroke-width="2"/>
+
+      <!-- Central Black Iron Throne Silhouettes -->
+      <path d="M ${width * 0.38} ${height * 0.75} L ${width * 0.42} ${height * 0.3} L ${width * 0.46} ${height * 0.38} L ${width * 0.5} ${height * 0.24} L ${width * 0.54} ${height * 0.38} L ${width * 0.58} ${height * 0.3} L ${width * 0.62} ${height * 0.75} Z" fill="#151d21" stroke="#425459" stroke-width="1.5"/>
+      <rect x="${width * 0.35}" y="${height * 0.75}" width="${width * 0.3}" height="${height * 0.15}" fill="#101619" stroke="#425459" stroke-width="1.5"/>
+
+      <!-- Left Soul Brazier -->
+      <path d="M ${width * 0.18} ${height * 0.8} L ${width * 0.22} ${height * 0.8} L ${width * 0.21} ${height * 0.65} L ${width * 0.23} ${height * 0.62} H ${width * 0.17} L ${width * 0.19} ${height * 0.65} Z" fill="#1c2529" stroke="#4ecba8" stroke-width="1.2"/>
+      <path d="M ${width * 0.2} ${height * 0.56} C ${width * 0.22} ${height * 0.59}, ${width * 0.21} ${height * 0.62}, ${width * 0.2} ${height * 0.62} C ${width * 0.19} ${height * 0.62}, ${width * 0.18} ${height * 0.59}, ${width * 0.2} ${height * 0.56} Z" fill="#4ecba8"/>
+
+      <!-- Right Soul Brazier -->
+      <path d="M ${width * 0.78} ${height * 0.8} L ${width * 0.82} ${height * 0.8} L ${width * 0.81} ${height * 0.65} L ${width * 0.83} ${height * 0.62} H ${width * 0.77} L ${width * 0.79} ${height * 0.65} Z" fill="#1c2529" stroke="#4ecba8" stroke-width="1.2"/>
+      <path d="M ${width * 0.8} ${height * 0.56} C ${width * 0.82} ${height * 0.59}, ${width * 0.81} ${height * 0.62}, ${width * 0.8} ${height * 0.62} C ${width * 0.79} ${height * 0.62}, ${width * 0.78} ${height * 0.59}, ${width * 0.8} ${height * 0.56} Z" fill="#4ecba8"/>
+    </svg>
+  `.trim();
+}

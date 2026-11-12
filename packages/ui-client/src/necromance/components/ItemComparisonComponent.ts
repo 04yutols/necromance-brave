@@ -1,0 +1,162 @@
+/**
+ * Necromance Brave - Loot & Equipment Comparison Component
+ * Document Contract: NB-UIUX-ZERO-BASE-2.0.0
+ * Side-by-side comparison cards (Buriedbornes pattern) for frictionless loot handling.
+ * Green/Red diff badges, zero dropdowns, 1-tap commit (Equip / Dismantle / Keep).
+ * Zero Emojis Policy Enforced.
+ */
+
+export interface EquipmentStatDiff {
+  label: string;
+  currentValue: number | string;
+  newValue: number | string;
+  diffNumeric?: number; // e.g. +65 or -20
+}
+
+export interface EquipmentComparisonData {
+  currentEquip: {
+    id: string;
+    name: string;
+    rarity: 'common' | 'rare' | 'relic' | 'unique';
+    stats: EquipmentStatDiff[];
+    perkText?: string;
+  };
+  newDrop: {
+    id: string;
+    name: string;
+    rarity: 'common' | 'rare' | 'relic' | 'unique';
+    stats: EquipmentStatDiff[];
+    perkText?: string;
+    dismantleSouls?: number;
+  };
+}
+
+export interface ItemComparisonOptions {
+  data: EquipmentComparisonData;
+  onEquip: (dropId: string) => void;
+  onDismantle: (dropId: string) => void;
+  onKeep: (dropId: string) => void;
+}
+
+export class ItemComparisonComponent {
+  private container: HTMLElement;
+  private options: ItemComparisonOptions;
+
+  constructor(options: ItemComparisonOptions) {
+    this.options = options;
+    this.container = document.createElement('section');
+    this.container.className = 'nb-item-comparison';
+    this.container.setAttribute('aria-label', '戦利品比較');
+    this.render();
+  }
+
+  public getElement(): HTMLElement {
+    return this.container;
+  }
+
+  public updateData(data: EquipmentComparisonData): void {
+    this.options.data = data;
+    this.render();
+  }
+
+  private triggerHaptic(duration: number = 16): void {
+    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+      try {
+        navigator.vibrate(duration);
+      } catch {
+        // Safe fallback
+      }
+    }
+  }
+
+  private render(): void {
+    const { currentEquip, newDrop } = this.options.data;
+
+    this.container.innerHTML = `
+      <div class="nb-comparison-grid">
+        <!-- Current Equipment Card (Left) -->
+        <article class="nb-comparison-card is-current">
+          <header class="nb-comp-header">
+            <span class="nb-comp-tag">現在装備</span>
+            <h3 class="nb-comp-name">${currentEquip.name}</h3>
+            <span class="nb-comp-rarity rarity-${currentEquip.rarity}">${currentEquip.rarity.toUpperCase()}</span>
+          </header>
+          <div class="nb-comp-stats">
+            ${currentEquip.stats.map(s => `
+              <div class="nb-comp-stat-row">
+                <span class="nb-stat-label">${s.label}</span>
+                <span class="nb-stat-val">${s.currentValue}</span>
+              </div>
+            `).join('')}
+          </div>
+          ${currentEquip.perkText ? `<div class="nb-comp-perk">${currentEquip.perkText}</div>` : ''}
+        </article>
+
+        <!-- New Drop Card (Right) -->
+        <article class="nb-comparison-card is-new rarity-${newDrop.rarity}">
+          <header class="nb-comp-header">
+            <span class="nb-comp-tag is-highlight">新規ドロップ</span>
+            <h3 class="nb-comp-name">${newDrop.name}</h3>
+            <span class="nb-comp-rarity rarity-${newDrop.rarity}">${newDrop.rarity.toUpperCase()}</span>
+          </header>
+          <div class="nb-comp-stats">
+            ${newDrop.stats.map(s => {
+              const diff = s.diffNumeric ?? 0;
+              const isPositive = diff > 0;
+              const isNegative = diff < 0;
+              const diffClass = isPositive ? 'diff-positive' : (isNegative ? 'diff-negative' : 'diff-neutral');
+              const sign = isPositive ? '+' : '';
+
+              return `
+                <div class="nb-comp-stat-row">
+                  <span class="nb-stat-label">${s.label}</span>
+                  <span class="nb-stat-val">
+                    ${s.newValue}
+                    ${diff !== 0 ? `<span class="nb-stat-diff ${diffClass}">(${sign}${diff})</span>` : ''}
+                  </span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          ${newDrop.perkText ? `<div class="nb-comp-perk is-new-perk">${newDrop.perkText}</div>` : ''}
+        </article>
+      </div>
+
+      <!-- Action Buttons Deck (Thumb Zone) -->
+      <footer class="nb-comparison-actions">
+        <div class="nb-comp-button-row">
+          <button type="button" class="nb-comp-btn is-equip" data-comp-action="equip">
+            <span class="nb-btn-title">装備を交換する</span>
+            <span class="nb-btn-sub">ワンタップで即時換装</span>
+          </button>
+          <button type="button" class="nb-comp-btn is-dismantle" data-comp-action="dismantle">
+            <span class="nb-btn-title">分解して魂石化</span>
+            <span class="nb-btn-sub">+${newDrop.dismantleSouls ?? 80} 魂石獲得</span>
+          </button>
+        </div>
+        <button type="button" class="nb-comp-btn is-keep" data-comp-action="keep">
+          そのままキープして次へ前進
+        </button>
+      </footer>
+    `;
+
+    // Attach Click Handlers
+    this.container.querySelector('[data-comp-action="equip"]')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      this.triggerHaptic(20);
+      this.options.onEquip(newDrop.id);
+    });
+
+    this.container.querySelector('[data-comp-action="dismantle"]')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      this.triggerHaptic(16);
+      this.options.onDismantle(newDrop.id);
+    });
+
+    this.container.querySelector('[data-comp-action="keep"]')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      this.triggerHaptic(12);
+      this.options.onKeep(newDrop.id);
+    });
+  }
+}
