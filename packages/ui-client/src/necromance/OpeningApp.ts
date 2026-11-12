@@ -253,7 +253,7 @@ async function commit(operation?: Operation) {
       else if (operation.kind === 'DISMANTLE_ITEM') notice = '装備を分解しました。';
       else if (operation.kind === 'ALLOCATE_LINK_POINTS') notice = '死霊連結補正を配分しました。';
       else if (operation.kind === 'WORLD_USE_MEDICINE') notice = '主人公の傷を手当てしました。';
-      else if (operation.kind === 'RETURN') notice = '拠点へ帰還しました。';
+      else if (operation.kind === 'RETURN') notice = '拠点へ帰還しました。部隊の傷が全回復しました。';
       else if (wasFighting && !battleActive()) {
         finishingHit = tab === 'explore' && playback.canPlaySword(save);
         notice = save.combat?.outcome === 'VICTORY' ? '戦闘に勝利しました。' :

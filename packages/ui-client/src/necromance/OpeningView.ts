@@ -70,7 +70,11 @@ const noFee = '費用なし。安全点で確定できます。';
 const statLabels = ['HP', 'SP', '攻撃', '防御', '速度', '技量'];
 function statValues(save: NecromanceSave, id: string) {
   const base = actorStats(save, id), current = save.inventory.resourcesByOwner[id];
-  return [current.hp + '/' + base.maxHp, current.sp + '/' + base.maxSp, base.atk, base.def, base.agi, base.dex];
+  // 拠点（SAFE）滞在時は自動全回復（オートフルリカバリー）
+  const isSafe = save.expedition.location === 'SAFE';
+  const hp = isSafe ? base.maxHp : current.hp;
+  const sp = isSafe ? base.maxSp : current.sp;
+  return [hp + '/' + base.maxHp, sp + '/' + base.maxSp, base.atk, base.def, base.agi, base.dex];
 }
 function stats(save: NecromanceSave, id: string) {
   const values = statValues(save, id);

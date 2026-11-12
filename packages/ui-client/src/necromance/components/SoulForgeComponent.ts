@@ -206,12 +206,26 @@ export class SoulForgeComponent {
     const actionId = props.primaryActionId ?? 'confirm_prep';
     const actionLabel = props.primaryActionLabel ?? '準備完了';
 
+    // 候補の中から最もステータス上昇値が高いアイテムを特定
+    const bestCandidate = props.candidates.find(c => !c.isEquipped && ((c.diffs.atk ?? 0) > 0 || (c.diffs.def ?? 0) > 0));
+
     return `
       <section class="nb-soul-forge" data-tab="prep" data-opening-stage="prep">
-        <!-- Top Status Bar -->
+        <!-- Top Status Bar & Quick Auto-Equip -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.2rem;">
           <span style="font-family: var(--nb-font-display); font-size: 0.8rem; font-weight: 700; color: var(--nb-hero-gold-bright);">魂の鍛冶場 (Soul Forge)</span>
-          <span style="font-size: 0.65rem; color: var(--nb-relic-muted);">勇者 Lv.${props.hero.heroLevel} / 死霊術 Lv.${props.hero.necromancyLevel}</span>
+          ${bestCandidate ? `
+            <button type="button"
+                    class="nb-quick-equip-pill"
+                    data-equip-item-id="${sanitize(bestCandidate.itemId)}">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#101619" stroke-width="2.5">
+                <polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/>
+              </svg>
+              <span>上位武具を装着 (+${Math.max(bestCandidate.diffs.atk ?? 0, bestCandidate.diffs.def ?? 0)})</span>
+            </button>
+          ` : `
+            <span style="font-size: 0.65rem; color: var(--nb-relic-muted);">勇者 Lv.${props.hero.heroLevel} / 死霊術 Lv.${props.hero.necromancyLevel}</span>
+          `}
         </div>
 
         <!-- Center Stage: Hero Paper Doll with Cross 5-Slot Layout -->

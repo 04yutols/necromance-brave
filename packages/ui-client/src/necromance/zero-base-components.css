@@ -1568,4 +1568,27 @@
   pointer-events: none !important;
 }
 
+/* Quick Auto-Equip Pill Button (Frictionless Gear Optimization) */
+.nb-quick-equip-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: linear-gradient(180deg, #4ecba8 0%, #2b7460 100%);
+  color: #101619;
+  border: 1px solid #7ee0c5;
+  border-radius: 12px;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.62rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(78, 203, 168, 0.35);
+  touch-action: manipulation;
+  transition: transform 0.1s ease;
+}
+
+.nb-quick-equip-pill:active {
+  transform: scale(0.95);
+}
+
+
 
