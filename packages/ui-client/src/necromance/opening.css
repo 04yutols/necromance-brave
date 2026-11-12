@@ -57,6 +57,10 @@
   box-sizing: border-box;
 }
 
+#nb-opening .nb-frame-footer:empty {
+  display: none !important;
+}
+
 .no-stage {
   display: flex;
   flex-direction: column;
@@ -979,6 +983,19 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(44px, 1fr));
   gap: .25rem;
+}
+
+.nb-tactical-stage .nt-tabs {
+  display: flex !important;
+  grid-template-columns: none !important;
+}
+
+.nb-tactical-stage .nb-battle-sr-compat,
+.nb-tactical-stage .nb-battle-sr-compat * {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: 1px !important;
+  max-height: 1px !important;
 }
 
 .nt-tabs button {

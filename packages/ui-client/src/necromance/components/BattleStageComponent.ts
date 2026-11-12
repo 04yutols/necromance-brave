@@ -131,13 +131,13 @@ export class BattleStageComponent {
       height: 40,
     });
 
-    // Positions for Soul Threads: Source is Hero (center unit), targets are undead 1, 2, 3
+    // Positions for Soul Threads: Source is Hero (column 2 of 4), targets are undead 1, 2, 3
     // Coordinate space: 360 x 140
-    const heroSource: Point2D = { x: 180, y: 70 };
+    const heroSource: Point2D = { x: 135, y: 70 };
     const undeadTargets: Point2D[] = [
-      { x: 50, y: 65 },  // Slot 1 (Left)
-      { x: 115, y: 95 }, // Slot 2 (Mid-Left)
-      { x: 305, y: 65 }, // Slot 3 (Right)
+      { x: 45, y: 70 },  // Slot 1 (Left of Hero)
+      { x: 225, y: 70 }, // Slot 2 (Right of Hero)
+      { x: 315, y: 70 }, // Slot 3 (Far Right)
     ];
 
     const soulThreads = soulThreadsSvg(heroSource.x, heroSource.y, undeadTargets, {
@@ -228,6 +228,7 @@ export class BattleStageComponent {
             ${undeadSlotsHtml[0]}
             ${heroUnitHtml}
             ${undeadSlotsHtml[1]}
+            ${undeadSlotsHtml[2]}
           </div>
         </div>
       </section>

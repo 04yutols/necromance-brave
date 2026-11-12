@@ -174,8 +174,7 @@ function render(preserveFocus = false) {
   } else if (battleActive() || finishingHit) {
     const view = tacticalBattle(save, battleChoices, resumed, playback, true);
     commands = view.commands;
-    root.innerHTML = frame(view.html + (notice ? `<p role="status" class="no-notice">${esc(notice)}</p>` : ''),
-      `<span class="nt-durable-cue"${view.monarchBattle ? ' role="status"' : ''}>${esc(view.cueText.at(-1) ?? '行動ごとに保存')}</span>` + (view.ready ? '<button type="button" data-command="retreat">戦闘から退く</button>' : ''));
+    root.innerHTML = frame(view.html + (notice ? `<p role="status" class="no-notice">${esc(notice)}</p>` : ''), '');
     playback.attachSword(root, save);
   } else {
     const view = openingView(save, tab, values, notice);

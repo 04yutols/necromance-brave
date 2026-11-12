@@ -96,8 +96,8 @@
 .nb-formation-arena {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1.15fr 1fr;
-  gap: 0.35rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
   align-items: center;
   width: 100%;
   flex: 1;
@@ -164,20 +164,25 @@
 
 .nb-unit-vitals {
   display: flex;
-  gap: 0.3rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
   font-family: var(--nb-font-mono);
-  font-size: 0.62rem;
+  font-size: 0.58rem;
   color: var(--nb-relic-muted);
-  line-height: 1;
+  line-height: 1.1;
   margin-top: 0.15rem;
+  white-space: nowrap;
 }
 
 .nb-unit-vitals .hp-val {
   color: var(--nb-soul-emerald-bright);
+  white-space: nowrap;
 }
 
 .nb-unit-vitals .sp-val {
   color: var(--nb-hero-gold-bright);
+  white-space: nowrap;
 }
 
 .nb-living-blade-slot {
@@ -848,57 +853,76 @@
   width: 100%;
   overflow: hidden;
   position: relative;
+  background: radial-gradient(ellipse at 50% 15%, #2a181e 0%, #0d1317 65%, #080c0e 100%);
 }
 
-.nb-tactical-stage > .nb-location,
-.nb-tactical-stage > .nb-decision,
-.nb-tactical-stage > .nb-order,
-.nb-tactical-stage > .nb-intent {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-  opacity: 0.001;
-  pointer-events: none;
+.nb-tactical-stage .nb-battle-sr-compat {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  border: 0 !important;
+  opacity: 0.001 !important;
+  pointer-events: none !important;
+  z-index: -10 !important;
 }
 
 .nb-tactical-stage > .nt-tabs {
   position: absolute;
-  top: 0.15rem;
-  right: 0.25rem;
+  top: 0.25rem;
+  right: 0.35rem;
   display: flex;
   gap: 0.2rem;
   z-index: 25;
+  background: rgba(13, 19, 23, 0.88);
+  padding: 0.1rem 0.25rem;
+  border-radius: 9999px;
+  border: 0.7px solid var(--nb-slate-light);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
 .nb-tactical-stage > .nt-tabs button {
   min-width: 44px;
   min-height: 44px;
-  padding: 0.1rem 0.3rem;
-  font-size: 0.62rem;
-  background: rgba(16, 22, 25, 0.88);
+  height: 28px;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  background: transparent;
   color: var(--nb-relic-muted);
-  border: 0.7px solid var(--nb-slate-light);
-  border-radius: 4px;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
 }
 
 .nb-tactical-stage > .nt-tabs button[aria-pressed="true"] {
-  background: var(--nb-hero-gold-bg);
-  color: var(--nb-hero-gold-bright);
-  border-color: var(--nb-hero-gold);
+  background: linear-gradient(180deg, var(--nb-hero-gold-bright) 0%, var(--nb-hero-gold) 100%);
+  color: #101619;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(230, 177, 112, 0.4);
+}
+
+.nb-tactical-stage > .nt-tabs button[data-form-ready="true"]:not([aria-pressed="true"]) {
+  color: var(--nb-demon-crimson-core);
+  animation: nb-pulse 1.8s infinite ease-in-out;
 }
 
 .nb-tactical-stage > .nb-battle-stage {
-  flex: 65 1 0;
+  flex: 68 1 0;
   min-height: 0;
 }
 
 .nb-tactical-stage > .nb-action-deck {
-  flex: 35 1 0;
+  flex: 32 1 0;
   min-height: 0;
 }
 

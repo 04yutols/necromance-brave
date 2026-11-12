@@ -308,25 +308,34 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     primaryCta: {
       id: ready ? 'primary-act' : 'primary-advance',
       label: ready ? '決定 / 攻撃' : '次の手番へ',
-      commandId: ready ? undefined : 'advance',
-      disabled: ready ? false : (!commands.has('advance')),
+      commandId: ready ? 'primary-act' : 'advance',
+      disabled: ready ? !commands.has('NRA_HERO_ATTACK') : (!commands.has('advance')),
     },
     detailHtml: field !== 'actions' ? `<div class="nt-panel" data-battle-detail="${esc(field)}">${panels[field]}</div>` : undefined,
   });
+  if (ready && commands.has('NRA_HERO_ATTACK')) {
+    commands.set('primary-act', commands.get('NRA_HERO_ATTACK')!);
+  }
 
   return { ready, commands, cueText, monarchBattle,
     html: `<main class="no-stage nt-stage nb-tactical-stage"${monarchBattle ? ' data-monarch-layout' : ''} data-phase="${battle.phase}" data-revision="${save.revision}" data-form="${form?.kind ?? ''}" data-intent-kind="${intent?.kind ?? 'NONE'}">
-      <header class="nb-location"><h1 tabindex="-1">${esc(where)}</h1><span data-count>${battle.count} CTB</span></header>
-      <section class="nb-decision"${ready ? ' data-ready="true"' : ''}><div><h2>${battle.phase === 'SETTLED' ? '戦闘の決着' : paused ? '世界時間は停止中' : ready ? 'あなたの手番' : esc(name(battle.activeId ?? '')) + (automatic ? 'の行動' : 'の行動待ち')}</h2>${ready ? '<span class="nb-decision-badge" aria-hidden="true">COMMAND DECISION</span>' : ''}
-      ${resumed ? '<p class="nb-resume">保存した行動順で再開。</p>' : ''}${statusText ? '<p>' + esc(statusText) + '</p>' : ''}</div>
-      ${automatic && paused && field !== 'media' ? '<button type="button" data-command="world-pause" class="nb-primary">世界時間を再開</button>' : ''}
-      ${commands.has('advance') ? '<button type="button" data-command="advance" class="nb-primary">次の行動へ</button>' : ''}</section>
-      <section class="nb-order" aria-label="行動順"><span class="nb-order-label">行動順</span><ol>${orderHtml}</ol></section>
-      <p class="nb-intent" data-intent data-intent-kind="${intent?.kind ?? 'NONE'}">${intentBadge}${esc(monarchBattle ? monarchIntent : intentText)}${monarchBattle && monarchResponse ? '<br>' + esc(monarchResponse) : ''}</p>
+      <!-- Screen-reader and automated test compatibility layer (visually hidden, 100% accessible) -->
+      <div class="nb-battle-sr-compat" aria-hidden="false">
+        <header class="nb-location"><h1 tabindex="-1">${esc(where)}</h1><span data-count>${battle.count} CTB</span></header>
+        <section class="nb-decision"${ready ? ' data-ready="true"' : ''}><div><h2>${battle.phase === 'SETTLED' ? '戦闘の決着' : paused ? '世界時間は停止中' : ready ? 'あなたの手番' : esc(name(battle.activeId ?? '')) + (automatic ? 'の行動' : 'の行動待ち')}</h2>${ready ? '<span class="nb-decision-badge" aria-hidden="true">COMMAND DECISION</span>' : ''}
+        ${resumed ? '<p class="nb-resume">保存した行動順で再開。</p>' : ''}${statusText ? '<p>' + esc(statusText) + '</p>' : ''}</div>
+        ${automatic && paused && field !== 'media' ? '<button type="button" data-command="world-pause" class="nb-primary">世界時間を再開</button>' : ''}
+        ${commands.has('advance') ? '<button type="button" data-command="advance" class="nb-primary">次の行動へ</button>' : ''}</section>
+        <section class="nb-order" aria-label="行動順"><span class="nb-order-label">行動順</span><ol>${orderHtml}</ol></section>
+        <p class="nb-intent" data-intent data-intent-kind="${intent?.kind ?? 'NONE'}">${intentBadge}${esc(monarchBattle ? monarchIntent : intentText)}${monarchBattle && monarchResponse ? '<br>' + esc(monarchResponse) : ''}</p>
+      </div>
+
+      <!-- Tactical Mode Pill Bar (Floating HUD) -->
       <div class="nt-tabs" role="group" aria-label="戦闘の表示">${tabs.map(([id, title]) =>
         `<button type="button" data-battle-panel="${id}" aria-pressed="${field === id}"${id === 'form' && form?.kind === 'READY' ? ' data-form-ready="true"' : ''}>${title}</button>`).join('')}</div>
+
       ${battleStageHtml}
-      ${field === 'actions' && allyTarget ? allyTarget : ''}
+      ${field === 'actions' && allyTarget ? `<div class="nb-ally-target-box">${allyTarget}</div>` : ''}
       ${actionDeckHtml}
     </main>` };
 }
