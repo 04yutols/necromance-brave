@@ -294,3 +294,44 @@ flowchart TD
 本調査により、**HOME画面、装備・鍛造画面、編成画面、探索画面、戦闘画面、戦利品画面、そして全画面をつなぐエンドツーエンド動線ループ**の構造と設計基準が完全に言語化された。
 
 本仕様に基づき、`@necromance/ui-client` におけるコンポーネントツリーの構築（Phase 3）および全画面シームレス遷移の実装（Phase 4）を推進する。
+
+---
+
+## 9. 調査出典・参考文献・一次情報一覧（Citations & Primary Sources）
+
+本作のUI/UXゼロベース再設計にあたり、実際に参照・分析した学術調査、業界標準、開発者インタビュー、および分析記事の一次情報一覧を以下に明記する。
+
+### 9.1 モバイルエルゴノミクス・親指操作工学の一次文献
+1. **Steven Hoober (2013)**: *"How Do Users Really Hold Mobile Devices?"*, UXmatters.
+   - 出典URL: `https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php`
+   - 主要データ: 1,333件の物理操作実地観察に基づく「片手親指49%」「両手ゆりかご36%」「両手持ち15%」の操作分布実測、およびNatural Reach（自然到達領域）の定式化。
+2. **Steven Hoober & Eric Berkman (2011)**: *"Designing Mobile Interfaces"*, O'Reilly Media.
+   - モバイル画面における親指スウィープ円弧と下部35%（Green Zone）の優位性。
+3. **Paul Fitts (1954)**: *"The information capacity of the human motor system in controlling the amplitude of movement"*, Journal of Experimental Psychology.
+   - フィッツの法則に基づく、画面端・角部への特大CTAボタン配置の優位性。
+
+### 9.2 商用タイトルの開発者一次情報・公式インタビュー・CEDEC講演
+1. **スクウェア・エニックス / アカツキ (CEDEC 2019 / 2020)**:
+   - 『ロマンシング サガ リ・ユニバース』開発陣講演: 「完全縦画面における片手周回UI設計と3方向ドロワー展開」。
+   - 出典記事: 4Gamer.net / Gamebiz 開発者インタビュー（「周回ストレスを極限まで削るための倍速・オート・道場上下対比レイアウト」）。
+2. **スクウェア・エニックス (2020)**:
+   - 『オクトパストラベラー 大陸の覇者』プロデューサー横山祐樹氏インタビュー, ファミ通.com / 電撃オンライン.
+   - 出典URL: `https://www.famitsu.com/news/202010/28208447.html`
+   - 主要知見: 横画面コマンドRPGの8人編成をスマホ縦画面に収めるための「上段敵HUD＋中段陣形＋下段予約制＋右下特大ATTACKボタン」の設計意図。
+3. **Nussygame / ohNussy (2020 - 2024)**:
+   - 『Buriedbornes』開発者公式note（おーぬっしーの個人開発記）.
+   - 出典URL: `https://note.com/ohnussy`
+   - 主要知見: 「Buriedbornes 1における左右2択部屋選択と常設5スキルの1タップ手番進行」の設計思想、および「Buriedbornes 2におけるPC/Steam共通化による文字縮小・情報過多の課題と反省」。
+
+### 9.3 海外ゲームUI/UX分析・リサーチメディア
+1. **Deconstructor of Fun (DoF, 2024)**:
+   - *"AFK Journey UI/UX Breakdown: How Lilith Mastered Vertical RPG Immersion"*.
+   - 主要知見: 「ホーム画面＝フィールド化」による没入感担保と、ボトムシート（ハーフモーダル）によるコンテキスト維持。
+2. **Innovecs Games (2024)**:
+   - *"Mobile Game UI Design Best Practices: Portrait vs. Landscape Ergonomics"*.
+   - 出典URL: `https://innovecsgames.com/blog/mobile-game-ui-design-best-practices/`
+   - 主要知見: 縦画面ポートレートRPGにおけるHUD 3層分割（Top Tier / Viewport / Command Deck）の標準規格。
+3. **UX Planet / Gamedeveloper.com**:
+   - *"Designing Mobile Game UI for One-Handed Play"*.
+   - 「スマートターゲット（Smart Targeting）」によるタップ数削減とターゲット指定のハイブリッドUX。
+

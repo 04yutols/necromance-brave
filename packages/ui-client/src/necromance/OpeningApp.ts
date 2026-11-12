@@ -8,6 +8,7 @@ import type { BattleChoices } from './TacticalBattle.js';
 import { diagnostic, openingCommand, openingError } from './OpeningChoices.js';
 import { nav, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
+import { strongholdBackdropSvg } from './ZeroBaseArt.js';
 import './zero-base-tokens.css';
 import './zero-base-components.css';
 import '../ui-theme.css';
@@ -146,10 +147,30 @@ function render(preserveFocus = false) {
   const focusId = focusKey && focused instanceof HTMLElement ? focused.dataset[focusKey] : undefined;
   commands = new Map();
   if (needsReload || !save) {
-    root.innerHTML = frame(`<main class="no-stage"><h1 tabindex="-1">魔界の序盤</h1><div class="no-panel">
-      <p>${needsReload ? esc(notice) : '親友の魂と結ばれた勇者が、魔界で旅を始めます。'}</p>
-      </div><div class="no-footer no-controls">${needsReload ? '<button data-reload>保存を読み直す</button>' : '<button data-start>冒険を始める</button>'}</div></main>`,
-      '<a class="no-link" href="./">タイトルへ戻る</a>');
+    const titleStageHtml = `
+      <main class="no-stage nb-title-stage" aria-label="ネクロマンスブレイブ">
+        <div class="nb-title-backdrop-wrapper">
+          ${strongholdBackdropSvg(390, 340)}
+        </div>
+        <div class="nb-title-content">
+          <div class="nb-title-emblem">
+            <span class="nb-title-sub">魔界下降ダークファンタジーRPG</span>
+            <h1 class="nb-title-main" tabindex="-1">ネクロマンスブレイブ</h1>
+            <span class="nb-title-version">契約実行版: NB-NARRATIVE-1.0.0</span>
+          </div>
+          <div class="no-panel nb-title-lore-card">
+            <p>${needsReload ? esc(notice) : '親友の魂と結ばれた魔族の勇者が、深淵100層を掌握する旅を始める。'}</p>
+          </div>
+          <div class="no-controls nb-title-cta-container">
+            ${needsReload
+              ? '<button type="button" class="nb-title-cta-btn is-reload" data-reload>保存を読み直す</button>'
+              : '<button type="button" class="nb-title-cta-btn" data-start><span class="nb-cta-lead">冒険を始める</span><span class="nb-cta-sub">START JOURNEY (TAP TO BEGIN)</span></button>'}
+          </div>
+        </div>
+      </main>
+    `.trim();
+
+    root.innerHTML = frame(titleStageHtml, '<a class="no-link nb-title-back-link" href="./">タイトル選択へ戻る</a>');
   } else if (battleActive() || finishingHit) {
     const view = tacticalBattle(save, battleChoices, resumed, playback, true);
     commands = view.commands;

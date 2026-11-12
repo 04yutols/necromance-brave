@@ -1,17 +1,17 @@
 {
   "specVersion": "NB-DEVICE-METRICS-1.0.0",
-  "timestamp": "2026-11-12T01:43:43.682Z",
+  "timestamp": "2026-11-12T01:53:55.591Z",
   "phases": {
     "commandLatency": {
       "sampleCount": 45,
       "inputAcceptedP50Ms": 0,
       "inputAcceptedP95Ms": 0,
-      "saveCommittedP50Ms": 15.8,
-      "saveCommittedP95Ms": 18.9,
+      "saveCommittedP50Ms": 16,
+      "saveCommittedP95Ms": 17.2,
       "presentationStartedP50Ms": 19.3,
-      "presentationStartedP95Ms": 23.2,
+      "presentationStartedP95Ms": 20.9,
       "controlRestoredP50Ms": 19.3,
-      "controlRestoredP95Ms": 330.4,
+      "controlRestoredP95Ms": 330.1,
       "maxInputAcceptedMs": 0.1,
       "provisionalP95TargetMet": true
     },

@@ -1590,5 +1590,143 @@
   transform: scale(0.95);
 }
 
+/* ==========================================================================
+   11. Title / Start Screen (Game Native First View)
+   ========================================================================== */
+.nb-title-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #080a0c;
+}
+
+.nb-title-backdrop-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.9;
+}
+
+.nb-title-content {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 1.5rem 1rem 1rem;
+  box-sizing: border-box;
+}
+
+.nb-title-emblem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.nb-title-sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--nb-hero-gold);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.nb-title-main {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 20px rgba(230, 177, 112, 0.6), 0 4px 12px rgba(0, 0, 0, 0.9);
+  background: linear-gradient(180deg, #ffffff 0%, #e6b170 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nb-title-version {
+  font-size: 0.55rem;
+  color: var(--nb-relic-dim);
+  letter-spacing: 0.05em;
+}
+
+.nb-title-lore-card {
+  max-width: 320px;
+  background: rgba(16, 22, 25, 0.88);
+  border: 1px solid var(--nb-slate-dark);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+}
+
+.nb-title-lore-card p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--nb-relic-paper);
+}
+
+.nb-title-cta-container {
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 0.5rem;
+}
+
+.nb-title-cta-btn {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(180deg, #e6b170 0%, #b88640 100%);
+  border: 1.5px solid #ffd99e;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  box-shadow: 0 6px 24px rgba(230, 177, 112, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  touch-action: manipulation;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  animation: nb-title-glow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes nb-title-glow {
+  from { box-shadow: 0 6px 20px rgba(230, 177, 112, 0.35); }
+  to { box-shadow: 0 8px 30px rgba(230, 177, 112, 0.6); }
+}
+
+.nb-title-cta-btn:active {
+  transform: scale(0.97);
+}
+
+.nb-cta-lead {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #101619;
+  letter-spacing: 0.05em;
+}
+
+.nb-cta-sub {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: rgba(16, 22, 25, 0.75);
+  letter-spacing: 0.08em;
+}
+
+.nb-title-back-link {
+  font-size: 0.65rem;
+  color: var(--nb-relic-muted);
+  text-decoration: none;
+  opacity: 0.7;
+}
+
+
 
 
