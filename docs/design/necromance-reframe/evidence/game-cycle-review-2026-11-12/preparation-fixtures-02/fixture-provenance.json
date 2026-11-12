@@ -1,0 +1,224 @@
+{
+  "scope": "CANONICAL_OPERATION_CHECKPOINTS_NOT_VISIBLE_UI_COMPLETION",
+  "input": "/Users/yuto/workspace/necromance-brave/docs/design/necromance-reframe/evidence/uiux-review-2026-11-12-f957435/regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/redeployed-checkpoint.json",
+  "commands": [
+    {
+      "producerId": "CYCLE_REVIEW",
+      "actionSeq": 1,
+      "commandId": "CYCLE_REVIEW_1",
+      "expectedRevision": 78,
+      "operation": {
+        "kind": "RETURN"
+      }
+    },
+    {
+      "producerId": "CYCLE_REVIEW",
+      "actionSeq": 2,
+      "commandId": "CYCLE_REVIEW_2",
+      "expectedRevision": 79,
+      "operation": {
+        "kind": "RECOVER"
+      }
+    },
+    {
+      "producerId": "CYCLE_REVIEW",
+      "actionSeq": 3,
+      "commandId": "CYCLE_REVIEW_3",
+      "expectedRevision": 80,
+      "operation": {
+        "kind": "UPGRADE_EXECUTION",
+        "rulesetVersion": "NB-EQUIPMENT-1.0.0"
+      }
+    },
+    {
+      "producerId": "CYCLE_REVIEW",
+      "actionSeq": 4,
+      "commandId": "CYCLE_REVIEW_4",
+      "expectedRevision": 81,
+      "operation": {
+        "kind": "CAMPAIGN_ENTER"
+      }
+    },
+    {
+      "producerId": "CYCLE_REVIEW",
+      "actionSeq": 5,
+      "commandId": "CYCLE_REVIEW_5",
+      "expectedRevision": 82,
+      "operation": {
+        "kind": "CAMPAIGN_DESCEND"
+      }
+    },
+    {
+      "producerId": "CYCLE_REVIEW",
+      "actionSeq": 6,
+      "commandId": "CYCLE_REVIEW_6",
+      "expectedRevision": 83,
+      "operation": {
+        "kind": "CAMPAIGN_HUNT"
+      }
+    },
+    {
+      "producerId": "CYCLE_REVIEW",
+      "actionSeq": 7,
+      "commandId": "CYCLE_REVIEW_7",
+      "expectedRevision": 84,
+      "operation": {
+        "kind": "ACT_TACTICAL",
+        "abilityId": "NRA_HERO_BREAK",
+        "targetId": "N_enemy_de759edbc4bccfb5e822e761fed8feaa",
+        "directive": null,
+        "policyChanges": {}
+      }
+    },
+    {
+      "producerId": "CYCLE_REVIEW",
+      "actionSeq": 8,
+      "commandId": "CYCLE_REVIEW_8",
+      "expectedRevision": 85,
+      "operation": {
+        "kind": "ADVANCE"
+      }
+    },
+    {
+      "producerId": "CYCLE_REVIEW",
+      "actionSeq": 9,
+      "commandId": "CYCLE_REVIEW_9",
+      "expectedRevision": 86,
+      "operation": {
+        "kind": "ADVANCE"
+      }
+    },
+    {
+      "producerId": "CYCLE_REVIEW",
+      "actionSeq": 10,
+      "commandId": "CYCLE_REVIEW_10",
+      "expectedRevision": 87,
+      "operation": {
+        "kind": "ADVANCE"
+      }
+    },
+    {
+      "producerId": "CYCLE_REVIEW",
+      "actionSeq": 11,
+      "commandId": "CYCLE_REVIEW_11",
+      "expectedRevision": 88,
+      "operation": {
+        "kind": "ACT_TACTICAL",
+        "abilityId": "NRA_HERO_BREAK",
+        "targetId": "N_enemy_de759edbc4bccfb5e822e761fed8feaa",
+        "directive": null,
+        "policyChanges": {}
+      }
+    },
+    {
+      "producerId": "CYCLE_REVIEW",
+      "actionSeq": 12,
+      "commandId": "CYCLE_REVIEW_12",
+      "expectedRevision": 89,
+      "operation": {
+        "kind": "ACQUIRE",
+        "opportunityId": "N_opportunity_de759edbc4bccfb5e822e761fed8feaa",
+        "choice": "MATERIAL"
+      }
+    },
+    {
+      "producerId": "CYCLE_REVIEW",
+      "actionSeq": 13,
+      "commandId": "CYCLE_REVIEW_13",
+      "expectedRevision": 90,
+      "operation": {
+        "kind": "CAMPAIGN_RETURN"
+      }
+    }
+  ],
+  "final": {
+    "version": "NB-EQUIPMENT-1.0.0",
+    "wallet": {
+      "col": 591,
+      "researchRemnants": 1
+    },
+    "items": [
+      {
+        "id": "N_equip_eadd73a83b1f2a20599d376f",
+        "slot": "WEAPON",
+        "plus": 0
+      },
+      {
+        "id": "N_equip_34003d78c1cbea7f8209a7df",
+        "slot": "HEAD",
+        "plus": 0
+      },
+      {
+        "id": "N_equip_7dcc2c845911d8abc193e7f8",
+        "slot": "BODY",
+        "plus": 0
+      },
+      {
+        "id": "N_equip_c1087478d14d1cdbd90f9352",
+        "slot": "ARM",
+        "plus": 0
+      },
+      {
+        "id": "N_equip_a286ede6e26263a2b21c9ee3",
+        "slot": "ACCESSORY",
+        "plus": 0
+      },
+      {
+        "id": "N_equip_ae9360bb95706caa90d82163",
+        "slot": "WEAPON",
+        "plus": 0
+      }
+    ],
+    "campaign": {
+      "scope": "CAMPAIGN_THROUGH_CH12_AND_EX_REVELATION",
+      "active": false,
+      "depth": 1,
+      "chapterId": "CH01",
+      "label": "陥没した王都の連絡路",
+      "canEnter": true,
+      "canSurvey": false,
+      "canDescend": false,
+      "canHunt": false,
+      "canContact": false,
+      "contactObserved": false,
+      "stateChanged": false,
+      "nextDepth": 2,
+      "surveyLabel": null,
+      "rescueEncounter": false,
+      "ridgeObserved": false,
+      "departureBlock": null,
+      "traditionObserved": false,
+      "blockadeCost": null,
+      "canConfront": false,
+      "knightWitnessed": false,
+      "knightStopped": false,
+      "knightObserved": false,
+      "refitWeaponDepth": null,
+      "tradeRecordObserved": false,
+      "tradeOutcomeObserved": false,
+      "banditReunited": false,
+      "surveillanceObserved": false,
+      "gatewayPatrolRank": null,
+      "forestTraceObserved": false,
+      "predecessorStopped": false,
+      "forestReleaseObserved": false,
+      "heroResolveObserved": false,
+      "castleDefenseEncounter": false,
+      "castleDefenseCleared": false,
+      "researchTraceObserved": false,
+      "throneApproachObserved": false,
+      "throneDefenseEncounter": false,
+      "throneDefenseCleared": false,
+      "researchPatrolRank": null,
+      "monarchStopped": false,
+      "monarchObserved": false,
+      "peaceObserved": false,
+      "resistanceObserved": false,
+      "exObserved": false,
+      "commanderEncounter": false,
+      "commanderStopped": false,
+      "commanderObserved": false,
+      "commanderLegacyPassage": false
+    }
+  }
+}

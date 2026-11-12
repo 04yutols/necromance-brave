@@ -1,0 +1,32 @@
+{
+  "input": "preparation-fixtures-02/equipment-loot-base.json",
+  "command": {
+    "producerId": "CYCLE_REVIEW",
+    "actionSeq": 14,
+    "expectedRevision": 91,
+    "commandId": "CYCLE_REVIEW_14",
+    "operation": {
+      "kind": "UPGRADE_ITEM",
+      "itemId": "N_equip_eadd73a83b1f2a20599d376f"
+    }
+  },
+  "cost": {
+    "col": 32,
+    "remnants": 1,
+    "nextPlusLevel": 1
+  },
+  "before": {
+    "wallet": {
+      "col": 591,
+      "researchRemnants": 1
+    },
+    "plus": 0
+  },
+  "after": {
+    "wallet": {
+      "col": 559,
+      "researchRemnants": 0
+    },
+    "plus": 1
+  }
+}

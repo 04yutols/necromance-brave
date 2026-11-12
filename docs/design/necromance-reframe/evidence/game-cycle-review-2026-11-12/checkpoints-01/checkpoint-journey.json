@@ -1,0 +1,3932 @@
+{
+  "scope": "ISOLATED_LEGITIMATE_CHECKPOINT_UI_NOT_UNASSISTED_END_TO_END",
+  "notes": [
+    {
+      "checkpoint": "normal-base",
+      "inputScope": "CANONICAL_RUNTIME_REPLAY_NOT_VISIBLE_ROUTE_COMPLETION"
+    },
+    {
+      "action": "死霊庫",
+      "status": "CLICKED"
+    },
+    {
+      "name": "01-roster-before",
+      "revision": 79,
+      "version": "NB-SUPPLY-CONTACT-1.0.0",
+      "site": "B0",
+      "location": "SAFE",
+      "hero": {
+        "hp": 447,
+        "sp": 25
+      },
+      "wallet": {
+        "col": 420,
+        "researchRemnants": 0
+      },
+      "deployed": [
+        "N_individual_71028da16105c3959e84aa8cd498c84b"
+      ],
+      "policies": {
+        "N_individual_71028da16105c3959e84aa8cd498c84b": "GUARD",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b": "ASSAULT"
+      },
+      "lastOperation": {
+        "kind": "RETURN"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n110\ntick\n魂石\n420\n魔晶石\n0\n死霊\n魔界縁辺の拠点\n死霊庫 (Undead Crypt)\n所持: 2 / 12 体\n枠1\nレギアン\nLv.4\n防護\n外す\n枠2\n未配備\n(+ 配置)\n枠3\n未配備\n(+ 配置)\n控え死霊一覧\nワンタップで出撃枠へ配備\nアギアス\nLv.3 甲殻蟲・大蜘蛛\n攻 30 / 防 31\n出撃スロットへ\n< 前\n[ 1 / 1 ページ ]\n次 >\n出撃準備を整える\n全ての個体\n出撃中\n待機中\n \nレギアン\nアギアス\n \n比較する個体を選ぶ\nアギアス\n \n方針\n育成内訳\n \n攻勢\n防護\n妨害\n出撃から外す\n方針を確定\n方針を選ぶと確定できます。\n追いつき育成を確定\n追いつき水準に到達済みです。\n出撃準備を整える\n拠点\n死霊\n準備\n依頼\n探索",
+        "upgradeButtonCount": 0,
+        "controls": [
+          {
+            "text": "防護",
+            "disabled": false,
+            "centerHit": true,
+            "y": 457.59375,
+            "height": 44
+          },
+          {
+            "text": "外す",
+            "disabled": false,
+            "centerHit": true,
+            "y": 503.984375,
+            "height": 44
+          },
+          {
+            "text": "出撃スロットへ",
+            "disabled": false,
+            "centerHit": false,
+            "y": 658.84375,
+            "height": 44
+          },
+          {
+            "text": "< 前",
+            "disabled": true,
+            "centerHit": false,
+            "y": 712.640625,
+            "height": 44
+          },
+          {
+            "text": "次 >",
+            "disabled": true,
+            "centerHit": false,
+            "y": 712.640625,
+            "height": 44
+          },
+          {
+            "text": "出撃準備を整える",
+            "disabled": false,
+            "centerHit": false,
+            "y": 577.359375,
+            "height": 48
+          },
+          {
+            "text": "全ての個体\n出撃中\n待機中",
+            "disabled": false,
+            "centerHit": true,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "レギアン\nアギアス",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "比較する個体を選ぶ\nアギアス",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "方針\n育成内訳",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "攻勢\n防護\n妨害",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "出撃から外す",
+            "run": "formation",
+            "disabled": false,
+            "centerHit": false,
+            "y": 94.625,
+            "height": 63.578125
+          },
+          {
+            "text": "方針を確定",
+            "run": "policy",
+            "disabled": true,
+            "centerHit": false,
+            "y": 158.203125,
+            "height": 63.578125
+          },
+          {
+            "text": "追いつき育成を確定",
+            "run": "catch-up",
+            "disabled": true,
+            "centerHit": false,
+            "y": 240.359375,
+            "height": 98.671875
+          },
+          {
+            "text": "出撃準備を整える",
+            "disabled": false,
+            "centerHit": true,
+            "y": 747.625,
+            "height": 44
+          },
+          {
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "待機個体を配備",
+      "status": "CLICKED"
+    },
+    {
+      "name": "02-roster-added",
+      "revision": 80,
+      "version": "NB-SUPPLY-CONTACT-1.0.0",
+      "site": "B0",
+      "location": "SAFE",
+      "hero": {
+        "hp": 447,
+        "sp": 25
+      },
+      "wallet": {
+        "col": 420,
+        "researchRemnants": 0
+      },
+      "deployed": [
+        "N_individual_71028da16105c3959e84aa8cd498c84b",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b"
+      ],
+      "policies": {
+        "N_individual_71028da16105c3959e84aa8cd498c84b": "GUARD",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b": "ASSAULT"
+      },
+      "lastOperation": {
+        "core": "WARD",
+        "deployedIds": [
+          "N_individual_71028da16105c3959e84aa8cd498c84b",
+          "N_individual_bba2824d841c4a57cacaa096d5a62b6b"
+        ],
+        "kind": "PREPARE"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n110\ntick\n魂石\n420\n魔晶石\n0\n死霊\n魔界縁辺の拠点\n死霊庫 (Undead Crypt)\n所持: 2 / 12 体\n枠1\nレギアン\nLv.4\n防護\n外す\n枠2\nアギアス\nLv.3\n攻勢\n外す\n枠3\n未配備\n(+ 配置)\n控え死霊一覧\nワンタップで出撃枠へ配備\n控え死霊はいません\n< 前\n[ 1 / 1 ページ ]\n次 >\n出撃準備を整える\n全ての個体\n出撃中\n待機中\n \nレギアン\nアギアス\n \n比較する個体を選ぶ\nアギアス\n \n方針\n育成内訳\n \n攻勢\n防護\n妨害\n出撃から外す\n方針を確定\n方針を選ぶと確定できます。\n追いつき育成を確定\n追いつき水準に到達済みです。\n出撃準備を整える\n拠点\n死霊\n準備\n依頼\n探索",
+        "upgradeButtonCount": 0,
+        "controls": [
+          {
+            "text": "防護",
+            "disabled": false,
+            "centerHit": true,
+            "y": 457.59375,
+            "height": 44
+          },
+          {
+            "text": "外す",
+            "disabled": false,
+            "centerHit": true,
+            "y": 503.984375,
+            "height": 44
+          },
+          {
+            "text": "攻勢",
+            "disabled": false,
+            "centerHit": true,
+            "y": 457.59375,
+            "height": 44
+          },
+          {
+            "text": "外す",
+            "disabled": false,
+            "centerHit": true,
+            "y": 503.984375,
+            "height": 44
+          },
+          {
+            "text": "< 前",
+            "disabled": true,
+            "centerHit": false,
+            "y": 635.75,
+            "height": 44
+          },
+          {
+            "text": "次 >",
+            "disabled": true,
+            "centerHit": false,
+            "y": 635.75,
+            "height": 44
+          },
+          {
+            "text": "出撃準備を整える",
+            "disabled": false,
+            "centerHit": false,
+            "y": 577.359375,
+            "height": 48
+          },
+          {
+            "text": "全ての個体\n出撃中\n待機中",
+            "disabled": false,
+            "centerHit": true,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "レギアン\nアギアス",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "比較する個体を選ぶ\nアギアス",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "方針\n育成内訳",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "攻勢\n防護\n妨害",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "出撃から外す",
+            "run": "formation",
+            "disabled": false,
+            "centerHit": false,
+            "y": 94.625,
+            "height": 63.578125
+          },
+          {
+            "text": "方針を確定",
+            "run": "policy",
+            "disabled": true,
+            "centerHit": false,
+            "y": 158.203125,
+            "height": 63.578125
+          },
+          {
+            "text": "追いつき育成を確定",
+            "run": "catch-up",
+            "disabled": true,
+            "centerHit": false,
+            "y": 240.359375,
+            "height": 98.671875
+          },
+          {
+            "text": "出撃準備を整える",
+            "disabled": false,
+            "centerHit": true,
+            "y": 747.625,
+            "height": 44
+          },
+          {
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "方針変更",
+      "status": "CLICKED"
+    },
+    {
+      "name": "03-policy-changed",
+      "revision": 81,
+      "version": "NB-SUPPLY-CONTACT-1.0.0",
+      "site": "B0",
+      "location": "SAFE",
+      "hero": {
+        "hp": 447,
+        "sp": 25
+      },
+      "wallet": {
+        "col": 420,
+        "researchRemnants": 0
+      },
+      "deployed": [
+        "N_individual_71028da16105c3959e84aa8cd498c84b",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b"
+      ],
+      "policies": {
+        "N_individual_71028da16105c3959e84aa8cd498c84b": "DISRUPT",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b": "ASSAULT"
+      },
+      "lastOperation": {
+        "kind": "PREPARE_TACTICS",
+        "loadout": {
+          "free": "NRA_WEAPON_APPLICATION",
+          "hero": [
+            "NRA_HERO_BREAK",
+            "NRA_HERO_GUARD"
+          ],
+          "necromancy": "NRA_BIND"
+        },
+        "policies": {
+          "N_individual_71028da16105c3959e84aa8cd498c84b": "DISRUPT"
+        }
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n110\ntick\n魂石\n420\n魔晶石\n0\n死霊\n魔界縁辺の拠点\n死霊庫 (Undead Crypt)\n所持: 2 / 12 体\n枠1\nレギアン\nLv.4\n妨害\n外す\n枠2\nアギアス\nLv.3\n攻勢\n外す\n枠3\n未配備\n(+ 配置)\n控え死霊一覧\nワンタップで出撃枠へ配備\n控え死霊はいません\n< 前\n[ 1 / 1 ページ ]\n次 >\n出撃準備を整える\n全ての個体\n出撃中\n待機中\n \nレギアン\nアギアス\n \n比較する個体を選ぶ\nアギアス\n \n方針\n育成内訳\n \n攻勢\n防護\n妨害\n出撃から外す\n方針を確定\n方針を選ぶと確定できます。\n追いつき育成を確定\n追いつき水準に到達済みです。\n出撃準備を整える\n拠点\n死霊\n準備\n依頼\n探索",
+        "upgradeButtonCount": 0,
+        "controls": [
+          {
+            "text": "妨害",
+            "disabled": false,
+            "centerHit": true,
+            "y": 457.59375,
+            "height": 44
+          },
+          {
+            "text": "外す",
+            "disabled": false,
+            "centerHit": true,
+            "y": 503.984375,
+            "height": 44
+          },
+          {
+            "text": "攻勢",
+            "disabled": false,
+            "centerHit": true,
+            "y": 457.59375,
+            "height": 44
+          },
+          {
+            "text": "外す",
+            "disabled": false,
+            "centerHit": true,
+            "y": 503.984375,
+            "height": 44
+          },
+          {
+            "text": "< 前",
+            "disabled": true,
+            "centerHit": false,
+            "y": 635.75,
+            "height": 44
+          },
+          {
+            "text": "次 >",
+            "disabled": true,
+            "centerHit": false,
+            "y": 635.75,
+            "height": 44
+          },
+          {
+            "text": "出撃準備を整える",
+            "disabled": false,
+            "centerHit": false,
+            "y": 577.359375,
+            "height": 48
+          },
+          {
+            "text": "全ての個体\n出撃中\n待機中",
+            "disabled": false,
+            "centerHit": true,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "レギアン\nアギアス",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "比較する個体を選ぶ\nアギアス",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "方針\n育成内訳",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "攻勢\n防護\n妨害",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "出撃から外す",
+            "run": "formation",
+            "disabled": false,
+            "centerHit": false,
+            "y": 94.625,
+            "height": 63.578125
+          },
+          {
+            "text": "方針を確定",
+            "run": "policy",
+            "disabled": true,
+            "centerHit": false,
+            "y": 158.203125,
+            "height": 63.578125
+          },
+          {
+            "text": "追いつき育成を確定",
+            "run": "catch-up",
+            "disabled": true,
+            "centerHit": false,
+            "y": 240.359375,
+            "height": 98.671875
+          },
+          {
+            "text": "出撃準備を整える",
+            "disabled": false,
+            "centerHit": true,
+            "y": 747.625,
+            "height": 44
+          },
+          {
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "探索へ",
+      "status": "CLICKED"
+    },
+    {
+      "name": "04-base-explore",
+      "revision": 81,
+      "version": "NB-SUPPLY-CONTACT-1.0.0",
+      "site": "B0",
+      "location": "SAFE",
+      "hero": {
+        "hp": 447,
+        "sp": 25
+      },
+      "wallet": {
+        "col": 420,
+        "researchRemnants": 0
+      },
+      "deployed": [
+        "N_individual_71028da16105c3959e84aa8cd498c84b",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b"
+      ],
+      "policies": {
+        "N_individual_71028da16105c3959e84aa8cd498c84b": "DISRUPT",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b": "ASSAULT"
+      },
+      "lastOperation": {
+        "kind": "PREPARE_TACTICS",
+        "loadout": {
+          "free": "NRA_WEAPON_APPLICATION",
+          "hero": [
+            "NRA_HERO_BREAK",
+            "NRA_HERO_GUARD"
+          ],
+          "necromancy": "NRA_BIND"
+        },
+        "policies": {
+          "N_individual_71028da16105c3959e84aa8cd498c84b": "DISRUPT"
+        }
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n110\ntick\n魂石\n420\n魔晶石\n0\n探索\n魔界縁辺の拠点\nレディイン Lv.5\n黒鉄の長剣\nレギアン\nLv.4 / 妨害\nアギアス\nLv.3 / 攻勢\n+ 召喚\n空き枠\n深度 B1 魔界縁辺の拠点\n安全点 B1\nB1\n本筋ルート\n王都の入口\n敵: 低深度の魔物\n深淵への前進と素材獲得\n寄り道\n王都の入口\n敵: 未知の残滓\n追加遺物と知識の回収\n選んだ場所へ移動\n王都の入口\n選んだ場所へ移動\n拠点へ戻る\n\n補給隊の報告が届きました。\n\n補給隊の報告を読む\n幽霊都市への連絡路を開く\n選んだ場所へ移動\n拠点\n死霊\n準備\n依頼\n探索",
+        "upgradeButtonCount": 0,
+        "controls": [
+          {
+            "text": "選んだ場所へ移動",
+            "disabled": false,
+            "centerHit": false,
+            "y": 479.9375,
+            "height": 52
+          },
+          {
+            "text": "王都の入口",
+            "disabled": false,
+            "centerHit": true,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "選んだ場所へ移動",
+            "run": "explore",
+            "disabled": false,
+            "centerHit": false,
+            "y": 94.625,
+            "height": 81.125
+          },
+          {
+            "text": "拠点へ戻る",
+            "disabled": false,
+            "centerHit": false,
+            "y": 175.75,
+            "height": 94.125
+          },
+          {
+            "text": "補給隊の報告を読む",
+            "run": "world-observe",
+            "disabled": false,
+            "centerHit": false,
+            "y": 295.15625,
+            "height": 98.671875
+          },
+          {
+            "text": "幽霊都市への連絡路を開く",
+            "run": "campaign-enable",
+            "disabled": false,
+            "centerHit": false,
+            "y": 398.828125,
+            "height": 116.21875
+          },
+          {
+            "text": "選んだ場所へ移動",
+            "disabled": false,
+            "centerHit": true,
+            "y": 747.625,
+            "height": 44
+          },
+          {
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "入口へ出発",
+      "status": "CLICKED"
+    },
+    {
+      "name": "05-field",
+      "revision": 82,
+      "version": "NB-SUPPLY-CONTACT-1.0.0",
+      "site": "D1_ENTRY",
+      "location": "FIELD",
+      "hero": {
+        "hp": 447,
+        "sp": 25
+      },
+      "wallet": {
+        "col": 420,
+        "researchRemnants": 0
+      },
+      "deployed": [
+        "N_individual_71028da16105c3959e84aa8cd498c84b",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b"
+      ],
+      "policies": {
+        "N_individual_71028da16105c3959e84aa8cd498c84b": "DISRUPT",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b": "ASSAULT"
+      },
+      "lastOperation": {
+        "destinationId": "D1_ENTRY",
+        "kind": "OPENING_MOVE"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n113\ntick\n魂石\n420\n魔晶石\n0\n探索\n王都の入口\nレディイン Lv.5\n黒鉄の長剣\nレギアン\nLv.4 / 妨害\nアギアス\nLv.3 / 攻勢\n+ 召喚\n空き枠\n深度 B1 王都の入口\n安全点 B1\nB1\n本筋ルート\n魔狼・疾風獣\n敵: 低深度の魔物\n深淵への前進と素材獲得\n寄り道\n魔界縁辺の拠点\n敵: 未知の残滓\n追加遺物と知識の回収\n戦闘を始める\n魔狼・疾風獣\n魔界縁辺の拠点\n街道の退避場所\n共有の回収場\n戦闘を始める\n拠点へ帰還\n戦闘を始める\n拠点\n死霊\n準備\n依頼\n探索",
+        "upgradeButtonCount": 0,
+        "controls": [
+          {
+            "text": "戦闘を始める",
+            "disabled": false,
+            "centerHit": false,
+            "y": 479.9375,
+            "height": 52
+          },
+          {
+            "text": "魔狼・疾風獣\n魔界縁辺の拠点\n街道の退避場所\n共有の回収場",
+            "disabled": false,
+            "centerHit": true,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "戦闘を始める",
+            "run": "explore",
+            "disabled": false,
+            "centerHit": false,
+            "y": 94.625,
+            "height": 63.578125
+          },
+          {
+            "text": "拠点へ帰還",
+            "run": "return",
+            "disabled": false,
+            "centerHit": false,
+            "y": 158.203125,
+            "height": 63.578125
+          },
+          {
+            "text": "戦闘を始める",
+            "disabled": false,
+            "centerHit": true,
+            "y": 747.625,
+            "height": 44
+          },
+          {
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "遠征中の拠点タブ",
+      "status": "CLICKED"
+    },
+    {
+      "name": "06-home-in-field",
+      "revision": 82,
+      "version": "NB-SUPPLY-CONTACT-1.0.0",
+      "site": "D1_ENTRY",
+      "location": "FIELD",
+      "hero": {
+        "hp": 447,
+        "sp": 25
+      },
+      "wallet": {
+        "col": 420,
+        "researchRemnants": 0
+      },
+      "deployed": [
+        "N_individual_71028da16105c3959e84aa8cd498c84b",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b"
+      ],
+      "policies": {
+        "N_individual_71028da16105c3959e84aa8cd498c84b": "DISRUPT",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b": "ASSAULT"
+      },
+      "lastOperation": {
+        "destinationId": "D1_ENTRY",
+        "kind": "OPENING_MOVE"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n113\ntick\n魂石\n420\n魔晶石\n0\n拠点\n王都の入口\n宿る親友の魂\n黒鉄の生きた剣\n\n「前線基地に戻ったな。傷を癒し、死霊の布陣を整えたら次の深度へ挑もう」\n\n次の出撃目標\n魔界深度 -5m\n目標: 第1層の突破と死霊掌握\nタップで即座に深淵へ降下開始\n魔界時間\n113 tick\n稼働中\n補給隊\n薬 0個\n\n現在の目的 序盤の調査を終えた。拠点から再出撃できます。\n\nHP\n447/713\nSP\n25/100\n攻撃\n130\n防御\n28\n速度\n16\n技量\n12\n拠点\n死霊\n準備\n依頼\n探索",
+        "upgradeButtonCount": 0,
+        "controls": [
+          {
+            "text": "次の出撃目標\n魔界深度 -5m\n目標: 第1層の突破と死霊掌握\nタップで即座に深淵へ降下開始",
+            "disabled": false,
+            "centerHit": true,
+            "y": 268.046875,
+            "height": 77.875
+          },
+          {
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "checkpoint": "equipment-loot-pending",
+      "inputScope": "CANONICAL_RUNTIME_REPLAY_NOT_VISIBLE_ROUTE_COMPLETION"
+    },
+    {
+      "name": "07-loot-checkpoint",
+      "revision": 89,
+      "version": "NB-EQUIPMENT-1.0.0",
+      "site": "B0",
+      "location": "FIELD",
+      "campaignActive": true,
+      "campaignDepth": 2,
+      "hero": {
+        "hp": 1269,
+        "sp": 99
+      },
+      "wallet": {
+        "col": 591,
+        "researchRemnants": 0
+      },
+      "deployed": [
+        "N_individual_71028da16105c3959e84aa8cd498c84b"
+      ],
+      "policies": {
+        "N_individual_71028da16105c3959e84aa8cd498c84b": "GUARD",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b": "ASSAULT"
+      },
+      "equipment": {
+        "equipped": {
+          "ACCESSORY": "N_equip_a286ede6e26263a2b21c9ee3",
+          "ARM": "N_equip_c1087478d14d1cdbd90f9352",
+          "BODY": "N_equip_7dcc2c845911d8abc193e7f8",
+          "HEAD": "N_equip_34003d78c1cbea7f8209a7df",
+          "WEAPON": "N_equip_eadd73a83b1f2a20599d376f"
+        },
+        "items": [
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_eadd73a83b1f2a20599d376f",
+            "name": "重装の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 1,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 2,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 81,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 90,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_34003d78c1cbea7f8209a7df",
+            "name": "重装の兜",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "HEAD",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 980,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 3,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 111,
+              "maxSp": 7,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 27,
+              "poise": 0,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_7dcc2c845911d8abc193e7f8",
+            "name": "重装の鎧",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "BODY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 780,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 306,
+              "maxSp": 0,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 43,
+              "poise": 25,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_c1087478d14d1cdbd90f9352",
+            "name": "重装の籠手盾",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ARM",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 3135,
+              "heavyResBps": 1066,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 139,
+              "maxSp": 0,
+              "mdef": 11,
+              "patk": 10,
+              "pdef": 37,
+              "poise": 34,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_a286ede6e26263a2b21c9ee3",
+            "name": "重装の護符",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ACCESSORY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 740,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 135,
+              "linkDefBps": 200,
+              "linkHpBps": 270,
+              "matk": 16,
+              "maxHp": 0,
+              "maxSp": 14,
+              "mdef": 11,
+              "patk": 0,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 2
+            }
+          },
+          {
+            "archetype": "HEXBINDER",
+            "depth": 2,
+            "id": "N_equip_ae9360bb95706caa90d82163",
+            "name": "冥術の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 2,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 4,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 128,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 106,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          }
+        ],
+        "lottery": {
+          "cachedBaseUniqueRate": 1000,
+          "uniquePityPoints": 1,
+          "unlockedDepth": 2
+        }
+      },
+      "lastOperation": {
+        "abilityId": "NRA_HERO_BREAK",
+        "directive": null,
+        "kind": "ACT_TACTICAL",
+        "policyChanges": {},
+        "targetId": "N_enemy_de759edbc4bccfb5e822e761fed8feaa"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n129\ntick\n魂石\n591\n魔晶石\n0\n探索\n陥没した王都の連絡路\n主\nレディイン\nLv.6\n枠1\nレギアン\nLv.5 / 防護\n枠2\n+ 未出撃\nタップで編成\n枠3\n+ 未出撃\nタップで編成\n深度 2\n危険域\n陥没した王都の連絡路\n深度 2\n\n下り道を確認し、幽霊都市の地下拠点へ向かいます。\n\n残った身体の扱いを決めてください。\n\n死霊にする\n素材を採る\n見送る\n死霊にする\n拠点\n死霊\n準備\n依頼\n探索",
+        "upgradeButtonCount": 0,
+        "controls": [
+          {
+            "text": "枠1\nレギアン\nLv.5 / 防護",
+            "disabled": false,
+            "centerHit": true,
+            "y": 351.59375,
+            "height": 176.140625
+          },
+          {
+            "text": "枠2\n+ 未出撃\nタップで編成",
+            "disabled": false,
+            "centerHit": true,
+            "y": 351.59375,
+            "height": 176.140625
+          },
+          {
+            "text": "枠3\n+ 未出撃\nタップで編成",
+            "disabled": false,
+            "centerHit": true,
+            "y": 351.59375,
+            "height": 176.140625
+          },
+          {
+            "text": "死霊にする",
+            "run": "campaign-body-ACQUIRE",
+            "disabled": false,
+            "centerHit": false,
+            "y": 828.234375,
+            "height": 44
+          },
+          {
+            "text": "素材を採る",
+            "run": "campaign-body-MATERIAL",
+            "disabled": false,
+            "centerHit": false,
+            "y": 828.234375,
+            "height": 44
+          },
+          {
+            "text": "見送る",
+            "run": "campaign-body-PASS",
+            "disabled": false,
+            "centerHit": false,
+            "y": 828.234375,
+            "height": 44
+          },
+          {
+            "text": "死霊にする",
+            "disabled": false,
+            "centerHit": true,
+            "y": 747.625,
+            "height": 44
+          },
+          {
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "身体を素材化",
+      "status": "CLICKED"
+    },
+    {
+      "name": "08-loot-resolved",
+      "revision": 90,
+      "version": "NB-EQUIPMENT-1.0.0",
+      "site": "B0",
+      "location": "FIELD",
+      "campaignActive": true,
+      "campaignDepth": 2,
+      "hero": {
+        "hp": 1269,
+        "sp": 99
+      },
+      "wallet": {
+        "col": 591,
+        "researchRemnants": 1
+      },
+      "deployed": [
+        "N_individual_71028da16105c3959e84aa8cd498c84b"
+      ],
+      "policies": {
+        "N_individual_71028da16105c3959e84aa8cd498c84b": "GUARD",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b": "ASSAULT"
+      },
+      "equipment": {
+        "equipped": {
+          "ACCESSORY": "N_equip_a286ede6e26263a2b21c9ee3",
+          "ARM": "N_equip_c1087478d14d1cdbd90f9352",
+          "BODY": "N_equip_7dcc2c845911d8abc193e7f8",
+          "HEAD": "N_equip_34003d78c1cbea7f8209a7df",
+          "WEAPON": "N_equip_eadd73a83b1f2a20599d376f"
+        },
+        "items": [
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_eadd73a83b1f2a20599d376f",
+            "name": "重装の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 1,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 2,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 81,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 90,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_34003d78c1cbea7f8209a7df",
+            "name": "重装の兜",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "HEAD",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 980,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 3,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 111,
+              "maxSp": 7,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 27,
+              "poise": 0,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_7dcc2c845911d8abc193e7f8",
+            "name": "重装の鎧",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "BODY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 780,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 306,
+              "maxSp": 0,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 43,
+              "poise": 25,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_c1087478d14d1cdbd90f9352",
+            "name": "重装の籠手盾",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ARM",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 3135,
+              "heavyResBps": 1066,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 139,
+              "maxSp": 0,
+              "mdef": 11,
+              "patk": 10,
+              "pdef": 37,
+              "poise": 34,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_a286ede6e26263a2b21c9ee3",
+            "name": "重装の護符",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ACCESSORY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 740,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 135,
+              "linkDefBps": 200,
+              "linkHpBps": 270,
+              "matk": 16,
+              "maxHp": 0,
+              "maxSp": 14,
+              "mdef": 11,
+              "patk": 0,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 2
+            }
+          },
+          {
+            "archetype": "HEXBINDER",
+            "depth": 2,
+            "id": "N_equip_ae9360bb95706caa90d82163",
+            "name": "冥術の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 2,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 4,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 128,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 106,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          }
+        ],
+        "lottery": {
+          "cachedBaseUniqueRate": 1000,
+          "uniquePityPoints": 1,
+          "unlockedDepth": 2
+        }
+      },
+      "lastOperation": {
+        "choice": "MATERIAL",
+        "kind": "ACQUIRE",
+        "opportunityId": "N_opportunity_de759edbc4bccfb5e822e761fed8feaa"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n130\ntick\n魂石\n591\n魔晶石\n1\n探索\n陥没した王都の連絡路\n身体の扱いを確定しました。\n主\nレディイン\nLv.6\n枠1\nレギアン\nLv.5 / 防護\n枠2\n+ 未出撃\nタップで編成\n枠3\n+ 未出撃\nタップで編成\n深度 2\n危険域\n陥没した王都の連絡路\n物語の最新版へ切り替える\n安全点で操作できます。\n深度 2\n\n下り道を確認し、幽霊都市の地下拠点へ向かいます。\n\n深度 5 へ進む（9 tick）\n縁辺の拠点へ帰還\n深度 5 へ進む\n拠点\n死霊\n準備\n依頼\n探索",
+        "upgradeButtonCount": 0,
+        "controls": [
+          {
+            "text": "枠1\nレギアン\nLv.5 / 防護",
+            "disabled": false,
+            "centerHit": true,
+            "y": 547.3125,
+            "height": 189.890625
+          },
+          {
+            "text": "枠2\n+ 未出撃\nタップで編成",
+            "disabled": false,
+            "centerHit": true,
+            "y": 547.3125,
+            "height": 189.890625
+          },
+          {
+            "text": "枠3\n+ 未出撃\nタップで編成",
+            "disabled": false,
+            "centerHit": true,
+            "y": 547.3125,
+            "height": 189.890625
+          },
+          {
+            "text": "物語の最新版へ切り替える",
+            "run": "campaign-update",
+            "disabled": true,
+            "centerHit": false,
+            "y": 795.34375,
+            "height": 44
+          },
+          {
+            "text": "深度 5 へ進む（9 tick）",
+            "run": "campaign-descend",
+            "disabled": false,
+            "centerHit": false,
+            "y": 912.078125,
+            "height": 44
+          },
+          {
+            "text": "縁辺の拠点へ帰還",
+            "run": "campaign-return",
+            "disabled": false,
+            "centerHit": false,
+            "y": 959.265625,
+            "height": 44
+          },
+          {
+            "text": "深度 5 へ進む",
+            "disabled": false,
+            "centerHit": true,
+            "y": 747.625,
+            "height": 44
+          },
+          {
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "長編から帰還",
+      "status": "CLICKED"
+    },
+    {
+      "name": "09-returned",
+      "revision": 91,
+      "version": "NB-EQUIPMENT-1.0.0",
+      "site": "B0",
+      "location": "SAFE",
+      "campaignActive": false,
+      "campaignDepth": 1,
+      "hero": {
+        "hp": 1269,
+        "sp": 99
+      },
+      "wallet": {
+        "col": 591,
+        "researchRemnants": 1
+      },
+      "deployed": [
+        "N_individual_71028da16105c3959e84aa8cd498c84b"
+      ],
+      "policies": {
+        "N_individual_71028da16105c3959e84aa8cd498c84b": "GUARD",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b": "ASSAULT"
+      },
+      "equipment": {
+        "equipped": {
+          "ACCESSORY": "N_equip_a286ede6e26263a2b21c9ee3",
+          "ARM": "N_equip_c1087478d14d1cdbd90f9352",
+          "BODY": "N_equip_7dcc2c845911d8abc193e7f8",
+          "HEAD": "N_equip_34003d78c1cbea7f8209a7df",
+          "WEAPON": "N_equip_eadd73a83b1f2a20599d376f"
+        },
+        "items": [
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_eadd73a83b1f2a20599d376f",
+            "name": "重装の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 1,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 2,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 81,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 90,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_34003d78c1cbea7f8209a7df",
+            "name": "重装の兜",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "HEAD",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 980,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 3,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 111,
+              "maxSp": 7,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 27,
+              "poise": 0,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_7dcc2c845911d8abc193e7f8",
+            "name": "重装の鎧",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "BODY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 780,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 306,
+              "maxSp": 0,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 43,
+              "poise": 25,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_c1087478d14d1cdbd90f9352",
+            "name": "重装の籠手盾",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ARM",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 3135,
+              "heavyResBps": 1066,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 139,
+              "maxSp": 0,
+              "mdef": 11,
+              "patk": 10,
+              "pdef": 37,
+              "poise": 34,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_a286ede6e26263a2b21c9ee3",
+            "name": "重装の護符",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ACCESSORY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 740,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 135,
+              "linkDefBps": 200,
+              "linkHpBps": 270,
+              "matk": 16,
+              "maxHp": 0,
+              "maxSp": 14,
+              "mdef": 11,
+              "patk": 0,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 2
+            }
+          },
+          {
+            "archetype": "HEXBINDER",
+            "depth": 2,
+            "id": "N_equip_ae9360bb95706caa90d82163",
+            "name": "冥術の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 2,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 4,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 128,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 106,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          }
+        ],
+        "lottery": {
+          "cachedBaseUniqueRate": 1000,
+          "uniquePityPoints": 1,
+          "unlockedDepth": 2
+        }
+      },
+      "lastOperation": {
+        "kind": "CAMPAIGN_RETURN"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n145\ntick\n魂石\n591\n魔晶石\n1\n探索\n魔界縁辺の拠点\nレディイン Lv.6\n重装の剣\nレギアン\nLv.5 / 防護\n+ 召喚\n空き枠\n+ 召喚\n空き枠\n深度 B1 魔界縁辺の拠点\n安全点 B1\nB1\n本筋ルート\n王都の入口\n敵: 低深度の魔物\n深淵への前進と素材獲得\n寄り道\n王都の入口\n敵: 未知の残滓\n追加遺物と知識の回収\n選んだ場所へ移動\n王都の入口\n選んだ場所へ移動\n拠点へ戻る\n\n補給隊の報告が届きました。\n\n補給隊の報告を読む\n連絡路へ向かう\n物語の最新版へ切り替える\n序盤の調査を終え、縁辺の拠点に帰還してください。\n選んだ場所へ移動\n拠点\n死霊\n準備\n依頼\n探索",
+        "upgradeButtonCount": 0,
+        "controls": [
+          {
+            "text": "選んだ場所へ移動",
+            "disabled": false,
+            "centerHit": false,
+            "y": 479.9375,
+            "height": 52
+          },
+          {
+            "text": "王都の入口",
+            "disabled": false,
+            "centerHit": true,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "選んだ場所へ移動",
+            "run": "explore",
+            "disabled": false,
+            "centerHit": false,
+            "y": 94.625,
+            "height": 81.125
+          },
+          {
+            "text": "拠点へ戻る",
+            "disabled": false,
+            "centerHit": false,
+            "y": 175.75,
+            "height": 94.125
+          },
+          {
+            "text": "補給隊の報告を読む",
+            "run": "world-observe",
+            "disabled": false,
+            "centerHit": false,
+            "y": 295.15625,
+            "height": 98.671875
+          },
+          {
+            "text": "連絡路へ向かう",
+            "run": "campaign-enter",
+            "disabled": false,
+            "centerHit": false,
+            "y": 398.828125,
+            "height": 81.125
+          },
+          {
+            "text": "物語の最新版へ切り替える",
+            "run": "campaign-update",
+            "disabled": true,
+            "centerHit": false,
+            "y": 398.828125,
+            "height": 116.21875
+          },
+          {
+            "text": "選んだ場所へ移動",
+            "disabled": false,
+            "centerHit": true,
+            "y": 747.625,
+            "height": 44
+          },
+          {
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "checkpoint": "equipment-loot-base",
+      "inputScope": "CANONICAL_RUNTIME_REPLAY_NOT_VISIBLE_ROUTE_COMPLETION"
+    },
+    {
+      "action": "準備",
+      "status": "CLICKED"
+    },
+    {
+      "name": "10-forge",
+      "revision": 91,
+      "version": "NB-EQUIPMENT-1.0.0",
+      "site": "B0",
+      "location": "SAFE",
+      "campaignActive": false,
+      "campaignDepth": 1,
+      "hero": {
+        "hp": 1269,
+        "sp": 99
+      },
+      "wallet": {
+        "col": 591,
+        "researchRemnants": 1
+      },
+      "deployed": [
+        "N_individual_71028da16105c3959e84aa8cd498c84b"
+      ],
+      "policies": {
+        "N_individual_71028da16105c3959e84aa8cd498c84b": "GUARD",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b": "ASSAULT"
+      },
+      "equipment": {
+        "equipped": {
+          "ACCESSORY": "N_equip_a286ede6e26263a2b21c9ee3",
+          "ARM": "N_equip_c1087478d14d1cdbd90f9352",
+          "BODY": "N_equip_7dcc2c845911d8abc193e7f8",
+          "HEAD": "N_equip_34003d78c1cbea7f8209a7df",
+          "WEAPON": "N_equip_eadd73a83b1f2a20599d376f"
+        },
+        "items": [
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_eadd73a83b1f2a20599d376f",
+            "name": "重装の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 1,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 2,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 81,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 90,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_34003d78c1cbea7f8209a7df",
+            "name": "重装の兜",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "HEAD",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 980,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 3,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 111,
+              "maxSp": 7,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 27,
+              "poise": 0,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_7dcc2c845911d8abc193e7f8",
+            "name": "重装の鎧",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "BODY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 780,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 306,
+              "maxSp": 0,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 43,
+              "poise": 25,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_c1087478d14d1cdbd90f9352",
+            "name": "重装の籠手盾",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ARM",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 3135,
+              "heavyResBps": 1066,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 139,
+              "maxSp": 0,
+              "mdef": 11,
+              "patk": 10,
+              "pdef": 37,
+              "poise": 34,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_a286ede6e26263a2b21c9ee3",
+            "name": "重装の護符",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ACCESSORY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 740,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 135,
+              "linkDefBps": 200,
+              "linkHpBps": 270,
+              "matk": 16,
+              "maxHp": 0,
+              "maxSp": 14,
+              "mdef": 11,
+              "patk": 0,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 2
+            }
+          },
+          {
+            "archetype": "HEXBINDER",
+            "depth": 2,
+            "id": "N_equip_ae9360bb95706caa90d82163",
+            "name": "冥術の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 2,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 4,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 128,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 106,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          }
+        ],
+        "lottery": {
+          "cachedBaseUniqueRate": 1000,
+          "uniquePityPoints": 1,
+          "unlockedDepth": 2
+        }
+      },
+      "lastOperation": {
+        "kind": "CAMPAIGN_RETURN"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n145\ntick\n魂石\n591\n魔晶石\n1\n準備\n魔界縁辺の拠点\n魂の鍛冶場 (Soul Forge)\n上位武具を装着 (+16)\n主武器\n重装の剣\n兜\n重装の兜\n鎧\n重装の鎧\n小手\n重装の籠手盾\n具足\n重装の護符\n部位: 主武器 (所持: 1 件)\n冥術の剣\n物攻 +16\n速度 +1\n1タップで装備する\n魔界深淵へ出撃\n編成\n技と訓練\n技の装着\n武器と能力\n回復\n世界時間\n補給\n武具\n死霊連結\n \n主武器\n頭防具\n胴防具\n腕防具\n装飾品\n \n他の装備候補を選ぶ\n冥術の剣 (COMMON 深度2)\n \n分解する武具を選ぶ\n[主武器] 冥術の剣 (COMMON)\n魔界深淵へ出撃\n拠点\n死霊\n準備\n依頼\n探索",
+        "selectedForgeSlot": "mainWeapon",
+        "upgradeButtonCount": 0,
+        "controls": [
+          {
+            "text": "上位武具を装着 (+16)",
+            "disabled": false,
+            "centerHit": true,
+            "y": 352.1875,
+            "height": 44
+          },
+          {
+            "text": "主武器\n重装の剣",
+            "slot": "mainWeapon",
+            "disabled": false,
+            "centerHit": true,
+            "y": 452.859375,
+            "height": 61.390625
+          },
+          {
+            "text": "兜\n重装の兜",
+            "slot": "helm",
+            "disabled": false,
+            "centerHit": true,
+            "y": 383.875,
+            "height": 61.390625
+          },
+          {
+            "text": "鎧\n重装の鎧",
+            "slot": "armor",
+            "disabled": false,
+            "centerHit": true,
+            "y": 477.875,
+            "height": 61.390625
+          },
+          {
+            "text": "小手\n重装の籠手盾",
+            "slot": "gauntlet",
+            "disabled": false,
+            "centerHit": true,
+            "y": 452.859375,
+            "height": 61.390625
+          },
+          {
+            "text": "具足\n重装の護符",
+            "slot": "greaves",
+            "disabled": false,
+            "centerHit": false,
+            "y": 536.875,
+            "height": 61.390625
+          },
+          {
+            "text": "1タップで装備する",
+            "disabled": false,
+            "centerHit": false,
+            "y": 486.625,
+            "height": 44
+          },
+          {
+            "text": "魔界深淵へ出撃",
+            "disabled": false,
+            "centerHit": false,
+            "y": 548.609375,
+            "height": 48
+          },
+          {
+            "text": "編成\n技と訓練\n技の装着\n武器と能力\n回復\n世界時間\n補給\n武具\n死霊連結",
+            "disabled": false,
+            "centerHit": true,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "主武器\n頭防具\n胴防具\n腕防具\n装飾品",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "他の装備候補を選ぶ\n冥術の剣 (COMMON 深度2)",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "分解する武具を選ぶ\n[主武器] 冥術の剣 (COMMON)",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "魔界深淵へ出撃",
+            "disabled": false,
+            "centerHit": true,
+            "y": 747.625,
+            "height": 44
+          },
+          {
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "兜の部位ボタン",
+      "status": "CLICKED"
+    },
+    {
+      "name": "11-forge-after-helm",
+      "revision": 91,
+      "version": "NB-EQUIPMENT-1.0.0",
+      "site": "B0",
+      "location": "SAFE",
+      "campaignActive": false,
+      "campaignDepth": 1,
+      "hero": {
+        "hp": 1269,
+        "sp": 99
+      },
+      "wallet": {
+        "col": 591,
+        "researchRemnants": 1
+      },
+      "deployed": [
+        "N_individual_71028da16105c3959e84aa8cd498c84b"
+      ],
+      "policies": {
+        "N_individual_71028da16105c3959e84aa8cd498c84b": "GUARD",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b": "ASSAULT"
+      },
+      "equipment": {
+        "equipped": {
+          "ACCESSORY": "N_equip_a286ede6e26263a2b21c9ee3",
+          "ARM": "N_equip_c1087478d14d1cdbd90f9352",
+          "BODY": "N_equip_7dcc2c845911d8abc193e7f8",
+          "HEAD": "N_equip_34003d78c1cbea7f8209a7df",
+          "WEAPON": "N_equip_eadd73a83b1f2a20599d376f"
+        },
+        "items": [
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_eadd73a83b1f2a20599d376f",
+            "name": "重装の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 1,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 2,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 81,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 90,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_34003d78c1cbea7f8209a7df",
+            "name": "重装の兜",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "HEAD",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 980,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 3,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 111,
+              "maxSp": 7,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 27,
+              "poise": 0,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_7dcc2c845911d8abc193e7f8",
+            "name": "重装の鎧",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "BODY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 780,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 306,
+              "maxSp": 0,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 43,
+              "poise": 25,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_c1087478d14d1cdbd90f9352",
+            "name": "重装の籠手盾",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ARM",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 3135,
+              "heavyResBps": 1066,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 139,
+              "maxSp": 0,
+              "mdef": 11,
+              "patk": 10,
+              "pdef": 37,
+              "poise": 34,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_a286ede6e26263a2b21c9ee3",
+            "name": "重装の護符",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ACCESSORY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 740,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 135,
+              "linkDefBps": 200,
+              "linkHpBps": 270,
+              "matk": 16,
+              "maxHp": 0,
+              "maxSp": 14,
+              "mdef": 11,
+              "patk": 0,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 2
+            }
+          },
+          {
+            "archetype": "HEXBINDER",
+            "depth": 2,
+            "id": "N_equip_ae9360bb95706caa90d82163",
+            "name": "冥術の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 2,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 4,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 128,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 106,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          }
+        ],
+        "lottery": {
+          "cachedBaseUniqueRate": 1000,
+          "uniquePityPoints": 1,
+          "unlockedDepth": 2
+        }
+      },
+      "lastOperation": {
+        "kind": "CAMPAIGN_RETURN"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n145\ntick\n魂石\n591\n魔晶石\n1\n準備\n魔界縁辺の拠点\n魂の鍛冶場 (Soul Forge)\n上位武具を装着 (+16)\n主武器\n重装の剣\n兜\n重装の兜\n鎧\n重装の鎧\n小手\n重装の籠手盾\n具足\n重装の護符\n部位: 主武器 (所持: 1 件)\n冥術の剣\n物攻 +16\n速度 +1\n1タップで装備する\n魔界深淵へ出撃\n編成\n技と訓練\n技の装着\n武器と能力\n回復\n世界時間\n補給\n武具\n死霊連結\n \n主武器\n頭防具\n胴防具\n腕防具\n装飾品\n \n他の装備候補を選ぶ\n冥術の剣 (COMMON 深度2)\n \n分解する武具を選ぶ\n[主武器] 冥術の剣 (COMMON)\n魔界深淵へ出撃\n拠点\n死霊\n準備\n依頼\n探索",
+        "selectedForgeSlot": "mainWeapon",
+        "upgradeButtonCount": 0,
+        "controls": [
+          {
+            "text": "上位武具を装着 (+16)",
+            "disabled": false,
+            "centerHit": true,
+            "y": 352.1875,
+            "height": 44
+          },
+          {
+            "text": "主武器\n重装の剣",
+            "slot": "mainWeapon",
+            "disabled": false,
+            "centerHit": true,
+            "y": 452.859375,
+            "height": 61.390625
+          },
+          {
+            "text": "兜\n重装の兜",
+            "slot": "helm",
+            "disabled": false,
+            "centerHit": true,
+            "y": 383.875,
+            "height": 61.390625
+          },
+          {
+            "text": "鎧\n重装の鎧",
+            "slot": "armor",
+            "disabled": false,
+            "centerHit": true,
+            "y": 477.875,
+            "height": 61.390625
+          },
+          {
+            "text": "小手\n重装の籠手盾",
+            "slot": "gauntlet",
+            "disabled": false,
+            "centerHit": true,
+            "y": 452.859375,
+            "height": 61.390625
+          },
+          {
+            "text": "具足\n重装の護符",
+            "slot": "greaves",
+            "disabled": false,
+            "centerHit": false,
+            "y": 536.875,
+            "height": 61.390625
+          },
+          {
+            "text": "1タップで装備する",
+            "disabled": false,
+            "centerHit": false,
+            "y": 486.625,
+            "height": 44
+          },
+          {
+            "text": "魔界深淵へ出撃",
+            "disabled": false,
+            "centerHit": false,
+            "y": 548.609375,
+            "height": 48
+          },
+          {
+            "text": "編成\n技と訓練\n技の装着\n武器と能力\n回復\n世界時間\n補給\n武具\n死霊連結",
+            "disabled": false,
+            "centerHit": true,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "主武器\n頭防具\n胴防具\n腕防具\n装飾品",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "他の装備候補を選ぶ\n冥術の剣 (COMMON 深度2)",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "分解する武具を選ぶ\n[主武器] 冥術の剣 (COMMON)",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "魔界深淵へ出撃",
+            "disabled": false,
+            "centerHit": true,
+            "y": 747.625,
+            "height": 44
+          },
+          {
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "戦利品を装着",
+      "status": "CLICKED"
+    },
+    {
+      "name": "12-after-equip",
+      "revision": 92,
+      "version": "NB-EQUIPMENT-1.0.0",
+      "site": "B0",
+      "location": "SAFE",
+      "campaignActive": false,
+      "campaignDepth": 1,
+      "hero": {
+        "hp": 1269,
+        "sp": 99
+      },
+      "wallet": {
+        "col": 591,
+        "researchRemnants": 1
+      },
+      "deployed": [
+        "N_individual_71028da16105c3959e84aa8cd498c84b"
+      ],
+      "policies": {
+        "N_individual_71028da16105c3959e84aa8cd498c84b": "GUARD",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b": "ASSAULT"
+      },
+      "equipment": {
+        "equipped": {
+          "ACCESSORY": "N_equip_a286ede6e26263a2b21c9ee3",
+          "ARM": "N_equip_c1087478d14d1cdbd90f9352",
+          "BODY": "N_equip_7dcc2c845911d8abc193e7f8",
+          "HEAD": "N_equip_34003d78c1cbea7f8209a7df",
+          "WEAPON": "N_equip_ae9360bb95706caa90d82163"
+        },
+        "items": [
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_eadd73a83b1f2a20599d376f",
+            "name": "重装の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 1,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 2,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 81,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 90,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_34003d78c1cbea7f8209a7df",
+            "name": "重装の兜",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "HEAD",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 980,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 3,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 111,
+              "maxSp": 7,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 27,
+              "poise": 0,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_7dcc2c845911d8abc193e7f8",
+            "name": "重装の鎧",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "BODY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 780,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 306,
+              "maxSp": 0,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 43,
+              "poise": 25,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_c1087478d14d1cdbd90f9352",
+            "name": "重装の籠手盾",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ARM",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 3135,
+              "heavyResBps": 1066,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 139,
+              "maxSp": 0,
+              "mdef": 11,
+              "patk": 10,
+              "pdef": 37,
+              "poise": 34,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_a286ede6e26263a2b21c9ee3",
+            "name": "重装の護符",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ACCESSORY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 740,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 135,
+              "linkDefBps": 200,
+              "linkHpBps": 270,
+              "matk": 16,
+              "maxHp": 0,
+              "maxSp": 14,
+              "mdef": 11,
+              "patk": 0,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 2
+            }
+          },
+          {
+            "archetype": "HEXBINDER",
+            "depth": 2,
+            "id": "N_equip_ae9360bb95706caa90d82163",
+            "name": "冥術の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 2,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 4,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 128,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 106,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          }
+        ],
+        "lottery": {
+          "cachedBaseUniqueRate": 1000,
+          "uniquePityPoints": 1,
+          "unlockedDepth": 2
+        }
+      },
+      "lastOperation": {
+        "itemId": "N_equip_ae9360bb95706caa90d82163",
+        "kind": "EQUIP_ITEM"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n145\ntick\n魂石\n591\n魔晶石\n1\n準備\n魔界縁辺の拠点\n装備を変更しました。\n魂の鍛冶場 (Soul Forge)\n勇者 Lv.6 / 死霊術 Lv.6\n主武器\n冥術の剣\n兜\n重装の兜\n鎧\n重装の鎧\n小手\n重装の籠手盾\n具足\n重装の護符\n部位: 主武器 (所持: 1 件)\n重装の剣\n物攻 -16\n速度 -1\n1タップで装備する\n魔界深淵へ出撃\n編成\n技と訓練\n技の装着\n武器と能力\n回復\n世界時間\n補給\n武具\n死霊連結\n \n主武器\n頭防具\n胴防具\n腕防具\n装飾品\n \n他の装備候補を選ぶ\n重装の剣 (COMMON 深度1)\n \n分解する武具を選ぶ\n[主武器] 重装の剣 (COMMON)\n魔界深淵へ出撃\n拠点\n死霊\n準備\n依頼\n探索",
+        "selectedForgeSlot": "mainWeapon",
+        "upgradeButtonCount": 0,
+        "controls": [
+          {
+            "text": "主武器\n冥術の剣",
+            "slot": "mainWeapon",
+            "disabled": false,
+            "centerHit": true,
+            "y": 621.84375,
+            "height": 61.390625
+          },
+          {
+            "text": "兜\n重装の兜",
+            "slot": "helm",
+            "disabled": false,
+            "centerHit": true,
+            "y": 552.859375,
+            "height": 61.390625
+          },
+          {
+            "text": "鎧\n重装の鎧",
+            "slot": "armor",
+            "disabled": false,
+            "centerHit": true,
+            "y": 646.859375,
+            "height": 61.390625
+          },
+          {
+            "text": "小手\n重装の籠手盾",
+            "slot": "gauntlet",
+            "disabled": false,
+            "centerHit": true,
+            "y": 621.84375,
+            "height": 61.390625
+          },
+          {
+            "text": "具足\n重装の護符",
+            "slot": "greaves",
+            "disabled": false,
+            "centerHit": true,
+            "y": 705.859375,
+            "height": 61.390625
+          },
+          {
+            "text": "1タップで装備する",
+            "disabled": false,
+            "centerHit": false,
+            "y": 655.609375,
+            "height": 44
+          },
+          {
+            "text": "魔界深淵へ出撃",
+            "disabled": false,
+            "centerHit": false,
+            "y": 717.59375,
+            "height": 48
+          },
+          {
+            "text": "編成\n技と訓練\n技の装着\n武器と能力\n回復\n世界時間\n補給\n武具\n死霊連結",
+            "disabled": false,
+            "centerHit": true,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "主武器\n頭防具\n胴防具\n腕防具\n装飾品",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "他の装備候補を選ぶ\n重装の剣 (COMMON 深度1)",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "分解する武具を選ぶ\n[主武器] 重装の剣 (COMMON)",
+            "disabled": false,
+            "centerHit": false,
+            "y": 50.625,
+            "height": 44
+          },
+          {
+            "text": "魔界深淵へ出撃",
+            "disabled": false,
+            "centerHit": true,
+            "y": 747.625,
+            "height": 44
+          },
+          {
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          },
+          {
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "y": 796.8125,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "name": "13-forge-320",
+      "revision": 92,
+      "version": "NB-EQUIPMENT-1.0.0",
+      "site": "B0",
+      "location": "SAFE",
+      "campaignActive": false,
+      "campaignDepth": 1,
+      "hero": {
+        "hp": 1269,
+        "sp": 99
+      },
+      "wallet": {
+        "col": 591,
+        "researchRemnants": 1
+      },
+      "deployed": [
+        "N_individual_71028da16105c3959e84aa8cd498c84b"
+      ],
+      "policies": {
+        "N_individual_71028da16105c3959e84aa8cd498c84b": "GUARD",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b": "ASSAULT"
+      },
+      "equipment": {
+        "equipped": {
+          "ACCESSORY": "N_equip_a286ede6e26263a2b21c9ee3",
+          "ARM": "N_equip_c1087478d14d1cdbd90f9352",
+          "BODY": "N_equip_7dcc2c845911d8abc193e7f8",
+          "HEAD": "N_equip_34003d78c1cbea7f8209a7df",
+          "WEAPON": "N_equip_ae9360bb95706caa90d82163"
+        },
+        "items": [
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_eadd73a83b1f2a20599d376f",
+            "name": "重装の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 1,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 2,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 81,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 90,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_34003d78c1cbea7f8209a7df",
+            "name": "重装の兜",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "HEAD",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 980,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 3,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 111,
+              "maxSp": 7,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 27,
+              "poise": 0,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_7dcc2c845911d8abc193e7f8",
+            "name": "重装の鎧",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "BODY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 780,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 306,
+              "maxSp": 0,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 43,
+              "poise": 25,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_c1087478d14d1cdbd90f9352",
+            "name": "重装の籠手盾",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ARM",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 3135,
+              "heavyResBps": 1066,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 139,
+              "maxSp": 0,
+              "mdef": 11,
+              "patk": 10,
+              "pdef": 37,
+              "poise": 34,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_a286ede6e26263a2b21c9ee3",
+            "name": "重装の護符",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ACCESSORY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 740,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 135,
+              "linkDefBps": 200,
+              "linkHpBps": 270,
+              "matk": 16,
+              "maxHp": 0,
+              "maxSp": 14,
+              "mdef": 11,
+              "patk": 0,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 2
+            }
+          },
+          {
+            "archetype": "HEXBINDER",
+            "depth": 2,
+            "id": "N_equip_ae9360bb95706caa90d82163",
+            "name": "冥術の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 2,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 4,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 128,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 106,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          }
+        ],
+        "lottery": {
+          "cachedBaseUniqueRate": 1000,
+          "uniquePityPoints": 1,
+          "unlockedDepth": 2
+        }
+      },
+      "lastOperation": {
+        "itemId": "N_equip_ae9360bb95706caa90d82163",
+        "kind": "EQUIP_ITEM"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n145\ntick\n魂石\n591\n魔晶石\n1\n準備\n魔界縁辺の拠点\n装備を変更しました。\n魂の鍛冶場 (Soul Forge)\n勇者 Lv.6 / 死霊術 Lv.6\n主武器\n冥術の剣\n兜\n重装の兜\n鎧\n重装の鎧\n小手\n重装の籠手盾\n具足\n重装の護符\n部位: 主武器 (所持: 1 件)\n重装の剣\n物攻 -16\n速度 -1\n1タップで装備する\n魔界深淵へ出撃\n編成\n技と訓練\n技の装着\n武器と能力\n回復\n世界時間\n補給\n武具\n死霊連結\n \n主武器\n頭防具\n胴防具\n腕防具\n装飾品\n \n他の装備候補を選ぶ\n重装の剣 (COMMON 深度1)\n \n分解する武具を選ぶ\n[主武器] 重装の剣 (COMMON)\n魔界深淵へ出撃\n拠点\n死霊\n準備\n依頼\n探索",
+        "selectedForgeSlot": "mainWeapon",
+        "upgradeButtonCount": 0,
+        "controls": [
+          {
+            "text": "主武器\n冥術の剣",
+            "slot": "mainWeapon",
+            "disabled": false,
+            "centerHit": true,
+            "y": 421.671875,
+            "height": 61.390625
+          },
+          {
+            "text": "兜\n重装の兜",
+            "slot": "helm",
+            "disabled": false,
+            "centerHit": true,
+            "y": 352.6875,
+            "height": 61.390625
+          },
+          {
+            "text": "鎧\n重装の鎧",
+            "slot": "armor",
+            "disabled": false,
+            "centerHit": false,
+            "y": 446.6875,
+            "height": 61.390625
+          },
+          {
+            "text": "小手\n重装の籠手盾",
+            "slot": "gauntlet",
+            "disabled": false,
+            "centerHit": true,
+            "y": 421.671875,
+            "height": 61.390625
+          },
+          {
+            "text": "具足\n重装の護符",
+            "slot": "greaves",
+            "disabled": false,
+            "centerHit": false,
+            "y": 505.6875,
+            "height": 61.390625
+          },
+          {
+            "text": "1タップで装備する",
+            "disabled": false,
+            "centerHit": false,
+            "y": 452.09375,
+            "height": 44
+          },
+          {
+            "text": "魔界深淵へ出撃",
+            "disabled": false,
+            "centerHit": false,
+            "y": 514.078125,
+            "height": 48
+          },
+          {
+            "text": "編成\n技と訓練\n技の装着\n武器と能力\n回復\n世界時間\n補給\n武具\n死霊連結",
+            "disabled": false,
+            "centerHit": true,
+            "y": 31.234375,
+            "height": 44
+          },
+          {
+            "text": "主武器\n頭防具\n胴防具\n腕防具\n装飾品",
+            "disabled": false,
+            "centerHit": false,
+            "y": 31.234375,
+            "height": 44
+          },
+          {
+            "text": "他の装備候補を選ぶ\n重装の剣 (COMMON 深度1)",
+            "disabled": false,
+            "centerHit": false,
+            "y": 31.234375,
+            "height": 44
+          },
+          {
+            "text": "分解する武具を選ぶ\n[主武器] 重装の剣 (COMMON)",
+            "disabled": false,
+            "centerHit": false,
+            "y": 31.234375,
+            "height": 44
+          },
+          {
+            "text": "魔界深淵へ出撃",
+            "disabled": false,
+            "centerHit": true,
+            "y": 472.625,
+            "height": 44
+          },
+          {
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "y": 520.8125,
+            "height": 44
+          },
+          {
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "y": 520.8125,
+            "height": 44
+          },
+          {
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "y": 520.8125,
+            "height": 44
+          },
+          {
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "y": 520.8125,
+            "height": 44
+          },
+          {
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "y": 520.8125,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "鍛冶後の拠点",
+      "status": "CLICKED"
+    },
+    {
+      "name": "14-hub-before-redepart",
+      "revision": 92,
+      "version": "NB-EQUIPMENT-1.0.0",
+      "site": "B0",
+      "location": "SAFE",
+      "campaignActive": false,
+      "campaignDepth": 1,
+      "hero": {
+        "hp": 1269,
+        "sp": 99
+      },
+      "wallet": {
+        "col": 591,
+        "researchRemnants": 1
+      },
+      "deployed": [
+        "N_individual_71028da16105c3959e84aa8cd498c84b"
+      ],
+      "policies": {
+        "N_individual_71028da16105c3959e84aa8cd498c84b": "GUARD",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b": "ASSAULT"
+      },
+      "equipment": {
+        "equipped": {
+          "ACCESSORY": "N_equip_a286ede6e26263a2b21c9ee3",
+          "ARM": "N_equip_c1087478d14d1cdbd90f9352",
+          "BODY": "N_equip_7dcc2c845911d8abc193e7f8",
+          "HEAD": "N_equip_34003d78c1cbea7f8209a7df",
+          "WEAPON": "N_equip_ae9360bb95706caa90d82163"
+        },
+        "items": [
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_eadd73a83b1f2a20599d376f",
+            "name": "重装の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 1,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 2,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 81,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 90,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_34003d78c1cbea7f8209a7df",
+            "name": "重装の兜",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "HEAD",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 980,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 3,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 111,
+              "maxSp": 7,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 27,
+              "poise": 0,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_7dcc2c845911d8abc193e7f8",
+            "name": "重装の鎧",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "BODY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 780,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 306,
+              "maxSp": 0,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 43,
+              "poise": 25,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_c1087478d14d1cdbd90f9352",
+            "name": "重装の籠手盾",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ARM",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 3135,
+              "heavyResBps": 1066,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 139,
+              "maxSp": 0,
+              "mdef": 11,
+              "patk": 10,
+              "pdef": 37,
+              "poise": 34,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_a286ede6e26263a2b21c9ee3",
+            "name": "重装の護符",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ACCESSORY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 740,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 135,
+              "linkDefBps": 200,
+              "linkHpBps": 270,
+              "matk": 16,
+              "maxHp": 0,
+              "maxSp": 14,
+              "mdef": 11,
+              "patk": 0,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 2
+            }
+          },
+          {
+            "archetype": "HEXBINDER",
+            "depth": 2,
+            "id": "N_equip_ae9360bb95706caa90d82163",
+            "name": "冥術の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 2,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 4,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 128,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 106,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          }
+        ],
+        "lottery": {
+          "cachedBaseUniqueRate": 1000,
+          "uniquePityPoints": 1,
+          "unlockedDepth": 2
+        }
+      },
+      "lastOperation": {
+        "itemId": "N_equip_ae9360bb95706caa90d82163",
+        "kind": "EQUIP_ITEM"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n145\ntick\n魂石\n591\n魔晶石\n1\n拠点\n魔界縁辺の拠点\n宿る親友の魂\n黒鉄の生きた剣\n\n「おい、準備はいいか？深淵の瘴気は刻一刻と濃くなっている。いつでも行けるぞ」\n\n次の出撃目標\n魔界深度 -5m\n目標: 第1層の突破と死霊掌握\nタップで即座に深淵へ降下開始\n魔界時間\n145 tick\n稼働中\n補給隊\n薬 0個\n\n現在の目的 序盤の調査を終えた。拠点から再出撃できます。\n\n補給隊の報告が届きました。\n\n補給隊の報告を読む\nHP\n1340/1340\nSP\n131/131\n攻撃\n213\n防御\n139\n速度\n20\n技量\n23\n拠点\n死霊\n準備\n依頼\n探索",
+        "upgradeButtonCount": 0,
+        "controls": [
+          {
+            "text": "次の出撃目標\n魔界深度 -5m\n目標: 第1層の突破と死霊掌握\nタップで即座に深淵へ降下開始",
+            "disabled": false,
+            "centerHit": true,
+            "y": 141.171875,
+            "height": 77.875
+          },
+          {
+            "text": "補給隊の報告を読む",
+            "run": "world-observe",
+            "disabled": false,
+            "centerHit": false,
+            "y": 104.90625,
+            "height": 98.671875
+          },
+          {
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "y": 520.8125,
+            "height": 44
+          },
+          {
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "y": 520.8125,
+            "height": 44
+          },
+          {
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "y": 520.8125,
+            "height": 44
+          },
+          {
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "y": 520.8125,
+            "height": 44
+          },
+          {
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "y": 520.8125,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "再出撃",
+      "status": "CLICKED"
+    },
+    {
+      "name": "15-redepart",
+      "revision": 92,
+      "version": "NB-EQUIPMENT-1.0.0",
+      "site": "B0",
+      "location": "SAFE",
+      "campaignActive": false,
+      "campaignDepth": 1,
+      "hero": {
+        "hp": 1269,
+        "sp": 99
+      },
+      "wallet": {
+        "col": 591,
+        "researchRemnants": 1
+      },
+      "deployed": [
+        "N_individual_71028da16105c3959e84aa8cd498c84b"
+      ],
+      "policies": {
+        "N_individual_71028da16105c3959e84aa8cd498c84b": "GUARD",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b": "ASSAULT"
+      },
+      "equipment": {
+        "equipped": {
+          "ACCESSORY": "N_equip_a286ede6e26263a2b21c9ee3",
+          "ARM": "N_equip_c1087478d14d1cdbd90f9352",
+          "BODY": "N_equip_7dcc2c845911d8abc193e7f8",
+          "HEAD": "N_equip_34003d78c1cbea7f8209a7df",
+          "WEAPON": "N_equip_ae9360bb95706caa90d82163"
+        },
+        "items": [
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_eadd73a83b1f2a20599d376f",
+            "name": "重装の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 1,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 2,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 81,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 90,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_34003d78c1cbea7f8209a7df",
+            "name": "重装の兜",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "HEAD",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 980,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 3,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 111,
+              "maxSp": 7,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 27,
+              "poise": 0,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_7dcc2c845911d8abc193e7f8",
+            "name": "重装の鎧",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "BODY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 780,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 306,
+              "maxSp": 0,
+              "mdef": 26,
+              "patk": 0,
+              "pdef": 43,
+              "poise": 25,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_c1087478d14d1cdbd90f9352",
+            "name": "重装の籠手盾",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ARM",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 0,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 3135,
+              "heavyResBps": 1066,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 0,
+              "maxHp": 139,
+              "maxSp": 0,
+              "mdef": 11,
+              "patk": 10,
+              "pdef": 37,
+              "poise": 34,
+              "spRegen": 0
+            }
+          },
+          {
+            "archetype": "BASTION",
+            "depth": 1,
+            "id": "N_equip_a286ede6e26263a2b21c9ee3",
+            "name": "重装の護符",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "ACCESSORY",
+            "stats": {
+              "agi": 0,
+              "ailmentResBps": 740,
+              "critMultBps": 0,
+              "critRateBps": 0,
+              "dex": 0,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 135,
+              "linkDefBps": 200,
+              "linkHpBps": 270,
+              "matk": 16,
+              "maxHp": 0,
+              "maxSp": 14,
+              "mdef": 11,
+              "patk": 0,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 2
+            }
+          },
+          {
+            "archetype": "HEXBINDER",
+            "depth": 2,
+            "id": "N_equip_ae9360bb95706caa90d82163",
+            "name": "冥術の剣",
+            "plusLevel": 0,
+            "rarity": "COMMON",
+            "signaturePassive": null,
+            "slot": "WEAPON",
+            "stats": {
+              "agi": 2,
+              "ailmentResBps": 0,
+              "critMultBps": 1450,
+              "critRateBps": 380,
+              "dex": 4,
+              "guardBps": 0,
+              "heavyResBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0,
+              "linkHpBps": 0,
+              "matk": 128,
+              "maxHp": 0,
+              "maxSp": 0,
+              "mdef": 0,
+              "patk": 106,
+              "pdef": 0,
+              "poise": 0,
+              "spRegen": 1
+            }
+          }
+        ],
+        "lottery": {
+          "cachedBaseUniqueRate": 1000,
+          "uniquePityPoints": 1,
+          "unlockedDepth": 2
+        }
+      },
+      "lastOperation": {
+        "itemId": "N_equip_ae9360bb95706caa90d82163",
+        "kind": "EQUIP_ITEM"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n145\ntick\n魂石\n591\n魔晶石\n1\n探索\n魔界縁辺の拠点\nレディイン Lv.6\n冥術の剣\nレギアン\nLv.5 / 防護\n+ 召喚\n空き枠\n+ 召喚\n空き枠\n深度 B1 魔界縁辺の拠点\n安全点 B1\nB1\n本筋ルート\n王都の入口\n敵: 低深度の魔物\n深淵への前進と素材獲得\n寄り道\n王都の入口\n敵: 未知の残滓\n追加遺物と知識の回収\n選んだ場所へ移動\n王都の入口\n選んだ場所へ移動\n拠点へ戻る\n\n補給隊の報告が届きました。\n\n補給隊の報告を読む\n連絡路へ向かう\n物語の最新版へ切り替える\n序盤の調査を終え、縁辺の拠点に帰還してください。\n選んだ場所へ移動\n拠点\n死霊\n準備\n依頼\n探索",
+        "upgradeButtonCount": 0,
+        "controls": [
+          {
+            "text": "選んだ場所へ移動",
+            "disabled": false,
+            "centerHit": false,
+            "y": 304.5,
+            "height": 52
+          },
+          {
+            "text": "王都の入口",
+            "disabled": false,
+            "centerHit": true,
+            "y": 31.234375,
+            "height": 44
+          },
+          {
+            "text": "選んだ場所へ移動",
+            "run": "explore",
+            "disabled": false,
+            "centerHit": false,
+            "y": 75.234375,
+            "height": 81.125
+          },
+          {
+            "text": "拠点へ戻る",
+            "disabled": false,
+            "centerHit": false,
+            "y": 156.359375,
+            "height": 94.125
+          },
+          {
+            "text": "補給隊の報告を読む",
+            "run": "world-observe",
+            "disabled": false,
+            "centerHit": false,
+            "y": 270.390625,
+            "height": 98.671875
+          },
+          {
+            "text": "連絡路へ向かう",
+            "run": "campaign-enter",
+            "disabled": false,
+            "centerHit": false,
+            "y": 372.453125,
+            "height": 81.125
+          },
+          {
+            "text": "物語の最新版へ切り替える",
+            "run": "campaign-update",
+            "disabled": true,
+            "centerHit": false,
+            "y": 372.453125,
+            "height": 116.21875
+          },
+          {
+            "text": "選んだ場所へ移動",
+            "disabled": false,
+            "centerHit": true,
+            "y": 472.625,
+            "height": 44
+          },
+          {
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "y": 520.8125,
+            "height": 44
+          },
+          {
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "y": 520.8125,
+            "height": 44
+          },
+          {
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "y": 520.8125,
+            "height": 44
+          },
+          {
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "y": 520.8125,
+            "height": 44
+          },
+          {
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "y": 520.8125,
+            "height": 44
+          }
+        ]
+      }
+    }
+  ]
+}

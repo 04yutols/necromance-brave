@@ -1,0 +1,1314 @@
+{
+  "scope": "VISIBLE_NORMAL_UI_NOT_COMPLETE_CAMPAIGN",
+  "seed": 42,
+  "strategy": "TACTICAL",
+  "errors": [],
+  "notes": [
+    {
+      "action": "冒険を始める",
+      "status": "CLICKED"
+    },
+    {
+      "name": "01-home",
+      "revision": 0,
+      "site": "B0",
+      "location": "SAFE",
+      "hero": {
+        "hp": 429,
+        "sp": 100
+      },
+      "wallet": {
+        "col": 0,
+        "researchRemnants": 0
+      },
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "owned": [],
+      "deployed": [],
+      "pending": [],
+      "view": {
+        "text": "ネクロマンスブレイブ\n0\ntick\n魂石\n0\n魔晶石\n0\n拠点\n魔界縁辺の拠点\n宿る親友の魂\n黒鉄の生きた剣\n\n「おい、準備はいいか？深淵の瘴気は刻一刻と濃くなっている。いつでも行けるぞ」\n\n次の出撃目標\n魔界深度 -5m\n目標: 第1層の突破と死霊掌握\nタップで即座に深淵へ降下開始\n魔界時間\n0 tick\n稼働中\n補給隊\n薬 0個\n\n現在の目的 旅の目的を確かめる\n\nHP\n429/429\nSP\n100/100\n攻撃\n110\n防御\n14\n速度\n8\n技量\n8\n拠点\n死霊\n準備\n依頼\n探索",
+        "selectedTab": "拠点",
+        "routeCards": [],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "text": "次の出撃目標\n魔界深度 -5m\n目標: 第1層の突破と死霊掌握\nタップで即座に深淵へ降下開始",
+            "disabled": false,
+            "centerHit": true,
+            "x": 25,
+            "y": 268.046875,
+            "w": 340,
+            "h": 77.875
+          },
+          {
+            "tag": "BUTTON",
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "x": 9,
+            "y": 796.8125,
+            "w": 71.1875,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "x": 84.1875,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "x": 159.390625,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "x": 234.59375,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "x": 309.796875,
+            "y": 796.8125,
+            "w": 71.1875,
+            "h": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "拠点の出撃",
+      "status": "CLICKED"
+    },
+    {
+      "name": "02-depart-opens-explore",
+      "revision": 0,
+      "site": "B0",
+      "location": "SAFE",
+      "hero": {
+        "hp": 429,
+        "sp": 100
+      },
+      "wallet": {
+        "col": 0,
+        "researchRemnants": 0
+      },
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "owned": [],
+      "deployed": [],
+      "pending": [],
+      "view": {
+        "text": "ネクロマンスブレイブ\n0\ntick\n魂石\n0\n魔晶石\n0\n探索\n魔界縁辺の拠点\nレディイン Lv.1\n黒鉄の長剣\n+ 召喚\n空き枠\n+ 召喚\n空き枠\n+ 召喚\n空き枠\n深度 B1 魔界縁辺の拠点\n安全点 B0\nB1\n本筋ルート\n旅に出る理由\n敵: 低深度の魔物\n深淵への前進と素材獲得\n寄り道\n旅に出る理由\n敵: 未知の残滓\n追加遺物と知識の回収\n旅の目的を確かめる\n旅に出る理由\n旅の目的を確かめる\n拠点へ戻る\n旅の目的を確かめる\n拠点\n死霊\n準備\n依頼\n探索",
+        "selectedTab": "探索",
+        "routeCards": [
+          {
+            "id": "begin",
+            "text": "本筋ルート\n旅に出る理由\n敵: 低深度の魔物\n深淵への前進と素材獲得"
+          },
+          {
+            "id": "begin",
+            "text": "寄り道\n旅に出る理由\n敵: 未知の残滓\n追加遺物と知識の回収"
+          }
+        ],
+        "controls": [
+          {
+            "tag": "DIV",
+            "text": "本筋ルート\n旅に出る理由\n敵: 低深度の魔物\n深淵への前進と素材獲得",
+            "route": "begin",
+            "disabled": false,
+            "centerHit": true,
+            "x": 16.1875,
+            "y": 468.109375,
+            "w": 175.609375,
+            "h": 110.0625
+          },
+          {
+            "tag": "DIV",
+            "text": "寄り道\n旅に出る理由\n敵: 未知の残滓\n追加遺物と知識の回収",
+            "route": "begin",
+            "disabled": false,
+            "centerHit": true,
+            "x": 198.1875,
+            "y": 468.109375,
+            "w": 175.625,
+            "h": 110.0625
+          },
+          {
+            "tag": "BUTTON",
+            "text": "旅の目的を確かめる",
+            "primary": "explore",
+            "disabled": false,
+            "centerHit": false,
+            "x": 16.1875,
+            "y": 479.9375,
+            "w": 357.625,
+            "h": 52
+          },
+          {
+            "tag": "SELECT",
+            "text": "旅に出る理由",
+            "disabled": false,
+            "centerHit": true,
+            "x": 1,
+            "y": 50.625,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "旅の目的を確かめる",
+            "run": "explore",
+            "disabled": false,
+            "centerHit": false,
+            "x": 1,
+            "y": 94.625,
+            "w": 44,
+            "h": 98.671875
+          },
+          {
+            "tag": "BUTTON",
+            "text": "拠点へ戻る",
+            "disabled": false,
+            "centerHit": false,
+            "x": 1,
+            "y": 193.296875,
+            "w": 44,
+            "h": 94.125
+          },
+          {
+            "tag": "BUTTON",
+            "text": "旅の目的を確かめる",
+            "primary": "primary-explore",
+            "disabled": false,
+            "centerHit": true,
+            "x": 9,
+            "y": 747.625,
+            "w": 372,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "x": 9,
+            "y": 796.8125,
+            "w": 71.1875,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "x": 84.1875,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "x": 159.390625,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "x": 234.59375,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "x": 309.796875,
+            "y": 796.8125,
+            "w": 71.1875,
+            "h": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "旅の目的",
+      "status": "CLICKED"
+    },
+    {
+      "name": "03-purpose",
+      "revision": 1,
+      "site": "B0",
+      "location": "SAFE",
+      "hero": {
+        "hp": 429,
+        "sp": 100
+      },
+      "wallet": {
+        "col": 0,
+        "researchRemnants": 0
+      },
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "owned": [],
+      "deployed": [],
+      "pending": [],
+      "lastOperation": {
+        "kind": "OPENING_BEGIN"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n0\ntick\n魂石\n0\n魔晶石\n0\n探索\n魔界縁辺の拠点\nレディイン Lv.1\n黒鉄の長剣\n+ 召喚\n空き枠\n+ 召喚\n空き枠\n+ 召喚\n空き枠\n深度 B1 魔界縁辺の拠点\n安全点 B0\nB1\n本筋ルート\n王都の入口\n敵: 低深度の魔物\n深淵への前進と素材獲得\n寄り道\n王都の入口\n敵: 未知の残滓\n追加遺物と知識の回収\n選んだ場所へ移動\n王都の入口\n選んだ場所へ移動\n拠点へ戻る\n選んだ場所へ移動\n拠点\n死霊\n準備\n依頼\n探索",
+        "selectedTab": "探索",
+        "routeCards": [
+          {
+            "id": "D1_ENTRY",
+            "text": "本筋ルート\n王都の入口\n敵: 低深度の魔物\n深淵への前進と素材獲得"
+          },
+          {
+            "id": "D1_ENTRY",
+            "text": "寄り道\n王都の入口\n敵: 未知の残滓\n追加遺物と知識の回収"
+          }
+        ],
+        "controls": [
+          {
+            "tag": "DIV",
+            "text": "本筋ルート\n王都の入口\n敵: 低深度の魔物\n深淵への前進と素材獲得",
+            "route": "D1_ENTRY",
+            "disabled": false,
+            "centerHit": true,
+            "x": 16.1875,
+            "y": 468.109375,
+            "w": 175.609375,
+            "h": 110.0625
+          },
+          {
+            "tag": "DIV",
+            "text": "寄り道\n王都の入口\n敵: 未知の残滓\n追加遺物と知識の回収",
+            "route": "D1_ENTRY",
+            "disabled": false,
+            "centerHit": true,
+            "x": 198.1875,
+            "y": 468.109375,
+            "w": 175.625,
+            "h": 110.0625
+          },
+          {
+            "tag": "BUTTON",
+            "text": "選んだ場所へ移動",
+            "primary": "explore",
+            "disabled": false,
+            "centerHit": false,
+            "x": 16.1875,
+            "y": 479.9375,
+            "w": 357.625,
+            "h": 52
+          },
+          {
+            "tag": "SELECT",
+            "text": "王都の入口",
+            "disabled": false,
+            "centerHit": true,
+            "x": 1,
+            "y": 50.625,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "選んだ場所へ移動",
+            "run": "explore",
+            "disabled": false,
+            "centerHit": false,
+            "x": 1,
+            "y": 94.625,
+            "w": 44,
+            "h": 81.125
+          },
+          {
+            "tag": "BUTTON",
+            "text": "拠点へ戻る",
+            "disabled": false,
+            "centerHit": false,
+            "x": 1,
+            "y": 175.75,
+            "w": 44,
+            "h": 94.125
+          },
+          {
+            "tag": "BUTTON",
+            "text": "選んだ場所へ移動",
+            "primary": "primary-explore",
+            "disabled": false,
+            "centerHit": true,
+            "x": 9,
+            "y": 747.625,
+            "w": 372,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "x": 9,
+            "y": 796.8125,
+            "w": 71.1875,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "x": 84.1875,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "x": 159.390625,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "x": 234.59375,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "x": 309.796875,
+            "y": 796.8125,
+            "w": 71.1875,
+            "h": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "入口へ",
+      "status": "CLICKED"
+    },
+    {
+      "name": "04-entry",
+      "revision": 2,
+      "site": "D1_ENTRY",
+      "location": "FIELD",
+      "hero": {
+        "hp": 429,
+        "sp": 100
+      },
+      "wallet": {
+        "col": 0,
+        "researchRemnants": 0
+      },
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "owned": [],
+      "deployed": [],
+      "pending": [],
+      "lastOperation": {
+        "destinationId": "D1_ENTRY",
+        "kind": "OPENING_MOVE"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n3\ntick\n魂石\n0\n魔晶石\n0\n探索\n王都の入口\nレディイン Lv.1\n黒鉄の長剣\n+ 召喚\n空き枠\n+ 召喚\n空き枠\n+ 召喚\n空き枠\n深度 B1 王都の入口\n安全点 B0\nB1\n本筋ルート\n魔狼・疾風獣\n敵: 低深度の魔物\n深淵への前進と素材獲得\n寄り道\n魔界縁辺の拠点\n敵: 未知の残滓\n追加遺物と知識の回収\n戦闘を始める\n魔狼・疾風獣\n魔界縁辺の拠点\n戦闘を始める\n拠点へ帰還\n戦闘を始める\n拠点\n死霊\n準備\n依頼\n探索",
+        "selectedTab": "探索",
+        "routeCards": [
+          {
+            "id": "NBO_ENCOUNTER_FIRST",
+            "text": "本筋ルート\n魔狼・疾風獣\n敵: 低深度の魔物\n深淵への前進と素材獲得"
+          },
+          {
+            "id": "B0",
+            "text": "寄り道\n魔界縁辺の拠点\n敵: 未知の残滓\n追加遺物と知識の回収"
+          }
+        ],
+        "controls": [
+          {
+            "tag": "DIV",
+            "text": "本筋ルート\n魔狼・疾風獣\n敵: 低深度の魔物\n深淵への前進と素材獲得",
+            "route": "NBO_ENCOUNTER_FIRST",
+            "disabled": false,
+            "centerHit": true,
+            "x": 16.1875,
+            "y": 468.109375,
+            "w": 175.609375,
+            "h": 110.0625
+          },
+          {
+            "tag": "DIV",
+            "text": "寄り道\n魔界縁辺の拠点\n敵: 未知の残滓\n追加遺物と知識の回収",
+            "route": "B0",
+            "disabled": false,
+            "centerHit": true,
+            "x": 198.1875,
+            "y": 468.109375,
+            "w": 175.625,
+            "h": 110.0625
+          },
+          {
+            "tag": "BUTTON",
+            "text": "戦闘を始める",
+            "primary": "explore",
+            "disabled": false,
+            "centerHit": false,
+            "x": 16.1875,
+            "y": 479.9375,
+            "w": 357.625,
+            "h": 52
+          },
+          {
+            "tag": "SELECT",
+            "text": "魔狼・疾風獣\n魔界縁辺の拠点",
+            "disabled": false,
+            "centerHit": true,
+            "x": 1,
+            "y": 50.625,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "戦闘を始める",
+            "run": "explore",
+            "disabled": false,
+            "centerHit": false,
+            "x": 1,
+            "y": 94.625,
+            "w": 44,
+            "h": 63.578125
+          },
+          {
+            "tag": "BUTTON",
+            "text": "拠点へ帰還",
+            "run": "return",
+            "disabled": false,
+            "centerHit": false,
+            "x": 1,
+            "y": 158.203125,
+            "w": 44,
+            "h": 63.578125
+          },
+          {
+            "tag": "BUTTON",
+            "text": "戦闘を始める",
+            "primary": "primary-explore",
+            "disabled": false,
+            "centerHit": true,
+            "x": 9,
+            "y": 747.625,
+            "w": 372,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "x": 9,
+            "y": 796.8125,
+            "w": 71.1875,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "x": 84.1875,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "x": 159.390625,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "x": 234.59375,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "x": 309.796875,
+            "y": 796.8125,
+            "w": 71.1875,
+            "h": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "遭遇開始",
+      "status": "CLICKED"
+    },
+    {
+      "name": "05-battle",
+      "revision": 3,
+      "site": "D1_ENTRY",
+      "location": "FIELD",
+      "phase": "WAITING_INPUT",
+      "hero": {
+        "hp": 429,
+        "sp": 100
+      },
+      "wallet": {
+        "col": 0,
+        "researchRemnants": 0
+      },
+      "growth": {
+        "level": 1,
+        "xp": 0
+      },
+      "owned": [],
+      "deployed": [],
+      "pending": [],
+      "lastOperation": {
+        "definitionId": "NBO_ENCOUNTER_FIRST",
+        "kind": "OPENING_ENCOUNTER"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n3\ntick\n魂石\n0\n魔晶石\n0\n王都の入口\n0 CTB\nあなたの手番\nCOMMAND DECISION\n行動順\n次\n主人公\n0\n敵\n\n公開された構えはありません。\n\n行動\n指示\n状態\n魔神化\n演出\n魔狼・疾風獣 Lv.1\n363 / 363\n主人公\n魔狼・疾風獣\nHERO\nFOE\n未配備\nレディイン\nHP 429/429\nSP 100/100\n未配備\n未配備\n手番停止 (時止め)\n撤退\n武器攻撃\n勇者 / 0 SP\n身構え\n勇者 / 0 SP\n縛魂の楔\n死霊術 / 12 SP\nAUTO OFF\n1x 倍速\n決定 / 攻撃",
+        "routeCards": [],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "text": "行動",
+            "disabled": false,
+            "centerHit": true,
+            "x": 144.078125,
+            "y": 57.21875,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "指示",
+            "disabled": false,
+            "centerHit": true,
+            "x": 191.265625,
+            "y": 57.21875,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "状態",
+            "disabled": false,
+            "centerHit": true,
+            "x": 238.453125,
+            "y": 57.21875,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "魔神化",
+            "disabled": false,
+            "centerHit": true,
+            "x": 285.640625,
+            "y": 57.21875,
+            "w": 45.578125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "演出",
+            "disabled": false,
+            "centerHit": true,
+            "x": 334.40625,
+            "y": 57.21875,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "撤退",
+            "command": "retreat",
+            "disabled": false,
+            "centerHit": true,
+            "x": 327.421875,
+            "y": 588.546875,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "武器攻撃\n勇者 / 0 SP",
+            "command": "NRA_HERO_ATTACK",
+            "disabled": false,
+            "centerHit": true,
+            "x": 16.1875,
+            "y": 677.328125,
+            "w": 109.921875,
+            "h": 65.921875
+          },
+          {
+            "tag": "BUTTON",
+            "text": "身構え\n勇者 / 0 SP",
+            "command": "NRA_HERO_DEFEND",
+            "disabled": false,
+            "centerHit": true,
+            "x": 131.703125,
+            "y": 677.328125,
+            "w": 109.9375,
+            "h": 65.921875
+          },
+          {
+            "tag": "BUTTON",
+            "text": "縛魂の楔\n死霊術 / 12 SP",
+            "command": "NRA_BIND",
+            "disabled": false,
+            "centerHit": true,
+            "x": 247.234375,
+            "y": 677.328125,
+            "w": 126.578125,
+            "h": 65.921875
+          },
+          {
+            "tag": "BUTTON",
+            "text": "AUTO OFF",
+            "command": "auto",
+            "disabled": false,
+            "centerHit": true,
+            "x": 16.1875,
+            "y": 792.8125,
+            "w": 91.359375,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "1x 倍速",
+            "command": "speed",
+            "disabled": false,
+            "centerHit": true,
+            "x": 113.140625,
+            "y": 792.8125,
+            "w": 65.609375,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "決定 / 攻撃",
+            "command": "primary-act",
+            "primary": "primary-act",
+            "disabled": false,
+            "centerHit": true,
+            "x": 281.109375,
+            "y": 792.8125,
+            "w": 92.703125,
+            "h": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "NRA_HERO_ATTACK",
+      "status": "CLICKED"
+    },
+    {
+      "action": "NRA_HERO_ATTACK",
+      "status": "CLICKED"
+    },
+    {
+      "action": "NRA_BIND",
+      "status": "CLICKED"
+    },
+    {
+      "action": "NRA_HERO_ATTACK",
+      "status": "CLICKED"
+    },
+    {
+      "action": "NRA_HERO_ATTACK",
+      "status": "CLICKED"
+    },
+    {
+      "name": "06-battle-settled",
+      "revision": 11,
+      "site": "D1_ENTRY",
+      "location": "FIELD",
+      "phase": "SETTLED",
+      "hero": {
+        "hp": 132,
+        "sp": 100
+      },
+      "wallet": {
+        "col": 140,
+        "researchRemnants": 0
+      },
+      "growth": {
+        "level": 2,
+        "xp": 150
+      },
+      "owned": [],
+      "deployed": [],
+      "pending": [
+        {
+          "bodyId": "N_body_1c439449e134ede0300fff59a3a9b28a",
+          "choice": null,
+          "encounterId": "N_encounter_23a34e797500339de51dd2724cb97418",
+          "individualId": null,
+          "opportunityId": "N_opportunity_1c439449e134ede0300fff59a3a9b28a",
+          "speciesId": "NRS_WOLF",
+          "victoryResultId": "N_victory_1c439449e134ede0300fff59a3a9b28a"
+        }
+      ],
+      "lastOperation": {
+        "abilityId": "NRA_HERO_ATTACK",
+        "directive": null,
+        "kind": "ACT_FORM",
+        "mode": "NONE",
+        "policyChanges": {},
+        "strikeBinding": "KEEP",
+        "targetId": "N_enemy_1c439449e134ede0300fff59a3a9b28a"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n13\ntick\n魂石\n140\n魔晶石\n0\n探索\n王都の入口\n戦闘に勝利しました。 主人公 → 敵　被害 45\nレディイン Lv.2\n黒鉄の長剣\n+ 召喚\n空き枠\n+ 召喚\n空き枠\n+ 召喚\n空き枠\n深度 B1 王都の入口\n安全点 B0\nB1\n本筋ルート\n死霊にする\n敵: 低深度の魔物\n深淵への前進と素材獲得\n寄り道\n素材を採る\n敵: 未知の残滓\n追加遺物と知識の回収\n死霊にする\n死霊にする\n素材を採る\n見送る\n死霊にする\n拠点へ帰還\n先に残された身体の扱いを選んでください。\n死霊にする\n拠点\n死霊\n準備\n依頼\n探索",
+        "selectedTab": "探索",
+        "routeCards": [
+          {
+            "id": "N_opportunity_1c439449e134ede0300fff59a3a9b28a_ACQUIRE",
+            "text": "本筋ルート\n死霊にする\n敵: 低深度の魔物\n深淵への前進と素材獲得"
+          },
+          {
+            "id": "N_opportunity_1c439449e134ede0300fff59a3a9b28a_MATERIAL",
+            "text": "寄り道\n素材を採る\n敵: 未知の残滓\n追加遺物と知識の回収"
+          }
+        ],
+        "controls": [
+          {
+            "tag": "DIV",
+            "text": "本筋ルート\n死霊にする\n敵: 低深度の魔物\n深淵への前進と素材獲得",
+            "route": "N_opportunity_1c439449e134ede0300fff59a3a9b28a_ACQUIRE",
+            "disabled": false,
+            "centerHit": true,
+            "x": 16.1875,
+            "y": 670.703125,
+            "w": 175.609375,
+            "h": 110.0625
+          },
+          {
+            "tag": "DIV",
+            "text": "寄り道\n素材を採る\n敵: 未知の残滓\n追加遺物と知識の回収",
+            "route": "N_opportunity_1c439449e134ede0300fff59a3a9b28a_MATERIAL",
+            "disabled": false,
+            "centerHit": true,
+            "x": 198.1875,
+            "y": 670.703125,
+            "w": 175.625,
+            "h": 110.0625
+          },
+          {
+            "tag": "BUTTON",
+            "text": "死霊にする",
+            "primary": "explore",
+            "disabled": false,
+            "centerHit": false,
+            "x": 16.1875,
+            "y": 689.40625,
+            "w": 357.625,
+            "h": 52
+          },
+          {
+            "tag": "SELECT",
+            "text": "死霊にする\n素材を採る\n見送る",
+            "disabled": false,
+            "centerHit": true,
+            "x": 1,
+            "y": 50.625,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "死霊にする",
+            "run": "explore",
+            "disabled": false,
+            "centerHit": false,
+            "x": 1,
+            "y": 94.625,
+            "w": 44,
+            "h": 63.578125
+          },
+          {
+            "tag": "BUTTON",
+            "text": "拠点へ帰還",
+            "run": "return",
+            "disabled": true,
+            "centerHit": false,
+            "x": 1,
+            "y": 158.203125,
+            "w": 44,
+            "h": 63.578125
+          },
+          {
+            "tag": "BUTTON",
+            "text": "死霊にする",
+            "primary": "primary-explore",
+            "disabled": false,
+            "centerHit": true,
+            "x": 9,
+            "y": 747.625,
+            "w": 372,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "x": 9,
+            "y": 796.8125,
+            "w": 71.1875,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "x": 84.1875,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "x": 159.390625,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "x": 234.59375,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "x": 309.796875,
+            "y": 796.8125,
+            "w": 71.1875,
+            "h": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "戦闘後の既定操作",
+      "status": "CLICKED"
+    },
+    {
+      "name": "07-post-battle-choice",
+      "revision": 12,
+      "site": "D1_ENTRY",
+      "location": "FIELD",
+      "phase": "SETTLED",
+      "hero": {
+        "hp": 132,
+        "sp": 100
+      },
+      "wallet": {
+        "col": 140,
+        "researchRemnants": 0
+      },
+      "growth": {
+        "level": 2,
+        "xp": 150
+      },
+      "owned": [
+        "N_individual_edffee9365e30f70cd86d708794a9985"
+      ],
+      "deployed": [],
+      "pending": [],
+      "lastOperation": {
+        "choice": "ACQUIRE",
+        "kind": "ACQUIRE",
+        "opportunityId": "N_opportunity_1c439449e134ede0300fff59a3a9b28a"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n14\ntick\n魂石\n140\n魔晶石\n0\n探索\n王都の入口\n身体の扱いを確定しました。\nレディイン Lv.2\n黒鉄の長剣\n+ 召喚\n空き枠\n+ 召喚\n空き枠\n+ 召喚\n空き枠\n深度 B1 王都の入口\n安全点 B0\nB1\n本筋ルート\n魔狼・疾風獣\n敵: 低深度の魔物\n深淵への前進と素材獲得\n寄り道\n街道の退避場所\n敵: 未知の残滓\n追加遺物と知識の回収\n戦闘を始める\n魔狼・疾風獣\n街道の退避場所\n魔界縁辺の拠点\n共有の回収場\n戦闘を始める\n拠点へ帰還\n戦闘を始める\n拠点\n死霊\n準備\n依頼\n探索",
+        "selectedTab": "探索",
+        "routeCards": [
+          {
+            "id": "NBO_ENCOUNTER_WOLF_REVISIT",
+            "text": "本筋ルート\n魔狼・疾風獣\n敵: 低深度の魔物\n深淵への前進と素材獲得"
+          },
+          {
+            "id": "D1_SAFE",
+            "text": "寄り道\n街道の退避場所\n敵: 未知の残滓\n追加遺物と知識の回収"
+          }
+        ],
+        "controls": [
+          {
+            "tag": "DIV",
+            "text": "本筋ルート\n魔狼・疾風獣\n敵: 低深度の魔物\n深淵への前進と素材獲得",
+            "route": "NBO_ENCOUNTER_WOLF_REVISIT",
+            "disabled": false,
+            "centerHit": true,
+            "x": 16.1875,
+            "y": 670.703125,
+            "w": 175.609375,
+            "h": 110.0625
+          },
+          {
+            "tag": "DIV",
+            "text": "寄り道\n街道の退避場所\n敵: 未知の残滓\n追加遺物と知識の回収",
+            "route": "D1_SAFE",
+            "disabled": false,
+            "centerHit": true,
+            "x": 198.1875,
+            "y": 670.703125,
+            "w": 175.625,
+            "h": 110.0625
+          },
+          {
+            "tag": "BUTTON",
+            "text": "戦闘を始める",
+            "primary": "explore",
+            "disabled": false,
+            "centerHit": false,
+            "x": 16.1875,
+            "y": 689.40625,
+            "w": 357.625,
+            "h": 52
+          },
+          {
+            "tag": "SELECT",
+            "text": "魔狼・疾風獣\n街道の退避場所\n魔界縁辺の拠点\n共有の回収場",
+            "disabled": false,
+            "centerHit": true,
+            "x": 1,
+            "y": 50.625,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "戦闘を始める",
+            "run": "explore",
+            "disabled": false,
+            "centerHit": false,
+            "x": 1,
+            "y": 94.625,
+            "w": 44,
+            "h": 63.578125
+          },
+          {
+            "tag": "BUTTON",
+            "text": "拠点へ帰還",
+            "run": "return",
+            "disabled": false,
+            "centerHit": false,
+            "x": 1,
+            "y": 158.203125,
+            "w": 44,
+            "h": 63.578125
+          },
+          {
+            "tag": "BUTTON",
+            "text": "戦闘を始める",
+            "primary": "primary-explore",
+            "disabled": false,
+            "centerHit": true,
+            "x": 9,
+            "y": 747.625,
+            "w": 372,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "拠点",
+            "disabled": false,
+            "centerHit": true,
+            "x": 9,
+            "y": 796.8125,
+            "w": 71.1875,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "死霊",
+            "disabled": false,
+            "centerHit": true,
+            "x": 84.1875,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "準備",
+            "disabled": false,
+            "centerHit": true,
+            "x": 159.390625,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "依頼",
+            "disabled": false,
+            "centerHit": true,
+            "x": 234.59375,
+            "y": 796.8125,
+            "w": 71.203125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "探索",
+            "disabled": false,
+            "centerHit": true,
+            "x": 309.796875,
+            "y": 796.8125,
+            "w": 71.1875,
+            "h": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "冒険再開の既定操作",
+      "status": "CLICKED"
+    },
+    {
+      "name": "08-resume",
+      "revision": 13,
+      "site": "D1_ENTRY",
+      "location": "FIELD",
+      "phase": "WAITING_INPUT",
+      "hero": {
+        "hp": 132,
+        "sp": 100
+      },
+      "wallet": {
+        "col": 140,
+        "researchRemnants": 0
+      },
+      "growth": {
+        "level": 2,
+        "xp": 150
+      },
+      "owned": [
+        "N_individual_edffee9365e30f70cd86d708794a9985"
+      ],
+      "deployed": [],
+      "pending": [],
+      "lastOperation": {
+        "definitionId": "NBO_ENCOUNTER_WOLF_REVISIT",
+        "kind": "OPENING_ENCOUNTER"
+      },
+      "view": {
+        "text": "ネクロマンスブレイブ\n14\ntick\n魂石\n140\n魔晶石\n0\n王都の入口\n0 CTB\nあなたの手番\nCOMMAND DECISION\n行動順\n次\n主人公\n0\n敵\n\n公開された構えはありません。\n\n行動\n指示\n状態\n魔神化\n演出\n魔狼・疾風獣 Lv.1\n363 / 363\n主人公\n魔狼・疾風獣\nHERO\nFOE\n未配備\nレディイン\nHP 132/500\nSP 100/100\n未配備\n未配備\n手番停止 (時止め)\n撤退\n武器攻撃\n勇者 / 0 SP\n身構え\n勇者 / 0 SP\n縛魂の楔\n死霊術 / 12 SP\nAUTO OFF\n1x 倍速\n決定 / 攻撃",
+        "routeCards": [],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "text": "行動",
+            "disabled": false,
+            "centerHit": true,
+            "x": 144.078125,
+            "y": 57.21875,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "指示",
+            "disabled": false,
+            "centerHit": true,
+            "x": 191.265625,
+            "y": 57.21875,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "状態",
+            "disabled": false,
+            "centerHit": true,
+            "x": 238.453125,
+            "y": 57.21875,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "魔神化",
+            "disabled": false,
+            "centerHit": true,
+            "x": 285.640625,
+            "y": 57.21875,
+            "w": 45.578125,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "演出",
+            "disabled": false,
+            "centerHit": true,
+            "x": 334.40625,
+            "y": 57.21875,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "撤退",
+            "command": "retreat",
+            "disabled": false,
+            "centerHit": true,
+            "x": 327.421875,
+            "y": 588.546875,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "武器攻撃\n勇者 / 0 SP",
+            "command": "NRA_HERO_ATTACK",
+            "disabled": false,
+            "centerHit": true,
+            "x": 16.1875,
+            "y": 677.328125,
+            "w": 109.921875,
+            "h": 65.921875
+          },
+          {
+            "tag": "BUTTON",
+            "text": "身構え\n勇者 / 0 SP",
+            "command": "NRA_HERO_DEFEND",
+            "disabled": false,
+            "centerHit": true,
+            "x": 131.703125,
+            "y": 677.328125,
+            "w": 109.9375,
+            "h": 65.921875
+          },
+          {
+            "tag": "BUTTON",
+            "text": "縛魂の楔\n死霊術 / 12 SP",
+            "command": "NRA_BIND",
+            "disabled": false,
+            "centerHit": true,
+            "x": 247.234375,
+            "y": 677.328125,
+            "w": 126.578125,
+            "h": 65.921875
+          },
+          {
+            "tag": "BUTTON",
+            "text": "AUTO OFF",
+            "command": "auto",
+            "disabled": false,
+            "centerHit": true,
+            "x": 16.1875,
+            "y": 792.8125,
+            "w": 91.359375,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "1x 倍速",
+            "command": "speed",
+            "disabled": false,
+            "centerHit": true,
+            "x": 113.140625,
+            "y": 792.8125,
+            "w": 65.609375,
+            "h": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "決定 / 攻撃",
+            "command": "primary-act",
+            "primary": "primary-act",
+            "disabled": false,
+            "centerHit": true,
+            "x": 281.109375,
+            "y": 792.8125,
+            "w": 92.703125,
+            "h": 44
+          }
+        ]
+      }
+    }
+  ]
+}
