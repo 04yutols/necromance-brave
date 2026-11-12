@@ -1,3 +1,5 @@
+> 履歴資料。現在の着手入口は [CURRENT_WORK.md](../../../CURRENT_WORK.md)。本書の完了記載は当時の実装記録であり、現行の品質・実機合格ではない。2026-11-12以降はGCロードマップとGC JSONを参照する。
+
 # UI/UX Revamp Roadmap and Progress Tracker
 
 更新日: 2026-11-10  

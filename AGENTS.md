@@ -1,3 +1,5 @@
+> 現在の着手入口（2026-11-12）は [CURRENT_WORK.md](CURRENT_WORK.md)。優先作業は序盤一周のUX是正。GCタスクの状態・依存・着手ファイルは [GC JSON](docs/design/necromance-reframe/game-cycle-recovery-tasks.json)、全体NB工程の状態は既存agent-tasks.jsonを維持する。旧UI刷新トラッカーの完了記載を現行品質・実機の合格へ代用しない。
+
 > NB3-03で[正規物語パックと表示契約](docs/specs/necromance_story_runtime_spec.md)を追加した。最新実行版は`NB-NARRATIVE-1.0.0`/保存schema 1.2.0で、旧5版の再生とNB2監査の既定版を保持する。登録済み序盤22場面の検閲/16変数/正式ベイクと、本人観測・表示/既読/途中再開を分離する。`npm run verify:necromance:story -- --output dist/necromance-verification/story-UNIQUE`で48正常経路×表示3方式を監査する。全12章＋EX、世界、UI/自然進行/実機の合格へ推測しない。
 
 # AGENTS.md - Necromance Brave Coding Agent Instructions (v2.1)

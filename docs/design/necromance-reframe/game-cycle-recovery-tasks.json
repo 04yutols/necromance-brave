@@ -1,0 +1,561 @@
+{
+  "schemaVersion": "1.0.0",
+  "revision": "2026-11-12-gc01-start-1",
+  "scope": "GAME_CYCLE_RECOVERY_NOT_GAME_RULESET",
+  "entry": "CURRENT_WORK.md",
+  "roadmap": "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+  "nbPlan": "docs/design/necromance-reframe/agent-tasks.json",
+  "assessment": "docs/design/necromance-reframe/game-cycle-ux-review-2026-11-12.md",
+  "statusVocabulary": [
+    "NOT_STARTED",
+    "IN_PROGRESS",
+    "VERIFYING",
+    "DONE"
+  ],
+  "rulesetVersion": null,
+  "tasks": [
+    {
+      "id": "GC-00",
+      "title": "最新入口・進捗・正本登録の整備",
+      "status": "DONE",
+      "dependsOn": [],
+      "nbReferences": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02"
+      ],
+      "issueIds": [],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-ux-review-2026-11-12.md",
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/specs/necromance_save_event_contract_spec.md"
+      ],
+      "entryPoints": [
+        "docs/specs/necromance_provenance_registry.json"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-tasks.json",
+        "docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "docs/design/necromance-reframe/ui-ux-revamp-roadmap.md",
+        "docs/design/necromance-reframe/ui-ux-zero-base-redesign-tracker.md",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "package.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12",
+        "docs/specs/necromance_advanced_uiux_design_spec.md",
+        "docs/specs/necromance_zero_base_uiux_spec.md"
+      ],
+      "deliverables": [
+        "採用資料の入口とGC状態JSONを確立",
+        "正本2資料の位置付けを明示して明示登録"
+      ],
+      "acceptanceCriteria": [
+        "最新入口と進捗検査が整合し、未登録正本のpreflightエラーを解消する"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+      ],
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12/gc-00/review.md",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12/gc-00/run-01/nb-plan.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12/gc-00/run-01/gc-plan.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12/gc-00/run-01/preflight.json"
+      ],
+      "remaining": []
+    },
+    {
+      "id": "GC-01",
+      "title": "入力・場所・保存表示の信頼回復",
+      "status": "IN_PROGRESS",
+      "dependsOn": [
+        "GC-00"
+      ],
+      "nbReferences": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02"
+      ],
+      "issueIds": [
+        "C01",
+        "C04",
+        "C05",
+        "C07"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-ux-review-2026-11-12.md",
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/specs/necromance_save_event_contract_spec.md"
+      ],
+      "entryPoints": [
+        "packages/ui-client/src/necromance/OpeningApp.ts",
+        "packages/ui-client/src/necromance/OpeningView.ts",
+        "packages/ui-client/src/necromance/components/AbyssDescentComponent.ts"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-tasks.json",
+        "docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "docs/design/necromance-reframe/ui-ux-revamp-roadmap.md",
+        "docs/design/necromance-reframe/ui-ux-zero-base-redesign-tracker.md",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "package.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12"
+      ],
+      "deliverables": [
+        "現在画面のOperationだけを確定",
+        "経路のクリックとキーボード、明示帰還、実HP/SPを接続"
+      ],
+      "acceptanceCriteria": [
+        "可視経路と攻撃が対応Operationを一度発行し、空白や長押しで探索を誤確定しない",
+        "遠征中の拠点閲覧は帰還を偽らず、帰還と回復は別の正規Operationで保存値と表示が一致する",
+        "正規ビルドと対象ブラウザー回帰を新しい証跡で検証する"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+      ],
+      "evidence": [],
+      "remaining": [
+        "経路・攻撃・明示帰還・実HP表示を修正し、正規ビルドと可視ブラウザーで検証する"
+      ]
+    },
+    {
+      "id": "GC-02",
+      "title": "マップ・冒険の目的と進行",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "GC-01"
+      ],
+      "nbReferences": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02"
+      ],
+      "issueIds": [
+        "C02",
+        "C03",
+        "C08",
+        "C09",
+        "C10",
+        "C19"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-ux-review-2026-11-12.md",
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/specs/necromance_save_event_contract_spec.md"
+      ],
+      "entryPoints": [
+        "packages/ui-client/src/necromance/OpeningChoices.ts",
+        "packages/ui-client/src/necromance/components/AbyssDescentComponent.ts"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-tasks.json",
+        "docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "docs/design/necromance-reframe/ui-ux-revamp-roadmap.md",
+        "docs/design/necromance-reframe/ui-ux-zero-base-redesign-tracker.md",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "package.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12"
+      ],
+      "deliverables": [
+        "正規候補と目的・現在地・帰路を表示",
+        "前進と任意再戦・調査・撤退を区別"
+      ],
+      "acceptanceCriteria": [
+        "同じ候補の架空二択や固定の報酬文言を除き、全合法候補へアクセスできる",
+        "獲得後に安全点への前進・任意再戦・帰還を選び、目的と資源条件を読める"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+      ],
+      "evidence": [],
+      "remaining": []
+    },
+    {
+      "id": "GC-03",
+      "title": "戦闘の判断と冒険への接続",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "GC-02"
+      ],
+      "nbReferences": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02"
+      ],
+      "issueIds": [
+        "C07",
+        "C09",
+        "C17"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-ux-review-2026-11-12.md",
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/specs/necromance_save_event_contract_spec.md"
+      ],
+      "entryPoints": [
+        "packages/ui-client/src/necromance/TacticalBattle.ts",
+        "packages/ui-client/src/necromance/components/ActionDeckComponent.ts"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-tasks.json",
+        "docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "docs/design/necromance-reframe/ui-ux-revamp-roadmap.md",
+        "docs/design/necromance-reframe/ui-ux-zero-base-redesign-tracker.md",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "package.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12"
+      ],
+      "deliverables": [
+        "行動・対象・指示・予兆・費用の判断UI",
+        "敗北・撤退から再挑戦の導線"
+      ],
+      "acceptanceCriteria": [
+        "主人公の確定後に追加の次へ操作なく自動進行する",
+        "予兆・対象・対処機会・予約を同時に理解でき、非対応AUTOや倍速を提示しない",
+        "敗北・撤退・途中再開で資源・個体を保全し対処先を示す"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+      ],
+      "evidence": [],
+      "remaining": []
+    },
+    {
+      "id": "GC-04",
+      "title": "戦利品・冒険完了のリザルト",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "GC-03"
+      ],
+      "nbReferences": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02"
+      ],
+      "issueIds": [
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-ux-review-2026-11-12.md",
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/specs/necromance_save_event_contract_spec.md"
+      ],
+      "entryPoints": [
+        "packages/ui-client/src/necromance/OpeningView.ts",
+        "packages/ui-client/src/necromance/components/ItemComparisonComponent.ts"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-tasks.json",
+        "docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "docs/design/necromance-reframe/ui-ux-revamp-roadmap.md",
+        "docs/design/necromance-reframe/ui-ux-zero-base-redesign-tracker.md",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "package.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12"
+      ],
+      "deliverables": [
+        "戦闘成果の短い表示",
+        "遠征総決算と新規品・個体から街の準備への入口"
+      ],
+      "acceptanceCriteria": [
+        "報酬・成長・新規武具/個体・消耗・達成/未達を確定結果から表示する",
+        "表示・再読込・既読化で再付与せず、毎戦の確認連打を強制しない"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+      ],
+      "evidence": [],
+      "remaining": []
+    },
+    {
+      "id": "GC-05",
+      "title": "鍛冶・武具・死霊の準備",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "GC-04"
+      ],
+      "nbReferences": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02"
+      ],
+      "issueIds": [
+        "C06",
+        "C14",
+        "C15"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-ux-review-2026-11-12.md",
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/specs/necromance_save_event_contract_spec.md"
+      ],
+      "entryPoints": [
+        "packages/ui-client/src/necromance/components/SoulForgeComponent.ts",
+        "packages/ui-client/src/necromance/components/RosterBinderComponent.ts",
+        "docs/specs/necromance_execution_spec.md"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-tasks.json",
+        "docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "docs/design/necromance-reframe/ui-ux-revamp-roadmap.md",
+        "docs/design/necromance-reframe/ui-ux-zero-base-redesign-tracker.md",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "package.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12"
+      ],
+      "deliverables": [
+        "正式な装備版への通常導線と互換保全",
+        "比較・装着・強化・分解・死霊配備/方針/再構成"
+      ],
+      "acceptanceCriteria": [
+        "可視UIで正しい部位を選び、費用と結果を理解して強化・分解・装着できる",
+        "主人公＋死霊0〜3体/所持12体と同種別個体・離散を含む管理を確認する",
+        "実行版の切替は正式対応範囲と移行検証を伴い、旧保存・原本を保持する"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+      ],
+      "evidence": [],
+      "remaining": []
+    },
+    {
+      "id": "GC-06",
+      "title": "再出撃と一周の可視UI検証",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "GC-05"
+      ],
+      "nbReferences": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02"
+      ],
+      "issueIds": [
+        "C16"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-ux-review-2026-11-12.md",
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/specs/necromance_save_event_contract_spec.md"
+      ],
+      "entryPoints": [
+        "packages/ui-client/tests/necromance-opening.spec.ts",
+        "docs/specs/necromance_natural_play_review_spec.md"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-tasks.json",
+        "docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "docs/design/necromance-reframe/ui-ux-revamp-roadmap.md",
+        "docs/design/necromance-reframe/ui-ux-zero-base-redesign-tracker.md",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "package.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12"
+      ],
+      "deliverables": [
+        "準備状態と継続地点を選ぶ再出撃",
+        "無補助で一周する入力・保存・再開証跡"
+      ],
+      "acceptanceCriteria": [
+        "新規開始から成果確認・街の準備・続きへの再出撃が可視UIだけで通る",
+        "監査付与やチェックポイント注入の経路を無補助完走に合算しない"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+      ],
+      "evidence": [],
+      "remaining": []
+    },
+    {
+      "id": "GC-07",
+      "title": "一周の画面・造形・演出の統一",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "GC-06"
+      ],
+      "nbReferences": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02"
+      ],
+      "issueIds": [
+        "C18"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-ux-review-2026-11-12.md",
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/specs/necromance_save_event_contract_spec.md"
+      ],
+      "entryPoints": [
+        "packages/ui-client/src/necromance/HeroSwordPlayback.ts",
+        "packages/ui-client/src/necromance/components/BattleStageComponent.ts",
+        "docs/specs/necromance_battle_presentation_spec.md"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-tasks.json",
+        "docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "docs/design/necromance-reframe/ui-ux-revamp-roadmap.md",
+        "docs/design/necromance-reframe/ui-ux-zero-base-redesign-tracker.md",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "package.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12"
+      ],
+      "deliverables": [
+        "既存素材を基準とする一つの戦場と場所ごとの表示",
+        "320〜430幅で主判断と操作の可読性を確認"
+      ],
+      "acceptanceCriteria": [
+        "主人公の重複表示と幾何学アイコンによる代替を整理し、既存モーションを活用する",
+        "主操作・予兆・資源が重ならず、見かけの空白と情報欠落を解消する"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+      ],
+      "evidence": [],
+      "remaining": []
+    },
+    {
+      "id": "GC-08",
+      "title": "初見・実機・長時間の評価",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "GC-07"
+      ],
+      "nbReferences": [
+        "NB4-05",
+        "NB7-01",
+        "NB7-02"
+      ],
+      "issueIds": [],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-ux-review-2026-11-12.md",
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/specs/necromance_save_event_contract_spec.md"
+      ],
+      "entryPoints": [
+        "docs/specs/necromance_natural_play_review_spec.md",
+        "docs/specs/necromance_device_accessibility_spec.md"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-tasks.json",
+        "docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "docs/design/necromance-reframe/ui-ux-revamp-roadmap.md",
+        "docs/design/necromance-reframe/ui-ux-zero-base-redesign-tracker.md",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "package.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12"
+      ],
+      "deliverables": [
+        "初見の理解と誤操作の記録",
+        "物理端末・長時間・保存復帰の評価と未実証一覧"
+      ],
+      "acceptanceCriteria": [
+        "対象端末・人数・助言・条件とともに一周の理解・迷い・誤操作・待ちを記録する",
+        "自動試験と物理実機を区別し、実施していない項目を合格へ繰り上げない"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+      ],
+      "evidence": [],
+      "remaining": []
+    }
+  ]
+}
