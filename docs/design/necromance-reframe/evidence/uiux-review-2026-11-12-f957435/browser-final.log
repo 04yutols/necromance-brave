@@ -1,0 +1,27 @@
+title-390
+home-390
+roster-390
+prep-390
+quests-390
+explore-390
+purpose-390
+entry-390
+route controls [
+  {
+    text: '本筋ルート\n魔狼・疾風獣\n敵: 低深度の魔物\n深淵への前進と素材獲得',
+    attrs: [ [Array], [Array], [Array] ]
+  },
+  {
+    text: '寄り道\n魔界縁辺の拠点\n敵: 未知の残滓\n追加遺物と知識の回収',
+    attrs: [ [Array], [Array], [Array] ]
+  }
+]
+after-side-route-390
+battle-390
+battle-primary-error-390
+battle-after-defend-390
+battle-320
+battle-directive-320
+battle-430
+battle-resume-320
+[{"name":"displayed-route-choices","choices":[{"id":"NBO_ENCOUNTER_FIRST","text":"本筋ルート\n魔狼・疾風獣\n敵: 低深度の魔物\n深淵への前進と素材獲得"},{"id":"B0","text":"寄り道\n魔界縁辺の拠点\n敵: 未知の残滓\n追加遺物と知識の回収"}]},{"name":"side-route","beforeSite":"D1_ENTRY","afterSite":"D1_ENTRY","phase":"WAITING_INPUT","lastOperation":{"definitionId":"NBO_ENCOUNTER_FIRST","kind":"OPENING_ENCOUNTER"}},{"name":"[data-command=\"auto\"]","beforeLabel":"AUTO OFF","afterLabel":"AUTO OFF","revisionBefore":3,"revisionAfter":3},{"name":"[data-command=\"speed\"]","beforeLabel":"1x 倍速","afterLabel":"1x 倍速","revisionBefore":3,"revisionAfter":3},{"name":"primary-attack","revisionBefore":3,"revisionAfter":3,"bodyText":"D DECISION\n行動順\n次\n主人公\n0\n敵\n\n公開された構えはありません。\n\n行動\n指示\n状態\n魔神化\n演出\n魔狼・疾風獣 Lv.1\n363 / 363\n主人公\n魔狼・疾風獣\nHERO\nFOE\n未配備\nレディイン\nHP 429/429\nSP 100/100\n未配備\n未配備\n手番停止 (時止め)\n撤退\n武器攻撃\n勇者 / 0 SP\n身構え\n勇者 / 0 SP\n縛魂の楔\n死霊術 / 12 SP\nAUTO OFF\n1x 倍速\n決定 / 攻撃\n\n操作を確定できませんでした。状態を確認してください。"},{"name":"skill-card-defend","revisionBefore":3,"revisionAfter":5,"operations":[{"abilityId":"NRA_HERO_DEFEND","directive":null,"kind":"ACT_FORM","mode":"NONE","policyChanges":{},"strikeBinding":"KEEP","targetId":"N_hero_888da87da6e25e82a8a509155483b0c8"},{"kind":"ADVANCE"}]},{"name":"battle-reload","phase":"WAITING_INPUT","revision":5,"heroResources":{"hp":428,"sp":100}}]

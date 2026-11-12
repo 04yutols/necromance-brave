@@ -1,0 +1,8 @@
+{
+  "input": "recovery-final/returned-save.json",
+  "actualHero": {
+    "hp": 125,
+    "sp": 100
+  },
+  "visibleText": "ネクロマンスブレイブ\n17\ntick\n魂石\n140\n魔晶石\n0\n準備\n魔界縁辺の拠点\n編成\n技と訓練\n技の装着\n武器と能力\n回復\n世界時間\n補給\n主人公と死霊の回復\nHP\n500/500\nSP\n100/100\n攻撃\n115\n防御\n18\n速度\n10\n技量\n9\n\n主人公と離散していない死霊のHPとSPを回復します。\n\n条件 費用なし。安全点で確定できます。\n\n拠点へ戻る\n回復する\n主人公と死霊を全回復\n拠点\n死霊\n準備\n依頼\n探索"
+}

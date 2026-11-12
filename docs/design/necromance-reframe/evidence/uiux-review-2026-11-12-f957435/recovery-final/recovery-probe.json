@@ -1,0 +1,84 @@
+{
+  "ruleset": "NB-SUPPLY-CONTACT-1.0.0",
+  "outcome": "VICTORY",
+  "before": {
+    "location": "FIELD",
+    "siteId": "D1_ENTRY",
+    "resources": {
+      "hp": 125,
+      "sp": 100
+    }
+  },
+  "after": {
+    "location": "SAFE",
+    "siteId": "B0",
+    "resources": {
+      "hp": 125,
+      "sp": 100
+    }
+  },
+  "operations": [
+    {
+      "kind": "ACT_FORM",
+      "mode": "NONE",
+      "abilityId": "NRA_HERO_DEFEND",
+      "targetId": "N_hero_888da87da6e25e82a8a509155483b0c8",
+      "directive": null,
+      "policyChanges": {},
+      "strikeBinding": "KEEP"
+    },
+    {
+      "kind": "ADVANCE"
+    },
+    {
+      "kind": "ACT_FORM",
+      "mode": "NONE",
+      "abilityId": "NRA_HERO_ATTACK",
+      "targetId": "N_enemy_4af1207d048b0534790f3a1ecaa110a6",
+      "directive": null,
+      "policyChanges": {},
+      "strikeBinding": "KEEP"
+    },
+    {
+      "kind": "ADVANCE"
+    },
+    {
+      "kind": "ACT_FORM",
+      "mode": "NONE",
+      "abilityId": "NRA_HERO_ATTACK",
+      "targetId": "N_enemy_4af1207d048b0534790f3a1ecaa110a6",
+      "directive": null,
+      "policyChanges": {},
+      "strikeBinding": "KEEP"
+    },
+    {
+      "kind": "ADVANCE"
+    },
+    {
+      "kind": "ACT_FORM",
+      "mode": "NONE",
+      "abilityId": "NRA_HERO_ATTACK",
+      "targetId": "N_enemy_4af1207d048b0534790f3a1ecaa110a6",
+      "directive": null,
+      "policyChanges": {},
+      "strikeBinding": "KEEP"
+    },
+    {
+      "kind": "ACT_FORM",
+      "mode": "NONE",
+      "abilityId": "NRA_HERO_ATTACK",
+      "targetId": "N_enemy_4af1207d048b0534790f3a1ecaa110a6",
+      "directive": null,
+      "policyChanges": {},
+      "strikeBinding": "KEEP"
+    },
+    {
+      "kind": "ACQUIRE",
+      "opportunityId": "N_opportunity_4af1207d048b0534790f3a1ecaa110a6",
+      "choice": "ACQUIRE"
+    },
+    {
+      "kind": "RETURN"
+    }
+  ]
+}

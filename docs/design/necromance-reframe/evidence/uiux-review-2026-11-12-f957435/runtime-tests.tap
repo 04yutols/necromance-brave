@@ -1,0 +1,166 @@
+TAP version 13
+# Subtest: five equipment slots, seven archetypes and eighteen stats obey long-lifespan crossover across 95 floors
+ok 1 - five equipment slots, seven archetypes and eighteen stats obey long-lifespan crossover across 95 floors
+  ---
+  duration_ms: 6.52475
+  type: 'test'
+  ...
+# Subtest: necromancy three-choice link point allocation scales undead HP, ATK and DEF deterministically
+ok 2 - necromancy three-choice link point allocation scales undead HP, ATK and DEF deterministically
+  ---
+  duration_ms: 1.406167
+  type: 'test'
+  ...
+# Subtest: 100M-basis unique lottery and pity counter trigger without guaranteed boss first-drop
+ok 3 - 100M-basis unique lottery and pity counter trigger without guaranteed boss first-drop
+  ---
+  duration_ms: 19.921917
+  type: 'test'
+  ...
+# Subtest: published acquisition checkpoint replays byte-for-byte under the extended runtime
+ok 4 - published acquisition checkpoint replays byte-for-byte under the extended runtime
+  ---
+  duration_ms: 16.166209
+  type: 'test'
+  ...
+# Subtest: solo hero has a legal counter to the visible heavy attack and a useful basic necromancy action
+ok 5 - solo hero has a legal counter to the visible heavy attack and a useful basic necromancy action
+  ---
+  duration_ms: 6.702375
+  type: 'test'
+  ...
+# Subtest: each legal hero action accepts at most one reservation, does not execute it immediately and charges the undead on its own turn
+ok 6 - each legal hero action accepts at most one reservation, does not execute it immediately and charges the undead on its own turn
+  ---
+  duration_ms: 43.115
+  type: 'test'
+  ...
+# Subtest: invalid hero input rejects the policy and reservation atomically; soul/reserve and wrong species cannot be commanded
+ok 7 - invalid hero input rejects the policy and reservation atomically; soul/reserve and wrong species cannot be commanded
+  ---
+  duration_ms: 33.501542
+  type: 'test'
+  ...
+# Subtest: autonomy prediction is pure and uses the exact public-state selection used by execution
+ok 8 - autonomy prediction is pure and uses the exact public-state selection used by execution
+  ---
+  duration_ms: 33.437875
+  type: 'test'
+  ...
+# Subtest: resume at every boundary produces the same action order, costs, effects and rewards
+ok 9 - resume at every boundary produces the same action order, costs, effects and rewards
+  ---
+  duration_ms: 1015.398166
+  type: 'test'
+  ...
+# Subtest: loadout/lesson prerequisites and source slots are explicit; changing core does not restore SP or HP
+ok 10 - loadout/lesson prerequisites and source slots are explicit; changing core does not restore SP or HP
+  ---
+  duration_ms: 2.742291
+  type: 'test'
+  ...
+# Subtest: three same-species undead retain finite natural opportunities; interrupt immunity prevents continuous stopping
+ok 11 - three same-species undead retain finite natural opportunities; interrupt immunity prevents continuous stopping
+  ---
+  duration_ms: 22.202958
+  type: 'test'
+  ...
+# Subtest: isolated resource/skip boundary fixtures invalidate one reservation and substitute once; they are not progression saves
+ok 12 - isolated resource/skip boundary fixtures invalidate one reservation and substitute once; they are not progression saves
+  ---
+  duration_ms: 43.574083
+  type: 'test'
+  ...
+# Subtest: guard deadlines belong to the caster rather than the guarded ally and are preserved on resume
+ok 13 - guard deadlines belong to the caster rather than the guarded ally and are preserved on resume
+  ---
+  duration_ms: 30.266791
+  type: 'test'
+  ...
+# Subtest: explicit safe-point upgrade preserves an acquired individual, growth and damaged resources while retaining the old replay prefix
+ok 14 - explicit safe-point upgrade preserves an acquired individual, growth and damaged resources while retaining the old replay prefix
+  ---
+  duration_ms: 5.449
+  type: 'test'
+  ...
+# Subtest: upgrading campaign save to NB-EQUIPMENT-1.0.0 initializes 5-slot equipment, link points and 18-stats
+ok 15 - upgrading campaign save to NB-EQUIPMENT-1.0.0 initializes 5-slot equipment, link points and 18-stats
+  ---
+  duration_ms: 31.78275
+  type: 'test'
+  ...
+# Subtest: equipment operations: EQUIP_ITEM, UPGRADE_ITEM, DISMANTLE_ITEM, ALLOCATE_LINK_POINTS and CAMPAIGN_REFIT
+ok 16 - equipment operations: EQUIP_ITEM, UPGRADE_ITEM, DISMANTLE_ITEM, ALLOCATE_LINK_POINTS and CAMPAIGN_REFIT
+  ---
+  duration_ms: 7.490583
+  type: 'test'
+  ...
+# Subtest: Monarch combat at depth 100 under NB-EQUIPMENT-1.0.0 survives HEAVY strike and settles VICTORY across tactics
+ok 17 - Monarch combat at depth 100 under NB-EQUIPMENT-1.0.0 survives HEAVY strike and settles VICTORY across tactics
+  ---
+  duration_ms: 416.80125
+  type: 'test'
+  ...
+# Subtest: first solo victory acquires one persistent individual, then formation survives depart/return/reload
+ok 18 - first solo victory acquires one persistent individual, then formation survives depart/return/reload
+  ---
+  duration_ms: 17.793667
+  type: 'test'
+  ...
+# Subtest: reward uses the pre-acquisition owned set including reserve individuals; each track gets full XP once
+ok 19 - reward uses the pre-acquisition owned set including reserve individuals; each track gets full XP once
+  ---
+  duration_ms: 8.651834
+  type: 'test'
+  ...
+# Subtest: same input replays its result; changed content or reused acquisition opportunity is refused without mutation
+ok 20 - same input replays its result; changed content or reused acquisition opportunity is refused without mutation
+  ---
+  duration_ms: 6.684667
+  type: 'test'
+  ...
+# Subtest: capacity twelve, ordered three slots, same species with different core IDs, and exclusive material/pass choices
+ok 21 - capacity twelve, ordered three slots, same species with different core IDs, and exclusive material/pass choices
+  ---
+  duration_ms: 62.465583
+  type: 'test'
+  ...
+# Subtest: release requires confirmation, reserve, favorite protection and another owned individual; IDs never return
+ok 22 - release requires confirmation, reserve, favorite protection and another owned individual; IDs never return
+  ---
+  duration_ms: 5.697375
+  type: 'test'
+  ...
+# Subtest: prepare/catch-up/recover cannot occur in the field; return alone grants neither safety progress nor healing
+ok 23 - prepare/catch-up/recover cannot occur in the field; return alone grants neither safety progress nor healing
+  ---
+  duration_ms: 3.59275
+  type: 'test'
+  ...
+# Subtest: codec refuses unknown versions/fields, altered resources/history/origin, authoring/legacy data and non-JSON
+ok 24 - codec refuses unknown versions/fields, altered resources/history/origin, authoring/legacy data and non-JSON
+  ---
+  duration_ms: 9.898792
+  type: 'test'
+  ...
+# Subtest: store commits before observation, preserves three backups/raw archives, and reload matches the accepted revision
+ok 25 - store commits before observation, preserves three backups/raw archives, and reload matches the accepted revision
+  ---
+  duration_ms: 8.56675
+  type: 'test'
+  ...
+# Subtest: failed save and concurrent writer preserve last durable state and never publish candidate results
+ok 26 - failed save and concurrent writer preserve last durable state and never publish candidate results
+  ---
+  duration_ms: 5.233292
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1588.651083

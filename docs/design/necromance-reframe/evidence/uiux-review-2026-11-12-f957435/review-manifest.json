@@ -1,0 +1,208 @@
+{
+  "scope": "LOCAL_UIUX_AND_GAME_SYSTEM_REVIEW_NOT_RELEASE_APPROVAL",
+  "evaluatedCommit": "f9574352415350761f938b1f926531b2ae5831d1",
+  "timestamp": "2026-11-12T12:54:58.384644+00:00",
+  "scores": {
+    "ui": 30,
+    "ux": 20,
+    "gameSystem": 55,
+    "technicalFoundation": 70
+  },
+  "scoreMethod": "Expert rubric in review document, each five dimensions out of 20; uncertainty approximately plus/minus 10; not a population study",
+  "environment": {
+    "browser": "Chrome headless via Playwright",
+    "port": 4187,
+    "serviceWorkers": "blocked",
+    "seed": 42,
+    "viewports": [
+      [
+        320,
+        568
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        430,
+        932
+      ]
+    ],
+    "physicalDevices": false
+  },
+  "checks": {
+    "plan": "PASS",
+    "displayBuild": "PASS_UI_PACKAGE_ONLY",
+    "provenance": "FAIL_UNREGISTERED_CANONICAL_DOCUMENT",
+    "existingDistUnitTests": {
+      "passed": 26,
+      "failed": 0
+    },
+    "normalOpeningE2E": {
+      "passed": 0,
+      "failed": 1,
+      "failure": "380s timeout at campaign-enable due to pointer interception"
+    },
+    "fullSourceRebuild": "NOT_ESTABLISHED",
+    "new1000TrialAudit": "NOT_EXECUTED"
+  },
+  "browserChecks": [
+    {
+      "name": "displayed-route-choices",
+      "choices": [
+        {
+          "id": "NBO_ENCOUNTER_FIRST",
+          "text": "本筋ルート\n魔狼・疾風獣\n敵: 低深度の魔物\n深淵への前進と素材獲得"
+        },
+        {
+          "id": "B0",
+          "text": "寄り道\n魔界縁辺の拠点\n敵: 未知の残滓\n追加遺物と知識の回収"
+        }
+      ]
+    },
+    {
+      "name": "side-route",
+      "beforeSite": "D1_ENTRY",
+      "afterSite": "D1_ENTRY",
+      "phase": "WAITING_INPUT",
+      "lastOperation": {
+        "definitionId": "NBO_ENCOUNTER_FIRST",
+        "kind": "OPENING_ENCOUNTER"
+      }
+    },
+    {
+      "name": "[data-command=\"auto\"]",
+      "beforeLabel": "AUTO OFF",
+      "afterLabel": "AUTO OFF",
+      "revisionBefore": 3,
+      "revisionAfter": 3
+    },
+    {
+      "name": "[data-command=\"speed\"]",
+      "beforeLabel": "1x 倍速",
+      "afterLabel": "1x 倍速",
+      "revisionBefore": 3,
+      "revisionAfter": 3
+    },
+    {
+      "name": "primary-attack",
+      "revisionBefore": 3,
+      "revisionAfter": 3,
+      "bodyText": "ネクロマンスブレイブ\n3\ntick\n魂石\n0\n魔晶石\n0\n王都の入口\n0 CTB\nあなたの手番\nCOMMAND DECISION\n行動順\n次\n主人公\n0\n敵\n\n公開された構えはありません。\n\n行動\n指示\n状態\n魔神化\n演出\n魔狼・疾風獣 Lv.1\n363 / 363\n主人公\n魔狼・疾風獣\nHERO\nFOE\n未配備\nレディイン\nHP 429/429\nSP 100/100\n未配備\n未配備\n手番停止 (時止め)\n撤退\n武器攻撃\n勇者 / 0 SP\n身構え\n勇者 / 0 SP\n縛魂の楔\n死霊術 / 12 SP\nAUTO OFF\n1x 倍速\n決定 / 攻撃\n\n操作を確定できませんでした。状態を確認してください。"
+    },
+    {
+      "name": "skill-card-defend",
+      "revisionBefore": 3,
+      "revisionAfter": 5,
+      "operations": [
+        {
+          "abilityId": "NRA_HERO_DEFEND",
+          "directive": null,
+          "kind": "ACT_FORM",
+          "mode": "NONE",
+          "policyChanges": {},
+          "strikeBinding": "KEEP",
+          "targetId": "N_hero_888da87da6e25e82a8a509155483b0c8"
+        },
+        {
+          "kind": "ADVANCE"
+        }
+      ]
+    },
+    {
+      "name": "battle-reload",
+      "phase": "WAITING_INPUT",
+      "revision": 5,
+      "heroResources": {
+        "hp": 428,
+        "sp": 100
+      }
+    }
+  ],
+  "artifactSha256": {
+    "browser-final/.claimed": "d098ab5e44b9aabb755f76d806598f43573c662b35e4a2eab1e312ec9ad195e2",
+    "browser-final/after-side-route-390.png": "843a6ce9e5a32897b175d56d8a553f21510cbea55ca76964bf0c6aaffd4c2c52",
+    "browser-final/battle-320.png": "90424e058a7d9d6bb7a91b3d5900e6934184bccd1c2280fb45b08dcdab91232f",
+    "browser-final/battle-390.png": "f6641843d893306b2503108f5134c8271fa10c1d74189926ba33ef0754d8727b",
+    "browser-final/battle-430.png": "ffe3b21edacb501ee3c2e4878a9806f050637a6402cbb89a97aa48d6cb865f18",
+    "browser-final/battle-after-defend-390.png": "6e9cc915790d3f587c53b1e1a165d4c74c154441d3d57cd98cce54c728636185",
+    "browser-final/battle-directive-320.png": "80b155ec617482763c91bbe38b5ba5f7afbcaa2bff1fa66993b666d2ef07df92",
+    "browser-final/battle-primary-error-390.png": "ac3f165278bb3143020b714bbfafd8fb0a3ec29dfb6fa913591821c9e0bea945",
+    "browser-final/battle-resume-320.png": "377ebfd9eb1e4bca21f9ed13bcda0ec91361feee2816b1ed4b23d16c28dc7990",
+    "browser-final/battle-save.json": "97a4cf9c62a2e903fd33c4c02000237abb0cdd29e51e3346dbd3c84564c11c8c",
+    "browser-final/entry-390.png": "40ba3e8443946fc99e6a26cf477272e8715f9cdc58b7741b42153b812c472db7",
+    "browser-final/explore-390.png": "c6bfd6e1cd3418a826760e2cbdb64391b74cca3533d3417510f096777b49f460",
+    "browser-final/home-390.png": "d5181b223757352f9f21c15cc43c452635f80f93d31cfe6bab285094d1317802",
+    "browser-final/interaction-checks.json": "a8aad01edb953e2c80275901137b9c644a7a6ffa7228aeeda6d09911a3c2a0b6",
+    "browser-final/normal-entry-save.json": "c371ff32324073e85558a8ed7eeef349f2b17a52c9572dc3b1f41baa0ffba5bf",
+    "browser-final/observations.json": "5b7fa323bc6d8e45ee257c58b1321a9c01e3af8c139c6f1ab7f5b544d5a4102f",
+    "browser-final/prep-390.png": "3c7b40224d4022fd485e2735b05651e6c3998a9e26fa04f1bf0e3924502973da",
+    "browser-final/purpose-390.png": "4e4e48a1d1e0cc548b4a07ceb0a69fc0768e326341b56653b47ff5170dd6ebac",
+    "browser-final/quests-390.png": "e4eee40fcddc8a93514e62cce6c24009fd8ec148a7cc3598bf9f1cdc02acb713",
+    "browser-final/roster-390.png": "bb597af592032ec2bb907afe27027bed2aa487bff3fe1f0e89b70d740d6f3c4e",
+    "browser-final/title-390.png": "362e4461bb398f376cec13e10f9646b2a7545283f185e05255b2685ad3f866df",
+    "browser-final.log": "82cf86e5055a81c0d5382115d8146936690acdce091a8b691e0f6ec1428bbacd",
+    "browser-review.mjs": "69304e69c21fd3e1c8886bba16d97ecf7f73300c9c1d95dcb39106ec9af0df55",
+    "exploratory/after-side-route-390.png": "59e6c9aef8ce9875248be47c3ccd31e6c2429450b1c0bebda428944280d4ee1e",
+    "exploratory/battle-320.png": "61cb25a9d532fe53d978dc03b283a59c1a1b2b0fda51710533df9cb548b0f505",
+    "exploratory/battle-390.png": "31ebc96f0d55d722d0aaefb8f2a2e2e85a7e6ad600709edb69e5de1f752f1b6b",
+    "exploratory/battle-430.png": "99df7b7bb11fa4aac81f082c068aedf6a43e871df90ec882611f9cf89264944b",
+    "exploratory/battle-after-defend-390.png": "4f7b9a7957b7b0978a43dc18dd29382b783236efb85ec215689449c091263036",
+    "exploratory/battle-directive-320.png": "3a46089fbe5833a74d016da83c2e7ef76ffd4d74ad41c01fb285471e60e4fbd3",
+    "exploratory/battle-primary-error-390.png": "64789f3597808b828f88f1cfd7abe5fb647b2edaa4c5d14d9ea61040e6acbd62",
+    "exploratory/battle-save.json": "3c3ee9ca01593daef2a32ed2da2d87e40e4c94ff4857686bd5d81244a218c36e",
+    "exploratory/entry-390.png": "40ba3e8443946fc99e6a26cf477272e8715f9cdc58b7741b42153b812c472db7",
+    "exploratory/explore-390.png": "45b5da586adfc681bdf834651dc4ca4b53c2fcadd3558a9ce3ee7e28045097fa",
+    "exploratory/home-390.png": "45ec00d596c4c39e0e723a478a8afdf99736f6c63da712ead6b108a79ca01a14",
+    "exploratory/interaction-checks.json": "3ed9d3481458ecd6c47a79e4ccb41d04f5dbc6c03cbd2cfced9d9bf94b1fda51",
+    "exploratory/normal-entry-save.json": "8ac4d3f9615cb1398dc681e99e3cc743bce83dfe9821fd9c26da2135a0f37570",
+    "exploratory/observations.json": "ef9094f78a279d05fee2884337756d2aaa7887ba2e6e3804284e2817f0738ee5",
+    "exploratory/prep-390.png": "3c7b40224d4022fd485e2735b05651e6c3998a9e26fa04f1bf0e3924502973da",
+    "exploratory/purpose-390.png": "9be005cc3a8da47c18587494eb27c7c138f758b2a9d4cfbf4c9ce9df68c0d98b",
+    "exploratory/quests-390.png": "e4eee40fcddc8a93514e62cce6c24009fd8ec148a7cc3598bf9f1cdc02acb713",
+    "exploratory/recovery-probe.json": "418a1d5f2bbb95c843ee6124a009e04384dbf3cfa0271a59d015e38e15b918bd",
+    "exploratory/returned-save.json": "5d3040443cdb26ac753efa794098b77d0780298dd43a0391e8c687ec706f7bf7",
+    "exploratory/roster-390.png": "5058f8255d36d1148fce2e7272b6a820a89dacc1808a6955921b506c3363a672",
+    "exploratory/title-390.png": "15fec4b76f13386e7bbb43cf47591058f82e9e28803195f005286bd22d5ddb42",
+    "opening-regression.json": "d9d59ec20fadd295569b588675f81e7c6feed30bd1d58a08d62cc3b956b1be41",
+    "plan-validation.json": "a0e378dbddfb5871e6c3b1acd460ac33149cce315173bc0c4fe13b882066abce",
+    "provenance-check.log": "ea74a7f93e5e1e65cc373a201f02665d97f61a244c8d4b7dc69d541291724405",
+    "recovery-display-final/observation.json": "83b3635042123d1c8d0e78f9d2ce00a63d794d8787c3687ee2bc120e45a46f24",
+    "recovery-display-final/recovery-390.png": "5b68e8614ace46dbd5bf21a2ea449e83275b1994e13d2177edbf7b48beb85f3f",
+    "recovery-display.mjs": "aeef5c1810f5704b5969f63b67a48a5663ac6bf71679168290e6dff7c7f795f4",
+    "recovery-final/recovery-probe.json": "b7b2b0b98ca213ec7b84b9585e2f9bf9a1336acba92261453f1ac8341b74fec8",
+    "recovery-final/returned-save.json": "ae0e286f1c51149d490883176c1d73aef470758da4e49d1f079c323d5d3cb0da",
+    "recovery-review.mjs": "975338ea0f9e92aa19f3f088300942867430ad6b6d3c16ac1629fb82f96e170b",
+    "regression/.last-run.json": "ff4e89a76325e368ab81fc9972514049072e4c3c1597e873c73ad8379c951622",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/error-context.md": "9bf3f3b2128ba3b30fb858d8ed78553e35dd0a2aa2ac9b532750920a70430390",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/exploration-320x568.png": "5d4bd9f395a6999adce2491e2b8e75463cdfae174e3d1eadc30cb6f5dc17a408",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/exploration-390x645.png": "098a22d8f7c8971a745711b83953b22b19aa0e4e0ece65b35fcff4f2391a2d0a",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/exploration-390x844.png": "99146222df08ae8e9bdba4daedcbc41d09fce0fbd1708fb81a696ccf848407e2",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/exploration-430x932.png": "9ba95081763db43fe07c0b0bb50f6f8fcdeffa27e5ecc7a0e46b2f718ccb3a03",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/exploration-layout.json": "817d6ee190e404d678a20af304bcd6c5c14c6cfd7b84afaee9293b919e203893",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/home-320x568.png": "6c0c5b30e96952606e230a3f7343ba59b152082859b040054270ba7113ee451c",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/home-390x645.png": "2f49837c2a445ced26f51fa0d710457d884ad3bf83c5f63bc5532fad2d9eb21c",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/home-390x844.png": "e2e7fc3ecf737c2acb2358b819ec14a2844a02c4cef1aedc3f1be14d9d0de8c3",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/home-430x932.png": "d340ee997a14f742c1196e81a5919dfdcd6155b61a2c4a1f3082d6879e38aead",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/home-layout.json": "92953bf26f8945788715fee187f13ed3a15d45dac8c6de87b9244987cbb502ec",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/preparation-320x568.png": "d484efd59f1807dbbddfb22640b97b3b11fbf2ece445bb8cba461852ec6fee7f",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/preparation-390x645.png": "a39b59d2f87b5a3ebfac8d5df41ace9465e5d0625e87bac744eb770ceb9cb8de",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/preparation-390x844.png": "8f091716d7d01e2c7f6d8698e787e8e5e9f88b08268dc719e2caa68182b96a32",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/preparation-430x932.png": "1029d9ecde411b664a94b9e3428c8bfdc1c9439a6cc441e5b212074e870cdd75",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/preparation-layout.json": "6b97df0e9c944f25d1ac7b803ae9ec869d89856528a7657acd76da05df5cdec0",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/quests-320x568.png": "630374973df265fd87f25de9c5020a7a17535b1681304a6df32938a55d9a837c",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/quests-390x645.png": "745abd53ea714db7e0d6f0eecc24cf9576b72438d8a653fcd1a530790a004b4b",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/quests-390x844.png": "bb40b3b9f3c8f04cda3e67c803910ebd1b13370678ba8810d5d687c03267a5a5",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/quests-430x932.png": "28df8113960942f4ea6f3cdae3a304034e93eb2d90498ab0767c09c7e0b3356b",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/quests-layout.json": "6b97df0e9c944f25d1ac7b803ae9ec869d89856528a7657acd76da05df5cdec0",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/redeployed-checkpoint.json": "e36d855d16851d44a08cffed348f8214186a95e8fc25ce1ca2af25bb9b0c06e1",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/roster-320x568.png": "d84fce1d8bffa77804461be9842b7f14f300b1af6e18b101ecedc2e55128ddf8",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/roster-390x645.png": "86d6e62a425253c0df1bc0ac682a6b07e210fd4bf834169a108595a3adbd267c",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/roster-390x844.png": "4750254be38648b3f721799fb4bfa214ea45b3d8ea2a85bad32160321798cc38",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/roster-430x932.png": "ee00ae178b686a4d47c02590477a314f34b63f8162efc74d3a218370ae637761",
+    "regression/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/roster-layout.json": "817d6ee190e404d678a20af304bcd6c5c14c6cfd7b84afaee9293b919e203893",
+    "runtime-tests.tap": "236e416cb70fee0b861ad5730fcfe99f398f5ba141076c5e158a4755c2490bde"
+  },
+  "reviewDocument": "docs/design/necromance-reframe/uiux-quality-review-2026-11-12.md",
+  "reviewSha256": "27db0872906d268cd019e8caaa1168137b057477498bd6602a69226bc5da8a11"
+}

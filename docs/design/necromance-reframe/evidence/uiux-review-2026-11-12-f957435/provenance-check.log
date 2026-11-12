@@ -1,0 +1,5 @@
+
+> necromance-brave-monorepo@2.0.0 check:necromance-provenance
+> node scripts/sync-necromance-provenance.mjs --check
+
+{"code":"UNREGISTERED_CANONICAL_DOCUMENT","severity":"ERROR","path":"docs/specs","ruleId":"GOV-04","relatedIds":[],"message":"Canonical documents differ from the explicit allowlist","repairHint":"Update the explicit source registry or regenerate from the matching authoritative sources; never allow a digest alone."}

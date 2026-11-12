@@ -1,0 +1,51 @@
+[
+  {
+    "name": "side-route",
+    "beforeSite": "D1_ENTRY",
+    "afterSite": "D1_ENTRY",
+    "phase": "WAITING_INPUT",
+    "lastOperation": {
+      "definitionId": "NBO_ENCOUNTER_FIRST",
+      "kind": "OPENING_ENCOUNTER"
+    }
+  },
+  {
+    "name": "[data-command=\"auto\"]",
+    "beforeLabel": "AUTO OFF",
+    "afterLabel": "AUTO OFF",
+    "revisionBefore": 3,
+    "revisionAfter": 3
+  },
+  {
+    "name": "[data-command=\"speed\"]",
+    "beforeLabel": "1x 倍速",
+    "afterLabel": "1x 倍速",
+    "revisionBefore": 3,
+    "revisionAfter": 3
+  },
+  {
+    "name": "primary-attack",
+    "revisionBefore": 3,
+    "revisionAfter": 3,
+    "bodyText": "ネクロマンスブレイブ\n3\ntick\n魂石\n0\n魔晶石\n0\n王都の入口\n0 CTB\nあなたの手番\nCOMMAND DECISION\n行動順\n次\n主人公\n0\n敵\n\n公開された構えはありません。\n\n行動\n指示\n状態\n魔神化\n演出\n魔狼・疾風獣 Lv.1\n363 / 363\n主人公\n魔狼・疾風獣\nHERO\nFOE\n未配備\nレディイン\nHP 429/429\nSP 100/100\n未配備\n未配備\n手番停止 (時止め)\n撤退\n武器攻撃\n勇者 / 0 SP\n身構え\n勇者 / 0 SP\n縛魂の楔\n死霊術 / 12 SP\nAUTO OFF\n1x 倍速\n決定 / 攻撃\n\n操作を確定できませんでした。状態を確認してください。"
+  },
+  {
+    "name": "skill-card-defend",
+    "revisionBefore": 3,
+    "revisionAfter": 5,
+    "operations": [
+      {
+        "abilityId": "NRA_HERO_DEFEND",
+        "directive": null,
+        "kind": "ACT_FORM",
+        "mode": "NONE",
+        "policyChanges": {},
+        "strikeBinding": "KEEP",
+        "targetId": "N_hero_c9bfd901b10107e6f069cb772533037c"
+      },
+      {
+        "kind": "ADVANCE"
+      }
+    ]
+  }
+]
