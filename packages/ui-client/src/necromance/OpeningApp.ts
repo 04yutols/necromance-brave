@@ -112,8 +112,31 @@ document.addEventListener('visibilitychange', () => {
 });
 
 function frame(stage: string, footer = '') {
-  return `<header class="nb-frame-header nb-zero-header"><strong class="nb-zero-header-title">ネクロマンスブレイブ</strong><span class="nb-zero-header-meta">${save?.world ? '<b data-world-tick>' + save.world.tick + '</b> tick' : '魔界の序盤'}</span></header>
-    <div data-opening-stage class="nb-zero-stage-container">${stage}</div><footer class="nb-frame-footer nb-zero-thumb-console">${footer}</footer>`;
+  const col = save?.inventory?.wallet?.col ?? 0;
+  const remnants = save?.inventory?.wallet?.researchRemnants ?? 0;
+  const tick = save?.world ? '<b data-world-tick>' + save.world.tick + '</b> tick' : '魔界の序盤';
+
+  return `
+    <header class="nb-frame-header nb-zero-header">
+      <div class="nb-zero-header-left">
+        <span class="nb-header-gem"></span>
+        <strong class="nb-zero-header-title">ネクロマンスブレイブ</strong>
+        <span class="nb-zero-header-meta">${tick}</span>
+      </div>
+      <div class="nb-zero-header-right">
+        <div class="nb-res-pill">
+          <span class="nb-res-label">魂石</span>
+          <span class="nb-res-num">${col.toLocaleString()}</span>
+        </div>
+        <div class="nb-res-pill is-magic">
+          <span class="nb-res-label">魔晶石</span>
+          <span class="nb-res-num">${remnants}</span>
+        </div>
+      </div>
+    </header>
+    <div data-opening-stage class="nb-zero-stage-container">${stage}</div>
+    <footer class="nb-frame-footer nb-zero-thumb-console">${footer}</footer>
+  `.trim();
 }
 
 function render(preserveFocus = false) {
@@ -138,7 +161,8 @@ function render(preserveFocus = false) {
     commands = view.commands;
     currentPrimaryAction = view.primaryAction;
     let primaryHtml = '';
-    if (view.primaryAction) {
+    // HOME画面ではStrongholdHubComponent自身が特大出撃ボタンを持つため重複排除
+    if (view.primaryAction && tab !== 'home') {
       const pa = view.primaryAction;
       const tabAttr = pa.tab ? `data-tab="${esc(pa.tab)}"` : '';
       const disabledAttr = pa.disabled ? `disabled aria-description="${esc(pa.reason ?? '')}"` : '';

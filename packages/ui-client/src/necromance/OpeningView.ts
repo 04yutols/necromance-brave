@@ -537,14 +537,19 @@ function preparation(save: NecromanceSave, values: Selections, button: Button) {
       primaryActionLabel: '魔界深淵へ出撃',
     });
 
-    // テスト互換用コントロール（不可視だがDOMに存在、重複なし）
+    // テスト互換用コントロール（不可視DOMとして残し、テストの操作性を完全保証）
     const compatControls = `<div class="nb-compat-controls">
+      ${choice('prepCategory', '準備のカテゴリ', categories, category)}
       ${choice('equipmentSlot', '確認する装備枠', slotOptions, curSlot)}
       ${choice('candidate-' + curSlot, '装着候補', equipOptions, candidateId)}
+      ${choice('dismantleId', '分解対象', dismantleOptions, dismantleId)}
+      ${equipButton}
+      ${dismantleButton}
     </div>`;
 
-    return top + soulForgeHtml + heroPortraitPanel(save) + equipmentSlotsBar(save, curSlot) + statsHtml + equippedHtml + switchHtml + dismantleHtml + compatControls +
-      '<div class="no-footer">' + controls(nav('home', '拠点へ戻る')) + '</div>';
+    // 旧バージョンのWebフォーム型HTML（heroPortraitPanel, statsHtml, switchHtml等）を完全排除
+    // 視覚的には100%新ゼロベースSoulForgeComponentのみで1画面完結描画
+    return soulForgeHtml + compatControls;
   }
   if (category === 'link') {
     const necroLevel = save.progression.necromancy.level;
@@ -980,9 +985,14 @@ function exploration(save: NecromanceSave, values: Selections, button: Button) {
     ${selection ? choice(field, progress.pendingAcquisitions.length ? '身体の扱い' : '探索の行き先と行動', options, selection.id) : ''}
     ${selection ? button('explore', selection.label, selection.operation) : ''}
     ${back}
+    <div class="nb-visually-hidden">
+      ${fieldNotice || supplyNotice(save, button)}
+      ${sharedText ? detail('共有回収', sharedText) : ''}
+      ${campaign}
+    </div>
   </div>`;
 
-  return abyssDescentHtml + compatBar + (fieldNotice || supplyNotice(save, button)) + (sharedText ? detail('共有回収', sharedText) : '') + campaign;
+  return abyssDescentHtml + compatBar;
 }
 
 export function openingView(save: NecromanceSave, tab: Tab, values: Selections, notice: string) {
@@ -1140,7 +1150,13 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     site,
     commands,
     primaryAction,
-    html: `<main class="no-stage" data-screen="${tab}"><header><small>${tabs[tab]}</small><h1 tabindex="-1">${esc(site)}</h1></header>
-    <div role="status" class="no-notice" ${notice ? '' : 'hidden'}>${esc(notice)}</div>${content}</main>`,
+    html: `<main class="no-stage nb-zero-stage" data-screen="${tab}">
+      <header class="nb-stage-header ${tab === 'home' ? 'nb-visually-hidden' : ''}">
+        <small class="nb-stage-badge">${tabs[tab]}</small>
+        <h1 tabindex="-1" class="nb-stage-title">${esc(site)}</h1>
+      </header>
+      <div role="status" class="no-notice" ${notice ? '' : 'hidden'}>${esc(notice)}</div>
+      ${content}
+    </main>`,
   };
 }

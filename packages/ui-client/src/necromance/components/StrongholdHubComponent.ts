@@ -44,24 +44,6 @@ export class StrongholdHubComponent {
   }): string {
     return `
       <section class="nb-stronghold-hub" aria-label="魔王軍前線アジト">
-        <!-- Top Resource Header (6%) -->
-        <header class="nb-hub-header">
-          <div class="nb-hub-location">
-            <span class="nb-location-dot"></span>
-            <span class="nb-location-title">魔王軍前線アジト</span>
-          </div>
-          <div class="nb-hub-resources">
-            <div class="nb-res-item">
-              <span class="nb-res-label">魂石</span>
-              <span class="nb-res-val">${props.soulCount.toLocaleString()}</span>
-            </div>
-            <div class="nb-res-item">
-              <span class="nb-res-label">魔晶石</span>
-              <span class="nb-res-val is-magic">${props.magicStoneCount}</span>
-            </div>
-          </div>
-        </header>
-
         <!-- Center Stage: Throne Room & Living Blade (80%) -->
         <section class="nb-hub-stage">
           <div class="nb-hub-backdrop-wrapper">
