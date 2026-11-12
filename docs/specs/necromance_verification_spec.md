@@ -1,5 +1,7 @@
 # NB1-08 エージェント用の検証入口と完了ゲート
 
+> 2026-11-12追加: `node scripts/verify-necromance.mjs --profile cycle-input-ui --output dist/necromance-verification/cycle-input-UNIQUE` はGC計画検査と正規ビルド・出所、320/390幅の可視経路/攻撃/明示帰還/実HP・回復の6件、獲得保存・検証ゲートの回帰を実行する。一周全体・新しいバランス・人手/実機の合格ではなく、既存gameゲートはNOT_READYのまま。[最新入口](../../CURRENT_WORK.md)とGC JSONで着手を管理する。
+
 制定日: 2026-11-05。検証レポートschema 1.0.0。実行rulesetVersionは未発行/null。[規則正本](necromance_rules_authority_spec.md)、[出所契約](necromance_provenance_spec.md)、[タスクJSON](../design/necromance-reframe/agent-tasks.json)を入力にする。ゲームの式・技名・既存APIや生成器の版を変更する工程ではない。
 
 ## 実行する範囲

@@ -72,6 +72,20 @@
   overflow-wrap: anywhere;
 }
 
+/* Screen headings, notices and content flow in document order. Battle zones
+   belong to the battle components rather than every child of a menu screen. */
+#nb-opening main.nb-zero-stage {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+}
+
+#nb-opening main.nb-zero-stage > * {
+  flex: 0 0 auto;
+}
+
 .no-stage h1, .no-stage h2, .no-stage p {
   margin: 0;
 }
@@ -337,7 +351,7 @@
 
 .no-stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1.25fr)) repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .25rem;
   margin-block: .35rem 0;
 }

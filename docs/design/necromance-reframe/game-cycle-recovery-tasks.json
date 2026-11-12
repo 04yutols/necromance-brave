@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-12-gc01-start-1",
+  "revision": "2026-11-12-gc01-complete-1",
   "scope": "GAME_CYCLE_RECOVERY_NOT_GAME_RULESET",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
@@ -76,7 +76,7 @@
     {
       "id": "GC-01",
       "title": "入力・場所・保存表示の信頼回復",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependsOn": [
         "GC-00"
       ],
@@ -118,7 +118,8 @@
         "packages/ui-client/",
         "scripts/",
         "package.json",
-        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12"
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12",
+        "docs/specs/necromance_verification_spec.md"
       ],
       "deliverables": [
         "現在画面のOperationだけを確定",
@@ -131,12 +132,15 @@
       ],
       "verificationCommands": [
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
-        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node scripts/verify-necromance.mjs --profile cycle-input-ui --output dist/necromance-verification/cycle-input-UNIQUE"
       ],
-      "evidence": [],
-      "remaining": [
-        "経路・攻撃・明示帰還・実HP表示を修正し、正規ビルドと可視ブラウザーで検証する"
-      ]
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12/gc-01/review.md",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12/gc-01/verification.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12/gc-01/run/report.json"
+      ],
+      "remaining": []
     },
     {
       "id": "GC-02",

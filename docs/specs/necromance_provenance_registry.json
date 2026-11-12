@@ -502,6 +502,7 @@
     "packages/ui-client/src/necromance/zero-base-components.css",
     "packages/ui-client/src/necromance/zero-base-tokens.css",
     "packages/ui-client/src/renderer/CombatMaterials.ts",
+    "packages/ui-client/tests/necromance-cycle-input.spec.ts",
     "packages/ui-client/tsconfig.json",
     "packages/ui-client/vite.config.ts",
     "scripts/audit-necromance-authoring.mjs",

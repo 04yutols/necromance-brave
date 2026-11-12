@@ -11,6 +11,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const ui = resolve(root, 'packages/ui-client');
 const playwright = createRequire(resolve(ui, 'package.json')).resolve('@playwright/test/cli');
 const suites = {
+  'cycle-input': { files: ['necromance-cycle-input.spec.ts'], tests: 6, scope: 'VISIBLE_CYCLE_INPUT_RETURN_AND_RECOVERY_NOT_FULL_JOURNEY' },
   legacy: { files: ['game.spec.ts', 'battle-language.spec.ts', 'world.spec.ts', '--grep-invert', 'authenticated HTTP sync'], tests: 49, scope: 'LEGACY_UI_COMPATIBILITY' },
   opening: { files: ['necromance-opening.spec.ts'], tests: 3, scope: 'NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB', timeout: 410000 },
   tactics: { files: ['necromance-tactics.spec.ts'], tests: 3, scope: 'REGISTERED_TACTICAL_UI_AND_ISOLATED_FORM' },
@@ -54,6 +55,15 @@ try {
   for (const path of files.filter(file => /(?:\.png|\.webm|\.json|\.txt|error-context\.md)$/.test(file))) {
     const raw = await readFile(resolve(directory, path));
     artifacts.push({ path, sha256: sha(raw), bytes: raw.length });
+  }
+  if (suite === 'cycle-input') {
+    const proofs = artifacts.filter(a => a.path.endsWith('/proof.json'));
+    const screens = artifacts.filter(a => a.path.endsWith('/screen.png'));
+    const complete = passed && proofs.length === settings.tests && screens.length === settings.tests;
+    console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length,
+      statistics: report.stats, proofs, screens, artifacts }));
+    if (!complete) process.exitCode = 1;
+    process.exit();
   }
   if (suite === 'opening') {
     const layouts = files.filter(file => file.endsWith('-layout.json'));

@@ -1,0 +1,24 @@
+{
+  "scope": "GC01_VISIBLE_INPUT_RELIABILITY_NOT_COMPLETE_CYCLE",
+  "passed": true,
+  "implementationBaseCommit": "ccc83bc",
+  "profile": "cycle-input-ui",
+  "steps": 10,
+  "browserTests": 6,
+  "lifecycleTests": 9,
+  "verificationGateTests": 23,
+  "gameGate": "NOT_READY",
+  "report": "run/report.json",
+  "reportSha256": "ae828a2912ecf8caf3f4e88f256bd0712301f548d484898184143fcdb58cc0c8",
+  "productionRulesChanged": false,
+  "realDeviceAndHumanPlay": "NOT_EXECUTED",
+  "remainingCycleTasks": [
+    "GC-02",
+    "GC-03",
+    "GC-04",
+    "GC-05",
+    "GC-06",
+    "GC-07",
+    "GC-08"
+  ]
+}

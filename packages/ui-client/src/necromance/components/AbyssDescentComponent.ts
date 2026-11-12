@@ -117,12 +117,10 @@ export class AbyssDescentComponent {
       const typeBadgeColor = route.type === 'main' ? 'var(--nb-hero-gold-bright)' : 'var(--nb-demon-crimson)';
 
       return `
-        <div class="nb-route-card"
+        <button type="button" class="nb-route-card"
              data-route-choice="${sanitize(route.id)}"
              data-route-id="${sanitize(route.id)}"
-             ${selectedAttr}
-             role="button"
-             tabindex="0">
+             ${selectedAttr}>
           <div>
             <span style="font-size: 0.58rem; color: ${typeBadgeColor}; font-weight: 700; letter-spacing: 0.05em;">${typeBadge}</span>
             <h4 class="nb-route-card-title">${sanitize(route.title)}</h4>
@@ -131,7 +129,7 @@ export class AbyssDescentComponent {
             <div class="nb-route-card-threat">敵: ${sanitize(route.threatLabel)}</div>
             <div class="nb-route-card-note">${sanitize(route.rewardNote)}</div>
           </div>
-        </div>
+        </button>
       `;
     }).join('');
 

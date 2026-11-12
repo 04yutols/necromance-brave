@@ -70,11 +70,7 @@ const noFee = '費用なし。安全点で確定できます。';
 const statLabels = ['HP', 'SP', '攻撃', '防御', '速度', '技量'];
 function statValues(save: NecromanceSave, id: string) {
   const base = actorStats(save, id), current = save.inventory.resourcesByOwner[id];
-  // 拠点（SAFE）滞在時は自動全回復（オートフルリカバリー）
-  const isSafe = save.expedition.location === 'SAFE';
-  const hp = isSafe ? base.maxHp : current.hp;
-  const sp = isSafe ? base.maxSp : current.sp;
-  return [hp + '/' + base.maxHp, sp + '/' + base.maxSp, base.atk, base.def, base.agi, base.dex];
+  return [current.hp + '/' + base.maxHp, current.sp + '/' + base.maxSp, base.atk, base.def, base.agi, base.dex];
 }
 function stats(save: NecromanceSave, id: string) {
   const values = statValues(save, id);
@@ -1115,10 +1111,11 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       break;
     }
     case 'home': {
+      const away = save.expedition.siteId !== 'B0' || Boolean(save.campaign?.active);
       const highestDepth = Math.max(1, Math.min(100, save.progression.highestSafeDepth || save.inventory.weapon.depth || 1));
-      const bladeQuote = save.expedition.location === 'SAFE'
+      const bladeQuote = !away
         ? '「おい、準備はいいか？深淵の瘴気は刻一刻と濃くなっている。いつでも行けるぞ」'
-        : '「前線基地に戻ったな。傷を癒し、死霊の布陣を整えたら次の深度へ挑もう」';
+        : '「まだ遠征の途中だ。戻るなら帰還を選ぼう。準備は安全な場所で整えられる」';
 
       const hubHtml = StrongholdHubComponent.renderHtml({
         depthLabel: `魔界深度 -${highestDepth * 5}m`,
@@ -1127,6 +1124,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         soulCount: save.inventory.wallet.col,
         magicStoneCount: save.inventory.wallet.researchRemnants,
         destinationTab: 'explore',
+        departureLabel: away ? '冒険の画面へ戻る' : '行き先を選ぶ',
       });
 
       // 互換性DOM（テストや支援読み上げ用非表示要素）とゼロベースハブの統合
@@ -1139,15 +1137,22 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         </div>
       `.trim();
 
-      content = hubHtml + compatDom;
-      primaryAction = { id: 'primary-explore-cta', label: '魔界深淵へ出撃', tab: 'explore' };
+      const returnAction: Operation = save.campaign?.active ? { kind: 'CAMPAIGN_RETURN' } : { kind: 'RETURN' };
+      const returnReason = away ? unavailable(save, returnAction) : '';
+      const awayNotice = away ? panel('<h2>現在は遠征中です</h2><p>拠点の表示を開いています。帰還はまだ確定していません。</p>' +
+        (returnReason ? '<p>' + esc(returnReason) + '</p>' : '') + controls(nav('explore', '冒険へ戻る'))) : '';
+      content = awayNotice + hubHtml + compatDom;
+      primaryAction = away ? { id: 'primary-return-home', label: '拠点へ帰還する', operation: returnAction,
+        disabled: Boolean(returnReason), reason: returnReason } : { id: 'primary-explore-cta', label: '魔界深淵へ出撃', tab: 'explore' };
       break;
     }
   }
 
   // primaryAction のコマンド登録
   if (primaryAction?.operation) {
-    commands.set(primaryAction.id, primaryAction.operation);
+    const reason = unavailable(save, primaryAction.operation);
+    if (reason) { primaryAction.disabled = true; primaryAction.reason = reason; }
+    else commands.set(primaryAction.id, primaryAction.operation);
   }
 
   return {

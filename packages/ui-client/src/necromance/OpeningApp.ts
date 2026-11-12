@@ -5,7 +5,7 @@ import { uiEscape as esc } from '../UIPrimitives.js';
 import { BattlePlayback, committedBattleCues, describeBattleCue } from './BattlePlayback.js';
 import { abilityName, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
-import { diagnostic, openingCommand, openingError } from './OpeningChoices.js';
+import { diagnostic, explorationChoices, openingCommand, openingError } from './OpeningChoices.js';
 import { nav, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
 import { strongholdBackdropSvg } from './ZeroBaseArt.js';
@@ -146,6 +146,7 @@ function render(preserveFocus = false) {
     ['select', 'run', 'command', 'tab', 'battlePanel'].find(key => focused.dataset[key]) : undefined;
   const focusId = focusKey && focused instanceof HTMLElement ? focused.dataset[focusKey] : undefined;
   commands = new Map();
+  currentPrimaryAction = undefined;
   if (needsReload || !save) {
     const titleStageHtml = `
       <main class="no-stage nb-title-stage" aria-label="ネクロマンスブレイブ">
@@ -182,7 +183,7 @@ function render(preserveFocus = false) {
     currentPrimaryAction = view.primaryAction;
     let primaryHtml = '';
     // HOME画面ではStrongholdHubComponent自身が特大出撃ボタンを持つため重複排除
-    if (view.primaryAction && tab !== 'home') {
+    if (view.primaryAction && (tab !== 'home' || view.primaryAction.operation)) {
       const pa = view.primaryAction;
       const tabAttr = pa.tab ? `data-tab="${esc(pa.tab)}"` : '';
       const disabledAttr = pa.disabled ? `disabled aria-description="${esc(pa.reason ?? '')}"` : '';
@@ -261,7 +262,8 @@ async function commit(operation?: Operation) {
       automaticTurnDelay = routineUndead ? routineUndeadDelay : standardTurnDelay;
       play = playback.cues.length > 0 && !routineUndead;
       if (operation.kind === 'OPENING_ENCOUNTER' || operation.kind === 'CAMPAIGN_HUNT' || operation.kind === 'CAMPAIGN_CONFRONT' || operation.kind.startsWith('ACT')) battleChoices = {};
-      if (operation.kind === 'RETURN' || wasFighting && !battleActive()) tab = 'explore';
+      if (operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN') tab = 'home';
+      else if (wasFighting && !battleActive()) tab = 'explore';
       if (operation.kind === 'WORLD_OBSERVE_SUPPLY' && save.world?.contact) {
         tab = 'prep';
         values.prepCategory = 'supply';
@@ -273,7 +275,8 @@ async function commit(operation?: Operation) {
       else if (operation.kind === 'DISMANTLE_ITEM') notice = '装備を分解しました。';
       else if (operation.kind === 'ALLOCATE_LINK_POINTS') notice = '死霊連結補正を配分しました。';
       else if (operation.kind === 'WORLD_USE_MEDICINE') notice = '主人公の傷を手当てしました。';
-      else if (operation.kind === 'RETURN') notice = '拠点へ帰還しました。部隊の傷が全回復しました。';
+      else if (operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN') notice = '拠点へ帰還しました。傷がある場合は準備で回復できます。';
+      else if (operation.kind === 'RECOVER') notice = '主人公と離散していない死霊のHPとSPを回復しました。';
       else if (wasFighting && !battleActive()) {
         finishingHit = tab === 'explore' && playback.canPlaySword(save);
         notice = save.combat?.outcome === 'VICTORY' ? '戦闘に勝利しました。' :
@@ -335,10 +338,7 @@ function showRipple(clientX: number, clientY: number, stage: HTMLElement) {
 }
 
 function getProgressionAction(): Operation | undefined {
-  if (commands.has('advance')) return commands.get('advance');
-  const isStoryReading = Boolean(save?.presentation?.narrative?.cursor);
-  const isExploration = tab === 'explore';
-  if ((isStoryReading || isExploration) && currentPrimaryAction?.operation) {
+  if (save?.presentation?.narrative?.cursor && currentPrimaryAction?.operation?.kind === 'STORY_NEXT') {
     return currentPrimaryAction.operation;
   }
   return undefined;
@@ -419,6 +419,11 @@ root.addEventListener('click', async event => {
   if (needsReload) return;
   if ('start' in target.dataset && !save) { void commit(); return; }
   if (!save) return;
+  if (target.dataset.routeChoice && tab === 'explore' && !battleActive() && !save.campaign?.active) {
+    const choice = explorationChoices(save).find(item => item.id === target.dataset.routeChoice);
+    if (choice) void commit(choice.operation);
+    return;
+  }
   if (target.dataset.tab && Object.hasOwn(tabs, target.dataset.tab)) {
     tab = target.dataset.tab as Tab;
     notice = '';
@@ -426,17 +431,13 @@ root.addEventListener('click', async event => {
     return;
   }
   if (target.dataset.primaryAction) {
-    if (currentPrimaryAction?.operation) {
-      void commit(currentPrimaryAction.operation);
-      return;
-    }
     const paId = target.dataset.primaryAction;
     const op = commands.get(paId);
     if (op) {
       void commit(op);
       return;
     }
-    if (currentPrimaryAction?.tab && Object.hasOwn(tabs, currentPrimaryAction.tab)) {
+    if (currentPrimaryAction?.id === paId && currentPrimaryAction.tab && Object.hasOwn(tabs, currentPrimaryAction.tab)) {
       tab = currentPrimaryAction.tab;
       render(true);
       return;

@@ -41,6 +41,7 @@ export class StrongholdHubComponent {
     soulCount: number;
     magicStoneCount: number;
     destinationTab?: string;
+    departureLabel?: string;
   }): string {
     return `
       <section class="nb-stronghold-hub" aria-label="魔王軍前線アジト">
@@ -74,7 +75,7 @@ export class StrongholdHubComponent {
                   ${props.depthSubLabel ? `<span class="nb-descent-sub">${props.depthSubLabel}</span>` : ''}
                 </div>
               </div>
-              <span class="nb-descent-hint">タップで即座に深淵へ降下開始</span>
+              <span class="nb-descent-hint">${props.departureLabel ?? '行き先を選ぶ'}</span>
             </button>
           </div>
         </section>
