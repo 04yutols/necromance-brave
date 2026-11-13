@@ -1,4 +1,4 @@
-import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
+import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, NECROMANCE_EQUIPMENT_VERSION, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import { IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
@@ -128,11 +128,11 @@ function frame(stage: string, footer = '') {
       </div>
       <div class="nb-zero-header-right">
         <div class="nb-res-pill">
-          <span class="nb-res-label">魂石</span>
+          <span class="nb-res-label">Col</span>
           <span class="nb-res-num">${col.toLocaleString()}</span>
         </div>
         <div class="nb-res-pill is-magic">
-          <span class="nb-res-label">魔晶石</span>
+          <span class="nb-res-label">残滓</span>
           <span class="nb-res-num">${remnants}</span>
         </div>
       </div>
@@ -272,7 +272,10 @@ async function commit(operation?: Operation) {
         tab = 'prep';
         values.prepCategory = 'supply';
       }
-      if (operation.kind === 'WORLD_BUY_MEDICINE') notice = '携行薬を1個買いました。';
+      if(operation.kind==='UPGRADE_EXECUTION'&&operation.rulesetVersion===NECROMANCE_EQUIPMENT_VERSION){
+        tab='prep';values.prepCategory='equipment';notice='切替前の保存を保管し、武具・鍛冶を利用できるようにしました。';
+      }
+      else if (operation.kind === 'WORLD_BUY_MEDICINE') notice = '携行薬を1個買いました。';
       else if (operation.kind === 'CAMPAIGN_REFIT') notice = '予備武器に持ち替えました。';
       else if (operation.kind === 'EQUIP_ITEM') notice = '装備を変更しました。';
       else if (operation.kind === 'UPGRADE_ITEM') notice = '装備を強化しました。';
@@ -436,17 +439,31 @@ root.addEventListener('click', async event => {
     if(go==='explore')tab='explore';
     else if(go==='individual'||go==='formation'){
       tab='roster';values.rosterCategory='all';if(target.dataset.resultItem)values['roster-all']=target.dataset.resultItem;
+      values.rosterPage=String(Math.max(0,Math.floor(save.ownership.ownedIds.indexOf(target.dataset.resultItem??'')/3)));
     }else {
       tab='prep';values.prepCategory=go;
       const item=save.inventory.equipment?.items.find(i=>i.id===target.dataset.resultItem);
-      if(go==='equipment'&&item)values.equipmentSlot=item.slot;
+      if(go==='equipment'&&item){values.equipmentSlot=item.slot;values.forgeItem=item.id;}
     }
-    render(true);return;
+    render(true);if(go==='individual')root.querySelector<HTMLElement>('.nc-roster-detail')?.scrollIntoView({block:'start'});return;
   }
   if (target.dataset.recoveryGo && !battleActive()) {
     tab='prep';values.prepCategory=target.dataset.recoveryGo;
     render(true);
     return;
+  }
+  if(target.dataset.forgeItem&&save.inventory.equipment){
+    const item=save.inventory.equipment.items.find(i=>i.id===target.dataset.forgeItem);
+    if(item){values.equipmentSlot=item.slot;values.forgeItem=item.id;render(true);}return;
+  }
+  if(target.dataset.rosterInspect){
+    const index=save.ownership.ownedIds.indexOf(target.dataset.rosterInspect);
+    if(index>=0){values.rosterCategory='all';values.rosterPage=String(Math.floor(index/3));values['roster-all']=target.dataset.rosterInspect;render(true);root.querySelector<HTMLElement>('.nc-roster-detail')?.scrollIntoView({block:'start'});}return;
+  }
+  if(target.dataset.rosterPick){values.rosterCategory='reserve';values.rosterPage='0';render(true);return;}
+  if(target.dataset.rosterPage){
+    values.rosterPage=String(Math.max(0,(Number(values.rosterPage)||0)+(target.dataset.rosterPage==='next'?1:-1)));
+    delete values['roster-'+(values.rosterCategory||'all')];render(true);root.querySelector<HTMLElement>('.nc-roster-cards')?.scrollIntoView({block:'start'});return;
   }
   if (target.dataset.routeChoice && tab === 'explore' && !battleActive() && !save.campaign?.active) {
     const choice = explorationChoices(save).find(item => item.id === target.dataset.routeChoice);
@@ -512,7 +529,8 @@ root.addEventListener('click', async event => {
     }
   }
   if (target.dataset.slotSwitch) {
-    values.equipmentSlot = target.dataset.slotSwitch;
+    if(!NECROMANCE_EQUIPMENT_SLOTS.includes(target.dataset.slotSwitch as any))return;
+    values.equipmentSlot = target.dataset.slotSwitch;delete values.forgeItem;
     render(true);
     return;
   }
@@ -569,6 +587,7 @@ root.addEventListener('click', async event => {
 root.addEventListener('change', event => {
   if (busy || needsReload || !(event.target instanceof HTMLSelectElement) || !event.target.dataset.select) return;
   const key = event.target.dataset.select;
+  if(key==='rosterCategory')values.rosterPage='0';
   if (key.startsWith('media-') && battleActive()) playback.set(key.slice(6), event.target.value === 'on');
   else (battleActive() ? battleChoices : values)[key] = event.target.value;
   render(true);

@@ -2607,3 +2607,30 @@
 #nb-opening .nc-result-history details { margin-block:.4rem; border-top:1px solid #455349; }
 #nb-opening .nc-item-comparison table { width:100%; border-collapse:collapse; font-size:.75rem; }
 #nb-opening .nc-item-comparison th, #nb-opening .nc-item-comparison td { padding:.3rem; border-bottom:1px solid #455349; text-align:left; }
+
+/* Preparation uses the canonical five slots and the complete owned roster. */
+#nb-opening .nc-forge, #nb-opening .nc-roster { display:flex; flex-direction:column; gap:.5rem; padding:.5rem; font-size:.8rem; line-height:1.5; }
+#nb-opening .nc-forge h3, #nb-opening .nc-roster h3 { margin:.4rem 0; font-size:.9rem; color:#e5cf98; }
+#nb-opening .nc-forge-slots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.3rem; }
+#nb-opening .nc-forge-slots button { display:flex; flex-direction:column; padding:.4rem; text-align:left; font-size:.8rem; }
+#nb-opening .nc-forge-slots button small { font-size:.7rem; }
+#nb-opening .nc-forge-items { display:flex; flex-direction:column; gap:.3rem; }
+#nb-opening .nc-forge-items button { text-align:left; font-size:.8rem; }
+#nb-opening .nc-forge-items small { display:block; }
+#nb-opening .nc-forge summary, #nb-opening .nc-roster summary { display:flex; min-height:44px; align-items:center; cursor:pointer; }
+#nb-opening .nc-forge .no-action button, #nb-opening .nc-roster button { font-size:.8rem; white-space:normal; }
+#nb-opening .nc-forge .no-action small { display:block; }
+#nb-opening .nc-prep-table { width:100%; border-collapse:collapse; font-size:.7rem; }
+#nb-opening .nc-prep-table th, #nb-opening .nc-prep-table td { text-align:left; padding:.3rem .2rem; border-bottom:1px solid #455349; overflow-wrap:anywhere; }
+#nb-opening .nc-roster-slots { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.3rem; }
+#nb-opening .nc-roster-slots > div { display:flex; flex-direction:column; padding:.3rem; border:1px solid #53645b; }
+#nb-opening .nc-roster-slots button { padding:.3rem; }
+#nb-opening .nc-roster-cards { display:flex; flex-direction:column; gap:.4rem; }
+#nb-opening .nc-roster-cards article, #nb-opening .nc-roster-detail { padding:.5rem; border:1px solid #53645b; border-radius:5px; background:#18272a; }
+#nb-opening .nc-roster-cards article[data-selected="true"] { border-color:#c5ad77; }
+#nb-opening .nc-roster-art { float:right; width:50px; height:50px; --cloth:#394b4d; --metal:#8ab0a8; --edge:#9fbab2; --eye:#b9ffe6; }
+#nb-opening .nc-roster-art svg { width:100%; height:100%; }
+#nb-opening .nc-roster-cards article button { margin-top:.25rem; }
+#nb-opening .nc-roster-cards article > small { display:block; }
+#nb-opening .nc-roster-pager { display:flex; align-items:center; gap:.3rem; }
+#nb-opening .nc-roster-pager button { flex:1; }

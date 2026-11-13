@@ -542,7 +542,12 @@
     "packages/core-runtime/src/__tests__/necromance-results.test.ts",
     "packages/ui-client/tests/necromance-results.spec.ts",
     "docs/design/necromance-reframe/evidence/game-cycle-review-2026-11-12/preparation-fixtures-02/normal-base.json",
-    "docs/design/necromance-reframe/evidence/game-cycle-review-2026-11-12/preparation-fixtures-02/equipment-loot-base.json"
+    "docs/design/necromance-reframe/evidence/game-cycle-review-2026-11-12/preparation-fixtures-02/equipment-loot-base.json",
+    "packages/ui-client/src/necromance/PreparationViews.ts",
+    "packages/ui-client/tests/necromance-preparation.spec.ts",
+    "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-03/run/battle-cycle-ui-tests/browser-artifacts/tests/necromance-battle-cycle-re-8544e-icit-return-before-recovery/proof.json",
+    "packages/cardinal-engine/src/__tests__/necromance-equipment.test.ts",
+    "packages/core-runtime/src/__tests__/necromance-equipment-runtime.test.ts"
   ],
   "originals": [
     {

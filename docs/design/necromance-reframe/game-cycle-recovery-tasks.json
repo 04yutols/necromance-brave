@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-13-gc04-complete-1",
+  "revision": "2026-11-13-gc05-complete-1",
   "scope": "GAME_CYCLE_RECOVERY_NOT_GAME_RULESET",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
@@ -362,7 +362,7 @@
     {
       "id": "GC-05",
       "title": "鍛冶・武具・死霊の準備",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "dependsOn": [
         "GC-04"
       ],
@@ -383,12 +383,15 @@
         "docs/design/necromance-reframe/game-cycle-ux-review-2026-11-12.md",
         "docs/specs/necromance_rules_authority_spec.md",
         "docs/specs/necromance_save_event_contract_spec.md",
-        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-04/review.md"
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-04/review.md",
+        "docs/specs/necromance_opening_ui_spec.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/components/SoulForgeComponent.ts",
         "packages/ui-client/src/necromance/components/RosterBinderComponent.ts",
-        "docs/specs/necromance_execution_spec.md"
+        "docs/specs/necromance_execution_spec.md",
+        "packages/ui-client/src/necromance/PreparationViews.ts",
+        "packages/ui-client/tests/necromance-preparation.spec.ts"
       ],
       "changeScope": [
         "CURRENT_WORK.md",
@@ -404,7 +407,10 @@
         "packages/ui-client/",
         "scripts/",
         "package.json",
-        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12"
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/",
+        "docs/specs/necromance_verification_spec.md",
+        "docs/specs/necromance_opening_ui_spec.md"
       ],
       "deliverables": [
         "正式な装備版への通常導線と互換保全",
@@ -417,9 +423,15 @@
       ],
       "verificationCommands": [
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
-        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node scripts/verify-necromance.mjs --profile cycle-preparation-ui --output dist/necromance-verification/preparation-UNIQUE"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-05/review.md",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-05/verification.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-05/run/report.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-05/run/preparation-ui-tests/stdout.txt"
+      ],
       "remaining": []
     },
     {
@@ -443,7 +455,8 @@
         "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
         "docs/design/necromance-reframe/game-cycle-ux-review-2026-11-12.md",
         "docs/specs/necromance_rules_authority_spec.md",
-        "docs/specs/necromance_save_event_contract_spec.md"
+        "docs/specs/necromance_save_event_contract_spec.md",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-05/review.md"
       ],
       "entryPoints": [
         "packages/ui-client/tests/necromance-opening.spec.ts",
@@ -479,7 +492,7 @@
       ],
       "evidence": [],
       "remaining": [
-        "旧opening-ui等の探索select依存を可視候補操作へ移し、鍛冶を含む通常一周の全E2Eを再検証する。GC-02の限定プロファイルを全E2E合格としない",
+        "旧opening-ui等の探索・編成・武具の不可視select依存を可視候補操作へ移し、鍛冶を含む通常一周の全E2Eを再検証する。GC-02〜05の限定プロファイルを全E2E合格としない",
         "旧tactical-ui等の従来の寸法前提を再監査し、可視操作の全E2Eと画面基準を現行の表示・スクロールで検証する"
       ]
     },

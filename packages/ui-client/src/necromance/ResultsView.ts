@@ -70,7 +70,7 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
     <p>数値は冒険終了時点（冒険中は現在まで）の記録です。街での回復後の資源とは区別します。</p>
     <details><summary>進行の詳細（${achievements.length}件）</summary>${achievements.length?'<ul>'+achievements.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>':'<p>新しく確定した本人の調査・事件はありません。</p>'}</details>
     <p>現在の次の目的：${esc(save.campaign?.active?projectNecromanceCampaign(save).label+'で探索を続ける':objective(save))}</p>
-    <div class="no-controls">${go('recovery','回復・再構成へ')}${go('formation','死霊の編成へ')}${save.inventory.equipment?go('equipment','武具の準備へ'):''}${go('explore','続きの行き先を確認')}</div>
+    <div class="no-controls">${go('recovery','回復・再構成へ')}${go('formation','死霊の編成へ')}${go('equipment','武具・鍛冶の準備へ')}${go('explore','続きの行き先を確認')}</div>
     <details><summary>過去の冒険を見直す</summary>${[...results.journeys].reverse().map(j=>`<button type="button" data-result-open="${esc(j.id)}">${states[j.status]} / ${esc(j.location)} / ${j.battles.length}戦</button>`).join('')}</details>
     <p>閲覧で報酬は再付与されません。獲得物はすでに所持へ反映されています。</p>
   </section>`;

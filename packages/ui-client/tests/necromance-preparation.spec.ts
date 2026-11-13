@@ -1,0 +1,134 @@
+import {test,expect} from '@playwright/test';
+import type {Page,TestInfo} from '@playwright/test';
+import {readFile,writeFile} from 'node:fs/promises';
+import {canonicalJson,sha256,NECROMANCE_EQUIPMENT_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NecromanceEquipmentRules} from '@necromance/cardinal-engine';
+import {decodeNecromanceSave,createNecromanceGame,applyNecromanceCommand,actorStats,NECROMANCE_DATABASE,projectNecromanceResults} from '@necromance/core-runtime';
+import type {NecromanceSave,Operation} from '@necromance/core-runtime';
+import {chooseOpeningAuditInput} from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
+
+async function record(page:Page){return page.evaluate(database=>new Promise<{current:string;archives:{raw:string;sha256:string;reason:string}[]}>((resolve,reject)=>{
+  const r=indexedDB.open(database,1);r.onsuccess=()=>{const db=r.result,tx=db.transaction('save','readonly'),q=tx.objectStore('save').get('current');tx.oncomplete=()=>{db.close();resolve(q.result);};tx.onerror=()=>reject(tx.error);};r.onerror=()=>reject(r.error);
+}),NECROMANCE_DATABASE);}
+const stored=async(page:Page)=>decodeNecromanceSave((await record(page)).current);
+async function click(page:Page,selector:string){const before=await stored(page);await page.locator(selector).click();await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(before.revision);return stored(page);}
+const route=(page:Page,id:string)=>click(page,'[data-route-choice="'+id+'"]');
+const prep=(page:Page)=>page.getByRole('combobox',{name:'準備のカテゴリ',exact:true});
+const item=(page:Page)=>page.getByRole('combobox',{name:'比較する武具',exact:true});
+async function finish(page:Page){for(let i=0;i<80;i++){
+  await expect.poll(async()=>(await stored(page)).combat!.phase).not.toBe('AUTO_PENDING');const s=await stored(page);
+  if(s.combat!.phase==='SETTLED'){expect(s.combat!.outcome).toBe('VICTORY');return;}
+  const op=chooseOpeningAuditInput(s);if(op.kind!=='ACT_TACTICAL')throw new Error('Expected hero input');await click(page,'[data-command="'+op.abilityId+'"]');
+}throw new Error('Battle did not settle');}
+async function start(page:Page,width:number,height:number){
+  await page.setViewportSize({width,height});await page.addInitScript(()=>{const get=crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=42;return a;}return get(a);};});
+  await page.goto('/necromance-opening.html');await page.locator('[data-start]').click();await page.locator('nav [data-tab="explore"]').click();
+  await route(page,'begin');await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_FIRST');await finish(page);
+  const body=(await stored(page)).ownership.opportunities.find(o=>o.choice===null)!;await route(page,body.opportunityId+'_ACQUIRE');await route(page,'D1_SAFE');
+  await page.locator('nav [data-tab="prep"]').click();await prep(page).selectOption('recovery');await click(page,'.nb-frame-footer [data-primary-action="primary-recover"]');
+  await prep(page).selectOption('training');await click(page,'[data-run="train-hero"]');await click(page,'[data-run="equip-hero"]');
+  await page.locator('nav [data-tab="explore"]').click();await route(page,'D1_STREET');await route(page,'SURVEY_STREET');await route(page,'D1_GATE');await route(page,'NBO_ENCOUNTER_GUARDIAN');await finish(page);
+  for(const id of ['OBSERVE_REMAINS','LOOK_AROUND','CONFIRM_PASSAGE'])await route(page,id);await route(page,'return');
+}
+async function enable(page:Page){
+  await page.locator('nav [data-tab="prep"]').click();await prep(page).selectOption('equipment');
+  const before=await stored(page),old=await record(page);await expect(page.getByRole('region',{name:'武具と鍛冶の案内'})).toContainText('切替前の保存を保管');
+  await click(page,'[data-run="enable-equipment"]');const after=await stored(page),saved=await record(page);
+  expect(after.rules.rulesetVersion).toBe(NECROMANCE_EQUIPMENT_VERSION);expect(after.inventory.equipment!.items).toHaveLength(5);
+  expect(after.progression.hero).toEqual(before.progression.hero);expect(after.progression.necromancy).toEqual(before.progression.necromancy);
+  expect(after.ownership).toEqual(before.ownership);expect(after.actors).toEqual(before.actors);expect(after.story).toEqual(before.story);
+  const archive=saved.archives.find(a=>a.raw===old.current)!;expect(archive).toBeTruthy();expect(archive.sha256).toBe(sha256(old.current));
+  expect(canonicalJson(decodeNecromanceSave(archive.raw))).toBe(canonicalJson(before));
+  const command=after.receipts.commands.at(-1)!;expect(command.operation).toEqual({kind:'UPGRADE_EXECUTION',rulesetVersion:NECROMANCE_EQUIPMENT_VERSION});
+  expect(canonicalJson(applyNecromanceCommand(before,command).save)).toBe(canonicalJson(after));
+  await expect(page.locator('[data-run="enable-equipment"]')).toHaveCount(0);return {before,after,oldRaw:old.current};
+}
+async function evidence(page:Page,info:TestInfo,scope:string,data:unknown){await page.screenshot({path:info.outputPath('screen.png')});await writeFile(info.outputPath('proof.json'),JSON.stringify({scope,data,save:await stored(page)},null,2)+'\n');}
+for(const [width,height] of [[320,568],[390,844]]){
+  test(`normal route archives migration and equips upgrades dismantles at ${width}`,async({page},info)=>{
+    test.setTimeout(180000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await start(page,width,height);
+    await page.locator('[data-result-open]').click();await page.locator('[data-result-go="equipment"]').click();
+    const migration=await enable(page),revision=migration.after.revision;await writeFile(info.outputPath('archived-pre-equipment.json'),migration.oldRaw);
+    for(const slot of NECROMANCE_EQUIPMENT_SLOTS){await page.locator('[data-slot-switch="'+slot+'"]').click();await expect(page.locator('[data-slot-switch="'+slot+'"]')).toHaveAttribute('aria-pressed','true');expect((await stored(page)).revision).toBe(revision);}
+    await page.locator('[data-slot-switch="WEAPON"]').click();await expect(page.locator('[data-run="upgrade-item"]')).toBeDisabled();
+    await expect(page.locator('[data-run="dismantle-item"]')).toBeDisabled();await page.screenshot({path:info.outputPath('five-slots.png')});
+    await page.locator('nav [data-tab="explore"]').click();await route(page,'D1_ENTRY');await page.locator('nav [data-tab="prep"]').click();await prep(page).selectOption('equipment');
+    const fieldRevision=(await stored(page)).revision;await expect(page.locator('[data-run="upgrade-item"]')).toBeDisabled();await expect(page.locator('.nc-forge')).toContainText('安全点');expect((await stored(page)).revision).toBe(fieldRevision);
+    await page.locator('nav [data-tab="explore"]').click();await route(page,'NBO_ENCOUNTER_WOLF_REVISIT');await finish(page);
+    const won=await stored(page),drop=projectNecromanceResults(won).lastBattle!.drops[0].item;
+    const body=won.ownership.opportunities.find(o=>o.choice===null)!;await route(page,body.opportunityId+'_MATERIAL');await route(page,'return');
+    await page.locator('[data-result-open]').click();await page.locator('[data-result-drop="'+drop.id+'"] summary').click();
+    await page.locator('[data-result-go="equipment"][data-result-item="'+drop.id+'"]').click();
+    await expect(item(page)).toHaveValue(drop.id);await expect(page.locator('[data-slot-switch="'+drop.slot+'"]')).toHaveAttribute('aria-pressed','true');
+    const before=await stored(page),oldEquipped=before.inventory.equipment!.equipped[drop.slot];await click(page,'[data-run="equip-item"]');
+    expect((await stored(page)).inventory.equipment!.equipped[drop.slot]).toBe(drop.id);
+    await item(page).selectOption(oldEquipped);const prior=await stored(page),oldItem=prior.inventory.equipment!.items.find(i=>i.id===oldEquipped)!,gain=NecromanceEquipmentRules.dismantleValue(oldItem);
+    await expect(page.locator('.nc-forge')).toContainText(gain.col+' Col・研究残滓 '+gain.remnants);await click(page,'[data-run="dismantle-item"]');
+    const disassembled=await stored(page);expect(disassembled.inventory.equipment!.items.some(i=>i.id===oldEquipped)).toBe(false);
+    expect(disassembled.inventory.wallet.col-prior.inventory.wallet.col).toBe(gain.col);expect(disassembled.inventory.wallet.researchRemnants-prior.inventory.wallet.researchRemnants).toBe(gain.remnants);
+    await expect(item(page)).toHaveValue(drop.id);const cost=NecromanceEquipmentRules.upgradeCost(drop),beforeUpgrade=await stored(page);
+    await page.locator('[data-run="upgrade-item"]').scrollIntoViewIfNeeded();await expect(page.locator('[data-forge-upgrade-cost]')).toContainText(cost.col+' Col・研究残滓 '+cost.remnants);
+    await expect(page.locator('[data-forge-upgrade-cost]')).toBeInViewport();await page.screenshot({path:info.outputPath('upgrade-cost.png')});
+    await click(page,'[data-run="upgrade-item"]');const upgraded=await stored(page),newItem=upgraded.inventory.equipment!.items.find(i=>i.id===drop.id)!;
+    expect(newItem).toEqual(NecromanceEquipmentRules.buildItem({...drop,plusLevel:cost.nextPlusLevel}));
+    expect(beforeUpgrade.inventory.wallet.col-upgraded.inventory.wallet.col).toBe(cost.col);expect(beforeUpgrade.inventory.wallet.researchRemnants-upgraded.inventory.wallet.researchRemnants).toBe(cost.remnants);
+    await expect(page.locator('[data-run="dismantle-item"]')).toBeDisabled();
+    await page.locator('nav [data-tab="roster"]').click();const undeadId=upgraded.ownership.ownedIds[0];await page.locator('[data-roster-inspect="'+undeadId+'"]').click();
+    const policy=page.getByRole('combobox',{name:'個体の方針',exact:true}),nextPolicy=(await policy.inputValue())==='GUARD'?'DISRUPT':'GUARD';
+    const beforePolicy=await stored(page);await policy.selectOption(nextPolicy);expect((await stored(page)).revision).toBe(beforePolicy.revision);await click(page,'[data-run="policy"]');
+    expect((await stored(page)).actors.undeadById[undeadId].policy).toBe(nextPolicy);await page.reload();
+    const resumed=await stored(page);expect(resumed.inventory.equipment).toEqual(upgraded.inventory.equipment);expect(resumed.actors.undeadById[undeadId].policy).toBe(nextPolicy);
+    expect((await record(page)).archives.some(a=>a.raw===migration.oldRaw)).toBe(true);expect(errors).toEqual([]);
+    await page.locator('nav [data-tab="prep"]').click();await prep(page).selectOption('equipment');expect(await page.locator('.nc-forge').evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
+    await evidence(page,info,'VISIBLE_NEW_SAVE_OPENING_TO_EQUIPMENT_FORGE_NOT_FULL_CAMPAIGN',{archivedSha256:sha256(migration.oldRaw),dropId:drop.id,slot:drop.slot,cost,gain,errors});
+  });
+}
+
+const sourcePath='docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-03/run/battle-cycle-ui-tests/browser-artifacts/tests/necromance-battle-cycle-re-8544e-icit-return-before-recovery/proof.json';
+let fullPromise:Promise<{save:NecromanceSave;sourceSha256:string}>|undefined;
+function fullRoster(){return fullPromise??=(async()=>{
+  const raw=await readFile(new URL('../../../'+sourcePath,import.meta.url),'utf8'),original=decodeNecromanceSave(JSON.parse(raw).save);
+  let save=createNecromanceGame(original.receipts.initial);
+  for(const c of original.receipts.commands){if(c.operation.kind==='RECONSTRUCT')break;save=applyNecromanceCommand(save,c).save;}
+  const send=(operation:Operation)=>{const seq=(save.receipts.byProducer.GC05_FIXTURE?.highWater??0)+1;save=applyNecromanceCommand(save,{producerId:'GC05_FIXTURE',actionSeq:seq,commandId:'GC05_FIXTURE_'+seq,expectedRevision:save.revision,operation}).save;};
+  const fight=(definitionId:string)=>{send({kind:'OPENING_ENCOUNTER',definitionId});for(let i=0;i<200&&save.combat!.phase!=='SETTLED';i++)send(save.combat!.phase==='AUTO_PENDING'?{kind:'ADVANCE'}:chooseOpeningAuditInput(save));expect(save.combat!.outcome).toBe('VICTORY');};
+  send({kind:'PREPARE',deployedIds:[],core:save.progression.core});
+  while(save.ownership.ownedIds.length<12){send({kind:'OPENING_MOVE',destinationId:'D1_ENTRY'});fight('NBO_ENCOUNTER_WOLF_REVISIT');send({kind:'ACQUIRE',opportunityId:save.ownership.opportunities.find(o=>o.choice===null)!.opportunityId,choice:'ACQUIRE'});send({kind:'OPENING_MOVE',destinationId:'D1_SAFE'});send({kind:'RECOVER'});}
+  send({kind:'TRAIN',lessonId:'HERO'});send({kind:'PREPARE_TACTICS',policies:{},loadout:{hero:['NRA_HERO_BREAK','NRA_HERO_GUARD'],necromancy:'NRA_BIND',free:null}});
+  send({kind:'OPENING_MOVE',destinationId:'D1_STREET'});send({kind:'OPENING_INVESTIGATE',investigationId:'SURVEY_STREET'});send({kind:'OPENING_MOVE',destinationId:'D1_GATE'});fight('NBO_ENCOUNTER_GUARDIAN');
+  for(const id of ['OBSERVE_REMAINS','LOOK_AROUND','CONFIRM_PASSAGE'])send({kind:'OPENING_INVESTIGATE',investigationId:id});send({kind:'RETURN'});
+  expect(save.ownership.ownedIds).toHaveLength(12);expect(Object.values(save.actors.undeadById).filter(u=>u.dispersedExpeditionId!==null)).toHaveLength(1);
+  return {save:decodeNecromanceSave(canonicalJson(save)),sourceSha256:sha256(raw)};
+})();}
+async function inject(page:Page,save:NecromanceSave){
+  await page.goto('/necromance-opening.html');await expect(page.locator('[data-start]')).toBeVisible();
+  await page.evaluate(({database,current})=>new Promise<void>((resolve,reject)=>{const r=indexedDB.open(database,1);r.onsuccess=()=>{const db=r.result,tx=db.transaction('save','readwrite');tx.objectStore('save').put({current,generation:1,backups:[],archives:[]},'current');tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>reject(tx.error);};r.onerror=()=>reject(r.error);}),{database:NECROMANCE_DATABASE,current:canonicalJson(save)});
+  await page.reload();
+}
+test('isolated twelve same-species individuals keep identity through migration paging formation policy and reconstruction',async({page},info)=>{
+  test.setTimeout(180000);const source=await fullRoster();await page.setViewportSize({width:320,height:568});await inject(page,source.save);
+  const dispersed=Object.values(source.save.actors.undeadById).find(u=>u.dispersedExpeditionId!==null)!;
+  await enable(page);expect((await stored(page)).inventory.resourcesByOwner[dispersed.individualId].hp).toBe(0);
+  await page.locator('nav [data-tab="roster"]').click();const seen:string[]=[];
+  for(let p=0;p<4;p++){seen.push(...await page.locator('[data-roster-card]').evaluateAll(es=>es.map(e=>(e as HTMLElement).dataset.rosterCard!)));if(p<3)await page.locator('[data-roster-page="next"]').click();}
+  expect(new Set(seen).size).toBe(12);expect(seen).toEqual(source.save.ownership.ownedIds);await expect(page.locator('[data-roster-page="next"]')).toBeDisabled();
+  for(let i=0;i<3;i++)await page.locator('[data-roster-page="prev"]').click();await expect(page.locator('[data-roster-action="add"][data-actor-id="'+dispersed.individualId+'"]').first()).toBeDisabled();
+  await page.locator('[data-roster-inspect="'+dispersed.individualId+'"]').first().click();await click(page,'[data-run="reconstruct"]');const reconstructed=await stored(page);
+  expect(reconstructed.actors.undeadById[dispersed.individualId].coreId).toBe(dispersed.coreId);expect(reconstructed.actors.undeadById[dispersed.individualId].growth).toEqual(dispersed.growth);
+  expect(reconstructed.inventory.resourcesByOwner[dispersed.individualId].hp).toBe(actorStats(reconstructed,dispersed.individualId).maxHp);
+  for(const id of source.save.ownership.ownedIds.slice(0,3))await click(page,'[data-roster-action="add"][data-actor-id="'+id+'"]');expect((await stored(page)).ownership.deployedIds).toHaveLength(3);
+  await page.locator('[data-roster-page="next"]').click();await expect(page.locator('[data-roster-action="add"]').first()).toBeDisabled();
+  await page.locator('.nc-roster').evaluate(e=>e.scrollIntoView({block:'start'}));await page.screenshot({path:info.outputPath('capacity-and-three-slots.png')});
+  await page.locator('[data-roster-page="prev"]').click();for(const id of source.save.ownership.ownedIds.slice(0,3))await click(page,'[data-roster-action="remove"][data-actor-id="'+id+'"]');expect((await stored(page)).ownership.deployedIds).toHaveLength(0);
+  await page.reload();await page.locator('nav [data-tab="roster"]').click();expect((await stored(page)).ownership.ownedIds).toEqual(source.save.ownership.ownedIds);
+  await evidence(page,info,'ISOLATED_CANONICAL_RUNTIME_ACQUISITIONS_NOT_VISIBLE_ROUTE_TO_12',{sourcePath,sourceSha256:source.sourceSha256,seen,dispersedId:dispersed.individualId});
+});
+test('isolated full ownership exposes only material or pass for a newly won body',async({page},info)=>{
+  test.setTimeout(120000);const source=await fullRoster();let save=source.save;const send=(operation:Operation)=>{const seq=(save.receipts.byProducer.GC05_CAPACITY?.highWater??0)+1;save=applyNecromanceCommand(save,{producerId:'GC05_CAPACITY',actionSeq:seq,commandId:'GC05_CAPACITY_'+seq,expectedRevision:save.revision,operation}).save;};
+  send({kind:'RECOVER'});send({kind:'OPENING_MOVE',destinationId:'D1_ENTRY'});send({kind:'OPENING_ENCOUNTER',definitionId:'NBO_ENCOUNTER_WOLF_REVISIT'});
+  for(let i=0;i<200&&save.combat!.phase!=='SETTLED';i++)send(save.combat!.phase==='AUTO_PENDING'?{kind:'ADVANCE'}:chooseOpeningAuditInput(save));
+  const body=save.ownership.opportunities.find(o=>o.choice===null)!;await inject(page,save);await expect(page.locator('[data-choice-kind="身体の扱い"]')).toHaveCount(2);
+  await expect(page.locator('[data-route-choice="'+body.opportunityId+'_ACQUIRE"]')).toHaveCount(0);const before=await stored(page);await route(page,body.opportunityId+'_MATERIAL');
+  expect((await stored(page)).ownership.ownedIds).toEqual(before.ownership.ownedIds);expect((await stored(page)).inventory.wallet.researchRemnants).toBe(before.inventory.wallet.researchRemnants+1);
+  await evidence(page,info,'ISOLATED_CANONICAL_RUNTIME_CAPACITY_NATIVE_BODY_CHOICE',{sourcePath,sourceSha256:source.sourceSha256,opportunityId:body.opportunityId});
+});
