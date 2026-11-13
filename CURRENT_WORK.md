@@ -21,7 +21,7 @@ node docs/design/necromance-reframe/validate-game-cycle-plan.mjs
 
 ## 別チャットで再開するとき
 
-- `AGENTS.md` と本書を読み、GCタスクJSONのIN_PROGRESSを引き継ぐ。なければ検査が表示する着手可能タスクから依存順に進める。
+- `AGENTS.md` と本書を読み、GCタスクJSONのIN_PROGRESSまたはVERIFYINGを引き継ぐ。なければ検査が表示する着手可能タスクから依存順に進める。
 - 対象タスクのreadFirst、entryPoints、最新証跡を読む。計画を最初から作り直さない。
 - 保存・獲得・世界時間・数式は正規Rules/Runtimeを使い、UI独自の回復・報酬を作らない。新実行版を暗黙に発行しない。
 - 可視UIだけの進行と、隔離チェックポイントからの確認を別の証跡にする。新しい出力先を使い、実証後だけDONEにする。

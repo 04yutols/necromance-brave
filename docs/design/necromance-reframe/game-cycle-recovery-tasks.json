@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-13-gc05-complete-1",
+  "revision": "2026-11-13-gc06-done-1",
   "scope": "GAME_CYCLE_RECOVERY_NOT_GAME_RULESET",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
@@ -437,7 +437,7 @@
     {
       "id": "GC-06",
       "title": "再出撃と一周の可視UI検証",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "dependsOn": [
         "GC-05"
       ],
@@ -476,7 +476,11 @@
         "packages/ui-client/",
         "scripts/",
         "package.json",
-        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12"
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/",
+        "docs/specs/necromance_verification_spec.md",
+        "docs/specs/necromance_opening_ui_spec.md",
+        "docs/specs/necromance_natural_play_review_spec.md"
       ],
       "deliverables": [
         "準備状態と継続地点を選ぶ再出撃",
@@ -488,13 +492,15 @@
       ],
       "verificationCommands": [
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
-        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node scripts/verify-necromance.mjs --profile cycle-journey-ui --output dist/necromance-verification/gc06-journey-UNIQUE"
       ],
-      "evidence": [],
-      "remaining": [
-        "旧opening-ui等の探索・編成・武具の不可視select依存を可視候補操作へ移し、鍛冶を含む通常一周の全E2Eを再検証する。GC-02〜05の限定プロファイルを全E2E合格としない",
-        "旧tactical-ui等の従来の寸法前提を再監査し、可視操作の全E2Eと画面基準を現行の表示・スクロールで検証する"
-      ]
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-06/review.md",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-06/verification.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-06/run/report.json"
+      ],
+      "remaining": []
     },
     {
       "id": "GC-07",
@@ -517,7 +523,8 @@
         "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
         "docs/design/necromance-reframe/game-cycle-ux-review-2026-11-12.md",
         "docs/specs/necromance_rules_authority_spec.md",
-        "docs/specs/necromance_save_event_contract_spec.md"
+        "docs/specs/necromance_save_event_contract_spec.md",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-06/review.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/HeroSwordPlayback.ts",
@@ -553,7 +560,10 @@
         "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
       ],
       "evidence": [],
-      "remaining": []
+      "remaining": [
+        "presentation-ui/late-combat-ui等の演出用E2Eを現行の可視操作・スクロールへ再監査する。GC-06のcycle-journey-ui成功を全UIプロファイル成功へ広げない",
+        "拠点の旧メートル/層表示・初期ロア、ヘッダー題字の折返し、画面ごとの背景と情報密度は未是正"
+      ]
     },
     {
       "id": "GC-08",
@@ -609,7 +619,9 @@
         "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
       ],
       "evidence": [],
-      "remaining": []
+      "remaining": [
+        "device/release-recovery等の端末・保存復帰用E2Eを現行の可視操作へ移し、物理端末・初見の実測とは分ける"
+      ]
     }
   ]
 }

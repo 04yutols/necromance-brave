@@ -4,6 +4,7 @@ import { writeFile } from 'node:fs/promises';
 import { sha256 } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
 
+test.use({actionTimeout:15000});
 type Input = { index: number; elapsedMs: number; section: string; kind: 'open' | 'click' | 'select' | 'reload'; control: string; value?: string };
 const stage = (page: Page) => page.locator('[data-opening-stage]');
 const phase = (page: Page) => page.locator('[data-phase]');
@@ -58,8 +59,7 @@ class VisiblePlayer {
     this.record('reload', label);
   }
   async explore(value: string) {
-    await this.select('探索の行き先と行動', { value });
-    await this.click(run(this.page, 'explore'));
+    await this.click(this.page.locator(`[data-route-choice="${value}"]`));
   }
   async readStory() {
     const page = this.page;
@@ -75,14 +75,23 @@ class VisiblePlayer {
     await this.click(tab(page, '準備'));
     await this.select('準備のカテゴリ', { label: '回復' });
     await this.click(button(page, '回復する'));
+    await this.click(tab(page,'死霊'));
+    await this.select('一覧のカテゴリ',{value:'all'});
+    const cards=this.page.locator('[data-roster-card]');
+    for(let i=0;i<await cards.count();i++){
+      const card=cards.nth(i);if(!(await card.innerText()).includes('離散'))continue;
+      await this.click(card.locator('[data-roster-inspect]'));
+      await this.click(run(page,'reconstruct'));
+    }
     await this.click(tab(page, '探索'));
   }
   async fight() {
     const page = this.page;
     for (let action = 0; action < 100; action++) {
       await expect.poll(() => phase(page).evaluateAll(stages => stages[0]?.getAttribute('data-phase'))).not.toBe('AUTO_PENDING');
-      if (!await phase(page).count()) {
-        await expect(stage(page)).toContainText('戦闘に勝利しました。');
+      if (!await phase(page).count() || await phase(page).getAttribute('data-phase') === 'SETTLED') {
+        await expect(page.locator('[data-screen="explore"]')).toBeVisible();
+        await expect(page.locator('[data-battle-result] summary')).toContainText('勝利');
         return;
       }
       const revision = await phase(page).getAttribute('data-revision');
@@ -104,13 +113,14 @@ class VisiblePlayer {
       await this.click(battleTab(page, '行動'));
       const bind = command(page, 'NRA_BIND'), guard = command(page, 'NRA_HERO_GUARD');
       if (canInterrupt && await bind.isEnabled()) { await this.click(bind); return; }
-      if (!guarded && await guard.isVisible() && await guard.isEnabled()) {
+      if (!guarded && await guard.isVisible() && await guard.isEnabled() &&
+          (await choice(page,'味方を対象にする技の対象').locator('option').allTextContents()).includes(targetName)) {
         await this.select('味方を対象にする技の対象', { label: targetName });
         await this.click(guard);
         return;
       }
     }
-    const heroSp = Number((await page.locator('.nt-resources').innerText()).match(/SP\s+(\d+)/)?.[1] ?? '0');
+    const heroSp = Number((await page.locator('.nc-battle-resources > .nt-vital').first().innerText()).match(/SP\s+(\d+)/)?.[1] ?? '0');
     const heavy = command(page, 'NRA_HERO_BREAK');
     if (heroSp >= 35 && await heavy.isVisible() && await heavy.isEnabled()) { await this.click(heavy); return; }
     const count = Number((await page.locator('[data-count]').innerText()).match(/^\d+/)?.[0]);
@@ -146,7 +156,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
   try {
     await player.open();
     await player.click(page.getByRole('link', { name: '魔界の序盤を始める・再開する' }));
-    await player.click(button(page, '冒険を始める'));
+    await player.click(page.locator('[data-start]'));
     await expect(stage(page)).toContainText('現在の目的');
     const initial = decodeNecromanceSave(await durable(page));
     expect(initial.ownership.ownedIds).toEqual([]);
@@ -155,7 +165,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     expect(initial.progression.necromancy.level).toBe(1);
     expect(initial.progression.formLearning).toBeNull();
     await player.click(tab(page, '探索'));
-    await player.click(button(page, '旅の目的を確かめる'));
+    await player.explore('begin');
     await player.readStory();
 
     player.section = 'first-encounter';
@@ -167,8 +177,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await expect(phase(page)).toHaveAttribute('data-phase', 'WAITING_INPUT');
     await reload('戦闘途中', page.getByText('保存した行動順で再開。'));
     await player.fight();
-    await player.select('身体の扱い', { label: '死霊にする' });
-    await player.click(button(page, '死霊にする'));
+    await player.click(page.locator('[data-route-choice$="_ACQUIRE"]'));
     await player.explore('D1_SAFE');
 
     player.section = 'preparation';
@@ -190,17 +199,16 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
       await player.select('任意指示', { index: 1 });
       await player.select('指示する技', { value: 'NRA_UNDEAD_GUARD' });
       await player.click(battleTab(page, '行動'));
-      await expect(stage(page)).toContainText('同時確定 指示1件');
+      await expect(page.locator('[data-directive-draft]')).toContainText('未確定');
       await player.click(command(page, 'NRA_HERO_ATTACK'));
       await player.fight();
-      await player.select('身体の扱い', { label: '死霊にする' });
-      await player.click(button(page, '死霊にする'));
+      await player.click(page.locator('[data-route-choice$="_ACQUIRE"]'));
       await player.explore('D1_STREET');
       await player.explore('D1_SAFE');
       await player.click(tab(page, '死霊'));
       await player.select('一覧のカテゴリ', { label: '待機中' });
       await player.select('比較対象', { index: 1 });
-      await expect(page.getByRole('table', { name: '能力の比較' })).toBeVisible();
+      await expect(page.locator('.nc-prep-table')).toBeVisible();
       await player.click(button(page, '出撃に加える'));
       await player.recover();
       await player.explore('D1_STREET');
@@ -215,8 +223,8 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await player.explore('CONFIRM_PASSAGE');
 
     player.section = 'return';
-    await player.click(button(page, '拠点へ帰還'));
-    await expect(stage(page)).toContainText('序盤の調査を終えた');
+    await player.explore('return');
+    await expect(page.locator('[data-departure-summary]')).toBeVisible();
     await player.click(tab(page, '依頼'));
     await player.select('依頼のカテゴリ', { label: '見聞きした物語' });
     await player.click(button(page, '記録を読む'));
@@ -224,7 +232,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await player.click(button(page, '一覧へ戻る'));
     await player.recover();
     await player.click(tab(page, '死霊'));
-    await player.click(button(page, '出撃から外す'));
+    await player.click(button(page, '出撃から外す').first());
     await player.click(button(page, '出撃に加える'));
 
     player.section = 'redeploy';

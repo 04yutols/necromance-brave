@@ -45,14 +45,14 @@ async function enable(page:Page){
 }
 async function evidence(page:Page,info:TestInfo,scope:string,data:unknown){await page.screenshot({path:info.outputPath('screen.png')});await writeFile(info.outputPath('proof.json'),JSON.stringify({scope,data,save:await stored(page)},null,2)+'\n');}
 for(const [width,height] of [[320,568],[390,844]]){
-  test(`normal route archives migration and equips upgrades dismantles at ${width}`,async({page},info)=>{
+  test(`normal full cycle keeps forged gear roster and connected continuation at ${width}`,async({page},info)=>{
     test.setTimeout(180000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await start(page,width,height);
     await page.locator('[data-result-open]').click();await page.locator('[data-result-go="equipment"]').click();
     const migration=await enable(page),revision=migration.after.revision;await writeFile(info.outputPath('archived-pre-equipment.json'),migration.oldRaw);
     for(const slot of NECROMANCE_EQUIPMENT_SLOTS){await page.locator('[data-slot-switch="'+slot+'"]').click();await expect(page.locator('[data-slot-switch="'+slot+'"]')).toHaveAttribute('aria-pressed','true');expect((await stored(page)).revision).toBe(revision);}
     await page.locator('[data-slot-switch="WEAPON"]').click();await expect(page.locator('[data-run="upgrade-item"]')).toBeDisabled();
     await expect(page.locator('[data-run="dismantle-item"]')).toBeDisabled();await page.screenshot({path:info.outputPath('five-slots.png')});
-    await page.locator('nav [data-tab="explore"]').click();await route(page,'D1_ENTRY');await page.locator('nav [data-tab="prep"]').click();await prep(page).selectOption('equipment');
+    await page.locator('nav [data-tab="explore"]').click();await route(page,'D1_ENTRY');await expect(page.locator('.nb-frame-footer [data-primary-action]')).toHaveText('拠点へ帰還する');await page.locator('nav [data-tab="prep"]').click();await prep(page).selectOption('equipment');
     const fieldRevision=(await stored(page)).revision;await expect(page.locator('[data-run="upgrade-item"]')).toBeDisabled();await expect(page.locator('.nc-forge')).toContainText('安全点');expect((await stored(page)).revision).toBe(fieldRevision);
     await page.locator('nav [data-tab="explore"]').click();await route(page,'NBO_ENCOUNTER_WOLF_REVISIT');await finish(page);
     const won=await stored(page),drop=projectNecromanceResults(won).lastBattle!.drops[0].item;
@@ -80,7 +80,30 @@ for(const [width,height] of [[320,568],[390,844]]){
     const resumed=await stored(page);expect(resumed.inventory.equipment).toEqual(upgraded.inventory.equipment);expect(resumed.actors.undeadById[undeadId].policy).toBe(nextPolicy);
     expect((await record(page)).archives.some(a=>a.raw===migration.oldRaw)).toBe(true);expect(errors).toEqual([]);
     await page.locator('nav [data-tab="prep"]').click();await prep(page).selectOption('equipment');expect(await page.locator('.nc-forge').evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
-    await evidence(page,info,'VISIBLE_NEW_SAVE_OPENING_TO_EQUIPMENT_FORGE_NOT_FULL_CAMPAIGN',{archivedSha256:sha256(migration.oldRaw),dropId:drop.id,slot:drop.slot,cost,gain,errors});
+    await page.locator('nav [data-tab="roster"]').click();
+    await click(page,'[data-roster-action="add"][data-actor-id="'+undeadId+'"]');
+    await page.locator('nav [data-tab="prep"]').click();await prep(page).selectOption('recovery');await click(page,'[data-run="recover"]');
+    const prepared=await stored(page),finished=projectNecromanceResults(prepared).journeys.filter(j=>j.status==='RETURNED');
+    await page.locator('nav [data-tab="explore"]').click();const summary=page.getByRole('region',{name:'再出撃の確認'});
+    await expect(summary).toContainText('出撃する死霊 1 / 3体');await expect(page.locator('[data-departure-destination]')).toHaveText('連絡路の深度 1 から再開');
+    await summary.getByText('装着中の武具5点',{exact:true}).click();await expect(summary).toContainText(newItem.name+' +'+newItem.plusLevel);
+    const summaryRevision=(await stored(page)).revision;await page.screenshot({path:info.outputPath('departure.png')});expect((await stored(page)).revision).toBe(summaryRevision);
+    await route(page,'campaign-enter');await click(page,'[data-run="campaign-descend"]');await click(page,'[data-run="campaign-survey"]');await click(page,'[data-run="campaign-descend"]');
+    const continued=await stored(page);expect(continued.campaign!.depth).toBe(5);expect(continued.campaign!.connectedThrough).toBe(5);
+    const {lottery:beforeLottery,...beforeGear}=prepared.inventory.equipment!,{lottery:afterLottery,...afterGear}=continued.inventory.equipment!;expect(afterGear).toEqual(beforeGear);expect(afterLottery.unlockedDepth).toBeGreaterThan(beforeLottery.unlockedDepth);expect(continued.ownership).toEqual(prepared.ownership);
+    expect(continued.actors.undeadById[undeadId]).toEqual(prepared.actors.undeadById[undeadId]);expect(continued.progression.rewards).toEqual(prepared.progression.rewards);
+    await page.reload();expect(await stored(page)).toEqual(continued);await expect(page.getByRole('heading',{name:'深度 5',exact:true})).toBeVisible();
+    await click(page,'[data-run="campaign-return"]');await page.locator('[data-result-open]').click();await expect(page.locator('[data-screen="quests"]')).toContainText('帰還');
+    const returned=await stored(page),history=projectNecromanceResults(returned).journeys;expect(history.filter(j=>j.status==='RETURNED')).toHaveLength(finished.length+1);
+    expect(history.slice(0,finished.length)).toEqual(finished);await page.locator('nav [data-tab="explore"]').click();
+    await expect(page.locator('[data-departure-destination]')).toHaveText('連絡路の深度 5 から再開');
+    await route(page,'campaign-enter');const redeployed=await stored(page);expect(redeployed.campaign!.depth).toBe(5);expect(redeployed.inventory.equipment).toEqual(continued.inventory.equipment);
+    expect(redeployed.ownership).toEqual(prepared.ownership);expect(redeployed.progression.rewards).toEqual(prepared.progression.rewards);
+    expect(redeployed.receipts.initial.purpose).toBeUndefined();expect(redeployed.receipts.commands.every(c=>c.producerId==='OPENING_UI'&&!c.operation.kind.startsWith('AUDIT_'))).toBe(true);
+    const grantsBefore=JSON.stringify(redeployed.progression.rewards);await page.reload();expect(await stored(page)).toEqual(redeployed);
+    expect(JSON.stringify((await stored(page)).progression.rewards)).toBe(grantsBefore);expect(errors).toEqual([]);
+    await evidence(page,info,'VISIBLE_NEW_SAVE_FULL_CYCLE_FORGE_FORMATION_AND_CONNECTED_REDEPLOY_NOT_HUMAN_REVIEW',{archivedSha256:sha256(migration.oldRaw),dropId:drop.id,slot:drop.slot,cost,gain,errors,
+      preparedRevision:prepared.revision,firstContinuationRevision:continued.revision,returnRevision:returned.revision,redeployDepth:redeployed.campaign!.depth,finishedJourneyIds:history.map(j=>j.id)});
   });
 }
 

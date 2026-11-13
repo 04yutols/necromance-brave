@@ -41,8 +41,8 @@ for(let i=1;i<=19;i++)if(!issues.has('C'+String(i).padStart(2,'0')))errors.push(
 const roadmap=await readFile(resolve(root,plan.roadmap),'utf8');
 for(const t of tasks.values())if(!roadmap.includes('| '+t.id+' | '+t.title+' |'))errors.push(t.id+': roadmap title mismatch');
 for(const p of ['AGENTS.md','README.md','docs/design/quality-improvement-roadmap.md','docs/design/necromance-reframe/ui-ux-revamp-roadmap.md','docs/design/necromance-reframe/ui-ux-zero-base-redesign-tracker.md'])if(!(await readFile(resolve(root,p),'utf8')).includes('CURRENT_WORK.md'))errors.push('Missing current-work pointer: '+p);
-const current=plan.tasks.filter(t=>t.status==='IN_PROGRESS').map(t=>t.id);
-if(current.length>1)errors.push('Multiple current implementation tasks');
+const current=plan.tasks.filter(t=>['IN_PROGRESS','VERIFYING'].includes(t.status)).map(t=>t.id);
+if(current.length>1)errors.push('Multiple current recovery tasks');
 const ready=plan.tasks.filter(t=>t.status==='NOT_STARTED'&&t.dependsOn.every(id=>tasks.get(id)?.status==='DONE')).map(t=>t.id);
 console.log(JSON.stringify({scope:plan.scope,revision:plan.revision,passed:errors.length===0,current,ready,statusCounts:Object.fromEntries(statuses.map(s=>[s,plan.tasks.filter(t=>t.status===s).length])),issueCoverage:issues.size,errors},null,2));
 if(errors.length)process.exitCode=1;

@@ -1,0 +1,9 @@
+{
+  "rulesetVersion": "NB-FORM-1.0.0",
+  "readyDigest": "60a3c6a97c32ae4d21276c70b24a65d54b1b5362f0d1d4425a68d459851efb76",
+  "activeDigest": "e63f206cf15b03f0be9a55faff1e7e80bc807922707f86594f6ce07940d6a7f1",
+  "recoveryObserved": true,
+  "identicalCodecResume": true,
+  "databases": [],
+  "pageErrors": []
+}

@@ -45,7 +45,7 @@ export const STEPS = {
   'legacy-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'legacy'), format: 'json', timeoutMs: 450000,
     inputs: ['game', 'battle-language', 'world'].map(name => `packages/ui-client/tests/${name}.spec.ts`) },
   'opening-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'opening'), format: 'json', timeoutMs: 430000,
-    inputs: ['packages/ui-client/tests/necromance-opening.spec.ts'] },
+    inputs: ['packages/ui-client/tests/necromance-opening.spec.ts','packages/ui-client/tests/visible-layout.ts'] },
   'cycle-input-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'cycle-input'), format: 'json',
     inputs: ['packages/ui-client/tests/necromance-cycle-input.spec.ts'] },
   'exploration-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'exploration'), format: 'json', timeoutMs: 430000,
@@ -57,7 +57,7 @@ export const STEPS = {
   'preparation-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'preparation'), format: 'json', timeoutMs: 450000,
     inputs: ['packages/ui-client/tests/necromance-preparation.spec.ts'] },
   'tactical-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'tactics'), format: 'json',
-    inputs: ['packages/ui-client/tests/necromance-tactics.spec.ts'] },
+    inputs: ['packages/ui-client/tests/necromance-tactics.spec.ts','packages/ui-client/tests/visible-layout.ts'] },
   'presentation-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'presentation'), format: 'json',
     inputs: ['packages/ui-client/tests/necromance-presentation.spec.ts'] },
   'late-combat-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'late'), format: 'json',
@@ -108,6 +108,7 @@ PROFILES['cycle-exploration-ui'] = [...common, 'cycle-plan', 'build-ui-display',
 PROFILES['cycle-battle-ui'] = [...common, 'cycle-plan', 'build-ui-display', 'battle-cycle-ui-tests', 'exploration-ui-tests', 'cycle-input-ui-tests', 'lifecycle-tests', 'command-tests', 'form-tests', 'gate-tests'];
 PROFILES['cycle-results-ui'] = [...common, 'cycle-plan', 'results-tests', 'build-ui-display', 'results-ui-tests', 'battle-cycle-ui-tests', 'exploration-ui-tests', 'cycle-input-ui-tests', 'lifecycle-tests', 'command-tests', 'form-tests', 'gate-tests'];
 PROFILES['cycle-preparation-ui'] = [...common, 'cycle-plan', 'equipment-engine-tests', 'equipment-runtime-tests', 'results-tests', 'build-ui-display', 'preparation-ui-tests', 'results-ui-tests', 'battle-cycle-ui-tests', 'exploration-ui-tests', 'cycle-input-ui-tests', 'lifecycle-tests', 'command-tests', 'form-tests', 'gate-tests'];
+PROFILES['cycle-journey-ui'] = [...PROFILES['cycle-preparation-ui'].slice(0,-1), 'display-baselines', 'opening-ui-tests', 'tactical-ui-tests', 'natural-play-browser', 'gate-tests'];
 PROFILES['tactical-ui'] = [...common, 'build-ui-display', 'opening-ui-tests', 'tactical-ui-tests',
   'command-tests', 'form-tests', 'execution-contract-tests', 'combat-1000', 'gate-tests'];
 PROFILES['presentation-ui'] = [...common, 'build-ui-display', 'opening-ui-tests', 'tactical-ui-tests', 'presentation-ui-tests', 'late-combat-ui-tests', 'lifecycle-tests', 'gate-tests'];

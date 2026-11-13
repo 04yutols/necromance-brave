@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const ui = resolve(root, 'packages/ui-client');
 const playwright = createRequire(resolve(ui, 'package.json')).resolve('@playwright/test/cli');
 const suites = {
-  preparation: { files: ['necromance-preparation.spec.ts'], tests: 4, scope: 'VISIBLE_EQUIPMENT_MIGRATION_FORGE_WITH_SEPARATE_CAPACITY_RUNTIME_REPLAY_NOT_FULL_CYCLE', timeout: 420000 },
+  preparation: { files: ['necromance-preparation.spec.ts'], tests: 4, scope: 'VISIBLE_FULL_PREPARATION_CYCLE_AND_CONNECTED_REDEPLOY_WITH_SEPARATE_CAPACITY_REPLAY_NOT_HUMAN_REVIEW', timeout: 420000 },
   results: { files: ['necromance-results.spec.ts'], tests: 6, scope: 'VISIBLE_COMMITTED_RESULTS_WITH_SEPARATE_EQUIPMENT_REPLAY_NOT_FULL_CYCLE', timeout: 420000 },
   'battle-cycle': { files: ['necromance-battle-cycle.spec.ts'], tests: 6, scope: 'VISIBLE_BATTLE_DECISION_RECOVERY_AND_ISOLATED_AUDIT_NOT_FULL_CYCLE', timeout: 420000 },
   exploration: { files: ['necromance-exploration.spec.ts'], tests: 4, scope: 'VISIBLE_OPENING_EXPLORATION_AND_CHOICES_NOT_FULL_CYCLE' },
@@ -81,7 +81,7 @@ try {
     const completeFrames = frames.length === 20 && openingScreens.every(screen => sizes.every(size => {
       const name = `${screen}-${size}`;
       return frames.filter(frame => frame.screen === screen && `${frame.viewportWidth}x${frame.viewportHeight}` === size &&
-        frame.noHorizontalOverflow && frame.navTargets === 5 && frame.documentHeight === frame.viewportHeight && frame.minimumControlWidth >= 44 && frame.minimumControlHeight >= 44 && frame.contentHeight <= frame.stageHeight + 1).length === 1 &&
+        frame.noHorizontalOverflow && frame.navTargets === 5 && frame.documentHeight === frame.viewportHeight && frame.minimumControlWidth >= 44 && frame.minimumControlHeight >= 44 && frame.scrollable && frame.scrollBottomReachable && frame.controlsReachable === frame.visibleControls && frame.controlsReachable > 0).length === 1 &&
         artifacts.filter(artifact => artifact.path.endsWith(`/${name}.png`) && artifact.bytes > 0).length === 1;
     }));
     const campaignCheckpoint = artifacts.find(artifact => artifact.path.endsWith('/campaign-browser.json'));
@@ -129,7 +129,7 @@ try {
     const resume = form ? JSON.parse(await readFile(resolve(directory, form.path), 'utf8')) : null;
     const completeFrames = frames.length === 16 && ['actions', 'directive', 'status', 'form'].every(panel => sizes.every(size =>
       frames.filter(frame => frame.panel === panel && `${frame.width}x${frame.height}` === size && frame.noHorizontalOverflow &&
-        frame.minWidth >= 44 && frame.minHeight >= 44 && frame.contentHeight <= frame.stageHeight + 1).length === 1 &&
+        frame.minWidth >= 44 && frame.minHeight >= 44 && frame.scrollable && frame.scrollBottomReachable && frame.controlsReachable === frame.visibleControls && frame.controlsReachable > 0).length === 1 &&
       byName(`${panel}-${size}.png`)?.bytes > 0));
     const complete = passed && completeFrames && resume?.rulesetVersion === 'NB-FORM-1.0.0' &&
       resume.identicalCodecResume === true && resume.recoveryObserved === true && resume.databases.length === 0 && resume.pageErrors.length === 0;

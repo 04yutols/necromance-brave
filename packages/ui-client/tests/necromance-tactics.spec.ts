@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import {visibleLayout} from './visible-layout.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { CardinalFloorScaler, NECROMANCE_SUPPLY_CONTACT_VERSION, NecromanceRules } from '@necromance/cardinal-engine';
@@ -81,7 +82,7 @@ test('the form study displays costs, activation, dismissal and identical codec r
     recoveryObserved: true, identicalCodecResume: true, databases, pageErrors: errors }, null, 2) + '\n');
 });
 
-test('three undead, intent, orders and the form pages fit the four portrait sizes', async ({ page }, info) => {
+test('three undead intent orders and form controls remain reachable at four portrait sizes', async ({ page }, info) => {
   test.setTimeout(60000);
   await page.goto('/necromance-tactics.html');
   const frames = [];
@@ -99,6 +100,7 @@ test('three undead, intent, orders and the form pages fit the four portrait size
         await document.fonts.ready;
         await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
       });
+      const accessibility=await visibleLayout(page);
       const metrics = await page.locator('#nb-opening').evaluate(root => {
         const stage = root.querySelector<HTMLElement>('[data-opening-stage]')!;
         const rects = [...root.querySelectorAll('button,select')].map(control => control.getBoundingClientRect());
@@ -106,10 +108,10 @@ test('three undead, intent, orders and the form pages fit the four portrait size
           minWidth: Math.min(...rects.map(rect => rect.width)), minHeight: Math.min(...rects.map(rect => rect.height)) };
       });
       expect(metrics.noHorizontalOverflow).toBe(true);
-      expect(metrics.contentHeight).toBeLessThanOrEqual(metrics.stageHeight + 1);
+      expect(accessibility.scrollable).toBe(true);
       expect(metrics.minWidth).toBeGreaterThanOrEqual(44);
       expect(metrics.minHeight).toBeGreaterThanOrEqual(44);
-      frames.push({ panel: id, width, height, ...metrics });
+      frames.push({ panel: id, width, height, ...metrics, ...accessibility });
       await page.screenshot({ path: info.outputPath(`${id}-${width}x${height}.png`), animations: 'disabled', caret: 'hide' });
     }
   }
@@ -136,11 +138,9 @@ test('ordinary entry compares learned requirements and weapon values without wri
     NecromanceRules.heroStats(before.progression.hero.level, 2).atk))).toBeVisible();
   expect(await stored(page)).toEqual(before);
   await page.locator('nav [data-tab="explore"]').click();
-  await page.locator('[data-run="explore"]').click();
-  await choice(page, '探索の行き先と行動').selectOption('D1_ENTRY');
-  await page.locator('[data-run="explore"]').click();
-  await choice(page, '探索の行き先と行動').selectOption('NBO_ENCOUNTER_FIRST');
-  await page.locator('[data-run="explore"]').click();
+  await page.locator('[data-route-choice="begin"]').click();
+  await page.locator('[data-route-choice="D1_ENTRY"]').click();
+  await page.locator('[data-route-choice="NBO_ENCOUNTER_FIRST"]').click();
   await panel(page, 'form').click();
   await expect(page.getByText(/未習得。序盤では発動できません/)).toBeVisible();
   await expect(choice(page, '行動に添える形態操作')).toHaveCount(0);

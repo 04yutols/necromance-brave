@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: cold and incremental result readers agree through safe points, body choices and return without modifying the save
+ok 1 - cold and incremental result readers agree through safe points, body choices and return without modifying the save
+  ---
+  duration_ms: 173.204333
+  type: 'test'
+  ...
+# Subtest: result inspection, existing acknowledgements, reload and duplicate transitions do not regrant rewards
+ok 2 - result inspection, existing acknowledgements, reload and duplicate transitions do not regrant rewards
+  ---
+  duration_ms: 322.988125
+  type: 'test'
+  ...
+# Subtest: confirmed equipment drops and ledger growth survive later equipment changes as historical results
+ok 3 - confirmed equipment drops and ledger growth survive later equipment changes as historical results
+  ---
+  duration_ms: 185.745667
+  type: 'test'
+  ...
+# Subtest: new departures create separate records and never import the preceding adventure rewards
+ok 4 - new departures create separate records and never import the preceding adventure rewards
+  ---
+  duration_ms: 134.157041
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1045.63275

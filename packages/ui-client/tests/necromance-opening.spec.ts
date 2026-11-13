@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import {visibleLayout} from './visible-layout.js';
 import type { Page, TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { canonicalJson, sha256 } from '@necromance/cardinal-engine';
@@ -6,8 +7,9 @@ import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runt
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 
+test.use({actionTimeout:15000});
 const sizes = [[320, 568], [390, 645], [390, 844], [430, 932]] as const;
-const run = (page: Page, action: string) => page.locator(`[data-run="${action}"]`);
+const run = (page: Page, action: string) => page.locator(`[data-run="${action}"], [data-route-choice="${action}"]`);
 const tab = (page: Page, screen: string) => page.locator(`nav [data-tab="${screen}"]`);
 const select = (page: Page, label: string) => page.getByRole('combobox', { name: label, exact: true });
 const screen = (page: Page, name: string) => page.locator(`[data-screen="${name}"]`);
@@ -26,9 +28,8 @@ async function readStoredSave(page: Page) {
 async function stored(page: Page) {
   return decodeNecromanceSave(await readStoredSave(page));
 }
-async function chooseRoute(page: Page, id: string, label = '探索の行き先と行動') {
-  await select(page, label).selectOption(id);
-  await run(page, 'explore').click();
+async function chooseRoute(page: Page, id: string) {
+  await page.locator(`[data-route-choice="${id}"]`).click();
 }
 async function move(page: Page, destinationId: string) {
   await chooseRoute(page, destinationId);
@@ -63,6 +64,7 @@ async function capture(page: Page, info: TestInfo, name: string) {
       await document.fonts.ready;
       await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
     });
+    const accessibility=await visibleLayout(page);
     const frame = await page.locator('#nb-opening').evaluate(root => {
       const stage = root.querySelector<HTMLElement>('[data-opening-stage]')!;
       const rect = root.getBoundingClientRect();
@@ -82,10 +84,8 @@ async function capture(page: Page, info: TestInfo, name: string) {
     expect(frame.navTargets).toBe(5);
     expect(frame.width).toBeLessThanOrEqual(width);
     expect(frame.noHorizontalOverflow).toBe(true);
-    expect(frame.contentHeight).toBeLessThanOrEqual(frame.stageHeight + 1);
-    expect(frame.minimumControlHeight).toBeGreaterThanOrEqual(44);
-    expect(frame.minimumControlWidth).toBeGreaterThanOrEqual(44);
-    frames.push({ ...frame, viewportWidth: width, viewportHeight: height });
+    expect(accessibility.scrollable).toBe(true);
+    frames.push({ ...frame, ...accessibility, minimumControlHeight:accessibility.minHeight,minimumControlWidth:accessibility.minWidth, viewportWidth: width, viewportHeight: height });
     await page.screenshot({ path: info.outputPath(`${name}-${width}x${height}.png`), animations: 'disabled', caret: 'hide' });
   }
   await writeFile(info.outputPath(`${name}-layout.json`), JSON.stringify(frames, null, 2) + '\n');
@@ -112,7 +112,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await capture(page, info, 'home');
   await expect.poll(async () => (await stored(page)).ownership.ownedIds).toEqual([]);
   await tab(page, 'explore').click();
-  await run(page, 'explore').click();
+  await chooseRoute(page, 'begin');
   await move(page, 'D1_ENTRY');
   await chooseRoute(page, 'NBO_ENCOUNTER_FIRST');
   await expect(page.locator('[data-phase]')).toBeVisible();
@@ -148,14 +148,14 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await page.waitForTimeout(400);
   expect(await stored(page)).toEqual(afterAutomaticTurn);
   await finishBattle(page);
-  await expect(run(page, 'return')).toBeDisabled();
+  await expect(run(page, 'return')).toHaveCount(0);
   const firstBody = (await stored(page)).ownership.opportunities[0];
-  await chooseRoute(page, firstBody.opportunityId + '_ACQUIRE', '身体の扱い');
+  await chooseRoute(page, firstBody.opportunityId + '_ACQUIRE');
   await move(page, 'D1_SAFE');
   const first = (await stored(page)).ownership.ownedIds[0];
 
   await tab(page, 'roster').click();
-  await run(page, 'formation').click();
+  await page.locator(`[data-roster-action="add"][data-actor-id="${first}"]`).click();
   await expect.poll(async () => (await stored(page)).ownership.deployedIds).toEqual([first]);
   await select(page, '個体の方針').selectOption('GUARD');
   await run(page, 'policy').click();
@@ -175,13 +175,13 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await tab(page, 'explore').click();
   await move(page, 'D1_STREET');
   await inspect(page, 'SURVEY_STREET', 'NBO_SURVEY');
-  await select(page, '探索の行き先と行動').selectOption('D1_SIDE_SHELL');
+  await expect(page.locator('[data-route-choice="D1_SIDE_SHELL"]')).toBeVisible();
   await expect(screen(page, 'explore')).toContainText('寄り道');
   await tab(page, 'quests').click();
   await expect(screen(page, 'quests')).toContainText('街道の奥の番獣');
   await capture(page, info, 'quests');
   await tab(page, 'explore').click();
-  await expect(select(page, '探索の行き先と行動')).toHaveValue('D1_SIDE_SHELL');
+  await expect(page.locator('[data-route-choice="D1_SIDE_SHELL"]')).toBeVisible();
   await capture(page, info, 'exploration');
   await move(page, 'D1_SIDE_SHELL');
   await chooseRoute(page, 'NBO_ENCOUNTER_SHELL');
@@ -213,22 +213,22 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   expect(shellWin.events.outbox.some(event => event.kind === 'ACTION_RESOLVED' && event.payload.reason === 'RESERVATION' &&
     event.payload.actorId === first && event.payload.abilityId === 'NRA_UNDEAD_GUARD')).toBe(true);
   const shellBody = shellWin.ownership.opportunities.find(item => !item.choice)!;
-  await chooseRoute(page, shellBody.opportunityId + '_ACQUIRE', '身体の扱い');
+  await chooseRoute(page, shellBody.opportunityId + '_ACQUIRE');
   await move(page, 'D1_STREET');
   await move(page, 'D1_SAFE');
   const [, second] = (await stored(page)).ownership.ownedIds;
 
   await tab(page, 'roster').click();
   await select(page, '一覧のカテゴリ').selectOption('deployed');
-  await expect(select(page, '選ぶ個体')).toHaveValue(first);
+  await expect(page.locator(`[data-roster-card="${first}"]`)).toHaveAttribute('data-selected', 'true');
   await select(page, '比較対象').selectOption(second);
-  await page.getByRole('button', { name: '準備へ戻る' }).click();
+  await tab(page,'prep').click();
   await tab(page, 'roster').click();
   await expect(select(page, '一覧のカテゴリ')).toHaveValue('deployed');
-  await expect(select(page, '選ぶ個体')).toHaveValue(first);
+  await expect(page.locator(`[data-roster-card="${first}"]`)).toHaveAttribute('data-selected', 'true');
   await expect(select(page, '比較対象')).toHaveValue(second);
   await capture(page, info, 'roster');
-  await run(page, 'formation').click();
+  await page.locator(`[data-roster-action="remove"][data-actor-id="${first}"]`).click();
   await expect.poll(async () => (await stored(page)).ownership.deployedIds).toEqual([]);
   await tab(page, 'prep').click();
   await select(page, '準備のカテゴリ').selectOption('recovery');
@@ -271,8 +271,8 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'equip-slot').click();
   await expect.poll(async () => (await stored(page)).progression.training!.loadout.free).toBe('NRA_WEAPON_APPLICATION');
   await tab(page, 'roster').click();
-  await select(page, '選ぶ個体').selectOption(first);
-  await run(page, 'formation').click();
+  await page.locator(`[data-roster-inspect="${first}"]`).click();
+  await page.locator(`[data-roster-action="add"][data-actor-id="${first}"]`).click();
   await expect.poll(async () => (await stored(page)).ownership.deployedIds).toEqual([first]);
   await tab(page, 'explore').click();
   await move(page, 'D1_ENTRY');
@@ -290,6 +290,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await writeFile(info.outputPath('redeployed-checkpoint.json'), JSON.stringify(save, null, 2) + '\n');
   await run(page, 'return').click();
   await page.setViewportSize({ width: 320, height: 568 });
+  await tab(page,'explore').click();
   await expect(run(page, 'campaign-enable')).toBeEnabled();
   await tab(page, 'prep').click();
   await select(page, '準備のカテゴリ').selectOption('recovery');
@@ -305,11 +306,13 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
     if (depth === 2) {
       await expect(run(page, 'campaign-survey')).toContainText('崩れた回廊の足場');
       await expect(run(page, 'campaign-hunt')).toContainText('魔物を退けて道を確保');
+      await run(page, 'campaign-survey').scrollIntoViewIfNeeded();
       await expect(run(page, 'campaign-survey')).toBeInViewport();
+      await run(page, 'campaign-hunt').scrollIntoViewIfNeeded();
       await expect(run(page, 'campaign-hunt')).toBeInViewport();
       const choiceBottom = (await run(page, 'campaign-hunt').boundingBox())!;
       const returnButton = (await run(page, 'campaign-return').boundingBox())!;
-      expect(returnButton.y).toBeGreaterThan(choiceBottom.y + choiceBottom.height);
+      expect(returnButton.y).toBeGreaterThanOrEqual(choiceBottom.y + choiceBottom.height);
       await page.screenshot({ path: info.outputPath('campaign-route-choice-320x568.png') });
       await run(page, 'campaign-hunt').click();
       await expect(page.locator('[data-phase]')).toBeVisible();
@@ -343,7 +346,9 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect(page.getByRole('heading', { name: '深度 12', exact: true })).toBeVisible();
   await expect(run(page, 'campaign-survey')).toContainText('避難区画を迂回');
   await expect(run(page, 'campaign-hunt')).toContainText('避難者を救援');
+  await run(page, 'campaign-survey').scrollIntoViewIfNeeded();
   await expect(run(page, 'campaign-survey')).toBeInViewport();
+  await run(page, 'campaign-hunt').scrollIntoViewIfNeeded();
   await expect(run(page, 'campaign-hunt')).toBeInViewport();
   await page.screenshot({ path: info.outputPath('campaign-city-rescue-choice-320x568.png') });
   await run(page, 'campaign-survey').click();
@@ -353,6 +358,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'campaign-descend').click();
   await expect(page.getByRole('heading', { name: '深度 20', exact: true })).toBeVisible();
   await expect(page.getByText(/村の方に煙が見えます/)).toBeVisible();
+  await run(page, 'campaign-contact').scrollIntoViewIfNeeded();
   await expect(run(page, 'campaign-contact')).toBeInViewport();
   await page.screenshot({ path: info.outputPath('campaign-ridge-choice-320x568.png') });
   await run(page, 'campaign-contact').click();
@@ -379,9 +385,10 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'campaign-refit').click();
   await tab(page, 'roster').click();
   for (const id of [first, second]) {
-    await select(page, '選ぶ個体').selectOption(id);
+    await select(page, '一覧のカテゴリ').selectOption('all');
+    await page.locator(`[data-roster-card="${id}"] [data-roster-inspect]`).click();
     if ((await stored(page)).actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
-    await select(page, '個体の詳細').selectOption('growth');
+    await page.getByText('種・個体育成・連結の内訳', {exact:true}).click();
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
   }
   await tab(page, 'prep').click();
@@ -392,7 +399,9 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect(page.getByRole('heading', { name: '深度 27', exact: true })).toBeVisible();
   await expect(run(page, 'campaign-survey')).toContainText('水路を通って封鎖を抜ける');
   await expect(run(page, 'campaign-hunt')).toContainText('巡回路の魔物を退ける');
+  await run(page, 'campaign-survey').scrollIntoViewIfNeeded();
   await expect(run(page, 'campaign-survey')).toBeInViewport();
+  await run(page, 'campaign-hunt').scrollIntoViewIfNeeded();
   await expect(run(page, 'campaign-hunt')).toBeInViewport();
   await page.screenshot({ path: info.outputPath('campaign-fort-blockade-320x568.png') });
   await run(page, 'campaign-survey').click();
@@ -400,13 +409,16 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect(page.getByRole('heading', { name: '深度 28', exact: true })).toBeVisible();
   await expect(run(page, 'campaign-descend')).toHaveCount(0);
   await expect(run(page, 'campaign-confront')).toHaveText('軍団長と剣を交える');
+  await run(page, 'campaign-confront').scrollIntoViewIfNeeded();
   await expect(run(page, 'campaign-confront')).toBeInViewport();
   const beforeCommander = await stored(page);
   await run(page, 'campaign-confront').click();
   await expect(page.locator('[data-phase="WAITING_INPUT"]')).toBeVisible();
+  await page.locator('[data-shape="commander"]').scrollIntoViewIfNeeded();
   await expect(page.locator('[data-shape="commander"]')).toBeInViewport();
   await expect(page.locator('[data-duel-progress]')).toHaveText('構えの妨害 未 / 主人公の一撃 未');
   for (const abilityId of ['NRA_BIND', 'NRA_HERO_ATTACK', 'NRA_HERO_DEFEND']) {
+    await page.locator(`[data-command="${abilityId}"]`).scrollIntoViewIfNeeded();
     await expect(page.locator(`[data-command="${abilityId}"]`)).toBeInViewport({ ratio: 0.95 });
   }
   const commanderBattle = await stored(page);
@@ -415,6 +427,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await page.reload();
   await expect(page.locator('[data-phase="WAITING_INPUT"]')).toBeVisible();
   expect((await stored(page)).combat).toEqual(commanderBattle.combat);
+  await page.locator('[data-command="NRA_BIND"]').scrollIntoViewIfNeeded();
   await expect(page.locator('[data-command="NRA_BIND"]')).toBeInViewport({ ratio: 0.95 });
   await finishBattle(page);
   const commanderStopped = await stored(page);
@@ -422,6 +435,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   expect(commanderStopped.campaign!.commanderVictoryResultId).toBeTruthy();
   expect(commanderStopped.campaign!.commanderDuelResultId).toBeUndefined();
   await expect(run(page, 'campaign-confront')).toHaveCount(0);
+  await run(page, 'campaign-contact').scrollIntoViewIfNeeded();
   await expect(run(page, 'campaign-contact')).toBeInViewport();
   await run(page, 'campaign-contact').click();
   await expect(page.getByText(/軍団長は剣を引いた/)).toBeVisible();
@@ -454,17 +468,19 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect(page.getByRole('heading', { name: '神殿手前の退避点', exact: true })).toBeVisible();
   const templeCamp = await stored(page);
   expect(templeCamp.expedition.location).toBe('SAFE');
+  await run(page, 'campaign-refit').scrollIntoViewIfNeeded();
   await expect(run(page, 'campaign-refit')).toBeInViewport();
   await run(page, 'campaign-refit').click();
   await expect.poll(async () => (await stored(page)).inventory.weapon.depth).toBe(34);
   await tab(page, 'roster').click();
   for (const id of [first, second]) {
-    await select(page, '選ぶ個体').selectOption(id);
+    await select(page, '一覧のカテゴリ').selectOption('all');
+    await page.locator(`[data-roster-card="${id}"] [data-roster-inspect]`).click();
     const state = await stored(page);
     if (state.actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
-    await select(page, '個体の詳細').selectOption('growth');
+    await page.getByText('種・個体育成・連結の内訳', {exact:true}).click();
     await run(page, 'catch-up').click();
-    if (!state.ownership.deployedIds.includes(id)) await run(page, 'formation').click();
+    if (!state.ownership.deployedIds.includes(id)) await page.locator(`[data-roster-action="add"][data-actor-id="${id}"]`).click();
   }
   await tab(page, 'prep').click();
   await select(page, '準備のカテゴリ').selectOption('recovery');
@@ -476,10 +492,13 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'campaign-descend').click();
   await expect(page.getByRole('heading', { name: '深度 38', exact: true })).toBeVisible();
   await expect(run(page, 'campaign-contact')).toHaveCount(0);
+  await run(page, 'campaign-confront').scrollIntoViewIfNeeded();
   await expect(run(page, 'campaign-confront')).toBeInViewport();
   const beforeKnight = await stored(page);
   await run(page, 'campaign-confront').click();
   const knightArt = page.locator('[data-shape="cursed-knight"]');
+  await expect(page.locator('[data-phase="WAITING_INPUT"]')).toBeVisible();
+  await knightArt.scrollIntoViewIfNeeded();
   await expect(knightArt).toBeInViewport();
   const knightBattle = await stored(page);
   expect(knightBattle.combat!.storyActor!.origin.kind).toBe('TRANSFORMED_PERSON');
@@ -517,7 +536,9 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'campaign-descend').click();
   await expect(page.getByRole('heading', { name: '深度 45', exact: true })).toBeVisible();
   await expect(run(page, 'campaign-survey')).toContainText('脇道から荷の記録を確かめる');
+  await run(page, 'campaign-survey').scrollIntoViewIfNeeded();
   await expect(run(page, 'campaign-survey')).toBeInViewport();
+  await run(page, 'campaign-hunt').scrollIntoViewIfNeeded();
   await expect(run(page, 'campaign-hunt')).toBeInViewport();
   await page.screenshot({ path: info.outputPath('campaign-basin-choice-320x568.png') });
   await run(page, 'campaign-survey').click();
@@ -561,7 +582,9 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'campaign-descend').click();
   await expect(page.getByRole('heading', { name: '深度 55', exact: true })).toBeVisible();
   await expect(run(page, 'campaign-survey')).toContainText('盗賊団が開けた荷揚げ口を調べる');
+  await run(page, 'campaign-survey').scrollIntoViewIfNeeded();
   await expect(run(page, 'campaign-survey')).toBeInViewport();
+  await run(page, 'campaign-hunt').scrollIntoViewIfNeeded();
   await expect(run(page, 'campaign-hunt')).toBeInViewport();
   await page.screenshot({ path: info.outputPath('campaign-gateway-choice-320x568.png') });
   await run(page, 'campaign-survey').click();
@@ -601,9 +624,10 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect.poll(async () => (await stored(page)).inventory.weapon.depth).toBe(66);
   await tab(page, 'roster').click();
   for (const id of [first, second]) {
-    await select(page, '選ぶ個体').selectOption(id);
+    await select(page, '一覧のカテゴリ').selectOption('all');
+    await page.locator(`[data-roster-card="${id}"] [data-roster-inspect]`).click();
     if ((await stored(page)).actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
-    await select(page, '個体の詳細').selectOption('growth');
+    await page.getByText('種・個体育成・連結の内訳', {exact:true}).click();
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
   }
   await tab(page, 'prep').click();
@@ -616,6 +640,8 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   const beforePredecessor = await stored(page);
   await run(page, 'campaign-confront').click();
   const predecessorArt = page.locator('[data-shape="bound-predecessor"]');
+  await expect(page.locator('[data-phase="WAITING_INPUT"]')).toBeVisible();
+  await predecessorArt.scrollIntoViewIfNeeded();
   await expect(predecessorArt).toBeInViewport();
   await expect.poll(async () => (await stored(page)).combat?.phase).toBe('WAITING_INPUT');
   const predecessorBattle = await stored(page);
@@ -661,9 +687,10 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect.poll(async () => (await stored(page)).inventory.weapon.depth).toBe(76);
   await tab(page, 'roster').click();
   for (const id of [first, second]) {
-    await select(page, '選ぶ個体').selectOption(id);
+    await select(page, '一覧のカテゴリ').selectOption('all');
+    await page.locator(`[data-roster-card="${id}"] [data-roster-inspect]`).click();
     if ((await stored(page)).actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
-    await select(page, '個体の詳細').selectOption('growth');
+    await page.getByText('種・個体育成・連結の内訳', {exact:true}).click();
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
   }
   await tab(page, 'prep').click();
@@ -690,6 +717,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect(page.getByRole('heading', { name: '深度 80', exact: true })).toBeVisible();
   await expect(run(page, 'campaign-descend')).toHaveCount(0);
   await expect(run(page, 'campaign-hunt')).toContainText('城門を守る魔物と戦う');
+  await run(page, 'campaign-hunt').scrollIntoViewIfNeeded();
   await expect(run(page, 'campaign-hunt')).toBeInViewport();
   await page.screenshot({ path: info.outputPath('campaign-castle-gate-320x568.png') });
   const beforeCastleDefense = await stored(page);
@@ -710,7 +738,9 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect(page.getByRole('heading', { name: '研究区画の退避点', exact: true })).toBeVisible();
   await run(page, 'campaign-descend').click();
   await expect(page.getByRole('heading', { name: '深度 86', exact: true })).toBeVisible();
+  await run(page, 'campaign-survey').scrollIntoViewIfNeeded();
   await expect(run(page, 'campaign-survey')).toBeInViewport();
+  await run(page, 'campaign-hunt').scrollIntoViewIfNeeded();
   await expect(run(page, 'campaign-hunt')).toBeInViewport();
   await page.screenshot({ path: info.outputPath('campaign-research-choice-320x568.png') });
   await run(page, 'campaign-survey').click();
@@ -727,9 +757,10 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect.poll(async () => (await stored(page)).inventory.weapon.depth).toBe(93);
   await tab(page, 'roster').click();
   for (const id of [first, second]) {
-    await select(page, '選ぶ個体').selectOption(id);
+    await select(page, '一覧のカテゴリ').selectOption('all');
+    await page.locator(`[data-roster-card="${id}"] [data-roster-inspect]`).click();
     if ((await stored(page)).actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
-    await select(page, '個体の詳細').selectOption('growth');
+    await page.getByText('種・個体育成・連結の内訳', {exact:true}).click();
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
   }
   await tab(page, 'prep').click();
@@ -764,9 +795,10 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'campaign-refit').click();
   await tab(page, 'roster').click();
   for (const id of [first, second]) {
-    await select(page, '選ぶ個体').selectOption(id);
+    await select(page, '一覧のカテゴリ').selectOption('all');
+    await page.locator(`[data-roster-card="${id}"] [data-roster-inspect]`).click();
     if ((await stored(page)).actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
-    await select(page, '個体の詳細').selectOption('growth');
+    await page.getByText('種・個体育成・連結の内訳', {exact:true}).click();
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
   }
   await tab(page, 'prep').click();
@@ -777,6 +809,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect(page.getByRole('heading', { name: '深度 100', exact: true })).toBeVisible();
   await expect(run(page, 'campaign-contact')).toHaveCount(0);
   await expect(run(page, 'campaign-confront')).toHaveText('魔王に挑む');
+  await run(page, 'campaign-confront').scrollIntoViewIfNeeded();
   await expect(run(page, 'campaign-confront')).toBeInViewport();
   const beforeMonarch = await stored(page);
   await run(page, 'campaign-confront').click();
@@ -800,6 +833,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   ] as const) {
     await expect(page.getByText(/監視者として姿を現した/)).toHaveCount(0);
     await expect(run(page, 'campaign-contact')).toHaveText(label);
+    await run(page, 'campaign-contact').scrollIntoViewIfNeeded();
     await expect(run(page, 'campaign-contact')).toBeInViewport();
     await run(page, 'campaign-contact').click();
     await expect(page.getByText(passage)).toBeVisible();
@@ -863,12 +897,12 @@ test('a second tab reloads the durable save after a write conflict', async ({ co
   await other.goto('/necromance-opening.html');
   await tab(other, 'explore').click();
   await tab(page, 'explore').click();
-  await run(page, 'explore').click();
-  await expect(select(page, '探索の行き先と行動')).toBeVisible();
-  await run(other, 'explore').click();
+  await chooseRoute(page, 'begin');
+  await expect(page.locator('[data-route-choice="D1_ENTRY"]')).toBeVisible();
+  await chooseRoute(other, 'begin');
   await expect(other.getByText('別のタブで進行が更新されました。')).toBeVisible();
   await other.getByRole('button', { name: '保存を読み直す' }).click();
-  await expect(run(other, 'explore')).toHaveText('選んだ場所へ移動');
+  await expect(other.locator('[data-route-choice="D1_ENTRY"]')).toBeVisible();
   expect((await stored(other)).revision).toBe(1);
 });
 

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "source": "dist/necromance-verification/gc06-journey-20261113-run01",
+  "copy": "run",
+  "files": 271,
+  "bytes": 28675758,
+  "sortedFileHashesSha256": "554308a37b3b59216a7b5ec4cc9cef60b67edfccb86aae202c5d36d925eea8b2"
+}

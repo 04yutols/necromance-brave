@@ -614,6 +614,20 @@ function campaignExploration(save: NecromanceSave, values: Selections, button: B
       controls(button('campaign-return', '縁辺の拠点へ帰還', { kind: 'CAMPAIGN_RETURN' })) + '</div>') + '</section>';
 }
 
+function departureSummary(save: NecromanceSave) {
+  if (save.expedition.siteId !== 'B0' || save.campaign?.active || !getNecromanceOpeningProgress(save).complete) return '';
+  const hero=save.identity.protagonistId, resource=save.inventory.resourcesByOwner[hero], maximum=actorStats(save,hero);
+  const eq=save.inventory.equipment;
+  const destination=save.campaign ? '連絡路の深度 '+save.campaign.connectedThrough+' から再開' : '次の地域への連絡路を開く';
+  return panel('<section aria-label="再出撃の確認" data-departure-summary><h2>次の冒険へ</h2><p data-departure-destination>'+esc(destination)+'</p>'+
+    '<p>主人公 Lv.'+save.progression.hero.level+' / HP '+resource.hp+'/'+maximum.maxHp+' / SP '+resource.sp+'/'+maximum.maxSp+'</p>'+
+    '<p>出撃する死霊 '+save.ownership.deployedIds.length+' / 3体。所持 '+save.ownership.ownedIds.length+' / 12体。</p>'+
+    (save.ownership.deployedIds.length ? '<ul>'+save.ownership.deployedIds.map(id=>{const u=save.actors.undeadById[id],r=save.inventory.resourcesByOwner[id],st=actorStats(save,id);
+      return '<li>'+esc(u.name)+' #'+esc(id.slice(-6))+' / Lv.'+u.growth.level+' / '+esc(policyNames[u.policy])+' / HP '+r.hp+'/'+st.maxHp+(u.dispersedExpeditionId!==null?' / 離散中':'')+'</li>';}).join('')+'</ul>' : '<p>主人公だけで出撃します。待機中の死霊は自動では加わりません。</p>')+
+    (eq?'<details><summary>装着中の武具5点</summary><ul>'+NECROMANCE_EQUIPMENT_SLOTS.map(slot=>{const i=eq.items.find(i=>i.id===eq.equipped[slot])!;return '<li>'+esc(i.name)+' +'+i.plusLevel+'</li>';}).join('')+'</ul></details>':'')+
+    '<p>回復は準備から行えます。装着・強化・方針と調査の進捗を引き継ぎます。</p>'+controls('<button type="button" data-tab="roster">死霊を見直す</button>','<button type="button" data-tab="prep">回復・武具を見直す</button>')+'</section>');
+}
+
 function exploration(save: NecromanceSave, values: Selections, button: Button, results:NecromanceResults) {
   const resultHtml=results.lastBattle?battleResultView(results.lastBattle,save):'';
   if (save.campaign?.active) return resultHtml+campaignExploration(save, values, button);
@@ -641,7 +655,7 @@ function exploration(save: NecromanceSave, values: Selections, button: Button, r
       world.optional.status==='EXPIRED'?'回収の期限が過ぎました。':'物資は先に回収されていました。')+'</p>':'')+
     (world?.contact?'<p class="nc-advice">携行薬 '+world.contact.medicine+' 個。戦闘の合間の手当てに使えます。</p>':'')+
     (save.presentation?.narrative?.cursor?controls(nav('quests','読んでいる物語へ戻る')):'');
-  return AbyssDescentComponent.render({location:progress.location.label,depth:progress.location.depth,safe:progress.location.safe,
+  return departureSummary(save)+AbyssDescentComponent.render({location:progress.location.label,depth:progress.location.depth,safe:progress.location.safe,
     objective:objective(save),time:world?'世界時間 '+world.tick+' tick'+(world.pauseReasons.length?' / 停止中':''):'世界時計はこの保存では未対応',
     party,routes,knownEdges,contextHtml,resultHtml});
 }
@@ -790,7 +804,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       const returnReason = away ? unavailable(save, returnAction) : '';
       const awayNotice = away ? panel('<h2>現在は遠征中です</h2><p>拠点の表示を開いています。帰還はまだ確定していません。</p>' +
         (returnReason ? '<p>' + esc(returnReason) + '</p>' : '') + controls(nav('explore', '冒険へ戻る'))) : '';
-      content = awayNotice + hubHtml + compatDom;
+      content = awayNotice + departureSummary(save) + hubHtml + compatDom;
       primaryAction = away ? { id: 'primary-return-home', label: '拠点へ帰還する', operation: returnAction,
         disabled: Boolean(returnReason), reason: returnReason } : { id: 'primary-explore-cta', label: '行き先を確認する', tab: 'explore' };
       break;

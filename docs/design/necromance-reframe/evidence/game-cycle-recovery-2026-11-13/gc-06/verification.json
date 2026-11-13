@@ -1,0 +1,56 @@
+{
+  "scope": "GC06_VISIBLE_NEW_SAVE_FORGE_FORMATION_CONNECTED_REDEPLOY_WITH_SEPARATE_ISOLATED_AUDITS_NOT_HUMAN_REVIEW",
+  "passed": true,
+  "implementationBaseCommit": "9c43ba7",
+  "profile": "cycle-journey-ui",
+  "steps": 23,
+  "browserTests": {
+    "preparation-ui-tests": 4,
+    "results-ui-tests": 6,
+    "battle-cycle-ui-tests": 6,
+    "exploration-ui-tests": 4,
+    "cycle-input-ui-tests": 6,
+    "display-baselines": 24,
+    "opening-ui-tests": 3,
+    "tactical-ui-tests": 3,
+    "natural-play-browser": 2
+  },
+  "browserTestTotal": 58,
+  "equipmentRulesTests": 3,
+  "equipmentRuntimeTests": 3,
+  "resultsProjectionTests": 4,
+  "lifecycleTests": 9,
+  "combatRuntimeTests": 11,
+  "formRuntimeTests": 14,
+  "verificationGateTests": 23,
+  "totalTests": 125,
+  "gameGate": "NOT_READY",
+  "report": "run/report.json",
+  "reportSha256": "ede9bfee6e03445bd8ae19612ff7642ec382808cdeb16015db2173a727a649b1",
+  "productionRulesChanged": false,
+  "newRulesetIssued": false,
+  "saveCodecChanged": false,
+  "verifiedContinuationDepth": 5,
+  "normalCycleViewports": [
+    [
+      320,
+      568
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "existingOpeningFrames": 20,
+  "existingTacticalFrames": 16,
+  "oldDisplayBaselineTests": 24,
+  "registeredCampaignSections": 13,
+  "normalCycleUsesInjectedSave": false,
+  "twelveIndividualsAndFormConditions": "SEPARATE_ISOLATED_CANONICAL_REPLAY_OR_AUDIT",
+  "realDeviceAndHumanPlay": "NOT_EXECUTED",
+  "otherUiProfiles": "NOT_RUN_BY_THIS_PROFILE",
+  "remainingCycleTasks": [
+    "GC-07",
+    "GC-08"
+  ]
+}

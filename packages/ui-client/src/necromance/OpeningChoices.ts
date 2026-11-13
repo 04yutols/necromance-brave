@@ -67,7 +67,9 @@ const milestones = [
   ['NBO_RETURN', '縁辺の拠点へ帰る'],
 ] as const;
 export const objective = (save: NecromanceSave) =>
-  milestones.find(([id]) => !save.story!.results[id])?.[1] ?? '序盤の調査を終えた。拠点から再出撃できます。';
+  milestones.find(([id]) => !save.story!.results[id])?.[1] ??
+  (save.expedition.siteId !== 'B0' ? '序盤の調査は完了。帰還して次の地域への準備を整えられます。' :
+    save.campaign ? '準備を整え、接続済みの連絡路の深度 ' + save.campaign.connectedThrough + ' から再開する。' : '準備を整え、次の地域への連絡路を開く。');
 export const completedObjectives = (save: NecromanceSave) =>
   [...milestones, ['NBO_SHELL', '殻の跡が続く横道を調べた'], ['NBO_WISP', '灯の浮かぶ回廊を調べた']]
     .filter(([id]) => save.story!.results[id]).map(([id, title]) => ({ id, title }));
@@ -171,7 +173,7 @@ export function recommendedExplorationChoice(save: NecromanceSave, items=explora
     !done('NBO_PREPARE')?'D1_SAFE':!done('NBO_SURVEY')?(items.some(i=>i.id==='SURVEY_STREET')?'SURVEY_STREET':'D1_STREET'):
     !done('NBO_GUARDIAN')?'NBO_ENCOUNTER_GUARDIAN':!done('NBO_REMNANT')?'OBSERVE_REMAINS':
     !done('NBO_BANDIT')?'LOOK_AROUND':!done('NBO_PASSAGE')?'CONFIRM_PASSAGE':!done('NBO_RETURN')?'return':
-    save.campaign?'campaign-enter':'campaign-enable';
+    save.expedition.siteId!=='B0'?'return':save.campaign?'campaign-enter':'campaign-enable';
   const direct=items.find(i=>i.id===nextId);
   if(direct)return direct;
   if(['NBO_ENCOUNTER_GUARDIAN','OBSERVE_REMAINS','LOOK_AROUND','CONFIRM_PASSAGE'].includes(nextId)) {
