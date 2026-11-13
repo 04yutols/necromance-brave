@@ -1,4 +1,4 @@
-import { campaignCommanderRules, campaignFinaleRules, NecromanceAuthoring, NecromanceRules as Rules, NecromanceOpeningRules } from '@necromance/cardinal-engine';
+import { campaignCommanderRules, campaignFinaleRules, NecromanceAuthoring, NecromanceRules as Rules, NecromanceOpeningRules, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { NecromancePolicy } from '@necromance/cardinal-engine';
 import { abilityUnavailable, canReleaseNecromanceBinding, formActionUnavailable, formAllowsDemon,
   hasOpeningRuntime, getNecromanceOpeningProgress, projectNecromanceCampaign, predictNecromanceUndeadAction } from '@necromance/core-runtime';
@@ -7,11 +7,12 @@ import { battleArtwork } from './BattleArtwork.js';
 import { describeBattleCue } from './BattlePlayback.js';
 import type { BattlePlayback } from './BattlePlayback.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
-import { BattleStageComponent, ActionDeckComponent } from './components/index.js';
-import type { ActionCardItem, ActionCardKind, BattleUndeadUnit } from './components/index.js';
+import { ActionDeckComponent } from './components/index.js';
+import type { ActionCardItem, ActionCardKind } from './components/index.js';
 
 const formTuning = Rules.snapshot().tuning.form;
 const labels = new Map(NecromanceAuthoring.resources().abilities.entries.map(entry => [entry.abilityId, entry.name]));
+const descriptions = new Map(NecromanceAuthoring.resources().abilities.entries.map(entry => [entry.abilityId, entry.description]));
 export const abilityName = (id: string) => labels.get(id) ?? id;
 export const policyNames = { ASSAULT: '攻勢', GUARD: '防護', DISRUPT: '妨害' };
 export const sourceNames = { HERO: '勇者', NECROMANCY: '死霊術', WEAPON: '武器', RESONANCE: '共鳴', DEMON_FORM: '魔神化', UNDEAD: '死霊' };
@@ -53,7 +54,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const active = battle.participants.find(actor => actor.id === battle.activeId);
   const paused = Boolean(save.world?.manualPause);
   const ready = battle.phase === 'WAITING_INPUT' && !paused;
-  const field = choice.battlePanel ?? 'actions';
+  const field = ['actions','directive','status','form','media'].includes(choice.battlePanel) ? choice.battlePanel : 'actions';
   const alive = battle.participants.filter(actor => save.inventory.resourcesByOwner[actor.id].hp > 0);
   const undead = alive.filter(actor => actor.role === 'UNDEAD');
   const encounter = save.story?.encounters[battle.encounterId];
@@ -68,11 +69,6 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const targets = (id: string, abilityId: string): Option[] => alive
     .filter(actor => !abilityUnavailable(save, id, abilityId, actor.id, false, true))
     .map(actor => [actor.id, actorLabel(actor)]);
-  const action = (id: string, label: string, subtitle: string, operation: Operation, reason?: string | null) => {
-    if (!reason) commands.set(id, operation);
-    return `<button type="button" data-command="${esc(id)}" ${reason ? 'disabled aria-description="' + esc(reason) + '"' : ''}>
-      <strong>${esc(label)}</strong><small>${esc(subtitle)}${reason ? ' / ' + esc(reason) : ''}</small></button>`;
-  };
   const commands = new Map<string, Operation>();
   if (battle.phase === 'AUTO_PENDING' && !paused && !automatic) commands.set('advance', { kind: 'ADVANCE' });
   if (save.world) commands.set('world-pause', { kind: 'WORLD_SET_PAUSE', paused: !paused });
@@ -81,7 +77,6 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const intent = ctrl.enemyIntent;
   const commanderDuel = battle.storyActor?.origin.sourceId === campaignCommanderRules.encounter.origin.sourceId;
   const monarchBattle = battle.storyActor?.origin.sourceId === campaignFinaleRules.encounter.origin.sourceId;
-  const intentText = intent ? `${intent.kind === 'HEAVY' ? '強撃' : commanderDuel ? '崩しの一撃' : '呪詛'} → ${name(intent.targetId)} / 発動 ${intent.resolveAt} CTB` : '公開された構えはありません。';
   const duelProgress = commanderDuel ? '<p class="nb-intent" data-duel-progress>構えの妨害 ' +
     (ctrl.metrics.interrupts >= campaignCommanderRules.resolution.interrupts ? '済' : '未') + ' / 主人公の一撃 ' +
     (ctrl.metrics.heroDamage >= campaignCommanderRules.resolution.heroDamage ? '済' : '未') + '</p>' : '';
@@ -93,7 +88,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     const current = save.inventory.resourcesByOwner[actor.id];
     const down = current.hp === 0 ? actor.role === 'UNDEAD' ? ' / 離散' : ' / 戦闘不能' : '';
     return `<div class="nt-vital" data-actor-id="${esc(actor.id)}"><b>${esc(actor.role === 'ENEMY' ? enemyLabel : actorLabel(actor))}${down}</b>
-      <span>HP ${current.hp}/${actor.stats.maxHp}${actor.role !== 'ENEMY' ? '　SP ' + current.sp + '/' + actor.stats.maxSp : ''}</span></div>`;
+      <span>HP ${current.hp}/${actor.stats.maxHp}</span>${actor.role !== 'ENEMY' ? '<span>SP ' + current.sp + '/' + actor.stats.maxSp + '</span>' : ''}</div>`;
   };
 
   const orderOptions: Option[] = [['keep', pending ? '現在の予約を維持' : '指示なし']];
@@ -142,8 +137,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const mode = selectedValue(modeOptions, choice.battleForm) as 'NONE' | 'ACTIVATE' | 'DISMISS';
   const demon = formAllowsDemon(save, mode);
   const training = save.progression.training!.loadout;
-  const equippedInterrupt = commanderDuel || monarchBattle ? [training.necromancy, training.free, ...training.hero].find(id =>
-    id && ['BIND', 'INTERRUPT'].includes(Rules.ability(id).effect)) : null;
+  const equippedInterrupt = [training.necromancy, training.free, ...training.hero].find(id =>
+    id && ['BIND', 'INTERRUPT'].includes(Rules.ability(id).effect)) ?? null;
   const skillIds = [...new Set([equippedInterrupt ?? null, 'NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', ...training.hero, training.necromancy, training.free,
     ...(demon ? ['NRA_DEMON_STRIKE', 'NRA_DEMON_GUARD', 'NRA_DEMON_SUPPORT'] : [])].filter((id): id is string => id !== null))];
   const canChooseAllies = skillIds.some(id => ['ALLY', 'DEPLOYED_UNDEAD'].includes(Rules.ability(id).target));
@@ -152,25 +147,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const bindingTarget = ctrl.binding?.targetId ?? '';
   const binding = canReleaseNecromanceBinding(save, 'NRA_DEMON_STRIKE', bindingTarget);
   const isRelease = choice.battleBinding === 'RELEASE' && binding && demon;
-  const actionHtml = ready ? skillIds.map(id => {
-    const a = Rules.ability(id), possible = targets(hero, id);
-    const targetId = selectedValue(possible, a.target === 'DEPLOYED_UNDEAD' && ally === hero ? undefined : ally);
-    const reason = abilityUnavailable(save, hero, id, targetId, true, demon) ?? formActionUnavailable(save, mode, id);
-    const command: Operation = ctrl.form ? { kind: 'ACT_FORM', abilityId: id, targetId, mode, directive, policyChanges,
-      strikeBinding: isRelease && id === 'NRA_DEMON_STRIKE' && targetId === bindingTarget ? 'RELEASE' : 'KEEP' } :
-      { kind: 'ACT_TACTICAL', abilityId: id, targetId, directive, policyChanges };
-    const cost = a.spCost + (mode === 'ACTIVATE' ? formTuning.activationSp : 0);
-    return action(id, abilityName(id), sourceNames[a.source] + ' / ' + cost + ' SP' + (a.target !== 'ENEMY' && a.target !== 'SELF' && targetId ? ' → ' + name(targetId) : ''), command,
-      reason ? reasons[reason] ?? '現在は使用不可' : receiver && !directive ? '指示の対象なし' : null);
-  }).join('') : '';
-  const actionControls = ready ? '<section class="nb-commands" aria-label="主人公の行動">' + actionHtml + '</section>' : '';
   const allyTarget = ready && canChooseAllies ? '<div class="no-controls">' +
     selectField('battleAlly', '味方を対象にする技の対象', allyOptions, ally) + '</div>' : '';
-  const interruptReady = ready && equippedInterrupt && battle.count >= ctrl.interruptImmuneUntil &&
-    !abilityUnavailable(save, hero, equippedInterrupt, enemy.id);
-  const monarchIntent = intent ? `${intent.kind === 'HEAVY' ? '強撃' : '呪詛'} → ${name(intent.targetId)}　あと ${intent.resolveAt - battle.count} CTB` : '魔王はまだ構えていません。';
-  const monarchResponse = intent && ready ? (interruptReady ? '妨害で止められます。' :
-    ctrl.interruptImmuneUntil > battle.count ? '中断耐性あり。防御を検討。' : '妨害技を使えません。防御を検討。') : '';
 
   const cueText = playback.cues.map(cue => describeBattleCue(cue, name, abilityName));
   const cueMarkup = playback.cues.length ? `<p class="nt-cue" role="status">${playback.cues.map((cue, index) =>
@@ -179,15 +157,6 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     '<div class="no-controls">' + selectField('media-' + key, label, [['off', label + 'なし'], ['on', label + 'あり']], playback[key] ? 'on' : 'off') + '</div>';
   const showPolicies = choice.battleOrders === 'policy';
   const panels: Record<string, string> = {
-    actions: `${battleArtwork(save, id => id === enemy.id ? enemyLabel : name(id))}
-      <p class="nt-resources">HP ${save.inventory.resourcesByOwner[hero].hp}/${protagonist.stats.maxHp}　
-      SP ${save.inventory.resourcesByOwner[hero].sp}/${protagonist.stats.maxSp}　${monarchBattle ?
-        '魔王 HP ' + Math.ceil(save.inventory.resourcesByOwner[enemy.id].hp / enemy.stats.maxHp * 100) + '%' :
-        '敵 HP ' + save.inventory.resourcesByOwner[enemy.id].hp + '/' + enemy.stats.maxHp}</p>${monarchBattle ? '' : cueMarkup}
-      ${allyTarget}
-      ${directive || policyActor && policy !== currentPolicy || mode !== 'NONE' ? `<p class="nt-note" data-directive-pending="true">同時確定 ${directive === 'CANCEL' ? '予約取消' : directive ? '指示1件' : ''} ${policyActor && policy !== currentPolicy ? '方針変更' : ''} ${mode === 'ACTIVATE' ? '魔神化起動' : mode === 'DISMISS' ? '魔神化解除' : ''}</p>` : ''}
-      ${ready || paused || battle.phase === 'SETTLED' ? '' : automatic ? '<p>敵と死霊の行動が終わると、あなたの手番で止まります。</p>' :
-          '<p>次の行動へ進むと、表示した手番を一つ解決します。</p>'}`,
     directive: `<p>実行待ち　${esc(pendingLabel)}</p>
       ${ready && undead.length ? '<div class="no-controls">' + selectField('battleOrders', '指示画面の項目', [['directive','任意指示'],['policy','自律方針']], showPolicies ? 'policy' : 'directive') +
         (showPolicies ? selectField('battlePolicyActor', '方針を変える死霊', policyActors, policyActor) : selectField('battleDirective', '任意指示', orderOptions, reservation)) + '</div>' +
@@ -200,8 +169,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       <p>${esc([...statuses, ...effects].join('。') || '持続中の効果・状態異常はありません。')}</p>
       <p>${ctrl.interruptImmuneUntil > battle.count ? '敵の中断耐性は ' + ctrl.interruptImmuneUntil + ' CTBまで。' : '構えには拘束や防護で対処できます。'}</p>`,
     media: `${preference('motion', '動き')}${preference('sound', '効果音')}${preference('haptics', '振動')}
-      ${save.world ? '<div class="no-controls"><button type="button" data-command="world-pause">' +
-        (paused ? '世界時間を再開' : '世界時間を停止') + '</button></div>' : ''}
+      ${save.world && !paused ? '<div class="no-controls"><button type="button" data-command="world-pause">世界時間を停止</button></div>' : ''}
       <p>消音時も結果は文字で確認できます。端末の動きを減らす設定を優先します。</p>`,
     form: `<p><strong>主人公の魔神化</strong>　${esc(formSummary(save))}</p>
       <p>勇者の技は主人公の行動。同居する親友と協力して、主人公自身が変容します。</p>
@@ -211,77 +179,17 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   };
   const where = save.campaign?.active ? projectNecromanceCampaign(save).label : hasOpeningRuntime(save) ? getNecromanceOpeningProgress(save).location.label :
     ctrl.objective === 'RESCUE' ? '救援の検証戦' : '魔神化の検証戦';
-  const intentBadge = intent ? `<span class="nb-intent-badge" aria-hidden="true">${intent.kind === 'HEAVY' ? '警告: 強撃' : commanderDuel ? '警告: 崩し' : '警告: 呪詛'}</span> ` : '';
   const tabs = [['actions', '行動'], ['directive', '指示'], ['status', '状態'], ['form', '魔神化'], ['media', '演出']] as const;
-
-  const enemyRes = save.inventory.resourcesByOwner[enemy.id];
-  const heroRes = save.inventory.resourcesByOwner[hero];
-  const guardEffect = ctrl.effects.find(e => e.targetId === enemy.id && e.kind === 'GUARD');
-  const enemyLevel = battle.depth ?? save.progression.highestSafeDepth ?? 1;
-  const isBoss = monarchBattle || commanderDuel || enemyLevel >= 10;
-
-  const battleStageHtml = BattleStageComponent.render({
-    enemy: {
-      id: enemy.id,
-      name: enemyLabel,
-      level: enemyLevel,
-      hp: enemyRes.hp,
-      maxHp: enemy.stats.maxHp,
-      shield: guardEffect?.remainingPool ?? guardEffect?.power ?? 0,
-      intent: intent ? {
-        name: intent.kind === 'HEAVY' ? '強撃' : commanderDuel ? '崩し' : '呪詛',
-        targetName: name(intent.targetId),
-        remainingCt: Math.max(0, intent.resolveAt - battle.count),
-        severity: intent.kind === 'HEAVY' ? 'heavy' : monarchBattle ? 'lethal' : 'normal',
-      } : undefined,
-    },
-    enemyGraphicSvg: battleArtwork(save, id => id === enemy.id ? enemyLabel : name(id)),
-    hero: {
-      id: hero,
-      name: save.identity.name ?? '主人公',
-      level: save.progression.hero.level,
-      hp: heroRes.hp,
-      maxHp: protagonist.stats.maxHp,
-      sp: heroRes.sp,
-      maxSp: protagonist.stats.maxSp,
-      isTurnStop: ready,
-    },
-    undeads: undead.map((actor, idx): BattleUndeadUnit => {
-      const cur = save.inventory.resourcesByOwner[actor.id];
-      const ind = save.actors.undeadById[actor.id];
-      const pol = ctrl.policies[actor.id];
-      return {
-        id: actor.id,
-        name: actorLabel(actor),
-        level: ind?.growth.level ?? 1,
-        hp: cur.hp,
-        maxHp: actor.stats.maxHp,
-        speciesId: ind?.origin.speciesId ?? 'unknown',
-        policy: pol,
-        stance: pol === 'ASSAULT' ? 'annihilate' : pol === 'GUARD' ? 'protect' : 'disrupt',
-        slot: idx + 1,
-        isDispersed: cur.hp <= 0,
-      };
-    }),
-    ctbParticipants: order.map(actor => ({
-      id: actor.id,
-      name: actorLabel(actor),
-      kind: (actor.role === 'PROTAGONIST' ? 'hero' : actor.role === 'ENEMY' ? (isBoss ? 'boss' : 'enemy') : 'undead') as any,
-      ct: Math.max(0, Math.min(100, Math.round(100 - (actor.nextAt - battle.count) * 2))),
-      isStopped: ready && actor.role === 'PROTAGONIST',
-      avatarLabel: actor.role === 'PROTAGONIST' ? 'HERO' : actor.role === 'ENEMY' ? (isBoss ? 'BOSS' : 'FOE') : 'UNDEAD',
-    })),
-    activeId: battle.activeId ?? undefined,
-    duelProgressHtml: duelProgress,
-    monarchBattle,
-    cueText: cueText.at(-1),
-  });
 
   const deckCards: ActionCardItem[] = skillIds.map(id => {
     const a = Rules.ability(id);
     const possible = targets(hero, id);
     const targetId = selectedValue(possible, a.target === 'DEPLOYED_UNDEAD' && ally === hero ? undefined : ally);
-    const reason = abilityUnavailable(save, hero, id, targetId, true, demon) ?? formActionUnavailable(save, mode, id);
+    const reasonCode = abilityUnavailable(save, hero, id, targetId, true, demon) ?? formActionUnavailable(save, mode, id);
+    const reason = reasonCode ? reasons[reasonCode] ?? '現在は使用不可' : receiver && !directive ? '指示の対象なし' : '';
+    if(ready && !reason) commands.set(id, ctrl.form ? {kind:'ACT_FORM',abilityId:id,targetId,mode,directive,policyChanges,
+      strikeBinding:isRelease&&id==='NRA_DEMON_STRIKE'&&targetId===bindingTarget?'RELEASE':'KEEP'} :
+      {kind:'ACT_TACTICAL',abilityId:id,targetId,directive,policyChanges});
     const cost = a.spCost + (mode === 'ACTIVATE' ? formTuning.activationSp : 0);
     const kind: ActionCardKind = demon && id.startsWith('NRA_DEMON') ? 'demon' :
       a.source === 'NECROMANCY' ? 'spell' :
@@ -291,51 +199,61 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       commandId: id,
       title: abilityName(id),
       kind,
+      description:descriptions.get(id),
+      targetLabel:targetId?name(targetId):'対象なし',
+      waitLabel:'行動後の待ち '+NecromanceExecutionRules.wait(a.nextWait,protagonist.stats.agi)+' CTB',
       spCost: cost,
       costLabel: `${sourceNames[a.source]} / ${cost} SP`,
       disabled: Boolean(reason),
-      reason: reason ? reasons[reason] ?? '使用不可' : undefined,
+      reason: reason || undefined,
     };
   });
 
+  const draft = [directive === 'CANCEL' ? '予約を取消' : directive ?
+    name(directive.actorId)+'・'+abilityName(directive.abilityId)+' → '+name(directive.targetId)+'（'+Rules.ability(directive.abilityId).spCost+' SPは死霊が実行時に支払う）'+(pending?' / 前の予約を置換':'') : '',
+    ...Object.entries(policyChanges).map(([id,p])=>name(id)+'の方針を'+policyNames[p]+'へ変更'),
+    mode==='ACTIVATE'?'魔神化を起動（起動 '+formTuning.activationSp+' SPを各技の表示費用に含む）':mode==='DISMISS'?'魔神化を解除':''].filter(Boolean).join('。');
+  const interruptible = Boolean(intent && battle.count >= ctrl.interruptImmuneUntil);
+  const response = !intent ? '敵の構えはまだ公開されていません。' : !ready ? '次の主人公手番で対処を選びます。' :
+    (interruptible && equippedInterrupt && !abilityUnavailable(save,hero,equippedInterrupt,enemy.id) ? abilityName(equippedInterrupt)+'で構えを崩せます。' :
+      ctrl.interruptImmuneUntil>battle.count ? '敵は中断耐性中。拘束・妨害で止められません。' : '現在使える拘束・妨害の技がありません。')+
+    (intent.kind==='HEX'?'防護は被害を減らしますが、状態異常までは防げません。':'狙われた味方に防護を掛けると被害を減らせます。');
+  if (ready && commands.has('NRA_HERO_ATTACK')) commands.set('primary-act',commands.get('NRA_HERO_ATTACK')!);
+  const attack = deckCards.find(c=>c.id==='NRA_HERO_ATTACK');
   const actionDeckHtml = ActionDeckComponent.render({
-    isCommandStop: ready,
-    isDemonAwakened: demon,
-    canDemonAwaken: form?.kind === 'READY',
-    retreatAvailable: ready,
-    cueText: cueText.at(-1),
-    cards: deckCards,
-    primaryCta: {
-      id: ready ? 'primary-act' : 'primary-advance',
-      label: ready ? '決定 / 攻撃' : '次の手番へ',
-      commandId: ready ? 'primary-act' : 'advance',
-      disabled: ready ? !commands.has('NRA_HERO_ATTACK') : (!commands.has('advance')),
-    },
-    detailHtml: field !== 'actions' ? `<div class="nt-panel" data-battle-detail="${esc(field)}">${panels[field]}</div>` : undefined,
+    isCommandStop:ready, isDemonAwakened:demon, retreatAvailable:ready,
+    commandHelp:automatic?'技を押すと実行します。敵と死霊の手番は自動で進みます。':'監査用：技を実行後、次の行動を一つずつ解決します。',
+    cards:ready?deckCards:[],
+    primaryCta: ready ? field==='actions' ? {id:'primary-act',commandId:'primary-act',
+      label:'武器攻撃を実行 / '+(attack?.spCost??0)+' SP',disabled:!commands.has('primary-act'),reason:attack?.reason} : undefined :
+      !automatic && commands.has('advance') ? {id:'study-advance',label:'監査用：次の行動を解決',commandId:'advance'} : undefined,
+    detailHtml: field!=='actions' ? `<section class="nt-panel" data-battle-detail="${esc(field)}">${panels[field]}
+      ${ready?'<p class="nc-command-help">選択だけでは未確定です。「行動」で技を押すと、一緒に確定します。</p>':''}</section>` :
+      !ready ? '<p class="nc-command-help">'+(paused?'世界時間を再開すると戦闘を続けます。':automatic?'敵と死霊の行動は自動で進み、主人公の手番で止まります。':'監査画面では一行動ずつ解決します。')+'</p>' : undefined,
   });
-  if (ready && commands.has('NRA_HERO_ATTACK')) {
-    commands.set('primary-act', commands.get('NRA_HERO_ATTACK')!);
-  }
-
-  return { ready, commands, cueText, monarchBattle,
-    html: `<main class="no-stage nt-stage nb-tactical-stage"${monarchBattle ? ' data-monarch-layout' : ''} data-phase="${battle.phase}" data-revision="${save.revision}" data-form="${form?.kind ?? ''}" data-intent-kind="${intent?.kind ?? 'NONE'}">
-      <!-- Screen-reader and automated test compatibility layer (visually hidden, 100% accessible) -->
-      <div class="nb-battle-sr-compat" aria-hidden="false">
-        <header class="nb-location"><h1 tabindex="-1">${esc(where)}</h1><span data-count>${battle.count} CTB</span></header>
-        <section class="nb-decision"${ready ? ' data-ready="true"' : ''}><div><h2>${battle.phase === 'SETTLED' ? '戦闘の決着' : paused ? '世界時間は停止中' : ready ? 'あなたの手番' : esc(name(battle.activeId ?? '')) + (automatic ? 'の行動' : 'の行動待ち')}</h2>${ready ? '<span class="nb-decision-badge" aria-hidden="true">COMMAND DECISION</span>' : ''}
-        ${resumed ? '<p class="nb-resume">保存した行動順で再開。</p>' : ''}${statusText ? '<p>' + esc(statusText) + '</p>' : ''}</div>
-        ${automatic && paused && field !== 'media' ? '<button type="button" data-command="world-pause" class="nb-primary">世界時間を再開</button>' : ''}
-        ${commands.has('advance') ? '<button type="button" data-command="advance" class="nb-primary">次の行動へ</button>' : ''}</section>
-        <section class="nb-order" aria-label="行動順"><span class="nb-order-label">行動順</span><ol>${orderHtml}</ol></section>
-        <p class="nb-intent" data-intent data-intent-kind="${intent?.kind ?? 'NONE'}">${intentBadge}${esc(monarchBattle ? monarchIntent : intentText)}${monarchBattle && monarchResponse ? '<br>' + esc(monarchResponse) : ''}</p>
-      </div>
-
-      <!-- Tactical Mode Pill Bar (Floating HUD) -->
-      <div class="nt-tabs" role="group" aria-label="戦闘の表示">${tabs.map(([id, title]) =>
-        `<button type="button" data-battle-panel="${id}" aria-pressed="${field === id}"${id === 'form' && form?.kind === 'READY' ? ' data-form-ready="true"' : ''}>${title}</button>`).join('')}</div>
-
-      ${battleStageHtml}
-      ${field === 'actions' && allyTarget ? `<div class="nb-ally-target-box">${allyTarget}</div>` : ''}
-      ${actionDeckHtml}
-    </main>` };
+  const companions=battle.participants.filter(a=>a.role==='UNDEAD'||a.role==='RESCUE');
+  return {ready,commands,cueText,monarchBattle,
+    html:`<main class="no-stage nt-stage nc-battle"${monarchBattle?' data-monarch-layout':''} data-phase="${battle.phase}" data-revision="${save.revision}" data-form="${form?.kind??''}" data-intent-kind="${intent?.kind??'NONE'}">
+      <header class="nb-location nc-battle-location"><h1 tabindex="-1">${esc(where)}</h1><span data-count>${battle.count} CTB</span></header>
+      <section class="nb-decision nc-battle-decision"${ready?' data-ready="true"':''}>
+        <h2>${battle.phase==='SETTLED'?'戦闘の決着':paused?'世界時間は停止中':ready?'主人公の手番 / 判断中は時間停止':esc(name(battle.activeId??''))+'の行動'}</h2>
+        ${resumed?'<p class="nb-resume">保存した行動順で再開。</p>':''}${statusText?'<p>'+esc(statusText)+'</p>':''}
+        ${paused?'<button type="button" data-command="world-pause">世界時間を再開</button>':''}
+      </section>
+      <section class="nc-battle-threat" aria-label="予兆と対処">
+        <p data-intent data-intent-kind="${intent?.kind??'NONE'}">${esc(intent?`${intent.kind==='HEAVY'?'強撃':commanderDuel?'崩しの一撃':'呪詛'} → ${name(intent.targetId)} / あと ${Math.max(0,intent.resolveAt-battle.count)} CTB / 発動 ${intent.resolveAt} CTB`:'公開された予兆なし')}</p>
+        <p data-intent-response>${esc(response)}</p>${duelProgress}
+      </section>
+      <section class="nc-battle-resources" aria-label="戦闘中の資源">${vital(protagonist)}${vital(enemy)}
+        ${companions.length?`<details><summary>死霊・救援の資源と状態（${companions.length}体）</summary>${companions.map(vital).join('')}</details>`:''}</section>
+      <section class="nb-order" aria-label="行動順"><span class="nb-order-label">行動順</span><ol>${orderHtml}</ol></section>
+      <div class="nc-battle-art">${battleArtwork(save,id=>id===enemy.id?enemyLabel:name(id))}</div>
+      ${cueMarkup}
+      <div class="nt-tabs" role="group" aria-label="戦闘の表示">${tabs.map(([id,title])=>`<button type="button" data-battle-panel="${id}" aria-pressed="${field===id}">${title}</button>`).join('')}</div>
+      <section class="nc-order-summary" aria-label="指示と同時確定">
+        <p data-confirmed-directive>実行待ちの指示：${esc(pendingLabel)}</p>
+        ${draft?'<p data-directive-draft>未確定：'+esc(draft)+'</p>':''}
+      </section>
+      ${field==='actions'?allyTarget:''}${actionDeckHtml}
+    </main>`};
 }

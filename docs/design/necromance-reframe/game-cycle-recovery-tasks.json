@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-13-gc02-complete-1",
+  "revision": "2026-11-13-gc03-complete-1",
   "scope": "GAME_CYCLE_RECOVERY_NOT_GAME_RULESET",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
@@ -216,7 +216,7 @@
     {
       "id": "GC-03",
       "title": "戦闘の判断と冒険への接続",
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "dependsOn": [
         "GC-02"
       ],
@@ -237,7 +237,8 @@
         "docs/design/necromance-reframe/game-cycle-ux-review-2026-11-12.md",
         "docs/specs/necromance_rules_authority_spec.md",
         "docs/specs/necromance_save_event_contract_spec.md",
-        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-02/review.md"
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-02/review.md",
+        "docs/specs/necromance_tactical_ui_spec.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/TacticalBattle.ts",
@@ -257,7 +258,10 @@
         "packages/ui-client/",
         "scripts/",
         "package.json",
-        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12"
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/",
+        "docs/specs/necromance_verification_spec.md",
+        "docs/specs/necromance_tactical_ui_spec.md"
       ],
       "deliverables": [
         "行動・対象・指示・予兆・費用の判断UI",
@@ -270,9 +274,15 @@
       ],
       "verificationCommands": [
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
-        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node scripts/verify-necromance.mjs --profile cycle-battle-ui --output dist/necromance-verification/battle-cycle-UNIQUE"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-03/review.md",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-03/verification.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-03/run/report.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-03/run/battle-cycle-ui-tests/stdout.txt"
+      ],
       "remaining": []
     },
     {
@@ -298,7 +308,8 @@
         "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
         "docs/design/necromance-reframe/game-cycle-ux-review-2026-11-12.md",
         "docs/specs/necromance_rules_authority_spec.md",
-        "docs/specs/necromance_save_event_contract_spec.md"
+        "docs/specs/necromance_save_event_contract_spec.md",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-03/review.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/OpeningView.ts",
@@ -454,7 +465,8 @@
       ],
       "evidence": [],
       "remaining": [
-        "旧opening-ui等の探索select依存を可視候補操作へ移し、鍛冶を含む通常一周の全E2Eを再検証する。GC-02の限定プロファイルを全E2E合格としない"
+        "旧opening-ui等の探索select依存を可視候補操作へ移し、鍛冶を含む通常一周の全E2Eを再検証する。GC-02の限定プロファイルを全E2E合格としない",
+        "旧tactical-ui等の従来の寸法前提を再監査し、可視操作の全E2Eと画面基準を現行の表示・スクロールで検証する"
       ]
     },
     {

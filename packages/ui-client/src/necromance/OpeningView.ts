@@ -613,8 +613,11 @@ function preparation(save: NecromanceSave, values: Selections, button: Button) {
       (!view.contact && save.expedition.siteId === 'B0' ? controls(button('upgrade-world', '補給隊の取引に対応する', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_SUPPLY_CONTACT_VERSION })) : '');
   }
   if (category === 'recovery') {
+    const dispersed=save.ownership.ownedIds.filter(id=>save.actors.undeadById[id].dispersedExpeditionId!==null);
     return top + panel('<h2>主人公と死霊の回復</h2>' + stats(save, save.identity.protagonistId) +
       '<p>主人公と離散していない死霊のHPとSPを回復します。</p>' + detail('条件', noFee)) +
+      (dispersed.length?panel('<h2>離散した死霊の再構成</h2><p>安全点で同じ核・個体から再構成します。同じ遠征への再投入はできません。</p>'+
+        dispersed.map(id=>'<p>'+esc(save.actors.undeadById[id].name)+'</p>'+button('recovery-reconstruct-'+id,'この個体を再構成する',{kind:'RECONSTRUCT',individualId:id})).join('')):'')+
       '<div class="no-footer">' + controls(nav('home', '拠点へ戻る'), button('recover', '回復する', { kind: 'RECOVER' })) + '</div>';
   }
   if (category === 'weapon') {
@@ -1081,6 +1084,18 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     }
   }
 
+  const failed=save.combat?.phase==='SETTLED'&&['DEFEAT','RETREAT'].includes(save.combat.outcome??'');
+  const recovery=failed&&['home','explore'].includes(tab)?`<section class="nc-recovery" aria-label="再挑戦の準備">
+    <h2>${save.combat!.outcome==='DEFEAT'?'敗北後の立て直し':'撤退後の立て直し'}</h2>
+    <p>現在地：${esc(site)} / ${save.expedition.location==='SAFE'?'安全点':'遠征中'}。帰還・再読込だけでは回復しません。</p>
+    <p>所持死霊 ${save.ownership.ownedIds.length}体 / ${save.inventory.wallet.col} Col。個体と育成は保存されています。</p>
+    ${stats(save,save.identity.protagonistId)}
+    <p>${save.expedition.location==='SAFE'?'回復・必要な再構成と準備を済ませ、探索から再挑戦できます。':'戦闘から退いただけで、まだ遠征中です。安全点への帰還を選んでください。'}</p>
+    ${controls(save.expedition.location==='FIELD'?button('recovery-return','帰還して準備する',{kind:save.campaign?.active?'CAMPAIGN_RETURN':'RETURN'}):
+      '<button type="button" data-recovery-go="recovery">回復・再構成を確認</button>',
+      '<button type="button" data-recovery-go="training">技と準備を見直す</button>')}
+    </section>`:'';
+
   // primaryAction のコマンド登録
   if (primaryAction?.operation) {
     const reason = unavailable(save, primaryAction.operation);
@@ -1098,6 +1113,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         <h1 tabindex="-1" class="nb-stage-title">${esc(site)}</h1>
       </header>
       <div role="status" class="no-notice" ${notice ? '' : 'hidden'}>${esc(notice)}</div>
+      ${recovery}
       ${content}
     </main>`,
   };

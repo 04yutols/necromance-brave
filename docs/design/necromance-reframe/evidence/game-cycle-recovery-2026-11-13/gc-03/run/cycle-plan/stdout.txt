@@ -1,0 +1,17 @@
+{
+  "scope": "GAME_CYCLE_RECOVERY_NOT_GAME_RULESET",
+  "revision": "2026-11-13-gc03-start-1",
+  "passed": true,
+  "current": [
+    "GC-03"
+  ],
+  "ready": [],
+  "statusCounts": {
+    "NOT_STARTED": 5,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 0,
+    "DONE": 3
+  },
+  "issueCoverage": 19,
+  "errors": []
+}

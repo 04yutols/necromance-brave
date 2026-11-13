@@ -419,6 +419,11 @@ root.addEventListener('click', async event => {
   if (needsReload) return;
   if ('start' in target.dataset && !save) { void commit(); return; }
   if (!save) return;
+  if (target.dataset.recoveryGo && !battleActive()) {
+    tab='prep';values.prepCategory=target.dataset.recoveryGo;
+    render(true);
+    return;
+  }
   if (target.dataset.routeChoice && tab === 'explore' && !battleActive() && !save.campaign?.active) {
     const choice = explorationChoices(save).find(item => item.id === target.dataset.routeChoice);
     if (choice) void commit(choice.operation);

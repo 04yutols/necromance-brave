@@ -1,0 +1,27 @@
+{
+  "scope": "GC03_VISIBLE_BATTLE_DECISION_AND_RECOVERY_WITH_SEPARATE_AUDIT_NOT_COMPLETE_CYCLE",
+  "passed": true,
+  "implementationBaseCommit": "dc4e528",
+  "profile": "cycle-battle-ui",
+  "steps": 14,
+  "battleBrowserTests": 6,
+  "explorationRegressionBrowserTests": 4,
+  "inputRegressionBrowserTests": 6,
+  "lifecycleTests": 9,
+  "combatRuntimeTests": 11,
+  "formRuntimeTests": 14,
+  "verificationGateTests": 23,
+  "gameGate": "NOT_READY",
+  "report": "run/report.json",
+  "reportSha256": "2f49c9e4d0507fa1d783ba21094367d86650187d5e316dc4b057be8ddb23a756",
+  "productionRulesChanged": false,
+  "rulesetVersionAndSaveSchemaChanged": false,
+  "realDeviceAndHumanPlay": "NOT_EXECUTED",
+  "remainingCycleTasks": [
+    "GC-04",
+    "GC-05",
+    "GC-06",
+    "GC-07",
+    "GC-08"
+  ]
+}
