@@ -1,0 +1,30 @@
+{
+  "scope": "GC04_COMMITTED_BATTLE_AND_JOURNEY_RESULTS_WITH_SEPARATE_EQUIPMENT_REPLAY_NOT_COMPLETE_CYCLE",
+  "passed": true,
+  "implementationBaseCommit": "14eeb38",
+  "profile": "cycle-results-ui",
+  "steps": 16,
+  "resultsBrowserTests": 6,
+  "battleRegressionBrowserTests": 6,
+  "explorationRegressionBrowserTests": 4,
+  "inputRegressionBrowserTests": 6,
+  "resultProjectionTests": 4,
+  "lifecycleTests": 9,
+  "combatRuntimeTests": 11,
+  "formRuntimeTests": 14,
+  "verificationGateTests": 23,
+  "gameGate": "NOT_READY",
+  "report": "run/report.json",
+  "reportSha256": "497988648e03843bc724ddb644817a849c8afa44d7157ef3fa342671cdda6199",
+  "newReadOnlyRuntimeApi": true,
+  "productionRulesChanged": false,
+  "saveCodecChanged": false,
+  "rulesetVersionAndSaveSchemaChanged": false,
+  "realDeviceAndHumanPlay": "NOT_EXECUTED",
+  "remainingCycleTasks": [
+    "GC-05",
+    "GC-06",
+    "GC-07",
+    "GC-08"
+  ]
+}

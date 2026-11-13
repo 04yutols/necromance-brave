@@ -2,8 +2,9 @@ import { CardinalFloorScaler, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_
   hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning, NecromanceOpeningRules, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
 import type { NecromanceCore, NecromancePolicy, NecromanceEquipmentSlot, NecromanceEquipmentItem } from '@necromance/cardinal-engine';
 import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
-  actorStats18 } from '@necromance/core-runtime';
-import type { Loadout, NecromanceSave, Operation } from '@necromance/core-runtime';
+  actorStats18, projectNecromanceResults } from '@necromance/core-runtime';
+import type { Loadout, NecromanceSave, Operation, NecromanceResults } from '@necromance/core-runtime';
+import {battleResultView,journeyResultCard,resultHistoryView} from './ResultsView.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
 import { completedObjectives, explorationChoices, explorationKind, explorationPreview, recommendedExplorationChoice, objective, unavailable } from './OpeningChoices.js';
@@ -692,12 +693,13 @@ function preparation(save: NecromanceSave, values: Selections, button: Button) {
     '<div class="no-footer">' + controls(nav('home', '拠点へ戻る'), nav('roster', '死霊を選ぶ')) + '</div>';
 }
 
-function quests(save: NecromanceSave, values: Selections, button: Button) {
-  const categories = [['goal', '現在の目的'], ['completed', '達成した依頼'], ['story', '見聞きした物語']] as const;
+function quests(save: NecromanceSave, values: Selections, button: Button, results:NecromanceResults) {
+  const categories = [['goal', '現在の目的'], ['completed', '達成した依頼'], ['story', '見聞きした物語'],['results','冒険の記録']] as const;
   const story = projectNecromanceStory(save, 'HISTORY');
   const entry = story.entries.find(item => item.entryId === story.cursor?.entryId);
-  const category = entry ? 'story' : selected(categories, values.questCategory);
+  const category = values.questCategory==='results'?'results':entry ? 'story' : selected(categories, values.questCategory);
   const top = controls(choice('questCategory', '依頼のカテゴリ', categories, category));
+  if(category==='results')return top+resultHistoryView(save,results,values.journeyResult);
   if (category === 'goal') return top + goal(save) + controls(nav('explore', '探索を開く'));
   if (category === 'completed') {
     const results = completedObjectives(save);
@@ -906,8 +908,9 @@ function campaignExploration(save: NecromanceSave, values: Selections, button: B
       controls(button('campaign-return', '縁辺の拠点へ帰還', { kind: 'CAMPAIGN_RETURN' })) + '</div>') + '</section>';
 }
 
-function exploration(save: NecromanceSave, values: Selections, button: Button) {
-  if (save.campaign?.active) return campaignExploration(save, values, button);
+function exploration(save: NecromanceSave, values: Selections, button: Button, results:NecromanceResults) {
+  const resultHtml=results.lastBattle?battleResultView(results.lastBattle,save):'';
+  if (save.campaign?.active) return resultHtml+campaignExploration(save, values, button);
   const progress = getNecromanceOpeningProgress(save), choices = explorationChoices(save);
   const recommended = recommendedExplorationChoice(save, choices);
   const routes: RouteChoiceItem[] = choices.map(item => {
@@ -934,10 +937,10 @@ function exploration(save: NecromanceSave, values: Selections, button: Button) {
     (save.presentation?.narrative?.cursor?controls(nav('quests','読んでいる物語へ戻る')):'');
   return AbyssDescentComponent.render({location:progress.location.label,depth:progress.location.depth,safe:progress.location.safe,
     objective:objective(save),time:world?'世界時間 '+world.tick+' tick'+(world.pauseReasons.length?' / 停止中':''):'世界時計はこの保存では未対応',
-    party,routes,knownEdges,contextHtml});
+    party,routes,knownEdges,contextHtml,resultHtml});
 }
 
-export function openingView(save: NecromanceSave, tab: Tab, values: Selections, notice: string) {
+export function openingView(save: NecromanceSave, tab: Tab, values: Selections, notice: string, results=projectNecromanceResults(save)) {
   const commands = new Map<string, Operation>();
   const button: Button = (id, label, operation, reason = unavailable(save, operation)) => {
     if (!reason) commands.set(id, operation);
@@ -964,7 +967,11 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       break;
     }
     case 'quests': {
-      content = quests(save, values, button);
+      content = quests(save, values, button,results);
+      if(values.questCategory==='results'){
+        primaryAction={id:'primary-result-prep',label:'出撃準備を整える',tab:'prep'};
+        break;
+      }
       const story = projectNecromanceStory(save, 'HISTORY');
       const curEntry = story.entries.find(item => item.entryId === story.cursor?.entryId);
       if (curEntry && story.cursor) {
@@ -991,7 +998,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       break;
     }
     case 'explore': {
-      content = exploration(save, values, button);
+      content = exploration(save, values, button,results);
       if (save.campaign?.active) {
         const campaign = projectNecromanceCampaign(save);
         const pending = getNecromanceOpeningProgress(save).pendingAcquisitions[0];
@@ -1095,6 +1102,8 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       '<button type="button" data-recovery-go="recovery">回復・再構成を確認</button>',
       '<button type="button" data-recovery-go="training">技と準備を見直す</button>')}
     </section>`:'';
+  const lastJourney=results.journeys.at(-1);
+  const reportCard=tab==='home'&&lastJourney?journeyResultCard(lastJourney):'';
 
   // primaryAction のコマンド登録
   if (primaryAction?.operation) {
@@ -1114,6 +1123,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       </header>
       <div role="status" class="no-notice" ${notice ? '' : 'hidden'}>${esc(notice)}</div>
       ${recovery}
+      ${reportCard}
       ${content}
     </main>`,
   };

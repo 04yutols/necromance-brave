@@ -187,6 +187,7 @@
         "packages/core-runtime/src/necromance/NecromanceCombat.ts",
         "packages/core-runtime/src/necromance/NecromanceForm.ts",
         "packages/core-runtime/src/necromance/NecromanceRegionalRuntime.ts",
+        "packages/core-runtime/src/necromance/NecromanceResults.ts",
         "packages/core-runtime/src/necromance/NecromanceRuntime.ts",
         "packages/core-runtime/src/necromance/NecromanceSaveCodec.ts",
         "packages/core-runtime/src/necromance/NecromanceSaveStore.ts",
@@ -536,7 +537,12 @@
     "scripts/sync-necromance-provenance.mjs",
     "scripts/sync-necromance-story.mjs",
     "scripts/verify-necromance.mjs",
-    "tsconfig.base.json"
+    "tsconfig.base.json",
+    "packages/ui-client/src/necromance/ResultsView.ts",
+    "packages/core-runtime/src/__tests__/necromance-results.test.ts",
+    "packages/ui-client/tests/necromance-results.spec.ts",
+    "docs/design/necromance-reframe/evidence/game-cycle-review-2026-11-12/preparation-fixtures-02/normal-base.json",
+    "docs/design/necromance-reframe/evidence/game-cycle-review-2026-11-12/preparation-fixtures-02/equipment-loot-base.json"
   ],
   "originals": [
     {

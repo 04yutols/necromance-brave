@@ -1,0 +1,9 @@
+{
+  "scope": "ISOLATED_EXISTING_AUDIT_REPLAY_NOT_NORMAL_PROGRESS",
+  "data": {
+    "active": "b92f97c68093987a88f2cf4fec6dd99a5a913a86b3a93253b153e3496f48b090",
+    "insufficientSpVisible": true,
+    "dismissalObserved": true
+  },
+  "digest": "eb0cb8a29ecd7d1d0b67b10a5d28c7b0f554e63d0f2755dcc70824c1e01ae8c4"
+}

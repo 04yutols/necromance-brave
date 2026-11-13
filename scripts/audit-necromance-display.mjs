@@ -11,6 +11,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const ui = resolve(root, 'packages/ui-client');
 const playwright = createRequire(resolve(ui, 'package.json')).resolve('@playwright/test/cli');
 const suites = {
+  results: { files: ['necromance-results.spec.ts'], tests: 6, scope: 'VISIBLE_COMMITTED_RESULTS_WITH_SEPARATE_EQUIPMENT_REPLAY_NOT_FULL_CYCLE', timeout: 420000 },
   'battle-cycle': { files: ['necromance-battle-cycle.spec.ts'], tests: 6, scope: 'VISIBLE_BATTLE_DECISION_RECOVERY_AND_ISOLATED_AUDIT_NOT_FULL_CYCLE', timeout: 420000 },
   exploration: { files: ['necromance-exploration.spec.ts'], tests: 4, scope: 'VISIBLE_OPENING_EXPLORATION_AND_CHOICES_NOT_FULL_CYCLE' },
   'cycle-input': { files: ['necromance-cycle-input.spec.ts'], tests: 6, scope: 'VISIBLE_CYCLE_INPUT_RETURN_AND_RECOVERY_NOT_FULL_JOURNEY' },
@@ -58,7 +59,7 @@ try {
     const raw = await readFile(resolve(directory, path));
     artifacts.push({ path, sha256: sha(raw), bytes: raw.length });
   }
-  if (suite === 'cycle-input' || suite === 'exploration' || suite === 'battle-cycle') {
+  if (suite === 'cycle-input' || suite === 'exploration' || suite === 'battle-cycle' || suite === 'results') {
     const proofs = artifacts.filter(a => a.path.endsWith('/proof.json'));
     const screens = artifacts.filter(a => suite === 'cycle-input' ? a.path.endsWith('/screen.png') : a.path.endsWith('.png'));
     const complete = passed && proofs.length === settings.tests &&

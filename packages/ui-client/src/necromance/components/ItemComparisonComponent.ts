@@ -1,3 +1,6 @@
+import {uiEscape as esc} from '../../UIPrimitives.js';
+import type {NecromanceEquipmentItem} from '@necromance/cardinal-engine';
+
 /**
  * Necromance Brave - Loot & Equipment Comparison Component
  * Document Contract: NB-UIUX-ZERO-BASE-2.0.0
@@ -39,6 +42,15 @@ export interface ItemComparisonOptions {
 }
 
 export class ItemComparisonComponent {
+  /** A committed item is already owned. This view offers no grant or field equip. */
+  static readOnly(current:NecromanceEquipmentItem|undefined,candidate:NecromanceEquipmentItem) {
+    const rows=[['maxHp','HP'],['patk','物理攻撃'],['pdef','物理防御'],['matk','術式攻撃'],['mdef','術式防御'],['agi','速度']] as const;
+    return `<section class="nc-item-comparison" aria-label="獲得武具の比較"><h3>${esc(candidate.name)}</h3>
+      <p>現在装着：${esc(current?.name??'装着なし')} / 武具単体の能力を比較します。</p>
+      <table><thead><tr><th>能力</th><th>現在装着</th><th>獲得時</th></tr></thead><tbody>${rows.map(([key,label])=>
+        `<tr><th scope="row">${label}</th><td>${current?.stats[key]??'—'}</td><td>${candidate.stats[key]}</td></tr>`).join('')}</tbody></table>
+      <p>装着・強化・分解は、安全点の武具画面で確認できます。</p></section>`;
+  }
   private container: HTMLElement;
   private options: ItemComparisonOptions;
 
@@ -131,7 +143,7 @@ export class ItemComparisonComponent {
           </button>
           <button type="button" class="nb-comp-btn is-dismantle" data-comp-action="dismantle">
             <span class="nb-btn-title">分解して魂石化</span>
-            <span class="nb-btn-sub">+${newDrop.dismantleSouls ?? 80} 魂石獲得</span>
+            <span class="nb-btn-sub">${newDrop.dismantleSouls===undefined?'分解結果は準備画面で確認':esc('+'+newDrop.dismantleSouls+' Col')}</span>
           </button>
         </div>
         <button type="button" class="nb-comp-btn is-keep" data-comp-action="keep">

@@ -1,0 +1,77 @@
+import {NecromanceRules} from '@necromance/cardinal-engine';
+import type {NecromanceBattleResult,NecromanceJourneyResult,NecromanceResults,NecromanceSave} from '@necromance/core-runtime';
+import {uiEscape as esc} from '../UIPrimitives.js';
+import {ItemComparisonComponent} from './components/ItemComparisonComponent.js';
+import {projectNecromanceStory,projectNecromanceCampaign} from '@necromance/core-runtime';
+import {completedObjectives,objective} from './OpeningChoices.js';
+
+const outcomes={VICTORY:'勝利',DEFEAT:'敗北',RETREAT:'撤退'};
+const states={IN_PROGRESS:'冒険中',RETURNED:'帰還',DEFEAT:'敗北・安全点へ退避'};
+const signed=(n:number)=>(n>=0?'+':'')+n;
+export const battleResultText=(b:NecromanceBattleResult)=>outcomes[b.outcome]+(b.outcome==='VICTORY'?' +'+b.col+' Col / 成長 +'+b.xp+' XP':' / 勝利報酬なし');
+const go=(id:string,label:string,itemId?:string)=>`<button type="button" data-result-go="${id}"${itemId?' data-result-item="'+esc(itemId)+'"':''}>${esc(label)}</button>`;
+const growth=(battles:NecromanceBattleResult[],save:NecromanceSave)=>{
+  const rows=new Map<string,{name:string;before:{level:number;xp:number};after:{level:number;xp:number};xp:number;discarded:number}>();
+  for(const b of battles)for(const g of b.grants){
+    const key=g.recipientId+'_'+g.track,old=rows.get(key);
+    rows.set(key,{name:g.track==='HERO'?'勇者':g.track==='NECROMANCY'?'死霊術':save.actors.undeadById[g.recipientId]?.name??'育成した個体',
+      before:old?.before??g.before,after:g.after,xp:(old?.xp??0)+b.xp,discarded:(old?.discarded??0)+g.discardedXp});
+  }
+  return rows.size?`<ul>${[...rows.values()].map(g=>`<li>${esc(g.name)} Lv.${g.before.level} → ${g.after.level} / +${g.xp} XP${g.discarded?'（上限で破棄 '+g.discarded+'）':''}</li>`).join('')}</ul>`:'<p>成長の付与はありません。</p>';
+};
+function bodies(battles:NecromanceBattleResult[],save:NecromanceSave) {
+  const list=battles.flatMap(b=>b.body?[b.body]:[]);
+  return list.length?`<ul>${list.map(body=>{
+    const unit=body.individualId?save.actors.undeadById[body.individualId]:undefined;
+    return `<li data-result-body="${esc(body.opportunityId)}">${esc(NecromanceRules.species(body.speciesId).skeletonDefinition.nameJa)}：${body.choice==='ACQUIRE'?
+      esc(unit?.name??'獲得した個体')+'を獲得済み。'+(unit?save.ownership.deployedIds.includes(unit.individualId)?'現在は配備中。':'現在は待機中。':'現在は所持していません。'):
+      body.choice==='MATERIAL'?'素材採取済み':body.choice==='PASS'?'見送り済み':'身体の扱いが未選択'}
+      ${unit?go('individual','この個体を確認',unit.individualId):''}</li>`;
+  }).join('')}</ul>`:'<p>通常獲得できる身体はありません。</p>';
+}
+function drops(battles:NecromanceBattleResult[],save:NecromanceSave) {
+  const list=battles.flatMap(b=>b.drops);
+  return list.length?list.map(d=>{
+    const current=save.inventory.equipment?.items.find(i=>i.id===save.inventory.equipment!.equipped[d.item.slot]);
+    const owned=save.inventory.equipment?.items.find(i=>i.id===d.item.id);
+    return `<details data-result-drop="${esc(d.item.id)}"><summary>${esc(d.item.name)} / ${d.autoDismantled?'所持上限で自動分解':owned?'獲得済み':'現在は所持なし'}</summary>
+      ${d.autoDismantled?'<p>+'+d.colGained+' Col / 研究素材 +'+d.remnantsGained+'。通貨計に含まれます。</p>':
+        ItemComparisonComponent.readOnly(current,d.item)+(owned?go('equipment','武具を確認',d.item.id):'<p>獲得時の記録です。再取得は行いません。</p>')}</details>`;
+  }).join(''):'<p>新規武具はありません。</p>';
+}
+export function battleResultView(b:NecromanceBattleResult,save:NecromanceSave) {
+  return `<details class="nc-battle-result" data-battle-result="${esc(b.id)}"><summary>直前の戦闘：${esc(battleResultText(b))}</summary>
+    ${growth([b],save)}<p>戦闘のSP支出 ${b.spSpent} / 解決行動 ${b.actions}回。</p>
+    ${bodies([b],save)}${drops([b],save)}<p>成果は確定・保存済みです。そのまま冒険を続けられます。</p></details>`;
+}
+export function journeyResultCard(j:NecromanceJourneyResult) {
+  return `<section class="nc-result-card" aria-label="冒険の結果"><h2>${states[j.status]} / 冒険の記録</h2>
+    <p>到達深度 ${j.highestDepth} / 記録地点：${esc(j.location)}</p><p>勝利 ${j.battles.filter(b=>b.outcome==='VICTORY').length}戦 / 収入 +${j.colGained} Col・支出 ${j.colSpent} Col</p>
+    <button type="button" data-result-open="${esc(j.id)}">今回の成果・消耗を確認</button></section>`;
+}
+export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,id?:string) {
+  const journey=results.journeys.find(j=>j.id===id)??results.journeys.at(-1);
+  if(!journey)return '<section class="nc-result-history"><h2>冒険の記録</h2><p>出発後の成果と消耗をここに記録します。</p></section>';
+  const growthRows=growth(journey.battles,save),last=journey.battles.at(-1);
+  const resultIds=new Set(journey.storyResults.map(r=>r.resultId)),definitions=new Set(journey.storyResults.map(r=>r.definitionId));
+  const achievements=[...new Set([...completedObjectives(save).filter(o=>definitions.has(o.id)).map(o=>o.title),
+    ...projectNecromanceStory(save,'HISTORY').entries.filter(e=>resultIds.has(e.sourceResultId)).map(e=>e.title)])];
+  return `<section class="nc-result-history" aria-label="冒険リザルト" data-journey-result="${esc(journey.id)}">
+    <h2>${states[journey.status]} / 冒険の成果</h2><p>${esc(journey.from)} → ${esc(journey.location)} / 到達深度 ${journey.highestDepth}</p>
+    <p>今回の勝利 ${journey.battles.filter(b=>b.outcome==='VICTORY').length}戦${last?' / 最後の戦闘は'+outcomes[last.outcome]:''}。</p>
+    <p data-result-opening>序盤の調査：${journey.openingComplete?'達成済み':'未達。続きの調査が残っています。'}</p>
+    <h3>収入と支出</h3><p data-result-wallet>収入 +${journey.colGained} Col / 支出 ${journey.colSpent} Col / 収支 ${signed(journey.colGained-journey.colSpent)} Col</p>
+    <p>研究素材 +${journey.remnantsGained} / 消費 ${journey.remnantsSpent}。</p>
+    <h3>成長</h3>${growthRows}<h3>獲得した個体と身体</h3>${bodies(journey.battles,save)}
+    <h3>獲得した武具</h3>${drops(journey.battles,save)}
+    <h3>消耗と手当て</h3><p>戦闘のSP支出 ${journey.battles.reduce((n,b)=>n+b.spSpent,0)} / 携行薬 ${journey.medicineUsed}個使用 / 回復 ${journey.recoveries}回。</p>
+    ${journey.startTick!==null&&journey.endTick!==null?'<p>世界時間の経過 '+(journey.endTick-journey.startTick)+' tick。</p>':''}
+    <ul>${journey.resources.map(r=>`<li>${esc(r.name)}：${r.before?'出発時 HP '+r.before.hp+' / SP '+r.before.sp:'今回の新規個体'} → 終了時 HP ${r.after.hp}/${r.maxHp} / SP ${r.after.sp}/${r.maxSp}${r.dispersed?' / 離散':''}</li>`).join('')}</ul>
+    <p>数値は冒険終了時点（冒険中は現在まで）の記録です。街での回復後の資源とは区別します。</p>
+    <details><summary>進行の詳細（${achievements.length}件）</summary>${achievements.length?'<ul>'+achievements.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>':'<p>新しく確定した本人の調査・事件はありません。</p>'}</details>
+    <p>現在の次の目的：${esc(save.campaign?.active?projectNecromanceCampaign(save).label+'で探索を続ける':objective(save))}</p>
+    <div class="no-controls">${go('recovery','回復・再構成へ')}${go('formation','死霊の編成へ')}${save.inventory.equipment?go('equipment','武具の準備へ'):''}${go('explore','続きの行き先を確認')}</div>
+    <details><summary>過去の冒険を見直す</summary>${[...results.journeys].reverse().map(j=>`<button type="button" data-result-open="${esc(j.id)}">${states[j.status]} / ${esc(j.location)} / ${j.battles.length}戦</button>`).join('')}</details>
+    <p>閲覧で報酬は再付与されません。獲得物はすでに所持へ反映されています。</p>
+  </section>`;
+}

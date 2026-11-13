@@ -20,6 +20,7 @@ export interface AbyssDescentProps {
   routes: RouteChoiceItem[];
   knownEdges: {from: string; to: string}[];
   contextHtml: string;
+  resultHtml?: string;
 }
 
 /** Displays projected opening choices; gameplay and previews remain Runtime-owned. */
@@ -53,6 +54,7 @@ export class AbyssDescentComponent {
         <span>${props.depth===null?'拠点':'深度 '+props.depth} / ${props.safe?'安全点':'遠征中'}</span></div>
       <section class="nc-objective" aria-label="現在の目的"><small>現在の目的</small><h2>${esc(props.objective)}</h2></section>
       ${renderGroups(true)}
+      ${props.resultHtml??''}
       <div class="nc-expedition-time">${esc(props.time)}。確定した行動と戦闘の経過で進みます。</div>
       ${this.resources(props.party)}
       ${props.knownEdges.length?`<details class="nc-known-map"><summary>確認済みの地図と帰路</summary>

@@ -2596,3 +2596,14 @@
 #nb-opening .nc-recovery { padding:.5rem; border:1px solid #b79060; background:#282724; }
 #nb-opening .nc-recovery p { font-size:.8rem; line-height:1.45; }
 #nb-opening .nc-recovery .no-controls { margin-top:.35rem; }
+
+/* Committed results are optional reading, with no reward-claim step. */
+#nb-opening .nc-battle-result, #nb-opening .nc-result-card, #nb-opening .nc-result-history { padding:.5rem; border:1px solid #69735a; border-radius:5px; background:#182526; font-size:.8rem; line-height:1.5; }
+#nb-opening .nc-battle-result summary, #nb-opening .nc-result-history summary { min-height:44px; display:flex; align-items:center; cursor:pointer; color:#ebd7a9; }
+#nb-opening .nc-result-history h3 { margin:.6rem 0 .2rem; font-size:.9rem; color:#e5cf98; }
+#nb-opening .nc-result-history ul, #nb-opening .nc-battle-result ul { padding-left:1.1rem; }
+#nb-opening .nc-result-history li, #nb-opening .nc-battle-result li { margin-block:.35rem; }
+#nb-opening .nc-result-history button, #nb-opening .nc-battle-result button, #nb-opening .nc-result-card button { margin-top:.3rem; min-height:44px; font-size:.8rem; }
+#nb-opening .nc-result-history details { margin-block:.4rem; border-top:1px solid #455349; }
+#nb-opening .nc-item-comparison table { width:100%; border-collapse:collapse; font-size:.75rem; }
+#nb-opening .nc-item-comparison th, #nb-opening .nc-item-comparison td { padding:.3rem; border-bottom:1px solid #455349; text-align:left; }

@@ -1,5 +1,7 @@
 # NB1-08 エージェント用の検証入口と完了ゲート
 
+> 2026-11-13追加: `node scripts/verify-necromance.mjs --profile cycle-results-ui --output dist/necromance-verification/results-UNIQUE` はGC-04の確定履歴投影、戦果・冒険の記録、三択後の結果、敗北、表示/再読込と再出発時の非重複を監査する。既存の装備版保存を使う隔離比較と、通常の可視UI到達は分ける。GC-01〜03とRuntimeの回帰も行い、武具版への通常導線・鍛冶・全一周・初見・実機の合格には代用しない。
+
 > 2026-11-13追加: `node scripts/verify-necromance.mjs --profile cycle-battle-ui --output dist/necromance-verification/battle-cycle-UNIQUE` はGC-03の予兆・対象・SP・未確定指示と確定予約、通常戦闘の自動進行・保存再開、敗北/撤退後の回復導線を検証する。既存監査保存からの限定指示・魔神化の隔離確認を通常進行と分離し、GC-01/02と獲得保存・戦闘・形態・検証ゲートの回帰も行う。初見・実機・全章・一周の合格には代用しない。
 
 > 2026-11-13追加: `cycle-exploration-ui` はGC-02の正規候補・目的・資源・時間表示、身体の三択、任意再戦と前進、通常開始から序盤帰還・次の地域への到達を可視UIで検証し、GC-01の入力回帰も実行する。`node scripts/verify-necromance.mjs --profile cycle-exploration-ui --output dist/necromance-verification/exploration-UNIQUE` を使用する。初見の理解、全章、鍛冶・遠征総決算・全サイクルの合格へ広げない。

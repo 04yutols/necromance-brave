@@ -1,5 +1,5 @@
 import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
-import { IndexedDbNecromanceAdapter, NecromanceSaveStore } from '@necromance/core-runtime';
+import { IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { BattlePlayback, committedBattleCues, describeBattleCue } from './BattlePlayback.js';
@@ -9,6 +9,7 @@ import { diagnostic, explorationChoices, openingCommand, openingError } from './
 import { nav, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
 import { strongholdBackdropSvg } from './ZeroBaseArt.js';
+import {battleResultText} from './ResultsView.js';
 import './zero-base-tokens.css';
 import './zero-base-components.css';
 import '../ui-theme.css';
@@ -21,6 +22,7 @@ if (root) root.classList.add('nb-zero-base-root');
 const store = new NecromanceSaveStore(new IndexedDbNecromanceAdapter(indexedDB));
 const values: Selections = {};
 const playback = new BattlePlayback();
+const results = new NecromanceResultsProjector();
 let battleChoices: BattleChoices = {};
 let save: NecromanceSave | undefined;
 let tab: Tab = 'home';
@@ -178,7 +180,7 @@ function render(preserveFocus = false) {
     root.innerHTML = frame(view.html + (notice ? `<p role="status" class="no-notice">${esc(notice)}</p>` : ''), '');
     playback.attachSword(root, save);
   } else {
-    const view = openingView(save, tab, values, notice);
+    const view = openingView(save, tab, values, notice,results.read(save));
     commands = view.commands;
     currentPrimaryAction = view.primaryAction;
     let primaryHtml = '';
@@ -204,6 +206,7 @@ function load(): Promise<void> {
   loadPromise = (async () => {
     try {
       save = await store.load();
+      if(save)results.read(save);
       playback.cues = [];
       if (save && save.rules.rulesetVersion !== NECROMANCE_NARRATIVE_VERSION && !isNecromanceWorldVersion(save.rules.rulesetVersion)) {
         needsReload = true;
@@ -253,6 +256,7 @@ async function commit(operation?: Operation) {
       const result = await store.dispatch(openingCommand(save, operation));
       tSaved = performance.now();
       save = store.snapshot();
+      results.observe(before,save);
       playback.cues = committedBattleCues(before, save, result);
       const routineUndead = operation.kind === 'ADVANCE' && before.campaign?.active && before.combat && save.combat?.phase !== 'SETTLED' &&
         (before.combat.depth === campaignThroneApproachRules.defenseDepth || before.combat.depth === campaignFinaleRules.depth) &&
@@ -279,14 +283,19 @@ async function commit(operation?: Operation) {
       else if (operation.kind === 'RECOVER') notice = '主人公と離散していない死霊のHPとSPを回復しました。';
       else if (wasFighting && !battleActive()) {
         finishingHit = tab === 'explore' && playback.canPlaySword(save);
-        notice = save.combat?.outcome === 'VICTORY' ? '戦闘に勝利しました。' :
+        const battleResult=results.read(save).lastBattle;
+        notice = save.combat?.outcome === 'VICTORY' && battleResult ? battleResultText(battleResult) :
           save.combat?.outcome === 'DEFEAT' ? '安全点に退避しました。準備で回復できます。' : '戦闘から退きました。';
         const finalCue = playback.cues.at(-1);
-        if (finalCue) notice += ' ' + describeBattleCue(finalCue, id => {
+        if (finalCue && save.combat?.outcome!=='VICTORY') notice += ' ' + describeBattleCue(finalCue, id => {
           if (id === before.identity.protagonistId) return '主人公';
           return before.actors.undeadById[id]?.name ?? (before.combat?.participants.find(actor => actor.id === id)?.role === 'RESCUE' ? '救援対象' : '敵');
         }, abilityName);
-      } else if (operation.kind === 'ACQUIRE') notice = '身体の扱いを確定しました。';
+      } else if (operation.kind === 'ACQUIRE') {
+        const body=save.ownership.opportunities.find(o=>o.opportunityId===operation.opportunityId);
+        notice=operation.choice==='ACQUIRE'&&body?.individualId?save.actors.undeadById[body.individualId].name+'を獲得しました。安全点で配備できます。':
+          operation.choice==='MATERIAL'?'研究素材を採取しました。':'身体を見送りました。';
+      }
       resumed = false;
     }
   } catch (error) {
@@ -419,6 +428,21 @@ root.addEventListener('click', async event => {
   if (needsReload) return;
   if ('start' in target.dataset && !save) { void commit(); return; }
   if (!save) return;
+  if(target.dataset.resultOpen){
+    tab='quests';values.questCategory='results';values.journeyResult=target.dataset.resultOpen;render(true);return;
+  }
+  if(target.dataset.resultGo){
+    const go=target.dataset.resultGo;
+    if(go==='explore')tab='explore';
+    else if(go==='individual'||go==='formation'){
+      tab='roster';values.rosterCategory='all';if(target.dataset.resultItem)values['roster-all']=target.dataset.resultItem;
+    }else {
+      tab='prep';values.prepCategory=go;
+      const item=save.inventory.equipment?.items.find(i=>i.id===target.dataset.resultItem);
+      if(go==='equipment'&&item)values.equipmentSlot=item.slot;
+    }
+    render(true);return;
+  }
   if (target.dataset.recoveryGo && !battleActive()) {
     tab='prep';values.prepCategory=target.dataset.recoveryGo;
     render(true);

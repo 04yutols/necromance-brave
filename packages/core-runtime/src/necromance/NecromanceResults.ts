@@ -1,0 +1,119 @@
+import {NecromanceOpeningRules} from '@necromance/cardinal-engine';
+import type {NecromanceEquipmentItem} from '@necromance/cardinal-engine';
+import {createNecromanceGame,applyNecromanceCommand,actorStats} from './NecromanceRuntime.js';
+import type {NecromanceSave,Command,GrowthReceipt,Opportunity,Resource} from './NecromanceState.js';
+import {projectNecromanceWorld} from '../world/NecromanceWorldRuntime.js';
+import {projectNecromanceCampaign} from '../narrative/NecromanceCampaignRuntime.js';
+
+export interface NecromanceBattleResult {
+  id:string; encounterId:string; outcome:'VICTORY'|'DEFEAT'|'RETREAT'; col:number; xp:number;
+  grants:GrowthReceipt[]; spSpent:number; actions:number; count:number;
+  body:Opportunity|null;
+  drops:{item:NecromanceEquipmentItem; autoDismantled:boolean; colGained:number; remnantsGained:number}[];
+}
+export interface NecromanceResultResource {
+  ownerId:string; name:string; before:Resource|null; after:Resource; maxHp:number; maxSp:number; dispersed:boolean;
+}
+export interface NecromanceJourneyResult {
+  /** The departure's existing command ID identifies this derived view, not a new reward. */
+  id:string; startRevision:number; endRevision:number; status:'IN_PROGRESS'|'RETURNED'|'DEFEAT';
+  from:string; location:string; highestDepth:number; startTick:number|null; endTick:number|null;
+  colGained:number; colSpent:number; remnantsGained:number; remnantsSpent:number;
+  medicineUsed:number; recoveries:number; resources:NecromanceResultResource[];
+  storyResults:{resultId:string; definitionId:string}[]; openingComplete:boolean;
+  battles:NecromanceBattleResult[];
+}
+export interface NecromanceResults {
+  scope:'COMMITTED_HISTORY_PROJECTION_NOT_REWARD';
+  journeys:NecromanceJourneyResult[]; lastBattle:NecromanceBattleResult|null;
+}
+const location=(s:NecromanceSave)=>s.campaign?.active?projectNecromanceCampaign(s).label:
+  s.expedition.siteId?NecromanceOpeningRules.site(s.expedition.siteId).label:'深度 '+s.expedition.depth;
+const medicine=(s:NecromanceSave)=>s.world?projectNecromanceWorld(s).contact?.medicine??0:0;
+const atBase=(s:NecromanceSave)=>s.expedition.siteId==='B0'&&!s.campaign?.active;
+
+/** Rebuilds from the same canonical replay as the save codec. No persisted fields or grants. */
+export class NecromanceResultsProjector {
+  private state?:NecromanceSave;
+  private data:NecromanceResults={scope:'COMMITTED_HISTORY_PROJECTION_NOT_REWARD',journeys:[],lastBattle:null};
+  private startingResources:Record<string,Resource>={};
+
+  read(save:NecromanceSave):NecromanceResults {
+    if(this.state!==save){
+      this.data={scope:'COMMITTED_HISTORY_PROJECTION_NOT_REWARD',journeys:[],lastBattle:null};
+      this.startingResources={};
+      let before=createNecromanceGame(save.receipts.initial);
+      for(const command of save.receipts.commands){
+        const after=applyNecromanceCommand(before,command).save;
+        this.append(before,after,command);before=after;
+      }
+      this.state=save;
+    }
+    return structuredClone(this.data);
+  }
+
+  /** Consume a committed transition to avoid replaying the history on every UI render. */
+  observe(before:NecromanceSave,after:NecromanceSave):void {
+    if(before===after||before.revision===after.revision)return;
+    const command=after.receipts.commands.at(-1);
+    if(this.state!==before||before.worldId!==after.worldId||after.revision!==before.revision+1||
+      after.receipts.commands.length!==before.receipts.commands.length+1||command?.expectedRevision!==before.revision){this.read(after);return;}
+    this.append(before,after,command);this.state=after;
+  }
+
+  private append(before:NecromanceSave,after:NecromanceSave,command:Command) {
+    const events=after.events.outbox.filter(e=>e.seq>=before.events.nextSeq);
+    let journey=this.data.journeys.at(-1);
+    const departing=command.operation.kind==='CAMPAIGN_ENTER'||
+      before.expedition.location==='SAFE'&&after.expedition.location==='FIELD';
+    if(departing&&journey?.status!=='IN_PROGRESS'){
+      journey={id:command.commandId,startRevision:before.revision,endRevision:after.revision,status:'IN_PROGRESS',
+        from:location(before),location:location(after),highestDepth:after.expedition.depth,
+        startTick:before.world?.tick??null,endTick:after.world?.tick??null,
+        colGained:0,colSpent:0,remnantsGained:0,remnantsSpent:0,medicineUsed:0,recoveries:0,
+        resources:[],storyResults:[],openingComplete:Boolean(after.story?.results.NBO_RETURN),battles:[]};
+      this.startingResources=structuredClone(before.inventory.resourcesByOwner);this.data.journeys.push(journey);
+    }
+    const settled=events.find(e=>e.kind==='COMBAT_SETTLED');
+    let battle:NecromanceBattleResult|undefined;
+    if(settled&&after.combat?.phase==='SETTLED'&&after.combat.outcome){
+      const growth=events.find(e=>e.kind==='GROWTH_GRANTED');
+      const reward=growth&&after.progression.rewards[String(growth.payload.rewardId)];
+      battle={id:settled.eventId,encounterId:after.combat.encounterId,outcome:after.combat.outcome,
+        col:after.combat.outcome==='VICTORY'?after.inventory.wallet.col-before.inventory.wallet.col:0,
+        xp:reward?after.combat.definition.xp:0,grants:reward?structuredClone(reward.grants):[],
+        spSpent:after.combat.control?.metrics.spSpent??0,actions:after.combat.actionCount,count:after.combat.count,
+        body:structuredClone(after.ownership.opportunities.find(o=>o.encounterId===after.combat!.encounterId)??null),
+        drops:events.filter(e=>e.kind==='EQUIPMENT_DROPPED').map(e=>({item:structuredClone(e.payload.item as NecromanceEquipmentItem),
+          autoDismantled:e.payload.autoDismantled===true,colGained:Number(e.payload.colGained??0),remnantsGained:Number(e.payload.remnantsGained??0)}))};
+      this.data.lastBattle=battle;
+    }
+    if(journey?.status!=='IN_PROGRESS')return;
+    if(battle)journey.battles.push(battle);
+    for(const b of journey.battles)if(b.body){
+      const current=after.ownership.opportunities.find(o=>o.opportunityId===b.body!.opportunityId);
+      if(current)b.body=structuredClone(current);
+    }
+    // Keep the compact last-battle view in sync after the exclusive body choice.
+    const last=journey.battles.at(-1);if(last&&this.data.lastBattle?.id===last.id)this.data.lastBattle=last;
+    const col=after.inventory.wallet.col-before.inventory.wallet.col,remnants=after.inventory.wallet.researchRemnants-before.inventory.wallet.researchRemnants;
+    journey.colGained+=Math.max(0,col);journey.colSpent+=Math.max(0,-col);
+    journey.remnantsGained+=Math.max(0,remnants);journey.remnantsSpent+=Math.max(0,-remnants);
+    if(command.operation.kind==='WORLD_USE_MEDICINE')journey.medicineUsed+=medicine(before)-medicine(after);
+    if(command.operation.kind==='RECOVER')journey.recoveries++;
+    journey.endRevision=after.revision;journey.endTick=after.world?.tick??null;journey.location=location(after);
+    journey.highestDepth=Math.max(journey.highestDepth,after.expedition.depth);
+    journey.openingComplete=Boolean(after.story?.results.NBO_RETURN);
+    journey.storyResults.push(...Object.values(after.story?.results??{}).filter(r=>r.ownerId===after.identity.protagonistId&&!before.story?.results[r.definitionId])
+      .map(r=>({resultId:r.resultId,definitionId:r.definitionId})));
+    journey.resources=[after.identity.protagonistId,...after.ownership.ownedIds].map(ownerId=>{
+      const stats=actorStats(after,ownerId),u=after.actors.undeadById[ownerId];
+      return {ownerId,name:u?.name??after.identity.name,before:structuredClone(this.startingResources[ownerId]??null),
+        after:structuredClone(after.inventory.resourcesByOwner[ownerId]),maxHp:stats.maxHp,maxSp:stats.maxSp,
+        dispersed:Boolean(u&&u.dispersedExpeditionId!==null)};
+    });
+    if(battle?.outcome==='DEFEAT')journey.status='DEFEAT';
+    else if(atBase(after)&&!atBase(before))journey.status='RETURNED';
+  }
+}
+export const projectNecromanceResults=(save:NecromanceSave)=>new NecromanceResultsProjector().read(save);
