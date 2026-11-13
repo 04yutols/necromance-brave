@@ -1,185 +1,65 @@
-/**
- * Necromance Brave - AbyssDescentComponent (Exploration Screen)
- * Document Contract: NB-UIUX-ZERO-BASE-1.0.0
- * Zero Emojis Policy Enforced: 100% Vector SVG & Geometric Shapes. Zero Unicode Emojis.
- *
- * Responsibilities:
- * - Abyss 100-floor vertical descent chain indicator (abyssChainSvg)
- * - Quick deployment dock (Hero + 3 undead minion slots swappable on the spot)
- * - Two-choice route decision cards (Main Path vs Detour)
- * - Extra-large primary departure CTA button
- */
-
-import { abyssChainSvg } from '../ZeroBaseArt.js';
-import { undeadArtworkSvg } from '../BattleArtwork.js';
-
-/* ==========================================================================
-   Type Definitions
-   ========================================================================== */
-
-export interface DockHeroData {
-  name: string;
-  level: number;
-  weaponName?: string;
-}
-
-export interface DockUndeadSlot {
-  slot: number; // 1, 2, 3
-  actorId?: string;
-  name?: string;
-  level?: number;
-  speciesId?: string;
-  policyLabel?: string;
-  empty?: boolean;
-}
+import {uiEscape as esc} from '../../UIPrimitives.js';
 
 export interface RouteChoiceItem {
   id: string;
-  runCommandId: string;
   title: string;
-  type: 'main' | 'side';
-  threatLabel: string;
-  rewardNote: string;
-  selected?: boolean;
+  kind: string;
+  description: string;
+  timeLabel: string;
+  reason: string;
+  recommended: boolean;
 }
-
+export interface ExpeditionUnit {
+  id: string; name: string; detail: string;
+  hp: number; maxHp: number; sp: number; maxSp: number;
+}
 export interface AbyssDescentProps {
-  currentFloor: number; // 1 to 100
-  safeReturnFloor: number;
-  floorTitle: string;
-  hero: DockHeroData;
-  deployedUndead: DockUndeadSlot[];
-  routes: [RouteChoiceItem, RouteChoiceItem]; // Main and Side route cards
-  canDepart: boolean;
-  departReason?: string;
-  primaryActionId?: string;
-  primaryActionLabel?: string;
+  location: string; depth: number | null; safe: boolean;
+  objective: string; time: string;
+  party: ExpeditionUnit[];
+  routes: RouteChoiceItem[];
+  knownEdges: {from: string; to: string}[];
+  contextHtml: string;
 }
 
-/* ==========================================================================
-   Utility Functions
-   ========================================================================== */
-
-function sanitize(text: string): string {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-/* ==========================================================================
-   AbyssDescentComponent
-   ========================================================================== */
-
+/** Displays projected opening choices; gameplay and previews remain Runtime-owned. */
 export class AbyssDescentComponent {
-  public static render(props: AbyssDescentProps): string {
-    const floor = Math.max(1, Math.min(100, props.currentFloor));
-    const chainVisual = abyssChainSvg(floor, 100, { height: 110 });
-
-    // Quick Deployment Dock (Hero + 3 slots)
-    const heroSlotHtml = `
-      <div class="nb-dock-slot nb-dock-slot-hero" aria-label="主人公">
-        <span class="nb-dock-slot-title" style="color: var(--nb-hero-gold-bright);">${sanitize(props.hero.name)} Lv.${props.hero.level}</span>
-        <span class="nb-dock-slot-sub">${sanitize(props.hero.weaponName ?? '黒鉄剣')}</span>
-      </div>
-    `;
-
-    const undeadSlotsHtml = [1, 2, 3].map(slotNum => {
-      const minion = props.deployedUndead.find(u => u.slot === slotNum);
-      if (minion && !minion.empty && minion.actorId) {
-        return `
-          <div class="nb-dock-slot nb-dock-slot-undead"
-               data-quick-slot="${slotNum}"
-               data-actor-id="${sanitize(minion.actorId)}"
-               title="タップで死霊庫から入替">
-            <span class="nb-dock-slot-title">${sanitize(minion.name ?? '死霊')}</span>
-            <span class="nb-dock-slot-sub">Lv.${minion.level ?? 1} / ${sanitize(minion.policyLabel ?? '通常')}</span>
-          </div>
-        `;
-      }
-      return `
-        <div class="nb-dock-slot"
-             data-quick-slot="${slotNum}"
-             data-empty="true"
-             title="タップで召喚・配置">
-          <span class="nb-dock-slot-title">+ 召喚</span>
-          <span class="nb-dock-slot-sub">空き枠</span>
-        </div>
-      `;
+  static resources(party:ExpeditionUnit[]) {
+    return `<section class="nc-party" aria-label="部隊の現在資源">${party.map(u=>`<div data-expedition-actor="${esc(u.id)}">
+      <strong>${esc(u.name)}</strong><small>${esc(u.detail)}</small>
+      <span>HP ${u.hp}/${u.maxHp}</span><span>SP ${u.sp}/${u.maxSp}</span></div>`).join('')}
+      <section class="nc-resource-actions" aria-label="冒険中の準備"><button type="button" data-tab="prep">準備・回復を確認</button><button type="button" data-tab="roster">死霊の編成を確認</button></section></section>`;
+  }
+  static render(props:AbyssDescentProps) {
+    const renderChoice=(c:RouteChoiceItem)=>`<button type="button" class="nc-choice${c.kind==='身体の扱い'?' nc-body-choice':''}" data-route-choice="${esc(c.id)}"
+      data-choice-kind="${esc(c.kind)}" ${c.reason?'disabled aria-description="'+esc(c.reason)+'"':''}>
+      ${c.kind==='身体の扱い'?'':`<span class="nc-choice-kind">${esc(c.kind)}${c.recommended?' / 目的への前進':''}</span>`}
+      <strong>${esc(c.title)}</strong><span>${esc(c.description)}</span>
+      <small>${esc(c.reason||c.timeLabel)}</small></button>`;
+    const groups=[
+      ['身体の扱い',['身体の扱い']],
+      ['行き先',['移動','帰路']],
+      ['現地でできること',['目的','調査','遭遇']],
+      ['任意の行動',['寄り道','任意の再戦','任意の回収']],
+      ['手当て・報告・帰還',['帰還','手当て・補給','報告・接触','次の地域']],
+    ] as const;
+    const renderGroups=(body:boolean)=>groups.filter(([,kinds])=>(kinds[0]==='身体の扱い')===body).map(([label,kinds])=>{
+      const choices=props.routes.filter(c=>(kinds as readonly string[]).includes(c.kind));
+      return choices.length?`<section class="nc-choice-group" aria-label="${label}"><h2>${label}</h2>
+        <div class="nc-choice-list">${choices.map(renderChoice).join('')}</div></section>`:'';
     }).join('');
-
-    // Two Route Cards
-    const routeCardsHtml = props.routes.map(route => {
-      const selectedAttr = route.selected ? 'data-selected="true"' : 'data-selected="false"';
-      const typeBadge = route.type === 'main' ? '本筋ルート' : '寄り道';
-      const typeBadgeColor = route.type === 'main' ? 'var(--nb-hero-gold-bright)' : 'var(--nb-demon-crimson)';
-
-      return `
-        <button type="button" class="nb-route-card"
-             data-route-choice="${sanitize(route.id)}"
-             data-route-id="${sanitize(route.id)}"
-             ${selectedAttr}>
-          <div>
-            <span style="font-size: 0.58rem; color: ${typeBadgeColor}; font-weight: 700; letter-spacing: 0.05em;">${typeBadge}</span>
-            <h4 class="nb-route-card-title">${sanitize(route.title)}</h4>
-          </div>
-          <div>
-            <div class="nb-route-card-threat">敵: ${sanitize(route.threatLabel)}</div>
-            <div class="nb-route-card-note">${sanitize(route.rewardNote)}</div>
-          </div>
-        </button>
-      `;
-    }).join('');
-
-    const departDisabled = !props.canDepart;
-    const departDisabledAttr = departDisabled ? `disabled aria-description="${sanitize(props.departReason ?? '出撃不可')}"` : '';
-    const actionId = props.primaryActionId ?? 'explore';
-    const actionLabel = props.primaryActionLabel ?? '魔界深淵へ出撃';
-
-    return `
-      <section class="nb-abyss-descent" data-tab="explore" data-opening-stage="explore">
-        <!-- Top: Quick Deployment Dock -->
-        <div>
-          <div class="nb-quick-dock" aria-label="クイック出撃ドック">
-            ${heroSlotHtml}
-            ${undeadSlotsHtml}
-          </div>
-        </div>
-
-        <!-- Center: Abyss 100-Floor Descent Elevator & Chains -->
-        <div class="nb-descent-stage">
-          <div class="nb-depth-hud-card">
-            <div>
-              <span class="nb-depth-badge">深度 B${floor}</span>
-              <span style="margin-inline: 0.4rem; color: var(--nb-relic-muted);">${sanitize(props.floorTitle)}</span>
-            </div>
-            <span class="nb-safe-return-pill">安全点 B${props.safeReturnFloor}</span>
-          </div>
-
-          <!-- Chain Vertical SVG Visual -->
-          <div class="nb-chain-visual-box" aria-hidden="true">
-            ${chainVisual}
-          </div>
-
-          <!-- Route Selection (2 Large Cards) -->
-          <div class="nb-route-grid" aria-label="探索進路の選択">
-            ${routeCardsHtml}
-          </div>
-        </div>
-
-        <!-- Bottom: Primary Extra-Large Departure CTA -->
-        <div style="width: 100%; padding-top: 0.3rem;">
-          <button type="button"
-                  class="nb-primary-cta"
-                  style="width: 100%; min-height: 52px; font-size: 1.05rem;"
-                  data-primary-action="${sanitize(actionId)}"
-                  ${departDisabledAttr}>
-            <span>${sanitize(actionLabel)}</span>
-          </button>
-        </div>
-      </section>
-    `.trim();
+    return `<section class="nc-exploration" aria-label="冒険の状況">
+      <div class="nc-location"><span data-exploration-location>${esc(props.location)}</span>
+        <span>${props.depth===null?'拠点':'深度 '+props.depth} / ${props.safe?'安全点':'遠征中'}</span></div>
+      <section class="nc-objective" aria-label="現在の目的"><small>現在の目的</small><h2>${esc(props.objective)}</h2></section>
+      ${renderGroups(true)}
+      <div class="nc-expedition-time">${esc(props.time)}。確定した行動と戦闘の経過で進みます。</div>
+      ${this.resources(props.party)}
+      ${props.knownEdges.length?`<details class="nc-known-map"><summary>確認済みの地図と帰路</summary>
+        <ul>${props.knownEdges.map(e=>`<li>${esc(e.from)} <span aria-label="接続">―</span> ${esc(e.to)}</li>`).join('')}</ul>
+        <p>現在地から選べる場所は「行き先」に表示します。</p></details>`:''}
+      ${renderGroups(false)}
+      ${props.contextHtml}
+    </section>`;
   }
 }

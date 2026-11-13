@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: first solo victory acquires one persistent individual, then formation survives depart/return/reload
+ok 1 - first solo victory acquires one persistent individual, then formation survives depart/return/reload
+  ---
+  duration_ms: 14.573542
+  type: 'test'
+  ...
+# Subtest: reward uses the pre-acquisition owned set including reserve individuals; each track gets full XP once
+ok 2 - reward uses the pre-acquisition owned set including reserve individuals; each track gets full XP once
+  ---
+  duration_ms: 10.299042
+  type: 'test'
+  ...
+# Subtest: same input replays its result; changed content or reused acquisition opportunity is refused without mutation
+ok 3 - same input replays its result; changed content or reused acquisition opportunity is refused without mutation
+  ---
+  duration_ms: 6.221542
+  type: 'test'
+  ...
+# Subtest: capacity twelve, ordered three slots, same species with different core IDs, and exclusive material/pass choices
+ok 4 - capacity twelve, ordered three slots, same species with different core IDs, and exclusive material/pass choices
+  ---
+  duration_ms: 52.649625
+  type: 'test'
+  ...
+# Subtest: release requires confirmation, reserve, favorite protection and another owned individual; IDs never return
+ok 5 - release requires confirmation, reserve, favorite protection and another owned individual; IDs never return
+  ---
+  duration_ms: 4.825375
+  type: 'test'
+  ...
+# Subtest: prepare/catch-up/recover cannot occur in the field; return alone grants neither safety progress nor healing
+ok 6 - prepare/catch-up/recover cannot occur in the field; return alone grants neither safety progress nor healing
+  ---
+  duration_ms: 3.825208
+  type: 'test'
+  ...
+# Subtest: codec refuses unknown versions/fields, altered resources/history/origin, authoring/legacy data and non-JSON
+ok 7 - codec refuses unknown versions/fields, altered resources/history/origin, authoring/legacy data and non-JSON
+  ---
+  duration_ms: 9.13675
+  type: 'test'
+  ...
+# Subtest: store commits before observation, preserves three backups/raw archives, and reload matches the accepted revision
+ok 8 - store commits before observation, preserves three backups/raw archives, and reload matches the accepted revision
+  ---
+  duration_ms: 6.654209
+  type: 'test'
+  ...
+# Subtest: failed save and concurrent writer preserve last durable state and never publish candidate results
+ok 9 - failed save and concurrent writer preserve last durable state and never publish candidate results
+  ---
+  duration_ms: 4.388375
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 367.413875

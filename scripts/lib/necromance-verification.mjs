@@ -44,6 +44,8 @@ export const STEPS = {
     inputs: ['packages/ui-client/tests/necromance-opening.spec.ts'] },
   'cycle-input-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'cycle-input'), format: 'json',
     inputs: ['packages/ui-client/tests/necromance-cycle-input.spec.ts'] },
+  'exploration-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'exploration'), format: 'json', timeoutMs: 430000,
+    inputs: ['packages/ui-client/tests/necromance-exploration.spec.ts'] },
   'tactical-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'tactics'), format: 'json',
     inputs: ['packages/ui-client/tests/necromance-tactics.spec.ts'] },
   'presentation-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'presentation'), format: 'json',
@@ -92,6 +94,7 @@ PROFILES.story = [...common, 'lifecycle-tests', 'command-tests', 'form-tests', '
 PROFILES.display = [...common, 'build-ui-display', 'legacy-ui-tests', 'display-baselines', 'gate-tests'];
 PROFILES['opening-ui'] = [...common, 'build-ui-display', 'display-baselines', 'opening-ui-tests', 'gate-tests'];
 PROFILES['cycle-input-ui'] = [...common, 'cycle-plan', 'build-ui-display', 'cycle-input-ui-tests', 'lifecycle-tests', 'gate-tests'];
+PROFILES['cycle-exploration-ui'] = [...common, 'cycle-plan', 'build-ui-display', 'exploration-ui-tests', 'cycle-input-ui-tests', 'lifecycle-tests', 'gate-tests'];
 PROFILES['tactical-ui'] = [...common, 'build-ui-display', 'opening-ui-tests', 'tactical-ui-tests',
   'command-tests', 'form-tests', 'execution-contract-tests', 'combat-1000', 'gate-tests'];
 PROFILES['presentation-ui'] = [...common, 'build-ui-display', 'opening-ui-tests', 'tactical-ui-tests', 'presentation-ui-tests', 'late-combat-ui-tests', 'lifecycle-tests', 'gate-tests'];

@@ -1,0 +1,122 @@
+import {test,expect} from '@playwright/test';
+import type {Page,TestInfo} from '@playwright/test';
+import {writeFile} from 'node:fs/promises';
+import {decodeNecromanceSave,NECROMANCE_DATABASE,getNecromanceOpeningProgress,projectNecromanceWorld} from '@necromance/core-runtime';
+import {chooseOpeningAuditInput} from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
+
+async function stored(page:Page){
+  return decodeNecromanceSave(await page.evaluate(database=>new Promise<string>((resolve,reject)=>{
+    const r=indexedDB.open(database,1);r.onsuccess=()=>{const db=r.result,tx=db.transaction('save','readonly'),q=tx.objectStore('save').get('current');
+      tx.oncomplete=()=>{db.close();resolve(q.result.current);};tx.onerror=()=>reject(tx.error);};r.onerror=()=>reject(r.error);
+  }),NECROMANCE_DATABASE));
+}
+async function start(page:Page,width:number,height:number){
+  await page.setViewportSize({width,height});await page.addInitScript(()=>{const get=crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=42;return a;}return get(a);};});
+  await page.goto('/necromance-opening.html');await page.locator('[data-start]').click();
+  await page.locator('nav [data-tab="explore"]').click();
+}
+async function click(page:Page,selector:string){
+  const before=await stored(page);await page.locator(selector).click();
+  await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(before.revision);return stored(page);
+}
+const route=(page:Page,id:string)=>click(page,'[data-route-choice="'+id+'"]');
+async function firstBattle(page:Page){await route(page,'begin');await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_FIRST');await finish(page);}
+async function finish(page:Page){
+  for(let i=0;i<60;i++){
+    await expect.poll(async()=>(await stored(page)).combat!.phase).not.toBe('AUTO_PENDING');
+    const s=await stored(page);if(s.combat!.phase==='SETTLED'){expect(s.combat!.outcome).toBe('VICTORY');return;}
+    const op=chooseOpeningAuditInput(s);if(op.kind!=='ACT_TACTICAL')throw new Error('Expected hero input');
+    await click(page,'[data-command="'+op.abilityId+'"]');
+  }
+  throw new Error('Battle did not settle');
+}
+async function prepare(page:Page){
+  await page.locator('nav [data-tab="prep"]').click();
+  await page.getByRole('combobox',{name:'準備のカテゴリ',exact:true}).selectOption('recovery');
+  await click(page,'.nb-frame-footer [data-primary-action="primary-recover"]');
+  await page.getByRole('combobox',{name:'準備のカテゴリ',exact:true}).selectOption('training');
+  await click(page,'[data-run="train-hero"]');await click(page,'[data-run="equip-hero"]');
+  await page.locator('nav [data-tab="explore"]').click();
+}
+async function screenshot(page:Page,info:TestInfo,name:string){await page.screenshot({path:info.outputPath(name+'.png')});}
+
+for(const [width,height] of [[320,568],[390,844]]){
+  test(`visible opening map progresses to the next region at ${width}`,async({page},info)=>{
+    test.setTimeout(120000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+    await start(page,width,height);
+    await expect(page.locator('[data-route-choice]')).toHaveCount(1);
+    await expect(page.locator('[data-exploration-location]')).toHaveText('魔界縁辺の拠点');
+    await expect(page.locator('.nc-location')).toContainText('拠点 / 安全点');
+    await expect(page.locator('.nc-exploration')).not.toContainText('未知の残滓');
+    await expect(page.locator('.nc-exploration')).not.toContainText('灯の浮かぶ回廊');
+    await firstBattle(page);
+    const pending=await stored(page),opportunity=pending.ownership.opportunities.find(o=>o.choice===null)!;
+    await expect(page.locator('[data-choice-kind="身体の扱い"]')).toHaveCount(3);
+    await expect(page.locator('.nb-frame-footer [data-primary-action]')).toBeDisabled();
+    for(const choice of await page.locator('[data-choice-kind="身体の扱い"]').all()) {
+      const box=await choice.boundingBox(),footer=await page.locator('.nb-frame-footer').boundingBox();
+      expect(box!.y).toBeGreaterThanOrEqual(0);expect(box!.y+box!.height).toBeLessThanOrEqual(footer!.y);
+    }
+    await screenshot(page,info,'body-choices');await route(page,opportunity.opportunityId+'_ACQUIRE');
+    const next=page.locator('.nb-frame-footer [data-primary-action]');await expect(next).toHaveText('街道の退避場所へ進む');
+    await expect(page.locator('[data-route-choice="NBO_ENCOUNTER_WOLF_REVISIT"]')).toHaveAttribute('data-choice-kind','任意の再戦');
+    await expect(page.locator('[data-salvage-result]')).toHaveCount(0);
+    if(width===390){
+      await route(page,'shared-salvage');const optional=(await stored(page)).world!.optional!;
+      await expect(page.locator('[data-salvage-result]')).toContainText(optional.status==='WON'?'物資 '+optional.quantity+' 個を確保':
+        optional.status==='EXPIRED'?'期限が過ぎ':'先に回収');
+      await expect(page.locator('[data-route-choice="shared-salvage"]')).toHaveCount(0);
+    }
+    const ticksBefore=(await stored(page)).world!.tick,preview=await page.locator('[data-route-choice="D1_SAFE"]').innerText();
+    await click(page,'.nb-frame-footer [data-primary-action]');const safe=await stored(page);
+    expect(safe.expedition.siteId).toBe('D1_SAFE');expect(safe.combat?.phase).toBe('SETTLED');
+    expect(preview).toContain('世界時間 +'+(safe.world!.tick-ticksBefore)+' tick');
+    await prepare(page);await click(page,'.nb-frame-footer [data-primary-action]');
+    expect((await stored(page)).expedition.siteId).toBe('D1_STREET');
+    await route(page,'SURVEY_STREET');const surveyed=await stored(page),view=getNecromanceOpeningProgress(surveyed);
+    expect(view.moves).toHaveLength(4);
+    for(const m of view.moves)await expect(page.locator('[data-route-choice="'+m.id+'"]')).toHaveCount(1);
+    await page.getByText('確認済みの地図と帰路',{exact:true}).click();await screenshot(page,info,'map-and-alternatives');
+    const revision=surveyed.revision;await page.reload();expect((await stored(page)).revision).toBe(revision);
+    await expect(page.locator('[data-route-choice="D1_GATE"]')).toHaveCount(1);
+    await route(page,'D1_GATE');await route(page,'NBO_ENCOUNTER_GUARDIAN');await finish(page);
+    for(const id of ['OBSERVE_REMAINS','LOOK_AROUND','CONFIRM_PASSAGE'])await route(page,id);
+    await expect(page.locator('.nb-frame-footer [data-primary-action]')).toHaveText('拠点へ帰還する');
+    await click(page,'.nb-frame-footer [data-primary-action]');await page.locator('nav [data-tab="explore"]').click();
+    const base=await stored(page);expect(base.story!.results.NBO_RETURN).toBeTruthy();
+    const world=projectNecromanceWorld(base);
+    if(world.reportAvailable){
+      await route(page,'world-observe');await expect(page.locator('[data-screen="prep"]')).toBeVisible();
+      const shop=projectNecromanceWorld(await stored(page)).contact!.shop!;
+      if(shop.stock>0&&base.inventory.wallet.col>=shop.price)await click(page,'[data-run="world-buy"]');
+      await page.locator('nav [data-tab="explore"]').click();
+      await expect(page.locator('[data-route-choice="world-buy"]')).toHaveCount(1);
+    }
+    await page.locator('nav [data-tab="roster"]').click();await click(page,'[data-roster-action="add"]');
+    await page.locator('nav [data-tab="explore"]').click();
+    const formed=await stored(page),undeadId=formed.ownership.deployedIds[0];expect(undeadId).toBeTruthy();
+    await expect(page.locator('[data-expedition-actor="'+undeadId+'"]')).toContainText('HP '+formed.inventory.resourcesByOwner[undeadId].hp+'/');
+    expect(await page.locator('.nc-exploration').evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
+    await screenshot(page,info,'base-and-next-region');await route(page,'campaign-enable');await route(page,'campaign-enter');
+    expect((await stored(page)).campaign!.active).toBe(true);
+    await expect(page.getByRole('region',{name:'部隊の現在資源'})).toBeVisible();
+    await click(page,'.nb-frame-footer [data-primary-action]');expect((await stored(page)).campaign!.depth).toBeGreaterThan(1);
+    await screenshot(page,info,'campaign-progress');expect(errors).toEqual([]);
+    await writeFile(info.outputPath('proof.json'),JSON.stringify({scope:'VISIBLE_NORMAL_OPENING_AND_NEXT_REGION_NOT_FULL_CYCLE',seed:42,save:await stored(page)},null,2));
+  });
+}
+for(const treatment of ['MATERIAL','PASS'] as const){
+  test(`body ${treatment} remains an explicit exclusive choice`,async({page},info)=>{
+    test.setTimeout(60000);await start(page,390,844);await firstBattle(page);
+    const before=await stored(page),pending=before.ownership.opportunities.find(o=>o.choice===null)!;
+    await route(page,pending.opportunityId+'_'+treatment);const after=await stored(page);
+    expect(after.ownership.ownedIds).toHaveLength(0);
+    expect(after.ownership.opportunities.find(o=>o.opportunityId===pending.opportunityId)!.choice).toBe(treatment);
+    expect(after.inventory.wallet.researchRemnants-before.inventory.wallet.researchRemnants).toBe(treatment==='MATERIAL'?1:0);
+    await expect(page.locator('.nb-frame-footer [data-primary-action]')).toHaveText('街道の退避場所へ進む');
+    const revision=after.revision;await page.reload();expect((await stored(page)).revision).toBe(revision);
+    await expect(page.locator('[data-choice-kind="身体の扱い"]')).toHaveCount(0);await screenshot(page,info,'resolved');
+    await writeFile(info.outputPath('proof.json'),JSON.stringify({treatment,save:await stored(page)},null,2));
+  });
+}

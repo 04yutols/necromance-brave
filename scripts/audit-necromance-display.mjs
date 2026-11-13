@@ -11,6 +11,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const ui = resolve(root, 'packages/ui-client');
 const playwright = createRequire(resolve(ui, 'package.json')).resolve('@playwright/test/cli');
 const suites = {
+  exploration: { files: ['necromance-exploration.spec.ts'], tests: 4, scope: 'VISIBLE_OPENING_EXPLORATION_AND_CHOICES_NOT_FULL_CYCLE' },
   'cycle-input': { files: ['necromance-cycle-input.spec.ts'], tests: 6, scope: 'VISIBLE_CYCLE_INPUT_RETURN_AND_RECOVERY_NOT_FULL_JOURNEY' },
   legacy: { files: ['game.spec.ts', 'battle-language.spec.ts', 'world.spec.ts', '--grep-invert', 'authenticated HTTP sync'], tests: 49, scope: 'LEGACY_UI_COMPATIBILITY' },
   opening: { files: ['necromance-opening.spec.ts'], tests: 3, scope: 'NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB', timeout: 410000 },
@@ -29,7 +30,7 @@ try {
   const args = process.argv.slice(2), step = process.env.NECROMANCE_VERIFICATION_STEP_OUTPUT;
   const [flag, suite, outputFlag, output] = args;
   if (flag !== '--suite' || !Object.hasOwn(suites, suite) || !(step ? args.length === 2 : args.length === 4 && outputFlag === '--output' && output)) {
-    throw new Error('Use --suite legacy|baselines|opening|tactics|presentation|late|natural|world --output FRESH_DIRECTORY');
+    throw new Error('Use --suite ' + Object.keys(suites).join('|') + ' --output FRESH_DIRECTORY');
   }
   const settings = suites[suite];
   const directory = await claimOutput(root, step ? resolve(step, 'browser-artifacts') : output);
@@ -56,10 +57,11 @@ try {
     const raw = await readFile(resolve(directory, path));
     artifacts.push({ path, sha256: sha(raw), bytes: raw.length });
   }
-  if (suite === 'cycle-input') {
+  if (suite === 'cycle-input' || suite === 'exploration') {
     const proofs = artifacts.filter(a => a.path.endsWith('/proof.json'));
-    const screens = artifacts.filter(a => a.path.endsWith('/screen.png'));
-    const complete = passed && proofs.length === settings.tests && screens.length === settings.tests;
+    const screens = artifacts.filter(a => suite === 'cycle-input' ? a.path.endsWith('/screen.png') : a.path.endsWith('.png'));
+    const complete = passed && proofs.length === settings.tests &&
+      (suite === 'cycle-input' ? screens.length === settings.tests : screens.length >= settings.tests);
     console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length,
       statistics: report.stats, proofs, screens, artifacts }));
     if (!complete) process.exitCode = 1;

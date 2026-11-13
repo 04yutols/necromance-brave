@@ -1,0 +1,26 @@
+{
+  "scope": "GC02_VISIBLE_OPENING_EXPLORATION_NOT_COMPLETE_CYCLE",
+  "passed": true,
+  "implementationBaseCommit": "5877bbc",
+  "profile": "cycle-exploration-ui",
+  "steps": 11,
+  "explorationBrowserTests": 4,
+  "inputRegressionBrowserTests": 6,
+  "lifecycleTests": 9,
+  "verificationGateTests": 23,
+  "gameGate": "NOT_READY",
+  "report": "run-final/report.json",
+  "reportSha256": "fc2104f4529a621ebd79670a181b454e044540f99b215fc1cab84c0416566a4e",
+  "productionRulesChanged": false,
+  "rulesetVersionAndSaveSchemaChanged": false,
+  "realDeviceAndHumanPlay": "NOT_EXECUTED",
+  "remainingCycleTasks": [
+    "GC-03",
+    "GC-04",
+    "GC-05",
+    "GC-06",
+    "GC-07",
+    "GC-08"
+  ],
+  "previousSuccessfulReport": "run/report.json"
+}

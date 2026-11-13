@@ -1,5 +1,7 @@
-import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning } from '@necromance/cardinal-engine';
-import { applyNecromanceCommand, canClaimOpeningSalvage, getNecromanceOpeningProgress } from '@necromance/core-runtime';
+import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, NECROMANCE_SUPPLY_CONTACT_VERSION,
+  NECROMANCE_CAMPAIGN_COMMANDER_VERSION, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
+import { applyNecromanceCommand, canClaimOpeningSalvage, getNecromanceOpeningProgress, projectNecromanceWorld,
+  projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 
 const producerId = 'OPENING_UI';
@@ -111,10 +113,77 @@ export function explorationChoices(save: NecromanceSave): Choice[] {
       label: '戦闘を始める', operation: { kind: 'OPENING_ENCOUNTER', definitionId: e.id } } as const;
   });
   const moves = view.moves.map(site => ({ id: site.id, title: site.label, description: routes[site.id],
-    label: '選んだ場所へ移動', operation: { kind: 'OPENING_MOVE', destinationId: site.id } } as const));
+      label: site.label + 'へ進む', operation: { kind: 'OPENING_MOVE', destinationId: site.id } } as const));
   if (view.location.id !== 'B0') moves.sort((a, b) => Number(b.id !== 'B0' && !save.expedition.visitedSiteIds!.includes(b.id)) - Number(a.id !== 'B0' && !save.expedition.visitedSiteIds!.includes(a.id)));
   const optional: Choice[] = canClaimOpeningSalvage(save) ? [{ id: 'shared-salvage', title: '共有の回収場',
     description: '任意の回収。補給隊と到着が重なると、一組だけが物資を回収できます。',
     label: '共有の回収場へ向かう', operation: { kind: 'WORLD_CLAIM_SALVAGE' } }] : [];
-  return [...investigations, ...encounters, ...moves, ...optional];
+  const context: Choice[] = [];
+  if (view.location.id !== 'B0') context.push({id:'return',title:'拠点へ帰還',label:'拠点へ帰還する',
+    description:'確かめた帰路を使って戻ります。帰還だけではHPとSPは回復しません。',operation:{kind:'RETURN'}});
+  if (save.world) {
+    const world = projectNecromanceWorld(save), contact = world.contact;
+    if (save.world.manualPause) context.push({id:'world-resume',title:'世界時間を再開',label:'世界時間を再開する',
+      description:'自分で停止した世界時間を再開します。',operation:{kind:'WORLD_SET_PAUSE',paused:false}});
+    if (world.reportAvailable) context.push({id:'world-observe',title:'補給隊の報告',label:'補給隊の報告を読む',
+      description:'届いた報告を確認します。読んだ情報だけが取引や案内に反映されます。',operation:{kind:'WORLD_OBSERVE_SUPPLY'}});
+    if (contact?.canTalk) context.push({id:'world-talk',title:'補給隊との接触',label:'回収場の様子を聞く',
+      description:'現地で行き会った補給隊に、回収場と脇道の様子を聞きます。',operation:{kind:'WORLD_CONTACT_SUPPLY'}});
+    if (contact && contact.medicine > 0 && save.expedition.location === 'FIELD') context.push({id:'world-use-medicine',title:'携行薬で手当て',
+      label:'携行薬を使う',description:'携行薬1個。現在の回復量 '+contact.treatment+' HP。戦闘の合間に主人公を手当てします。',operation:{kind:'WORLD_USE_MEDICINE'}});
+    if (contact?.shop) context.push({id:'world-buy',title:'携行薬を補充',label:'携行薬を1個買う',
+      description:'在庫 '+contact.shop.stock+' 個。1個 '+contact.shop.price+' Col。',operation:{kind:'WORLD_BUY_MEDICINE'}});
+  }
+  if (view.location.id === 'B0' && view.complete && save.rules.rulesetVersion === NECROMANCE_SUPPLY_CONTACT_VERSION) {
+    context.push({id:'campaign-enable',title:'幽霊都市への連絡路',label:'幽霊都市への連絡路を開く',
+      description:'序盤の調査記録と個体を保ち、次の地域への経路を開きます。',operation:{kind:'UPGRADE_EXECUTION',rulesetVersion:NECROMANCE_CAMPAIGN_COMMANDER_VERSION}});
+  } else if (save.campaign && projectNecromanceCampaign(save).canEnter) {
+    context.push({id:'campaign-enter',title:'前回の続きへ',label:'連絡路へ向かう',
+      description:'接続済みの連絡路から冒険を再開します。',operation:{kind:'CAMPAIGN_ENTER'}});
+    if (canUpgradeNecromanceCampaign(save.rules.rulesetVersion,NECROMANCE_CAMPAIGN_COMMANDER_VERSION)) context.push({id:'campaign-update',
+      title:'接続済みの物語を更新',label:'物語の最新版へ切り替える',description:'保存を保管して、対応する物語の経路へ更新します。',
+      operation:{kind:'UPGRADE_EXECUTION',rulesetVersion:NECROMANCE_CAMPAIGN_COMMANDER_VERSION}});
+  }
+  return [...investigations, ...encounters, ...moves, ...optional, ...context];
+}
+
+export function explorationKind(save: NecromanceSave, item: Choice) {
+  const op=item.operation;
+  if(op.kind==='OPENING_MOVE')return op.destinationId==='B0'?'帰路':op.destinationId.startsWith('D1_SIDE_')?'寄り道':'移動';
+  if(op.kind==='OPENING_ENCOUNTER'){
+    const e=NecromanceOpeningRules.encounter(op.definitionId);
+    return e.eventId&&!save.story?.results[e.eventId]?'遭遇':'任意の再戦';
+  }
+  if(op.kind==='OPENING_INVESTIGATE')return '調査';
+  if(op.kind==='ACQUIRE')return '身体の扱い';
+  if(op.kind==='RETURN')return '帰還';
+  if(op.kind==='OPENING_BEGIN')return '目的';
+  if(op.kind==='WORLD_CLAIM_SALVAGE')return '任意の回収';
+  if(op.kind==='WORLD_USE_MEDICINE'||op.kind==='WORLD_BUY_MEDICINE')return '手当て・補給';
+  if(op.kind==='UPGRADE_EXECUTION'||op.kind==='CAMPAIGN_ENTER')return '次の地域';
+  return '報告・接触';
+}
+
+export function recommendedExplorationChoice(save: NecromanceSave, items=explorationChoices(save)) {
+  if(getNecromanceOpeningProgress(save).pendingAcquisitions.length)return undefined;
+  const done=(id:string)=>Boolean(save.story?.results[id]);
+  const nextId=!done('NBO_BEGIN')?'begin':!done('NBO_EDGE')?'D1_ENTRY':!done('NBO_FIRST')?'NBO_ENCOUNTER_FIRST':
+    !done('NBO_PREPARE')?'D1_SAFE':!done('NBO_SURVEY')?(items.some(i=>i.id==='SURVEY_STREET')?'SURVEY_STREET':'D1_STREET'):
+    !done('NBO_GUARDIAN')?'NBO_ENCOUNTER_GUARDIAN':!done('NBO_REMNANT')?'OBSERVE_REMAINS':
+    !done('NBO_BANDIT')?'LOOK_AROUND':!done('NBO_PASSAGE')?'CONFIRM_PASSAGE':!done('NBO_RETURN')?'return':
+    save.campaign?'campaign-enter':'campaign-enable';
+  const direct=items.find(i=>i.id===nextId);
+  if(direct)return direct;
+  if(['NBO_ENCOUNTER_GUARDIAN','OBSERVE_REMAINS','LOOK_AROUND','CONFIRM_PASSAGE'].includes(nextId)) {
+    const forward=items.find(i=>i.id==='D1_GATE');if(forward)return forward;
+  }
+  return items.find(i=>i.operation.kind==='OPENING_MOVE'&&i.operation.destinationId!=='B0'&&!i.operation.destinationId.startsWith('D1_SIDE_'));
+}
+
+export function explorationPreview(save:NecromanceSave, operation:Operation) {
+  try {
+    const after=applyNecromanceCommand(save,openingCommand(save,operation)).save;
+    return {reason:'',ticks:save.world&&after.world&&!['OPENING_ENCOUNTER','CAMPAIGN_HUNT','CAMPAIGN_CONFRONT'].includes(operation.kind)
+      ?after.world.tick-save.world.tick:null};
+  }catch(error){return {reason:openingError(error),ticks:null};}
 }

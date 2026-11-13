@@ -1,12 +1,12 @@
 import { CardinalFloorScaler, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignEntryRules, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
-  hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning } from '@necromance/cardinal-engine';
+  hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning, NecromanceOpeningRules, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
 import type { NecromanceCore, NecromancePolicy, NecromanceEquipmentSlot, NecromanceEquipmentItem } from '@necromance/cardinal-engine';
 import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
   actorStats18 } from '@necromance/core-runtime';
 import type { Loadout, NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
-import { completedObjectives, explorationChoices, objective, unavailable } from './OpeningChoices.js';
+import { completedObjectives, explorationChoices, explorationKind, explorationPreview, recommendedExplorationChoice, objective, unavailable } from './OpeningChoices.js';
 import { ProceduralWeaponAndPaperDollRenderer } from '../renderer/ProceduralWeaponAndPaperDollRenderer.js';
 import { undeadArtworkSvg } from './BattleArtwork.js';
 import {
@@ -19,7 +19,6 @@ import type {
   AbyssDescentProps,
   RosterBinderProps,
   SoulForgeProps,
-  DockUndeadSlot,
   RouteChoiceItem,
   DeployedRosterSlot,
   ReserveMinionCard,
@@ -209,7 +208,7 @@ function exploreProgressHud(save: NecromanceSave) {
   const progress = getNecromanceOpeningProgress(save);
   const depth = campaign ? campaign.depth : progress.location.id === 'B0' ? 0 : Math.max(1, save.progression.highestSafeDepth || 1);
   const locationName = campaign ? campaign.label : progress.location.label;
-  const isSafe = campaign ? (campaign.depth === campaignFortRules.campDepth || campaign.depth === campaignTempleRules.campDepth || campaign.depth === campaignBasinRules.campDepth || campaign.depth === campaignGatewayRules.campDepth || campaign.depth === campaignForestRules.campDepth || campaign.depth === campaignCastleGateRules.campDepth || campaign.depth === campaignThroneApproachRules.approachStartsAt) : progress.location.id === 'B0';
+  const isSafe = save.expedition.location === 'SAFE';
   const depthPercent = Math.min(100, Math.max(4, depth));
   return `<div class="nb-explore-hud" aria-label="探索進行状況">
     <div class="nb-explore-hud-top">
@@ -794,6 +793,17 @@ function quickSwapDrawer(save: NecromanceSave, selectedSlot: string): string {
   </div>`;
 }
 
+function expeditionParty(save:NecromanceSave) {
+  return [save.identity.protagonistId,...save.ownership.deployedIds].map(id => {
+    const hero=id===save.identity.protagonistId, individual=save.actors.undeadById[id];
+    const stats=actorStats(save,id), resource=save.inventory.resourcesByOwner[id];
+    return {id,name:hero?save.identity.name:individual.name,
+      detail:hero?'主人公 / 勇者 Lv.'+save.progression.hero.level+' / 死霊術 Lv.'+save.progression.necromancy.level:
+        individual.dispersedExpeditionId!==null?'離散中':policyNames[individual.policy]+' / Lv.'+individual.growth.level,
+      hp:resource.hp,maxHp:stats.maxHp,sp:resource.sp,maxSp:stats.maxSp};
+  });
+}
+
 function campaignExploration(save: NecromanceSave, values: Selections, button: Button) {
   const campaign = projectNecromanceCampaign(save);
   const pending = getNecromanceOpeningProgress(save).pendingAcquisitions[0];
@@ -810,7 +820,7 @@ function campaignExploration(save: NecromanceSave, values: Selections, button: B
     campaign.canDescend ? button('campaign-descend', '深度 ' + destination + ' へ進む（' + moveTicks + ' tick）', { kind: 'CAMPAIGN_DESCEND' }) :
     campaign.canConfront ? button('campaign-confront', campaign.commanderEncounter ? '軍団長と剣を交える' : campaign.chapterId === 'CH12' ? '魔王に挑む' : campaign.chapterId === 'CH08' ? '先代団長と対峙する' : '変貌した騎士と戦う', { kind: 'CAMPAIGN_CONFRONT' }) :
     campaign.canContact ? button('campaign-contact', contactLabel, { kind: 'CAMPAIGN_CONTACT' }) : '';
-  const upgrade = save.rules.rulesetVersion !== NECROMANCE_CAMPAIGN_COMMANDER_VERSION && !pending ?
+  const upgrade = canUpgradeNecromanceCampaign(save.rules.rulesetVersion, NECROMANCE_CAMPAIGN_COMMANDER_VERSION) && !pending ?
     controls(button('campaign-update', '物語の最新版へ切り替える', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_COMMANDER_VERSION })) : '';
   const fortDescription = campaign.commanderEncounter ? (campaign.commanderStopped ?
     '軍団長が剣を下ろそうとしています。' : '軍団長が砦の通路を塞いでいます。構えを崩し、主人公の一撃を当てると対決を終えられます。') : campaign.depth === campaignFortRules.campDepth ? '安全点です。回復や編成を済ませてから砦へ向かえます。' :
@@ -879,9 +889,7 @@ function campaignExploration(save: NecromanceSave, values: Selections, button: B
     campaign.monarchObserved && (campaign.chapterId === 'CH12' || campaign.chapterId === 'EX');
   const observedEntry = inlineStory ?
     projectNecromanceStory(save, 'HISTORY').entries.filter(entry => entry.siteId === 'CAMPAIGN_D' + campaign.depth).at(-1) : undefined;
-  const quickDock = quickRosterDock(save, values.quickSlot);
-  const drawer = values.quickSlot ? quickSwapDrawer(save, values.quickSlot) : '';
-  return quickDock + drawer + exploreProgressHud(save) + upgrade + panel('<h2>深度 ' + campaign.depth + '</h2>' +
+  return '<section class="nc-campaign-exploration">' + exploreProgressHud(save) + AbyssDescentComponent.resources(expeditionParty(save)) + upgrade + panel('<h2>深度 ' + campaign.depth + '</h2>' +
     (observedEntry ? '<h3>' + esc(observedEntry.title) + '</h3>' + observedEntry.pages.map(page => '<p>' + esc(page.text) + '</p>').join('') :
       '<p>' + description + '</p>') +
     refitHint +
@@ -892,107 +900,38 @@ function campaignExploration(save: NecromanceSave, values: Selections, button: B
       const label = choice === 'ACQUIRE' ? '死霊にする' : choice === 'MATERIAL' ? '素材を採る' : '見送る';
       return button('campaign-body-' + choice, label, { kind: 'ACQUIRE', opportunityId: pending.opportunityId, choice: choice as 'ACQUIRE' | 'MATERIAL' | 'PASS' });
     }))) : controls(travel, refit, campaign.canHunt || blockadeCost != null && campaign.canSurvey ? button('campaign-hunt', battleLabel, { kind: 'CAMPAIGN_HUNT' }, campaign.canHunt ? undefined : '所持金が足りません。') : '') + '<div class="no-footer">' +
-      controls(button('campaign-return', '縁辺の拠点へ帰還', { kind: 'CAMPAIGN_RETURN' })) + '</div>');
+      controls(button('campaign-return', '縁辺の拠点へ帰還', { kind: 'CAMPAIGN_RETURN' })) + '</div>') + '</section>';
 }
 
 function exploration(save: NecromanceSave, values: Selections, button: Button) {
   if (save.campaign?.active) return campaignExploration(save, values, button);
-  const progress = getNecromanceOpeningProgress(save);
-  const choices = explorationChoices(save);
-  const options = choices.map(item => [item.id, item.title] as const), field = 'route-' + progress.location.id;
-  const selection = choices.find(item => item.id === selected(options, values[field]));
-  const back = progress.location.id === 'B0' ? nav('home', '拠点へ戻る') : button('return', '拠点へ帰還', { kind: 'RETURN' });
-  const shared = save.world?.optional;
-  const contact = save.world?.contact ? projectNecromanceWorld(save).contact : undefined;
-  const fieldReport = progress.location.id === 'D1_ENTRY' ? contact?.fieldReport : null;
-  const fieldNotice = contact?.canTalk ? '<aside class="no-panel" data-supply-notice><p>補給隊と行き会いました。</p>' +
-    controls(button('world-talk', '回収場の様子を聞く', { kind: 'WORLD_CONTACT_SUPPLY' })) + '</aside>' :
-    fieldReport ? detail('補給隊から聞いた話', (fieldReport.recovered ? '共有回収は補給隊が済ませました。' :
-      fieldReport.passage === 'BLOCKED' ? '補給隊が調べた脇道は塞がっています。' : '補給隊が回収場への脇道を確認しました。') +
-      ' / 確認 ' + fieldReport.observedAtTick + ' tick') : '';
-  const sharedText = shared ? shared.status === 'WON' ? '共有の回収物を ' + shared.quantity + ' 個確保しました。' :
-    shared.status === 'EXPIRED' ? '共有回収の期限が過ぎました。' : '補給隊が先に共有の回収物を確保しました。' : '';
-  const campaign = progress.location.id === 'B0' && progress.complete && save.rules.rulesetVersion === NECROMANCE_SUPPLY_CONTACT_VERSION ?
-    controls(button('campaign-enable', '幽霊都市への連絡路を開く', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_COMMANDER_VERSION })) :
-    save.campaign && projectNecromanceCampaign(save).canEnter ? controls(button('campaign-enter', '連絡路へ向かう', { kind: 'CAMPAIGN_ENTER' }),
-      save.rules.rulesetVersion !== NECROMANCE_CAMPAIGN_COMMANDER_VERSION ? button('campaign-update', '物語の最新版へ切り替える',
-        { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_COMMANDER_VERSION }) : '') : '';
-
-  const depth = progress.location.id === 'B0' ? 0 : Math.max(1, save.progression.highestSafeDepth || 1);
-  const deployed = save.ownership.deployedIds;
-  const deployedUndead: DockUndeadSlot[] = [1, 2, 3].map(slotNum => {
-    const actorId = deployed[slotNum - 1];
-    if (actorId && save.actors.undeadById[actorId]) {
-      const a = save.actors.undeadById[actorId];
-      return {
-        slot: slotNum,
-        actorId,
-        name: a.name,
-        level: a.growth.level,
-        speciesId: a.origin.speciesId,
-        policyLabel: policyNames[a.policy],
-        empty: false,
-      };
-    }
-    return { slot: slotNum, empty: true };
+  const progress = getNecromanceOpeningProgress(save), choices = explorationChoices(save);
+  const recommended = recommendedExplorationChoice(save, choices);
+  const routes: RouteChoiceItem[] = choices.map(item => {
+    const preview = explorationPreview(save, item.operation);
+    return { id:item.id, title:item.title, kind:explorationKind(save,item), description:item.description,
+      reason:preview.reason, recommended:item.id===recommended?.id,
+      timeLabel:preview.ticks===null ? (item.operation.kind==='OPENING_ENCOUNTER'?'時間は戦闘の行動で進みます。':'') :
+        preview.ticks>0 ? '世界時間 +'+preview.ticks+' tick' : '世界時間の経過なし' };
   });
-
-  const mainChoice = choices[0];
-  const sideChoice = choices[1] ?? choices[0];
-  const routeCards: [RouteChoiceItem, RouteChoiceItem] = [
-    {
-      id: mainChoice?.id ?? 'main',
-      runCommandId: 'explore',
-      title: mainChoice?.title ?? '深淵本道',
-      type: 'main',
-      threatLabel: '低深度の魔物',
-      rewardNote: '深淵への前進と素材獲得',
-      selected: selection?.id === mainChoice?.id,
-    },
-    {
-      id: sideChoice?.id ?? 'side',
-      runCommandId: 'explore',
-      title: sideChoice?.title ?? '脇道・遺構',
-      type: 'side',
-      threatLabel: '未知の残滓',
-      rewardNote: '追加遺物と知識の回収',
-      selected: selection?.id === sideChoice?.id,
-    },
-  ];
-
-  const eq = save.inventory.equipment;
-  const equippedWeaponId = eq?.equipped?.WEAPON;
-  const equippedWeapon = eq?.items.find(i => i.id === equippedWeaponId);
-
-  const abyssDescentHtml = AbyssDescentComponent.render({
-    currentFloor: Math.max(1, depth),
-    safeReturnFloor: save.progression.highestSafeDepth || 0,
-    floorTitle: progress.location.label,
-    hero: {
-      name: save.identity.name,
-      level: save.progression.hero.level,
-      weaponName: equippedWeapon ? equippedWeapon.name : '黒鉄の長剣',
-    },
-    deployedUndead,
-    routes: routeCards,
-    canDepart: Boolean(selection),
-    primaryActionId: 'explore',
-    primaryActionLabel: selection?.label ?? '魔界深淵へ出撃',
-  });
-
-  // テスト互換用コントロール（テストが利用するselectとボタン）
-  const compatBar = `<div class="nb-compat-controls">
-    ${selection ? choice(field, progress.pendingAcquisitions.length ? '身体の扱い' : '探索の行き先と行動', options, selection.id) : ''}
-    ${selection ? button('explore', selection.label, selection.operation) : ''}
-    ${back}
-    <div class="nb-visually-hidden">
-      ${fieldNotice || supplyNotice(save, button)}
-      ${sharedText ? detail('共有回収', sharedText) : ''}
-      ${campaign}
-    </div>
-  </div>`;
-
-  return abyssDescentHtml + compatBar;
+  const party = expeditionParty(save);
+  const known=new Set([...(save.expedition.visitedSiteIds??[]),progress.location.id,...progress.moves.map(m=>m.id)]);
+  const knownEdges=NecromanceOpeningRules.snapshot().edges
+    .filter(e=>known.has(e.a)&&known.has(e.b)&&save.story?.facts[e.requiresFact])
+    .map(e=>({from:NecromanceOpeningRules.site(e.a).label,to:NecromanceOpeningRules.site(e.b).label}));
+  const world=save.world?projectNecromanceWorld(save):undefined;
+  const fieldReport=world?.contact?.fieldReport;
+  const contextHtml=(progress.pendingAcquisitions.length?'<p class="nc-advice">所持 '+save.ownership.ownedIds.length+' / 12体。身体の扱いは一つだけ選べます。選択後に前進・帰還ができます。</p>':'')+
+    (progress.location.safe?'<p class="nc-advice">ここは安全点です。準備で回復・編成できます。移動や再読込だけでは回復しません。</p>':'')+
+    (fieldReport?panel('<h2>補給隊から聞いた話</h2><p>'+esc(fieldReport.recovered?'回収は補給隊が済ませました。':
+      fieldReport.passage==='BLOCKED'?'脇道は塞がっているとの報告です。':'回収場への脇道を確認したとの報告です。')+'</p>'+detail('確認時刻',fieldReport.observedAtTick+' tick')):'')+
+    (world?.optional?'<p class="nc-advice" data-salvage-result>共有の回収場：'+esc(world.optional.status==='WON'?'物資 '+world.optional.quantity+' 個を確保しました。':
+      world.optional.status==='EXPIRED'?'回収の期限が過ぎました。':'物資は先に回収されていました。')+'</p>':'')+
+    (world?.contact?'<p class="nc-advice">携行薬 '+world.contact.medicine+' 個。戦闘の合間の手当てに使えます。</p>':'')+
+    (save.presentation?.narrative?.cursor?controls(nav('quests','読んでいる物語へ戻る')):'');
+  return AbyssDescentComponent.render({location:progress.location.label,depth:progress.location.depth,safe:progress.location.safe,
+    objective:objective(save),time:world?'世界時間 '+world.tick+' tick'+(world.pauseReasons.length?' / 停止中':''):'世界時計はこの保存では未対応',
+    party,routes,knownEdges,contextHtml});
 }
 
 export function openingView(save: NecromanceSave, tab: Tab, values: Selections, notice: string) {
@@ -1095,17 +1034,11 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         }
       } else {
         const choices = explorationChoices(save);
-        const options = choices.map(item => [item.id, item.title] as const);
-        const field = 'route-' + progress.location.id;
-        const selection = choices.find(item => item.id === selected(options, values[field]));
+        const selection = recommendedExplorationChoice(save, choices);
         if (selection) {
-          primaryAction = {
-            id: 'primary-explore',
-            label: selection.label,
-            operation: selection.operation,
-          };
+          primaryAction = {id:'primary-explore',label:selection.label,operation:selection.operation};
         } else {
-          primaryAction = { id: 'primary-home', label: '拠点へ戻る', tab: 'home' };
+          primaryAction = {id:'choose-exploration-action',label:progress.pendingAcquisitions.length?'身体の扱いを選んでください':'行動を選んでください',disabled:true};
         }
       }
       break;
