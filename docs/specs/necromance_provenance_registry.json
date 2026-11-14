@@ -368,7 +368,18 @@
     "docs/design/necromance-reframe/ui-renewal/wireframe-flows.json",
     "docs/design/necromance-reframe/ui-renewal/wireframe-review.md",
     "docs/design/necromance-reframe/ui-renewal/mockup-brief.md",
-    "docs/design/necromance-reframe/ui-renewal/mockup-foundation.css"
+    "docs/design/necromance-reframe/ui-renewal/mockup-foundation.css",
+    "docs/design/necromance-reframe/ui-renewal/mockup-study.html",
+    "docs/design/necromance-reframe/ui-renewal/mockup-theme.css",
+    "docs/design/necromance-reframe/ui-renewal/mockup-scenarios.json",
+    "docs/design/necromance-reframe/ui-renewal/mockup-review.md",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/generation-record.json",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-normal-cutout-v1.png",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/wolf-bound-cutout-v1.png",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/outpost-v1.png",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/ruins-road-v1.png",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/forge-v1.png",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-form-cutout-v1.png"
   ],
   "components": [
     {
@@ -590,7 +601,13 @@
     "scripts/audit-necromance-review-portal.mjs",
     "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
     "docs/design/necromance-reframe/ui-renewal/render-direction-study.mjs",
-    "docs/design/necromance-reframe/ui-renewal/render-wireframe-study.mjs"
+    "docs/design/necromance-reframe/ui-renewal/render-wireframe-study.mjs",
+    "docs/design/necromance-reframe/ui-renewal/mockup-fixture.mjs",
+    "docs/design/necromance-reframe/ui-renewal/render-mockup-study.mjs",
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/composition-01/run/preview.cjs",
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/composition-01/run/layout-audit.cjs",
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/composition-01/run/boards.cjs",
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/composition-01/run/behavior.cjs"
   ],
   "originals": [
     {

@@ -1,0 +1,72 @@
+{
+  "scope": "STATIC_HIGH_FIDELITY_UI_COMPOSITIONS_NOT_RUNTIME_OR_RELEASE_ACCEPTANCE",
+  "rulesetVersion": null,
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false,
+  "inputSha256": {
+    "mockup-study.html": "3dcc8c12849310191a50cd75a68859bee6c48a37380fb9b9e7e217263dbda241",
+    "mockup-foundation.css": "fcdd963fe07768397b6d850dc609a2b9a5a3e02c3695704cc3621bee4de90882",
+    "mockup-theme.css": "ba5b00cfc85c003d2d450193182aeeb5ca305707dd745d1095923623f8ab4247",
+    "mockup-scenarios.json": "a1d786ee25c74406b5fa8c8ecd435fd4ed3c3787be9842147d7a879426de0dc0",
+    "mockup-fixture.mjs": "299b64454bb2b92803d80d8a30526c76ae2d41071b1b5d0a5241d24f1778f0c7",
+    "render-mockup-study.mjs": "81fe6d321d74a5804b6880bebd46c03f6c247d48f20964fe040078a50052808d",
+    "assets/ur05/generation-record.json": "9439d94aa3489b2a2c2995fd308bceb3b41060b9939270fe27b44bd4f30b1562"
+  },
+  "sourceHashes": {
+    "packages/cardinal-engine/src/execution/NecromanceEquipmentRules.ts": "c1c58fdb95f2539489105794a21e997832bb805ad3ef27aa789f0fc27e8802d6",
+    "packages/ui-client/src/renderer/BlackIronArt.ts": "e3668167ddb7788db0b3cce041ca3e40de06574261997b82c49e243f031a5f67",
+    "packages/ui-client/public/pixel-studio/catalog.json": "f75e8912693f799c4f6f052d0edec3899f0618fcad09ec75162908ba9a5bb79f",
+    "docs/specs/necromance_story_intent.json": "91d0c51a09fa4cf87e4d1dca6cc986131a1f875df3ec825334f656d6a46cb508"
+  },
+  "assetHashes": {
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-normal-cutout-v1.png": "e02604f2023adc9852bef0bcf26b19a2526a5f0e62143c839842a51d1332be09",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/wolf-bound-cutout-v1.png": "0507146cabb43949eee8dba743e94be979ffb0d51ec08aa97b3204816be54b49",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/outpost-v1.png": "522b10b6e4c6e27f03fb0f97f78a0fc03c4b6548f35a4fb76dc220e16930ae4b",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/ruins-road-v1.png": "9c3b56be9cc9d47bdc3304c43d295a338a869fa1684e49388c87dbdae1a14a4b",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/forge-v1.png": "80159047bfa64baf33f758fbe05fb15c58d6915875da8a31d245faa629f726c5",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-form-cutout-v1.png": "a84d484d3b183ffced8f84bb0613a76f29bb82661b9464544821f6f3e19df91e"
+  },
+  "htmlSha256": "ab73985b8e049973733eb3a974f83637aa8aedb581ea0dc9ceb850fd92339e38",
+  "screenRoles": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16"
+  ],
+  "states": [
+    "NORMAL",
+    "INSUFFICIENT",
+    "EMPTY",
+    "RESUMED",
+    "ERROR"
+  ],
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 320,
+      "height": 568
+    }
+  ],
+  "numericSources": {
+    "equipment": "NB-EQUIPMENT-1.0.0",
+    "foundation": "1.0.0",
+    "encounter": "NecromanceExecutionRules.encounter",
+    "wait": "NecromanceExecutionRules.wait",
+    "damage": "NecromanceExecutionRules.damage"
+  }
+}

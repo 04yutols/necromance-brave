@@ -1,6 +1,6 @@
 # 完成見本の制作入口
 
-2026-11-14 / UR-05の制作準備。[線画の判断](wireframe-review.md)、[展開JSON](wireframe-flows.json)、[アート方向](art-direction.md)、[本人/死霊の造形](character-direction.md)を入力にする。商品画面と同じ見た目の完成見本は未制作。
+2026-11-14 / UR-05の制作入口。[線画の判断](wireframe-review.md)、[展開JSON](wireframe-flows.json)、[アート方向](art-direction.md)、[本人/死霊の造形](character-direction.md)を入力にする。[全16領域の初稿と残件](mockup-review.md)を追加した。詳細展開や多体配置が残り、完成見本の確定には至っていない。
 
 最初に拠点・準備・探索・戦闘・帰還成果の5場面を並べ、同じ文字/材質/光/人物と場面の違いを確認する。残り11領域と不足/異常の見本も同じ部品と情報順で制作する。戦闘だけの完成見本を全画面刷新の完成にしない。
 

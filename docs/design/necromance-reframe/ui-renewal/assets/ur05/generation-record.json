@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "UR05_IMAGE_GENERATION_NOT_GAME_RULESET_OR_SPRITE_RIG",
+  "rulesetVersion": null,
+  "tool": "image_gen.imagegen",
+  "mode": "BUILT_IN",
+  "skill": "/Users/yuto/.codex/skills/.system/imagegen/SKILL.md",
+  "createdAt": "2026-11-14",
+  "normalSaveCreated": false,
+  "entries": [
+    {
+      "id": "hero",
+      "output": "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-normal-cutout-v1.png",
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-6054a761-6acd-4daa-b198-53b88a763d68.png",
+      "referencePaths": [
+        "/Users/yuto/workspace/necromance-brave/docs/design/necromance-reframe/ui-renewal/concepts/hero-normal-form-v1.png"
+      ],
+      "transparentBackgroundRequested": true,
+      "prompt": "Use case: background-extraction / identity-preserve. Asset: Necromance Brave UI composition study, one isolated normal protagonist, transparent background. Image 1 is the identity/edit reference. Isolate ONLY the LEFT normal character, retaining the same youthful face, warm brown spiky hair, red eyes, red scarf, charcoal/deep teal adventurer clothing, leather boots, one sword and compact pixel RPG proportions. Entire head/scarf/blade/boots visible with a little clear margin. Three-quarter stance facing RIGHT, one protagonist only. Preserve the recognizable character and current normal outfit; do not use the right transformed armor. Carefully clustered crisp pixel art, flat authored pixel shading rather than blurry painting. Genuinely transparent background with alpha. Remove all headings, all background, all ground and all labels. No second body, no floating friend, no new horns, no wings, no magic circle, no logos, no text. This is a static design-study asset, not a baked animation or a new gameplay weapon.",
+      "adoption": "STATIC_DESIGN_COMPOSITION_ONLY_NOT_BAKED_PRODUCTION_ASSET",
+      "outputSha256": "e02604f2023adc9852bef0bcf26b19a2526a5f0e62143c839842a51d1332be09",
+      "outputDimensions": [
+        1111,
+        1415
+      ],
+      "pngColorType": 6,
+      "referenceHashes": {
+        "/Users/yuto/workspace/necromance-brave/docs/design/necromance-reframe/ui-renewal/concepts/hero-normal-form-v1.png": "4686f4c2b00086c126261262cf466428617a254170da230beeea77be81824977"
+      }
+    },
+    {
+      "id": "wolf",
+      "output": "docs/design/necromance-reframe/ui-renewal/assets/ur05/wolf-bound-cutout-v1.png",
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-e28b3c96-cd11-4288-9340-eb58a69f3722.png",
+      "referencePaths": [
+        "/Users/yuto/workspace/necromance-brave/docs/design/necromance-reframe/ui-renewal/concepts/wolf-states-v1.png"
+      ],
+      "transparentBackgroundRequested": true,
+      "prompt": "Use case: background-extraction / identity-preserve. Asset: Necromance Brave UI composition study, one isolated bound undead wolf with transparent alpha. Image 1 is the reference sheet. Extract ONLY the wolf under the SECOND column labelled 具現, preserving four-legged anatomy, muzzle, dark ash fur, mane and tail, pale bone-colored fine fissures and the small pale teal core mark INSIDE the chest. Entire ears, tail and all four paws visible, facing LEFT. Keep the original recognizable wolf, no collar or additional jewelry, no humanoid face, no ghost friend. Crisp clustered pixel art, restrained charcoal/ivory/teal. Genuinely transparent background. No background, no ground, no cast shadow plate, no captions or other creatures, no diagrams, no labels, no glow hiding the shape. Static study asset, not a new individual, reward, or production animation.",
+      "adoption": "STATIC_DESIGN_COMPOSITION_ONLY_NOT_BAKED_PRODUCTION_ASSET",
+      "outputSha256": "0507146cabb43949eee8dba743e94be979ffb0d51ec08aa97b3204816be54b49",
+      "outputDimensions": [
+        1536,
+        1024
+      ],
+      "pngColorType": 6,
+      "referenceHashes": {
+        "/Users/yuto/workspace/necromance-brave/docs/design/necromance-reframe/ui-renewal/concepts/wolf-states-v1.png": "25e937eae0332514019806393d5d4539f06d80a1deef4f92e295c5dc2f7f4dbf"
+      }
+    },
+    {
+      "id": "outpost",
+      "output": "docs/design/necromance-reframe/ui-renewal/assets/ur05/outpost-v1.png",
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-25611303-5fc5-4899-a891-ae7b6b6ca213.png",
+      "referencePaths": [],
+      "transparentBackgroundRequested": false,
+      "prompt": "Use case: stylized-concept. Asset: a polished 2D pixel-art RPG background for a portrait mobile game called Necromance Brave. Scene: a small inhabited stone outpost on the border of a dark demon realm. A black iron awning, worn stone steps, low stone houses and an open timber gate, a forge window and lantern with warm amber light, a quiet road passing through into hazy slate-blue ruins. No people. Eye-level three-quarter JRPG scene with a clear stone foreground for a small character overlay, distinct foreground/midground/distance. Detailed carefully clustered pixel art and believable worn materials, attractive but quiet, dense authored pixels without photorealism or blurry gradients. Dark charcoal/deep teal stone, ivory highlights, small amber warmth, subtle cool sky. Landscape 3:2 composition suitable for central portrait crop, main gate and warm window inside middle 60%. Keep bottom foreground readable, no UI, no text, no lettering, no logos, no giant tower, no statues, no neon. Illustration only, not interface.",
+      "adoption": "STATIC_DESIGN_COMPOSITION_ONLY_NOT_BAKED_PRODUCTION_ASSET",
+      "outputSha256": "522b10b6e4c6e27f03fb0f97f78a0fc03c4b6548f35a4fb76dc220e16930ae4b",
+      "outputDimensions": [
+        1536,
+        1024
+      ],
+      "pngColorType": 2,
+      "referenceHashes": {}
+    },
+    {
+      "id": "road",
+      "output": "docs/design/necromance-reframe/ui-renewal/assets/ur05/ruins-road-v1.png",
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-e7e9d56a-da87-4df8-9894-6afbcf3d29e0.png",
+      "referencePaths": [],
+      "transparentBackgroundRequested": false,
+      "prompt": "Use case: stylized-concept. Asset: polished 2D pixel-art background for Necromance Brave mobile command RPG. Scene: a broken stone road through deserted ruins, arch of a shattered gate, fractured masonry, weathered paving stones and sparse dark moss, pale cool mist opening onto a route deeper inside. No people or monsters. Eye-level three-quarter scene, flat readable foreground for hero/creature overlays, strong depth, broken gate slightly off center but within a central portrait crop. Clustered detailed pixel art, material texture, restrained atmospheric light. Palette charcoal/deep teal/slate stone with a faint warm distant light, bone-colored edge highlights. Landscape 3:2, quiet background silhouette with enough brightness to read foreground sprites, no photorealism, no smooth vector illustration, no garish neon, no text, no UI or labels, no giant tower. Same world of iron, stone and muted soul-light.",
+      "adoption": "STATIC_DESIGN_COMPOSITION_ONLY_NOT_BAKED_PRODUCTION_ASSET",
+      "outputSha256": "9c3b56be9cc9d47bdc3304c43d295a338a869fa1684e49388c87dbdae1a14a4b",
+      "outputDimensions": [
+        1536,
+        1024
+      ],
+      "pngColorType": 2,
+      "referenceHashes": {}
+    },
+    {
+      "id": "forge",
+      "output": "docs/design/necromance-reframe/ui-renewal/assets/ur05/forge-v1.png",
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-de637c76-be91-42ce-9014-f3360bb25b85.png",
+      "referencePaths": [],
+      "transparentBackgroundRequested": false,
+      "prompt": "Use case: stylized-concept. Asset: polished 2D pixel-art interior background for Necromance Brave equipment preparation screen. Scene: an empty modest forge inside the stone outpost, worn black iron anvil, low charcoal furnace glowing amber, hanging tongs and a small blade rack, dark leather laid on a workbench, stone floor and timber beams. No people. Leave uncluttered floor and lower center for a character overlay. Eye-level three-quarter compact JRPG interior with foreground/midground depth, clustered crisp pixels, carefully authored lighting on iron/leather/stone, restrained amber warmth and deep teal shadows. Landscape 3:2 suitable for portrait crop, main anvil/furnace inside central 60%, no smooth vector look, no photographic realism, no text, no labels, no UI, no symbols or logos. Illustration only, no added narrative characters.",
+      "adoption": "STATIC_DESIGN_COMPOSITION_ONLY_NOT_BAKED_PRODUCTION_ASSET",
+      "outputSha256": "80159047bfa64baf33f758fbe05fb15c58d6915875da8a31d245faa629f726c5",
+      "outputDimensions": [
+        1536,
+        1024
+      ],
+      "pngColorType": 2,
+      "referenceHashes": {}
+    },
+    {
+      "id": "form",
+      "output": "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-form-cutout-v1.png",
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-b5d36178-a5f6-41f6-8a56-2d1d7c05e595.png",
+      "referencePaths": [
+        "/Users/yuto/workspace/necromance-brave/docs/design/necromance-reframe/ui-renewal/concepts/hero-normal-form-v1.png"
+      ],
+      "transparentBackgroundRequested": true,
+      "prompt": "Use case: background-extraction / identity-preserve. Asset: Necromance Brave static UI composition, single transformed protagonist cutout. Image 1 is the edit reference. Isolate ONLY the RIGHT character under 魔神化, preserving the same visible youthful face, warm brown spiky hair, red eyes, red scarf, boots, sword, compact JRPG body and charcoal/ivory angular armor with the short split mantle and burgundy chest/forearm seal. One full body, three-quarter facing RIGHT, head/boots/scarf/entire blade visible with clear margins. Crisp clustered pixel art. Genuine transparent background with alpha. No background, no ground plate, no title or text, no second normal character, no ghost companion, no new horns, no wings, no additional limbs, no giant glow obscuring the face. Preserve this one person's recognizable normal identity. Static design only, not a new character, equipment type or animation rig.",
+      "adoption": "STATIC_DESIGN_COMPOSITION_ONLY_NOT_BAKED_PRODUCTION_ASSET",
+      "outputSha256": "a84d484d3b183ffced8f84bb0613a76f29bb82661b9464544821f6f3e19df91e",
+      "outputDimensions": [
+        1137,
+        1383
+      ],
+      "pngColorType": 6,
+      "referenceHashes": {
+        "/Users/yuto/workspace/necromance-brave/docs/design/necromance-reframe/ui-renewal/concepts/hero-normal-form-v1.png": "4686f4c2b00086c126261262cf466428617a254170da230beeea77be81824977"
+      }
+    }
+  ],
+  "limits": [
+    "静止造形と背景の候補。アニメーション部品/装備IDへの接続は未制作",
+    "同じ本人と死霊の輪郭を継承する再描画であり、元の全画素保存ではない",
+    "生成成功をゲーム品質や通常進行の合格へ換算しない"
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "errors": [],
+  "alpha": {
+    "hero": {
+      "size": [
+        1111,
+        1415
+      ],
+      "corners": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "wolf": {
+      "size": [
+        1536,
+        1024
+      ],
+      "corners": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "form": {
+      "size": [
+        1137,
+        1383
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "layouts": [
+    {
+      "role": "S02",
+      "size": "large",
+      "scroll": [
+        390,
+        390
+      ],
+      "content": [
+        712,
+        705
+      ],
+      "footerHeight": 75.390625
+    },
+    {
+      "role": "S02",
+      "size": "small",
+      "scroll": [
+        320,
+        320
+      ],
+      "content": [
+        562,
+        441
+      ],
+      "footerHeight": 69.390625
+    },
+    {
+      "role": "S11",
+      "size": "large",
+      "scroll": [
+        390,
+        390
+      ],
+      "content": [
+        790,
+        675
+      ],
+      "footerHeight": 105.390625
+    },
+    {
+      "role": "S11",
+      "size": "small",
+      "scroll": [
+        320,
+        320
+      ],
+      "content": [
+        717,
+        382
+      ],
+      "footerHeight": 128.390625
+    },
+    {
+      "role": "S05",
+      "size": "large",
+      "scroll": [
+        390,
+        390
+      ],
+      "content": [
+        725,
+        705
+      ],
+      "footerHeight": 75.390625
+    },
+    {
+      "role": "S05",
+      "size": "small",
+      "scroll": [
+        320,
+        320
+      ],
+      "content": [
+        562,
+        441
+      ],
+      "footerHeight": 69.390625
+    },
+    {
+      "role": "S07",
+      "size": "large",
+      "scroll": [
+        390,
+        390
+      ],
+      "content": [
+        584,
+        584
+      ],
+      "footerHeight": 196.375
+    },
+    {
+      "role": "S07",
+      "size": "small",
+      "scroll": [
+        320,
+        320
+      ],
+      "content": [
+        362,
+        362
+      ],
+      "footerHeight": 148
+    },
+    {
+      "role": "S10",
+      "size": "large",
+      "scroll": [
+        390,
+        390
+      ],
+      "content": [
+        707,
+        675
+      ],
+      "footerHeight": 105.390625
+    },
+    {
+      "role": "S10",
+      "size": "small",
+      "scroll": [
+        320,
+        320
+      ],
+      "content": [
+        685,
+        411
+      ],
+      "footerHeight": 99.390625
+    }
+  ]
+}

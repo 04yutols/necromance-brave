@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-14-ur05-mockup-foundation-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-14-ur05-composition-draft-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,19 +29,24 @@
 
 **UR-05 全画面の完成見本**
 
-線画と造形の基準から、拠点・準備・探索・戦闘・帰還の5場面を実データ相当の内容で完成見本へ描く
+完成見本の初稿から、配備0〜3体の戦場配置と技/対象/限定指示の詳細展開を仕上げ、320幅/文字200%で戦況と選択を読み直す
 
 残件:
 
-- 拠点・準備・探索・戦闘・リザルトの5場面を同等品質で提示する
-- 残りの領域も画面台帳へ紐付け、戦闘以外を旧UIのまま残さない
-- 実データ相当の長い名称・個体数・不足・異常状態でも読める
+- 死霊3体の戦場配置と対象表示、配備0の余白を仕上げる
+- 25展開面の技/対象/指示/変身・比較/消費・再構成へ完成見本を適用する
+- 320幅/文字200%の戦況視認とスクロール負担を修正する
+- 長い呼称・対象消滅・処理中・個別の不足/復旧を操作単位で確認する
+- 装備と本人の造形対応、接触相手の専用表示を整え、同等品質の採否を確定する
 
 成果・作業記録:
 
 - [ui-renewal/mockup-brief.md](ui-renewal/mockup-brief.md)
 - [ui-renewal/mockup-foundation.css](ui-renewal/mockup-foundation.css)
 - [evidence/ui-renewal-2026-11-14/ur-05/start-01/review.md](evidence/ui-renewal-2026-11-14/ur-05/start-01/review.md)
+- [ui-renewal/mockup-review.md](ui-renewal/mockup-review.md)
+- [evidence/ui-renewal-2026-11-14/ur-05/composition-01/review.md](evidence/ui-renewal-2026-11-14/ur-05/composition-01/review.md)
+- [evidence/ui-renewal-2026-11-14/ur-05/composition-01/verification.json](evidence/ui-renewal-2026-11-14/ur-05/composition-01/verification.json)
 
 ## 判定の範囲
 
