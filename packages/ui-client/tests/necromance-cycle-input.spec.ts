@@ -50,7 +50,7 @@ for(const [width,height] of [[320,568],[390,844]]){
   });
   test(`battle primary consumes one hero action and resumes automatically at ${width}`,async({page},info)=>{
     await begin(page,width,height);await entry(page);await route(page,'NBO_ENCOUNTER_FIRST');
-    const before=await stored(page);await page.locator('[data-command="primary-act"]').click();
+    const before=await stored(page);await page.locator('[data-command="NRA_HERO_ATTACK"]').click();
     await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(before.revision);
     await expect.poll(async()=>(await stored(page)).combat!.phase).toBe('WAITING_INPUT');
     const after=await stored(page),ops=after.receipts.commands.slice(before.receipts.commands.length).map(c=>c.operation);
@@ -72,7 +72,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     await expect.poll(async()=>(await stored(page)).expedition.siteId).toBe('B0');
     expect((await stored(page)).receipts.commands.at(-1)!.operation.kind).toBe('RETURN');
     await page.locator('nav [data-tab="explore"]').click();await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_FIRST');
-    const before=await stored(page);await page.locator('[data-command="primary-act"]').click();
+    const before=await stored(page);await page.locator('[data-command="NRA_HERO_ATTACK"]').click();
     await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(before.revision);
     await expect.poll(async()=>(await stored(page)).combat!.phase).toBe('WAITING_INPUT');
     const damaged=await stored(page);expect(damaged.revision).toBeGreaterThan(before.revision);

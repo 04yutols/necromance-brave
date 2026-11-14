@@ -11,6 +11,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const ui = resolve(root, 'packages/ui-client');
 const playwright = createRequire(resolve(ui, 'package.json')).resolve('@playwright/test/cli');
 const suites = {
+  'cycle-presentation': {files:['necromance-cycle-presentation.spec.ts'],tests:6,scope:'VISIBLE_CYCLE_SCENERY_EXISTING_CHARACTERS_AND_STATIC_FALLBACK_NOT_HUMAN_REVIEW',timeout:420000},
   preparation: { files: ['necromance-preparation.spec.ts'], tests: 4, scope: 'VISIBLE_FULL_PREPARATION_CYCLE_AND_CONNECTED_REDEPLOY_WITH_SEPARATE_CAPACITY_REPLAY_NOT_HUMAN_REVIEW', timeout: 420000 },
   results: { files: ['necromance-results.spec.ts'], tests: 6, scope: 'VISIBLE_COMMITTED_RESULTS_WITH_SEPARATE_EQUIPMENT_REPLAY_NOT_FULL_CYCLE', timeout: 420000 },
   'battle-cycle': { files: ['necromance-battle-cycle.spec.ts'], tests: 6, scope: 'VISIBLE_BATTLE_DECISION_RECOVERY_AND_ISOLATED_AUDIT_NOT_FULL_CYCLE', timeout: 420000 },
@@ -60,7 +61,7 @@ try {
     const raw = await readFile(resolve(directory, path));
     artifacts.push({ path, sha256: sha(raw), bytes: raw.length });
   }
-  if (suite === 'cycle-input' || suite === 'exploration' || suite === 'battle-cycle' || suite === 'results' || suite === 'preparation') {
+  if (suite === 'cycle-presentation' || suite === 'cycle-input' || suite === 'exploration' || suite === 'battle-cycle' || suite === 'results' || suite === 'preparation') {
     const proofs = artifacts.filter(a => a.path.endsWith('/proof.json'));
     const screens = artifacts.filter(a => suite === 'cycle-input' ? a.path.endsWith('/screen.png') : a.path.endsWith('.png'));
     const complete = passed && proofs.length === settings.tests &&
@@ -147,7 +148,7 @@ try {
     const completeFrames = visual.frames.length === 8 && ['rescue', 'demon'].every(scenario => sizes.every(size =>
       visual.frames.filter(frame => frame.scenario === scenario && `${frame.width}x${frame.height}` === size &&
         frame.artHeights.length === (scenario === 'rescue' ? 6 : 5) && frame.artHeights.every(height => height >= 44) &&
-        frame.contentWidth === frame.stageWidth && frame.contentHeight <= frame.stageHeight + 1).length === 1 &&
+        frame.contentWidth === frame.stageWidth && frame.scrollable && frame.scrollBottomReachable && frame.controlsReachable === frame.visibleControls && frame.controlsReachable > 0).length === 1 &&
       byName(`${scenario}-${size}.png`)?.bytes > 0));
     const complete = passed && completeFrames && visual.pageErrors.length === 0 && cue?.version === 'nb-opening-presentation-1.0.0' &&
       cue.optInAudioCalls === 1 && cue.optInVibrationCalls === 1 && cue.reducedMotionCalls === 0 && cue.replayedCalls === 0 && cue.motionCalls > 0 &&

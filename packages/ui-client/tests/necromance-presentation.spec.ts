@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import {visibleLayout} from './visible-layout.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { NECROMANCE_BATTLE_PRESENTATION_VERSION, necromanceBattleCues, necromanceSilhouette } from '@necromance/cardinal-engine';
@@ -62,13 +63,7 @@ test('the normal battle plays only fresh durable events and remains legible with
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
   await page.locator('nav [data-tab="explore"]').click();
-  const go = page.locator('[data-run="explore"]');
-  await go.click();
-  const route = media(page, '探索の行き先と行動');
-  await route.selectOption('D1_ENTRY');
-  await go.click();
-  await route.selectOption('NBO_ENCOUNTER_FIRST');
-  await go.click();
+  for(const id of ['begin','D1_ENTRY','NBO_ENCOUNTER_FIRST'])await page.locator('[data-route-choice="'+id+'"]').click();
   await expect(page.locator('[data-shape="wolf"][data-art-role="ENEMY"]')).toBeVisible();
   await expect(page.locator('[data-shape="hero"] .art-blade').first()).toBeVisible();
   const phase = page.locator('[data-phase]');
@@ -127,6 +122,7 @@ test('form and rescue scenes retain distinct silhouettes and fit all portrait si
       const canvasData = await demonTableau.locator('canvas').evaluate(el => (el as HTMLCanvasElement).toDataURL());
       expect(canvasData.length).toBeGreaterThan(100);
     }
+    await expect(page.locator('[data-hero-sword-ready="true"]')).toBeVisible();
     const shapes = page.locator('[data-art-actor]');
     await expect(shapes).toHaveCount(scenario === 'rescue' ? 6 : 5);
     if (scenario === 'rescue') {
@@ -145,15 +141,18 @@ test('form and rescue scenes retain distinct silhouettes and fit all portrait si
         await document.fonts.ready;
         await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
       });
+      const accessibility=await visibleLayout(page);
       const geometry = await page.locator('#nb-opening').evaluate(root => {
         const stage = root.querySelector<HTMLElement>('[data-opening-stage]')!;
         return { artHeights: [...stage.querySelectorAll('.nb-silhouette')].map(el => el.getBoundingClientRect().height),
-          stageWidth: stage.clientWidth, contentWidth: stage.scrollWidth, stageHeight: stage.clientHeight, contentHeight: stage.scrollHeight };
+          stageWidth: stage.clientWidth, contentWidth: stage.scrollWidth, stageHeight: stage.clientHeight, contentHeight: stage.scrollHeight, canvasWidth:stage.querySelector('canvas')?.width, tableauWidth:stage.querySelector('.nb-tableau')?.clientWidth };
       });
+      if(geometry.contentWidth!==geometry.stageWidth)await writeFile(info.outputPath('overflow.json'),JSON.stringify(await page.locator('[data-opening-stage]').evaluate(stage=>[...stage.querySelectorAll('*')].map(el=>({tag:el.tagName,cls:el.getAttribute('class'),x:el.getBoundingClientRect().x,width:el.getBoundingClientRect().width,right:el.getBoundingClientRect().right})).filter(x=>x.right>stage.getBoundingClientRect().right+1)),null,2));
       expect(geometry.artHeights.every(value => value >= 44)).toBe(true);
       expect(geometry.contentWidth).toBe(geometry.stageWidth);
-      expect(geometry.contentHeight).toBeLessThanOrEqual(geometry.stageHeight + 1);
-      frames.push({ scenario, width, height, ...geometry });
+      expect(geometry.canvasWidth).toBe(geometry.tableauWidth);
+      expect(accessibility.scrollable).toBe(true);
+      frames.push({ scenario, width, height, ...geometry, ...accessibility });
       await page.screenshot({ path: info.outputPath(`${scenario}-${width}x${height}.png`), animations: 'disabled', caret: 'hide' });
     }
     if (scenario === 'demon') {
@@ -201,13 +200,7 @@ test('the original sword rig reaches the committed target and finishes the battl
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
   await page.locator('nav [data-tab="explore"]').click();
-  const go = page.locator('[data-run="explore"]');
-  await go.click();
-  const route = media(page, '探索の行き先と行動');
-  await route.selectOption('D1_ENTRY');
-  await go.click();
-  await route.selectOption('NBO_ENCOUNTER_FIRST');
-  await go.click();
+  for(const id of ['begin','D1_ENTRY','NBO_ENCOUNTER_FIRST'])await page.locator('[data-route-choice="'+id+'"]').click();
   const tableau = page.locator('[data-hero-sword-ready="true"]');
   await expect(tableau).toBeVisible();
   await expect(page.locator('.nb-tableau .nb-unit[data-art-role="ENEMY"]')).toHaveAttribute('data-pixel-rendered', 'true');

@@ -1,0 +1,252 @@
+{
+  "config": {
+    "argv": [
+      "/Users/yuto/.nvm/versions/node/v22.22.0/bin/node",
+      "/Users/yuto/workspace/necromance-brave/node_modules/@playwright/test/cli.js",
+      "test",
+      "necromance-exploration.spec.ts",
+      "--output",
+      "/Users/yuto/workspace/necromance-brave/dist/necromance-verification/gc07-presentation-20261114-run01/exploration-ui-tests/browser-artifacts/tests",
+      "--reporter=json"
+    ],
+    "configFile": "/Users/yuto/workspace/necromance-brave/packages/ui-client/playwright.config.ts",
+    "rootDir": "/Users/yuto/workspace/necromance-brave/packages/ui-client/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/yuto/workspace/necromance-brave/dist/necromance-verification/gc07-presentation-20261114-run01/exploration-ui-tests/browser-artifacts/tests",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/yuto/workspace/necromance-brave/packages/ui-client/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/yuto/workspace/necromance-brave/dist/necromance-verification/gc07-presentation-20261114-run01/exploration-ui-tests/browser-artifacts/tests",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/yuto/workspace/necromance-brave/packages/ui-client/tests",
+        "snapshotDir": "/Users/yuto/workspace/necromance-brave/packages/ui-client/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "browserName": "chromium",
+          "channel": "chrome",
+          "baseURL": "http://127.0.0.1:4183",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview -- --port 4183",
+      "url": "http://127.0.0.1:4183",
+      "reuseExistingServer": false
+    }
+  },
+  "suites": [
+    {
+      "title": "necromance-exploration.spec.ts",
+      "file": "necromance-exploration.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "visible opening map progresses to the next region at 320",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21140,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-14T00:38:03.170Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e04a003c780312d82b13-3bf4a9dfeb9802670511",
+          "file": "necromance-exploration.spec.ts",
+          "line": 45,
+          "column": 3
+        },
+        {
+          "title": "visible opening map progresses to the next region at 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21753,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-14T00:38:24.676Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e04a003c780312d82b13-bd3e54d0a1fe2e444774",
+          "file": "necromance-exploration.spec.ts",
+          "line": 45,
+          "column": 3
+        },
+        {
+          "title": "body MATERIAL remains an explicit exclusive choice",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6484,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-14T00:38:46.435Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e04a003c780312d82b13-bfc5550cff6efa0068fe",
+          "file": "necromance-exploration.spec.ts",
+          "line": 110,
+          "column": 3
+        },
+        {
+          "title": "body PASS remains an explicit exclusive choice",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6362,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-14T00:38:52.926Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e04a003c780312d82b13-298db81cb0c97592187b",
+          "file": "necromance-exploration.spec.ts",
+          "line": 110,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-14T00:38:01.995Z",
+    "duration": 57360.105,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

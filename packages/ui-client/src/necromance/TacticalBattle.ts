@@ -1,3 +1,4 @@
+import {openingScene,scenerySvg} from './OpeningScenery.js';
 import { campaignCommanderRules, campaignFinaleRules, NecromanceAuthoring, NecromanceRules as Rules, NecromanceOpeningRules, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { NecromancePolicy } from '@necromance/cardinal-engine';
 import { abilityUnavailable, canReleaseNecromanceBinding, formActionUnavailable, formAllowsDemon,
@@ -218,22 +219,18 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     (interruptible && equippedInterrupt && !abilityUnavailable(save,hero,equippedInterrupt,enemy.id) ? abilityName(equippedInterrupt)+'で構えを崩せます。' :
       ctrl.interruptImmuneUntil>battle.count ? '敵は中断耐性中。拘束・妨害で止められません。' : '現在使える拘束・妨害の技がありません。')+
     (intent.kind==='HEX'?'防護は被害を減らしますが、状態異常までは防げません。':'狙われた味方に防護を掛けると被害を減らせます。');
-  if (ready && commands.has('NRA_HERO_ATTACK')) commands.set('primary-act',commands.get('NRA_HERO_ATTACK')!);
-  const attack = deckCards.find(c=>c.id==='NRA_HERO_ATTACK');
   const actionDeckHtml = ActionDeckComponent.render({
     isCommandStop:ready, isDemonAwakened:demon, retreatAvailable:ready,
     commandHelp:automatic?'技を押すと実行します。敵と死霊の手番は自動で進みます。':'監査用：技を実行後、次の行動を一つずつ解決します。',
     cards:ready?deckCards:[],
-    primaryCta: ready ? field==='actions' ? {id:'primary-act',commandId:'primary-act',
-      label:'武器攻撃を実行 / '+(attack?.spCost??0)+' SP',disabled:!commands.has('primary-act'),reason:attack?.reason} : undefined :
-      !automatic && commands.has('advance') ? {id:'study-advance',label:'監査用：次の行動を解決',commandId:'advance'} : undefined,
+    primaryCta: !ready && !automatic && commands.has('advance') ? {id:'study-advance',label:'監査用：次の行動を解決',commandId:'advance'} : undefined,
     detailHtml: field!=='actions' ? `<section class="nt-panel" data-battle-detail="${esc(field)}">${panels[field]}
       ${ready?'<p class="nc-command-help">選択だけでは未確定です。「行動」で技を押すと、一緒に確定します。</p>':''}</section>` :
       !ready ? '<p class="nc-command-help">'+(paused?'世界時間を再開すると戦闘を続けます。':automatic?'敵と死霊の行動は自動で進み、主人公の手番で止まります。':'監査画面では一行動ずつ解決します。')+'</p>' : undefined,
   });
   const companions=battle.participants.filter(a=>a.role==='UNDEAD'||a.role==='RESCUE');
   return {ready,commands,cueText,monarchBattle,
-    html:`<main class="no-stage nt-stage nc-battle"${monarchBattle?' data-monarch-layout':''} data-phase="${battle.phase}" data-revision="${save.revision}" data-form="${form?.kind??''}" data-intent-kind="${intent?.kind??'NONE'}">
+    html:`<main class="no-stage nt-stage nc-battle"${monarchBattle?' data-monarch-layout':''} data-motion-enabled="${playback.motion}" data-phase="${battle.phase}" data-revision="${save.revision}" data-form="${form?.kind??''}" data-intent-kind="${intent?.kind??'NONE'}">
       <header class="nb-location nc-battle-location"><h1 tabindex="-1">${esc(where)}</h1><span data-count>${battle.count} CTB</span></header>
       <section class="nb-decision nc-battle-decision"${ready?' data-ready="true"':''}>
         <h2>${battle.phase==='SETTLED'?'戦闘の決着':paused?'世界時間は停止中':ready?'主人公の手番 / 判断中は時間停止':esc(name(battle.activeId??''))+'の行動'}</h2>
@@ -245,15 +242,16 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
         <p data-intent-response>${esc(response)}</p>${duelProgress}
       </section>
       <section class="nc-battle-resources" aria-label="戦闘中の資源">${vital(protagonist)}${vital(enemy)}
-        ${companions.length?`<details><summary>死霊・救援の資源と状態（${companions.length}体）</summary>${companions.map(vital).join('')}</details>`:''}</section>
+</section>
       <section class="nb-order" aria-label="行動順"><span class="nb-order-label">行動順</span><ol>${orderHtml}</ol></section>
-      <div class="nc-battle-art">${battleArtwork(save,id=>id===enemy.id?enemyLabel:name(id))}</div>
+      <div class="nc-battle-art" data-scene-theme="${openingScene(save)}">${scenerySvg(openingScene(save))}${battleArtwork(save,id=>id===enemy.id?enemyLabel:name(id))}</div>
       ${cueMarkup}
       <div class="nt-tabs" role="group" aria-label="戦闘の表示">${tabs.map(([id,title])=>`<button type="button" data-battle-panel="${id}" aria-pressed="${field===id}">${title}</button>`).join('')}</div>
-      <section class="nc-order-summary" aria-label="指示と同時確定">
+      <section class="nc-order-summary" aria-label="指示と同時確定" data-order-empty="${!pending && !draft}">
         <p data-confirmed-directive>実行待ちの指示：${esc(pendingLabel)}</p>
         ${draft?'<p data-directive-draft>未確定：'+esc(draft)+'</p>':''}
       </section>
       ${field==='actions'?allyTarget:''}${actionDeckHtml}
+      ${companions.length?`<details class="nc-companion-resources"><summary>死霊・救援の資源と状態（${companions.length}体）</summary>${companions.map(vital).join('')}</details>`:''}
     </main>`};
 }

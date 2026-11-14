@@ -9,6 +9,7 @@ import type { BattleChoices } from './TacticalBattle.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import './display.css';
 import './opening.css';
+import './cycle-presentation.css';
 
 const active = decodeNecromanceSave(checkpoint);
 let rescueBase = active;

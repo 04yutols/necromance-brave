@@ -23,8 +23,8 @@ export class ActionDeckComponent {
           <button type="button" class="nb-action-card nc-command-card" data-command="${esc(c.commandId)}"
             ${c.disabled?'disabled aria-description="'+esc(c.reason??'使用不可')+'"':''}>
             <strong>${esc(c.title)}</strong><span>${esc(c.costLabel??'SP '+(c.spCost??0))} / ${esc(c.targetLabel??'')}</span>
-            <small>${esc(c.reason??c.description??'')}</small><small>${esc(c.waitLabel??'')}</small>
-          </button>`).join('')}</div>`}
+            ${c.reason?'<small class="nc-command-reason">'+esc(c.reason)+'</small>':''}<small>${esc(c.waitLabel??'')}</small>
+          </button>`).join('')}</div><details class="nc-technique-notes"><summary>技の効果を詳しく読む</summary>${props.cards.map(c=>'<section><h3>'+esc(c.title)+'</h3><p>'+esc(c.description??'')+'</p><p>'+esc(c.costLabel??'')+' / '+esc(c.targetLabel??'')+' / '+esc(c.waitLabel??'')+'</p></section>').join('')}</details>`}
       ${primary?`<button type="button" class="nb-primary-cta nc-battle-primary" data-primary-action="${esc(primary.id)}"
         ${primary.commandId?'data-command="'+esc(primary.commandId)+'"':''}
         ${primary.disabled?'disabled aria-description="'+esc(primary.reason??'')+'"':''}>${esc(primary.label)}</button>`:''}

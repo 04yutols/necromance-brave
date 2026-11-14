@@ -548,7 +548,10 @@
     "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-13/gc-03/run/battle-cycle-ui-tests/browser-artifacts/tests/necromance-battle-cycle-re-8544e-icit-return-before-recovery/proof.json",
     "packages/cardinal-engine/src/__tests__/necromance-equipment.test.ts",
     "packages/core-runtime/src/__tests__/necromance-equipment-runtime.test.ts",
-    "packages/ui-client/tests/visible-layout.ts"
+    "packages/ui-client/tests/visible-layout.ts",
+    "packages/ui-client/src/necromance/OpeningScenery.ts",
+    "packages/ui-client/src/necromance/cycle-presentation.css",
+    "packages/ui-client/tests/necromance-cycle-presentation.spec.ts"
   ],
   "originals": [
     {

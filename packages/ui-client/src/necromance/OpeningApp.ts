@@ -8,7 +8,8 @@ import type { BattleChoices } from './TacticalBattle.js';
 import { diagnostic, explorationChoices, openingCommand, openingError } from './OpeningChoices.js';
 import { nav, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
-import { strongholdBackdropSvg } from './ZeroBaseArt.js';
+import {scenerySvg} from './OpeningScenery.js';
+import {mountPreparationPortraits} from '../renderer/PreparationPortrait.js';
 import {battleResultText} from './ResultsView.js';
 import './zero-base-tokens.css';
 import './zero-base-components.css';
@@ -16,6 +17,7 @@ import '../ui-theme.css';
 import '../style.css';
 import './display.css';
 import './opening.css';
+import './cycle-presentation.css';
 
 const root = document.querySelector<HTMLDivElement>('#nb-opening')!;
 if (root) root.classList.add('nb-zero-base-root');
@@ -153,16 +155,16 @@ function render(preserveFocus = false) {
     const titleStageHtml = `
       <main class="no-stage nb-title-stage" aria-label="ネクロマンスブレイブ">
         <div class="nb-title-backdrop-wrapper">
-          ${strongholdBackdropSvg(390, 340)}
+          ${scenerySvg('outpost')}
         </div>
         <div class="nb-title-content">
           <div class="nb-title-emblem">
             <span class="nb-title-sub">魔界下降ダークファンタジーRPG</span>
             <h1 class="nb-title-main" tabindex="-1">ネクロマンスブレイブ</h1>
-            <span class="nb-title-version">契約実行版: NB-NARRATIVE-1.0.0</span>
+            <span class="nb-title-version">魔族の勇者と、魂を結んだ親友の旅</span>
           </div>
           <div class="no-panel nb-title-lore-card">
-            <p>${needsReload ? esc(notice) : '親友の魂と結ばれた魔族の勇者が、深淵100層を掌握する旅を始める。'}</p>
+            <p>${needsReload ? esc(notice) : '親友の魂とともに進む魔族の勇者。魔物の死霊と力を合わせ、魔界を下り魔王を目指す。'}</p>
           </div>
           <div class="no-controls nb-title-cta-container">
             ${needsReload
@@ -194,6 +196,7 @@ function render(preserveFocus = false) {
     root.innerHTML = frame(view.html,
       `${primaryHtml}<nav class="no-nav" aria-label="序盤の画面">${Object.entries(tabs).map(([id, title]) => nav(id as Tab, title, tab === id)).join('')}</nav>`);
   }
+  if(save && !battleActive() && !finishingHit) void mountPreparationPortraits(root);
   const replacement = focusKey && focusId ?
     root.querySelector<HTMLElement>(`[data-${focusKey === 'battlePanel' ? 'battle-panel' : focusKey}="${CSS.escape(focusId)}"]:not(:disabled)`) : null;
   if (preserveFocus) (replacement ?? root.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
@@ -332,11 +335,7 @@ async function commit(operation?: Operation) {
   }
 }
 
-function hapticPulse(ms = 8) {
-  if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-    try { navigator.vibrate(ms); } catch { /* ignore */ }
-  }
-}
+
 
 function showRipple(clientX: number, clientY: number, stage: HTMLElement) {
   const rect = stage.getBoundingClientRect();
@@ -387,7 +386,6 @@ root.addEventListener('pointerdown', event => {
     fastSkipInterval = setInterval(() => {
       const nextOp = getProgressionAction();
       if (nextOp && !busy && !needsReload) {
-        hapticPulse(6);
         void commit(nextOp);
       } else if (!nextOp) {
         clearLongPress();
@@ -418,7 +416,6 @@ root.addEventListener('click', async event => {
       }
       const progOp = getProgressionAction();
       if (progOp) {
-        hapticPulse(10);
         showRipple(event.clientX, event.clientY, stage);
         void commit(progOp);
       }
@@ -426,7 +423,6 @@ root.addEventListener('click', async event => {
     return;
   }
   if (target.disabled || busy || finishingHit) return;
-  hapticPulse(10);
   if ('reload' in target.dataset) { void load(); return; }
   if (needsReload) return;
   if ('start' in target.dataset && !save) { void commit(); return; }

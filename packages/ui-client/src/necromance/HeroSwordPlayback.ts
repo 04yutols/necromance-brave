@@ -53,7 +53,7 @@ function mapProtagonistSkill(abilityId?: string): SignatureSkill {
   return 'FIRE_SWEEP';
 }
 
-function resolveEquipment(save: NecromanceSave): { weapon: WeaponCategory; subEquipment: VisualEquipment } {
+export function resolveEquipment(save: NecromanceSave): { weapon: WeaponCategory; subEquipment: VisualEquipment } {
   const eq = save.inventory.equipment;
   if (!eq) {
     return { weapon: 'SWORD_1H', subEquipment: 'EMPTY' };
@@ -72,6 +72,16 @@ function resolveEquipment(save: NecromanceSave): { weapon: WeaponCategory; subEq
   const subEquipment: VisualEquipment = armId && eq.items.some(i => i.id === armId) ? 'SHIELD' : 'EMPTY';
   return { weapon, subEquipment };
 }
+
+/** Shared visual identity for the actual equipped main/offhand items; no gameplay calculation. */
+export function heroAppearance(save: NecromanceSave) {
+  const {weapon,subEquipment}=resolveEquipment(save),eq=save.inventory.equipment;
+  const main=eq?.items.find(i=>i.id===eq.equipped.WEAPON),sub=eq?.items.find(i=>i.id===eq.equipped.ARM);
+  return {seed:save.identity.seed,subjectId:save.identity.protagonistId,weapon,subEquipment,
+    itemId:save.inventory.weapon.id,floor:save.inventory.weapon.depth,rarity:main?.rarity??'COMMON',
+    subItemId:sub?.id,subFloor:sub?.depth??save.inventory.weapon.depth,subRarity:sub?.rarity};
+}
+const motionKey=(save:NecromanceSave,skill:SignatureSkill,isDemon:boolean)=>JSON.stringify([heroAppearance(save),skill,isDemon]);
 
 function tintDemonActor(actorPixels: Uint8ClampedArray) {
   for (let i = 0; i < actorPixels.length; i += 4) {
@@ -105,6 +115,7 @@ export class HeroSwordPlayback {
   private currentSave?: NecromanceSave;
   private raf?: number;
   private finish?: () => void;
+  private resize?: ResizeObserver;
   private materials?: Awaited<ReturnType<typeof loadCombatMaterials>>;
   private readonly unitFrameCache = new Map<string, { canvas: HTMLCanvasElement; bounds: { left: number; top: number; right: number; bottom: number } }>();
   private readonly motionCache = new Map<string, Motion>();
@@ -138,8 +149,7 @@ export class HeroSwordPlayback {
       delete tableau.dataset.demonForm;
     }
 
-    const { weapon } = resolveEquipment(save);
-    const key = `${save.inventory.weapon.id}_${weapon}_FIRE_SWEEP_${isDemon ? 'demon' : 'hero'}`;
+    const key = motionKey(save,'FIRE_SWEEP',isDemon);
 
     let canvas = tableau.querySelector<HTMLCanvasElement>('.nb-hero-sword');
     if (!canvas) {
@@ -159,6 +169,13 @@ export class HeroSwordPlayback {
       this.tableau = tableau;
       tableau.dataset.heroSwordReady = 'true';
       tableau.dataset.heroSkill = 'IDLE';
+      this.resize?.disconnect();
+      this.resize = new ResizeObserver(() => {
+        if (this.tableau === tableau && tableau.isConnected && this.motion && this.raf === undefined) {
+          this.draw(this.motion.poses[0], null, 0, false);
+        }
+      });
+      this.resize.observe(tableau);
       const m = this.motionCache.get(key) ?? this.motion;
       if (m) {
         this.motion = m;
@@ -183,10 +200,8 @@ export class HeroSwordPlayback {
   private pendingPrepares = new Map<string, Promise<Motion | undefined>>();
 
   private async prepare(save: NecromanceSave, abilityId: string, isDemon: boolean): Promise<Motion | undefined> {
-    const { id: weaponItemId, depth } = save.inventory.weapon;
     const skill = mapProtagonistSkill(abilityId);
-    const { weapon, subEquipment } = resolveEquipment(save);
-    const key = `${weaponItemId}_${weapon}_${skill}_${isDemon ? 'demon' : 'hero'}`;
+    const key = motionKey(save,skill,isDemon);
 
     if (this.motionCache.has(key)) {
       return this.motionCache.get(key);
@@ -200,13 +215,8 @@ export class HeroSwordPlayback {
       this.materials = materials;
       const { director } = materials;
       const recipe = director.recipe({
-        seed: save.identity.seed,
+        ...heroAppearance(save),
         actor: 'PLAYER',
-        weapon,
-        subEquipment,
-        subjectId: save.identity.protagonistId,
-        itemId: weaponItemId,
-        floor: depth,
         enemy: 'WOLF',
         enemyId: 'sword-motion-reference',
       }, skill);
@@ -588,9 +598,8 @@ export class HeroSwordPlayback {
       this.raf = requestAnimationFrame(frame);
     };
 
-    const { weapon } = resolveEquipment(save);
     const motionSkill = mapProtagonistSkill(skillAbility);
-    const key = `${save.inventory.weapon.id}_${weapon}_${motionSkill}_${isDemon ? 'demon' : 'hero'}`;
+    const key = motionKey(save,motionSkill,isDemon);
     const cached = this.motionCache.get(key);
     if (cached) {
       launchAnimation(cached);

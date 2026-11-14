@@ -1,0 +1,17 @@
+{
+  "scope": "GAME_CYCLE_RECOVERY_NOT_GAME_RULESET",
+  "revision": "2026-11-14-gc07-done-1",
+  "passed": true,
+  "current": [],
+  "ready": [
+    "GC-08"
+  ],
+  "statusCounts": {
+    "NOT_STARTED": 1,
+    "IN_PROGRESS": 0,
+    "VERIFYING": 0,
+    "DONE": 8
+  },
+  "issueCoverage": 19,
+  "errors": []
+}

@@ -5,15 +5,14 @@ import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory, proje
   actorStats18, projectNecromanceResults } from '@necromance/core-runtime';
 import type { Loadout, NecromanceSave, Operation, NecromanceResults } from '@necromance/core-runtime';
 import {battleResultView,journeyResultCard,resultHistoryView} from './ResultsView.js';
+import {openingHeroPortrait,sceneryBanner} from './OpeningScenery.js';
 import {equipmentPreparation,rosterPreparation} from './PreparationViews.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
 import { completedObjectives, explorationChoices, explorationKind, explorationPreview, recommendedExplorationChoice, objective, unavailable } from './OpeningChoices.js';
-import { ProceduralWeaponAndPaperDollRenderer } from '../renderer/ProceduralWeaponAndPaperDollRenderer.js';
 import { undeadArtworkSvg } from './BattleArtwork.js';
 import {
   AbyssDescentComponent,
-  StrongholdHubComponent,
 } from './components/index.js';
 import type {
   RouteChoiceItem,
@@ -111,41 +110,13 @@ function undeadPortrait(save: NecromanceSave, actorId: string, state: 'deployed'
 }
 
 function heroPortraitPanel(save: NecromanceSave) {
-  const depth = Math.max(1, Math.min(100, save.progression.highestSafeDepth || save.inventory.weapon.depth || 1));
-  const mainType = 'SWORD_1H';
-  const eq = save.inventory.equipment;
-  const equippedWeaponId = eq?.equipped?.WEAPON;
-  const equippedWeapon = eq?.items.find(i => i.id === equippedWeaponId);
-  const weaponName = equippedWeapon ? `${equippedWeapon.name}${equippedWeapon.plusLevel > 0 ? ` +${equippedWeapon.plusLevel}` : ''}` : `黒鉄の長剣 (深度 ${depth})`;
-  const weaponRarity = equippedWeapon ? equippedWeapon.rarity : 'COMMON';
-  const identity = {
-    seed: save.identity.seed,
-    subjectId: save.identity.protagonistId,
-    mainItemId: equippedWeapon ? equippedWeapon.id : `hero_weapon_d${depth}`,
-    mainRarity: weaponRarity as any,
-  };
-  const dollSvg = ProceduralWeaponAndPaperDollRenderer.paperDollSvg(mainType, depth, 'PLAYER', 'EMPTY', depth, identity);
-  const weaponSvg = ProceduralWeaponAndPaperDollRenderer.weapon(mainType, depth, 76, identity);
-  const heroLevel = save.progression.hero.level;
-  const necroLevel = save.progression.necromancy.level;
-
-  return `<div class="nb-hero-portrait-panel" aria-label="勇者の姿と主武器">
-    <div class="nb-hero-frame">
-      <div class="nb-hero-doll-box" aria-hidden="true">${dollSvg}</div>
-      <div class="nb-hero-frame-glimmer" aria-hidden="true"></div>
-      <div class="nb-hero-badge">
-        <span class="nb-hero-badge-title">勇者</span>
-        <span class="nb-hero-badge-lv">Lv.${heroLevel}</span>
-      </div>
-    </div>
-    <div class="nb-hero-weapon-showcase">
-      <div class="nb-hero-weapon-box" aria-hidden="true">${weaponSvg}</div>
-      <div class="nb-hero-weapon-info">
-        <div class="nb-hero-weapon-name">${esc(weaponName)}</div>
-        <div class="nb-hero-weapon-meta">深度 ${depth} / 死霊術 Lv.${necroLevel}</div>
-      </div>
-    </div>
-  </div>`;
+  const depth=save.inventory.weapon.depth,eq=save.inventory.equipment;
+  const equipped=eq?.items.find(i=>i.id===eq.equipped.WEAPON);
+  const weaponName=equipped?equipped.name+' +'+equipped.plusLevel:'装備中の主武器';
+  return `<section class="nc-home-hero" aria-label="勇者の姿と主武器">${openingHeroPortrait(save)}<div>
+    <h2>勇者 Lv.${save.progression.hero.level}</h2><p>${esc(weaponName)}</p>
+    <p>武器深度 ${depth} / 死霊術 Lv.${save.progression.necromancy.level}</p>
+    <p>比較するだけでは装着は変わりません。装着を確定してから出撃します。</p></div></section>`;
 }
 
 function equipmentDiffCard(equipped: NecromanceEquipmentItem, candidate: NecromanceEquipmentItem) {
@@ -600,7 +571,7 @@ function campaignExploration(save: NecromanceSave, values: Selections, button: B
     campaign.monarchObserved && (campaign.chapterId === 'CH12' || campaign.chapterId === 'EX');
   const observedEntry = inlineStory ?
     projectNecromanceStory(save, 'HISTORY').entries.filter(entry => entry.siteId === 'CAMPAIGN_D' + campaign.depth).at(-1) : undefined;
-  return '<section class="nc-campaign-exploration">' + exploreProgressHud(save) + AbyssDescentComponent.resources(expeditionParty(save)) + upgrade + panel('<h2>深度 ' + campaign.depth + '</h2>' +
+  return '<section class="nc-campaign-exploration">' + sceneryBanner(save,Boolean(pending)) + exploreProgressHud(save) + AbyssDescentComponent.resources(expeditionParty(save)) + upgrade + panel('<h2>深度 ' + campaign.depth + '</h2>' +
     (observedEntry ? '<h3>' + esc(observedEntry.title) + '</h3>' + observedEntry.pages.map(page => '<p>' + esc(page.text) + '</p>').join('') :
       '<p>' + description + '</p>') +
     refitHint +
@@ -655,7 +626,7 @@ function exploration(save: NecromanceSave, values: Selections, button: Button, r
       world.optional.status==='EXPIRED'?'回収の期限が過ぎました。':'物資は先に回収されていました。')+'</p>':'')+
     (world?.contact?'<p class="nc-advice">携行薬 '+world.contact.medicine+' 個。戦闘の合間の手当てに使えます。</p>':'')+
     (save.presentation?.narrative?.cursor?controls(nav('quests','読んでいる物語へ戻る')):'');
-  return departureSummary(save)+AbyssDescentComponent.render({location:progress.location.label,depth:progress.location.depth,safe:progress.location.safe,
+  return sceneryBanner(save,progress.pendingAcquisitions.length>0)+departureSummary(save)+AbyssDescentComponent.render({location:progress.location.label,depth:progress.location.depth,safe:progress.location.safe,
     objective:objective(save),time:world?'世界時間 '+world.tick+' tick'+(world.pauseReasons.length?' / 停止中':''):'世界時計はこの保存では未対応',
     party,routes,knownEdges,contextHtml,resultHtml});
 }
@@ -775,36 +746,20 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     }
     case 'home': {
       const away = save.expedition.siteId !== 'B0' || Boolean(save.campaign?.active);
-      const highestDepth = Math.max(1, Math.min(100, save.progression.highestSafeDepth || save.inventory.weapon.depth || 1));
-      const bladeQuote = !away
-        ? '「おい、準備はいいか？深淵の瘴気は刻一刻と濃くなっている。いつでも行けるぞ」'
-        : '「まだ遠征の途中だ。戻るなら帰還を選ぼう。準備は安全な場所で整えられる」';
-
-      const hubHtml = StrongholdHubComponent.renderHtml({
-        depthLabel: `魔界深度 -${highestDepth * 5}m`,
-        depthSubLabel: `目標: 第${highestDepth}層の突破と死霊掌握`,
-        bladeDialogue: bladeQuote,
-        soulCount: save.inventory.wallet.col,
-        magicStoneCount: save.inventory.wallet.researchRemnants,
-        destinationTab: 'explore',
-        departureLabel: away ? '冒険の画面へ戻る' : '行き先を選ぶ',
-      });
-
-      // 互換性DOM（テストや支援読み上げ用非表示要素）とゼロベースハブの統合
-      const compatDom = `
-        <div class="nb-visually-hidden">
-          ${homeClockBanner(save)}
-          ${goal(save)}
-          ${supplyNotice(save, button)}
-          <div class="no-stats-sr">${stats(save, save.identity.protagonistId)}</div>
-        </div>
-      `.trim();
-
       const returnAction: Operation = save.campaign?.active ? { kind: 'CAMPAIGN_RETURN' } : { kind: 'RETURN' };
       const returnReason = away ? unavailable(save, returnAction) : '';
       const awayNotice = away ? panel('<h2>現在は遠征中です</h2><p>拠点の表示を開いています。帰還はまだ確定していません。</p>' +
-        (returnReason ? '<p>' + esc(returnReason) + '</p>' : '') + controls(nav('explore', '冒険へ戻る'))) : '';
-      content = awayNotice + departureSummary(save) + hubHtml + compatDom;
+        (returnReason ? '<p>' + esc(returnReason) + '</p>' : '') + '<button type="button" data-tab="explore">冒険へ戻る</button>') : '';
+      const hero=save.identity.protagonistId, hp=save.inventory.resourcesByOwner[hero], max=actorStats(save,hero);
+      content = awayNotice + `<section class="nc-home" aria-label="拠点での準備">
+        ${sceneryBanner(save)}
+        <div class="nc-home-hero">${openingHeroPortrait(save)}<div><h2>魔族の勇者</h2>
+          <p>勇者 Lv.${save.progression.hero.level} / 死霊術 Lv.${save.progression.necromancy.level}</p>
+          <p>親友の魂は、主人公と一つの身体に同居しています。</p><p class="nc-home-vitals">HP ${hp.hp}/${max.maxHp}<br>SP ${hp.sp}/${max.maxSp}</p></div></div>
+        ${goal(save)}
+        <div class="nc-home-actions"><button type="button" data-tab="explore" data-hub-action="descent">${away?'冒険の画面へ戻る':'行き先を選ぶ'}</button>
+          <button type="button" data-tab="prep">回復・武具を整える</button><button type="button" data-tab="roster">死霊の編成・方針</button></div>
+        ${departureSummary(save)}${homeClockBanner(save)}${supplyNotice(save,button)}</section>`;
       primaryAction = away ? { id: 'primary-return-home', label: '拠点へ帰還する', operation: returnAction,
         disabled: Boolean(returnReason), reason: returnReason } : { id: 'primary-explore-cta', label: '行き先を確認する', tab: 'explore' };
       break;
@@ -837,7 +792,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     commands,
     primaryAction,
     html: `<main class="no-stage nb-zero-stage" data-screen="${tab}">
-      <header class="nb-stage-header ${tab === 'home' ? 'nb-visually-hidden' : ''}">
+      <header class="nb-stage-header ${tab==='explore'&&progress.pendingAcquisitions.length?'nb-visually-hidden':''}">
         <small class="nb-stage-badge">${tabs[tab]}</small>
         <h1 tabindex="-1" class="nb-stage-title">${esc(site)}</h1>
       </header>

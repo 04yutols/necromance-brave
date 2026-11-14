@@ -70,7 +70,7 @@ for(const [width,height] of [[320,568],[390,844]]){
 test('defeat offers actual recovery and a new attempt without granting rewards',async({page},info)=>{
   await start(page);
   for(let i=0;i<20&&(await stored(page)).combat!.phase!=='SETTLED';i++){
-    await dispatch(page,'[data-command="primary-act"]');await expect.poll(async()=>(await stored(page)).combat!.phase).not.toBe('AUTO_PENDING');
+    await dispatch(page,'[data-command="NRA_HERO_ATTACK"]');await expect.poll(async()=>(await stored(page)).combat!.phase).not.toBe('AUTO_PENDING');
   }
   const down=await stored(page);expect(down.combat!.outcome).toBe('DEFEAT');expect(down.inventory.resourcesByOwner[down.identity.protagonistId].hp).toBe(0);
   await expect(page.getByRole('region',{name:'再挑戦の準備'})).toContainText('敗北後の立て直し');
@@ -101,7 +101,7 @@ test('retreat preserves the acquired individual and uses explicit return before 
     await dispatch(page,'[data-command="NRA_HERO_DEFEND"]');await hero(page);
   }
   const fighting=await stored(page);expect(fighting.actors.undeadById[owned].dispersedExpeditionId).not.toBeNull();
-  await page.locator('.nc-battle-resources summary').click();await expect(page.locator('.nc-battle-resources')).toContainText('離散');
+  await page.locator('.nc-companion-resources summary').click();await expect(page.locator('.nc-companion-resources')).toContainText('離散');
   await dispatch(page,'[data-command="retreat"]');const retreated=await stored(page);
   expect(retreated.combat!.outcome).toBe('RETREAT');expect(retreated.expedition.location).toBe('FIELD');
   expect(retreated.inventory.resourcesByOwner).toEqual(fighting.inventory.resourcesByOwner);

@@ -64,7 +64,7 @@ export class BattlePlayback {
   }
 
   attachSword(root: HTMLElement, save: NecromanceSave) {
-    if (this.showMotion) this.sword.attach(root, save);
+    this.sword.attach(root, save);
   }
 
   stopSword() { this.sword.stop(); }

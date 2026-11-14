@@ -1,4 +1,5 @@
 /**
+ * Compatibility layout only. Canonical CTB uses TacticalBattle/BattleArtwork and the shared pixel canvas.
  * Necromance Brave - BattleStageComponent
  * Document Contract: NB-UIUX-ZERO-BASE-1.0.0
  * Zero Emojis Policy Enforced: 100% Vector SVG & Geometric Shapes. Zero Unicode Emojis.

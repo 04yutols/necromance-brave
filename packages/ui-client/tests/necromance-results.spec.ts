@@ -26,7 +26,7 @@ async function finish(page:Page,attackOnly=false){
     await expect.poll(async()=>(await stored(page)).combat!.phase).not.toBe('AUTO_PENDING');
     const s=await stored(page);if(s.combat!.phase==='SETTLED')return;
     const op=chooseOpeningAuditInput(s);if(op.kind!=='ACT_TACTICAL')throw new Error('Expected hero input');
-    await click(page,'[data-command="'+(attackOnly?'primary-act':op.abilityId)+'"]');
+    await click(page,'[data-command="'+(attackOnly?'NRA_HERO_ATTACK':op.abilityId)+'"]');
   }throw new Error('No settlement');
 }
 async function openRecord(page:Page){

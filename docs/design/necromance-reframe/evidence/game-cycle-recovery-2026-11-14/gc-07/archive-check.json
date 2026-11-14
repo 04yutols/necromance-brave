@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "source": "dist/necromance-verification/gc07-presentation-20261114-run01",
+  "copy": "run",
+  "files": 322,
+  "bytes": 25449909,
+  "sortedFileHashesSha256": "e13e63f2dc8b814f9ad7f6913413fe2072950fc255c81eebd8c901fc38a92754"
+}

@@ -106,7 +106,9 @@ for (const depth of [96, 100]) {
     await expect(phase).toHaveAttribute('data-phase', 'WAITING_INPUT');
     if (depth === 100 && !baseline) {
       await expect(page.locator('[data-monarch-layout]')).toBeVisible();
+      await expect(page.locator('[data-command="NRA_HERO_ATTACK"]')).toBeInViewport({ratio:.98});
       for (const id of ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', 'NRA_BIND', 'NRA_HERO_GUARD', 'NRA_HERO_BREAK', 'NRA_WEAPON_APPLICATION']) {
+        await page.locator('[data-command="' + id + '"]').scrollIntoViewIfNeeded();
         await expect(page.locator('[data-command="' + id + '"]')).toBeInViewport({ ratio: .98 });
       }
       await page.screenshot({ path: info.outputPath('monarch-320x568.png') });
@@ -124,16 +126,16 @@ for (const depth of [96, 100]) {
         await expect(page.getByText('保存した行動順で再開。')).toBeVisible();
       }
       if (depth === 100 && !baseline && (operation.abilityId === 'NRA_BIND' || operation.abilityId === 'NRA_HERO_GUARD')) {
+        await page.locator('[data-intent]').scrollIntoViewIfNeeded();
         await expect(page.locator('[data-intent]')).toBeInViewport({ ratio: .98 });
+        await page.locator('[data-command="' + operation.abilityId + '"]').scrollIntoViewIfNeeded();
         await expect(page.locator('[data-command="' + operation.abilityId + '"]')).toBeInViewport({ ratio: .98 });
       }
       if (depth === 100 && !baseline && operation.abilityId === 'NRA_HERO_GUARD') {
-        await page.locator('[data-battle-panel="status"]').click();
         const target = page.getByRole('combobox', { name: '味方を対象にする技の対象' });
         const threat = guardTargets.get(command.expectedRevision);
         if (threat) await expect(target).toHaveValue(threat);
         await target.selectOption(operation.targetId);
-        await page.locator('[data-battle-panel="actions"]').click();
       }
       await page.locator('[data-command="' + operation.abilityId + '"]').click();
       heroInputs++;

@@ -1,0 +1,122 @@
+{
+  "scope": "SCRIPTED_VISIBLE_INPUTS_NORMAL_START_NOT_HUMAN_REVIEW",
+  "route": "main",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "seed": 2071288800,
+  "worldId": "bef5a1ad-7073-46e4-9e2c-5d56f1145b4d",
+  "rulesetVersion": "NB-SUPPLY-CONTACT-1.0.0",
+  "browserInputs": 75,
+  "clickInputs": 68,
+  "selectInputs": 7,
+  "reloads": [
+    {
+      "label": "戦闘途中",
+      "revision": 8,
+      "digest": "f700e1087171bac70555a050662ddfe16c95220eb76286554863831ad09a9c23"
+    },
+    {
+      "label": "物語の途中",
+      "revision": 52,
+      "digest": "436e61fee8c8bcd12127d2a8cdb52018625edad11f42120730ce75e7e08d2a57"
+    },
+    {
+      "label": "再出撃後",
+      "revision": 58,
+      "digest": "3dc2cd0f26ee2ed9bedf7b464332a511079dd1c4f8e424c876cc0829f3b0a3fc"
+    }
+  ],
+  "elapsedMs": 33145,
+  "commandCount": 58,
+  "automaticAdvances": 17,
+  "repeatedCommands": [
+    {
+      "kind": "OPENING_BEGIN",
+      "count": 1
+    },
+    {
+      "kind": "STORY_OPEN",
+      "count": 2
+    },
+    {
+      "kind": "STORY_NEXT",
+      "count": 2
+    },
+    {
+      "kind": "OPENING_MOVE",
+      "count": 5
+    },
+    {
+      "kind": "OPENING_ENCOUNTER",
+      "count": 2
+    },
+    {
+      "kind": "ACT_FORM",
+      "count": 14
+    },
+    {
+      "kind": "ADVANCE",
+      "count": 17
+    },
+    {
+      "kind": "ACQUIRE",
+      "count": 1
+    },
+    {
+      "kind": "PREPARE",
+      "count": 3
+    },
+    {
+      "kind": "TRAIN",
+      "count": 1
+    },
+    {
+      "kind": "PREPARE_TACTICS",
+      "count": 1
+    },
+    {
+      "kind": "RECOVER",
+      "count": 2
+    },
+    {
+      "kind": "OPENING_INVESTIGATE",
+      "count": 4
+    },
+    {
+      "kind": "RETURN",
+      "count": 1
+    },
+    {
+      "kind": "STORY_CLOSE",
+      "count": 1
+    },
+    {
+      "kind": "RECONSTRUCT",
+      "count": 1
+    }
+  ],
+  "battles": [
+    {
+      "id": "NBO_ENCOUNTER_FIRST",
+      "outcome": "VICTORY"
+    },
+    {
+      "id": "NBO_ENCOUNTER_GUARDIAN",
+      "outcome": "VICTORY"
+    }
+  ],
+  "combatInputs": 14,
+  "owned": 1,
+  "deployed": 1,
+  "returned": true,
+  "redeployedSite": "D1_ENTRY",
+  "checkpointDigest": "3dc2cd0f26ee2ed9bedf7b464332a511079dd1c4f8e424c876cc0829f3b0a3fc",
+  "errors": [],
+  "notExecuted": [
+    "First-time human play",
+    "Physical device",
+    "Story acquisition of form"
+  ]
+}
