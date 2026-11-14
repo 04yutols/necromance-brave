@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "DESIGN_CONCEPT_IMAGES_NOT_PRODUCTION_SPRITES_OR_NORMAL_SAVE",
+  "rulesetVersion": null,
+  "tool": "image_gen.imagegen",
+  "mode": "BUILT_IN",
+  "skill": "/Users/yuto/.codex/skills/.system/imagegen/SKILL.md",
+  "createdAt": "2026-11-14",
+  "normalSaveCreated": false,
+  "entries": [
+    {
+      "id": "HERO_NORMAL_FORM_V1",
+      "output": "docs/design/necromance-reframe/ui-renewal/concepts/hero-normal-form-v1.png",
+      "references": [
+        "docs/design/sword-polish/sources/approved-player.png"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: Necromance Brave, design-stage pixel character comparison sheet, not a production sprite atlas.\nImage 1 is the existing protagonist identity reference. Preserve the exact recognizable warm brown spiky hair, red eyes, youthful face, short compact RPG proportions, red scarf, boots and recognizable sword. Use the same single protagonist in two states, not two separate party members.\nCreate a polished wide two-column character design comparison on a clean flat deep charcoal background. Left: everyday dark-power demon hero and necromancer. Right: the very same person in one transformed demon form. Full body, matching three-quarter stance facing right, equal head and body scale, feet aligned, sword and hands visible, generous empty margins. Crisp carefully clustered pixel-art look, no smearing, no painterly gradients on the characters.\nNormal: retain original face, hair and red scarf as main identity anchors; revise teal clothes toward desaturated deep teal and worn charcoal-black iron/leather, bone-colored stitching and a restrained linked seal on the breast. Show dark magical nature through one subtle integrated wrist/cloth detail. Do not invent permanent extra horns, new species anatomy, new weapons, or a separate companion.\nTransformed: same recognizable face, warm hair, red scarf, weapon and single body, same height and foot location. Alter silhouette through a short split mantle lifted by controlled dark energy, angular charcoal armor surface and a few bone-ivory edges, a contained burgundy/ember marking at chest and forearm. Clearly visible shape/material change rather than a red palette swap. Keep open face and weapon silhouette. No second soul body, no floating ghost friend, no summoned familiar, no extra arms, no wings, no giant horn crown. The friend soul lives inside this same person, not in the weapon.\nSmall unobtrusive labels only: \"通常\" above left, \"魔神化\" above right. No additional writing, no stats, no UI controls, no logos, no watermark. This is a design proposal, not canon issuance or new game mechanics.",
+      "adoption": "DIRECTION_ONLY_FACE_HAIR_SCARF_AND_ONE_BODY_CONTINUITY",
+      "review": [
+        "顔/茶系の髪/赤い布が通常と魔神化で連続する",
+        "一形態は外套/鎧の輪郭と胸/前腕の印で差がある",
+        "親友の別身体や独立した枠は描いていない"
+      ],
+      "limitations": [
+        "原画の全画素保存ではなく、設計比較のための再描画",
+        "剣の細部と左右の装備は正式採用でない。正規の実装備へ合わせて部品化する",
+        "通常姿/形態の全ポーズとアニメーションは未制作。画像を本番へ直接差し替えない"
+      ],
+      "outputSha256": "4686f4c2b00086c126261262cf466428617a254170da230beeea77be81824977",
+      "referenceHashes": {
+        "docs/design/sword-polish/sources/approved-player.png": "5c063f96745ce5b008d7de889e53e61069f57f9e72fff7a7cd4b5a1e6d172f57"
+      },
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-ce295124-365e-47a5-b41a-6e24dab9e9a2.png",
+      "outputDimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "WOLF_STATES_V1",
+      "output": "docs/design/necromance-reframe/ui-renewal/concepts/wolf-states-v1.png",
+      "references": [
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-03/direction-01/wolf.png"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: Necromance Brave design-stage pixel-art wolf state comparison sheet, not a production sprite atlas.\nImage 1 is the existing wolf reference. Keep the recognizable same four-legged body, muzzle, ears, mane, tail, compact JRPG pixel-art proportions. Create a polished wide four-column study on flat deep charcoal with generous spacing and full silhouettes.\nColumn 1 label \"生体\": the reference living wolf, alert with planted paws. Column 2 label \"具現\": the same species bound as a necromancer's undead monster: retain natural wolf anatomy and mane, ash-grey fur with a few restrained bone-ivory fissure lines at shoulder and chest, an integrated small pale teal core mark visible inside the sternum, less breathing motion implied through steady stance. Not a human ghost, not robotic, not rotting gore or bare skeleton. Column 3 label \"離散\": this individual cannot fight; show the wolf silhouette mostly absent, a few sparse dissipating fur-shaped fragments above the same small intact core, clearly no attack-ready full body. Column 4 label \"再構成\": the exact same bound wolf as column 2 at full structure and identical core/chest mark, no extra wolf, no new body source, no added level/treasure.\nAll four columns face left like the reference, same scale and ground line. Crisp carefully clustered pixel art matching the reference; clear silhouettes at small display size. Keep the underlying core visually consistent across the last three states. No magical circle covering the creature, no red warning aura, no collars or human souls, no gore, no glows that obscure anatomy. No stats, no invented character names, no UI controls, no further text, no logo, no watermark. This sheet compares mutually exclusive states over time, it does not depict four party members.",
+      "adoption": "DIRECTION_ONLY_CORE_CONTINUITY_AND_STATE_DISTINCTION",
+      "review": [
+        "四足/耳/尾の輪郭が生体/具現/再構成で連続する",
+        "離散に攻撃可能な完全身体を残していない",
+        "同じ核の意匠が具現/離散/再構成で連続する"
+      ],
+      "limitations": [
+        "実際の個体IDを生成した画像ではない",
+        "小さい表示では核だけで区別できない。名前/状態表示を併用する",
+        "殻/霊体は種ごとの輪郭に合わせて制作が必要"
+      ],
+      "outputSha256": "25e937eae0332514019806393d5d4539f06d80a1deef4f92e295c5dc2f7f4dbf",
+      "referenceHashes": {
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-03/direction-01/wolf.png": "3e4d2ff7943b5d581ba4f23d7050b59eeb2b9d8089ec2e55d0fcbb46cc828cde"
+      },
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-896a42cf-1070-4b22-9cc6-1005b64e25a4.png",
+      "outputDimensions": [
+        2172,
+        724
+      ]
+    }
+  ]
+}

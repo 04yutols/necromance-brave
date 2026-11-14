@@ -1,0 +1,468 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "WIREFRAME_LAYOUT_DRAFT_NOT_GAME_RUNTIME_OR_USABILITY_ACCEPTANCE",
+  "rulesetVersion": null,
+  "normalSaveInjectionAllowed": false,
+  "sourceContracts": "docs/design/necromance-reframe/ui-renewal/screen-contracts.json",
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "states": [
+    "NORMAL",
+    "EMPTY",
+    "INSUFFICIENT",
+    "UNAVAILABLE",
+    "RESUMED",
+    "BUSY",
+    "ERROR"
+  ],
+  "reviewStatus": "DRAFT_NOT_ALL_STATES_VISUALLY_REVIEWED",
+  "screens": [
+    {
+      "id": "S01",
+      "title": "はじめる・続ける",
+      "kind": "title",
+      "goal": "最後に確定した保存へ戻る",
+      "scene": "主人公と旅の目的",
+      "essentials": [
+        "保存の有無と対応版",
+        "再開先は戦闘/本文/身体判断/実在の場所"
+      ],
+      "actions": [
+        "続きから",
+        "新しい旅",
+        "保存の復旧"
+      ],
+      "back": "SYSTEM",
+      "canonicalScreenId": "S01",
+      "stateNotes": {
+        "NORMAL": "最後に確定した保存へ戻る",
+        "EMPTY": "保存はありません。新規開始を選べます",
+        "INSUFFICIENT": "この保存版では開始できません。復旧方法を確認",
+        "UNAVAILABLE": "対応しない保存は推測して開きません",
+        "RESUMED": "最後の確定保存から状態を確認して再開",
+        "BUSY": "保存を読み込んでいます",
+        "ERROR": "保存を読めません。原本を保ち復旧へ"
+      }
+    },
+    {
+      "id": "S02",
+      "title": "縁辺の拠点",
+      "kind": "hub",
+      "goal": "いまの目的と次に変えること",
+      "scene": "本人と拠点の情景",
+      "essentials": [
+        "旅の目的と最近持ち帰った変化",
+        "実際のHP/SP・配備の要約"
+      ],
+      "actions": [
+        "行き先を選ぶ",
+        "武具・鍛冶",
+        "死霊",
+        "本人の成長"
+      ],
+      "back": "S01",
+      "canonicalScreenId": "S02",
+      "stateNotes": {
+        "NORMAL": "いまの目的と次に変えること",
+        "EMPTY": "死霊0体でも目的と出発先を選べます",
+        "INSUFFICIENT": "本人の回復または配備の再構成が必要",
+        "UNAVAILABLE": "現地から拠点の編成変更はできません",
+        "RESUMED": "帰還した場所と持ち帰った変化を再表示",
+        "BUSY": "準備の確定を待っています",
+        "ERROR": "保存事故。進行を止め復旧へ"
+      }
+    },
+    {
+      "id": "S03",
+      "title": "行き先を選ぶ",
+      "kind": "map",
+      "goal": "現在地と既知のつながりから候補を選ぶ",
+      "scene": "既知の経路と選択した地点",
+      "essentials": [
+        "地点の選択は閲覧",
+        "選んだ地点の目的・移動可否"
+      ],
+      "actions": [
+        "この行き先を確認",
+        "現在地に戻る"
+      ],
+      "back": "S02",
+      "canonicalScreenId": "S03",
+      "stateNotes": {
+        "NORMAL": "現在地と既知のつながりから候補を選ぶ",
+        "EMPTY": "既知の移動候補はありません。現在地へ",
+        "INSUFFICIENT": "前提となる調査が必要です",
+        "UNAVAILABLE": "未到達先への直行はできません",
+        "RESUMED": "現在地を読み直し、地点候補を選び直す",
+        "BUSY": "移動の確定を待っています",
+        "ERROR": "移動は確定していません。保存を読み直す"
+      }
+    },
+    {
+      "id": "S04",
+      "title": "出発前の確認",
+      "kind": "departure",
+      "goal": "行き先と不足、準備後に戻れること",
+      "scene": "選んだ行き先の情景",
+      "essentials": [
+        "行き先候補と今の目的",
+        "本人HP/SP・配備0〜3・回復/再構成の要否"
+      ],
+      "actions": [
+        "出発を確定",
+        "準備を整える",
+        "行き先を戻す"
+      ],
+      "back": "S03",
+      "canonicalScreenId": "S04",
+      "stateNotes": {
+        "NORMAL": "行き先と不足、準備後に戻れること",
+        "EMPTY": "行き先が選ばれていません。地図へ",
+        "INSUFFICIENT": "本人の回復/配備の再構成が必要",
+        "UNAVAILABLE": "候補が無効になりました。地点を選び直す",
+        "RESUMED": "行き先と配備を最新保存で再確認",
+        "BUSY": "出発の保存中。重複入力はしない",
+        "ERROR": "出発結果が不明です。自動再送せず復旧"
+      }
+    },
+    {
+      "id": "S05",
+      "title": "街道の現地",
+      "kind": "field",
+      "goal": "場所と目的から調査/移動/遭遇を判断する",
+      "scene": "現在地の道と発見点",
+      "essentials": [
+        "目的と直近の変化",
+        "調査・遭遇・移動を区別。既知の内容のみ"
+      ],
+      "actions": [
+        "調査する",
+        "行き先を見る",
+        "遭遇を確認",
+        "帰還を確認"
+      ],
+      "back": "S03",
+      "canonicalScreenId": "S05",
+      "stateNotes": {
+        "NORMAL": "場所と目的から調査/移動/遭遇を判断する",
+        "EMPTY": "いま実行できる調査はありません。移動先を確認",
+        "INSUFFICIENT": "身体の扱いを先に選んでください",
+        "UNAVAILABLE": "未知の道は選べません",
+        "RESUMED": "実際の現在地・未決身体から再開",
+        "BUSY": "現地の行動を確定しています",
+        "ERROR": "入力を停止。最後の確定保存を読み直す"
+      }
+    },
+    {
+      "id": "S06",
+      "title": "観測した物語",
+      "kind": "story",
+      "goal": "話者と本文、続きを読んだ位置",
+      "scene": "同じ本人と場面の余白",
+      "essentials": [
+        "話者は正式パックから表示",
+        "観測済み本文。表示/既読と事件結果は別"
+      ],
+      "actions": [
+        "続きを読む",
+        "閉じる",
+        "表示の設定"
+      ],
+      "back": "ORIGIN",
+      "canonicalScreenId": "S06",
+      "stateNotes": {
+        "NORMAL": "話者と本文、続きを読んだ位置",
+        "EMPTY": "観測済みの本文はありません",
+        "INSUFFICIENT": "先に本人の観測が必要です",
+        "UNAVAILABLE": "未来の本文は表示しません",
+        "RESUMED": "保存された本文cursorから続ける",
+        "BUSY": "既読と表示位置を保存しています",
+        "ERROR": "表示位置を保存できません。復旧へ"
+      }
+    },
+    {
+      "id": "S07",
+      "title": "戦場",
+      "kind": "battle",
+      "goal": "予兆と対象を読み、一つの本人行動を確定する",
+      "scene": "本人・死霊・敵が同じ地面に立つ",
+      "essentials": [
+        "本人の手番 / 確定後は自然進行",
+        "敵の予兆・行動順・本人HP/SP・指示予約"
+      ],
+      "actions": [
+        "攻撃",
+        "防御",
+        "技",
+        "指示"
+      ],
+      "back": "S05",
+      "canonicalScreenId": "S07",
+      "stateNotes": {
+        "NORMAL": "予兆と対象を読み、一つの本人行動を確定する",
+        "EMPTY": "現在の戦闘は終了。結果と実在の場所へ",
+        "INSUFFICIENT": "SP不足。別の合法な行動を選ぶ",
+        "UNAVAILABLE": "対象が消滅。別対象へ自動置換しない",
+        "RESUMED": "未確定の対象/指示を破棄し、現在の手番へ",
+        "BUSY": "本人行動の保存/自律処理中。手動の次へは不要",
+        "ERROR": "保存停止。攻撃/報酬演出を再送しない"
+      }
+    },
+    {
+      "id": "S08",
+      "title": "身体をどう扱うか",
+      "kind": "body",
+      "goal": "今回の身体と所持上限を見て一つ選ぶ",
+      "scene": "適格な身体と既存個体を比較",
+      "essentials": [
+        "所持 現在/12 / 新規個体は未発行",
+        "獲得・素材・見送りは排他的"
+      ],
+      "actions": [
+        "死霊にする",
+        "素材を採る",
+        "見送る",
+        "所持個体を見る"
+      ],
+      "back": "S05",
+      "canonicalScreenId": "S08",
+      "stateNotes": {
+        "NORMAL": "今回の身体と所持上限を見て一つ選ぶ",
+        "EMPTY": "未決の身体はありません。現地へ戻る",
+        "INSUFFICIENT": "所持12体。素材か見送りを選ぶ",
+        "UNAVAILABLE": "この身体は解決済み。再取得しない",
+        "RESUMED": "未解決の機会IDを再表示する",
+        "BUSY": "一つの選択を確定しています",
+        "ERROR": "処理結果不明。再送せず保存を読み直す"
+      }
+    },
+    {
+      "id": "S09",
+      "title": "戦闘の決着",
+      "kind": "battleResult",
+      "goal": "今回の勝敗と確定済み成果を理解する",
+      "scene": "現在の戦場の決着",
+      "essentials": [
+        "現在の戦闘IDから勝敗を表示",
+        "確定した成長/戦利品。報酬を再発行しない"
+      ],
+      "actions": [
+        "現地へ戻る",
+        "成果の詳細"
+      ],
+      "back": "S05",
+      "canonicalScreenId": "S09",
+      "stateNotes": {
+        "NORMAL": "今回の勝敗と確定済み成果を理解する",
+        "EMPTY": "現在の戦闘結果はありません",
+        "INSUFFICIENT": "敗北。実在の安全点で回復/再構成へ",
+        "UNAVAILABLE": "前の勝利を今回の敗北へ混ぜない",
+        "RESUMED": "確定済み結果を読む。再報酬はない",
+        "BUSY": "戦闘の保存確定を待っています",
+        "ERROR": "結果が未確定。演出せず復旧へ"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "持ち帰った成果",
+      "kind": "journeyResult",
+      "goal": "達成・獲得・消耗から次の準備へ進む",
+      "scene": "本人と持ち帰った品/個体",
+      "essentials": [
+        "実際の帰還後の遠征成果",
+        "獲得・成長・消耗・次の目的を区別"
+      ],
+      "actions": [
+        "準備を整える",
+        "拠点へ"
+      ],
+      "back": "S02",
+      "canonicalScreenId": "S10",
+      "stateNotes": {
+        "NORMAL": "達成・獲得・消耗から次の準備へ進む",
+        "EMPTY": "今回の帰還成果はありません",
+        "INSUFFICIENT": "帰還は全快ではありません。消耗から準備へ",
+        "UNAVAILABLE": "未決身体があるため帰還できません",
+        "RESUMED": "確定済みの遠征成果へ。再通知/再配布しない",
+        "BUSY": "帰還を確定しています",
+        "ERROR": "帰還結果不明。自動再送せず保存を確認"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "武具・鍛冶",
+      "kind": "equipment",
+      "goal": "対象と比較、費用と失うものを確認する",
+      "scene": "選んだ武具と実装備の本人",
+      "essentials": [
+        "選択品 / 装着中の品と比較",
+        "費用・所持資源・強化差分。分解は独立して確認"
+      ],
+      "actions": [
+        "装着する",
+        "強化を確認",
+        "品の一覧",
+        "分解を確認"
+      ],
+      "back": "ORIGIN",
+      "canonicalScreenId": "S11",
+      "stateNotes": {
+        "NORMAL": "対象と比較、費用と失うものを確認する",
+        "EMPTY": "この部位に比較候補はありません",
+        "INSUFFICIENT": "強化資源が不足。費用と所持を並べる",
+        "UNAVAILABLE": "装着中の品は分解できません",
+        "RESUMED": "選択品が消えた場合は現存一覧へ戻す",
+        "BUSY": "対象品の変更を保存しています",
+        "ERROR": "強化結果不明。再押下せず復旧へ"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "死霊を整える",
+      "kind": "roster",
+      "goal": "別個体と0〜3枠、方針/離散を見分ける",
+      "scene": "選んだ個体と核の印",
+      "essentials": [
+        "配備 現在/3 / 所持 現在/12",
+        "選択個体の種/呼称/状態/方針・同種別ID"
+      ],
+      "actions": [
+        "編成を確定",
+        "個体を選ぶ",
+        "方針・技",
+        "再構成を確認"
+      ],
+      "back": "ORIGIN",
+      "canonicalScreenId": "S12",
+      "stateNotes": {
+        "NORMAL": "別個体と0〜3枠、方針/離散を見分ける",
+        "EMPTY": "所持個体がありません。合法な0体編成",
+        "INSUFFICIENT": "配備個体の再構成が必要",
+        "UNAVAILABLE": "離散した個体を同じ遠征へ再投入できません",
+        "RESUMED": "個体IDと配備を再読込。勝手に再構成しない",
+        "BUSY": "編成または再構成を保存しています",
+        "ERROR": "保存停止。核/個体を複製しない"
+      }
+    },
+    {
+      "id": "S13",
+      "title": "本人の成長",
+      "kind": "growth",
+      "goal": "勇者/死霊術/連結と装着状態を把握する",
+      "scene": "同じ主人公の姿",
+      "essentials": [
+        "勇者と死霊術の成長を並べる",
+        "習得と装着は別。連結補正は一度だけ"
+      ],
+      "actions": [
+        "装着を確認",
+        "技を見る",
+        "連結を整える"
+      ],
+      "back": "ORIGIN",
+      "canonicalScreenId": "S13",
+      "stateNotes": {
+        "NORMAL": "勇者/死霊術/連結と装着状態を把握する",
+        "EMPTY": "習得済みの候補はありません",
+        "INSUFFICIENT": "訓練に必要な条件が未達です",
+        "UNAVAILABLE": "未習得の技は装着できません",
+        "RESUMED": "実際の習得/装着へ戻り下書きは破棄",
+        "BUSY": "装着と連結の変更を確定しています",
+        "ERROR": "変更結果不明。倍率を推測補完せず復旧"
+      }
+    },
+    {
+      "id": "S14",
+      "title": "目的と記録",
+      "kind": "journal",
+      "goal": "今の目的と観測済みの記録を読む",
+      "scene": "選んだ記録の見出し",
+      "essentials": [
+        "現在の目的と条件",
+        "知識/結果/本文/既読を区別。将来情報は伏せる"
+      ],
+      "actions": [
+        "記録を読む",
+        "目的に戻る"
+      ],
+      "back": "ORIGIN",
+      "canonicalScreenId": "S14",
+      "stateNotes": {
+        "NORMAL": "今の目的と観測済みの記録を読む",
+        "EMPTY": "観測済みの記録はありません",
+        "INSUFFICIENT": "本人による観測が必要です",
+        "UNAVAILABLE": "未開示の見出し/件数も出しません",
+        "RESUMED": "既読と本文位置だけを復元",
+        "BUSY": "本文の表示位置を保存しています",
+        "ERROR": "記録を取得できません。進行は追加しない"
+      }
+    },
+    {
+      "id": "S15",
+      "title": "世界との接触",
+      "kind": "world",
+      "goal": "他者の仕事が今にどう関係するか読む",
+      "scene": "現在接触できる相手/物資",
+      "essentials": [
+        "実際の到着/回収/取引の観測",
+        "物資と費用。時間停止の理由"
+      ],
+      "actions": [
+        "接触を確認",
+        "物資を見る",
+        "閉じる"
+      ],
+      "back": "ORIGIN",
+      "canonicalScreenId": "S15",
+      "stateNotes": {
+        "NORMAL": "他者の仕事が今にどう関係するか読む",
+        "EMPTY": "接触できる相手/物資はありません",
+        "INSUFFICIENT": "購入資源または取引条件が不足",
+        "UNAVAILABLE": "回収済みの物資は再受取できません",
+        "RESUMED": "観測と通知済みを区別して再表示",
+        "BUSY": "接触の確定中。到着を二重処理しない",
+        "ERROR": "世界計算または保存停止。理由を示し復旧"
+      }
+    },
+    {
+      "id": "S16",
+      "title": "設定と保存復帰",
+      "kind": "settings",
+      "goal": "表示設定と保存事故/世界停止を分ける",
+      "scene": "音・動き・振動の状態",
+      "essentials": [
+        "表示設定 / 世界停止は別入力",
+        "保存事故の理由と確定済み保存への復帰"
+      ],
+      "actions": [
+        "設定を閉じる",
+        "保存を読み直す",
+        "バックアップを見る"
+      ],
+      "back": "ORIGIN",
+      "canonicalScreenId": "S16",
+      "stateNotes": {
+        "NORMAL": "表示設定と保存事故/世界停止を分ける",
+        "EMPTY": "復旧できるバックアップはありません",
+        "INSUFFICIENT": "端末の保存容量を確認してください",
+        "UNAVAILABLE": "非対応版を推測変換しません",
+        "RESUMED": "確定保存を読み直し、古い演出を出さない",
+        "BUSY": "復旧/取込を確定しています",
+        "ERROR": "保存失敗/競合/計算異常を区別して停止"
+      }
+    }
+  ],
+  "limits": [
+    "表示サンプル。画面内のボタンは確定操作を実行しない",
+    "物語と数値は見出し/プレースホルダー。通常進行や新しい報酬を作らない",
+    "320/390の実寸と全状態の目視/200%文字は検証が必要"
+  ]
+}

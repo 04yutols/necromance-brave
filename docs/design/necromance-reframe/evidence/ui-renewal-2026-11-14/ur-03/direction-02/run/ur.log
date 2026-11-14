@@ -1,0 +1,30 @@
+{
+  "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
+  "revision": "2026-11-14-ur04-wireframes-1",
+  "passed": true,
+  "taskCount": 16,
+  "screenRoles": 16,
+  "current": [
+    {
+      "id": "UR-04",
+      "title": "全画面のワイヤーフレーム",
+      "status": "IN_PROGRESS",
+      "nextAction": "全16領域の配置初版を基に、戦闘と準備の詳細展開・状態差・小画面の密度を点検する"
+    }
+  ],
+  "ready": [],
+  "statusCounts": {
+    "NOT_STARTED": 11,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 0,
+    "DONE": 4
+  },
+  "quality": {
+    "status": "NOT_EVALUATED",
+    "score": null,
+    "targetScore": 100,
+    "gameGate": "NOT_READY",
+    "evidence": []
+  },
+  "errors": []
+}

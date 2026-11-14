@@ -1,0 +1,15 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {resolve,relative,join} from 'node:path';
+import {createHash} from 'node:crypto';
+const root=fileURLToPath(new URL('../../../../',import.meta.url)),args=process.argv.slice(2);
+if(args.length!==2||args[0]!=='--output')throw Error('Use --output dist/necromance-verification/UNIQUE');
+const output=resolve(root,args[1]),path=relative(join(root,'dist/necromance-verification'),output);
+if(!path||path.startsWith('..'))throw Error('Use a fresh verification directory');
+const base=join(root,'docs/design/necromance-reframe/ui-renewal'),dataRaw=await readFile(join(base,'wireframe-contracts.json')),template=await readFile(join(base,'wireframe-study.html'));
+const data=JSON.parse(dataRaw);if(data.rulesetVersion!==null||data.normalSaveInjectionAllowed!==false||data.screens.length!==16)throw Error('Invalid wireframe scope');
+const html=template.toString().replace('{{contracts}}',JSON.stringify(data).replaceAll('<','\\u003c'));
+await mkdir(output);await writeFile(join(output,'wireframe-study.html'),html);
+const sha=x=>createHash('sha256').update(x).digest('hex');
+await writeFile(join(output,'inputs.json'),JSON.stringify({scope:data.scope,rulesetVersion:null,gameRuntimeExecuted:false,inputSha256:{contracts:sha(dataRaw),template:sha(template)},htmlSha256:sha(html),screenRoles:data.screens.map(s=>s.id),states:data.states,viewports:data.viewports},null,2)+'\n');
+console.log(JSON.stringify({output:relative(root,output),screenRoles:data.screens.length,states:data.states.length,scope:data.scope}));

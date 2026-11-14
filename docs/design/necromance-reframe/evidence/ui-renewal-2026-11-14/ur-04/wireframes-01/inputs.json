@@ -1,0 +1,47 @@
+{
+  "scope": "WIREFRAME_LAYOUT_DRAFT_NOT_GAME_RUNTIME_OR_USABILITY_ACCEPTANCE",
+  "rulesetVersion": null,
+  "gameRuntimeExecuted": false,
+  "inputSha256": {
+    "contracts": "4a3c039e87545bd909b42f7173849140482aa3812bf55adc2e01b1abceb393c0",
+    "template": "34980d63ae1a4af72dc4488d103714635f188618e9aec46948d763ed027ce42b"
+  },
+  "htmlSha256": "26694c9abfd5cec5197361d95d83726701af7631934e5b07fdfc7ab785468774",
+  "screenRoles": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16"
+  ],
+  "states": [
+    "NORMAL",
+    "EMPTY",
+    "INSUFFICIENT",
+    "UNAVAILABLE",
+    "RESUMED",
+    "BUSY",
+    "ERROR"
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ]
+}

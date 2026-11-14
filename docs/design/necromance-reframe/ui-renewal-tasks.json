@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-14-ur03-art-study-1",
+  "revision": "2026-11-14-ur04-wireframes-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -379,7 +379,7 @@
     {
       "id": "UR-03",
       "title": "世界観と造形・演出の方向性",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependsOn": [
         "UR-02"
       ],
@@ -452,19 +452,19 @@
       "evidence": [
         "docs/design/necromance-reframe/ui-renewal/art-direction.md",
         "docs/design/necromance-reframe/ui-renewal/asset-adoption.json",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-03/direction-01/review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-03/direction-01/review.md",
+        "docs/design/necromance-reframe/ui-renewal/character-direction.md",
+        "docs/design/necromance-reframe/ui-renewal/visual-bindings.json",
+        "docs/design/necromance-reframe/ui-renewal/concepts/generation-record.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-03/direction-02/review.md"
       ],
-      "remaining": [
-        "通常姿と魔神化を同じ本人と読める造形案を具体化する",
-        "死霊と生体/人物の仮描画の差し替え優先度を確定する",
-        "表示用の候補と正規遭遇の種/個体IDの対応を点検し、UR-04へ渡す"
-      ],
-      "nextAction": "5場面の造形比較を基に、通常姿/本人一形態の対比と死霊/人物の差し替え案を具体化する"
+      "remaining": [],
+      "nextAction": "造形の方向と出所/対応表をUR-04/05へ渡す。全ポーズ/本番素材/正規接続/音と実機評価は後続で制作・実証する"
     },
     {
       "id": "UR-04",
       "title": "全画面のワイヤーフレーム",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "UR-02",
         "UR-03"
@@ -495,10 +495,16 @@
         "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
         "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
         "docs/design/necromance-reframe/ui-renewal/decisions.md",
-        "docs/specs/necromance_rules_authority_spec.md"
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/design/necromance-reframe/ui-renewal/character-direction.md",
+        "docs/design/necromance-reframe/ui-renewal/visual-bindings.json",
+        "docs/design/necromance-reframe/ui-renewal/screen-contracts.json",
+        "docs/design/necromance-reframe/ui-renewal/state-transitions.md"
       ],
       "entryPoints": [
-        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md"
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+        "docs/design/necromance-reframe/ui-renewal/wireframe-contracts.json",
+        "docs/design/necromance-reframe/ui-renewal/wireframe-study.html"
       ],
       "changeScope": [
         "CURRENT_WORK.md",
@@ -528,13 +534,17 @@
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
         "node scripts/sync-necromance-provenance.mjs --check"
       ],
-      "evidence": [],
-      "remaining": [
-        "320×568と390×844を基本に全領域の構成を提示する",
-        "通常・空・不足・使用不可・中断・異常と操作の帰結を扱う",
-        "初期表示の判断と常用操作を守り、固定比率と5タブを前提にしない"
+      "evidence": [
+        "docs/design/necromance-reframe/ui-renewal/wireframe-contracts.json",
+        "docs/design/necromance-reframe/ui-renewal/wireframe-study.html",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-04/wireframes-01/review.md"
       ],
-      "nextAction": "画面の役割から線画と操作位置を比較する"
+      "remaining": [
+        "16領域×7状態の初版を320/390で点検し、必須情報と操作の優先順位を修正する",
+        "技/対象/指示/詳細の展開と準備比較の表示切替を線画で具体化する",
+        "不足/空/復帰/保存事故と文字200%を含む配置を点検し、完成見本へ渡す"
+      ],
+      "nextAction": "全16領域の配置初版を基に、戦闘と準備の詳細展開・状態差・小画面の密度を点検する"
     },
     {
       "id": "UR-05",

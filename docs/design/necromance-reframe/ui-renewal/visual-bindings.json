@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "DEVELOPER_VISUAL_BINDING_DESIGN_NOT_RUNTIME_REGISTRY_OR_PLAYER_DISCLOSURE",
+  "rulesetVersion": null,
+  "normalSaveInjectionAllowed": false,
+  "reviewedAt": "2026-11-14",
+  "sourceHashes": {
+    "packages/cardinal-engine/src/necromance/NecromanceRules.ts": "a33e1b3f90732cf70a9764ef403a2e07c6a0844bdb47fe1d95892479009c8034",
+    "packages/cardinal-engine/src/execution/NecromanceOpeningRules.ts": "ecaaabc8c1aa70f2716340bce5bb52c27dfbd882054b8e14044a02492fb8e0c9",
+    "packages/cardinal-engine/src/story/NecromanceCampaignPackage.ts": "4307e6c2ffb157c1e3f15a721c9ec7fec0a4449cb650c68e5cc697ee141dc73b",
+    "packages/cardinal-engine/src/visual/NecromanceBattlePresentation.ts": "7ba4e0f3db57b6ff72d1c8984cf7d3c591d0692e05d0963bd4e0d5535fe413f4",
+    "packages/ui-client/src/necromance/BattleArtwork.ts": "77a8ecfaa63a504076bc5c4c865df5adaed63c2d76fd29920d89036042dce181",
+    "packages/ui-client/src/necromance/HeroSwordPlayback.ts": "a790cdb52b5534a0ec7c7a1e503c2717745b1e3efdf1e0e28e3b89e5f81b91c3",
+    "packages/ui-client/src/necromance/PreparationViews.ts": "3832e568ad41e2e88314d85e0e20e08be4fc8d39a3b1d2d56b61c42faf9872f3"
+  },
+  "species": [
+    {
+      "speciesId": "NRS_WOLF",
+      "skeleton": "SKEL_WOLF",
+      "shape": "wolf",
+      "individualBinding": "actors.undeadById[participant.id].origin.speciesId / individualId / coreId",
+      "currentLiveAsset": "WOLF",
+      "proposal": "種の輪郭を保持し、核印/個体呼称/状態を別に示す",
+      "acquisition": "Only qualifying Runtime victory; species display does not grant ownership",
+      "currentUndeadToneLabel": "BONE:1",
+      "currentToneApplication": "BONE is assigned, but the legacy catalog branch copies e.palette directly and does not apply tone."
+    },
+    {
+      "speciesId": "NRS_SHELL",
+      "skeleton": "SKEL_INSECT",
+      "shape": "shell",
+      "individualBinding": "actors.undeadById[participant.id].origin.speciesId / individualId / coreId",
+      "currentLiveAsset": "INSECT",
+      "proposal": "種の輪郭を保持し、核印/個体呼称/状態を別に示す",
+      "acquisition": "Only qualifying Runtime victory; species display does not grant ownership",
+      "currentUndeadToneLabel": "RUST:2",
+      "currentToneApplication": "RUST resolves to 2 for undead; MOSS also resolves to 2 for enemy."
+    },
+    {
+      "speciesId": "NRS_WISP",
+      "skeleton": "SKEL_WRAITH",
+      "shape": "wisp",
+      "individualBinding": "actors.undeadById[participant.id].origin.speciesId / individualId / coreId",
+      "currentLiveAsset": "WRAITH",
+      "proposal": "種の輪郭を保持し、核印/個体呼称/状態を別に示す",
+      "acquisition": "Only qualifying Runtime victory; species display does not grant ownership",
+      "currentUndeadToneLabel": "ASH:0",
+      "currentToneApplication": "ASH resolves to 0 for both undead and enemy."
+    }
+  ],
+  "storyActors": [
+    {
+      "role": "COMMANDER",
+      "sourceId": "NB_ACTOR_LEGION_COMMANDER",
+      "originKind": "PERSON",
+      "scalingSpeciesId": "NRS_WOLF",
+      "svgShape": "commander",
+      "currentReachablePixelAsset": "DEMON_LARGE",
+      "plannedPixelAsset": "DEDICATED_PERSON_REQUIRED",
+      "matchOn": "storyActor.origin.kind AND storyActor.origin.sourceId before species fallback",
+      "normalAcquisitionEligible": false,
+      "priority": "P0",
+      "designDue": "UR-05",
+      "productionDue": "UR-11"
+    },
+    {
+      "role": "KNIGHT",
+      "sourceId": "NB_BEAT_KNIGHT_KILLED",
+      "originKind": "TRANSFORMED_PERSON",
+      "scalingSpeciesId": "NRS_SHELL",
+      "svgShape": "cursed-knight",
+      "currentReachablePixelAsset": "KOBOLD_LORD_SHIELD",
+      "plannedPixelAsset": "DEDICATED_PERSON_REQUIRED",
+      "matchOn": "storyActor.origin.kind AND storyActor.origin.sourceId before species fallback",
+      "normalAcquisitionEligible": false,
+      "priority": "P0",
+      "designDue": "UR-05",
+      "productionDue": "UR-11"
+    },
+    {
+      "role": "PREDECESSOR",
+      "sourceId": "NB_BEAT_PREDECESSOR_RELEASED",
+      "originKind": "PERSONALITY_BOUND",
+      "scalingSpeciesId": "NRS_WISP",
+      "svgShape": "bound-predecessor",
+      "currentReachablePixelAsset": "WRAITH_LARGE",
+      "plannedPixelAsset": "DEDICATED_PERSON_REQUIRED",
+      "matchOn": "storyActor.origin.kind AND storyActor.origin.sourceId before species fallback",
+      "normalAcquisitionEligible": false,
+      "priority": "P0",
+      "designDue": "UR-05",
+      "productionDue": "UR-11"
+    },
+    {
+      "role": "MONARCH",
+      "sourceId": "NB_BEAT_MONARCH_DEFEATED",
+      "originKind": "PERSON",
+      "scalingSpeciesId": "NRS_WISP",
+      "svgShape": "monarch",
+      "currentReachablePixelAsset": "DEMON_LARGE",
+      "plannedPixelAsset": "DEDICATED_PERSON_REQUIRED",
+      "matchOn": "storyActor.origin.kind AND storyActor.origin.sourceId before species fallback",
+      "normalAcquisitionEligible": false,
+      "priority": "P0",
+      "designDue": "UR-05",
+      "productionDue": "UR-11"
+    }
+  ],
+  "openingEncounters": [
+    {
+      "definitionId": "NBO_ENCOUNTER_FIRST",
+      "speciesId": "NRS_WOLF",
+      "origin": "ECOLOGICAL_MONSTER",
+      "display": "wolf",
+      "proposal": "生体と獲得後の死霊の状態を分ける"
+    },
+    {
+      "definitionId": "NBO_ENCOUNTER_WOLF_REVISIT",
+      "speciesId": "NRS_WOLF",
+      "origin": "ECOLOGICAL_MONSTER",
+      "display": "wolf",
+      "proposal": "生体と獲得後の死霊の状態を分ける"
+    },
+    {
+      "definitionId": "NBO_ENCOUNTER_SHELL",
+      "speciesId": "NRS_SHELL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "display": "shell",
+      "proposal": "生体と獲得後の死霊の状態を分ける"
+    },
+    {
+      "definitionId": "NBO_ENCOUNTER_WISP",
+      "speciesId": "NRS_WISP",
+      "origin": "ECOLOGICAL_MONSTER",
+      "display": "wisp",
+      "proposal": "生体と獲得後の死霊の状態を分ける"
+    },
+    {
+      "definitionId": "NBO_ENCOUNTER_GUARDIAN",
+      "speciesId": "NRS_SHELL",
+      "origin": "UNKNOWN",
+      "display": "guardian / generic WOLF with ASH tone; do not reveal scaling species",
+      "proposal": "由来不明のまま固有輪郭を設計。種を開示しない"
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "PERSON_BRANCH_PRIORITY",
+      "observation": "HeroSwordPlayback checks origin.kind PERSON before commander. Normal commander is PERSON and currently uses DEMON_LARGE, not KOBOLD_LORD_BLADE.",
+      "repairStage": "UR-11",
+      "changeNow": false
+    },
+    {
+      "id": "TEMPLATE_COMPATIBILITY_CAST",
+      "observation": "NRE_* templateId lookup casts combat.enemies, while canonical current battle uses participants/definition/storyActor. A string in a branch is not proof a normal save reaches it.",
+      "repairStage": "UR-11",
+      "changeNow": false
+    },
+    {
+      "id": "PREPARATION_PIXEL_GAP",
+      "observation": "Preparation/Opening roster uses undeadArtworkSvg; combat may replace SVG by pixel drawing. New frames must share individual/species identity across both.",
+      "repairStage": "UR-10/11",
+      "changeNow": false
+    },
+    {
+      "id": "TONE_LABEL_NOT_DISTINCTION",
+      "observation": "Wolf legacy pixels ignore the assigned tone; shell RUST/MOSS alias the same index and wisp uses ASH for both roles. Color labels do not establish undead/live visual distinction.",
+      "repairStage": "UR-10/11",
+      "changeNow": false
+    }
+  ],
+  "hero": {
+    "matchOn": "participant.role PROTAGONIST + form.state.kind + actual equipped item IDs",
+    "stateVariants": [
+      "UNLEARNED",
+      "PREPARING",
+      "READY",
+      "ACTIVE",
+      "RECOVERING"
+    ],
+    "sameBody": true,
+    "friendSeparateActorAllowed": false,
+    "conceptNotRig": true
+  },
+  "rescue": {
+    "matchOn": "participant.role RESCUE",
+    "current": "living SVG; skipped by renderOtherUnits",
+    "ownedOrCommandable": false
+  },
+  "fallback": {
+    "unknownSpecies": "明示的に未対応と示す。狼へ無条件に置き換えない",
+    "loadFailure": "軽い輪郭と役割/名前/状態を残す。新たな個体/報酬を作らない"
+  },
+  "releaseConstraints": [
+    "新Runtime版を発行しない",
+    "開発用のsourceId/将来の人物名をプレイヤーへ未開示で渡さない",
+    "全14骨格や描画資産を通常獲得可能としない"
+  ],
+  "currentImplementationAsOf": "fbc265d",
+  "proposedBindingStatus": "DESIGN_ADOPTED_IMPLEMENTATION_PENDING_UR10_UR11"
+}

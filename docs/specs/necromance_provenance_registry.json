@@ -357,7 +357,14 @@
     "docs/design/necromance-reframe/ui-renewal/state-transitions.md",
     "docs/design/necromance-reframe/ui-renewal/art-direction.md",
     "docs/design/necromance-reframe/ui-renewal/asset-adoption.json",
-    "docs/design/necromance-reframe/ui-renewal/direction-study.html"
+    "docs/design/necromance-reframe/ui-renewal/direction-study.html",
+    "docs/design/necromance-reframe/ui-renewal/visual-bindings.json",
+    "docs/design/necromance-reframe/ui-renewal/character-direction.md",
+    "docs/design/necromance-reframe/ui-renewal/concepts/generation-record.json",
+    "docs/design/necromance-reframe/ui-renewal/concepts/hero-normal-form-v1.png",
+    "docs/design/necromance-reframe/ui-renewal/concepts/wolf-states-v1.png",
+    "docs/design/necromance-reframe/ui-renewal/wireframe-contracts.json",
+    "docs/design/necromance-reframe/ui-renewal/wireframe-study.html"
   ],
   "components": [
     {
@@ -578,7 +585,8 @@
     "packages/ui-client/tests/necromance-soak.spec.ts",
     "scripts/audit-necromance-review-portal.mjs",
     "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
-    "docs/design/necromance-reframe/ui-renewal/render-direction-study.mjs"
+    "docs/design/necromance-reframe/ui-renewal/render-direction-study.mjs",
+    "docs/design/necromance-reframe/ui-renewal/render-wireframe-study.mjs"
   ],
   "originals": [
     {

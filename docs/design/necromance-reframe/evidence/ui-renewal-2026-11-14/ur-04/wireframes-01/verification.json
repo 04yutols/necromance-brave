@@ -1,0 +1,83 @@
+{
+  "scope": "UI_ART_DIRECTION_AND_WIREFRAME_DESIGN_NOT_GAME_RUNTIME_OR_RELEASE_ACCEPTANCE",
+  "passed": true,
+  "baseCommit": "fbc265d01a561457f0ebbb5956c8af54c7bda87a",
+  "commands": [
+    {
+      "id": "ur",
+      "command": "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "gc",
+      "command": "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "nb",
+      "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "provenance",
+      "command": "node scripts/sync-necromance-provenance.mjs --check",
+      "passed": true
+    },
+    {
+      "id": "provenance-tests",
+      "command": "node --test scripts/__tests__/necromance-provenance.test.mjs",
+      "passed": true
+    }
+  ],
+  "provenanceTestsPassed": 15,
+  "conceptImages": 2,
+  "speciesBindings": 3,
+  "storyActorBindings": 4,
+  "openingEncounters": 5,
+  "markdownReferences": 54,
+  "geometry": {
+    "screenRoles": 16,
+    "states": 7,
+    "viewports": [
+      {
+        "width": 320,
+        "height": 568
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "layoutCases": 224,
+    "normalBattleEssentialsInFirst320View": true
+  },
+  "productionComponentsUnchanged": true,
+  "productionSourceDigestUnchanged": true,
+  "nbGcPlanBytesUnchanged": true,
+  "graphDigest": "6dc7bc6969902ebc236c879667094cd3456e9e85c87b8d05f493ad52ef05cabd",
+  "rulesetIssued": false,
+  "gameSaveCreated": false,
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "notExecuted": [
+    "Production sprite/rig baking",
+    "Production UI changes",
+    "Audio listening",
+    "New game runtime cycle",
+    "Full-state human review",
+    "Physical iPhone Safari",
+    "200 percent text wire review"
+  ],
+  "sourceHashes": {
+    "CURRENT_WORK.md": "12d6ce5700d5fada5928df59869f0e10ab31852ee546158751c103ec72cfac05",
+    "docs/design/necromance-reframe/ui-renewal-tasks.json": "e68d262f9ecf90e93ac7a20545e1da8b2deef320503960383400bb985746c0b0",
+    "docs/design/necromance-reframe/ui-renewal/art-direction.md": "9428048a0d7e38a3063323134fd5d4501ddb16b593c3c9f1b4caab4363c76a5e",
+    "docs/design/necromance-reframe/ui-renewal/character-direction.md": "ef0905c5cdfbca7e043ff4780e1ffd22366aace1b0fef43c1aa58eab12f6ce41",
+    "docs/design/necromance-reframe/ui-renewal/asset-adoption.json": "7d5f1052e819a946446f054f7f8b67f927b97e40039697e8fd9a16fa5170d46b",
+    "docs/design/necromance-reframe/ui-renewal/visual-bindings.json": "e4dbae7bd7b6b477ebb4542a41019143c6d42cf955f20007b4388630e263f2ea",
+    "docs/design/necromance-reframe/ui-renewal/concepts/generation-record.json": "3a9d7c9a8a1ff675fb74b6f09898dfdaf3bd79554bfb09eebeac728b9f6b9072",
+    "docs/design/necromance-reframe/ui-renewal/wireframe-contracts.json": "4a3c039e87545bd909b42f7173849140482aa3812bf55adc2e01b1abceb393c0",
+    "docs/design/necromance-reframe/ui-renewal/wireframe-study.html": "34980d63ae1a4af72dc4488d103714635f188618e9aec46948d763ed027ce42b",
+    "docs/design/necromance-reframe/ui-renewal/render-wireframe-study.mjs": "81f257871cb317090a2e6014f3a31e72710f275ad664ea7ff305bf276bc4e8c6"
+  }
+}
